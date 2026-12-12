@@ -26,9 +26,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from hia.platform.transport_request.rust_oracle import command
+from hia.tests import current_cell_reference as current_cell
 
 HERE = Path(__file__).resolve().parent
-PINS = HERE / "rs46_original_sources.json"
+PINS = HERE / "rs46_current_sources_v2.json"
 ADAPTER = HERE / "rs46_original.rs"
 ORIGINAL = "trillionnium/crates/trnm-data-availability/src/cell/erasure.rs"
 DECLARATION = (b'\n#[cfg(test)]\n#[path = "hia_rs46_original.rs"]\n'
@@ -86,7 +87,8 @@ def unique(pairs):
 
 def verify_pins(repository):
     pins = json.loads(PINS.read_text(), object_pairs_hook=unique)
-    if pins["schema"] != "trnm.hia.rs46-original-sources.v1" or not pins["files"]:
+    current_cell.require_source_profile(pins, schema="trnm.hia.rs46-original-sources.v2")
+    if not pins["files"]:
         raise ValueError("Invalid original RS46 source pins")
     for row in pins["files"]:
         if identity(repository / row["path"]) != {k: row[k] for k in ("bytes", "sha256")}:
@@ -154,6 +156,8 @@ class RustOracle:
         self.repository, self.output = repository.resolve(), output.resolve()
         self.output.mkdir(mode=0o700)
         self.original_pins = verify_pins(self.repository)
+        self.current_reference = current_cell.capture(
+            self.repository, readers=(Path(__file__), PINS, ADAPTER))
         for tool in ("cargo", "rustc"):
             if shutil.which(tool) is None:
                 raise RuntimeError("Required original tool unavailable: " + tool)
@@ -162,7 +166,8 @@ class RustOracle:
             ROOT / "hia/platform/transport_request/rust_oracle.py")}
         self.sources = source_roster(self.repository)
         write_json(self.output / "source-inputs.json", {"original_pins": self.original_pins,
-            "complete_original_sources": self.sources, "oracle_sources": self.tool_inputs})
+            "complete_original_sources": self.sources, "oracle_sources": self.tool_inputs,
+            "current_reference": self.current_reference})
         self.isolated = self.output / "isolated-source"
         self.isolated.mkdir(mode=0o700)
         for relative in self.sources:
@@ -237,6 +242,8 @@ class RustOracle:
         self.check_sources()
 
     def check_sources(self):
+        current_cell.require_record(self.current_reference, self.repository,
+                                    readers=(Path(__file__), PINS, ADAPTER))
         verify_pins(self.repository)
         if source_roster(self.repository) != self.sources:
             raise ValueError("Complete original source roster changed")
@@ -421,7 +428,7 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(mode=0o700)
-    report = {"schema": "trnm.hia.rs46-original-comparison.v1", "status": "FAIL",
+    report = {"schema": "trnm.hia.rs46-original-comparison.v2", "status": "FAIL",
               "whole_chain_native": False, "retirement_accepted": False,
               "runtime_dependency": False, "TCM1_context_owner_qualified": False}
     try:
@@ -457,7 +464,8 @@ def main():
                     raise ValueError("Native compilation or observation source changed: " + name)
             report.update(status="PASS", compared=len(comparisons), failed=0,
                 original_retained_tests=oracle.retained_tests, original_source_inputs=oracle.sources,
-                original_source_pins=oracle.original_pins, original_production_bytes_preserved=True,
+                original_source_pins=oracle.original_pins, current_reference=oracle.current_reference,
+                original_production_bytes_preserved=True,
                 original_source_sha256=digest(oracle.original_bytes), test_only_declaration_hex=DECLARATION.hex(),
                 original_compiler=oracle.compiler, actual_tools=oracle.actual_tools,
                 original_executable={"path": "original-rs46-tests", **oracle.binary_identity},

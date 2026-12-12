@@ -88,7 +88,8 @@ class SettingsOriginalGateControls(unittest.TestCase):
         root = Path(self.work.name)
         source = root / 'source.rs'
         source.write_bytes(b'original function body\n')
-        expected = {'schema': 'trnm.hia.settings-original-sources.v1', 'files': [
+        expected = {'schema': 'trnm.hia.settings-original-sources.v2',
+                    'current_profile': gate.current_cell.source_profile(), 'files': [
             {'path': 'source.rs', 'bytes': source.stat().st_size,
              'sha256': gate.digest(source.read_bytes())}]}
         pins = root / 'pins.json'

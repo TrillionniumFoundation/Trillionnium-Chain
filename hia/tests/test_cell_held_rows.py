@@ -7,6 +7,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.cell_held_rows_original import (locked_original,INACTIVE_EDGES,LOCKED_DEPS,
                                               ORIGINAL_LOCK,PINS,PKG)
 from hia.tests.native_support import NativeModule
@@ -91,24 +92,29 @@ def original_cases():
 
 class CellOriginalLockTests(unittest.TestCase):
     def test_default_sha2_features_keep_exact_original_registry_versions(self):
-        original=ORIGINAL_LOCK.read_bytes()
-        full=tomllib.loads(project_original_lock(original,PINS[ORIGINAL_LOCK],PKG,LOCKED_DEPS).decode())
-        projected=tomllib.loads(project_original_lock(original,PINS[ORIGINAL_LOCK],PKG,LOCKED_DEPS,
-                                                     inactive_edges=INACTIVE_EDGES).decode())
-        before={r["name"]:r for r in full["package"]}
-        after={r["name"]:r for r in projected["package"]}
-        self.assertEqual(before.keys()-after.keys(),{"sha2-asm","cc","find-msvc-tools","shlex"})
-        self.assertFalse(after.keys()-before.keys())
-        self.assertEqual(after[PKG]["dependencies"],["hex","serde","serde_json","sha2"])
-        for name,row in after.items():
-            expected=before[name]
-            if name=="sha2":
-                expected={**expected,"dependencies":[edge for edge in expected["dependencies"]
-                                                    if edge!="sha2-asm"]}
-            self.assertEqual(row,expected)
-        self.assertEqual(after["serde"]["version"],"1.0.229")
-        self.assertEqual(after["serde_json"]["version"],"1.0.149")
-        self.assertEqual(ORIGINAL_LOCK.read_bytes(),original)
+        current=ORIGINAL_LOCK.read_bytes()
+        profiles=((current,PINS[ORIGINAL_LOCK],LOCKED_DEPS,("1.0.230","1.0.157")),
+                  (current_cell.historical_lock(),current_cell.HISTORICAL_LOCK_SHA256,
+                   ("hex 0.4.3",*current_cell.HISTORICAL_DEPS,"sha2 0.10.9"),
+                   ("1.0.229","1.0.149")))
+        for original,pin,deps,versions in profiles:
+            with self.subTest(versions=versions):
+                full=tomllib.loads(project_original_lock(original,pin,PKG,deps).decode())
+                projected=tomllib.loads(project_original_lock(original,pin,PKG,deps,
+                                                             inactive_edges=INACTIVE_EDGES).decode())
+                before={row["name"]:row for row in full["package"]}
+                after={row["name"]:row for row in projected["package"]}
+                self.assertEqual(before.keys()-after.keys(),{"sha2-asm","cc","find-msvc-tools","shlex"})
+                self.assertFalse(after.keys()-before.keys())
+                self.assertEqual(after[PKG]["dependencies"],["hex","serde","serde_json","sha2"])
+                for name,row in after.items():
+                    expected=before[name]
+                    if name=="sha2":
+                        expected={**expected,"dependencies":[edge for edge in expected["dependencies"]
+                                                            if edge!="sha2-asm"]}
+                    self.assertEqual(row,expected)
+                self.assertEqual((after["serde"]["version"],after["serde_json"]["version"]),versions)
+        self.assertEqual(ORIGINAL_LOCK.read_bytes(),current)
 
 
 class CellHeldRowsTests(unittest.TestCase):

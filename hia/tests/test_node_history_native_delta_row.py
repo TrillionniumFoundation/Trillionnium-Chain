@@ -12,6 +12,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 from hia.tests.test_cell_model_artifact import ROOT, RUST_ROOT, ORIGINAL, execute
 
@@ -19,7 +20,7 @@ NODE = RUST_ROOT / "crates/trnm-pon-node/src"
 SOURCE = ROOT / "hia/src/node/native_delta_row.hepta"
 DRIVER = Path(__file__).with_name("rust_native_delta_row_reference.rs")
 PINS = {
-    RUST_ROOT / "Cargo.lock": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    RUST_ROOT / "Cargo.lock": current_cell.CURRENT_LOCK_SHA256,
     NODE / "lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
     NODE / "store.rs": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
     NODE / "error.rs": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc",
@@ -58,6 +59,7 @@ def exact_sources():
     return ensure + canonical + local + sql_and_visit + candidate
 
 
+@current_cell.admitted
 def compile_original(out, *, extract_sources=exact_sources, driver_path=DRIVER):
     frozen = extract_sources()
     error = (NODE / "error.rs").read_bytes()
@@ -108,7 +110,7 @@ def compile_original(out, *, extract_sources=exact_sources, driver_path=DRIVER):
                 artifact["package_id"].endswith("rusqlite@0.41.1")
                 and {"bundled", "fallible_uint", "hooks"} <= set(artifact["features"])):
             raise ValueError("Original locked SQLite features/version differ")
-        if name == "serde_json" and not artifact["package_id"].endswith("serde_json@1.0.149"):
+        if name == "serde_json" and not artifact["package_id"].endswith("serde_json@1.0.157"):
             raise ValueError("Original locked JSON version differs")
         if name == "sha2" and not artifact["package_id"].endswith("sha2@0.10.9"):
             raise ValueError("Original locked Node SHA-2 version differs")

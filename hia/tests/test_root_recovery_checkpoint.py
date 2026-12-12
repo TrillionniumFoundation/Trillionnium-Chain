@@ -8,6 +8,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 from hia.tests.test_settlement_schema_read import execute
 
@@ -16,7 +17,7 @@ SOURCE = ROOT/"hia/src/release_bundle/root_recovery_checkpoint_v3.hepta"
 REFERENCE = ROOT/"hia/tests/rust_root_recovery_checkpoint_reference.rs"
 BASE = ROOT/"trillionnium"
 PINS = {
-    "Cargo.lock": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "Cargo.lock": current_cell.CURRENT_LOCK_SHA256,
     "crates/trnm-release-bundle/Cargo.toml": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e",
     "crates/trnm-release-bundle/src/lib.rs": "e41410d1151ad6edf17cfa20cf2a592baf9fc23225b78d6596c838fa9445b5ce",
     "crates/trnm-release-bundle/src/root_recovery_v3.rs": "06caa4741b9289c20d4f7cfc7377ad16b64cb10f7ca98fc10fdd0424631b6438",
@@ -26,6 +27,7 @@ PINS = {
 }
 
 
+@current_cell.admitted
 def original(directory, reference=REFERENCE):
     for name,digest in PINS.items():
         if sha256((BASE/name).read_bytes()).hexdigest()!=digest:

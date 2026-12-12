@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import tomllib
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.cell_held_rows_original import run
 from hia.tests.history_inline_record_original import RUST_ROOT, ROOT, ORIGINAL, SOURCES, PREFIX
 from hia.tests.original_locked_graph import project_original_lock
@@ -63,6 +64,7 @@ def extract():
                    work=work,errors=errors,lib=lib,method=method,query=query).items()})
 
 
+@current_cell.admitted
 def original(where, *, link=None, source_factory=None):
     git=["git","-C",ROOT]
     def check():

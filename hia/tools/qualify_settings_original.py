@@ -21,12 +21,16 @@ import traceback
 
 HIA = Path(__file__).resolve().parents[1]
 ROOT = HIA.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from hia.tests import current_cell_reference as current_cell
+
 LIB = 'trillionnium/crates/trnm-pon-node/src/lib.rs'
 TEST = 'hia_settings_reference::evaluate'
 MARKER = 'HIA_SETTINGS_ORACLE:'
 DECLARATION = (b'\n#[cfg(test)]\n#[path = "hia_settings_reference.rs"]\n'
                b'mod hia_settings_reference;\n')
-SOURCE_PINS = HIA / 'tests/oracles/settings_original_sources.json'
+SOURCE_PINS = HIA / 'tests/oracles/settings_current_sources_v2.json'
 HOOK = HIA / 'tests/oracles/settings_original.rs'
 
 
@@ -49,8 +53,8 @@ def unique_keys(pairs):
 
 def verify_original(repository):
     expected = json.loads(SOURCE_PINS.read_text(), object_pairs_hook=unique_keys)
-    if expected['schema'] != 'trnm.hia.settings-original-sources.v1':
-        raise ValueError('Unknown original Settings source pin schema')
+    current_cell.require_source_profile(
+        expected, schema='trnm.hia.settings-original-sources.v2')
     for row in expected['files']:
         path = repository / row['path']
         if path.is_symlink():
@@ -113,6 +117,8 @@ def corpus():
 class RustOracle:
     def __init__(self, repository, output):
         self.repository = Path(repository).resolve()
+        self.current_reference = current_cell.capture(
+            self.repository, readers=(Path(__file__), SOURCE_PINS, HOOK))
         self.output = Path(output)
         self.output.mkdir(mode=0o700)
         self.isolated = self.output / 'isolated-source'
@@ -184,6 +190,8 @@ class RustOracle:
         self.check_sources()
 
     def check_sources(self):
+        current_cell.require_record(self.current_reference, self.repository,
+                                    readers=(Path(__file__), SOURCE_PINS, HOOK))
         verify_original(self.repository)
         for relative, expected in self.sources.items():
             raw = (self.repository / relative).read_bytes()
@@ -232,6 +240,8 @@ def qualify(repository, output, rows):
     from hia.tests.test_node_settings import (SOURCE, OUT_MIN, WORK_MIN, GENESIS_TIME,
                                                request, expected_snapshot)
     production = verify_original(repository)
+    current_reference = current_cell.capture(
+        repository, readers=(Path(__file__), SOURCE_PINS, HOOK))
     checked_tools = (Path(__file__), HOOK, SOURCE_PINS,
                      HIA / 'tests/test_node_settings.py', HIA / 'tests/test_ed25519.py',
                      HIA / 'tests/test_state_root.py', HIA / 'tests/native_support.py',
@@ -273,7 +283,9 @@ def qualify(repository, output, rows):
         if any(path.read_bytes() != raw for path, raw in initial_inputs.items()):
             raise ValueError('Qualification source changed during execution')
         verify_original(repository)
-        return {'status': 'PASS', 'native': 'PASS', 'original_rust': result,
+        current_cell.require_record(current_reference, repository,
+                                    readers=(Path(__file__), SOURCE_PINS, HOOK))
+        return {'current_reference': current_reference, 'status': 'PASS', 'native': 'PASS', 'original_rust': result,
                 'native_build': module.receipt, 'source_inputs_stable': True,
                 'qualification_inputs': {str(path): {'bytes': len(raw), 'sha256': digest(raw)}
                                          for path, raw in initial_inputs.items()},
@@ -294,7 +306,7 @@ def main(argv=None):
     output.mkdir(mode=0o700)
     started = time.monotonic()
     rows = corpus()
-    base = {'schema': 'trnm.hia.settings-original-differential.v1',
+    base = {'schema': 'trnm.hia.settings-original-differential.v2',
             'scope': 'Settings::development(Option<u64>)', 'cases': len(rows),
             'source': {'qualifier_sha256': digest(Path(__file__).read_bytes()),
                        'hook_sha256': digest(HOOK.read_bytes()),

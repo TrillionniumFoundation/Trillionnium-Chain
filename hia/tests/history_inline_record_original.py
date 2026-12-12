@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import tomllib
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.test_cell_model_artifact import ROOT, RUST_ROOT, ORIGINAL, PINS, execute
 
 REFERENCE = Path(__file__).with_name("rust_history_inline_record_reference.rs")
@@ -29,6 +30,7 @@ def extract():
             +part("lib.rs",b"pub(crate) fn ensure(",b"pub fn digest("))
 
 
+@current_cell.admitted
 def original(directory, *, held_link=False):
     link_options = []
     if held_link:

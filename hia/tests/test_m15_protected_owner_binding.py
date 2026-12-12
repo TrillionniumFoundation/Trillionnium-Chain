@@ -8,6 +8,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 from hia.tests.test_settlement_schema_read import execute
 
@@ -16,8 +17,8 @@ BASE = ROOT / "trillionnium"
 SRC = BASE / "crates/trnm-pon-node/src/release_owner"
 SOURCE = ROOT / "hia/src/release_bundle/m15_protected_owner_binding.hepta"
 DRIVER = Path(__file__).with_name("rust_m15_protected_owner_binding.rs")
-# Reviewed ingress-only integration; all four binding bodies and lock stay pinned.
-RUST_TREE = "738781c06b435f19267409b39bbda6eefcc90ca3"
+# Current dependency profile; all four protected binding bodies stay pinned.
+RUST_TREE = current_cell.CURRENT_RUST_TREE
 DOMAIN = b"TRNM/M15/ProtectedOwner/Binding/v1\x00"
 PINS = {
     "trust_client.rs": "fb968a956eb183515381265e791be54561f240d6d837fc571c8fd566559a0a2a",
@@ -25,7 +26,7 @@ PINS = {
     "frontier.rs": "b830d10c077e9d4d2a5e79e8867ac37c5d945d3785ca3ce51b66874c8f625507",
     "clock_contract.rs": "c3316e46b63ee47a2467dfe5a31d9ab934881d2d4dde0137b93a51f09b158b92",
 }
-LOCK = "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+LOCK = current_cell.CURRENT_LOCK_SHA256
 
 
 def between(raw, start, end):
@@ -69,6 +70,7 @@ def oracle_source():
             + expr + b"Ok((binding," + body + b"?))\n}\n" + DRIVER.read_bytes())
 
 
+@current_cell.admitted
 def locked_oracle(work, capture=oracle_source):
     captured = capture()
     pin = tomllib.loads((ROOT / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
@@ -90,7 +92,7 @@ def locked_oracle(work, capture=oracle_source):
     extern = []
     # Match the original Node's locked direct dependencies, not a
     # same-named transitive implementation of SHA-256.
-    for name, version in (("serde", "1.0.229"), ("serde_json", "1.0.149"), ("sha2", "0.10.9")):
+    for name, version in (("serde", "1.0.230"), ("serde_json", "1.0.157"), ("sha2", "0.10.9")):
         [artifact] = [row for row in events if row.get("reason") == "compiler-artifact"
                       and row["target"]["name"] == name and "lib" in row["target"]["kind"]
                       and row["package_id"].endswith(f"#{name}@{version}")

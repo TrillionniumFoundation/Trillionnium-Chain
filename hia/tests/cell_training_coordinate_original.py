@@ -7,6 +7,7 @@ import re
 import subprocess
 import tomllib
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.test_worker_audit_jsonl_row import locked_dependencies
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -18,7 +19,7 @@ PINS={
     NODE/"cell_native_v1/execution.rs":"cbe589c07dfe2fef0c900676e74300946ae00e424359d43f11002989db5eb20d",
     NODE/"cell_native_v1/source.rs":"8c27cdadece9f1f9c26bd20869a74318bb7490aea436e6dc0140684c20cf6c3e",
     NODE/"lib.rs":"baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
-    ROOT/"trillionnium/Cargo.lock":"6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    ROOT/"trillionnium/Cargo.lock":current_cell.CURRENT_LOCK_SHA256,
 }
 
 
@@ -59,6 +60,7 @@ def run(argv, *, data=None, env=None, timeout=15):
     return subprocess.run(argv,input=data,env=env,timeout=timeout,check=True,capture_output=True).stdout
 
 
+@current_cell.admitted
 def reference(directory,stream):
     source, train=extract()
     deps=locked_dependencies()
