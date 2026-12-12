@@ -5,6 +5,8 @@ on:
       - fix/chain-six-axis-performance-20261103
   pull_request:
     paths:
+      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**
+      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**
       - trillionnium/**
       - tests/fuzz/**
       - scripts/ci/**

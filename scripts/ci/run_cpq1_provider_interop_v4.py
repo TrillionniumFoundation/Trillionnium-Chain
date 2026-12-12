@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-import cpq1_ci_migration_v4 as migration
+import cpq1_metadata_current_v1 as migration
 import run_cpq1_shard_v4 as shard
 import observe_cpq1_interop_binaries_v4 as binary_observer
 

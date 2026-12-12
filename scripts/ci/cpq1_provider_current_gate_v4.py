@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 import sys
 
-import cpq1_ci_migration_v4 as migration
+import cpq1_metadata_current_v1 as migration
 import cpq1_provider_current_gate_v2 as old_gate
 import pq_provider_wiring_3510_v1 as wiring
 
@@ -85,7 +85,8 @@ def inspect(root, expected_commit, kind, candidate, base=None):
             "base_commit": base if kind == "prospective-merge" else None,
             "historical_profile_semantic_predicates_checked": True,
             "historical_profile_canonical_provider": "RustCrypto/ml-dsa-0.1.1",
-            "current_provider": "RustCrypto/ml-dsa-0.1.3", "current_source_owner": "CPQ-V4",
+            "current_provider": "RustCrypto/ml-dsa-0.1.3", "current_source_owner": "CPQ-V4-METADATA-CURRENT-V1",
+            "metadata_binding": profile["current_metadata_owner"],
             "old_V2_current_gate_accepted_changed_workflows": False,
             "old_V3_current_gate_accepted_changed_workflows": False,
             "old_V3_gate_profile_and_32_controls_preserved": True,

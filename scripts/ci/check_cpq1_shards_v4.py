@@ -18,7 +18,7 @@ import sys
 
 import run_cpq1_historical_controls_v4 as historical_controls
 
-import cpq1_ci_migration_v4 as migration
+import cpq1_metadata_current_v1 as migration
 import cpq1_provider_current_gate_v4 as current_gate
 import check_pq_source_provider_candidate_v4 as provider_module
 import run_cpq1_shard_v4 as shard_module
@@ -149,6 +149,10 @@ def validate_shard_summary(value, profile, commit, tree, runner, shard, run_id, 
             and all(value["qualification"][k] is False for k in migration.QUALIFICATION), "shard qualification widened")
     return rows
 
+def metadata_binding_matches(value, profile):
+    return (type(value) is dict
+            and migration.canonical(value) == migration.canonical(profile["current_metadata_owner"]))
+
 def validate_gate_result(log, commit, tree, profile, kind="head", candidate=None, base=None):
     candidate = commit if candidate is None and kind == "head" else candidate
     value = migration.strict_json(log)
@@ -163,13 +167,18 @@ def validate_gate_result(log, commit, tree, profile, kind="head", candidate=None
             and value.get("historical_0238_overall_result") == "cancelled"
             and value.get("historical_result_transferred") is False
             and value.get("current_openssl_provider") == "3.5.10", "current V4 source guard incomplete")
+    require(value.get("current_source_owner") == "CPQ-V4-METADATA-CURRENT-V1"
+            and metadata_binding_matches(value.get("metadata_binding"), profile),
+            "current metadata source owner is missing or different")
     migrated, provider = value.get("workflow_migration"), value.get("provider_correspondence")
     require(type(migrated) is dict and migrated.get("schema") == migration.SCHEMA
             and migrated.get("status") == "PASS_MIGRATION_BYTES_ONLY"
             and migrated.get("source_commit") == commit and migrated.get("source_tree") == tree
             and migrated.get("baseline_commit") == migration.BASELINE_COMMIT
             and migrated.get("qualification") == migration.QUALIFICATION
-            and migrated.get("historical_359_evidence_transferred") is False,
+            and migrated.get("historical_359_evidence_transferred") is False
+            and metadata_binding_matches(migrated.get("metadata_binding"), profile)
+            and migrated.get("historical_v4_migration_accepted_new_metadata") is False,
             "current V4 migration observation absent")
     require(type(provider) is dict and provider.get("schema") == "trnm-pq-source-provider-candidate-result-v4"
             and provider.get("result") == "PASS" and provider.get("status") == "HOLD"
@@ -280,7 +289,7 @@ def check_matrix(root, artifacts, expected_commit, run_id, attempt, matrix_resul
         require(guard_source == source_identity, "source prerequisite covers different source bytes")
         command_semantics("shard-source", guard_log, expected_commit, source.tree, profile)
         if shard == "contracts":
-            _, log, control_source = read_command(folder, "guards", "v4-controls", ["python3", "-B", "scripts/ci/test_cpq1_shards_v4.py", "-v"], context)
+            _, log, control_source = read_command(folder, "guards", "v4-controls", ["python3", "-B", "scripts/ci/test_cpq1_metadata_current_v1.py", "-v"], context)
             require(control_source == source_identity, "control prerequisite covers different source bytes")
             command_semantics("v4-controls", log, expected_commit, source.tree, profile, count)
             history_argv = ["python3", "-B", "scripts/ci/run_cpq1_historical_controls_v4.py", "--root", "@ROOT@", "--expected-commit", expected_commit, "--output", "@OUTPUT@"]
@@ -298,7 +307,7 @@ def check_matrix(root, artifacts, expected_commit, run_id, attempt, matrix_resul
                     and (invocation.get("historical_commit"), invocation.get("historical_tree")) == (migration.BASELINE_COMMIT, migration.BASELINE_TREE)
                     and invocation.get("worker_sha256") == migration.sha(source.read(historical_controls.WORKER))
                     and invocation.get("invoking_commit") == expected_commit and invocation.get("invoking_tree") == source.tree
-                    and invocation.get("profile_sha256") == migration.PROFILE_SHA256
+                    and invocation.get("profile_sha256") == migration.original_v4.PROFILE_SHA256
                     and type(invocation.get("worker_returncode")) is int and invocation["worker_returncode"] == 0
                     and invocation.get("qualification") == migration.QUALIFICATION, "historical invocation is incomplete/different")
             expected_outputs = {"worker.stdout", "worker.stderr", "result.json"}
@@ -337,6 +346,8 @@ def check_matrix(root, artifacts, expected_commit, run_id, attempt, matrix_resul
             "source_commit": source.commit, "source_tree": source.tree, "run_id": run_id, "run_attempt": attempt,
             "matrix_cells": 10, "original_main_commands_per_arch": 21, "current_main_commands_observed": 42,
             "source_integrity_argv_migration": "V2-to-V3-to-V4 explicit current-owner entry only",
+            "metadata_binding": profile["current_metadata_owner"],
+            "additional_original_command_argv_changes": 0,
             "historical_359_evidence_transferred": False, "separate_interop_counted_as_original_cpq": False,
             "historical_0238_overall_result": "cancelled", "historical_evidence_transferred": False,
             "shards": observations, "scope": "complete-original-command-execution-and-source-bound-log-observations",

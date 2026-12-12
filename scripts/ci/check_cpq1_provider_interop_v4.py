@@ -13,7 +13,7 @@ import re
 import stat
 import sys
 
-import cpq1_ci_migration_v4 as migration
+import cpq1_metadata_current_v1 as migration
 import cpq1_provider_current_gate_v4 as gate
 import check_cpq1_shards_v4 as common
 import run_cpq1_provider_interop_v4 as execution
@@ -231,6 +231,7 @@ def check(root, artifacts, candidate, base, merged, run_id, attempt, matrix_resu
             "run_id": run_id, "run_attempt": attempt, "matrix_cells": 4,
             "ordinary_named_tests_per_cell": 2, "ordinary_named_test_executions": 8,
             "original_cpq_commands_replaced": 0, "historical_359_evidence_transferred": False,
+            "metadata_binding": profile["current_metadata_owner"],
             "binary_observation_commands_per_cell": 2, "independent_binary_attestation": False,
             "observations": observations, "qualification": dict(migration.QUALIFICATION)}
 

@@ -2,6 +2,11 @@ name: PoN baseline diagnostic readback
 on:
   pull_request:
     paths:
+      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**
+      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**
+      - config/pon/cpq1-metadata-current-v1.json
+      - scripts/ci/cpq1_metadata_current_v1.py
+      - scripts/ci/test_cpq1_metadata_current_v1.py
       - .github/workflows/pon-baseline-diagnostic-readback.yml
       - trillionnium/**
       - .github/workflows/cpq1-full-content.yml

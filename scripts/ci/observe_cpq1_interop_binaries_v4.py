@@ -15,7 +15,7 @@ import stat
 import subprocess
 import sys
 
-import cpq1_ci_migration_v4 as migration
+import cpq1_metadata_current_v1 as migration
 import check_cpq1_shards_v4 as common
 import run_cpq1_shard_v4 as shard
 

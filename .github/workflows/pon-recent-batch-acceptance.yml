@@ -2,6 +2,39 @@ name: PoN recent batch exact-source acceptance
 on:
   pull_request:
     paths:
+      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**
+      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**
+      - config/pon/cpq1-metadata-current-v1.json
+      - scripts/ci/cpq1_metadata_current_v1.py
+      - scripts/ci/test_cpq1_metadata_current_v1.py
+      - trillionnium/Cargo.lock
+      - trillionnium/Cargo.toml
+      - trillionnium/crates/trnm-audit-events/Cargo.toml
+      - trillionnium/crates/trnm-bench/Cargo.toml
+      - trillionnium/crates/trnm-checkpoint-store/Cargo.toml
+      - trillionnium/crates/trnm-checkpoint-types/Cargo.toml
+      - trillionnium/crates/trnm-control-plane/Cargo.toml
+      - trillionnium/crates/trnm-crypto-primitives/Cargo.toml
+      - trillionnium/crates/trnm-data-availability/Cargo.toml
+      - trillionnium/crates/trnm-escrow-vault/Cargo.toml
+      - trillionnium/crates/trnm-executor/Cargo.toml
+      - trillionnium/crates/trnm-governance-guard/Cargo.toml
+      - trillionnium/crates/trnm-mempool/Cargo.toml
+      - trillionnium/crates/trnm-mvcc-fee/Cargo.toml
+      - trillionnium/crates/trnm-oracle/Cargo.toml
+      - trillionnium/crates/trnm-peer-lease/Cargo.toml
+      - trillionnium/crates/trnm-pon-node/Cargo.toml
+      - trillionnium/crates/trnm-protocol/Cargo.toml
+      - trillionnium/crates/trnm-release-bundle/Cargo.toml
+      - trillionnium/crates/trnm-research-protocol/Cargo.toml
+      - trillionnium/crates/trnm-service-settlement/Cargo.toml
+      - trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml
+      - trillionnium/crates/trnm-state-import/Cargo.toml
+      - trillionnium/crates/trnm-task-kernel/Cargo.toml
+      - trillionnium/crates/trnm-transport/Cargo.toml
+      - trillionnium/crates/trnm-types/Cargo.toml
+      - trillionnium/crates/trnm-verification-profiles/Cargo.toml
+      - trillionnium/crates/trnm-worker-agent/Cargo.toml
       - trillionnium/crates/trnm-pon-node/src/store.rs
       - trillionnium/crates/trnm-pon-node/src/store/history_page.rs
       - trillionnium/crates/trnm-pon-node/src/store/history_page_inline_tests.rs

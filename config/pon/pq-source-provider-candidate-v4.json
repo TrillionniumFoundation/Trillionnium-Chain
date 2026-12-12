@@ -1,5 +1,5 @@
 {
-  "candidate_content_map_sha256": "bab44ae182d8747a2d79a2670ee860524887211536e443b04df4e5222e7b580c",
+  "candidate_content_map_sha256": "cf7ed185c669fe5d375a1c921b6953d57989db87724d232d6ed66124a00725a8",
   "independent_fuzz_lock": {
     "fuzz_code_executed": false,
     "original_result_path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/input-a-commit-result.json",
@@ -42,15 +42,15 @@
   "reviewed_changes": {
     ".github/workflows/cpq1-full-content.yml": {
       "baseline_git_blob": "b43d8861a4fd38e9f0ed0f78bcfebd8e2bf0a715",
-      "candidate_git_blob": "fb535a13fa6bb1f7d742fa5c59f1be9354acc427",
-      "candidate_sha256": "07b04788f138e9933850b65c02dff67eedd43d8be5b1652c945b46466a989bca",
-      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+      "candidate_git_blob": "62842acdffd18a7c0b2e9a15e5d3c6ca56dbe63a",
+      "candidate_sha256": "f8e9ea8a2346afae53ac75cf69c57cc582741dd6f68b6eca67bc9b90456dc479",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
     },
     ".github/workflows/pon-branch-encoding-acceptance.yml": {
       "baseline_git_blob": "45b9594701a408974303c0e4d135e1c7231f51d6",
-      "candidate_git_blob": "ca3f0e60bf48b092e9fbd0a6184fe60879784765",
-      "candidate_sha256": "be403b57d8168815e5fb610f567895463125865f45c67255481a2b43ef3dff8d",
-      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+      "candidate_git_blob": "e25256f71de047fe79e87dd13eb7ca0dd50b27c8",
+      "candidate_sha256": "e550dca780847f36c94933776519aef4309c848badcdd3eb041fa114e40f0072",
+      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
     },
     ".github/workflows/pon-original-workspace-large-state-cpu.yml": {
       "baseline_git_blob": "5092acc212fd3429d607276a53f0b7d7097e774e",
@@ -60,21 +60,21 @@
     },
     ".github/workflows/pon-pq-system-continuation.yml": {
       "baseline_git_blob": "44b7631f543a9f90c29ef55fa369995acabc608a",
-      "candidate_git_blob": "3f897ed3cca92ab0937718913ac67c6f869bd3f8",
-      "candidate_sha256": "51556d25f236ff95973c51eab7d49472f99d6c5f21f688cfe842a53fcd3b089c",
-      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+      "candidate_git_blob": "81fbc747b074fa8cc1e84a724ffdfa10ed7cb1be",
+      "candidate_sha256": "750b4f7236676e986601d21437896cc0584a662d3251caeaf6800f5c711b3f16",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
     },
     ".github/workflows/pon-recent-batch-acceptance.yml": {
       "baseline_git_blob": "ed08be62ace893e6110552239b95445c481596c6",
-      "candidate_git_blob": "3c2fcd482acea5b5761fa9707ccf3f164ff43a87",
-      "candidate_sha256": "335ca805edef279bf2344c6b76d29bab6f4efee8729a95ddb85994d0cb253d59",
-      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+      "candidate_git_blob": "244c603da014dbfe3f1f8651818e9c1aca3cdf5f",
+      "candidate_sha256": "cf37234e48576fd31cb5ace12f73dbd316b21257949cce87a83893689b3b456b",
+      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
     },
     ".github/workflows/pon-throughput-evidence.yml": {
       "baseline_git_blob": "91fe3f694376dca8161615a96d98d99d74894b31",
-      "candidate_git_blob": "64f6371800f5622f9bd570d0d936a78d9b3d1a74",
-      "candidate_sha256": "89850ed9c8904e03637ba282f3a12bb08fb21eabe775e9b6972a852b396c0afe",
-      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+      "candidate_git_blob": "f68f744b0407fdb135703f914ec5ee10ec9b5d52",
+      "candidate_sha256": "7d84460929609eaf5305d59cb2ec3dd8504fa2d4eac1c5fbb9c521f93c10342a",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
     },
     ".github/workflows/pon-w1-qrom-closure.yml": {
       "baseline_git_blob": "fe0a830ee9b120bdc1928f044bfe8384243b2f38",
@@ -90,9 +90,9 @@
     },
     ".github/workflows/pon-w1-work-security.yml": {
       "baseline_git_blob": "ce94e0a5423d91840849d91579ec541081117274",
-      "candidate_git_blob": "c2e2fb0bc612eafc3df63013fefd2f5b1d3b2b5d",
-      "candidate_sha256": "c986e3b8d6138d27869e454568fbd33d8b14821c6d8c39ddd6094d57521dc3a7",
-      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+      "candidate_git_blob": "4c8c09b4fd3a67cec901b3b13a28e05bccffdd43",
+      "candidate_sha256": "2fe83923cf445a65fca44f7c9aa23c95585ce8119a73d572040fcd1ca6a25083",
+      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
     },
     ".github/workflows/trnm-required-baseline.yml": {
       "baseline_git_blob": "7837ff18f48b3cb9b0d38f161fc8f27a9fdbf919",
@@ -102,9 +102,9 @@
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
       "baseline_git_blob": "a68bb609d4e8d253aefb46aeae04a25dd9763efe",
-      "candidate_git_blob": "f5d512b5647b5e4a8aafbe541cbb7b4a1ff3c6d4",
-      "candidate_sha256": "7c3949ef10b0d18fb6f4d7f937be87ae30cf68ab1f9aca943b38d37a2f34f722",
-      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations. Append the exact reviewed lifetime/closure and provider/interop notices to the sole existing plan; preserve its1348852 original bytes and every unresolved production/theorem obligation. Append the reviewed current V4 owner and caller scope to the sole plan without modifying its original prefix or prior observations. Preserve the full sole plan prefix and append the reviewed actual owner-domain correction. Explicit reviewed Serde A/B source and actual metadata ownership migration."
+      "candidate_git_blob": "296ab264fb6e9ece1807a2b61aa39cc8e0e4f2f0",
+      "candidate_sha256": "835e349c292ce8d897cb73e1733123ea56dcd633e4cdc452dbb7b9f086ebf8ae",
+      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations. Append the exact reviewed lifetime/closure and provider/interop notices to the sole existing plan; preserve its1348852 original bytes and every unresolved production/theorem obligation. Append the reviewed current V4 owner and caller scope to the sole plan without modifying its original prefix or prior observations. Preserve the full sole plan prefix and append the reviewed actual owner-domain correction. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
     },
     "scripts/ci/check_ci_contract.py": {
       "baseline_git_blob": "15b46bfe343fa711658143b617f003331e462c54",
@@ -126,9 +126,9 @@
     },
     "scripts/ci/test_cpq1_current_gate.py": {
       "baseline_git_blob": "55084d04af18f3a70496ddc34bb8ef225686e21b",
-      "candidate_git_blob": "1335da247ab9b736ae0d9ef4373206d29438541a",
-      "candidate_sha256": "5e6e37fbb6696d9188f8b8087f41763460df8e291dd7fd3bc235a52daf45c508",
-      "reason": "Explicit historical-plus-exact-substitution workflow contract: retain all original test IDs and literal assertions on fixed fb77 history, and separately require the complete current workflow migration. No native qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+      "candidate_git_blob": "300005ca2ce3cd31093406746330cd00dd7c9489",
+      "candidate_sha256": "396779adec80f72da975b68fcabed9594e20dd01b3be19d6489721f4712d03d3",
+      "reason": "Explicit historical-plus-exact-substitution workflow contract: retain all original test IDs and literal assertions on fixed fb77 history, and separately require the complete current workflow migration. No native qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
     },
     "scripts/ci/test_retained_research_ci.py": {
       "baseline_git_blob": "c30fe039f8b6ae55c12c4ea6b6b04d4b9d1a9946",
@@ -216,9 +216,9 @@
     },
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
       "baseline_git_blob": "75e4594851039a8a209abd6a700a8b3c8112dc8b",
-      "candidate_git_blob": "3e6ef1fa66a0fbec861ff1e1087286db7cfa55ba",
-      "candidate_sha256": "c8ac1d7c22591c2a28ac7295637e70c21eefdfba63e40fdc3f6ffc0055c26acb",
-      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred. Refresh the original deterministic embedded-source inventory for exactly three added config/pon JSON inputs; old 1840 entries preserved and original generator must check the actual working tree before staging. Add exactly four new configuration JSON inputs to the original1843-entry deterministic distributed inventory, preserving every prior entry; original generator must verify the real working tree before staging. Retain the reviewed current caller and source-inventory correspondence. Explicit reviewed Serde A/B source and actual metadata ownership migration."
+      "candidate_git_blob": "c93ea32abc3e54c778097b207ca5ab3daca9c171",
+      "candidate_sha256": "ea53ede71ac49aab27223a8268106f70e6e59417b7749980b0b8ded51ca9324d",
+      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred. Refresh the original deterministic embedded-source inventory for exactly three added config/pon JSON inputs; old 1840 entries preserved and original generator must check the actual working tree before staging. Add exactly four new configuration JSON inputs to the original1843-entry deterministic distributed inventory, preserving every prior entry; original generator must verify the real working tree before staging. Retain the reviewed current caller and source-inventory correspondence. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
     },
     "trillionnium/crates/trnm-protocol/Cargo.toml": {
       "baseline_git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",

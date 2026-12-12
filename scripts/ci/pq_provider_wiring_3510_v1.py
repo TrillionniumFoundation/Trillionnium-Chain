@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-import cpq1_ci_migration_v4 as migration
+import cpq1_metadata_current_v1 as migration
 import run_cpq1_historical_controls_v4 as historical
 import test_pq_provider_ci as original_wiring
 

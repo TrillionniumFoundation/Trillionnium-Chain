@@ -2,6 +2,8 @@ name: PoN four-axis throughput evidence controls
 on:
   pull_request:
     paths:
+      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**
+      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**
       - .github/workflows/pon-throughput-evidence.yml
       - scripts/ci/cpq1_current_gate.py
       - scripts/ci/test_cpq1_current_gate.py

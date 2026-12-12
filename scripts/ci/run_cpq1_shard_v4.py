@@ -14,7 +14,7 @@ import re
 import subprocess
 import sys
 
-import cpq1_ci_migration_v4 as migration
+import cpq1_metadata_current_v1 as migration
 
 SELF = "scripts/ci/run_cpq1_shard_v4.py"
 SCHEMA = "trnm-cpq1-shard-execution-v4"

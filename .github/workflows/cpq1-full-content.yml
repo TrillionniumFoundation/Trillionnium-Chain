@@ -4,6 +4,8 @@ on:
     branches: [feature/chain-cpq1-content-commitments-20261108]
   pull_request:
     paths:
+      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**
+      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**
       - trillionnium/crates/trnm-protocol/**
       - trillionnium/crates/trnm-crypto-primitives/**
       - trillionnium/crates/trnm-data-availability/**
@@ -101,7 +103,7 @@ jobs:
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/cpq1-full-content-v4"
-          python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label v4-controls --output "$out/guards" -- python3 -B scripts/ci/test_cpq1_shards_v4.py -v
+          python3 scripts/ci/record_pq_native_command.py --kind head --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_HEAD" --label v4-controls --output "$out/guards" -- python3 -B scripts/ci/test_cpq1_metadata_current_v1.py -v
       - name: Execute unchanged historical 32 13 and 9 controls on their fixed source
         if: matrix.shard == 'contracts'
         shell: bash
@@ -130,6 +132,7 @@ jobs:
         with:
           name: cpq1-full-content-v4-${{ matrix.runner }}-${{ matrix.shard }}-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/cpq1-full-content-v4/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
   complete-records:

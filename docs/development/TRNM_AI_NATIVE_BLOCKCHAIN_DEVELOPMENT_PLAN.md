@@ -18365,3 +18365,41 @@ This successor retains the actual input-A source, its sole original Mac default 
 Only the reviewed metadata, lock, reviewed-source basis, and independent fuzz-lock fields adopt this execution. The unchanged 2,676-path provider domain and its one mandatory supplemental input are recomputed from the actual staged source. The original inventory generator adds precisely the five reviewed current-source configs, taking its 1,850 entries to 1,855. The five preceding metadata evidence files and seven historical contract/reader files retain their original Git identities.
 
 Input A remains the execution source; this evidence commit does not invent an execution on its own future commit. The independent fuzz graph/build/test, all-features/native tests, complete closure execution, Hosted jobs, proof security, production activation, and whole-chain post-quantum qualification are not inferred. Actual committed source gates and later native qualification retain their own required outcomes and failure records.
+
+## 2026-12-12 CPQ current metadata source and historical artifact transport
+
+This source-only successor is based on actual candidate commit
+`06b35d4a68612b8a863aa3b92ebbb1a5c63dfc3d`. The original CPQ V4
+profile, migration implementation, original 48 controls and the historical
+32/13/9 control owners remain unchanged. An explicit current metadata owner
+binds the existing, actually executed A metadata receipt and all six original
+files read through its provenance. Its 28 manifest/lock inputs still correspond
+to the original A execution; no new Cargo or native execution is inferred.
+
+The current trigger domain replaces the two previous top-level metadata inputs
+with the six current direct/transitive inputs: 2,705 to 2,709 paths. Exact
+workflow and caller transformations preserve the original 42 main command argv,
+12 provider calls, ten 40-minute shards plus 10-minute aggregate, and the
+separate interop matrix budget. The current reader distinguishes JSON false from
+numeric zero in both top-level and nested metadata bindings. All 48 original
+assertion mappings and shared 8/10 assertions are retained within 57 ordinary
+current metadata controls. Their external finite run is preparation evidence,
+not a current committed-source or native qualification.
+
+A separate observed failure is preserved: run 48929916259 completed its ten
+native shards but its aggregate lacked the historical `.github` inputs.
+The pinned upload action defaults to excluding hidden files. This successor
+enables hidden-file retention only for the existing job-owned
+`${{ runner.temp }}/cpq1-full-content-v4/` output. The 27 historical source
+paths and their exact SHA checks remain required; no workspace, user directory,
+provider build tree or private smoke keys are added to the upload.
+
+Integration requires the original native inventory generator and an actual
+staged source-map observation. The preserved 2,676-path domain and one
+supplemental input stay unchanged; only nine already-reviewed map rows change
+(seven candidate paths, the inventory, and this sole plan), with 31 reviewed
+rows before and after. The first current gate must run against the resulting
+real commit/tree. Original failures, old evidence owners, HOLD and every
+production/native qualification boundary remain in force. This entry records
+the bounded implementation and required acceptance sequence, not future
+Hosted, full-chain, quantum-security, or model-evolution success.
