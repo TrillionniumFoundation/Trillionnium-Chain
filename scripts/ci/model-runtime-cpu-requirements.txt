@@ -1,6 +1,9 @@
-# CPU-only small unit controls; CPython3.12 Linux x64/ARM64. No pretrained weights.
+# Hash-locked CPU dependencies; CPython3.12 Linux x64/ARM64.
+# Tiny tensor controls construct weights locally, without pretrained weights.
+# The separately admitted hosted-once pilot reuses this lock and downloads its
+# fixed public model materials; installing dependencies grants no trial allowance.
 # Full default dependency closure, including original formal numpy/cryptography.
-# Versions mirror the reviewed controlled CPU environment; no optional extras.
+# No optional extras; retain exact wheel hashes for both supported platforms.
 accelerate==1.15.0 \
     --hash=sha256:97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec
 certifi==2026.10.23 \
@@ -14,8 +17,8 @@ charset-normalizer==3.5.2 \
 cryptography==50.0.2 \
     --hash=sha256:87e9ce85beb6b328ba370cc6e6aea483c92617b4c95b1d33a49297eb662bfb04 \
     --hash=sha256:9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079
-filelock==4.2.4 \
-    --hash=sha256:301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e
+filelock==4.5.1 \
+    --hash=sha256:45cc800b5371a30a688357e39462584ea36dfacc1409aa6e9fc384de395922aa
 fsspec==2026.9.0 \
     --hash=sha256:8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f
 hf-xet==1.7.0 \
