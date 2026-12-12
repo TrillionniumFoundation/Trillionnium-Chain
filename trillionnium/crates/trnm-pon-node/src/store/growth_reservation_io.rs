@@ -114,13 +114,20 @@ impl Creation {
                     .map_err(|e| Error::from(format!("GROWTH_STORAGE_OPEN:{e}")))?,
             );
             let metadata = directory.metadata()?;
+            // Match MetadataExt's projection of platform stat fields. Darwin
+            // uses a signed 32-bit device and a 16-bit mode; Linux uses u64/u32.
+            // These casts are intentionally identities on some Unix targets.
+            #[allow(clippy::unnecessary_cast)]
+            let named_device = named.st_dev as u64;
+            #[allow(clippy::unnecessary_cast)]
+            let named_mode = named.st_mode as u32;
             ensure(
                 metadata.is_dir()
-                    && metadata.dev() == named.st_dev
+                    && metadata.dev() == named_device
                     && metadata.ino() == named.st_ino
                     && metadata.uid() == named.st_uid
                     && metadata.uid() == rustix::process::geteuid().as_raw()
-                    && metadata.permissions().mode() & 0o7777 == named.st_mode & 0o7777,
+                    && metadata.permissions().mode() & 0o7777 == named_mode & 0o7777,
                 "GROWTH_STORAGE_TARGET_CHANGED",
             )?;
             // fchmod acts only on the opened directory, never on a substituted
