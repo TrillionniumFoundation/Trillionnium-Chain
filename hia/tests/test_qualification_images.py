@@ -403,7 +403,7 @@ class CurrentDependencyProfileTests(unittest.TestCase):
                 current.require_primary(candidate)
 
     def test_nested_original_and_shared_envelopes_reject_legacy_profiles_before_execution(self):
-        from hia.platform.worker_journal_next_task import ordinary_consumers, qualify, verification
+        from hia.platform.worker_journal_next_task import ordinary_consumers, qualify, state_parser, verification
         for module in (qualify, ordinary_consumers):
             with self.subTest(module=module.__name__), tempfile.TemporaryDirectory(prefix="legacy-shared-profile-") as tmp:
                 schema = ("trnm.worker-journal-next-task-ordinary-qualification.v1"
@@ -421,6 +421,25 @@ class CurrentDependencyProfileTests(unittest.TestCase):
                 (Path(tmp) / "build.json").write_text(json.dumps({"schema": "legacy"}))
                 with self.assertRaisesRegex(ValueError, "Original build current dependency profile"):
                     module.verify_original(Path(tmp), ROOT)
+        for callback, schema, reason in (
+            (state_parser.verify, "trnm.worker-state-genuine-hia-build.v1",
+             "Current genuine state parser build envelope"),
+            (verification.native, "trnm.worker-journal-next-task-build.v1",
+             "Ordinary HIA build scope"),
+        ):
+            with self.subTest(schema=schema), tempfile.TemporaryDirectory(prefix="legacy-native-parser-") as tmp:
+                (Path(tmp) / "build.json").write_text(json.dumps({"schema": schema, "status": "PASS"}))
+                with self.assertRaisesRegex(ValueError, reason):
+                    callback(Path(tmp))
+        for suffix, record in (("ack_decode", "ack"), ("ingress_decode", "ingress"),
+                               ("submission_decode", "submission")):
+            module = importlib.import_module("hia.platform.worker_journal_" + suffix + ".build")
+            with self.subTest(native=suffix), tempfile.TemporaryDirectory(prefix="legacy-derived-parser-") as tmp:
+                (Path(tmp) / "build.json").write_text(json.dumps({
+                    "schema": "trnm.genuine-" + record + "-record-build.v1", "backend": "selfhost"}))
+                (Path(tmp) / "receipt.json").write_text("{}")
+                with self.assertRaisesRegex(ValueError, "native build receipt binding differs"):
+                    module.verify(Path(tmp))
 
 
 if __name__ == "__main__":

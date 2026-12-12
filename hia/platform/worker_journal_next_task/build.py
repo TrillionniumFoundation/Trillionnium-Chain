@@ -278,7 +278,7 @@ def build(output):
         target.write_bytes(path.read_bytes())
     contract.require(all(identity(path) == tools[name] for name, path in TOOLS.items()),
                      "Native next-task build tool changed")
-    proof = {"schema": "trnm.worker-journal-next-task-build.v1", "status": "PASS",
+    proof = {"schema": "trnm.worker-journal-next-task-build.v2", "status": "PASS",
         "object": {**identity(out / "owner.o"), "elf": object_shape}, "artifacts": final,
         "entries": sorted(contract.ENTRIES), "file_image_sha256": contract.FILE_IMAGE_SHA256,
         "lock_image_sha256": contract.LOCK_IMAGE_SHA256,

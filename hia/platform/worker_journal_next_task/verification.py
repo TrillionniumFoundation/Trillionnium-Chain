@@ -36,7 +36,7 @@ def command(directory, stem):
 def native(directory):
     directory = Path(directory)
     proof = read_json(directory / 'build.json')
-    require(proof['schema'] == 'trnm.worker-journal-next-task-build.v1'
+    require(proof['schema'] == 'trnm.worker-journal-next-task-build.v2'
             and proof['status'] == 'PASS' and proof['semantic_qualification_by_this_build'] is False
             and proof['dependency_gates'] == contract.DEPENDENCY_GATES
             and proof['genuine_hia_state_parser'] is True,

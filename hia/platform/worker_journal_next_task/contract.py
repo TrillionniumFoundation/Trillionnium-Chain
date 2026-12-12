@@ -168,8 +168,8 @@ def inspect_linked(raw, kind):
     require(parser_section is not None and parser_section['flags'] == 6,
             'Linked genuine parser is not executable read-only text')
     parser_offset = parser_symbol['value'] - parser_section['address']
-    require(0 <= parser_offset and parser_offset + 206155 <= parser_section['bytes']
-            and digest(parser_section['data'][parser_offset:parser_offset+206155]) == state_parser.TEXT_SHA256,
+    require(0 <= parser_offset and parser_offset + state_parser.TEXT_BYTES <= parser_section['bytes']
+            and digest(parser_section['data'][parser_offset:parser_offset+state_parser.TEXT_BYTES]) == state_parser.TEXT_SHA256,
             'Actual final artifact does not contain the complete genuine HIA parser text')
     syms = symbols('.dynsym')
     undefined = {row['name'] for row in syms if row['section'] == 0 and row['name']}

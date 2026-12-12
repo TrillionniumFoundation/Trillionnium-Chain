@@ -82,7 +82,7 @@ def entry_and_result():
     f.jump("position",f.add(f.v("at"),1),f.select(lf,f.add(f.v("line"),1),f.v("line")),
            f.select(lf,0,f.add(f.v("column"),1)))
     f.block("position_done","line","column")
-    f.output(16,f.v("line"));f.output(24,f.v("column"))
+    f.output(16,f.v("line"));f.output(24, f.diagnostic_column(f.v("column")))
     code=f.get("code");category=f.select(f.cmp("le",code,4),3,1)
     category=f.select(f.cmp("ge",code,40),2,category)
     f.output(32,category);f.output(40,code)
