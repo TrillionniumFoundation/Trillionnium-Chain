@@ -1,5 +1,19 @@
 # HIA native implementation
 
+## Complete private automatic replay, 2026-12-12
+
+The genuine HIA [automatic replay component](src/worker_agent/automatic_submission_replay.md)
+executes argument admission and the complete retained-record loop. All records
+are decoded before the private decision is published, retaining full 64 MiB,
+100001-record and late-error behavior without an added row cap. The actual
+seven-method original/native comparison passed with 6951 source inputs unchanged.
+Filesystem ownership and the clock/new-record durability tail remain separate.
+
+Inventory: 555 kernels, 180 foundations, 974 HIA sources; all 26 original packages
+remain, no retirement is accepted and all nine global gates stay open. The next
+complete committed-source campaign retains all original tests, 37 external groups
+and the 1200-second Worker budget.
+
 ## Complete commitment hashing, event append and exact platform profiles, 2026-12-12
 
 The genuine HIA commitment kernel streams the original decimal task/string

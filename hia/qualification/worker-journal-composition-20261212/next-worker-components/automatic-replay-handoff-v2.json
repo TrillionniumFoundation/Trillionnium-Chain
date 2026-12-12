@@ -1,0 +1,267 @@
+{
+  "already_qualified_commitment_dependencies": {
+    "hia/src/worker_agent/commitment_hash.hepta": {
+      "bytes": 9425,
+      "sha256": "6bb93a6a68d7d63dcff0c49f49a8d2faaa135cb999e6cc6502946c3bf333feda"
+    },
+    "hia/src/worker_agent/commitment_hash.md": {
+      "bytes": 6819,
+      "sha256": "b6eee1735bcccb31e85455e8d62213a88dba9b52c56c256ed967b179dea0c976"
+    },
+    "hia/tests/test_worker_commitment_hash.py": {
+      "bytes": 25491,
+      "sha256": "d15acf9e51b6504d15cd1f7d1b25d1b1330a12611051d4959b0a30073fca7b0d"
+    },
+    "hia/tools/generate_worker_commitment_hash.py": {
+      "bytes": 10071,
+      "sha256": "8ab21223ad5c7ac1e15ecf252223f707685f242259ea11487991fdc4a651be0c"
+    }
+  },
+  "base": "b1f437345c9ea1fa965b97e5a5ef83303ac8869e",
+  "branch": "feature/chain-hia-automatic-replay-a73dad",
+  "component_entries": {
+    "src/worker_agent/automatic_submission_replay.hepta": [
+      {
+        "functions": [
+          "sd_result",
+          "sd_key",
+          "sd_key_0",
+          "sd_key_1",
+          "sd_field",
+          "sd_record"
+        ],
+        "source": "src/worker_agent/journal_submission_record_decode.hepta"
+      },
+      {
+        "functions": [
+          "ak_u128"
+        ],
+        "source": "src/worker_agent/journal_ack_record_decode.hepta"
+      },
+      {
+        "functions": [
+          "sp_get",
+          "sp_put",
+          "sp_peek",
+          "sp_ws",
+          "sp_colon",
+          "sp_ident",
+          "sp_scalar",
+          "sp_utf8",
+          "sp_hex",
+          "sp_string",
+          "sp_number",
+          "sp_ignore_number",
+          "sp_ignore",
+          "sp_invalid",
+          "sp_typed_u64"
+        ],
+        "source": "src/worker_agent/journal_state_parse.hepta"
+      },
+      {
+        "functions": [
+          "jf_fixup",
+          "jf_pow10_hi",
+          "jf_pow10_lo",
+          "jf_pow10_m",
+          "jf_power",
+          "jn_parts",
+          "jn_pow10"
+        ],
+        "source": "src/codec/json_number.hepta"
+      },
+      {
+        "functions": [
+          "fp64_div",
+          "fp64_exponent",
+          "fp64_from_u64",
+          "fp64_jam",
+          "fp64_mantissa",
+          "fp64_mul",
+          "fp64_pack",
+          "fp64_product_high",
+          "fp64_product_low"
+        ],
+        "source": "src/math/binary64.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_full",
+          "tr_sha_update_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "wft_checked_add",
+          "wft_safe",
+          "wft_token_size",
+          "wft_decimal_size",
+          "wft_decimal_write",
+          "wft_prefix",
+          "wft_token_write"
+        ],
+        "source": "src/worker_agent/workflow_templates.hepta"
+      },
+      {
+        "functions": [
+          "wcm_total",
+          "wcm_hex"
+        ],
+        "source": "src/worker_agent/commitment_hash.hepta"
+      },
+      {
+        "functions": [
+          "worker_hex_digit"
+        ],
+        "source": "src/worker_agent/execute_payload_digest.hepta"
+      }
+    ],
+    "src/worker_agent/commitment_hash.hepta": [
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_full",
+          "tr_sha_update_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "wft_decimal_size",
+          "wft_decimal_write"
+        ],
+        "source": "src/worker_agent/workflow_templates.hepta"
+      },
+      {
+        "functions": [
+          "worker_hex_digit"
+        ],
+        "source": "src/worker_agent/execute_payload_digest.hepta"
+      }
+    ]
+  },
+  "files": {
+    "hia/src/worker_agent/automatic_submission_replay.hepta": {
+      "bytes": 49651,
+      "sha256": "14009b8fe812ebedb46302fc3c60d5c7b03d7c6c3c6a191d8fa95c85ead4cb07"
+    },
+    "hia/src/worker_agent/automatic_submission_replay.md": {
+      "bytes": 9847,
+      "sha256": "67d3fad1f9a958e9fc2c531f6cf636c97a21d46320d6bedaa06df86e94cbee0d"
+    },
+    "hia/tests/test_worker_automatic_submission_replay.py": {
+      "bytes": 27031,
+      "sha256": "b9c358b7016838ec5673e15810c94cdb31a310d86a1f720deed390ba95c4f8af"
+    },
+    "hia/tests/worker_automatic_submission_replay_original.py": {
+      "bytes": 12021,
+      "sha256": "94c054e4e981aef1bd2171b56b7fadd3f521be9262883f044960ee49a30061c1"
+    },
+    "hia/tools/generate_worker_automatic_submission_replay.py": {
+      "bytes": 24438,
+      "sha256": "6b1941f943b3be20b892f296eb32d29ac0498b6fef23b2aa9543aa309bffacc7"
+    }
+  },
+  "full_gate": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_worker_automatic_submission_replay"
+    ],
+    "base": "b1f437345c9ea1fa965b97e5a5ef83303ac8869e",
+    "complete_original_function_qualified": false,
+    "exit_code": 0,
+    "methods_selected": 7,
+    "native_large_cpu_seconds": 60,
+    "native_large_wall_seconds": 65,
+    "original_case_seconds": 60,
+    "production_activation": false,
+    "schema": "trnm.worker-automatic-replay-full-suite.v1",
+    "seconds": 41.59961431007832,
+    "source_checkout": "/home/qq/work/trnm-hia-a73dad-20261212/chain-automatic-replay-v1",
+    "source_count": 6951,
+    "source_unchanged": true,
+    "status": "PASS",
+    "timed_out": false,
+    "whole_worker_native": false
+  },
+  "future_owner_order": "Argument admission precedes mkdir/open/lock. Complete replay occurs under the one shared process-local context and retained inode flock; retained result requires named dev/ino check.",
+  "large_native_observations": 7,
+  "large_original_cases": 6,
+  "local_evidence": "/workspace/scratch/a73dad494e26/automatic-replay-native-v2",
+  "local_native_full_methods": 4,
+  "local_native_ordinary_cases": 363,
+  "methods": 7,
+  "native_observations": 1906,
+  "ordinary_cases_compared_with_original_on_both_backends": 363,
+  "original_registry_archives": 27,
+  "preserved_attempts": [
+    "automatic-replay-local-v1/prep-failure.txt",
+    "automatic-replay-local-v2",
+    "automatic-replay-native-v1",
+    "automatic-replay-native-v2",
+    "remote fallback checkout initial failure job 1a2696c077b-10ced-d879"
+  ],
+  "production_activation": false,
+  "qualification_scope": "unchanged argument guards plus exact complete replay prefix; filesystem/clock/append/named-inode excluded",
+  "readback": {
+    "bytes": 19255,
+    "path": "/workspace/scratch/a73dad494e26/automatic-replay-remote-v1.json",
+    "sha256": "ca0fa3cbebaf293750a37bcaca446e82836fd96e6b4f347a023643411006dde2"
+  },
+  "registration": {
+    "already_integrated_dependency_entry": "src/worker_agent/commitment_hash.hepta",
+    "evidence_env": "HIA_WORKER_AUTOMATIC_REPLAY_EVIDENCE",
+    "new_component_entry": "src/worker_agent/automatic_submission_replay.hepta",
+    "test_methods": 7,
+    "test_module": "hia.tests.test_worker_automatic_submission_replay",
+    "whole_original_function_qualified": false
+  },
+  "remote_evidence": "/home/qq/work/trnm-hia-a73dad-20261212/automatic-replay-full-v1-evidence",
+  "remote_job": "1a269824342-10ced-da72",
+  "remote_logs": "/home/qq/work/trnm-hia-a73dad-20261212/automatic-replay-full-v1",
+  "schema": "trnm.worker-automatic-replay-handoff.v2",
+  "source_frozen": true,
+  "source_package": "automatic-replay-handoff-v1/overlay.tar.gz",
+  "source_package_sha256": "c1185cdbbcaa790de02f31e234232806bd2a080f6edaa9b8f25b5b72a68b7c91",
+  "status": "PASS",
+  "unittest_seconds": 32.551,
+  "whole_worker_native": false
+}

@@ -163,3 +163,36 @@ with all 4799 source inputs unchanged. The five unaffected methods were byte-ide
 to their earlier passed inputs. This accounts for eight distinct passed methods
 across two invocations, not one fresh eight-method invocation; the first FAIL
 remains unchanged. Child budgets, fortification and stack guards remain enabled.
+
+### Complete automatic-submission retained replay
+
+The [genuine HIA replay contract](../../src/worker_agent/automatic_submission_replay.md)
+now admits the unchanged arguments and scans the entire retained history before
+publishing a private salt decision. Every record is completely decoded, including
+unrelated tasks and records after an earlier match. Exact identity, nonce,
+templates, commitment and conflicting duplicates retain original ordering.
+The original 64 MiB cap remains; the original has no record-count cap.
+
+[The actual seven-method run](next-worker-components/automatic-replay-v1.json)
+passed in 32.551 seconds unittest / 41.600 seconds process. Both genuine native
+backends compared all 363 ordinary vectors with the unchanged Rust 1.95.0 prefix;
+six large original cases and seven native large observations cover the full
+64 MiB limit, 100001 records, UTF-8 precedence and later malformed unrelated rows.
+All 6951 present source inputs and the five frozen files remained unchanged.
+The 1906 retained observation rows include 1900 ordinary/transport native calls
+and six large original comparison summaries; the seven large native calls are
+separately retained. Per-case budgets remain unchanged.
+
+The [frozen handoff](next-worker-components/automatic-replay-handoff-v2.json)
+identifies the five files and explicit existing commitment dependencies. The
+original fixture is the unchanged argument guards and entire replay prefix.
+It does not qualify the filesystem middle or the clock/append/sync tail.
+The future owner must admit arguments before filesystem effects, scan under the
+one shared process-local lock and retained inode flock, and recheck named dev/ino
+before returning a retained result. Full Worker and complete automatic-owner
+qualification remain separate gates.
+
+The integrated replay wiring also passed the four existing discovery, workflow,
+platform-source and report-input controls in 1.695 seconds, with all 4831
+qualification inputs unchanged. [That control receipt](next-worker-components/automatic-replay-controls-v1.json)
+is a worktree integration result, separate from the complete committed Worker run.

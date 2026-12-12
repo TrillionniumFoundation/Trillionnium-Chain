@@ -6288,6 +6288,16 @@
       "tests": [
         "hia/tests/test_worker_commitment_hash.py"
       ]
+    },
+    {
+      "id": "worker-agent/automatic-submission-replay",
+      "node_integration_complete": false,
+      "scope": "Genuine HIA argument admission and complete retained SubmissionRecord replay over the full original 64 MiB history, including every unrelated row, exact command/commitment/nonce identity, full u64/u128 and duplicate conflicts. Seven methods compare both native backends and the unchanged Rust argument/replay prefix. Shared owner locking, filesystem admission, named-inode checks, clock/new record, sync and complete automatic transaction remain separately required. No record-count cap or first-match early return.",
+      "source": "hia/src/worker_agent/automatic_submission_replay.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_automatic_submission_replay.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
