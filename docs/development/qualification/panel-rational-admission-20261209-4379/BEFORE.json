@@ -1,0 +1,51 @@
+{
+  "schema": "chain-panel-rational-admission-before-v1",
+  "source_head": "97fac0fd3fc37bc971be6341bfebd8cd4b070847",
+  "source_sha256": "806f7a3997b87493db975aecd86449ab0be793b4c6a13a4208e6346c0f80c949",
+  "results": [
+    {
+      "case": "trailing_fields",
+      "component_lengths": [
+        1,
+        1,
+        7
+      ],
+      "elapsed_ns": 45826,
+      "accepted": true,
+      "value": "1"
+    },
+    {
+      "case": "leading_prefix_and_sign",
+      "component_lengths": [
+        3,
+        2
+      ],
+      "elapsed_ns": 14317,
+      "accepted": true,
+      "value": "1"
+    },
+    {
+      "case": "unreduced_pair",
+      "component_lengths": [
+        1,
+        1
+      ],
+      "elapsed_ns": 10393,
+      "accepted": true,
+      "value": "1/2"
+    },
+    {
+      "case": "oversized_reducible_components",
+      "component_lengths": [
+        16384,
+        16384
+      ],
+      "elapsed_ns": 98128,
+      "accepted": true,
+      "value": "1"
+    }
+  ],
+  "native_execution": false,
+  "model_training": false,
+  "production_activation": false
+}
