@@ -93,7 +93,8 @@ def inspect(root):
         "current_source_observation": {
             "source_commit": ctx["source"].commit, "source_tree": ctx["source"].tree,
             "source_files_checked": True, "source_revision_bound": True,
-            "scope": "66-actual-Git-inputs-and-current-V4-provider-correspondence",
+            "scope": "66-actual-Git-inputs-under-provider-and-reviewed-event-owners",
+            "source_owner_coverage": copy.deepcopy(ctx["source_owner_coverage"]),
             "declared_source_union_consistent": True,
             "source_counts": {"legacy": 21, "root": 46, "shared": 1, "union": 66},
             "source_files_sha256": files,

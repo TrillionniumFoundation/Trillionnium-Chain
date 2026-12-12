@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Twenty finite controls plus the real current gate and original historical 52."""
+"""Twenty-one finite controls plus the real current gate and original historical 52."""
 import copy
 import json
 from pathlib import Path
@@ -33,6 +33,40 @@ def synthetic_historical_receipt():
 
 
 class RootCurrentControls(unittest.TestCase):
+    def test_actual_provider_and_event_domains_cover_the_required_union(self):
+        from pq_source_reader import read_regular
+        import check_pq_source_provider_candidate_v4 as provider
+        frozen = owner.strict_json(read_regular(ROOT, provider.FROZEN, owner.MAX_BYTES))
+        current_map = owner.strict_json(read_regular(ROOT, provider.CURRENT, owner.MAX_BYTES))
+        pins = dict(frozen["pinned_blobs"])
+        self.assertEqual((len(pins), len(current_map["additions"])), (2613, 63))
+        for path, row in current_map["replacements"].items():
+            self.assertEqual(pins[path], row["frozen_git_blob"])
+            pins[path] = row["current_git_blob"]
+        for path, row in current_map["additions"].items():
+            self.assertNotIn(path, pins)
+            pins[path] = row["current_git_blob"]
+        self.assertEqual(owner.sha(owner.canonical(pins)), current_map["current_git_blob_map_sha256"])
+        domain = set(pins) | set(provider.SUPPLEMENTAL_PATHS)
+        event = dict(PROFILE["current_event_source_sha256"])
+        mapping_raw = read_regular(ROOT, owner.EVENT_MAP, owner.MAX_BYTES)
+        self.assertEqual(owner.sha(mapping_raw), PROFILE["current_frozen_inputs"][owner.EVENT_MAP]["sha256"])
+        mapping = owner.strict_json(mapping_raw)
+        required = set(PROFILE["root_source_paths"]) | set(event)
+        missing = ["trillionnium/crates/trnm-pon-node/src/consensus.rs"]
+        self.assertEqual(sorted(required - domain), missing)
+        coverage = owner.check_source_owner_domains(PROFILE, domain, mapping, event)
+        self.assertEqual(coverage["event_owner_only_paths"], missing)
+        self.assertEqual((coverage["root_paths"], coverage["event_paths"], coverage["root_event_shared_paths"],
+                          coverage["required_union_paths"], len(coverage["provider_covered_required_paths"])), (46, 21, 1, 66, 65))
+        self.assertIs(coverage["production_authority"], False)
+        for changed in ({path: value for path, value in event.items() if path != missing[0]},
+                        {**event, missing[0]: "0" * 64}):
+            with self.subTest(event=changed), self.assertRaises(owner.OwnerError):
+                owner.check_source_owner_domains(PROFILE, domain, mapping, changed)
+        with self.assertRaises(owner.OwnerError):
+            owner.check_source_owner_domains(PROFILE, domain | {"unreviewed/source.rs"}, mapping, event)
+
     def test_profile_preserves_historical_owner_and_counts(self):
         self.assertEqual((PROFILE["historical_commit"], PROFILE["historical_tree"]), (owner.HISTORICAL_COMMIT, owner.HISTORICAL_TREE))
         self.assertEqual([PROFILE["historical_controls"][x]["count"] for x in ("root", "composition")], [52, 60])
@@ -133,6 +167,7 @@ class RootCurrentControls(unittest.TestCase):
 
 
 EXPECTED_IDS = ["RootCurrentControls." + name for name in (
+    "test_actual_provider_and_event_domains_cover_the_required_union",
     "test_profile_preserves_historical_owner_and_counts", "test_exact_four_dependency_input_delta_is_reported",
     "test_old_root_snapshot_is_refused_as_current", "test_any_unreviewed_source_delta_is_refused",
     "test_missing_source_path_is_refused", "test_additional_source_path_is_refused", "test_malformed_digest_is_refused",

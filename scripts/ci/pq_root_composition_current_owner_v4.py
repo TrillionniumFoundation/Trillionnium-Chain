@@ -10,6 +10,7 @@ import sys
 
 SELF = "scripts/ci/pq_root_composition_current_owner_v4.py"
 PROFILE = "config/pon/pq-root-composition-current-owners-v4.json"
+EVENT_MAP = "config/pon/pq128-source-correspondence-current-v2.json"
 PROFILE_SHA256 = "225db7a8efcab76c9e783a8801486452daea596c5f17966c6080826912c6767a"
 HISTORICAL_COMMIT = "433e57ced96d3d4add7e904a5ba414e8d36b1a3b"
 HISTORICAL_TREE = "ab5b13b7047cccc5ed4984a95bc5cebaa60323a6"
@@ -102,6 +103,37 @@ def check_union(profile, event, root):
     require((len(event), len(root), len(shared), len(union)) == (21, 46, 1, 66), "source union denominator differs")
     return dict(sorted(union.items()))
 
+def check_source_owner_domains(profile, provider_paths, event_mapping, observed_event):
+    """Cover the exact required names with two separately verified owners."""
+    require(type(provider_paths) in (set, frozenset) and len(provider_paths) == 2677,
+            "preserved provider source domain differs")
+    root_paths = set(profile["root_source_paths"])
+    event_paths = set(profile["current_event_source_sha256"])
+    required = root_paths | event_paths
+    require((len(root_paths), len(event_paths), len(root_paths & event_paths), len(required)) == (46, 21, 1, 66),
+            "source owner union denominator differs")
+    require(sorted(root_paths & event_paths) == profile["shared_source_paths"], "source owner intersection differs")
+    require(event_mapping["schema"] == "trnm-pq128-source-correspondence-current-v2"
+            and event_mapping["status"] == "HOLD"
+            and event_mapping["current_source_files_sha256"] == profile["current_event_source_sha256"],
+            "frozen event owner and current profile maps differ")
+    check_hash_map(observed_event, event_paths, "verified event owner")
+    require(observed_event == profile["current_event_source_sha256"]
+            and sha(canonical(observed_event)) == event_mapping["current_source_snapshot_sha256"],
+            "event owner source correspondence differs")
+    require(root_paths <= provider_paths, "a root source input is outside the actual V4 provider domain")
+    require(required <= provider_paths | set(observed_event),
+            "a current source input is outside both verified source owners")
+    return {"schema": "trnm-pq-root-event-source-owner-coverage-v1",
+            "provider_domain_paths": len(provider_paths), "root_paths": 46, "event_paths": 21,
+            "root_event_shared_paths": 1, "required_union_paths": 66,
+            "provider_covered_required_paths": sorted(required & provider_paths),
+            "event_owner_paths": sorted(observed_event),
+            "event_owner_only_paths": sorted(required - provider_paths),
+            "event_source_map_sha256": sha(canonical(observed_event)),
+            "declared_required_name_union_covered": True, "production_authority": False}
+
+
 def checked_loaded(module, source, relative, read_regular):
     require(Path(module.__file__).absolute() == source.root / relative,
             "module imported from a different source root: " + relative)
@@ -147,11 +179,23 @@ def context(root):
             "provider qualification changed")
     base = provider.GitSource(root, provider.BASE_COMMIT)
     domain = set(provider.previous_map(base)) | set(provider.SUPPLEMENTAL_PATHS)
-    required = set(profile["root_source_paths"]) | set(profile["current_event_source_sha256"])
-    require(required <= domain, "a current source input is outside the actual V4 correspondence domain")
+    # The fixed event owner includes consensus.rs outside provider2676+1.
+    require(EVENT_MAP in profile["current_frozen_inputs"], "event owner map lacks its preserved source pin")
+    event_mapping = strict_json(source.read(EVENT_MAP))
+    source.read_many(profile["current_event_source_sha256"])
+    observed_event = {}
+    for relative in sorted(profile["current_event_source_sha256"]):
+        value = read_regular(root, relative, MAX_BYTES)
+        require(value == source.read(relative), "event owner bytes differ from actual Git input: " + relative)
+        observed_event[relative] = sha(value)
+    coverage = check_source_owner_domains(profile, domain, event_mapping, observed_event)
+    coverage.update(source_commit=source.commit, source_tree=source.tree, event_map=source.identity(EVENT_MAP),
+                    actual_git_and_worktree_event_bytes_verified=True,
+                    event_inputs={path: source.identity(path) for path in sorted(observed_event)})
     base.unchanged_head()
     return {"root": root, "profile": profile, "profile_raw": raw,
-            "source": source, "read_regular": read_regular, "provider_report": report}
+            "source": source, "read_regular": read_regular, "provider_report": report,
+            "source_owner_coverage": coverage}
 
 def load_contract(ctx, name):
     import importlib
@@ -162,7 +206,8 @@ def load_contract(ctx, name):
     return module
 
 def finish(ctx):
-    paths = set(ctx["profile"]["current_frozen_inputs"]) | set(CURRENT_ENTRIES)
+    paths = (set(ctx["profile"]["current_frozen_inputs"]) | set(CURRENT_ENTRIES)
+             | set(ctx["profile"]["current_event_source_sha256"]))
     for relative in sorted(paths):
         require(ctx["read_regular"](ctx["root"], relative, MAX_BYTES) == ctx["source"].read(relative),
                 "current source changed during observation: " + relative)
