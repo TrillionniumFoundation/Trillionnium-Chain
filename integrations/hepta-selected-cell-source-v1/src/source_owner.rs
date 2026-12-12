@@ -544,7 +544,7 @@ impl<'plan> SelectedCellSourceOwnerV1<'plan> {
         Ok(SelectedCellSourceReadbackV1 {
             actual,
             observation,
-            owner: Arc::clone(&self.identity),
+            _owner_identity: Arc::clone(&self.identity),
         })
     }
 
@@ -559,7 +559,7 @@ impl<'plan> SelectedCellSourceOwnerV1<'plan> {
         'plan: 'sealed,
     {
         let pin = self.ready_pin()?;
-        if !Arc::ptr_eq(&self.identity, &readback.owner)
+        if !Arc::ptr_eq(&self.identity, &readback._owner_identity)
             || Some(&readback.observation) != self.observation()
         {
             return self.close_with(Error::ForeignReadback);
@@ -591,7 +591,7 @@ impl<'plan> SelectedCellSourceOwnerV1<'plan> {
 pub struct SelectedCellSourceReadbackV1<'plan> {
     actual: CellBep52ReleaseContentReadbackV3<'plan>,
     observation: SelectedCellSourceObservationV1,
-    owner: Arc<()>,
+    _owner_identity: Arc<()>,
 }
 impl SelectedCellSourceReadbackV1<'_> {
     pub fn observation(&self) -> &SelectedCellSourceObservationV1 {

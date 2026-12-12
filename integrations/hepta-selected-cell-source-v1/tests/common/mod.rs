@@ -1,17 +1,19 @@
 #![allow(dead_code)]
 use std::{
     fs::{self, File},
-    io::{self, Read},
+    io,
     net::{SocketAddr, TcpListener, TcpStream},
     path::{Path, PathBuf},
-    sync::atomic::AtomicBool,
     thread,
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
+#[cfg(target_os = "linux")]
+use std::{io::Read, sync::atomic::AtomicBool};
 
 use codex_hepta_learning_artifacts::*;
 use codex_hepta_types::{AuthorityPosture, Digest32, Generation, StableId};
 use hepta_ed25519::{Signer, SigningKey};
+#[cfg(target_os = "linux")]
 use sha2::{Digest, Sha512};
 use trnm_data_availability::cell::*;
 use trnm_hepta_selected_cell_source_v1::*;
