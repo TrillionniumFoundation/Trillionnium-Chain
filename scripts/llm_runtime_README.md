@@ -41,6 +41,22 @@ TRNM_ACTUAL_DECODER_TENSOR_TESTS=1 python -m unittest discover \
   -s scripts -p test_llm_runtime_artifact_loading_torch.py -v
 ```
 
+## Dependency lock and execution scope
+
+The [CPU dependency lock](ci/model-runtime-cpu-requirements.txt) is shared by
+the constructed-tensor controls and the separately admitted
+[hosted-once pilot](ci/llm_hosted_once.py). The controls create their tiny weights
+locally and do not fetch pretrained models. The hosted entry instead downloads
+the seven fixed public files, including the pinned SmolLM2 pretrained weights,
+after validating its existing one-shot registration. Offline library settings
+do not disable that explicit material-preparation download.
+
+Installing or updating the lock grants no trial allowance and does not reset a
+published campaign. Its CPython3.12 Linux x64/ARM64 CPU wheels, complete hashed
+dependency closure and original tensor-test opt-in remain required. Changed
+dependency bytes need a fresh controlled runtime snapshot and actual normal
+controls; historical receipts retain their original environment identities.
+
 ## Execution
 
 The [snapshot/history continuation](../evidence/model-owner-completion-20261104/REPRODUCE.md)
