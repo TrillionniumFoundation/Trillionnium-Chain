@@ -1,0 +1,45 @@
+{
+  "schema": "hepta45d-root-normalization-review-v1",
+  "all_four_original_blobs_fetched": true,
+  "original_git_sha1_sha256_size_verified": true,
+  "normalization_exactly_one_final_lf_verified": true,
+  "original_execution_records_not_relabelled_current": true,
+  "files": [
+    {
+      "path": "qualification/wsp_mechanism_edit_20261208/native_compiler_validation/TEST.log",
+      "original_git_blob": "c7b853279b7c87a93d44cdda5ca2c4ae43f429a1",
+      "original_sha256": "6054da8cd1be51e9f05f40a55ece6d31f5102c3b2c5ddcd383b928ad3b2e6171",
+      "original_bytes": 28390,
+      "normalized_sha256": "46e93465b418886e28fec3cc0cf258b3c06a6341a5cc088abb23eb65c5d68446",
+      "normalized_bytes": 28389,
+      "removed_trailing_blank_line_bytes": 1
+    },
+    {
+      "path": "qualification/wsp_mechanism_edit_20261208/native_compiler_validation/TEST_STATUS.json",
+      "original_git_blob": "d7bf5b1e87795e6b72e7585bc2aa19e138e7ebf4",
+      "original_sha256": "0d9a6e1dac3aed5ab0e5978756b85243199dbe97fb5d6344b38877919cd7de31",
+      "original_bytes": 736,
+      "normalized_sha256": "9a9630b2f69af72252cd2559c35c60a07a5cb607e090fc4229bbe5699787b575",
+      "normalized_bytes": 735,
+      "removed_trailing_blank_line_bytes": 1
+    },
+    {
+      "path": "qualification/wsp_mechanism_edit_20261208/native_compiler_validation/TEST_V2.log",
+      "original_git_blob": "f8007aa23566ba3b3ad443ad45fc6bf05fb56489",
+      "original_sha256": "1ca72281084fb2b137299b8da4924cf3fe5e2fda2e56c44c3b4ef860c5796f5f",
+      "original_bytes": 27794,
+      "normalized_sha256": "809a373d4195096d8117423736dd658d0d8e34a58dc0f95c8597b419c3b33e83",
+      "normalized_bytes": 27793,
+      "removed_trailing_blank_line_bytes": 1
+    },
+    {
+      "path": "qualification/wsp_mechanism_edit_20261208/native_compiler_validation/TEST_V2_STATUS.json",
+      "original_git_blob": "30d1994624d33a569c3b304afb52d6a975ce1e2d",
+      "original_sha256": "bbba37671643aa1a833f64ca43474bb57b42d5853bf2afc89a3a0151d299e723",
+      "original_bytes": 736,
+      "normalized_sha256": "4b7c38427e406cfcff3cd742abdca05d35dd54c7fceb3ceb20d455680f8d78cd",
+      "normalized_bytes": 735,
+      "removed_trailing_blank_line_bytes": 1
+    }
+  ]
+}

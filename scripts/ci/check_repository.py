@@ -8,6 +8,18 @@ MODULES={f'M{i:02d}' for i in range(18)}
 FORBIDDEN_NAME=re.compile(r'poco|tendermint|cometbft|hotstuff|consensus-(?:core|types|crypto|safety|signer|sim)|order-finality|core-restart',re.I)
 FORBIDDEN_SYMBOL=re.compile(r'PoCO|poco|QuorumCertificate|TimeoutVote|VotingPower|CanonicalSignIntent|ValidatorSetV[0-9]|locked_qc|high_qc|three_chain_finality')
 CLAIMS=('production_candidate','production_consensus_activation','public_testnet_ready','release_ready','runtime_implemented','work_profile_qualified')
+# A retained failed command used a .stdout.json filename but produced no JSON.
+# Preserve its original output and paired failure receipt byte-for-byte. This
+# is an exact historical capture, not an exception for a suffix or directory.
+RETAINED_RAW_JSON_CAPTURES = {
+    'evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic.stdout.json': {
+        'bytes': 0,
+        'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+        'receipt': 'evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic-receipt.json',
+        'receipt_bytes': 1610,
+        'receipt_sha256': 'ed66fdeac00d2a40c5e11f1bf7aa1046c97aa89ceeae487026b5268d32dde8f6',
+    },
+}
 # This is the *current main* research-only claim, not a security certificate.
 # A new field, silent activation alias, or changed scope requires deliberate
 # versioned review rather than passing with all known booleans still false.
@@ -53,9 +65,12 @@ def parse_bounded_json_float(token):
     return value
 def load(path):
     require(not path.is_symlink(),'aliased JSON policy source '+str(path))
-    return json.loads(path.read_text(),object_pairs_hook=unique,
-                      parse_constant=reject_nonfinite_json_constant,
-                      parse_float=parse_bounded_json_float)
+    try:
+        return json.loads(path.read_text(encoding='utf-8'),object_pairs_hook=unique,
+                          parse_constant=reject_nonfinite_json_constant,
+                          parse_float=parse_bounded_json_float)
+    except (ValueError,UnicodeError) as error:
+        raise Invalid('invalid JSON '+str(path)+': '+str(error)) from error
 def no_promotion(value):
     if isinstance(value,dict):
         for key,item in value.items():
@@ -89,6 +104,23 @@ def contained(root,relative):
     p=(root/path).resolve()
     require(p.is_relative_to(root) and p.is_file(),'missing/escaping file '+relative)
     return p
+def retained_raw_json_paths(root):
+    """Require the exact original capture and receipt, including absent files.
+
+    The returned paths may be classified as raw output by the repository walk.
+    Calling load() on these bytes still fails; no JSON parser is relaxed.
+    """
+    for relative,identity in RETAINED_RAW_JSON_CAPTURES.items():
+        for name,size,digest in (
+            (relative,identity['bytes'],identity['sha256']),
+            (identity['receipt'],identity['receipt_bytes'],identity['receipt_sha256']),
+        ):
+            path=contained(root,name)
+            with path.open('rb') as source:
+                raw=source.read(size+1)
+            require(len(raw)==size and hashlib.sha256(raw).hexdigest()==digest,
+                    'changed retained raw capture/receipt '+name)
+    return frozenset(RETAINED_RAW_JSON_CAPTURES)
 def graph_acyclic(graph):
     visiting=set();done=set()
     def visit(node):
@@ -159,11 +191,12 @@ def check(root=ROOT):
         require('## Retired PoCO implementation reference' not in text,'legacy appendix restored')
     # Every current Markdown link, not just selected navigation, must resolve locally.
     links=0;files=all_files(root)
+    raw_json_paths=retained_raw_json_paths(root)
     for p in files:
-        relative=str(p.relative_to(root))
-        if relative.startswith(('config/portability-inventory','scripts/ci/check_repository','scripts/ci/test_repository')):continue
+        relative=p.relative_to(root).as_posix()
+        if relative in {'config/portability-inventory-v1.json','scripts/ci/check_repository.py','scripts/ci/test_repository.py'}:continue
         require(not FORBIDDEN_NAME.search(p.name),'retired filename '+relative)
-        if p.suffix=='.json':load(p)
+        if p.suffix=='.json' and relative not in raw_json_paths:load(p)
         if p.suffix=='.toml':tomllib.loads(p.read_text())
         if p.suffix=='.md':
             text=re.sub(r'^```[^\n]*\n.*?^```[^\n]*$', '',p.read_text(),flags=re.M|re.S)

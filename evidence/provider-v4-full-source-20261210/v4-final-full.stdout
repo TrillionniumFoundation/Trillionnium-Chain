@@ -1,0 +1,255 @@
+{
+  "baseline_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+  "baseline_tree": "320ee2bc1aa9806e132313943be7848a879c8ce2",
+  "config": {
+    "bytes": 7967,
+    "git_blob": "6c2568d074478296e910ef402031b87a35d21260",
+    "mode": "100644",
+    "sha256": "5c0034033f069427dafc9f4dc33cc728d97d273d9430b3384b077032fe2e92df"
+  },
+  "direct_manifests": {
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "bytes": 1016,
+      "declaration": {
+        "default-features": false,
+        "features": [
+          "alloc",
+          "zeroize"
+        ],
+        "version": "=0.1.3"
+      },
+      "git_blob": "4cec86b114cbad5bde39a751ef85ae67f1b6b0fa",
+      "mode": "100644",
+      "section": "dependencies",
+      "sha256": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1261,
+      "declaration": {
+        "default-features": false,
+        "features": [
+          "alloc",
+          "zeroize"
+        ],
+        "version": "=0.1.3"
+      },
+      "git_blob": "87a3c343a65654dab532405cb733fb2f8d051ff6",
+      "mode": "100644",
+      "section": "dev-dependencies",
+      "sha256": "a0d0547a16c8777db71f8e774c9e9c35fc791c9f906614a76ad13c2dd204d706"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "bytes": 998,
+      "declaration": "=0.1.3",
+      "git_blob": "e39a55492e662b6fbe6f088091229ea3dc50a30f",
+      "mode": "100644",
+      "section": "dev-dependencies",
+      "sha256": "4effdcd78b3f1928075c42b6603050dc11d9d234cf95f8f3f0baac09a78e754d"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "bytes": 684,
+      "declaration": "=0.1.3",
+      "git_blob": "0689916a9dbc3b64d14ab3d7818a32e753aecadf",
+      "mode": "100644",
+      "section": "dev-dependencies",
+      "sha256": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90"
+    }
+  },
+  "git_lazy_fetch_disabled": true,
+  "lock": {
+    "all_dependency_source_code_audited": false,
+    "all_entries_and_edges_read": true,
+    "graph_sha256": "110e106861e4ab8806604c79de02fa5857e75b85c469cf45eddccfd6dde1b689",
+    "packages": 188,
+    "sha256": "b255badd8a690bde171450f1a25449085411ffad53c8b72b21b507585431cea8"
+  },
+  "metadata": {
+    "all_lock_packages_required_in_filtered_metadata": false,
+    "direct_consumers": {
+      "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+        "consumer_package_id": "path+file:///Users/qianqi/trnm-6e512-root-fuzz-lock-align-03/chain/trillionnium/crates/trnm-crypto-primitives#0.1.0",
+        "declared_features": [
+          "alloc",
+          "zeroize"
+        ],
+        "dependency_kind": null,
+        "provider_package_id": "registry+https://github.com/rust-lang/crates.io-index#ml-dsa@0.1.3",
+        "uses_default_features": false
+      },
+      "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+        "consumer_package_id": "path+file:///Users/qianqi/trnm-6e512-root-fuzz-lock-align-03/chain/trillionnium/crates/trnm-data-availability#0.1.0",
+        "declared_features": [
+          "alloc",
+          "zeroize"
+        ],
+        "dependency_kind": "dev",
+        "provider_package_id": "registry+https://github.com/rust-lang/crates.io-index#ml-dsa@0.1.3",
+        "uses_default_features": false
+      },
+      "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+        "consumer_package_id": "path+file:///Users/qianqi/trnm-6e512-root-fuzz-lock-align-03/chain/trillionnium/crates/trnm-mvcc-fee#0.1.0",
+        "declared_features": [],
+        "dependency_kind": "dev",
+        "provider_package_id": "registry+https://github.com/rust-lang/crates.io-index#ml-dsa@0.1.3",
+        "uses_default_features": true
+      },
+      "trillionnium/crates/trnm-protocol/Cargo.toml": {
+        "consumer_package_id": "path+file:///Users/qianqi/trnm-6e512-root-fuzz-lock-align-03/chain/trillionnium/crates/trnm-protocol#0.1.0",
+        "declared_features": [],
+        "dependency_kind": "dev",
+        "provider_package_id": "registry+https://github.com/rust-lang/crates.io-index#ml-dsa@0.1.3",
+        "uses_default_features": true
+      }
+    },
+    "native_execution_or_memory_erasure_proved": false,
+    "package_count": 132,
+    "recorded_execution": {
+      "argv": [
+        "/Users/qianqi/.rustup/toolchains/1.95.0-aarch64-apple-darwin/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--format-version",
+        "1",
+        "--filter-platform",
+        "aarch64-apple-darwin"
+      ],
+      "cwd": "/Users/qianqi/trnm-6e512-root-fuzz-lock-align-03/chain",
+      "metadata_command_exit_code": 0,
+      "original_job_id": "1a261092c92-10ced-51b8",
+      "platform": "mac",
+      "receipt_sha256": "3f3e393bd0ad9c2565e0ea9cf6fe0a41c4e8ef504d1a0a19a0c221f81de0c1d4",
+      "source_commit": "33e8a7256f54328c8bb764d3fa09f75bf52fa3a9",
+      "source_root": "/Users/qianqi/trnm-6e512-root-fuzz-lock-align-03/chain",
+      "source_tree": "7fda444731acb216d71e1e765083dc3a3655cb67",
+      "target": "aarch64-apple-darwin",
+      "whole_native_job_success_inferred": false,
+      "workspace_manifest_and_lock_inputs_checked": 28
+    },
+    "resolve_node_count": 132,
+    "resolved_graph_sha256": "d6751dee1b91bbd4e09600cdf02e6c1898aadf80889d385d147b14d8c0cdfb56",
+    "resolved_zeroize_features": {
+      "hybrid-array 0.4.15 (registry+https://github.com/rust-lang/crates.io-index)": [
+        "alloc",
+        "ctutils",
+        "extra-sizes",
+        "zeroize"
+      ],
+      "ml-dsa 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)": [
+        "alloc",
+        "default",
+        "getrandom",
+        "pkcs8",
+        "rand_core",
+        "zeroize"
+      ],
+      "module-lattice 0.2.6 (registry+https://github.com/rust-lang/crates.io-index)": [
+        "alloc",
+        "ctutils",
+        "zeroize"
+      ],
+      "shake 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)": [
+        "zeroize"
+      ]
+    },
+    "scope": "recorded-target-filtered-Cargo-resolver-metadata-not-compiler-unit-features"
+  },
+  "production_api": {
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": {
+      "bytes": 12902,
+      "fallible_error_mapping_and_post_sign_verification_read": true,
+      "git_blob": "3a38da1061df615b98e46b0d2fd56133f493b4cd",
+      "mode": "100644",
+      "sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b",
+      "unchanged_from_fixed_reviewed_base": true
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_candidate.rs": {
+      "bytes": 19075,
+      "fallible_error_mapping_and_post_sign_verification_read": true,
+      "git_blob": "a5c8c6ba0ecedee4922137ebaa106ddf91fe4c75",
+      "mode": "100644",
+      "sha256": "2f775934937dc0997579ca43132c3a2aee262103ec66ca4a4be08d3b8f4f93f4",
+      "unchanged_from_fixed_reviewed_base": true
+    }
+  },
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "complete_dependency_coverage_proved": false,
+    "frozen_source_accepted": false,
+    "native_cryptography_qualified": false,
+    "old_campaign_qualification_transferred": false,
+    "production_activation": false,
+    "theorem_applicability_verified": false,
+    "whole_chain_pq_qualified": false
+  },
+  "reader": {
+    "bytes": 40461,
+    "git_blob": "58e3637b55cf26d7f45f357a86351f746f500f97",
+    "mode": "100644",
+    "sha256": "57c13d38906aa3913ea2eb9d37d46af92ea8a56fba3b3df95bf8c929eba47776"
+  },
+  "result": "PASS",
+  "schema": "trnm-pq-source-provider-candidate-result-v4",
+  "source_commit": "ff296105c8b2adb9173823254e0ef7901f89debc",
+  "source_correspondence": {
+    "content_map_sha256": "6046e632bd5cd7905ef268df12b2b0bd4814ce4fd1fe9c6aafa68035ec82ed4d",
+    "declared_source_bytes": 216664608,
+    "declared_source_paths": 2676,
+    "per_batch_byte_cap": 134217728,
+    "per_blob_byte_cap": 4194304,
+    "pq_source_paths_checked": 267,
+    "preserved_paths": 7,
+    "reviewed_changes": 9,
+    "scope": "all-2676-preserved-declared-paths-plus-mandatory-supplemental-v1-and-current-pq-coverage",
+    "supplemental_provider_inputs": {
+      "baseline_content_map_sha256": "0085ff367b689c9ee39afa2ded97cf2f5c751d43041afac47aa03dcff330f476",
+      "candidate_content_map_sha256": "c90d87fd489b59c0fc89aa96e0ac631bc0c6a7cdafde2ce873732c720a821978",
+      "historical_domain_rewritten": false,
+      "inputs": {
+        "trillionnium/crates/trnm-protocol/Cargo.toml": {
+          "baseline": {
+            "bytes": 684,
+            "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+            "mode": "100644",
+            "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+          },
+          "candidate": {
+            "bytes": 684,
+            "git_blob": "0689916a9dbc3b64d14ab3d7818a32e753aecadf",
+            "mode": "100644",
+            "sha256": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90"
+          }
+        }
+      },
+      "paths": 1,
+      "schema": "trnm-pq-provider-supplemental-inputs-v1"
+    },
+    "total_declared_and_supplemental_paths": 2677,
+    "unique_source_blob_bytes": 213473463,
+    "unique_source_blobs": 2447,
+    "whole_tree_reviewed": false,
+    "working_tree_or_untracked_files_certified": false
+  },
+  "source_tree": "f9c1dc9728ac23952e1f176a831484d2ab86bdbb",
+  "status": "HOLD",
+  "target_code_executed": false,
+  "upstream": {
+    "archive_sha256": "38e28827319205698f363692c269e81a627ed8a4817b0e2e94e26a062c39614f",
+    "declared_zeroize_wiring": [
+      "dep:zeroize",
+      "hybrid-array/zeroize",
+      "module-lattice/zeroize",
+      "shake/zeroize"
+    ],
+    "fallible_signer_api_read": true,
+    "member_sha256": {
+      "Cargo.toml": "f39cd019718151ae729f1dad57dacc33c5f019d334090a042f883de32f507ad9",
+      "src/lib.rs": "4f602007ee0029254bbaa271ae7bd53a8c7a145d571b4fac7500e3393bb1c8c1",
+      "src/signing.rs": "eeee8d3e8e918c022a307ca8d217858af30b18acfab9cc1321b68636ad1bfde9"
+    },
+    "msrv": "1.87",
+    "package_code_executed": false
+  }
+}

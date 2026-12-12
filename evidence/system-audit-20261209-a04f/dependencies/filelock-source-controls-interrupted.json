@@ -1,0 +1,10 @@
+{
+  "attempt": "filelock-source-controls-first-broad-suite",
+  "tool_session_id": 36219,
+  "observed_exit_code": 130,
+  "status": "CANCELLED_BY_AUDITOR",
+  "reason": "Full unrelated CI contract suite repeatedly revalidates broad repository; scope narrowed to changed lock/current source correspondence and relevant positive/dependency checks. Also corrected material test location scripts/, not scripts/ci/.",
+  "test_result_counts": null,
+  "captured_child_output_available": false,
+  "not_a_pass": true
+}

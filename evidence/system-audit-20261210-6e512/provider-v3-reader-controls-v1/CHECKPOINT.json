@@ -1,0 +1,109 @@
+{
+  "schema": "trnm-provider-v3-design-candidate-checkpoint-v1",
+  "status": "DESIGN_CANDIDATE_HOLD",
+  "full_v3_gate_executed": false,
+  "new_provider_config_created": false,
+  "ordinary_controls": {
+    "result": "PASS",
+    "test_count": 13,
+    "started_utc": "2026-12-10T15:38:10.239056+00:00",
+    "finished_utc": "2026-12-10T15:38:11.512068+00:00",
+    "python": "3.12.16",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  },
+  "draft_carrier_commit": "da605300b1c8c6810b27805236e3aedb00a3c519",
+  "draft_carrier_tree": "5553b8d4917c587bb56f66e5d5cb96c27bdab2f7",
+  "intended_immutable_baseline_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+  "files": {
+    "scripts/ci/check_pq_source_provider_candidate_v3.py": {
+      "bytes": 37165,
+      "sha256": "b797c42470f39188f2a3d671c01aef9cc78e692b705e08966111a14c471d5078"
+    },
+    "scripts/ci/test_pq_source_provider_candidate_v3.py": {
+      "bytes": 8341,
+      "sha256": "58e9a636354d9d10ae9af3ca3ed114f7a72c1d64f118c28f76e963e61d4e9b3b"
+    }
+  },
+  "patch": {
+    "path": "candidate-reader-controls.patch",
+    "bytes": 46970,
+    "sha256": "27e024f86b3af35c83b67abe18232b5bd7fa3c6749aa88befdeeb5965b81fa9b"
+  },
+  "commands": [
+    {
+      "name": "preflight-dev",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "96fc56c2b36295718d58242b3ce7d36b5ee3fe451b8a12093bde42331ada6f81",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ordinary-controls",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_pq_source_provider_candidate_v3.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8ce89ec1341be572f6537f9b041c484886cb80b75bb9deb3ca52b86a78b00557"
+    },
+    {
+      "name": "stage",
+      "argv": [
+        "git",
+        "add",
+        "--sparse",
+        "--",
+        "scripts/ci/check_pq_source_provider_candidate_v3.py",
+        "scripts/ci/test_pq_source_provider_candidate_v3.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preflight-staged",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--staged"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "8033c3cc64b659fcdb272abc338484292f888958b75495b0bd870d6c5f777ba9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "scripts/ci/check_pq_source_provider_candidate_v3.py",
+        "scripts/ci/test_pq_source_provider_candidate_v3.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "qualification": {
+    "native_cryptography_qualified": false,
+    "whole_chain_pq_qualified": false,
+    "production_activation": false,
+    "old_campaign_qualification_transferred": false,
+    "actual_lifetime_failure_bound": null
+  },
+  "scope": "ordinary metadata/Git controls and source reader design; no actual 0.1.3 Git/metadata full gate result"
+}

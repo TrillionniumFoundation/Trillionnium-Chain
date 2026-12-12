@@ -1,0 +1,89 @@
+{
+  "schema": "trnm-strong-matched-optimization-comparison-v1",
+  "status": "PREREGISTERED_BEFORE_EXECUTION",
+  "reference_commit": "bf8121942397043195a1f82e295786f668668b0b",
+  "production_patch_sha256": "f3e4ac78754f363793d845106d9d56eb3231f970b80a79ed173935bdc21c6dad",
+  "expected_observations": 12,
+  "expected_registrations": 1,
+  "expected_source_finals": 2,
+  "payload_bytes": 33554432,
+  "original_deadline_seconds": 500,
+  "request_timeout_seconds": 5,
+  "source_cpu_seconds_per_owner": 10,
+  "source_connections": [
+    12,
+    6
+  ],
+  "observer_unchanged_from_completed_phase4": true,
+  "observer_files": {
+    "trillionnium/crates/trnm-data-availability/examples/strong_parallel_throughput_observer/fixture.rs": {
+      "bytes": 7102,
+      "sha256": "9c235f2a6d47f078a2aa3e5851948db551a050fb7362962193b7a9b7265976a6"
+    },
+    "trillionnium/crates/trnm-data-availability/examples/strong_parallel_throughput_observer/sources.rs": {
+      "bytes": 11259,
+      "sha256": "aec9df6ef1a956a860e508c0ad11a71d6b06b9cdf7dca42aeff7346212d353a3"
+    },
+    "trillionnium/crates/trnm-data-availability/examples/strong_parallel_throughput_observer.rs": {
+      "bytes": 23016,
+      "sha256": "38698b14990f20659c1f6f2555b22bb30ace5479d6c2ce6eb55549e98c5c33b8"
+    }
+  },
+  "baseline_raw_sha256": "24f2b6219da1fa913ff581237c1834e1150e06a968edb40a47692fc7da1bcef9",
+  "same_profile_not_continuation_or_retry_of_prior_owner": true,
+  "command": [
+    "/home/qian-qi/chain-audit-target-20261209-a04f/release/examples/strong_parallel_throughput_observer",
+    "--strong-content-matched-v1"
+  ],
+  "executable_sha256": "6622a641a32980641fee0349c8fa9b72a3d90e507b4d3df78ffadbb99b455dda",
+  "actual_resources": {
+    "cpu.max": "200000 100000",
+    "memory.max": "8589934592",
+    "pids.max": "134223",
+    "cpuset.cpus.effective": null
+  },
+  "actual_nice": 10,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "load_average_before": [
+    2.93359375,
+    2.8603515625,
+    3.455078125
+  ],
+  "qualification": "HOLD_NO_GO",
+  "production_activation": false,
+  "root_review": "approved exact f3e4ac patch after targeted native controls; mandatory full gates completed before this run",
+  "scope": "one fixed matched matrix; same-host synthetic member; no pressure/time expansion; no WAN/p99/model/SLA/PQ qualification"
+}

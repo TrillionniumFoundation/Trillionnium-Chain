@@ -1,0 +1,24 @@
+{
+  "schema": "TRNM-ROOT-FINALUSE-ASSERTION-FOLLOWUP-REVIEW1",
+  "reviewed_at_utc": "2026-12-12T10:34:59.968684+00:00",
+  "recorded_child_flags": {
+    "schema": "TRNM-EXPLICIT-PYTHON-ASSERTION-STATE1",
+    "optimize": 0,
+    "debug": true,
+    "isolated": 1,
+    "ignore_environment": 1,
+    "no_user_site": 1
+  },
+  "source_SHA_matches_original_frozen_7852_byte_program": true,
+  "stdout_result_and_all_retained_stream_hashes_match": true,
+  "same_counts_and_distribution_as_original": true,
+  "finite_reference_program_runs": 1,
+  "new_distinct_cases": 0,
+  "learned_model_training_or_evaluation_calls": 0,
+  "project_code_calls": 0,
+  "network_calls": 0,
+  "original_receipt_not_amended": true,
+  "interpretation_of_prior_field_model_or_project_or_network_runs": "model means learned-model training/evaluation, not this finite reference-program execution",
+  "whole_project_or_crash_or_PQ_qualification": false,
+  "top_level_blockers_closed": 0
+}

@@ -1,0 +1,9 @@
+{
+  "stage": "local_archive_postprocessing",
+  "check": "literal git diff byte equality with local default object abbreviation",
+  "result": "FAILED_OBSERVATION_RETAINED",
+  "native_job_status_affected": false,
+  "all_nine_source_bytes_matched": true,
+  "cause": "Native Git emits seven-character index abbreviations; local Git defaults to nine. Patch hunks and source bytes are identical.",
+  "resolution": "Re-render local diff with explicit command-local core.abbrev=7; exact complete patch now equals native patch. No source, test, or global Git configuration changed."
+}

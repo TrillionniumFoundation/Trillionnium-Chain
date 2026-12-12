@@ -1,14 +1,15 @@
-name: PQ current declared-source correspondence v2
+name: PQ current provider v4 and fixed V2 history
 on:
   pull_request:
 permissions:
   contents: read
 jobs:
-  current-source:
+  current-provider-v4:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
       PYTHONDONTWRITEBYTECODE: "1"
+      GIT_NO_LAZY_FETCH: "1"
       EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
     steps:
       - name: Start the original job clock before checkout
@@ -20,7 +21,7 @@ jobs:
           import json, os, pathlib, time
           started = time.monotonic_ns()
           out = pathlib.Path(os.environ["RUNNER_TEMP"]) / (
-              "pq-corpus-current-v2-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+              "pq-provider-current-v4-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
           if not out.is_absolute():
               raise SystemExit("original output directory must be absolute")
           out.mkdir()
@@ -42,11 +43,14 @@ jobs:
               stream.write(json.dumps(clock, sort_keys=True, indent=2) + "\n")
           with pathlib.Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as stream:
               stream.write("CURRENT_CORPUS_OUT=" + str(out) + "\n")
+              history = out.with_name("pq-provider-history-v4-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+              stream.write("CURRENT_CORPUS_HISTORY=" + str(history) + "\n")
           PY
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        id: checkout
         with:
           ref: ${{ env.EXPECTED_HEAD }}
-          fetch-depth: 1
+          fetch-depth: 0
           persist-credentials: false
       - name: Bind the complete clean candidate source before observation
         id: source_before
@@ -72,13 +76,42 @@ jobs:
             --output "$CURRENT_CORPUS_OUT/named-controls.json" \
             --fixture-receipt "$CURRENT_CORPUS_OUT/fixture-tmpfs.json" \
             --job-clock "$CURRENT_CORPUS_OUT/job-clock.json" 2>&1 | tee "$CURRENT_CORPUS_OUT/named-controls.log"
-      - name: Inspect the separate current source correspondence
+      - name: Require every named V4 and CI metadata control
+        id: provider_controls
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          seconds="$(python3 scripts/ci/pq_provider_current_ci_v4.py remaining --expected-commit "$EXPECTED_HEAD" --output "$CURRENT_CORPUS_OUT")"
+          timeout --signal=TERM --kill-after=5s "$seconds" \
+            python3 scripts/ci/pq_provider_current_ci_v4.py controls --expected-commit "$EXPECTED_HEAD" \
+            --output "$CURRENT_CORPUS_OUT/provider-controls.json" \
+            > "$CURRENT_CORPUS_OUT/provider-controls.stdout" 2> "$CURRENT_CORPUS_OUT/provider-controls.stderr"
+      - name: Verify the unchanged V2 reader on its actual fixed historical source
+        id: historical
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          seconds="$(python3 scripts/ci/pq_provider_current_ci_v4.py remaining --expected-commit "$EXPECTED_HEAD" --output "$CURRENT_CORPUS_OUT")"
+          timeout --signal=TERM --kill-after=5s "$seconds" \
+            git --no-replace-objects worktree add --detach "$CURRENT_CORPUS_HISTORY" \
+            948770dc3cc30e242afe8981d6940780ee961784 \
+            > "$CURRENT_CORPUS_OUT/historical-checkout.stdout" 2> "$CURRENT_CORPUS_OUT/historical-checkout.stderr"
+          seconds="$(python3 scripts/ci/pq_provider_current_ci_v4.py remaining --expected-commit "$EXPECTED_HEAD" --output "$CURRENT_CORPUS_OUT")"
+          timeout --signal=TERM --kill-after=5s "$seconds" \
+            python3 scripts/ci/pq_provider_current_ci_v4.py historical --expected-commit "$EXPECTED_HEAD" \
+            --historical-repo "$CURRENT_CORPUS_HISTORY" \
+            > "$CURRENT_CORPUS_OUT/historical-source.json" 2> "$CURRENT_CORPUS_OUT/historical-source.stderr"
+      - name: Read current V4 source and provider correspondence at this actual HEAD
         id: correspondence
         if: always() && steps.preflight.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/ci/pq_corpus_current_v2.py --root "$GITHUB_WORKSPACE" \
+          seconds="$(python3 scripts/ci/pq_provider_current_ci_v4.py remaining --expected-commit "$EXPECTED_HEAD" --output "$CURRENT_CORPUS_OUT")"
+          timeout --signal=TERM --kill-after=5s "$seconds" \
+            python3 scripts/ci/pq_provider_current_ci_v4.py current --expected-commit "$EXPECTED_HEAD" \
             > "$CURRENT_CORPUS_OUT/current-source.json" 2> "$CURRENT_CORPUS_OUT/current-source.stderr"
           cat "$CURRENT_CORPUS_OUT/current-source.json"
       - name: Check the unchanged generated-inventory policy
@@ -98,44 +131,25 @@ jobs:
           python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_HEAD" \
             --output "$CURRENT_CORPUS_OUT/source-after.json" 2>&1 | tee "$CURRENT_CORPUS_OUT/source-after.log"
           cmp "$CURRENT_CORPUS_OUT/source-before.json" "$CURRENT_CORPUS_OUT/source-after.json"
-      - name: Require every actual stage while retaining HOLD
+      - name: Require every actual stage and fresh V2/V4 reread while retaining HOLD
         if: always()
         shell: bash
         env:
-          CURRENT_CORPUS_STEPS: ${{ toJSON(steps) }}
+          PQ_PROVIDER_STAGE_OUTCOMES: >-
+            {"job_clock":"${{ steps.job_clock.outcome }}","checkout":"${{ steps.checkout.outcome }}",
+            "source_before":"${{ steps.source_before.outcome }}","preflight":"${{ steps.preflight.outcome }}",
+            "controls":"${{ steps.controls.outcome }}","provider_controls":"${{ steps.provider_controls.outcome }}",
+            "historical":"${{ steps.historical.outcome }}","correspondence":"${{ steps.correspondence.outcome }}",
+            "inventory":"${{ steps.inventory.outcome }}","source_after":"${{ steps.source_after.outcome }}"}
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import json, os, pathlib, sys, time
-          sys.path.insert(0, 'scripts/ci')
-          import pq_corpus_current_v2 as current
-          steps = json.loads(os.environ['CURRENT_CORPUS_STEPS'])
-          required = ('job_clock', 'source_before', 'preflight', 'controls', 'correspondence', 'inventory', 'source_after')
-          if any(steps.get(name, {}).get('outcome') != 'success' for name in required):
-              raise SystemExit('all source and metadata stages must actually succeed')
-          out = pathlib.Path(os.environ['CURRENT_CORPUS_OUT'])
-          clock = json.loads((out / "job-clock.json").read_bytes())
-          checked = time.monotonic_ns()
-          observation = {
-              "first_step_elapsed_seconds": (checked - clock["started_monotonic_ns"]) / 10**9,
-              "original_job_timeout_seconds": 600,
-              "platform_setup_and_final_upload_require_original_job_readback": True,
-              "within_first_step_deadline": checked <= clock["full_deadline_monotonic_ns"],
-          }
-          with (out / "pre-upload-clock.json").open("x", encoding="utf-8") as stream:
-              stream.write(json.dumps(observation, sort_keys=True, indent=2) + "\n")
-          if not observation["within_first_step_deadline"]:
-              raise SystemExit("original job deadline exhausted before final artifact retention")
-          result = current.verify_report(pathlib.Path.cwd(), (out / 'current-source.json').read_bytes())
-          if result['status'] != 'HOLD' or result['source_revision_bound'] is not False:
-              raise SystemExit('source-only result cannot acquire qualification')
-          print('Current declared-source correspondence observed; original frozen V1 and native qualification remain unchanged.')
-          PY
+          python3 scripts/ci/pq_provider_current_ci_v4.py finalize --expected-commit "$EXPECTED_HEAD" \
+            --output "$CURRENT_CORPUS_OUT" --historical-repo "$CURRENT_CORPUS_HISTORY"
       - name: Retain complete source, named observations and failures
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: pq-corpus-current-v2-${{ env.EXPECTED_HEAD }}-${{ github.run_attempt }}
+          name: pq-provider-current-v4-${{ env.EXPECTED_HEAD }}-${{ github.run_attempt }}
           path: ${{ env.CURRENT_CORPUS_OUT }}/
           if-no-files-found: error
           retention-days: 30

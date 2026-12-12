@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_hepta_source_native.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.485737147006148,
+  "native_tests_executed": 0
+}

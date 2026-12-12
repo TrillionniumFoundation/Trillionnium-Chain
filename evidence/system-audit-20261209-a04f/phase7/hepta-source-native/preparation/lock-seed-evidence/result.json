@@ -1,0 +1,20 @@
+{
+  "schema": "trnm.integration.lock-seed.v1",
+  "status": "RESOLUTION_FAILED",
+  "phase": "cargo_incremental_resolution",
+  "tests_executed": 0,
+  "qualification": false,
+  "seed_kind": "unaltered_upstream_chain_Cargo.lock",
+  "prior_failure_retained": true,
+  "registry_index_mutated": false,
+  "network_downloads": false,
+  "error": "RuntimeError('offline-metadata-resolve failed; original stderr/receipt retained')",
+  "failure_phase": "cargo_incremental_resolution",
+  "source_readback": {
+    "status": "PASS_EXACT_OR_PERMITTED_FORMAT_PATHS",
+    "attempted_files": 2058,
+    "unexpected_changes": [],
+    "formatting_changes": [],
+    "errors": {}
+  }
+}

@@ -254,6 +254,16 @@ impl CellVersionContentV2 {
     }
 
     fn verify_chunk(&self, manifest: CellDigestV1, index: usize, bytes: &[u8]) -> CellResultV1<()> {
+        let declared = self.verify_strong_chunk(manifest, index, bytes)?;
+        super::store::verify_chunk(declared, bytes)
+    }
+
+    fn verify_strong_chunk(
+        &self,
+        manifest: CellDigestV1,
+        index: usize,
+        bytes: &[u8],
+    ) -> CellResultV1<&super::CellChunkV1> {
         let position = self
             .contents
             .binary_search_by_key(&manifest, |f| f.manifest)
@@ -270,7 +280,7 @@ impl CellVersionContentV2 {
             chunk_digest(bytes) == self.contents[position].chunks_sha512[index],
             "content SHA512 chunk",
         )?;
-        super::store::verify_chunk(declared, bytes)
+        Ok(declared)
     }
 
     /// Complete actual readback against an independent 64-byte content pin.
@@ -297,6 +307,29 @@ impl CellVersionContentV2 {
         session: &mut CellContentReadSessionV2,
         checkpoint: &mut impl FnMut() -> CellResultV1<()>,
     ) -> CellResultV1<VerifiedCellVersionContentV2<'a>> {
+        self.verify_cached_validated_controlled(
+            store,
+            expected,
+            content_pin,
+            session,
+            checkpoint,
+            &mut |_, _, _| Ok(()),
+        )
+    }
+
+    /// Add an original transport validator to the same bytes already read and
+    /// checked by the complete scanner. It can only reject: it cannot supply
+    /// digests, replace content checks or skip a declared member. The public
+    /// V2 entry keeps its original checkpoints and no additional validator.
+    pub(in crate::cell) fn verify_cached_validated_controlled<'a>(
+        &'a self,
+        store: &CellStoreV1,
+        expected: &CellVersionLoaderContextV1<'_>,
+        content_pin: CellContentDigestV2,
+        session: &mut CellContentReadSessionV2,
+        checkpoint: &mut impl FnMut() -> CellResultV1<()>,
+        validate: &mut impl FnMut(&super::CellManifestV1, usize, &[u8]) -> CellResultV1<()>,
+    ) -> CellResultV1<VerifiedCellVersionContentV2<'a>> {
         content_checkpoint(session.deadline(), checkpoint)?;
         self.validate()?;
         self.version.verify_for_loader(expected)?;
@@ -307,7 +340,13 @@ impl CellVersionContentV2 {
         content_checkpoint(session.deadline(), checkpoint)?;
         session.reserve(&self.version)?;
         content_checkpoint(session.deadline(), checkpoint)?;
-        let actual = scan_controlled(&self.version, store, session.deadline(), checkpoint)?;
+        let actual = scan_validated_controlled(
+            &self.version,
+            store,
+            session.deadline(),
+            checkpoint,
+            validate,
+        )?;
         require(actual == self.contents, "content actual byte commitments")?;
         content_checkpoint(session.deadline(), checkpoint)?;
         Ok(VerifiedCellVersionContentV2 {
@@ -329,7 +368,25 @@ impl CellVersionContentV2 {
         content_pin: CellContentDigestV2,
         deadline: Instant,
     ) -> CellResultV1<VerifiedCellSealedContentV2<'a, 'pool>> {
-        check_deadline(deadline)?;
+        self.verify_sealed_loader_controlled(
+            bundle,
+            expected,
+            content_pin,
+            deadline,
+            &mut || Ok(()),
+        )
+    }
+
+    #[cfg(target_os = "linux")]
+    fn verify_sealed_loader_controlled<'a, 'pool>(
+        &'a self,
+        bundle: &'a super::CellSealedLoaderBundleV1<'pool>,
+        expected: &CellVersionLoaderContextV1<'_>,
+        content_pin: CellContentDigestV2,
+        deadline: Instant,
+        checkpoint: &mut impl FnMut() -> CellResultV1<()>,
+    ) -> CellResultV1<VerifiedCellSealedContentV2<'a, 'pool>> {
+        content_checkpoint(deadline, checkpoint)?;
         self.validate()?;
         self.version.verify_for_loader(expected)?;
         require(
@@ -349,7 +406,7 @@ impl CellVersionContentV2 {
             "content sealed complete files",
         )?;
         for declared in closure.files() {
-            check_deadline(deadline)?;
+            content_checkpoint(deadline, checkpoint)?;
             let sealed = bundle.file(&declared.path, declared.role)?;
             let content = self.file(declared.manifest)?;
             require(
@@ -359,7 +416,7 @@ impl CellVersionContentV2 {
                 "content sealed actual SHA512",
             )?;
         }
-        check_deadline(deadline)?;
+        content_checkpoint(deadline, checkpoint)?;
         Ok(VerifiedCellSealedContentV2 {
             bundle,
             content: self,
@@ -378,15 +435,48 @@ impl CellVersionContentV2 {
         content_pin: CellContentDigestV2,
         deadline: Instant,
     ) -> CellResultV1<VerifiedCellSealedVersionContentV2<'a, 'model, 'environment>> {
-        let model = self.verify_sealed_loader(model, expected, content_pin, deadline)?;
-        let environment =
-            self.verify_sealed_loader(environment, expected, content_pin, deadline)?;
+        self.verify_sealed_version_controlled(
+            model,
+            environment,
+            expected,
+            content_pin,
+            deadline,
+            &mut || Ok(()),
+        )
+    }
+
+    /// Checks the original owner's control state at every sealed file boundary
+    /// and before returning the borrowed pair. It does not create snapshots.
+    #[cfg(target_os = "linux")]
+    pub(in crate::cell) fn verify_sealed_version_controlled<'a, 'model, 'environment>(
+        &'a self,
+        model: &'a super::CellSealedLoaderBundleV1<'model>,
+        environment: &'a super::CellSealedLoaderBundleV1<'environment>,
+        expected: &CellVersionLoaderContextV1<'_>,
+        content_pin: CellContentDigestV2,
+        deadline: Instant,
+        checkpoint: &mut impl FnMut() -> CellResultV1<()>,
+    ) -> CellResultV1<VerifiedCellSealedVersionContentV2<'a, 'model, 'environment>> {
+        let model = self.verify_sealed_loader_controlled(
+            model,
+            expected,
+            content_pin,
+            deadline,
+            checkpoint,
+        )?;
+        let environment = self.verify_sealed_loader_controlled(
+            environment,
+            expected,
+            content_pin,
+            deadline,
+            checkpoint,
+        )?;
         require(
             model.scope == CellSealedContentScopeV2::Model
                 && environment.scope == CellSealedContentScopeV2::Environment,
             "content complete sealed version scopes",
         )?;
-        check_deadline(deadline)?;
+        content_checkpoint(deadline, checkpoint)?;
         Ok(VerifiedCellSealedVersionContentV2 { model, environment })
     }
 }
@@ -424,6 +514,23 @@ impl PinnedCellVersionContentV2<'_> {
         bytes: &[u8],
     ) -> CellResultV1<()> {
         self.content.verify_chunk(manifest, index, bytes)
+    }
+
+    /// Internal same-borrow composition only. The witness has already checked
+    /// legacy SHA256 and BEP52 on these exact immutable bytes. Rebind its whole
+    /// manifest and retain the independent strong check; public verify_chunk
+    /// still performs both hashes for callers without this witness.
+    pub(super) fn verify_checked_storage_chunk(
+        &self,
+        checked: &super::bep52_storage::CheckedStorageBytes<'_>,
+    ) -> CellResultV1<()> {
+        self.verify_manifest(checked.manifest())?;
+        self.content.verify_strong_chunk(
+            checked.manifest_id(),
+            checked.index(),
+            checked.bytes(),
+        )?;
+        Ok(())
     }
 }
 
@@ -505,6 +612,16 @@ fn scan_controlled(
     deadline: Instant,
     checkpoint: &mut impl FnMut() -> CellResultV1<()>,
 ) -> CellResultV1<Vec<CellFileContentV2>> {
+    scan_validated_controlled(version, store, deadline, checkpoint, &mut |_, _, _| Ok(()))
+}
+
+fn scan_validated_controlled(
+    version: &CellVersionManifestV1,
+    store: &CellStoreV1,
+    deadline: Instant,
+    checkpoint: &mut impl FnMut() -> CellResultV1<()>,
+    validate: &mut impl FnMut(&super::CellManifestV1, usize, &[u8]) -> CellResultV1<()>,
+) -> CellResultV1<Vec<CellFileContentV2>> {
     let mut contents = Vec::with_capacity(version.manifests().len());
     for declared in version.manifests() {
         content_checkpoint(deadline, checkpoint)?;
@@ -518,7 +635,7 @@ fn scan_controlled(
         whole.update(declared.size().to_be_bytes());
         let mut legacy = Sha256::new();
         let mut chunks_sha512 = Vec::with_capacity(declared.chunks().len());
-        for chunk in declared.chunks() {
+        for (index, chunk) in declared.chunks().iter().enumerate() {
             content_checkpoint(deadline, checkpoint)?;
             let bytes = store
                 .chunk_with_deadline(chunk.sha256, Some(deadline))?
@@ -531,6 +648,7 @@ fn scan_controlled(
             chunks_sha512.push(chunk_digest(&bytes));
             whole.update(&bytes);
             legacy.update(&bytes);
+            validate(declared, index, &bytes)?;
             content_checkpoint(deadline, checkpoint)?;
         }
         require(

@@ -1,0 +1,16 @@
+{
+  "scope": "local pip wheel zip-import --version only; no package installation",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-c",
+    "import sys,runpy;sys.path.insert(0,sys.argv.pop(1));runpy.run_module(\"pip\",run_name=\"__main__\")",
+    "/workspace/scratch/a04fb8dfc74f/audit/dependencies/runtime527/scratch-bootstrap/pip-26.3-py3-none-any.whl",
+    "--version"
+  ],
+  "exit_code": 0,
+  "stdout": "pip 26.3 from /workspace/scratch/a04fb8dfc74f/audit/dependencies/runtime527/scratch-bootstrap/pip-26.3-py3-none-any.whl/pip (python 3.12)\n",
+  "stderr": "",
+  "wheel_sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+  "model_tests_executed": false
+}

@@ -27,8 +27,8 @@ case "${1:?required job}" in
     python3 formal/pon-nakamoto-v1/test_pq_root_recovery_signatures_v2.py -v
     python3 formal/pon-nakamoto-v1/test_pq_root_effect_readback_v2.py -v
     python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v
-    python3 scripts/ci/test_pq_root_dependency_register.py
-    python3 scripts/ci/pq_root_dependency_register.py
+    python3 scripts/ci/test_pq_root_dependency_current_v4.py
+    python3 scripts/ci/pq_root_dependency_current_v4.py
     python3 scripts/ci/test_run_pq_root_native_v3.py
     python3 scripts/ci/test_pq_root_custody_review_v1.py
     python3 scripts/ci/pq_root_custody_review_v1.py
@@ -58,9 +58,9 @@ case "${1:?required job}" in
     python3 scripts/ci/test_w1_fri_ideal_sampler.py
     python3 scripts/w1_fri_query_replay.py --ideal-sampler-law
     # Current lifetime source observation is separate from historical positive replay.
-    python3 scripts/ci/test_w1_lifetime_current_observation.py
-    python3 scripts/w1_lifetime_current_observation.py
-    python3 scripts/ci/test_w1_qrom_closure_current_controls.py
+    python3 scripts/ci/test_w1_lifetime_current_observation_v4.py
+    python3 scripts/w1_lifetime_current_observation_v4.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"
+    python3 scripts/ci/test_w1_qrom_closure_current_controls_v5.py
     python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v
     python3 scripts/ci/pq_authority_surface_scan.py --summary-only
     python3 scripts/ci/test_hash_use_contract.py
@@ -226,8 +226,8 @@ PY
     python3 scripts/w1_risc0_deep_event_audit.py --repo-root .
     python3 scripts/ci/test_w1_p3_sampling_audit.py
     python3 scripts/w1_p3_sampling_audit.py
-    python3 scripts/ci/test_pq_lifetime_composition.py
-    python3 scripts/ci/pq_lifetime_composition.py
+    python3 scripts/ci/test_pq_lifetime_composition_current_v4.py
+    python3 scripts/ci/pq_lifetime_composition_current_v4.py
     python3 scripts/ci/test_pq_content_chain_review.py
     python3 scripts/ci/pq_content_chain_review.py
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_success_query_frontier.py' -v

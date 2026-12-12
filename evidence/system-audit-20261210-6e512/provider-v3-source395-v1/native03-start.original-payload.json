@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "from pathlib import Path; import sys; p=Path('/Users/qianqi/trnm-6e512-da-socket-native03.py'); raw=sys.stdin.buffer.read(); f=p.open('xb'); f.write(raw); f.close(); exec(compile(raw,str(p),'exec'),{'__name__':'__main__'})"
+    ],
+    "created_unix_ms": 1796922400150,
+    "cwd": "/Users/qianqi",
+    "env_keys": [],
+    "executable": "/opt/homebrew/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a260ebdd96-10ced-4fe4",
+    "idempotency_key": "trnm-6e512-da-socket-macos-native03",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a260ebdd96-10ced-4fe4",
+    "request_digest": "8ef6704bf6dc77d21812c9887dceda7b0bf639cd34aa55da6d25c74c6b0d7a6d",
+    "request_fingerprint": 10301544669223090130,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a260ebdd96-10ced-4fe4"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 91038,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a260ebdd96-10ced-4fe4"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

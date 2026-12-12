@@ -22,6 +22,15 @@ pub use parallel::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_
 mod source;
 pub use source::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
 
+mod content_v3;
+#[cfg(target_os = "linux")]
+pub use content_v3::VerifiedCellBep52ReleaseSealedContentV3;
+pub use content_v3::{
+    CellBep52ReleaseContentLimitsV3, CellBep52ReleaseContentMemberUsageV3,
+    CellBep52ReleaseContentPlanV3, CellBep52ReleaseContentReadbackV3,
+    CellBep52ReleaseContentSessionV3, CELL_BEP52_RELEASE_CONTENT_PROFILE_V3,
+};
+
 /// The actual complete TCV1 union plus every storage-to-BEP52 mapping.
 /// The owner obtains the returned commitment independently of a peer's hints.
 /// Possession of this data does not grant selection, funding or execution.

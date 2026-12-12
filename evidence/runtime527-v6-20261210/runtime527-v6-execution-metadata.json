@@ -1,0 +1,128 @@
+{
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "/home/qq/chain-a04f-runtime527-offline-source-06/run_runtime527_cpu312_offline_v6_once.py",
+        "0f7bcbef04178a197465ccd2d9cfade5d9d7e1e9a6e162187ad30c017d4c1c33",
+        "254280682"
+      ],
+      "created_unix_ms": 1796909833915,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+      "execution_mode": "operator",
+      "host": "ai395",
+      "id": "1a2602c1ebb-10ced-4047",
+      "idempotency_key": "chain-a04f-runtime527-v6-offline-ai395-01",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2602c1ebb-10ced-4047",
+      "request_digest": "15deb14aa72c842d10dc3d13d6991cf6eefb24bf5ff3c07fb7d4117220c54cdc",
+      "request_fingerprint": 1575891853816661000,
+      "ssh_target": "ai395-lan",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2602c1ebb-10ced-4047"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2602c1ebb-10ced-4047"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1796909870522,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2602c1ebb-10ced-4047",
+    "launch_nonce": "d896b7ee7cf54c4c741d21d909d8b2c2",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 77884,
+        "stored": 77884
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "bundle": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qq/chain-a04f-runtime527-offline-cpu312-06/evidence-bundle.json",
+    "sha256": "7ee6dd377912481b808335a9229c253ee65eb242e0ebcc9f019cda20414b8299",
+    "size": 1251659,
+    "version": "66306:46840151:1251659:1796909870468776832:1796909870468776832"
+  },
+  "cloud": {
+    "at_unix_ms": 1796909536874,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a260271e03-10ced-3f83",
+    "launch_nonce": "1db9ffd2b1e4dc2f32ca4d5823666ea2",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 8207,
+        "stored": 8207
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

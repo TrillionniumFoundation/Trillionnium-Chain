@@ -1,0 +1,270 @@
+{
+  "candidate_content_map_sha256": "9179481e6a9fac4555ca7e16659e2b35f2a23fa6a4fc42a95aa5e383ad1de140",
+  "independent_fuzz_lock": {
+    "fuzz_code_executed": false,
+    "original_result_path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/input-a-commit-result.json",
+    "sha256": "0399dbce281567af88d8836efa5d638f175bede7d685b8f793cfba2590bdf034",
+    "source_commit": "184b7f62e9c1e59b7867a0e5158ec155abd7b3fd",
+    "v4_checks_fuzz_lock_content_identity_only": true
+  },
+  "lock": {
+    "graph_sha256": "193f97be022dcbcca97c795ebcb18e8ea9599a7fcbc76bf6052e50c64754396b",
+    "packages": 188,
+    "sha256": "97ff9661eb8b3285221cecd698dcd41faddc32234b230a6c8ed15028df42446c"
+  },
+  "metadata": {
+    "gzip_path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/metadata.json.gz",
+    "gzip_sha256": "0df31597a4ad56ac9ec9229f19ce0e4d6b3a18394658d8486f9f60cf389e88d2",
+    "platform": "mac",
+    "raw_bytes": 701663,
+    "raw_sha256": "447a8394711a47f3fdef7cc9d49f59a3fdc6dc8826570795ddb4b61392349ad8",
+    "receipt_path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/metadata-correspondence.receipt.json",
+    "receipt_sha256": "885be571a316cbe8fe35150e4be6d6b44e4f789d7c567b694d38451ba790ed93",
+    "target": "aarch64-apple-darwin"
+  },
+  "preserved_original_v3_failure": {
+    "exit_code": 1,
+    "reader_sha256": "b797c42470f39188f2a3d671c01aef9cc78e692b705e08966111a14c471d5078",
+    "result": "FAIL",
+    "source_commit": "5ef164e951072c18cad4d3b1b9756b461e4244cc",
+    "stdout_sha256": "61aca612e0b3200a2683c2a3c5215fdc53ea6f0b573150ddb9736715de9ecb7c"
+  },
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "complete_dependency_coverage_proved": false,
+    "frozen_source_accepted": false,
+    "native_cryptography_qualified": false,
+    "old_campaign_qualification_transferred": false,
+    "production_activation": false,
+    "theorem_applicability_verified": false,
+    "whole_chain_pq_qualified": false
+  },
+  "reviewed_changes": {
+    ".github/workflows/cpq1-full-content.yml": {
+      "baseline_git_blob": "b43d8861a4fd38e9f0ed0f78bcfebd8e2bf0a715",
+      "candidate_git_blob": "62842acdffd18a7c0b2e9a15e5d3c6ca56dbe63a",
+      "candidate_sha256": "f8e9ea8a2346afae53ac75cf69c57cc582741dd6f68b6eca67bc9b90456dc479",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
+    },
+    ".github/workflows/pon-branch-encoding-acceptance.yml": {
+      "baseline_git_blob": "45b9594701a408974303c0e4d135e1c7231f51d6",
+      "candidate_git_blob": "e25256f71de047fe79e87dd13eb7ca0dd50b27c8",
+      "candidate_sha256": "e550dca780847f36c94933776519aef4309c848badcdd3eb041fa114e40f0072",
+      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
+    },
+    ".github/workflows/pon-original-workspace-large-state-cpu.yml": {
+      "baseline_git_blob": "5092acc212fd3429d607276a53f0b7d7097e774e",
+      "candidate_git_blob": "00608c2a1668b94bd63f9ba4db89aace7339f65d",
+      "candidate_sha256": "c467231b5c899ccf12160391a402d2d0b697c71fa468c25b31c5d88defd9b7b3",
+      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+    },
+    ".github/workflows/pon-pq-system-continuation.yml": {
+      "baseline_git_blob": "44b7631f543a9f90c29ef55fa369995acabc608a",
+      "candidate_git_blob": "81fbc747b074fa8cc1e84a724ffdfa10ed7cb1be",
+      "candidate_sha256": "750b4f7236676e986601d21437896cc0584a662d3251caeaf6800f5c711b3f16",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
+    },
+    ".github/workflows/pon-recent-batch-acceptance.yml": {
+      "baseline_git_blob": "ed08be62ace893e6110552239b95445c481596c6",
+      "candidate_git_blob": "244c603da014dbfe3f1f8651818e9c1aca3cdf5f",
+      "candidate_sha256": "cf37234e48576fd31cb5ace12f73dbd316b21257949cce87a83893689b3b456b",
+      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
+    },
+    ".github/workflows/pon-throughput-evidence.yml": {
+      "baseline_git_blob": "91fe3f694376dca8161615a96d98d99d74894b31",
+      "candidate_git_blob": "f68f744b0407fdb135703f914ec5ee10ec9b5d52",
+      "candidate_sha256": "7d84460929609eaf5305d59cb2ec3dd8504fa2d4eac1c5fbb9c521f93c10342a",
+      "reason": "Explicit reviewed fb77-to-current-provider CI migration: exact whole-workflow substitutions retain original native commands, matrices and budgets; no native or cryptographic qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
+    },
+    ".github/workflows/pon-w1-qrom-closure.yml": {
+      "baseline_git_blob": "fe0a830ee9b120bdc1928f044bfe8384243b2f38",
+      "candidate_git_blob": "832d44534fb184173b0b816e3e9f95bc4f72a31f",
+      "candidate_sha256": "9d5dad298054e67621cef7fca8c20493c8ebf97f82a285f32e6d78d7fbdd492b",
+      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer. Bind the explicit current V4 closure and exact combined caller transitions while retaining predecessor assertions and budgets. Explicit reviewed Serde A/B source and actual metadata ownership migration."
+    },
+    ".github/workflows/pon-w1-qrom-implementation.yml": {
+      "baseline_git_blob": "eca8b1d4733f452a685894e8e942461f64f74a1e",
+      "candidate_git_blob": "bb0973f35bfe620d1ca71bc84bc2669c50d0de0f",
+      "candidate_sha256": "36b87981d2d73f8ef7b8f1085d2996a77ae7745c38da5dca09ee3c747e9b4e46",
+      "reason": "Preserve full historical V1/V2 QROM jobs and exact old control IDs; add separately named current V3 head/prospective-merge observations with real source guards, complete 81-ID roster and unchanged HOLD qualification. Explicit reviewed Serde A/B source and actual metadata ownership migration."
+    },
+    ".github/workflows/pon-w1-work-security.yml": {
+      "baseline_git_blob": "ce94e0a5423d91840849d91579ec541081117274",
+      "candidate_git_blob": "4c8c09b4fd3a67cec901b3b13a28e05bccffdd43",
+      "candidate_sha256": "2fe83923cf445a65fca44f7c9aa23c95585ce8119a73d572040fcd1ca6a25083",
+      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
+    },
+    ".github/workflows/trnm-required-baseline.yml": {
+      "baseline_git_blob": "7837ff18f48b3cb9b0d38f161fc8f27a9fdbf919",
+      "candidate_git_blob": "25587cfa52e7ecd15a6e84c32188f89286937a22",
+      "candidate_sha256": "8708ff6cac9cdae648ee76f06278edd038f1fa38ecae4e3f633416f5a2e383dc",
+      "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "baseline_git_blob": "a68bb609d4e8d253aefb46aeae04a25dd9763efe",
+      "candidate_git_blob": "7dbec8b7cc3dad431c7aa5de5dbb8199282ac5d4",
+      "candidate_sha256": "6f4059885c5bf581c4bd03cbc1e1d5a48b770bfbff1c01e276fa807eb86a2196",
+      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations. Append the exact reviewed lifetime/closure and provider/interop notices to the sole existing plan; preserve its1348852 original bytes and every unresolved production/theorem obligation. Append the reviewed current V4 owner and caller scope to the sole plan without modifying its original prefix or prior observations. Preserve the full sole plan prefix and append the reviewed actual owner-domain correction. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration. Explicit reviewed system-accounting research archive; only this existing plan row and the original2676 content-map digest change. No production or new execution qualification. Explicit reviewed B09 historical two-probe observation companion; only this existing plan row and the original2676 content-map digest change. No new model execution, capability, adoption or production qualification."
+    },
+    "scripts/ci/check_ci_contract.py": {
+      "baseline_git_blob": "15b46bfe343fa711658143b617f003331e462c54",
+      "candidate_git_blob": "ee6bcccf7832d7d9789b6c6279c35739d0d868ae",
+      "candidate_sha256": "eaf9eee4c4f77870163eb23348f9195840b1c0a7a8bd587c4beb494682e8e838",
+      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer. Bind the explicit current V4 closure and exact combined caller transitions while retaining predecessor assertions and budgets. Explicit reviewed Serde A/B source and actual metadata ownership migration."
+    },
+    "scripts/ci/ci_job.sh": {
+      "baseline_git_blob": "d018d6edf3e86e5667f17fe0f33e9b11040e372e",
+      "candidate_git_blob": "8de7a1db65a4f7262ecfa20ba8b2225df3a0df46",
+      "candidate_sha256": "3dea13bd3441364e915f9be0b3e97a60491d4200869a83b0d5f52c02114e4f8b",
+      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer. Bind the explicit current V4 closure and exact combined caller transitions while retaining predecessor assertions and budgets. Explicit reviewed Serde A/B source and actual metadata ownership migration."
+    },
+    "scripts/ci/test_ci_contract.py": {
+      "baseline_git_blob": "feb3dbd288928f9a4351aac238b24c768337dca4",
+      "candidate_git_blob": "e0a294e1a7cb92e48777513ab4351bd9a1d8e06a",
+      "candidate_sha256": "ae3633fc21cafe90f86c2e45a1222907c104ba71db4308324e42335a03a79d8b",
+      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer. Bind the explicit current V4 closure and exact combined caller transitions while retaining predecessor assertions and budgets. Explicit reviewed Serde A/B source and actual metadata ownership migration."
+    },
+    "scripts/ci/test_cpq1_current_gate.py": {
+      "baseline_git_blob": "55084d04af18f3a70496ddc34bb8ef225686e21b",
+      "candidate_git_blob": "300005ca2ce3cd31093406746330cd00dd7c9489",
+      "candidate_sha256": "396779adec80f72da975b68fcabed9594e20dd01b3be19d6489721f4712d03d3",
+      "reason": "Explicit historical-plus-exact-substitution workflow contract: retain all original test IDs and literal assertions on fixed fb77 history, and separately require the complete current workflow migration. No native qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
+    },
+    "scripts/ci/test_retained_research_ci.py": {
+      "baseline_git_blob": "c30fe039f8b6ae55c12c4ea6b6b04d4b9d1a9946",
+      "candidate_git_blob": "4f28df76f84f961950e606bef5d51fb1702fc49d",
+      "candidate_sha256": "f882dc66b01313f6ea788e99a9638b3f214483e16d5a9d81d62506b463221aa6",
+      "reason": "Retain the reviewed current caller and source-inventory correspondence."
+    },
+    "tests/fuzz/Cargo.lock": {
+      "baseline_git_blob": "a15bedeeb16c468aae3d4b0e8225395e787b2df1",
+      "candidate_git_blob": "7b85ae12ef6e0fa6ae613019029c30c5f0d2ac0d",
+      "candidate_sha256": "0399dbce281567af88d8836efa5d638f175bede7d685b8f793cfba2590bdf034",
+      "reason": "Actual independent Cargo 1.95 resolver at 33e8 aligns the fuzz workspace lock; no fuzz execution or new native tests. Root original 05 evidence records the independent graph. Explicit reviewed Serde A/B source and actual metadata ownership migration."
+    },
+    "tests/fuzz/Cargo.toml": {
+      "baseline_git_blob": "a55d73741e6971601f1f3df6dec9b19a924d9a8e",
+      "candidate_git_blob": "bdc7f83e1f7ba64552522a49fc4c05303a7e9e30",
+      "candidate_sha256": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5",
+      "reason": "Explicit reviewed Serde A/B source and actual metadata ownership migration."
+    },
+    "trillionnium/Cargo.lock": {
+      "baseline_git_blob": "d26255730e3c5500742c0ca1c941b109a44d51ae",
+      "candidate_git_blob": "cbdb83591031147202ba54b1ca100ed048521592",
+      "candidate_sha256": "97ff9661eb8b3285221cecd698dcd41faddc32234b230a6c8ed15028df42446c",
+      "reason": "Actual Cargo-generated native lock binds the official 0.1.3 provider and resulting maintained dependency/zeroize graph. Explicit reviewed Serde A/B source and actual metadata ownership migration."
+    },
+    "trillionnium/Cargo.toml": {
+      "baseline_git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+      "candidate_git_blob": "f9ea9ca126b41aa4d6c3944d6cf3b2d0ed29243f",
+      "candidate_sha256": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+      "reason": "Exact test-profile selectors name the actual provider/module-lattice versions while keeping assertions and overflow checks."
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "baseline_git_blob": "433712fbe135626c520b88e55c58e62198d50d07",
+      "candidate_git_blob": "4cec86b114cbad5bde39a751ef85ae67f1b6b0fa",
+      "candidate_sha256": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209",
+      "reason": "Exact direct ML-DSA declaration upgraded to =0.1.3 with prior optional/default/feature settings retained."
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "baseline_git_blob": "c8587cf09dc20b7b5b463bbbcade44957d707415",
+      "candidate_git_blob": "87a3c343a65654dab532405cb733fb2f8d051ff6",
+      "candidate_sha256": "a0d0547a16c8777db71f8e774c9e9c35fc791c9f906614a76ad13c2dd204d706",
+      "reason": "Exact direct ML-DSA declaration upgraded to =0.1.3 with prior optional/default/feature settings retained."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": {
+      "baseline_git_blob": "938abb0e069d0f252d9c61dc1d220d506a6c7d96",
+      "candidate_git_blob": "877c765d07f97b62e0535f6f3470d6cc7b2828a5",
+      "candidate_sha256": "69d38df19663d3ce4e67c2b055d8a8355c2528c99ef62c0e8268beb827ddbd3c",
+      "reason": "Original reviewed source395 Apple private socket flag setup; non-Apple atomic flags retained. Ordinary source395 controls do not establish atomic fork/exec exclusion."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/persistent.rs": {
+      "baseline_git_blob": "f1bf1975b35d5f4ee6706c65a7d73ffbf199fb58",
+      "candidate_git_blob": "c172a1054f124dd133106cb473a67fc6fb6a5b0d",
+      "candidate_sha256": "9304486f4bedb98b25e95730708e28593b8b737c28838c38e3c345832f076acd",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/persistent/rarest_tests.rs": {
+      "baseline_git_blob": "eead173cd3d562a930982a972802bb8872bd0341",
+      "candidate_git_blob": "b53a7dc0479c88c98cf8960d738b6678fb2ac3a4",
+      "candidate_sha256": "366737c25ef8d273b3a83c44ed343cbff3e7cac2e2d75fe942171b25c08cfd88",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/persistent/tests.rs": {
+      "baseline_git_blob": "7db76c5f46476cc3b0f7d8eeec6a6f5e4b1d94a1",
+      "candidate_git_blob": "050f289ea6d9ec436919df31098fad73541d4c31",
+      "candidate_sha256": "82a78ddfcfeb51b08cdcd07f1718ffa77268d38f7f2ce9741447b2ec6b21a5bb",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/serving.rs": {
+      "baseline_git_blob": "ee37a45ca055dcbacdc3dffda3c8e95b7aa3d0c9",
+      "candidate_git_blob": "a8f86252799d9b5a9d9a0a92c0050b03ede0c7b4",
+      "candidate_sha256": "114ece6e7539fdb7a3782b04d1484948061787803e86027e79b4877e14608b29",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/network/serving/tests.rs": {
+      "baseline_git_blob": "208d6d6030dd0a2314ebae43cb98d2c56da49fb2",
+      "candidate_git_blob": "fae581af82f47c5a66a2ef3c5cecddac4a86fb71",
+      "candidate_sha256": "5da547b91b62a9f103fac9d7a44028ec641cbfbdeac1512ecdb19697f858c454",
+      "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "baseline_git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+      "candidate_git_blob": "e39a55492e662b6fbe6f088091229ea3dc50a30f",
+      "candidate_sha256": "4effdcd78b3f1928075c42b6603050dc11d9d234cf95f8f3f0baac09a78e754d",
+      "reason": "Exact direct ML-DSA declaration upgraded to =0.1.3 with prior optional/default/feature settings retained."
+    },
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
+      "baseline_git_blob": "75e4594851039a8a209abd6a700a8b3c8112dc8b",
+      "candidate_git_blob": "c93ea32abc3e54c778097b207ca5ab3daca9c171",
+      "candidate_sha256": "ea53ede71ac49aab27223a8268106f70e6e59417b7749980b0b8ded51ca9324d",
+      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred. Refresh the original deterministic embedded-source inventory for exactly three added config/pon JSON inputs; old 1840 entries preserved and original generator must check the actual working tree before staging. Add exactly four new configuration JSON inputs to the original1843-entry deterministic distributed inventory, preserving every prior entry; original generator must verify the real working tree before staging. Retain the reviewed current caller and source-inventory correspondence. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration."
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "baseline_git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "candidate_git_blob": "0689916a9dbc3b64d14ab3d7818a32e753aecadf",
+      "candidate_sha256": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90",
+      "reason": "Exact direct ML-DSA declaration upgraded to =0.1.3 with prior optional/default/feature settings retained."
+    }
+  },
+  "reviewed_source_basis": {
+    "commit": "184b7f62e9c1e59b7867a0e5158ec155abd7b3fd",
+    "native_execution_not_inferred": true,
+    "native_metadata_source_commit": "184b7f62e9c1e59b7867a0e5158ec155abd7b3fd",
+    "native_metadata_source_tree": "77b5dac8dd8d0cafdd7e95537d8573e8af837bba",
+    "tree": "77b5dac8dd8d0cafdd7e95537d8573e8af837bba"
+  },
+  "schema": "trnm-pq-source-provider-candidate-v4",
+  "scope_review": {
+    "ci_or_whole_native_success_inferred": false,
+    "historical_declared_paths": 2676,
+    "mandatory_supplemental_paths": 1,
+    "old_v1_v2_v3_rewritten": false
+  },
+  "status": "HOLD",
+  "supplemental_provider_inputs": {
+    "baseline_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+    "baseline_content_map_sha256": "0085ff367b689c9ee39afa2ded97cf2f5c751d43041afac47aa03dcff330f476",
+    "baseline_tree": "320ee2bc1aa9806e132313943be7848a879c8ce2",
+    "candidate_content_map_sha256": "c90d87fd489b59c0fc89aa96e0ac631bc0c6a7cdafde2ce873732c720a821978",
+    "inputs": {
+      "trillionnium/crates/trnm-protocol/Cargo.toml": {
+        "baseline": {
+          "bytes": 684,
+          "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+          "mode": "100644",
+          "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+        },
+        "candidate": {
+          "bytes": 684,
+          "git_blob": "0689916a9dbc3b64d14ab3d7818a32e753aecadf",
+          "mode": "100644",
+          "sha256": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90"
+        },
+        "reason": "Actual direct provider manifest absent from the unchanged historical 2676 domain; mandatory independent supplemental V1 coverage."
+      }
+    },
+    "schema": "trnm-pq-provider-supplemental-inputs-v1"
+  },
+  "upstream_archive": "evidence/system-audit-20261210-6e512/provider-v3-source395-v1/ml-dsa-0.1.3.crate"
+}

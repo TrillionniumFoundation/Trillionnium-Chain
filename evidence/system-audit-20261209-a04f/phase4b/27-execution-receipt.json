@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/home/qian-qi/chain-audit-target-20261209-a04f/release/examples/strong_parallel_throughput_observer",
+    "--strong-content-matched-v1"
+  ],
+  "start_utc": "2026-12-10T03:43:23.412532+00:00",
+  "elapsed_ns": 12132177703,
+  "exit_code": 0,
+  "timed_out": false,
+  "source_unchanged": true,
+  "binary_unchanged": true,
+  "observer_unchanged": true,
+  "raw_sha256": "2ca34e5ff66261e954f53bb25f8883acac8969a9bc83988cfeb0bf8ffb6bee2b",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_lines": 15,
+  "load_average_after": [
+    2.9609375,
+    2.8681640625,
+    3.44775390625
+  ],
+  "qualification": "HOLD_NO_GO",
+  "production_activation": false
+}

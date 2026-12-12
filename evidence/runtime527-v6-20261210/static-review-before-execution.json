@@ -1,0 +1,16 @@
+{
+  "schema": "trnm-fresh-v6-static-review-6e512ffe-v1",
+  "method": "parse and hash only, no imports or model execution",
+  "source_commit": "da605300b1c8c6810b27805236e3aedb00a3c519",
+  "capsule_members_hash_verified": 14,
+  "same_members": 13,
+  "unchanged_test_method_asts": 32,
+  "only_ast_changes": {
+    "continuing_subword_prefix": null,
+    "end_of_word_suffix": null
+  },
+  "runner_function_class_ast_and_test_code_unchanged": true,
+  "new_tests_executed": 0,
+  "qualification": false,
+  "result": "FIXTURE_ONLY_DELTA_REVIEWED_NATIVE_REQUIRED"
+}

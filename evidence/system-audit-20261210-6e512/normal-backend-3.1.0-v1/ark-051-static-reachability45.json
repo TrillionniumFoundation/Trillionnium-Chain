@@ -1,0 +1,59 @@
+{
+  "advisory": {
+    "affected_function": "ark_crypto_primitives::merkle_tree::MultiPath::verify",
+    "blob": "ef3c27e85cdd094f1ed4be01777386a4500260b0",
+    "commit": "b6bd079d7ce4e1ea314929f0f34728f9a4bef488",
+    "patched": [
+      "0.5.1",
+      "0.6.1"
+    ],
+    "path": "crates/ark-crypto-primitives/RUSTSEC-2026-0664.md",
+    "repository": "RustSec/advisory-db"
+  },
+  "conclusion": "The actual new host/guest graph is patched0.5.1 and does not compile the affected merkle_tree module. This does not prove reachability absence for historical3.0.x graphs or upstream prebuilt r0vm.",
+  "feature_gate": {
+    "cfg_line": 28,
+    "module": "merkle_tree",
+    "source_sha256": "4b0a1f9452124f5075d346ef45cb108024fb5f2f4f9f7ade2ad2ec6ae9f65563"
+  },
+  "graphs": [
+    {
+      "dependency_path": [
+        "trnm-normal19-patched-receipt-verifier@0.1.0",
+        "risc0-groth16@3.0.6",
+        "ark-groth16@0.5.0",
+        "ark-crypto-primitives@0.5.1"
+      ],
+      "features": [
+        "merlin",
+        "snark",
+        "sponge",
+        "std"
+      ],
+      "kind": "host",
+      "merkle_tree_enabled": false,
+      "metadata_sha256": "459dd30d6d72412470c0c48b80daa113ce1b1e2ed226e11116cb369fe9dd0131",
+      "version": "0.5.1"
+    },
+    {
+      "dependency_path": [
+        "trnm-normal-risc0-310-ai39543@0.1.0",
+        "risc0-groth16@3.0.6",
+        "ark-groth16@0.5.0",
+        "ark-crypto-primitives@0.5.1"
+      ],
+      "features": [
+        "merlin",
+        "snark",
+        "sponge",
+        "std"
+      ],
+      "kind": "guest",
+      "merkle_tree_enabled": false,
+      "metadata_sha256": "1b0dd28898a0233499a9a523efd512f609d85db09c772b5aa913eb8625ba4782",
+      "version": "0.5.1"
+    }
+  ],
+  "schema": "TRNM-ARK-STATIC-REACHABILITY-NORMAL43",
+  "scope": "actual host and guest metadata, no exploitation or negative fixture execution"
+}

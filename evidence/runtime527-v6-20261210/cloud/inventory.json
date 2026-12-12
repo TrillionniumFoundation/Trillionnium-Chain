@@ -1,0 +1,114 @@
+{
+  "candidate_interpreters": [
+    {
+      "executable_bytes": 8025024,
+      "executable_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "exists": true,
+      "interpreter": {
+        "executable": "/usr/bin/python3.12",
+        "implementation": "CPython",
+        "libc": [
+          "glibc",
+          "2.39"
+        ],
+        "machine": "x86_64",
+        "real_executable": "/usr/bin/python3.12",
+        "stdlib": {
+          "ctypes": true,
+          "hashlib": true,
+          "resource": true,
+          "ssl": true,
+          "subprocess": true,
+          "venv": true,
+          "zlib": true
+        },
+        "version": [
+          3,
+          12,
+          3
+        ],
+        "version_text": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+      },
+      "path": "/usr/bin/python3.12",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"executable\": \"/usr/bin/python3.12\", \"implementation\": \"CPython\", \"libc\": [\"glibc\", \"2.39\"], \"machine\": \"x86_64\", \"real_executable\": \"/usr/bin/python3.12\", \"stdlib\": {\"ctypes\": true, \"hashlib\": true, \"resource\": true, \"ssl\": true, \"subprocess\": true, \"venv\": true, \"zlib\": true}, \"version\": [3, 12, 3], \"version_text\": \"3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]\"}\n"
+    },
+    {
+      "exists": false,
+      "path": "/usr/local/bin/python3.12"
+    },
+    {
+      "exists": false,
+      "path": "/opt/conda/bin/python3.12"
+    },
+    {
+      "executable_bytes": 6536120,
+      "executable_sha256": "dc9c6efba6e3583b8a2570140928b5278d8d39858dfcfe3792ca39daba7e045f",
+      "exists": true,
+      "interpreter": {
+        "executable": "/usr/bin/python3",
+        "implementation": "CPython",
+        "libc": [
+          "glibc",
+          "2.39"
+        ],
+        "machine": "x86_64",
+        "real_executable": "/usr/bin/python3.13",
+        "stdlib": {
+          "ctypes": true,
+          "hashlib": true,
+          "resource": true,
+          "ssl": true,
+          "subprocess": true,
+          "venv": true,
+          "zlib": true
+        },
+        "version": [
+          3,
+          13,
+          18
+        ],
+        "version_text": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]"
+      },
+      "path": "/usr/bin/python3",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"executable\": \"/usr/bin/python3\", \"implementation\": \"CPython\", \"libc\": [\"glibc\", \"2.39\"], \"machine\": \"x86_64\", \"real_executable\": \"/usr/bin/python3.13\", \"stdlib\": {\"ctypes\": true, \"hashlib\": true, \"resource\": true, \"ssl\": true, \"subprocess\": true, \"venv\": true, \"zlib\": true}, \"version\": [3, 13, 18], \"version_text\": \"3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\"}\n"
+    }
+  ],
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "default_executable": "/usr/bin/python3",
+  "default_python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "disk_free_bytes": 115552165888,
+  "elapsed_seconds": 0.261298279000016,
+  "full_runtime_compatibility_verified": false,
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "machine": "x86_64",
+  "maximum_wall_seconds": 25,
+  "model_tests_executed": false,
+  "observed_cpython312_x86_64_paths": [
+    "/usr/bin/python3.12"
+  ],
+  "observed_utc": "2026-12-10T13:29:05.315022+00:00",
+  "package_installed": false,
+  "qualification": false,
+  "schema": "trnm-runtime527-cloud-cpu312-inventory-v1",
+  "status": "READ_ONLY_INVENTORY_COMPLETE",
+  "tool_versions": [
+    {
+      "path": null,
+      "tool": "rustc"
+    },
+    {
+      "path": null,
+      "tool": "cargo"
+    }
+  ]
+}

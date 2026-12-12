@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3",
+    "scripts/ci/pq_chain_claim_guard.py"
+  ],
+  "cwd": "/workspace/scratch/a04fb8dfc74f/chain-integration",
+  "returncode": 0,
+  "seconds": 0.07031335000010586,
+  "stdout_sha256": "ecf29a0810aacc77d1b0702526d73e4854efd4c0e107cc1f10ef682f5aeb4ef5",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

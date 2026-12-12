@@ -1,0 +1,90 @@
+{
+  "schema": "trnm-cloud-revocation-evidence-review-v1",
+  "request_id": "trnm-ccee9c-revocation-dag01",
+  "provider_request_id": "hc-19b1753590878dc16ba1b1191366e1912b6518cf",
+  "provider": "colab",
+  "account": "qiqian",
+  "accelerator_requested": "cpu",
+  "adapter_job_id": "69870fad-9788-44dd-a61d-5c6695b03e7e",
+  "state": "COLLECTED",
+  "provider_terminal_state": "succeeded",
+  "compute_succeeded": true,
+  "owned_runtime_release_confirmed": true,
+  "capsule_sha256": "ec91b01ffd8f1980d9537e5a902504cd39c897d8de2456a54ae6d52a1285fa95",
+  "capsule_bytes": 66307,
+  "source_modules_verified": 5,
+  "artifact_and_log_files_verified": [
+    {
+      "name": "revocation_benchmark.csv",
+      "bytes": 4004,
+      "sha256": "04f9ad5ad4590256ade8caeca966cecb6ae9341cb3c2a9a7ca56d01c3c25c784"
+    },
+    {
+      "name": "revocation_report.json",
+      "bytes": 86419,
+      "sha256": "ff0c43ce35b9efb604940a55fcbdc41f85a495bb2f262caeee91f9e414bfd4c9"
+    },
+    {
+      "name": "revocation_tests.txt",
+      "bytes": 6162,
+      "sha256": "359841544873b046dc98476170330e558f64f23b67d1b24288d72b814da4c49f"
+    },
+    {
+      "name": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "stdout.log",
+      "bytes": 269,
+      "sha256": "91bf6a446b611a802a1548441bf7c0b13e22495ff0cc7879e7a585eb75a49414"
+    }
+  ],
+  "qualification_scope": "finite_reference_model_only",
+  "production_authority": false,
+  "final_use_authorized": false,
+  "actual_model_loading_qualified": false,
+  "duration_seconds": 14.669542695000018,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count_visible": 2,
+    "device_used": "host CPU",
+    "provider_identity": "not_asserted_by_this_script"
+  },
+  "unit_methods": {
+    "passed": 39,
+    "planned": 39,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "random_dags": 128,
+  "ancestry_matches": [
+    1536,
+    1536
+  ],
+  "linear_oracle_matches": [
+    1536,
+    1536
+  ],
+  "monotonic_matches": [
+    1536,
+    1536
+  ],
+  "benchmark_rows": [
+    18,
+    18
+  ],
+  "benchmark_measured_trials": [
+    54,
+    54
+  ],
+  "benchmark_warmup_trials": [
+    18,
+    18
+  ],
+  "verification_basis": "Original router run/terminal/ownership/release records and exact output hashes; not independent hardware or provider cryptographic attestation.",
+  "no_execute_replay": true,
+  "no_new_compute_task": true
+}

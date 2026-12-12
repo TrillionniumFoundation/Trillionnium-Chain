@@ -1,0 +1,1166 @@
+{
+  "schema": "trnm-dependabot-readonly-observation-v1",
+  "observed_at_utc": "2026-12-10T16:06:50.788575+00:00",
+  "argv": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "repos/TrillionniumFoundation/Trillionnium-Chain/dependabot/alerts?state=open&per_page=100"
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "1ea1c3fc7920a9394ce0be61dbec4bcfbbdbfefb63bf4b6bf8587f59569d8907",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "default_branch_platform_observation_only": true,
+  "candidate_graph_reachability_proved": false,
+  "alerts_changed": false,
+  "source_code_executed": false,
+  "count": 48,
+  "pagination_complete_for_first_page": true,
+  "alerts": [
+    {
+      "number": 69,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-5qxg-3g64-7g62",
+      "cve_id": "CVE-2026-144338",
+      "summary": "filelock: Shared-directory entries delay read-write locks beyond timeout",
+      "published_at": "2026-12-04T22:51:58Z",
+      "updated_at": "2026-12-04T22:52:04Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T14:03:30Z",
+      "alert_updated_at": "2026-12-08T14:03:30Z"
+    },
+    {
+      "number": 68,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-j77v-qg7h-37qr",
+      "cve_id": "CVE-2026-144387",
+      "summary": "filelock: SoftReadWriteLock timeout overrun on growing generation log",
+      "published_at": "2026-12-04T22:40:47Z",
+      "updated_at": "2026-12-04T22:40:47Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T13:43:39Z",
+      "alert_updated_at": "2026-12-08T13:43:39Z"
+    },
+    {
+      "number": 67,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-6hxh-7x44-pwfg",
+      "cve_id": "CVE-2026-144389",
+      "summary": "filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+      "published_at": "2026-12-04T22:38:32Z",
+      "updated_at": "2026-12-04T22:38:33Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T13:31:38Z",
+      "alert_updated_at": "2026-12-08T13:31:38Z"
+    },
+    {
+      "number": 66,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-jcqr-c9r9-vgjh",
+      "cve_id": "CVE-2026-144342",
+      "summary": "filelock: Read-only local account can stall strict lock acquisition on Windows",
+      "published_at": "2026-12-04T22:52:20Z",
+      "updated_at": "2026-12-04T22:53:20Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T13:20:16Z",
+      "alert_updated_at": "2026-12-08T13:20:16Z"
+    },
+    {
+      "number": 65,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-7mx6-8qvh-pvc4",
+      "cve_id": "CVE-2026-144382",
+      "summary": "filelock: Linux overflow UID can admit attacker-owned lock trees",
+      "published_at": "2026-12-04T22:50:36Z",
+      "updated_at": "2026-12-04T22:50:37Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T13:14:52Z",
+      "alert_updated_at": "2026-12-08T13:14:52Z"
+    },
+    {
+      "number": 64,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-gqj6-5294-r46r",
+      "cve_id": "CVE-2026-144381",
+      "summary": "filelock: Strict soft lock can chmod unrelated directory",
+      "published_at": "2026-12-04T22:50:04Z",
+      "updated_at": "2026-12-04T22:50:05Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T13:12:31Z",
+      "alert_updated_at": "2026-12-08T13:12:31Z"
+    },
+    {
+      "number": 63,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-fmp2-7mgr-gp5h",
+      "cve_id": "CVE-2026-144334",
+      "summary": "filelock: Planted Windows path prevents private soft-lock recovery",
+      "published_at": "2026-12-04T22:51:31Z",
+      "updated_at": "2026-12-04T22:51:31Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T13:09:24Z",
+      "alert_updated_at": "2026-12-08T13:09:24Z"
+    },
+    {
+      "number": 62,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-vggp-mrgc-7g8j",
+      "cve_id": "CVE-2026-144385",
+      "summary": "filelock: ReadWriteLock write holds overlap after WAL header race",
+      "published_at": "2026-12-04T22:41:08Z",
+      "updated_at": "2026-12-04T22:41:09Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T12:42:41Z",
+      "alert_updated_at": "2026-12-08T12:42:41Z"
+    },
+    {
+      "number": 61,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-x3f4-g3q6-f985",
+      "cve_id": "CVE-2026-144386",
+      "summary": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+      "published_at": "2026-12-04T22:43:14Z",
+      "updated_at": "2026-12-04T22:43:15Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T12:38:07Z",
+      "alert_updated_at": "2026-12-08T12:38:07Z"
+    },
+    {
+      "number": 60,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-v72p-9mx4-gh3c",
+      "cve_id": "CVE-2026-144352",
+      "summary": "filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+      "published_at": "2026-12-04T22:40:23Z",
+      "updated_at": "2026-12-04T22:40:24Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T12:37:17Z",
+      "alert_updated_at": "2026-12-08T12:37:17Z"
+    },
+    {
+      "number": 59,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-hjx8-83j4-9x3q",
+      "cve_id": "CVE-2026-144353",
+      "summary": "filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+      "published_at": "2026-12-04T22:44:03Z",
+      "updated_at": "2026-12-04T22:44:04Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T12:35:00Z",
+      "alert_updated_at": "2026-12-08T12:35:00Z"
+    },
+    {
+      "number": 58,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-8gxc-gmm5-cjc4",
+      "cve_id": "CVE-2026-144383",
+      "summary": "filelock: Failed async release can unlock under a later holder",
+      "published_at": "2026-12-04T22:21:11Z",
+      "updated_at": "2026-12-04T22:21:14Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T12:30:35Z",
+      "alert_updated_at": "2026-12-08T12:30:35Z"
+    },
+    {
+      "number": 57,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-22wc-j8c9-7gxg",
+      "cve_id": "CVE-2026-144395",
+      "summary": "filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+      "published_at": "2026-12-04T22:19:18Z",
+      "updated_at": "2026-12-04T22:19:19Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T12:28:58Z",
+      "alert_updated_at": "2026-12-08T12:28:58Z"
+    },
+    {
+      "number": 56,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-h4mc-mqxc-5vrm",
+      "cve_id": "CVE-2026-144384",
+      "summary": "filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+      "published_at": "2026-12-04T22:39:17Z",
+      "updated_at": "2026-12-04T22:39:19Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T12:25:07Z",
+      "alert_updated_at": "2026-12-08T12:25:07Z"
+    },
+    {
+      "number": 55,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-jw9g-h6rh-jp8v",
+      "cve_id": "CVE-2026-144393",
+      "summary": "filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+      "published_at": "2026-12-04T22:20:30Z",
+      "updated_at": "2026-12-04T22:20:31Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T11:40:00Z",
+      "alert_updated_at": "2026-12-08T11:40:00Z"
+    },
+    {
+      "number": 54,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-fff3-xpx8-wvvv",
+      "cve_id": "CVE-2026-144394",
+      "summary": "filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+      "published_at": "2026-12-04T22:19:41Z",
+      "updated_at": "2026-12-04T22:19:44Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T11:34:07Z",
+      "alert_updated_at": "2026-12-08T11:34:07Z"
+    },
+    {
+      "number": 53,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-8f2v-28m2-26xx",
+      "cve_id": "CVE-2026-144388",
+      "summary": "filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+      "published_at": "2026-12-04T22:22:32Z",
+      "updated_at": "2026-12-04T22:22:34Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T11:32:19Z",
+      "alert_updated_at": "2026-12-08T11:32:19Z"
+    },
+    {
+      "number": 52,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-q5j8-xrw5-8mhf",
+      "cve_id": "CVE-2026-144391",
+      "summary": "filelock: Writable strict sentinel can admit a soft lock beside its holder",
+      "published_at": "2026-12-04T22:21:35Z",
+      "updated_at": "2026-12-04T22:21:36Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T11:28:49Z",
+      "alert_updated_at": "2026-12-08T11:28:49Z"
+    },
+    {
+      "number": 51,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-f37p-fqrx-f498",
+      "cve_id": "CVE-2026-144392",
+      "summary": "filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+      "published_at": "2026-12-04T22:22:02Z",
+      "updated_at": "2026-12-04T22:22:04Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T11:25:50Z",
+      "alert_updated_at": "2026-12-08T11:25:50Z"
+    },
+    {
+      "number": 50,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-6w8w-m5rc-xhvp",
+      "cve_id": "CVE-2026-144403",
+      "summary": "filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+      "published_at": "2026-12-04T22:20:00Z",
+      "updated_at": "2026-12-04T22:20:04Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T11:23:29Z",
+      "alert_updated_at": "2026-12-08T11:23:29Z"
+    },
+    {
+      "number": 49,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-qhq2-c99f-cqjv",
+      "cve_id": "CVE-2026-144404",
+      "summary": "filelock: Read-only handles can strand strict lock claims on Windows",
+      "published_at": "2026-12-04T22:18:54Z",
+      "updated_at": "2026-12-04T22:18:56Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T11:14:02Z",
+      "alert_updated_at": "2026-12-08T11:14:02Z"
+    },
+    {
+      "number": 48,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-c7vg-7rqj-fjhq",
+      "cve_id": "CVE-2026-144340",
+      "summary": "filelock: Untrusted lock waits can stall release of private async locks",
+      "published_at": "2026-12-04T21:39:17Z",
+      "updated_at": "2026-12-04T21:39:17Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T10:38:23Z",
+      "alert_updated_at": "2026-12-08T10:38:23Z"
+    },
+    {
+      "number": 47,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-57mc-wxv7-332q",
+      "cve_id": "CVE-2026-144339",
+      "summary": "filelock: Read-handle oplock stalls unrelated async tasks on Windows",
+      "published_at": "2026-12-04T21:38:39Z",
+      "updated_at": "2026-12-04T21:38:41Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T10:33:59Z",
+      "alert_updated_at": "2026-12-08T10:33:59Z"
+    },
+    {
+      "number": 46,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-qg3h-xpfc-449f",
+      "cve_id": "CVE-2026-144336",
+      "summary": "filelock: Crafted lock database delays free ReadWriteLock acquisition",
+      "published_at": "2026-12-04T21:42:10Z",
+      "updated_at": "2026-12-04T21:42:12Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T10:29:44Z",
+      "alert_updated_at": "2026-12-08T10:29:44Z"
+    },
+    {
+      "number": 45,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-cx2x-xp53-fq3w",
+      "cve_id": "CVE-2026-144335",
+      "summary": "filelock: Failed async lock construction disables fork resets for other locks",
+      "published_at": "2026-12-04T21:41:46Z",
+      "updated_at": "2026-12-04T21:41:47Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T10:06:40Z",
+      "alert_updated_at": "2026-12-08T10:06:40Z"
+    },
+    {
+      "number": 44,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-f65c-c2qh-wf3m",
+      "cve_id": "CVE-2026-144333",
+      "summary": "filelock: Planted claims delay bounded StrictSoftFileLock acquires",
+      "published_at": "2026-12-04T21:41:17Z",
+      "updated_at": "2026-12-04T21:41:18Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 4.3.0",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-08T09:44:29Z",
+      "alert_updated_at": "2026-12-08T09:44:29Z"
+    },
+    {
+      "number": 43,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-386w-3w6q-9c53",
+      "cve_id": "CVE-2026-144405",
+      "summary": "FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+      "published_at": "2026-12-04T22:16:18Z",
+      "updated_at": "2026-12-04T22:16:18Z",
+      "advisory_url": null,
+      "vulnerable_version_range": ">= 3.13.2, <= 4.2.11",
+      "first_patched_version": {
+        "identifier": "4.2.12"
+      },
+      "alert_created_at": "2026-12-08T03:51:09Z",
+      "alert_updated_at": "2026-12-08T03:51:09Z"
+    },
+    {
+      "number": 42,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-69rv-9gxw-r2jh",
+      "cve_id": "CVE-2026-144351",
+      "summary": "filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+      "published_at": "2026-12-04T22:42:51Z",
+      "updated_at": "2026-12-04T22:42:52Z",
+      "advisory_url": null,
+      "vulnerable_version_range": ">= 4.2.1, <= 4.2.12",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-07T01:44:21Z",
+      "alert_updated_at": "2026-12-07T01:44:21Z"
+    },
+    {
+      "number": 41,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-gvhc-qmqx-22pq",
+      "cve_id": "CVE-2026-144350",
+      "summary": "filelock: SoftFileLock recovery can admit two holders through a live break name",
+      "published_at": "2026-12-04T22:42:12Z",
+      "updated_at": "2026-12-04T22:42:12Z",
+      "advisory_url": null,
+      "vulnerable_version_range": ">= 4.2.1, <= 4.2.12",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-07T01:39:19Z",
+      "alert_updated_at": "2026-12-07T01:39:19Z"
+    },
+    {
+      "number": 40,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "pip",
+        "name": "filelock"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-jcf5-mpj4-xfg8",
+      "cve_id": "CVE-2026-144349",
+      "summary": "filelock: ReadWriteLock can remove unrelated empty directories",
+      "published_at": "2026-12-04T21:37:56Z",
+      "updated_at": "2026-12-04T21:37:57Z",
+      "advisory_url": null,
+      "vulnerable_version_range": ">= 4.2.1, <= 4.2.12",
+      "first_patched_version": {
+        "identifier": "4.3.0"
+      },
+      "alert_created_at": "2026-12-06T23:07:58Z",
+      "alert_updated_at": "2026-12-06T23:07:58Z"
+    },
+    {
+      "number": 39,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "rsa"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-c38w-74pg-36hr",
+      "cve_id": "CVE-2023-49092",
+      "summary": "Marvin Attack: potential key recovery through timing sidechannels",
+      "published_at": "2023-11-28T23:28:27Z",
+      "updated_at": "2026-12-04T16:58:59Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.10.0",
+      "first_patched_version": {
+        "identifier": "0.10.0"
+      },
+      "alert_created_at": "2026-12-06T15:58:10Z",
+      "alert_updated_at": "2026-12-06T15:58:10Z"
+    },
+    {
+      "number": 38,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_batch/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "rsa"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-c38w-74pg-36hr",
+      "cve_id": "CVE-2023-49092",
+      "summary": "Marvin Attack: potential key recovery through timing sidechannels",
+      "published_at": "2023-11-28T23:28:27Z",
+      "updated_at": "2026-12-04T16:58:59Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.10.0",
+      "first_patched_version": {
+        "identifier": "0.10.0"
+      },
+      "alert_created_at": "2026-12-06T15:58:10Z",
+      "alert_updated_at": "2026-12-06T15:58:10Z"
+    },
+    {
+      "number": 37,
+      "state": "open",
+      "manifest_path": "evidence/pon-w1-join-diagnostic-20261105/tool/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "rsa"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-c38w-74pg-36hr",
+      "cve_id": "CVE-2023-49092",
+      "summary": "Marvin Attack: potential key recovery through timing sidechannels",
+      "published_at": "2023-11-28T23:28:27Z",
+      "updated_at": "2026-12-04T16:58:59Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.10.0",
+      "first_patched_version": {
+        "identifier": "0.10.0"
+      },
+      "alert_created_at": "2026-12-06T15:58:09Z",
+      "alert_updated_at": "2026-12-06T15:58:09Z"
+    },
+    {
+      "number": 36,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "direct",
+      "package": {
+        "ecosystem": "pip",
+        "name": "transformers"
+      },
+      "severity": "high",
+      "ghsa_id": "GHSA-x9r9-c232-4q39",
+      "cve_id": "CVE-2026-80047",
+      "summary": "Hugging Face Transformers downloads custom generation code before trust consent",
+      "published_at": "2026-09-01T15:31:13Z",
+      "updated_at": "2026-09-30T23:40:29Z",
+      "advisory_url": null,
+      "vulnerable_version_range": ">= 4.49.0, <= 5.8.1",
+      "first_patched_version": null,
+      "alert_created_at": "2026-11-15T15:27:45Z",
+      "alert_updated_at": "2026-11-15T15:27:45Z"
+    },
+    {
+      "number": 35,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "direct",
+      "package": {
+        "ecosystem": "pip",
+        "name": "transformers"
+      },
+      "severity": "high",
+      "ghsa_id": "GHSA-xrqw-3rrv-vx5w",
+      "cve_id": "CVE-2026-9856",
+      "summary": "Transformers save_pretrained path traversal allows arbitrary file writes through chat template names",
+      "published_at": "2026-08-02T18:30:20Z",
+      "updated_at": "2026-09-01T18:58:09Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 5.10.0",
+      "first_patched_version": {
+        "identifier": "5.10.0"
+      },
+      "alert_created_at": "2026-11-15T15:27:45Z",
+      "alert_updated_at": "2026-11-15T15:27:45Z"
+    },
+    {
+      "number": 34,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "direct",
+      "package": {
+        "ecosystem": "pip",
+        "name": "transformers"
+      },
+      "severity": "high",
+      "ghsa_id": "GHSA-fgcw-684q-jj6r",
+      "cve_id": "CVE-2026-5241",
+      "summary": "huggingface/transformers: Arbitrary Code Execution During Model Initialization in the LightGlue Model Loading Path",
+      "published_at": "2026-06-03T15:30:43Z",
+      "updated_at": "2026-07-21T12:33:27Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 5.5.0",
+      "first_patched_version": {
+        "identifier": "5.5.0"
+      },
+      "alert_created_at": "2026-11-15T15:27:45Z",
+      "alert_updated_at": "2026-11-15T15:27:45Z"
+    },
+    {
+      "number": 33,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "direct",
+      "package": {
+        "ecosystem": "pip",
+        "name": "transformers"
+      },
+      "severity": "high",
+      "ghsa_id": "GHSA-29pf-2h5f-8g72",
+      "cve_id": "CVE-2026-4372",
+      "summary": "HuggingFace transformers vulnerable to remote code execution",
+      "published_at": "2026-05-26T13:30:33Z",
+      "updated_at": "2026-07-01T18:00:11Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 5.3.0",
+      "first_patched_version": {
+        "identifier": "5.3.0"
+      },
+      "alert_created_at": "2026-11-15T15:27:45Z",
+      "alert_updated_at": "2026-11-15T15:27:45Z"
+    },
+    {
+      "number": 32,
+      "state": "open",
+      "manifest_path": "scripts/ci/model-runtime-cpu-requirements.txt",
+      "dependency_scope": "runtime",
+      "relationship": "direct",
+      "package": {
+        "ecosystem": "pip",
+        "name": "transformers"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-69w3-r845-3855",
+      "cve_id": "CVE-2026-1839",
+      "summary": "HuggingFace Transformers allows for arbitrary code execution in the `Trainer` class",
+      "published_at": "2026-04-07T06:30:28Z",
+      "updated_at": "2026-04-08T00:17:59Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 5.0.0rc3",
+      "first_patched_version": {
+        "identifier": "5.0.0rc3"
+      },
+      "alert_created_at": "2026-11-15T15:27:44Z",
+      "alert_updated_at": "2026-11-15T15:27:44Z"
+    },
+    {
+      "number": 31,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "ruint"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-9fjq-45qv-pcm7",
+      "cve_id": null,
+      "summary": "ruint affected by unsoundness of safe `reciprocal_mg10`",
+      "published_at": "2025-12-26T18:55:53Z",
+      "updated_at": "2025-12-26T18:55:55Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "<= 1.17.0",
+      "first_patched_version": null,
+      "alert_created_at": "2026-11-15T15:27:44Z",
+      "alert_updated_at": "2026-11-15T15:27:44Z"
+    },
+    {
+      "number": 30,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "tracing-subscriber"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-xwfj-jgwm-7wp5",
+      "cve_id": "CVE-2025-58160",
+      "summary": " Tracing logging user input may result in poisoning logs with ANSI escape sequences",
+      "published_at": "2025-08-29T20:33:56Z",
+      "updated_at": "2025-09-02T16:35:52Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.3.20",
+      "first_patched_version": {
+        "identifier": "0.3.20"
+      },
+      "alert_created_at": "2026-11-15T15:27:44Z",
+      "alert_updated_at": "2026-11-15T15:27:44Z"
+    },
+    {
+      "number": 29,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "ruint"
+      },
+      "severity": "medium",
+      "ghsa_id": "GHSA-9fjq-45qv-pcm7",
+      "cve_id": null,
+      "summary": "ruint affected by unsoundness of safe `reciprocal_mg10`",
+      "published_at": "2025-12-26T18:55:53Z",
+      "updated_at": "2025-12-26T18:55:55Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "<= 1.17.0",
+      "first_patched_version": null,
+      "alert_created_at": "2026-11-15T15:27:44Z",
+      "alert_updated_at": "2026-11-15T15:27:44Z"
+    },
+    {
+      "number": 28,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "tracing-subscriber"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-xwfj-jgwm-7wp5",
+      "cve_id": "CVE-2025-58160",
+      "summary": " Tracing logging user input may result in poisoning logs with ANSI escape sequences",
+      "published_at": "2025-08-29T20:33:56Z",
+      "updated_at": "2025-09-02T16:35:52Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.3.20",
+      "first_patched_version": {
+        "identifier": "0.3.20"
+      },
+      "alert_created_at": "2026-11-15T15:27:44Z",
+      "alert_updated_at": "2026-11-15T15:27:44Z"
+    },
+    {
+      "number": 27,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "tracing-subscriber"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-xwfj-jgwm-7wp5",
+      "cve_id": "CVE-2025-58160",
+      "summary": " Tracing logging user input may result in poisoning logs with ANSI escape sequences",
+      "published_at": "2025-08-29T20:33:56Z",
+      "updated_at": "2025-09-02T16:35:52Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.3.20",
+      "first_patched_version": {
+        "identifier": "0.3.20"
+      },
+      "alert_created_at": "2026-11-15T15:27:44Z",
+      "alert_updated_at": "2026-11-15T15:27:44Z"
+    },
+    {
+      "number": 26,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "tracing-subscriber"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-xwfj-jgwm-7wp5",
+      "cve_id": "CVE-2025-58160",
+      "summary": " Tracing logging user input may result in poisoning logs with ANSI escape sequences",
+      "published_at": "2025-08-29T20:33:56Z",
+      "updated_at": "2025-09-02T16:35:52Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.3.20",
+      "first_patched_version": {
+        "identifier": "0.3.20"
+      },
+      "alert_created_at": "2026-11-15T15:27:44Z",
+      "alert_updated_at": "2026-11-15T15:27:44Z"
+    },
+    {
+      "number": 25,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "tracing-subscriber"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-xwfj-jgwm-7wp5",
+      "cve_id": "CVE-2025-58160",
+      "summary": " Tracing logging user input may result in poisoning logs with ANSI escape sequences",
+      "published_at": "2025-08-29T20:33:56Z",
+      "updated_at": "2025-09-02T16:35:52Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.3.20",
+      "first_patched_version": {
+        "identifier": "0.3.20"
+      },
+      "alert_created_at": "2026-11-15T15:27:43Z",
+      "alert_updated_at": "2026-11-15T15:27:43Z"
+    },
+    {
+      "number": 24,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_batch/methods/guest/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "tracing-subscriber"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-xwfj-jgwm-7wp5",
+      "cve_id": "CVE-2025-58160",
+      "summary": " Tracing logging user input may result in poisoning logs with ANSI escape sequences",
+      "published_at": "2025-08-29T20:33:56Z",
+      "updated_at": "2025-09-02T16:35:52Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.3.20",
+      "first_patched_version": {
+        "identifier": "0.3.20"
+      },
+      "alert_created_at": "2026-11-15T15:27:43Z",
+      "alert_updated_at": "2026-11-15T15:27:43Z"
+    },
+    {
+      "number": 23,
+      "state": "open",
+      "manifest_path": "formal/pon-nakamoto-v1/w1_batch/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "tracing-subscriber"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-xwfj-jgwm-7wp5",
+      "cve_id": "CVE-2025-58160",
+      "summary": " Tracing logging user input may result in poisoning logs with ANSI escape sequences",
+      "published_at": "2025-08-29T20:33:56Z",
+      "updated_at": "2025-09-02T16:35:52Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.3.20",
+      "first_patched_version": {
+        "identifier": "0.3.20"
+      },
+      "alert_created_at": "2026-11-15T15:27:43Z",
+      "alert_updated_at": "2026-11-15T15:27:43Z"
+    },
+    {
+      "number": 22,
+      "state": "open",
+      "manifest_path": "evidence/pon-w1-join-diagnostic-20261105/tool/Cargo.lock",
+      "dependency_scope": "runtime",
+      "relationship": "unknown",
+      "package": {
+        "ecosystem": "rust",
+        "name": "tracing-subscriber"
+      },
+      "severity": "low",
+      "ghsa_id": "GHSA-xwfj-jgwm-7wp5",
+      "cve_id": "CVE-2025-58160",
+      "summary": " Tracing logging user input may result in poisoning logs with ANSI escape sequences",
+      "published_at": "2025-08-29T20:33:56Z",
+      "updated_at": "2025-09-02T16:35:52Z",
+      "advisory_url": null,
+      "vulnerable_version_range": "< 0.3.20",
+      "first_patched_version": {
+        "identifier": "0.3.20"
+      },
+      "alert_created_at": "2026-11-15T15:27:42Z",
+      "alert_updated_at": "2026-11-15T15:27:42Z"
+    }
+  ]
+}

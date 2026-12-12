@@ -1,0 +1,20 @@
+{
+  "base": "97fac0fd3fc37bc971be6341bfebd8cd4b070847",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_pq_lifetime_current_v2",
+    "test_pq_lifetime_composition",
+    "test_pq_chain_claim_guard",
+    "test_hash_use_contract",
+    "test_pq_lifetime_budget",
+    "test_pq_root_dependency_register"
+  ],
+  "returncode": 1,
+  "seconds": 2.7362313009999752,
+  "dirty_candidate": true,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "9baa56a94c3a2fd9ee1fe33b787dcd4e7f3f3d9bdcac5f8a68765acf0f2ccff4"
+}

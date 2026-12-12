@@ -1,0 +1,22 @@
+{
+  "patch_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"3ec377049197dc54a53769471a0d57ef26d907d865d5d70083f5a52215807a08\",\"size\":79003,\"version\":\"66306:27078401:79003:1796874758511926901:1796874758514439309\",\"written\":79003}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-u\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1796874772542,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25e15203e-10ced-9c8\",\n    \"idempotency_key\": \"chain-complete-strong-v3-targeted-20261209-a04f-review02-3ec37704\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25e15203e-10ced-9c8\",\n    \"request_digest\": \"28b1fa773d8c57882a34aa04e1d6398637857a766e86dcf082c2108d855df607\",\n    \"request_fingerprint\": 2932400222435563400,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25e15203e-10ced-9c8\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25e15203e-10ced-9c8\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "bytes": 562954,
+  "file_count": 59,
+  "files": [
+    {
+      "bytes": 4885,
+      "path": "audit/dependencies/runtime527/RUNTIME527_ACTIVE_ENTRY_AND_TRUST_BOUNDARY_ZH.md",
+      "sha256": "f851ec9b47be1b5905563203ff901c9a3f07d50f7a556bf90404e988e3b413f2"
+    },
+    {
+      "bytes": 3924,
+      "path": "audit/dependencies/runtime527/acquisition/FAILED_RUNTIME527_V3_TRANSFER_ZH.md",
+      "sha256": "5781f3a77e1c76bb9e86dfec0647aab969ea162a23c6643d129a6e0eff0ca875"
+    },
+    {
+      "bytes": 4296,
+      "path": "audit/dependencies/runtime527/acquisition/RUNTIME527_V3_REVIEW_MANIFEST.json",
+      "sha256": "346199c1b9a532c83713279985f6333d24e9e4d51639308a5e046282aee4effc"
+    },
+    {
+      "bytes": 7903,
+      "path": "audit/dependencies/runtime527/acquisition/RUNTIME527_V3_REVIEW_ZH.md",
+      "sha256": "240c59f3cd6892d7fe6513e0fca0c0a722af443d897b6faf90294b652378d8e2"
+    },
+    {
+      "bytes": 20340,
+      "path": "audit/dependencies/runtime527/acquisition/acquire_runtime527_ai395_v3_once.py",
+      "sha256": "505f0e9ce8c97e6225b74d5720e6188e89f8040de54ca97ad1976135647755da"
+    },
+    {
+      "bytes": 17611,
+      "path": "audit/dependencies/runtime527/acquisition/colab-cpu312-inventory-01-collect02-receipts.json",
+      "sha256": "f4d8b251d691015d4ebf5596fa8dc7029eaecc0be0e2e98d9431788de498fe9f"
+    },
+    {
+      "bytes": 733,
+      "path": "audit/dependencies/runtime527/acquisition/colab-cpu312-inventory-01-collect02-status-final.json",
+      "sha256": "848fa5571fd38534d374c71e855440a85bf349aa224881c563c9357542f4c1a1"
+    },
+    {
+      "bytes": 17514,
+      "path": "audit/dependencies/runtime527/acquisition/colab-cpu312-inventory-01-inspect02-receipts.json",
+      "sha256": "dab7344882bf8779bc39fde9df27d90215cddcfd7065c85392d7cd842e1e13a3"
+    },
+    {
+      "bytes": 13340,
+      "path": "audit/dependencies/runtime527/acquisition/kaggle-filelock442-02-inspect06-receipts.json",
+      "sha256": "0209460f9cd34ffebcbbb68c64161515c550437dc7faa4dd8bae45b98f03159e"
+    },
+    {
+      "bytes": 5958,
+      "path": "audit/dependencies/runtime527/acquisition/offline_cache_helpers.py",
+      "sha256": "df7032e9302d39e293635a8d44b7c90b96be4e3692e6b400962cb89f7324c3a2"
+    },
+    {
+      "bytes": 2225,
+      "path": "audit/dependencies/runtime527/acquisition/prepare_runtime527_acquisition_v3_once.py",
+      "sha256": "ab1ab3f52ddf92e4dfd632046336611869173264ec4dfa62e5923ac37aa0eb1a"
+    },
+    {
+      "bytes": 6754,
+      "path": "audit/dependencies/runtime527/acquisition/reconciliation-unsupported-json-flag-receipts.json",
+      "sha256": "bc1e905d16992d197c88ea9963921c041accb98d344b242d916904594ba5e7bc"
+    },
+    {
+      "bytes": 6048,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/ARCHIVE_LOCATOR.json",
+      "sha256": "e8bce6857555dba7ea7f015f802d1bdbf99140caf8a66260cd884a7c44174f64"
+    },
+    {
+      "bytes": 3376,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/RUNTIME527_V3_REVIEW_MANIFEST.json",
+      "sha256": "5280e064df1533f288d3593f1a5574a0a94f2c400571bc2242f40b0061b82117"
+    },
+    {
+      "bytes": 7260,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/RUNTIME527_V3_REVIEW_ZH.md",
+      "sha256": "005f2c882c22c337ebc44493cf1ee3d7aad567bc617092fff89690e20dac7081"
+    },
+    {
+      "bytes": 20350,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/acquire_runtime527_ai395_v3_once.py",
+      "sha256": "2c9e5e8953596a96097d922a7de8790870b5e1ef852b204692591c9b6472b473"
+    },
+    {
+      "bytes": 5958,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/offline_cache_helpers.py",
+      "sha256": "df7032e9302d39e293635a8d44b7c90b96be4e3692e6b400962cb89f7324c3a2"
+    },
+    {
+      "bytes": 2225,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/prepare_runtime527_acquisition_v3_once.py",
+      "sha256": "9fdcd012471ca00f31a6a4f3b7148dc3bcabb6a030363d9b11419c0ed48a5bea"
+    },
+    {
+      "bytes": 26679,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/run_runtime527_cpu312_offline_v3_once.py",
+      "sha256": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"
+    },
+    {
+      "bytes": 22421,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/runtime527-acquisition-native-v3-input.json",
+      "sha256": "4186c3b3a81631b3c30baa2fb78b6ea4315554a0fa2dae25b36bff5d44478d47"
+    },
+    {
+      "bytes": 18239,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/runtime527-acquisition-offline-v3-proposal.json",
+      "sha256": "57fb1f275bff68ddd6291750718d666305a332917b9d6a67132b1c88829f7561"
+    },
+    {
+      "bytes": 57776,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/runtime527-acquisition-preparation-v3-capsule.json",
+      "sha256": "84339e94b465b577dcedd9c288f9ff13c4600eb99cccb1524fdd159843a6675e"
+    },
+    {
+      "bytes": 486,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/runtime527-local-transport-controls.json",
+      "sha256": "a9c1eeb0644bb13e89217c9e2a1ed45a3b2404e10494f7142225214ac64eb666"
+    },
+    {
+      "bytes": 4589,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/runtime527-offline-cpu312-x86_64-requirements.txt",
+      "sha256": "f90b011d0eba55e11c42a7f42400caed32715c865ad57235214e92e5c87e251a"
+    },
+    {
+      "bytes": 16254,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/runtime527-v2-to-offline-v3-runner.diff",
+      "sha256": "8d601c5b64b6d736a33395966c0d3eef27718e4f5ef96142e1c49e78d4eb9ac1"
+    },
+    {
+      "bytes": 461,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/runtime527-v3-ai395-private-targets-readonly.json",
+      "sha256": "f8596dfb6725a4dfd24e3bfae3f961c45de91b38c739fa4f79be0a49f6825010"
+    },
+    {
+      "bytes": 13420,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/runtime527-v3-complete-47-payloads.csv",
+      "sha256": "98b8a366a22f5ea76a6d0819701984d7c0de57d7312633d9f73eaeeb0fdde0b0"
+    },
+    {
+      "bytes": 879,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/runtime527-v3-rog-private-targets-readonly.json",
+      "sha256": "d640c60cb7bc07bbe4c1d0dddc8ced1e0fd392536175aea77c2d401af355a909"
+    },
+    {
+      "bytes": 8775,
+      "path": "audit/dependencies/runtime527/acquisition/review-before-redirect-rejection/test_runtime527_acquisition_controls.py",
+      "sha256": "2dfff1a7778c03f5a95e63ea5c4780681d146173c49bcc8379415950e51b4035"
+    },
+    {
+      "bytes": 26679,
+      "path": "audit/dependencies/runtime527/acquisition/run_runtime527_cpu312_offline_v3_once.py",
+      "sha256": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"
+    },
+    {
+      "bytes": 22421,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-native-v3-input.json",
+      "sha256": "4186c3b3a81631b3c30baa2fb78b6ea4315554a0fa2dae25b36bff5d44478d47"
+    },
+    {
+      "bytes": 18474,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-offline-v3-proposal.json",
+      "sha256": "fe9b097753a4f8d160ff3e12e69573336a433b41623f0f0b6638caac0022e69f"
+    },
+    {
+      "bytes": 57760,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-preparation-v3-capsule.json",
+      "sha256": "0514a5ebf67dd86d8cbefea94607c783f8ce15285106473bd988f07888613121"
+    },
+    {
+      "bytes": 487,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-local-transport-controls.json",
+      "sha256": "431b762d5bd2689f149489a3063ced764074b4ec7d6143818344cc091570f1e0"
+    },
+    {
+      "bytes": 4589,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-offline-cpu312-x86_64-requirements.txt",
+      "sha256": "f90b011d0eba55e11c42a7f42400caed32715c865ad57235214e92e5c87e251a"
+    },
+    {
+      "bytes": 2149,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-redirect-controls-command-output.log",
+      "sha256": "900e099dcd60d1dafb35574913a8232d13d30f5e20d362550d0b4f64ca35e3b9"
+    },
+    {
+      "bytes": 2322,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-redirect-controls-command-receipt.json",
+      "sha256": "c414575ef93e3843e7984a2014c554d374ae977ada399dc9a4cd35a5ebbf1039"
+    },
+    {
+      "bytes": 2751,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-redirect-rejection-delta.diff",
+      "sha256": "4420f3195990c2231817db9db059562c35b89d057ddb6af0ae25daa767fb7cc0"
+    },
+    {
+      "bytes": 2364,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-redirect-rejection-freeze.json",
+      "sha256": "6b42f7c39cd3a7b762a4fe321bea4bb6fe179d3e4fde85413a97f6e1947c4c37"
+    },
+    {
+      "bytes": 16254,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-v2-to-offline-v3-runner.diff",
+      "sha256": "8d601c5b64b6d736a33395966c0d3eef27718e4f5ef96142e1c49e78d4eb9ac1"
+    },
+    {
+      "bytes": 461,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-v3-ai395-private-targets-readonly.json",
+      "sha256": "f8596dfb6725a4dfd24e3bfae3f961c45de91b38c739fa4f79be0a49f6825010"
+    },
+    {
+      "bytes": 13420,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-v3-complete-47-payloads.csv",
+      "sha256": "98b8a366a22f5ea76a6d0819701984d7c0de57d7312633d9f73eaeeb0fdde0b0"
+    },
+    {
+      "bytes": 879,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-v3-rog-private-targets-readonly.json",
+      "sha256": "d640c60cb7bc07bbe4c1d0dddc8ced1e0fd392536175aea77c2d401af355a909"
+    },
+    {
+      "bytes": 1429,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-v3-transfer-failure-verified.json",
+      "sha256": "be72446f119975c1a0ad0830ac02038992cbbd7e2f85bcf26ef904f73e28067a"
+    },
+    {
+      "bytes": 9462,
+      "path": "audit/dependencies/runtime527/acquisition/test_runtime527_acquisition_controls.py",
+      "sha256": "a4232fad97b5e96944b45dd686cdb4409fe155fa4294a1ebd7bddffce10572d0"
+    },
+    {
+      "bytes": 1606,
+      "path": "audit/dependencies/runtime527/acquisition/v3-empty-input-receipts.json",
+      "sha256": "203c1358242cdf2e97b5de47e57014b3a3c5807ff1f5ed8e943674e331a69bcb"
+    },
+    {
+      "bytes": 1341,
+      "path": "audit/dependencies/runtime527/acquisition/v3-empty-input-start.json",
+      "sha256": "73ae5688cc2dc8785949b9dc73ba9289be81ba614f5840db697ff0c7817dc505"
+    },
+    {
+      "bytes": 538,
+      "path": "audit/dependencies/runtime527/acquisition/v3-partial-destination-after-timeout.json",
+      "sha256": "bfc2730dac48dff7c2153547ff4eee031632ecf261d028f79e939aabd59e35d4"
+    },
+    {
+      "bytes": 594,
+      "path": "audit/dependencies/runtime527/acquisition/v3-partial-source-after-timeout.json",
+      "sha256": "69dfc58f57530a8ef205f2bcc8cc35be333657f3fd40d1aad97ce6ac7028af9e"
+    },
+    {
+      "bytes": 594,
+      "path": "audit/dependencies/runtime527/acquisition/v3-partial-source-before.json",
+      "sha256": "69dfc58f57530a8ef205f2bcc8cc35be333657f3fd40d1aad97ce6ac7028af9e"
+    },
+    {
+      "bytes": 3255,
+      "path": "audit/dependencies/runtime527/acquisition/v3-stage01-prepare-start.json",
+      "sha256": "bd0f744141f3281a7aaa0da4501ec8d4098bd8d96b4481cd8d3208c404b8d150"
+    },
+    {
+      "bytes": 731,
+      "path": "audit/dependencies/runtime527/acquisition/v3-stage01-prepare-status.json",
+      "sha256": "58d091b6af3093c66650d6a5fb16ccdd270d867bb507641002a09e49ce6c82f9"
+    },
+    {
+      "bytes": 46882,
+      "path": "audit/dependencies/runtime527/acquisition/v3-stage01-prepared-source-collection.json",
+      "sha256": "3290dd5c2749fe2b3fa47d179bde804f3245fbe30c865be89611c154e85754ac"
+    },
+    {
+      "bytes": 249,
+      "path": "audit/dependencies/runtime527/acquisition/v3-stage01-verified.json",
+      "sha256": "95ae4ebbf61539501a4f911a98465a601e6e60533151dbfc068d502bb422d85b"
+    },
+    {
+      "bytes": 728,
+      "path": "audit/dependencies/runtime527/acquisition/v3-stage02-copy-partial-observation03.json",
+      "sha256": "87c1a72b0e1ae78b66b2b2d47443a8517f8f74e5e7e393a3a83f56a9fed132b2"
+    },
+    {
+      "bytes": 319,
+      "path": "audit/dependencies/runtime527/acquisition/v3-stage02-copy-partial-output-final.json",
+      "sha256": "ccf00011682527901dc07554ab160eb4c516c1514a1140782c19feeb482181c9"
+    },
+    {
+      "bytes": 1424,
+      "path": "audit/dependencies/runtime527/acquisition/v3-stage02-copy-partial-start.json",
+      "sha256": "762e1d7d8e9f0c118c40d3d04e601daf2a9c44a9950bcaa89ea876bac5088a46"
+    },
+    {
+      "bytes": 728,
+      "path": "audit/dependencies/runtime527/acquisition/v3-stage02-copy-partial-status-final.json",
+      "sha256": "87c1a72b0e1ae78b66b2b2d47443a8517f8f74e5e7e393a3a83f56a9fed132b2"
+    },
+    {
+      "bytes": 1385,
+      "path": "audit/dependencies/runtime527/runtime527-active-entry-source-map.json",
+      "sha256": "0071eb183163d5bfb1fb6d7d61aa4590583754064e532ab09a99a9cc581290bd"
+    }
+  ],
+  "large_payloads_included": false,
+  "native_model_tests_run": 0,
+  "qualification": false,
+  "schema": "trnm-runtime527-v3-transfer-failure-publish-manifest-v1",
+  "status": "STOPPED_AFTER_STAGE2_TIMEOUT",
+  "workflow_id": "trnm-a04fb8df-runtime527-offline-cpu312-03"
+}

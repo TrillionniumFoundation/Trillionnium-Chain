@@ -1,0 +1,21 @@
+{
+  "schema": "trnm-provider-v3-ordinary-control-ids-v1",
+  "count": 13,
+  "unique_test_ids": [
+    "test_pq_source_provider_candidate_v3.GitObjectControls.test_absent_committed_path_is_not_filled_from_working_tree",
+    "test_pq_source_provider_candidate_v3.GitObjectControls.test_immutable_revision_can_be_read_after_head_moves",
+    "test_pq_source_provider_candidate_v3.GitObjectControls.test_new_commit_requires_a_new_head_observation",
+    "test_pq_source_provider_candidate_v3.GitObjectControls.test_read_uses_actual_commit_even_when_working_file_changes",
+    "test_pq_source_provider_candidate_v3.LockAndCoverageControls.test_complete_owner_coverage_includes_names_without_pq_prefix",
+    "test_pq_source_provider_candidate_v3.LockAndCoverageControls.test_current_pq_named_source_cannot_be_omitted",
+    "test_pq_source_provider_candidate_v3.LockAndCoverageControls.test_full_lock_keeps_unselected_packages_and_disambiguated_versions",
+    "test_pq_source_provider_candidate_v3.LockAndCoverageControls.test_missing_covered_directory_is_not_silently_skipped",
+    "test_pq_source_provider_candidate_v3.LockAndCoverageControls.test_unresolved_lock_reference_has_no_inferred_package",
+    "test_pq_source_provider_candidate_v3.ResolvedFeatureControls.test_actual_provider_identity_must_match_official_archive_checksum",
+    "test_pq_source_provider_candidate_v3.ResolvedFeatureControls.test_declared_zeroize_without_resolved_zeroize_is_not_accepted",
+    "test_pq_source_provider_candidate_v3.ResolvedFeatureControls.test_metadata_requires_resolve_graph_instead_of_package_declarations_only",
+    "test_pq_source_provider_candidate_v3.ResolvedFeatureControls.test_target_filtered_metadata_does_not_drop_full_lock_inventory"
+  ],
+  "source_identity_checked_against_ast": true,
+  "raw_result_sha256": "8ce89ec1341be572f6537f9b041c484886cb80b75bb9deb3ca52b86a78b00557"
+}

@@ -1,4 +1,4 @@
-name: PoN W1 QROM closure observations
+name: PoN W1 QROM closure observations (current V5)
 on:
   pull_request:
     paths:
@@ -8,6 +8,11 @@ on:
       - scripts/w1_*.c
       - scripts/ci/**
       - scripts/project-preflight.sh
+      - tests/fixtures/w1-lifetime-historical-7150/**
+      - docs/specs/w1-lifetime-current-source-v3.md
+      - docs/specs/w1-qrom-closure-current-v3.md
+      - docs/specs/w1-qrom-closure-current-v4.md
+      - docs/specs/serde-source-evidence-ownership-v1.md
       - evidence/pon-w1-*/**
       - evidence/pq-live-retry-20261111-fa62381e/**
       - evidence/pon-quantum-lifetime-20261111-e464/**
@@ -177,7 +182,7 @@ jobs:
           path: ${{ env.W1_CLOSURE_OUT }}/
           if-no-files-found: error
   closure:
-    name: W1 QROM current closure (${{ matrix.source }}, x64)
+    name: W1 QROM current V5 closure (${{ matrix.source }}, x64)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -185,7 +190,7 @@ jobs:
       matrix:
         source: [head, prospective-merge]
     env:
-      W1_CLOSURE_ROSTER_SHA256: f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed
+      W1_CLOSURE_ROSTER_SHA256: de1e6dc4c6071335b3d3a2445fbce74033440526ee4998bb17598bbe74b3a116
       SOURCE_KIND: ${{ matrix.source }}
       EXPECTED_SOURCE: ${{ matrix.source == 'head' && github.event.pull_request.head.sha || github.sha }}
       EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -199,7 +204,7 @@ jobs:
           out="$RUNNER_TEMP/w1-qrom-current-closure-$SOURCE_KIND-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           mkdir "$out"
           printf 'W1_CLOSURE_OUT=%s\n' "$out" >> "$GITHUB_ENV"
-          printf 'Current selected-source lifetime observation, explicit V1 refusal and separate current named roster only. Original historical positives execute in their own fixed checkout. No complete QROM theorem, adversary budget or qualification is granted.\n' > "$out/SCOPE.txt"
+          printf 'Current V5 routing over the one-lock V4 lifetime source observation, actual V1/V2/V3 refusals and the same complete 115-name roster only; separate migration controls do not enlarge that denominator. Original historical positives execute in their own fixed checkout. No complete QROM theorem, adversary budget or qualification is granted.\n' > "$out/SCOPE.txt"
       - name: Checkout exact candidate without persistent credentials
         id: checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -225,14 +230,21 @@ jobs:
         run: |
           set -euo pipefail
           bash scripts/project-preflight.sh --audit 2>&1 | tee "$W1_CLOSURE_OUT/preflight.log"
+      - name: Check explicit current V5 routing and complete predecessor mapping
+        id: migration_controls
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s scripts/ci -p test_w1_qrom_closure_current_migration_v5.py -v 2>&1 | tee "$W1_CLOSURE_OUT/migration-controls.log"
       - name: Execute the complete fixed named roster
         id: named_controls
         if: always() && steps.preflight.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/ci/w1_qrom_closure_current_controls.py run --roster-sha256 "$W1_CLOSURE_ROSTER_SHA256" --output "$W1_CLOSURE_OUT" 2>&1 | tee "$W1_CLOSURE_OUT/named-controls.log"
-          python3 scripts/ci/w1_qrom_closure_current_controls.py check --roster-sha256 "$W1_CLOSURE_ROSTER_SHA256" --output "$W1_CLOSURE_OUT" 2>&1 | tee "$W1_CLOSURE_OUT/named-controls-check.log"
+          python3 scripts/ci/w1_qrom_closure_current_controls_v5.py run --roster-sha256 "$W1_CLOSURE_ROSTER_SHA256" --output "$W1_CLOSURE_OUT" 2>&1 | tee "$W1_CLOSURE_OUT/named-controls.log"
+          python3 scripts/ci/w1_qrom_closure_current_controls_v5.py check --roster-sha256 "$W1_CLOSURE_ROSTER_SHA256" --output "$W1_CLOSURE_OUT" 2>&1 | tee "$W1_CLOSURE_OUT/named-controls-check.log"
       - name: Retain actual historical ledger refusal on current source
         id: historical_refusal
         if: always() && steps.preflight.outcome == 'success'
@@ -249,7 +261,7 @@ jobs:
           from pathlib import Path
           import sys
           sys.path.insert(0, 'scripts/ci')
-          import w1_qrom_closure_current_controls as controls
+          import w1_qrom_closure_current_controls_v5 as controls
           out = Path(os.environ['W1_CLOSURE_OUT'])
           controls.require((out / 'historical-reader.stdout').read_bytes() == b'', 'historical refusal emitted a success report')
           refusal = controls.strict_json((out / 'historical-reader.stderr').read_bytes())
@@ -262,6 +274,80 @@ jobs:
               json.dump(record, stream, indent=2, sort_keys=True)
               stream.write('\n')
           PY
+      - name: Retain actual prior current V2 refusal without relaxing its contract
+        id: previous_current_refusal
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python3 scripts/w1_lifetime_current_observation.py --root . --input evidence/pon-w1-lifetime-20261107/project-input.json > "$W1_CLOSURE_OUT/previous-current-reader.stdout" 2> "$W1_CLOSURE_OUT/previous-current-reader.stderr"
+          code=$?
+          set -e
+          test "$code" -eq 2
+          python3 - "$code" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'scripts/ci')
+          import w1_qrom_closure_current_controls_v5 as controls
+          out = Path(os.environ['W1_CLOSURE_OUT'])
+          controls.require((out / 'previous-current-reader.stdout').read_bytes() == b'', 'V2 refusal emitted a success report')
+          refusal = controls.strict_json((out / 'previous-current-reader.stderr').read_bytes())
+          expected = {'production_activation': False, 'consensus_admission': False,
+                      'whole_chain_post_quantum_qualified': False, 'actual_lifetime_failure_bound': None,
+                      'coverage_exhaustiveness_proved': False, 'composition_theorem_instantiated': False}
+          controls.require(set(refusal) == {'schema', 'status', 'error', 'qualification'}
+                           and refusal['schema'] == 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION2'
+                           and refusal['status'] == 'REFUSED'
+                           and refusal['error'] == 'current source identity mismatch: trillionnium/crates/trnm-crypto-primitives/Cargo.toml'
+                           and type(refusal['qualification']) is dict and set(refusal['qualification']) == set(expected)
+                           and all(refusal['qualification'][k] is v for k, v in expected.items()), 'unexpected prior-current refusal')
+          record = {'schema': 'TRNM-W1-LIFETIME-PREVIOUS-CURRENT-REFUSAL3',
+                    'expected_source': os.environ['EXPECTED_SOURCE'], 'exit_code': int(sys.argv[1]),
+                    'previous_refusal': refusal, 'previous_pins_relaxed': False}
+          with (out / 'previous-current-refusal.json').open('x') as stream:
+              json.dump(record, stream, indent=2, sort_keys=True, allow_nan=False)
+              stream.write('\n')
+          PY
+      - name: Retain the preceding V3 source-load refusal for the new lock
+        id: previous_v3_refusal
+        if: always() && steps.preflight.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          python3 scripts/w1_lifetime_current_observation_v3.py --root "$PWD" --expected-source "$EXPECTED_SOURCE" > "$W1_CLOSURE_OUT/previous-v3-reader.stdout" 2> "$W1_CLOSURE_OUT/previous-v3-reader.stderr"
+          code=$?
+          set -e
+          test "$code" -eq 2
+          python3 - "$code" <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'scripts/ci')
+          import w1_qrom_closure_current_controls_v5 as controls
+          out = Path(os.environ['W1_CLOSURE_OUT'])
+          controls.require((out / 'previous-v3-reader.stdout').read_bytes() == b'', 'V3 refusal emitted a success report')
+          value = controls.strict_json((out / 'previous-v3-reader.stderr').read_bytes())
+          expected = {'production_activation': False, 'consensus_admission': False,
+              'whole_chain_post_quantum_qualified': False, 'actual_lifetime_failure_bound': None,
+              'coverage_exhaustiveness_proved': False, 'composition_theorem_instantiated': False,
+              'post_quantum_soundness_qualified': False, 'complete_w1_soundness_qualified': False,
+              'quantum_work_qualified': False, 'native_execution_qualified': False,
+              'pq_signature_qualification_inferred': False}
+          controls.require(set(value) == {'schema', 'status', 'error', 'qualification'}
+              and value['schema'] == 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION3'
+              and value['status'] == 'REFUSED'
+              and value['error'] == 'current source identity mismatch: trillionnium/Cargo.lock'
+              and type(value['qualification']) is dict and set(value['qualification']) == set(expected)
+              and all(value['qualification'][key] is item for key, item in expected.items()),
+              'unexpected preceding V3 source-load refusal')
+          record = {'schema': 'TRNM-W1-LIFETIME-PREVIOUS-V3-REFUSAL4',
+              'expected_source': os.environ['EXPECTED_SOURCE'], 'exit_code': int(sys.argv[1]),
+              'previous_pins_relaxed': False, 'previous_refusal': value}
+          with (out / 'previous-v3-refusal.json').open('x') as stream:
+              json.dump(record, stream, indent=2, sort_keys=True, allow_nan=False)
+              stream.write('\n')
+          PY
       - name: Reproduce pinned observations and unknown project inputs
         id: reproduce
         if: always() && steps.preflight.outcome == 'success'
@@ -269,7 +355,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/w1_qrom_semantics_audit.py --out "$W1_CLOSURE_OUT/semantics.json"
-          python3 scripts/w1_lifetime_current_observation.py --input evidence/pon-w1-lifetime-20261107/project-input.json > "$W1_CLOSURE_OUT/lifetime-current.json"
+          python3 scripts/w1_lifetime_current_observation_v4.py --root "$PWD" --expected-source "$EXPECTED_SOURCE" --input evidence/pon-w1-lifetime-20261107/project-input.json > "$W1_CLOSURE_OUT/lifetime-current.json"
           python3 scripts/w1_qrom_composition_budget.py > "$W1_CLOSURE_OUT/composition-unknown.json"
           python3 scripts/w1_qrom_composition_budget.py --example > "$W1_CLOSURE_OUT/composition-example.json"
           python3 scripts/w1_qrom_joint_oracle_diagnostic.py > "$W1_CLOSURE_OUT/joint-oracle-unknown.json"
@@ -304,10 +390,11 @@ jobs:
           from pathlib import Path
           import sys
           sys.path.insert(0, 'scripts/ci')
-          import w1_qrom_closure_current_controls as controls
+          import w1_qrom_closure_current_controls_v5 as controls
           out = Path(os.environ['W1_CLOSURE_OUT'])
           required = ('observations', 'checkout', 'source_before', 'preflight',
-                      'named_controls', 'historical_refusal', 'reproduce', 'source_after')
+                      'migration_controls', 'named_controls', 'historical_refusal',
+                      'previous_current_refusal', 'previous_v3_refusal', 'reproduce', 'source_after')
           steps = controls.strict_json(os.environ['W1_CLOSURE_STEPS'])
           failed = [name for name in required if type(steps.get(name)) is not dict
                     or steps[name].get('outcome') != 'success'
@@ -316,11 +403,14 @@ jobs:
           try:
               controls.check(Path.cwd(), out, os.environ['W1_CLOSURE_ROSTER_SHA256'])
               observed = controls.strict_json((out / 'lifetime-current.json').read_bytes())
-              controls.require(observed['schema'] == 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION2'
+              controls.require(observed['schema'] == 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION4'
                                and observed['status'] == 'CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD', 'current lifetime scope differs')
               expected_qualification = {'production_activation': False, 'consensus_admission': False,
                     'whole_chain_post_quantum_qualified': False, 'actual_lifetime_failure_bound': None,
-                    'coverage_exhaustiveness_proved': False, 'composition_theorem_instantiated': False}
+                    'coverage_exhaustiveness_proved': False, 'composition_theorem_instantiated': False,
+                    'post_quantum_soundness_qualified': False, 'complete_w1_soundness_qualified': False,
+                    'quantum_work_qualified': False, 'native_execution_qualified': False,
+                    'pq_signature_qualification_inferred': False}
               controls.require(type(observed['qualification']) is dict
                                and set(observed['qualification']) == set(expected_qualification)
                                and all(observed['qualification'][k] is v for k, v in expected_qualification.items()), 'current lifetime qualification differs')
@@ -331,6 +421,34 @@ jobs:
                                and refusal['historical_pins_relaxed'] is False
                                and refusal['historical_refusal']['status'] == 'REFUSED'
                                and refusal['historical_refusal']['error'].startswith('source identity mismatch: '), 'historical refusal record differs')
+              previous = controls.strict_json((out / 'previous-current-refusal.json').read_bytes())
+              previous_qualification = {'production_activation': False, 'consensus_admission': False,
+                    'whole_chain_post_quantum_qualified': False, 'actual_lifetime_failure_bound': None,
+                    'coverage_exhaustiveness_proved': False, 'composition_theorem_instantiated': False}
+              controls.require(previous['schema'] == 'TRNM-W1-LIFETIME-PREVIOUS-CURRENT-REFUSAL3'
+                               and previous['expected_source'] == os.environ['EXPECTED_SOURCE']
+                               and type(previous['exit_code']) is int and previous['exit_code'] == 2
+                               and previous['previous_pins_relaxed'] is False
+                               and previous['previous_refusal']['schema'] == 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION2'
+                               and previous['previous_refusal']['status'] == 'REFUSED'
+                               and previous['previous_refusal']['error'] == 'current source identity mismatch: trillionnium/crates/trnm-crypto-primitives/Cargo.toml'
+                               and type(previous['previous_refusal']['qualification']) is dict
+                               and set(previous['previous_refusal']['qualification']) == set(previous_qualification)
+                               and all(previous['previous_refusal']['qualification'][k] is v for k, v in previous_qualification.items()), 'prior-current refusal record differs')
+              previous_v3 = controls.strict_json((out / 'previous-v3-refusal.json').read_bytes())
+              controls.require(set(previous_v3) == {'schema', 'expected_source', 'exit_code', 'previous_pins_relaxed', 'previous_refusal'}
+                  and previous_v3['schema'] == 'TRNM-W1-LIFETIME-PREVIOUS-V3-REFUSAL4'
+                  and previous_v3['expected_source'] == os.environ['EXPECTED_SOURCE']
+                  and type(previous_v3['exit_code']) is int and previous_v3['exit_code'] == 2
+                  and previous_v3['previous_pins_relaxed'] is False, 'preceding V3 receipt identity differs')
+              v3_refusal = previous_v3['previous_refusal']
+              controls.require(type(v3_refusal) is dict and set(v3_refusal) == {'schema', 'status', 'error', 'qualification'}
+                  and v3_refusal['schema'] == 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION3'
+                  and v3_refusal['status'] == 'REFUSED'
+                  and v3_refusal['error'] == 'current source identity mismatch: trillionnium/Cargo.lock'
+                  and type(v3_refusal['qualification']) is dict and set(v3_refusal['qualification']) == set(expected_qualification)
+                  and all(v3_refusal['qualification'][key] is value for key, value in expected_qualification.items()),
+                  'preceding V3 refusal result or scope differs')
               before = controls.strict_json((out / 'source-before.json').read_bytes())
               after = controls.strict_json((out / 'source-after.json').read_bytes())
               controls.require(before == after, 'source observations differ')
@@ -341,6 +459,15 @@ jobs:
               controls.require(before['kind'] == os.environ['SOURCE_KIND'], 'source kind differs')
               controls.require(before['tested_commit'] == os.environ['EXPECTED_SOURCE'], 'source commit differs')
               controls.require(before['candidate'] == os.environ['EXPECTED_HEAD'], 'candidate differs')
+              controls.require(observed['actual_git_source_verified'] is True,
+                               'current lifetime did not execute its Git source gate')
+              selected = observed['actual_git_source']
+              controls.require(type(selected) is dict
+                               and selected['head'] == before['tested_commit']
+                               and selected['tree'] == before['tested_tree']
+                               and selected['scope'] == '20_selected_inputs_and_observation_orchestration_only'
+                               and selected['full_repository_source_closure_verified'] is False,
+                               'selected lifetime source does not match the full workflow source')
               if os.environ['SOURCE_KIND'] == 'prospective-merge':
                   controls.require(before['base'] == os.environ['EXPECTED_BASE'], 'base differs')
                   controls.require(before['prospective_merge'] == os.environ['EXPECTED_SOURCE'], 'merge differs')
@@ -350,7 +477,7 @@ jobs:
           except (Exception, SystemExit) as caught:
               error = type(caught).__name__ + ': ' + str(caught)
           passed = not failed and error is None
-          status = {'schema': 'TRNM-W1-QROM-CLOSURE-CURRENT-CI2',
+          status = {'schema': 'TRNM-W1-QROM-CLOSURE-CURRENT-CI5',
                     'expected_source': os.environ['EXPECTED_SOURCE'],
                     'expected_head': os.environ['EXPECTED_HEAD'],
                     'expected_base': os.environ['EXPECTED_BASE'],
@@ -370,6 +497,6 @@ jobs:
         if: always() && steps.observations.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w1-qrom-current-closure-${{ matrix.source }}-x64-${{ env.EXPECTED_SOURCE }}-${{ github.run_attempt }}
+          name: w1-qrom-current-closure-v5-${{ matrix.source }}-x64-${{ env.EXPECTED_SOURCE }}-${{ github.run_attempt }}
           path: ${{ env.W1_CLOSURE_OUT }}/
           if-no-files-found: error

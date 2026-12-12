@@ -1,0 +1,43 @@
+{
+  "base": "894037b88c5a9c92913ee6519ba540f837264961",
+  "composed_from": "572335fc6c8ba22980e010a4edc06f094195ff15",
+  "changed_top_level_definitions": [
+    "file_digest"
+  ],
+  "unchanged_top_level_definition_count": 27,
+  "unchanged_definition_names": [
+    "digest",
+    "wire",
+    "identity",
+    "strict_json",
+    "stamp",
+    "read",
+    "sync_dir",
+    "save",
+    "source_pins",
+    "checked_allocation",
+    "mixture_namespace",
+    "create_mixture_namespace",
+    "open_join_ledger",
+    "hash_array",
+    "commitment_id",
+    "interval",
+    "resources",
+    "observed_cpu_lower",
+    "command",
+    "describe",
+    "run_lock",
+    "crash",
+    "enroll",
+    "counts_loss",
+    "measurement",
+    "NativePanelJoin",
+    "main"
+  ],
+  "same_core": true,
+  "source_sha256": "806f7a3997b87493db975aecd86449ab0be793b4c6a13a4208e6346c0f80c949",
+  "test_git_blob": "fa1a86b5fd7d3f13ab0515d69acc9d46b19a21c4",
+  "native_rust_source_edited": false,
+  "fresh_source_enrollment_required": true,
+  "current_native_qualification_rerun": false
+}

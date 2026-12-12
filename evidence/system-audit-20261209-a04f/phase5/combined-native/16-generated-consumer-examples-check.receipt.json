@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/home/qian-qi/.cargo/bin/cargo",
+    "+1.95.0",
+    "check",
+    "--locked",
+    "--offline",
+    "-p",
+    "trnm-pon-node",
+    "--examples"
+  ],
+  "cwd": "/home/qian-qi/chain-complete-strong-v3-20261209-a04f/trillionnium",
+  "returncode": 0,
+  "timeout": false,
+  "elapsed_ns": 29174743439,
+  "test_summaries": [],
+  "expected_tests": null,
+  "test_count_gate": true,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "c97480e50f561e6957d3e5584684b9d3b7d89ed141cd14d50d2f1bbbd78ce8e0"
+}

@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 9380,
+      "path": "MANIFEST.json",
+      "sha256": "ac787e290d8c872e8226fbce15924ebf7ecde121aa5eb231d5f807dc0153b67d"
+    },
+    {
+      "bytes": 6791,
+      "path": "README.md",
+      "sha256": "a179a4fc320b7fb6df2752c79d2938fc2a4e0c9292e2f478f9b4c25bc2495a11"
+    },
+    {
+      "bytes": 1338,
+      "path": "SOURCE_CORRESPONDENCE.json",
+      "sha256": "c7ec6f972355a0c91c0dd9a8b627b7838b0e07ad13a9d9ab58fca3e32bffed35"
+    },
+    {
+      "bytes": 550709,
+      "path": "TRIAGE.json.gz",
+      "sha256": "5c0ec9cf11e7c3acf3cdeb4093f538464304c4584c877f0ad01a7958b68cc327"
+    },
+    {
+      "bytes": 127924,
+      "path": "codeql_python_head_da6053.zip",
+      "sha256": "e158b7616023868c17541094cec91f3c204c6dc7e924326541cef071c04598c9"
+    },
+    {
+      "bytes": 255140,
+      "path": "codeql_rust_head_da6053.zip",
+      "sha256": "7ca6c9a69f2302b5be83a1d529ba8293d0867f96466d753b1c27d57b82fb2c0f"
+    },
+    {
+      "bytes": 6020,
+      "path": "original-codeql-artifact-api-response.json",
+      "sha256": "b218506aa8aff83f40d7489926323aad98c69c46c6f5a83e337569fe3c8eb810"
+    },
+    {
+      "bytes": 26327,
+      "path": "original-review-support.zip",
+      "sha256": "d2bd8bc0b3fd946f4f12c0ee0d6643cc3953e6dd4703dd29749b587d51015d32"
+    },
+    {
+      "bytes": 19823,
+      "path": "verify_evidence.py",
+      "sha256": "81dd9a63c79ab76fe000feb530b59cfe775a140167988dc353783c01591d31c8"
+    }
+  ],
+  "schema": "trnm-codeql-static-review-package-files-v1"
+}

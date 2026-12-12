@@ -1,0 +1,19 @@
+{
+  "base_commit": "97fac0fd3fc37bc971be6341bfebd8cd4b070847",
+  "tested_changed_da_sources": {
+    "trillionnium/crates/trnm-data-availability/src/cell.rs": "900bc2c91174c023457f6330dc1606dee9ff3c67cfdbf4543d1be54d8c3f91de",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs": "971cb0e43d2a826bc12fc241c657d60a76059f311921ace787fd1d053fb79fe8",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs": "4fc85e60d426afefe2f3ade10cc81c7e44903f5a431811b41fac5f0d3def6d65",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs": "34a06328940493d2d350e25217ff838696edf5e0b53976a311956ae55d3fe876",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs": "a2102a6bdbc6784edddc753dcead73729edeeda274fc5af7dc97340dea831a88",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs": "4f22f296cb6afa7521962c238e5e04824d634fb2e4dc1c6f03654701e24b152b",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": "479bcab15881eaf4794aaf4e5fabbe000cdc8f5f165f2f7d0694e5383f97bf9b",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs": "a523686a1d40a1e37a4dbbd10b0127afa1b9e66ac3bb72e0a02e2fdd6cba8837",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs": "3e4e15f8f6b129ac302dcb287eebd93eee346e801e8037bfd0657696f02c45ca",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs": "ff26988dbb0095070530b0556dcae97222810fe8ad8b109d12a4311430d4c0af",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": "f06dd88c131325887cc8d98013b8d07a3e06a73f6f0016ff4a551a09fd50a973",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs": "8b57c0bd66a412e016e1f7dec1084ad3e80b185334b3d39be7b1745259f76f49"
+  },
+  "cargo_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+  "native_scope": "Linux x86_64 Rust1.95 default-feature DA all targets, crypto pq_auth tests and native W1 bridge; no whole-repo/WAN/product qualification"
+}

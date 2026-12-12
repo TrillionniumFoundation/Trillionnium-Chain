@@ -13,8 +13,12 @@ import sys
 import time
 import traceback
 
-from dev_clustered_usefulness import LocalEvidenceLedger, canonical, pair, unpair
-from dev_retained_panel_ledger import NativePanelJoin, observed_cpu_lower
+from dev_clustered_usefulness import (
+    MIXTURE_SCHEMA, LocalEvidenceLedger, canonical, pair, unpair,
+)
+from dev_retained_panel_ledger import (
+    ALLOCATION_SCHEMA, NativePanelJoin, create_mixture_namespace, observed_cpu_lower,
+)
 from qualify_hepta_retained_panel import Campaign, numerical_refusal_inputs, synthetic_inputs
 
 CASES = ["positive", "mixed", "retention", "missing-cost", "cost-upper", "process-refusal", "concurrent",
@@ -32,15 +36,23 @@ def save(path, value):
 
 
 class Case:
-    def __init__(self, repo, binary, parent, name, binary_pin):
+    def __init__(self, repo, binary, parent, name, binary_pin, profile="v1"):
         self.repo, self.binary, self.name = repo, binary, name
         self.root = parent / name
         self.root.mkdir(mode=0o700)
         (self.root / "commands").mkdir(mode=0o700)
         self.sequence = 0
         self.native = Campaign(repo, binary, self.root / "native")
-        self.ledger_path = self.root / "ledger.sqlite3"
-        LocalEvidenceLedger.create(self.ledger_path).close()
+        self.mixture_root = self.root / "risk-namespace" if profile == "v2" else None
+        if self.mixture_root is None:
+            self.ledger_path = self.root / "ledger.sqlite3"
+            LocalEvidenceLedger.create(self.ledger_path).close()
+        else:
+            allocation = dict(schema=ALLOCATION_SCHEMA,
+                declared_owner_scope_sha256=sha(b"synthetic qualification risk owner; not authenticated"),
+                allocation_id_sha256=sha((str(self.root) + "/synthetic allocation").encode()),
+                alpha=pair(Fraction(1, 40)))
+            self.ledger_path = Path(create_mixture_namespace(self.mixture_root, allocation)["ledger"])
         self.binary_pin = binary_pin
         self.script = repo / "scripts/dev_retained_panel_ledger.py"
 
@@ -89,7 +101,9 @@ class Case:
         spec_path = self.root / (name + "-spec.json")
         save(spec_path, spec if spec is not None else self.spec(roots))
         run = self.root / name
-        args = ["enroll", "--ledger", self.ledger_path, "--run", run, "--binary", self.binary,
+        route = (["enroll", "--ledger", self.ledger_path] if self.mixture_root is None
+                 else ["enroll-mixture", "--namespace", self.mixture_root])
+        args = [*route, "--run", run, "--binary", self.binary,
                 "--binary-sha256", self.binary_pin, "--spec", spec_path]
         if stop_at:
             args += ["--stop-at", stop_at]
@@ -106,7 +120,19 @@ class Case:
         joined = NativePanelJoin(run)
         try:
             row = dict(joined.enrollment())
-            return row, joined.ledger.observation(joined.trial), joined.ledger.budget_observation()
+            observed = joined.ledger.observation(joined.trial)
+            if self.mixture_root is not None:
+                assert observed["schema"] == MIXTURE_SCHEMA + "/observation"
+                assert observed["closed_clusters"] in (0, 1)
+                terms = joined.manifest["terms"]
+                score = ((unpair(json.loads(row["lower_bound"])) - unpair(terms["net_margin"])) /
+                         (1 + unpair(terms["cost_weight"]) * unpair(terms["cost_cap"]) +
+                          unpair(terms["net_margin"]))) if row["state"] == "complete" else Fraction(0)
+                capital = [1 + score / (2**j) for j in range(1, 8)] + [Fraction(1)]
+                assert observed["exact_score_sum"] == pair(score)
+                assert observed["exact_component_capitals"] == [pair(c) for c in capital]
+                assert observed["exact_wealth"] == pair(sum(capital, Fraction(0)) / 8)
+            return row, observed, joined.ledger.budget_observation()
         finally:
             joined.close()
 
@@ -240,6 +266,7 @@ def main():
     parser.add_argument("--binary", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--workers", type=int, choices=[1, 2], default=2)
+    parser.add_argument("--profile", choices=["v1", "v2"], default="v1")
     parser.add_argument("--cases", nargs="+", choices=CASES)
     args = parser.parse_args()
     args.output.mkdir(mode=0o700)
@@ -248,7 +275,7 @@ def main():
     names = args.cases or CASES
     assert len(names) == len(set(names))
     binary_pin = sha(args.binary.read_bytes())
-    save(args.output / "INTENT.json", dict(schema="actual-native-panel-cluster-join-campaign-v1", cases=names,
+    save(args.output / "INTENT.json", dict(schema="actual-native-panel-cluster-join-campaign-" + args.profile, cases=names,
         binary=str(args.binary), binary_sha256=binary_pin,
         source_sha256={p: sha((args.repo / p).read_bytes()) for p in sources},
         synthetic_labels=True, external_cost_envelopes="explicit artificial conditional bounds; not attested",
@@ -256,7 +283,7 @@ def main():
         evaluation_permission_issued=False, settlement_authorized=False))
     results, failures = [], []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(Case(args.repo, args.binary, args.output, name, binary_pin).run): name for name in names}
+        futures = {pool.submit(Case(args.repo, args.binary, args.output, name, binary_pin, args.profile).run): name for name in names}
         for future in as_completed(futures):
             name = futures[future]
             try:

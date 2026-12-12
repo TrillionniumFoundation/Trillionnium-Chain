@@ -1,0 +1,43 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-3",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "ConnectTimeout=10",
+      "-o",
+      "ConnectionAttempts=1",
+      "rog-ts:/home/qian-qi/chain-a04f-runtime527-cpu312-02/tmp/pip-unpack-mtjnslje/torch-2.9.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "ai395-lan:/home/qq/chain-a04f-runtime527-wheelcache-03/inputs/torch-partial.bin"
+    ],
+    "created_unix_ms": 1796892180726,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/scp",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a25f1ec0f6-10ced-24c4",
+    "idempotency_key": "chain-a04f-runtime527-v3-copy-partial-01",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a25f1ec0f6-10ced-24c4",
+    "request_digest": "a1fc28690996409c15d68861ef3b637336c3b5ad7e4da9994e71e15a176e012d",
+    "request_fingerprint": 11672248765835002000,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25f1ec0f6-10ced-24c4"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 61892,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a25f1ec0f6-10ced-24c4"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

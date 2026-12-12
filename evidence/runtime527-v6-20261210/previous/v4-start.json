@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "/home/qq/chain-a04f-runtime527-offline-source-04/run_runtime527_cpu312_offline_v4_once.py",
+      "0f7bcbef04178a197465ccd2d9cfade5d9d7e1e9a6e162187ad30c017d4c1c33",
+      "254280682"
+    ],
+    "created_unix_ms": 1796894281913,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/home/qq/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a25f3ed0b9-10ced-2840",
+    "idempotency_key": "chain-a04f-runtime527-v4-offline-ai395-01",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a25f3ed0b9-10ced-2840",
+    "request_digest": "223fee35304eb40bed7dc8c2487da1496a51c317737b92dca51112c8250115f8",
+    "request_fingerprint": 2467953033033463000,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25f3ed0b9-10ced-2840"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25f3ed0b9-10ced-2840"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

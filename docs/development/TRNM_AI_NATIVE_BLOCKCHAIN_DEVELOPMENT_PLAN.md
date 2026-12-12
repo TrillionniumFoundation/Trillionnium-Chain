@@ -13799,13 +13799,18 @@ manufacture, the directory's committed cross-operation high water.
 
 The [five-part acceptance register](specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md)
 keeps existing complete-target TCX1 delta, TCV1 closure, complete-replica
-intersection, protected shared-object GC and bounded RAM working sets. It
-records the missing persistent complete-version retained-set owner, shard
-lifecycle, independently administered placement, executed prepaid renewal/repair
+intersection, protected shared-object GC and bounded RAM working sets. At that
+checkpoint it recorded the missing persistent complete-version retained-set
+owner, shard lifecycle, independently administered placement, executed prepaid renewal/repair
 and ordinary restricted-loader/device/Hepta CURRENT/resource/FinalUse/next-task
 trace. A discovery location lease is not a funded storage lease. Exact-byte
 deduplication must be measured on the actual encoding and updates. Permanent
-historical retention needs an explicit funded capacity horizon.
+historical retention needs an explicit funded capacity horizon. The later
+[four-gate continuation](specs/pon/CELL_STORAGE_FOUR_GATE_CONTINUATION_V1.md#3-repair-admission-and-finite-retention)
+records implemented TCA3 complete-version duties, finite CPS1 schedules and
+physical CSP1 shard owners. The acceptance register now distinguishes those
+components from independent-provider migration, paid renewal and sustained
+remote custody, which remain unqualified.
 
 The existing PN5 independent 72-hour WAN gate, original four-second service
 contract and separate thirty-second pressure campaign remain unchanged.
@@ -17780,3 +17785,722 @@ boundary is in `formal/pon-nakamoto-v1/UNIQUE_MAXIMUM_ACTION_CONTRACT_V1.md`.
 These are protocol controls, not semantic training, independent Evaluation
 or episode utility. All thirteen joint consensus obligations stay OPEN /
 HOLD_NO_GO.
+
+## 2026-12-09: restore current-source checks and compose bounded storage repairs
+
+Continue the retained-mixture candidate at `97fac0fd3fc37bc971be6341bfebd8cd4b070847`.
+The current lifetime map still named an older Cell export file, and the root,
+hash-use and joint-consensus maps still named the Node library before its
+104-byte `process_cpu_ceiling` export. Review those exact deltas before updating
+the current correspondences. Establish a successful unchanged baseline in both
+current lifetime and chain-claim test fixtures before exercising refusals, so a
+pre-existing source mismatch cannot make unrelated negative controls pass.
+Preserve every frozen V1 input, qualification flag and uninstantiated bound.
+The aggregate corpus also retains the existing signed-head inventory additions;
+its earlier inventory pin had not followed their inclusion in this candidate.
+
+Add explicit storage-V2 DHT query and iterative-lookup entrypoints over the
+same private pinned-binding implementation as V1. Full 32-byte swarm pins,
+endpoint admission, bounded transaction identities and the original mutable
+session remain intact across UDP discovery and subsequent TCP acquisition.
+Discovery returns hints; it grants neither peer identity nor content authority.
+Seven new controls include a two-hop lookup followed by a real cold acquisition
+of original 64 KiB chunks, wrong-swarm refusal, shared replay/accounting and
+nonrefundable connection/cancellation boundaries. The original V1 APIs remain.
+
+Compose the Unix nonblocking setup cursors retained in
+`1461a5cb87070e791ec1ea979a3cafa946a56c14` with this candidate's later choke fixes.
+Connection readiness, handshake and metadata stages are polled with already
+admitted suppliers under one owner. Keep the delayed initial-unchoke start and
+the separate choke episode while the last piece is pending. Non-Unix retains
+the original bounded serial setup. Both sets of original controls remain;
+metadata delay no longer blocks a ready Unix supplier before its request limit.
+Synchronous hash/SQLite work and complete service-wide fairness remain outside
+this local scheduling result.
+
+The [audit and native verification record](../../evidence/system-audit-20261209-a04f/README.md)
+separates original-source failures, repaired-source tests, fixture-materialization
+errors and historical evidence reanalysis. No test count or source fingerprint
+qualifies permissionless utility, global data availability, default Hepta use,
+whole-chain post-quantum security, or a production release. All thirteen joint
+consensus obligations stay OPEN / HOLD_NO_GO; no activation or settlement changes.
+
+## 2026-12-09: bind actual strong content to bounded parallel member acquisition
+
+Add the explicit single-member
+`fetch_cell_bep52_storage_parallel_with_content_v2` entry over the existing
+storage-V2 mapping and nonblocking owner. Match the complete content manifest
+before any cache read or socket effect. Recheck original SHA-256/BEP52 bytes and
+the independently supplied SHA-512 chunk commitments on both cached and received
+chunks before accepting them into CAS. Scan the actual complete ordered payload
+against both full-content commitments before incrementing completed fetches.
+The old entry and its declared contract remain available without a silent
+promotion. A plan hash over old digests is not a replacement for these byte checks.
+
+Retain the existing 4 MiB per-peer staging limit, connection/window policy, absolute owner
+deadline, cumulative wire charges and irreversible cancellation. Twelve new
+controls cover real two-peer and cache acquisitions, wrong/foreign manifests,
+strong chunk and payload mismatches, duplicate old locators, charged retries,
+original deadlines and a cancellation causally after the first actual 16 KiB
+response. Supplier-count assertions use a bounded rendezvous on actual requests;
+they no longer depend on host scheduling luck.
+
+The complete regression exposed the same missing premise in the retained
+initial-choke test: a fast peer could finish the sole chunk while the other peer
+was still in setup, then a helper's required send failed with BrokenPipe. Keep
+the failed observation. Establish the test's two-admitted-peer premise using its
+existing request deadline and the choked peer's real Interested/keepalive
+progress before releasing the good response. Preserve all error propagation,
+supplier, request-count, peak and budget assertions; production code is unchanged.
+
+The [continued audit record](../../evidence/system-audit-20261209-a04f/README.md)
+retains exact formatted source manifests, the broad-selector count mismatch,
+the initial full-regression failure and the subsequent precise commands.
+This does not upgrade a complete release, the default product loader, current
+authorization, service-wide admission, hard-real-time cancellation, persistent
+data availability or whole-chain PQ qualification. All original false/null
+qualification fields and all thirteen OPEN consensus obligations remain.
+
+## 2026-12-09: measure strong content and remove same-borrow duplicate hashing
+
+The [phase-four matched observation](../../evidence/system-audit-20261209-a04f/phase4/READBACK_ZH.md)
+uses exact production source `bf8121942397043195a1f82e295786f668668b0b`:
+32 MiB, W64, one/two peers, old/strong APIs and three paired repetitions.
+All twelve rows, the single registration, both final source counters and six
+negative evidence-reader controls are retained. Source owners keep their
+original cumulative budgets and deadlines. Fully validated goodput includes
+an independent complete destination readback; the old API already verifies
+chunks and ordered SHA-256 payload. Median goodput is 27.353/46.061 MiB/s for
+the old one/two-peer path and 24.999/39.843 for strong content. Paired strong
+two/one-peer goodput is 1.5862x, with 1.1431x complete process CPU. These are
+same-host, 20 ms proxy, warm/unspecified source-cache observations, not WAN,
+p99, a complete model, an SLA or isolated SHA-512 cost. Staging is 4 MiB per
+peer; the observed two-peer aggregate is 8 MiB.
+
+An internal immutable `CheckedStorageBytes` borrow is constructible only after
+the original deadline-bounded SHA-256/BEP52 checks. The pinned content helper
+rechecks its exact manifest/index and actual SHA-512 bytes while omitting only
+the identical legacy hash already proved on that borrow. The public content
+chunk method retains its strong-then-legacy checks and error order. CAS writes,
+fresh SQL reads, final ordered payload commitments, cancellation, refusal and
+all original budgets remain. A token for an earlier read cannot authorize a
+later cache row. Exact source, functional controls and the separate matched
+performance continuation must be recorded before claiming any speedup.
+
+The [phase-four-b exact-source record](../../evidence/system-audit-20261209-a04f/phase4b/READBACK_ZH.md)
+now retains the reviewed six-file patch, four new controls, 1,078 passing DA
+all-target cases, 17 passing doctests, strict Clippy, format and the unchanged
+26-member/183-node locked graph. Its single matched twelve-row observation
+uses the same observer, content and original budgets. Strong one/two-peer
+fully validated median goodput is 25.316/41.125 MiB/s. Per-repeat cross-campaign
+ratios show client CPU reductions of 6.54%/6.97% and goodput increases of
+1.39%/3.08%; all three values per arm and the unfavorable observation remain.
+Two separate time windows with three repeats do not establish causal,
+steady-state, p99 or network-scale improvement. Source work credits are not
+reduced and the old public verification path keeps its original behavior.
+
+The Python CPU model lock separately replaces filelock 4.2.4 with the official
+4.4.2 wheel and its complete SHA-256. Ordinary lock controls and parser/source
+controls do not qualify the complete Torch/Transformers runtime; its explicit
+tiny tensor checks require a real exact-platform dependency closure. Preserve
+the old frozen corpus and historical runtime/campaign identities, update only
+reviewed current-source correspondence, and retain unresolved Transformers
+and Rust dependency migrations. The known RISC Zero 3.0.6 proof-profile
+withdrawal and empty approved-current list remain in force; dependency or
+storage tests never restore proof-use, consensus, model or release authority.
+
+## 2026-12-09: retain one strong-content owner for a complete release
+
+Add the explicit [complete-release content V3 component](specs/pon/CELL_BEP52_RELEASE_CONTENT_V3.md).
+Its fresh local root binds the exact complete TCV1 transport plan and TCV2
+content record. The consumer supplies the expected root independently before
+cache or socket effects. One non-cloneable session keeps the original network
+budget, absolute deadline, cancellation latch and refused peers across every
+model and environment member. Separate finite member-attempt and two-pass
+cache-read reservations cover all-cache calls and failures; one cumulative
+complete readback ledger remains the only spendable final-scan allowance.
+
+The complete scanner re-reads every declared byte, retains its legacy and
+strong chunk/ordered-payload checks, and adds each original BEP52 mapping's
+validation on the same actual chunk slice. The public V2 scanner preserves
+its original control checkpoints. A private complete-readback observation
+contains this owner's allocation identity, so even owners with the same
+public operation ID and root cannot interchange observations.
+
+On Linux the paired handoff checks the actual immutable model/environment
+objects and their private post-seal byte digests, then retains borrows of
+those exact objects. Controls use real nine-member TCP acquisition, complete
+readback and FD reads, independent environment/hash/mapping corruption,
+charged retries, finite cached work, cross-owner observations and late
+sealed-file/paired-return cancellation. Exact execution receipts distinguish
+the initial fourteen targeted controls from the additional late control and
+the subsequent combined-source regression.
+
+This component accepts an asserted current loader context and already-created
+sealed snapshots. It does not query live selection/withdrawal authority,
+create a durable service-wide reservation, prepare device memory, execute a
+model or supply FinalUse. Source uses of the new APIs remain outside the old
+nineteen-use hash semantics inventory. Default APIs, historical namespaces,
+frozen proof inputs and all false/null qualification fields remain unchanged.
+
+## 2026-12-10: preserve failed raw output while repairing complete-tree CI
+
+The [complete-source CI readback](../../evidence/system-audit-20261209-a04f/phase6/ci-repair/READBACK_ZH.md)
+retains the original three failed hosted jobs and both CPQ1 artifacts. All
+45,568 files / 4,057,621,540 bytes from exact source `73c7e2b` matched the
+predeclared Git blobs and executable modes. Strict parsing of 16,443 JSON
+files found one historical empty diagnostic stdout; its original exit-1
+receipt and both original byte strings remain unchanged.
+
+Classify only that exact raw-capture path after requiring its original length,
+SHA-256 and independently pinned failure receipt. Missing, altered or aliased
+captures and receipts refuse. The ordinary JSON parser remains strict, including
+for other stdout-named JSON. Narrow three existing prefix skips to their exact
+filenames so similarly named injected JSON cannot escape the repository walk.
+
+The complete repository check passed over the two-file repair, including 9,081
+local links and the existing 26-package workspace. The first full test attempt
+was killed by the kernel at its original 2 GiB limit while copying the complete
+source into tmpfs. Preserve the failed job and its first 18 completed tests.
+An explicit successor kept the exact repair, all 70 test IDs and the same
+resource limit, but placed its temporary fixture on task-owned ext4 storage.
+All 70 controls then passed with zero skips/failures/errors under CPython 3.14.4;
+all 45,568 source files matched before and after. This observation does not
+execute Rust or replace subsequent hosted CI. Newly retained evidence and this
+plan require their own final-source/link correspondence. Update only this
+reviewed plan's current-corpus correspondence; frozen inputs and all original
+qualification fields stay unchanged.
+
+## 2026-12-10: measure the revocation/effect ordering gap in an explicit model
+
+The [Revoke/CURRENT/FinalUse contract and result](../../evidence/system-audit-20261209-a04f/phase6/revoke-model01/PROTOCOL_CONTRACT_AND_RESULT_ZH.md)
+retains one bounded task with real thread barriers and seven fresh SQLite-journal
+controls. A final CURRENT observation followed by a committed withdrawal still
+allows a later effect when the recipient omits the shared fence. The same
+schedule with authority/fence, effect and dedup in one durable serialized write
+transaction rejects it. A prior successful operation may return its old receipt
+after withdrawal but cannot create another effect or accept a different payload.
+
+Two finite graphs were exhausted: 3,280 states / 10,024 transitions for the
+effect protocol and 680 / 1,700 for competing exact-head CAS. Five specific
+mutations produced shortest counterexamples within the declared action model;
+the original states, transitions, coverage and fixed bounds remain available.
+The no-new-fault recovery path checks establish conditional existence only.
+SQLite connection reopen is not process-kill, power-loss or filesystem evidence.
+
+This model assumes authenticated withdrawal/FinalUse inputs and a shared durable
+linearization domain. It does not invoke Hepta APIs or encode signed CURRENT.
+The [actual source gap](../../evidence/system-audit-20261209-a04f/phase6/REVOCATION_CURRENT_GAP_ROOT_REVIEW_ZH.md)
+remains: preparing a Revoke successor and installing an in-memory frontier do
+not provide the public durable signed-CURRENT publication path. Actual recipient
+fencing, authority, distributed liveness, physical publication ordering and
+whole-chain PQ remain open. External chain rollback must never reset local
+epoch, dedup or effects. This experiment grants no source bridge effect authority.
+
+The [runtime 5.27 V3 transfer failure](../../evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/FAILED_RUNTIME527_V3_TRANSFER_ZH.md)
+also remains an original failed observation: stage 2 timed out after about
+120.619 seconds with only 8,878,080 destination bytes; the original 66,846,720-byte
+source fragment was unchanged. Stages 3–6 and the 28 model controls did not run.
+Its ten transport controls do not establish model compatibility or migrate the
+two existing installation entry points. A new environment/source execution must
+declare its own interpreter, complete cache, budgets and provenance.
+
+
+## 2026-12-10: Runtime527 V3 isolated byte-loader controls completed
+
+The [V6 runtime record](../../evidence/runtime527-v6-20261210/README.md)
+publishes five additive opt-in paths without migrating an existing installation
+entry or changing the original loader, pilot campaign, ledger or work profile.
+The V3 namespace preserves the pinned BPE/Digits/ByteLevel tokenizer backend;
+it does not claim equivalence to the unadapted 5.27 automatic GPT2 converter.
+Its only model constructor remains in-memory, local-only, safetensors-only,
+with trust_remote_code=false, disabled external kernels and eager CPU execution.
+
+Preserve V4's actual 27-pass/1-failure result and V5's 8-pass/24-shared-setup-error
+result. V6 changes only the fixture's two optional BPE prefix/suffix arguments,
+whose omitted Rust defaults remain None. The 32 test-method ASTs, V3 adapter,
+profile and runner function bodies remain fixed; the test module and execution
+have new identities. AI395 job 1a2602c1ebb-10ced-4047 actually completed 32/32
+unique controls with zero failures, errors or skips and authoritative exit 0.
+The original 1-CPU/2-GiB/600-second limits, complete offline cache and exact
+CPython 3.12.16 executable/shared-library identity were retained. All 14 source
+members, 47 payloads and original archive passed final rechecks. Publication
+compares all 14 applied source bytes with that executed capsule.
+
+A new Colab inventory ran first and confirmed an installed CPython 3.12.3,
+then collected evidence and released its owned runtime. That observation does
+not meet the exact V6 interpreter/resource/input contract; the deployed router
+rejects Colab private-input manifests. It is not a claim that cloud cp312 is
+unavailable, and no old unknown task was replayed or counted as executed.
+
+The complete V4/V5 failure bundles and V6 output, frozen source capsule,
+command/identity and independent readback are retained without duplicating the
+254-MB cache. Frozen preparation labels remain attributable to their input
+snapshot; the new execution is recorded separately. This closes the tiny CPU
+adapter/API fixture execution gate only. Full pretrained-model behavior,
+aarch64/GPU, ordinary P2P-to-loader and CURRENT/resource/FinalUse integration,
+useful learning, independent PN5 WAN custody and production qualification
+remain open. All existing false qualification and installation flags remain.
+
+## 2026-12-10: real Hepta selected-source bridge native contract completed
+
+The [source-native readback](../../evidence/system-audit-20261209-a04f/phase7/hepta-source-native/RUN_READBACK_ZH.md)
+records a separate integration workspace against the actual fixed Chain and
+Hepta source graphs. The Hepta workspace is a sibling projection; no upstream
+manifest, API, dependency implementation or curve patch was rewritten or
+vendored into this repository. A normal Cargo-generated combined lock resolves
+154 packages, with all 147 registry identities matched to the frozen upstream
+allowlist. The 2,058 selected inputs and toolchain identities matched before
+and after actual execution on the configured HeptaRuntime ROG host.
+
+Preserve the original workspace-prepare failure, yanked empty-lock resolution,
+two unrelated Windows archive timeouts, native01 private-constructor fixture
+compile failure and native02 strict-Clippy failure. The final fixture uses the
+existing public CellStoreV1::pack_file path and an equivalent expect_err
+assertion. Native03 actually passed 22/22 unique controls, strict Clippy and
+rustfmt; the preceding 22-pass native02 run is not another independent coverage
+denominator. The read-only source/evidence checker binds nine current bridge
+code/manifest/lock inputs to that execution and explicitly executes zero Rust
+tests. Its eight source-integrity controls passed after integration.
+
+The fixture has two F32 values and nine package members. Actual CURRENT,
+Ed25519 selection, SQLite, TCP, complete-byte readback and sealed-FD contracts
+are supported; pretrained-model usefulness, public-network throughput, the
+default evolution daemon, independent evaluator ownership and FinalUse are not.
+No qualification, production activation or effect-authority flag changes.
+
+The [actual Revoke owner map](../../evidence/system-audit-20261209-a04f/phase7/hepta-source-native/REVOKE_CURRENT_OWNER_MAP_ZH.md)
+identifies a separate V2 provenance dependency. Current compatibility records
+store the V2 manifest digest in support_digest and do not retain a multi-parent
+lineage. The legacy direct-support dataset preparation therefore cannot attest
+complete V2 dataset withdrawal. A versioned explicit-artifact transaction must
+update host, reader, service and recovery together; full dataset closure then
+requires durable authenticated V2 provenance and coverage migration. Publication
+and a last CURRENT read still do not provide a recipient FinalUse fence.
+
+## 2026-12-10: retain exact-head static scan review and committed-source checks
+
+The [portable CodeQL review](../../evidence/codeql-da6053-static-review-20261210/README.md)
+retains all 1,054 original da6053 Rust/Python results, the two original head
+artifact ZIPs and API digest response. A local-object reader checks 1,434 source
+blobs, 1,050 excerpts and 1,014 actual test contexts. It executes no target code,
+does not dismiss alerts, and keeps the production JSON, examples and research
+boundaries explicit. Git lazy fetching and terminal prompts are disabled in
+that reader; missing objects must fail without changing this offline contract.
+
+An independent committed-tree comparison found that the reviewed storage
+acceptance document had not yet been added to the current source replacement
+map. Correct that one reviewed document and the sole plan in the current map;
+keep the original frozen V1 inputs and every qualification value unchanged.
+Earlier filesystem-only correspondence remains filesystem-only evidence. The
+new record checks the actual committed blobs against the reviewed map and
+must not transfer historical scan, native, security or lifetime qualification.
+
+## 2026-12-10: explicit current-provider CI and declared-source revocation model
+
+The [current-provider CI specification](specs/pon/CPQ1_CURRENT_PROVIDER_CI_V2.md)
+composes the unchanged historical CPQ1 predicates with the existing actual
+ML-DSA 0.1.3 V4 inspector. The fixed 0.1.1 historical profile retains its
+identity. The new nine-path orchestration domain is separate from the old
+2,676-path map; exact workflow migration retains native commands, matrices,
+budgets and failure recording. All nine direct orchestration inputs, including
+the provider CI test and the three mutually read workflows, trigger each of
+the three affected PR workflows. Actual head or ordered merge parents must
+match the invocation. Source PASS remains HOLD and grants no native, whole-chain
+PQ, production or old-campaign qualification. A fresh actual CI outcome is
+required for each final candidate; local source-map preparation is not that
+outcome.
+
+The [declared-source revocation model](../../formal/source-revocation-dag-v1/README.md)
+is a separate finite research namespace. It preserves full multi-parent
+provenance, validates complete reverse indexes, computes exactly the descendants
+of withdrawn declared sources, and permits only monotonic withdrawal-frontier
+extensions. Its chain-view operation cannot rewind that retained history. The
+written conditional correctness argument is not machine-checked and assumes
+complete truthful declared dependencies and an independently trusted current
+frontier. It does not authenticate real training provenance or grant FinalUse.
+
+The [retained Colab CPU execution](../../evidence/system-audit-20261210-ccee9c/revocation-dag-colab-v1/README.md)
+used the exact five computation modules and 66,307-byte capsule. It passed
+39/39 unit methods, 128 random DAGs, 1,536 comparisons with each of two
+independent oracles, 1,536 monotonicity checks, 18 benchmark configurations,
+54 measured comparisons and 18 warmups. The original runtime channel recorded
+successful collection and release of its single owned runtime. Raw failures,
+denominators, source identities and transport records are retained. The
+14.669542695-second CPU run contains no artificial waiting period and grants
+only finite-reference-model evidence. It is not chain throughput, large-model
+training, independent provider attestation or end-to-end native integration.
+
+Production work still requires durable authenticated V2 provenance and full
+coverage migration, a persistent current withdrawal frontier with independent
+rollback resistance, atomic expected-head publication/recovery and a real-use
+owner fence. New source qualification must also retain the existing full-W1,
+joint-consensus, evaluator independence, DA fault-domain, model-quality and
+whole-chain PQ blockers. None of those obligations is closed by this model or
+by repairing the CI source-domain mismatch.
+
+### 2026-12-11 UTC: accepted TCP socket mode and unchanged helper validation (ccee9c v2)
+
+This bounded portability candidate is based on commit
+`0238dcc20039f71b78c34eddfcbc848fd1cf6550`, tree
+`533a79a6d11460dc97c4e8a734c7f5b806103deb`. It is not a whole-chain,
+PoN, provider, or macOS node qualification.
+
+The two production accept paths in
+[serving.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/serving.rs)
+and [persistent.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/persistent.rs)
+now explicitly select blocking mode after computing the existing absolute
+request/connection deadline. A mode-setting failure takes the existing failure
+and join-all path. Worker caps, cancellation, response-byte accounting,
+connection allowances, and absolute deadlines retain their existing semantics.
+
+One ordinary valid split-request regression in
+[serving/tests.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/serving/tests.rs)
+was executed first against unchanged production: 0 passed / 1 failed.
+The identical test file then passed against the two production changes:
+1 passed / 0 failed. The frozen three-file staged tree for those observations
+was `5b523e7cf9c471b1670e22fa810a8d7d67844ad4`.
+Its full serving module result remains 19 passed / 2 failed, and its original
+persistent module result remains 25 passed / 5 failed. These receipts are
+retained, not replaced by later results.
+
+The two raw test-peer helpers in
+[persistent/tests.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/persistent/tests.rs)
+and [persistent/rarest_tests.rs](../../trillionnium/crates/trnm-data-availability/src/cell/network/persistent/rarest_tests.rs)
+also now explicitly select blocking mode before their existing bounded reads.
+The latter retains its already-computed absolute deadline. Each helper gained
+only one explanatory comment and one mode-setting call; removal of those
+exact additions recovers its original bytes. No assertions, test attributes,
+frame limits, timeouts, retries, byte budgets, or connection budgets changed.
+
+One subsequent full persistent-module execution on the real Mac produced
+30 passed / 0 failed / 0 ignored, with the same 30 test names as the retained
+25/5 run and 965 other tests filtered. The harness reported 0.66 seconds.
+The cargo command wall time was 14.174396915826946 seconds; compiler output
+reported 12.09 seconds. No cargo cache-lock waiting banner was observed.
+These are ordinary test execution timings, not model/network throughput.
+
+The five-code-file staged tree for the new helper observation is
+`ce3f9b2ffd33b9a3248e6afc7b8c8a9466f04294`. The original three source
+files remained byte-for-byte identical during this helper verification.
+Formatting, development and staged preflight, exact path staging, and
+whitespace checks passed. The isolated worktree retained the same 2678
+materialized source paths and 43514 absent historical paths; the separately
+authorized 2706-path shared source was also unchanged by this verification.
+
+The previously observed Mac DA result of 869 passed / 125 failed remains
+part of the evidence. No full DA rerun was performed. The serving DatabaseBusy
+failure and the ordinary capacity-refusal errno 22 failure are not closed by
+the helper changes. Any temporary error-callsite instrumentation is maintained
+outside this five-file candidate and must not enter the commit package.
+Existing Linux-only platform admission checks remain unchanged.
+
+This section is an exact append to the complete development plan at the
+base commit. Its bytes were not present during the native source run; the
+staged tree above identifies the five code files only. The parent integration
+must refresh and verify the explicit reviewed source map and run the required
+current-provider/head/merge CI against the actual resulting commit. No
+provider map, workflow qualification, W1 receipt, or PoN release gate is
+silently promoted by these ordinary portability results.
+
+
+### 2026-12-11 — QROM current-provider V3 structural re-evaluation candidate
+
+The exact 0238 audit found a valid current-V2 source refusal: Cargo.lock is 42,182 bytes versus the old 42,127-byte pin; its global 2 MiB ceiling is unchanged. The actual fixed 948770 baseline and current 0238 source have 156 selected inputs, 152 identical Git identities and four explicit Cargo differences, already present at prior fb77.
+
+A separate V3 candidate preserves original V1/V2 contracts/readers, refusals, proof parameters and false/null qualifications. It requires actual full V4 inspection and actual committed HEAD/tree binding, and supplies a labelled private V3 data view to unchanged local-closure and pure mapping functions. It does not monkeypatch an original reader or transfer an old acceptance.
+
+Twenty-five finite controls passed with all exact registered/started/successful IDs. A copied-source reference run completed the pure mapping and 146-input closure, with original source bytes unchanged. This reference run did not execute the real V3 Git-source gate or a fresh V4 inspector. No native, cryptographic, quantum, theorem, consensus or production qualification is granted. Independent review, actual committed-source validation and explicit Hosted workflow migration remain required. Separate lifetime, root-register and historical-budget failures remain separate blockers.
+
+The V3 revision-2 candidate additionally compares the complete actual baseline/current Git Rust inventories and the original absent-build-input set, so sparse materialization cannot substitute for that committed inventory. Original filesystem checks remain in force.
+
+Independent review added separate actual Git/worktree before-after bindings for all V1/V2 reader/contract orchestration, bounded exact-path SELF reading, complete committed local directory leaf checks and absence of committed build-input ancestors. These guards preserve the 156-input count and all qualification boundaries. Final candidate revision3 has 25 exact finite controls; real committed-source/Hosted integration remains required.
+
+### QROM current provider V3 and explicit historical CI owners
+
+The original V1/V2 QROM readers and mathematical contracts remain unchanged.
+The original V2 refusal on the current 42,182-byte Cargo.lock is retained; the
+old row's exact 42,127-byte pin is not enlarged or relabelled. A separate V3
+structural adapter binds the actual baseline948/current source identities for
+156 selected inputs (152 unchanged and exactly four reviewed Cargo changes),
+the four preserved V1/V2 orchestration files, bounded regular working reads,
+complete committed Rust/build-input metadata and a fresh full V4 inspection.
+Its derived input view only re-evaluates preserved pure mapping functions.
+All native, post-quantum, quantum-work, production and consensus qualifications
+stay false; unresolved theorem obligations and unknown lifetime bounds remain.
+
+Hosted routing preserves original V1 at fixed 0c830e0 and gives all original V2
+77 controls plus both 8/16 supplemental suites an actual fixed948 positive
+replay. Original shell commands and semantic gates remain intact. A distinct
+current V3 head/prospective-merge owner binds its own actual selected commit,
+the unchanged full source guard before/after, all 81 explicitly named current
+controls (48 preserved mathematics +25 adapter +8 CI), every required stage,
+retained source observations and a fresh actual V3/V4 inspection. No path
+filter may omit inputs from this complete source-domain owner. Every report
+keeps scope HOLD and retains failures and source identities.
+
+The candidate's actual finite local controls completed 81/81 on unchanged
+copied source. Actual combined-commit source validation, Hosted execution and
+historical positive replays remain separate evidence requirements until their
+own real terminal artifacts exist. Earlier0238 native results are not evidence
+for a later combined commit. Current V3 must not be generalized to separate
+QROM lifetime closure or PQ root-register contracts without a separate review.
+
+## CPQ V3 explicit current orchestration and cumulative CI budget closure
+
+The exact0238 CPQ Linux x86_64 and aarch64 jobs retained 18 successful main commands each, one compiling/incomplete all-features node-history command, and two unstarted format/strict-Clippy commands before their 40-minute cancellation. These original outcomes remain unchanged.
+
+Add a separate V3 current orchestration owner with five shards on both original Linux runners. Preserve every original logical label once per architecture and all native/graph/quality argv; explicitly migrate only the current source-integrity entry from V2 to V3. Keep original V2 gate/helper/profile and 13 controls unchanged. Change only the migration-helper import in the original 8- and 10-control consumers, preserving all IDs and historical literal assertions. Retain OpenSSL 3.5.9 preparation; provider maintenance remains a separate blocker.
+
+Keep each native job's original 40-minute cap, Cargo build jobs 2 and one Rust test thread. Explicitly record the total native-matrix cap change from 80 to 400 runner-minutes, plus one 10-minute aggregate reader. Require ten current artifact owners, all 42 original main records, complete source-bound logs, each shard's own provider preparation, exact named controls and whole-source before/after checks. Missing, running, cancelled or incomplete records remain unaccepted.
+
+Finite metadata controls and reads of retained0238 logs do not constitute actual V3 Git/V4/Hosted or native execution. Close the current scheduling blocker only after the final exact source map, real gates and full new matrix/aggregate complete. Do not transfer historical native success or grant PoN/PQ/production qualification from a CI schema.
+
+### Current lifetime and complete closure V3 successor — audit ccee9c
+
+Keep original V1/V2 readers, the old 110-name current closure owner and its
+8339 refusal frozen. Lifetime V3 explicitly reviews two Cargo inputs and the
+single ML-DSA 0.1.1 to 0.1.3 survey predicate; unknown bounds and false
+qualification flags remain. Complete current closure maps 14 lifetime cases
+to 19, versions all 31 routing/collector controls, and retains 65 other tests:
+115 actual loaded IDs. Eight routing controls are separate. Three baseline
+callers migrate the same three argv. Historical job, current head/merge,
+semantics correspondence, two locks, other commands and 20-minute budgets remain.
+
+The isolated candidate passed 115/115 named controls, including the original
+eight finite C/OpenMP controls, plus 8 routing and 21 baseline caller controls.
+The 115-test run took 24.748985144 seconds under a 120-second bound. No Rust or
+prover ran; sources matched.
+Actual original V1/V2 refusals and earlier failed preparations are retained.
+This is not a project committed Git gate or Hosted CI result. Root integration
+still needs the combined reviewed source map, original preflight, exact commit
+and fresh complete source observations in both current contexts. No production,
+consensus, whole-chain PQ or complete-W1/QROM qualification is granted.
+
+### OpenSSL 3.5.10 current provider and separate ordinary interop — audit ccee9c
+
+Preserve the original OpenSSL 3.5.9 preparation script and historical CPQ
+V2/V3 owners. Add a separately versioned 3.5.10 script with exactly two literal
+changes: release version and the official archive SHA256
+`809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03`.
+The new script SHA256 is
+`ca071784947ae74e71f75383bfad645feddab9b33d6ba2add54ad92da1fc38f7`.
+Nine current workflows migrate twelve preparation calls through explicit,
+reversible whole-file transitions. The original 21 command labels per Linux
+architecture, native/graph/format/strict Clippy argv, five-shard partition and
+400 plus 10 runner-minute ceilings remain; only the source-integrity owner
+changes explicitly to V4. Historical results cannot fill the new provider
+denominator. The original 8/10 current controls retain their IDs/assertions
+and change only their migration import. Original 32/13/9 controls remain
+preserved and receive separate fixed-source execution records.
+
+The isolated candidate passed 48 named metadata controls and 54 historical
+controls over exact 8339 source copies. Two independent static reviews checked
+the unchanged original command denominator, nine reversible workflow changes,
+provider inputs, failure records and separate qualification boundaries. The
+new interop trigger domain is independently derived from the original source
+map and static include inputs; it covers native crypto sources, workspace
+Cargo.lock and the actual provider configuration. This finite candidate
+validation does not establish a new committed-source or Hosted result.
+
+A separate ordinary interoperability workflow has two Linux architectures
+and head/prospective-merge contexts: four cells, two unchanged exact named
+signature tests per cell. Each cell retains fresh 3.5.10 preparation,
+unfiltered selected-feature Cargo metadata, compilation records, actual test
+results, and before/after identities for both ELF test files. The observer
+records size, SHA256, ELF architecture, full readelf output and five provider
+input identities through ordinary file descriptors; it rejects dynamic
+libssl/libcrypto. These observations are not kernel execution tracing or
+independent remote attestation. The separate four-cell ceiling is 80 plus 10
+runner-minutes and does not replace any original CPQ label or budget.
+
+An independently reviewed Kaggle Linux x64 experiment on unchanged commit
+`8339b71d499afcec43d5f00c40037da8e3b4cae4` and the external versioned provider
+completed in 294.903939949 seconds. The provider preparation took 186.482752201
+seconds and the two-target compilation 57.48726545 seconds. Both original
+ordinary tests passed exactly once, with zero failures or ignored tests.
+Its complete selected crypto-feature graph contains 188 packages/nodes;
+2,656 materialized source files and the complete 46,204-entry index matched
+before/after. The experiment observed ELF identities before tests only; it
+does not supply the new workflow's after-test, ARM or merge observations.
+It is not a TLS or full CPQ/protocol result. Original logs and all thirteen
+collected files were independently checked; no executable or private key was
+exported. Old 3.5.9, historical SDK and failed observations are retained.
+
+Integration must append to this sole plan, add exactly four new configuration
+inputs to the original distributed source inventory, and derive the reviewed
+content-map delta over the actual staged tree while retaining the original
+2676-path domain and seven protected inputs. Actual committed-source checks
+and fresh Hosted 3.5.10 matrices remain required. No production, consensus,
+complete W1, whole-chain PQ or B15 closure is granted by these changes.
+
+## ccee9c current closure V4 caller-domain successor (isolated candidate)
+
+Prepare a new explicit current closure owner for the combined root-register/composition V4 callers. Preserve all old V1/V2/V3 contracts, pins, collectors, original test files and historical observations. The current 115-name roster retains lifetime V3 19 plus other original65 IDs and maps all31 current completion IDs to the new module, with eight separately counted migration controls. Actual current YAML is checked and executed; bounded inverse workflows serve historical literal assertions only. Preserve head/prospective-merge contexts, the fixed historical job, original native commands and budgets.
+
+The three baseline callers combine the four agreed root/composition argv replacements and one closure test entry transition; the independent retained-research caller retains its original three test methods and changes only two composition expectations. All complete caller bytes have explicit reviewed inverse mappings. The selected20 lifetime inputs and two semantics lock pins remain unchanged. Any later Serde lock adoption requires a separate input/version/metadata migration.
+
+Isolated finite source controls do not establish the actual current Git gate, a complete115 execution, native/PQ qualification, Hosted success or production acceptance. Final integration must update the original source map and inventory from the real combined tree and retain all prior refusals. The provider metadata remains the original33e8 Mac filtered/offline observation with28 exact manifest/lock correspondence; it must never be labeled a new-commit execution. Historical worker receipts remain outside the source tree.
+
+### ccee9c root/composition V4 current owner source continuation
+
+Add eight separately reviewed current owner/profile/test files while preserving the original root-register and composition model source, their contracts and fixed historical433e57 owner. Four current CI entry points now execute the current Git/provider observation and retain the original52/60 historical controls under their own source identity. Current31 metadata controls and the isolated closure63 controls are source-level evidence only; actual final-commit entry execution is still required. The historical77 Git blobs were independently readable with full SHA/GitOID checks on Mac; no fetch, main-source write, Cargo, native, cloud, complete115 execution or production authority follows.
+
+Keep the existing28 manifest/lock inputs and the original33e8 filtered/offline metadata receipt unchanged. Do not combine the separate unresolved Serde lock candidate. Recompute the original V4 source map from the actual combined tree, regenerate only the native inventory output for the three newconfig paths, and preserve the sole plan prefix and all earlier failed observations.
+
+### Current root/event owner coverage correction after d2bed
+
+The exact d2bed source gate retained a real refusal after20 finite controls; historical52 and the remaining commands did not run. Read-only actual Git comparison found root46 fully covered by provider2676+1, while consensus.rs belongs to the separately preserved event21 map. This correction retains the original provider domain, profile, event map, historical52/60 and all qualification limits. It verifies the exact21 event files against actual Git and bounded working-tree reads, checks both owner domains cover the required66, and repeats event byte checks at finish. The composition report names the separate event owner explicitly. The original20 controls remain byte-identical and one declared-domain regression control is added, making the later ten-command current denominator65; actual corrected-commit verification remains pending. The failed d2bed result is not rewritten or promoted.
+
+### Serde dependency source-owner successor candidate
+
+Prepared an external 24-path source candidate anchored to actual `d2bed08553068b44d2e93241d387d54f50fbdca4`: the exact previously resolved native/fuzz locks and fuzz manifest, explicit lifetime V4, QROM provider/CI V4 and closure V5, and strict whole-file caller/workflow transitions. Historical readers, profiles and 19/52/60 controls remain unchanged. Ordinary finite coverage is 91 mapped methods across two retained observations; the initial three closure-method failures (47 records) and affected 39-method successful observation remain separate. No new Cargo/native/cloud execution or actual provider gate is represented by this candidate.
+
+Actual d2bed finite20 succeeded before a source-domain refusal; historical52 did not start. Adoption requires the separate strict provider2677/event21 dual-owner correction on a real commit. A fresh actual-input-commit metadata execution and subsequent evidence/config commit remain necessary; four complete unfiltered assembly graphs with execution commit null are preparation evidence only. Keep qualification false or unknown and retain all original failures.
+
+## 2026-12-12 — Serde actual-input metadata evidence ownership
+
+This successor retains the actual input-A source, its sole original Mac default filtered locked/offline metadata execution, and the original runtime receipts under `evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/`. The new correspondence receipt derives each field from those retained original bytes. Earlier source refusals, assembly-only observations, and unsuccessful publication attempts remain separate historical facts.
+
+Only the reviewed metadata, lock, reviewed-source basis, and independent fuzz-lock fields adopt this execution. The unchanged 2,676-path provider domain and its one mandatory supplemental input are recomputed from the actual staged source. The original inventory generator adds precisely the five reviewed current-source configs, taking its 1,850 entries to 1,855. The five preceding metadata evidence files and seven historical contract/reader files retain their original Git identities.
+
+Input A remains the execution source; this evidence commit does not invent an execution on its own future commit. The independent fuzz graph/build/test, all-features/native tests, complete closure execution, Hosted jobs, proof security, production activation, and whole-chain post-quantum qualification are not inferred. Actual committed source gates and later native qualification retain their own required outcomes and failure records.
+
+## 2026-12-12 CPQ current metadata source and historical artifact transport
+
+This source-only successor is based on actual candidate commit
+`06b35d4a68612b8a863aa3b92ebbb1a5c63dfc3d`. The original CPQ V4
+profile, migration implementation, original 48 controls and the historical
+32/13/9 control owners remain unchanged. An explicit current metadata owner
+binds the existing, actually executed A metadata receipt and all six original
+files read through its provenance. Its 28 manifest/lock inputs still correspond
+to the original A execution; no new Cargo or native execution is inferred.
+
+The current trigger domain replaces the two previous top-level metadata inputs
+with the six current direct/transitive inputs: 2,705 to 2,709 paths. Exact
+workflow and caller transformations preserve the original 42 main command argv,
+12 provider calls, ten 40-minute shards plus 10-minute aggregate, and the
+separate interop matrix budget. The current reader distinguishes JSON false from
+numeric zero in both top-level and nested metadata bindings. All 48 original
+assertion mappings and shared 8/10 assertions are retained within 57 ordinary
+current metadata controls. Their external finite run is preparation evidence,
+not a current committed-source or native qualification.
+
+A separate observed failure is preserved: run 48929916259 completed its ten
+native shards but its aggregate lacked the historical `.github` inputs.
+The pinned upload action defaults to excluding hidden files. This successor
+enables hidden-file retention only for the existing job-owned
+`${{ runner.temp }}/cpq1-full-content-v4/` output. The 27 historical source
+paths and their exact SHA checks remain required; no workspace, user directory,
+provider build tree or private smoke keys are added to the upload.
+
+Integration requires the original native inventory generator and an actual
+staged source-map observation. The preserved 2,676-path domain and one
+supplemental input stay unchanged; only nine already-reviewed map rows change
+(seven candidate paths, the inventory, and this sole plan), with 31 reviewed
+rows before and after. The first current gate must run against the resulting
+real commit/tree. Original failures, old evidence owners, HOLD and every
+production/native qualification boundary remain in force. This entry records
+the bounded implementation and required acceptance sequence, not future
+Hosted, full-chain, quantum-security, or model-evolution success.
+
+## 2026-12-12 — Conditional system-accounting research and retained finite evidence
+
+Preserve the complete 1,362,792-byte plan at input C
+`af8b20c44b51415907fac52a4ac4ab39e7953e33` and append only this notice.
+The new [research directory](../../formal/system-accounting-research-v1/README_ZH.md)
+retains byte-identical finite research sources, actual output records and limited
+independent reviews. Publishing these records is not another execution and does
+not transfer their observations to the future publication commit.
+
+The accepted-goodput V2 derivation explicitly includes initial in-flight work
+P(0), distinct from completed initial inventory. Its new carry-in calculation
+observed 110 trajectories and 220 conservation equalities; the original V1
+calculation and the first V2 serialization failure remain retained. The resource
+inequality is necessary and conditional, not an implementation-independent PoN
+work lower bound, achievable throughput claim or real-network measurement.
+
+The independent fresh-evaluation reference fixes the candidate and sample size
+before each fresh sample and spends a summable error budget across rounds and
+layers. Its finite checks do not train or evaluate a model. In particular,
+finite samples cannot certify strictly zero population regression. Logical
+model-by-sample scoring units are not physical GPU-call counts. This reference
+does not replace the existing evaluation policy or weaken its rejection rules.
+
+The FinalUse reference distinguishes a real start from a completion and requires
+recipient-enforced atomic order with revocation and durable operation-ID
+deduplication. The finite observation covers 40,320 eight-event permutations,
+80,640 independent order-oracle comparisons and explicitly bounded volatile-view
+injections. A separate assertion-enabled follow-up records the actual child
+optimization/debug/isolation flags and reproduces the same finite counts in
+about 1.402 seconds; it resolves that specific observation gap without amending
+the original receipt or adding distinct cases. These are not real crashes,
+database durability tests, Byzantine
+consensus or post-quantum authentication. Commutation holds only in the stated
+observation projection, not for signed history bytes, revisions or global roots.
+The actual recipient, independent monotonic authority and complete provenance
+remain unimplemented assumptions of this reference.
+
+These additions do not change Cargo manifests or locks, native source, signed
+domains, persistent schemas, proof profiles, workflow budgets, source-reader
+implementations or activation state. The original native inventory remains at
+1,856 entries. The existing historical provider domain remains 2,676 paths plus
+its mandatory supplemental input. Only this already-reviewed plan row and the
+derived content-map digest require an actual staged-tree successor; all other
+30 reviewed rows and every non-map provider field must remain unchanged. New
+research files are bound separately by their complete publication manifest and
+are not silently inserted into the historical provider domain.
+
+Keep all qualification flags false or unknown as originally specified. Current
+W1, full Composite and Node acceptance, all-strategy work cost, real end-to-end
+model adoption, independent utility, durable Revoke/CURRENT/FinalUse, data
+availability and real accepted goodput retain their separate acceptance gates.
+No top-level blocker is closed by this publication. Run the unchanged project
+preflight and the required actual committed-source checks; preserve any refusal
+under its own source identity. Hosted/native/release qualification remains
+separate from the source-only publication.
+
+## 2026-12-12 — Historical two-probe capability observation companion
+
+Preserve the complete 1,366,479-byte plan at input D
+`a67b2cc0ab78edae883f668320b3737e5c8c9385` and append only this notice.
+The new [observation companion](../../formal/cell-two-probe-capability-research-v1/README.md)
+keeps the reviewed reader, nine ordinary controls and policy byte-identical to
+their isolated research candidate. The policy's original execution commit
+`030de92be05bfd4f73e199098c12dfeaedf29b17` and D source label remain historical
+identities; this source publication does not replay that model or create a new
+execution under its future commit.
+
+The five retained original JSON inputs distinguish successful process completion
+from correctness of two restricted-action judgments. Both original choices were
+`yes`: 8517 > 8516 is true, while 8517 > 8518 is false. The retained classification
+is therefore `execution_complete=true`, `capability_pass=false`, correct 1/2.
+The companion's original observation returns 1 for this capability failure;
+schema, input, binding or retention refusal is separately 2. Neither may be
+silently treated as a passing capability result. The nine ordinary metadata
+controls have their own recorded source and execution identity; publication is
+not another run, a fresh evaluation or evidence of general model accuracy.
+
+No historical fixture is copied into a new repository namespace. The original
+five paths remain bound by full bytes, SHA-256 and Git blob identities. The
+current sparse Mac checkout does not materialize those five paths, so an actual
+post-commit observation requires an explicit exact-input acquisition step or a
+complete checkout; no missing-input result is replaced by a successful stub.
+Existing process-success semantics, runtime callers, thresholds, signed domains,
+Cargo manifests/locks, workflows, proof profiles and activation state do not
+change. B09 remains OPEN. A later diagnostic must compare the same model, LoRA,
+tokenizer, input and toolchain across reference and Cell loading paths, retaining
+weights, token sequences and original logits; this companion does not infer a
+cause for the wrong answer or authorize that experiment.
+
+The original native inventory remains exactly 1,856 entries. The preserved
+provider domain remains 2,676 paths plus its mandatory supplemental input, with
+31 reviewed rows. Only this existing plan row and the content-map digest change;
+the other 30 rows, all non-map fields and original A metadata execution ownership
+remain unchanged. The four new research files are bound separately by the exact
+publication manifest and are not added to the historical provider domain.
+
+Run the unchanged preflight and required actual committed-source checks, retain
+every refusal under its own identity, and keep native, Hosted, model adoption,
+reward, Node, full Composite and post-quantum acceptance separate. No top-level
+blocker or production qualification is closed by this source-only addition.

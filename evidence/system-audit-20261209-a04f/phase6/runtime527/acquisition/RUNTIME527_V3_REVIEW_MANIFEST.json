@@ -1,0 +1,102 @@
+{
+  "files": [
+    {
+      "bytes": 18474,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-offline-v3-proposal.json",
+      "sha256": "fe9b097753a4f8d160ff3e12e69573336a433b41623f0f0b6638caac0022e69f"
+    },
+    {
+      "bytes": 7903,
+      "path": "audit/dependencies/runtime527/acquisition/RUNTIME527_V3_REVIEW_ZH.md",
+      "sha256": "240c59f3cd6892d7fe6513e0fca0c0a722af443d897b6faf90294b652378d8e2"
+    },
+    {
+      "bytes": 22421,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-native-v3-input.json",
+      "sha256": "4186c3b3a81631b3c30baa2fb78b6ea4315554a0fa2dae25b36bff5d44478d47"
+    },
+    {
+      "bytes": 13420,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-v3-complete-47-payloads.csv",
+      "sha256": "98b8a366a22f5ea76a6d0819701984d7c0de57d7312633d9f73eaeeb0fdde0b0"
+    },
+    {
+      "bytes": 57760,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-preparation-v3-capsule.json",
+      "sha256": "0514a5ebf67dd86d8cbefea94607c783f8ce15285106473bd988f07888613121"
+    },
+    {
+      "bytes": 2225,
+      "path": "audit/dependencies/runtime527/acquisition/prepare_runtime527_acquisition_v3_once.py",
+      "sha256": "ab1ab3f52ddf92e4dfd632046336611869173264ec4dfa62e5923ac37aa0eb1a"
+    },
+    {
+      "bytes": 20340,
+      "path": "audit/dependencies/runtime527/acquisition/acquire_runtime527_ai395_v3_once.py",
+      "sha256": "505f0e9ce8c97e6225b74d5720e6188e89f8040de54ca97ad1976135647755da"
+    },
+    {
+      "bytes": 26679,
+      "path": "audit/dependencies/runtime527/acquisition/run_runtime527_cpu312_offline_v3_once.py",
+      "sha256": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"
+    },
+    {
+      "bytes": 5958,
+      "path": "audit/dependencies/runtime527/acquisition/offline_cache_helpers.py",
+      "sha256": "df7032e9302d39e293635a8d44b7c90b96be4e3692e6b400962cb89f7324c3a2"
+    },
+    {
+      "bytes": 4589,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-offline-cpu312-x86_64-requirements.txt",
+      "sha256": "f90b011d0eba55e11c42a7f42400caed32715c865ad57235214e92e5c87e251a"
+    },
+    {
+      "bytes": 16254,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-v2-to-offline-v3-runner.diff",
+      "sha256": "8d601c5b64b6d736a33395966c0d3eef27718e4f5ef96142e1c49e78d4eb9ac1"
+    },
+    {
+      "bytes": 9462,
+      "path": "audit/dependencies/runtime527/acquisition/test_runtime527_acquisition_controls.py",
+      "sha256": "a4232fad97b5e96944b45dd686cdb4409fe155fa4294a1ebd7bddffce10572d0"
+    },
+    {
+      "bytes": 487,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-local-transport-controls.json",
+      "sha256": "431b762d5bd2689f149489a3063ced764074b4ec7d6143818344cc091570f1e0"
+    },
+    {
+      "bytes": 461,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-v3-ai395-private-targets-readonly.json",
+      "sha256": "f8596dfb6725a4dfd24e3bfae3f961c45de91b38c739fa4f79be0a49f6825010"
+    },
+    {
+      "bytes": 879,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-v3-rog-private-targets-readonly.json",
+      "sha256": "d640c60cb7bc07bbe4c1d0dddc8ced1e0fd392536175aea77c2d401af355a909"
+    },
+    {
+      "bytes": 2751,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-redirect-rejection-delta.diff",
+      "sha256": "4420f3195990c2231817db9db059562c35b89d057ddb6af0ae25daa767fb7cc0"
+    },
+    {
+      "bytes": 2364,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-redirect-rejection-freeze.json",
+      "sha256": "6b42f7c39cd3a7b762a4fe321bea4bb6fe179d3e4fde85413a97f6e1947c4c37"
+    },
+    {
+      "bytes": 2149,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-redirect-controls-command-output.log",
+      "sha256": "900e099dcd60d1dafb35574913a8232d13d30f5e20d362550d0b4f64ca35e3b9"
+    },
+    {
+      "bytes": 2322,
+      "path": "audit/dependencies/runtime527/acquisition/runtime527-redirect-controls-command-receipt.json",
+      "sha256": "c414575ef93e3843e7984a2014c554d374ae977ada399dc9a4cd35a5ebbf1039"
+    }
+  ],
+  "http_redirects_allowed": false,
+  "schema": "trnm-runtime527-v3-review-manifest-v1",
+  "status": "PREPARED_NOT_EXECUTED"
+}

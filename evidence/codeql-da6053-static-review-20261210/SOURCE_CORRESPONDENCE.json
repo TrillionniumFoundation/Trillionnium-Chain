@@ -1,0 +1,30 @@
+{
+  "event_commit": "1ec954b2a9dc763ff9884db6ab11cac75cdf866b",
+  "git_source_blobs_checked": 1434,
+  "github_alert_mutations": 0,
+  "original_api_fetch_timestamp_available": false,
+  "original_api_response_sha256": "b218506aa8aff83f40d7489926323aad98c69c46c6f5a83e337569fe3c8eb810",
+  "original_codeql_archive_members_checked": 26,
+  "original_review_files_preserved": 8,
+  "original_rule_location_region_fingerprints_preserved": true,
+  "original_triage_bytes": 6878489,
+  "original_triage_sha256": "3ea28c4fa4a6a8784bc80081c0fb4b51517cf8e9b4d829817fcbe6bb1b99058e",
+  "other_source_kinds_included_in_classification": false,
+  "qualification": false,
+  "queries_changed": false,
+  "results_covered_exactly_once": 1054,
+  "schema": "trnm-codeql-portable-source-correspondence-v1",
+  "scope": "static original-artifact and fixed-source correspondence only",
+  "selected_artifact_ids": {
+    "python": 16394074108,
+    "rust": 16396439693
+  },
+  "source_commit": "da605300b1c8c6810b27805236e3aedb00a3c519",
+  "source_inventory_canonical_sha256": "c601085b10104328d15a7c43278f927b059b805cd1f9cee4f68e7378aa552720",
+  "source_snippets_checked": 1050,
+  "source_tree": "5553b8d4917c587bb56f66e5d5cb96c27bdab2f7",
+  "status": "PASS",
+  "target_code_executed": false,
+  "test_context_evidence_checked": 1014,
+  "workflow_run_id": 48513754553
+}

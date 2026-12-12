@@ -1,0 +1,1834 @@
+{
+  "bounds": {
+    "competing_cas_intents": 2,
+    "crashes_per_path": 2,
+    "deliveries_per_operation": 2,
+    "depth": 18,
+    "external_head_rollbacks": 1,
+    "internal_seconds": 90,
+    "operation_ids": 2,
+    "payload_identities": 2,
+    "states_per_case": 80000,
+    "transitions_per_case": 1500000,
+    "withdrawals_per_scope": 1
+  },
+  "checkpoint_encoded": false,
+  "elapsed_seconds": 0.3043801849707961,
+  "environment": {
+    "affinity": [
+      0
+    ],
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25f2429d3-10ced-2538.service",
+    "cpu_max": "100000 100000",
+    "executable": "/usr/bin/python3",
+    "memory_max": "268435456",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "sqlite_version": "3.46.1"
+  },
+  "failure": null,
+  "hepta_reference_commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "hepta_repository_or_service_modified": false,
+  "hepta_source_imported_or_executed": false,
+  "input_terminal_readback": {
+    "matched": true,
+    "plan_sha256": "01d72310c34bb1a4eb49fb04d8dd86436c4bca37981c1f7627e9aa9ec77d978a",
+    "source_sha256": "977b1f7eb40e3c89f761eeb9fcce824703940c94b27749e5637b9f2509e7377d"
+  },
+  "limitations": [
+    "Explicit finite safety enumeration and conditional no-new-fault recovery only.",
+    "No asynchronous-network liveness, unbounded proof, hardware power-loss or fsync proof.",
+    "Actual effects are only fresh local SQLite INSERTs; no Hepta FinalUse API was invoked.",
+    "SQLite receiver and revoker share one write serialization domain; asynchronous epoch replicas do not satisfy this assumption.",
+    "Revoked scope stays closed; no re-grant or gate reopening is authorized by CURRENT publication.",
+    "Verified withdrawal authorization, actual FinalUse authorization, initial trust and cryptographic identity are explicit assumptions, not implemented caller booleans.",
+    "Hepta Revoke-to-signed-CURRENT publication and actual recipient effect fence remain open production work.",
+    "A cached receipt after withdrawal is historical evidence and performs no new effect.",
+    "External chain rollback cannot roll back durable local epoch or dedup in the correct model."
+  ],
+  "local_journal_controls": [
+    {
+      "actual": {
+        "authority": [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            "withdrawal-A"
+          ]
+        ],
+        "dedup": [
+          [
+            "operation-A",
+            "payload-A",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            1,
+            "operation-A",
+            "payload-A",
+            0,
+            1
+          ]
+        ],
+        "events": [
+          {
+            "epoch": 0,
+            "event": "ActualModelCurrentRead",
+            "head": 0,
+            "sequence": 1
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 2,
+            "stage": "snapshot"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 3,
+            "stage": "fence"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 4,
+            "stage": "current"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 5,
+            "stage": "floor"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 6,
+            "stage": "ack"
+          },
+          {
+            "actual_epoch": 1,
+            "event": "EFFECT_COMMITTED",
+            "op": "operation-A",
+            "payload": "payload-A",
+            "receipt_epoch": 0,
+            "sequence": 7
+          }
+        ],
+        "journal_sha256_after_checkpoint": "f74572bb1523a7ccdb23667bd2ecd26cab43eedd14517e704d60ed50cf0b9d2e"
+      },
+      "case": "last_current_without_shared_fence",
+      "output": [
+        "EFFECT_COMMITTED"
+      ],
+      "passed": true,
+      "protected": false,
+      "scope": "local protocol-model concurrent schedule witness; effects are this new SQLite journal only"
+    },
+    {
+      "actual": {
+        "authority": [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            "withdrawal-A"
+          ]
+        ],
+        "dedup": [],
+        "effects": [],
+        "events": [
+          {
+            "epoch": 0,
+            "event": "ActualModelCurrentRead",
+            "head": 0,
+            "sequence": 1
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 2,
+            "stage": "snapshot"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 3,
+            "stage": "fence"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 4,
+            "stage": "current"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 5,
+            "stage": "floor"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 6,
+            "stage": "ack"
+          },
+          {
+            "actual_epoch": 1,
+            "event": "STALE_REJECTED",
+            "op": "operation-A",
+            "payload": "payload-A",
+            "receipt_epoch": 0,
+            "sequence": 7
+          }
+        ],
+        "journal_sha256_after_checkpoint": "3bef7609221ae5f09ba658bade80d6f9c2819af0570b4be03652e1ed8c9d8ada"
+      },
+      "case": "same_schedule_with_shared_fence",
+      "output": [
+        "STALE_REJECTED"
+      ],
+      "passed": true,
+      "protected": true,
+      "scope": "local protocol-model concurrent schedule witness; effects are this new SQLite journal only"
+    },
+    {
+      "actual": {
+        "authority": [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            "withdrawal-A"
+          ]
+        ],
+        "dedup": [
+          [
+            "operation-A",
+            "payload-A",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            1,
+            "operation-A",
+            "payload-A",
+            0,
+            0
+          ]
+        ],
+        "events": [
+          {
+            "epoch": 0,
+            "event": "ActualModelCurrentRead",
+            "head": 0,
+            "sequence": 1
+          },
+          {
+            "actual_epoch": 0,
+            "event": "EFFECT_COMMITTED",
+            "op": "operation-A",
+            "payload": "payload-A",
+            "receipt_epoch": 0,
+            "sequence": 2
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 3,
+            "stage": "snapshot"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 4,
+            "stage": "fence"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 5,
+            "stage": "current"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 6,
+            "stage": "floor"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 7,
+            "stage": "ack"
+          },
+          {
+            "actual_epoch": 1,
+            "event": "CACHED_RECEIPT",
+            "op": "operation-A",
+            "payload": "payload-A",
+            "receipt_epoch": 0,
+            "sequence": 8
+          },
+          {
+            "actual_epoch": 1,
+            "event": "CONFLICT",
+            "op": "operation-A",
+            "payload": "payload-B",
+            "receipt_epoch": 0,
+            "sequence": 9
+          },
+          {
+            "actual_epoch": 1,
+            "event": "STALE_REJECTED",
+            "op": "operation-B",
+            "payload": "payload-A",
+            "receipt_epoch": 0,
+            "sequence": 10
+          }
+        ],
+        "journal_sha256_after_checkpoint": "cb715ba4970988553c7cfd8851c64792623eb4b8567d2b039c730fd06bf6c924"
+      },
+      "case": "positive_then_revoked_receipt_replay",
+      "passed": true
+    },
+    {
+      "actual": {
+        "authority": [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            "withdrawal-A"
+          ]
+        ],
+        "dedup": [],
+        "effects": [],
+        "events": [
+          {
+            "epoch": 0,
+            "event": "ActualModelCurrentRead",
+            "head": 0,
+            "sequence": 1
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 2,
+            "stage": "snapshot"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 3,
+            "stage": "fence"
+          },
+          {
+            "actual_epoch": 1,
+            "event": "STALE_REJECTED",
+            "op": "operation-A",
+            "payload": "payload-A",
+            "receipt_epoch": 0,
+            "sequence": 4
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 5,
+            "stage": "current"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 6,
+            "stage": "floor"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 7,
+            "stage": "ack"
+          }
+        ],
+        "journal_sha256_after_checkpoint": "3bef7609221ae5f09ba658bade80d6f9c2819af0570b4be03652e1ed8c9d8ada"
+      },
+      "case": "durable_intent_connection_reopen_2",
+      "passed": true,
+      "scope": "connection reopen after actual commits; logical process crashes are covered only by the finite model"
+    },
+    {
+      "actual": {
+        "authority": [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            "withdrawal-A"
+          ]
+        ],
+        "dedup": [],
+        "effects": [],
+        "events": [
+          {
+            "epoch": 0,
+            "event": "ActualModelCurrentRead",
+            "head": 0,
+            "sequence": 1
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 2,
+            "stage": "snapshot"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 3,
+            "stage": "fence"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 4,
+            "stage": "current"
+          },
+          {
+            "actual_epoch": 1,
+            "event": "STALE_REJECTED",
+            "op": "operation-A",
+            "payload": "payload-A",
+            "receipt_epoch": 0,
+            "sequence": 5
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 6,
+            "stage": "floor"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 7,
+            "stage": "ack"
+          }
+        ],
+        "journal_sha256_after_checkpoint": "3bef7609221ae5f09ba658bade80d6f9c2819af0570b4be03652e1ed8c9d8ada"
+      },
+      "case": "durable_intent_connection_reopen_3",
+      "passed": true,
+      "scope": "connection reopen after actual commits; logical process crashes are covered only by the finite model"
+    },
+    {
+      "actual": {
+        "authority": [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            "withdrawal-A"
+          ]
+        ],
+        "dedup": [],
+        "effects": [],
+        "events": [
+          {
+            "epoch": 0,
+            "event": "ActualModelCurrentRead",
+            "head": 0,
+            "sequence": 1
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 2,
+            "stage": "snapshot"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 3,
+            "stage": "fence"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 4,
+            "stage": "current"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 5,
+            "stage": "floor"
+          },
+          {
+            "actual_epoch": 1,
+            "event": "STALE_REJECTED",
+            "op": "operation-A",
+            "payload": "payload-A",
+            "receipt_epoch": 0,
+            "sequence": 6
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 7,
+            "stage": "ack"
+          }
+        ],
+        "journal_sha256_after_checkpoint": "3bef7609221ae5f09ba658bade80d6f9c2819af0570b4be03652e1ed8c9d8ada"
+      },
+      "case": "durable_intent_connection_reopen_4",
+      "passed": true,
+      "scope": "connection reopen after actual commits; logical process crashes are covered only by the finite model"
+    },
+    {
+      "actual": {
+        "authority": [
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            "withdrawal-A"
+          ]
+        ],
+        "dedup": [],
+        "effects": [],
+        "events": [
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 1,
+            "stage": "snapshot"
+          },
+          {
+            "event": "ActualCAS",
+            "intent": "withdrawal-A",
+            "outcome": "WIN",
+            "sequence": 2
+          },
+          {
+            "event": "ActualCAS",
+            "intent": "withdrawal-B",
+            "outcome": "CAS_CONFLICT",
+            "sequence": 3
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 4,
+            "stage": "current"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 5,
+            "stage": "floor"
+          },
+          {
+            "event": "DurableModelStageCommitted",
+            "intent": "withdrawal-A",
+            "sequence": 6,
+            "stage": "ack"
+          }
+        ],
+        "journal_sha256_after_checkpoint": "e158fd863900374282e76b9a54da41f1ff4caf0450fd24f04289c455218c8e3a"
+      },
+      "case": "two_competing_expected_head_cas",
+      "outcomes": [
+        [
+          "withdrawal-A",
+          "WIN"
+        ],
+        [
+          "withdrawal-B",
+          "CAS_CONFLICT"
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "peak_rss_kib": 25924,
+  "plan_sha256": "01d72310c34bb1a4eb49fb04d8dd86436c4bca37981c1f7627e9aa9ec77d978a",
+  "production_gap_closed": false,
+  "protocol_models": [
+    {
+      "case": "shared_transaction_protocol",
+      "conditional_recovery_states_checked": 2560,
+      "coverage": {
+        "cached_receipt_after_revocation": true,
+        "cas_other_intent_rejected": false,
+        "cas_same_intent_retry": false,
+        "conflicting_payload_refused": true,
+        "external_head_rollback": true,
+        "positive_effect": true,
+        "stale_delivery_refused": true
+      },
+      "cutoff": null,
+      "elapsed_seconds": 0.040554276027251035,
+      "graph_exhausted": true,
+      "limits": {
+        "depth": 18,
+        "states": 80000,
+        "transitions": 1500000
+      },
+      "max_conditional_recovery_steps": 4,
+      "max_reached_depth": 16,
+      "required_counterexamples": [],
+      "scope": "explicit finite protocol model; no production API or general proof",
+      "shortest_counterexamples": {},
+      "states": 3280,
+      "status": "FINITE_BOUND_EXHAUSTED_NO_SAFETY_VIOLATION",
+      "transitions": 10024
+    },
+    {
+      "case": "unchecked_last_current",
+      "conditional_recovery_states_checked": 0,
+      "coverage": {
+        "cached_receipt_after_revocation": false,
+        "cas_other_intent_rejected": false,
+        "cas_same_intent_retry": false,
+        "conflicting_payload_refused": true,
+        "external_head_rollback": true,
+        "positive_effect": true,
+        "stale_delivery_refused": false
+      },
+      "cutoff": null,
+      "elapsed_seconds": 0.0004394280258566141,
+      "graph_exhausted": false,
+      "limits": {
+        "depth": 18,
+        "states": 80000,
+        "transitions": 1500000
+      },
+      "max_conditional_recovery_steps": 0,
+      "max_reached_depth": 4,
+      "required_counterexamples": [
+        "stale_effect_after_fence"
+      ],
+      "scope": "explicit finite protocol model; no production API or general proof",
+      "shortest_counterexamples": {
+        "stale_effect_after_fence": [
+          {
+            "action": "Initial",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 0
+          },
+          {
+            "action": "PersistVerifiedSuccessorSnapshotAndWitness",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 1
+          },
+          {
+            "action": "CommitSharedFenceEpochAndExactIntent",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 1,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 2
+          },
+          {
+            "action": "ObserveModelCurrent.op0.epoch0",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 1,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 3
+          },
+          {
+            "action": "Deliver.op0.payload1.CommitEffect",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 1,
+              "dedup1": 0,
+              "effects0": 1,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 1,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 1,
+              "tries0": 1,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 4
+          }
+        ]
+      },
+      "states": 106,
+      "status": "EXPECTED_COUNTEREXAMPLES_FOUND",
+      "transitions": 177
+    },
+    {
+      "case": "effect_before_durable_dedup",
+      "conditional_recovery_states_checked": 0,
+      "coverage": {
+        "cached_receipt_after_revocation": false,
+        "cas_other_intent_rejected": false,
+        "cas_same_intent_retry": false,
+        "conflicting_payload_refused": true,
+        "external_head_rollback": true,
+        "positive_effect": true,
+        "stale_delivery_refused": true
+      },
+      "cutoff": null,
+      "elapsed_seconds": 0.0010978100472129881,
+      "graph_exhausted": false,
+      "limits": {
+        "depth": 18,
+        "states": 80000,
+        "transitions": 1500000
+      },
+      "max_conditional_recovery_steps": 0,
+      "max_reached_depth": 5,
+      "required_counterexamples": [
+        "duplicate_effect"
+      ],
+      "scope": "explicit finite protocol model; no production API or general proof",
+      "shortest_counterexamples": {
+        "duplicate_effect": [
+          {
+            "action": "Initial",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 0
+          },
+          {
+            "action": "ObserveModelCurrent.op0.epoch0",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 1
+          },
+          {
+            "action": "Deliver.op0.payload1.CommitEffect",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 1,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": 0,
+              "pending_payload": 1,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 1,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 2
+          },
+          {
+            "action": "CrashLoseOnlyVolatilePending",
+            "state": {
+              "ack": 0,
+              "crashes": 1,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 1,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 1,
+              "tries1": 0,
+              "up": 0
+            },
+            "step": 3
+          },
+          {
+            "action": "RecoverProcessRetainDurableState",
+            "state": {
+              "ack": 0,
+              "crashes": 1,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 1,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 1,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 4
+          },
+          {
+            "action": "Deliver.op0.payload1.CommitEffect",
+            "state": {
+              "ack": 0,
+              "crashes": 1,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 2,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": 0,
+              "pending_payload": 1,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 2,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 5
+          }
+        ]
+      },
+      "states": 261,
+      "status": "EXPECTED_COUNTEREXAMPLES_FOUND",
+      "transitions": 503
+    },
+    {
+      "case": "publication_ack_before_fence",
+      "conditional_recovery_states_checked": 0,
+      "coverage": {
+        "cached_receipt_after_revocation": false,
+        "cas_other_intent_rejected": false,
+        "cas_same_intent_retry": false,
+        "conflicting_payload_refused": true,
+        "external_head_rollback": true,
+        "positive_effect": true,
+        "stale_delivery_refused": true
+      },
+      "cutoff": null,
+      "elapsed_seconds": 0.0028690799954347312,
+      "graph_exhausted": false,
+      "limits": {
+        "depth": 18,
+        "states": 80000,
+        "transitions": 1500000
+      },
+      "max_conditional_recovery_steps": 0,
+      "max_reached_depth": 6,
+      "required_counterexamples": [
+        "ack_before_durable_fence_and_publication",
+        "stale_effect_after_ack"
+      ],
+      "scope": "explicit finite protocol model; no production API or general proof",
+      "shortest_counterexamples": {
+        "ack_before_durable_fence_and_publication": [
+          {
+            "action": "Initial",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 0
+          },
+          {
+            "action": "PersistVerifiedSuccessorSnapshotAndWitness",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 1
+          },
+          {
+            "action": "DurablyPublishModelCurrent",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 1,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 2
+          },
+          {
+            "action": "DurablyAdvanceTrustedFloor",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 1,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 1,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 3
+          },
+          {
+            "action": "ReturnRevocationAcknowledgement",
+            "state": {
+              "ack": 1,
+              "crashes": 0,
+              "current": 1,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 1,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 4
+          }
+        ],
+        "stale_effect_after_ack": [
+          {
+            "action": "Initial",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 0
+          },
+          {
+            "action": "PersistVerifiedSuccessorSnapshotAndWitness",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 1
+          },
+          {
+            "action": "ObserveModelCurrent.op0.epoch0",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 2
+          },
+          {
+            "action": "DurablyPublishModelCurrent",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 1,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 3
+          },
+          {
+            "action": "DurablyAdvanceTrustedFloor",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 1,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 1,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 4
+          },
+          {
+            "action": "ReturnRevocationAcknowledgement",
+            "state": {
+              "ack": 1,
+              "crashes": 0,
+              "current": 1,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 1,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 5
+          },
+          {
+            "action": "Deliver.op0.payload1.CommitEffect",
+            "state": {
+              "ack": 1,
+              "crashes": 0,
+              "current": 1,
+              "dedup0": 1,
+              "dedup1": 0,
+              "effects0": 1,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 1,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 1,
+              "tries0": 1,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 6
+          }
+        ]
+      },
+      "states": 553,
+      "status": "EXPECTED_COUNTEREXAMPLES_FOUND",
+      "transitions": 1187
+    },
+    {
+      "case": "rollback_couples_local_authority",
+      "conditional_recovery_states_checked": 0,
+      "coverage": {
+        "cached_receipt_after_revocation": false,
+        "cas_other_intent_rejected": false,
+        "cas_same_intent_retry": false,
+        "conflicting_payload_refused": true,
+        "external_head_rollback": true,
+        "positive_effect": true,
+        "stale_delivery_refused": true
+      },
+      "cutoff": null,
+      "elapsed_seconds": 0.0006159910117276013,
+      "graph_exhausted": false,
+      "limits": {
+        "depth": 18,
+        "states": 80000,
+        "transitions": 1500000
+      },
+      "max_conditional_recovery_steps": 0,
+      "max_reached_depth": 4,
+      "required_counterexamples": [
+        "local_epoch_rollback",
+        "dedup_rollback",
+        "duplicate_effect"
+      ],
+      "scope": "explicit finite protocol model; no production API or general proof",
+      "shortest_counterexamples": {
+        "dedup_rollback": [
+          {
+            "action": "Initial",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 0
+          },
+          {
+            "action": "ObserveModelCurrent.op0.epoch0",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 1
+          },
+          {
+            "action": "Deliver.op0.payload1.CommitEffect",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 1,
+              "dedup1": 0,
+              "effects0": 1,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 1,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 2
+          },
+          {
+            "action": "ExternalChainHeadRollback",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 1,
+              "effects1": 0,
+              "external_rollback": 1,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 1,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 3
+          }
+        ],
+        "duplicate_effect": [
+          {
+            "action": "Initial",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 0
+          },
+          {
+            "action": "ObserveModelCurrent.op0.epoch0",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 1
+          },
+          {
+            "action": "Deliver.op0.payload1.CommitEffect",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 1,
+              "dedup1": 0,
+              "effects0": 1,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 1,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 2
+          },
+          {
+            "action": "ExternalChainHeadRollback",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 1,
+              "effects1": 0,
+              "external_rollback": 1,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 1,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 3
+          },
+          {
+            "action": "Deliver.op0.payload1.CommitEffect",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 1,
+              "dedup1": 0,
+              "effects0": 2,
+              "effects1": 0,
+              "external_rollback": 1,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 1,
+              "snapshot": 0,
+              "tries0": 2,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 4
+          }
+        ],
+        "local_epoch_rollback": [
+          {
+            "action": "Initial",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 0,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 0
+          },
+          {
+            "action": "PersistVerifiedSuccessorSnapshotAndWitness",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 1
+          },
+          {
+            "action": "CommitSharedFenceEpochAndExactIntent",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 0,
+              "fence": 1,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 2
+          },
+          {
+            "action": "ExternalChainHeadRollback",
+            "state": {
+              "ack": 0,
+              "crashes": 0,
+              "current": 0,
+              "dedup0": 0,
+              "dedup1": 0,
+              "effects0": 0,
+              "effects1": 0,
+              "external_rollback": 1,
+              "fence": 0,
+              "floor": 0,
+              "pending_op": -1,
+              "pending_payload": 0,
+              "receipts": 0,
+              "snapshot": 1,
+              "tries0": 0,
+              "tries1": 0,
+              "up": 1
+            },
+            "step": 3
+          }
+        ]
+      },
+      "states": 134,
+      "status": "EXPECTED_COUNTEREXAMPLES_FOUND",
+      "transitions": 223
+    },
+    {
+      "case": "exact_expected_head_cas",
+      "conditional_recovery_states_checked": 640,
+      "coverage": {
+        "cached_receipt_after_revocation": false,
+        "cas_other_intent_rejected": true,
+        "cas_same_intent_retry": true,
+        "conflicting_payload_refused": false,
+        "external_head_rollback": true,
+        "positive_effect": false,
+        "stale_delivery_refused": false
+      },
+      "cutoff": null,
+      "elapsed_seconds": 0.005529254965949804,
+      "graph_exhausted": true,
+      "limits": {
+        "depth": 18,
+        "states": 80000,
+        "transitions": 1500000
+      },
+      "max_conditional_recovery_steps": 4,
+      "max_reached_depth": 14,
+      "required_counterexamples": [],
+      "scope": "explicit finite protocol model; no production API or general proof",
+      "shortest_counterexamples": {},
+      "states": 680,
+      "status": "FINITE_BOUND_EXHAUSTED_NO_SAFETY_VIOLATION",
+      "transitions": 1700
+    },
+    {
+      "case": "ignore_expected_head",
+      "conditional_recovery_states_checked": 0,
+      "coverage": {
+        "cached_receipt_after_revocation": false,
+        "cas_other_intent_rejected": false,
+        "cas_same_intent_retry": true,
+        "conflicting_payload_refused": false,
+        "external_head_rollback": true,
+        "positive_effect": false,
+        "stale_delivery_refused": false
+      },
+      "cutoff": null,
+      "elapsed_seconds": 0.00012771098408848047,
+      "graph_exhausted": false,
+      "limits": {
+        "depth": 18,
+        "states": 80000,
+        "transitions": 1500000
+      },
+      "max_conditional_recovery_steps": 0,
+      "max_reached_depth": 4,
+      "required_counterexamples": [
+        "two_successful_cas_for_same_expected_head"
+      ],
+      "scope": "explicit finite protocol model; no production API or general proof",
+      "shortest_counterexamples": {
+        "two_successful_cas_for_same_expected_head": [
+          {
+            "action": "Initial",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 0,
+              "calls1": 0,
+              "committed": 0,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 0,
+              "up": 1,
+              "winner": 0
+            },
+            "step": 0
+          },
+          {
+            "action": "PersistIntent1Snapshot",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 0,
+              "calls1": 0,
+              "committed": 0,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 1,
+              "up": 1,
+              "winner": 0
+            },
+            "step": 1
+          },
+          {
+            "action": "CAS.intent1.CommitFenceCAS",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 1,
+              "calls1": 0,
+              "committed": 1,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 1,
+              "up": 1,
+              "winner": 1
+            },
+            "step": 2
+          },
+          {
+            "action": "PersistIntent2Snapshot",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 1,
+              "calls1": 0,
+              "committed": 1,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 3,
+              "up": 1,
+              "winner": 1
+            },
+            "step": 3
+          },
+          {
+            "action": "CAS.intent2.CommitFenceCAS",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 1,
+              "calls1": 1,
+              "committed": 3,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 3,
+              "up": 1,
+              "winner": 2
+            },
+            "step": 4
+          }
+        ],
+        "winning_intent_replaced": [
+          {
+            "action": "Initial",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 0,
+              "calls1": 0,
+              "committed": 0,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 0,
+              "up": 1,
+              "winner": 0
+            },
+            "step": 0
+          },
+          {
+            "action": "PersistIntent1Snapshot",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 0,
+              "calls1": 0,
+              "committed": 0,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 1,
+              "up": 1,
+              "winner": 0
+            },
+            "step": 1
+          },
+          {
+            "action": "CAS.intent1.CommitFenceCAS",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 1,
+              "calls1": 0,
+              "committed": 1,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 1,
+              "up": 1,
+              "winner": 1
+            },
+            "step": 2
+          },
+          {
+            "action": "PersistIntent2Snapshot",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 1,
+              "calls1": 0,
+              "committed": 1,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 3,
+              "up": 1,
+              "winner": 1
+            },
+            "step": 3
+          },
+          {
+            "action": "CAS.intent2.CommitFenceCAS",
+            "state": {
+              "acknowledged": 0,
+              "calls0": 1,
+              "calls1": 1,
+              "committed": 3,
+              "crashes": 0,
+              "current": 0,
+              "external_rollback": 0,
+              "floor": 0,
+              "prepared": 3,
+              "up": 1,
+              "winner": 2
+            },
+            "step": 4
+          }
+        ]
+      },
+      "states": 57,
+      "status": "EXPECTED_COUNTEREXAMPLES_FOUND",
+      "transitions": 88
+    }
+  ],
+  "qualification": false,
+  "real_finaluse_invoked": false,
+  "source_sha256": "977b1f7eb40e3c89f761eeb9fcce824703940c94b27749e5637b9f2509e7377d",
+  "status": "FINITE_MODEL_AND_LOCAL_JOURNAL_CONTROLS_PASS",
+  "task_id": "trnm-a04fb8df-revoke-finaluse-model-01"
+}

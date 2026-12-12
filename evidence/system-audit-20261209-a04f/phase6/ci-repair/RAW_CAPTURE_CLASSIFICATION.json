@@ -1,0 +1,48 @@
+{
+  "files": {
+    "evidence/system-audit-20261209-a04f/phase6/ci-repair/acquisition-and-repair01-readback/repair-01/reviewed.patch": {
+      "bytes": 11358,
+      "sha256": "870c664b5b70a717d94e7fe841b0fa78eb1b8f37e97aede591681167005995bb"
+    },
+    "evidence/system-audit-20261209-a04f/phase6/ci-repair/job-148905691774.log": {
+      "bytes": 65726,
+      "sha256": "a524b221ebcb27ad7b6e5ff4ca108af62196a7ff71198bda51ec34de3e0496be"
+    },
+    "evidence/system-audit-20261209-a04f/phase6/ci-repair/job-148905692087.log": {
+      "bytes": 65934,
+      "sha256": "4c18a8ccb7dad5b9d06d1cf8d3277e4d91a0a9eb856c48dd0f10cecc73f68f08"
+    },
+    "evidence/system-audit-20261209-a04f/phase6/ci-repair/job-148907177131.log": {
+      "bytes": 142032,
+      "sha256": "51f51e273ee353e679f8718a4d2707dedfaf754801d7ad69c082af4d4631a834"
+    },
+    "evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/review-before-redirect-rejection/runtime527-v2-to-offline-v3-runner.diff": {
+      "bytes": 16254,
+      "sha256": "8d601c5b64b6d736a33395966c0d3eef27718e4f5ef96142e1c49e78d4eb9ac1"
+    },
+    "evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/review-before-redirect-rejection/runtime527-v3-complete-47-payloads.csv": {
+      "bytes": 13420,
+      "sha256": "98b8a366a22f5ea76a6d0819701984d7c0de57d7312633d9f73eaeeb0fdde0b0"
+    },
+    "evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/runtime527-redirect-controls-command-output.log": {
+      "bytes": 2149,
+      "sha256": "900e099dcd60d1dafb35574913a8232d13d30f5e20d362550d0b4f64ca35e3b9"
+    },
+    "evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/runtime527-redirect-rejection-delta.diff": {
+      "bytes": 2751,
+      "sha256": "4420f3195990c2231817db9db059562c35b89d057ddb6af0ae25daa767fb7cc0"
+    },
+    "evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/runtime527-v2-to-offline-v3-runner.diff": {
+      "bytes": 16254,
+      "sha256": "8d601c5b64b6d736a33395966c0d3eef27718e4f5ef96142e1c49e78d4eb9ac1"
+    },
+    "evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/runtime527-v3-complete-47-payloads.csv": {
+      "bytes": 13420,
+      "sha256": "98b8a366a22f5ea76a6d0819701984d7c0de57d7312633d9f73eaeeb0fdde0b0"
+    }
+  },
+  "glob_exemptions_added": false,
+  "qualification_granted": false,
+  "reason": "Preserve exact observed log, captured diff, and original CRLF CSV bytes under the existing repository raw-evidence convention. Authored code/document formatting checks remain enabled.",
+  "schema": "trnm-retained-raw-capture-format-classification-v1"
+}

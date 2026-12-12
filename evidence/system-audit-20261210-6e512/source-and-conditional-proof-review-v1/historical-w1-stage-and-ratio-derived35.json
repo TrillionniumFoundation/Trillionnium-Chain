@@ -1,0 +1,83 @@
+{
+  "scope": "Derived arithmetic from historical record; not a new performance run",
+  "historical_record_sha256": "a2bbd9ed141b87823ea6d50322c0d65f706e32aca028d1b5ab19f1327c1194cc",
+  "source_commit": "2810f7c2b1b5e549302b3fdb2cf41b2a6ee19bff",
+  "sdk_profile": "trnm-w1-risc0-3.0.6-poseidon2-join-v2",
+  "full_proof_trials": 1,
+  "proof_pipeline_seconds": 6248.484106799,
+  "full_prover_user_cpu_seconds": 44039.733324,
+  "full_prover_system_cpu_seconds": 358.916421,
+  "verifier_native_median_ns": 954983.5,
+  "verifier_transparent_median_ns": 28882359.5,
+  "median_verify_ratio": 30.243830914356113,
+  "payload_native_bytes": 49603,
+  "payload_transparent_bytes": 257429,
+  "payload_size_ratio": 5.189786908049916,
+  "recursion_share": 0.3613326957730917,
+  "segments_share": 0.6335393478854444,
+  "per_group": {
+    "prepare-full-execution": {
+      "count": 1,
+      "wall": 16.238464345000466,
+      "user": 5.147342,
+      "system": 5.362433
+    },
+    "reverify-existing-prefix": {
+      "count": 1,
+      "wall": 10.41486930100109,
+      "user": 5.8266469999999995,
+      "system": 4.576734
+    },
+    "prove-#": {
+      "count": 43,
+      "wall": 3958.6605462940024,
+      "user": 28272.178953999995,
+      "system": 227.51197000000002
+    },
+    "complete-recursive-compression": {
+      "count": 1,
+      "wall": 2257.7816068050015,
+      "user": 15751.901514,
+      "system": 121.387642
+    },
+    "fresh-process-strict-verification": {
+      "count": 1,
+      "wall": 0.053977280997060006,
+      "user": 0.021313,
+      "system": 0
+    },
+    "serialize-local-payloads": {
+      "count": 1,
+      "wall": 0.10365151899895864,
+      "user": 0.061335999999999995,
+      "system": 0.020376
+    },
+    "observe-local-transfer-transparent": {
+      "count": 1,
+      "wall": 0.3536060910009837,
+      "user": 0.06494899999999999,
+      "system": 0.02572
+    },
+    "observe-local-transfer-native": {
+      "count": 1,
+      "wall": 0.15677352299826453,
+      "user": 0.077254,
+      "system": 0.023785999999999998
+    },
+    "fixed-receipt-verifier-cost": {
+      "count": 1,
+      "wall": 3.1432400880003115,
+      "user": 3.090854,
+      "system": 0.0077599999999999995
+    },
+    "native-full-verifier-cost": {
+      "count": 1,
+      "wall": 1.4085833299977821,
+      "user": 1.3631609999999998,
+      "system": 0
+    }
+  },
+  "complete_resource_observation": false,
+  "p99_established": false,
+  "current_risc0_310_performance_claim": false
+}

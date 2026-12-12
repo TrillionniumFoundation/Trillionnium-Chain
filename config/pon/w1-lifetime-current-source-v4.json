@@ -1,0 +1,218 @@
+{
+  "candidate_input_basis": {
+    "kind": "actual-external-Cargo-locked-source-candidate",
+    "metadata_or_native_qualification_transferred": false,
+    "native_lock_sha256": "97ff9661eb8b3285221cecd698dcd41faddc32234b230a6c8ed15028df42446c",
+    "original_resolver_result_sha256": "f0a68443d31a02c747e7e688e07ee0e096c8e6d9c808aa61baed3cf3d2cda7ac",
+    "source_commit": null
+  },
+  "changed_paths": [
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+    "trillionnium/Cargo.lock"
+  ],
+  "preserved_orchestration": {
+    "config/pon/w1-lifetime-current-source-v2.json": "3bca9ef1cd01e6e1fc404e4d3e9d7a1849e0cee74ac8e21a5f23f254cd296dbf",
+    "config/pon/w1-lifetime-current-source-v3.json": "ea69e1240828d16afec1a8bc925f9e85d3ded3a6132549fddc2c668e043a23c1",
+    "scripts/ci/test_w1_lifetime_current_observation.py": "938402cc53e76d0f5f4fffa8d69762583de1350c6ce2e19b5c09fc2abe73d05a",
+    "scripts/ci/test_w1_lifetime_current_observation_v3.py": "482fcdbbbc0cf9c868af03c758757720bdc356ccb2fd900881db39134466c9e8",
+    "scripts/w1_lifetime_current_observation.py": "daa88c24d6d68c6c44e87fb05d1c23bd81db9ea8ab35ddbc53530e08ae0133e5",
+    "scripts/w1_lifetime_current_observation_v3.py": "8f55dca0bafb91d73edd7741a5718661acda3c7942b7c8cf0dca19dcff419918",
+    "tests/fixtures/w1-lifetime-historical-7150/ledger.py": "7e494ba406c63442dfbd17147d006b967cb07d7f6c886ce5779a0f2f05fceef6"
+  },
+  "previous_current_v3": {
+    "contract": "config/pon/w1-lifetime-current-source-v3.json",
+    "expected_source_load_refusal": "current source identity mismatch: trillionnium/Cargo.lock",
+    "reader": "scripts/w1_lifetime_current_observation_v3.py",
+    "reviewed_delta_paths": [
+      "trillionnium/Cargo.lock"
+    ],
+    "tests": "scripts/ci/test_w1_lifetime_current_observation_v3.py"
+  },
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "complete_w1_soundness_qualified": false,
+    "composition_theorem_instantiated": false,
+    "consensus_admission": false,
+    "coverage_exhaustiveness_proved": false,
+    "native_execution_qualified": false,
+    "post_quantum_soundness_qualified": false,
+    "pq_signature_qualification_inferred": false,
+    "production_activation": false,
+    "quantum_work_qualified": false,
+    "whole_chain_post_quantum_qualified": false
+  },
+  "reviewed_source_baseline": {
+    "commit": "d2bed08553068b44d2e93241d387d54f50fbdca4",
+    "tree": "e98be43c0cfb3c9439486f8298922125ff62dc0e"
+  },
+  "reviewed_source_commit": null,
+  "schema": "TRNM-W1-LIFETIME-CURRENT-SOURCE-CONTRACT4",
+  "selected_source_scope": "20_selected_paths_not_full_dependency_or_execution_closure",
+  "sources": [
+    {
+      "bytes": 1016,
+      "git_mode": "100644",
+      "git_oid": "4cec86b114cbad5bde39a751ef85ae67f1b6b0fa",
+      "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "previous_sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de",
+      "sha256": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209"
+    },
+    {
+      "bytes": 42182,
+      "git_mode": "100644",
+      "git_oid": "cbdb83591031147202ba54b1ca100ed048521592",
+      "path": "trillionnium/Cargo.lock",
+      "previous_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+      "sha256": "97ff9661eb8b3285221cecd698dcd41faddc32234b230a6c8ed15028df42446c"
+    },
+    {
+      "bytes": 12902,
+      "git_mode": "100644",
+      "git_oid": "3a38da1061df615b98e46b0d2fd56133f493b4cd",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs",
+      "previous_sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b",
+      "sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b"
+    },
+    {
+      "bytes": 13891,
+      "git_mode": "100644",
+      "git_oid": "07537462b6a2a57f8b29b2bb59c16862b770aa91",
+      "path": "trillionnium/crates/trnm-protocol/src/pq_frame.rs",
+      "previous_sha256": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429",
+      "sha256": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429"
+    },
+    {
+      "bytes": 41595,
+      "git_mode": "100644",
+      "git_oid": "7531b167fb21a3497c24e7b555d92203b84a2e1f",
+      "path": "trillionnium/crates/trnm-protocol/src/crypto_profile.rs",
+      "previous_sha256": "1913065a325e540797df6bf1b7319b331d76ac1c7c2ea1920d19a822e702654a",
+      "sha256": "1913065a325e540797df6bf1b7319b331d76ac1c7c2ea1920d19a822e702654a"
+    },
+    {
+      "bytes": 42956,
+      "git_mode": "100644",
+      "git_oid": "19c3253dcd512da295a7de1a57b22d328daca6ca",
+      "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/pq_accounts_v2.rs",
+      "previous_sha256": "782e4b4d3d442d192d7ae960cd64ba0727d49502464877f65f09f4a355ee2413",
+      "sha256": "782e4b4d3d442d192d7ae960cd64ba0727d49502464877f65f09f4a355ee2413"
+    },
+    {
+      "bytes": 11701,
+      "git_mode": "100644",
+      "git_oid": "6e221408298bb0bae0b615af5969fca3686f70ab",
+      "path": "trillionnium/crates/trnm-pon-node/src/pq_application_v6.rs",
+      "previous_sha256": "d782595915da93128ecf71cfd8f5a8a3a906f7f4e108d72d34b5299490b30499",
+      "sha256": "d782595915da93128ecf71cfd8f5a8a3a906f7f4e108d72d34b5299490b30499"
+    },
+    {
+      "bytes": 394856,
+      "git_mode": "100644",
+      "git_oid": "895a4a41f365496b2b9ff19f78702894208407fc",
+      "path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "previous_sha256": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2",
+      "sha256": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2"
+    },
+    {
+      "bytes": 20510,
+      "git_mode": "100644",
+      "git_oid": "2213a39b14c03d9476c35b80a30fcb8414d459f0",
+      "path": "trillionnium/crates/trnm-pon-node/src/consensus.rs",
+      "previous_sha256": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+      "sha256": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d"
+    },
+    {
+      "bytes": 106379,
+      "git_mode": "100644",
+      "git_oid": "c8a18f75782430f72a4f9f06d42524a124faabec",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+      "previous_sha256": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+      "sha256": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4"
+    },
+    {
+      "bytes": 1964,
+      "git_mode": "100644",
+      "git_oid": "a60f403b2f0e7343aed61170ca2aef875a787790",
+      "path": "config/pon/devnet-v1.json",
+      "previous_sha256": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+      "sha256": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4"
+    },
+    {
+      "bytes": 7165,
+      "git_mode": "100644",
+      "git_oid": "e3ec8bf4bdd510f3fe718e63a4df595d342c61c6",
+      "path": "formal/pon-nakamoto-v1/work_query_bound.py",
+      "previous_sha256": "d6b5c3b25f6cd8287de5b927f271d0436ffe736470eb914d02a8a17497ea0909",
+      "sha256": "d6b5c3b25f6cd8287de5b927f271d0436ffe736470eb914d02a8a17497ea0909"
+    },
+    {
+      "bytes": 37767,
+      "git_mode": "100644",
+      "git_oid": "f8a14f707e8088488470cd0b2d211ba30aa01676",
+      "path": "formal/pon-nakamoto-v1/w1_quantum_oracle.py",
+      "previous_sha256": "5a1a250680299561cb83b0b7d17ab57cf180e64277f981f5130cdf04e70aeb99",
+      "sha256": "5a1a250680299561cb83b0b7d17ab57cf180e64277f981f5130cdf04e70aeb99"
+    },
+    {
+      "bytes": 10893,
+      "git_mode": "100644",
+      "git_oid": "0797be9cb0e97433a74d04f24fbe617bad4ab259",
+      "path": "formal/pon-nakamoto-v1/w1_quantum_restricted_oracle.py",
+      "previous_sha256": "b590ed91d491577c494a667a9271410b420dc35b7088705ef99982c2abd3b702",
+      "sha256": "b590ed91d491577c494a667a9271410b420dc35b7088705ef99982c2abd3b702"
+    },
+    {
+      "bytes": 29812,
+      "git_mode": "100644",
+      "git_oid": "28e17b8821d30c90601f4c37866f38b2f56ad1a2",
+      "path": "formal/pon-nakamoto-v1/quantum_oracle_resources.py",
+      "previous_sha256": "3768567c5e2905c90ef766a9ff4e1ff625e14fd7614aede108ae81df000a6049",
+      "sha256": "3768567c5e2905c90ef766a9ff4e1ff625e14fd7614aede108ae81df000a6049"
+    },
+    {
+      "bytes": 15682,
+      "git_mode": "100644",
+      "git_oid": "50cc314bd4e15232889d752fb70b59289f1418d2",
+      "path": "formal/pon-nakamoto-v1/quantum_resource_clock.py",
+      "previous_sha256": "8d7257c315da4590e463b6bdb49434d284c0239681d6d8e50759dafda42c456a",
+      "sha256": "8d7257c315da4590e463b6bdb49434d284c0239681d6d8e50759dafda42c456a"
+    },
+    {
+      "bytes": 16888,
+      "git_mode": "100644",
+      "git_oid": "df3a050b6f8ae84991a614ee7fd9deb7ff358825",
+      "path": "formal/pon-nakamoto-v1/quantum_daa_model.py",
+      "previous_sha256": "4dd08a40f9719b6a8e310c65b63fc3af44b6d4fb6a6db83af296600334da747b",
+      "sha256": "4dd08a40f9719b6a8e310c65b63fc3af44b6d4fb6a6db83af296600334da747b"
+    },
+    {
+      "bytes": 28049,
+      "git_mode": "100644",
+      "git_oid": "5b81ea50b2fee2a1e3e82189a68acbe0bf746e07",
+      "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/src/main.rs",
+      "previous_sha256": "53048b6a7fd413bfb25abee86c4b7868be1c28364d43f53dc1bb2e40b14ae4b5",
+      "sha256": "53048b6a7fd413bfb25abee86c4b7868be1c28364d43f53dc1bb2e40b14ae4b5"
+    },
+    {
+      "bytes": 23660,
+      "git_mode": "100644",
+      "git_oid": "592da9b3d84af7f2d0a34371c90e629f7378fd3f",
+      "path": "scripts/w1_fri_transcript_audit.py",
+      "previous_sha256": "12cc991999f68d925f078888d1e18302739171ee6187bbeb2f3bfb17c19a88fc",
+      "sha256": "12cc991999f68d925f078888d1e18302739171ee6187bbeb2f3bfb17c19a88fc"
+    },
+    {
+      "bytes": 21678,
+      "git_mode": "100644",
+      "git_oid": "d345b2f2a397a254b44ab0a38c33083f507e206d",
+      "path": "scripts/w1_qrom_implementation_audit.py",
+      "previous_sha256": "c6fc6c36e4c2ce198c1dad465a7d36495253f844438f46df652715ea6dc8b354",
+      "sha256": "c6fc6c36e4c2ce198c1dad465a7d36495253f844438f46df652715ea6dc8b354"
+    }
+  ],
+  "survey_version_transition": {
+    "from": "0.1.1",
+    "predicate": "mldsa[0][\"version\"]",
+    "to": "0.1.3"
+  }
+}

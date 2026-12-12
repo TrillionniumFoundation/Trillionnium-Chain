@@ -1,0 +1,65 @@
+{
+  "schema": "trnm-dependency-and-source-followup-review-v1",
+  "base": "fc98aad550b2d562f5472cbbfe798156a8fabbe4",
+  "files": {
+    "evidence/system-audit-20261210-6e512/conditional-credit-tail-v1/REVIEW_ZH.md": {
+      "bytes": 5408,
+      "sha256": "98d8b150a76002b1656951c0c8614d56916582695a462843b4b36281a619f8ac",
+      "baseline_sha256": "d98e73908ac6e0e57cd4aea9ff42a4152a5399494c57acd35607e93f1a5a5593"
+    },
+    "evidence/system-audit-20261210-6e512/dependency-and-source-followup-v1/REVIEW_ZH.md": {
+      "bytes": 3929,
+      "sha256": "d8d9e19ce7029a4e22d10d7558455d42c9364a97f280890ae642a00824e31e51",
+      "baseline_sha256": null
+    },
+    "evidence/system-audit-20261210-6e512/dependency-and-source-followup-v1/ark_crypto_primitives_advisory_source_metadata.json": {
+      "bytes": 521,
+      "sha256": "08b41d6211295a28c5dac57e7a593ef37ddffb0c9fc6abcd44587a06f0a9b814",
+      "baseline_sha256": null
+    },
+    "evidence/system-audit-20261210-6e512/dependency-and-source-followup-v1/dependabot_default_branch_observation_20261210.json": {
+      "bytes": 39798,
+      "sha256": "c9aed7af4a758a4b62b851a4201f572f18e3dad0c85cfe53be256323face567e",
+      "baseline_sha256": null
+    },
+    "evidence/system-audit-20261210-6e512/dependency-and-source-followup-v1/dependabot_scope_review_20261210.json": {
+      "bytes": 3605,
+      "sha256": "2063c2b33b2f2c2baa7b403d9e0a33f585bf35b723530261c74fb743cd423987",
+      "baseline_sha256": null
+    },
+    "evidence/system-audit-20261210-6e512/dependency-and-source-followup-v1/FIXED_BASE_COMPLETE_READ.json": {
+      "bytes": 3735,
+      "sha256": "90c94baa76a3ab3d7cfd3178a0ec9fd050fa8dacfc1e0317e96989be81a70c5e",
+      "baseline_sha256": null
+    },
+    "evidence/system-audit-20261210-6e512/dependency-and-source-followup-v1/HISTORICAL_INPUT_AVAILABILITY.json": {
+      "bytes": 345,
+      "sha256": "b99dab02c60ac000e64d43b4ce0622df3e91408af736b87b0512cbb0c5daa10a",
+      "baseline_sha256": null
+    },
+    "evidence/system-audit-20261210-6e512/dependency-and-source-followup-v1/OFFICIAL_OBJECT_RECEIPTS.json": {
+      "bytes": 2656,
+      "sha256": "58d0f40f4d54aff4c082d4a875dcfe5c333bc99fe58a790f77f355b5ec401d82",
+      "baseline_sha256": null
+    },
+    "evidence/system-audit-20261210-6e512/dependency-and-source-followup-v1/SOURCE_DETAIL_IDENTITIES.json": {
+      "bytes": 821,
+      "sha256": "cd5fc22a2d383811879270e3d2eadf126c7cde6f16dc9d20366d31d0ebb53927",
+      "baseline_sha256": null
+    }
+  },
+  "reviewed_at_utc": "2026-12-10T16:16:37.781399+00:00",
+  "new_native_or_cryptographic_execution": false,
+  "mathematical_result": "conditional classical generated-credit bounds only",
+  "full_provider_gate_executed": false,
+  "default_branch_alerts_mutated": false,
+  "qualification_changed": false,
+  "preflight": {
+    "result": "PASS",
+    "mode": "--audit",
+    "project": "trillionnium-chain",
+    "packages": 26,
+    "branch": "fix/chain-audit-publication-20261209-a04f",
+    "remote_policy_mutated": false
+  }
+}

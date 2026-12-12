@@ -1,0 +1,15 @@
+{
+  "retrieved_by_root": true,
+  "sources": [
+    {
+      "url": "https://raft.github.io/raft.pdf",
+      "ref": "turn235248629view0",
+      "scope": "section8 duplicate requests; non-Byzantine assumptions"
+    },
+    {
+      "url": "https://lamport.azurewebsites.net/video/consensus-on-transaction-commit.pdf",
+      "ref": "turn235248629view1",
+      "scope": "transaction commit, stable storage, safety/liveness distinction"
+    }
+  ]
+}

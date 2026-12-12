@@ -1,0 +1,13 @@
+--- scripts/test_llm_base_material_527_v3_torch.py
++++ scripts/test_llm_base_material_527_v3b_torch.py
+@@ -57,8 +57,9 @@
+               ('b', 'e'), ('be', 't'), ('bet', 'a'),
+               ('g', 'a'), ('ga', 'm'), ('gam', 'm'), ('gamm', 'a'),
+               ('1', '2'), ('12', '3')]
++    # Omit prefix/suffix: the Rust builder defaults to None, while the Python
++    # kwargs binding requires a string when either key is explicitly supplied.
+     backend = Tokenizer(models.BPE(vocabulary_map, merges, dropout=None, unk_token=None,
+-        continuing_subword_prefix=None, end_of_word_suffix=None,
+         fuse_unk=False, byte_fallback=False, ignore_merges=False))
+     backend.pre_tokenizer = pre_tokenizers.Sequence([
+         pre_tokenizers.Digits(individual_digits=True), pre_tokenizers.ByteLevel(add_prefix_space=False)])

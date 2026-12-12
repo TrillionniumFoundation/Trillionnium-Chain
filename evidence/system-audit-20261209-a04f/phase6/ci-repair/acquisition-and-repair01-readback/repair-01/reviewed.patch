@@ -1,0 +1,196 @@
+diff --git a/scripts/ci/check_repository.py b/scripts/ci/check_repository.py
+index 7e7fd7d10..9a5ae45f9 100644
+--- a/scripts/ci/check_repository.py
++++ b/scripts/ci/check_repository.py
+@@ -8,6 +8,18 @@ MODULES={f'M{i:02d}' for i in range(18)}
+ FORBIDDEN_NAME=re.compile(r'poco|tendermint|cometbft|hotstuff|consensus-(?:core|types|crypto|safety|signer|sim)|order-finality|core-restart',re.I)
+ FORBIDDEN_SYMBOL=re.compile(r'PoCO|poco|QuorumCertificate|TimeoutVote|VotingPower|CanonicalSignIntent|ValidatorSetV[0-9]|locked_qc|high_qc|three_chain_finality')
+ CLAIMS=('production_candidate','production_consensus_activation','public_testnet_ready','release_ready','runtime_implemented','work_profile_qualified')
++# A retained failed command used a .stdout.json filename but produced no JSON.
++# Preserve its original output and paired failure receipt byte-for-byte. This
++# is an exact historical capture, not an exception for a suffix or directory.
++RETAINED_RAW_JSON_CAPTURES = {
++    'evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic.stdout.json': {
++        'bytes': 0,
++        'sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
++        'receipt': 'evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic-receipt.json',
++        'receipt_bytes': 1610,
++        'receipt_sha256': 'ed66fdeac00d2a40c5e11f1bf7aa1046c97aa89ceeae487026b5268d32dde8f6',
++    },
++}
+ # This is the *current main* research-only claim, not a security certificate.
+ # A new field, silent activation alias, or changed scope requires deliberate
+ # versioned review rather than passing with all known booleans still false.
+@@ -53,9 +65,12 @@ def parse_bounded_json_float(token):
+     return value
+ def load(path):
+     require(not path.is_symlink(),'aliased JSON policy source '+str(path))
+-    return json.loads(path.read_text(),object_pairs_hook=unique,
+-                      parse_constant=reject_nonfinite_json_constant,
+-                      parse_float=parse_bounded_json_float)
++    try:
++        return json.loads(path.read_text(encoding='utf-8'),object_pairs_hook=unique,
++                          parse_constant=reject_nonfinite_json_constant,
++                          parse_float=parse_bounded_json_float)
++    except (ValueError,UnicodeError) as error:
++        raise Invalid('invalid JSON '+str(path)+': '+str(error)) from error
+ def no_promotion(value):
+     if isinstance(value,dict):
+         for key,item in value.items():
+@@ -89,6 +104,23 @@ def contained(root,relative):
+     p=(root/path).resolve()
+     require(p.is_relative_to(root) and p.is_file(),'missing/escaping file '+relative)
+     return p
++def retained_raw_json_paths(root):
++    """Require the exact original capture and receipt, including absent files.
++
++    The returned paths may be classified as raw output by the repository walk.
++    Calling load() on these bytes still fails; no JSON parser is relaxed.
++    """
++    for relative,identity in RETAINED_RAW_JSON_CAPTURES.items():
++        for name,size,digest in (
++            (relative,identity['bytes'],identity['sha256']),
++            (identity['receipt'],identity['receipt_bytes'],identity['receipt_sha256']),
++        ):
++            path=contained(root,name)
++            with path.open('rb') as source:
++                raw=source.read(size+1)
++            require(len(raw)==size and hashlib.sha256(raw).hexdigest()==digest,
++                    'changed retained raw capture/receipt '+name)
++    return frozenset(RETAINED_RAW_JSON_CAPTURES)
+ def graph_acyclic(graph):
+     visiting=set();done=set()
+     def visit(node):
+@@ -159,11 +191,12 @@ def check(root=ROOT):
+         require('## Retired PoCO implementation reference' not in text,'legacy appendix restored')
+     # Every current Markdown link, not just selected navigation, must resolve locally.
+     links=0;files=all_files(root)
++    raw_json_paths=retained_raw_json_paths(root)
+     for p in files:
+-        relative=str(p.relative_to(root))
+-        if relative.startswith(('config/portability-inventory','scripts/ci/check_repository','scripts/ci/test_repository')):continue
++        relative=p.relative_to(root).as_posix()
++        if relative in {'config/portability-inventory-v1.json','scripts/ci/check_repository.py','scripts/ci/test_repository.py'}:continue
+         require(not FORBIDDEN_NAME.search(p.name),'retired filename '+relative)
+-        if p.suffix=='.json':load(p)
++        if p.suffix=='.json' and relative not in raw_json_paths:load(p)
+         if p.suffix=='.toml':tomllib.loads(p.read_text())
+         if p.suffix=='.md':
+             text=re.sub(r'^```[^\n]*\n.*?^```[^\n]*$', '',p.read_text(),flags=re.M|re.S)
+diff --git a/scripts/ci/test_repository.py b/scripts/ci/test_repository.py
+index e72cf3772..43c3bb546 100644
+--- a/scripts/ci/test_repository.py
++++ b/scripts/ci/test_repository.py
+@@ -2,7 +2,7 @@
+ """Negative boundary tests. A pass is not consensus or independent acceptance."""
+ from __future__ import annotations
+ import copy,json,pathlib,shutil,tempfile,unittest
+-from check_repository import ROOT,Invalid,check,graph_acyclic,no_promotion,unique,check_mainline_consensus_research_claim,load,contained
++from check_repository import ROOT,Invalid,check,graph_acyclic,no_promotion,unique,check_mainline_consensus_research_claim,load,contained,RETAINED_RAW_JSON_CAPTURES,retained_raw_json_paths
+ 
+ class EvidenceBoundaryTests(unittest.TestCase):
+     def test_current_claims_are_unactivated(self):
+@@ -103,6 +103,67 @@ class DependencyTests(unittest.TestCase):
+     def test_undeclared_dependency_rejected(self):
+         with self.assertRaises(Invalid):graph_acyclic({'a':{'missing'}})
+ 
++class RetainedRawCaptureTests(unittest.TestCase):
++    def setUp(self):
++        self.temporary=tempfile.TemporaryDirectory(prefix='trnm-raw-capture-')
++        self.addCleanup(self.temporary.cleanup)
++        self.root=pathlib.Path(self.temporary.name)
++        self.relative=next(iter(RETAINED_RAW_JSON_CAPTURES))
++        self.receipt=RETAINED_RAW_JSON_CAPTURES[self.relative]['receipt']
++        for relative in (self.relative,self.receipt):
++            path=self.root/relative
++            path.parent.mkdir(parents=True,exist_ok=True)
++            path.write_bytes((ROOT/relative).read_bytes())
++    def test_original_failed_output_is_raw_and_still_not_json(self):
++        self.assertEqual(retained_raw_json_paths(self.root),frozenset({self.relative}))
++        receipt=load(self.root/self.receipt)
++        self.assertEqual(receipt['exit_code'],1)
++        self.assertEqual(receipt['stdout_sha256'],RETAINED_RAW_JSON_CAPTURES[self.relative]['sha256'])
++        with self.assertRaises(Invalid) as raised:load(self.root/self.relative)
++        self.assertIn(self.relative,str(raised.exception))
++    def test_changed_raw_bytes_are_refused_even_if_valid_json(self):
++        for raw in (b' ',b'\n',b'{}',b'null'):
++            with self.subTest(raw=raw):
++                (self.root/self.relative).write_bytes(raw)
++                with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
++    def test_missing_raw_output_is_not_silently_skipped(self):
++        (self.root/self.relative).unlink()
++        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
++    def test_missing_original_failure_receipt_is_refused(self):
++        (self.root/self.receipt).unlink()
++        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
++    def test_rewritten_success_receipt_cannot_reclassify_the_capture(self):
++        receipt=load(self.root/self.receipt)
++        receipt['exit_code']=0
++        (self.root/self.receipt).write_text(json.dumps(receipt))
++        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
++    def test_byte_identical_output_symlink_is_refused(self):
++        path=self.root/self.relative
++        path.unlink()
++        target=path.with_suffix('.original')
++        target.write_bytes(b'')
++        path.symlink_to(target.name)
++        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
++    def test_byte_identical_receipt_symlink_is_refused(self):
++        path=self.root/self.receipt
++        target=path.with_suffix('.original')
++        path.rename(target)
++        path.symlink_to(target.name)
++        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
++    def test_byte_identical_ancestor_alias_is_refused(self):
++        parent=(self.root/self.relative).parent
++        original=parent.with_name(parent.name+'-original')
++        parent.rename(original)
++        parent.symlink_to(original.name,target_is_directory=True)
++        with self.assertRaises(Invalid):retained_raw_json_paths(self.root)
++    def test_other_stdout_json_is_still_strict_with_path_diagnostics(self):
++        path=self.root/'unregistered.stdout.json'
++        for raw in (b'',b'{"value":NaN}',b'{"value":1,"value":2}',b'\xff'):
++            with self.subTest(raw=raw):
++                path.write_bytes(raw)
++                with self.assertRaises(Invalid) as raised:load(path)
++                self.assertIn(str(path),str(raised.exception))
++
+ class RepositoryMutants(unittest.TestCase):
+     @classmethod
+     def setUpClass(cls):
+@@ -122,6 +183,35 @@ class RepositoryMutants(unittest.TestCase):
+             data=json.loads(text);mutate(data);return json.dumps(data)
+         self.reject_text(relative,transform)
+     def test_actual_source(self):self.assertEqual(check(self.root)['workspace_packages'],len(json.loads((self.root/'config/portability-inventory-v1.json').read_text())['packages']))
++    def test_other_raw_named_json_cannot_bypass_the_repository_walk(self):
++        path=self.root/'evidence/unregistered.stdout.json'
++        self.assertFalse(path.exists())
++        try:
++            path.write_bytes(b'')
++            with self.assertRaises(Invalid) as raised:check(self.root)
++            self.assertIn('invalid JSON '+str(path),str(raised.exception))
++        finally:path.unlink(missing_ok=True)
++    def test_missing_registered_capture_fails_the_repository_walk(self):
++        relative=next(iter(RETAINED_RAW_JSON_CAPTURES))
++        path=self.root/relative
++        original=path.read_bytes()
++        try:
++            path.unlink()
++            with self.assertRaises(Invalid) as raised:check(self.root)
++            self.assertIn('missing/escaping file '+relative,str(raised.exception))
++        finally:path.write_bytes(original)
++    def test_similarly_named_checker_or_inventory_is_not_exempt(self):
++        for relative in ('scripts/ci/check_repository_injected.json',
++                         'scripts/ci/test_repository_injected.json',
++                         'config/portability-inventory-injected.json'):
++            with self.subTest(relative=relative):
++                path=self.root/relative
++                self.assertFalse(path.exists())
++                try:
++                    path.write_bytes(b'')
++                    with self.assertRaises(Invalid) as raised:check(self.root)
++                    self.assertIn('invalid JSON '+str(path),str(raised.exception))
++                finally:path.unlink(missing_ok=True)
+     def test_duplicate_package(self):
+         self.reject_json('config/portability-inventory-v1.json',lambda d:d['packages'].append(copy.deepcopy(d['packages'][0])))
+     def test_omitted_package(self):

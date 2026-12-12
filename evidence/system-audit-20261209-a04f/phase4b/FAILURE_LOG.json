@@ -1,0 +1,25 @@
+{
+  "scope": "all observed phase4b failures; native matrix was executed exactly once",
+  "native_targeted_failures": 0,
+  "native_regression_failures": 0,
+  "native_performance_failures": 0,
+  "matrix_observations_expected": 12,
+  "matrix_observations_retained": 12,
+  "matrix_attempts": 1,
+  "local_failures": [
+    {
+      "step": "plot_optimization.py attempt01",
+      "exit_code": 1,
+      "error": "KeyError: mode; plot read mode from outer JSON object instead of nested observation",
+      "source": "plot_optimization-attempt01.py",
+      "source_sha256": "5a8d6646b1e3662b3983acfc143050d4f7b83ed130a94d068fe1400f0742b560",
+      "error_record": "plot-attempt01.stderr",
+      "error_record_note": "error transcribed from tool result; this is not a native runner log",
+      "resolution": "plot now consumes validated rows from the unchanged strict reader via compare_phase4b.load",
+      "matrix_rerun": false,
+      "raw_changed": false
+    }
+  ],
+  "prior_phase4_failures": "preserved separately in phase4 original archive and READBACK_ZH.md",
+  "patch_attempt01": "unformatted input, transformed by rustfmt; not a failed test"
+}

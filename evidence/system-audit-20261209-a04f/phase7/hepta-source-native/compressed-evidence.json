@@ -1,0 +1,47 @@
+{
+  "schema": "trnm.hepta-source.lossless-evidence.v1",
+  "records": [
+    {
+      "file": "source-projection-original.json.gz",
+      "original_name": "source-projection-original.json",
+      "uncompressed_bytes": 1352389,
+      "uncompressed_sha256": "3b2632e817d4d94c833de4646a22e3abd91e4d5c0a88c9382fe1b759ebbb0414",
+      "gzip_bytes": 189439,
+      "gzip_sha256": "e29a573aaa0b4261fc75aff34a057fb67fb839bcad2dec84d65e40bc8e320458"
+    },
+    {
+      "file": "source-frozen-candidate03.json.gz",
+      "original_name": "source-frozen-candidate03.json",
+      "uncompressed_bytes": 399264,
+      "uncompressed_sha256": "dacbdf145fc0a380af36afc63fd542bd931a7cd6e468bbafabf1f1c3177dd86a",
+      "gzip_bytes": 110636,
+      "gzip_sha256": "1c242f25275759fed09a987b1c33aaca93d8467412112201ede291d9f4f39d2d"
+    },
+    {
+      "file": "review-checkout-upstream-correspondence.json.gz",
+      "original_name": "review-checkout-upstream-correspondence.json",
+      "uncompressed_bytes": 673779,
+      "uncompressed_sha256": "9711d94515bb3d7f1bdb3554398f88896740c148d5d807628a7fb44340ef93ed",
+      "gzip_bytes": 158129,
+      "gzip_sha256": "02e7e676bfceb797160608b8daf13f22210e58023ff66acc87c944c7f07fd27f"
+    },
+    {
+      "file": "native-evidence-02/contract-tests.stdout.gz",
+      "original_name": "native-evidence-02/contract-tests.stdout",
+      "uncompressed_bytes": 1933,
+      "uncompressed_sha256": "2421c3adf7d15b5c7492eba036d3557ddf1afd76cf0661a92d178b18a73a47b2",
+      "gzip_bytes": 853,
+      "gzip_sha256": "ec9e6212be3300ba770cd1d061f934f0da18bb60841198ae272b8e7846a01635"
+    },
+    {
+      "file": "native-evidence-03/contract-tests.stdout.gz",
+      "original_name": "native-evidence-03/contract-tests.stdout",
+      "uncompressed_bytes": 1933,
+      "uncompressed_sha256": "0a57f73656623df45802367743e57dc4b79c869547efe2a636c563688399cfc7",
+      "gzip_bytes": 854,
+      "gzip_sha256": "9ff5027ebbefa82a1f9ea864c6db0b7df241b16ed83db8fed48aabd4bcef75c1"
+    }
+  ],
+  "raw_native_archives_unchanged": true,
+  "original_per_run_source_inventories": "retained in the corresponding pinned native-result-NN.tar.gz"
+}

@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-c",
+      "\"\"\"Create only a fresh, private source/input directory. No network or installs.\"\"\"\nimport base64\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport sys\n\nWORKFLOW='trnm-a04fb8df-runtime527-offline-cpu312-03'\nROOT=Path('/home/qq/chain-a04f-runtime527-wheelcache-03')\nCAPSULE_SHA256='0514a5ebf67dd86d8cbefea94607c783f8ce15285106473bd988f07888613121'\nraw=sys.stdin.buffer.read(131073)\nif len(raw)>131072 or hashlib.sha256(raw).hexdigest()!=CAPSULE_SHA256:\n    raise RuntimeError('exact new source preparation capsule required')\nvalue=json.loads(raw)\nif value['workflow_id']!=WORKFLOW or value['private_root']!=str(ROOT):\n    raise RuntimeError('preparation workflow identity differs')\nif ROOT.exists() or ROOT.is_symlink():\n    raise RuntimeError('private target already exists; inspect the original preparation instead of replaying')\nexpected={'source/acquire_runtime527_ai395_v3_once.py','source/runtime527-acquisition-native-v3-input.json'}\nif set(value['files'])!=expected:\n    raise RuntimeError('wrong prepared source roster')\ndecoded={}\nfor name,entry in value['files'].items():\n    data=base64.b64decode(entry['base64'],validate=True)\n    if len(data)!=entry['bytes'] or hashlib.sha256(data).hexdigest()!=entry['sha256']:\n        raise RuntimeError('prepared source bytes differ')\n    decoded[name]=data\nROOT.mkdir(mode=0o700)\nfor directory in ('source','inputs','evidence'):\n    (ROOT/directory).mkdir(mode=0o700)\nfor name,data in decoded.items():\n    with (ROOT/name).open('xb') as stream:\n        stream.write(data)\n        stream.flush()\n        os.fsync(stream.fileno())\n    (ROOT/name).chmod(0o600)\nreceipt=dict(schema='trnm-runtime527-private-preparation-v3',workflow_id=WORKFLOW,\n    private_root=str(ROOT),capsule_sha256=CAPSULE_SHA256,input_sha256=value['input_sha256'],\n    files={name:{key:entry[key] for key in ('bytes','sha256')} for name,entry in value['files'].items()},\n    partial_file_present=False,network_fetch_executed=False,model_tests_executed=False)\nwith (ROOT/'prepared.json').open('x') as stream:\n    json.dump(receipt,stream,sort_keys=True,indent=2)\n    stream.write('\\n')\n    stream.flush()\n    os.fsync(stream.fileno())\nprint(json.dumps(receipt,sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1796892027135,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a25f1c68ff-10ced-248a",
+    "idempotency_key": "chain-a04f-runtime527-v3-prepare-ai395-01",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a25f1c68ff-10ced-248a",
+    "request_digest": "c3ac07499acb83a6989c8f89250bcac09377a6c745b597e848248190666c2dcb",
+    "request_fingerprint": 14099652546101215000,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a25f1c68ff-10ced-248a"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a25f1c68ff-10ced-248a"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

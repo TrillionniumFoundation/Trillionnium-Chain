@@ -1,0 +1,85 @@
+{
+  "schema": "trnm-kaggle-filelock442-01-publication-items-v1",
+  "mandatory_failure_evidence": true,
+  "result": "FAILED",
+  "tests_run": 0,
+  "specific_child_failure_cause": "UNKNOWN_NOT_RETRIEVED",
+  "artifact_publication_limit": "Official execution wrapper aborts manifest publication on nonzero SystemExit; Kaggle adapter only retrieves files for COMPLETE. ERROR task logs retained; three expected artifacts missing. No dispatcher/state bypass used.",
+  "items": [
+    {
+      "path": "audit/dependencies/runtime527/kaggle_filelock442_once.py",
+      "bytes": 133083,
+      "sha256": "7de8fbc93be15723f20b09b5bdab526a201f7bf4eb6f7701b86b48084b4278a1"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-frozen-source-receipt.json",
+      "bytes": 809,
+      "sha256": "e437b60417560801d806239b2ca6c311cebf17dc7803bd59b05981f77bc3870d"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-stage-receipt.json",
+      "bytes": 2220,
+      "sha256": "bfb1082e86d4eae75b253e1f4719cf7e250762b3b65244d93e20bccd63490cce"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-plan-receipt.json",
+      "bytes": 3324,
+      "sha256": "4b90e80066543645b2b081e63a2684b8cf34bcd92b0efdcc366d7f0fe68d00f9"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-plan-process-status.json",
+      "bytes": 732,
+      "sha256": "323fe18a8c4041bb442931b7f33301aaef4d572c02c196eab4958bf5a27517a1"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-execute-launch.json",
+      "bytes": 1288,
+      "sha256": "e30c029a11a9f801ca86904184a3c30a1833bf486216f13720422b3a2d00b652"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-execution-receipt.json",
+      "bytes": 5391,
+      "sha256": "4c183dcd47d2294f313b94f180ddabc547682f6d8d71428055da84d1a0a8bb70"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-inspect-01.json",
+      "bytes": 5745,
+      "sha256": "ab4260ad20611efcf3ade3fd29b80192d8c33f98567f3b5c9fd0ed2984b1063b"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-collection-receipt.json",
+      "bytes": 6979,
+      "sha256": "741d6dd8f792926516b7b728484cea954d5b67ae41b9fafcdcf19768a2df86cf"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-provider-stdout.log",
+      "bytes": 1849,
+      "sha256": "aefe5dede415d163a83cdd138f097be5b9fa824ae11e2d769630bfc16bc1cc1d"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle-filelock442-01-failure-classification.json",
+      "bytes": 1950,
+      "sha256": "5929df0757e97af20a5dcb8fad3c5f7bda4a5c0bb44c6bb3b8d23456a2139270"
+    },
+    {
+      "path": "audit/dependencies/runtime527/kaggle_filelock442_template.py",
+      "bytes": 7893,
+      "sha256": "aefaf2676331e0f4f075b384ced6559b716a955e83012d33eaed074624f3910b"
+    },
+    {
+      "path": "audit/dependencies/runtime527/run_old_cpu_compat.py",
+      "bytes": 6132,
+      "sha256": "bc712349338d4123ac3588c44836c91506d1d282d585a6c7623174f598161cc9"
+    },
+    {
+      "path": "audit/dependencies/runtime527/old-cpu-source-capsule.json",
+      "bytes": 288312,
+      "sha256": "e0908316794fe3d0d024fc91c92d6aac5cd286ca586c76eb0821412d78133eed"
+    },
+    {
+      "path": "audit/dependencies/runtime527/FAILED_KAGGLE01_ZH.md",
+      "bytes": 2400,
+      "sha256": "c7fe531c6dfe9455edc5f7b54475c59b4d9232dbf71829593a286bc5361ed463"
+    }
+  ]
+}

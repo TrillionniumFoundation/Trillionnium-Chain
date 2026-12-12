@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "clippy",
+    "--locked",
+    "--offline",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "returncode": 101,
+  "elapsed_seconds": 8.880386352539062,
+  "timeout_seconds": 300
+}

@@ -1,0 +1,277 @@
+{
+  "schema": "trnm-audit-native-phase3-terminal-receipts-v1",
+  "resource_request": {
+    "host": "rog",
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 8589934592,
+    "nice": 10,
+    "cargo_build_jobs": 2,
+    "cargo_toolchain": "1.95.0",
+    "offline": true,
+    "locked": true
+  },
+  "original_source_manifest_sha256": "4e9a99d57277b198c965db47e43da0a6039b41bb6bad48a8768f49f8bff4bef7",
+  "fixed_source_manifest_sha256": "e031de782b4a31d2adaf393029da64ad346670c6390b2b2c67e5fdcaba4baad6",
+  "archive_sha256": "1677ed6d303d99ed2ed82e91074975ce4110b69b331508fe03dd324ab8cbd0fd",
+  "jobs": {
+    "baseline": {
+      "at_unix_ms": 1796869041128,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a25dbda4a3-10ced-17",
+      "launch_nonce": "50adbff3af45ee61796258dccec74aa4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 582,
+          "stored": 582
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "apply_format": {
+      "at_unix_ms": 1796869138005,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a25dbefa0d-10ced-24",
+      "launch_nonce": "147f93657d8894920786109f714e124a",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 4013,
+          "stored": 4013
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "strong_attempt01_broad_selector": {
+      "at_unix_ms": 1796869330973,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 2,
+      "job_id": "1a25dc12086-10ced-49",
+      "launch_nonce": "a72bff300f62b2a7a18c3c337a2901c0",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2195,
+          "stored": 2195
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "strong_attempt02_exact_module": {
+      "at_unix_ms": 1796869415761,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a25dc355ff-10ced-81",
+      "launch_nonce": "1dff204a9243d2900ec332cee1ae43c9",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2286,
+          "stored": 2286
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "additional_all_features_regression": {
+      "at_unix_ms": 1796869677525,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 101,
+      "job_id": "1a25dc51f7c-10ced-a1",
+      "launch_nonce": "2526e8a55e3f2c17ecc7323a9414bc29",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 4040,
+          "stored": 4040
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "test_fixture_fix": {
+      "at_unix_ms": 1796870023383,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a25dcc44fa-10ced-119",
+      "launch_nonce": "a25f98fe82aa30d2ee346734efda519b",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 4724,
+          "stored": 4724
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "fixed_default_regression": {
+      "at_unix_ms": 1796870290294,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a25dcdd408-10ced-138",
+      "launch_nonce": "dc219dc649b5aad0701a8c73651c91a3",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 11355,
+          "stored": 11355
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  }
+}

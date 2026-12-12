@@ -174,6 +174,8 @@ impl Peer {
                 };
                 dials.fetch_add(1, Ordering::Relaxed);
                 let deadline = until.min(Instant::now() + Duration::from_secs(2));
+                // Keep the same absolute end while using bounded blocking I/O.
+                stream.set_nonblocking(false).unwrap();
                 for _ in 0..64 {
                     let mut query = [0; 43];
                     if read_deadline(&mut stream, &mut query[..37], deadline, None).is_err() {

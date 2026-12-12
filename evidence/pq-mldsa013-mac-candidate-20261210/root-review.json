@@ -1,0 +1,120 @@
+{
+  "schema": "trnm-mldsa013-source-preserving-merge-review-v1",
+  "parent": "032a4051cbbf7cc8f7d65fa5ece19e9595515394",
+  "actual_execution_commit": "b96732a64989089fa2579e075025da82f9ec3f0e",
+  "actual_execution_tree": "65d4b5fcd6fedf82964c3315ca72913adf55ae35",
+  "reviewed_at_utc": "2026-12-10T16:56:45.932628+00:00",
+  "source_import_pack_sha256": "40e1921f5762d0facc09310bad055783bdf11ca3f0ff5e0f315a45bc6c5a7c2c",
+  "original_source_commit_rewritten": false,
+  "native_source_files": {
+    "trillionnium/Cargo.lock": {
+      "bytes": 42182,
+      "sha256": "b255badd8a690bde171450f1a25449085411ffad53c8b72b21b507585431cea8"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2845,
+      "sha256": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "bytes": 1016,
+      "sha256": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1261,
+      "sha256": "a0d0547a16c8777db71f8e774c9e9c35fc791c9f906614a76ad13c2dd204d706"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "bytes": 998,
+      "sha256": "4effdcd78b3f1928075c42b6603050dc11d9d234cf95f8f3f0baac09a78e754d"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "bytes": 684,
+      "sha256": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90"
+    }
+  },
+  "evidence_files": {
+    "evidence/pq-mldsa013-mac-candidate-20261210/prepare-evidence01.tar.gz": {
+      "bytes": 202845,
+      "sha256": "fff8c10efd2d17f000559f92cb5b892cd78fafbc2c6d8d9b27b8d2331b91e458"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/prepare-evidence02.tar.gz": {
+      "bytes": 525610,
+      "sha256": "0efe82b192d4ce06770bbbc44f177a5610d8e9f0bf39672510d02c16df6e2b65"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/native-evidence01.tar.gz": {
+      "bytes": 1855535,
+      "sha256": "525c8294dbc01bef5689f2bd23b5668aa2f2c8253bc8638a90080f8d375d936c"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/native-evidence02.tar.gz": {
+      "bytes": 1861945,
+      "sha256": "8606c3dc56cf4f1878f4eaf7f8939405c2ed817fe021f13d7f8dbd63deeb7203"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/format-evidence03.tar.gz": {
+      "bytes": 4350,
+      "sha256": "7a1bb2e5d157948e6894ae8848a94a5b47fda23944dfaa227e1793373e9bf636"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/format-evidence04.tar.gz": {
+      "bytes": 7419,
+      "sha256": "8f392d4e9af56da87451ba891489553c2bfbd27ab0a4bbaab678a1ff9e0cae4a"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/MLDSA013_MAC_FINAL_CHECKPOINT_ZH.md": {
+      "bytes": 9423,
+      "sha256": "2e67504640abe20698627cff1b8f0d353de3180f7a9a3562749284a7aaa79fe3"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/ROOT-COMMIT-REVIEW.json": {
+      "bytes": 865,
+      "sha256": "42ba58187ec9cdcb34fb25445fcba8e0b3a32e19c4795b36c821ba9b77f8f0e3"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/prepare05-terminal.h.json": {
+      "bytes": 950,
+      "sha256": "3beeb61528bdd7fd1b9221b9ed1b5d080cf436d1ea0d86a9db3fb5e1969b1ae9"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/prepare06-terminal.h.json": {
+      "bytes": 955,
+      "sha256": "00532226a9b964165777d6f5b0f55dc027ea9783a2d0336b5d8467f2cb7da666"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/native01-terminal.h.json": {
+      "bytes": 952,
+      "sha256": "4b24c245cd179bdba4350a83f8969356d41e1e22ecd86477e69ac385a083fa87"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/native02-terminal.h.json": {
+      "bytes": 952,
+      "sha256": "32034d4d01fa67ba3ec2f3c2e056ec9d902dca3138157e8f2c37d091768f2ff2"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/format03-terminal.h.json": {
+      "bytes": 950,
+      "sha256": "09e2c535456acf4c8339dd2fe799b729c845fa825c94de261b71aedcb960542a"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/format04-terminal.h.json": {
+      "bytes": 953,
+      "sha256": "0a152d3f6435e101d8abc1f8853e09e1fb04ee5861b36afcfb1b8b70e7298e71"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/rog-original-reconciliation/rog-original-terminal.h.json": {
+      "bytes": 950,
+      "sha256": "e2aef90601358d66df00d582f619a2f8ec713f94f9433f9df0d1c9fc23dc76bb"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/rog-original-reconciliation/rog-original-failure-files.h.json": {
+      "bytes": 3643,
+      "sha256": "005a5bc97e762e72e6857e6bb929d274f5d024d5ff893daf917b3f7869fd46b0"
+    },
+    "evidence/pq-mldsa013-mac-candidate-20261210/rog-original-reconciliation/rog-original-error-read.h.json": {
+      "bytes": 16188,
+      "sha256": "81dc25fda5b71d0b06d4b37f9922799c2742c9fdf1b4f9c58bdc0147c74d3ed1"
+    }
+  },
+  "ordinary_crypto_tests_passed": 4,
+  "crypto_all_targets_strict_clippy_passed": true,
+  "separate_full_workspace_format_passed": true,
+  "original_native01_four_consumer_compile_passed": false,
+  "original_native02_terminal_success": false,
+  "full_v3_provider_gate_executed": false,
+  "qualification_changed": false,
+  "preflight": {
+    "result": "PASS",
+    "mode": "--audit",
+    "project": "trillionnium-chain",
+    "packages": 26,
+    "branch": "fix/chain-audit-publication-20261209-a04f",
+    "remote_policy_mutated": false
+  }
+}

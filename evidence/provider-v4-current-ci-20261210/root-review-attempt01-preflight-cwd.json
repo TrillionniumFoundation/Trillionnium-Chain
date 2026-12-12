@@ -1,0 +1,7 @@
+{
+  "schema": "trnm-root-review-preflight-cwd-correction-v1",
+  "exit_code": 128,
+  "reason": "preflight inherited scratch cwd rather than actual candidate repository",
+  "git_pack_import_started": false,
+  "correction": "run unchanged preflight in actual candidate working directory"
+}

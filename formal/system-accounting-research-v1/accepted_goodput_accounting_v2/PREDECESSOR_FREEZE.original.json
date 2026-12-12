@@ -1,0 +1,63 @@
+{
+  "schema": "trnm-accepted-goodput-research-freeze-v1",
+  "files": [
+    {
+      "path": "EVALUATION_RECEIPT.json",
+      "bytes": 759,
+      "sha256": "7abd90b8732eeffb2ab0257dd20462fddfc2ffbf154b178fdfd9e30953537743"
+    },
+    {
+      "path": "EXISTING_W1_COST_ACCOUNTING.json",
+      "bytes": 1598,
+      "sha256": "b60cc6214905726f93a08366ff557eb0af4bcc0ccb1d0c5689848bc691241887"
+    },
+    {
+      "path": "EXPERIMENT_ACCOUNTING_CONTRACT.json",
+      "bytes": 2999,
+      "sha256": "ee0663e5e7c969485be100250f1cc6ccb2339fbba7ceadee7979b608a971bb76"
+    },
+    {
+      "path": "METHOD_ZH.md",
+      "bytes": 13975,
+      "sha256": "8533835f85b866a1a7d7aaf6664c2196368e50b1d957d6d67ad31e7361d3ea12"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 49201,
+      "sha256": "d2fff076af1b5da70afeffa264eefaa5fa35923bc97cf43aabaa15a4de61801c"
+    },
+    {
+      "path": "SOURCE_REFERENCES.json",
+      "bytes": 1717,
+      "sha256": "7e992fc264859e51cbd7eb5011f1dac15177f4755db3496a7cab93f7378ee3e5"
+    },
+    {
+      "path": "inputs/partial_outer_result.original.json",
+      "bytes": 20619,
+      "sha256": "54ebcb871a5fd0b586bd5da83692ab08c4626c46596a2a4a224d82467af4bbbd"
+    },
+    {
+      "path": "inputs/receipt0_result.original.json",
+      "bytes": 1115,
+      "sha256": "106fb944a36ca07241f89d4d2e0ea148e1c39f278f1c76d9cf4a8cbbd2cdc568"
+    },
+    {
+      "path": "inputs/weight_fault_domain_METHODOLOGY_ZH.original.md",
+      "bytes": 6170,
+      "sha256": "e7db07380313e8df05bc4766422471774f5224917455f2071f7305947937cd82"
+    },
+    {
+      "path": "inputs/weight_serving_METHOD_ZH.original.md",
+      "bytes": 7795,
+      "sha256": "5cde78e9b6d7dcc4f7008097789d80e1dc05216000d3522f50770ebfdb9bd839"
+    },
+    {
+      "path": "reference_model.py",
+      "bytes": 9809,
+      "sha256": "457baab07758a61ea3fd16fb7cb3664684074f154baaab3473ef796709a4d2dc"
+    }
+  ],
+  "finite_reference_runs": 1,
+  "project_native_proof_cloud_runs": 0,
+  "qualification": false
+}

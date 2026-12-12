@@ -1,0 +1,35 @@
+{
+  "schema": "trnm-provider-v3-fixed-base-package-readback-v1",
+  "result": "PASS",
+  "fixed_source_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+  "fixed_source_tree": "320ee2bc1aa9806e132313943be7848a879c8ce2",
+  "carrier_head_observed_only": "da605300b1c8c6810b27805236e3aedb00a3c519",
+  "reader_sha256": "b797c42470f39188f2a3d671c01aef9cc78e692b705e08966111a14c471d5078",
+  "counts": {
+    "declared_paths": 2676,
+    "declared_unique_blobs": 2447,
+    "declared_path_bytes": 216662159,
+    "declared_unique_bytes": 213471014,
+    "union_with_preserved_input_paths": 2680,
+    "union_unique_blobs": 2451,
+    "union_path_bytes": 217264017,
+    "union_unique_bytes": 214072872,
+    "largest_blob_bytes": 4194304,
+    "per_blob_cap": 4194304,
+    "per_batch_cap": 134217728,
+    "baseline_content_map_sha256": "8b80f9f92be45b97f1d9c0ba0ab4f5c4d238c80548d789b9909d6515b91d0f26",
+    "pq_coverage_paths": 267
+  },
+  "full_v3_provider_gate_executed": false,
+  "qualification": {
+    "frozen_source_accepted": false,
+    "native_cryptography_qualified": false,
+    "whole_chain_pq_qualified": false,
+    "production_activation": false,
+    "complete_dependency_coverage_proved": false,
+    "theorem_applicability_verified": false,
+    "old_campaign_qualification_transferred": false,
+    "actual_lifetime_failure_bound": null
+  },
+  "scope": "recorded historical Git bytes and coverage; no native/ancestry/attestation claim"
+}

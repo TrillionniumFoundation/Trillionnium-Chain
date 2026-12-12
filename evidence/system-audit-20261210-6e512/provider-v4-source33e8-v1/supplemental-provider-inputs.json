@@ -1,0 +1,24 @@
+{
+  "baseline_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+  "baseline_content_map_sha256": "0085ff367b689c9ee39afa2ded97cf2f5c751d43041afac47aa03dcff330f476",
+  "baseline_tree": "320ee2bc1aa9806e132313943be7848a879c8ce2",
+  "candidate_content_map_sha256": "c90d87fd489b59c0fc89aa96e0ac631bc0c6a7cdafde2ce873732c720a821978",
+  "inputs": {
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "baseline": {
+        "bytes": 684,
+        "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+        "mode": "100644",
+        "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+      },
+      "candidate": {
+        "bytes": 684,
+        "git_blob": "0689916a9dbc3b64d14ab3d7818a32e753aecadf",
+        "mode": "100644",
+        "sha256": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90"
+      },
+      "reason": "Actual direct provider manifest absent from the unchanged historical 2676 domain; mandatory independent supplemental V1 coverage."
+    }
+  },
+  "schema": "trnm-pq-provider-supplemental-inputs-v1"
+}

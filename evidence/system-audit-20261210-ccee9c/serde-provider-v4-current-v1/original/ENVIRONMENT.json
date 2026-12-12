@@ -1,0 +1,58 @@
+{
+  "ancestor_cargo_config_absence_observed": [
+    "/Users/qianqi/chain-current-provider-ccee9c/.cargo/config",
+    "/Users/qianqi/chain-current-provider-ccee9c/.cargo/config.toml",
+    "/Users/qianqi/.cargo/config",
+    "/Users/qianqi/.cargo/config.toml",
+    "/Users/.cargo/config",
+    "/Users/.cargo/config.toml",
+    "/.cargo/config",
+    "/.cargo/config.toml"
+  ],
+  "cargo_environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/Users/qianqi/chain-ccee9c-serde-actual-input-a-metadata-v2/cargo-home",
+    "CARGO_HTTP_TIMEOUT": "30",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_NET_RETRY": "0",
+    "CARGO_TARGET_DIR": "/Users/qianqi/chain-ccee9c-serde-actual-input-a-metadata-v2/unused-metadata-target",
+    "CARGO_TERM_COLOR": "never",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "RUSTC": "/Users/qianqi/.rustup/toolchains/1.95.0-aarch64-apple-darwin/bin/rustc"
+  },
+  "network_requested": false,
+  "platform": {
+    "machine": "arm64",
+    "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "release": "25.6.0",
+    "system": "Darwin"
+  },
+  "tools": {
+    "/Users/qianqi/.rustup/toolchains/1.95.0-aarch64-apple-darwin/bin/cargo": {
+      "bytes": 31232696,
+      "identity": [
+        16777233,
+        409608528,
+        33216,
+        31232696,
+        1784982504117364174,
+        1784982504216177628
+      ],
+      "sha256": "c512bff73c86143b557463f021d0c3d5b0490d97d65040ba59ea2b3427784758"
+    },
+    "/Users/qianqi/.rustup/toolchains/1.95.0-aarch64-apple-darwin/bin/rustc": {
+      "bytes": 412504,
+      "identity": [
+        16777233,
+        409665585,
+        33216,
+        412504,
+        1784982510088097034,
+        1784982510952615035
+      ],
+      "sha256": "b829b733131d4e1673eeebd1f34d06ae1e9ff4977b051313cf42e2a9e79ecf1c"
+    }
+  }
+}

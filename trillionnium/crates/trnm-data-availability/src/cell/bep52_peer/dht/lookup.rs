@@ -136,6 +136,45 @@ pub fn lookup_cell_bep52_dht_peers(
     policy: &CellBep52DhtEndpointPolicyV1,
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<CellBep52DhtLookupReportV1> {
+    lookup_binding(
+        binding,
+        bootstraps,
+        node_id,
+        transaction_ids,
+        policy,
+        session,
+    )
+}
+
+/// Explicit CBM2 storage-binding lookup, sharing V1's endpoint policy, query
+/// bounds and original session. It does not synthesize a 16-KiB V1 manifest or
+/// reset allowances before the separately verified storage-piece TCP fetch.
+pub fn lookup_cell_bep52_storage_dht_peers_v2(
+    binding: &CellBep52StorageBindingV2,
+    bootstraps: &[SocketAddrV4],
+    node_id: [u8; 20],
+    transaction_ids: &[[u8; 8]],
+    policy: &CellBep52DhtEndpointPolicyV1,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52DhtLookupReportV1> {
+    lookup_binding(
+        binding,
+        bootstraps,
+        node_id,
+        transaction_ids,
+        policy,
+        session,
+    )
+}
+
+fn lookup_binding(
+    binding: &impl PinnedDhtBinding,
+    bootstraps: &[SocketAddrV4],
+    node_id: [u8; 20],
+    transaction_ids: &[[u8; 8]],
+    policy: &CellBep52DhtEndpointPolicyV1,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52DhtLookupReportV1> {
     session.check(session.limits.deadline)?;
     require(
         (1..=MAX_LOOKUP_QUERIES).contains(&bootstraps.len())
@@ -166,7 +205,7 @@ pub fn lookup_cell_bep52_dht_peers(
     let mut peers = BTreeSet::new();
     let mut report = CellBep52DhtLookupReportV1 {
         operation_id: session.operation_id,
-        info_hash: binding.info_hash(),
+        info_hash: binding.dht_info_hash(),
         queried_endpoints: Vec::new(),
         successful_queries: 0,
         rejected_candidates: 0,
@@ -200,7 +239,7 @@ pub fn lookup_cell_bep52_dht_peers(
                     candidate.expected_id.is_some(),
                     candidate
                         .expected_id
-                        .map(|id| xor_distance(id, binding.info_hash()))
+                        .map(|id| xor_distance(id, binding.dht_info_hash()))
                         .unwrap_or([0; 20]),
                     candidate.endpoint,
                 )
@@ -209,8 +248,7 @@ pub fn lookup_cell_bep52_dht_peers(
             .unwrap();
         let candidate = frontier.remove(next);
         report.queried_endpoints.push(candidate.endpoint);
-        let hints =
-            query_cell_bep52_dht_peers(binding, candidate.endpoint, node_id, transaction, session);
+        let hints = query_binding(binding, candidate.endpoint, node_id, transaction, session);
         // A successful earlier hop never turns expiry/cancellation into a
         // successful partial result; their original errors remain visible.
         session.check(session.limits.deadline)?;

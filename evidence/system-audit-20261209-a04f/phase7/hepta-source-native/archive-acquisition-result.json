@@ -1,0 +1,707 @@
+{
+  "schema": "trnm.integration.fixed-lock-acquisition.v1",
+  "lock_sha256": "abae3c91c4ec1a498ead142b8afa925ef5a14ed0c6eaf9971e6910ff2bf1d350",
+  "status": "FAILED",
+  "initially_present": 78,
+  "missing_count": 69,
+  "acquired_count": 67,
+  "failed_count": 2,
+  "downloaded_bytes": 21364041,
+  "potential_unpacked_bytes": 133756396,
+  "elapsed_seconds": 151.92149622703437,
+  "outcomes": [
+    {
+      "name": "bitflags",
+      "version": "2.11.0",
+      "checksum": "843867be96c8daad0d758b57df9392b6d8d271134fce549de6ce169ff98a92af",
+      "url": "https://static.crates.io/crates/bitflags/bitflags-2.11.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 48906,
+      "unpacked_bytes": 229775,
+      "elapsed_seconds": 2.5596859049983323
+    },
+    {
+      "name": "block-buffer",
+      "version": "0.12.1",
+      "checksum": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa",
+      "url": "https://static.crates.io/crates/block-buffer/block-buffer-0.12.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 15902,
+      "unpacked_bytes": 58174,
+      "elapsed_seconds": 3.2314427950186655
+    },
+    {
+      "name": "borsh",
+      "version": "1.8.1",
+      "checksum": "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a",
+      "url": "https://static.crates.io/crates/borsh/borsh-1.8.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 85266,
+      "unpacked_bytes": 444442,
+      "elapsed_seconds": 3.288920440012589
+    },
+    {
+      "name": "borsh-derive",
+      "version": "1.8.1",
+      "checksum": "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56",
+      "url": "https://static.crates.io/crates/borsh-derive/borsh-derive-1.8.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 33529,
+      "unpacked_bytes": 192529,
+      "elapsed_seconds": 4.440248931001406
+    },
+    {
+      "name": "cc",
+      "version": "1.2.59",
+      "checksum": "b7a4d3ec6524d28a329fc53654bbadc9bdd7b0431f5d65f1a56ffb28a1ee5283",
+      "url": "https://static.crates.io/crates/cc/cc-1.2.59.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 96779,
+      "unpacked_bytes": 395684,
+      "elapsed_seconds": 3.729435838002246
+    },
+    {
+      "name": "cfg_aliases",
+      "version": "0.2.2",
+      "checksum": "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527",
+      "url": "https://static.crates.io/crates/cfg_aliases/cfg_aliases-0.2.2.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 6527,
+      "unpacked_bytes": 22839,
+      "elapsed_seconds": 2.2736165139940567
+    },
+    {
+      "name": "cpufeatures",
+      "version": "0.3.1",
+      "checksum": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566",
+      "url": "https://static.crates.io/crates/cpufeatures/cpufeatures-0.3.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 14272,
+      "unpacked_bytes": 46882,
+      "elapsed_seconds": 6.479803506983444
+    },
+    {
+      "name": "ctutils",
+      "version": "0.4.6",
+      "checksum": "fe3e9d21d39e6f39ff46e03d5b621424f88ee23d8a1672c6bfc9ccc7f2da4f6a",
+      "url": "https://static.crates.io/crates/ctutils/ctutils-0.4.6.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 35853,
+      "unpacked_bytes": 163714,
+      "elapsed_seconds": 2.8808832410140894
+    },
+    {
+      "name": "curve25519-dalek",
+      "version": "5.1.0",
+      "checksum": "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f",
+      "url": "https://static.crates.io/crates/curve25519-dalek/curve25519-dalek-5.1.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 366637,
+      "unpacked_bytes": 1503804,
+      "elapsed_seconds": 13.142336513032205
+    },
+    {
+      "name": "der",
+      "version": "0.8.3",
+      "checksum": "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004",
+      "url": "https://static.crates.io/crates/der/der-0.8.3.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 126204,
+      "unpacked_bytes": 580091,
+      "elapsed_seconds": 4.8535532200476155
+    },
+    {
+      "name": "ed25519",
+      "version": "3.0.0",
+      "checksum": "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a",
+      "url": "https://static.crates.io/crates/ed25519/ed25519-3.0.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 19256,
+      "unpacked_bytes": 66298,
+      "elapsed_seconds": 3.0141427670023404
+    },
+    {
+      "name": "ed25519-dalek",
+      "version": "3.0.0",
+      "checksum": "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de",
+      "url": "https://static.crates.io/crates/ed25519-dalek/ed25519-dalek-3.0.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 102545,
+      "unpacked_bytes": 280018,
+      "elapsed_seconds": 6.214880538987927
+    },
+    {
+      "name": "fallible-iterator",
+      "version": "0.3.0",
+      "checksum": "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649",
+      "url": "https://static.crates.io/crates/fallible-iterator/fallible-iterator-0.3.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 19639,
+      "unpacked_bytes": 102418,
+      "elapsed_seconds": 2.4951319019892253
+    },
+    {
+      "name": "fallible-streaming-iterator",
+      "version": "0.1.9",
+      "checksum": "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a",
+      "url": "https://static.crates.io/crates/fallible-streaming-iterator/fallible-streaming-iterator-0.1.9.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 9249,
+      "unpacked_bytes": 36437,
+      "elapsed_seconds": 2.1025119770201854
+    },
+    {
+      "name": "fastrand",
+      "version": "2.3.0",
+      "checksum": "37909eebbb50d72f9059c3b6d82c0463f2ff062c9e95845c43a6c9c0355411be",
+      "url": "https://static.crates.io/crates/fastrand/fastrand-2.3.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 15076,
+      "unpacked_bytes": 52883,
+      "elapsed_seconds": 26.976362093992066
+    },
+    {
+      "name": "fiat-crypto",
+      "version": "0.2.9",
+      "checksum": "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d",
+      "url": "https://static.crates.io/crates/fiat-crypto/fiat-crypto-0.2.9.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 495390,
+      "unpacked_bytes": 3705202,
+      "elapsed_seconds": 9.759788137977012
+    },
+    {
+      "name": "fiat-crypto",
+      "version": "0.3.0",
+      "checksum": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24",
+      "url": "https://static.crates.io/crates/fiat-crypto/fiat-crypto-0.3.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 600542,
+      "unpacked_bytes": 4687820,
+      "elapsed_seconds": 16.466997865994927
+    },
+    {
+      "name": "fs2",
+      "version": "0.4.3",
+      "checksum": "9564fc758e15025b46aa6643b1b77d047d1a56a1aea6e01002ac0c7026876213",
+      "url": "https://static.crates.io/crates/fs2/fs2-0.4.3.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 13138,
+      "unpacked_bytes": 51563,
+      "elapsed_seconds": 1.6523774760426022
+    },
+    {
+      "name": "getrandom",
+      "version": "0.2.17",
+      "checksum": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+      "url": "https://static.crates.io/crates/getrandom/getrandom-0.2.17.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 40780,
+      "unpacked_bytes": 129665,
+      "elapsed_seconds": 3.404355381964706
+    },
+    {
+      "name": "getrandom",
+      "version": "0.4.2",
+      "checksum": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555",
+      "url": "https://static.crates.io/crates/getrandom/getrandom-0.4.2.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 53905,
+      "unpacked_bytes": 190385,
+      "elapsed_seconds": 2.415795510984026
+    },
+    {
+      "name": "hashlink",
+      "version": "0.12.2",
+      "checksum": "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb",
+      "url": "https://static.crates.io/crates/hashlink/hashlink-0.12.2.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 33361,
+      "unpacked_bytes": 176509,
+      "elapsed_seconds": 4.629759532981552
+    },
+    {
+      "name": "id-arena",
+      "version": "2.3.0",
+      "checksum": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954",
+      "url": "https://static.crates.io/crates/id-arena/id-arena-2.3.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 12883,
+      "unpacked_bytes": 46426,
+      "elapsed_seconds": 3.9243218529736623
+    },
+    {
+      "name": "indexmap",
+      "version": "2.13.1",
+      "checksum": "45a8a2b9cb3e0b0c1803dbb0758ffac5de2f425b23c28f518faabd9d805342ff",
+      "url": "https://static.crates.io/crates/indexmap/indexmap-2.13.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 104085,
+      "unpacked_bytes": 532889,
+      "elapsed_seconds": 5.223021661047824
+    },
+    {
+      "name": "js-sys",
+      "version": "0.3.106",
+      "checksum": "7883d941dae510fb2d978fc3fe018c71c9e2892fd38854de3e8b92c2e5ad9cc5",
+      "url": "https://static.crates.io/crates/js-sys/js-sys-0.3.106.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 113772,
+      "unpacked_bytes": 871465,
+      "elapsed_seconds": 3.2768771409755573
+    },
+    {
+      "name": "keccak",
+      "version": "0.2.2",
+      "checksum": "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598",
+      "url": "https://static.crates.io/crates/keccak/keccak-0.2.2.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 16975,
+      "unpacked_bytes": 51328,
+      "elapsed_seconds": 2.3591123500373214
+    },
+    {
+      "name": "leb128fmt",
+      "version": "0.1.0",
+      "checksum": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2",
+      "url": "https://static.crates.io/crates/leb128fmt/leb128fmt-0.1.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 14138,
+      "unpacked_bytes": 73991,
+      "elapsed_seconds": 1.8843356060096994
+    },
+    {
+      "name": "ml-dsa",
+      "version": "0.1.1",
+      "checksum": "add6b9d92e496f16f4526d68ff29da1483aba4b119baeab8bed3b9e3544a6f3d",
+      "url": "https://static.crates.io/crates/ml-dsa/ml-dsa-0.1.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 54905,
+      "unpacked_bytes": 196085,
+      "elapsed_seconds": 4.363281716010533
+    },
+    {
+      "name": "module-lattice",
+      "version": "0.2.3",
+      "checksum": "0c61b87c9683ab7cb1c6871d261ad5479b6b10ceb52c4352aaca3b5d35a8febe",
+      "url": "https://static.crates.io/crates/module-lattice/module-lattice-0.2.3.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 21697,
+      "unpacked_bytes": 87977,
+      "elapsed_seconds": 3.863151377008762
+    },
+    {
+      "name": "r-efi",
+      "version": "6.0.0",
+      "checksum": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf",
+      "url": "https://static.crates.io/crates/r-efi/r-efi-6.0.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 65303,
+      "unpacked_bytes": 293758,
+      "elapsed_seconds": 12.677331542014144
+    },
+    {
+      "name": "rsqlite-vfs",
+      "version": "0.1.1",
+      "checksum": "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c",
+      "url": "https://static.crates.io/crates/rsqlite-vfs/rsqlite-vfs-0.1.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 20095,
+      "unpacked_bytes": 87584,
+      "elapsed_seconds": 3.9379864429938607
+    },
+    {
+      "name": "rusqlite",
+      "version": "0.41.1",
+      "checksum": "da9bba6f3506135e120a6586df05be18b48d18896600646a4bec8f993d91a594",
+      "url": "https://static.crates.io/crates/rusqlite/rusqlite-0.41.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 181833,
+      "unpacked_bytes": 839306,
+      "elapsed_seconds": 4.821226325992029
+    },
+    {
+      "name": "sha2",
+      "version": "0.11.1",
+      "checksum": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19",
+      "url": "https://static.crates.io/crates/sha2/sha2-0.11.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 32748,
+      "unpacked_bytes": 137455,
+      "elapsed_seconds": 2.69657728302991
+    },
+    {
+      "name": "sha2-asm",
+      "version": "0.6.4",
+      "checksum": "b845214d6175804686b2bd482bcffe96651bb2d1200742b712003504a2dac1ab",
+      "url": "https://static.crates.io/crates/sha2-asm/sha2-asm-0.6.4.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 12581,
+      "unpacked_bytes": 65510,
+      "elapsed_seconds": 3.2180845930124633
+    },
+    {
+      "name": "shake",
+      "version": "0.1.0",
+      "checksum": "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a",
+      "url": "https://static.crates.io/crates/shake/shake-0.1.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 340673,
+      "unpacked_bytes": 356799,
+      "elapsed_seconds": 5.791680570982862
+    },
+    {
+      "name": "sponge-cursor",
+      "version": "0.1.0",
+      "checksum": "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620",
+      "url": "https://static.crates.io/crates/sponge-cursor/sponge-cursor-0.1.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 11522,
+      "unpacked_bytes": 34619,
+      "elapsed_seconds": 5.761287426983472
+    },
+    {
+      "name": "sqlite-wasm-rs",
+      "version": "0.5.5",
+      "checksum": "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75",
+      "url": "https://static.crates.io/crates/sqlite-wasm-rs/sqlite-wasm-rs-0.5.5.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 5954429,
+      "unpacked_bytes": 24724725,
+      "elapsed_seconds": 10.933843221981078
+    },
+    {
+      "name": "toml_datetime",
+      "version": "1.1.1+spec-1.1.0",
+      "checksum": "3165f65f62e28e0115a00b2ebdd37eb6f3b641855f9d636d3cd4103767159ad7",
+      "url": "https://static.crates.io/crates/toml_datetime/toml_datetime-1.1.1+spec-1.1.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 17982,
+      "unpacked_bytes": 70942,
+      "elapsed_seconds": 4.87520443595713
+    },
+    {
+      "name": "toml_edit",
+      "version": "0.25.13+spec-1.1.0",
+      "checksum": "6975367e4d2ef766d86af01ffad14b622fecc8d4357a998fbc4deb6e9bacaf9b",
+      "url": "https://static.crates.io/crates/toml_edit/toml_edit-0.25.13+spec-1.1.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 68589,
+      "unpacked_bytes": 358273,
+      "elapsed_seconds": 3.98572002799483
+    },
+    {
+      "name": "toml_parser",
+      "version": "1.1.3+spec-1.1.0",
+      "checksum": "1d38ac1cf9b95face32296c0a3ede1fdc270627c9d9c02a7274dd6d960dc4d56",
+      "url": "https://static.crates.io/crates/toml_parser/toml_parser-1.1.3+spec-1.1.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 35888,
+      "unpacked_bytes": 241619,
+      "elapsed_seconds": 4.511371251021046
+    },
+    {
+      "name": "wasi",
+      "version": "0.11.1+wasi-snapshot-preview1",
+      "checksum": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b",
+      "url": "https://static.crates.io/crates/wasi/wasi-0.11.1+wasi-snapshot-preview1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 28477,
+      "unpacked_bytes": 131235,
+      "elapsed_seconds": 1.8238344799610786
+    },
+    {
+      "name": "wasip2",
+      "version": "1.0.2+wasi-0.2.9",
+      "checksum": "9517f9239f02c069db75e65f174b3da828fe5f5b945c4dd26bd25d89c03ebcf5",
+      "url": "https://static.crates.io/crates/wasip2/wasip2-1.0.2+wasi-0.2.9.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 129778,
+      "unpacked_bytes": 1189253,
+      "elapsed_seconds": 7.119374776026234
+    },
+    {
+      "name": "wasip3",
+      "version": "0.4.0+wasi-0.3.0-rc-2026-01-06",
+      "checksum": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5",
+      "url": "https://static.crates.io/crates/wasip3/wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 123354,
+      "unpacked_bytes": 1148170,
+      "elapsed_seconds": 4.658502375998069
+    },
+    {
+      "name": "wasm-bindgen",
+      "version": "0.2.129",
+      "checksum": "9bb54f33acc68fd454578d9820b0bde1a1a3d17aa17bb7b6595806d02886d409",
+      "url": "https://static.crates.io/crates/wasm-bindgen/wasm-bindgen-0.2.129.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 70859,
+      "unpacked_bytes": 294585,
+      "elapsed_seconds": 3.598119536996819
+    },
+    {
+      "name": "wasm-bindgen-macro",
+      "version": "0.2.129",
+      "checksum": "2e29d0c35b16e224a7eeb5cd2d25e3e1968fbd65604117b44d3b789d00ee8535",
+      "url": "https://static.crates.io/crates/wasm-bindgen-macro/wasm-bindgen-macro-0.2.129.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 9612,
+      "unpacked_bytes": 26660,
+      "elapsed_seconds": 1.9343127949978225
+    },
+    {
+      "name": "wasm-bindgen-macro-support",
+      "version": "0.2.129",
+      "checksum": "6f501a8bc3719dba86ef8ae4728879c08001bea749eb1333ac5b91e040e2a6b7",
+      "url": "https://static.crates.io/crates/wasm-bindgen-macro-support/wasm-bindgen-macro-support-0.2.129.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 120366,
+      "unpacked_bytes": 538867,
+      "elapsed_seconds": 5.414315881964285
+    },
+    {
+      "name": "wasm-bindgen-shared",
+      "version": "0.2.129",
+      "checksum": "23f0c9c52aa7cd7d77769a4cfe2a9adb1b331f489a41d912ce14513d5ab995c6",
+      "url": "https://static.crates.io/crates/wasm-bindgen-shared/wasm-bindgen-shared-0.2.129.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 13023,
+      "unpacked_bytes": 37569,
+      "elapsed_seconds": 3.4946302750031464
+    },
+    {
+      "name": "wasm-encoder",
+      "version": "0.244.0",
+      "checksum": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319",
+      "url": "https://static.crates.io/crates/wasm-encoder/wasm-encoder-0.244.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 85804,
+      "unpacked_bytes": 585300,
+      "elapsed_seconds": 2.6473669019760564
+    },
+    {
+      "name": "wasm-metadata",
+      "version": "0.244.0",
+      "checksum": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909",
+      "url": "https://static.crates.io/crates/wasm-metadata/wasm-metadata-0.244.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 21500,
+      "unpacked_bytes": 118856,
+      "elapsed_seconds": 2.834204926970415
+    },
+    {
+      "name": "wasmparser",
+      "version": "0.244.0",
+      "checksum": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe",
+      "url": "https://static.crates.io/crates/wasmparser/wasmparser-0.244.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 265607,
+      "unpacked_bytes": 1487280,
+      "elapsed_seconds": 15.808799669030122
+    },
+    {
+      "name": "winapi",
+      "version": "0.3.9",
+      "checksum": "5c839a674fcd7a98952e593242ea400abe93992746761e38641405d28b00f419",
+      "url": "https://static.crates.io/crates/winapi/winapi-0.3.9.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 1200382,
+      "unpacked_bytes": 6942552,
+      "elapsed_seconds": 19.19774035003502
+    },
+    {
+      "name": "winapi-i686-pc-windows-gnu",
+      "version": "0.4.0",
+      "checksum": "ac3b87c63620426dd9b991e5ce0329eff545bccbbb34f3be09ff6fb6ab51b7b6",
+      "url": "https://static.crates.io/crates/winapi-i686-pc-windows-gnu/winapi-i686-pc-windows-gnu-0.4.0.crate",
+      "status": "FAILED",
+      "error": "TimeoutError('The read operation timed out')",
+      "elapsed_seconds": 76.14467036299175
+    },
+    {
+      "name": "winapi-x86_64-pc-windows-gnu",
+      "version": "0.4.0",
+      "checksum": "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f",
+      "url": "https://static.crates.io/crates/winapi-x86_64-pc-windows-gnu/winapi-x86_64-pc-windows-gnu-0.4.0.crate",
+      "status": "FAILED",
+      "error": "TimeoutError('The read operation timed out')",
+      "elapsed_seconds": 77.40037061396288
+    },
+    {
+      "name": "windows-link",
+      "version": "0.2.1",
+      "checksum": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+      "url": "https://static.crates.io/crates/windows-link/windows-link-0.2.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 6133,
+      "unpacked_bytes": 16196,
+      "elapsed_seconds": 2.4090287379804067
+    },
+    {
+      "name": "windows-sys",
+      "version": "0.60.2",
+      "checksum": "f2f500e4d28234f72040990ec9d39e3a6b950f9f22d3dba18416c35882612bcb",
+      "url": "https://static.crates.io/crates/windows-sys/windows-sys-0.60.2.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 2518479,
+      "unpacked_bytes": 18245935,
+      "elapsed_seconds": 25.121148788020946
+    },
+    {
+      "name": "windows-targets",
+      "version": "0.53.5",
+      "checksum": "4945f9f551b88e0d65f3db0bc25c33b8acea4d9e41163edf90dcd0b19f9069f3",
+      "url": "https://static.crates.io/crates/windows-targets/windows-targets-0.53.5.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 7126,
+      "unpacked_bytes": 20634,
+      "elapsed_seconds": 2.5546552190207876
+    },
+    {
+      "name": "windows_aarch64_gnullvm",
+      "version": "0.53.1",
+      "checksum": "a9d8416fa8b42f5c947f8482c43e7d89e73a173cead56d044f6a56104a6d1b53",
+      "url": "https://static.crates.io/crates/windows_aarch64_gnullvm/windows_aarch64_gnullvm-0.53.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 787748,
+      "unpacked_bytes": 5092283,
+      "elapsed_seconds": 10.918442905007396
+    },
+    {
+      "name": "windows_aarch64_msvc",
+      "version": "0.53.1",
+      "checksum": "b9d782e804c2f632e395708e99a94275910eb9100b2114651e04744e9b125006",
+      "url": "https://static.crates.io/crates/windows_aarch64_msvc/windows_aarch64_msvc-0.53.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 838009,
+      "unpacked_bytes": 5235988,
+      "elapsed_seconds": 8.512517480005044
+    },
+    {
+      "name": "windows_i686_gnu",
+      "version": "0.53.1",
+      "checksum": "960e6da069d81e09becb0ca57a65220ddff016ff2d6af6a223cf372a506593a3",
+      "url": "https://static.crates.io/crates/windows_i686_gnu/windows_i686_gnu-0.53.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 939775,
+      "unpacked_bytes": 13236936,
+      "elapsed_seconds": 7.456104533979669
+    },
+    {
+      "name": "windows_i686_gnullvm",
+      "version": "0.53.1",
+      "checksum": "fa7359d10048f68ab8b09fa71c3daccfb0e9b559aed648a8f95469c27057180c",
+      "url": "https://static.crates.io/crates/windows_i686_gnullvm/windows_i686_gnullvm-0.53.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 857396,
+      "unpacked_bytes": 5440298,
+      "elapsed_seconds": 6.8344581489800476
+    },
+    {
+      "name": "windows_i686_msvc",
+      "version": "0.53.1",
+      "checksum": "1e7ac75179f18232fe9c285163565a57ef8d3c89254a30685b57d83a38d326c2",
+      "url": "https://static.crates.io/crates/windows_i686_msvc/windows_i686_msvc-0.53.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 907688,
+      "unpacked_bytes": 5584003,
+      "elapsed_seconds": 15.053355231008027
+    },
+    {
+      "name": "windows_x86_64_gnu",
+      "version": "0.53.1",
+      "checksum": "9c3842cdd74a865a8066ab39c8a7a473c0778a3f29370b5fd6b4b9aa7df4a499",
+      "url": "https://static.crates.io/crates/windows_x86_64_gnu/windows_x86_64_gnu-0.53.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 903712,
+      "unpacked_bytes": 12727322,
+      "elapsed_seconds": 20.92969305702718
+    },
+    {
+      "name": "windows_x86_64_gnullvm",
+      "version": "0.53.1",
+      "checksum": "0ffa179e2d07eee8ad8f57493436566c7cc30ac536a3379fdf008f47f6bb7ae1",
+      "url": "https://static.crates.io/crates/windows_x86_64_gnullvm/windows_x86_64_gnullvm-0.53.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 787739,
+      "unpacked_bytes": 5092278,
+      "elapsed_seconds": 11.138371672015637
+    },
+    {
+      "name": "windows_x86_64_msvc",
+      "version": "0.53.1",
+      "checksum": "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650",
+      "url": "https://static.crates.io/crates/windows_x86_64_msvc/windows_x86_64_msvc-0.53.1.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 837950,
+      "unpacked_bytes": 5235983,
+      "elapsed_seconds": 20.03631937399041
+    },
+    {
+      "name": "wit-bindgen",
+      "version": "0.51.0",
+      "checksum": "d7249219f66ced02969388cf2bb044a09756a083d0fab1e566056b04d9fbcaa5",
+      "url": "https://static.crates.io/crates/wit-bindgen/wit-bindgen-0.51.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 68035,
+      "unpacked_bytes": 272753,
+      "elapsed_seconds": 5.645890575018711
+    },
+    {
+      "name": "wit-bindgen-core",
+      "version": "0.51.0",
+      "checksum": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc",
+      "url": "https://static.crates.io/crates/wit-bindgen-core/wit-bindgen-core-0.51.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 35048,
+      "unpacked_bytes": 168725,
+      "elapsed_seconds": 2.347766735998448
+    },
+    {
+      "name": "wit-bindgen-rust",
+      "version": "0.51.0",
+      "checksum": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21",
+      "url": "https://static.crates.io/crates/wit-bindgen-rust/wit-bindgen-rust-0.51.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 57051,
+      "unpacked_bytes": 267893,
+      "elapsed_seconds": 3.5397813510498963
+    },
+    {
+      "name": "wit-bindgen-rust-macro",
+      "version": "0.51.0",
+      "checksum": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a",
+      "url": "https://static.crates.io/crates/wit-bindgen-rust-macro/wit-bindgen-rust-macro-0.51.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 14283,
+      "unpacked_bytes": 58243,
+      "elapsed_seconds": 2.730759959027637
+    },
+    {
+      "name": "wit-component",
+      "version": "0.244.0",
+      "checksum": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2",
+      "url": "https://static.crates.io/crates/wit-component/wit-component-0.244.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 256882,
+      "unpacked_bytes": 1525747,
+      "elapsed_seconds": 5.6699008219875395
+    },
+    {
+      "name": "wit-parser",
+      "version": "0.244.0",
+      "checksum": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736",
+      "url": "https://static.crates.io/crates/wit-parser/wit-parser-0.244.0.crate",
+      "status": "VERIFIED_ACQUIRED",
+      "bytes": 159371,
+      "unpacked_bytes": 846969,
+      "elapsed_seconds": 4.7712359330034815
+    }
+  ],
+  "lock_unchanged": true,
+  "shared_cache_modified": false,
+  "registry_index_modified": false,
+  "toolchain_downloaded": false,
+  "tests_executed": 0
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "trnm-original-resolver-evidence-readback-v1",
+  "status": "PASS_RETAINED_ORIGINAL_BYTES_AND_FIXED_NORMAL_METADATA",
+  "retained_original_files": 247,
+  "prior_failed_phases": 3,
+  "source_commit": "33e8a7256f54328c8bb764d3fa09f75bf52fa3a9",
+  "source_tree": "7fda444731acb216d71e1e765083dc3a3655cb67",
+  "lock_packages": {
+    "native": 188,
+    "independent_test_workspace": 155
+  },
+  "shared_version_mismatches": 0,
+  "target_programs_executed": false,
+  "native_tests_executed": 0,
+  "fuzz_executed": false,
+  "remote_execution_independently_attested": false,
+  "qualification": false,
+  "production_activation": false
+}

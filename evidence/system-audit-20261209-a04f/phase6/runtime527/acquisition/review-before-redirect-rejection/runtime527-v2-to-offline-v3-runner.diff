@@ -1,0 +1,266 @@
+--- frozen-v2-runner
++++ new-offline-v3-runner
+@@ -1,4 +1,4 @@
+-"""One bounded NEW Transformers 5.27 CPU adapter research task.
++"""One bounded NEW Transformers 5.27 OFFLINE CPU adapter research task.
+ 
+ No old campaign or Kaggle request is replayed. Read the exact frozen source
+ capsule from stdin. The HeptaRuntime supervisor must enforce 1 CPU / 2 GiB /
+@@ -19,10 +19,17 @@
+ import sys
+ import time
+ import traceback
+-import urllib.request
+-
+-TASK = 'trnm-a04fb8df-runtime527-cpu312-02'
+-ROOT = Path('/home/qian-qi/chain-a04f-runtime527-cpu312-02')
++import urllib.parse
++import zipfile
++
++TASK = 'trnm-a04fb8df-runtime527-offline-cpu312-03'
++SOURCE_TASK = 'trnm-a04fb8df-runtime527-cpu312-02'
++ROOT = Path('/home/qian-qi/chain-a04f-runtime527-offline-cpu312-03')
++CACHE_ARCHIVE = Path('/home/qian-qi/chain-a04f-runtime527-received-cache-03/runtime527-wheel-cache.zip')
++CACHE_SHA256 = None
++CACHE_BYTES = None
++CACHE_EXPECTED = {}
++OFFLINE_LOCK_SHA256 = 'f90b011d0eba55e11c42a7f42400caed32715c865ad57235214e92e5c87e251a'
+ CAPSULE_SHA256 = '4f76db7c1216bb6cfa7a0d200c3d0c69cb1d6806015368a02675392a164c0271'
+ LOCK_SHA256 = 'b268444fae314544ac776aca7b0c84aaa8bb3be559aa69fe6c9fb04d586b9e3a'
+ START = time.monotonic()
+@@ -85,6 +92,112 @@
+     return dict(expected_count=14,checked_count=len(observations),
+         all_matched=len(observations)==14 and all(item['matched'] for item in observations),
+         files=observations,scope='all frozen source members re-read at completion, not historical continuous filesystem attestation')
++
++
++"""Reviewed helper source embedded into the new native offline runner."""
++
++def checked_regular_sha256(path, expected_bytes):
++    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
++    try:
++        before = os.fstat(descriptor)
++        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size != expected_bytes:
++            raise RuntimeError('cache member type, link count or size differs')
++        hashed = hashlib.sha256()
++        actual = 0
++        with os.fdopen(descriptor, 'rb', closefd=False) as stream:
++            while actual < expected_bytes:
++                block = stream.read(min(1024 * 1024, expected_bytes - actual))
++                if not block:
++                    break
++                actual += len(block)
++                hashed.update(block)
++            if stream.read(1):
++                raise RuntimeError('cache member grew during read')
++        after = os.fstat(descriptor)
++        fields = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
++        if actual != expected_bytes or any(getattr(before, key) != getattr(after, key) for key in fields):
++            raise RuntimeError('cache member descriptor changed during read')
++        return hashed.hexdigest()
++    finally:
++        os.close(descriptor)
++
++
++def install_cache_from_archive(capsule):
++    global CACHE_EXPECTED
++    bootstrap = dict(name='pip', version='26.3', filename='pip-26.3-py3-none-any.whl', bytes=1950951,
++        sha256='f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13')
++    records = capsule['expected_wheels'] + [bootstrap]
++    expected = {entry['filename']: entry for entry in records}
++    if len(records) != 47 or len(expected) != 47 or sum(x['bytes'] for x in records) != 254272932:
++        raise RuntimeError('offline cache must contain the exact 46 wheels plus fixed pip')
++    expected_zip_bytes = 254272932 + sum(76 + 2 * len(name.encode('ascii')) for name in expected) + 22
++    if CACHE_BYTES != expected_zip_bytes:
++        raise RuntimeError('cache ZIP byte count differs from deterministic stored archive shape')
++    for parent in (CACHE_ARCHIVE.parent, CACHE_ARCHIVE.parent.parent):
++        if parent.is_symlink() or not parent.is_dir():
++            raise RuntimeError('cache archive parent changed type')
++    observed_sha = checked_regular_sha256(CACHE_ARCHIVE, CACHE_BYTES)
++    if observed_sha != CACHE_SHA256:
++        raise RuntimeError('received cache archive differs from acquired archive SHA256')
++    wheelhouse = ROOT / 'wheelhouse'
++    wheelhouse.mkdir(mode=0o700)
++    CACHE_EXPECTED = expected
++    observations = []
++    with zipfile.ZipFile(CACHE_ARCHIVE, 'r', allowZip64=False) as archive:
++        members = archive.infolist()
++        if archive.comment or len(members) != 47 or {x.filename for x in members} != set(expected):
++            raise RuntimeError('archive member roster differs from the exact cache')
++        for member in members:
++            item = expected[member.filename]
++            mode = member.external_attr >> 16
++            if (member.is_dir() or member.compress_type != zipfile.ZIP_STORED or member.extra or
++                member.comment or member.flag_bits or member.create_system != 3 or
++                not stat.S_ISREG(mode) or (mode & 0o7777) != 0o600 or
++                member.file_size != item['bytes'] or member.compress_size != item['bytes']):
++                raise RuntimeError('cache ZIP member is not the expected plain stored wheel')
++            target = wheelhouse / member.filename
++            actual = 0
++            hashed = hashlib.sha256()
++            with archive.open(member, 'r') as source, target.open('xb') as destination:
++                while actual < item['bytes']:
++                    block = source.read(min(1024 * 1024, item['bytes'] - actual))
++                    if not block:
++                        break
++                    actual += len(block)
++                    hashed.update(block)
++                    destination.write(block)
++                if source.read(1):
++                    raise RuntimeError('cache ZIP member has excess bytes')
++                destination.flush()
++                os.fsync(destination.fileno())
++            if actual != item['bytes'] or hashed.hexdigest() != item['sha256']:
++                raise RuntimeError('independent complete cached wheel verification failed: ' + item['name'])
++            observations.append(dict(name=item['name'], filename=member.filename, bytes=actual,
++                sha256=hashed.hexdigest(), independently_verified=True))
++    receipt = dict(schema='trnm-runtime527-offline-cache-validation-v1', archive_path=str(CACHE_ARCHIVE),
++        archive_bytes=CACHE_BYTES, archive_sha256=observed_sha, member_count=47,
++        model_wheel_count=46, payload_bytes=254272932, source='received-local-cache-only',
++        all_payloads_independently_rehashed=True, files=observations)
++    store('cache-extraction-validation.json', receipt)
++    return bootstrap
++
++
++def final_cache_integrity():
++    observations = []
++    wheelhouse = ROOT / 'wheelhouse'
++    for name, entry in CACHE_EXPECTED.items():
++        record = dict(filename=name, expected_bytes=entry['bytes'], expected_sha256=entry['sha256'])
++        try:
++            if wheelhouse.is_symlink() or not wheelhouse.is_dir():
++                raise RuntimeError('wheelhouse changed type')
++            record['actual_sha256'] = checked_regular_sha256(wheelhouse / name, entry['bytes'])
++            record['matched'] = record['actual_sha256'] == entry['sha256']
++        except Exception as error:
++            record.update(matched=False, error_type=type(error).__name__, error=str(error))
++        observations.append(record)
++    return dict(expected_count=47, checked_count=len(observations),
++        all_matched=len(observations) == 47 and all(x['matched'] for x in observations), files=observations,
++        scope='complete cached payload bytes reread at completion; not continuous host attestation')
+ 
+ 
+ def run(name, argv, env, timeout):
+@@ -150,7 +263,11 @@
+ 
+ 
+ def main():
+-    global CREATED, SOURCE_EXPECTED
++    global CREATED, SOURCE_EXPECTED, CACHE_SHA256, CACHE_BYTES
++    if len(sys.argv)!=3 or not re.fullmatch("[0-9a-f]{64}",sys.argv[1]):
++        raise RuntimeError("expected the acquired cache SHA256 and exact byte count")
++    CACHE_SHA256 = sys.argv[1]
++    CACHE_BYTES = int(sys.argv[2])
+     initial = dict(task=TASK, python=sys.version, executable=sys.executable,
+         machine=platform.machine(), libc=platform.libc_ver(), implementation=sys.implementation.name,
+         private_path=str(ROOT), existing=ROOT.exists() or ROOT.is_symlink(),
+@@ -178,7 +295,7 @@
+     if len(raw)>1024*1024 or digest(raw)!=CAPSULE_SHA256:
+         raise RuntimeError('source capsule bytes/hash mismatch')
+     capsule = json.loads(raw)
+-    if capsule['task_id']!=TASK or capsule['lock_sha256']!=LOCK_SHA256:
++    if capsule['task_id']!=SOURCE_TASK or capsule['lock_sha256']!=LOCK_SHA256:
+         raise RuntimeError('new task/profile identity mismatch')
+     if len(capsule['expected_wheels'])!=46 or sum(x['bytes'] for x in capsule['expected_wheels'])!=252321981:
+         raise RuntimeError('new closure size/count mismatch')
+@@ -203,10 +320,22 @@
+     lock = ROOT/'source/scripts/ci/model-runtime-527-cpu-requirements.txt'
+     if digest(lock.read_bytes())!=LOCK_SHA256:
+         raise RuntimeError('new model lock mismatch')
+-    store('source-capsule-receipt.json', dict(task_id=TASK,capsule_sha256=CAPSULE_SHA256,
++    store('source-capsule-receipt.json', dict(task_id=TASK,source_task_id=SOURCE_TASK,capsule_sha256=CAPSULE_SHA256,
+         lock_sha256=LOCK_SHA256,profile=capsule['runtime_profile'],
+         files={k:{key:entry[key] for key in ('sha256','bytes')} for k,entry in capsule['files'].items()},
+         expected_tests=capsule['expected_tests'],qualification=False))
++    bootstrap = install_cache_from_archive(capsule)
++    offline_lines = ['# Derived x86_64 CPython 3.12 offline execution lock. Frozen source lock remains unchanged.',
++        '# Exactly 46 reviewed payload identities; local cache only, no alternative wheel hashes.']
++    offline_lines += [item['name']+'=='+item['version']+' --hash=sha256:'+item['sha256']
++        for item in sorted(capsule['expected_wheels'],key=lambda item:item['name'])]
++    offline_lock = ROOT/'offline-requirements.txt'
++    offline_lock.write_text('\n'.join(offline_lines)+'\n')
++    if digest(offline_lock.read_bytes())!=OFFLINE_LOCK_SHA256:
++        raise RuntimeError('derived offline lock differs from reviewed mapping')
++    store('offline-lock-receipt.json',dict(frozen_source_lock_sha256=LOCK_SHA256,
++        derived_execution_lock_sha256=OFFLINE_LOCK_SHA256,source_lock_modified=False,
++        exact_x86_64_package_versions_and_wheel_hashes_preserved=True))
+     env = os.environ.copy()
+     for key in ('PYTHONPATH','PYTHONHOME','PIP_INDEX_URL','PIP_EXTRA_INDEX_URL','PIP_TARGET','PIP_PREFIX'):
+         env.pop(key,None)
+@@ -217,15 +346,9 @@
+         TOKENIZERS_PARALLELISM='false',TMPDIR=str(ROOT/'tmp'),TRNM_TRANSFORMERS527_TENSOR_TESTS='1')
+     run('venv-create',[sys.executable,'-m','venv','--without-pip',str(ROOT/'venv')],env,45)
+     py = str(ROOT/'venv/bin/python')
+-    bootstrap = dict(version='26.3',bytes=1950951,
+-        sha256='f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13',
+-        url='https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl')
+-    with urllib.request.urlopen(bootstrap['url'],timeout=30) as response:
+-        payload = response.read(bootstrap['bytes']+1)
+-    if len(payload)!=bootstrap['bytes'] or digest(payload)!=bootstrap['sha256']:
+-        raise RuntimeError('pinned pip bootstrap bytes/hash mismatch')
+-    wheel = ROOT/'pip-26.3-py3-none-any.whl'
+-    wheel.write_bytes(payload)
++    wheel = ROOT/'wheelhouse'/bootstrap['filename']
++    if checked_regular_sha256(wheel,bootstrap['bytes'])!=bootstrap['sha256']:
++        raise RuntimeError('offline pinned pip bootstrap bytes/hash mismatch')
+     store('bootstrap-payload.json',dict(bootstrap,payload_verified=True))
+     requirement = ROOT/'pip-bootstrap-requirements.txt'
+     requirement.write_text('pip @ '+wheel.as_uri()+' --hash=sha256:'+bootstrap['sha256']+'\n')
+@@ -236,8 +359,8 @@
+     run('pip-bootstrap-version',[py,'-I','-c',
+         'import importlib.metadata as m;v=m.version("pip");print(v);assert v=="26.3"'],env,15)
+     run('pip-install',[py,'-I','-m','pip','--isolated','install','--disable-pip-version-check',
+-        '--index-url','https://pypi.org/simple','--only-binary=:all:','--require-hashes','--no-cache-dir',
+-        '--report',str(ROOT/'evidence/install-report.json'),'-r',str(lock)],env,360)
++        '--no-index','--find-links',str(ROOT/'wheelhouse'),'--only-binary=:all:','--require-hashes','--no-cache-dir',
++        '--report',str(ROOT/'evidence/install-report.json'),'-r',str(offline_lock)],env,240)
+     install = json.loads((ROOT/'evidence/install-report.json').read_text())
+     normalize = lambda name: re.sub(r'[-_.]+','-',name).lower()
+     observed = {normalize(item['metadata']['name']):item for item in install['install']}
+@@ -249,9 +372,13 @@
+         if (item['metadata']['version']!=entry['version'] or
+             item['download_info']['archive_info']['hashes']['sha256']!=entry['sha256']):
+             raise RuntimeError('installed version/wheel hash differs: '+name)
++        location = urllib.parse.urlsplit(item['download_info']['url'])
++        if location.scheme!='file' or location.netloc not in ('','localhost') or Path(urllib.parse.unquote(location.path))!=ROOT/'wheelhouse'/entry['filename']:
++            raise RuntimeError('installer source was not the exact local cached wheel: '+name)
+     store('install-report-validation.json',dict(wheel_count=46,exact_versions=True,
+         exact_archive_hashes=True,installer_enforced_require_hashes=True,
+-        independent_payload_rehash=False,expected_download_bytes=252321981))
++        independent_payload_rehash=True,package_sources_local_only=True,
++        network_traffic_measured=False,expected_cached_model_bytes=252321981))
+     run('pip-check',[py,'-I','-m','pip','--isolated','check'],env,20)
+     version_code = ('import importlib.metadata as m,json,re,sys,torch;'
+         'expected=json.loads(sys.argv[1]);actual={n:m.version(n) for n in expected};'
+@@ -273,6 +400,7 @@
+     summary = dict(task_id=TASK,status='PASS' if passed else 'FAIL',
+         compatibility_passed=passed,elapsed_seconds=time.monotonic()-START,
+         capsule_sha256=CAPSULE_SHA256,lock_sha256=LOCK_SHA256,
++        derived_offline_lock_sha256=OFFLINE_LOCK_SHA256,archive_sha256=CACHE_SHA256,archive_bytes=CACHE_BYTES,
+         new_runtime_profile_only=True,old_kaggle02_replayed=False,
+         original_campaign_executed=False,qualification=False,pretrained_weights_downloaded=False,
+         frozen_proof_inputs_modified=False,failure=failure,steps=STEPS)
+@@ -284,7 +412,22 @@
+         if not integrity['all_matched']:
+             summary.update(status='FAIL',compatibility_passed=False,
+                 post_source_integrity_failure='frozen source bytes changed or could not be re-read')
+-        size = sum(path.stat().st_size for path in ROOT.rglob('*')
++        cache_integrity = final_cache_integrity()
++        store('final-cache-integrity.json',cache_integrity)
++        summary['cached_payloads_end_verified'] = cache_integrity['all_matched']
++        if not cache_integrity['all_matched']:
++            summary.update(status='FAIL',compatibility_passed=False)
++        try:
++            summary['archive_end_sha256'] = checked_regular_sha256(CACHE_ARCHIVE,CACHE_BYTES)
++            summary['archive_end_verified'] = summary['archive_end_sha256']==CACHE_SHA256
++        except Exception as error:
++            summary['archive_end_verified'] = False
++            summary['archive_end_error'] = dict(type=type(error).__name__,message=str(error))
++        if not summary['archive_end_verified']:
++            summary.update(status='FAIL',compatibility_passed=False)
++        external_archive_bytes = CACHE_ARCHIVE.stat().st_size if CACHE_ARCHIVE.is_file() else 0
++        summary['received_cache_archive_bytes_outside_private_target'] = external_archive_bytes
++        size = external_archive_bytes + sum(path.stat().st_size for path in ROOT.rglob('*')
+                    if path.is_file() and not path.is_symlink())
+         summary.update(private_bytes_before_bundle=size,final_disk_budget_bytes=2*1024**3,
+             evidence_bundle_reserve_bytes=16*1024**2,

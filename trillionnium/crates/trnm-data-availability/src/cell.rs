@@ -63,13 +63,21 @@ pub use bep52::{
     CELL_BEP52_PROFILE_V1, MAX_CELL_BEP52_INFO_BYTES_V1, MAX_CELL_BEP52_LEAVES_V1,
     MAX_CELL_BEP52_METAINFO_BYTES_V1, MAX_CELL_BEP52_PROOF_BYTES_V1,
 };
+#[cfg(target_os = "linux")]
+pub use bep52_peer::VerifiedCellBep52ReleaseSealedContentV3;
 pub use bep52_peer::{
     fetch_cell_bep52, fetch_cell_bep52_with_content, lookup_cell_bep52_dht_peers,
-    query_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
+    lookup_cell_bep52_storage_dht_peers_v2, query_cell_bep52_dht_peers,
+    query_cell_bep52_storage_dht_peers_v2, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
     CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1, CellBep52DhtNodeHintV1,
     CellBep52FetchReportV1, CellBep52PeerLimitsV1, CellBep52PeerSessionV1, CellBep52PeerUsageV1,
     CellBep52SeedV1, CELL_BEP52_PEER_PROFILE_V1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
     MAX_CELL_BEP52_PEER_FRAME_BYTES_V1,
+};
+pub use bep52_peer::{
+    CellBep52ReleaseContentLimitsV3, CellBep52ReleaseContentMemberUsageV3,
+    CellBep52ReleaseContentPlanV3, CellBep52ReleaseContentReadbackV3,
+    CellBep52ReleaseContentSessionV3, CELL_BEP52_RELEASE_CONTENT_PROFILE_V3,
 };
 pub use bep52_peer::{
     CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2, CellBep52ReleaseReadUsageV2,
@@ -79,8 +87,9 @@ pub use bep52_peer::{
 pub use bep52_peer::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
 pub use bep52_peer::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
 pub use bep52_storage::{
-    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
-    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+    fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
+    CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
+    MAX_CELL_BEP52_PARALLEL_PEERS_V1,
 };
 pub use bep52_storage::{
     fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2, CellBep52LeafLocationV2,

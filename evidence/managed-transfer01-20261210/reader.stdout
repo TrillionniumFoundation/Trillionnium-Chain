@@ -1,0 +1,53 @@
+{
+  "evidence_integrity": "PASS_RETAINED_BYTES_ONLY",
+  "experiment_outcome": "FAILED",
+  "library_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "harness_commit": "56cf9e9d739d96c216c749d974f216f80df8d8e6",
+  "planned_rows": 9,
+  "completed_rows": 1,
+  "failed_attempted_rows": 1,
+  "unexecuted_rows": 7,
+  "supplier_completed_connections": [
+    1,
+    0
+  ],
+  "one_completed_row": {
+    "payload_bytes": 8388860,
+    "timings_ns": {
+      "cold_fetch": 1028719625,
+      "cold_pipeline_wall": 1113256042,
+      "explicit_verify_complete": 27194042,
+      "materialize": 43513708,
+      "materialized_file_hash": 13397541,
+      "materialized_file_read": 419000,
+      "warm_cas_fetch": 94777958,
+      "warm_materialize": 43821792
+    },
+    "payload_mib_s_using_native_fetch": 7.776890934619562,
+    "payload_mib_s_using_pipeline_wall": 7.186343504190687,
+    "is_median_or_aggregate": false,
+    "network": {
+      "completed_fetches": 1,
+      "connections": 1,
+      "received_bytes": 8395863,
+      "received_messages": 517,
+      "refused_connections": 0,
+      "sent_bytes": 8855,
+      "sent_messages": 516
+    },
+    "source_work_credits_and_thread_cpu": {
+      "chunk_loads": 6,
+      "cpu_clock_fault": false,
+      "cpu_scopes": 1,
+      "cpu_time_ns": 34783842,
+      "refusal_latched": false,
+      "reserved_chunk_hash_bytes": 92374572,
+      "reserved_read_bytes": 50331648
+    }
+  },
+  "new_native_executions": 0,
+  "network_requests": 0,
+  "qualification": false,
+  "production_activation": false,
+  "independent_execution_attestation": false
+}

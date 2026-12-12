@@ -1,0 +1,102 @@
+{
+  "schema": "trnm-independent-fresh-evaluation-theory-review-v1",
+  "reviewer": "architecture_research",
+  "scope": "Full derivation and reference code read; original outputs inspected; four representative rows independently recalculated with100-digit Decimal. Supplied model not rerun.",
+  "reviewed_files": [
+    {
+      "path": "DERIVATION_ZH.md",
+      "bytes": 9156,
+      "sha256": "d06d8301340b47f8c6f7045119c2cbbe3ccc6b0915ca8559a7c0bd8fb2987b87"
+    },
+    {
+      "path": "evaluate_fresh_sample_gate.py",
+      "bytes": 5096,
+      "sha256": "470dcdcf200cd66c8fcc84e9a51a83bd8f6ed5ad9a5b39c974348afcf4dd4360"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 2826,
+      "sha256": "69ab09094ca97b4ec1d69a8f3f60f279030da00af06b94e5b0dd32c91f97efa6"
+    },
+    {
+      "path": "sample_size_scenarios.csv",
+      "bytes": 1400,
+      "sha256": "f26c6147a835c3af70c4121ee663f58b1a3f8f7f4053cc4e472b4aa1ef2fb437"
+    },
+    {
+      "path": "finite_regression.json",
+      "bytes": 23138,
+      "sha256": "6ad0a227097abb06fe6de1d9060a8e96002f587ac3d9f1155ac4a49abff90eea"
+    },
+    {
+      "path": "finite_gain.json",
+      "bytes": 5861,
+      "sha256": "11f7b23a7b318bd53a5c2a777bf9b3fde7daf3941dee52510ff4f6725d562ba0"
+    },
+    {
+      "path": "partial_error_budget.json",
+      "bytes": 321,
+      "sha256": "cc105c887fcb435484c9b2ecfe1800e62f56b4ee0bd5bed34cb64b61e00263ae"
+    }
+  ],
+  "findings": [
+    "Conditional paired Hoeffding radius sqrt(2ln(1/delta)/n) is correctly normalized for D in[-1,1]. Candidate,n,scorer and target distribution are frozen before conditionally IID within-layer data.",
+    "Zero-event U0=1-delta^(1/n) correctly controls x=0 and true r>U0, without certifying r=0 or optional stopping.",
+    "L>=g_min with true Delta<g_min implies L>Delta. x=0,U0<=r_max with true r>r_max implies the zero-event error. The two statistics need no independence.",
+    "Conditional union over m strata and2metrics yields alpha/[k(k+1)]; tower expectation and countable union yield lifecycle at-most-alpha for a nonresettable policy budget.",
+    "Adaptive candidates may depend on prior information. Consumed holdout reuse or selecting unbudgeted same-round candidates violates the assumptions.",
+    "Finite binomial critical regions are a numerical cross-check, not adoption of a relaxed nonzero-regression policy.",
+    "Fixed retained-set zero regressions and population-wide zero regression are correctly separated. A future distribution/scorer/label change needs its own justified target."
+  ],
+  "independent_numeric_rows": [
+    {
+      "k": 1,
+      "delta_denominator": 1600,
+      "zero_event_min_n": 7375,
+      "gain_radius_min_n": 147556,
+      "four_strata_examples": 590224,
+      "paired_score_calls": 1180448,
+      "hypothetical_zero_event_probability": "3.903048138223765E-7"
+    },
+    {
+      "k": 10,
+      "delta_denominator": 88000,
+      "zero_event_min_n": 11380,
+      "gain_radius_min_n": 227702,
+      "four_strata_examples": 910808,
+      "paired_score_calls": 1821616,
+      "hypothetical_zero_event_probability": "1.289832472981032E-10"
+    },
+    {
+      "k": 100,
+      "delta_denominator": 8080000,
+      "zero_event_min_n": 15897,
+      "gain_radius_min_n": 318099,
+      "four_strata_examples": 1272396,
+      "paired_score_calls": 2544792,
+      "hypothetical_zero_event_probability": "1.529132683093709E-14"
+    },
+    {
+      "k": 1000,
+      "delta_denominator": 800800000,
+      "zero_event_min_n": 20491,
+      "gain_radius_min_n": 410023,
+      "four_strata_examples": 1640092,
+      "paired_score_calls": 3280184,
+      "hypothetical_zero_event_probability": "1.556098025566970E-18"
+    }
+  ],
+  "next_experiment_constraints": [
+    "First m4/k1 scenario entails590224 paired examples and1180448 score evaluations, not observed GPU seconds or token counts.",
+    "Hypothetical r0.0001 implies zero-event probability3.903048138223765E-7 at that n: policy power/cost information, not a measured Hepta error rate.",
+    "Training, failed candidates, full paired evaluation and publication must enter accepted-update cost accounting; these hypothetical rows predict neither adoption nor runtime."
+  ],
+  "material_unresolved_findings": [],
+  "limitations": [
+    "This mathematical review did not independently re-audit old61/6 observations or existing mixture implementation.",
+    "No fresh holdout/model evaluation, global budget owner, B08/B13 closure or production authority."
+  ],
+  "reference_rerun": false,
+  "new_native_cloud_network": false,
+  "independent_numeric_rows_checked": 4
+}

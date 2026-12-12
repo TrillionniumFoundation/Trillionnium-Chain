@@ -758,7 +758,7 @@ class BudgetControlsTests(unittest.TestCase):
                 runner.validate_pool_integration(bad)
 
     def mock_component_run(self, mode, fail_first=False, mutate_cli=False, change_shared=False,
-                           change_group=False):
+                           change_group=False, missing_shared=False):
         base = self.root / (mode + ('-failure' if fail_first else '') + ('-cli-change' if mutate_cli else ''))
         base.mkdir()
         source, driver, target, out = (base / name for name in ('subject', 'driver', 'target', 'observations'))
@@ -786,6 +786,8 @@ class BudgetControlsTests(unittest.TestCase):
             (source / runner.COMMON_INPUTS[0]).write_text('changed shared profile\n')
         if change_group:
             (source / runner.GROUP_INPUTS['pool-scan'][0]).write_text('changed pool-scan controls\n')
+        if missing_shared:
+            (source / runner.COMMON_INPUTS[1]).unlink()
         rustc = base / 'rustc'
         rustc.write_text('mock compiler path; never executed\n')
         names = runner.controls_for_mode(mode)
@@ -910,6 +912,64 @@ class BudgetControlsTests(unittest.TestCase):
                 self.assertEqual(report['native_control_processes_started'], 0)
                 self.assertFalse(any(label == 'build' for label, _ in captured))
                 self.assertTrue(any('IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED' in error for error in report['errors']))
+
+    def test_input_comparison_retains_all_differences_without_starting_native_work(self):
+        report, captured = self.mock_component_run('fixed', change_shared=True, change_group=True)
+        out = self.root / 'fixed' / 'observations'
+        comparison = json.loads((out / 'input-comparison.json').read_text())
+        self.assertEqual(comparison['schema'], 'pon-original-budget-input-comparison-v1')
+        self.assertTrue(comparison['complete'])
+        self.assertFalse(comparison['all_identical'])
+        self.assertEqual(comparison['mismatches'], [
+            {'group': 'common', 'path': runner.COMMON_INPUTS[0]},
+            {'group': 'pool-scan', 'path': runner.GROUP_INPUTS['pool-scan'][0]},
+        ])
+        self.assertEqual(set(comparison['groups']), set(runner.same_input_groups('fixed')))
+        for mismatch in comparison['mismatches']:
+            pair = comparison['groups'][mismatch['group']][mismatch['path']]
+            self.assertNotEqual(pair['subject']['sha256'], pair['driver']['sha256'])
+        self.assertEqual(report['result'], 'FAIL')
+        self.assertNotIn('identical_group_inputs', report)
+        self.assertEqual(report['native_control_processes_started'], 0)
+        self.assertFalse(any(label == 'build' for label, _ in captured))
+        self.assertEqual(json.loads((out / 'report.json').read_text()), report)
+
+    def test_missing_input_retains_partial_comparison_and_original_refusal(self):
+        report, captured = self.mock_component_run('fixed', missing_shared=True)
+        comparison = json.loads((self.root / 'fixed' / 'observations' / 'input-comparison.json').read_text())
+        self.assertFalse(comparison['complete'])
+        self.assertFalse(comparison['all_identical'])
+        self.assertEqual(set(comparison['groups']['common']), {runner.COMMON_INPUTS[0]})
+        self.assertEqual(report['result'], 'FAIL')
+        self.assertNotIn('identical_group_inputs', report)
+        self.assertEqual(report['native_control_processes_started'], 0)
+        self.assertFalse(any(label == 'build' for label, _ in captured))
+
+    def test_equal_input_comparison_preserves_original_positive_report(self):
+        report, _ = self.mock_component_run('fixed')
+        comparison = json.loads((self.root / 'fixed' / 'observations' / 'input-comparison.json').read_text())
+        self.assertTrue(comparison['complete'])
+        self.assertTrue(comparison['all_identical'])
+        self.assertEqual(comparison['mismatches'], [])
+        self.assertEqual(comparison['groups'], report['identical_group_inputs'])
+        self.assertEqual(report['result'], 'PASS')
+
+    def test_sidecar_write_failure_keeps_primary_input_error_and_refuses_native_work(self):
+        original_write = runner.write
+
+        def sidecar_unavailable(path, value):
+            if path.name == 'input-comparison.json':
+                raise OSError('comparison sidecar unavailable')
+            return original_write(path, value)
+
+        with patch.object(runner, 'write', side_effect=sidecar_unavailable):
+            report, captured = self.mock_component_run('fixed', missing_shared=True)
+        self.assertTrue(any('input-comparison-read: FileNotFoundError:' in error for error in report['errors']))
+        self.assertTrue(any('OSError: comparison sidecar unavailable' in error for error in report['errors']))
+        self.assertEqual(report['result'], 'FAIL')
+        self.assertEqual(report['native_control_processes_started'], 0)
+        self.assertFalse(any(label == 'build' for label, _ in captured))
+        self.assertEqual(json.loads((self.root / 'fixed' / 'observations' / 'report.json').read_text()), report)
 
 
     def test_capture_retains_separate_raw_streams_and_real_process_status(self):

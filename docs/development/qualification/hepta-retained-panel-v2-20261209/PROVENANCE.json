@@ -1,0 +1,61 @@
+{
+  "schema": "current-chain-native-panel-v2-qualification-provenance-v1",
+  "qualified_source_parent_commit": "9d2a030509ec243c296b3ce9154a008961eecf4a",
+  "native_tree": "cecb6f8d49bc0cb9b96678624826deea35ce6f29",
+  "reviewed_delta_sha256": {
+    "scripts/dev_retained_panel_ledger.py": "f54f343d5b1606b7137e6f54662fa5aaaa1f9139dfb936b510b20c5edfe2e946",
+    "scripts/qualify_retained_panel_ledger.py": "f9cc0faaddaf3a1022c3171ea451beb871db219cf828f3f5bb591fa853fb2137",
+    "scripts/test_dev_retained_panel_mixture.py": "bdfca032ee04b6a5b19bea691d85c425b62c6a8241a3b56b5563591dadce494e",
+    "docs/development/HEPTA_RETAINED_PANEL_CLUSTER_JOIN_V2.md": "e60b87aecf83c521eea4d9c709cdbe1c1821a2c365f9e2b70bef46dfb3edf5d8"
+  },
+  "build_job": {
+    "id": "1a25aea8525-e37d-230d2",
+    "request_digest": "10339d570075d154583dd69128e73b97e5447359b62fa3ca5488368b768b389e",
+    "terminal_receipt_sha256": "dae8af5f830b50d3961f2273ef6e4db67d164464dcbfe7c12d5baca2c2dac681"
+  },
+  "native_qualification_job": {
+    "id": "1a25aef3776-e37d-2311f",
+    "request_digest": "117092944b85ebb5f27ee4f282415b34541e29cd781b36959ef22b5418e6748c",
+    "terminal_receipt_sha256": "ee124a79a18b6146385849edd38259f9d59733ec115aa4b99ea5042d9f6db6f1"
+  },
+  "input_manifest_sha256": "eacc7a7271d34c6819b05fc1d88a770d80c51b1149a2120d270671fa110cc500",
+  "build_wrapper_sha256": "8530ed9c727728a6a28766875912d7f40733140ad73ae572805bee86c575886b",
+  "qualification_wrapper_sha256": "793bb7cf0aeb830534c99bc918ecd9a97c4a4e626744d37e693adaf586e68c22",
+  "bounded_process_source_sha256": "d6bface86c51b1942c561b19f530104522b08efd94439356ca1e3c8b291caeb4",
+  "included_originals": {
+    "BUILD_RESULT.json": {
+      "bytes": 59357,
+      "sha256": "dedd9e4ba8ed29dfb97274aa36e2cfd41c394a73456976fe0ac458f20175917f"
+    },
+    "QUALIFICATION_RESULT.json": {
+      "bytes": 3010,
+      "sha256": "fd2c6b94b1145ea0eeed9719bbf23b02bf4cd1ff93f3ca49b80ea4c38b253fde"
+    },
+    "RESULTS.json": {
+      "bytes": 5244,
+      "sha256": "47563df4a7146f1632fc7079f2abbf8cd2443521b0b802b2fe818739e743463b"
+    },
+    "PROCESS_OWNER_RECEIPT.json": {
+      "bytes": 1630,
+      "sha256": "aaf14ab4aa6156c5a4f3f525e7bc3e5f9f49874d4eb617d311d7ed77fefa15da"
+    },
+    "SOURCE_REVIEW.json": {
+      "bytes": 1978,
+      "sha256": "c2390f7383903b2dd153815db91b2d78e77c191844dab30c29beefbfc6525815"
+    }
+  },
+  "separate_complete_selected_audit_archive": {
+    "schema": "native-v2-audit-records-local-custody-v1",
+    "complete": true,
+    "files_verified": 1019,
+    "zip_sha256": "0097c9d3849ff51acfc9b1fc50b2442f1047814b096623fb4a9d323741cb4cba",
+    "manifest_sha256": "3d115c4c66fee55ba28bf8bb539ecc846ff301ba65ddd99959185b912f4ab7cc",
+    "original_model_or_native_calls": 0,
+    "scope": "Original campaign and command audit records plus build/qualification result; not entire runtime/build/source tree"
+  },
+  "source_complete_scope": "exact four reviewed files plus unchanged selected baseline; this review attachment was added after execution",
+  "synthetic_labels": true,
+  "complete_cost_authenticity_verified": false,
+  "global_risk_owner_verified": false,
+  "settlement_authorized": false
+}
