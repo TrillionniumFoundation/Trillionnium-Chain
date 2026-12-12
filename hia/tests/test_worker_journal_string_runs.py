@@ -198,7 +198,7 @@ class WorkerJournalStringRuns(unittest.TestCase):
         cls.directory.mkdir(parents=True, exist_ok=False)
         cls.before = source_interval()
         save(cls.directory / "source-before.json", cls.before)
-        preflight = subprocess.run(["bash", "scripts/project-preflight.sh"], cwd=ROOT,
+        preflight = subprocess.run(["bash", "scripts/project-preflight.sh", "--audit"], cwd=ROOT,
                                    capture_output=True, timeout=30, check=False)
         (cls.directory / "preflight.stdout").write_bytes(preflight.stdout)
         (cls.directory / "preflight.stderr").write_bytes(preflight.stderr)

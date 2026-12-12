@@ -388,3 +388,18 @@ capacity payloads remain at the manifest's original observation location.
 [Five integrated controls](next-worker-components/journal-string-runs-v2/integrated-controls-v1.json)
 passed with 4877 source inputs unchanged; the historical `.txt` helper and
 all four new method IDs are bound to the unchanged Worker CI ownership.
+
+### Read-only helper qualification on detached sources
+
+The three new helper modules initially requested the development-only preflight
+inside read-only qualification. An actual detached checkout refused before any
+native call. The helpers now invoke the existing `--audit` mode; development,
+staged and push gates retain their original branch and source checks.
+[The detached candidate execution](next-worker-components/readonly-helpers-v1/receipt.json)
+passed all 12 helper methods, 39.037 seconds unittest / 39.215 seconds process,
+with each captured source interval unchanged. This candidate includes the two
+parser helper changes still awaiting complete original-consumer qualification.
+The historical 21-method source interval is retained separately; the final
+publication child must execute its own source gates and full detached 21-method
+encoder suite. [Failure retention details](next-worker-components/readonly-helpers-v1/failure-receipt.json)
+explicitly disclose the first preflight log and the duplicate-directory refusal.
