@@ -156,8 +156,12 @@ jobs:
           "$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu --report "$WORK_ROOT/install/TORCH.json"
           "$WORK_ROOT/python/bin/python" -I -m pip --isolated install --require-virtualenv --disable-pip-version-check --no-input --timeout 30 --retries 1 --index-url https://pypi.org/simple transformers==4.57.3 peft==0.18.0 --report "$WORK_ROOT/install/EVALUATOR.json"
       - name: Install the original pinned Rust toolchain
+        env:
+          RUSTUP_HOME: ${{ env.WORK_ROOT }}/rustup-home
         run: rustup toolchain install 1.95.0 --profile minimal --no-self-update
       - name: Execute original fee, raw integer binding, and all native refusals
+        env:
+          RUSTUP_HOME: ${{ env.WORK_ROOT }}/rustup-home
         run: |
           python3 -I -B evidence/funded-owned-evaluation-20261130-d965/run_original_native.py "$WORK_ROOT/native" "$WORK_ROOT/restored" "$WORK_ROOT/python/bin/python" --cargo "$(command -v cargo)" --target "$CARGO_TARGET_DIR"
           git diff --exit-code

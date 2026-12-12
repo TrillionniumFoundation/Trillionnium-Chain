@@ -18504,3 +18504,40 @@ Run the unchanged preflight and required actual committed-source checks, retain
 every refusal under its own identity, and keep native, Hosted, model adoption,
 reward, Node, full Composite and post-quantum acceptance separate. No top-level
 blocker or production qualification is closed by this source-only addition.
+
+## Funded observation: isolate the original pinned Rustup installation
+
+Preserve the complete 1,369,460-byte plan at E
+`b83e824fb428413d80bde4e4c78d95de5f051a3e` and append only this notice.
+The E funded-observation run `48988494310` failed during installation of the
+original pinned Rust 1.95.0 toolchain: the retained log reported a
+`clippy-preview` conflict at `bin/cargo-clippy`. Its later native sequence did
+not run. Preserve that failed execution and its original source identity.
+
+The reviewed workflow change adds exactly four YAML lines. Both the existing
+toolchain-install step and its existing native consumer receive the same
+`RUSTUP_HOME`, under the already fresh job `WORK_ROOT`, as `rustup-home`.
+The original preflight environment, toolchain version, install arguments,
+native argv, binding checks, refusal assertions, thresholds, job permissions,
+concurrency rules and all other workflow bytes remain unchanged. This is a
+candidate environment repair; only a later actual workflow execution can show
+whether installation and the original native sequence succeed.
+
+The publication has exactly three existing source paths: the workflow, this
+sole plan and the generated provider configuration. It creates no source files
+or directories. The historical provider domain remains 2,676 paths plus its
+one mandatory supplemental input, with 31 reviewed rows. The actual staged map
+must change only this plan row and its content-map digest; the other 30 rows,
+all non-map fields and original A metadata execution ownership remain fixed.
+The original 1,856-entry native inventory remains byte-identical. Neither of
+the two formal Cargo locks is adopted here, and the F source-observation window
+must be closed and accepted before any source edit.
+
+Seven unchanged checks on the future committed source are recorded only as
+source checks. The exact Cargo graph and locks, retained tests, strict Clippy,
+formatting, negative source-integrity, full Markdown-link checks and required
+head/merge workflow results remain separate obligations. No workflow-only
+exception to AGENTS is introduced, and no old result is transferred to the new
+commit. Preserve all previous failures and pending checks; this draft source
+publication grants no model adoption, reward, Node, whole-chain post-quantum,
+release or production qualification and closes no top-level blocker.
