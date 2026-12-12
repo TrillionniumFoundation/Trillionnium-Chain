@@ -210,6 +210,9 @@ class ReleaseFinalityFileTests(unittest.TestCase):
         compiler_binding = json.loads((qualify.ROOT / "hia/qualification/compiler-binding.json").read_text())
         for backend, native in self.native.items():
             evidence = qualify.linked_build_record(native, source_inputs)
+            self.assertNotIn("__snprintf_chk", native.receipt["dynamic"]["imports"])
+            observed_imports = set(self.observed[backend].receipt["dynamic"]["imports"])
+            self.assertTrue({"snprintf", "__snprintf_chk"} & observed_imports)
             self.assertEqual(qualify.validate_linked_build(evidence, source_inputs), (
                 "mixed" if backend == "direct" else "selfhost", {compiler_binding["compiler_sha256"]}))
             wrong = copy.deepcopy(evidence)

@@ -17,14 +17,19 @@ from hia.platform.worker_child_snapshot.contract import (
 from hia.platform.worker_proc_identity.build import (
     COMPILER_SHA256, TOOLS, instructions, run_tool,
 )
+from hia.platform.worker_subreaper_install.libc_profile import PROFILES, current_profile, require_current
 from hia.tests.native_support import NativeModule
 from hia.tools.toolchain import HIA_ROOT, build_native, pinned_toolchain
 
 HERE = Path(__file__).resolve().parent
 PREFIX = 8192
 NAME_SLOT = 65536
-ASSEMBLY_SHA256 = "06324e992085c7f7918aaeb9e88a635326bba2885b35a8546fdba2269753b12e"
+ASSEMBLY_SHA256 = "9965c3d3237dec7852fde195ffb0686fe846e3f8a63beee6034175694ec6b189"
 ADAPTER_SHA256 = "ff033916f7d19c5ff1929ddc74ef6d82a9d3ee677864b80f97d782cc5aef3bda"
+ADAPTER_SHA256_BY_PROFILE = {
+    "cleanup-errno": ADAPTER_SHA256,
+    "construction-errno": "a0e5e3f97a5bb8fef027f5f8dbb251589d1d5b41f8dcdac28ef535f6f694427b",
+}
 ADAPTER_BYTES = 2767
 CODE_BYTES = 0xAA5
 SYSCALLS = (0x36, 0x69, 0x165, 0x199, 0x1F0, 0x359, 0x3A2, 0x559,
@@ -40,12 +45,15 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def reference(output):
+def reference(output, *, profile="cleanup-errno"):
     source = HERE / "adapter_linux_x64.S"
     if digest(source.read_bytes()) != ASSEMBLY_SHA256:
         raise ValueError("Reviewed snapshot syscall source changed")
     obj, text = output / "adapter-reference.o", output / "adapter-reference.text"
-    if run_tool("as", "--64", source, "-o", obj):
+    if profile not in PROFILES:
+        raise ValueError("Unknown snapshot construction profile")
+    if run_tool("as", "--64", "--defsym", "PRESERVE_CONSTRUCTION_ERRNO="
+                + str(int(profile == "construction-errno")), source, "-o", obj):
         raise ValueError("Unexpected snapshot assembler diagnostic")
     if b"There are no relocations" not in run_tool("readelf", "-rW", obj):
         raise ValueError("Snapshot adapter has unresolved relocations")
@@ -64,7 +72,7 @@ def reference(output):
     code = [row for row in rows if row[0] < CODE_BYTES]
     calls = tuple((at, int(target, 16)) for at, op, target in code if op == "call")
     sites = tuple(at for at, op, _ in code if op == "syscall")
-    if (len(raw), digest(raw), sites, calls) != (ADAPTER_BYTES, ADAPTER_SHA256, SYSCALLS, CALLS):
+    if (len(raw), digest(raw), sites, calls) != (ADAPTER_BYTES, ADAPTER_SHA256_BY_PROFILE[profile], SYSCALLS, CALLS):
         raise ValueError("Reviewed snapshot instructions or call destinations changed")
     if (raw[CODE_BYTES:] != b"/proc/self/task\0/proc/self/task//children\0"
             or any(op in ("int", "int3", "sysenter") for _, op, _ in code)):
@@ -81,6 +89,7 @@ def reference(output):
 def build(output):
     output = new_output(Path(output))
     pinned_toolchain()
+    selected_libc = current_profile()
     binding = json.loads((HIA_ROOT / "qualification/compiler-binding.json").read_bytes())
     if (os.environ["HIA_NATIVE_COMPILER_SHA256"] != COMPILER_SHA256
             or binding["compiler_sha256"] != COMPILER_SHA256):
@@ -123,28 +132,33 @@ def build(output):
         (output / (label + ".disassembly.txt")).write_text(disassembly)
         kernels[label], receipts[label] = text, receipt
     payload = kernels["task-name"].ljust(NAME_SLOT, b"\0") + kernels["children"]
-    prefix = reference(output)
+    prefixes = {}
+    for profile_name in PROFILES:
+        directory = output / profile_name
+        directory.mkdir()
+        prefixes[profile_name] = reference(directory, profile=profile_name)
     images, artifacts, paths = {}, {}, {}
     size = PREFIX + len(payload)
     with NativeModule(HERE / "emitter.hepta", byte_exports=("f0",), backend="selfhost") as emitter:
-        for mode in (0,):
+        for profile_name, settings in PROFILES.items():
+            mode = settings["mode"]
             envelope = struct.pack("<QQ", mode, len(payload)) + payload
             arguments = [envelope, b"\xa5" * (size + 17), b"preserved"]
             result = emitter.call("f0", arguments).require_returned()
-            expected = bytearray(prefix)
-            struct.pack_into("<Q", expected, 24, 0x4000B0 + 4 * mode)
+            expected = bytearray(prefixes[profile_name])
+            struct.pack_into("<Q", expected, 24, 0x4000B0)
             struct.pack_into("<QQ", expected, 96, size, size)
             if ((result.abi_status, result.value) != (0, size)
                     or result.arguments != [envelope, bytes(expected) + payload + b"\xa5"*17,
                                             b"preserved"]):
                 raise ValueError("Actual HIA snapshot image differs from its exact source graph")
             image = result.arguments[1][:size]
-            validate_image(image)
+            validate_image(image, profile=profile_name)
             normalized = bytearray(image)
             struct.pack_into("<Q", normalized, 24, 0x4000B0)
             profile = inspect_executable(bytes(normalized))
-            profile["entry"] = 0x4000B0 + 4 * mode
-            label = "worker-child-snapshot"
+            profile["entry"] = 0x4000B0
+            label = profile_name
             images[label] = image
             artifacts[label] = {"sha256": digest(image), "bytes": size, "elf": profile}
         valid = struct.pack("<QQ", 0, len(payload)) + payload
@@ -166,15 +180,23 @@ def build(output):
     if (any(path.is_symlink() or digest(path.read_bytes()) != value for path, value in sources.items())
             or any(digest(TOOLS[name].read_bytes()) != value for name, value in tools.items())):
         raise ValueError("Snapshot source or inspection-tool closure changed during construction")
+    require_current(selected_libc)
     for label, image in images.items():
         path = output / (label + ".elf")
         path.write_bytes(image)
         path.chmod(0o500)
         paths[label] = path
+    label = "worker-child-snapshot"
+    path = output / (label + ".elf")
+    path.write_bytes(images[selected_libc["profile"]])
+    path.chmod(0o500)
+    paths[label] = path
+    artifacts[label] = artifacts[selected_libc["profile"]]
     proof = {"schema": "trnm.worker-child-snapshot-build.v1", "status": "PASS",
              "artifacts": artifacts, "backend": "selfhost-only", "receipts": receipts,
              "source_inputs": {str(p.relative_to(HIA_ROOT)): value for p, value in sources.items()},
-             "build_tools_sha256": tools, "adapter_sha256": ADAPTER_SHA256,
+             "build_tools_sha256": tools, "adapter_sha256": ADAPTER_SHA256_BY_PROFILE[selected_libc["profile"]],
+             "libc_profile": selected_libc, "profile_images": {name: artifacts[name] for name in PROFILES},
              "kernel_text_sha256": {name: digest(raw) for name, raw in kernels.items()},
              "kernel_text_bytes": {name: len(raw) for name, raw in kernels.items()},
              "kernel_offsets": {"task-name": PREFIX, "children": PREFIX + NAME_SLOT},

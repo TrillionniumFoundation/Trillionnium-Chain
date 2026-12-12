@@ -14,6 +14,124 @@ from hia.tests.test_release_finality_raw_prepare import frame
 from hia.tests.test_release_finality_vote_transcript import FIXTURE
 
 
+class FinalityCPlatformProfileTests(unittest.TestCase):
+    def test_every_pinned_elf_check_is_preserved_with_only_two_guard_imports(self):
+        import ast
+        import copy
+        from hia.tools.toolchain import pinned_toolchain
+        pinned_toolchain()
+        from hepta import elf_shared_abi as pinned
+        from hia.platform.release_finality_shadow import c_platform_elf_profile as profile
+
+        original = Path(pinned.__file__).read_bytes()
+        self.assertEqual(hashlib.sha256(original).hexdigest(),
+                         "f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02")
+        reference = ast.parse(original)
+        actual = ast.parse(Path(profile.__file__).read_bytes())
+        # Module documentation identifies the distinct C platform profile.
+        for tree in (reference, actual):
+            self.assertIsInstance(tree.body[0], ast.Expr)
+            self.assertIsInstance(tree.body[0].value.value, str)
+            tree.body.pop(0)
+        def imports(tree):
+            matches = [node for node in tree.body if isinstance(node, ast.Assign)
+                       and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                       and node.targets[0].id == "_ALLOWED_UNDEFINED"]
+            self.assertEqual(len(matches), 1)
+            return matches[0]
+        old, new = imports(reference), imports(actual)
+        self.assertEqual(ast.literal_eval(new.value.args[0]),
+                         ast.literal_eval(old.value.args[0]) | {"__memcpy_chk", "__stack_chk_fail"})
+        actual.body[actual.body.index(new)] = copy.deepcopy(old)
+        self.assertEqual(ast.dump(actual, include_attributes=False),
+                         ast.dump(reference, include_attributes=False))
+        self.assertEqual(profile._ALLOWED_UNDEFINED - pinned._ALLOWED_UNDEFINED,
+                         {"__memcpy_chk", "__stack_chk_fail"})
+
+    def _fixture(self, root, source):
+        import os
+        root = Path(root)
+        code, obj, library = root / "fixture.c", root / "fixture.o", root / "fixture.so"
+        code.write_text(source)
+        exports = root / "exports.map"
+        exports.write_text("{ global: f0; local: *; };\n")
+        env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C"}
+        subprocess.run(["/usr/bin/cc", "-std=c17", "-O2", "-Wall", "-Wextra", "-Werror",
+                        "-fPIC", "-fvisibility=hidden", "-fno-ident",
+                        "-U_FORTIFY_SOURCE", "-D_FORTIFY_SOURCE=3", "-fstack-protector-strong",
+                        "-c", code, "-o", obj], env=env, check=True, capture_output=True, timeout=20)
+        subprocess.run(["/usr/bin/ld", "-m", "elf_x86_64", "-shared", "-z", "defs",
+                        "-z", "noexecstack", "-z", "relro", "-z", "now", "--build-id=none",
+                        "--hash-style=both", "--version-script=" + str(exports), obj, "-lc",
+                        "-o", library], env=env, check=True, capture_output=True, timeout=20)
+        self.assertTrue(os.stat(library).st_size)
+        return library, env
+
+    def test_actual_checked_copy_and_stack_guard_preserve_ordinary_bytes(self):
+        from hia.tools.toolchain import pinned_toolchain
+        pinned_toolchain()
+        from hepta import elf_shared_abi as pinned
+        from hia.platform.release_finality_shadow import c_platform_elf_profile as profile
+        source = r'''
+#include <stddef.h>
+#include <stdint.h>
+extern void *checked_copy(void *, const void *, size_t, size_t) __asm__("__memcpy_chk");
+__attribute__((visibility("default")))
+uint64_t f0(const unsigned char *input, uint64_t size, unsigned char *output, uint64_t capacity) {
+    if (!input || !output || size > 32 || capacity < size) return UINT64_MAX;
+    unsigned char owned[32];
+    checked_copy(owned, input, (size_t)size, sizeof owned);
+    checked_copy(output, owned, (size_t)size, (size_t)capacity);
+    return size;
+}
+'''
+        with tempfile.TemporaryDirectory(prefix="trnm-finality-checked-copy-") as tmp:
+            root = Path(tmp)
+            library, env = self._fixture(root, source)
+            dynamic = profile.inspect_owned_shared_elf(library.read_bytes(), ("f0",))
+            self.assertLessEqual({"__memcpy_chk", "__stack_chk_fail"},
+                                 set(dynamic["unresolved_imports"]))
+            self.assertEqual(dynamic["dynamic_exports"], ["f0"])
+            with self.assertRaisesRegex(pinned.ELFSharedABIRejected, "unreviewed external import"):
+                pinned.inspect_owned_shared_elf(library.read_bytes(), ("f0",))
+            client = root / "client.c"
+            client.write_text(r'''
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+extern uint64_t f0(const unsigned char *, uint64_t, unsigned char *, uint64_t);
+int main(void) {
+    unsigned char input[32], output[40];
+    for (unsigned i=0; i<32; ++i) input[i]=(unsigned char)(i+1);
+    for (unsigned n=0; n<=32; ++n) {
+        memset(output, 165, sizeof output);
+        if (f0(input,n,output,sizeof output)!=n || memcmp(input,output,n)) return 10;
+        for (unsigned i=n; i<sizeof output; ++i) if (output[i]!=165) return 11;
+    }
+    puts("33 ordinary checked-copy cases passed");
+    return 0;
+}
+''')
+            executable = root / "client"
+            subprocess.run(["/usr/bin/cc", "-std=c17", "-O2", "-Wall", "-Wextra", "-Werror",
+                            client, "-L" + str(root), "-l:fixture.so", "-Wl,-rpath," + str(root),
+                            "-o", executable], env=env, check=True, capture_output=True, timeout=20)
+            result = subprocess.run([executable], env=env, check=True, capture_output=True, timeout=10)
+            self.assertEqual(result.stdout, b"33 ordinary checked-copy cases passed\n")
+            self.assertEqual(result.stderr, b"")
+
+    def test_an_unreviewed_actual_libc_import_is_still_refused(self):
+        from hia.platform.release_finality_shadow import c_platform_elf_profile as profile
+        source = r'''
+#include <stdio.h>
+__attribute__((visibility("default"))) int f0(void) { return puts("ordinary fixture"); }
+'''
+        with tempfile.TemporaryDirectory(prefix="trnm-finality-import-refusal-") as tmp:
+            library, _ = self._fixture(tmp, source)
+            with self.assertRaisesRegex(profile.ELFSharedABIRejected, "unreviewed external import: puts"):
+                profile.inspect_owned_shared_elf(library.read_bytes(), ("f0",))
+
+
 class ReleaseFinalityLinkedShadowTests(unittest.TestCase):
     def test_linked_native_stages_match_locked_node(self):
         bundle, committee, context = [p.read_bytes() for p in (FIXTURE, COMMITTEE, CONTEXT)]

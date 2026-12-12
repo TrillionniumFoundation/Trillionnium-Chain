@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_component_partition.ComponentPartitions.test_actual_discovery_keeps_all_research_methods_and_all_six_groups",
+    "hia.tests.test_component_partition.ComponentPartitions.test_general_discovery_keeps_new_finite_differentials",
+    "hia.tests.test_component_partition.ComponentPartitions.test_live_discovery_preserves_legacy_inventory_and_all_bench_modules",
+    "hia.tests.test_component_partition.ComponentPartitions.test_live_finality_margin_moves_all_and_only_whole_finality_modules",
+    "hia.tests.test_component_partition.ComponentPartitions.test_live_late_settlement_transfers_only_complete_c_modules_to_existing_settlement",
+    "hia.tests.test_component_partition.ComponentPartitions.test_live_margin_partitions_only_move_the_measured_complete_modules",
+    "hia.tests.test_component_partition.ComponentPartitions.test_live_release_sqlite_moves_only_the_measured_general_c_modules",
+    "hia.tests.test_component_partition.ComponentPartitions.test_live_repeat_timeout_moves_only_the_exact_four_module_families",
+    "hia.tests.test_component_partition.ComponentPartitions.test_live_sqlite_cold_node_moves_only_the_two_distinct_cold_overlays",
+    "hia.tests.test_component_partition.ComponentPartitions.test_live_tensor_readback_moves_only_the_three_measured_whole_modules",
+    "hia.tests.test_component_partition.ComponentPartitions.test_pq_root_split_preserves_all_78_methods_and_the_other_31_groups",
+    "hia.tests.test_component_partition.ComponentPartitions.test_rotation_adds_exact_four_methods_to_the_unchanged_78_method_union",
+    "hia.tests.test_component_partition.ComponentPartitions.test_runtime_margin_moves_only_complete_measured_modules",
+    "hia.tests.test_component_partition.ComponentPartitions.test_snapshot_split_moves_complete_dependency_modules_and_preserves_every_other_test",
+    "hia.tests.test_component_partition.ComponentPartitions.test_tuf_message_gate_keeps_original_prerequisite_and_exact_artifacts",
+    "hia.tests.test_component_partition.ComponentReadback.test_live_general_splits_whole_modules_and_unchanged_non_general_ids",
+    "hia.tests.test_component_partition.ComponentReadback.test_settlement_split_reassigns_only_whole_costed_c_modules"
+  ],
+  "exit_code": 0,
+  "seconds": 73.81722979199913,
+  "source_before": {
+    "hia/tests/test_component_partition.py": "945e0ac5058c5aab8238b3353386823f0d43a0bbccdcf2daa7ecdc2d67490a43",
+    "scripts/ci/test_hia_workflow_bootstrap.py": "257e2b8b0e83896409073c4b3888168d3cbd151b32793013028197163e566375",
+    "hia/tools/component_partition.py": "1334559abe9f4504c2d6ddfae3cdb4452b5e236fa6f95ab494f3391b36f8689c",
+    "hia/tools/qualify.py": "34d7c300df256afbb9df628bc1dca5fdec2e0b3907da45bf5108b4d2dc3b6481",
+    ".github/workflows/hia-native-migration.yml": "f486545868bbb628b388463858e9573f629399704307f78e181834f64c4e1682",
+    "hia/components.json": "4829e941e58179ae36569cd16aba8724396725b60c4d12b5466620b8dd8ca653",
+    "config/hia-migration-v1.json": "a3e9a6c736d276eda45b47e0b70a0c8215f89808a071c8738eea74daee5fee42"
+  },
+  "source_after": {
+    "hia/tests/test_component_partition.py": "945e0ac5058c5aab8238b3353386823f0d43a0bbccdcf2daa7ecdc2d67490a43",
+    "scripts/ci/test_hia_workflow_bootstrap.py": "257e2b8b0e83896409073c4b3888168d3cbd151b32793013028197163e566375",
+    "hia/tools/component_partition.py": "1334559abe9f4504c2d6ddfae3cdb4452b5e236fa6f95ab494f3391b36f8689c",
+    "hia/tools/qualify.py": "34d7c300df256afbb9df628bc1dca5fdec2e0b3907da45bf5108b4d2dc3b6481",
+    ".github/workflows/hia-native-migration.yml": "f486545868bbb628b388463858e9573f629399704307f78e181834f64c4e1682",
+    "hia/components.json": "4829e941e58179ae36569cd16aba8724396725b60c4d12b5466620b8dd8ca653",
+    "config/hia-migration-v1.json": "a3e9a6c736d276eda45b47e0b70a0c8215f89808a071c8738eea74daee5fee42"
+  },
+  "source_unchanged": true,
+  "scope": "17 previously failed discovery controls; full104 initial failure retained"
+}

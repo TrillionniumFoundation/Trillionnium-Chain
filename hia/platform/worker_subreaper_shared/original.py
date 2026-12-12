@@ -6,6 +6,7 @@ import re
 import shutil
 import tomllib
 from hia.platform.worker_subreaper_install import original as dependencies
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current
 from hia.platform.worker_pipe_drain.original import build_dependencies
 from hia.platform.worker_subreaper_shared import contract
 from hia.platform.worker_subreaper_shared.build import save_json
@@ -43,6 +44,7 @@ def fixture_source():
 
 def compile_original(directory):
     directory=Path(directory);guard=ml_dsa_original.check_environment(ROOT,os.environ)
+    selected_libc=current_profile()
     driver,declarations=fixture_source();source=directory/'shared-reference.rs';source.write_bytes(driver)
     rustc_name=os.environ.get('RUSTC','rustc');rustc=Path(shutil.which(rustc_name) or rustc_name).resolve(strict=True)
     cargo=Path(shutil.which(os.environ.get('CARGO','cargo')) or '').resolve(strict=True)
@@ -74,7 +76,9 @@ def compile_original(directory):
     require(all(contract.digest(p.read_bytes())==value for p,value in closure.items()),'Original dependency changed during compilation')
     require(all(contract.digest(path.read_bytes())==tool_hashes[name] for name,path in (('rustc',rustc),('cargo',cargo))),
             'Original compiler changed during build')
+    require_current(selected_libc)
     proof={'status':'PASS','executed_directory':str(directory),'source_root':str(ROOT),'environment_guard':guard,
+           'libc_profile':selected_libc,
            'original_source_sha256':ORIGINAL_SHA256,'declarations_sha256':declarations,'driver_sha256':contract.digest(driver),
            'rustc_path':str(rustc),'cargo_path':str(cargo),'rustc_version':text.splitlines()[0],'tool_hashes':tool_hashes,
            'dependency_construction':construction,'dependency_commands':cargo_commands,

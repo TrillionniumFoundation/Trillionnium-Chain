@@ -10,7 +10,8 @@ import subprocess
 import tomllib
 
 from hia.platform.worker_subreaper_install import original as dependencies
-from hia.platform.worker_descendant_reap.contract import BORROWED_ENTRY, BORROWED_RELEASE, digest
+from hia.platform.worker_descendant_reap.contract import BORROWED_ENTRY, BORROWED_RELEASE, digest, validate_image
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -52,6 +53,8 @@ def fixture_source():
 
 def compile_original(directory, image):
     directory = Path(directory)
+    selected_libc = current_profile()
+    validate_image(image, profile=selected_libc["profile"])
     driver, selected = fixture_source()
     source, executable = directory / "descendant-reference.rs", directory / "descendant-reference"
     source.write_bytes(driver)
@@ -83,7 +86,9 @@ def compile_original(directory, image):
     require(digest(ORIGINAL.read_bytes()) == ORIGINAL_SHA256 and embedded.read_bytes() == image
             and all(not p.is_symlink() and digest(p.read_bytes()) == value for p, value in closure.items()),
             "Original reaper inputs changed during compilation")
+    require_current(selected_libc)
     proof = {"original_source_sha256": ORIGINAL_SHA256, "declarations_sha256": selected,
+             "libc_profile": selected_libc,
              "driver_sha256": digest(driver), "rustc_version": " ".join(version),
              "executable_sha256": digest(executable.read_bytes()),
              "embedded_native_sha256": digest(image), "dependency_construction": dependency_proof,

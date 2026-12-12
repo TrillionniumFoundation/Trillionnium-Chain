@@ -194,3 +194,18 @@ receiving application must select those independently of the untrusted bundle.
 This entry does not integrate a live Node, create a durable accepted-state
 record, recover state after a restart, own votes/locks, establish model quality
 or retention, grant installation permission, or authorize production activation.
+
+## Compiler guard imports
+
+The reviewed C carrier, observer and CLI retain explicit fortification level3
+and stack protection. The existing carrier/import allowlists additionally
+recognize only `__memcpy_chk` and `__stack_chk_fail`, as emitted by the actual
+C compiler. The original filesystem operation roster, exact HIA object pins,
+public exports, libc-only dependency, loader-tag refusals and native text
+readback remain unchanged. This does not widen the genuine HIA object import
+profile or turn the mechanical C carrier into a pure HIA implementation.
+The qualification observer's bounded JSON trace formatting may import the
+compiler's `__snprintf_chk`. That exact import is admitted only with
+`observed=True`; ordinary owners and the separate HIA/C bridge ELF profiles
+do not gain formatting imports. The actual original-file comparison and linked
+readback require both ordinary and observed products for each backend.

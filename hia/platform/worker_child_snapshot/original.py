@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import tomllib
 
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current
+
 from hia.platform.worker_subreaper_install import original as dependencies
 from hia.platform.worker_child_snapshot.contract import BORROWED_ENTRY, BORROWED_RELEASE, validate_image
 
@@ -53,6 +55,7 @@ def fixture_source():
 
 
 def compile_original(directory, image):
+    selected_libc = current_profile()
     validate_image(image)
     directory = Path(directory)
     driver, selected = fixture_source()
@@ -64,6 +67,7 @@ def compile_original(directory, image):
     rustc = Path(shutil.which(rustc_name) or rustc_name).resolve(strict=True)
     pin = tomllib.loads((ROOT / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
     version = subprocess.check_output([rustc, "--version"], timeout=10).decode().split()
+    rustc_sha256 = digest(rustc.read_bytes())
     require(version[:2] == ["rustc", pin], "Exact retained Rust compiler required")
     full_lock, packages = dependencies.locked_packages()
     capture = os.environ.get("HIA_WORKER_INSTALL_DEPS")
@@ -87,7 +91,10 @@ def compile_original(directory, image):
             and all(not p.is_symlink() and digest(p.read_bytes()) == value for p, value in closure.items())
             and embedded.read_bytes() == image,
             "Original snapshot dependency or embedded native image changed during compilation")
-    proof = {"original_source_sha256": ORIGINAL_SHA256, "declarations_sha256": selected,
+    require_current(selected_libc)
+    require(digest(rustc.read_bytes()) == rustc_sha256, "Exact Rust compiler changed during compilation")
+    proof = {"libc_profile": selected_libc, "rustc_sha256": rustc_sha256,
+             "rustc_path": str(rustc), "original_source_sha256": ORIGINAL_SHA256, "declarations_sha256": selected,
              "driver_sha256": digest(driver), "rustc_version": " ".join(version),
              "original_executable_sha256": digest(executable.read_bytes()),
              "embedded_actual_native_image_sha256": digest(image),

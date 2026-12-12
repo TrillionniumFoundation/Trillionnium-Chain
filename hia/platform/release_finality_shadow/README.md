@@ -31,3 +31,22 @@ and qualified artifact loading in the actual caller.
 
 Run `python3 -B -m unittest hia.tests.test_release_finality_linked_shadow -v`
 with the pinned HIA and locked Rust toolchain prerequisites.
+
+## Checked C runtime profile
+
+The C adapter explicitly retains `_FORTIFY_SOURCE=3` and stack protection.
+Ubuntu GCC can import `__memcpy_chk` for its checked copy and
+`__stack_chk_fail` for compiler guard failure. These are bounded-memory or
+fatal libc effects; they do not introduce file, process, network or loader
+authority. The C object and linked-image import checks admit exactly those
+two additional names. The genuine HIA object import checks remain unchanged.
+
+[The scoped ELF profile](c_platform_elf_profile.py) is copied from the fixed
+Hepta compiler's ELF checker, with all parsing, bounds, loader-tag, segment,
+export and rejection checks preserved. An exact source-AST comparison permits
+only the documented module text and those two import additions; another
+actual libc import remains refused. The pinned compiler and its original
+owned-byte profile are not changed. Three controls also build a real
+fortified shared object and execute 33 ordinary checked copies in a separate
+C client. These controls establish the narrow C ABI profile, not full
+finality, memory safety, or pure HIA ownership.

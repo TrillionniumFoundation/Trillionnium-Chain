@@ -1,3 +1,6 @@
+.ifndef PRESERVE_CONSTRUCTION_ERRNO
+.set PRESERVE_CONSTRUCTION_ERRNO,0
+.endif
 /* Independent reference for the continuous private native install owner.
  * The embedded proc reader retains its bounded read and complete parser. The
  * exact publish-return and checked File-close patches are fenced by build.
@@ -262,12 +265,16 @@ not_directory:
     mov dword ptr [r12+RESULT+20],20
 task_creation_cleanup:
     call close_tasks
+    /* Select the reviewed libc construction-error contract. Cleanup status
+     * remains independently recorded; every call and kernel offset is fixed. */
+.if PRESERVE_CONSTRUCTION_ERRNO
+    .fill 15,1,0x90
+.else
     test rax,rax
     jns task_creation_errno
-    /* libc opendir returns null after this close; a close error becomes the
-     * final errno observed by std::fs::read_dir, before any DirStream exists. */
     neg eax
     mov [r12+RESULT+20],eax
+.endif
 task_creation_errno:
     mov eax,[r12+RESULT+20]
     mov dword ptr [r12+RESULT+16],5

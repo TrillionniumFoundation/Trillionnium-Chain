@@ -7,6 +7,7 @@ import tomllib
 from hia.platform.worker_subreaper_shared import contract, controls, normal
 from hia.platform.worker_subreaper_shared.original import ROOT, dependencies, fixture_source, ORIGINAL_SHA256
 from hia.tools import ml_dsa_original
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current, PROFILES
 
 
 def require(value,message):
@@ -25,6 +26,7 @@ LIBRARIES = {
 
 def require_original(out, original, executed_directory):
     out, executed = Path(out), Path(executed_directory)
+    require_current(original['libc_profile'])
     require(original['status']=='PASS' and executed.is_absolute() and ".." not in executed.parts
             and original["executed_directory"] == str(executed)
             and original["source_root"] == str(ROOT), "Original execution boundary differs")
@@ -153,10 +155,20 @@ def execution(directory,stem,argv,stdin,code,timeout):
 
 
 def require_native(out,native,qualification_inputs):
-    out=Path(out);image=(out/'worker-subreaper-shared.elf').read_bytes();profile=contract.inspect_image(image)
+    selected_libc=current_profile();require_current(native['libc_profile'])
+    selected_name=selected_libc['profile']
+    out=Path(out);image=(out/'worker-subreaper-shared.elf').read_bytes()
+    profile=contract.inspect_image(image,profile=selected_name)
     require(native['schema']=='trnm.worker-subreaper-shared-build.v1' and native['status']=='PASS'
-            and native['artifact']=={'bytes':contract.IMAGE_BYTES,'sha256':contract.IMAGE_SHA256,'elf':profile}
+            and native['artifact']=={'bytes':contract.IMAGE_BYTES,'sha256':contract.image_sha256(selected_name),'elf':profile}
             and native['entries']==contract.ENTRIES,'Complete actual native image build differs')
+    profile_images={}
+    for profile_name in PROFILES:
+        variant=(out/(profile_name+'.elf')).read_bytes()
+        variant_elf=contract.inspect_image(variant,profile=profile_name)
+        profile_images[profile_name]={'bytes':len(variant),'sha256':contract.digest(variant),'elf':variant_elf}
+    require(native['profile_images']==profile_images
+            and native['artifact']==profile_images[selected_name],'Complete native profile image roster differs')
     require(native['source_inputs']==native['source_after'] and set(native['source_inputs'])==set(contract.BUILD_INPUTS),
             'Mandatory native source closure omitted')
     for name,expected in native['source_inputs'].items():
@@ -174,16 +186,17 @@ def require_native(out,native,qualification_inputs):
         'native-compiler.elf':contract.COMPILER_SHA256}.items():
         require(contract.digest((out/name).read_bytes())==expected,'Actual native construction artifact differs: '+name)
     frozen=(out/'frozen-install/worker-install.elf').read_bytes()
-    require(contract.digest(frozen)==contract.FROZEN_SHA256 and len(frozen)==contract.FROZEN_BYTES,
+    require(contract.digest(frozen)==contract.frozen_sha256(selected_name) and len(frozen)==contract.FROZEN_BYTES,
             'Complete frozen actual installation dependency changed')
     frozen_proof=json.loads((out/'frozen-install/build.json').read_text())
     reader=json.loads((out/'frozen-install/reader/build.json').read_text())
     require(native['frozen_install']==frozen_proof and frozen_proof['status']=='PASS'
             and frozen_proof['schema']=='trnm.worker-subreaper-install-build.v1'
+            and frozen_proof['libc_profile']==selected_libc
             and frozen_proof['reader_build']==reader and reader['status']=='PASS'
             and frozen_proof['backend']==reader['backend']=='selfhost-only'
             and frozen_proof['build_tools_sha256']==reader['build_tools_sha256']==native['build_tools_sha256']
-            and frozen_proof['artifacts']['worker-install']['sha256']==contract.FROZEN_SHA256,
+            and frozen_proof['artifacts']['worker-install']['sha256']==contract.frozen_sha256(selected_name),
             'Complete frozen native dependency build record omitted')
     require(set(frozen_proof['source_inputs'])==set(contract.BUILD_INPUTS)-{
                 'platform/worker_subreaper_shared/'+name for name in contract.OWN_FILES}
@@ -204,7 +217,30 @@ def require_native(out,native,qualification_inputs):
     require([i for i,(a,b) in enumerate(zip(frozen,embedded,strict=True)) if a!=b]==[176+0x6e8]
             and frozen[176+0x6e8]==0x41 and embedded[176+0x6e8]==0xc3
             and native['frozen_derivation']==[{'offset':176+0x6e8,'old_hex':'41','new_hex':'c3'}]
-            and native['frozen_image_sha256']==contract.FROZEN_SHA256,'Frozen installation derivation differs')
+            and native['frozen_image_sha256']==contract.frozen_sha256(selected_name),'Frozen installation derivation differs')
+    require([row['name'] for row in native['profile_emitter_calls']]==list(PROFILES),
+            'Actual profile emitter call roster differs')
+    for row,profile_name in zip(native['profile_emitter_calls'],PROFILES,strict=True):
+        dependency=(out/'frozen-install'/(profile_name+'-worker-install.elf')).read_bytes()
+        require(len(dependency)==contract.FROZEN_BYTES
+                and contract.digest(dependency)==contract.frozen_sha256(profile_name),
+                'Complete profile-specific frozen install differs')
+        variant=(out/(profile_name+'.elf')).read_bytes()
+        embedded_variant=variant[4096:4096+len(dependency)]
+        require([i for i,(a,b) in enumerate(zip(dependency,embedded_variant,strict=True)) if a!=b]==[176+0x6e8]
+                and dependency[176+0x6e8]==0x41 and embedded_variant[176+0x6e8]==0xc3,
+                'Profile-specific frozen publication derivation differs')
+        directory=out/'emitter-profile-calls'/profile_name
+        require(row=={'name':profile_name,'status':'returned','process_exit_code':0,'abi_status':0,
+                     'value':contract.IMAGE_BYTES,'stderr':''}
+                and row==json.loads((directory/'receipt.json').read_text()),'Actual profile emission result differs')
+        for label,expected in (('request',contract.REQUEST+dependency),('scratch',b'canary')):
+            require((directory/(label+'.before.raw')).read_bytes()==expected
+                    and (directory/(label+'.after.raw')).read_bytes()==expected,
+                    'Actual profile emission changed borrowed inputs')
+        require((directory/'output.before.raw').read_bytes()==b'\xa5'*(contract.IMAGE_BYTES+17)
+                and (directory/'output.after.raw').read_bytes()==variant+b'\xa5'*17,
+                'Actual profile emission image or tail differs')
     for receipt,kind in ((native['emitter'],'shared'),(native['emitter_object'],'object')):
         require(receipt['schema']=='trnm.hia.selfhost-build.v1' and receipt['ok'] is True
             and receipt['status']=='native_emitted_not_executed' and receipt['kind']==kind
@@ -310,6 +346,7 @@ def control_argv(python,backend,artifact,original_hash,scenario,output):
 
 def require_thread_report(directory,report,backend,scenario):
     directory=Path(directory)
+    require_current(report['libc_profile'])
     require(report['status']=='PASS' and report['backend']==backend and report['scenario']==scenario
             and report['before_fds']==report['after_fds'] and len(set(report['before_fds']))==len(report['before_fds'])
             and report['owned_result_lifetimes_checked']==(backend=='native')
@@ -327,7 +364,8 @@ def require_thread_report(directory,report,backend,scenario):
                 (base+contract.STATE,base+contract.IMAGE_BYTES),('r-xp','rw-p'),strict=True):
             words=raw.split();bounds=[int(value,16) for value in words[0].split('-')]
             require(bounds==[start,end] and words[1]==flags
-                    and 'memfd:trnm-shared-install-'+contract.IMAGE_SHA256 in raw,'Actual native W^X split changed')
+                    and 'memfd:trnm-shared-install-'+contract.image_sha256(report['libc_profile']['profile']) in raw,
+                    'Actual native W^X split changed')
     else:require(mapping is None,'Original result invented native memory ownership')
     ordinal=1
     for phase,count in specs:

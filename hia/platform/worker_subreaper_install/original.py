@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import tomllib
 
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current
+
 from hia.tests.test_worker_proc_identity import ORIGINAL, ORIGINAL_SHA256
 
 HERE = Path(__file__).resolve().parent
@@ -176,6 +178,7 @@ def build_dependencies(directory, rustc, full_lock, packages):
 
 
 def compile_original(directory):
+    selected_libc = current_profile()
     driver, declarations = fixture_source()
     source, binary = directory / "original-install.rs", directory / "original-install"
     source.write_bytes(driver)
@@ -183,6 +186,7 @@ def compile_original(directory):
     rustc = Path(shutil.which(rustc_name) or rustc_name).resolve(strict=True)
     pin = tomllib.loads((ROOT / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
     version = subprocess.check_output([rustc, "--version"], timeout=10).decode().split()
+    rustc_sha256 = digest(rustc.read_bytes())
     require(version[:2] == ["rustc", pin], "The exact retained Rust compiler is required")
     full_lock, packages = locked_packages()
     captured = os.environ.get("HIA_WORKER_INSTALL_DEPS")
@@ -207,7 +211,10 @@ def compile_original(directory):
             and all(not path.is_symlink() and digest(path.read_bytes()) == value
                     for path, value in closure.items()),
             "Original install source or dependency closure changed during compilation")
-    proof = {"original_source_sha256": ORIGINAL_SHA256,
+    require_current(selected_libc)
+    require(digest(rustc.read_bytes()) == rustc_sha256, "Exact Rust compiler changed during compilation")
+    proof = {"libc_profile": selected_libc, "rustc_sha256": rustc_sha256,
+             "rustc_path": str(rustc), "original_source_sha256": ORIGINAL_SHA256,
              "declarations_sha256": declarations, "driver_sha256": digest(driver),
              "rustc_version": " ".join(version), "original_executable_sha256": digest(binary.read_bytes()),
              "dependency_construction": dependency_proof,

@@ -17,11 +17,6 @@ SOURCES = {
     "ingress.rs": "e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964",
     "lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
 }
-# The current ingress adds the optional native authentication route. Its
-# MAX_FRAME and the original ensure/validate_page dependencies are byte-identical
-# to the previously pinned source. Keep that extracted comparator independently
-# fixed as well as the complete current files; a later full-file repin must not
-# silently change the original validator being compared.
 EXTRACTED_SHA256 = "e6d9164795436f424b37b4c093a8f049f8e70b977237d5d2cc2341027d91dc63"
 REFERENCE = Path(__file__).with_name("rust_history_import_page_reference.rs")
 
@@ -31,27 +26,32 @@ def run(command, *, input=None, timeout=30, cwd=ROOT, env=None):
                           input=input, timeout=timeout)
 
 
-def exact_source():
-    # The standalone comparator links no Cargo packages. Bind each exact
-    # original source file rather than an unrelated mutable dependency graph.
-    paths = [PREFIX + name for name in SOURCES]
-    run(["git", "diff", "--quiet", "HEAD", "--", *paths])
-    raw = {name: (ROOT / (PREFIX + name)).read_bytes() for name in SOURCES}
-    if {name: sha256(data).hexdigest() for name, data in raw.items()} != SOURCES:
-        raise ValueError("Frozen history validator source changed")
-
+def extract_source(raw):
     def once(name, pattern):
         matches = re.findall(pattern, raw[name], re.MULTILINE | re.DOTALL)
         if len(matches) != 1:
             raise ValueError("Missing unique original validation dependency")
         return matches[0]
 
-    extracted = (once("ingress.rs", rb"^const MAX_FRAME: usize = [^\n]+;\n")
-                 + once("lib.rs", rb"^pub\(crate\) fn ensure\(.*?^}\n")
-                 + once("ingress/history_import.rs", rb"^fn validate_page\(.*?^}\n"))
-    if sha256(extracted).hexdigest() != EXTRACTED_SHA256:
-        raise ValueError("Frozen history validator dependency bytes changed")
-    return extracted
+    result = (once("ingress.rs", rb"^const MAX_FRAME: usize = [^\n]+;\n")
+              + once("lib.rs", rb"^pub\(crate\) fn ensure\(.*?^}\n")
+              + once("ingress/history_import.rs", rb"^fn validate_page\(.*?^}\n"))
+    if sha256(result).hexdigest() != EXTRACTED_SHA256:
+        raise ValueError("Frozen history validation dependencies changed")
+    return result
+
+
+def exact_source(*, root=ROOT):
+    # The standalone comparator links no Cargo packages. Bind each exact
+    # original source file rather than an unrelated mutable dependency graph.
+    # The refreshed ingress pin changes native-auth wiring only; retain a
+    # separate immutable pin for the three unchanged extracted dependencies.
+    paths = [PREFIX + name for name in SOURCES]
+    run(["git", "diff", "--quiet", "HEAD", "--", *paths], cwd=root)
+    raw = {name: (root / (PREFIX + name)).read_bytes() for name in SOURCES}
+    if {name: sha256(data).hexdigest() for name, data in raw.items()} != SOURCES:
+        raise ValueError("Frozen history validator source changed")
+    return extract_source(raw)
 
 
 def original(directory, frames):

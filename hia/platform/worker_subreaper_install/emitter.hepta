@@ -14,7 +14,13 @@ block envelope(envelope_compiled:readbuf,envelope_image:mutbuf,envelope_count:u6
   envelope_size:u64 = call(envelope_compiled,envelope_eight) {"function":"wpio_read64"}
   envelope_one:u64 = const() {"value":1}
   envelope_maximum:u64 = const() {"value":24942}
-  envelope_mode_ok:bool = compare.le(envelope_mode,envelope_one)
+  envelope_four_profile:u64 = const() {"value":4}
+  envelope_five_profile:u64 = const() {"value":5}
+  envelope_cleanup:bool = compare.le(envelope_mode,envelope_one)
+  envelope_construction_first:bool = compare.ge(envelope_mode,envelope_four_profile)
+  envelope_construction_last:bool = compare.le(envelope_mode,envelope_five_profile)
+  envelope_construction:bool = bool.and(envelope_construction_first,envelope_construction_last)
+  envelope_mode_ok:bool = bool.or(envelope_cleanup,envelope_construction)
   envelope_nonempty:bool = compare.gt(envelope_size,envelope_zero)
   envelope_bounded:bool = compare.eq(envelope_size,envelope_maximum)
   envelope_sizes:bool = bool.and(envelope_nonempty,envelope_bounded)
@@ -39,13 +45,22 @@ block construct(construct_compiled:readbuf,construct_image:mutbuf,construct_mode
   construct_first:u64 = call(construct_image,construct_load_size,construct_total) {"function":"wpio_put64"}
   construct_second:u64 = call(construct_image,construct_memory_size,construct_total) {"function":"wpio_put64"}
   construct_four:u64 = const() {"value":4}
-  construct_displacement:u64 = int.mul.wrap(construct_mode,construct_four)
+  construct_entry_mask:u64 = const() {"value":1}
+  construct_entry_mode:u64 = bit.and(construct_mode,construct_entry_mask)
+  construct_displacement:u64 = int.mul.wrap(construct_entry_mode,construct_four)
   construct_ordinary:u64 = const() {"value":4194480}
   construct_target:u64 = int.add.wrap(construct_ordinary,construct_displacement)
   construct_entry_at:u64 = const() {"value":24}
   construct_third:u64 = call(construct_image,construct_entry_at,construct_target) {"function":"wpio_put64"}
-  construct_start:u64 = const() {"value":0}
-  jump copy(construct_compiled,construct_image,construct_size,construct_total,construct_start)
+  construct_profile_bit:u64 = const() {"value":4}
+  construct_preserve:bool = compare.ge(construct_mode,construct_profile_bit)
+  branch construct_preserve construction_profile(construct_compiled,construct_image,construct_size,construct_total) begin_copy(construct_compiled,construct_image,construct_size,construct_total)
+block construction_profile(construction_profile_compiled:readbuf,construction_profile_image:mutbuf,construction_profile_size:u64,construction_profile_total:u64)
+  construction_profile_patched:u64 = call(construction_profile_image) {"function":"wpio_construction_profile"}
+  jump begin_copy(construction_profile_compiled,construction_profile_image,construction_profile_size,construction_profile_total)
+block begin_copy(begin_copy_compiled:readbuf,begin_copy_image:mutbuf,begin_copy_size:u64,begin_copy_total:u64)
+  begin_copy_start:u64 = const() {"value":0}
+  jump copy(begin_copy_compiled,begin_copy_image,begin_copy_size,begin_copy_total,begin_copy_start)
 block copy(copy_compiled:readbuf,copy_image:mutbuf,copy_size:u64,copy_total:u64,copy_i:u64)
   copy_complete:bool = compare.eq(copy_i,copy_size)
   branch copy_complete done(copy_image,copy_total) copy_byte(copy_compiled,copy_image,copy_size,copy_total,copy_i)
@@ -990,4 +1005,55 @@ block constants(constants_out:mutbuf)
   constants_ignored_3424:u64 = call(constants_out,constants_at_3424,constants_value_3424) {"function":"wpio_put64"}
   constants_zero:u64 = const() {"value":0}
   ret(constants_zero)
+end
+
+fn wpio_construction_profile(out:mutbuf) -> (u64) effects(read,write,trap) entry(entry)
+block entry(out:mutbuf)
+  at_0:usize = const() {"value":1314}
+  value_0:u8 = const() {"value":144}
+  _ = buffer.store(out,at_0,value_0)
+  at_1:usize = const() {"value":1315}
+  value_1:u8 = const() {"value":144}
+  _ = buffer.store(out,at_1,value_1)
+  at_2:usize = const() {"value":1316}
+  value_2:u8 = const() {"value":144}
+  _ = buffer.store(out,at_2,value_2)
+  at_3:usize = const() {"value":1317}
+  value_3:u8 = const() {"value":144}
+  _ = buffer.store(out,at_3,value_3)
+  at_4:usize = const() {"value":1318}
+  value_4:u8 = const() {"value":144}
+  _ = buffer.store(out,at_4,value_4)
+  at_5:usize = const() {"value":1319}
+  value_5:u8 = const() {"value":144}
+  _ = buffer.store(out,at_5,value_5)
+  at_6:usize = const() {"value":1320}
+  value_6:u8 = const() {"value":144}
+  _ = buffer.store(out,at_6,value_6)
+  at_7:usize = const() {"value":1321}
+  value_7:u8 = const() {"value":144}
+  _ = buffer.store(out,at_7,value_7)
+  at_8:usize = const() {"value":1322}
+  value_8:u8 = const() {"value":144}
+  _ = buffer.store(out,at_8,value_8)
+  at_9:usize = const() {"value":1323}
+  value_9:u8 = const() {"value":144}
+  _ = buffer.store(out,at_9,value_9)
+  at_10:usize = const() {"value":1324}
+  value_10:u8 = const() {"value":144}
+  _ = buffer.store(out,at_10,value_10)
+  at_11:usize = const() {"value":1325}
+  value_11:u8 = const() {"value":144}
+  _ = buffer.store(out,at_11,value_11)
+  at_12:usize = const() {"value":1326}
+  value_12:u8 = const() {"value":144}
+  _ = buffer.store(out,at_12,value_12)
+  at_13:usize = const() {"value":1327}
+  value_13:u8 = const() {"value":144}
+  _ = buffer.store(out,at_13,value_13)
+  at_14:usize = const() {"value":1328}
+  value_14:u8 = const() {"value":144}
+  _ = buffer.store(out,at_14,value_14)
+  zero:u64 = const() {"value":0}
+  ret(zero)
 end

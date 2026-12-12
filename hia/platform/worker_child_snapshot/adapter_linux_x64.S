@@ -1,3 +1,6 @@
+.ifndef PRESERVE_CONSTRUCTION_ERRNO
+.set PRESERVE_CONSTRUCTION_ERRNO,0
+.endif
 /* Persistent, actual /proc/self/task snapshot owner. No caller task/child list. */
 .intel_syntax noprefix
 .text
@@ -357,10 +360,16 @@ directory_construct_error:
     syscall
     mov [r12+DIRECTORY_CLOSE],rax
     mov dword ptr [r12+DIR_FD],-1
+    /* Exact libc profiles differ only in construction-error precedence.
+     * Both retain the actual cleanup status and all private call offsets. */
+.if PRESERVE_CONSTRUCTION_ERRNO
+    .fill 15,1,0x90
+.else
     test rax,rax
     jns construction_errno
     neg eax
     mov [r12+ERROR_DETAIL],eax
+.endif
 construction_errno:
     mov eax,[r12+ERROR_DETAIL]
     neg rax

@@ -1,5 +1,6 @@
 """Private snapshot framing and qualified native-call addresses, source bound by build."""
 import hashlib
+from hia.platform.worker_subreaper_install.libc_profile import current_profile
 
 BORROWED_ENTRY = 176 + 0x90B
 BORROWED_RELEASE = 176 + 0x95C
@@ -10,9 +11,14 @@ HEADER_BYTES = 112
 MAX_PROC_BYTES = 1048576
 IMAGE_BYTES = 127896
 IMAGE_SHA256 = "2b7520867358b4612247ae429d47b736c390b768e65902b21eaefa519629dc52"
+IMAGE_SHA256_BY_PROFILE = {
+    "cleanup-errno": IMAGE_SHA256,
+    "construction-errno": "a5904638daba89022fc3eaaec0483f657abd82f225c58566d2addfe101fc2250",
+}
 
 BUILD_INPUTS = (
     "platform/worker_child_snapshot/build.py",
+    "platform/worker_subreaper_install/libc_profile.py",
     "platform/worker_child_snapshot/contract.py",
     "platform/worker_child_snapshot/abi.json",
     "platform/worker_child_snapshot/adapter_linux_x64.S",
@@ -30,7 +36,10 @@ REQUIRED_NATIVE_INPUTS = frozenset(BUILD_INPUTS + (
 ))
 
 
-def validate_image(raw):
+def validate_image(raw, *, profile=None):
     """A transferred proof cannot authorize a different image by changing its own hash."""
-    if len(raw) != IMAGE_BYTES or hashlib.sha256(raw).hexdigest() != IMAGE_SHA256:
+    if profile is None:
+        profile = current_profile()["profile"]
+    expected = IMAGE_SHA256_BY_PROFILE.get(profile)
+    if expected is None or len(raw) != IMAGE_BYTES or hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError("Reviewed actual snapshot image differs")

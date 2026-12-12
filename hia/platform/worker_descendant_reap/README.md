@@ -68,7 +68,7 @@ this is not an independent hard real-time cancellation guarantee.
 
 ## Frozen components and private result
 
-The complete image is **193,432 bytes**, SHA-256
+The complete cleanup-errno profile image is **193,432 bytes**, SHA-256
 `504dc756947c2d8f282864dd4bd9213dba6aa5fdb7d94f2a1d05462582d57045`.
 The source-bound builder independently assembles the fixed listing, rejects
 relocations, checks instruction bytes and exact callable offsets, and compares
@@ -78,7 +78,7 @@ The [original proc reader](../worker_proc_identity/README.md) is rebuilt from it
 exact HIA input and retains its complete bounded read, parser, actual close and
 error precedence. Two explicit fixed-byte derivations change its publication
 boundary to return and route its File-close guard to this owner's identical
-debug safety operation. All other reader bytes stay exact. The complete existing
+debug safety operation. All other reader bytes stay exact. The complete selected
 127,896-byte child-snapshot image is embedded unchanged. The builder records all
 inputs and checks them again after emission.
 
@@ -133,3 +133,27 @@ their digest, changed callable offsets, omitted source members, altered complete
 original bodies and edited independent assembly. Finite controls do not prove
 every scheduling interleaving, allocation failure or architecture. Full Worker
 integration, signal/collector composition and all whole-chain gates remain open.
+
+## Exact libc profile propagation
+
+Directory-construction failure precedence is selected by the exact reviewed
+libc identity in `worker_subreaper_install/libc_profile.py`. The native image
+continues to use direct system calls; the build and qualification host binds
+which fixed behavior is compared with its unchanged Rust original. Unknown
+libc identities fail before construction or execution.
+
+The builder executes the genuine HIA emitter for both complete compositions,
+keeps their complete images and selects the ordinary alias for the current
+profile. Both variants have the same 193,432-byte layout and call offsets.
+
+| Profile | Complete reaper SHA256 |
+| --- | --- |
+| `cleanup-errno` | `504dc756947c2d8f282864dd4bd9213dba6aa5fdb7d94f2a1d05462582d57045` |
+| `construction-errno` | `37ed457b16551ac9c110caed7514dac6fc3455dbe8714f8e6545994d7a1e48e5` |
+
+The proc reader, reaper adapter and HIA emitter retain their previous bytes.
+Only the embedded snapshot differs between the two images. Build receipts,
+the original comparator and transferred-image admission require the same exact
+current libc profile. Source capture includes the profile selector. Regression
+controls reject the other profile's image, changed profile metadata and an
+omitted variant roster; no comparison accepts an alternative errno set.

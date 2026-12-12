@@ -1,0 +1,1800 @@
+{
+  "capacity": [
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "kind-1-encoded-67108863",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          67108863,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "kind-1-encoded-67108864",
+      "replies": [
+        [
+          13845386771581527,
+          12884901896,
+          13845395109857879,
+          2,
+          67108864,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "kind-1-encoded-67108865",
+      "replies": [
+        [
+          13845386771581527,
+          12884901896,
+          13845395109857879,
+          2,
+          67108865,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "kind-2-encoded-67108863",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          67108863,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "kind-2-encoded-67108864",
+      "replies": [
+        [
+          13845386771581527,
+          12884901896,
+          13845395109857879,
+          2,
+          67108864,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "kind-2-encoded-67108865",
+      "replies": [
+        [
+          13845386771581527,
+          12884901896,
+          13845395109857879,
+          2,
+          67108865,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "escaped-size-before-late-cap",
+      "replies": [
+        [
+          13845386771581527,
+          12884901896,
+          13845395109857879,
+          2,
+          67108865,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "oversized-history-json-precedence",
+      "replies": [
+        [
+          13845386771581527,
+          38654705673,
+          13845395109857879,
+          2,
+          67108865,
+          0,
+          13845395360795223,
+          1,
+          1,
+          1,
+          9,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "oversized-history-count-precedence",
+      "replies": [
+        [
+          13845386771581527,
+          12884901898,
+          13845395109857879,
+          2,
+          67108865,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "record-99999",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "record-100000",
+      "replies": [
+        [
+          13845386771581527,
+          12884901898,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "history-json-before-append-count",
+      "replies": [
+        [
+          13845386771581527,
+          38654705673,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          1,
+          1,
+          1,
+          9,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "reader-count-before-history-json",
+      "replies": [
+        [
+          13845386771581527,
+          12884901898,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "metadata-byte-cap",
+      "replies": [
+        [
+          13845386771581527,
+          12884901896,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "full-valid-history-byte-cap",
+      "replies": [
+        [
+          13845386771581527,
+          12884901896,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "full-invalid-history-before-byte-cap",
+      "replies": [
+        [
+          13845386771581527,
+          38654705673,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          1,
+          67108863,
+          1,
+          9,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "full-blank-history-byte-cap",
+      "replies": [
+        [
+          13845386771581527,
+          12884901896,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    }
+  ],
+  "capacity_pairs": 17,
+  "clock_dependent_ack_implemented": false,
+  "comparisons": [
+    "ordinary",
+    "refusal",
+    "filesystem/fresh-object",
+    "filesystem/existing-array",
+    "filesystem/empty-record-history",
+    "filesystem/bare-filename",
+    "filesystem/raw-unix-path",
+    "filesystem/parent-components",
+    "filesystem/trailing-components",
+    "filesystem/empty-path",
+    "filesystem/trailing-slash",
+    "filesystem/path-nul",
+    "filesystem/parent-nul",
+    "filesystem/unicode-blank-history",
+    "filesystem/crlf-history",
+    "filesystem/crlf-string-eof",
+    "filesystem/crcrlf-string-control",
+    "filesystem/unicode-leading-history",
+    "filesystem/incomplete-history",
+    "filesystem/incomplete-before-utf8",
+    "filesystem/utf8-history",
+    "filesystem/utf8-split-scalar",
+    "filesystem/invalid-history-value",
+    "filesystem/duplicate-value-overflow-history",
+    "filesystem/surrogate-history",
+    "filesystem/nested-127-history",
+    "filesystem/nested-128-history",
+    "filesystem/owned-directory",
+    "filesystem/owned-fifo",
+    "filesystem/owned-symlink",
+    "filesystem/owned-hardlink",
+    "filesystem/group-writable",
+    "filesystem/read-only-file",
+    "filesystem/readonly-parent",
+    "filesystem/parent-is-file",
+    "filesystem/lock-deadline",
+    "filesystem/lock-release-within-deadline",
+    "capacity/kind-1-encoded-67108863",
+    "capacity/kind-1-encoded-67108864",
+    "capacity/kind-1-encoded-67108865",
+    "capacity/kind-2-encoded-67108863",
+    "capacity/kind-2-encoded-67108864",
+    "capacity/kind-2-encoded-67108865",
+    "capacity/escaped-size-before-late-cap",
+    "capacity/oversized-history-json-precedence",
+    "capacity/oversized-history-count-precedence",
+    "capacity/record-99999",
+    "capacity/record-100000",
+    "capacity/history-json-before-append-count",
+    "capacity/reader-count-before-history-json",
+    "capacity/metadata-byte-cap",
+    "capacity/full-valid-history-byte-cap",
+    "capacity/full-invalid-history-before-byte-cap",
+    "capacity/full-blank-history-byte-cap"
+  ],
+  "complete_file_contents_retained": true,
+  "complete_original_functions_executed": true,
+  "consumer_calls": 28,
+  "consumer_executions": 4,
+  "consumers": [
+    {
+      "calls": 7,
+      "name": "c11-O0",
+      "status": "PASS"
+    },
+    {
+      "calls": 7,
+      "name": "c11-O2",
+      "status": "PASS"
+    },
+    {
+      "calls": 7,
+      "name": "cpp17-O0",
+      "status": "PASS"
+    },
+    {
+      "calls": 7,
+      "name": "cpp17-O2",
+      "status": "PASS"
+    }
+  ],
+  "filesystem": [
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "fresh-object",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "existing-array",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "empty-record-history",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "bare-filename",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "raw-unix-path",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "parent-components",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "trailing-components",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "empty-path",
+      "replies": [
+        [
+          13845386771581527,
+          4294967298,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "trailing-slash",
+      "replies": [
+        [
+          13845386771581527,
+          4294967317,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "path-nul",
+      "replies": [
+        [
+          13845386771581527,
+          12884901894,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "parent-nul",
+      "replies": [
+        [
+          13845386771581527,
+          12884901894,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "unicode-blank-history",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "crlf-history",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "crlf-string-eof",
+      "replies": [
+        [
+          13845386771581527,
+          38654705667,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          1,
+          5,
+          3,
+          3,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "crcrlf-string-control",
+      "replies": [
+        [
+          13845386771581527,
+          38654705679,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          1,
+          6,
+          1,
+          15,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "unicode-leading-history",
+      "replies": [
+        [
+          13845386771581527,
+          38654705673,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          1,
+          1,
+          1,
+          9,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "incomplete-history",
+      "replies": [
+        [
+          13845386771581527,
+          12884901897,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "incomplete-before-utf8",
+      "replies": [
+        [
+          13845386771581527,
+          12884901897,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "utf8-history",
+      "replies": [
+        [
+          13845386771581527,
+          25769803776,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "utf8-split-scalar",
+      "replies": [
+        [
+          13845386771581527,
+          25769803776,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "invalid-history-value",
+      "replies": [
+        [
+          13845386771581527,
+          38654705673,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          1,
+          1,
+          1,
+          9,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "duplicate-value-overflow-history",
+      "replies": [
+        [
+          13845386771581527,
+          38654705677,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          1,
+          10,
+          1,
+          13,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "surrogate-history",
+      "replies": [
+        [
+          13845386771581527,
+          38654705686,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          1,
+          8,
+          1,
+          22,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "nested-127-history",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "nested-128-history",
+      "replies": [
+        [
+          13845386771581527,
+          38654705687,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          1,
+          128,
+          1,
+          23,
+          2,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "owned-directory",
+      "replies": [
+        [
+          13845386771581527,
+          4294967317,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "owned-fifo",
+      "replies": [
+        [
+          13845386771581527,
+          12884901889,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "owned-symlink",
+      "replies": [
+        [
+          13845386771581527,
+          4294967336,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "owned-hardlink",
+      "replies": [
+        [
+          13845386771581527,
+          12884901890,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "group-writable",
+      "replies": [
+        [
+          13845386771581527,
+          12884901890,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "read-only-file",
+      "replies": [
+        [
+          13845386771581527,
+          4294967309,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "readonly-parent",
+      "replies": [
+        [
+          13845386771581527,
+          4294967309,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "parent-is-file",
+      "replies": [
+        [
+          13845386771581527,
+          4294967313,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "lock-deadline",
+      "replies": [
+        [
+          13845386771581527,
+          12884901893,
+          13845395109857879,
+          2,
+          131,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    },
+    {
+      "complete_before_after_bytes_compared": true,
+      "name": "lock-release-within-deadline",
+      "replies": [
+        [
+          13845386771581527,
+          0,
+          13845395109857879,
+          2,
+          192,
+          0,
+          13845395360795223,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "requests": 1,
+      "status": "PASS"
+    }
+  ],
+  "filesystem_pairs": 35,
+  "native": {
+    "bytes": 305992,
+    "sha256": "858a197bf18cffe3cb83e4893ca97c17cf32dc2ee5942d74e96fee32d29a703b"
+  },
+  "ordinary_requests": 116,
+  "original": {
+    "bytes": 9478472,
+    "sha256": "c9299995e82d70ac6a88076fe846e342b1c9fae804f3e7801ea4bef2555ceb33"
+  },
+  "private_refusal_requests": 42,
+  "private_submission_implemented": false,
+  "production_activation": false,
+  "schema": "trnm.worker-journal-log-append-qualification.v1",
+  "source_inputs": {
+    "PROJECT_BOUNDARY.json": {
+      "bytes": 2002,
+      "sha256": "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"
+    },
+    "PROJECT_ID": {
+      "bytes": 19,
+      "sha256": "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"
+    },
+    "config/portability-inventory-v1.json": {
+      "bytes": 30987,
+      "sha256": "db5daed62b8a2c14b1856855b31f57a5bc41342ab361e1f73120ff5f69712cd9"
+    },
+    "hia/components.json": {
+      "bytes": 1011043,
+      "sha256": "1c93114d03b64aff5c1b368c815d87b201d91e82088926958e170f370e0681c6"
+    },
+    "hia/platform/bench/main_build.py": {
+      "bytes": 20825,
+      "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+    },
+    "hia/platform/build.py": {
+      "bytes": 11808,
+      "sha256": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"
+    },
+    "hia/platform/elf_object_storage.md": {
+      "bytes": 2506,
+      "sha256": "c8ac4cc4de4ed9a344400e53d171748dd9985b056decd9659b2c873959890649"
+    },
+    "hia/platform/elf_object_storage.py": {
+      "bytes": 6237,
+      "sha256": "7733dd43eb625a37b2d2f8d690637833f2808daf21a83bd9fcd746ccdf05b82f"
+    },
+    "hia/platform/qualification_preflight.py": {
+      "bytes": 1904,
+      "sha256": "5e870ef20c2feb0eeb2408398172e6089b2143a9b5d1163326fea76e70d21c2a"
+    },
+    "hia/platform/worker_journal_append/.gitattributes": {
+      "bytes": 113,
+      "sha256": "e4b9bcabcbc20287b00369303c27b298e00f728f251b47e49a49fdd2b97de0c8"
+    },
+    "hia/platform/worker_journal_append/README.md": {
+      "bytes": 10333,
+      "sha256": "3e3c752cc67894a647dff2fac358fee4d72113ac8823494c39260d8ade2e4b49"
+    },
+    "hia/platform/worker_journal_append/abi.json": {
+      "bytes": 2537,
+      "sha256": "31e56084d768b91916ccdd8904be4ee6b0acbb9300760951ebc6c3fde5d99f72"
+    },
+    "hia/platform/worker_journal_append/adapter_linux_x64.S": {
+      "bytes": 7800,
+      "sha256": "7d7edf8e9a1373e7e4b44dac0f6646d9bb68ebbe608c0e73fcf9e1488a8d92da"
+    },
+    "hia/platform/worker_journal_append/authoring/generate_emitter.py": {
+      "bytes": 6662,
+      "sha256": "7baf0f7fcf9eab4979ae283fadf749b42c97795db2b0707e0f6fc7c8bfd46376"
+    },
+    "hia/platform/worker_journal_append/build.py": {
+      "bytes": 13438,
+      "sha256": "df39748a693118948d62292421c904efb053672cd2d03fdd061c9a442cd42b35"
+    },
+    "hia/platform/worker_journal_append/caller.c": {
+      "bytes": 3541,
+      "sha256": "1413034ae786bb6053cc2e70fcb544c1a263540ce1b149084ad50c6f350ce809"
+    },
+    "hia/platform/worker_journal_append/contract.py": {
+      "bytes": 4331,
+      "sha256": "f45746fe15b49430a6e70fdcb8c6e87b2d18ca0364d1ee4d565c6db2c7a8cd24"
+    },
+    "hia/platform/worker_journal_append/emitter.hepta": {
+      "bytes": 180036,
+      "sha256": "f73ba2e77364fdfb2bbc3035a61f8bfcc25e234d752a8c356ffe6f79f8b5f5d6"
+    },
+    "hia/platform/worker_journal_append/fixtures.py": {
+      "bytes": 8588,
+      "sha256": "20de4a0448e062f91aff00863d9e175bad356fb1bc8b3ecb98ce9eeb2a5495bf"
+    },
+    "hia/platform/worker_journal_append/normal_linux_x64.inc": {
+      "bytes": 2770,
+      "sha256": "f7e9613589c8b2a5c6044d0a047f1235e92b0f2f734f119fde2a89661f868873"
+    },
+    "hia/platform/worker_journal_append/observe.py": {
+      "bytes": 11937,
+      "sha256": "5685106e9db755a745b01bab7fc90669ce5eab0ae9d578dd9fad081ed8114dfc"
+    },
+    "hia/platform/worker_journal_append/original.py": {
+      "bytes": 6759,
+      "sha256": "0d5dd10b0efba957325fa42537859cbf93df09bf84d052a52ccc803453412d61"
+    },
+    "hia/platform/worker_journal_append/owned.map": {
+      "bytes": 54,
+      "sha256": "88adf21bb3acdb3ea063a135045072399f20937cc4116af51aedd00c31036437"
+    },
+    "hia/platform/worker_journal_append/owner_sections.ld": {
+      "bytes": 492,
+      "sha256": "e1eb8cd2e06c14ee14a5de51f6689d9915ecbcdec046bb2c6b2aecf8c9c89713"
+    },
+    "hia/platform/worker_journal_append/qualify.py": {
+      "bytes": 6089,
+      "sha256": "8eaa2b0b6db3cdfed953a14b2eabf3b3ab158f5d5e6c641c6820a6014b3c980a"
+    },
+    "hia/platform/worker_journal_append/rust_reference.rs": {
+      "bytes": 5876,
+      "sha256": "c914492f0eb733619e814e4ec31608818a18e99cf49eaf5bfbcec930b00e1802"
+    },
+    "hia/platform/worker_journal_append/verification.py": {
+      "bytes": 21198,
+      "sha256": "de266561c547dc1b8b8c43321be773ab98ba86e27ebe272bac50e4e9cc8eb30c"
+    },
+    "hia/platform/worker_journal_append/worker_journal_append.h": {
+      "bytes": 1835,
+      "sha256": "f9d8629439ccad54305442e7548f457cda97f83cc91553d609d284df2ab96ed4"
+    },
+    "hia/platform/worker_journal_file/README.md": {
+      "bytes": 10978,
+      "sha256": "1bd9041dd005c958fb62c5f9f697b893cdbb0c72d9e33ae40a689996dc6c1dc0"
+    },
+    "hia/platform/worker_journal_file/abi.json": {
+      "bytes": 1572,
+      "sha256": "d511d5dc3f742b8678c3843ddcced5960e9e7c8950418eae9fd7cc3e0eaa225e"
+    },
+    "hia/platform/worker_journal_file/adapter_linux_x64.S": {
+      "bytes": 18919,
+      "sha256": "7b65ae06fadb65c3653951577fa72d39211c0e791155c751eadb93b79b1c59a3"
+    },
+    "hia/platform/worker_journal_file/authoring/generate_emitter.py": {
+      "bytes": 4212,
+      "sha256": "309ab5729de83ec6eb325505d811505748886dd8e606ce20ba76c9030c34369a"
+    },
+    "hia/platform/worker_journal_file/build.py": {
+      "bytes": 14119,
+      "sha256": "c5615c0e03854ed078c473cb5dde75c6c5f74a9ba0983d0bfdd2dd2ae38c8645"
+    },
+    "hia/platform/worker_journal_file/contract.py": {
+      "bytes": 3345,
+      "sha256": "b3c9a3dd9da8145c1cdd2201a091ff3f39799ec1bdff15a26f7709c9777576bf"
+    },
+    "hia/platform/worker_journal_file/emitter.hepta": {
+      "bytes": 114455,
+      "sha256": "4cc9f95cc3967583d204d7fc110c943b268c5fc94a81421d3efbe8fbdae50a81"
+    },
+    "hia/platform/worker_journal_file/original.py": {
+      "bytes": 8583,
+      "sha256": "f1fb76999fcd20fa294fd4b5cf12e3efc46e00a4471faade6c00d7c2ba446f5f"
+    },
+    "hia/platform/worker_journal_file/worker_journal_file.h": {
+      "bytes": 3391,
+      "sha256": "1e2710c9e1957194ea689964ca2f8d6fa966dc2ba3d9668688692122e2390a94"
+    },
+    "hia/platform/worker_journal_lock/adapter_linux_x64.S": {
+      "bytes": 14385,
+      "sha256": "42b5744ee378c626e8d8da92dacafc3b306ad7b0b0e75691e4bd50f6a5546a09"
+    },
+    "hia/platform/worker_journal_lock/contract.py": {
+      "bytes": 3824,
+      "sha256": "2de3f3059a56e5ba9302c597809f727f4790a01a27425112a795d67ac4de5b9b"
+    },
+    "hia/platform/worker_journal_log_append/README.md": {
+      "bytes": 8207,
+      "sha256": "8ae328cef2b5745e3f13306096e7e404b5509c22bcfe7f713454eeb06c9161a0"
+    },
+    "hia/platform/worker_journal_log_append/adapter_linux_x64.S": {
+      "bytes": 3857,
+      "sha256": "0f2a2dc063e21249f9bac794a6a35424754e2086cd863002fb3ea82d1247ff93"
+    },
+    "hia/platform/worker_journal_log_append/authoring/generate_emitter.py": {
+      "bytes": 3982,
+      "sha256": "bd1d34b48dffbac36a81c1120cbc1738b13a1260527e66505b3355657cef5545"
+    },
+    "hia/platform/worker_journal_log_append/build.py": {
+      "bytes": 10199,
+      "sha256": "6d811b8b2d28310fc9cddc0a2e16fa4ca8edd94e52deb9c7ddab4e082e22380f"
+    },
+    "hia/platform/worker_journal_log_append/caller.c": {
+      "bytes": 5110,
+      "sha256": "7ab9759b4cbfedc5ad7af6d8eb87603e4518e8bdca6ee839cbc3de2d8df8ee32"
+    },
+    "hia/platform/worker_journal_log_append/cases.py": {
+      "bytes": 5025,
+      "sha256": "37efcfda41be010ddcc55883a0a4227c9532e9e7e0d3b03e40806ebb073ebb09"
+    },
+    "hia/platform/worker_journal_log_append/contract.py": {
+      "bytes": 419,
+      "sha256": "454039510ab672b7cbd9805238bbb8a5ccee0f2b20c53699ba7dc8423742f496"
+    },
+    "hia/platform/worker_journal_log_append/emitter.hepta": {
+      "bytes": 49739,
+      "sha256": "70d940080e8309bfe5ce1a031823b77f5927d4237661bae5245721a6ab927041"
+    },
+    "hia/platform/worker_journal_log_append/observe.c": {
+      "bytes": 2303,
+      "sha256": "9578d40dc872858df72d8cae2f4dc7bc3594cc8ca29cbd961573dee893c92fb7"
+    },
+    "hia/platform/worker_journal_log_append/original.py": {
+      "bytes": 4145,
+      "sha256": "9c3dadd6a6454e6a0083de9cfe026c3a25b08de2c3ee8f174691d0f358b3736d"
+    },
+    "hia/platform/worker_journal_log_append/owned.map": {
+      "bytes": 120,
+      "sha256": "f14d886546b12be9c94a5be161ce59bbdb7b819537c896e0b2e8879405f175bf"
+    },
+    "hia/platform/worker_journal_log_append/qualify.py": {
+      "bytes": 17296,
+      "sha256": "c0bdf3a021f48eff16ac1b8691fa31e7500589d76ac61ba3b95540f41796d202"
+    },
+    "hia/platform/worker_journal_log_append/rust_reference.rs": {
+      "bytes": 5642,
+      "sha256": "f8bc9f3ba0f3fabb1dbd9c731a86a1992ec31f6fac106935d4823c9a1504aaeb"
+    },
+    "hia/platform/worker_journal_log_append/worker_journal_log_append.h": {
+      "bytes": 2100,
+      "sha256": "6b6eaada925c1729df4039276a4ee97b33ea859a69e8196fb145171cc80cd560"
+    },
+    "hia/platform/worker_journal_log_encode/README.md": {
+      "bytes": 5791,
+      "sha256": "c47055a5e0578d608003469cc193f040bbe62b5d8eef4bae8f3101158ae15851"
+    },
+    "hia/platform/worker_journal_log_encode/abi.md": {
+      "bytes": 5733,
+      "sha256": "7f6df53f4301bc2947f605edcc15287c4e3cd5c07d92e2e81f88b39f909db96e"
+    },
+    "hia/platform/worker_journal_log_encode/authoring/generate_encoder.py": {
+      "bytes": 8290,
+      "sha256": "8db643fef12bf228e292d9c08e22bded6f210cf35d93a1b478c584bb50a3edae"
+    },
+    "hia/platform/worker_journal_log_encode/build.py": {
+      "bytes": 15958,
+      "sha256": "310bece5b99d211acdcc5258fb88a753036273afca7b33f3f8e75cbeeb21412b"
+    },
+    "hia/platform/worker_journal_log_encode/original.py": {
+      "bytes": 13591,
+      "sha256": "d1e6a35eeb66bf8ce022a4444ac08230556e501920582f41a7cb2c0f8c2fb6ba"
+    },
+    "hia/platform/worker_journal_log_encode/owned.map": {
+      "bytes": 31,
+      "sha256": "9454191fa24c877e48304eba68d81040f59882ad75a0fa9a124d86f659be3188"
+    },
+    "hia/platform/worker_journal_log_encode/qualification/cases.py": {
+      "bytes": 8914,
+      "sha256": "574733f5f1937acb61015b97b80f7c938236df82df38f9388349e938741bb1e9"
+    },
+    "hia/platform/worker_journal_log_encode/qualification/observe.py": {
+      "bytes": 4618,
+      "sha256": "72225220d84aa713c095d97cd81d41a25ae5f37900215dba527422900ca98f51"
+    },
+    "hia/platform/worker_journal_log_encode/qualification/oracle.rs": {
+      "bytes": 3244,
+      "sha256": "3be5a4adc59f0014158fcd09d5b57edf99c37bc2be2e406b26651a6ea7f00d35"
+    },
+    "hia/platform/worker_journal_log_encode/qualify.py": {
+      "bytes": 23587,
+      "sha256": "e12bbb0e27e02002d25ba4781c0d1a6789c481dae764356ce0bdc577e8c4625c"
+    },
+    "hia/platform/worker_journal_log_encode/worker_journal_log_encode.h": {
+      "bytes": 941,
+      "sha256": "befbb1d99230b2b558b5480b2ea249c2edc74b035bc6a7c87c139c5196ac8673"
+    },
+    "hia/platform/worker_journal_next_task/contract.py": {
+      "bytes": 12834,
+      "sha256": "58030d9e8f807f0779d32cee446605bd1fd13e3225b31f648a8a4d0c2dee6afd"
+    },
+    "hia/platform/worker_journal_next_task/original.py": {
+      "bytes": 15388,
+      "sha256": "d338c15d35bfa8a41e9cb234489365ca26720f569552e89cd8590f47260246ef"
+    },
+    "hia/platform/worker_journal_next_task/state_parser.py": {
+      "bytes": 11982,
+      "sha256": "b2290cfb89c3f3584b185b4a73fe1cb346df57a41d1e7cad199be0b4d70cfda4"
+    },
+    "hia/platform/worker_journal_read/README.md": {
+      "bytes": 14749,
+      "sha256": "3597a77e5d97d1b9f00427baa0e57b7e4709cfe699eab6bd1380cabf99d77c30"
+    },
+    "hia/platform/worker_journal_read/abi.json": {
+      "bytes": 2269,
+      "sha256": "ff94dd05e59fb3197b8ccb5eed2e93746cb0ec08e8e91685e04aae56786e34e7"
+    },
+    "hia/platform/worker_journal_read/adapter_linux_x64.S": {
+      "bytes": 14999,
+      "sha256": "cc23fdd6b71a716f0e34f3fe7738ec262afdc1ca80ae7d295eb24606cf874a14"
+    },
+    "hia/platform/worker_journal_read/authoring/generate_emitter.py": {
+      "bytes": 7655,
+      "sha256": "f837ff68508866834ec920b7c1ec6114da5ee9b3844db35319152c4d36bc461d"
+    },
+    "hia/platform/worker_journal_read/build.py": {
+      "bytes": 13977,
+      "sha256": "247f9245a488b23471523471eb18ab05ab8fc6e2246792f43acdc894d229b878"
+    },
+    "hia/platform/worker_journal_read/contract.py": {
+      "bytes": 4630,
+      "sha256": "a04baa8f3506e64ddea33fea457f48ff6965f54e435fc7033455aa2e2c296518"
+    },
+    "hia/platform/worker_journal_read/emitter.hepta": {
+      "bytes": 156504,
+      "sha256": "08a2d465c922845b111bef2ee9b8ebf03c5457860dc1914a350ce3e8261e9a6d"
+    },
+    "hia/platform/worker_journal_read/validator.py": {
+      "bytes": 12547,
+      "sha256": "512939a46092e5c7586dde54aa0bb77bf5212e7672aeeb57a6b6e9579f382231"
+    },
+    "hia/platform/worker_journal_read/worker_journal_read.h": {
+      "bytes": 4450,
+      "sha256": "75ff3da04bf8b6ecaf4ce7da2348b0bf61dd6caf803d7bacdee8818224943e9c"
+    },
+    "hia/platform/worker_proc_identity/authoring/generate_emitter.py": {
+      "bytes": 9375,
+      "sha256": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8"
+    },
+    "hia/platform/worker_proc_identity/build.py": {
+      "bytes": 12291,
+      "sha256": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9"
+    },
+    "hia/qualification/compiler-binding.json": {
+      "bytes": 878,
+      "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
+    },
+    "hia/src/bench/text.hepta": {
+      "bytes": 15039,
+      "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
+    },
+    "hia/src/bench/workload.hepta": {
+      "bytes": 20555,
+      "sha256": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3"
+    },
+    "hia/src/codec/json_number.hepta": {
+      "bytes": 66485,
+      "sha256": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/math/binary64.hepta": {
+      "bytes": 21416,
+      "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+    },
+    "hia/src/worker_agent/journal_ack_record_encode.hepta": {
+      "bytes": 35983,
+      "sha256": "33612fd1e2a379d8ac7776771d6fc356d3856d943d60927c2649e6ab7f17c790"
+    },
+    "hia/src/worker_agent/journal_append_policy.hepta": {
+      "bytes": 7838,
+      "sha256": "d0854d13c34e82573b464934fba5ed5d4e7d699f54409ba818efd444c0c60bc2"
+    },
+    "hia/src/worker_agent/journal_log_record_encode.hepta": {
+      "bytes": 37989,
+      "sha256": "1009c472273fd8390e4105f9ea3177c857d5969e73eb0f3ad1deca3dba253aa7"
+    },
+    "hia/src/worker_agent/journal_stream_validate.hepta": {
+      "bytes": 28810,
+      "sha256": "a362756aa832dfee6ec8d09f3fbf4d432c72caba720b13087348f075fd47a72f"
+    },
+    "hia/src/worker_agent/journal_stream_validate.md": {
+      "bytes": 3134,
+      "sha256": "d48e93aa6fc7ba73cfa028d1316ab014da55e53fcee272dba986cd1645c3821e"
+    },
+    "hia/src/worker_agent/journal_value_validate.hepta": {
+      "bytes": 40368,
+      "sha256": "6d7f53095b3b467ce36cd2f3d4ac1fddb73b7dc706772a3b1dffd149f326c61f"
+    },
+    "hia/src/worker_agent/journal_value_validate.md": {
+      "bytes": 6619,
+      "sha256": "58fd7785688ac0899436ca8889014c84c0410173c0151734dcb9bfbfca004fdf"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/original_locked_graph.py": {
+      "bytes": 6238,
+      "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
+    },
+    "hia/tests/test_elf_object_storage.py": {
+      "bytes": 6014,
+      "sha256": "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"
+    },
+    "hia/tests/test_worker_journal_append.py": {
+      "bytes": 4348,
+      "sha256": "87d6c1ad93168b80cfa68dfc741e6333b5448eb92c2828d815e91cdb4d46f495"
+    },
+    "hia/tests/test_worker_journal_log_append.py": {
+      "bytes": 3649,
+      "sha256": "91f73d2c9750de2a2e4976a33bd21b96737e410b5040b3923f2d61fe583259bb"
+    },
+    "hia/tests/test_worker_journal_log_encode.py": {
+      "bytes": 3898,
+      "sha256": "d24f1c0ca27635ba183f629a057d97e323070c9df39b7ea6978963075b98cc49"
+    },
+    "hia/tests/test_worker_journal_stream_validate.py": {
+      "bytes": 14639,
+      "sha256": "f5b8dba09e90dffbee293e914551f882a71f0ee7c473defa023ee5205a8f402e"
+    },
+    "hia/tests/test_worker_journal_value_validate.py": {
+      "bytes": 18898,
+      "sha256": "5f84722637d7ac0ea3c1057bbb5c04dffecb84e0e3a2d1d37069473dd247336d"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/ml_dsa_original.py": {
+      "bytes": 16262,
+      "sha256": "431f2db8c40a43e9fc66f2910438aba1e013d87f5ba0662ef680838f0571b992"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "scripts/ci/project_boundary.py": {
+      "bytes": 12796,
+      "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+    },
+    "scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2280,
+      "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 778,
+      "sha256": "05b11635ff95a711eb9280e25cb84dacd089be5eaa010ad1c1ab69098945c33e"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "bytes": 70819,
+      "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+      "bytes": 11258,
+      "sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"
+    }
+  },
+  "status": "PASS",
+  "whole_worker_native": false
+}

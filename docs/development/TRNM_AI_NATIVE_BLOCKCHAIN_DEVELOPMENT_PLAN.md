@@ -1,3 +1,84 @@
+## 2026-12-12 — 原生时钟与完整 u128 毫秒转换
+
+在已发布 `5c728b939f59e69740d66ee77dd88b34c034e56b` 之后加入真实 GNU/Linux
+CLOCK_REALTIME owner。平台边界只负责实际时钟调用与生命周期；完整有符号秒、纳秒截断、
+纪元前归零和 u128 毫秒换算由真正 HIA 执行。完整6项实际测试通过，进程20.046秒，
+4845个来源输入前后不变，包含原始 Rust1.95 now_ms、两个原生后端、普通 C11/C++17
+调用者、真实当前时间、实际时钟 ABI 故障及恢复。合同与证据见
+[时钟 owner](../../hia/platform/worker_clock/README.md)和
+[本批执行记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+
+原 Rust 时钟读取失败会 panic；私有原生接口明确返回非零 errno，不把失败伪装成零时间，
+也不据此声称 panic/unwind 等价。固定原 ELF 规则保留；平台 profile 只增加两个审阅过的
+实际导入，真正 HIA 对象继续执行原 profile。整合调用者、私有事务和 Ack 追加仍需各自资格。
+
+5c728b9 的完整 Worker 集成实际在原定1200秒期限终止。247项被选择，226项完成执行；
+快照的完整64 MiB原生调用触及60秒，日志追加初始化的超大记录调用也触及60秒，不能记为
+整套通过。原始失败、未启动方法、部分模块回执与未完成父级验证分别保留。正在优化共享
+HIA字符串编码和解析的重复状态读取，测试范围、37外部分组及全部原期限保持不变。
+
+当前登记556 kernels／181 foundations／976 HIA；26个原 Rust 包全部保留，0退役，九门OPEN。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — 自动私密提交的完整参数准入与保留记录重放
+
+在已提交 `71e0de9a042b26915f039737a4a0c42baaae0c44` 之后继续组合实际 HIA 业务。
+新的 automatic-submission-replay 原生 kernel 保留原参数检查次序，完整准入64 MiB
+历史并解析每条 SubmissionRecord；较早命中不能遮蔽较晚无关坏记录。identity、nonce、
+完整命令模板、承诺哈希和重复记录冲突都由真正 HIA 执行，完成全扫描后才发布私有盐决策。
+原函数没有记录数上限，因此100001条完整记录也实际比较，不添加100000条限制。
+
+完整7项原版／原生对照实际通过：363个普通向量在两个原生后端执行，6个完整大输入
+与原Rust前缀比较，另有7次真实大输入原生调用。unittest32.551秒、完整进程41.600秒，
+6951个现存来源输入及冻结的5个文件前后相同，旧失败记录保留。
+证据与合同见[本批记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+
+原版对照范围明确是未改写的参数检查与完整重放前缀；不把它计成整个自动提交函数。
+后续组合须在文件副作用之前做参数准入，在同一进程单例锁和inode flock内扫描，返回
+保留记录前检查命名路径dev/ino，再分别闭合时钟、新记录、追加与sync尾部。下一次冻结
+提交的完整Worker集成仍须实测，37外部分组与1200秒预算不变。
+
+当前登记555 kernels／180 foundations／974 HIA，26个原Rust包全部保留，0退役，九门OPEN。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — 完整承诺摘要、事件追加与运行环境差异修复
+
+在已发布的 `b1f437345c9ea1fa965b97e5a5ef83303ac8869e` 上继续组合真实 HIA 业务。
+新的 commitment kernel 流式生成原格式 `task_id|result_hash|salt|worker` 的 SHA-256
+及小写十六进制，保留完整 u64、UTF-8、空串、NUL 和大字符串；不添加调用者原本没有的
+十六进制限制，不通过宿主业务函数代理。完整事件／进度追加先执行真正 HIA 记录编码，
+再调用已准入的日志追加 owner，保留原文件副作用顺序、64 MiB 与100000条后置界限。
+私有 SubmissionRecord 事务和时钟相关 Ack 追加保持独立，不据此宣称已经完成。
+
+独立原始 Rust 1.95.0 对照中，承诺摘要6项、事件／进度追加6项均实际通过；完整记录、
+原始输入、普通 C11/C++17 调用和失败观察见[本批记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+固定编译器、37个外部分区、完整测试选择和 general-worker 的1200秒预算保持不变。
+
+已发布 b1f4373 的完整 Worker 检查实际耗时831.099秒：226项被选择，219项通过，
+两个初始化错误阻断7项，不能记为完整 PASS。对实际 libc 2.39／2.41／2.43 的精确二进制
+审阅发现目录构造失败后的 cleanup errno 语义不同。两个原语与两个消费者现在绑定单一
+已审阅 libc 身份和对应固定图像，未知身份拒绝；旧图像保留。描述符检查改为从实际继承
+的可执行文件描述符推导角色，并同时检查原版／原生 filter 与真实 /proc 所有权。
+
+SQLite 对照继续使用原始1710文件、原 Git tree、原 witness 和逐文件摘要，新增可复现的
+完整冻结归档；当前 SQLite crate 与 Cargo 输入仍单独绑定。历史导入只更新已审阅的
+无关 ingress 认证接线全文身份，三个实际提取依赖的1178字节保持原值并加独立 pin。
+这两组完整10项原版对照已通过，4805个来源输入前后相同。既有固定 Rust 真实二进制
+选择步骤也用于 SQLite 作业，保留原失败和权限准备失败记录。
+
+Finality 的审阅 C 桥保留编译器 fortification 与 stack protector，使用单独的 C 平台 ELF
+profile 接纳两个确切 guard imports；全部原 ELF 结构、导出及拒绝检查不变，真正 HIA
+对象的原检查不变。三项 profile 控制与两项 shadow／availability 原版对照先通过；
+文件 observer 的确切 checked-formatting import 修复后，剩余三项完整文件原版对照
+实际94.113秒通过，4799个来源输入不变，保留首轮5通过／3未启动的失败记录。
+已发布 b1f4373 的全仓47218项／7730777530字节来源和10398个本地链接检查也已通过。
+新的完整冻结候选必须重新执行集成检查，独立通过不替代它。
+
+当前登记554 kernels／180 foundations／973 HIA；26个原 Rust 包全部保留，0退役，
+九项全项目门仍 OPEN。完整私有提交、自动重放、Worker／Node 接线、跨目标、allocator／
+unwind、独立 loader、服务预算、PoN 和模型闭环继续按实际执行证据推进。
+本文件继续是唯一开发计划。
+
 ## 2026-12-12 — ingress 快照、Ack 文件查询与完整显示模板
 
 沿用 `529f8ebfef49fd0c82df925dd3e78c06f0a2b95e` 的现有 HIA 开发分支，本批补齐
@@ -18362,3 +18443,37 @@ the resulting committed source; source review alone does not establish PASS.
 Native observations on the earlier integration source retain their original
 source identity and do not become new executions by this fixture synchronization.
 No owner activation, whole-chain completion, production budget or PQ claim changes.
+
+
+## 2026-12-12 — 固定 23e 与 5d0 的隔离合成，新增资格仍开放
+
+本地独立候选将检查点 23e3526829eea121869dac104c9f9459018482ab 与冻结上游
+5d0d6c8cb2e8d28830589b4c065ee043abd93e64 合成；共同基线为
+b1f437345c9ea1fa965b97e5a5ef83303ac8869e。这一提交保全双方源代码和历史观察，
+不是新的运行资格，也不修改生产激活或原包退役状态。
+
+142 项上游变化经过完整清单及关键逻辑静态审阅。实际两个文本冲突分别是唯一计划的
+PQ 来源 pin 与 History 原比较器：前者绑定最终合成字节，后者保留上游完整 root/cwd
+一致性修复，原抽取体、比较函数和预算不变。Bootstrap 自动合并保全双方独立方法变更，
+保持原 32 方法；libc 通过精确库 hash/version 区分两个 errno 合同，未接受版本范围
+或二选一结果。Finality C 和 Clock 的专用 ELF checker 只增加各自明确列出的两个 import，
+其余固定 checker AST 保留。静态保全不能替代实际测试。
+
+新增 Commitment、Automatic Replay、Log Append、Clock 的原完整方法分别为 6、7、6、6，
+共 25 项；本合成提交尚未运行这些方法。前三条比较/读回路径仍需明确的 current-lock、
+current source 和持久 V2 合同迁移：不能把历史 Serde229/JSON149 资格重标为当前230/157。
+Clock 的 std-only 原参考与这些依赖迁移分开。Automatic Replay 仍只覆盖参数 guards 和
+完整 replay prefix，未覆盖共享锁、inode、时间、append、sync、重启恢复和完整自动提交 owner。
+
+SQLite 新的 1710 文件冻结参考仍绑定历史 Cargo.lock，其 current fence 会正确拒绝本候选
+的当前锁。历史 archive、manifest、Git tree、witness 和旧 profile 必须原样保留；
+需要独立 current-profile 来源、完整物化构建和读回合同，并保持原两个正常比较入口、
+24 项底层原测试、160 秒预算及业务断言。局部 SQLite 源相同不能推出传递依赖或外部构建等价。
+
+后续资格须在包含所需迁移的最终固定提交上重新记录源前后、完整 argv、原始 stdout/stderr
+和真实终态。25 项新 Worker、17 项 libc profile、原 History/SQLite、完整 Finality、
+Bootstrap32、来源与 Cargo 门各有独立验收。完整 general-worker 仍受原 1200 秒总预算
+和全部原 case 限制；不得通过延时、删语料、替换 oracle 或把独立 PASS 相加来宣称分区通过。
+上游 b1f 完整 Worker FAIL、5c728 的 1200 秒 timeout 和 60 秒 case failures 均保留。
+本轮376c源上的32模块39方法等已完成观察继续只归其原提交；不改标为本合成结果。
+九项全项目门、Worker/Node 生产接线、PoN 和模型进化闭环仍开放。

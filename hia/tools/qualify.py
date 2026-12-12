@@ -114,7 +114,12 @@ def sources():
               ROOT / "hia/src/state/INTEGER_FACTOR_BINDING.md",
               ROOT / "hia/src/types/RELAY_AUTH_HISTORY.md"]
     paths += [ROOT / "hia/tools/WORKER_SUITE_PROCESSES.md"]
-    paths += [ROOT / "hia/src/worker_agent/workflow_templates.md"]
+    paths += [ROOT / "hia/tests/fixtures/sqlite_owner_stat_original.tar.xz",
+              ROOT / "hia/tests/fixtures/ORIGINAL_REFERENCE_REPAIR.md"]
+    paths += [ROOT / "hia/src/worker_agent/workflow_templates.md",
+              ROOT / "hia/src/worker_agent/commitment_hash.md",
+              ROOT / "hia/src/worker_agent/automatic_submission_replay.md",
+              ROOT / "hia/src/worker_agent/clock_millis.md"]
     paths += [
         ROOT / "hia/platform/worker_journal_ack_encode/abi.md",
         ROOT / "hia/platform/worker_journal_log_encode/abi.md",

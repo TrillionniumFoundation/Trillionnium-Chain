@@ -1,0 +1,11 @@
+{
+  "status": "INCOMPLETE",
+  "cause": "executor transport disconnected and recovery timed out; no terminal receipt",
+  "actual_completed_ok_lines": 42,
+  "actual_failure_lines": [
+    "test_live_release_sqlite_moves_only_the_measured_general_c_modules (hia.tests.test_component_partition.ComponentPartitions.test_live_release_sqlite_moves_only_the_measured_general_c_modules) ... FAIL",
+    "test_worker_shared_install_keeps_four_methods_and_all_nested_proof (hia.tests.test_component_partition.ComponentPartitions.test_worker_shared_install_keeps_four_methods_and_all_nested_proof) ... FAIL"
+  ],
+  "full_suite_pass_claimed": false,
+  "matching_test_processes_remaining": []
+}

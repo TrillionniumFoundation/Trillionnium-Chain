@@ -1,5 +1,59 @@
 # HIA native implementation
 
+## Real clock and complete u128 conversion, 2026-12-12
+
+The [native clock owner](platform/worker_clock/README.md) acquires actual GNU/Linux
+CLOCK_REALTIME once and delegates the complete conversion to genuine HIA. Its
+six-method full suite passed actual Rust 1.95 comparisons, both native backends,
+C11/C++17 callers, live time and actual ABI fault/recovery observations in
+20.046 seconds, with 4845 source inputs unchanged. Original clock failure panics;
+the private explicit errno refusal does not qualify panic/unwind equivalence.
+
+The complete 5c728b9 Worker campaign reached the unchanged 1200-second deadline.
+Snapshot parsing and log append capacity initialization hit their original
+60-second case limits. All failed and unstarted observations remain retained;
+this isolated clock PASS does not reclassify that complete campaign.
+
+Inventory: 556 kernels, 181 foundations, 976 HIA sources; all 26 original packages
+remain, no retirement is accepted and all nine global gates stay open.
+
+## Complete private automatic replay, 2026-12-12
+
+The genuine HIA [automatic replay component](src/worker_agent/automatic_submission_replay.md)
+executes argument admission and the complete retained-record loop. All records
+are decoded before the private decision is published, retaining full 64 MiB,
+100001-record and late-error behavior without an added row cap. The actual
+seven-method original/native comparison passed with 6951 source inputs unchanged.
+Filesystem ownership and the clock/new-record durability tail remain separate.
+
+Inventory: 555 kernels, 180 foundations, 974 HIA sources; all 26 original packages
+remain, no retirement is accepted and all nine global gates stay open. The next
+complete committed-source campaign retains all original tests, 37 external groups
+and the 1200-second Worker budget.
+
+## Complete commitment hashing, event append and exact platform profiles, 2026-12-12
+
+The genuine HIA commitment kernel streams the original decimal task/string
+framing into SHA-256 and lowercase hexadecimal output. Complete event and
+progress append compose real HIA serializers with the admitted journal owner,
+preserving full original byte/record limits and filesystem ordering. Both
+six-method isolated suites passed actual Rust 1.95.0 comparisons; ordinary C/C++
+clients and retained capacity observations remain available in the
+[qualification record](qualification/worker-journal-composition-20261212/README.md).
+
+Exact reviewed libc profiles repair directory-construction error precedence
+without accepting alternative outcomes in one run. Historical SQLite originals
+remain pinned to their complete 1710-file tree, while current SQLite/Cargo inputs
+retain independent guards. The finality C platform profile preserves compiler
+hardening and every pinned ELF check while admitting its two checked-runtime
+imports. Full frozen-candidate execution remains separate from isolated results.
+
+Inventory: 554 kernels, 180 foundations, 973 HIA sources; 26 original Rust
+packages retained, zero retirements and nine global gates open. Private manual
+and automatic submission, time-dependent Ack append and complete Worker/Node
+integration remain work in progress. The 37 CI groups and 1200-second Worker
+budget are unchanged.
+
 ## Native snapshots, accepted-task queries and complete templates, 2026-12-12
 
 The ingress snapshot owner composes admitted raw reading, complete genuine HIA

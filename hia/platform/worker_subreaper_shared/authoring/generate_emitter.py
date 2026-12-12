@@ -6,11 +6,16 @@ import struct
 import subprocess
 import tempfile
 from hia.platform.worker_proc_identity.authoring.generate_emitter import MAIN, unique_values
+from hia.platform.worker_subreaper_install.libc_profile import current_profile
 
 HERE = Path(__file__).resolve().parents[1]
 PREFIX = 4096
 FROZEN_BYTES = 29038
 FROZEN_SHA256 = "b72117071f5a05597513d54613654eb60bed3e1fca87659d3d7626b533f8593c"
+FROZEN_SHA256_BY_PROFILE = {
+    "cleanup-errno": FROZEN_SHA256,
+    "construction-errno": "7c3592fb4ae87f0bf33e858fed688f1de8b972255189723a1a6291384bbf4ae6",
+}
 STATE = 36864
 IMAGE_BYTES = 40960
 ENTRY = 232
@@ -42,8 +47,11 @@ def assemble():
     return prefix.ljust(PREFIX,b"\0"), text
 
 
-def reference(frozen):
-    if len(frozen) != FROZEN_BYTES or hashlib.sha256(frozen).hexdigest() != FROZEN_SHA256:
+def reference(frozen, *, profile=None):
+    selected = current_profile()["profile"] if profile is None else profile
+    if selected not in FROZEN_SHA256_BY_PROFILE:
+        raise ValueError("Unknown shared-install libc profile")
+    if len(frozen) != FROZEN_BYTES or hashlib.sha256(frozen).hexdigest() != FROZEN_SHA256_BY_PROFILE[selected]:
         raise ValueError("Exact existing native install image required")
     if frozen[176+0x6E8:176+0x6F0] != bytes.fromhex("418b842400020000"):
         raise ValueError("Frozen publication bridge instruction changed")

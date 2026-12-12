@@ -12,6 +12,7 @@ import struct
 import threading
 import time
 from hia.platform.worker_subreaper_shared import contract
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_process
 
 LIBC=ctypes.CDLL(None,use_errno=True)
 LIBC.mmap.restype=ctypes.c_void_p
@@ -40,7 +41,7 @@ def sealed(raw,label):
 class Native:
     def __init__(self,path):
         raw=Path(path).read_bytes();contract.inspect_image(raw)
-        self.fd=sealed(raw,'trnm-shared-install-'+contract.IMAGE_SHA256)
+        self.fd=sealed(raw,'trnm-shared-install-'+contract.digest(raw))
         self.base=LIBC.mmap(None,len(raw),3,2,self.fd,0)
         require(self.base not in (None,2**64-1),'Actual private ELF mapping failed')
         require(LIBC.mprotect(self.base,contract.STATE,5)==0,'Actual RX code permission failed')
@@ -238,7 +239,9 @@ def concurrent(owner,count,worker_ids,fault=None):
 
 def run(backend,artifact,original_sha256,scenario,directory):
     directory=Path(directory);directory.mkdir(parents=True)
+    selected_libc=current_profile()
     owner=Native(artifact) if backend=='native' else Original(artifact,original_sha256)
+    require_process(os.getpid(),selected_libc)
     before=fd_names();worker_ids=[];phases=[]
     signal.signal(signal.SIGALRM,lambda *_:os._exit(124));signal.setitimer(signal.ITIMER_REAL,20)
     pause=ActualSetPause(owner,worker_ids,13 if scenario in ('failed-set','failed-cache-fork') else 0)
@@ -291,7 +294,9 @@ def run(backend,artifact,original_sha256,scenario,directory):
             values.append({'index':row['index'],'tid':row['tid'],'raw':name,'observation':fields(row['raw']),
                            'fault_hex':row['fault_hex'],'lifetime':row['lifetime']})
         summary.append({'name':phase,'rows':values})
+    require_process(os.getpid(),selected_libc)
     report={'status':'PASS','backend':backend,'scenario':scenario,'phases':summary,'before_fds':before,
+            'libc_profile':selected_libc,
             'after_fds':after,'actual_set_pause':pause.events,'initial_filter_hex':pause.filter_raw.hex(),
             'pid':os.getpid(),'mapping':owner.mapping,'fork':fork_receipt,
             'owned_result_lifetimes_checked':backend=='native','business_outcomes_supplied_by_host':False,

@@ -9,6 +9,7 @@ import time
 from hia.platform.build import new_output
 from hia.platform.worker_proc_identity.build import TOOLS, instructions, run_tool
 from hia.platform.worker_subreaper_install.build import build as build_frozen
+from hia.platform.worker_subreaper_install.libc_profile import current_profile, require_current, PROFILES
 from hia.platform.worker_subreaper_shared import contract
 from hia.platform.worker_subreaper_shared.authoring.generate_emitter import reference, generate
 from hia.tests.native_support import NativeModule
@@ -60,6 +61,7 @@ def held_producer(out,wire,compiler):
 
 def build(output):
     out=new_output(Path(output)); pinned_toolchain()
+    selected_libc=current_profile()
     actual={p.relative_to(HERE).as_posix() for p in HERE.rglob('*')
             if p.is_file() and '__pycache__' not in p.parts}
     if actual!=set(contract.OWN_FILES):raise ValueError('Shared owner source roster differs')
@@ -75,8 +77,10 @@ def build(output):
         raise ValueError("Reviewed complete shared installation source changed")
     if (HERE/'emitter.hepta').read_bytes()!=generate():raise ValueError("Source-owned HIA emitter differs")
     frozen_paths,frozen_proof=build_frozen(out/'frozen-install')
+    if frozen_proof.get('libc_profile')!=selected_libc:raise ValueError('Shared installation dependency libc profile changed')
+    frozen_profiles={name:frozen_paths[name+'-worker-install'].read_bytes() for name in PROFILES}
     frozen=frozen_paths['worker-install'].read_bytes()
-    expected,body=reference(frozen)
+    expected,body=reference(frozen,profile=selected_libc['profile'])
     if (len(body),contract.digest(body))!=(contract.BODY_BYTES,contract.BODY_SHA256):
         raise ValueError("Reviewed shared Once instructions changed")
     if [i for i,(a,b) in enumerate(zip(frozen,expected[4096:4096+len(frozen)],strict=True)) if a!=b]!=[176+0x6E8]:
@@ -89,17 +93,33 @@ def build(output):
     for name,offset in contract.ENTRIES.items():
         matches=[line.split() for line in symbols.splitlines() if line.split()[-1:]==['shared_'+name]]
         if len(matches)!=1 or int(matches[0][1],16)!=offset-232:raise ValueError("Shared callable entry changed")
-    calls=[]
-    def capture(name,args,result):
-        directory=out/'emitter-calls'/name;directory.mkdir(parents=True)
+    calls=[];profile_calls=[];images={};profile_images={}
+    def capture(name,args,result,*,profile=False):
+        directory=out/('emitter-profile-calls' if profile else 'emitter-calls')/name;directory.mkdir(parents=True)
         for index,label in enumerate(('request','output','scratch')):
             (directory/(label+'.before.raw')).write_bytes(args[index])
             (directory/(label+'.after.raw')).write_bytes(result.arguments[index])
         row={'name':name,'status':result.status,'process_exit_code':result.returncode,
              'abi_status':result.abi_status,'value':result.value,'stderr':result.stderr}
-        save_json(directory/'receipt.json',row);calls.append(row)
+        save_json(directory/'receipt.json',row)
+        (profile_calls if profile else calls).append(row)
     payload=contract.REQUEST+frozen
     with NativeModule(HERE/'emitter.hepta',byte_exports=('f0',),backend='selfhost') as emitter:
+        for profile_name in PROFILES:
+            variant_frozen=frozen_profiles[profile_name]
+            variant_expected,variant_body=reference(variant_frozen,profile=profile_name)
+            if variant_body!=body:raise ValueError('Shared profile changed the Once adapter')
+            variant_payload=contract.REQUEST+variant_frozen
+            variant_args=[variant_payload,b'\xa5'*(contract.IMAGE_BYTES+17),b'canary']
+            variant_result=emitter.call('f0',variant_args).require_returned()
+            if (variant_result.abi_status,variant_result.value,variant_result.arguments)!=(
+                    0,contract.IMAGE_BYTES,[variant_payload,variant_expected+b'\xa5'*17,b'canary']):
+                raise ValueError('Actual HIA shared profile image differs from complete independent construction')
+            capture(profile_name,variant_args,variant_result,profile=True)
+            variant=variant_result.arguments[1][:contract.IMAGE_BYTES]
+            elf=contract.inspect_image(variant,profile=profile_name)
+            images[profile_name]=variant
+            profile_images[profile_name]={'bytes':len(variant),'sha256':contract.digest(variant),'elf':elf}
         args=[payload,b'\xa5'*(contract.IMAGE_BYTES+17),b'canary']
         result=emitter.call('f0',args).require_returned()
         if (result.abi_status,result.value,result.arguments)!=(0,contract.IMAGE_BYTES,[payload,expected+b'\xa5'*17,b'canary']):
@@ -155,12 +175,17 @@ def build(output):
         raise ValueError("Shared build inspection tool changed")
     if contract.digest(compiler.read_bytes())!=contract.COMPILER_SHA256:raise ValueError("Native compiler changed")
     if contract.digest(linker.read_bytes())!=linker_hash:raise ValueError('Native linker changed during actual construction')
-    profile=contract.inspect_image(image)
+    require_current(selected_libc)
+    profile=contract.inspect_image(image,profile=selected_libc['profile'])
+    if image!=images[selected_libc['profile']]:raise ValueError('Selected shared profile emission changed')
+    for profile_name,variant in images.items():
+        variant_path=out/(profile_name+'.elf');variant_path.write_bytes(variant);variant_path.chmod(0o500)
     path=out/'worker-subreaper-shared.elf';path.write_bytes(image);path.chmod(0o500)
     proof={'schema':'trnm.worker-subreaper-shared-build.v1','status':'PASS',
            'artifact':{'bytes':len(image),'sha256':contract.digest(image),'elf':profile},'entries':contract.ENTRIES,
+           'libc_profile':selected_libc,'profile_images':profile_images,'profile_emitter_calls':profile_calls,
            'source_inputs':captured,'source_after':captured.copy(),'build_tools_sha256':tools,
-           'frozen_install':frozen_proof,'frozen_image_sha256':contract.FROZEN_SHA256,
+           'frozen_install':frozen_proof,'frozen_image_sha256':contract.frozen_sha256(selected_libc['profile']),
            'frozen_derivation':[{'offset':176+0x6E8,'old_hex':'41','new_hex':'c3'}],
            'emitter':receipt,'emitter_object':object_receipt,'compiler_invocation':producer,
            'link':link,'emitter_calls':calls,'runtime_host_business_proxy':False,'runtime_host_language':False,

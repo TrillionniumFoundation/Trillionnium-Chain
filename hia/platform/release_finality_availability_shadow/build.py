@@ -22,7 +22,7 @@ class LinkedAvailability(NativeModule):
     def __init__(self, backend):
         check_platform_environment(os.environ)
         pinned_toolchain()
-        from hepta.elf_shared_abi import inspect_owned_shared_elf
+        from hia.platform.release_finality_shadow.c_platform_elf_profile import inspect_owned_shared_elf
         from hepta.object_symbols import inspect_object_symbols
         if backend not in ("direct", "selfhost"):
             raise ValueError("Unsupported backend")
@@ -35,7 +35,9 @@ class LinkedAvailability(NativeModule):
                                   "returns": ["u32"]}}
         try:
             paths, units, unit_build_receipts = [], {}, {}
-            bridge_inputs = {name: sha((HERE / name).read_bytes()) for name in ("bridge.c", "exports.map")}
+            source_paths = (HERE / "bridge.c", HERE / "exports.map", Path(__file__).resolve(),
+                            HERE.parent / "release_finality_shadow/c_platform_elf_profile.py")
+            bridge_inputs = {str(path): sha(path.read_bytes()) for path in source_paths}
             for name, stem in UNITS.items():
                 obj, bound = root/f"{stem}.o", root/f"{stem}.bound.o"
                 options = ({"compiler": os.environ.get("HIA_NATIVE_COMPILER"),
@@ -71,11 +73,12 @@ class LinkedAvailability(NativeModule):
                 paths.append(bound)
             bridge = root/"bridge.o"
             command(["/usr/bin/cc", "-std=c17", "-O2", "-Wall", "-Wextra", "-Werror",
+                     "-U_FORTIFY_SOURCE", "-D_FORTIFY_SOURCE=3", "-fstack-protector-strong",
                      "-fPIC", "-fvisibility=hidden", "-fno-ident", "-c", HERE/"bridge.c",
                      "-o", bridge])
             imports = inspect_object_symbols(bridge.read_bytes(), "ELF64", 62)
             if (imports["defined"] != {ENTRY} or not set(UNITS) <= imports["undefined"]
-                    or not imports["undefined"] <= set(UNITS)|{"calloc","free","memcpy"}):
+                    or not imports["undefined"] <= set(UNITS)|{"calloc","free","memcpy","__memcpy_chk","__stack_chk_fail"}):
                 raise ValueError("Bridge did not bind exact native stages")
             command(["/usr/bin/ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z", "noexecstack",
                      "-z", "relro", "-z", "now", "--build-id=none", "--hash-style=both",
@@ -83,10 +86,11 @@ class LinkedAvailability(NativeModule):
                      "-lc", "-o", self.library])
             image = self.library.read_bytes()
             self.artifact_sha256 = sha(image)
-            if {name: sha((HERE / name).read_bytes()) for name in bridge_inputs} != bridge_inputs:
+            if {str(path): sha(path.read_bytes()) for path in source_paths} != bridge_inputs:
                 raise ValueError("Link inputs changed")
             self.receipt = {"schema": "trnm.hia.release-finality-availability-linked.v1",
                             "scope": "qualification-only", "backend": backend,
+                            "dynamic_profile": "trnm.finality-c-platform-elf.v1",
                             "bridge_inputs": bridge_inputs, "units": units,
                             "unit_build_receipts": unit_build_receipts,
                             "artifact_sha256": self.artifact_sha256,

@@ -32,7 +32,7 @@ class LinkedShadow(NativeModule):
         from hia.tools.toolchain import pinned_toolchain
         check_platform_environment(os.environ)
         pinned_toolchain()
-        from hepta.elf_shared_abi import inspect_owned_shared_elf
+        from hia.platform.release_finality_shadow.c_platform_elf_profile import inspect_owned_shared_elf
         from hepta.object_symbols import inspect_object_symbols
 
         if backend not in ("direct", "selfhost"):
@@ -48,7 +48,8 @@ class LinkedShadow(NativeModule):
         hashes = {n: sha(p.read_bytes()) for n, p in tools.items()}
         glue = HERE / "bridge.c"
         exports = HERE / "exports.map"
-        source_hashes = {p.name: sha(p.read_bytes()) for p in (glue, exports)}
+        source_paths = (glue, exports, Path(__file__).resolve(), HERE / "c_platform_elf_profile.py")
+        source_hashes = {p.name: sha(p.read_bytes()) for p in source_paths}
         try:
             entries, objects, unit_build_receipts = {}, [], {}
             for phase, stem in UNITS.items():
@@ -94,6 +95,7 @@ class LinkedShadow(NativeModule):
 
             bridge = out / "bridge.o"
             command([tools["cc"], "-std=c17", "-O2", "-Wall", "-Wextra", "-Werror",
+                     "-U_FORTIFY_SOURCE", "-D_FORTIFY_SOURCE=3", "-fstack-protector-strong",
                      "-fPIC", "-fvisibility=hidden", "-fno-strict-aliasing",
                      "-fno-ident", "-c", glue, "-o", bridge])
             # The reviewed C stage bridge must import the actual two phase symbols.
@@ -102,7 +104,7 @@ class LinkedShadow(NativeModule):
             owner = inspect_object_symbols(bridge_raw, "ELF64", 62)
             expected = {item["symbol"] for item in entries.values()}
             if (owner["defined"] != {ENTRY} or not expected <= owner["undefined"]
-                    or not owner["undefined"] <= expected | {"calloc", "free", "memcpy"}):
+                    or not owner["undefined"] <= expected | {"calloc", "free", "memcpy", "__memcpy_chk", "__stack_chk_fail"}):
                 raise ValueError("Unexpected qualification bridge object surface")
             bridge_symbols = {key: sorted(values) for key, values in owner.items()}
 
@@ -111,12 +113,13 @@ class LinkedShadow(NativeModule):
                      "--version-script=" + str(exports), bridge, *objects, "-lc", "-o", self.library])
             image = self.library.read_bytes()
             dynamic = inspect_owned_shared_elf(image, (ENTRY,))
-            if ({p.name: sha(p.read_bytes()) for p in (glue, exports)} != source_hashes
+            if ({p.name: sha(p.read_bytes()) for p in source_paths} != source_hashes
                     or {n: sha(p.read_bytes()) for n, p in tools.items()} != hashes):
                 raise ValueError("Link inputs changed")
             self.artifact_sha256 = sha(image)
             self.receipt = {"schema": "trnm.hia.release-finality-shadow-linked.v1", "scope": "qualification-only",
                             "backend": backend, "bridge_language": "C", "bridge_inputs": source_hashes,
+                            "dynamic_profile": "trnm.finality-c-platform-elf.v1",
                             "bridge_object_sha256": bridge_sha256,
                             "bridge_symbols": bridge_symbols, "platform_tools": hashes,
                             "units": entries, "unit_build_receipts": unit_build_receipts,

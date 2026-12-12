@@ -34,3 +34,8 @@ Rust reader and proves the existing two-phase preparation cannot emit a
 candidate on the same two compound controls. It also covers an earlier
 Canonical refusal, a shape failure, good availability plus corrupt commit,
 and conservative Unknown with a non-object commit.
+
+The C bridge retains explicit fortification and stack protection and uses the
+[narrow finality C runtime profile](../release_finality_shadow/README.md#checked-c-runtime-profile).
+Only the compiler's two checked-memory/fatal libc imports are added. All
+original HIA phase-symbol, machine-text, loader and public-export checks remain.

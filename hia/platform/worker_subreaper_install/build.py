@@ -12,6 +12,7 @@ from hia.platform.build import inspect_executable, new_output
 from hia.platform.worker_proc_identity.build import (
     TOOLS, build as build_reader, instructions, run_tool,
 )
+from hia.platform.worker_subreaper_install.libc_profile import PROFILES, current_profile, require_current
 from hia.tests.native_support import NativeModule
 from hia.tools.toolchain import HIA_ROOT
 
@@ -19,8 +20,18 @@ HERE = Path(__file__).resolve().parent
 PREFIX = 4096
 READER_BYTES = 24942
 READER_SHA256 = "e1fb21ee2ce1a0041e1bbbecd3f5d14a9171509dc16cd5a945d0599fc177da36"
-ASSEMBLY_SHA256 = "336fbe958ce2c758345520218a5175ced2d7e3f1a24d6d9ae6813e05ef8d1862"
+ASSEMBLY_SHA256 = "aa7a7165e7185d741c12191eb96023f6bcdf1f4d0c9eb51f14e6c792f722dc95"
 ADAPTER_SHA256 = "a3ba109f955041209343605259f89db533295a51c7b3c2660e654ed401162f38"
+ADAPTER_SHA256_BY_PROFILE = {
+    "cleanup-errno": ADAPTER_SHA256,
+    "construction-errno": "d75ef11df20a900c35d97a40ed3450f693a5a3145fe45947cf4aed4445d85d32",
+}
+IMAGE_SHA256_BY_PROFILE = {
+    "cleanup-errno": ("b72117071f5a05597513d54613654eb60bed3e1fca87659d3d7626b533f8593c",
+                      "ea2d3de77fc667bb6f1f914cf480cbfb512e8b4569c68d3150127d1be8a55949"),
+    "construction-errno": ("7c3592fb4ae87f0bf33e858fed688f1de8b972255189723a1a6291384bbf4ae6",
+                           "7a9e85f05d3f95c650769ee01be11a45d5919ee5856c7273da9c6025cae95565"),
+}
 ADAPTER_BYTES = 3260
 CODE_BYTES = 0xC8C
 BRIDGE_AT = 176 + 0x26E
@@ -38,6 +49,7 @@ SYSCALLS = (0x35, 0x5F, 0x19E, 0x1C4, 0x228, 0x250, 0x31C, 0x34C,
 CALLS = ((0x292, 0x10CA), (0x36F, 0x4D7), (0x3DD, FILE_GUARD_TARGET), (0x46D, 0x4D7))
 BUILD_INPUTS = (
     "platform/worker_subreaper_install/build.py",
+    "platform/worker_subreaper_install/libc_profile.py",
     "platform/worker_subreaper_install/abi.json",
     "platform/worker_subreaper_install/README.md",
     "platform/worker_subreaper_install/adapter_linux_x64.S",
@@ -50,12 +62,15 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def reference(directory):
+def reference(directory, *, profile="cleanup-errno"):
     source = HERE / "adapter_linux_x64.S"
     if digest(source.read_bytes()) != ASSEMBLY_SHA256:
         raise ValueError("Reviewed install adapter source changed")
     obj, text = directory / "install-reference.o", directory / "install-reference.text"
-    if run_tool("as", "--64", source, "-o", obj):
+    if profile not in PROFILES:
+        raise ValueError("Unknown install construction profile")
+    if run_tool("as", "--64", "--defsym", "PRESERVE_CONSTRUCTION_ERRNO="
+                + str(int(profile == "construction-errno")), source, "-o", obj):
         raise ValueError("Unexpected install reference assembler output")
     if b"There are no relocations" not in run_tool("readelf", "-rW", obj):
         raise ValueError("Install reference contains unresolved relocations")
@@ -67,7 +82,7 @@ def reference(directory):
     sites = tuple(at for at, op, _ in executable_rows if op == "syscall")
     calls = tuple((at, int(target, 16)) for at, op, target in executable_rows if op == "call")
     if ((len(raw), digest(raw), sites, calls) !=
-            (ADAPTER_BYTES, ADAPTER_SHA256, SYSCALLS, CALLS)
+            (ADAPTER_BYTES, ADAPTER_SHA256_BY_PROFILE[profile], SYSCALLS, CALLS)
             or raw[0x28E:0x292] != bytes.fromhex("4883ec08")
             or raw[0x297:0x29B] != bytes.fromhex("4883c408")
             or raw[CODE_BYTES:] != b"/proc/self/task\0" + b"w) \xff" + bytes(12)
@@ -118,6 +133,7 @@ def bridge_reader(frozen):
 
 def build(output, *, with_qualification=False):
     output = new_output(Path(output))
+    selected_libc = current_profile()
     sources = {}
     for name in BUILD_INPUTS:
         path = HIA_ROOT / name
@@ -146,26 +162,33 @@ def build(output, *, with_qualification=False):
             or at[0x2AF] != ("syscall", "") or at[0x2B9] != ("ret", "")):
         raise ValueError("Derived File close does not call the private guard before original close")
     (output / "bridged-reader.disassembly.txt").write_text(decoded)
-    prefix = reference(output)
+    prefixes = {}
+    for profile_name in PROFILES:
+        directory = output / profile_name
+        directory.mkdir()
+        prefixes[profile_name] = reference(directory, profile=profile_name)
     size = PREFIX + READER_BYTES
     paths, artifacts, images = {}, {}, {}
     with NativeModule(HERE / "emitter.hepta", byte_exports=("f0",), backend="selfhost") as emitter:
-        for mode in range(1 + int(with_qualification)):
-            payload = struct.pack("<QQ", mode, READER_BYTES) + frozen
-            args = [payload, b"\xa5" * (size + 17), b"preserved"]
-            result = emitter.call("f0", args).require_returned()
-            expected = bytearray(prefix)
-            struct.pack_into("<Q", expected, 24, 0x4000B0 + 4 * mode)
-            struct.pack_into("<QQ", expected, 96, size, size)
-            image = result.arguments[1][:size]
-            if ((result.abi_status, result.value) != (0, size)
-                    or result.arguments != [payload, bytes(expected) + bytes(bridged) + b"\xa5"*17,
-                                            b"preserved"]):
-                raise ValueError("Native HIA install emitter differs from the source-bound graph")
-            label = "install-qualification" if mode else "worker-install"
-            profile = inspect_install(image, bool(mode))
-            images[label] = image
-            artifacts[label] = {"sha256": digest(image), "bytes": size, "elf": profile}
+        for profile_name, settings in PROFILES.items():
+            for mode in range(1 + int(with_qualification)):
+                payload = struct.pack("<QQ", settings["mode"] + mode, READER_BYTES) + frozen
+                args = [payload, b"\xa5" * (size + 17), b"preserved"]
+                result = emitter.call("f0", args).require_returned()
+                expected = bytearray(prefixes[profile_name])
+                struct.pack_into("<Q", expected, 24, 0x4000B0 + 4 * mode)
+                struct.pack_into("<QQ", expected, 96, size, size)
+                image = result.arguments[1][:size]
+                if ((result.abi_status, result.value) != (0, size)
+                        or result.arguments != [payload, bytes(expected) + bytes(bridged) + b"\xa5"*17,
+                                                b"preserved"]):
+                    raise ValueError("Native HIA install emitter differs from the source-bound graph")
+                if digest(image) != IMAGE_SHA256_BY_PROFILE[profile_name][mode]:
+                    raise ValueError("Reviewed install image differs for selected libc profile")
+                label = profile_name + ("-install-qualification" if mode else "-worker-install")
+                profile = inspect_install(image, bool(mode))
+                images[label] = image
+                artifacts[label] = {"sha256": digest(image), "bytes": size, "elf": profile}
         valid = struct.pack("<QQ", 0, READER_BYTES) + frozen
         negatives = ((b"", size), (bytes(16), size), (valid[:-1], size),
                      (valid+b"x", size), (valid, size-1),
@@ -185,6 +208,10 @@ def build(output, *, with_qualification=False):
         if path in sources and sources[path] != row["sha256"]:
             raise ValueError("Install source changed between native build stages")
         sources[path] = row["sha256"]
+    require_current(selected_libc)
+    for label in ("worker-install", "install-qualification")[:1 + int(with_qualification)]:
+        images[label] = images[selected_libc["profile"] + "-" + label]
+        artifacts[label] = artifacts[selected_libc["profile"] + "-" + label]
     differences = []
     if with_qualification:
         differences = [i for i, (a, b) in enumerate(zip(images["worker-install"],
@@ -206,7 +233,10 @@ def build(output, *, with_qualification=False):
         "artifacts": artifacts, "backend": "selfhost-only", "reader_build": reader_proof,
         "emitter_receipt": receipt,
         "source_inputs": {str(path.relative_to(HIA_ROOT)): value for path, value in sources.items()},
-        "build_tools_sha256": tools, "adapter_sha256": ADAPTER_SHA256,
+        "build_tools_sha256": tools, "adapter_sha256": ADAPTER_SHA256_BY_PROFILE[selected_libc["profile"]],
+        "libc_profile": selected_libc, "profile_images": {name: {label: artifacts[name + "-" + label]
+                                  for label in ("worker-install", "install-qualification")[:1 + int(with_qualification)]}
+                           for name in PROFILES},
         "reader_original_sha256": READER_SHA256, "bridged_reader_sha256": digest(bridged),
         "reader_patches": [{"reader_image_offset": offset, "adapter_offset": offset-176,
                             "new_image_offset": PREFIX + offset,
