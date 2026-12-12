@@ -13,6 +13,7 @@ from hia.platform.worker_journal_append import build as append_build
 from hia.platform.worker_journal_append import contract as append_contract
 from hia.platform.worker_journal_log_encode import build as encoder_build
 from hia.platform.worker_journal_next_task.contract import verify_renamed_object
+from hia.platform.worker_journal_next_task import dependency_profile as current_graph
 from hia.platform.worker_journal_write.contract import elf
 from hia.tests.native_support import NativeModule
 from hia.tools.toolchain import HIA_ROOT, pinned_toolchain
@@ -75,6 +76,7 @@ def inspect_product(path, objects, reader):
 def build(output):
     out = new_output(Path(output))
     pinned_toolchain()
+    current_profile = current_graph.require_current_locks(ROOT)
     before = sources()
     save(out / "source-before.json", before)
     for name in before:
@@ -159,7 +161,10 @@ def build(output):
     after = sources()
     save(out / "source-after.json", after)
     require(after == before, "Log append source changed during construction")
-    proof = {"schema": "trnm.worker-journal-log-append-build.v1", "status": "PASS",
+    require(current_graph.require_current_locks(ROOT) == current_profile,
+            "Current log append dependency profile changed")
+    proof = {"schema": "trnm.worker-journal-log-append-build.v2", "status": "PASS",
+             "dependency_profile": current_profile,
              "source_inputs": before, "source_after": after, "append": append_proof,
              "encoder": encoder_proof, "encoder_rename": rename, "constructor_calls": calls,
              "adapter_object": identity(out / "adapter.o"), "artifact": identity(target), "inspection": inspection,

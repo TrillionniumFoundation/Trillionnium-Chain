@@ -24,7 +24,8 @@ if str(ROOT) not in sys.path:
 from hia.tests.native_support import NativeModule
 from hia.tests.test_worker_commitment_hash import run_retained, save
 from hia.tests.test_worker_workflow_templates import expected as template
-from hia.tests.worker_automatic_submission_replay_original import PINS, compile_original, fixture_source
+from hia.tests.worker_automatic_submission_replay_original import (
+    PINS, compile_original, fixture_source, verify_original_current, CURRENT_READERS, current_graph)
 from hia.tools.generate_worker_automatic_submission_replay import ALIASES, generate, generation_aliases
 
 SOURCE = ROOT / "hia/src/worker_agent/automatic_submission_replay.hepta"
@@ -268,6 +269,8 @@ class WorkerAutomaticSubmissionReplay(unittest.TestCase):
                  ROOT / "hia/tests/test_worker_audit_active_scope.py", ROOT / "hia/tests/original_locked_graph.py",
                  ROOT / "rust-toolchain.toml", ROOT / "trillionnium/Cargo.toml", ROOT / "trillionnium/Cargo.lock",
                  ROOT / "trillionnium/crates/trnm-worker-agent/Cargo.toml", *(ROOT / path for path in PINS)]
+        current = current_graph.capture(ROOT, "automatic-replay", CURRENT_READERS)
+        paths.extend(ROOT / name for name in current["source_inputs"])
         cls.source_before = {str(path.relative_to(ROOT)): digest(path.read_bytes()) for path in paths}
         cls.rows, cls.modules, cls.observations, cls.large_observations = vectors(), {}, [], {}
         cls.original = None
@@ -290,6 +293,8 @@ class WorkerAutomaticSubmissionReplay(unittest.TestCase):
         current = {name: digest((ROOT / name).read_bytes()) for name in cls.source_before}
         save(cls.directory / "source-after.json", current)
         save(cls.directory / "observations.json", {"cases": cls.observations,
+             "schema": "trnm.worker-automatic-replay-observations.v2",
+             "current_reference": current_graph.capture(ROOT, "automatic-replay", CURRENT_READERS),
              "large": list(cls.large_observations.values()), "source_unchanged": current == cls.source_before,
              "private_replay_decision_only": True, "complete_original_function_qualified": False,
              "whole_worker_native": False, "production_activation": False})
@@ -332,6 +337,9 @@ class WorkerAutomaticSubmissionReplay(unittest.TestCase):
     def original_binary(self):
         if type(self).original is None:
             type(self).original = compile_original(self.directory / "original")
+            checked = verify_original_current(self.directory / "original")
+            self.assertFalse(checked["native_code_executed_by_readback"])
+            save(self.directory / "original-readback.json", checked)
         return type(self).original
 
     def test_generated_sources_and_exact_composed_entries(self):
@@ -427,6 +435,23 @@ class WorkerAutomaticSubmissionReplay(unittest.TestCase):
                  "input_sha256": digest(row["raw"]), "status": status, "output_hex": output[8:].hex()})
 
     def test_source_guards_refuse_changed_originals_and_aliases(self):
+        self.original_binary()
+        retained = json.loads((self.directory / "original/receipt.json").read_bytes())
+        legacy = json.loads(json.dumps(retained))
+        legacy["schema"] = "trnm.worker-automatic-replay-prefix-original.v1"
+        with self.assertRaisesRegex(ValueError, "namespace"):
+            verify_original_current(self.directory / "original", override=legacy)
+        missing = {key: value for key, value in retained.items() if key != "current_reference"}
+        with self.assertRaisesRegex(ValueError, "source/profile"):
+            verify_original_current(self.directory / "original", override=missing)
+        stale = json.loads(json.dumps(retained))
+        stale["current_reference"]["workspace_lock_profile"]["crates"]["serde_json"]["version"] = "1.0.149"
+        with self.assertRaisesRegex(ValueError, "source/profile"):
+            verify_original_current(self.directory / "original", override=stale)
+        boolean_exit = json.loads(json.dumps(retained))
+        boolean_exit["commands"]["build"]["exit_code"] = False
+        with self.assertRaisesRegex(ValueError, "command receipt"):
+            verify_original_current(self.directory / "original", override=boolean_exit)
         driver, declarations = fixture_source()
         self.assertIn(declarations["argument_guards"], driver)
         self.assertIn(declarations["retained_replay_prefix"], driver)

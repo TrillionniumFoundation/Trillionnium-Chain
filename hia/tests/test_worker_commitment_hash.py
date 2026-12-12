@@ -26,13 +26,16 @@ if str(ROOT) not in sys.path:
 from hia.tests.native_support import NativeModule
 from hia.tests.original_locked_graph import project_original_lock
 from hia.tests.test_worker_audit_active_scope import active_block
+from hia.tests import worker_original_current_graph as current_graph
 from hia.tools.generate_worker_commitment_hash import generate
 from hia.tools.ml_dsa_original import check_environment
 
 SOURCE = ROOT / "hia/src/worker_agent/commitment_hash.hepta"
 ORIGINAL = ROOT / "trillionnium/crates/trnm-worker-agent/src/main.rs"
 ORIGINAL_SHA256 = "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
-LOCK_SHA256 = "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+LOCK_SHA256 = current_graph.LOCK_SHA256
+CURRENT_READERS = (Path(__file__).resolve(), ORIGINAL,
+                   ROOT / "hia/tests/test_worker_audit_active_scope.py", ROOT / "rust-toolchain.toml")
 TAG, MAX, SHA_LIMIT = b"WCMTH001", (1 << 64) - 1, (1 << 61) - 1
 FILL, SCRATCH, WORK_BYTES = b"\xa7", b"\x81", 1229
 NAME = "trnm-worker-commitment-original"
@@ -172,10 +175,7 @@ def registry_inputs(metadata, lock, directory):
     return result
 
 
-def original_fixture(directory):
-    directory = Path(directory)
-    directory.mkdir()
-    guard = check_environment(ROOT, os.environ)
+def original_source():
     main = ORIGINAL.read_bytes()
     if digest(main) != ORIGINAL_SHA256:
         raise AssertionError("Active original Worker main source changed")
@@ -208,13 +208,22 @@ fn main() -> io::Result<()> {
     output.flush()
 }
 '''
+    return main, body, driver
+
+
+def original_fixture(directory):
+    directory = Path(directory)
+    directory.mkdir()
+    guard = check_environment(ROOT, os.environ)
+    current = current_graph.capture(ROOT, "commitment", CURRENT_READERS)
+    current_graph.retain_sources(directory, ROOT, current)
+    main, body, driver = original_source()
     project = directory / "project"
     (project / "src").mkdir(parents=True)
     (project / "src/main.rs").write_bytes(driver)
     (project / "Cargo.toml").write_text(MANIFEST)
     (directory / "original-main.rs").write_bytes(main)
-    lock = project_original_lock((ROOT / "trillionnium/Cargo.lock").read_bytes(), LOCK_SHA256,
-                                 NAME, ("hex 0.4.3", "sha2 0.10.9"))
+    lock = current_graph.projected_lock(ROOT, NAME, "commitment")
     (project / "Cargo.lock").write_bytes(lock)
     tools = {name: Path(shutil.which(name)).resolve(strict=True) for name in ("rustc", "cargo")}
     if tools["rustc"].parent != tools["cargo"].parent:
@@ -223,6 +232,7 @@ fn main() -> io::Result<()> {
     if not versions.startswith(b"rustc 1.95.0 ") or b"host: x86_64-unknown-linux-gnu\n" not in versions:
         raise AssertionError("Actual pinned Rust 1.95 GNU compiler required")
     tool_hashes = {name: digest(path.read_bytes()) for name, path in tools.items()}
+    tool_inputs = current_graph.retain_tools(directory, tools)
     environment = {**os.environ, "CARGO_BUILD_JOBS": "2", "CARGO_INCREMENTAL": "0", "CARGO_NET_OFFLINE": "true"}
     raw, _ = run_retained(directory, "metadata", [tools["cargo"], "metadata", "--offline", "--locked",
                          "--format-version=1", "--manifest-path", project / "Cargo.toml"], env=environment)
@@ -249,7 +259,13 @@ fn main() -> io::Result<()> {
             or any(digest(path.read_bytes()) != tool_hashes[name] for name, path in tools.items())
             or not artifact.read_bytes().startswith(b"\x7fELF\x02\x01")):
         raise AssertionError("Original compilation source/tool interval changed")
-    save(directory / "receipt.json", {"schema": "trnm.worker-commitment-original.v1", "status": "PASS",
+    if current_graph.capture(ROOT, "commitment", CURRENT_READERS) != current:
+        raise AssertionError("Current commitment reference sources changed")
+    save(directory / "receipt.json", {"schema": "trnm.worker-commitment-original.v2", "status": "PASS",
+         "current_reference": current, "tools": tool_inputs,
+         "manifest": current_graph.identity(project / "Cargo.toml"),
+         "projected_lock": current_graph.identity(project / "Cargo.lock"),
+         "commands": current_graph.command_records(directory),
          "main_sha256": ORIGINAL_SHA256, "unchanged_function_sha256": digest(body),
          "unchanged_function_bytes": len(body), "driver_sha256": digest(driver),
          "full_lock_sha256": LOCK_SHA256, "projected_lock_sha256": digest(lock),
@@ -257,6 +273,21 @@ fn main() -> io::Result<()> {
          "registry": before, "artifact_sha256": digest(artifact.read_bytes()),
          "original_function_unchanged": True, "whole_original_workspace_tested": False})
     return artifact
+
+
+def verify_original_current(directory, *, override=None):
+    directory = Path(directory)
+    proof = json.loads((directory / "receipt.json").read_bytes()) if override is None else override
+    main, body, driver = original_source()
+    current_graph.require((directory / "original-main.rs").read_bytes() == main
+            and proof["main_sha256"] == ORIGINAL_SHA256
+            and proof["unchanged_function_sha256"] == digest(body)
+            and proof["unchanged_function_bytes"] == len(body)
+            and proof["original_function_unchanged"] is True
+            and proof["whole_original_workspace_tested"] is False,
+            "unchanged commitment original scope/source differs")
+    return current_graph.verify_build(directory, proof, root=ROOT, profile="commitment", readers=CURRENT_READERS,
+        schema="trnm.worker-commitment-original.v2", manifest=MANIFEST, driver=driver, name=NAME)
 
 
 def large_worker():
@@ -317,6 +348,8 @@ class WorkerCommitmentHash(unittest.TestCase):
                  ROOT / "hia/src/crypto/sha256_stream.hepta", ROOT / "rust-toolchain.toml",
                  ROOT / "trillionnium/Cargo.toml", ROOT / "trillionnium/Cargo.lock",
                  ROOT / "trillionnium/crates/trnm-worker-agent/Cargo.toml"]
+        current = current_graph.capture(ROOT, "commitment", CURRENT_READERS)
+        paths.extend(ROOT / name for name in current["source_inputs"])
         cls.source_before = {str(path.relative_to(ROOT)): digest(path.read_bytes()) for path in paths}
         save(cls.directory / "source-before.json", cls.source_before)
         cls.rows, cls.modules, cls.observations = vectors(), {}, []
@@ -333,6 +366,8 @@ class WorkerCommitmentHash(unittest.TestCase):
         current = {name: digest((ROOT / name).read_bytes()) for name in cls.source_before}
         save(cls.directory / "source-after.json", current)
         save(cls.directory / "observations.json", {"cases": cls.observations,
+             "schema": "trnm.worker-commitment-observations.v2",
+             "current_reference": current_graph.capture(ROOT, "commitment", CURRENT_READERS),
              "source_unchanged": current == cls.source_before, "whole_worker_native": False,
              "production_activation": False})
         if current != cls.source_before:
@@ -439,6 +474,26 @@ class WorkerCommitmentHash(unittest.TestCase):
 
     def test_unchanged_locked_original_matches_native(self):
         binary = original_fixture(self.directory / "original")
+        checked = verify_original_current(self.directory / "original")
+        save(self.directory / "original-readback.json", checked)
+        self.assertFalse(checked["native_code_executed_by_readback"])
+        retained = json.loads((self.directory / "original/receipt.json").read_bytes())
+        legacy = json.loads(json.dumps(retained))
+        legacy["schema"] = "trnm.worker-commitment-original.v1"
+        with self.assertRaisesRegex(ValueError, "namespace"):
+            verify_original_current(self.directory / "original", override=legacy)
+        missing = {key: value for key, value in retained.items() if key != "current_reference"}
+        with self.assertRaisesRegex(ValueError, "source/profile"):
+            verify_original_current(self.directory / "original", override=missing)
+        stale = json.loads(json.dumps(retained))
+        stale["current_reference"]["workspace_lock_profile"]["locks"]["trillionnium/Cargo.lock"]["sha256"] = \
+            "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+        with self.assertRaisesRegex(ValueError, "source/profile"):
+            verify_original_current(self.directory / "original", override=stale)
+        boolean_exit = json.loads(json.dumps(retained))
+        boolean_exit["commands"]["build"]["exit_code"] = False
+        with self.assertRaisesRegex(ValueError, "command receipt"):
+            verify_original_current(self.directory / "original", override=boolean_exit)
         rows = self.rows + large_vectors()
         raw = b"".join(frame(*row) for row in rows)
         binary_before = digest(binary.read_bytes())

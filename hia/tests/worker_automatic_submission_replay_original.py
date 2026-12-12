@@ -15,11 +15,12 @@ import tomllib
 from hia.tests.original_locked_graph import project_original_lock
 from hia.tests.test_worker_audit_active_scope import active_block
 from hia.tests.test_worker_commitment_hash import registry_inputs, run_retained, save
+from hia.tests import worker_original_current_graph as current_graph
 from hia.tools.ml_dsa_original import check_environment
 
 ROOT = Path(__file__).resolve().parents[2]
 NAME = "trnm-worker-automatic-replay-prefix-original"
-LOCK_SHA256 = "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+LOCK_SHA256 = current_graph.LOCK_SHA256
 PINS = {
     "trillionnium/crates/trnm-worker-agent/src/commit_salt.rs":
         "843b1139818ba54085c8fb8b775f05ba3a74722344f36d93b877a1f342b75b08",
@@ -28,7 +29,11 @@ PINS = {
     "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs":
         "4f77f09be956af006e3d240297b34dabdf2a0a5131f22c72bc0e2bfb47cda2e5",
 }
-PACKAGES = ("anyhow 1.0.103", "hex 0.4.3", "serde 1.0.229", "serde_json 1.0.149", "sha2 0.10.9")
+PACKAGES = ("anyhow 1.0.103", "hex 0.4.3", "serde 1.0.230", "serde_json 1.0.157", "sha2 0.10.9")
+CURRENT_READERS = (Path(__file__).resolve(), ROOT / "hia/tests/test_worker_commitment_hash.py",
+                   ROOT / "hia/tests/test_worker_automatic_submission_replay.py",
+                   ROOT / "hia/tests/test_worker_audit_active_scope.py", ROOT / "rust-toolchain.toml",
+                   *(ROOT / name for name in PINS))
 MANIFEST = '''[package]
 name="trnm-worker-automatic-replay-prefix-original"
 version="0.0.0"
@@ -38,8 +43,8 @@ publish=false
 [dependencies]
 anyhow="=1.0.103"
 hex="=0.4.3"
-serde={version="=1.0.229",features=["derive","alloc"]}
-serde_json="=1.0.149"
+serde={version="=1.0.230",features=["derive","alloc"]}
+serde_json="=1.0.157"
 sha2={version="=0.10.9",features=["asm"]}
 '''
 
@@ -165,6 +170,8 @@ def compile_original(directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     guard = check_environment(ROOT, os.environ)
+    current = current_graph.capture(ROOT, "automatic-replay", CURRENT_READERS)
+    current_graph.retain_sources(directory, ROOT, current)
     driver, declarations = fixture_source()
     project = directory / "project"
     (project / "src").mkdir(parents=True)
@@ -176,7 +183,8 @@ def compile_original(directory):
         (directory / ("original-" + Path(name).name)).write_bytes(raw)
     for name, raw in declarations.items():
         (directory / (name + ".rs.raw")).write_bytes(raw)
-    lock = project_original_lock((ROOT / "trillionnium/Cargo.lock").read_bytes(), LOCK_SHA256, NAME, PACKAGES)
+    require(PACKAGES == current_graph.PROFILES["automatic-replay"]["roots"], "Exact replay package roots differ")
+    lock = current_graph.projected_lock(ROOT, NAME, "automatic-replay")
     (project / "Cargo.lock").write_bytes(lock)
     tools = {name: Path(shutil.which(name)).resolve(strict=True) for name in ("rustc", "cargo")}
     require(tools["rustc"].parent == tools["cargo"].parent, "Original toolchain families differ")
@@ -184,6 +192,7 @@ def compile_original(directory):
     require(versions.startswith(b"rustc 1.95.0 ") and b"host: x86_64-unknown-linux-gnu\n" in versions,
             "Actual pinned Rust 1.95 GNU compiler required")
     tool_hashes = {name: digest(path.read_bytes()) for name, path in tools.items()}
+    tool_inputs = current_graph.retain_tools(directory, tools)
     environment = {**os.environ, "CARGO_BUILD_JOBS": "2", "CARGO_INCREMENTAL": "0", "CARGO_NET_OFFLINE": "true"}
     raw, _ = run_retained(directory, "metadata", [tools["cargo"], "metadata", "--offline", "--locked",
                          "--format-version=1", "--manifest-path", project / "Cargo.toml"], env=environment)
@@ -213,7 +222,13 @@ def compile_original(directory):
             and (project / "src/main.rs").read_bytes() == driver
             and all(digest(path.read_bytes()) == tool_hashes[name] for name, path in tools.items())
             and artifact.read_bytes().startswith(b"\x7fELF\x02\x01"), "Original compilation source/tool interval changed")
-    save(directory / "receipt.json", {"schema": "trnm.worker-automatic-replay-prefix-original.v1", "status": "PASS",
+    require(current_graph.capture(ROOT, "automatic-replay", CURRENT_READERS) == current,
+            "Current replay reference sources changed")
+    save(directory / "receipt.json", {"schema": "trnm.worker-automatic-replay-prefix-original.v2", "status": "PASS",
+         "current_reference": current, "tools": tool_inputs,
+         "manifest": current_graph.identity(project / "Cargo.toml"),
+         "projected_lock": current_graph.identity(project / "Cargo.lock"),
+         "commands": current_graph.command_records(directory),
          "source_sha256": PINS, "declarations": {name: {"bytes": len(raw), "sha256": digest(raw)}
                                                   for name, raw in declarations.items()},
          "driver_sha256": digest(driver), "full_lock_sha256": LOCK_SHA256,
@@ -222,3 +237,24 @@ def compile_original(directory):
          "unchanged_argument_guards_and_replay_prefix": True, "complete_original_function_qualified": False,
          "filesystem_clock_append_or_named_inode_qualified": False, "whole_original_workspace_tested": False})
     return artifact
+
+
+def verify_original_current(directory, *, override=None):
+    directory = Path(directory)
+    proof = json.loads((directory / "receipt.json").read_bytes()) if override is None else override
+    driver, declarations = fixture_source()
+    require(proof["source_sha256"] == PINS and proof["declarations"] == {
+            name: {"bytes": len(raw), "sha256": digest(raw)} for name, raw in declarations.items()},
+            "Exact replay source/declaration identities differ")
+    for name, expected in PINS.items():
+        raw = (ROOT / name).read_bytes()
+        require(digest(raw) == expected and (directory / ("original-" + Path(name).name)).read_bytes() == raw,
+                "Retained complete original source differs")
+    for name, raw in declarations.items():
+        require((directory / (name + ".rs.raw")).read_bytes() == raw, "Retained original declaration differs")
+    require(proof["unchanged_argument_guards_and_replay_prefix"] is True
+            and proof["complete_original_function_qualified"] is False
+            and proof["filesystem_clock_append_or_named_inode_qualified"] is False
+            and proof["whole_original_workspace_tested"] is False, "Original replay scope expanded")
+    return current_graph.verify_build(directory, proof, root=ROOT, profile="automatic-replay", readers=CURRENT_READERS,
+        schema="trnm.worker-automatic-replay-prefix-original.v2", manifest=MANIFEST, driver=driver, name=NAME)

@@ -4,7 +4,9 @@ import fcntl
 import hashlib
 import json
 import lzma
+import math
 import os
+import re
 import shutil
 import subprocess
 import threading
@@ -12,8 +14,8 @@ import time
 
 from hia.platform.worker_journal_append import fixtures
 from . import cases, contract
-from .build import HERE, ROOT, build, identity, require, save, sources
-from .original import compile_original
+from .build import HERE, ROOT, build, identity, require, save, sources, current_graph
+from .original import compile_original, verify_original
 
 
 def compile_client(source, target, library, *, language="c", optimization="O2"):
@@ -29,6 +31,7 @@ def compile_client(source, target, library, *, language="c", optimization="O2"):
     target.with_suffix(".compile.stdout.raw").write_bytes(result.stdout)
     target.with_suffix(".compile.stderr.raw").write_bytes(result.stderr)
     save(target.with_suffix(".compile.json"), {"argv": argv, "exit_code": result.returncode,
+         "cwd": str(Path.cwd()), "timed_out": False,
          "timeout_seconds": 60, "inputs": inputs, "stdout": identity(target.with_suffix(".compile.stdout.raw")),
          "stderr": identity(target.with_suffix(".compile.stderr.raw"))})
     require(result.returncode == 0 and not result.stdout and not result.stderr,
@@ -61,6 +64,9 @@ def verify_files(directory, label):
     require(set(proof["content"]) == {name for name, row in proof["entries"].items() if row["type"] == "file"},
             "Complete retained file roster differs")
     for name, row in proof["content"].items():
+        require(isinstance(name, str) and re.fullmatch("[0-9a-f]+", name) and len(name) % 2 == 0
+                and row["retained"] == label + "-files/" + name + ".xz",
+                "Retained complete file location differs")
         retained = directory / row["retained"]
         require(identity(retained) == {key: row[key] for key in ("bytes", "sha256")},
                 "Retained complete file compressed bytes differ")
@@ -200,15 +206,20 @@ def consumers(library, directory):
             target.mkdir(); (target / "fs").mkdir()
             binary = target / "caller"
             artifact = compile_client(HERE / "caller.c", binary, library, language=language, optimization=optimization)
+            library_before = identity(library)
             capture_files(target, "before")
             command = [str(binary), str(target / "fs")]
+            started = time.monotonic()
             result = subprocess.run(command, capture_output=True, timeout=60)
+            seconds = time.monotonic() - started
             (target / "stdout.raw").write_bytes(result.stdout)
             (target / "stderr.raw").write_bytes(result.stderr)
             capture_files(target, "after")
             save(target / "execution.json", {"argv": command, "exit_code": result.returncode,
+                 "cwd": str(Path.cwd()), "timed_out": False, "seconds": seconds,
                  "timeout_seconds": 60, "artifact": artifact, "artifact_after": identity(binary),
-                 "library": identity(library), "stdout": identity(target / "stdout.raw"),
+                 "library": identity(library), "library_before": library_before,
+                 "library_after": identity(library), "stdout": identity(target / "stdout.raw"),
                  "stderr": identity(target / "stderr.raw")})
             require(result.returncode == 0 and result.stdout == b"C_CALLS_PASS 7\n" and not result.stderr,
                     "Actual public client failed: " + name)
@@ -217,38 +228,204 @@ def consumers(library, directory):
     return results
 
 
-def verify(output):
-    proof = json.loads((output / "qualification.json").read_bytes())
-    require(proof["status"] == "PASS" and proof["ordinary_requests"] == 116 and
-            proof["private_refusal_requests"] == 42 and proof["filesystem_pairs"] == 35 and
-            proof["capacity_pairs"] == 17 and proof["consumer_executions"] == 4 and
-            proof["consumer_calls"] == 28, "Complete log append qualification roster differs")
+def require_execution(row, *, argv, cwd, artifact, library=None):
+    require(row["argv"] == list(map(str, argv)) and row["cwd"] == str(cwd)
+            and row["artifact"] == row["artifact_after"] == artifact
+            and type(row["exit_code"]) is int and row["exit_code"] == 0
+            and row["timed_out"] is False and type(row["timeout_seconds"]) is int
+            and row["timeout_seconds"] == 60
+            and type(row["seconds"]) in (int, float) and math.isfinite(row["seconds"])
+            and 0 <= row["seconds"] < 60, "Retained actual execution identity/command/budget differs")
+    if library is not None:
+        require(row["library"] == row["library_before"] == row["library_after"] == library,
+                "Retained consumer library differs")
+
+
+def verify_client(source, target, library, *, language="c", optimization="O2"):
+    compiler = "/usr/bin/cc" if language == "c" else "/usr/bin/g++"
+    compiler_path = Path(compiler).resolve(strict=True)
+    inputs = {str(path): identity(path) for path in
+              (compiler_path, source, HERE / "worker_journal_log_append.h", library)}
+    standard = "c11" if language == "c" else "c++17"
+    argv = [compiler, "-std=" + standard, "-" + optimization, "-Wall", "-Wextra", "-Werror",
+            "-x", language, "-I", str(HERE), str(source), "-x", "none", str(library),
+            "-Wl,-rpath," + str(library.parent), "-o", str(target)]
+    row = json.loads(target.with_suffix(".compile.json").read_bytes())
+    require(row["argv"] == argv and row["inputs"] == inputs and row["cwd"] == str(ROOT)
+            and type(row["exit_code"]) is int and row["exit_code"] == 0
+            and row["timed_out"] is False and type(row["timeout_seconds"]) is int
+            and row["timeout_seconds"] == 60, "Retained actual client compilation differs")
+    for label in ("stdout", "stderr"):
+        path = target.with_suffix(".compile." + label + ".raw")
+        require(not path.read_bytes() and identity(path) == row[label], "Retained client compiler stream differs")
+    return identity(target)
+
+
+def qualification_roster():
+    small = cases.records()
+    small.insert(1, (1, cases.packet(2)))
+    small.insert(3, (2, cases.packet(3)))
+    filesystem, capacities = cases.filesystem_cases(), cases.capacity_cases()
+    require(len(filesystem) == 35 and len(capacities) == 17 and len(small) == 116,
+            "Source-owned qualification case counts differ")
+    rows = [("ordinary", fixtures.case("ordinary-records-and-recovery"), small),
+            ("refusal", fixtures.case("private-refusal-before-all-file-effects", path=b"new/deep/log"),
+             cases.invalid_records())]
+    require(len(rows[1][2]) == 42, "Source-owned refusal case count differs")
+    rows += [(group + "/" + item["name"], item, None)
+             for group, values in (("filesystem", filesystem), ("capacity", capacities)) for item in values]
+    names = [row[0] for row in rows]
+    require(len(rows) == len(set(names)) == 54, "Source-owned complete comparison roster differs")
+    return rows
+
+
+def require_consumer_roster(proof):
+    expected = [(language, optimization, ("c11" if language == "c" else "cpp17") + "-" + optimization)
+                for language in ("c", "c++") for optimization in ("O0", "O2")]
+    require(proof["consumers"] == [{"name": name, "status": "PASS", "calls": 7}
+                                    for _, _, name in expected], "Complete consumer roster differs")
+    return expected
+
+
+def verify_consumers(output, proof):
+    library = output / "native/owner.so"
+    expected = require_consumer_roster(proof)
+    for language, optimization, name in expected:
+        directory = output / "consumers" / name
+        binary = directory / "caller"
+        artifact = verify_client(HERE / "caller.c", binary, library,
+                                 language=language, optimization=optimization)
+        row = json.loads((directory / "execution.json").read_bytes())
+        require_execution(row, argv=[binary, directory / "fs"], cwd=ROOT,
+                          artifact=artifact, library=identity(library))
+        for label in ("stdout", "stderr"):
+            require(identity(directory / (label + ".raw")) == row[label], "Retained consumer stream differs")
+        require((directory / "stdout.raw").read_bytes() == b"C_CALLS_PASS 7\n"
+                and not (directory / "stderr.raw").read_bytes(), "Actual retained consumer result differs")
+        require(verify_files(directory, "before")["entries"] == {}, "Consumer did not start with its fresh fixture")
+        verify_files(directory, "after")
+
+
+def verify(output, *, override=None):
+    output = Path(output)
+    proof = json.loads((output / "qualification.json").read_bytes()) if override is None else override
+    require(proof.get("schema") == "trnm.worker-journal-log-append-qualification.v2",
+            "Current log append qualification namespace required")
+    require(proof.get("dependency_profile") == current_graph.require_current_locks(ROOT),
+            "Current log append qualification dependency profile differs")
+    counts = {"ordinary_requests": 116, "private_refusal_requests": 42, "filesystem_pairs": 35,
+              "capacity_pairs": 17, "consumer_executions": 4, "consumer_calls": 28}
+    require(proof["status"] == "PASS" and all(type(proof[name]) is int and proof[name] == expected
+            for name, expected in counts.items()), "Complete log append qualification roster differs")
+    require(all(proof[name] is True for name in
+                ("complete_original_functions_executed", "complete_file_contents_retained"))
+            and all(proof[name] is False for name in ("whole_worker_native", "private_submission_implemented",
+                    "clock_dependent_ack_implemented", "production_activation")),
+            "Log append qualification scope differs")
+    roster = qualification_roster()
+    require(proof["comparisons"] == [name for name, _, _ in roster],
+            "Complete unique source-owned comparison roster differs")
+    require_consumer_roster(proof)
     native = json.loads((output / "native/build.json").read_bytes())
+    require(native.get("schema") == "trnm.worker-journal-log-append-build.v2" and native["status"] == "PASS"
+            and native.get("dependency_profile") == proof["dependency_profile"]
+            and native["artifact"] == proof["native"] == identity(output / "native/owner.so"),
+            "Actual current native log append build differs")
+    require(all(native[name] is True for name in
+                ("genuine_hia_serialization", "genuine_hia_journal_admission", "platform_isa_boundary"))
+            and all(native[name] is False for name in ("runtime_host_business_proxy",
+                "semantic_qualification_by_this_build", "whole_worker_native", "private_submission_implemented",
+                "clock_dependent_ack_implemented", "production_activation")), "Native log append scope differs")
     require(native["source_inputs"] == native["source_after"] == proof["source_inputs"],
             "Complete log append source closure differs")
+    require(proof["source_inputs"] == sources(), "Current log append source closure differs")
     for name, expected in proof["source_inputs"].items():
         require(identity(output / "native/source" / name) == expected, "Retained source differs: " + name)
-    for pair_name in proof["comparisons"]:
+    original = verify_original(output / "original", output / "native/source")
+    require(proof["original"] == original["artifact"], "Original qualification artifact differs")
+    normal = output / "normal-native"
+    normal_identity = verify_client(HERE / "observe.c", normal, output / "native/owner.so")
+    products = {"original": (output / "original/log-append-reference", original["artifact"]),
+                "native": (normal, normal_identity)}
+    comparisons = {}
+    for pair_name, specification, supplied_rows in roster:
         directory = output / pair_name
+        require(json.loads((directory / "case.json").read_bytes()) == specification,
+                "Retained comparison is not its complete source-owned case")
+        selected = supplied_rows
+        if selected is None:
+            kind = specification["record_kind"]
+            raw = (cases.full_record(kind, specification["encoded_bytes"], escape=specification.get("escape", False))
+                   if "encoded_bytes" in specification else cases.packet(kind, (1 << 128) - 1, cases.U64))
+            selected = [(kind, raw)]
         compare_files(directory / "original", directory / "native", "before")
         compare_files(directory / "original", directory / "native", "after")
+        replies_by_role = {}
         for role in ("original", "native"):
             target = directory / role
             row = json.loads((target / "observation.json").read_bytes())
-            require(row["exit_code"] == 0 and row["timed_out"] is False and row["timeout_seconds"] == 60,
-                    "Retained execution failed or changed timeout")
+            binary, artifact = products[role]
+            require_execution(row, argv=[binary], cwd=target / "fs", artifact=artifact)
+            require(row["hold_lock"] is specification.get("hold_lock", False)
+                    and row["release_after"] == specification.get("release_after"), "Retained lock observation differs")
+            if specification.get("hold_lock"):
+                require(row["seconds"] >= 0.45, "Retained lock deadline was not exercised")
             for label in ("stdout", "stderr"):
                 require(identity(target / (label + ".raw")) == row[label], "Retained child stream differs")
             for label in ("before", "after"):
                 require(identity(target / (label + ".json")) == row[label], "Retained file metadata differs")
+            suffix = bytes.fromhex(specification["path"])
+            requested = suffix if specification.get("relative") else os.fsencode(target / "fs") + b"/" + suffix
+            expected_bytes, expected_digest = 0, hashlib.sha256()
+            for kind, raw in selected:
+                for block in (contract.HEADER.pack(kind, len(requested), len(raw), 0), requested, raw):
+                    expected_bytes += len(block); expected_digest.update(block)
+            expected_input = {"bytes": expected_bytes, "sha256": expected_digest.hexdigest()}
+            require(row["stdin"] == expected_input, "Retained request differs from complete source-owned case")
             count, digest = 0, hashlib.sha256()
             with lzma.open(target / "stdin.raw.xz", "rb") as stream:
                 for block in iter(lambda: stream.read(1 << 20), b""):
                     count += len(block); digest.update(block)
-            require({"bytes": count, "sha256": digest.hexdigest()} == row["stdin"], "Retained complete request differs")
+                    require(count <= expected_bytes, "Retained request exceeds its complete case")
+            require({"bytes": count, "sha256": digest.hexdigest()} == expected_input, "Retained complete request differs")
+            stdout = (target / "stdout.raw").read_bytes()
+            require(len(stdout) == len(selected) * contract.RESPONSE.size, "Complete retained reply count differs")
+            replies = [list(contract.RESPONSE.unpack_from(stdout, at))
+                       for at in range(0, len(stdout), contract.RESPONSE.size)]
+            require(all(values[0] == contract.NORMAL_MAGIC and values[2] == contract.MAGIC for values in replies),
+                    "Retained reply protocol differs")
+            if "expect_status" in specification:
+                require(all(values[1] == specification["expect_status"] for values in replies),
+                        "Retained source-owned expected status differs")
+            if specification.get("expect_empty_created"):
+                after = json.loads((target / "after.json").read_bytes())["entries"]
+                require(after.get(suffix.hex(), {}).get("type") == "file" and after[suffix.hex()]["bytes"] == 0,
+                        "Retained late-capacity empty creation differs")
+            replies_by_role[role] = replies
         require((directory / "original/stdout.raw").read_bytes() == (directory / "native/stdout.raw").read_bytes(),
                 "Retained complete result bytes differ")
-    return {"status": "PASS", "source_inputs": len(proof["source_inputs"]),
+        comparison = {"status": "PASS", "name": specification["name"], "requests": len(selected),
+                      "replies": replies_by_role["native"], "complete_before_after_bytes_compared": True}
+        require(json.dumps(json.loads((directory / "comparison.json").read_bytes()), sort_keys=True, allow_nan=False)
+                == json.dumps(comparison, sort_keys=True, allow_nan=False), "Retained comparison summary differs")
+        comparisons[pair_name] = comparison
+    require([values[1] for values in comparisons["ordinary"]["replies"]]
+            == [contract.ENCODER_REJECT if i in (1, 3) else 0 for i in range(116)],
+            "Retained persistent error recovery differs")
+    require(all(values[1] == contract.ENCODER_REJECT and values[3] == 1 and values[4] == 0
+                and values[5] == 102 and values[6:] == [0] * 8 for values in comparisons["refusal"]["replies"])
+            and json.loads((output / "refusal/native/after.json").read_bytes())["entries"] == {},
+            "Retained private admission or filesystem effects differ")
+    for group in ("filesystem", "capacity"):
+        expected = [comparisons[name] for name, _, _ in roster if name.startswith(group + "/")]
+        require(json.dumps(proof[group], sort_keys=True, allow_nan=False)
+                == json.dumps(expected, sort_keys=True, allow_nan=False), "Complete comparison summary roster differs")
+    verify_consumers(output, proof)
+    return {"schema": "trnm.worker-journal-log-append-readback.v2", "status": "PASS",
+            "dependency_profile": proof["dependency_profile"], "nested_current_original_verified": True,
+            "complete_source_owned_roster_verified": True, "actual_consumer_executions_verified": 4,
+            "actual_consumer_calls_verified": 28,
+            "source_inputs": len(proof["source_inputs"]),
             "comparison_groups": len(proof["comparisons"]), "native_code_executed_by_readback": False,
             "whole_worker_native": False, "production_activation": False}
 
@@ -285,7 +462,8 @@ def qualify(output):
             observations.append(relative)
     clients = consumers(library, output / "consumers")
     require(sources() == native_proof["source_inputs"], "Complete composition source changed during qualification")
-    proof = {"schema": "trnm.worker-journal-log-append-qualification.v1", "status": "PASS",
+    proof = {"schema": "trnm.worker-journal-log-append-qualification.v2", "status": "PASS",
+             "dependency_profile": current_graph.require_current_locks(ROOT),
              "source_inputs": native_proof["source_inputs"], "native": native_proof["artifact"],
              "original": original_proof["artifact"], "ordinary_requests": ordinary["requests"],
              "private_refusal_requests": refusal["requests"], "filesystem_pairs": len(filesystem),

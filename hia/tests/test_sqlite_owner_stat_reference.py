@@ -1,6 +1,7 @@
 """Original-side descriptor observation prerequisite, not a native HIA claim."""
 
 import hashlib
+from copy import deepcopy
 from contextlib import contextmanager
 import json
 import os
@@ -16,6 +17,7 @@ from hia.platform.build import Build, inspect_executable
 from hia.tests.native_support import NativeModule
 from hia.tests.sqlite_owner_stat_original import checked_original
 from hia.tests import sqlite_owner_stat_original as frozen
+from hia.tests import sqlite_owner_stat_current as current
 
 ROOT = Path(__file__).resolve().parents[2]
 MAP = ROOT / "hia/platform/service_settlement/qualification/original_sources.json"
@@ -54,6 +56,7 @@ class SqliteOwnerStatSourceGuards(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.originals = frozen.frozen_original()
+        cls.current_workspace, cls.current_record = current.capture()
 
     @contextmanager
     def current_fixture(self):
@@ -81,7 +84,10 @@ class SqliteOwnerStatSourceGuards(unittest.TestCase):
         self.assertEqual(len(self.originals), 1710)
         self.assertEqual(sum(len(data) for data, _ in self.originals.values()), 29073850)
         self.assertEqual(frozen.git_tree(self.originals), frozen.ORIGINAL_TREE)
-        self.assertEqual(checked_original(), self.originals)
+        with self.assertRaisesRegex(ValueError, "Current SQLite immutable bytes or mode differ"):
+            checked_original()
+        self.assertEqual(current.checked_current(), self.current_workspace)
+        self.assertEqual(current.require_record(self.current_record), self.current_record)
         with self.current_fixture() as root:
             unrelated = root / "trillionnium/crates/other-component/new_source.rs"
             unrelated.parent.mkdir(parents=True)
@@ -99,10 +105,14 @@ class SqliteOwnerStatSourceGuards(unittest.TestCase):
                     path.write_bytes(original + b"\n")
                     with self.assertRaisesRegex(ValueError, "Current SQLite immutable bytes or mode differ"):
                         frozen.require_current(self.originals, root=root)
+                    with self.assertRaisesRegex(ValueError, "Current SQLite Rust bytes or mode differ"):
+                        current._tracked_workspace(root)
                     path.write_bytes(original)
                     path.chmod(0o600)
                     with self.assertRaisesRegex(ValueError, "Current SQLite immutable bytes or mode differ"):
                         frozen.require_current(self.originals, root=root)
+                    with self.assertRaisesRegex(ValueError, "Current SQLite Rust bytes or mode differ"):
+                        current._tracked_workspace(root)
                     path.chmod(mode)
             path = root / LIB
             path.write_bytes(path.read_bytes() + b"\n// A committed change is still not frozen.\n")
@@ -111,26 +121,82 @@ class SqliteOwnerStatSourceGuards(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Current SQLite immutable bytes or mode differ"):
                 frozen.require_current(self.originals, root=root)
 
+        # Current source identity is neither historical readback nor native
+        # provider qualification. Every changed stored namespace is explicit.
+        manifest = current.read_manifest()
+        variants = []
+        changed = deepcopy(manifest)
+        changed["schema"] = "trnm.sqlite-owner-stat-frozen-original.v1"
+        variants.append(changed)
+        changed = deepcopy(manifest)
+        changed["current_profile"]["rust_subtree"] = frozen.ORIGINAL_TREE
+        variants.append(changed)
+        changed = deepcopy(manifest)
+        changed["current_profile"]["lock_profile"]["crates"]["serde"]["version"] = "1.0.229"
+        variants.append(changed)
+        for field in ("compiled_features_attested", "external_native_build_qualified",
+                      "native_or_production_qualification_granted",
+                      "historical_results_requalified"):
+            changed = deepcopy(manifest)
+            changed[field] = True
+            variants.append(changed)
+        for index, changed in enumerate(variants):
+            with self.subTest(manifest=index), self.assertRaisesRegex(ValueError, "differs"):
+                current.require_manifest(changed)
+        for field, value in (
+                ("schema", "trnm.sqlite-owner-stat-frozen-original.v1"),
+                ("source_commit", "0" * 40),
+                ("rust_subtree", frozen.ORIGINAL_TREE),
+                ("source_set_sha256", "0" * 64),
+                ("compiled_features_attested", True),
+                ("external_native_build_qualified", True),
+                ("native_or_production_qualification_granted", True),
+                ("historical_results_requalified", True)):
+            changed = deepcopy(self.current_record)
+            changed[field] = value
+            with self.subTest(record=field), self.assertRaisesRegex(ValueError, "differs"):
+                current.require_record(changed)
+
     def test_added_missing_and_linked_crate_inputs_are_refused(self):
         with self.current_fixture() as root:
             extra = root / frozen.CRATE / "src/added.rs"
             extra.write_bytes(b"// Additional crate input\n")
             with self.assertRaisesRegex(ValueError, "Current SQLite workspace roster differs"):
                 frozen.require_current(self.originals, root=root)
+            with self.assertRaisesRegex(ValueError, "Current SQLite Rust workspace roster differs"):
+                current._tracked_workspace(root)
             extra.unlink()
             path = root / LIB
             data, mode = self.originals[LIB]
             path.unlink()
             with self.assertRaisesRegex(ValueError, "Current SQLite workspace roster differs"):
                 frozen.require_current(self.originals, root=root)
+            with self.assertRaisesRegex(ValueError, "Current SQLite Rust workspace roster differs"):
+                current._tracked_workspace(root)
             target = root / "private-lib.rs"
             target.write_bytes(data)
             path.symlink_to(target)
             with self.assertRaisesRegex(ValueError, "Nonordinary current SQLite workspace entry"):
                 frozen.require_current(self.originals, root=root)
+            with self.assertRaisesRegex(ValueError, "Nonordinary current SQLite Rust workspace entry"):
+                current._tracked_workspace(root)
             path.unlink()
             path.write_bytes(data)
             path.chmod(mode)
+            frozen.require_current(self.originals, root=root)
+
+            # A present worktree file cannot stand in for an absent Git blob.
+            # This is a disposable fixture with its own ordinary object store.
+            blob = self.git(root, "rev-parse", "HEAD:" + LIB.as_posix()).stdout.decode().strip()
+            object_path = root / ".git/objects" / blob[:2] / blob[2:]
+            packed, mode = object_path.read_bytes(), object_path.stat().st_mode & 0o777
+            object_path.unlink()
+            try:
+                with self.assertRaisesRegex(ValueError, "source object missing or mismatched"):
+                    current._tracked_workspace(root)
+            finally:
+                object_path.write_bytes(packed)
+                object_path.chmod(mode)
             frozen.require_current(self.originals, root=root)
 
     def test_archive_and_manifest_changes_are_refused_before_use(self):
@@ -150,6 +216,16 @@ class SqliteOwnerStatSourceGuards(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "Nonordinary frozen original input"):
                         frozen.frozen_original(**{keyword: target})
 
+            current_manifest = root / "current-sources.json"
+            original = current.MANIFEST.read_bytes()
+            current_manifest.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+            with self.assertRaises(ValueError):
+                current.read_manifest(current_manifest)
+            current_manifest.unlink()
+            current_manifest.symlink_to(current.MANIFEST)
+            with self.assertRaisesRegex(ValueError, "Nonordinary frozen original input"):
+                current.read_manifest(current_manifest)
+
 
 class SqliteOwnerStatReferenceTests(unittest.TestCase):
     def test_original_held_stat_and_bind(self):
@@ -159,7 +235,7 @@ class SqliteOwnerStatReferenceTests(unittest.TestCase):
         self.check_held_stat(native=True)
 
     def check_held_stat(self, *, native):
-        originals = checked_original()
+        originals = current.checked_current()
         witness = pinned(WITNESS, "7b185db6540d5fbf8aedacba53871f98a1dd0359c3edd8d9cbf5195918e7c677")
         cargo, env = tool_environment()
         env.pop("TRNM_TEST_OWNED_STAT_IMAGE", None)
@@ -210,7 +286,7 @@ class SqliteOwnerStatReferenceTests(unittest.TestCase):
             self.assertIn(b"24 passed; 0 failed; 0 ignored", full)
             execute([cargo, "build", *args], env=env, cwd=root, timeout=160)
             self.assertNotIn(MARKER, (root / "target/debug/libtrnm_sqlite_io_boundary.rlib").read_bytes())
-        self.assertEqual(checked_original(), originals)
+        self.assertEqual(current.checked_current(), originals)
 
     def native_image(self, root):
         native = Build(root / "native-build")

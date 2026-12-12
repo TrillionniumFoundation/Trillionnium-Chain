@@ -4,7 +4,8 @@ import json
 import os
 import tempfile
 import unittest
-from hia.platform.worker_journal_log_append.qualify import qualify
+from hia.platform.worker_journal_log_append.qualify import ROOT, identity, qualify, require_execution, verify
+from hia.platform.worker_journal_log_append.original import verify_original
 
 
 class WorkerJournalLogAppendTests(unittest.TestCase):
@@ -57,6 +58,89 @@ class WorkerJournalLogAppendTests(unittest.TestCase):
         self.assertEqual(proof["status"], "PASS")
         self.assertEqual(proof["comparison_groups"], 54)
         self.assertFalse(proof["native_code_executed_by_readback"])
+        self.assertTrue(proof["nested_current_original_verified"])
+        self.assertEqual(proof["schema"], "trnm.worker-journal-log-append-readback.v2")
+        self.assertTrue(proof["complete_source_owned_roster_verified"])
+        self.assertEqual(proof["actual_consumer_executions_verified"], 4)
+        self.assertEqual(proof["actual_consumer_calls_verified"], 28)
+        required_sources = {
+            "hia/platform/worker_journal_append/verification.py",
+            "hia/platform/worker_journal_append/original.py",
+            "hia/platform/worker_journal_append/build.py",
+            "hia/platform/worker_journal_next_task/original.py",
+            "hia/platform/worker_journal_next_task/dependency_profile.py",
+            "hia/platform/worker_journal_file/original.py",
+            "hia/tests/original_locked_graph.py", "hia/tools/ml_dsa_original.py",
+            "hia/tools/current_rust_reference.py", "trillionnium/Cargo.lock", "tests/fuzz/Cargo.lock",
+        }
+        self.assertTrue(required_sources <= self.proof["source_inputs"].keys())
+        for mutation in ("missing", "duplicate"):
+            incomplete = json.loads(json.dumps(self.proof))
+            if mutation == "missing":
+                incomplete["comparisons"].pop()
+            else:
+                incomplete["comparisons"][-1] = incomplete["comparisons"][0]
+            with self.subTest(retained_comparison_roster=mutation):
+                with self.assertRaisesRegex(ValueError, "source-owned comparison roster"):
+                    verify(self.output, override=incomplete)
+        for mutation in ("missing", "duplicate"):
+            incomplete = json.loads(json.dumps(self.proof))
+            if mutation == "missing":
+                incomplete["consumers"].pop()
+            else:
+                incomplete["consumers"][-1] = incomplete["consumers"][0]
+            with self.subTest(retained_consumer_roster=mutation):
+                with self.assertRaisesRegex(ValueError, "consumer roster"):
+                    verify(self.output, override=incomplete)
+        for field in ("whole_worker_native", "private_submission_implemented",
+                      "clock_dependent_ack_implemented", "production_activation"):
+            promoted = json.loads(json.dumps(self.proof))
+            promoted[field] = True
+            with self.subTest(retained_scope=field):
+                with self.assertRaisesRegex(ValueError, "qualification scope"):
+                    verify(self.output, override=promoted)
+        for role, binary in (("original", self.output / "original/log-append-reference"),
+                             ("native", self.output / "normal-native")):
+            directory = self.output / "ordinary" / role
+            row = json.loads((directory / "observation.json").read_bytes())
+            expected = {"argv": [binary], "cwd": directory / "fs", "artifact": identity(binary)}
+            require_execution(row, **expected)
+            for field, value in (("argv", []), ("cwd", str(self.output)), ("artifact_after", {}),
+                                 ("exit_code", False), ("timeout_seconds", 61), ("seconds", 60)):
+                altered = json.loads(json.dumps(row))
+                altered[field] = value
+                with self.subTest(retained_pair=role, changed=field):
+                    with self.assertRaisesRegex(ValueError, "execution identity/command/budget"):
+                        require_execution(altered, **expected)
+        for name in ("c11-O0", "c11-O2", "cpp17-O0", "cpp17-O2"):
+            directory = self.output / "consumers" / name
+            binary = directory / "caller"
+            row = json.loads((directory / "execution.json").read_bytes())
+            expected = {"argv": [binary, directory / "fs"], "cwd": ROOT,
+                        "artifact": identity(binary), "library": identity(self.output / "native/owner.so")}
+            require_execution(row, **expected)
+            altered = json.loads(json.dumps(row))
+            altered["library_before"] = {}
+            with self.subTest(retained_consumer_library=name):
+                with self.assertRaisesRegex(ValueError, "consumer library"):
+                    require_execution(altered, **expected)
+        legacy = json.loads(json.dumps(self.proof))
+        legacy["schema"] = "trnm.worker-journal-log-append-qualification.v1"
+        with self.assertRaisesRegex(ValueError, "namespace"):
+            verify(self.output, override=legacy)
+        original = json.loads((self.output / "original/original-build.json").read_bytes())
+        legacy_original = json.loads(json.dumps(original))
+        legacy_original["schema"] = "trnm.original-worker-log-append.v1"
+        with self.assertRaisesRegex(ValueError, "namespace"):
+            verify_original(self.output / "original", override=legacy_original)
+        stale_nested = json.loads(json.dumps(original))
+        stale_nested["append_original"]["schema"] = "trnm.original-worker-journal-append.v1"
+        with self.assertRaisesRegex(ValueError, "nested original receipt"):
+            verify_original(self.output / "original", override=stale_nested)
+        boolean_exit = json.loads(json.dumps(original))
+        boolean_exit["compiler_command"]["exit_code"] = False
+        with self.assertRaisesRegex(ValueError, "compiler command"):
+            verify_original(self.output / "original", override=boolean_exit)
         self.assertTrue(self.proof["complete_file_contents_retained"])
         for field in ("whole_worker_native", "private_submission_implemented",
                       "clock_dependent_ack_implemented", "production_activation"):

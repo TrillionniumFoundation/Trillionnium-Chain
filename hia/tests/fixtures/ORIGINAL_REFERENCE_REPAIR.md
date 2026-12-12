@@ -83,3 +83,40 @@ source changes, changed or ambiguous extraction, mutable archive/manifest bytes,
 current crate/manifests/lockfile changes, mode drift and crate roster changes.
 An unrelated current component may evolve while the exact frozen original stays
 unchanged. No invalid-pointer or loader behavior is introduced by these controls.
+
+
+## Current dependency profile after the preserved historical repair
+
+The immutable 1,710-file archive, original manifest, provenance and historical
+reader above remain byte-for-byte unchanged. Their historical Cargo.lock is
+not rewritten as evidence for the current dependency graph.
+
+The current comparator uses the separate
+`trnm.hia.sqlite-owner-stat-current-sources.v1` contract and
+`trnm.hia.sqlite-owner-stat-current-source-record.v1` observations. The complete
+current Rust tree and both current locks are admitted by the shared current
+source profile. Every current Rust path, mode, available Git blob, worktree byte
+and reconstructed tree is checked. Git source reads explicitly disable lazy
+fetch and disallow protocols; missing source objects are a preparation failure.
+
+The new helper captures the real complete current workspace for the private
+build. It does not construct a current reference by replacing a lock inside the
+old archive. It separately requires the entire SQLite crate roster/content and
+workspace Cargo.toml to match the historical owner bytes. This proves selected
+implementation identity only. The graph is current; external native providers,
+compiled features and environment provenance still require their independent
+original build/runtime checks.
+
+The two normal comparisons use current source capture before and after
+execution. Their witness, 160-second child budgets, complete 24 original Rust
+tests, Direct/Selfhost checks and artifact assertions remain unchanged.
+Historical guards continue using exact historical temporary fixtures and
+explicitly reject the old reader on the new lock. The four existing guard
+method identities also check current namespaces/records, promotion refusals,
+modes and complete rosters; no test method is dropped from its partition.
+
+Source records keep compiled-feature, external-native-build, historical-result
+reuse and production/native-qualification claims false. Source controls alone
+do not establish the two actual comparisons. Complete qualification must run
+on the final fixed combined source and retain actual tool/input/output evidence.
+The legacy archive packager is separate; this addition does not change it.

@@ -1,0 +1,156 @@
+{
+  "compiled_features_attested": false,
+  "current_profile": {
+    "compiled_features_attested": false,
+    "historical_results_requalified": false,
+    "lock_profile": {
+      "crates": {
+        "serde": {
+          "checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+          "version": "1.0.230"
+        },
+        "serde_core": {
+          "checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+          "version": "1.0.230"
+        },
+        "serde_derive": {
+          "checksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+          "version": "1.0.230"
+        },
+        "serde_json": {
+          "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+          "version": "1.0.157"
+        }
+      },
+      "id": "serde-1.0.230-serde_json-1.0.157",
+      "locks": {
+        "tests/fuzz/Cargo.lock": {
+          "bytes": 35547,
+          "sha256": "520f0f472b2dfde6f4f2797ec093985609ac42edc18e8d0c1ab4df68e96a5ec1"
+        },
+        "trillionnium/Cargo.lock": {
+          "bytes": 42397,
+          "sha256": "3de92e6457a227f016af38f6141873c8da314477a74df9c99945e40a5cebc949"
+        }
+      },
+      "registry": "registry+https://github.com/rust-lang/crates.io-index",
+      "schema": "trnm.hia-current-rust-dependency-profile.v1"
+    },
+    "rust_subtree": "855dc7eaf692071502add9ae71e8696d6a53cdc9",
+    "schema": "trnm.hia.current-cell-source-profile.v1"
+  },
+  "external_native_build_qualified": false,
+  "historical_reference": {
+    "archive": {
+      "bytes": 3813944,
+      "path": "hia/tests/fixtures/sqlite_owner_stat_original.tar.xz",
+      "sha256": "e6d09e0ef663efc0c09f249cb88b8911f470f829bd2813479ac2bc10adc808cb"
+    },
+    "commit": "03dbb3a2f33f179aa06978c3029c3ff1c37a0609",
+    "files": 1710,
+    "manifest": {
+      "bytes": 421610,
+      "path": "hia/platform/service_settlement/qualification/original_sources.json",
+      "sha256": "550069046f636b11b1536aa6fe0f3bf72149d02867f39cd17c53f16417897102"
+    },
+    "rust_tree": "07aa0e024e9133f8ea152e0d868e5995ba3a8660",
+    "source_bytes": 29073850
+  },
+  "historical_results_requalified": false,
+  "native_or_production_qualification_granted": false,
+  "schema": "trnm.hia.sqlite-owner-stat-current-sources.v1",
+  "source_admission_only": true,
+  "unchanged_sqlite_owner": {
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 594,
+      "git_blob": "8f61cb972d60e67d8b83db6e9111998f372b5c95",
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs": {
+      "bytes": 21178,
+      "git_blob": "efc45ff51e1fbc6917668e43418b79d298bda15b",
+      "sha256": "a7b242cacf20d86658ee829c23f220fffc35b51695fb23136f7db39f0b0151fb"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_loader_paths.rs": {
+      "bytes": 12640,
+      "git_blob": "f3909068ab58da8d147dfcaefdf69a3d44df41fa",
+      "sha256": "dc45172b51a80b0ca07785fd4216f77dc22f3a915455284b7b01dcbcc94c5779"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_loader_paths_tests.rs": {
+      "bytes": 8760,
+      "git_blob": "5dbde738032978575d24384fececcae482fd9f4e",
+      "sha256": "15cc5cda245d561023367cca7033d3c816bcc4554cb0f34cd5a4985c1bcf1366"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/ledger.rs": {
+      "bytes": 18721,
+      "git_blob": "63ce32294835663d8d4cad85f8f8ad51864459b2",
+      "sha256": "ccfd0dd5fbc5f18067da5450d94cfca70bfef51be43632856668c4981761afe7"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "bytes": 2583,
+      "git_blob": "bb527ef42276af88128132daf8366d85e5f04b84",
+      "sha256": "0c22cb266104ec5ebc972e3fd22f0cc1eadd41d1b062416058b08e2d263a0113"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/owner.rs": {
+      "bytes": 21744,
+      "git_blob": "c18d0136648bbd68311d789d69e8ff59ec23e9d9",
+      "sha256": "5ad8201dc6f2caa621656f0836a517b7b3bc90fb269b0ea405ed739468e0f019"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/reservation_v2_tests.rs": {
+      "bytes": 10023,
+      "git_blob": "ef3424afb6c77a391635a3d782a63f49bd4cda10",
+      "sha256": "ff062dcbfba09840090bc22bbfef044367b26e1f9cfb034f27a3cd8faded8396"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/sql.rs": {
+      "bytes": 6655,
+      "git_blob": "8914e65ed327051533b0163fa812c3689b0abcbf",
+      "sha256": "be7f66cf8996f2e5504c1fe11f15bf5884cde66bcd8163cf3f9ad8710ad221f1"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/transaction_scope.rs": {
+      "bytes": 12748,
+      "git_blob": "83151e30dde1867777b03706a318f6ffd0057339",
+      "sha256": "e37440b86b7521631232b6486a7b9bb74c66bf54d9a7b81131c91960417e3160"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/transaction_scope_tests.rs": {
+      "bytes": 11981,
+      "git_blob": "b41f4d33552e93432334bb6818c5b5766edb7c2f",
+      "sha256": "04bae77b0161a6169c7d00a79a25e69e44f2c0fd99f4675b996893759e3f5b5c"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/unix_abi.rs": {
+      "bytes": 15824,
+      "git_blob": "874f8c147b3d51a912b03466c71a780fb2a855a0",
+      "sha256": "a89db6e79d895d56dba85710671ec07e5d227004a612581ac153dfcebabe0156"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/unsupported.rs": {
+      "bytes": 1965,
+      "git_blob": "0665e7652989b70368a045fc2c823046dd28a26d",
+      "sha256": "b5c4bea44b131c2938ffc90761a40a1198fc58c37da44d6673793ef2ddaf967f"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs": {
+      "bytes": 50220,
+      "git_blob": "6569358b220af63540e70f85a89039bab4b481dc",
+      "sha256": "d891024786e4c37555fce6d5d107b04ddb830dd2452b528e70a000b75f2480b9"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/tests/native_held_directory_v1.rs": {
+      "bytes": 37979,
+      "git_blob": "1d33eb39cf1c449ed981b1e1681c5aca5145e428",
+      "sha256": "6e746d2f9c1497cda7dddf05bf87aaf6b97403ef846eaef6dad6f8f3146cb86d"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/tests/native_public_api_v2.rs": {
+      "bytes": 39668,
+      "git_blob": "67a07c7fa0cb9f24b59aa8ba22ca15c122e7d3db",
+      "sha256": "0459a4e7184a5d2912c8e19295c354e3c46be7e612b918a9a37fbce1a3bd79b5"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/unix_layout_witness.c": {
+      "bytes": 3256,
+      "git_blob": "68d25a4b68a112828721019b35b4c4414988ce29",
+      "sha256": "c2951d602d504cb319be5367a8245b6e44a91f0a4f2ebf57f86599b289d1a2e1"
+    }
+  },
+  "unchanged_workspace_manifest": {
+    "bytes": 2280,
+    "git_blob": "c03ed8f83e83d7247c7bacca9b6e6353ca8aea3b",
+    "path": "trillionnium/Cargo.toml",
+    "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+  }
+}

@@ -18477,3 +18477,51 @@ Bootstrap32、来源与 Cargo 门各有独立验收。完整 general-worker 仍�
 上游 b1f 完整 Worker FAIL、5c728 的 1200 秒 timeout 和 60 秒 case failures 均保留。
 本轮376c源上的32模块39方法等已完成观察继续只归其原提交；不改标为本合成结果。
 九项全项目门、Worker/Node 生产接线、PoN 和模型进化闭环仍开放。
+
+
+### 2026-12-12 — Worker 与 SQLite 当前来源合同的统一冻结候选
+
+本候选在隔离合成 a8bbf085fd46a415c7210289775fd92411e13264 上统一冻结已审阅的
+Worker 九路径 V2 与 SQLite 四路径 current-source 迁移。Rust 子树仍固定为
+855dc7eaf692071502add9ae71e8696d6a53cdc9；当前两个 lock 的明确合同保持
+Serde 1.0.230 / serde_json 1.0.157。历史源码、历史 archive、既有失败记录和旧资格
+不改标为当前通过；生产激活与全项目准入状态均不改变。
+
+Worker 当前来源比较器分别绑定实际投影、原比较源码、保留构建命令、工具、归档、
+产物及读回路径。Commitment 的 hex/SHA2 投影与旧投影逐字相同，只能说明该明确
+16 包投影的字节关系，不能外推 Serde 编译特性、所有平台或整个 Worker 等价。
+Automatic Replay 的别名来源 pin 更新后，生成的原 HIA 字节保持不变；其原边界仍是
+完整 replay prefix，不扩充为完整自动提交 owner。Clock 继续使用原 std-only 参考。
+
+Log Append 的新 V2 资格合同包含完整 54 组来源清单、四个实际普通 consumer 的编译与
+执行记录、具体产物和库的前后身份，以及固定作用域与不准入声明；缺项或错配必须拒绝。
+这些严格读回合同不自行赋予运行资格。原四个 Worker 模块共 25 方法、完整业务语料、
+Direct/Selfhost 路径和各内部预算全部保留；源码控制中的新增记录拒绝检查不替代原比较。
+
+本文在任何新正常资格执行前与两组源码一并冻结。后续必须在同一最终 clean commit 上
+运行完整来源控制、Worker 25、SQLite 6、History 4、libc 17，以及包含 availability
+原比较的完整 Finality 8，并分别保存原 argv、源码前后、原始输出和实际终态。
+完整 general-worker 分区另受原 1200 秒总预算和全部原 case 限制，不由独立模块通过相加
+替代。原 b1f 失败、5c728 timeout、60 秒 case failures 和本轮固定旧提交上的结果继续
+保留各自来源；本候选冻结本身不声称这些运行已通过。
+
+
+
+### 2026-12-12 SQLite descriptor current-source profile candidate
+
+A separate current-source contract is prepared after the Serde 1.0.230 /
+serde_json 1.0.157 update. The 1,710-file historical archive, 07aa0e original
+tree, manifest/provenance and old reader remain unchanged. The current helper
+requires the full admitted Rust tree, both locks, all existing Git blobs and
+actual current bytes; source collection forbids lazy fetch/network acquisition.
+It captures and builds the complete current workspace, not the historical
+snapshot with a silently replaced lock. SQLite owner and workspace TOML byte
+identity are distinct from dependency/native-provider/compiled-feature proof.
+
+New source manifest/record namespaces retain all false qualification/reuse
+flags. Both actual comparisons, all 24 original Rust tests, both HIA backends
+and 160-second child limits remain mandatory. Historical and current guards
+keep the same six existing test identities; no partition member is removed.
+This append grants no normal/native qualification: SQLite six methods and the
+affected History four methods must run on the final combined clean source,
+with original budgets and any failures retained.

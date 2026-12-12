@@ -15,7 +15,7 @@ SOURCE = ROOT / "src/worker_agent/automatic_submission_replay.hepta"
 REQUEST, DECISION, LIMIT = b"WARPQ001", b"WARPD001", 64 << 20
 ALIASES = (
     ("src/worker_agent/journal_submission_record_decode.hepta", "war_decode",
-     "b1c64e7dd21eb16626680384843ee697d03d58c99e15d517c94a69f83fc97cad"),
+     "b7bf2ff52bc648030bd3fa4280bffce52e374ce2bcd174f6657d22fe535a9919"),
     ("src/worker_agent/workflow_templates.hepta", "war_template",
      "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"),
     ("src/worker_agent/commitment_hash.hepta", "war_commitment",
