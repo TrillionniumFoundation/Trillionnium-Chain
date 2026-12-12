@@ -1,3 +1,33 @@
+## 2026-12-12 — ingress 快照、Ack 文件查询与完整显示模板
+
+沿用 `529f8ebfef49fd0c82df925dd3e78c06f0a2b95e` 的现有 HIA 开发分支，本批补齐
+三个具体组件调用链。ingress 快照完成原始文件准入及所有记录的 HIA typed decode 后，
+再对同一份仍被持有的原始字节执行 HIA SHA-256；不重新打开文件或对重编码 JSONL 求摘要。
+只读拥有视图保留全部字段，私有摘要尾部不改变 ingress packer 合同，失败不发布部分快照。
+
+完整 Ack 查询连接真实文件读取、全部记录解析、HIA accepted 过滤、完整 u64 排序／去重
+及 membership。任何 accepted 记录都保留其任务 ID，后续 rejected 不会撤销它；较早
+命中不能掩盖较晚解析错误。完整 commit/reveal 显示模板的文字、数字、空格及引号均由
+真正 HIA 生成，保留原字符串语义、完整 u64 和写入前容量检查，不继承旧单 token 64 KiB 限制。
+
+文件系统、分配、只读保护、清理和六标量 ABI 调度仍是审阅的平台 ISA 边界；HIA 对象
+构造器不构成平台指令的 HIA 语义证明。未切换生产 Worker／Node，未退役原包。原 Rust
+函数、锁定依赖、真实机器码执行、来源围栏、原始失败及独立 C/C++ 调用继续保留。
+
+新增测试进入既有 general-worker 分区和 always-retained 观察目录；外部仍37组、原1200秒
+预算、原测试、源完整性门及工作流大小上限均不变。全批资格以冻结源码的新执行为准，
+独立组件 PASS 不替代完整分区 PASS；具体执行见[本批观察记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+
+重新读取基线 GitHub run `48856391015` 的实际 general-worker 工件，确认23个错误中
+包含两个准备缺陷：`rustc` shim 被解析为 `rustup`，只读 qualification 在 detached HEAD
+误用开发分支准入。Worker 作业现在先使用既有固定1.95.0真实二进制安装／PATH步骤；
+只读 qualification 显式使用既有 `--audit` 模式。开发、暂存、推送及来源围栏没有放宽；
+保留原失败命令和输出，修复后仍须执行完整分区。
+
+当前登记553 kernels／179 foundations／971 HIA，26个原 Rust 包保留、0退役，九门 OPEN。
+完整 Worker／Node 接线、typed append／私有提交事务、allocator／unwind、独立 loader、
+跨目标、服务预算及 PoN／模型闭环仍须各自验证。本文件继续是唯一开发计划。
+
 ## 2026-12-11 — 完整日志序列化、typed read 与 Ack 集合
 
 第三批已按真实提交 e0a9ffc2090f96af0496e0bc2dafaf02c228fce9 正常快进发布；

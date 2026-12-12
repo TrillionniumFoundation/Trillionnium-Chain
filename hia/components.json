@@ -42243,6 +42243,21 @@
         ],
         "source": "src/codec/json_primitives.hepta"
       }
+    ],
+    "src/worker_agent/workflow_templates.hepta": [
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "tr_read",
+          "tr_put"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

@@ -403,7 +403,7 @@ def qualify(directory):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=False)
     started=time.monotonic();phase="preflight"
     try:
-        stdout,stderr,_=original.run(directory,"preflight",["bash","scripts/project-preflight.sh"],cwd=ROOT)
+        stdout,stderr,_=original.run(directory,"preflight",["bash","scripts/project-preflight.sh","--audit"],cwd=ROOT)
         require(not stderr and json.loads(stdout)["result"]=="PASS","Project preflight differs")
         before=sources()
         for name,expected in before.items():

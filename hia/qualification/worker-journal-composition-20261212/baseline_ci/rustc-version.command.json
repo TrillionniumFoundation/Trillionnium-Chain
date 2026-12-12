@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/home/runner/.cargo/bin/rustup",
+    "--version",
+    "--verbose"
+  ],
+  "cwd": "/home/runner/work/_temp/hia-observations/worker-journal-typed-read/original/locked-graph",
+  "exit_code": 0,
+  "seconds": 0.011886438000004773,
+  "stderr": {
+    "bytes": 169,
+    "sha256": "a46e1e4d391b9cae3c098f6823cbfcee11b29891072b33fe749d329dd866956a"
+  },
+  "stdout": {
+    "bytes": 37,
+    "sha256": "c6bd0678779ddf0308a554f03abc3c9f28b9ed478e87a0aeee566c69e059f091"
+  },
+  "timed_out": false,
+  "timeout_seconds": 90
+}

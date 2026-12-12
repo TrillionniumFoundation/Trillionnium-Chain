@@ -1041,14 +1041,37 @@ class ComponentPartitions(unittest.TestCase):
             "          retention-days: 30\n"
         )
         worker_environment = (
-            "        env:\n"
-            "          HIA_WORKER_SUBREAPER_INSTALL_EVIDENCE: ${{ runner.temp }}/hia-worker-subreaper-install\n"
-            "          HIA_WORKER_PROC_CHILDREN_EVIDENCE: ${{ runner.temp }}/hia-worker-proc-children\n"
-            "          HIA_WORKER_CHILD_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-worker-child-snapshot\n"
-            "          HIA_WORKER_DESCENDANT_REAP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-descendant-reap\n"
-            "          HIA_WORKER_PIPE_DRAIN_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-pipe-drain\n"
-            "          HIA_WORKER_SUBREAPER_SHARED_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-subreaper-shared\n"
-            "          HIA_WORKER_JOURNAL_FILE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-file\n"
+            '        env:\n'
+            '          HIA_WORKER_SUBREAPER_INSTALL_EVIDENCE: ${{ runner.temp }}/hia-worker-subreaper-install\n'
+            '          HIA_WORKER_PROC_CHILDREN_EVIDENCE: ${{ runner.temp }}/hia-worker-proc-children\n'
+            '          HIA_WORKER_CHILD_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-worker-child-snapshot\n'
+            '          HIA_WORKER_DESCENDANT_REAP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-descendant-reap\n'
+            '          HIA_WORKER_PIPE_DRAIN_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-pipe-drain\n'
+            '          HIA_WORKER_SUBREAPER_SHARED_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-subreaper-shared\n'
+            '          HIA_WORKER_JOURNAL_FILE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-file\n'
+            '          HIA_WORKER_JOURNAL_READ_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-read\n'
+            '          HIA_WORKER_JOURNAL_WRITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-write\n'
+            '          HIA_WORKER_JOURNAL_LOCK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-lock\n'
+            '          HIA_WORKER_JOURNAL_NEXT_TASK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-next-task\n'
+            '          HIA_WORKER_JOURNAL_NEXT_TASK_CONSUMERS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-next-task-consumers\n'
+            '          TRNM_JOURNAL_VALUE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-value\n'
+            '          HIA_WORKER_JOURNAL_ACK_DECODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-decode\n'
+            '          HIA_WORKER_JOURNAL_INGRESS_DECODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-decode\n'
+            '          TRNM_JOURNAL_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-append\n'
+            '          TRNM_JOURNAL_INGRESS_ENCODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-encode\n'
+            '          HIA_WORKER_SNAPSHOT_DIGEST_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-snapshot-digest\n'
+            '          HIA_WORKER_JOURNAL_REPLACE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-replace\n'
+            '          HIA_WORKER_JOURNAL_LINES_PLAN_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-lines-plan\n'
+            '          HIA_WORKER_JOURNAL_ACK_ENCODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-encode\n'
+            '          HIA_WORKER_JOURNAL_LOG_ENCODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-encode\n'
+            '          HIA_WORKER_JOURNAL_SUBMISSION_DECODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-submission-decode\n'
+            '          TRNM_JOURNAL_TYPED_READ_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-typed-read\n'
+            '          HIA_WORKER_JOURNAL_INGRESS_PACK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-pack\n'
+            '          HIA_WORKER_JOURNAL_ACK_SET_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-set\n'
+            '          HIA_WORKER_TEMPLATES_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-workflow-templates\n'
+            '          TRNM_JOURNAL_ACK_LOOKUP_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-lookup\n'
+            '          TRNM_JOURNAL_INGRESS_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-snapshot\n'
+            '          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes\n'
         )
         worker_install_upload = (
             "      - name: Retain complete original and native subreaper install observations\n"
@@ -1063,6 +1086,11 @@ class ComponentPartitions(unittest.TestCase):
             "          retention-days: 30\n"
         )
         worker_expected = settlement.replace("general-settlement", "general-worker").replace(
+            "      - name: Compile the original Rust reference policies\n",
+            "      - name: Select the exact original Rust compiler binaries\n"
+            "        run: source scripts/ci/install_original_linux_rust_1_95.sh\n"
+            "      - name: Compile the original Rust reference policies\n", 1,
+        ).replace(
             "      - name: Execute every assigned native HIA and independent reference case\n",
             "      - name: Execute every assigned native HIA and independent reference case\n" + worker_environment,
             1,
@@ -1205,7 +1233,12 @@ class ComponentPartitions(unittest.TestCase):
                 ) + derive_upload
             if group == part.MODEL_EVIDENCE_ADMISSION_SHARD:
                 execute = "      - name: Execute every assigned native HIA and independent reference case\n"
-                specialized = specialized.replace(execute, execute + evidence_environment, 1).rstrip() + "\n" + evidence_upload + contribution_upload
+                specialized = specialized.replace(execute, execute + evidence_environment, 1).replace(
+                    "          python3 -B hia/tools/qualify.py --require-rust-oracle --shard " + group,
+                    '          mkdir -p "$(dirname "$TRNM_HIA_MODEL_EVIDENCE_ADMISSION_ARTIFACT_DIR")"\n'
+                    "          python3 -B hia/tools/qualify.py --require-rust-oracle --shard " + group,
+                    1,
+                ).rstrip() + "\n" + evidence_upload + contribution_upload
             self.assertEqual(specialized, jobs[expected[group]])
         self.assertIn("HIA_CONTROL_GUARD_OUTPUT", general)
         for variable in ("HIA_CONTROL_PLANE_OUTPUT", "TRNM_HIA_ESCROW_OUTPUT",
