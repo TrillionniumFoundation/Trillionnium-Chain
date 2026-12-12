@@ -9,6 +9,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule, unlinked_path
 from hia.tests.test_cell_manifest import MARK, ROOT, SCRATCH
 from hia.tests.test_da_protocol_context import _run
@@ -24,7 +25,7 @@ PARTS = (("const MAX_TENSORS", "const STREAM_BYTES",
           "3da4a10f9bb6400ed50956da5ffe78f6c94ea3a414a9e01f344c02b9966e5ca7"),
          ("struct TensorEntry {", None,
           "41f2c32987a2535819bbe4d52d01ef9b007acbdc41c715c80ebfaef400d6d280"))
-LOCK = {"serde": "1.0.229", "serde_json": "1.0.149"}
+LOCK = {"serde": "1.0.230", "serde_json": "1.0.157"}
 WORK = 291072
 CAP = 131072
 JSON = 217
@@ -36,6 +37,7 @@ def digest(bytes_):
     return hashlib.sha256(bytes_).hexdigest()
 
 
+@current_cell.admitted
 def original_reference(directory, stream):
     inputs = [ORIGINAL, CALLER, MANIFEST, MANIFEST.with_name("Cargo.lock"), ROOT/"rust-toolchain.toml"]
     before = [digest(x.read_bytes()) for x in inputs]

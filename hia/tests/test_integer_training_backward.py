@@ -11,6 +11,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 from hia.tests.original_locked_graph import project_original_lock
 
@@ -24,8 +25,8 @@ PINS = {
     "lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
     "error.rs": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc",
 }
-LOCK_SHA = "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
-ORACLE_DEPS = ("serde 1.0.229", "serde_json 1.0.149")
+LOCK_SHA = current_cell.CURRENT_LOCK_SHA256
+ORACLE_DEPS = current_cell.CURRENT_DEPS
 DIM, MAX_BATCH, LOGIT = 257, 64, 134746096
 ROW, BASE, ROW_OUT = 2096, 30848, 80
 
@@ -125,6 +126,7 @@ def corpus():
     return cases
 
 
+@current_cell.admitted
 def old_rows(cases):
     raw, train_body=original()
     lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
@@ -140,8 +142,8 @@ name = "trnm-hia-training-original"
 version = "0.0.0"
 edition = "2021"
 [dependencies]
-serde = {version = "=1.0.229", features = ["derive"]}
-serde_json = "=1.0.149"
+serde = {version = "=1.0.230", features = ["derive"]}
+serde_json = "=1.0.157"
 """)
         env={**os.environ,"CARGO_PROFILE_DEV_DEBUG":"0","CARGO_INCREMENTAL":"0","CARGO_BUILD_JOBS":"2","RUSTFLAGS":"-Dwarnings"}
         projected=project_original_lock(lock,LOCK_SHA,"trnm-hia-training-original",ORACLE_DEPS)
@@ -182,7 +184,7 @@ def projection(stages, count):
 
 class LockedTrainingGraphTests(unittest.TestCase):
     def test_exact_original_graph_preserves_both_fixture_roots(self):
-        lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
+        lock=current_cell.historical_lock()
         originals={(r["name"],r["version"]):r
                    for r in tomllib.loads(lock.decode())["package"]}
         expected={"serde":"1.0.229","serde_core":"1.0.229","serde_derive":"1.0.229",
@@ -191,7 +193,7 @@ class LockedTrainingGraphTests(unittest.TestCase):
                   "unicode-ident":"1.0.24","zmij":"1.0.21"}
         for package in ("trnm-hia-training-original","trnm-hia-cell-batch-oracle"):
             with self.subTest(package=package):
-                graph=tomllib.loads(project_original_lock(lock,LOCK_SHA,package,ORACLE_DEPS).decode())
+                graph=tomllib.loads(project_original_lock(lock,current_cell.HISTORICAL_LOCK_SHA256,package,current_cell.HISTORICAL_DEPS).decode())
                 self.assertEqual(graph["version"],4)
                 rows={r["name"]:r for r in graph["package"]}
                 self.assertEqual(rows.pop(package),dict(name=package,version="0.0.0",
@@ -203,16 +205,44 @@ class LockedTrainingGraphTests(unittest.TestCase):
                                      {k:v for k,v in original.items() if k!="dependencies"})
                     self.assertEqual(row.get("dependencies",[]),
                                      [edge.split()[0] for edge in original.get("dependencies",[])])
-        self.assertEqual((ROOT/"trillionnium/Cargo.lock").read_bytes(),lock)
+        self.assertEqual(current_cell.historical_lock(),lock)
 
     def test_lock_mutations_and_unpinned_direct_dependencies_refuse(self):
-        lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
+        lock=current_cell.historical_lock()
         for changed in (lock+b"\n",lock.replace(b'1.0.229',b'1.0.230')):
             with self.subTest(changed=sha(changed)),self.assertRaisesRegex(ValueError,"lock hash"):
-                project_original_lock(changed,LOCK_SHA,"inert-reference",ORACLE_DEPS)
+                project_original_lock(changed,current_cell.HISTORICAL_LOCK_SHA256,"inert-reference",current_cell.HISTORICAL_DEPS)
         for deps in (("serde",),("serde 1.0.230",),("serde 1.0.229","serde 1.0.229")):
             with self.subTest(deps=deps),self.assertRaises(ValueError):
-                project_original_lock(lock,LOCK_SHA,"inert-reference",deps)
+                project_original_lock(lock,current_cell.HISTORICAL_LOCK_SHA256,"inert-reference",deps)
+
+    def test_current_graph_has_the_exact_new_closure_and_refuses_historical_profile(self):
+        lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
+        current_cell.current_workspace(ROOT)
+        versions={"serde":"1.0.230","serde_core":"1.0.230","serde_derive":"1.0.230",
+                  "serde_json":"1.0.157","itoa":"1.0.18","memchr":"2.8.0",
+                  "proc-macro2":"1.0.106","quote":"1.0.45","syn":"3.0.9",
+                  "unicode-ident":"1.0.24","zmij":"1.0.21"}
+        original={(row["name"],row["version"]):row for row in tomllib.loads(lock.decode())["package"]}
+        for package in ("trnm-hia-training-original","trnm-hia-cell-batch-oracle"):
+            graph=tomllib.loads(project_original_lock(lock,LOCK_SHA,package,ORACLE_DEPS).decode())
+            rows={row["name"]:row for row in graph["package"]}
+            self.assertEqual(rows.pop(package),dict(name=package,version="0.0.0",
+                                                   dependencies=["serde","serde_json"]))
+            self.assertEqual({name:row["version"] for name,row in rows.items()},versions)
+            for name,row in rows.items():
+                source=original[(name,row["version"])]
+                self.assertEqual({k:v for k,v in row.items() if k!="dependencies"},
+                                 {k:v for k,v in source.items() if k!="dependencies"})
+                self.assertEqual(row.get("dependencies",[]),
+                                 [edge.split()[0] for edge in source.get("dependencies",[])])
+        for raw,pin,deps in ((current_cell.historical_lock(),LOCK_SHA,ORACLE_DEPS),
+                             (lock,current_cell.HISTORICAL_LOCK_SHA256,current_cell.HISTORICAL_DEPS)):
+            with self.assertRaisesRegex(ValueError,"lock hash"):
+                project_original_lock(raw,pin,"inert-reference",deps)
+        with self.assertRaises(ValueError):
+            project_original_lock(lock,LOCK_SHA,"inert-reference",current_cell.HISTORICAL_DEPS)
+        self.assertEqual((ROOT/"trillionnium/Cargo.lock").read_bytes(),lock)
 
     def fixture(self,rows,version=4,*,inactive_edges=(),dependencies=("alpha 1.0.0",)):
         raw=(f"version = {version}\n\n"+"\n\n".join("[[package]]\n"+"\n".join(

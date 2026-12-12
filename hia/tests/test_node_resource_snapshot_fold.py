@@ -23,6 +23,9 @@ LOCK_PATHS = ("trillionnium/Cargo.lock", "tests/fuzz/Cargo.lock")
 # These are live-source admission profiles, not inputs to the frozen build.
 # Each tuple binds both lockfiles so a half-applied migration cannot qualify.
 LIVE_LOCK_PINS = {
+    # Current source admission only; the frozen 149 oracle below is unchanged.
+    ("3de92e6457a227f016af38f6141873c8da314477a74df9c99945e40a5cebc949",
+     "520f0f472b2dfde6f4f2797ec093985609ac42edc18e8d0c1ab4df68e96a5ec1"),
     ("86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
      "4d65ac684939fa9f5be14fbcedb019ea0a38498bd1662078fcb316be5f9e2867"),
     ("a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",

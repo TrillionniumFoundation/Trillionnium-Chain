@@ -9,6 +9,7 @@ import unittest
 import subprocess
 import tempfile
 import tomllib
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.test_integer_training_backward import (original,ROOT,LOCK_SHA,LOGIT,DIM,
     PINS,frame,projection,ORACLE_DEPS)
 from hia.tests.native_support import NativeModule
@@ -155,6 +156,7 @@ def cases():
                             mask=masks,all_mask=True))
     return result
 
+@current_cell.admitted
 def run(cases):
     existing,body_sha=original()
     src=existing[:existing.rindex(b"fn main()")]+ORACLE_MAIN
@@ -170,8 +172,8 @@ name = "trnm-hia-cell-batch-oracle"
 version = "0.0.0"
 edition = "2021"
 [dependencies]
-serde = {version = "=1.0.229", features = ["derive"]}
-serde_json = "=1.0.149"
+serde = {version = "=1.0.230", features = ["derive"]}
+serde_json = "=1.0.157"
 ''')
         env={**os.environ,"CARGO_PROFILE_DEV_DEBUG":"0","CARGO_INCREMENTAL":"0","CARGO_BUILD_JOBS":"2","RUSTFLAGS":"-Dwarnings"}
         projected=project_original_lock(lock,LOCK_SHA,"trnm-hia-cell-batch-oracle",ORACLE_DEPS)

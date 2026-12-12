@@ -21,13 +21,14 @@ import subprocess
 import tempfile
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 from hia.tests.test_bench_report import ORIGINAL, ROOT
 
 
 FIXTURE = Path(__file__).with_name("fixtures") / "bench_report_fixed_point_v1.json"
 CAPTURED_CARGO_LOCK = "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
-CURRENT_CARGO_LOCK = "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+CURRENT_CARGO_LOCK = current_cell.CURRENT_LOCK_SHA256
 BODY_MARK = b"schedule_semantics=reader-high-water-v1\n"
 PATH = b"profile.report.path="
 BASENAME = b"profile.report.artifact_basename="
@@ -69,6 +70,7 @@ def call_request(frame, output_delta=0, scratch_delta=0):
 
 
 class BenchReportFixedPoint(unittest.TestCase):
+    @current_cell.admitted
     def test_both_report_versions_and_all_persistence_states_are_stateless(self):
         witness = json.loads(FIXTURE.read_text(encoding="utf-8"))
         self.assertEqual(witness["schema"], "bench.stateless-persist-fixed-point-witness.v1")

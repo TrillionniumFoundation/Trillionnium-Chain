@@ -10,6 +10,7 @@ import tarfile
 import tempfile
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -18,8 +19,8 @@ RECEIPT = SOURCE.with_name("cell_adoption_receipt.hepta")
 REPLAY = SOURCE.with_name("cell_adoption_replay_evidence.hepta")
 RECEIPT_WORK = 132128
 PROBE = Path(__file__).with_name("rust_da_cell_adoption_transition_probe.rs")
-# Reviewed ingress-only integration; the original DA owners and lock are unchanged.
-RUST_TREE = "738781c06b435f19267409b39bbda6eefcc90ca3"
+# Current dependency profile; the original DA owners remain unchanged.
+RUST_TREE = current_cell.CURRENT_RUST_TREE
 OWNER = Path("trillionnium/crates/trnm-data-availability/src/cell/adoption/store.rs")
 ORIGINAL = "dcd93774d9ec68b730fb1cd120d5cc39a0a5a39006e73eae9e844f779a79e39c"
 LOCK = Path("trillionnium/Cargo.lock")
@@ -108,6 +109,7 @@ def prepare(root):
     return overlay, leaf
 
 
+@current_cell.admitted
 def compile_original(root):
     supplied = os.environ.get("TRNM_HIA_RUSTC", os.environ.get("RUSTC", "rustc"))
     pin = run([supplied, "--version"]).stdout

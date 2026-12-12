@@ -8,6 +8,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 from hia.tests.test_settlement_schema_read import execute
 
@@ -19,10 +20,11 @@ OUT,WORK,FRAME=520,1792,456
 DOMAIN=b"trnm-hepta-artifact-admission-v1"
 
 
+@current_cell.admitted
 def locked_original(tmp, adapter=ADAPTER):
     git=["git","-C",ROOT]
-    # The reviewed ingress integration changes no Research source or Cargo.lock.
-    if execute([*git,"rev-parse","HEAD:trillionnium"]).stdout.strip()!=b"738781c06b435f19267409b39bbda6eefcc90ca3":
+    # Only the admitted dependency profile changed; Research source stays pinned.
+    if execute([*git,"rev-parse","HEAD:trillionnium"]).stdout.strip()!=current_cell.CURRENT_RUST_TREE.encode():
         raise ValueError("Wrong immutable original workspace")
     execute([*git,"diff","--quiet","HEAD","--","trillionnium"])
     requested=os.environ.get("TRNM_HIA_RUSTC","rustc")

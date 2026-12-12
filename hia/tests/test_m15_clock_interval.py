@@ -8,6 +8,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 from hia.tests.test_m15_protected_owner_binding import ROOT, SRC, between, checked_original
 
@@ -39,6 +40,7 @@ def capture_original():
             + b"#[cfg(test)]\nmod original {use super::*;\n" + both + b"}\n" + DRIVER.read_bytes())
 
 
+@current_cell.admitted
 def run_original():
     source = capture_original()
     rustc = os.environ.get("TRNM_HIA_RUSTC", os.environ.get("RUSTC", "rustc"))

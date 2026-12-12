@@ -8,6 +8,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 from hia.tests.test_settlement_schema_read import execute
 
@@ -15,11 +16,12 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "hia/src/checkpoint/tile_policy_value.hepta"
 REFERENCE = Path(__file__).with_name("rust_checkpoint_tile_policy_value_reference.rs")
 LEGACY = ROOT / "trillionnium"
-# Reviewed ingress-only integration; the fee source and Cargo.lock are unchanged.
-ORIGINAL = "738781c06b435f19267409b39bbda6eefcc90ca3"
-CARGO_LOCK = "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+# Explicit current dependency profile; the Rust implementation body is unchanged.
+ORIGINAL = current_cell.CURRENT_RUST_TREE
+CARGO_LOCK = current_cell.CURRENT_LOCK_SHA256
 
 
+@current_cell.admitted
 def original(directory, reference=REFERENCE):
     git = ['git','-C',ROOT]
     if execute([*git,'rev-parse','HEAD:trillionnium']).stdout.decode().strip() != ORIGINAL:

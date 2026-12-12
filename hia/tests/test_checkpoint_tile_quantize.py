@@ -9,6 +9,7 @@ import tempfile
 import tomllib
 import unittest
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.native_support import NativeModule
 from hia.tests.test_checkpoint_tile_policy_value import ROOT, ORIGINAL, CARGO_LOCK
 from hia.tests.test_settlement_schema_read import execute
@@ -30,6 +31,7 @@ pub(super) fn quantize_witness(bits: u32, profile: u8) -> MaterialResult<(i64, b
 """
 
 
+@current_cell.admitted
 def original(directory, stimulus, *, reference=REFERENCE, witness=None):
     git = ['git','-C',ROOT]
     if execute([*git,'rev-parse','HEAD:trillionnium']).stdout.decode().strip() != ORIGINAL:
@@ -60,7 +62,7 @@ def original(directory, stimulus, *, reference=REFERENCE, witness=None):
         "trnm_crypto_primitives":LEGACY/"crates/trnm-crypto-primitives/Cargo.toml",
         "trnm_protocol":LEGACY/"crates/trnm-protocol/Cargo.toml",
     }
-    versions={"serde":"1.0.229","serde_json":"1.0.149","sha2":"0.10.9","hex":"0.4.3"}
+    versions={"serde":"1.0.230","serde_json":"1.0.157","sha2":"0.10.9","hex":"0.4.3"}
     extern=[]
     for name, manifest in sources.items():
         [event]=[x for x in events if x.get("reason")=="compiler-artifact"

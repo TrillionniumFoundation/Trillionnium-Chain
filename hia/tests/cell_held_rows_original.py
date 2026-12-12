@@ -7,6 +7,7 @@ import re
 import subprocess
 import tomllib
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.cell_training_coordinate_original import PINS as TRAIN_PINS
 from hia.tests.original_locked_graph import project_original_lock
 
@@ -17,7 +18,7 @@ HARNESS=Path(__file__).with_name("rust_cell_held_rows_reference.rs")
 PINS={**TRAIN_PINS,WIRE:"ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"}
 PKG="trnm-cell-held-rows-reference"
 ORIGINAL_LOCK=ROOT/"trillionnium/Cargo.lock"
-LOCKED_DEPS=("hex 0.4.3","serde 1.0.229","serde_json 1.0.149","sha2 0.10.9")
+LOCKED_DEPS=("hex 0.4.3",*current_cell.CURRENT_DEPS,"sha2 0.10.9")
 # The workspace enables SHA2 assembly elsewhere. This fixture requests only
 # SHA2's default features; Cargo --locked verifies this exact inactive edge.
 INACTIVE_EDGES=(("sha2 0.10.9","sha2-asm 0.6.4"),)
@@ -72,6 +73,7 @@ def run(argv, *, data=None, env=None, timeout=15, cwd=None):
     return subprocess.run(argv,cwd=cwd,input=data,env=env,timeout=timeout,check=True,capture_output=True).stdout
 
 
+@current_cell.admitted
 def locked_original(directory,stream,*,harness=None,link=None):
     """Optional private fixture linkage, never used by the existing dual runners."""
     sources=execute_source(harness)
@@ -86,8 +88,8 @@ edition = "2021"
 publish = false
 
 [dependencies]
-serde = {{ version = "=1.0.229", features = ["derive"] }}
-serde_json = "=1.0.149"
+serde = {{ version = "=1.0.230", features = ["derive"] }}
+serde_json = "=1.0.157"
 hex = "=0.4.3"
 sha2 = "=0.10.9"
 """)

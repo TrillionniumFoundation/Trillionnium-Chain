@@ -15,6 +15,7 @@ import tomllib
 import unittest
 from unittest.mock import patch
 
+from hia.tests import current_cell_reference as current_cell
 from hia.tests import cell_host_research_frame_held_link as chb1
 from hia.tests import test_da_cell_adoption_transition as adoption
 from hia.tests import test_da_cell_resident_task_usage as residency
@@ -26,7 +27,7 @@ from hia.tests import test_cell_model_artifact as model
 
 ROOT = Path(__file__).resolve().parents[2]
 PRE_INGRESS_TREE = "07aa0e024e9133f8ea152e0d868e5995ba3a8660"
-REVIEWED_TREE = "738781c06b435f19267409b39bbda6eefcc90ca3"
+REVIEWED_TREE = current_cell.CURRENT_RUST_TREE
 PREPARERS = (
     (adoption, adoption.prepare),
     (chb1, chb1.prepare),
@@ -97,14 +98,15 @@ class OriginalWorkspaceBindingTests(unittest.TestCase):
                 self.assertEqual((destination / owner).read_bytes(), (ROOT / owner).read_bytes())
 
     def test_old_pin_reproduces_the_refusal_before_fixture_output(self):
-        for module, prepare in PREPARERS:
-            with self.subTest(module=module.__name__), tempfile.TemporaryDirectory(
-                prefix="trnm-old-original-pin-",
-            ) as temporary, patch.object(module, "RUST_TREE", PRE_INGRESS_TREE):
-                destination = Path(temporary)
-                with self.assertRaisesRegex(ValueError, "workspace"):
-                    prepare(destination)
-                self.assertEqual(list(destination.iterdir()), [])
+        for old_pin in (PRE_INGRESS_TREE,current_cell.HISTORICAL_RUST_TREE):
+            for module,prepare in PREPARERS:
+                with self.subTest(module=module.__name__,old_pin=old_pin), tempfile.TemporaryDirectory(
+                    prefix="trnm-old-original-pin-",
+                ) as temporary, patch.object(module,"RUST_TREE",old_pin):
+                    destination=Path(temporary)
+                    with self.assertRaisesRegex(ValueError,"workspace"):
+                        prepare(destination)
+                    self.assertEqual(list(destination.iterdir()),[])
 
     def test_unstaged_and_staged_original_source_changes_are_refused(self):
         with tempfile.TemporaryDirectory(prefix="trnm-original-source-change-") as temporary:

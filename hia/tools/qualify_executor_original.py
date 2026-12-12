@@ -28,11 +28,12 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from hia.tests.native_support import NativeModule
+from hia.tests import current_cell_reference as current_cell
 from hia.tests.test_executor_schedule import (Config, Tx, U64, SOURCE,
     adaptive_reference, decoded_output, domains, float_bits, frame,
     graph_violations, original_counterexample, schedule_reference, sizes, tx)
 
-PINS = ROOT / 'hia/tests/oracles/executor_original_sources.json'
+PINS = ROOT / 'hia/tests/oracles/executor_current_sources_v2.json'
 ADAPTER = ROOT / 'hia/tests/oracles/executor_original.rs'
 
 
@@ -42,6 +43,8 @@ def sha256(data):
 
 def verify_original(repository):
     pins = json.loads(PINS.read_bytes())
+    current_cell.require_source_profile(
+        pins, schema='trnm.hia.executor-original-sources.v2')
     observed = {}
     for row in pins['sources']:
         path = repository / row['path']
@@ -233,6 +236,8 @@ def read_original_output(raw, count):
 
 def qualify(repository, work, cargo, rustc, record):
     record['original_sources'] = verify_original(repository)
+    record['current_reference'] = current_cell.capture(
+        repository, readers=(Path(__file__), PINS, ADAPTER))
     record['adapter_sha256'] = sha256(ADAPTER.read_bytes())
     record['rustc_version'] = subprocess.run([rustc,'-Vv'],capture_output=True,text=True,check=True).stdout
     record['cargo_version'] = subprocess.run([cargo,'-V'],capture_output=True,text=True,check=True).stdout.strip()
@@ -311,6 +316,8 @@ def qualify(repository, work, cargo, rustc, record):
                         'original':observed_old,'native':observed_new,
                         'original_conflicts':graph_violations(items,observed_old['groups'])})
     verify_original(repository)
+    current_cell.require_record(record['current_reference'], repository,
+                                readers=(Path(__file__), PINS, ADAPTER))
     record['native_observations_sha256'] = native_digest.hexdigest()
     record['original_expected_version_panics'] = panic_count
     record['intentional_reader_high_water_differences'] = differences
@@ -326,7 +333,7 @@ def main():
     parser.add_argument('--work-dir',type=Path,required=True,help='new isolated build/log directory')
     arguments = parser.parse_args()
     started = time.monotonic()
-    record = {'schema':'trnm.hia.executor-original-qualification.v1','status':'NOT_RUN',
+    record = {'schema':'trnm.hia.executor-original-qualification.v2','status':'NOT_RUN',
               'original_execution':'NOT_RUN','source_sha256':sha256(SOURCE.read_bytes()),
               'native_kernel_complete':False,'whole_executor_crate_native':False,
               'environment_parser_native':False,'derived_ln_metrics_native':False,
