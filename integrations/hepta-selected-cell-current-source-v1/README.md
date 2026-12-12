@@ -9,8 +9,8 @@ deltas require their own observations, including the portability follow-up below
 There is no copied implementation, new wire protocol, changed signature domain,
 permission grant, or replacement CURRENT reader.
 
-The library target retains the original Rust crate name so the original tests
-compile without edits. The Cargo package name, manifest, lockfile, source pair,
+The library target retains the original Rust crate name, so existing test crate
+references need no renaming. The Cargo package name, manifest, lockfile, source pair,
 and execution evidence belong to this new profile. The original V1 manifest,
 lockfile and 22-test historical record remain separate and unchanged.
 
