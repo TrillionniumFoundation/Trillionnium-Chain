@@ -1,4 +1,4 @@
-name: PoN W1 QROM closure observations (current V3)
+name: PoN W1 QROM closure observations (current V4)
 on:
   pull_request:
     paths:
@@ -11,6 +11,7 @@ on:
       - tests/fixtures/w1-lifetime-historical-7150/**
       - docs/specs/w1-lifetime-current-source-v3.md
       - docs/specs/w1-qrom-closure-current-v3.md
+      - docs/specs/w1-qrom-closure-current-v4.md
       - evidence/pon-w1-*/**
       - evidence/pq-live-retry-20261111-fa62381e/**
       - evidence/pon-quantum-lifetime-20261111-e464/**
@@ -180,7 +181,7 @@ jobs:
           path: ${{ env.W1_CLOSURE_OUT }}/
           if-no-files-found: error
   closure:
-    name: W1 QROM current V3 closure (${{ matrix.source }}, x64)
+    name: W1 QROM current V4 closure (${{ matrix.source }}, x64)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -188,7 +189,7 @@ jobs:
       matrix:
         source: [head, prospective-merge]
     env:
-      W1_CLOSURE_ROSTER_SHA256: 2dda8023e502ae96cf6fdee40cfa6e496ecad592be1b04fb48d7db374cc3e74f
+      W1_CLOSURE_ROSTER_SHA256: 40a4d6f464a6c5108c76a556769b21fa2ebd7365181da1a7b9ef84786b0523a3
       SOURCE_KIND: ${{ matrix.source }}
       EXPECTED_SOURCE: ${{ matrix.source == 'head' && github.event.pull_request.head.sha || github.sha }}
       EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -202,7 +203,7 @@ jobs:
           out="$RUNNER_TEMP/w1-qrom-current-closure-$SOURCE_KIND-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           mkdir "$out"
           printf 'W1_CLOSURE_OUT=%s\n' "$out" >> "$GITHUB_ENV"
-          printf 'Current V3 selected-source lifetime observation, actual V1/V2 refusals and the complete 115-name current roster only; separate migration controls do not enlarge that denominator. Original historical positives execute in their own fixed checkout. No complete QROM theorem, adversary budget or qualification is granted.\n' > "$out/SCOPE.txt"
+          printf 'Current V4 closure routing over unchanged V3 selected-source lifetime observation, actual V1/V2 refusals and the same complete 115-name roster only; separate migration controls do not enlarge that denominator. Original historical positives execute in their own fixed checkout. No complete QROM theorem, adversary budget or qualification is granted.\n' > "$out/SCOPE.txt"
       - name: Checkout exact candidate without persistent credentials
         id: checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -228,21 +229,21 @@ jobs:
         run: |
           set -euo pipefail
           bash scripts/project-preflight.sh --audit 2>&1 | tee "$W1_CLOSURE_OUT/preflight.log"
-      - name: Check explicit current V3 routing and complete predecessor mapping
+      - name: Check explicit current V4 routing and complete predecessor mapping
         id: migration_controls
         if: always() && steps.preflight.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest discover -s scripts/ci -p test_w1_qrom_closure_current_migration_v3.py -v 2>&1 | tee "$W1_CLOSURE_OUT/migration-controls.log"
+          python3 -m unittest discover -s scripts/ci -p test_w1_qrom_closure_current_migration_v4.py -v 2>&1 | tee "$W1_CLOSURE_OUT/migration-controls.log"
       - name: Execute the complete fixed named roster
         id: named_controls
         if: always() && steps.preflight.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/ci/w1_qrom_closure_current_controls_v3.py run --roster-sha256 "$W1_CLOSURE_ROSTER_SHA256" --output "$W1_CLOSURE_OUT" 2>&1 | tee "$W1_CLOSURE_OUT/named-controls.log"
-          python3 scripts/ci/w1_qrom_closure_current_controls_v3.py check --roster-sha256 "$W1_CLOSURE_ROSTER_SHA256" --output "$W1_CLOSURE_OUT" 2>&1 | tee "$W1_CLOSURE_OUT/named-controls-check.log"
+          python3 scripts/ci/w1_qrom_closure_current_controls_v4.py run --roster-sha256 "$W1_CLOSURE_ROSTER_SHA256" --output "$W1_CLOSURE_OUT" 2>&1 | tee "$W1_CLOSURE_OUT/named-controls.log"
+          python3 scripts/ci/w1_qrom_closure_current_controls_v4.py check --roster-sha256 "$W1_CLOSURE_ROSTER_SHA256" --output "$W1_CLOSURE_OUT" 2>&1 | tee "$W1_CLOSURE_OUT/named-controls-check.log"
       - name: Retain actual historical ledger refusal on current source
         id: historical_refusal
         if: always() && steps.preflight.outcome == 'success'
@@ -259,7 +260,7 @@ jobs:
           from pathlib import Path
           import sys
           sys.path.insert(0, 'scripts/ci')
-          import w1_qrom_closure_current_controls_v3 as controls
+          import w1_qrom_closure_current_controls_v4 as controls
           out = Path(os.environ['W1_CLOSURE_OUT'])
           controls.require((out / 'historical-reader.stdout').read_bytes() == b'', 'historical refusal emitted a success report')
           refusal = controls.strict_json((out / 'historical-reader.stderr').read_bytes())
@@ -287,7 +288,7 @@ jobs:
           import json, os, sys
           from pathlib import Path
           sys.path.insert(0, 'scripts/ci')
-          import w1_qrom_closure_current_controls_v3 as controls
+          import w1_qrom_closure_current_controls_v4 as controls
           out = Path(os.environ['W1_CLOSURE_OUT'])
           controls.require((out / 'previous-current-reader.stdout').read_bytes() == b'', 'V2 refusal emitted a success report')
           refusal = controls.strict_json((out / 'previous-current-reader.stderr').read_bytes())
@@ -349,7 +350,7 @@ jobs:
           from pathlib import Path
           import sys
           sys.path.insert(0, 'scripts/ci')
-          import w1_qrom_closure_current_controls_v3 as controls
+          import w1_qrom_closure_current_controls_v4 as controls
           out = Path(os.environ['W1_CLOSURE_OUT'])
           required = ('observations', 'checkout', 'source_before', 'preflight',
                       'migration_controls', 'named_controls', 'historical_refusal',
@@ -422,7 +423,7 @@ jobs:
           except (Exception, SystemExit) as caught:
               error = type(caught).__name__ + ': ' + str(caught)
           passed = not failed and error is None
-          status = {'schema': 'TRNM-W1-QROM-CLOSURE-CURRENT-CI3',
+          status = {'schema': 'TRNM-W1-QROM-CLOSURE-CURRENT-CI4',
                     'expected_source': os.environ['EXPECTED_SOURCE'],
                     'expected_head': os.environ['EXPECTED_HEAD'],
                     'expected_base': os.environ['EXPECTED_BASE'],
@@ -442,6 +443,6 @@ jobs:
         if: always() && steps.observations.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w1-qrom-current-closure-v3-${{ matrix.source }}-x64-${{ env.EXPECTED_SOURCE }}-${{ github.run_attempt }}
+          name: w1-qrom-current-closure-v4-${{ matrix.source }}-x64-${{ env.EXPECTED_SOURCE }}-${{ github.run_attempt }}
           path: ${{ env.W1_CLOSURE_OUT }}/
           if-no-files-found: error

@@ -11,8 +11,8 @@ COMMANDS = ("python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_w1_
  'python3 scripts/w1_risc0_deep_event_audit.py --repo-root .',
  'python3 scripts/ci/test_w1_p3_sampling_audit.py',
  'python3 scripts/w1_p3_sampling_audit.py',
- 'python3 scripts/ci/test_pq_lifetime_composition.py',
- 'python3 scripts/ci/pq_lifetime_composition.py',
+ 'python3 scripts/ci/test_pq_lifetime_composition_current_v4.py',
+ 'python3 scripts/ci/pq_lifetime_composition_current_v4.py',
  'python3 scripts/ci/test_pq_content_chain_review.py',
  'python3 scripts/ci/pq_content_chain_review.py',
  "python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_fixed_success_query_frontier.py' "

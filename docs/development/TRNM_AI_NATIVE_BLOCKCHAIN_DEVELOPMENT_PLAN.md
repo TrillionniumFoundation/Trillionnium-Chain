@@ -18333,3 +18333,17 @@ content-map delta over the actual staged tree while retaining the original
 2676-path domain and seven protected inputs. Actual committed-source checks
 and fresh Hosted 3.5.10 matrices remain required. No production, consensus,
 complete W1, whole-chain PQ or B15 closure is granted by these changes.
+
+## ccee9c current closure V4 caller-domain successor (isolated candidate)
+
+Prepare a new explicit current closure owner for the combined root-register/composition V4 callers. Preserve all old V1/V2/V3 contracts, pins, collectors, original test files and historical observations. The current 115-name roster retains lifetime V3 19 plus other original65 IDs and maps all31 current completion IDs to the new module, with eight separately counted migration controls. Actual current YAML is checked and executed; bounded inverse workflows serve historical literal assertions only. Preserve head/prospective-merge contexts, the fixed historical job, original native commands and budgets.
+
+The three baseline callers combine the four agreed root/composition argv replacements and one closure test entry transition; the independent retained-research caller retains its original three test methods and changes only two composition expectations. All complete caller bytes have explicit reviewed inverse mappings. The selected20 lifetime inputs and two semantics lock pins remain unchanged. Any later Serde lock adoption requires a separate input/version/metadata migration.
+
+Isolated finite source controls do not establish the actual current Git gate, a complete115 execution, native/PQ qualification, Hosted success or production acceptance. Final integration must update the original source map and inventory from the real combined tree and retain all prior refusals. The provider metadata remains the original33e8 Mac filtered/offline observation with28 exact manifest/lock correspondence; it must never be labeled a new-commit execution. Historical worker receipts remain outside the source tree.
+
+### ccee9c root/composition V4 current owner source continuation
+
+Add eight separately reviewed current owner/profile/test files while preserving the original root-register and composition model source, their contracts and fixed historical433e57 owner. Four current CI entry points now execute the current Git/provider observation and retain the original52/60 historical controls under their own source identity. Current31 metadata controls and the isolated closure63 controls are source-level evidence only; actual final-commit entry execution is still required. The historical77 Git blobs were independently readable with full SHA/GitOID checks on Mac; no fetch, main-source write, Cargo, native, cloud, complete115 execution or production authority follows.
+
+Keep the existing28 manifest/lock inputs and the original33e8 filtered/offline metadata receipt unchanged. Do not combine the separate unresolved Serde lock candidate. Recompute the original V4 source map from the actual combined tree, regenerate only the native inventory output for the three newconfig paths, and preserve the sole plan prefix and all earlier failed observations.

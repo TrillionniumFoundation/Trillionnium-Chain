@@ -653,7 +653,7 @@ class EvaluationQuorumLaneTests(unittest.TestCase):
                         self.script.replace(CREDIT_MODEL_PREFIX, replacement), self.lanes)
     def test_native_v3_and_dependency_commands_cannot_disappear_or_skip(self):
         for file in ('run_pq_root_native_v3.py', 'test_run_pq_root_native_v3.py',
-                     'test_pq_root_dependency_register.py', 'pq_root_dependency_register.py',
+                     'test_pq_root_dependency_current_v4.py', 'pq_root_dependency_current_v4.py',
                      'run_pq_root_continuation_v4.py', 'test_run_pq_root_continuation_v4.py',
                      'run_pq_root_witness_v5.py', 'test_run_pq_root_witness_v5.py',
                      'test_ci_observation_process.py',
@@ -3175,8 +3175,8 @@ class MergedQualificationLaneTests(unittest.TestCase):
             '    python3 formal/pon-nakamoto-v1/test_pq_root_recovery_signatures_v2.py -v\n',
             '    python3 formal/pon-nakamoto-v1/test_pq_root_effect_readback_v2.py -v\n',
             '    python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v\n',
-            '    python3 scripts/ci/test_pq_root_dependency_register.py\n',
-            '    python3 scripts/ci/pq_root_dependency_register.py\n',
+            '    python3 scripts/ci/test_pq_root_dependency_current_v4.py\n',
+            '    python3 scripts/ci/pq_root_dependency_current_v4.py\n',
             '    python3 scripts/ci/test_run_pq_root_native_v3.py\n',
             '    python3 scripts/ci/test_pq_root_custody_review_v1.py\n',
             '    python3 scripts/ci/pq_root_custody_review_v1.py\n',
@@ -3221,7 +3221,7 @@ class MergedQualificationLaneTests(unittest.TestCase):
         'lifetime_current_source': ('repository-truth', '    python3 scripts/w1_fri_query_replay.py --ideal-sampler-law\n    # Current lifetime source observation is separate from historical positive replay.\n', (
             '    python3 scripts/ci/test_w1_lifetime_current_observation_v3.py\n',
             '    python3 scripts/w1_lifetime_current_observation_v3.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"\n',
-            '    python3 scripts/ci/test_w1_qrom_closure_current_controls_v3.py\n',
+            '    python3 scripts/ci/test_w1_qrom_closure_current_controls_v4.py\n',
         ), "    python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v\n"),
         'posterior_policy': ('repository-truth',
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_adversarial_search.py' -v\n", (

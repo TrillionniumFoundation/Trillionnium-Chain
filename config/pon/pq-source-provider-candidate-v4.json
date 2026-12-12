@@ -1,5 +1,5 @@
 {
-  "candidate_content_map_sha256": "03270eb1cada879f8cdeb3ed3a4e0034e8aa47305b4d89ea03e753d8bccd3c95",
+  "candidate_content_map_sha256": "b22aa34f17e98004ed4e71928749d02d6d538749e76f5e94abcac7c273c30cc0",
   "independent_fuzz_lock": {
     "fuzz_code_executed": false,
     "original_result_path": "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/continuation05.original.RESULT.json",
@@ -78,9 +78,9 @@
     },
     ".github/workflows/pon-w1-qrom-closure.yml": {
       "baseline_git_blob": "fe0a830ee9b120bdc1928f044bfe8384243b2f38",
-      "candidate_git_blob": "674c15144019c2306bcb81e884fab3e8daa326e7",
-      "candidate_sha256": "e7bd2ce3c0f7a2e281f4d049b5f71d00e0626957f29743e4873669fa6c74617e",
-      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer."
+      "candidate_git_blob": "a79c28e62eef104bb5696d910173c65d6daff501",
+      "candidate_sha256": "2d9a3e99e20d9bde4ac30e1c0e5172c5f77cae4028cbc00ea25b9f5dbebb0da3",
+      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer. Bind the explicit current V4 closure and exact combined caller transitions while retaining predecessor assertions and budgets."
     },
     ".github/workflows/pon-w1-qrom-implementation.yml": {
       "baseline_git_blob": "eca8b1d4733f452a685894e8e942461f64f74a1e",
@@ -102,33 +102,39 @@
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
       "baseline_git_blob": "a68bb609d4e8d253aefb46aeae04a25dd9763efe",
-      "candidate_git_blob": "0fcbc92d58f12d93e2db5c49e6207026752f7a26",
-      "candidate_sha256": "4b10a8265d2a6ba87b50359bb3cc662886c2caa57e62ccdcc70ed052bcc0104f",
-      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations. Append the exact reviewed lifetime/closure and provider/interop notices to the sole existing plan; preserve its1348852 original bytes and every unresolved production/theorem obligation."
+      "candidate_git_blob": "e53c6a758053741e3957e90cb51248036674a0d7",
+      "candidate_sha256": "cb36b3b23be3073260a9d5cdbcc5e6bae0dcd17396d1e3edf270de416e6c97bd",
+      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations. Append the exact reviewed lifetime/closure and provider/interop notices to the sole existing plan; preserve its1348852 original bytes and every unresolved production/theorem obligation. Append the reviewed current V4 owner and caller scope to the sole plan without modifying its original prefix or prior observations."
     },
     "scripts/ci/check_ci_contract.py": {
       "baseline_git_blob": "15b46bfe343fa711658143b617f003331e462c54",
-      "candidate_git_blob": "e85eba4096fe2cfb59cf242a7c6ed981e09457a7",
-      "candidate_sha256": "d3dc6192e53490035271fe11590544d3e2c9c7548ad0be44afc54d0cbd62f310",
-      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer."
+      "candidate_git_blob": "48525858182e1662b0cbe97efc896336ec5a6219",
+      "candidate_sha256": "5bbabaa184d9606e8f380185c32ceb4594ceca59b6c5c7281e2ccc41b283c4e5",
+      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer. Bind the explicit current V4 closure and exact combined caller transitions while retaining predecessor assertions and budgets."
     },
     "scripts/ci/ci_job.sh": {
       "baseline_git_blob": "d018d6edf3e86e5667f17fe0f33e9b11040e372e",
-      "candidate_git_blob": "9c93f836a0f69dcc3ba67686e3a43767d338faf5",
-      "candidate_sha256": "b59c0902629b682903bbce28f5385d3f2617aa1593838807d94b451dccd023df",
-      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer."
+      "candidate_git_blob": "bf950d06a823314aa0fd0c7412df57a9404b0b41",
+      "candidate_sha256": "3825aaa95aa20429f61c4e64fd8b74372ec0118ba89c6110385a8b6139b81f22",
+      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer. Bind the explicit current V4 closure and exact combined caller transitions while retaining predecessor assertions and budgets."
     },
     "scripts/ci/test_ci_contract.py": {
       "baseline_git_blob": "feb3dbd288928f9a4351aac238b24c768337dca4",
-      "candidate_git_blob": "cbefba4bc05fa86ce668cccf316877fe7b4c7c9a",
-      "candidate_sha256": "d4c8867a854d23b2f2849dee8257bc3a3b93d1c16a72f0c23b7ab3e4dbbeb668",
-      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer."
+      "candidate_git_blob": "1da4c172d8c14c5ae0d14c3ce41946f176537226",
+      "candidate_sha256": "6e6dda18abfd9ad8884ad4d6441c4d16d313d459a0e731732213e79bb38a2edf",
+      "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer. Bind the explicit current V4 closure and exact combined caller transitions while retaining predecessor assertions and budgets."
     },
     "scripts/ci/test_cpq1_current_gate.py": {
       "baseline_git_blob": "55084d04af18f3a70496ddc34bb8ef225686e21b",
       "candidate_git_blob": "1335da247ab9b736ae0d9ef4373206d29438541a",
       "candidate_sha256": "5e6e37fbb6696d9188f8b8087f41763460df8e291dd7fd3bc235a52daf45c508",
       "reason": "Explicit historical-plus-exact-substitution workflow contract: retain all original test IDs and literal assertions on fixed fb77 history, and separately require the complete current workflow migration. No native qualification is inferred. Explicit CPQ V3 current workflow owner and five-shard partition retaining all 21 original command labels per Linux architecture, all native/graph/quality argv and historical controls; only source-integrity entry migrates V2-to-V3. Record aggregate native-matrix ceiling 80 to 400 runner-minutes, separate 10-minute reader, unchanged OpenSSL 3.5.9 and no qualification transfer. Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
+    },
+    "scripts/ci/test_retained_research_ci.py": {
+      "baseline_git_blob": "c30fe039f8b6ae55c12c4ea6b6b04d4b9d1a9946",
+      "candidate_git_blob": "4f28df76f84f961950e606bef5d51fb1702fc49d",
+      "candidate_sha256": "f882dc66b01313f6ea788e99a9638b3f214483e16d5a9d81d62506b463221aa6",
+      "reason": "Retain the reviewed current caller and source-inventory correspondence."
     },
     "tests/fuzz/Cargo.lock": {
       "baseline_git_blob": "a15bedeeb16c468aae3d4b0e8225395e787b2df1",
@@ -204,9 +210,9 @@
     },
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
       "baseline_git_blob": "75e4594851039a8a209abd6a700a8b3c8112dc8b",
-      "candidate_git_blob": "736579ac1e19a1a0bb8e93df828f64848dd95265",
-      "candidate_sha256": "ea714f8fe9e18c81454be424e8e39ce2485aa82c7f5449cd71feb5f8f702aebd",
-      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred. Refresh the original deterministic embedded-source inventory for exactly three added config/pon JSON inputs; old 1840 entries preserved and original generator must check the actual working tree before staging. Add exactly four new configuration JSON inputs to the original1843-entry deterministic distributed inventory, preserving every prior entry; original generator must verify the real working tree before staging."
+      "candidate_git_blob": "dcbb12e83fef2a9e7076853ae3053a052f5550de",
+      "candidate_sha256": "2ffc872ad9f3e83643fdec34805bb82e8066337f204fe5e672adb24d83e37027",
+      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred. Refresh the original deterministic embedded-source inventory for exactly three added config/pon JSON inputs; old 1840 entries preserved and original generator must check the actual working tree before staging. Add exactly four new configuration JSON inputs to the original1843-entry deterministic distributed inventory, preserving every prior entry; original generator must verify the real working tree before staging. Retain the reviewed current caller and source-inventory correspondence."
     },
     "trillionnium/crates/trnm-protocol/Cargo.toml": {
       "baseline_git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
