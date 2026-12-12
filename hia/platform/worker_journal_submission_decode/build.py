@@ -13,17 +13,17 @@ from hia.tools.toolchain import HIA_ROOT, checked_source, build_native, pinned_t
 from .original import identity, save, run
 
 SOURCE = "src/worker_agent/journal_submission_record_decode.hepta"
-SOURCE_SHA256 = "b1c64e7dd21eb16626680384843ee697d03d58c99e15d517c94a69f83fc97cad"
-COMPOSED_SHA256 = "e2b438ed86071a2e48e29bf0d4c51b8448f80279ebec944e743be647662460b1"
-CORE_SHA256 = "4e573f47e78bbed53d8921c18b1ad6deb6be9a93561b17d569a1e46dd878cc33"
-WIRE_SHA256 = "40c0937825f460bb978b91c690879857fe4d38ea8a0b1ff0df7129337800f773"
-OBJECT_SHA256 = "d1c1a4366bc6dda0ea76c8832d11eca98c56854903af36453f5323a95e67b7ab"
+SOURCE_SHA256 = "b7bf2ff52bc648030bd3fa4280bffce52e374ce2bcd174f6657d22fe535a9919"
+COMPOSED_SHA256 = "a65fce01fec160246502f55a73e64ea195d0d886bd6ce8a1889b957f8b2a4ee6"
+CORE_SHA256 = "5950364b23f4a8f513b81e5e8a9b1f5430843bd251e2dc3435512bd55f1cd2e1"
+WIRE_SHA256 = "dcde2bb1a8448efeb654dda4a183a4f24a156bfa16467030732b56cfe38c9021"
+OBJECT_SHA256 = "ca29ec04296c31a516a53ecfc8058ebf35a66531f856687a357e560e179465a2"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN_REVISION = "f33d8da316de8fdf27b504371f1a5310997ff548"
 INPUTS = {
     SOURCE: SOURCE_SHA256,
-    "src/worker_agent/journal_ack_record_decode.hepta": "b41135f5f0b7f95e807df2a6492d82f5191d21c5dc7af771e7a886761922bde1",
-    "src/worker_agent/journal_state_parse.hepta": "e7bbdfd96e6cbfdd7150cf3bf7ce22f589cc414a99b439214bddc725950e8e01",
+    "src/worker_agent/journal_ack_record_decode.hepta": "d6ecfebb8aa4d8e68351a453af962ad236983060c1a74db0b2f321473fa207bc",
+    "src/worker_agent/journal_state_parse.hepta": "364a0e8b58fb40ccafd3e8875f341ab44420252fad6d07bd834d552c48699c2c",
     "src/codec/json_number.hepta": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd",
     "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
     "src/math/binary64.hepta": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0",
@@ -107,7 +107,7 @@ def held_producer(directory,wire,compiler):
 
 
 def inspect_selfhost(raw):
-    require(len(raw)==274344 and sha(raw)==OBJECT_SHA256,"Fixed genuine SubmissionRecord object differs")
+    require(len(raw)==275216 and sha(raw)==OBJECT_SHA256,"Fixed genuine SubmissionRecord object differs")
     header,sections,symbols,_=elf(raw)
     entries=symbols(".symtab")
     exports=[r for r in entries if r["section"] and r["info"]>>4==1]
@@ -141,7 +141,7 @@ def build(directory,backend):
                                   kind="object",backend=backend,**kwargs)
     require(compiled==core,"SubmissionRecord Core changed during native compilation")
     captured=check_receipt(receipt,backend);save(directory/"receipt.json",receipt)
-    proof={"schema":"trnm.genuine-submission-record-build.v1","status":"PASS","backend":backend,
+    proof={"schema":"trnm.genuine-submission-record-build.v2","status":"PASS","backend":backend,
            "source_inputs":captured,"source_after":captured.copy(),"compiler_receipt":receipt,
            "private_bytes":1024,"public_header_bytes":256,
            "scratch_minimum":"input byte length","output_minimum":"1024 + input byte length",
@@ -195,7 +195,7 @@ def verify(directory,*,override=None):
     proof=json.loads((directory/"build.json").read_bytes()) if override is None else override
     receipt=json.loads((directory/"receipt.json").read_bytes())
     backend=proof["backend"]
-    require(backend in ("direct","selfhost") and proof["schema"]=="trnm.genuine-submission-record-build.v1"
+    require(backend in ("direct","selfhost") and proof["schema"]=="trnm.genuine-submission-record-build.v2"
             and proof["status"]=="PASS" and proof["compiler_receipt"]==receipt,
             "SubmissionRecord native build receipt binding differs")
     captured=check_receipt(receipt,backend)

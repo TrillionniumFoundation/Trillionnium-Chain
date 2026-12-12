@@ -15,7 +15,7 @@ FIELDS = {name: 256+8*i for i, name in enumerate((
     "positive", "significand", "exponent", "string_len", "depth", "enclosing",
     "exp_positive", "string_mode", "container", "expected", "literal", "count",
     "scalar", "utf_at", "utf_remaining", "utf_min", "utf_max", "utf_byte",
-    "high_surrogate", "seen", "decimal_delta",
+    "high_surrogate", "seen", "decimal_delta", "utf_begin", "column_adjust",
 ))}
 U64 = (1 << 64)-1
 SOURCE = []
@@ -143,6 +143,13 @@ class Fn:
     def eat(self):
         return self.put("cursor", self.add(self.get("cursor"), 1))
 
+    def diagnostic_column(self, column):
+        # serde_json 1.0.157 read::as_str uses the decoded string length.
+        # Keep the closing-quote line and saturate the column subtraction.
+        adjustment = self.get("column_adjust")
+        return self.select(self.cmp("ge", column, adjustment),
+                           self.sub(column, adjustment), 0)
+
     def error(self, code, peek=False):
         code = self.arg(code)
         self.put("code", code)
@@ -248,7 +255,7 @@ def entry_and_finish():
     column = f.select(newline, 0, f.add(f.v("column"), 1))
     f.jump("position", f.add(f.v("at"), 1), line, column)
     f.block("position_done", "line", "column")
-    f.output(16, f.v("line")); f.output(24, f.v("column"))
+    f.output(16, f.v("line")); f.output(24, f.diagnostic_column(f.v("column")))
     code = f.get("code")
     category = f.select(f.cmp("le", code, 4), 3, 1)
     category = f.select(f.cmp("ge", code, 40), 2, category)
@@ -335,6 +342,7 @@ def scalar_and_utf8():
     f.put("utf_byte", ch)
     f.branch(f.cmp("lt", ch, 128), "loop", "nonascii")
     f.block("nonascii")
+    f.put("utf_begin", f.sub(f.get("utf_at"), 1))
     f.branch(f.cmp("lt", f.get("utf_byte"), 194), "bad", "uptwo")
     f.block("uptwo")
     f.branch(f.cmp("le", f.get("utf_byte"), 223), "two", "upthree")
@@ -401,7 +409,7 @@ def strings():
     f.block("bad"); f.ret(f.error(10)); f.finish()
 
     f = Fn("sp_string")
-    f.put("string_len", 0); f.jump("loop")
+    f.put("string_len", 0); f.put("column_adjust", 0); f.jump("loop")
     f.block("loop")
     ch = f.callp("sp_peek")
     f.switch(ch, [(U64, "eof"), (34, "close"), (92, "escape")], "ordinary")
@@ -422,7 +430,7 @@ def strings():
     f.eat()
     f.branch(f.eq(f.get("string_mode"), 0), "good", "utf8")
     f.block("utf8")
-    f.branch(f.eq(f.callp("sp_utf8"), 0), "good", "unicode_error")
+    f.branch(f.eq(f.callp("sp_utf8"), 0), "good", "utf8_error")
     f.block("escape")
     f.eat()
     f.branch(f.eq(f.callp("sp_peek"), U64), "eof", "escape_read")
@@ -472,7 +480,9 @@ def strings():
     f.put("scalar", f.add(joined, 0x10000)); f.jump("scalar_emit")
     f.block("good"); f.ret()
     f.block("eof"); f.ret(f.error(3))
-    f.block("unicode_error"); f.ret(f.error(13))
+    f.block("utf8_error")
+    f.put("column_adjust", f.sub(f.get("string_len"), f.get("utf_begin")))
+    f.ret(f.error(13))
     f.block("escape_error"); f.ret(f.error(10))
     f.block("lone"); f.ret(f.error(16))
     f.block("hex_end"); f.ret(f.error(19))

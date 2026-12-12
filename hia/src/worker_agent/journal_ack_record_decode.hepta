@@ -272,55 +272,61 @@ block position_byte(v219:readbuf,v220:mutbuf,v221:mutbuf,v222:u64,v223:u64,v224:
 block position_done(v239:readbuf,v240:mutbuf,v241:mutbuf,v242:u64,v243:u64)
   v244:u64 = const() {"value":16}
   v245:u64 = call(v240,v244,v242) {"function":"sp_put"}
-  v246:u64 = const() {"value":24}
-  v247:u64 = call(v240,v246,v243) {"function":"sp_put"}
-  v248:u64 = const() {"value":280}
-  v249:u64 = call(v240,v248) {"function":"sp_get"}
-  v250:u64 = const() {"value":4}
-  v251:bool = compare.le(v249,v250)
-  v252:u64 = const() {"value":3}
-  v253:u64 = const() {"value":1}
-  v254:u64 = select(v251,v252,v253)
-  v255:u64 = const() {"value":40}
-  v256:bool = compare.ge(v249,v255)
-  v257:u64 = const() {"value":2}
-  v258:u64 = select(v256,v257,v254)
-  v259:u64 = const() {"value":32}
-  v260:u64 = call(v240,v259,v258) {"function":"sp_put"}
+  v246:u64 = const() {"value":504}
+  v247:u64 = call(v240,v246) {"function":"sp_get"}
+  v248:bool = compare.ge(v243,v247)
+  v249:u64 = int.sub.wrap(v243,v247)
+  v250:u64 = const() {"value":0}
+  v251:u64 = select(v248,v249,v250)
+  v252:u64 = const() {"value":24}
+  v253:u64 = call(v240,v252,v251) {"function":"sp_put"}
+  v254:u64 = const() {"value":280}
+  v255:u64 = call(v240,v254) {"function":"sp_get"}
+  v256:u64 = const() {"value":4}
+  v257:bool = compare.le(v255,v256)
+  v258:u64 = const() {"value":3}
+  v259:u64 = const() {"value":1}
+  v260:u64 = select(v257,v258,v259)
   v261:u64 = const() {"value":40}
-  v262:u64 = call(v240,v261,v249) {"function":"sp_put"}
-  v263:u64 = const() {"value":600}
-  v264:u64 = call(v240,v263) {"function":"sp_get"}
-  v265:u64 = const() {"value":80}
+  v262:bool = compare.ge(v255,v261)
+  v263:u64 = const() {"value":2}
+  v264:u64 = select(v262,v263,v260)
+  v265:u64 = const() {"value":32}
   v266:u64 = call(v240,v265,v264) {"function":"sp_put"}
-  v267:u64 = const() {"value":608}
-  v268:u64 = call(v240,v267) {"function":"sp_get"}
-  v269:u64 = const() {"value":88}
-  v270:u64 = call(v240,v269,v268) {"function":"sp_put"}
-  v271:u64 = const() {"value":43}
-  v272:bool = compare.ge(v249,v271)
-  branch v272 unexpected(v239,v240,v241) done(v239,v240,v241)
-block unexpected(v273:readbuf,v274:mutbuf,v275:mutbuf)
-  v276:u64 = const() {"value":296}
-  v277:u64 = call(v274,v276) {"function":"sp_get"}
-  v278:u64 = const() {"value":48}
-  v279:u64 = call(v274,v278,v277) {"function":"sp_put"}
-  v280:u64 = const() {"value":304}
-  v281:u64 = call(v274,v280) {"function":"sp_get"}
-  v282:u64 = const() {"value":56}
-  v283:u64 = call(v274,v282,v281) {"function":"sp_put"}
-  v284:u64 = const() {"value":312}
-  v285:u64 = call(v274,v284) {"function":"sp_get"}
-  v286:u64 = const() {"value":64}
-  v287:u64 = call(v274,v286,v285) {"function":"sp_put"}
-  v288:u64 = const() {"value":320}
-  v289:u64 = call(v274,v288) {"function":"sp_get"}
-  v290:u64 = const() {"value":72}
-  v291:u64 = call(v274,v290,v289) {"function":"sp_put"}
-  jump done(v273,v274,v275)
-block done(v292:readbuf,v293:mutbuf,v294:mutbuf)
-  v295:u64 = const() {"value":0}
-  ret(v295)
+  v267:u64 = const() {"value":40}
+  v268:u64 = call(v240,v267,v255) {"function":"sp_put"}
+  v269:u64 = const() {"value":600}
+  v270:u64 = call(v240,v269) {"function":"sp_get"}
+  v271:u64 = const() {"value":80}
+  v272:u64 = call(v240,v271,v270) {"function":"sp_put"}
+  v273:u64 = const() {"value":608}
+  v274:u64 = call(v240,v273) {"function":"sp_get"}
+  v275:u64 = const() {"value":88}
+  v276:u64 = call(v240,v275,v274) {"function":"sp_put"}
+  v277:u64 = const() {"value":43}
+  v278:bool = compare.ge(v255,v277)
+  branch v278 unexpected(v239,v240,v241) done(v239,v240,v241)
+block unexpected(v279:readbuf,v280:mutbuf,v281:mutbuf)
+  v282:u64 = const() {"value":296}
+  v283:u64 = call(v280,v282) {"function":"sp_get"}
+  v284:u64 = const() {"value":48}
+  v285:u64 = call(v280,v284,v283) {"function":"sp_put"}
+  v286:u64 = const() {"value":304}
+  v287:u64 = call(v280,v286) {"function":"sp_get"}
+  v288:u64 = const() {"value":56}
+  v289:u64 = call(v280,v288,v287) {"function":"sp_put"}
+  v290:u64 = const() {"value":312}
+  v291:u64 = call(v280,v290) {"function":"sp_get"}
+  v292:u64 = const() {"value":64}
+  v293:u64 = call(v280,v292,v291) {"function":"sp_put"}
+  v294:u64 = const() {"value":320}
+  v295:u64 = call(v280,v294) {"function":"sp_get"}
+  v296:u64 = const() {"value":72}
+  v297:u64 = call(v280,v296,v295) {"function":"sp_put"}
+  jump done(v279,v280,v281)
+block done(v298:readbuf,v299:mutbuf,v300:mutbuf)
+  v301:u64 = const() {"value":0}
+  ret(v301)
 end
 
 fn ak_u128(v0:readbuf,v1:mutbuf,v2:mutbuf) -> (u64) effects(read,write,trap) entry(entry)

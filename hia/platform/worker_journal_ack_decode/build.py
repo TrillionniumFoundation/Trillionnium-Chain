@@ -13,16 +13,16 @@ from hia.tools.toolchain import HIA_ROOT, checked_source, build_native, pinned_t
 from .original import identity, save, run
 
 SOURCE = "src/worker_agent/journal_ack_record_decode.hepta"
-SOURCE_SHA256 = "b41135f5f0b7f95e807df2a6492d82f5191d21c5dc7af771e7a886761922bde1"
-COMPOSED_SHA256 = "b22b5c4f98a595caed2a5bd2ae0cdba45a02a34d832fcaee3d3976b032fd18e1"
-CORE_SHA256 = "91886942e5b4d4b85f63756b406014c6e09f9b1b1dfc309dd1e8b93631d23fc5"
-WIRE_SHA256 = "74fa775fdaaa9b251f87ed887999246c9a402f75f5bd714cc0b4479dd05c696b"
-OBJECT_SHA256 = "70df8b1da372e00495117e8648c37cdf8159069081cfe25d14bbc3763c96ef00"
+SOURCE_SHA256 = "d6ecfebb8aa4d8e68351a453af962ad236983060c1a74db0b2f321473fa207bc"
+COMPOSED_SHA256 = "ab0cd54a33e66ff1de36e8c8549feaebb4465e7b67769328d69bbbf58f21bcf6"
+CORE_SHA256 = "19c30e562079200b227b3881085844b73266b1f5af0b5f4069f273f5c33cb25b"
+WIRE_SHA256 = "3938c95346d1fd2b799cfd285223fae2e56f4826dca8ffa10a3b4967af3aaab5"
+OBJECT_SHA256 = "7f73bf636d74b5395a9999c12cbba58f5937b8afda9d780832acd5fb0c4c439b"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN_REVISION = "f33d8da316de8fdf27b504371f1a5310997ff548"
 INPUTS = {
     SOURCE: SOURCE_SHA256,
-    "src/worker_agent/journal_state_parse.hepta": "e7bbdfd96e6cbfdd7150cf3bf7ce22f589cc414a99b439214bddc725950e8e01",
+    "src/worker_agent/journal_state_parse.hepta": "364a0e8b58fb40ccafd3e8875f341ab44420252fad6d07bd834d552c48699c2c",
     "src/codec/json_number.hepta": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd",
     "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
     "src/math/binary64.hepta": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0",
@@ -105,7 +105,7 @@ def held_producer(directory,wire,compiler):
 
 
 def inspect_selfhost(raw):
-    require(len(raw)==255872 and sha(raw)==OBJECT_SHA256,"Fixed genuine AckRecord object differs")
+    require(len(raw)==256744 and sha(raw)==OBJECT_SHA256,"Fixed genuine AckRecord object differs")
     header,sections,symbols,_=elf(raw)
     entries=symbols(".symtab")
     exports=[r for r in entries if r["section"] and r["info"]>>4==1]
@@ -139,7 +139,7 @@ def build(directory,backend):
                                   kind="object",backend=backend,**kwargs)
     require(compiled==core,"AckRecord Core changed during native compilation")
     captured=check_receipt(receipt,backend);save(directory/"receipt.json",receipt)
-    proof={"schema":"trnm.genuine-ack-record-build.v1","status":"PASS","backend":backend,
+    proof={"schema":"trnm.genuine-ack-record-build.v2","status":"PASS","backend":backend,
            "source_inputs":captured,"source_after":captured.copy(),"compiler_receipt":receipt,
            "private_bytes":1024,"public_header_bytes":256,
            "scratch_minimum":"input byte length","output_minimum":"1024 + input byte length",
@@ -189,7 +189,7 @@ def verify(directory,*,override=None):
     proof=json.loads((directory/"build.json").read_bytes()) if override is None else override
     receipt=json.loads((directory/"receipt.json").read_bytes())
     backend=proof["backend"]
-    require(backend in ("direct","selfhost") and proof["schema"]=="trnm.genuine-ack-record-build.v1"
+    require(backend in ("direct","selfhost") and proof["schema"]=="trnm.genuine-ack-record-build.v2"
             and proof["status"]=="PASS" and proof["compiler_receipt"]==receipt,
             "AckRecord native build receipt binding differs")
     captured=check_receipt(receipt,backend)

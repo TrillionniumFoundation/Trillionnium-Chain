@@ -16,6 +16,7 @@ from hia.platform.worker_journal_next_task.original import (
     ROOT, HERE, compile_original, execute, identity, require, save,
 )
 from hia.tools.ml_dsa_original import boundary_inputs, check_environment
+from hia.platform.worker_journal_next_task import dependency_profile
 
 CLOSED = {
     'closed-stdin': (0,), 'closed-stdout': (1,), 'closed-stderr': (2,),
@@ -44,6 +45,7 @@ def source_paths():
     names.add('hia/tests/test_worker_journal_next_task.py')
     names.update('hia/' + name for name in contract.BUILD_INPUTS)
     names.update(contract.ROOT_INPUTS)
+    names.update(dependency_profile.LOCKS)
     names.update(boundary_inputs(ROOT))
     visited = set()
     while True:
@@ -262,7 +264,8 @@ def retained_files(directory):
 def validate(directory):
     directory = Path(directory)
     proof = verification.read_json(directory / 'qualification.json')
-    require(proof['schema'] == 'trnm.worker-journal-next-task-ordinary-qualification.v1'
+    require(proof['schema'] == 'trnm.worker-journal-next-task-ordinary-qualification.v2'
+            and proof['dependency_profile'] == dependency_profile.profile()
             and proof['status'] == 'ORDINARY_OBSERVATIONS_PASS_INDEPENDENT_GATES_OPEN'
             and all(proof[name] is False for name in FLAGS)
             and proof['dependency_gates'] == contract.DEPENDENCY_GATES,
@@ -287,6 +290,7 @@ def validate(directory):
 
 def qualify(output):
     check_environment(ROOT, os.environ)
+    dependency_profile.require_current_locks(ROOT)
     out = new_output(Path(output))
     before = sources()
     for name in before:
@@ -315,8 +319,9 @@ def qualify(output):
     protocols = validate_protocols(out / 'protocols')
     after = sources()
     require(before == after, 'Source closure changed during ordinary complete-function qualification')
-    proof = {'schema': 'trnm.worker-journal-next-task-ordinary-qualification.v1',
+    proof = {'schema': 'trnm.worker-journal-next-task-ordinary-qualification.v2',
              'status': 'ORDINARY_OBSERVATIONS_PASS_INDEPENDENT_GATES_OPEN',
+             'dependency_profile': dependency_profile.profile(),
              'source_before': before, 'source_after': after, 'commands': commands,
              'parser': parser, 'transactions': transactions, 'protocols': protocols,
              'dependency_gates': contract.DEPENDENCY_GATES, **{name: False for name in FLAGS},

@@ -27,6 +27,13 @@ def sources():
     paths.update((DIGEST, HIA_ROOT / "src/worker_agent/journal_snapshot_digest.md",
                   HIA_ROOT / "src/crypto/sha256_stream.hepta",
                   HIA_ROOT / "src/crypto/sha256.hepta"))
+    # The original snapshot observer imports this graph owner after the typed
+    # reader closure has been collected. Bind its actual source and both locks.
+    paths.update(ROOT / name for name in (
+        "hia/platform/worker_journal_replace/original.py",
+        "hia/platform/worker_journal_next_task/dependency_profile.py",
+        "hia/tests/original_locked_graph.py", "hia/tools/ml_dsa_original.py",
+        "trillionnium/Cargo.lock", "tests/fuzz/Cargo.lock"))
     for name in ("test_worker_journal_ingress_snapshot.py",):
         path = HIA_ROOT / "tests" / name
         if path.exists():

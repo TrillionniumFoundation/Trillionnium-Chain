@@ -12,17 +12,19 @@ from hia.platform.worker_journal_write.contract import elf, digest, require
 from hia.tools.toolchain import HIA_ROOT, checked_source, build_native
 
 SOURCE = "src/worker_agent/journal_state_parse.hepta"
-SOURCE_SHA256 = "e7bbdfd96e6cbfdd7150cf3bf7ce22f589cc414a99b439214bddc725950e8e01"
-COMPOSED_SHA256 = "d6b8ab9514b0c41486dd2fef551923af4977bf3c4ef0ea22692af3a53274381c"
-CORE_SHA256 = "8d6e3186b865362ee40ebe16b36ac4601370305b19bb419706d21b1a29a3ace0"
-WIRE_SHA256 = "d424658fa4124a77668493bbbd48ac05bfd78a30473f1052ac807c8fa01406f1"
-OBJECT_SHA256 = "907bac0bf9340ac2317ad3601b850a4ebd6a96dbee9ba4487a3e7f9e9e80ffd0"
-RENAMED_SHA256 = "066988fffe281192a4eb55b4c6be64b8860c3d4805b539792f516fe0fe8847fb"
-TEXT_SHA256 = "ddcb59731467d5cca29f2aa62b617ebaa1c0b3a6389301e075c1e4f92ed0617c"
+SOURCE_SHA256 = "364a0e8b58fb40ccafd3e8875f341ab44420252fad6d07bd834d552c48699c2c"
+COMPOSED_SHA256 = "741a184484e65fa43d3062b74cc390394f18e2ae9ea11193506373db18f93ba8"
+CORE_SHA256 = "32322339df14044998df2a24574c52dc68e1c2a07b26c09e53fc4c8c769016c3"
+WIRE_SHA256 = "6485d58f1d04acdc0360e98c6b7ad0d0e3fcbff1c99eb367112099816fc3215d"
+OBJECT_SHA256 = "ec4bf1f14e57d864704c9d37fbe100f77ea742dadd6f538dc9999ee3ceb82f4e"
+RENAMED_SHA256 = "a15a07557a166fec5770b0ab50811141a673e2c532f750178303f0f3186263c2"
+TEXT_SHA256 = "81fbe57f71d16967cf5773a3934b65ea3f77f82c4c04b3878359bc3cbe3a0295"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN_REVISION = "f33d8da316de8fdf27b504371f1a5310997ff548"
 PRIVATE_BYTES = 512
 RESULT_BYTES = 80
+OBJECT_BYTES = 207608
+TEXT_BYTES = 207029
 INPUTS = {
     SOURCE: SOURCE_SHA256,
     "src/codec/json_number.hepta": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd",
@@ -49,7 +51,7 @@ def canonical(value):
 
 
 def inspect_object(raw):
-    require(len(raw) == 206736 and digest(raw) == OBJECT_SHA256,
+    require(len(raw) == OBJECT_BYTES and digest(raw) == OBJECT_SHA256,
             "Actual genuine HIA state parser object differs")
     header, sections, symbols, _ = elf(raw)
     require(header[1] == 1 and header[5] == 0 and header[10] == 0,
@@ -63,7 +65,7 @@ def inspect_object(raw):
             and not any(row["type"] in (4, 9) for row in sections.values()),
             "HIA parser imports/exports or relocation shape differ")
     text = sections[".text"]
-    require(text["bytes"] == 206155 and text["flags"] == 6 and text["alignment"] == 16
+    require(text["bytes"] == TEXT_BYTES and text["flags"] == 6 and text["alignment"] == 16
             and digest(text["data"]) == TEXT_SHA256,
             "Genuine HIA parser instruction bytes differ")
     return {"bytes": len(raw), "sha256": digest(raw), "text_bytes": text["bytes"],
@@ -134,7 +136,7 @@ def build(directory, held_producer):
     shape = inspect_object(produced)
     require(all(digest((HIA_ROOT / name).read_bytes()) == expected for name, expected in captured.items()),
             "State parser construction source changed during emission")
-    proof = {"schema": "trnm.worker-state-genuine-hia-build.v1", "status": "PASS",
+    proof = {"schema": "trnm.worker-state-genuine-hia-build.v2", "status": "PASS",
         "source": SOURCE, "source_sha256": SOURCE_SHA256, "composed_sha256": COMPOSED_SHA256,
         "core_sha256": CORE_SHA256, "compiler_wire_sha256": WIRE_SHA256,
         "object": shape, "source_inputs": captured, "source_after": captured.copy(),
@@ -151,10 +153,12 @@ def build(directory, held_producer):
 def verify(directory):
     directory = Path(directory)
     proof = json.loads((directory / "build.json").read_bytes())
+    require(proof.get("schema") == "trnm.worker-state-genuine-hia-build.v2"
+            and proof.get("status") == "PASS",
+            "Current genuine state parser build envelope differs")
     receipt = json.loads((directory / "receipt.json").read_bytes())
     captured = check_receipt(receipt)
-    require(proof["schema"] == "trnm.worker-state-genuine-hia-build.v1" and proof["status"] == "PASS"
-            and proof["compiler_receipt"] == receipt
+    require(proof["compiler_receipt"] == receipt
             and proof["source_inputs"] == proof["source_after"] == captured
             and proof["source"] == SOURCE and proof["source_sha256"] == SOURCE_SHA256
             and proof["composed_sha256"] == COMPOSED_SHA256 and proof["core_sha256"] == CORE_SHA256

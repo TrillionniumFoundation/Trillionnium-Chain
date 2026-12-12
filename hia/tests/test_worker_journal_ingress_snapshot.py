@@ -62,7 +62,9 @@ def tearDownModule():
         save(PRODUCTS["directory"] / "qualification-source-after.json", after)
         contract.require(after == PRODUCTS["sources"], "Snapshot qualification source changed during execution")
         save(PRODUCTS["directory"] / "observations.json", {
-            "schema": "trnm.worker-journal-ingress-snapshot-qualification.v1",
+            "schema": "trnm.worker-journal-ingress-snapshot-qualification.v2",
+            "dependency_profile": original.graph.dependency_profile(),
+            "original_input_readback": PRODUCTS.get("original_readback"),
             "executed_methods": PRODUCTS["methods"], "cases": PRODUCTS["cases"],
             "consumers": PRODUCTS["consumers"], "source_inputs": after,
             "original_parity_executed": PRODUCTS["original_parity_executed"],
@@ -260,8 +262,19 @@ class OriginalSnapshot(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         PRODUCTS["original"], PRODUCTS["original_build"] = original.compile_original(PRODUCTS["directory"] / "original")
+        PRODUCTS["original_readback"] = original.verify_original(PRODUCTS["directory"] / "original")
 
     def test_unchanged_original_snapshot_parity_including_full_domain(self):
+        for field, value in (("schema", "trnm.worker-journal-ingress-snapshot-original.v1"),
+                             ("dependency_profile", {}),
+                             ("manifest", {"bytes": 0, "sha256": "0" * 64})):
+            with self.subTest(current_reference_field=field), self.assertRaises(ValueError):
+                original.verify_original(PRODUCTS["directory"] / "original",
+                    override={**PRODUCTS["original_build"], field: value})
+        boolean_exit = json.loads(json.dumps(PRODUCTS["original_build"]))
+        boolean_exit["commands"][0]["exit_code"] = False
+        with self.assertRaises(ValueError):
+            original.verify_original(PRODUCTS["directory"] / "original", override=boolean_exit)
         for case in [*valid_cases(), *refusal_cases(), full_case()]:
             directory, observed, supplied = native_case("paired", case)
             reference = original_case(directory, supplied)

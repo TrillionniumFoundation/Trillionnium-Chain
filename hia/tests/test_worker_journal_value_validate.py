@@ -7,6 +7,7 @@ leaves NativeModule's transport bounds and 60-second worker budget unchanged.
 """
 from __future__ import annotations
 import base64
+import copy
 import hashlib
 import json
 import os
@@ -23,6 +24,14 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "hia/src/worker_agent/journal_value_validate.hepta"
 ORIGINAL = ROOT / "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+LOCK_SHA = "3de92e6457a227f016af38f6141873c8da314477a74df9c99945e40a5cebc949"
+REFERENCE_SCHEMA = "trnm.worker-value-validate-original-current.v1"
+PROJECT_NAME = "trnm-journal-value-reference"
+ORIGINAL_MANIFEST = (
+    '[package]\nname="' + PROJECT_NAME + '"\nversion="0.0.0"\nedition="2021"\n'
+    '[workspace]\n[dependencies]\nserde_json="=1.0.157"\n')
+CURRENT_READERS = (Path(__file__).resolve(), ROOT / "hia/tests/original_locked_graph.py",
+                   ROOT / "hia/tools/ml_dsa_original.py", ORIGINAL, ROOT / "rust-toolchain.toml")
 RESULT = struct.Struct("<8Q")
 MAGIC = 0x3130414948564a57
 FILL = b"\xa7"
@@ -93,43 +102,159 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 '''
 
 def original_projection(directory):
+    from hia.tools import current_rust_reference
+    from hia.tools.ml_dsa_original import check_environment
+    from hia.platform.worker_journal_next_task import dependency_profile
+    from hia.tests.original_locked_graph import project_original_lock
+    guard = check_environment(ROOT, os.environ)
+    reference = current_rust_reference.capture(ROOT, readers=CURRENT_READERS)
     source = ORIGINAL.read_text()
     if (source.count("let _: serde_json::Value = serde_json::from_str(line)?;") != 1
             or "pub(crate) fn append(" not in source):
         raise AssertionError("Original append Value admission changed")
     lock = tomllib.loads((ROOT / "trillionnium/Cargo.lock").read_text())
     original_packages = {row["name"]: row for row in lock["package"]}
-    if original_packages["serde_json"]["version"] != "1.0.149":
+    if original_packages["serde_json"]["version"] != "1.0.157":
         raise AssertionError("Original serde_json pin changed")
-    rustc = os.environ.get("RUSTC", "rustc")
-    version = subprocess.check_output([rustc, "--version"], timeout=15).decode().strip()
-    if version.split()[:2] != ["rustc", "1.95.0"]:
-        raise AssertionError("Pinned Rust 1.95.0 is required")
+    tools = {name: Path(shutil.which(name)).resolve(strict=True) for name in ("rustc", "cargo")}
+    if tools["rustc"].parent != tools["cargo"].parent:
+        raise AssertionError("Original Rust tool families differ")
+    versions = subprocess.check_output([tools["rustc"], "--version", "--verbose"], timeout=15)
+    if not versions.startswith(b"rustc 1.95.0 ") or b"host: x86_64-unknown-linux-gnu\n" not in versions:
+        raise AssertionError("Pinned original Rust 1.95.0 required")
+    version = versions.decode().splitlines()[0]
+    (directory / "original-rustc-version.raw").write_bytes(versions)
+    tool_inputs = {name: {"path": str(path), "bytes": path.stat().st_size,
+                         "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                   for name, path in tools.items()}
     project = directory / "original"
     (project / "src").mkdir(parents=True)
     (project / "src/main.rs").write_text(RUST_ORACLE)
-    (project / "Cargo.toml").write_text(
-        '[package]\nname="trnm-journal-value-reference"\nversion="0.0.0"\nedition="2021"\n'
-        '[workspace]\n[dependencies]\nserde_json="=1.0.149"\n')
-    shutil.copy2(ROOT / "trillionnium/Cargo.lock", project / "Cargo.lock")
-    command = ["cargo", "build", "--offline", "--release", "--manifest-path", str(project / "Cargo.toml")]
+    (project / "Cargo.toml").write_text(ORIGINAL_MANIFEST)
+    # The Value-only profile does not enable Serde's optional derive edge.
+    # Keep serde_core's fixed cfg(any()) edge and require Cargo --locked.
+    projected = project_original_lock((ROOT / "trillionnium/Cargo.lock").read_bytes(), LOCK_SHA,
+                                      PROJECT_NAME, ("serde_json 1.0.157",),
+                                      inactive_edges=(("serde 1.0.230", "serde_derive 1.0.230"),))
+    (project / "Cargo.lock").write_bytes(projected)
+    command = [str(tools["cargo"]), "build", "--offline", "--locked", "--release",
+               "--message-format=json-render-diagnostics", "--manifest-path", str(project / "Cargo.toml")]
     compiled = subprocess.run(command, capture_output=True, timeout=60)
     (directory / "original-build.stdout").write_bytes(compiled.stdout)
     (directory / "original-build.stderr").write_bytes(compiled.stderr)
-    if compiled.returncode:
-        raise AssertionError(compiled.stderr.decode(errors="replace"))
+    if compiled.returncode or (project / "Cargo.lock").read_bytes() != projected:
+        raise AssertionError("Current locked Value reference build failed: " + compiled.stderr.decode(errors="replace"))
     used = tomllib.loads((project / "Cargo.lock").read_text())
     for package in used["package"]:
         if "source" in package:
             expected = original_packages[package["name"]]
             if any(package.get(key) != expected.get(key) for key in ("version", "source", "checksum")):
                 raise AssertionError("Reference dependency drift: " + package["name"])
-    receipt = {"rustc": version, "serde_json": "1.0.149", "features": ["default", "std"],
+    json_artifact = dependency_profile.serde_json_artifact(
+        [json.loads(line) for line in compiled.stdout.decode().splitlines() if line])
+    artifact = project / "target/release/trnm-journal-value-reference"
+    receipt = {"schema": REFERENCE_SCHEMA, "status": "PASS", "current_rust_reference": reference,
+               "environment_guard": guard, "serde_json_artifact": json_artifact,
+               "tools": tool_inputs,
+               "manifest": {"bytes": len(ORIGINAL_MANIFEST.encode()),
+                            "sha256": hashlib.sha256(ORIGINAL_MANIFEST.encode()).hexdigest()},
+               "artifact": {"bytes": artifact.stat().st_size, "sha256": hashlib.sha256(artifact.read_bytes()).hexdigest()},
+               "command": {"argv": command, "exit_code": compiled.returncode,
+                           "stdout_sha256": hashlib.sha256(compiled.stdout).hexdigest(),
+                           "stderr_sha256": hashlib.sha256(compiled.stderr).hexdigest()},
+               "rustc": version, "serde_json": "1.0.157", "features": ["default", "std"],
                "original_sha256": hashlib.sha256(ORIGINAL.read_bytes()).hexdigest(),
                "source_sha256": hashlib.sha256((project / "src/main.rs").read_bytes()).hexdigest(),
                "cargo_lock_sha256": hashlib.sha256((project / "Cargo.lock").read_bytes()).hexdigest()}
     (directory / "original-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    return project / "target/release/trnm-journal-value-reference"
+    verify_original_current(directory)
+    return artifact
+
+
+def verify_original_current(directory, receipt=None):
+    from hia.tools import current_rust_reference
+    from hia.platform.worker_journal_next_task import dependency_profile
+    from hia.tests.original_locked_graph import project_original_lock
+    if receipt is None:
+        receipt = json.loads((directory / "original-receipt.json").read_text())
+    if receipt.get("schema") != REFERENCE_SCHEMA or receipt.get("status") != "PASS":
+        raise ValueError("Current Value reference namespace/status required")
+    reference = current_rust_reference.require_record(
+        receipt.get("current_rust_reference"), ROOT, readers=CURRENT_READERS)
+    project = directory / "original"
+    projected = project_original_lock((ROOT / "trillionnium/Cargo.lock").read_bytes(), LOCK_SHA,
+                                      PROJECT_NAME, ("serde_json 1.0.157",),
+                                      inactive_edges=(("serde 1.0.230", "serde_derive 1.0.230"),))
+    digest = lambda raw: hashlib.sha256(raw).hexdigest()
+    if (receipt.get("manifest") != {"bytes": len(ORIGINAL_MANIFEST.encode()), "sha256": digest(ORIGINAL_MANIFEST.encode())}
+            or (project / "Cargo.toml").read_bytes() != ORIGINAL_MANIFEST.encode()
+            or receipt.get("serde_json") != "1.0.157" or receipt.get("features") != ["default", "std"]
+            or receipt.get("original_sha256") != digest(ORIGINAL.read_bytes())
+            or receipt.get("source_sha256") != digest(RUST_ORACLE.encode())
+            or (project / "src/main.rs").read_bytes() != RUST_ORACLE.encode()
+            or receipt.get("cargo_lock_sha256") != digest(projected)
+            or (project / "Cargo.lock").read_bytes() != projected):
+        raise ValueError("Current Value source or projected lock differs")
+    tools = receipt.get("tools", {})
+    if set(tools) != {"rustc", "cargo"}:
+        raise ValueError("Current Value exact tool identities required")
+    if Path(tools["rustc"]["path"]).parent != Path(tools["cargo"]["path"]).parent:
+        raise ValueError("Current Value tool families differ")
+    for row in tools.values():
+        path = Path(row["path"])
+        if path.stat().st_size != row["bytes"] or digest(path.read_bytes()) != row["sha256"]:
+            raise ValueError("Current Value tool bytes differ")
+    versions = (directory / "original-rustc-version.raw").read_bytes()
+    if (not versions.startswith(b"rustc 1.95.0 ")
+            or b"host: x86_64-unknown-linux-gnu\n" not in versions
+            or receipt.get("rustc") != versions.decode().splitlines()[0]):
+        raise ValueError("Current Value Rust version differs")
+    command = receipt.get("command", {})
+    expected = [tools["cargo"]["path"], "build", "--offline", "--locked", "--release",
+                "--message-format=json-render-diagnostics", "--manifest-path", str(project / "Cargo.toml")]
+    if command.get("argv") != expected or type(command.get("exit_code")) is not int or command["exit_code"] != 0:
+        raise ValueError("Current Value retained build command differs")
+    for stream in ("stdout", "stderr"):
+        if digest((directory / ("original-build." + stream)).read_bytes()) != command.get(stream + "_sha256"):
+            raise ValueError("Current Value retained build output differs")
+    artifact = project / "target/release/trnm-journal-value-reference"
+    if receipt.get("artifact") != {"bytes": artifact.stat().st_size, "sha256": digest(artifact.read_bytes())}:
+        raise ValueError("Current Value reference artifact differs")
+    actual = dependency_profile.serde_json_artifact(
+        [json.loads(line) for line in (directory / "original-build.stdout").read_text().splitlines() if line])
+    if receipt.get("serde_json_artifact") != actual:
+        raise ValueError("Current Value compiled dependency differs")
+    return {"schema": "trnm.worker-value-validate-original-readback.v1",
+            "status": "CURRENT_REFERENCE_INPUTS_VERIFIED",
+            "source_set_sha256": reference["source_set_sha256"], "semantic_qualification": False}
+
+
+def current_reference_controls(directory):
+    receipt = json.loads((directory / "original-receipt.json").read_text())
+    observed = verify_original_current(directory)
+    controls = []
+    for label in ("legacy-unversioned", "historical-dependency-profile",
+                  "boolean-exit-code", "changed-manifest-identity"):
+        altered = copy.deepcopy(receipt)
+        if label == "legacy-unversioned":
+            altered.pop("schema")
+        elif label == "historical-dependency-profile":
+            altered["current_rust_reference"]["lock_profile"]["id"] = "serde-1.0.229-serde_json-1.0.149"
+        elif label == "boolean-exit-code":
+            altered["command"]["exit_code"] = False
+        else:
+            altered["manifest"]["sha256"] = "0" * 64
+        try:
+            verify_original_current(directory, altered)
+        except ValueError:
+            controls.append(label)
+        else:
+            raise AssertionError("Historical Value reference was admitted: " + label)
+    if verify_original_current(directory) != observed:
+        raise AssertionError("Value reference changed during offline controls")
+    (directory / "original-readback.json").write_text(
+        json.dumps({**observed, "rejected_profiles": controls}, indent=2) + "\n")
+
 
 def location_offset(raw, line, column):
     if line == 0:
@@ -201,6 +326,7 @@ class WorkerJournalValueValidate(unittest.TestCase):
         cls.original = original_projection(cls.directory)
         cls.modules = {}
         cls.observations = []
+        cls.oracle_count = 0
         for backend in ("direct", "selfhost"):
             module = NativeModule(SOURCE, backend=backend, byte_exports=("f0",))
             cls.modules[backend] = module
@@ -212,10 +338,21 @@ class WorkerJournalValueValidate(unittest.TestCase):
     def tearDownClass(cls):
         if hasattr(cls, "observations"):
             (cls.directory / "observations.json").write_text(json.dumps(cls.observations, indent=2) + "\n")
+            current_reference_controls(cls.directory)
 
     def oracle(self, cases):
         wire = b"".join(struct.pack("<Q", len(raw)) + raw for raw in cases)
+        name = "oracle-" + str(type(self).oracle_count)
+        type(self).oracle_count += 1
+        started = time.monotonic()
         completed = subprocess.run([str(self.original)], input=wire, capture_output=True, timeout=60)
+        for stream, raw in (("stdin", wire), ("stdout", completed.stdout), ("stderr", completed.stderr)):
+            (self.directory / (name + "." + stream + ".raw")).write_bytes(raw)
+        (self.directory / (name + ".command.json")).write_text(json.dumps({
+            "argv": [str(self.original)], "exit_code": completed.returncode,
+            "seconds": time.monotonic() - started, "stdin_sha256": hashlib.sha256(wire).hexdigest(),
+            "stdout_sha256": hashlib.sha256(completed.stdout).hexdigest(),
+            "stderr_sha256": hashlib.sha256(completed.stderr).hexdigest()}, indent=2) + "\n")
         self.assertEqual(completed.returncode, 0, completed.stderr.decode(errors="replace"))
         rows = json.loads(completed.stdout)
         self.assertEqual(len(rows), len(cases))

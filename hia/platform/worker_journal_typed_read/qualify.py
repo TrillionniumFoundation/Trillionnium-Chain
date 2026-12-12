@@ -141,7 +141,8 @@ def qualify(output):
     public=consumers(out/"consumers",out/"native/owner.so",original_binary)
     after=build.sources();observe.save(out/"source-after.json",after)
     contract.require(after==before==native_proof["source_inputs"],"Typed read source changed during qualification")
-    proof={"schema":"trnm.worker-journal-typed-read-qualification.v1","status":"PASS",
+    proof={"schema":"trnm.worker-journal-typed-read-qualification.v2","status":"PASS",
+           "dependency_profile":original.dependency_profile(),
            "source_inputs":before,"source_after":after,"native":native_proof,"original":original_proof,
            "closed_types":["AckRecord","MessageIngressRecord"],"case_pairs":len(results),
            "cases":results,"groups":groups,"ordinary_protocol_pairs":len(protocol),"protocol":protocol,

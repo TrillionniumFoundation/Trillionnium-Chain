@@ -14,7 +14,7 @@ import unittest
 from hia.tests.test_worker_journal_ingress_encode import base_record, wire, large_fixture
 from hia.platform.worker_journal_replace import contract
 from hia.platform.worker_journal_replace.build import build, sources, identity
-from hia.platform.worker_journal_replace.original import compile_original
+from hia.platform.worker_journal_replace.original import compile_original, verify_original, dependency_profile
 
 ROOT=Path(__file__).resolve().parents[2]
 LIMIT=64 << 20
@@ -100,7 +100,10 @@ class WorkerJournalReplace(unittest.TestCase):
             after=sources();save(cls.directory/'source-after.json',after)
             if after!=cls.before:
                 raise AssertionError('Source changed during actual replacement qualification')
-            save(cls.directory/'summary.json',{'status':'OBSERVATIONS_COMPLETE','cases':len(cls.observations),
+            save(cls.directory/'summary.json',{'schema':'trnm.worker-journal-replace-qualification.v2',
+                'dependency_profile':dependency_profile(),
+                'original_input_readback':verify_original(cls.directory/'original'),
+                'status':'OBSERVATIONS_COMPLETE','cases':len(cls.observations),
                 'source_inputs':len(after),'source_unchanged':True,'whole_worker_native':False,
                 'rust_retired':False,'production_activation':False,
                 'historical_held_gates_changed':False,'independent_dynamic_loader_gate_closed':False})
@@ -172,6 +175,15 @@ class WorkerJournalReplace(unittest.TestCase):
             'original_native_equal':True,**outcomes['native']})
 
     def test_full_records_success_and_stale_snapshot(self):
+        for field,value in (('schema','trnm.worker-journal-replace-original.v1'),
+                            ('dependency_profile',{}),
+                            ('manifest',{'bytes':0,'sha256':'0'*64})):
+            with self.subTest(current_reference_field=field),self.assertRaises(ValueError):
+                verify_original(self.directory/'original',override={**self.original_proof,field:value})
+        boolean_exit=json.loads(json.dumps(self.original_proof))
+        boolean_exit['commands'][0]['exit_code']=False
+        with self.assertRaises(ValueError):
+            verify_original(self.directory/'original',override=boolean_exit)
         row=base_record()
         row.update(request_id='q雪',task_id=(1<<64)-1,channel='chat',user_id='u',session_id='s',
                    text='"\\\n\0🙂',idempotency_key='id',status='pending',created_at_unix_ms=(1<<128)-1,

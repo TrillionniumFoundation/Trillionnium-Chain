@@ -2,6 +2,7 @@
 from pathlib import Path
 import copy
 import hashlib
+import importlib
 import json
 import os
 import shutil
@@ -9,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from hia.platform.qualification_preflight import COMMAND, require_audit
 from hia.tools.toolchain import build_native
@@ -293,6 +295,151 @@ class QualificationImageTests(unittest.TestCase):
                 require_audit(out)
             refusals.append({"name": name, "status": "REFUSED", "error": str(error.exception)})
         (self.output / "audit-preflight-refusals.json").write_text(json.dumps(refusals, indent=2) + "\n")
+
+
+class WorkerPreflightTests(unittest.TestCase):
+    def test_worker_callers_bind_audit_receipts_before_native_build_and_on_readback(self):
+        class BeforeNativeBuild(Exception):
+            pass
+
+        legacy_schemas = {
+            "ack_decode": "trnm.complete-ack-record-qualification.v1",
+            "ack_encode": "trnm.complete-ack-record-encode-qualification.v1",
+            "ingress_decode": "trnm.complete-ingress-record-qualification.v1",
+            "log_encode": "trnm.complete-worker-log-record-encode-qualification.v1",
+            "submission_decode": "trnm.complete-submission-record-qualification.v1",
+        }
+        for suffix, legacy_schema in legacy_schemas.items():
+            with self.subTest(module=suffix), tempfile.TemporaryDirectory(prefix="worker-audit-call-") as tmp:
+                qualifier = importlib.import_module("hia.platform.worker_journal_" + suffix + ".qualify")
+                self.assertIn(ROOT / "hia/platform/qualification_preflight.py", qualifier.source_paths())
+                out = Path(tmp) / "qualification"
+                # Execute the actual retained project preflight. Stop before
+                # source capture or either native/original build; this checks
+                # the harness boundary, never a Worker qualification outcome.
+                with mock.patch.object(qualifier, "sources", side_effect=BeforeNativeBuild):
+                    with self.assertRaises(BeforeNativeBuild):
+                        qualifier.qualify(out)
+                command = json.loads((out / "preflight.command.json").read_text())
+                receipt = json.loads((out / "preflight.receipt.json").read_text())
+                self.assertEqual(command, receipt)
+                self.assertEqual(command["argv"], COMMAND)
+                self.assertEqual(command["timeout_seconds"], 30)
+                self.assertEqual(require_audit(out, prefix="preflight.")["status"], "PASS")
+                # A deliberately absent native proof makes the success path
+                # stop immediately after the real preflight readback checks.
+                (out / "qualification.json").write_text("{}")
+                with self.assertRaisesRegex(KeyError, "schema"):
+                    qualifier.verify(out)
+                for schema in (legacy_schema, legacy_schema[:-1] + "2"):
+                    (out / "qualification.json").write_text(json.dumps({"schema": schema}))
+                    with self.assertRaisesRegex(ValueError, "qualification source/(?:operation/)?scope differs"):
+                        qualifier.verify(out)
+                from hia.platform.worker_journal_next_task.dependency_profile import profile
+                current = {"schema": legacy_schema[:-1] + "3", "dependency_profile": profile()}
+                current["dependency_profile"]["crates"]["serde_json"]["version"] = "1.0.149"
+                (out / "qualification.json").write_text(json.dumps(current))
+                with self.assertRaisesRegex(ValueError, "qualification source/(?:operation/)?scope differs"):
+                    qualifier.verify(out)
+                (out / "qualification.json").write_text("{}")
+                changed = copy.deepcopy(command)
+                changed["argv"] = COMMAND[:2]
+                (out / "preflight.command.json").write_text(json.dumps(changed))
+                with self.assertRaisesRegex(ValueError, "command and receipt differ"):
+                    qualifier.verify(out)
+                (out / "preflight.command.json").write_text(json.dumps(command))
+                (out / "preflight.stdout.raw").write_text('{"result":"PASS"}\n')
+                with self.assertRaisesRegex(ValueError, "raw stream binding differs"):
+                    qualifier.verify(out)
+
+
+class CurrentDependencyProfileTests(unittest.TestCase):
+    def test_exact_live_pair_and_each_changed_lock_are_distinguished(self):
+        from hia.platform.worker_journal_next_task import dependency_profile as current
+        self.assertEqual(current.require_current_locks(ROOT), current.profile())
+        with tempfile.TemporaryDirectory(prefix="current-graph-pair-") as tmp:
+            root = Path(tmp)
+            for name in current.LOCKS:
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / name).read_bytes())
+            self.assertEqual(current.require_current_locks(root), current.profile())
+            for name in current.LOCKS:
+                with self.subTest(lock=name):
+                    target = root / name
+                    original = target.read_bytes()
+                    target.write_bytes(original + b"\n")
+                    with self.assertRaisesRegex(ValueError, "Exact current dependency lock differs"):
+                        current.require_current_locks(root)
+                    target.write_bytes(original)
+
+    def test_current_artifact_rejects_legacy_ambiguous_and_other_feature_profiles(self):
+        from hia.platform.worker_journal_next_task import dependency_profile as current
+        row = {"reason": "compiler-artifact", "target": {"name": "serde_json"},
+               "package_id": current.REGISTRY + "#serde_json@1.0.157",
+               "features": ["default", "std"]}
+        self.assertEqual(current.serde_json_artifact([row]), row)
+        legacy = copy.deepcopy(row)
+        legacy["package_id"] = current.REGISTRY + "#serde_json@1.0.149"
+        extra = copy.deepcopy(row)
+        extra["features"].append("arbitrary_precision")
+        for events in ([], [legacy], [row, copy.deepcopy(row)], [extra]):
+            with self.subTest(events=events), self.assertRaises(ValueError):
+                current.serde_json_artifact(events)
+
+    def test_fresh_primary_schema_keeps_historical_observation_separate(self):
+        from hia.platform.worker_journal_next_task import dependency_profile as current
+        from hia.platform.worker_journal_next_task.original import primary_sources
+        primary = primary_sources()
+        historical = primary["historical_original_observation"]
+        self.assertFalse(historical["qualification_of_current_profile"])
+        self.assertEqual(historical["crates"]["serde_json"], "1.0.149")
+        self.assertEqual(primary["crates"]["serde_json"], "1.0.157")
+        for field, value in (("schema", "trnm.worker-journal-state-parser-primary-inputs.v1"),
+                             ("dependency_profile", {}), ("crates", historical["crates"])):
+            candidate = copy.deepcopy(primary)
+            candidate[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "primary-input profile"):
+                current.require_primary(candidate)
+
+    def test_nested_original_and_shared_envelopes_reject_legacy_profiles_before_execution(self):
+        from hia.platform.worker_journal_next_task import ordinary_consumers, qualify, state_parser, verification
+        for module in (qualify, ordinary_consumers):
+            with self.subTest(module=module.__name__), tempfile.TemporaryDirectory(prefix="legacy-shared-profile-") as tmp:
+                schema = ("trnm.worker-journal-next-task-ordinary-qualification.v1"
+                          if module is qualify else "trnm.worker-journal-next-task-public-consumers.v1")
+                (Path(tmp) / "qualification.json").write_text(json.dumps({"schema": schema}))
+                with self.assertRaises(ValueError):
+                    module.validate(tmp)
+        with tempfile.TemporaryDirectory(prefix="legacy-original-profile-") as tmp:
+            (Path(tmp) / "original-build.json").write_text(json.dumps({"schema": "legacy"}))
+            with self.assertRaisesRegex(ValueError, "Original current graph/primary-input identity"):
+                verification.original(tmp)
+        for suffix in ("ack_decode", "ack_encode", "ingress_decode", "log_encode", "submission_decode"):
+            module = importlib.import_module("hia.platform.worker_journal_" + suffix + ".qualify")
+            with self.subTest(module=suffix), tempfile.TemporaryDirectory(prefix="legacy-nested-profile-") as tmp:
+                (Path(tmp) / "build.json").write_text(json.dumps({"schema": "legacy"}))
+                with self.assertRaisesRegex(ValueError, "Original build current dependency profile"):
+                    module.verify_original(Path(tmp), ROOT)
+        for callback, schema, reason in (
+            (state_parser.verify, "trnm.worker-state-genuine-hia-build.v1",
+             "Current genuine state parser build envelope"),
+            (verification.native, "trnm.worker-journal-next-task-build.v1",
+             "Ordinary HIA build scope"),
+        ):
+            with self.subTest(schema=schema), tempfile.TemporaryDirectory(prefix="legacy-native-parser-") as tmp:
+                (Path(tmp) / "build.json").write_text(json.dumps({"schema": schema, "status": "PASS"}))
+                with self.assertRaisesRegex(ValueError, reason):
+                    callback(Path(tmp))
+        for suffix, record in (("ack_decode", "ack"), ("ingress_decode", "ingress"),
+                               ("submission_decode", "submission")):
+            module = importlib.import_module("hia.platform.worker_journal_" + suffix + ".build")
+            with self.subTest(native=suffix), tempfile.TemporaryDirectory(prefix="legacy-derived-parser-") as tmp:
+                (Path(tmp) / "build.json").write_text(json.dumps({
+                    "schema": "trnm.genuine-" + record + "-record-build.v1", "backend": "selfhost"}))
+                (Path(tmp) / "receipt.json").write_text("{}")
+                with self.assertRaisesRegex(ValueError, "native build receipt binding differs"):
+                    module.verify(Path(tmp))
 
 
 if __name__ == "__main__":

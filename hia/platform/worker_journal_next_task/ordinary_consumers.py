@@ -13,8 +13,9 @@ from hia.platform.worker_journal_next_task.original import (
     ROOT, HERE, compile_original, execute, identity, require, save,
 )
 from hia.tools.ml_dsa_original import check_environment
+from hia.platform.worker_journal_next_task import dependency_profile
 
-SCHEMA = 'trnm.worker-journal-next-task-public-consumers.v1'
+SCHEMA = 'trnm.worker-journal-next-task-public-consumers.v2'
 STATUS = 'ORDINARY_C11_CPP17_CONSUMERS_PASS_DEPENDENCY_GATES_OPEN'
 EXTRA_SOURCES = (
     'hia/platform/worker_journal_next_task/ordinary_consumers.py',
@@ -82,6 +83,7 @@ def validate(directory):
     directory = Path(directory).resolve()
     proof = verification.read_json(directory / 'qualification.json')
     require(proof['schema'] == SCHEMA and proof['status'] == STATUS
+            and proof['dependency_profile'] == dependency_profile.profile()
             and proof['ordinary_trusted_products_only'] is True
             and proof['c11_cpp17_consumers_executed'] is True
             and all(proof[name] is False for name in OPEN_FLAGS)
@@ -163,6 +165,7 @@ def validate(directory):
 
 def qualify(output):
     check_environment(ROOT, os.environ)
+    dependency_profile.require_current_locks(ROOT)
     directory = new_output(Path(output)).resolve()
     before = sources()
     for name in before:
@@ -202,7 +205,7 @@ def qualify(output):
     require(before == after, 'Public consumer sources changed during qualification')
     require(product_ids == {name: identity(path) for name, path in products.items()},
             'Actual trusted products changed during public calls')
-    proof = {'schema': SCHEMA, 'status': STATUS, 'source_before': before, 'source_after': after,
+    proof = {'schema': SCHEMA, 'status': STATUS, 'dependency_profile': dependency_profile.profile(), 'source_before': before, 'source_after': after,
              'commands': commands, 'compilers': compilers, 'callers': callers,
              'products': product_ids, 'actual_consumers': 4, 'actual_calls': 68,
              'parser_cases_per_consumer': len(PARSERS),
