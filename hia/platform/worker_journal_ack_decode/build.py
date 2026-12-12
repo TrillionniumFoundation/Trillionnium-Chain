@@ -14,15 +14,15 @@ from .original import identity, save, run
 
 SOURCE = "src/worker_agent/journal_ack_record_decode.hepta"
 SOURCE_SHA256 = "b41135f5f0b7f95e807df2a6492d82f5191d21c5dc7af771e7a886761922bde1"
-COMPOSED_SHA256 = "b22b5c4f98a595caed2a5bd2ae0cdba45a02a34d832fcaee3d3976b032fd18e1"
-CORE_SHA256 = "91886942e5b4d4b85f63756b406014c6e09f9b1b1dfc309dd1e8b93631d23fc5"
-WIRE_SHA256 = "74fa775fdaaa9b251f87ed887999246c9a402f75f5bd714cc0b4479dd05c696b"
-OBJECT_SHA256 = "70df8b1da372e00495117e8648c37cdf8159069081cfe25d14bbc3763c96ef00"
+COMPOSED_SHA256 = "d6b4f731bb348691679780ade39f9eab2243401168a851efb25b5c8835015146"
+CORE_SHA256 = "ad47a4b69dcfb3f6a98c312efbdab534fb0942f1fdc827c1d743ccfa63ab3a7d"
+WIRE_SHA256 = "54d6b4ea95de6370cc4e2802775f37893ac09723b16e38f333187a61057fb4fa"
+OBJECT_SHA256 = "5fab97a6ec03855ae0065fd3e0846d356a0b17318eb6038e1abc752f4c1b4bf2"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN_REVISION = "f33d8da316de8fdf27b504371f1a5310997ff548"
 INPUTS = {
     SOURCE: SOURCE_SHA256,
-    "src/worker_agent/journal_state_parse.hepta": "e7bbdfd96e6cbfdd7150cf3bf7ce22f589cc414a99b439214bddc725950e8e01",
+    "src/worker_agent/journal_state_parse.hepta": "feeb6d7672c7ab19be299a0362752d695d0009c299569a8bd83f0d531557b53d",
     "src/codec/json_number.hepta": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd",
     "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
     "src/math/binary64.hepta": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0",
@@ -105,7 +105,7 @@ def held_producer(directory,wire,compiler):
 
 
 def inspect_selfhost(raw):
-    require(len(raw)==255872 and sha(raw)==OBJECT_SHA256,"Fixed genuine AckRecord object differs")
+    require(len(raw)==259432 and sha(raw)==OBJECT_SHA256,"Fixed genuine AckRecord object differs")
     header,sections,symbols,_=elf(raw)
     entries=symbols(".symtab")
     exports=[r for r in entries if r["section"] and r["info"]>>4==1]

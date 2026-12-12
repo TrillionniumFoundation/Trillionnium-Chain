@@ -14,16 +14,16 @@ from .original import identity, save, run
 
 SOURCE = "src/worker_agent/journal_submission_record_decode.hepta"
 SOURCE_SHA256 = "b1c64e7dd21eb16626680384843ee697d03d58c99e15d517c94a69f83fc97cad"
-COMPOSED_SHA256 = "e2b438ed86071a2e48e29bf0d4c51b8448f80279ebec944e743be647662460b1"
-CORE_SHA256 = "4e573f47e78bbed53d8921c18b1ad6deb6be9a93561b17d569a1e46dd878cc33"
-WIRE_SHA256 = "40c0937825f460bb978b91c690879857fe4d38ea8a0b1ff0df7129337800f773"
-OBJECT_SHA256 = "d1c1a4366bc6dda0ea76c8832d11eca98c56854903af36453f5323a95e67b7ab"
+COMPOSED_SHA256 = "19e720f35589dde20478638844116e6e528e8a87bcebf5cbf91f019956f19e02"
+CORE_SHA256 = "394a52f9aada68b8dcab7548ec74a0d07acdf3b9d145f62160156689cbf84d7c"
+WIRE_SHA256 = "adeeaa419556fdfa38e09ca9f9497f5d6e2d3adf913e65a91be733cedfdd7731"
+OBJECT_SHA256 = "af3a12c49c624f97c82c92b9b8c6137e618aa050f9a97ccc73a1320a3e47ab8c"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN_REVISION = "f33d8da316de8fdf27b504371f1a5310997ff548"
 INPUTS = {
     SOURCE: SOURCE_SHA256,
     "src/worker_agent/journal_ack_record_decode.hepta": "b41135f5f0b7f95e807df2a6492d82f5191d21c5dc7af771e7a886761922bde1",
-    "src/worker_agent/journal_state_parse.hepta": "e7bbdfd96e6cbfdd7150cf3bf7ce22f589cc414a99b439214bddc725950e8e01",
+    "src/worker_agent/journal_state_parse.hepta": "feeb6d7672c7ab19be299a0362752d695d0009c299569a8bd83f0d531557b53d",
     "src/codec/json_number.hepta": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd",
     "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
     "src/math/binary64.hepta": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0",
@@ -107,7 +107,7 @@ def held_producer(directory,wire,compiler):
 
 
 def inspect_selfhost(raw):
-    require(len(raw)==274344 and sha(raw)==OBJECT_SHA256,"Fixed genuine SubmissionRecord object differs")
+    require(len(raw)==277904 and sha(raw)==OBJECT_SHA256,"Fixed genuine SubmissionRecord object differs")
     header,sections,symbols,_=elf(raw)
     entries=symbols(".symtab")
     exports=[r for r in entries if r["section"] and r["info"]>>4==1]

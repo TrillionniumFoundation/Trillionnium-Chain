@@ -329,11 +329,23 @@ def scalar_and_utf8():
     f = Fn("sp_utf8")
     f.put("utf_at", 0); f.jump("loop")
     f.block("loop")
-    f.branch(f.cmp("ge", f.get("utf_at"), f.get("string_len")), "good", "lead")
-    f.block("lead")
-    at = f.get("utf_at"); ch = f.load("scratch", at); f.put("utf_at", f.add(at, 1))
-    f.put("utf_byte", ch)
-    f.branch(f.cmp("lt", ch, 128), "loop", "nonascii")
+    at, length = f.get("utf_at"), f.get("string_len")
+    f.branch(f.cmp("ge", at, length), "good", "lead", no_args=(at, length))
+    f.block("lead", "at", "length")
+    ch = f.load("scratch", f.v("at"))
+    f.branch(f.cmp("lt", ch, 128), "ascii_scan", "nonascii_commit",
+             yes_args=(f.add(f.v("at"), 1), ch, f.v("length")), no_args=(f.v("at"), ch))
+    f.block("ascii_scan", "at", "last", "length")
+    f.branch(f.cmp("ge", f.v("at"), f.v("length")), "ascii_commit", "ascii_read",
+             yes_args=(f.v("at"), f.v("last")), no_args=(f.v("at"), f.v("last"), f.v("length")))
+    f.block("ascii_read", "at", "last", "length")
+    ch = f.load("scratch", f.v("at"))
+    f.branch(f.cmp("lt", ch, 128), "ascii_scan", "ascii_commit",
+             yes_args=(f.add(f.v("at"), 1), ch, f.v("length")), no_args=(f.v("at"), f.v("last")))
+    f.block("ascii_commit", "at", "last")
+    f.put("utf_at", f.v("at")); f.put("utf_byte", f.v("last")); f.jump("loop")
+    f.block("nonascii_commit", "at", "ch")
+    f.put("utf_at", f.add(f.v("at"), 1)); f.put("utf_byte", f.v("ch")); f.jump("nonascii")
     f.block("nonascii")
     f.branch(f.cmp("lt", f.get("utf_byte"), 194), "bad", "uptwo")
     f.block("uptwo")
@@ -409,11 +421,30 @@ def strings():
     ch = f.callp("sp_peek")
     f.branch(f.cmp("lt", ch, 32), "control", "raw_byte", no_args=(ch,))
     f.block("raw_byte", "ch")
-    f.eat()
-    f.branch(f.eq(f.get("string_mode"), 0), "loop", "raw_store", no_args=(f.v("ch"),))
-    f.block("raw_store", "ch")
-    at = f.get("string_len")
-    f.store("scratch", at, f.v("ch")); f.put("string_len", f.add(at, 1)); f.jump("loop")
+    # Keep the scan cursor in HIA block parameters across an ordinary run.
+    # UTF-8 validation stays after the closing quote, preserving error order
+    # and IgnoredAny's deliberately different string semantics.
+    begin = f.get("cursor")
+    f.jump("run_scan", begin, f.add(begin, 1))
+    f.block("run_scan", "begin", "end")
+    f.branch(f.cmp("ge", f.v("end"), f.length()), "run_ready", "run_byte",
+             yes_args=(f.v("begin"), f.v("end")), no_args=(f.v("begin"), f.v("end")))
+    f.block("run_byte", "begin", "end")
+    ch = f.load("raw", f.v("end"))
+    ordinary = f.both(f.cmp("ge", ch, 32), f.both(f.cmp("ne", ch, 34), f.cmp("ne", ch, 92)))
+    f.branch(ordinary, "run_scan", "run_ready",
+             yes_args=(f.v("begin"), f.add(f.v("end"), 1)),
+             no_args=(f.v("begin"), f.v("end")))
+    f.block("run_ready", "begin", "end")
+    f.put("cursor", f.v("end"))
+    f.branch(f.eq(f.get("string_mode"), 0), "loop", "run_copy",
+             no_args=(f.v("begin"), f.v("end")))
+    f.block("run_copy", "begin", "end")
+    at = f.get("string_len"); amount = f.sub(f.v("end"), f.v("begin"))
+    target, source, count = f.cast(at, "usize"), f.cast(f.v("begin"), "usize"), f.cast(amount, "usize")
+    f.lines.append("  _ = buffer.copy_range(" + ",".join(
+        (f.v("scratch"), f.v("raw"), target, source, count)) + ")")
+    f.put("string_len", f.add(at, amount)); f.jump("loop")
     f.block("control")
     f.branch(f.eq(f.get("string_mode"), 0), "control_error", "control_eat")
     f.block("control_eat"); f.eat(); f.jump("control_error")

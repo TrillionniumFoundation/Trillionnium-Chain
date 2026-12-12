@@ -403,3 +403,59 @@ The historical 21-method source interval is retained separately; the final
 publication child must execute its own source gates and full detached 21-method
 encoder suite. [Failure retention details](next-worker-components/readonly-helpers-v1/failure-receipt.json)
 explicitly disclose the first preflight log and the duplicate-directory refusal.
+
+### Shared JSON string decoding and UTF-8 runs
+
+The final encoder child `d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3` passed
+[thirteen exact committed-source gates](committed-d6b782f/quality-v1.json):
+47,374 tracked entries / 7,737,048,892 bytes, 10,483 local links, locked Cargo
+graphs, formatting, strict workspace Clippy, 393 retained Worker tests and
+43 negative source controls. Its separate clean detached checkout
+[passed all 21 encoder/append methods](committed-d6b782f/encoder21-v1.json)
+in 168.162 seconds unittest, with 4,877 qualification inputs and the complete
+tracked source unchanged. [The administrator fast-forward](committed-d6b782f/publication-v1.json)
+published both commits. The earlier complete Worker timeout remains independent.
+
+Only `sp_string` and `sp_utf8` change among the shared parser's eighteen HIA
+functions. Ordinary string runs use HIA bulk copying; the ASCII cursor travels
+through HIA block parameters. Escapes, surrogates, deferred UTF-8 validation,
+ignored values, exact error positions and complete private buffers retain
+their original scope. Historical helpers remain literal, independently compiled
+Direct/Selfhost comparison inputs. No input limit, compiler guard, ELF profile
+or accepted alternative pin is introduced.
+
+[Actual fixed outputs](next-worker-components/journal-parser-runs-v1/fixed-output-pins.json)
+and [four strict product builds](next-worker-components/journal-parser-runs-v1/strict-products.json)
+bind state, Ack, ingress and submission to single source/Core/wire/object/text
+identities. Eight helper methods compare 6,684 old/new native pairs.
+[Five integrated CI/source controls](next-worker-components/journal-parser-runs-v1/integrated-controls.json)
+passed with 4,883 inputs unchanged. Both helper modules, historical source files
+and contracts are mandatory Worker inputs with retained observations.
+
+The [complete original-consumer execution](next-worker-components/journal-parser-runs-v1/original33-v2.json)
+passed 33 methods: state and public consumers, Ack/ingress/submission decode,
+complete ingress snapshots and both helper modules. A detached `d6b782f` base
+plus exactly fourteen [frozen files](next-worker-components/journal-parser-runs-v1/frozen-source.json)
+ran for 209.294 seconds unittest / 258.278 seconds including source checks.
+All 4,883 qualification inputs and the complete expected worktree remained
+unchanged. This is frozen-overlay qualification; the committed integration
+must still execute its own gates.
+
+Both original 64 MiB / 100,000-record snapshot observations passed the unchanged
+60-second child limit: 17.185607 and 17.223391 seconds native. The paired original
+took 0.842288 seconds; complete fields, raw digest and packed output match.
+These same-fixture, same-host observations at separate times do not close the
+original service budget or reclassify the earlier timeout and 40.922-second
+diagnostic. The full Worker campaign remains separate.
+
+The [complete local proof archive](next-worker-components/journal-parser-runs-v1/complete-proof.tar.xz)
+retains 1,067 verified members / 115,070,437 uncompressed bytes, including fixed
+products, helper execution and setup failures. Its [manifest](next-worker-components/journal-parser-runs-v1/complete-proof-manifest.json)
+binds hashes and modes. This archive was saved before executor recovery cleared
+temporary directories; the retained bytes remain available. Remote original
+observations remain at their canonical paths. The initial readback filename
+mistake is retained and did not rerun or change the successful 33-method campaign.
+
+Counts remain 557 kernels / 182 foundations / 979 HIA sources. All 26 original
+packages and nine global gates retain their prior state. Complete private
+transactions and Worker integration continue with separate actual evidence.

@@ -125,6 +125,10 @@ def sources():
     paths += [
         ROOT / "hia/platform/worker_journal_ack_encode/abi.md",
         ROOT / "hia/platform/worker_journal_ack_encode/qualification/legacy_string.hepta.txt",
+        ROOT / "hia/platform/worker_journal_next_task/qualification/legacy_string.hepta.txt",
+        ROOT / "hia/platform/worker_journal_next_task/qualification/legacy_utf8.hepta.txt",
+        ROOT / "hia/platform/worker_journal_next_task/qualification/string_runs.md",
+        ROOT / "hia/platform/worker_journal_next_task/qualification/utf8_runs.md",
         ROOT / "hia/platform/worker_journal_log_encode/abi.md",
         ROOT / "hia/platform/worker_journal_submission_decode/abi.md",
         ROOT / "hia/src/worker_agent/journal_ingress_pack.md",

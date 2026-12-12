@@ -12,13 +12,13 @@ from hia.platform.worker_journal_write.contract import elf, digest, require
 from hia.tools.toolchain import HIA_ROOT, checked_source, build_native
 
 SOURCE = "src/worker_agent/journal_state_parse.hepta"
-SOURCE_SHA256 = "e7bbdfd96e6cbfdd7150cf3bf7ce22f589cc414a99b439214bddc725950e8e01"
-COMPOSED_SHA256 = "d6b8ab9514b0c41486dd2fef551923af4977bf3c4ef0ea22692af3a53274381c"
-CORE_SHA256 = "8d6e3186b865362ee40ebe16b36ac4601370305b19bb419706d21b1a29a3ace0"
-WIRE_SHA256 = "d424658fa4124a77668493bbbd48ac05bfd78a30473f1052ac807c8fa01406f1"
-OBJECT_SHA256 = "907bac0bf9340ac2317ad3601b850a4ebd6a96dbee9ba4487a3e7f9e9e80ffd0"
-RENAMED_SHA256 = "066988fffe281192a4eb55b4c6be64b8860c3d4805b539792f516fe0fe8847fb"
-TEXT_SHA256 = "ddcb59731467d5cca29f2aa62b617ebaa1c0b3a6389301e075c1e4f92ed0617c"
+SOURCE_SHA256 = "feeb6d7672c7ab19be299a0362752d695d0009c299569a8bd83f0d531557b53d"
+COMPOSED_SHA256 = "92a957b87efcee6828a31b4e530fd6e5cbf4ad6e3016451ff63dc905bf250077"
+CORE_SHA256 = "6f345d1bf15e0472af3a902c56c6496938101683bab74cc003af330fbb45ee4d"
+WIRE_SHA256 = "dad3a902b7e8a63ab5731eafeab5e54d8cfb77288190e17b88a5db3790527562"
+OBJECT_SHA256 = "2147f599784f258251c8efc0ede60e2f80d4848ab50f35733e53edc5888d2f95"
+RENAMED_SHA256 = "2154746445a82d712e15c3a99895b36e13c1bbb627222a396a846292e2140cf3"
+TEXT_SHA256 = "fc24cc01cf906e1c2e5c0dbc97b9a1fb49cbc7dabe7348ec113512085b2073fc"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN_REVISION = "f33d8da316de8fdf27b504371f1a5310997ff548"
 PRIVATE_BYTES = 512
@@ -49,7 +49,7 @@ def canonical(value):
 
 
 def inspect_object(raw):
-    require(len(raw) == 206736 and digest(raw) == OBJECT_SHA256,
+    require(len(raw) == 210296 and digest(raw) == OBJECT_SHA256,
             "Actual genuine HIA state parser object differs")
     header, sections, symbols, _ = elf(raw)
     require(header[1] == 1 and header[5] == 0 and header[10] == 0,
@@ -63,7 +63,7 @@ def inspect_object(raw):
             and not any(row["type"] in (4, 9) for row in sections.values()),
             "HIA parser imports/exports or relocation shape differ")
     text = sections[".text"]
-    require(text["bytes"] == 206155 and text["flags"] == 6 and text["alignment"] == 16
+    require(text["bytes"] == 209716 and text["flags"] == 6 and text["alignment"] == 16
             and digest(text["data"]) == TEXT_SHA256,
             "Genuine HIA parser instruction bytes differ")
     return {"bytes": len(raw), "sha256": digest(raw), "text_bytes": text["bytes"],
