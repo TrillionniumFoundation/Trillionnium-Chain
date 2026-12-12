@@ -1,0 +1,2 @@
+Before native build: local smoke preparation imported an unmaterialized unrelated replay test helper. ModuleNotFoundError: hia.tests.test_worker_automatic_submission_replay. No compiler or test ran; corrected smoke uses existing workflow helper.
+After native4 PASS, a read-only verification command accidentally ran in root checkout; new generator module was absent there and no edit or native execution occurred. Reissued generator check in isolated lane before freeze.

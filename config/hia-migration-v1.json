@@ -6308,6 +6308,16 @@
       "tests": [
         "hia/tests/test_worker_clock.py"
       ]
+    },
+    {
+      "id": "worker-agent/automatic-submission-record",
+      "node_integration_complete": false,
+      "scope": "Complete genuine HIA new automatic SubmissionRecord values with pre-clock commitment binding, original command templates, nonce Some(task_id), complete u128 JSON and original late 64 MiB checked capacity. Actual unchanged Rust new-record branch and separately labeled full-width value comparisons qualify this value component; the shared locked filesystem transaction, time acquisition, original panic/unwind, activation and retirement remain separate.",
+      "source": "hia/src/worker_agent/automatic_submission_record.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_worker_automatic_submission_record.py"
+      ]
     }
   ],
   "goal": "A single complete HIA-native Trillionnium-Chain implementation and a cleaned final tree",
@@ -9998,6 +10008,36 @@
         "hia/platform/worker_clock/qualification/original.rs",
         "hia/platform/worker_clock/worker_clock.h",
         "hia/tests/test_worker_clock.py"
+      ]
+    },
+    {
+      "id": "platform/worker-private-manual-append",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete private manual submission transaction with one shared process-local singleton, retained inode flock, genuine HIA UTF-8/newline/privacy/checked-capacity/tail/identity decisions and original durable I/O order. Full Rust 1.95 comparison, real 64 MiB, exact errors and partial writes, named inode stages, cross-path mutex and ordinary C/C++ callers qualified. Shared automatic transaction, allocation/panic/unwind equivalence, activation and retirement remain separate.",
+      "sources": [
+        "hia/platform/worker_private_manual_append/emitter.hepta",
+        "hia/platform/worker_private_manual_append/policy.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_private_manual_append/authoring/generate_emitter.py",
+        "hia/platform/worker_private_manual_append/build.py",
+        "hia/platform/worker_private_manual_append/cases.py",
+        "hia/platform/worker_private_manual_append/concurrency.py",
+        "hia/platform/worker_private_manual_append/contract.py",
+        "hia/platform/worker_private_manual_append/observe.py",
+        "hia/platform/worker_private_manual_append/original.py",
+        "hia/platform/worker_private_manual_append/qualification/caller.c",
+        "hia/platform/worker_private_manual_append/qualification/caller_common.h",
+        "hia/platform/worker_private_manual_append/qualification/reuse_client.c",
+        "hia/platform/worker_private_manual_append/qualification/thread_client.c",
+        "hia/platform/worker_private_manual_append/qualify.py",
+        "hia/platform/worker_private_manual_append/rust_reference.rs",
+        "hia/platform/worker_private_manual_append/worker_private_manual_append.h",
+        "hia/tests/test_worker_private_manual_append.py",
+        "hia/platform/worker_private_manual_append/case_roster.py",
+        "hia/platform/worker_private_manual_append/readback.py",
+        "hia/tests/test_worker_private_manual_readback.py"
       ]
     }
   ],

@@ -1,4 +1,4 @@
-"""Build the three untouched original helpers using the complete original lock graph."""
+"""Build the three untouched original helpers against one exact current lock graph."""
 from pathlib import Path
 import os
 import re
@@ -6,6 +6,7 @@ import shutil
 import tomllib
 
 from hia.platform.worker_journal_file.original import execute, digest, identity, require, save
+from hia.platform.worker_journal_next_task.dependency_profile import LOCKS, require_current_locks
 from hia.tests.original_locked_graph import project_original_lock
 from hia.tools.ml_dsa_original import check_environment
 
@@ -13,7 +14,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 ORIGINAL = ROOT / 'trillionnium/crates/trnm-worker-agent/src/worker_journal.rs'
 ORIGINAL_SHA256 = '7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08'
-LOCK_SHA256 = '6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f'
+LOCK_SHA256 = LOCKS['trillionnium/Cargo.lock']['sha256']
+ORIGINAL_SCHEMA = 'trnm.worker-journal-write-original.v2'
+CURRENT_SCHEMA = 'trnm.worker-journal-write-current-inputs.v1'
 DECLARATIONS = ('parent', 'check_named_file', 'atomic_write')
 PACKAGES = ('anyhow 1.0.103', 'getrandom 0.4.2', 'hex 0.4.3', 'rustix 1.1.6')
 FEATURES = {'anyhow': ['default', 'std'], 'getrandom': ['sys_rng'],
@@ -69,10 +72,55 @@ def fixture_source():
 
 
 def projected_lock():
+    require_current_locks(ROOT)
     return project_original_lock((ROOT / 'trillionnium/Cargo.lock').read_bytes(), LOCK_SHA256,
         'trnm-worker-journal-write-oracle-deps', PACKAGES,
         inactive_edges=(('hashbrown 0.16.1', 'foldhash 0.2.0'),
-                        ('serde 1.0.229', 'serde_derive 1.0.229')))
+                        ('serde 1.0.230', 'serde_derive 1.0.230')))
+
+
+def current_inputs():
+    """Bind the workspace graph separately from this Serde-free Linux target."""
+    workspace = require_current_locks(ROOT)
+    # The shared profile describes the workspace parser. This fixture's real
+    # target graph below contains no Serde; do not label it default/std Serde.
+    workspace.pop('serde_json_features')
+    names = (
+        'hia/platform/worker_journal_write/original.py',
+        'hia/platform/worker_journal_write/verification.py',
+        'hia/platform/worker_journal_write/qualify.py',
+        'hia/platform/worker_journal_write/rust_reference.rs',
+        'hia/tests/test_worker_journal_write.py',
+        'hia/platform/worker_journal_file/original.py',
+        'hia/platform/worker_journal_next_task/dependency_profile.py',
+        'hia/tests/original_locked_graph.py', 'hia/tools/ml_dsa_original.py',
+        'rust-toolchain.toml', *LOCKS, ORIGINAL.relative_to(ROOT).as_posix(),
+    )
+    return {
+        'schema': CURRENT_SCHEMA, 'workspace_dependency_profile': workspace,
+        'target_platform': 'x86_64-unknown-linux-gnu',
+        'target_graph': [{'name': name, 'version': version, 'dependencies': list(edges)}
+                         for (name, version), edges in sorted(TARGET_GRAPH.items())],
+        'target_features': {name: list(features) for name, features in TARGET_FEATURES.items()},
+        'manifest_sha256': digest(MANIFEST.encode()),
+        'projected_lock_sha256': digest(projected_lock()),
+        'source_inputs': {name: identity(ROOT / name) for name in names},
+    }
+
+
+def require_current_original(directory, proof):
+    """Read retained current inputs without executing a compiler or product."""
+    require(proof.get('schema') == ORIGINAL_SCHEMA,
+            'Current atomic writer original evidence namespace differs')
+    expected = current_inputs()
+    require(proof.get('current_before') == proof.get('current_after') == expected,
+            'Current atomic writer dependency/source profile differs')
+    retained = Path(directory) / 'current-source'
+    require({path.relative_to(retained).as_posix() for path in retained.rglob('*') if path.is_file()}
+            == set(expected['source_inputs']), 'Complete current original source roster differs')
+    for name, row in expected['source_inputs'].items():
+        require(identity(retained / name) == row, 'Retained current original input differs: ' + name)
+    return expected
 
 
 def check_metadata(raw):
@@ -113,6 +161,12 @@ def compile_original(directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     guard = check_environment(ROOT, os.environ)
+    current_before = current_inputs()
+    for name, row in current_before['source_inputs'].items():
+        retained = directory / 'current-source' / name
+        retained.parent.mkdir(parents=True, exist_ok=True)
+        retained.write_bytes((ROOT / name).read_bytes())
+        require(identity(retained) == row, 'Current original source changed while retaining: ' + name)
     driver, declarations = fixture_source()
     (directory / 'journal-reference.rs').write_bytes(driver)
     names = {name: os.environ.get(name.upper(), name) for name in ('rustc', 'cargo')}
@@ -192,7 +246,11 @@ def compile_original(directory):
     require(fixture_source() == (driver, declarations), 'Original helper source changed during compilation')
     require(all(identity(path) == {key: tool_inputs[name][key] for key in ('bytes', 'sha256')}
                 for name, path in tools.items()), 'Original compiler changed during actual execution')
-    proof = {'status': 'PASS', 'source_root': str(ROOT), 'executed_directory': str(directory),
+    current_after = current_inputs()
+    require(current_before == current_after, 'Current original dependency/source inputs changed during compilation')
+    proof = {'schema': ORIGINAL_SCHEMA, 'status': 'PASS',
+        'current_before': current_before, 'current_after': current_after,
+        'source_root': str(ROOT), 'executed_directory': str(directory),
         'source_sha256': ORIGINAL_SHA256, 'driver_sha256': digest(driver),
         'declarations_sha256': declarations, 'original_operation_bodies_unchanged': True,
         'original_complete_worker_suite_run': False, 'environment_guard': guard,
@@ -201,4 +259,5 @@ def compile_original(directory):
         'dependency_commands': cargo_commands, 'compiler_commands': commands,
         'artifacts': artifacts, 'getrandom_sources': backend, 'rlibs': rlibs}
     save(directory / 'original-build.json', proof)
+    require_current_original(directory, proof)
     return {kind: directory / row['filename'] for kind, row in artifacts.items()}, proof

@@ -687,6 +687,7 @@ class ComponentPartitions(unittest.TestCase):
             "hia/src/worker_agent/journal_snapshot_digest.md",
             "hia/src/worker_agent/journal_lines_plan.md",
             "hia/platform/worker_journal_ack_encode/abi.md",
+            "hia/platform/worker_journal_ack_encode/qualification/legacy_string.hepta.txt",
             "hia/platform/worker_journal_log_encode/abi.md",
             "hia/platform/worker_journal_submission_decode/abi.md",
             "hia/src/worker_agent/journal_ingress_pack.md",
@@ -736,6 +737,7 @@ class ComponentPartitions(unittest.TestCase):
             ("test_worker_journal_lines_plan", 4, "HIA_WORKER_JOURNAL_LINES_PLAN_EVIDENCE", "worker-journal-lines-plan"),
             ("test_worker_journal_ack_encode", 5, "HIA_WORKER_JOURNAL_ACK_ENCODE_EVIDENCE", "worker-journal-ack-encode"),
             ("test_worker_journal_log_encode", 6, "HIA_WORKER_JOURNAL_LOG_ENCODE_EVIDENCE", "worker-journal-log-encode"),
+            ("test_worker_journal_string_runs", 4, "TRNM_JOURNAL_STRING_RUNS_EVIDENCE", "worker-journal-string-runs"),
             ("test_worker_journal_submission_decode", 6, "HIA_WORKER_JOURNAL_SUBMISSION_DECODE_EVIDENCE", "worker-journal-submission-decode"),
             ("test_worker_journal_typed_read", 6, "TRNM_JOURNAL_TYPED_READ_EVIDENCE", "worker-journal-typed-read"),
             ("test_worker_journal_ingress_pack", 4, "HIA_WORKER_JOURNAL_INGRESS_PACK_EVIDENCE", "worker-journal-ingress-pack"),
@@ -1079,8 +1081,11 @@ class ComponentPartitions(unittest.TestCase):
             '          TRNM_JOURNAL_INGRESS_SNAPSHOT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-snapshot\n'
             '          HIA_WORKER_COMMITMENT_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-commitment\n'
             '          HIA_WORKER_AUTOMATIC_REPLAY_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-automatic-replay\n'
+            '          HIA_WORKER_AUTOMATIC_RECORD_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-automatic-record\n'
             '          HIA_WORKER_CLOCK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-clock\n'
+            '          TRNM_PRIVATE_MANUAL_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-manual-append\n'
             '          TRNM_JOURNAL_LOG_APPEND_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-append\n'
+            '          TRNM_JOURNAL_STRING_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-string-runs\n'
             '          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes\n'
         )
         worker_install_upload = (

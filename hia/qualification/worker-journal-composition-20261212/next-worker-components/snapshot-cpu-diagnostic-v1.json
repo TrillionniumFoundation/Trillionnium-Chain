@@ -1,0 +1,137 @@
+{
+  "schema": "trnm.snapshot-cpu-diagnostic-readback.v1",
+  "classification": "DIAGNOSTIC_ONLY",
+  "prior_whole_worker_outcome": "FAIL_TIMEOUT",
+  "job_status": {
+    "at_unix_ms": 1797069375461,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a269ade389-10ced-df58",
+    "launch_nonce": "a38c4921665f550847cd39dd9227e8a8",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3505,
+        "stored": 3505
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "files": [
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-cpu-diagnostic-v1/receipt.json",
+      "bytes": 3681,
+      "sha256": "7dedf267dd6d41f59b1ecf8a1c7651f8516e17e5b6d9a0755c09da3694f81608",
+      "json": {
+        "argv": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-cpu-diagnostic-v1/time-v.txt",
+          "/usr/bin/python3",
+          "-B",
+          "/home/qq/work/trnm-hia-a73dad-20261212/chain-next-root/hia/platform/worker_journal_ingress_snapshot/native.py"
+        ],
+        "classification": "DIAGNOSTIC_ONLY",
+        "exit_code": 0,
+        "input_and_artifacts_before": {
+          "/home/qq/work/trnm-hia-a73dad-20261212/chain-next-root/hia/platform/worker_journal_ingress_snapshot/native.py": {
+            "bytes": 11729,
+            "sha256": "b7896b5aa90445e8b7ce906cbb0beeb670a6e9d77d3c19dc4738c8872a9e6dfd"
+          },
+          "/home/qq/work/trnm-hia-a73dad-20261212/scoped-worker-5c728b9-v1/hia-observations/worker-journal-ingress-snapshot/cases/full-ingress-exact64mib-100000-records/journal": {
+            "bytes": 67108864,
+            "sha256": "de4f747efd9866f845d67ec03c824607c66321e99afd0b1a9914039bc1a17459"
+          },
+          "/home/qq/work/trnm-hia-a73dad-20261212/scoped-worker-5c728b9-v1/hia-observations/worker-journal-ingress-snapshot/ingress-pack.so": {
+            "bytes": 29544,
+            "sha256": "ff2c1f54a2e411013c2f5c0aa487e5210f60d2eca3840aaadc1b56aa4982a002"
+          },
+          "/home/qq/work/trnm-hia-a73dad-20261212/scoped-worker-5c728b9-v1/hia-observations/worker-journal-ingress-snapshot/native/owner.so": {
+            "bytes": 822984,
+            "sha256": "2c4fbf2f91ec7f4db2b294e406bc8100bc557215fd132cb9bd4dd4e9a7e21af1"
+          }
+        },
+        "inputs_unchanged": true,
+        "native_argv_unchanged": true,
+        "only_request_change": "directory",
+        "owned_observer_pid": 1921177,
+        "perf_probe": "unavailable: own-process cycles:u denied, perf_event_paranoid=4; no policy change",
+        "prior_full_worker_outcome_unchanged": "FAIL_TIMEOUT",
+        "qualified_pass_claimed": false,
+        "rlimit_cpu_changed": false,
+        "schema": "trnm.snapshot-owned-cpu-diagnostic.v1",
+        "stages": [
+          {
+            "seconds": 0.000023698899894952774,
+            "stage": "start"
+          },
+          {
+            "seconds": 39.83031628699973,
+            "stage": "native-read-returned"
+          },
+          {
+            "seconds": 39.91922648483887,
+            "stage": "complete-view-validated"
+          },
+          {
+            "seconds": 40.109720911830664,
+            "stage": "all-public-records-observed"
+          },
+          {
+            "seconds": 40.22587442584336,
+            "stage": "native-pack-measured"
+          },
+          {
+            "seconds": 40.66476802807301,
+            "stage": "native-pack-emitted"
+          },
+          {
+            "seconds": 40.83508953312412,
+            "stage": "owner-released"
+          }
+        ],
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 875,
+          "sha256": "de6571b0a97f8cc529ab387db09d3a43b30367918e60a4e7403608c1e406424a"
+        },
+        "time_v": "\tCommand being timed: \"/usr/bin/python3 -B /home/qq/work/trnm-hia-a73dad-20261212/chain-next-root/hia/platform/worker_journal_ingress_snapshot/native.py\"\n\tUser time (seconds): 40.56\n\tSystem time (seconds): 0.31\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:40.88\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 527496\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 228926\n\tVoluntary context switches: 25\n\tInvoluntary context switches: 538\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 305960\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n",
+        "timed_out": false,
+        "timeout_seconds": 60,
+        "wall_seconds": 40.922434939071536
+      }
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/snapshot-cpu-diagnostic-v1/time-v.txt",
+      "bytes": 856,
+      "sha256": "ccfdd8b4d9ad961e837040e985589a5a2af42ce0aa5059c51c23e85382538b90",
+      "text": "\tCommand being timed: \"/usr/bin/python3 -B /home/qq/work/trnm-hia-a73dad-20261212/chain-next-root/hia/platform/worker_journal_ingress_snapshot/native.py\"\n\tUser time (seconds): 40.56\n\tSystem time (seconds): 0.31\n\tPercent of CPU this job got: 99%\n\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:40.88\n\tAverage shared text size (kbytes): 0\n\tAverage unshared data size (kbytes): 0\n\tAverage stack size (kbytes): 0\n\tAverage total size (kbytes): 0\n\tMaximum resident set size (kbytes): 527496\n\tAverage resident set size (kbytes): 0\n\tMajor (requiring I/O) page faults: 0\n\tMinor (reclaiming a frame) page faults: 228926\n\tVoluntary context switches: 25\n\tInvoluntary context switches: 538\n\tSwaps: 0\n\tFile system inputs: 0\n\tFile system outputs: 305960\n\tSocket messages sent: 0\n\tSocket messages received: 0\n\tSignals delivered: 0\n\tPage size (bytes): 4096\n\tExit status: 0\n"
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_private_manual_policy_v1
+
+fn f0(line:readbuf,out:mutbuf,state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(line:readbuf,out:mutbuf,state:mutbuf)
+  n:usize = buffer.len(state)
+  size:usize = const() {"value":96}
+  valid:bool = compare.ge(n,size)
+  branch valid dispatch(line,state) invalid()
+block dispatch(dispatch_line:readbuf,dispatch_state:mutbuf)
+  dispatch_zero:u64 = const() {"value":0}
+  dispatch_op:u64 = call(dispatch_state,dispatch_zero) {"function":"mp_read64"}
+  dispatch_is_line:bool = compare.eq(dispatch_op,dispatch_zero)
+  branch dispatch_is_line admit_line(dispatch_line) dispatch_privacy(dispatch_line,dispatch_state,dispatch_op)
+block dispatch_privacy(dispatch_privacy_line:readbuf,dispatch_privacy_state:mutbuf,dispatch_privacy_op:u64)
+  dispatch_privacy_one:u64 = const() {"value":1}
+  dispatch_privacy_chosen:bool = compare.eq(dispatch_privacy_op,dispatch_privacy_one)
+  branch dispatch_privacy_chosen privacy(dispatch_privacy_state) dispatch_capacity(dispatch_privacy_line,dispatch_privacy_state,dispatch_privacy_op)
+block dispatch_capacity(dispatch_capacity_line:readbuf,dispatch_capacity_state:mutbuf,dispatch_capacity_op:u64)
+  dispatch_capacity_two:u64 = const() {"value":2}
+  dispatch_capacity_chosen:bool = compare.eq(dispatch_capacity_op,dispatch_capacity_two)
+  branch dispatch_capacity_chosen capacity(dispatch_capacity_line,dispatch_capacity_state) dispatch_tail(dispatch_capacity_state,dispatch_capacity_op)
+block dispatch_tail(dispatch_tail_state:mutbuf,dispatch_tail_op:u64)
+  dispatch_tail_three:u64 = const() {"value":3}
+  dispatch_tail_chosen:bool = compare.eq(dispatch_tail_op,dispatch_tail_three)
+  branch dispatch_tail_chosen tail(dispatch_tail_state) dispatch_named(dispatch_tail_state,dispatch_tail_op)
+block dispatch_named(dispatch_named_state:mutbuf,dispatch_named_op:u64)
+  dispatch_named_four:u64 = const() {"value":4}
+  dispatch_named_chosen:bool = compare.eq(dispatch_named_op,dispatch_named_four)
+  branch dispatch_named_chosen named(dispatch_named_state) invalid()
+block admit_line(admit_line_line:readbuf)
+  admit_line_status:u64 = call(admit_line_line) {"function":"mp_line"}
+  admit_line_value:u32 = int.cast(admit_line_status) {"mode":"wrap"}
+  ret(admit_line_value)
+block privacy(privacy_state:mutbuf)
+  privacy_euid_at:u64 = const() {"value":8}
+  privacy_mode_at:u64 = const() {"value":16}
+  privacy_links_at:u64 = const() {"value":24}
+  privacy_uid_at:u64 = const() {"value":32}
+  privacy_euid:u64 = call(privacy_state,privacy_euid_at) {"function":"mp_read64"}
+  privacy_mode:u64 = call(privacy_state,privacy_mode_at) {"function":"mp_read64"}
+  privacy_links:u64 = call(privacy_state,privacy_links_at) {"function":"mp_read64"}
+  privacy_uid:u64 = call(privacy_state,privacy_uid_at) {"function":"mp_read64"}
+  privacy_type_mask:u64 = const() {"value":61440}
+  privacy_regular:u64 = const() {"value":32768}
+  privacy_group_other:u64 = const() {"value":63}
+  privacy_owner_write:u64 = const() {"value":128}
+  privacy_one:u64 = const() {"value":1}
+  privacy_zero:u64 = const() {"value":0}
+  privacy_kind:u64 = bit.and(privacy_mode,privacy_type_mask)
+  privacy_regular_ok:bool = compare.eq(privacy_kind,privacy_regular)
+  privacy_links_ok:bool = compare.eq(privacy_links,privacy_one)
+  privacy_uid_ok:bool = compare.eq(privacy_uid,privacy_euid)
+  privacy_privacy_bits:u64 = bit.and(privacy_mode,privacy_group_other)
+  privacy_privacy_ok:bool = compare.eq(privacy_privacy_bits,privacy_zero)
+  privacy_writable_bits:u64 = bit.and(privacy_mode,privacy_owner_write)
+  privacy_writable:bool = compare.ne(privacy_writable_bits,privacy_zero)
+  privacy_first:bool = bool.and(privacy_regular_ok,privacy_links_ok)
+  privacy_second:bool = bool.and(privacy_uid_ok,privacy_privacy_ok)
+  privacy_third:bool = bool.and(privacy_first,privacy_second)
+  privacy_okay:bool = bool.and(privacy_third,privacy_writable)
+  branch privacy_okay success() private_required()
+block capacity(capacity_line:readbuf,capacity_state:mutbuf)
+  capacity_n:usize = buffer.len(capacity_line)
+  capacity_count:u64 = int.cast(capacity_n) {"mode":"wrap"}
+  capacity_one:u64 = const() {"value":1}
+  capacity_appended:u64 = int.add.wrap(capacity_count,capacity_one)
+  capacity_overflow:bool = compare.lt(capacity_appended,capacity_count)
+  branch capacity_overflow length_overflow() capacity_total(capacity_state,capacity_appended)
+block capacity_total(capacity_total_state:mutbuf,capacity_total_appended:u64)
+  capacity_total_size_at:u64 = const() {"value":40}
+  capacity_total_initial:u64 = call(capacity_total_state,capacity_total_size_at) {"function":"mp_read64"}
+  capacity_total_total:u64 = int.add.wrap(capacity_total_initial,capacity_total_appended)
+  capacity_total_wrapped:bool = compare.lt(capacity_total_total,capacity_total_initial)
+  capacity_total_maximum:u64 = const() {"value":67108864}
+  capacity_total_bounded:bool = compare.le(capacity_total_total,capacity_total_maximum)
+  capacity_total_did_not_wrap:bool = bool.not(capacity_total_wrapped)
+  capacity_total_okay:bool = bool.and(capacity_total_bounded,capacity_total_did_not_wrap)
+  branch capacity_total_okay capacity_admitted(capacity_total_initial) capacity_error()
+block capacity_admitted(capacity_admitted_initial:u64)
+  capacity_admitted_zero:u64 = const() {"value":0}
+  capacity_admitted_has_tail:bool = compare.gt(capacity_admitted_initial,capacity_admitted_zero)
+  capacity_admitted_empty:u32 = const() {"value":0}
+  capacity_admitted_tail:u32 = const() {"value":256}
+  capacity_admitted_decision:u32 = select(capacity_admitted_has_tail,capacity_admitted_tail,capacity_admitted_empty)
+  ret(capacity_admitted_decision)
+block tail(tail_state:mutbuf)
+  tail_tail_at:u64 = const() {"value":80}
+  tail_value:u64 = call(tail_state,tail_tail_at) {"function":"mp_read64"}
+  tail_lf:u64 = const() {"value":10}
+  tail_okay:bool = compare.eq(tail_value,tail_lf)
+  branch tail_okay success() incomplete()
+block named(named_state:mutbuf)
+  named_dev_at:u64 = const() {"value":48}
+  named_ino_at:u64 = const() {"value":56}
+  named_named_dev_at:u64 = const() {"value":64}
+  named_named_ino_at:u64 = const() {"value":72}
+  named_dev:u64 = call(named_state,named_dev_at) {"function":"mp_read64"}
+  named_ino:u64 = call(named_state,named_ino_at) {"function":"mp_read64"}
+  named_named_dev:u64 = call(named_state,named_named_dev_at) {"function":"mp_read64"}
+  named_named_ino:u64 = call(named_state,named_named_ino_at) {"function":"mp_read64"}
+  named_same_dev:bool = compare.eq(named_dev,named_named_dev)
+  named_same_ino:bool = compare.eq(named_ino,named_named_ino)
+  named_okay:bool = bool.and(named_same_dev,named_same_ino)
+  branch named_okay success() replaced()
+block success()
+  success_value:u32 = const() {"value":0}
+  ret(success_value)
+block private_required()
+  private_required_value:u32 = const() {"value":2}
+  ret(private_required_value)
+block length_overflow()
+  length_overflow_value:u32 = const() {"value":3}
+  ret(length_overflow_value)
+block capacity_error()
+  capacity_error_value:u32 = const() {"value":4}
+  ret(capacity_error_value)
+block incomplete()
+  incomplete_value:u32 = const() {"value":5}
+  ret(incomplete_value)
+block replaced()
+  replaced_value:u32 = const() {"value":6}
+  ret(replaced_value)
+block invalid()
+  invalid_value:u32 = const() {"value":101}
+  ret(invalid_value)
+end
+
+fn mp_read64(raw:mutbuf,at:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(raw:mutbuf,at:u64)
+  zero:u64 = const() {"value":0}
+  jump loop(raw,at,zero,zero)
+block loop(loop_raw:mutbuf,loop_at:u64,loop_index:u64,loop_value:u64)
+  loop_eight:u64 = const() {"value":8}
+  loop_complete:bool = compare.eq(loop_index,loop_eight)
+  branch loop_complete done(loop_value) next(loop_raw,loop_at,loop_index,loop_value)
+block next(next_raw:mutbuf,next_at:u64,next_index:u64,next_value:u64)
+  next_offset:u64 = int.add.wrap(next_at,next_index)
+  next_position:usize = int.cast(next_offset) {"mode":"wrap"}
+  next_byte:u8 = buffer.load(next_raw,next_position)
+  next_wide:u64 = int.cast(next_byte) {"mode":"wrap"}
+  next_eight:u64 = const() {"value":8}
+  next_shift:u64 = int.mul.wrap(next_index,next_eight)
+  next_part:u64 = int.shl.checked(next_wide,next_shift)
+  next_joined:u64 = bit.or(next_value,next_part)
+  next_one:u64 = const() {"value":1}
+  next_following:u64 = int.add.wrap(next_index,next_one)
+  jump loop(next_raw,next_at,next_following,next_joined)
+block done(done_value:u64)
+  ret(done_value)
+end
+
+fn mp_line(line:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(line:readbuf)
+  n:usize = buffer.len(line)
+  size:u64 = int.cast(n) {"mode":"wrap"}
+  zero:u64 = const() {"value":0}
+  absent:bool = const() {"value":false}
+  jump loop(line,size,zero,zero,zero,zero,absent)
+block loop(loop_line:readbuf,loop_size:u64,loop_index:u64,loop_need:u64,loop_low:u64,loop_high:u64,loop_line_break:bool)
+  loop_complete:bool = compare.eq(loop_index,loop_size)
+  branch loop_complete finish(loop_need,loop_line_break) byte(loop_line,loop_size,loop_index,loop_need,loop_low,loop_high,loop_line_break)
+block byte(byte_line:readbuf,byte_size:u64,byte_index:u64,byte_need:u64,byte_low:u64,byte_high:u64,byte_line_break:bool)
+  byte_at:usize = int.cast(byte_index) {"mode":"wrap"}
+  byte_raw:u8 = buffer.load(byte_line,byte_at)
+  byte_value:u64 = int.cast(byte_raw) {"mode":"wrap"}
+  byte_lf:u64 = const() {"value":10}
+  byte_cr:u64 = const() {"value":13}
+  byte_is_lf:bool = compare.eq(byte_value,byte_lf)
+  byte_is_cr:bool = compare.eq(byte_value,byte_cr)
+  byte_found:bool = bool.or(byte_is_lf,byte_is_cr)
+  byte_combined:bool = bool.or(byte_line_break,byte_found)
+  byte_zero:u64 = const() {"value":0}
+  byte_continuation:bool = compare.gt(byte_need,byte_zero)
+  branch byte_continuation continuation(byte_line,byte_size,byte_index,byte_need,byte_low,byte_high,byte_combined,byte_value) lead(byte_line,byte_size,byte_index,byte_combined,byte_value)
+block continuation(continuation_line:readbuf,continuation_size:u64,continuation_index:u64,continuation_need:u64,continuation_low:u64,continuation_high:u64,continuation_line_break:bool,continuation_value:u64)
+  continuation_above:bool = compare.ge(continuation_value,continuation_low)
+  continuation_below:bool = compare.le(continuation_value,continuation_high)
+  continuation_valid:bool = bool.and(continuation_above,continuation_below)
+  branch continuation_valid consume(continuation_line,continuation_size,continuation_index,continuation_need,continuation_line_break) invalid()
+block consume(consume_line:readbuf,consume_size:u64,consume_index:u64,consume_need:u64,consume_line_break:bool)
+  consume_one:u64 = const() {"value":1}
+  consume_remaining:u64 = int.sub.wrap(consume_need,consume_one)
+  consume_low:u64 = const() {"value":128}
+  consume_high:u64 = const() {"value":191}
+  jump advance(consume_line,consume_size,consume_index,consume_remaining,consume_low,consume_high,consume_line_break)
+block lead(lead_line:readbuf,lead_size:u64,lead_index:u64,lead_line_break:bool,lead_value:u64)
+  lead_ascii:u64 = const() {"value":127}
+  lead_okay:bool = compare.le(lead_value,lead_ascii)
+  lead_zero:u64 = const() {"value":0}
+  branch lead_okay advance(lead_line,lead_size,lead_index,lead_zero,lead_zero,lead_zero,lead_line_break) multi(lead_line,lead_size,lead_index,lead_line_break,lead_value)
+block multi(multi_line:readbuf,multi_size:u64,multi_index:u64,multi_line_break:bool,multi_value:u64)
+  need:u64,low:u64,high:u64 = call(multi_value) {"function":"mp_utf8_lead"}
+  multi_four:u64 = const() {"value":4}
+  multi_valid:bool = compare.lt(need,multi_four)
+  branch multi_valid advance(multi_line,multi_size,multi_index,need,low,high,multi_line_break) invalid()
+block advance(advance_line:readbuf,advance_size:u64,advance_index:u64,advance_need:u64,advance_low:u64,advance_high:u64,advance_line_break:bool)
+  advance_one:u64 = const() {"value":1}
+  advance_next:u64 = int.add.wrap(advance_index,advance_one)
+  jump loop(advance_line,advance_size,advance_next,advance_need,advance_low,advance_high,advance_line_break)
+block finish(finish_need:u64,finish_line_break:bool)
+  finish_zero:u64 = const() {"value":0}
+  finish_valid:bool = compare.eq(finish_need,finish_zero)
+  branch finish_valid admitted(finish_line_break) invalid()
+block admitted(admitted_line_break:bool)
+  admitted_zero:u64 = const() {"value":0}
+  admitted_one:u64 = const() {"value":1}
+  admitted_value:u64 = select(admitted_line_break,admitted_one,admitted_zero)
+  ret(admitted_value)
+block invalid()
+  invalid_value:u64 = const() {"value":101}
+  ret(invalid_value)
+end
+
+fn mp_utf8_lead(value:u64) -> (u64,u64,u64) effects(read,trap) entry(entry)
+block entry(value:u64)
+  low:u64 = const() {"value":194}
+  high:u64 = const() {"value":223}
+  above:bool = compare.ge(value,low)
+  below:bool = compare.le(value,high)
+  valid:bool = bool.and(above,below)
+  branch valid two() e0(value)
+block e0(e0_value:u64)
+  e0_byte:u64 = const() {"value":224}
+  e0_equal:bool = compare.eq(e0_value,e0_byte)
+  branch e0_equal three_e0() ed(e0_value)
+block ed(ed_value:u64)
+  ed_byte:u64 = const() {"value":237}
+  ed_equal:bool = compare.eq(ed_value,ed_byte)
+  branch ed_equal three_ed() three(ed_value)
+block three(three_value:u64)
+  three_low:u64 = const() {"value":225}
+  three_high:u64 = const() {"value":239}
+  three_above:bool = compare.ge(three_value,three_low)
+  three_below:bool = compare.le(three_value,three_high)
+  three_valid:bool = bool.and(three_above,three_below)
+  branch three_valid three_other() f0(three_value)
+block f0(f0_value:u64)
+  f0_byte:u64 = const() {"value":240}
+  f0_equal:bool = compare.eq(f0_value,f0_byte)
+  branch f0_equal four_f0() f4(f0_value)
+block f4(f4_value:u64)
+  f4_byte:u64 = const() {"value":244}
+  f4_equal:bool = compare.eq(f4_value,f4_byte)
+  branch f4_equal four_f4() four(f4_value)
+block four(four_value:u64)
+  four_low:u64 = const() {"value":241}
+  four_high:u64 = const() {"value":243}
+  four_above:bool = compare.ge(four_value,four_low)
+  four_below:bool = compare.le(four_value,four_high)
+  four_valid:bool = bool.and(four_above,four_below)
+  branch four_valid four_other() invalid()
+block two()
+  two_need:u64 = const() {"value":1}
+  two_low:u64 = const() {"value":128}
+  two_high:u64 = const() {"value":191}
+  ret(two_need,two_low,two_high)
+block three_e0()
+  three_e0_need:u64 = const() {"value":2}
+  three_e0_low:u64 = const() {"value":160}
+  three_e0_high:u64 = const() {"value":191}
+  ret(three_e0_need,three_e0_low,three_e0_high)
+block three_ed()
+  three_ed_need:u64 = const() {"value":2}
+  three_ed_low:u64 = const() {"value":128}
+  three_ed_high:u64 = const() {"value":159}
+  ret(three_ed_need,three_ed_low,three_ed_high)
+block three_other()
+  three_other_need:u64 = const() {"value":2}
+  three_other_low:u64 = const() {"value":128}
+  three_other_high:u64 = const() {"value":191}
+  ret(three_other_need,three_other_low,three_other_high)
+block four_f0()
+  four_f0_need:u64 = const() {"value":3}
+  four_f0_low:u64 = const() {"value":144}
+  four_f0_high:u64 = const() {"value":191}
+  ret(four_f0_need,four_f0_low,four_f0_high)
+block four_f4()
+  four_f4_need:u64 = const() {"value":3}
+  four_f4_low:u64 = const() {"value":128}
+  four_f4_high:u64 = const() {"value":143}
+  ret(four_f4_need,four_f4_low,four_f4_high)
+block four_other()
+  four_other_need:u64 = const() {"value":3}
+  four_other_low:u64 = const() {"value":128}
+  four_other_high:u64 = const() {"value":191}
+  ret(four_other_need,four_other_low,four_other_high)
+block invalid()
+  invalid_need:u64 = const() {"value":4}
+  invalid_zero:u64 = const() {"value":0}
+  ret(invalid_need,invalid_zero,invalid_zero)
+end

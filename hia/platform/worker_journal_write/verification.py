@@ -12,6 +12,7 @@ from hia.platform.worker_journal_write import contract, observe
 from hia.platform.worker_journal_write.original import (
     ROOT, HERE, DECLARATIONS, ORIGINAL_SHA256, LOCK_SHA256, FEATURES, MANIFEST,
     BACKEND_SOURCES, fixture_source, projected_lock, check_metadata, digest, identity, require,
+    require_current_original,
 )
 
 # Reviewed outputs of the actual pinned HIA producer. Matching mutually edited
@@ -148,6 +149,10 @@ def relocated_text(original_object, linked_image, imports, exported, *, writer):
 
 def original(directory, proof, executed):
     directory, executed = Path(directory), Path(executed)
+    require_current_original(directory, proof)
+    source_root = proof['source_root']
+    require(Path(source_root).is_absolute() and proof['executed_directory'] == str(executed),
+            'Exact original source/executed directories differ')
     driver, declarations = fixture_source()
     require(proof['status'] == 'PASS' and proof['source_sha256'] == ORIGINAL_SHA256
             and proof['driver_sha256'] == digest(driver) and proof['declarations_sha256'] == declarations
@@ -163,8 +168,10 @@ def original(directory, proof, executed):
                 and row['sha256'] == ORIGINAL_TOOLS[name], 'Reviewed original compiler bytes differ: ' + name)
     rustc, cargo = (proof['tools'][name]['path'] for name in ('rustc', 'cargo'))
     require(Path(rustc).parent == Path(cargo).parent, 'Original compiler family differs')
-    _, streams = command(directory, 'rustc-version', [rustc, '--version', '--verbose'])
-    require(not streams['stdin'] and not streams['stderr'] and streams['stdout'].startswith(b'rustc 1.95.0 ')
+    row, streams = command(directory, 'rustc-version', [rustc, '--version', '--verbose'])
+    require(type(row['exit_code']) is int and row['exit_code'] == 0
+            and row['cwd'] == source_root and row['timeout_seconds'] == 10
+            and not streams['stdin'] and not streams['stderr'] and streams['stdout'].startswith(b'rustc 1.95.0 ')
             and b'release: 1.95.0\n' in streams['stdout']
             and b'host: x86_64-unknown-linux-gnu\n' in streams['stdout']
             and streams['stdout'].decode().splitlines()[0] == proof['rustc_version'],
@@ -188,6 +195,8 @@ def original(directory, proof, executed):
     for index, stem in enumerate(('cargo-metadata', 'cargo-build')):
         row, streams = command(directory, stem, expected[index])
         require(row == proof['dependency_commands'][index] and not streams['stdin']
+                and type(row['exit_code']) is int and row['exit_code'] == 0
+                and row['cwd'] == source_root and row['timeout_seconds'] == 60
                 and row['environment']['RUSTC'] == rustc and row['environment']['CARGO_BUILD_JOBS'] == '2'
                 and row['environment']['CARGO_INCREMENTAL'] == '0'
                 and row['environment']['CARGO_NET_OFFLINE'] == 'true', 'Original Cargo command environment differs')
@@ -214,6 +223,8 @@ def original(directory, proof, executed):
         row, streams = command(directory, kind, argv)
         artifact = proof['artifacts'][kind]
         require(row == proof['compiler_commands'][index] and not any(streams.values())
+                and type(row['exit_code']) is int and row['exit_code'] == 0
+                and row['cwd'] == source_root and row['timeout_seconds'] == 30
                 and artifact['filename'] == name and identity(directory / name) ==
                 {key: artifact[key] for key in ('bytes', 'sha256')}
                 and (directory / name).read_bytes().startswith(b'\x7fELF\x02\x01'),

@@ -119,9 +119,12 @@ def sources():
     paths += [ROOT / "hia/src/worker_agent/workflow_templates.md",
               ROOT / "hia/src/worker_agent/commitment_hash.md",
               ROOT / "hia/src/worker_agent/automatic_submission_replay.md",
-              ROOT / "hia/src/worker_agent/clock_millis.md"]
+              ROOT / "hia/src/worker_agent/automatic_submission_record.md",
+              ROOT / "hia/src/worker_agent/clock_millis.md",
+              ROOT / "hia/platform/worker_private_manual_append/INTERNAL_ABI.md"]
     paths += [
         ROOT / "hia/platform/worker_journal_ack_encode/abi.md",
+        ROOT / "hia/platform/worker_journal_ack_encode/qualification/legacy_string.hepta.txt",
         ROOT / "hia/platform/worker_journal_log_encode/abi.md",
         ROOT / "hia/platform/worker_journal_submission_decode/abi.md",
         ROOT / "hia/src/worker_agent/journal_ingress_pack.md",

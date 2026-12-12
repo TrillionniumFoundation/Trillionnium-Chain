@@ -1,3 +1,58 @@
+## 2026-12-12 — 只读资格检查的 detached HEAD 修正
+
+新增三个字符串辅助测试在detached HEAD下误调用开发分支前置检查，实际在原生调用前拒绝。
+现在只读资格使用项目既有`--audit`，开发／暂存／推送规则保持原要求。含待集成解析器的
+真实detached候选12项辅助控制全部通过，39.037秒unittest／39.215秒进程，全部来源区间
+不变。原21项旧来源与失败记录保持独立，发布子提交继续执行自身13项源检查和完整只读21项。
+本轮只修正资格入口，不修改HIA运行语义、固定编译器、任何测试选择或时限。
+
+## 2026-12-12 — 共享 JSON 普通字符串段的真实 HIA 优化
+
+已发布 `8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a`：精确提交13项仓库检查全部通过，
+393项保留Worker测试与43项负向来源控制通过，47,348个追踪项／7,736,076,446字节全部
+核验。该提交随后重新执行手工提交7项与自动新记录7项，14项实际通过，46.017秒unittest／
+46.184秒进程，4875个资格来源与29个冻结文件前后不变，再由管理员正常快进发布。
+
+共享 Ack／日志编码的 ja_string 现在按连续普通字节段执行一次容量与错误检查、一次真正
+HIA buffer.copy_range，减少逐字节重复读取与写入缓存。所有完整输出和私有scratch字节、
+溢出、黏着错误和转义顺序保持原值。固定编译器及所有原语义限额不变；来源、Core、wire、
+实际对象和指令文本仍各绑定一个精确值。保留完整历史HIA函数作为实际机器码比较来源。
+
+完整Ack编码5项、日志编码6项、日志追加6项和新旧HIA对照4项，共21项实际通过；
+该独立执行耗时159.462秒，7198个来源不变，原encoder240秒及append/control60秒限制不变。
+合并后的5项发现／CI／源码覆盖控制也实际通过，4877个来源前后相同。资格与发布证据继续
+收于[本批记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+较早完整Worker的1200秒失败仍保留；解析普通字符串段、UTF-8循环和完整Ack／自动事务
+继续分别执行实际原版对照，再进行完整冻结Worker的集成运行。
+
+本批优化不增加登记组件：仍557 kernels／182 foundations／979 HIA；26个原Rust包保留，
+0退役，九门OPEN。本文件继续是唯一开发计划。
+
+## 2026-12-12 — 私有手工提交事务与自动新记录值
+
+继时钟提交 `5d0d6c8cb2e8d28830589b4c065ee043abd93e64` 之后，加入完整私有手工
+提交 owner：同一进程单例锁、inode flock、隐私元数据、后置64 MiB界限、旧日志末字节、
+实际追加／同步／命名inode检查保持原顺序。业务决策由真正 HIA 执行，平台 ISA 边界明确。
+完整7项实际通过，85组原版／原生比较、9组实际64 MiB容量、33项HIA政策、跨路径单例互斥、
+三组inode阶段及四种普通C/C++客户端均完成，26.651秒unittest／26.709秒进程。
+旧失败保留；较早unlink造成nlink隐私拒绝，后置rename控制现在等待真实元数据与成功fsync。
+
+自动新记录值kernel完成预时钟承诺绑定、完整命令模板、nonce Some(task_id)、u128 JSON
+及原后置容量检查。其完整7项实际20.259秒unittest／20.395秒进程通过，841个物化来源
+与41个组件来源前后不变。保留3233条观察、原Rust实际时钟401例与明确u128值边界412例。
+67,108,881字节输出缓冲区包含37,575字节JSON及完整未改尾部，不把它称为64 MiB JSON；
+原worker的1..4096字节界限不变，实际超大非法字段被拒绝。
+
+合同及完整证据见[本批记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+手工组件96个来源中94个与当前基底一致，两个元数据／资格辅助文件存在变化；合并后的精确
+提交将重新执行完整手工7项与自动新记录7项。此前两组独立PASS不替代这次集成或整套Worker。
+自动事务必须继续复用同一单例与metadata cache，将完整重放、命名inode、承诺先于时钟、
+新记录和耐久追加连成同一次持锁操作。allocator/panic/unwind、完整Worker/Node、跨目标、
+服务预算、PoN和模型闭环仍按真实阻塞项推进；不据组件数宣称全仓完成。
+
+当前登记557 kernels／182 foundations／979 HIA；26个原Rust包全部保留，0退役，九门OPEN。
+本文件继续是唯一开发计划。
+
 ## 2026-12-12 — 原生时钟与完整 u128 毫秒转换
 
 在已发布 `5c728b939f59e69740d66ee77dd88b34c034e56b` 之后加入真实 GNU/Linux
@@ -18525,3 +18580,124 @@ keep the same six existing test identities; no partition member is removed.
 This append grants no normal/native qualification: SQLite six methods and the
 affected History four methods must run on the final combined clean source,
 with original budgets and any failures retained.
+
+
+### 2026-12-12 fixed d6 current-reference composition candidate
+
+This candidate combines the reviewed `2a5e879a7e59fd6fb56e69c633c4f01d23961c1a`
+integration source with upstream `d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3`.
+The actual merge-base is `5d0d6c8cb2e8d28830589b4c065ee043abd93e64`.
+Upstream changes 85 paths in three commits. The plan text merges without a
+textual conflict; the sole actual conflict is the plan's current-source blob
+identity in the PQ corpus. Current source pins must identify the final reviewed
+composition while preserving the existing corpus roster and all refusal fields.
+
+Automatic submission's new-record value reference receives its own
+`trnm.worker-automatic-record-original.v2` and observations v2 contracts.
+It shares only the reviewed automatic-replay dependency projection, while
+retaining a distinct name, manifest, driver, source readers and scope fields.
+The original seven complete methods, original driver/HIA/generator bytes,
+real-clock and explicit-value cases, and 120-second build/60-second call
+deadlines remain. Six new evidence refusal controls extend the existing
+source-boundary method. This does not establish the complete automatic
+submission function, named-inode ownership or replay/append transaction path.
+
+The historical d6 private-manual seven-method, automatic-record seven-method
+and journal-string 21-method records belong to their exact historical sources.
+They are not observations of the current graph or this composition. The
+private-manual retained-evidence v2 change and its additional pure reader
+controls are recorded separately below. Its three new source/test paths are
+added only to the existing descriptor's tests array; existing sources, entries
+and all integration/retirement/production flags are preserved.
+
+The complete original general-worker run on `2a5e879` did not pass its original
+1200-second deadline: 45 module processes started, 43 produced final receipts,
+41 modules completed 188 methods without a semantic failure, two modules
+reported setup errors, two were still in flight at the deadline, and 39 had not
+started. JournalLock lacked the five already-pinned Rust 1.95 standard-library
+source inputs. JournalWrite rejected the current workspace lock because its source fence
+still named the old lock; its own resolved Linux target does not use Serde. These original
+observations remain failed. Prior separate component passes and historical
+string-optimization times do not establish a complete gate or predict a
+serial-time reduction. The original selected roster, per-operation budgets,
+two-process scheduler and 1200-second outer gate must be retained, with new d6
+methods counted from the actual final discovered roster.
+
+No source-only check, hosted reconstruction or successful proof readback
+certifies native execution, model efficacy, performance parity, whole-chain
+delivery or production activation. All final qualification receipts must bind
+one frozen clean composition and retain raw failures and before/after source
+identities. The previously published 2a5 source and its separately dispatched
+original baseline workflow remain independently identified.
+
+### 2026-12-12 JournalWrite current inputs and fixed Rust source preparation
+
+JournalWrite now uses distinct `trnm.worker-journal-write-original.v2`,
+`trnm.worker-journal-write-current-inputs.v1` and qualification v2 records.
+The current workspace/fuzz lock identities remain separate from the resolved
+11-package Linux target, which contains neither Serde nor serde_json. The
+existing projected lock retains its 58 records. Source collection and readback
+bind the real current graph, original reference inputs, manifest and target
+profile without claiming that unrelated workspace dependency changes are
+compiled into this owner. Its four complete original methods, normal business
+statements, HIA implementation, features and operation deadlines are retained;
+seven pure source/evidence refusal controls extend the existing boundary check.
+Their earlier isolated metadata/source observations are not a combined-source
+native qualification.
+
+The pinned Linux Rust installer still selects exactly Rust 1.95.0 and now
+requests its official `rust-src` component alongside the minimal binary
+profile. JournalLock already pins five standard-library source inputs; the
+missing component was an environment preparation failure, not permission to
+replace those inputs. The six existing workflow call sites and historical
+captures remain unchanged. The bootstrap fixture follows the new exact
+installer byte identity and exact install argv, retaining its success and
+original exit-23 failure paths. This prepares a real source prerequisite; it
+does not itself establish JournalLock, the entire Worker, or hosted CI PASS.
+
+All reviewed owner changes, the descriptor's three new test paths, this sole
+plan and the exact current-source PQ pins are frozen together before final
+qualification. Historical records and all false integration, retirement,
+whole-chain and production flags remain unchanged. Final original complete
+modules and the full general-worker gate must each retain their exact source,
+actual discovered methods, raw output and independent terminal status.
+
+
+### 2026-12-12 private-manual retained evidence v2 candidate
+
+The private-manual component gains a fresh retained-evidence contract:
+`trnm.worker-private-manual-qualification.v2`,
+`trnm.worker-private-manual-append-build.v2`,
+`trnm.worker-private-manual-policy-cases.v2`, and the independently typed
+`trnm.worker-private-manual-readback.v1`. The old v1 sources and observations
+remain historical; the new reader does not relabel them.
+
+The change binds the actual journal driver, source and transitive imported
+reader/profile inputs, checks nested build receipts, current/captured sources,
+the original audit records and literal scope values, and retains one ordered
+source-owned policy/consumer roster. The original 33-policy data blocks and
+consumer status expression are AST-identical after extraction; the original
+7-method module, 85 comparison pairs, business HIA, public C ABI, and all
+runtime deadlines remain unchanged. The original Rust builder changes only
+its incorrect 57-package comment: its anyhow/rustix projection is 17 registry
+records and does not change with the reviewed Serde update.
+
+Eleven pure new-reader field/source controls passed on an explicitly unqualified
+2a5e carrier with the exact d6 owned-source projection. This is not a clean
+combined-source native result. The complete original module must run on the
+independently reviewed final frozen integration source, with original budgets
+and retained failures. Hosted Core/wire reconstruction by readback is not owner
+execution or proof of execution. Automatic submission, whole-Worker native
+delivery, production activation, performance parity and new network authority
+remain unqualified. The new hosted helpers and pure test must be included in
+the existing private-manual native_foundations record's tests array (the
+original 15 entries remain), without changing its two sources or any scope/
+production flags. This descriptor has no hosted_tools field.
+
+The six existing client builds now retain the fresh
+`trnm.worker-private-manual-client-build.v1` record: compiler file, original
+four owned/driver inputs, exact unchanged command, raw streams and the actual
+successful artifact. Runtime input records are bound to those artifacts. The
+client compile calls, flags, inputs and 60-second budgets are unchanged. These
+records explicitly set transitive_toolchain_hermetic=false; they do not claim
+all compiler/linker/header/environment dependencies are captured.

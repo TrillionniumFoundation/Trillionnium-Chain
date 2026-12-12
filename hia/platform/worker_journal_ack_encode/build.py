@@ -12,11 +12,11 @@ from hia.tools.toolchain import HIA_ROOT, checked_source, build_native, pinned_t
 from .original import identity, save, run
 
 SOURCE = "src/worker_agent/journal_ack_record_encode.hepta"
-SOURCE_SHA256 = "33612fd1e2a379d8ac7776771d6fc356d3856d943d60927c2649e6ab7f17c790"
-COMPOSED_SHA256 = "111cf6fdb46ae3f7c28fb225a35d47d3fe5f8c68b5f7065cd11f03c5b95b5b57"
-CORE_SHA256 = "ead018f96a51009d2a35a98283d93295c48c558759f1647f2c253cbfa079edd5"
-WIRE_SHA256 = "b65d4b3476d1c92149a04065986c0539741014182afbd81f9ccc985fbc4bdcda"
-OBJECT_SHA256 = "df49b9baf223028e102856d726bfc78c77918e16a9b31c9be70db067270ab6fc"
+SOURCE_SHA256 = "27a68948b567a3c5f1bc76f9950d9bc53d9c63ff35c9fb588e503a3496207eb1"
+COMPOSED_SHA256 = "ae54732c60b522f00463a70002c7d94eb6af82dc146388a74f50fe6ad65cfb0d"
+CORE_SHA256 = "8d3a806ff97aff5b4dc7ba26c7ad0c2b833d05f94ccc3971c822b538f86ccf20"
+WIRE_SHA256 = "df995b03b9aedfd6299c236617b83071f9377463f057bbb5c42757f008ab179a"
+OBJECT_SHA256 = "3769252d921508e672da4f8504306ae2184d0faa5be462f11f9d59088265c6bc"
 COMPILER_SHA256 = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
 TOOLCHAIN_REVISION = "f33d8da316de8fdf27b504371f1a5310997ff548"
 INPUTS = {
@@ -102,7 +102,7 @@ def held_producer(directory,wire,compiler):
 
 
 def inspect_selfhost(raw):
-    require(len(raw)==60920 and sha(raw)==OBJECT_SHA256,"Fixed genuine AckRecord object differs")
+    require(len(raw)==65816 and sha(raw)==OBJECT_SHA256,"Fixed genuine AckRecord object differs")
     header,sections,symbols,_=elf(raw)
     entries=symbols(".symtab")
     exports=[r for r in entries if r["section"] and r["info"]>>4==1]

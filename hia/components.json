@@ -42411,6 +42411,96 @@
         ],
         "source": "src/worker_agent/execute_payload_digest.hepta"
       }
+    ],
+    "src/worker_agent/automatic_submission_record.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8",
+          "value_word"
+        ]
+      },
+      {
+        "source": "src/crypto/sha256_stream.hepta",
+        "functions": [
+          "tr_read",
+          "tr_put",
+          "tr_get",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final_full",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_full",
+          "tr_sha_update_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_update_work_limit"
+        ]
+      },
+      {
+        "source": "src/worker_agent/workflow_templates.hepta",
+        "functions": [
+          "wft_checked_add",
+          "wft_safe",
+          "wft_token_size",
+          "wft_decimal_size",
+          "wft_decimal_write",
+          "wft_prefix",
+          "wft_token_write"
+        ]
+      },
+      {
+        "source": "src/worker_agent/execute_payload_digest.hepta",
+        "functions": [
+          "worker_hex_digit"
+        ]
+      },
+      {
+        "source": "src/worker_agent/commitment_hash.hepta",
+        "functions": [
+          "wcm_total",
+          "wcm_hex"
+        ]
+      },
+      {
+        "source": "src/worker_agent/journal_ack_record_encode.hepta",
+        "functions": [
+          "ja_read",
+          "ja_mget",
+          "ja_mput",
+          "ja_reserve",
+          "ja_word",
+          "ja_digits",
+          "ja_string"
+        ]
+      },
+      {
+        "source": "src/bench/text.hepta",
+        "functions": [
+          "bt_u64",
+          "bt_u128"
+        ]
+      },
+      {
+        "source": "src/worker_agent/journal_log_record_encode.hepta",
+        "functions": [
+          "jl_admit",
+          "jl_scalars",
+          "jl_i32",
+          "jl_record",
+          "jl_event",
+          "jl_progress",
+          "jl_submission"
+        ]
+      },
+      {
+        "source": "src/worker_agent/automatic_submission_replay.hepta",
+        "functions": [
+          "war_hex",
+          "war_equal"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

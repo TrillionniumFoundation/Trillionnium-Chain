@@ -46,12 +46,23 @@ its f0 and Ack-specific record logic are excluded. Complete helper selections
 are explicit in components.json, including bt_u64, bt_u128, value_utf8 and
 value_word. The compiler checks each dependency independently before selection.
 
+The shared `ja_string` now copies maximal ordinary byte runs through genuine
+HIA `buffer.copy_range`. The source and actual compiled closure pins are rebound
+explicitly in `build.py`; the log component's own source and helper-selection
+roster remain unchanged. WorkerEvent, ProgressRecord and SubmissionRecord all
+use the same optimized function. Complete UTF-8 admission, each escape, the
+measurement-before-output rule and every final scratch byte are preserved.
+The separate `test_worker_journal_string_runs` native comparison reconstructs
+the exact prior composed program by replacing only that function, then compares
+all caller buffers on both backends. The complete original Rust and full-domain
+qualifications below remain mandatory with their existing limits.
+
 The authored source is 37,989 bytes, SHA256
 1009c472273fd8390e4105f9ea3177c857d5969e73eb0f3ad1deca3dba253aa7.
-The fixed Selfhost object is 78,736 bytes, SHA256
-6a7dabc0c92aa98daaae75b0da9a95ae82787599d89f9c74669050cf9ef0242d.
-Its 78,160-byte text section has SHA256
-18246c4ed1f5a358e5c8518fc0619b07203a5c373aae1cd4310c62b860490b1e.
+The fixed Selfhost object is 83,632 bytes, SHA256
+3ea22b406b305cab620f492ecb02169519e2a68e07041a4a5a68070a9993e093.
+Its 83,051-byte text section has SHA256
+4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980.
 It has one f0 entry, no imports and no relocations.
 
 build.py binds source closure, composed HIA, Core and actual native compiler

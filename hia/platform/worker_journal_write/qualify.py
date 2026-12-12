@@ -62,7 +62,8 @@ def source_paths():
     names.update(contract.ROOT_INPUTS)
     names.update(boundary_inputs(ROOT))
     names.update(('hia/tests/test_worker_journal_write.py', 'hia/components.json',
-                  'trillionnium/Cargo.lock', 'rust-toolchain.toml', ORIGINAL.relative_to(ROOT).as_posix()))
+                  'trillionnium/Cargo.lock', 'tests/fuzz/Cargo.lock',
+                  'rust-toolchain.toml', ORIGINAL.relative_to(ROOT).as_posix()))
     visited = set()
     while True:
         pending = sorted(name for name in names - visited if name.endswith('.py'))
@@ -392,7 +393,7 @@ def verify_callers(directory, proof, executed, artifacts):
 def validate(directory, *, negatives=True):
     directory = Path(directory)
     proof = json.loads((directory / 'qualification.json').read_text())
-    require(proof['schema'] == 'trnm.worker-journal-write-qualification.v1' and proof['status'] == 'PASS'
+    require(proof['schema'] == 'trnm.worker-journal-write-qualification.v2' and proof['status'] == 'PASS'
             and all(proof[name] is False for name in FLAGS), 'Atomic writer qualification scope/result differs')
     require(proof['source_before'] == proof['source_after'] == sources(), 'Complete current source closure differs')
     for name, value in proof['source_before'].items():
@@ -589,7 +590,7 @@ def mutation_controls(directory):
 def qualify(directory):
     check_environment(ROOT, os.environ)
     directory = new_output(Path(directory))
-    proof = {'schema': 'trnm.worker-journal-write-qualification.v1', 'status': 'RUNNING',
+    proof = {'schema': 'trnm.worker-journal-write-qualification.v2', 'status': 'RUNNING',
              'executed_directory': str(directory), 'source_before': sources(), **{key: False for key in FLAGS}}
     save(directory / 'qualification.json', proof)
     try:

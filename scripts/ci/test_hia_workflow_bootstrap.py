@@ -432,7 +432,7 @@ class BootstrapGuards(unittest.TestCase):
                              "RUSTUP_TOOLCHAIN": "unselected-fixture-toolchain",
                              "CALL_CAPTURE": str(capture), "EXACT_RUST_DIR": str(actual),
                              "FAIL_INSTALL": "1" if fail else "0"})
-                    expected = [["shim", "rustup", "toolchain", "install", toolchain, "--profile", "minimal"]]
+                    expected = [["shim", "rustup", "toolchain", "install", toolchain, "--profile", "minimal", "--component", "rust-src"]]
                     if not fail:
                         expected += [["shim", "rustup", "which", "--toolchain", toolchain, name]
                                      for name in ("rustc", "cargo")]
@@ -530,7 +530,7 @@ class BootstrapGuards(unittest.TestCase):
             (CORE_RUST_PREP, 3907, "89b41ff7aeb59addb9f4cb6dbb9cf99862159015e599131830364ab12e7d2612"),
             (STATE_RUST_PREP, 2831, "ebbc55d7b7d970695d65aa8dc4b21ee0f8d279c8808c3b54ff92cc8e0cba6806"),
             (POOL_BOOTSTRAP_HELPER, 749, "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"),
-            (ORIGINAL_RUST_INSTALL_HELPER, 636, "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"),
+            (ORIGINAL_RUST_INSTALL_HELPER, 657, "6a2da6ebab357fc850ff560e4cb851fca554826ad88fc740c6b399b02fe9d7ef"),
         ):
             raw = (ROOT / helper).read_bytes()
             self.assertEqual(len(raw), length)

@@ -1,0 +1,285 @@
+{
+  "backends": {
+    "direct": 1616,
+    "selfhost": 1616,
+    "unlabeled": 1
+  },
+  "case_rows": 3233,
+  "commands": {
+    "native-owned-exact-journal-boundary.command.json": {
+      "exit_code": 0,
+      "seconds": 0.0788811631500721,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "native-owned-full-output-tail.command.json": {
+      "exit_code": 0,
+      "seconds": 0.2287894836626947,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "native-owned-full-result-refusal.command.json": {
+      "exit_code": 0,
+      "seconds": 0.5704051898792386,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "native-owned-full-worker-refusal.command.json": {
+      "exit_code": 0,
+      "seconds": 0.5366720678284764,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "native-owned-over-full-worker-refusal.command.json": {
+      "exit_code": 0,
+      "seconds": 0.5217713629826903,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "native-owned-over-journal-boundary.command.json": {
+      "exit_code": 0,
+      "seconds": 0.0737981591373682,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "original-owned-exact-journal-boundary.command.json": {
+      "exit_code": 0,
+      "seconds": 0.0020309840328991413,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "original-owned-full-output-tail.command.json": {
+      "exit_code": 0,
+      "seconds": 0.0018970901146531105,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "original-owned-full-result-refusal.command.json": {
+      "exit_code": 0,
+      "seconds": 0.09331063274294138,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "original-owned-full-worker-refusal.command.json": {
+      "exit_code": 0,
+      "seconds": 0.04364161379635334,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "original-owned-over-full-worker-refusal.command.json": {
+      "exit_code": 0,
+      "seconds": 0.05690084304660559,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "original-owned-over-journal-boundary.command.json": {
+      "exit_code": 0,
+      "seconds": 0.0022226660512387753,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "real-clock-all.command.json": {
+      "exit_code": 0,
+      "seconds": 0.0035208510234951973,
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "timestamp-value-all.command.json": {
+      "exit_code": 0,
+      "seconds": 0.00397539185360074,
+      "timed_out": false,
+      "timeout_seconds": 60
+    }
+  },
+  "groups": {
+    "actual-original-explicit-timestamp": 824,
+    "actual-original-real-clock": 802,
+    "direct-full-u64-checked-capacity": 1,
+    "late-capacity": 192,
+    "ordinary": 800,
+    "private-transport": 614
+  },
+  "large": [
+    {
+      "case": "full-worker-refusal",
+      "input_bytes": 67109120,
+      "input_sha256": "62f45a92026a7d50d27f070542446ca7172287d8be3d6910eb2b5a2919f80851",
+      "json_bytes": 0,
+      "json_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 47,
+      "output_sha256": "e4649fec4de15bcb6d4cb0370036364151340f52c0347ae81ce370aa091713fb",
+      "owned_input_output_tail_and_scratch_preserved": true,
+      "seconds": 0.29696395294740796,
+      "status": 1
+    },
+    {
+      "case": "over-full-worker-refusal",
+      "input_bytes": 67109121,
+      "input_sha256": "3202c4ac124656b4188e1c67dfd1950f680ab92162adeb5eefe4913badcb036d",
+      "json_bytes": 0,
+      "json_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 47,
+      "output_sha256": "e4649fec4de15bcb6d4cb0370036364151340f52c0347ae81ce370aa091713fb",
+      "owned_input_output_tail_and_scratch_preserved": true,
+      "seconds": 0.29685945017263293,
+      "status": 1
+    },
+    {
+      "case": "full-result-refusal",
+      "input_bytes": 67109062,
+      "input_sha256": "72e686323e22ce69b387b154ee5911aeea9dfb57024526d8de72fd4ea8f17979",
+      "json_bytes": 0,
+      "json_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_bytes": 47,
+      "output_sha256": "e4649fec4de15bcb6d4cb0370036364151340f52c0347ae81ce370aa091713fb",
+      "owned_input_output_tail_and_scratch_preserved": true,
+      "seconds": 0.29636214300990105,
+      "status": 2
+    },
+    {
+      "case": "full-output-tail",
+      "input_bytes": 4352,
+      "input_sha256": "5ae122e7397f5bfbae1236fc83dfb64fa8d1347799c2e9f5bdf444b1c51a1844",
+      "json_bytes": 37575,
+      "json_sha256": "36d0108b3e4c8faf832c0f44c5c1333edd2c76f16c5d8c3c3b9db09cddbec349",
+      "output_bytes": 67108881,
+      "output_sha256": "e9d9f97a144aa7b697799dfd5dcdc60e4ff414809a1d15b3af900761d8e5b02a",
+      "owned_input_output_tail_and_scratch_preserved": true,
+      "seconds": 0.013540768064558506,
+      "status": 0
+    },
+    {
+      "case": "exact-journal-boundary",
+      "input_bytes": 4352,
+      "input_sha256": "81fd6a71c42bd0f5e87bb07ead4012e0d27586cd11d0ba9b57d62d398c2cf73c",
+      "json_bytes": 37575,
+      "json_sha256": "36d0108b3e4c8faf832c0f44c5c1333edd2c76f16c5d8c3c3b9db09cddbec349",
+      "output_bytes": 37622,
+      "output_sha256": "618f84434fec5e69367c2475264ee9cce61f25f5b91a286e310a878fd3c7ab5c",
+      "owned_input_output_tail_and_scratch_preserved": true,
+      "seconds": 0.012787438929080963,
+      "status": 0
+    },
+    {
+      "case": "over-journal-boundary",
+      "input_bytes": 4352,
+      "input_sha256": "dafecf41620cc379167ffaa7f5cc12267f42e7ff2cb3db0a6e263c364ebdf7cf",
+      "json_bytes": 37575,
+      "json_sha256": "36d0108b3e4c8faf832c0f44c5c1333edd2c76f16c5d8c3c3b9db09cddbec349",
+      "output_bytes": 37622,
+      "output_sha256": "226c8332c4ff3f24ce993132b039f0bc27f22eb04f0a442949a089fbcc404cc8",
+      "owned_input_output_tail_and_scratch_preserved": true,
+      "seconds": 0.012770319823175669,
+      "status": 4
+    }
+  ],
+  "observations_identity": {
+    "bytes": 16971330,
+    "sha256": "d1aa30ce9e32dc8faa1610a9b3d4df719e89196bf0d887f770ac8a11fa3a0b10"
+  },
+  "original": {
+    "artifact_sha256": "4b842c3fa21b00e747e402c70fe0286b5deb4860de39dbcd3ebf0cd63c645148",
+    "clock_failure_or_platform_owner_qualified": false,
+    "complete_original_function_qualified": false,
+    "declarations": {
+      "MAX_LOG_BYTES": {
+        "bytes": 45,
+        "sha256": "091b7b99d11331e74316376c510d119215a1b148b854a86e89d4bdb993741395"
+      },
+      "SubmissionRecord_with_derive": {
+        "bytes": 383,
+        "sha256": "9172b80d63fe8edb9c2b0e856f31aa4f653138e843f736eabf501b34fc614f5a"
+      },
+      "argument_guards": {
+        "bytes": 388,
+        "sha256": "2d70f4e7b3b7018533ddd2e2638954b45b7a104d0883b99b7dd3dca900c0a92e"
+      },
+      "commitment": {
+        "bytes": 306,
+        "sha256": "03260e10be126564c302aa2b046fe11c3b64fe6a0b4bb46c2afe260a8ed887ed"
+      },
+      "late_capacity": {
+        "bytes": 201,
+        "sha256": "3fb8d19c3beb16ca1e3b1db7bfc47bfb16ef29001199260f0ec70712c18db0b9"
+      },
+      "new_record_construction": {
+        "bytes": 594,
+        "sha256": "4468bf7be4436806ad608fb61aab90988d8a93924ae4ac88b28dbb4a1181a112"
+      },
+      "now_ms": {
+        "bytes": 147,
+        "sha256": "51e3cd4aa82c750f98dee2f37147a0fc847fcd5adc76c26a2f4cbfd419883805"
+      },
+      "original_complete_function": {
+        "bytes": 5640,
+        "sha256": "8b9bdcb4224c67035af45dea7e8473a18e42d4386515c779a1704b2d902871b0"
+      },
+      "workflow_templates": {
+        "bytes": 834,
+        "sha256": "ddc1c03d683a581b10f2c18fce6177a7b11ccbd870b5bfa6cbff1f561eafaeba"
+      }
+    },
+    "driver_sha256": "e6cf5140300bff4e043071ff5cca27d237ce15fb78d0fafaf60f761e1537ae8d",
+    "features": {
+      "hex": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "serde": [
+        "alloc",
+        "default",
+        "derive",
+        "serde_derive",
+        "std"
+      ],
+      "serde_json": [
+        "default",
+        "std"
+      ],
+      "sha2": [
+        "asm",
+        "default",
+        "sha2-asm",
+        "std"
+      ]
+    },
+    "fixed_timestamp_mode_is_explicit_value_boundary": true,
+    "full_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "projected_lock_sha256": "853f4b8721973163ea062b119caf3d9fe09bbdd766c6451c9b4912cc1d418ef2",
+    "real_now_ms_body_unchanged": true,
+    "receipt_identity": {
+      "bytes": 122518,
+      "sha256": "a9e702526238ba7e3b3cd2e9d7039e044faabfdcd09191f022a3ee67f0b69b75"
+    },
+    "registry_entries": 27,
+    "replay_append_or_named_inode_qualified": false,
+    "schema": "trnm.worker-automatic-record-original.v1",
+    "source_sha256": {
+      "trillionnium/crates/trnm-worker-agent/src/commit_salt.rs": "843b1139818ba54085c8fb8b775f05ba3a74722344f36d93b877a1f342b75b08",
+      "trillionnium/crates/trnm-worker-agent/src/main.rs": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
+      "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs": "4f77f09be956af006e3d240297b34dabdf2a0a5131f22c72bc0e2bfb47cda2e5"
+    },
+    "status": "PASS",
+    "tool_sha256": {
+      "cargo": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66",
+      "rustc": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "unchanged_real_clock_new_record_fragments": true,
+    "whole_original_workspace_tested": false
+  },
+  "scope_flags": {
+    "complete_original_function_qualified": false,
+    "private_filesystem_owner_qualified": false,
+    "production_activation": false,
+    "source_unchanged": true,
+    "timestamp_supplied_value_kernel": true,
+    "whole_worker_native": false
+  },
+  "source_count": 41,
+  "source_identity": {
+    "bytes": 4718,
+    "sha256": "9e3da1d77a8d2e4f42b42a142b7836d52897a2be8291c860715371e1b9da247d"
+  },
+  "source_unchanged": true
+}

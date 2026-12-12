@@ -1,10 +1,13 @@
 """Complete original atomic replacement and actual native durable I/O."""
 from pathlib import Path
+from copy import deepcopy
+import json
 import os
 import tempfile
 import unittest
 
 from hia.platform.worker_journal_write.observe import SCENARIOS
+from hia.platform.worker_journal_write.original import require_current_original
 from hia.platform.worker_journal_write.qualify import (
     DEFAULT_CASES, MUTATIONS, PROTOCOLS, qualify, validate,
 )
@@ -54,6 +57,31 @@ class WorkerJournalWriteTests(unittest.TestCase):
         self.assertEqual(validate(self.output)['status'], 'PASS')
         self.assertEqual(self.proof['readback_controls']['controls'], len(MUTATIONS))
         self.assertTrue(self.proof['readback_controls']['baseline_unchanged'])
+        original = self.proof['original']
+        self.assertEqual(require_current_original(self.output / 'original', original),
+                         original['current_before'])
+        for change in ('legacy-unversioned', 'missing-profile', 'stale-workspace-lock', 'false-target-feature'):
+            with self.subTest(current_original_reader=change):
+                altered = deepcopy(original)
+                if change == 'legacy-unversioned':
+                    altered.pop('schema')
+                elif change == 'missing-profile':
+                    altered.pop('current_before')
+                elif change == 'stale-workspace-lock':
+                    for key in ('current_before', 'current_after'):
+                        altered[key]['workspace_dependency_profile']['locks']['trillionnium/Cargo.lock']['sha256'] = (
+                            '6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f')
+                else:
+                    for key in ('current_before', 'current_after'):
+                        altered[key]['target_features']['serde_json'] = ['default', 'std']
+                with self.assertRaises(ValueError):
+                    require_current_original(self.output / 'original', altered)
+        with tempfile.TemporaryDirectory(prefix='trnm-journal-write-legacy-envelope-') as selected:
+            legacy = deepcopy(self.proof)
+            legacy['schema'] = 'trnm.worker-journal-write-qualification.v1'
+            (Path(selected) / 'qualification.json').write_text(json.dumps(legacy))
+            with self.assertRaisesRegex(ValueError, 'qualification scope/result'):
+                validate(Path(selected))
 
 
 if __name__ == '__main__':

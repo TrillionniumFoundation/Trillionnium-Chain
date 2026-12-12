@@ -1,6 +1,6 @@
 set -euo pipefail
 toolchain=1.95.0-x86_64-unknown-linux-gnu
-rustup toolchain install "$toolchain" --profile minimal
+rustup toolchain install "$toolchain" --profile minimal --component rust-src
 rustc_bin="$(rustup which --toolchain "$toolchain" rustc)"
 cargo_bin="$(rustup which --toolchain "$toolchain" cargo)"
 test -x "$rustc_bin"

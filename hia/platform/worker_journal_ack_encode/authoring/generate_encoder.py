@@ -230,7 +230,50 @@ def strings():
              yes_args=(f.v("start"),f.v("length"),f.v("i"),f.v("byte")),
              no_args=(f.v("start"),f.v("length"),f.v("i"),f.v("byte")))
     f.block("literal_byte","start","length","i","byte")
-    f.word(f.v("byte"),1);f.jump("next",f.v("start"),f.v("length"),f.v("i"))
+    # Admission already checked the complete UTF-8 field. Ordinary bytes,
+    # including each byte of a valid non-ASCII scalar, pass through unchanged.
+    # Scan in block parameters: a literal run incurs one scratch reservation
+    # and one actual HIA copy_range instead of one reservation per byte.
+    f.jump("run_scan",f.v("start"),f.v("length"),f.v("i"),f.add(f.v("i"),1))
+    f.block("run_scan","start","length","begin","end")
+    f.branch(f.eq(f.v("end"),f.v("length")),"run_ready","run_byte",
+             yes_args=tuple(f.v(k) for k in ("start","length","begin","end")),
+             no_args=tuple(f.v(k) for k in ("start","length","begin","end")))
+    f.block("run_byte","start","length","begin","end")
+    ch=f.load("raw",f.add(f.v("start"),f.v("end")))
+    ordinary=f.both(f.cmp("ge",ch,32),f.both(f.cmp("ne",ch,34),f.cmp("ne",ch,92)))
+    f.branch(ordinary,"run_scan","run_ready",
+             yes_args=(f.v("start"),f.v("length"),f.v("begin"),f.add(f.v("end"),1)),
+             no_args=tuple(f.v(k) for k in ("start","length","begin","end")))
+    f.block("run_ready","start","length","begin","end")
+    # Preserve the old sticky error and final cursor even for private helper
+    # measurement probes starting near u64::MAX. The old one-byte loop consumes
+    # every representable position before its first overflowing reservation.
+    f.branch(f.eq(f.get("error"),0),"run_reserve","run_resume",
+             yes_args=tuple(f.v(k) for k in ("start","length","begin","end")),
+             no_args=(f.v("start"),f.v("length"),f.v("end")))
+    f.block("run_reserve","start","length","begin","end")
+    amount=f.sub(f.v("end"),f.v("begin"))
+    f.call("ja_mput",f.v("scratch"),f.c(24),amount)
+    at=f.callp("ja_reserve")
+    f.branch(f.eq(at,U64),"run_overflow","run_reserved",
+             yes_args=(f.v("start"),f.v("length"),f.v("end")),
+             no_args=(f.v("start"),f.v("length"),f.v("begin"),f.v("end"),at,amount))
+    f.block("run_overflow","start","length","end")
+    f.put("cursor",U64)
+    f.jump("run_resume",f.v("start"),f.v("length"),f.v("end"))
+    f.block("run_reserved","start","length","begin","end","at","amount")
+    f.branch(f.eq(f.get("phase"),1),"run_copy","run_resume",
+             yes_args=tuple(f.v(k) for k in ("start","length","begin","end","at","amount")),
+             no_args=(f.v("start"),f.v("length"),f.v("end")))
+    f.block("run_copy","start","length","begin","end","at","amount")
+    target=f.cast(f.v("at"),"usize")
+    source=f.cast(f.add(f.v("start"),f.v("begin")),"usize")
+    count=f.cast(f.v("amount"),"usize")
+    f.lines.append("  _ = buffer.copy_range("+",".join((f.v("ctx"),f.v("raw"),target,source,count))+")")
+    f.jump("run_resume",f.v("start"),f.v("length"),f.v("end"))
+    f.block("run_resume","start","length","end")
+    f.jump("loop",f.v("start"),f.v("length"),f.v("end"))
     f.block("control_byte","start","length","i","byte")
     ch=f.v("byte")
     short=f.select(f.eq(ch,8),98,0)
