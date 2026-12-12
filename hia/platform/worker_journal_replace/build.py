@@ -59,6 +59,8 @@ def sources():
         'trillionnium/crates/trnm-worker-agent/src/main.rs',
         'trillionnium/crates/trnm-worker-agent/src/worker_journal.rs',
         'trillionnium/crates/trnm-worker-agent/Cargo.toml','trillionnium/Cargo.lock',
+        'tests/fuzz/Cargo.lock','hia/platform/worker_journal_next_task/dependency_profile.py',
+        'hia/tools/current_rust_reference.py',
     })
     if (ROOT/'hia/tests/test_worker_journal_replace.py').exists():
         paths.add('hia/tests/test_worker_journal_replace.py')

@@ -84,6 +84,10 @@ class WorkerJournalTypedReadTests(unittest.TestCase):
         self.assertFalse(checked["native_code_executed_by_readback"])
         self.assertFalse(checked["historical_loader_hold_resolved"])
         summary_shape(self.proof)
+        for key,value in (("schema","trnm.worker-journal-typed-read-qualification.v1"),
+                          ("dependency_profile",{})):
+            with self.subTest(field=key),self.assertRaises(ValueError):
+                summary_shape(dict(self.proof,**{key:value}))
         for key,value in (("case_pairs",self.proof["case_pairs"]-1),("consumer_calls",71),
                           ("historical_loader_hold_resolved",True),
                           ("independent_dynamic_loader_qualification",True),("whole_worker_native",True),

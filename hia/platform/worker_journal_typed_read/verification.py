@@ -7,6 +7,8 @@ from . import build, contract, observe
 from hia.platform.elf_object_storage import verify_retained
 from hia.platform.worker_journal_ack_decode import build as ack_build
 from hia.platform.worker_journal_ingress_decode import build as ingress_build
+from hia.platform.worker_journal_ingress_decode import qualify as ingress_qualify
+from hia.platform.worker_journal_next_task.dependency_profile import profile as dependency_profile, require_current_locks
 from hia.platform.worker_journal_next_task.contract import verify_renamed_object
 from hia.platform.worker_journal_write.contract import elf
 
@@ -19,8 +21,13 @@ def load(path):
         return result
     return json.loads(Path(path).read_bytes(),object_pairs_hook=unique)
 
+def same_record(left,right):
+    return json.dumps(left,sort_keys=True,separators=(",",":"),allow_nan=False)==\
+           json.dumps(right,sort_keys=True,separators=(",",":"),allow_nan=False)
+
 def summary_shape(proof):
-    contract.require(proof["schema"]=="trnm.worker-journal-typed-read-qualification.v1"
+    contract.require(proof["schema"]=="trnm.worker-journal-typed-read-qualification.v2"
+                     and proof.get("dependency_profile")==dependency_profile()
                      and proof["status"]=="PASS"
                      and proof["closed_types"]==["AckRecord","MessageIngressRecord"],
                      "Typed qualification identity/scope differs")
@@ -149,9 +156,11 @@ def verify_build(directory):
                          {k:expected[k] for k in ("bytes","sha256")},"Retained native platform input differs")
     return proof
 
-def verify_original(directory):
+def verify_original(directory,source_root):
     directory=Path(directory);proof=load(directory/"original-build.json")
-    contract.require(proof["status"]=="PASS" and proof["original_operation_bodies_unchanged"] is True
+    contract.require(proof.get("schema")=="trnm.original-worker-journal-typed-read.v2"
+                     and proof.get("dependency_profile")==require_current_locks(source_root)==dependency_profile()
+                     and proof["status"]=="PASS" and proof["original_operation_bodies_unchanged"] is True
                      and proof["primitive_oracle_executed"] is False
                      and proof["original_complete_worker_suite_run"] is False
                      and proof["unchanged_operations"]==
@@ -161,7 +170,8 @@ def verify_original(directory):
                      ("worker_journal.rs","projected_journal"),("OriginalTypes.rs","original_types")):
         contract.require(build.identity(directory/path)==proof[key],"Original read artifact/source differs")
     graph=directory/"locked-graph";g=load(graph/"build.json")
-    contract.require(g==proof["locked_graph"] and g["full_lock_sha256"]==proof["full_lock_sha256"],
+    ingress_qualify.verify_original(graph,source_root)
+    contract.require(same_record(g,proof["locked_graph"]) and g["full_lock_sha256"]==proof["full_lock_sha256"],
                      "Exact original locked graph binding differs")
     for group in ("rlibs","proc_macros"):
         for name,expected in g[group].items():
@@ -179,7 +189,8 @@ def verify_original(directory):
                 contract.require(build.identity(graph/"complete-serde-source"/name/relative)==expected,
                                  "Captured complete original Serde source differs")
     command=load(directory/"compile-read.command.json")
-    contract.require(command==proof["compiler_command"] and command["exit_code"]==0
+    contract.require(same_record(command,proof["compiler_command"]) and type(proof["compiler_command"]["exit_code"]) is int
+                     and type(command["exit_code"]) is int and command["exit_code"]==0
                      and command["timed_out"] is False and command["timeout_seconds"]==60,
                      "Actual original read compiler command differs")
     for stream in ("stdout","stderr"):
@@ -205,7 +216,7 @@ def verify(directory,*,override=None):
                      ==load(directory/"source-after.json"),"Source interval binding differs")
     for name,expected in before.items():
         contract.require(build.identity(directory/"source"/name)==expected,"Retained qualification source differs")
-    native=verify_build(directory/"native");original=verify_original(directory/"original")
+    native=verify_build(directory/"native");original=verify_original(directory/"original",directory/"source")
     contract.require(native==proof["native"] and original==proof["original"]
                      and native["source_inputs"]==before,"Top-level actual native/original binding differs")
     for row in proof["cases"]:

@@ -48,6 +48,10 @@ class WorkerJournalAckLookupTests(unittest.TestCase):
         if after != cls.before:
             raise AssertionError("Ack lookup source changed during complete qualification")
         build.save(cls.output / "summary.json", {
+            "schema": "trnm.worker-journal-ack-lookup-qualification.v2",
+            "dependency_profile": original.dependency_profile(),
+            "original": cls.original_proof,
+            "original_input_readback": original.verify_original(cls.output / "original"),
             "status": "OBSERVATIONS_COMPLETE", "source_inputs": cls.before,
             "cases": cls.rows, "complete_original_filesystem_read": True,
             "genuine_hia_filter_sort_deduplicate_membership": True,
@@ -117,6 +121,14 @@ class WorkerJournalAckLookupTests(unittest.TestCase):
         return result
 
     def test_exact_status_unsigned_duplicates_and_seeded_sets(self):
+        for field, value in (("schema", "trnm.original-worker-journal-ack-lookup.v1"),
+                             ("dependency_profile", {})):
+            with self.subTest(current_reference_field=field), self.assertRaises(ValueError):
+                original.verify_original(self.output / "original", override={**self.original_proof, field: value})
+        boolean_exit = json.loads(json.dumps(self.original_proof))
+        boolean_exit["compiler_command"]["exit_code"] = False
+        with self.assertRaises(ValueError):
+            original.verify_original(self.output / "original", override=boolean_exit)
         statuses = ["accepted", "Accepted", "accepted ", " accepted", "accepted\0", "accepted🙂",
                     "accepted\n", "rejected", "", "aсcepted"]
         for i, status in enumerate(statuses):

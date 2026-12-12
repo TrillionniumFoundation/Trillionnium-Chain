@@ -6,6 +6,7 @@ import shutil
 from hia.platform.worker_journal_ack_decode import original as ack_original
 from hia.platform.worker_journal_ingress_decode import original as ingress_original
 from hia.platform.worker_journal_next_task.original import ORIGINAL_SHA256, LOCK_SHA256
+from hia.platform.worker_journal_next_task.dependency_profile import profile as dependency_profile, require_current_locks
 from hia.platform.worker_journal_typed_read import contract
 
 HERE = Path(__file__).resolve().parent
@@ -36,6 +37,7 @@ def fixture_source():
 
 def compile_original(directory):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=False)
+    current_profile=require_current_locks(ROOT)
     driver,journal,types,declarations=fixture_source()
     for name,raw in (("reference.rs",driver),("worker_journal.rs",journal),("OriginalTypes.rs",types),
                      ("original-worker_journal.rs",JOURNAL.read_bytes()),
@@ -60,7 +62,12 @@ def compile_original(directory):
     contract.require(fixture_source()==(driver,journal,types,declarations),"Original read source changed during build")
     contract.require(identity(rustc)=={key:graph_proof["tools"]["rustc"][key] for key in ("bytes","sha256")},
                      "Exact original Rust compiler changed")
-    proof={"schema":"trnm.original-worker-journal-typed-read.v1","status":"PASS",
+    contract.require(require_current_locks(ROOT)==current_profile
+                     and graph_proof["schema"]=="trnm.original-ingress-record-build.v2"
+                     and graph_proof["dependency_profile"]==current_profile,
+                     "Current typed-read dependency profile changed")
+    proof={"schema":"trnm.original-worker-journal-typed-read.v2","status":"PASS",
+           "dependency_profile":current_profile,
            "complete_journal_sha256":ORIGINAL_SHA256,"full_lock_sha256":LOCK_SHA256,
            "driver":identity(directory/"reference.rs"),"projected_journal":identity(directory/"worker_journal.rs"),
            "original_types":identity(directory/"OriginalTypes.rs"),"declarations_sha256":declarations,

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from hia.platform.worker_journal_append import contract
 from hia.platform.worker_journal_append.qualify import qualify
-from hia.platform.worker_journal_append.verification import summary_shape
+from hia.platform.worker_journal_append.verification import summary_shape, original_build
 from hia.platform.elf_object_storage import verify_retained
 
 class WorkerJournalAppendTests(unittest.TestCase):
@@ -67,6 +67,20 @@ class WorkerJournalAppendTests(unittest.TestCase):
         self.assertFalse(checked["native_code_executed_by_readback"])
         self.assertFalse(checked["historical_loader_hold_resolved"])
         summary_shape(self.proof)
+        for name, invalid in (("schema", "trnm.worker-journal-append-qualification.v1"),
+                              ("dependency_profile", {})):
+            with self.subTest(current_reference_field=name), self.assertRaises(ValueError):
+                summary_shape(dict(self.proof, **{name: invalid}))
+        original = json.loads((self.output / "original/original-build.json").read_bytes())
+        for name, invalid in (("schema", None), ("dependency_profile", {}),
+                              ("manifest", {"bytes": 0, "sha256": "0" * 64})):
+            with self.subTest(original_reference_field=name), self.assertRaises(ValueError):
+                original_build(self.output / "original", self.output / "source",
+                               override=dict(original, **{name: invalid}))
+        boolean_exit = json.loads(json.dumps(original))
+        boolean_exit["compiler_command"]["exit_code"] = False
+        with self.assertRaises(ValueError):
+            original_build(self.output / "original", self.output / "source", override=boolean_exit)
         for name, invalid in (("transaction_pairs", 59), ("ordinary_protocol_pairs", 37),
                               ("consumer_calls", 19), ("historical_loader_hold_resolved", True),
                               ("whole_worker_native", True), ("production_activation", True)):

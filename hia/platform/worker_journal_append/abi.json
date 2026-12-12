@@ -78,7 +78,7 @@
   "hia_policy": "hia/src/worker_agent/journal_append_policy.hepta",
   "hia_value": "hia/src/worker_agent/journal_value_validate.hepta",
   "platform_orchestration": "source-owned x86-64 adapter emitted by actual HIA constructor",
-  "original_serde_json": "1.0.149 default std, no arbitrary_precision or float_roundtrip",
+  "original_serde_json": "1.0.157 default std, no arbitrary_precision or float_roundtrip",
   "qualification": {
     "transaction_pairs": 60,
     "ordinary_protocol_pairs": 38,

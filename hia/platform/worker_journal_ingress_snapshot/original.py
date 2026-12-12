@@ -65,6 +65,7 @@ def compile_original(directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     guard = check_environment(ROOT, os.environ)
+    current_profile = graph.require_current_locks(ROOT)
     driver, journal, types, declarations = fixture_source()
     project = directory / "project"
     (project / "src").mkdir(parents=True)
@@ -125,7 +126,11 @@ def compile_original(directory):
     require(fixture_source() == (driver, journal, types, declarations), "Original source changed during build")
     require(all(identity(path) == {key: tool_inputs[name][key] for key in ("bytes", "sha256")}
                 for name, path in tools.items()), "Original compiler changed during execution")
-    proof = {"schema": "trnm.worker-journal-ingress-snapshot-original.v1", "status": "PASS",
+    require(graph.require_current_locks(ROOT) == current_profile, "Current snapshot dependency profile changed")
+    proof = {"schema": "trnm.worker-journal-ingress-snapshot-original.v2", "status": "PASS",
+             "dependency_profile": current_profile, "manifest": identity(project / "Cargo.toml"),
+             "project_sources": {name: identity(project / name)
+                                 for name in ("src/main.rs", "src/worker_journal.rs")},
              "original_journal_sha256": graph.ORIGINAL_SHA256, "original_main_sha256": graph.MAIN_SHA256,
              "declarations": declarations, "original_operation_bodies_unchanged": True,
              "driver": identity(project / "src/main.rs"), "projected_journal": identity(project / "src/worker_journal.rs"),
@@ -135,4 +140,25 @@ def compile_original(directory):
              "artifact": identity(executable), "whole_original_workspace_tested": False,
              "whole_worker_replaced": False}
     save(directory / "receipt.json", proof)
+    save(directory / "readback.json", verify_original(directory))
     return executable, proof
+
+
+def verify_original(directory, *, override=None):
+    """Read the actual current original inputs; this does not execute native code."""
+    directory = Path(directory)
+    proof = json.loads((directory / "receipt.json").read_bytes()) if override is None else override
+    driver, journal, types, declarations = fixture_source()
+    require(proof["original_journal_sha256"] == graph.ORIGINAL_SHA256
+            and proof["original_main_sha256"] == graph.MAIN_SHA256
+            and proof["declarations"] == declarations
+            and proof["driver"] == identity(directory / "project/src/main.rs")
+            and proof["projected_journal"] == identity(directory / "project/src/worker_journal.rs")
+            and (directory / "OriginalTypes.rs").read_bytes() == types
+            and (directory / "original-main.rs").read_bytes() == MAIN.read_bytes()
+            and (directory / "original-worker_journal.rs").read_bytes() == graph.ORIGINAL.read_bytes(),
+            "Current original snapshot source/declaration differs")
+    return graph.verify_project_receipt(directory, proof,
+        schema="trnm.worker-journal-ingress-snapshot-original.v2", name=NAME,
+        manifest=graph.MANIFEST.replace(graph.NAME, NAME),
+        sources={"src/main.rs": driver, "src/worker_journal.rs": journal})
