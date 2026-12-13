@@ -24,6 +24,16 @@ plan, source manifest and Rust build-time identities. The boundary checks every
 source before staging and again afterwards. Existing TaskLock 109, Ack 138 and
 Log 167 input manifests remain unchanged.
 
+The versioned v2 source binding distinguishes delivered native bytes from the
+per-build Ack coexistence observation. The actual partial link still executes
+and its complete output hash, tool identities and raw streams remain in
+native/static-owner.json and the adjacent command receipts. Its temporary
+relocatable output is not linked into the Rust consumer. Its host-linker-specific
+hash is therefore outside the portable binding; the exact private archive,
+all members and full HIA texts, frozen Ack input, section plan, native compiler
+and source identities remain bound. Qualification checks the actual per-run
+partial-link artifact and rejects an altered receipt before any Rust build.
+
 The explicit boundary profile is
 TRNM_WORKER_PRIVATE_OWNER_BRIDGE_PROFILE=selfhost.
 Only Linux x86-64 GNU host/target is admitted. Merely enabling Cargo features

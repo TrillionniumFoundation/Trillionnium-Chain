@@ -14,7 +14,7 @@
   },
   "original_rust_error_equivalence": false,
   "production_activation": false,
-  "schema": "trnm.worker-private-owner-rust-bridge.v1",
+  "schema": "trnm.worker-private-owner-rust-bridge.v2",
   "self_hosted": true,
   "six_public_entries": [
     "trnm_worker_private_automatic_diagnostic_release_v2",
@@ -954,16 +954,16 @@
       "sha256": "1aee98851a2b520bb26a55147d29520b9bd70f0dbd54233e76fa53d5a6059b48"
     },
     "hia/platform/worker_private_owner_bridge/README.md": {
-      "bytes": 5802,
-      "sha256": "d48b0fdaa870dabd45f3bb22b9b5898c34e2cae46cbb7dea66fa43ae93b81fc0"
+      "bytes": 6494,
+      "sha256": "8af8c99e2d00207fb56e4fcf208b201e73e44f4856653b4ebd3b7526b610e936"
     },
     "hia/platform/worker_private_owner_bridge/image.py": {
       "bytes": 8879,
       "sha256": "acae3d30aeb353ad280f01831eb7cb868fa52f0efd4b737f384e73ba7f874522"
     },
     "hia/platform/worker_private_owner_bridge/package.py": {
-      "bytes": 5007,
-      "sha256": "7acacfbf9c0da4680933e21bc70797bec6aa79fabf9701b62f09ead346872ffd"
+      "bytes": 6374,
+      "sha256": "fb9cff2e6bb35d0487c325c975f14dc530540e7fd2c0e719e11c67b75979f69b"
     },
     "hia/platform/worker_proc_identity/authoring/generate_emitter.py": {
       "bytes": 9375,
@@ -1162,8 +1162,8 @@
       "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
     },
     "hia/tests/check_worker_private_owner_bridge.py": {
-      "bytes": 12701,
-      "sha256": "c5a96811359a38e2c2d164bbb66e442d815b9935924f52c42496da693e87a539"
+      "bytes": 13798,
+      "sha256": "a2491cd4dc7b3e9599a0fc71c25781248fa867abadf1c9e2f7a1dfedb7a24c43"
     },
     "hia/tests/native_support.py": {
       "bytes": 11826,
@@ -1246,8 +1246,8 @@
       "sha256": "bf15e23cfb2891f5d2863625e49fedfdc91b5456a752e1575ed0e36df7923502"
     },
     "hia/tests/test_worker_private_owner_bridge.py": {
-      "bytes": 2408,
-      "sha256": "c869e366892d4df0da2fbf82d21dcba729056654ba000008cce11bb28291a29a"
+      "bytes": 2471,
+      "sha256": "c6737a0b6b1d33ed7e347e2d7cfb70cd9dbdb83c3f8e963254d1546e4f050ebd"
     },
     "hia/tests/test_worker_task_lock.py": {
       "bytes": 5648,
@@ -1567,9 +1567,18 @@
     "emitted_object_literals_are_business_hia": false,
     "exactly_one_private_context_and_cache": true,
     "fallback_used": false,
-    "frozen_ack_partial_link": {
-      "bytes": 1657312,
-      "sha256": "1e8157f60883ae7f5a721fb77983be0034b3e8641d4faceea739ebc06609efe5"
+    "frozen_ack_coexistence": {
+      "frozen_ack_archive": {
+        "bytes": 294282,
+        "sha256": "9697a14c13884190ad6d10b786eacfeb581d9248bc042f28db16f89ba743dc08"
+      },
+      "partial_link_output_in_runtime_archive": false,
+      "per_run_receipt": "native/static-owner.json",
+      "private_archive": {
+        "bytes": 1381714,
+        "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+      },
+      "required_each_reproduction": true
     },
     "genuine_hia_objects": {
       "wms_encode_hia": {
@@ -1796,6 +1805,7 @@
         "sha256": "cd3787536ffcf0b64a48bf3187cc946f2099ea6a359634d9784f781a76868321"
       }
     },
+    "native_manifest_schema": "trnm.worker-private-automatic-owner-static.v2",
     "object_profile": {
       "ack_symbol_collision": false,
       "defined_globals": [
@@ -2083,7 +2093,7 @@
       "clock_gettime",
       "free"
     ],
-    "schema": "trnm.worker-private-automatic-owner-static.v2",
+    "schema": "trnm.worker-private-owner-portable-static-binding.v1",
     "self_hosted": true,
     "semantic_qualification_by_this_build": false,
     "sources": {

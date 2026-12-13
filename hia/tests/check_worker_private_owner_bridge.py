@@ -141,6 +141,20 @@ def qualify(output, target):
         for name in package.FILES:
             require((reproduced / name).read_bytes() == (BOUNDARY / "native" / name).read_bytes(),
                     "Tracked Rust bridge package is not reproducible: " + name)
+        per_run = json.loads((reproduced / "native/static-owner.json").read_bytes())
+        tracked = json.loads((BOUNDARY / "native/private_owner_bridge_source.json").read_bytes())
+        require(tracked["schema"] == "trnm.worker-private-owner-rust-bridge.v2"
+                and package.static_binding(reproduced / "native", per_run) == tracked["static_owner"],
+                "Portable private owner binding differs from actual reproduction")
+        altered = dict(per_run, frozen_ack_partial_link={
+            "bytes": per_run["frozen_ack_partial_link"]["bytes"], "sha256": "0" * 64})
+        try:
+            package.static_binding(reproduced / "native", altered)
+        except ValueError as error:
+            require("per-run partial-link artifact differs" in str(error),
+                    "Partial-link refusal occurred at the wrong boundary")
+        else:
+            raise ValueError("Changed actual partial-link proof was accepted")
         default, roster, _ = test_binary(commands, cargo, target, env, "default")
         require(roster == [], "Unselected private bridge added tests or selected native code")
         default_raw = default.read_bytes()
@@ -179,6 +193,8 @@ def qualify(output, target):
                        "ownership_compile_controls": controls, "stale_source_refusal": stale, "strict_clippy": True,
                        "ordinary_worker_default_built": True, "ordinary_worker_selection_refused": True,
                        "unknown_profile_refused": True, "all_original_worker_sources_retained": True,
+                       "partial_link_receipt_refusal": True,
+                       "per_run_partial_link": per_run["frozen_ack_partial_link"],
                        "archive": identity(reproduced / "libtrnm_worker_private_owner_bridge.a")})
     except Exception as error:
         result["failure"] = repr(error)

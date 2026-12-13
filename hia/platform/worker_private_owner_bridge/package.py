@@ -51,6 +51,32 @@ def binding(manifest, raw):
     return ("\n".join(rows + ["];", ""])).encode()
 
 
+def static_binding(directory, native):
+    """Bind delivered bytes; retain the tool-specific partial-link proof per run."""
+    directory = Path(directory)
+    require(native["schema"] == "trnm.worker-private-automatic-owner-static.v2"
+            and native["status"] == "PASS", "Unqualified complete static owner")
+    require(native["frozen_ack_partial_link"] == identity(directory / "private-plus-ack.o"),
+            "Private owner per-run partial-link artifact differs")
+    require(native["archive"] == identity(directory / "owner.a"),
+            "Private owner delivered archive differs")
+    ack = json.loads((owner.ACK_BOUNDARY / "ack_append_source.json").read_bytes())
+    require(ack["archive"] == identity(directory / "frozen-ack.a"),
+            "Private owner frozen Ack coexistence input differs")
+    result = dict(native)
+    result.pop("frozen_ack_partial_link")
+    result["native_manifest_schema"] = result["schema"]
+    result["schema"] = "trnm.worker-private-owner-portable-static-binding.v1"
+    result["frozen_ack_coexistence"] = {
+        "required_each_reproduction": True,
+        "private_archive": native["archive"],
+        "frozen_ack_archive": ack["archive"],
+        "per_run_receipt": "native/static-owner.json",
+        "partial_link_output_in_runtime_archive": False,
+    }
+    return result
+
+
 def package(output):
     output = Path(output).resolve()
     require(not output.is_relative_to(ROOT), "Keep private owner build output outside the checkout")
@@ -64,12 +90,12 @@ def package(output):
     encoded = raw_archive.hex()
     (output / FILES[2]).write_text("\n".join(encoded[i:i + 128] for i in range(0, len(encoded), 128)) + "\n")
     manifest = {
-        "schema": "trnm.worker-private-owner-rust-bridge.v1",
+        "schema": "trnm.worker-private-owner-rust-bridge.v2",
         "target": "x86_64-unknown-linux-gnu", "backend": "selfhost", "self_hosted": True,
         "compiler_sha256": owner.contract.COMPILER_SHA256,
         "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
         "archive": identity(archive), "linker_script": identity(script),
-        "sources": before, "static_owner": native,
+        "sources": before, "static_owner": static_binding(output / "native", native),
         "six_public_entries": list(owner.PUBLIC), "genuine_hia_objects": 11,
         "whole_archive": True, "fallback_used": False,
         "worker_consumer_selected": False, "original_rust_error_equivalence": False,

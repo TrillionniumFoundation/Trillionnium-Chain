@@ -39,6 +39,7 @@ class WorkerPrivateOwnerBridge(unittest.TestCase):
         self.assertTrue(proof["ordinary_worker_default_built"])
         self.assertTrue(proof["ordinary_worker_selection_refused"])
         self.assertTrue(proof["unknown_profile_refused"])
+        self.assertTrue(proof["partial_link_receipt_refusal"])
         for key in ("worker_consumer_selected", "original_rust_error_equivalence",
                     "allocator_panic_poisoning_clock_equivalence", "ptrace_invoked",
                     "production_activation"):

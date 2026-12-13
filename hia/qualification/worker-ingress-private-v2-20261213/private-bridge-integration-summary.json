@@ -18,7 +18,7 @@
     "log_and_ingress": 46
   },
   "original_source_pack_controls_retained": true,
-  "exact_integrated_commit_runtime_gate": "PENDING",
+  "exact_integrated_commit_runtime_gate": "FAIL_ON_PORTABLE_MANIFEST_COMPARISON",
   "worker_consumer_selected": false,
   "original_rust_error_equivalence": false,
   "allocator_panic_poisoning_clock_equivalence": false,
@@ -57,5 +57,14 @@
       "bytes": 120044,
       "sha256": "ab497d9515e1f03c521fdeda898f77946a09b73366db554a1abe6bc535891714"
     }
+  },
+  "failed_integrated_commit": "eddc71ef032a9ca61ed47e83c5dfe54b44f80e23",
+  "portable_source_binding_schema": "trnm.worker-private-owner-rust-bridge.v2",
+  "portable_binding_v2_exact_commit_gate": "PENDING",
+  "delivered_native_archive_unchanged": true,
+  "retained_failure_archive": {
+    "file": "private-bridge-portable-v1-failure.tar.xz",
+    "bytes": 136072,
+    "sha256": "3ea3087d7f0555e21f4b801892cf3f48ffd8be4f3341f692051c29127f0b89ce"
   }
 }

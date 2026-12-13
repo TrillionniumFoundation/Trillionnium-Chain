@@ -60,8 +60,8 @@ INGRESS_FLUSH_UPDATE_STATIC_INPUTS = (
 )
 
 PRIVATE_OWNER_BRIDGE_MANIFEST = "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_source.json"
-PRIVATE_OWNER_BRIDGE_MANIFEST_SHA256 = "b8a098d6bacf0aac733cb468791542c8e98afc9022dec6bfa76fb0abab161178"
-PRIVATE_OWNER_BRIDGE_BINDING_SHA256 = "d611ff6f4751a0fdd34f799f0f8f9561bb77dac93045f00d1399326923a054b3"
+PRIVATE_OWNER_BRIDGE_MANIFEST_SHA256 = "d332c204b8cc98e2914d4f42fddc3b78eacec54a01f2886d27df4e581be0e6eb"
+PRIVATE_OWNER_BRIDGE_BINDING_SHA256 = "de086f4bb7704a6a9a915a11e0b78da1c0d7cce42369e1b718f09c72be9247cd"
 PRIVATE_OWNER_BRIDGE_STATIC_INPUTS = (
     PRIVATE_OWNER_BRIDGE_MANIFEST,
     "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_selfhost.hex",
@@ -203,7 +203,7 @@ def private_owner_bridge_inputs():
         raise ValueError("reviewed private-owner bridge manifest identity differs")
     manifest = json.loads(raw)
     inputs = manifest["sources"]
-    if (manifest["schema"] != "trnm.worker-private-owner-rust-bridge.v1"
+    if (manifest["schema"] != "trnm.worker-private-owner-rust-bridge.v2"
             or manifest["target"] != "x86_64-unknown-linux-gnu"
             or manifest["backend"] != "selfhost"
             or manifest["self_hosted"] is not True

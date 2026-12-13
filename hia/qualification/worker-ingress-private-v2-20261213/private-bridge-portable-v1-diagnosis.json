@@ -1,0 +1,31 @@
+{
+  "schema": "trnm.private-bridge-portable-binding-diagnosis.v1",
+  "candidate": "eddc71ef032a9ca61ed47e83c5dfe54b44f80e23",
+  "source_maps_equal": true,
+  "delivered_archive_equal": true,
+  "tracked_partial_link": {
+    "bytes": 1657312,
+    "sha256": "1e8157f60883ae7f5a721fb77983be0034b3e8641d4faceea739ebc06609efe5"
+  },
+  "actual_partial_link": {
+    "bytes": 1657312,
+    "sha256": "05c5315c8a6caf91c10eaf4c082b870ffe42af62cb403739af810dba4ab33ec8"
+  },
+  "all_other_native_fields_equal": true,
+  "tools": {
+    "ar": {
+      "bytes": 55944,
+      "sha256": "d24b7aa9d09d0a87ac23f504fccf7b869120bd946a17d296c91c89bc677a4459"
+    },
+    "ld": {
+      "bytes": 1890472,
+      "sha256": "54faa28157794020d1eca7766cfc2264953cb7015d99859434c9366e8c1df543"
+    },
+    "objcopy": {
+      "bytes": 165584,
+      "sha256": "f9822587d78b68db3bcdfc6e5b0a640fce8491d48ff628d28d388f64eefe2a7c"
+    }
+  },
+  "gate_status": "FAIL",
+  "failure_boundary": "exact generated manifest reproduction before Rust tests"
+}

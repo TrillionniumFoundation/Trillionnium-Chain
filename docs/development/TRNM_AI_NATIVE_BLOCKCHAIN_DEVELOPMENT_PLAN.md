@@ -18,10 +18,20 @@ default／Log／Log＋ingress 控制合计 34／42／46。整合后的精确提�
 不把初始 r4 来源等同于加入 CI wrapper 后的来源。原始收据见
 [本批资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
 
+精确整合 `eddc71ef` 的全量原始源码／仓库／PQ／12＋43 回归通过，但桥接整门在 Rust 测试
+之前发现清单不可跨环境逐字复现：实际 archive 与来源、其余字段相同，仅临时 Ack 共存
+`ld -r` 输出随链接器不同。失败完整保留。新 v2 来源格式继续严格绑定全部交付字节和输入，
+真实共存局部链接仍每次执行并保留完整输出／工具收据；逐次核对该临时对象并拒绝篡改收据，
+其不进入运行时 archive 的输出 hash 不再混入可分发绑定。四个生成文件仍要求逐字重现。
+
 普通 Worker 私有 profile 仍显式拒绝：原类型错误及 Anyhow 下转型、时钟 panic hook、
 File 清理顺序、mutex poisoning、allocator／unwind 和版本化来源迁移尚未闭合。
 原自动提交 panic hook 执行时仍持有 File 与 Rust mutex；当前 native 时钟失败返回前已清理
 并解锁，返回后才 panic 或补一个 poison 标志不能宣称原顺序等价。
+四个独立进程已实测该不等价：原 automatic 时钟 EIO 产生真实 String panic，后续 raw／typed／
+automatic 均返回可下转型为 &str 的原 poisoned 错误；native 先返回 clock6／5，随后三者成功。
+原 typed 在锁初始化之前 panic，后续不污染。原函数／源与四份历史完整保留；此观察是
+OBSERVED_MISMATCH，不能将 observer 完成或 native 后续成功当作兼容性通过。
 
 精确 `d2de7e4` 普通 Worker 整门已完成 44 条命令，853.342476 秒，最终仍 FAIL。
 默认 390／390 与组合配置 410／410 unit 通过；ingress 单选 395／396，其中原任务号并发

@@ -233,6 +233,52 @@ The [integration summary](private-bridge-integration-summary.json) distinguishes
 this reproduction/precommit scope from the separately required exact committed
 runtime gate.
 
+### Portable binding correction and retained failed reproduction
+
+The exact integrated `eddc71ef032a9ca61ed47e83c5dfe54b44f80e23` gate failed before
+any Rust test at generated-manifest reproduction. Both observed environments had
+identical source maps, the complete delivered archive and every other native
+manifest field. Only the temporary `ld -r` Ack coexistence output differed:
+both objects were 1,657,312 bytes, with SHA-256 `1e8157f6...` and `05c5315c...`.
+The [complete diagnosis](private-bridge-portable-v1-diagnosis.json) retains their
+full hashes and distinct linker identities; the
+[raw failed gate](private-bridge-portable-v1-failure.tar.xz) remains FAIL.
+
+The new `trnm.worker-private-owner-rust-bridge.v2` source binding separates
+delivered bytes from this per-build observation. It preserves the exact native
+compiler, source roster, runtime archive, 16 members, 11 HIA bodies, frozen Ack
+input and section plan. The unchanged static builder still performs the actual
+partial link on every reproduction. Its full output hash and tool/command
+receipts remain in the reproduction directory. Packaging rechecks that output
+against its actual receipt and rejects a changed partial-link identity; the
+temporary object is not shipped or linked into the Rust consumer. The whole
+four-file generated-package equality check remains mandatory. This correction
+does not change a native instruction, frozen owner manifest or runtime selector.
+
+### Actual clock and poisoning non-equivalence
+
+The [four-process observation](private-clock-poisoning-result.json) binds source
+`55f08a7949aec3ea033d5ded331cdcf473b48432` and reports `OBSERVED_MISMATCH`, with
+`compatibility_pass=false`. Original function bodies and `LOCAL_OWNER` remain
+byte-exact. The original fixture fails `CLOCK_REALTIME` with EIO for the first
+call, then restores a valid timespec. Rust catches unwind inside the observer;
+no panic crosses an extern-C boundary and no poison is cleared.
+
+| Initial operation | Original outcome and three restored-clock followups | Native outcome and followups |
+| --- | --- | --- |
+| Automatic submission | A real String panic poisons the held mutex. Raw, typed and automatic calls all return the original `&str`-downcast error `submission owner lock poisoned`. | Returns clock category 6/detail 5, then all three calls succeed. |
+| Typed manual submission | A real String panic occurs before mutex initialization. All three later calls succeed without poison. | Returns clock category 6/detail 5, then all three calls succeed. |
+
+Each initial call uses exactly one clock attempt. Each followup uses its own
+initially absent journal path. The automatic history's initial empty private
+file agrees, but later complete file bytes differ because only native calls
+succeed. Typed-history filesystem bytes agree while its panic-versus-return
+boundary still differs. The [compact raw archive](private-clock-poisoning-observations.tar.xz)
+retains the complete histories, file bytes, original prefix and observer sources.
+The [full archive binding](private-clock-poisoning-full-archive-binding.json)
+identifies the separately retained native and observer binaries. Neither a
+successfully completed observer nor successful followup calls certify parity.
+
 Ordinary Worker private selection remains explicitly refused. This increment
 does not reconstruct the original `std::io`, rustix, UTF-8, Serde and Anyhow error
 types or qualify their downcasts. Automatic clock failure currently releases the
