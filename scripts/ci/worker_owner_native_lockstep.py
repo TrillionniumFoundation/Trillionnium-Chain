@@ -185,7 +185,8 @@ def main():
             report.write("own_procfs_children=present\n")
             with tempfile.TemporaryDirectory(prefix="worker-native-lockstep-") as temp:
                 root = Path(temp)
-                edited, tests = prior.overlay(root)
+                edited, tests = prior.overlay(root, head)
+                report.write("frozen_original_source_binding=" + (root/"frozen-worker-binding.json").read_text().strip() + "\n")
                 binary = prior.original.compile_worker(root)
                 binary_sha = hashlib.sha256(binary.read_bytes()).hexdigest()
                 report.write(f"overlay_binary_sha256={binary_sha}\n")

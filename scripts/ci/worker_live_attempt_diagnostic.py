@@ -71,8 +71,8 @@ END = b"        #[cfg(test)]\n        if attempt == max_retries {\n" + (
 )
 
 
-def prepare(root):
-    main, _, tests = prior.original.prepare(root)
+def prepare(root, head):
+    main, _, tests = prior.original.prepare(root, frozen_candidate_head=head)
     raw = main.encode()
     begin = raw.index(b"fn run_adapter_with_retry_inner")
     last = raw.index(b"\n#[cfg(test)]\nfn run_adapter_with_retry(", begin)
@@ -239,7 +239,8 @@ def main():
             report.write("own_procfs_children=present\n")
             with tempfile.TemporaryDirectory(prefix="worker-live-attempt-") as tmp:
                 root=Path(tmp)
-                edited,tests=prepare(root)
+                edited,tests=prepare(root,head)
+                report.write("frozen_original_source_binding=" + (root/"frozen-worker-binding.json").read_text().strip() + "\n")
                 binary=prior.original.compile_worker(root)
                 sha=hashlib.sha256(binary.read_bytes()).hexdigest()
                 report.write(f"overlay_binary_sha256={sha}\n")

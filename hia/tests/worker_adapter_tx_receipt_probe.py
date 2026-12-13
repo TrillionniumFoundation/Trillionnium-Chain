@@ -35,11 +35,18 @@ DIRECT = {"f0","wr_bracket","wr_hex","wr_quote","wr_space","wr_punct","wr_contro
           "wr_filler","wr_dash","wr_trim_wrapper"}
 
 
-def prepare(root, attempt_matrix=b"", *, ack_spans=False):
-    git = ["git","-C",ROOT]
-    if run([*git,"rev-parse","HEAD:trillionnium"]).stdout.decode().strip() != RUST_TREE:
-        raise ValueError("retained Worker Rust tree changed")
-    run([*git,"diff","--quiet","HEAD","--","trillionnium"])
+def prepare(root, attempt_matrix=b"", *, ack_spans=False, frozen_candidate_head=None):
+    git = ["git","--no-replace-objects","-C",ROOT]
+    binding = None
+    if frozen_candidate_head is None:
+        if run([*git,"rev-parse","HEAD:trillionnium"]).stdout.decode().strip() != RUST_TREE:
+            raise ValueError("retained Worker Rust tree changed")
+        run([*git,"diff","--quiet","HEAD","--","trillionnium"])
+    else:
+        from hia.tests.worker_frozen_original import RUST_TREE as frozen_tree, bind_candidate
+        if RUST_TREE != frozen_tree:
+            raise ValueError("immutable original Worker oracle pin changed")
+        binding = bind_candidate(ROOT, frozen_candidate_head)
     raw = run([*git,"archive","--format=tar",RUST_TREE],timeout=45).stdout
     (root/"trillionnium").mkdir()
     with tarfile.open(fileobj=BytesIO(raw),mode="r:") as archive:
@@ -66,6 +73,10 @@ def prepare(root, attempt_matrix=b"", *, ack_spans=False):
         from hia.tests import worker_ack_publish_receipt as publish
         publish.prepare(root)
     (root/MAIN).write_bytes(overlay + attempt_matrix)
+    if binding is not None:
+        with (root/"frozen-worker-binding.json").open("x") as stream:
+            json.dump(binding, stream, sort_keys=True)
+            stream.write("\n")
     return main.decode(),overlay + attempt_matrix,tests
 
 

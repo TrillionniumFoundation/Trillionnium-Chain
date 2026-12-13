@@ -30,10 +30,10 @@ BOUNDARY_SHAPE = (("O", 8192, "abcd1234"), ("O", 8193, "abcd1234"),
 OUT, SCRATCH = b"\xa5" * 137, b"\xc7" * 36224
 
 
-def overlay(directory):
+def overlay(directory, head):
     # Reuse the archived, exact pinned Rust manifest and original bytes; remove
     # the earlier parser-observer overlay, keeping only the local live callsite.
-    main, _, tests = original.prepare(directory)
+    main, _, tests = original.prepare(directory, frozen_candidate_head=head)
     main = main.encode()
     leaf = LEAF.read_bytes()
     if main.count(SITE) != 1:
@@ -118,7 +118,8 @@ def main():
             report.write("own_procfs_children=present\n")
             with tempfile.TemporaryDirectory(prefix="worker-live-overlay-") as tmp:
                 root = Path(tmp)
-                edited, tests = overlay(root)
+                edited, tests = overlay(root, head)
+                report.write("frozen_original_source_binding=" + (root/"frozen-worker-binding.json").read_text().strip() + "\n")
                 binary = original.compile_worker(root)
                 digest = hashlib.sha256(binary.read_bytes()).hexdigest()
                 report.write(f"overlay_binary_sha256={digest}\n")

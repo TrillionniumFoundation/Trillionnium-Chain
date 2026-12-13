@@ -16,6 +16,10 @@ on:
       - hia/tests/rust_worker_flush_live_shadow_bridge.rs
       - hia/tests/rust_worker_flush_verdict_shadow.rs
       - hia/tests/worker_flush_production_candidate.py
+      - hia/tests/worker_adapter_tx_receipt_probe.py
+      - hia/tests/worker_frozen_original.py
+      - hia/tests/test_worker_frozen_original.py
+      - hia/qualification/worker-frozen-oracle-binding-20261212/review.json
       - scripts/ci/worker_owned_flush_fixture.py
       - hia/tests/rust_worker_ack_publish_receipt.rs
       - hia/tests/rust_worker_ingress_cas.rs
@@ -80,6 +84,15 @@ jobs:
           ref: ${{ env.EXPECTED_WORKER_HEAD }}
           path: chain
           persist-credentials: false
+      - name: Fetch and verify the immutable original Worker oracle
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          original=906e6320803fc3218f0f3b87de4d1c714873b2c4
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$original"
+          test "$(git --no-replace-objects rev-parse "$original:trillionnium")" = 738781c06b435f19267409b39bbda6eefcc90ca3
+      - name: Check strict frozen-oracle candidate source boundaries
+        run: python3 -B -m unittest -v hia.tests.test_worker_frozen_original
       - name: Checkout the pinned HIA compiler source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -162,6 +175,13 @@ jobs:
           ref: ${{ env.EXPECTED_WORKER_HEAD }}
           path: chain
           persist-credentials: false
+      - name: Fetch and verify the immutable original Worker oracle
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          original=906e6320803fc3218f0f3b87de4d1c714873b2c4
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$original"
+          test "$(git --no-replace-objects rev-parse "$original:trillionnium")" = 738781c06b435f19267409b39bbda6eefcc90ca3
       - name: Checkout the pinned HIA compiler source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -217,6 +237,13 @@ jobs:
           ref: ${{ env.EXPECTED_WORKER_HEAD }}
           path: chain
           persist-credentials: false
+      - name: Fetch and verify the immutable original Worker oracle
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          original=906e6320803fc3218f0f3b87de4d1c714873b2c4
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$original"
+          test "$(git --no-replace-objects rev-parse "$original:trillionnium")" = 738781c06b435f19267409b39bbda6eefcc90ca3
       - name: Bind immutable original Worker source separately
         run: |
           set -euo pipefail

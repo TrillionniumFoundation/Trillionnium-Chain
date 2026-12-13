@@ -72,8 +72,8 @@ def install_candidate(root,original):
     path.write_bytes(final)
 
 
-def prepared(root,is_candidate,original):
-    frozen.prepare(root,ack_spans=True)
+def prepared(root,is_candidate,original,head):
+    frozen.prepare(root,ack_spans=True,frozen_candidate_head=head)
     if is_candidate:
         install_candidate(root,original)
     child=root/"worker-owned-flush-fixture.py"
@@ -115,13 +115,15 @@ def main():
             report.write(f"exact_bound_sources={bound!r}\nown_procfs_children=present\n")
             with tempfile.TemporaryDirectory(prefix="worker-shadow-baseline-") as d:
                 root=Path(d)
-                old,inputs,pins,old_hash=prepared(root,False,old_original)
+                old,inputs,pins,old_hash=prepared(root,False,old_original,head)
+                report.write("frozen_original_source_binding=" + (root/"frozen-worker-binding.json").read_text().strip() + "\n")
                 rows,frames,details=composed.capture(old,root,compose=True,owned_child=True)
                 stable(old,inputs,pins,old_hash)
                 report.write(f"old_binary={old_hash} original_commit=2 original_reveal=2\n")
             with tempfile.TemporaryDirectory(prefix="worker-shadow-candidate-") as d:
                 root=Path(d)
-                new,inputs,pins,new_hash=prepared(root,True,old_original)
+                new,inputs,pins,new_hash=prepared(root,True,old_original,head)
+                report.write("frozen_original_source_binding=" + (root/"frozen-worker-binding.json").read_text().strip() + "\n")
                 if old_hash==new_hash:
                     raise ValueError("candidate did not build a distinct binary")
                 report.write(f"normal_candidate_binary={new_hash}\n")

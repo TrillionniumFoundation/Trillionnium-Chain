@@ -49,7 +49,8 @@ def main():
             report.write(f"exact_original_and_test_sources={bound!r}\nown_procfs_children=present\n")
             with tempfile.TemporaryDirectory(prefix="worker-live-composed-flush-") as tmp:
                 root = Path(tmp)
-                frozen.prepare(root, ack_spans=True)
+                frozen.prepare(root, ack_spans=True, frozen_candidate_head=head)
+                report.write("frozen_original_source_binding=" + (root/"frozen-worker-binding.json").read_text().strip() + "\n")
                 path = root / "worker-owned-flush-fixture.py"
                 raw = CHILD.read_bytes()
                 with path.open("xb") as f:
