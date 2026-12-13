@@ -1,3 +1,47 @@
+## 2026-12-13 — 完整 raw／typed 提交续体与真实 Pending 错误工厂
+
+已正常推送 `364551244e173a088b867ac3507b441b5e8c41ad`，远端提交与 tree
+`b686a7072a3e7a6b89827df5bbc509e4cce33398` 已读回核对。该精确提交的完整全局门、
+十八条原生命令、46 项源码／CI／库存回归与 43 项来源完整性回归均通过；
+47799 个跟踪文件／7802388476 字节在门前后保持一致。独立 Desktop 完整拆分门
+800.659320 秒通过：真实 reference 和 candidate 分别执行 390＋5＋5，均包含
+fmt、strict Clippy、完整来源区间和旧 TaskLock 精确拒绝。候选真实提交为
+`8518b24da8e3696ba5560d48e87bfd0521ca3358`；全部外层及两个域命令的原始流已再次核验。
+这些新结果不改写 cad22414 的 Git transport FAIL、早期 r4 的错误期望 FAIL 或原 Worker 500ms FAIL。
+[完整精确回执](../../hia/qualification/worker-manual-continuation-v4-20261213/36455124-exact-summary.json)与
+[双域回执](../../hia/qualification/worker-manual-continuation-v4-20261213/36455124-main-split-exact-summary.json)分别保留。
+
+新增[手动续体 v4](../../hia/platform/worker_private_manual_continuation_v4/README.md)，
+完整 raw／typed 操作继续调用既有真实 HIA admission、templates、record、encoder 与追加持久化逻辑。
+typed 准备和一次原 Rust u128 时钟在创建 parent 和取锁之前执行；
+native File／context 先释放，真实 Rust guard 随后析构，typed 外层映射最后销毁。
+实际 PoisonError 内部的真实 guard 保持在 Pending 内，覆盖借用错误构造期间。
+同一 Rust custodian 与 native context／cache 支持混合完整调用；未递归重入旧完整 owner。
+
+独立 v4 完整门 48.774 秒通过：43 个历史、52 对完整原函数／原生操作、86 个新进程，
+404 个源码输入前后不变，14 项所有权编译拒绝，C11／C++17 各 22 项控制，
+11 个原 HIA 完整 text 与 strict Clippy／fmt。观察覆盖 64 MiB 边界、容量、混合历史、
+typed 时钟 panic 后三个完整成功 followup，以及 automatic 时钟 panic 后三个真实 poisoned 错误。
+raw／typed 的最后一次 72 字节 Anyhow 分配观察到真实 guard 仍被持有且已 poisoned。
+这项有限分配阶段观察不是任意 allocator、cleanup 或 backtrace 等价证明；
+冻结 automatic v3 的 poison-error 分配时序差异仍 OPEN。
+
+另合入真实提交 `b21583faaf238fc345db3ce389899c3aaa07defd` 的
+[手动 Pending 错误工厂](../../hia/platform/worker_private_manual_pending_error_bridge/README.md)：
+32 I/O＋22 literal 共 54 对正常错误、4 项真实借用／释放／复用、2 对新进程 poisoned-owner、
+323 项复制状态拒绝及 10 项所有权编译拒绝。完整 r4 为 26 命令／15 项 Rust 测试，
+428 源码输入不变，命令累计 50.766740 秒。它显式拒绝未经资格验证的准备、分配、时钟和未知阶段。
+r1／r3 的启动状态未知，已进行未来启动隔离；其历史执行和 quiescence 仍 UNKNOWN，
+不能改写为 PASS 或 FAIL。r4 实际测试环境是 fe3 加精确源文件，后续真实提交不冒充测试时 HEAD。
+
+整合保持 37 CI 组和原期限，增加两个完整 wrapper 的证据目录；
+重新实际构建 371 输入桥，1381714 字节 archive 与已合格版本完全相同。
+仅新增平台 ISA 构造器，业务仍由原 HIA text 执行；当前 558 kernels／188 foundations／994 HIA，
+26 原 Rust 包保留、0 退役、九门 OPEN。两处新 Python 文件只有明确记录的末尾空行／说明文字调整；
+最终整合提交另跑精确全局、原生与完整 Worker 门。原 private 选择、旧 bypass、跨目标、
+任意 allocator／cleanup、denied inode 门和整链接受条件均未被这批组件覆盖。
+[源身份、原始回执和边界](../../hia/qualification/worker-manual-continuation-v4-20261213/README.md)。
+
 ## 2026-12-13 — 真实 Git 对象库接线与完整提交验证
 
 `cad22414ba234c1d6c62f1aff5857e0e99f274ef` 的完整全局门和十八条原生命令通过，

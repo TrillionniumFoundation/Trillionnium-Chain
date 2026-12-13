@@ -1,0 +1,22 @@
+{
+  "archives": [
+    {
+      "role": "manual-v4-complete",
+      "host": "ai395",
+      "path": "/home/qq/chain-90ce-work/validation/manual-continuation-handoff-v2/manual-continuation-v4-complete-evidence.tar.xz",
+      "bytes": 33699628,
+      "sha256": "afcb6ddfbb0227a9e9393bb7825ef325a6fd5821213a1852b93c13e945e59f9a",
+      "root_complete_archive_bytes_reverified": true
+    },
+    {
+      "role": "manual-pending-r2-r4",
+      "host": "ai395",
+      "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/receipts-final-v1/manual-pending-error-r2-r4-raw-receipts.tar.xz",
+      "bytes": 52049144,
+      "sha256": "8e9724ca495c64130a41d1f480747c4e94ef543a87a8a2debc26b307ac69b146",
+      "root_complete_archive_bytes_reverified": true
+    }
+  ],
+  "whole_chain_native": false,
+  "production_activation": false
+}

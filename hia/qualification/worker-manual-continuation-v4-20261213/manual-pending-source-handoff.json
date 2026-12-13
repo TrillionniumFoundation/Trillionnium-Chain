@@ -1,0 +1,1199 @@
+{
+  "actual_local_agent_author": "Codex <codex@openai.com>",
+  "actual_remote_patch": {
+    "bytes": 87097,
+    "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v2/manual-pending-final.patch",
+    "sha256": "8e608402e7e947b501a94aea6633fd95f67c496da9315c4759672fcce0c218a5"
+  },
+  "cloud_bundle_bytes": 23778,
+  "cloud_bundle_sha256": "1ef0f155fc1fa4e9dcc56e029894e2ec49e10b0e97fd9e58290afc2d9c03464c",
+  "cloud_commit": "d079984d731c8b7173c388b6b4521b1036c9e428",
+  "cloud_parent": "bc3ff08744bff521cc2644b625d54d3fb3bd4b7f",
+  "cloud_tree": "7e477fb6b01c5ed10397426d63b01fc148be68cf",
+  "command_count": 26,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/000-preflight",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "preflight",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 168,
+        "sha256": "dca70198603e2933451ccbcad8e038470d5fbdc46a3a2fa64859ee62a3102f4c"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.18027240270748734
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/001-actual-head",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "actual-head",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "sha256": "aec917799e8bdd4325409a3b17054a3aafcf947300066c437d1fd48cfa285a25"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.12298983288928866
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/002-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.12041485635563731
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/003-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 60,
+        "sha256": "b2c86c3163ef9532125d4eafaeb5fa8fa62887e0a740bf6dd8900434003f725b"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.11610956583172083
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/004-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.1406323011033237
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "906e6320803fc3218f0f3b87de4d1c714873b2c4:trillionnium"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/005-frozen-tree",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "frozen-tree",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "d22a3a7f2ed0ef6d7fb457a99dd83880c4cf52b9b34498a5e320d00370cd82b6"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.12141065206378698
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "ls-tree",
+        "-r",
+        "-z",
+        "906e6320803fc3218f0f3b87de4d1c714873b2c4",
+        "--",
+        "trillionnium/crates/trnm-worker-agent",
+        "trillionnium/crates/trnm-types",
+        "trillionnium/Cargo.toml",
+        "trillionnium/Cargo.lock"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/006-frozen-sources",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "frozen-sources",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 39073,
+        "sha256": "3725d5b1871b54c05718ea28d77b191e0b8155346b61e090845f64db955eba55"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.11528181517496705
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_private_manual_continuation_v4.build",
+        "--output",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/native"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/007-actual-continuation-build",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "actual-continuation-build",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 243,
+        "sha256": "9acb974aa332e47adb67af1be83564691fce9db2e72b07a07a28ded01d72d90c"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 12.74159630574286
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--format-version=1",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project/Cargo.toml"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/008-locked-metadata",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "locked-metadata",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 168615,
+        "sha256": "d051a2255106a88db3a423b31e0e3a10cd96cd08063f8323921b022ba471977a"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.2231416841968894
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/target-r4",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/009-unselected-build",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "unselected-build",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1071,
+        "sha256": "9d95fe5fd09df0c00b5f6a80eea9a0523d13f8c18e705885cc3808a08cee0388"
+      },
+      "stdout": {
+        "bytes": 41293,
+        "sha256": "31da83cb103b0f4fef36225a8f7a1a9a651aed3d2d2505a37731c608e56bcb00"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 4.282487181015313
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/target-r4/debug/deps/trnm_worker_private_manual_pending_error_qualification-6f98c1817ad1f3b0",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/010-unselected-list",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "unselected-list",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.1141291088424623
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/target-r4",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/011-selected-build",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "selected-build",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 203,
+        "sha256": "9b67472670fb044dd55643c8727282b0444a80f3176ce4b699e3104e1eabd8ee"
+      },
+      "stdout": {
+        "bytes": 41419,
+        "sha256": "79fb25a807685b771c914f01e6ad63f09e4604fae6697ed7d23f32d9b2a11d08"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.6801448632031679
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/target-r4/debug/deps/trnm_worker_private_manual_pending_error_qualification-6f98c1817ad1f3b0",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/012-selected-list",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "selected-list",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1266,
+        "sha256": "317ffcb75563ca6fb17d17682c79f08d0001415ce146ec5edb802ef7ea62cffc"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.11419666698202491
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/target-r4/debug/deps/trnm_worker_private_manual_pending_error_qualification-6f98c1817ad1f3b0",
+        "--test-threads=1",
+        "--format=pretty"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4/trillionnium/crates/trnm-worker-agent",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/013-live-pending-errors-run",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "live-pending-errors-run",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1472,
+        "sha256": "dfab64e53f7ba6ebe6fe25dd10e882fe4434d222455604fc16162965f035ab66"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 26.916156138293445
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/target-r4",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/project",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/014-strict-selected-clippy",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "strict-selected-clippy",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 795,
+        "sha256": "b85d3600f0d996ca35a1b8b3c24ec1a51c62f3869ba2165338c027f4a86dd1d0"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 2.38189667603001
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_drop.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_drop.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/015-failure_drop",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_drop",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1639,
+        "sha256": "c1dc2018dcd656cc445778000a3599eb7360182bcfb077087ba6fc5c583b10c6"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22535651503130794
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_send.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_send.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/016-failure_send",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_send",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 7029,
+        "sha256": "ac3c905f868fd62800a6f54fda9e156e57e9e36a84a443cdddd721ca47a7a0ff"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22319192811846733
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_sync.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_sync.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/017-failure_sync",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_sync",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 5592,
+        "sha256": "826effb374c43c2d0a88dfd6024c270d20d73fe2a58c24f184b15d4ee1d70717"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.23048932710662484
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_clone.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_clone.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/018-failure_clone",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_clone",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 979,
+        "sha256": "5075de6b670333f6fe5098950fb2d21da953d52a1b1a292d96890b29bcc0df9f"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22392688505351543
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_forge.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/failure_forge.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/019-failure_forge",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_forge",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 960,
+        "sha256": "954319d8e4411edca10dce28724c76b452401760e4568a211409af184abdc4b6"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.2201412138529122
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_drop.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_drop.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/020-poisoned_drop",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_drop",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1648,
+        "sha256": "bdee7cdcb8dd992bbad0c83a81c8fbd05013244ee9863cb17ca3b023a3f0f091"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.23520894208922982
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_send.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_send.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/021-poisoned_send",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_send",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 7002,
+        "sha256": "93568c758cd2f6317877e4c40b2bc2d427d8612612b1bfc3441380cae8284af4"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22068432299420238
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_sync.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_sync.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/022-poisoned_sync",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_sync",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 5538,
+        "sha256": "ea65b7fa5b1ca050ae0f76a1cd39d39debc649bf3052842cd5e94e7f78efbb90"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22596896579489112
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_clone.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_clone.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/023-poisoned_clone",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_clone",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 968,
+        "sha256": "824ecabe923ed1e60643954c1cd471205485f962546ecec938a4cfdd7da19d36"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22181061003357172
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_forge.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/ownership-controls/poisoned_forge.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/024-poisoned_forge",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_forge",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 953,
+        "sha256": "a30429dd0a0c36bf4d1c609d114fc34038cc5f1df656d3344fe94b868675d594"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22644445020705462
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition=2021",
+        "--check",
+        "--config",
+        "skip_children=true",
+        "/home/qq/chain-90ce-manual-pending-error-v4/hia/platform/worker_private_manual_pending_error_bridge/adapter.rs",
+        "/home/qq/chain-90ce-manual-pending-error-v4/hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-pending-error-v4",
+      "directory": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/commands/025-mapper-rustfmt",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "mapper-rustfmt",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_before": {
+        "bytes": 71893,
+        "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.14265682687982917
+    }
+  ],
+  "execution": {
+    "complete_roster_executed": true,
+    "exit_code": 0,
+    "failed": 0,
+    "failed_names": [],
+    "passed": 15,
+    "status": "PASS",
+    "summary": [
+      [
+        "ok",
+        "15",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "timed_out": false
+  },
+  "files": {
+    "hia/platform/worker_private_manual_pending_error_bridge/README.md": {
+      "bytes": 6466,
+      "sha256": "168d5e17328aed3e37af3d4039aa77607d9ba31d3f5b26f06458e947622b2ff2"
+    },
+    "hia/platform/worker_private_manual_pending_error_bridge/adapter.rs": {
+      "bytes": 6990,
+      "sha256": "a4ae3d08b3fc818be59b3a1c0db8a28f90d5d3bba1eb728f3da66762b224cd98"
+    },
+    "hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs": {
+      "bytes": 42015,
+      "sha256": "16730f1e1522127f1f9730473688001a4aedb62446ec0d5d551ed2f8698ec259"
+    },
+    "hia/platform/worker_private_manual_pending_error_bridge/qualify.py": {
+      "bytes": 27279,
+      "sha256": "d990e8e38de7cdb9fdedbb294829fba87b3835601870c6925d91d65ba1b1d6d7"
+    },
+    "hia/tests/test_worker_private_manual_pending_error_bridge.py": {
+      "bytes": 1055,
+      "sha256": "673e93fd5dee389369e1d7384ad9c58e80e06debe921304f03e64c2a96598016"
+    }
+  },
+  "full_gate_captured_before_this_genuine_commit": true,
+  "genuine_cloud_bundle": "/home/agent/chain-90ce-private-manual-pending-handoff/manual-pending-d079984d.bundle",
+  "genuine_remote_bundle": {
+    "bytes": 23787,
+    "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v2/manual-pending-final.bundle",
+    "sha256": "2aa63f79dc9c32968f2b408bfc3a0f52aa830afbbd28621999d406dbd9265412"
+  },
+  "head": "b21583faaf238fc345db3ce389899c3aaa07defd",
+  "native_artifact": {
+    "bytes": 1397952,
+    "sha256": "676226a6498e15007a3886e7d627a45df1eb6e7df64939a6e7c96c732b2838ff"
+  },
+  "observations": {
+    "actual_nonfailure_phase_controls": 5,
+    "allocator_event_count_observed_by_this_gate": false,
+    "complete_original_native_normal_error_pairs": 54,
+    "copied_status_stage_refusals": 323,
+    "forged_live_pending_views": 0,
+    "io_pairs": 32,
+    "lifetime_histories": 4,
+    "literal_domain_pairs": 22,
+    "original_clock_error_history_executed_by_this_gate": false,
+    "path_replacement_domain_and_native_zero_write_eof_not_executed": true,
+    "poison_setup_is_real_guard_unwind_primitive_control": true,
+    "poisoned_owner_fresh_processes": 1,
+    "separate_poisoned_owner_original_error_pairs": 2,
+    "separate_standard_constructor_controls": 3,
+    "shared_owner_followup_success_pairs": 4
+  },
+  "ownership_compile_refusals": [
+    {
+      "expected_error": "E0505",
+      "name": "failure_drop",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 536,
+        "sha256": "c250f4bf4e6267f62c90c71b68fbbea1cdd7c0031be2e959519d6a6ec778400f"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "failure_send",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 565,
+        "sha256": "583da565c6494493761c883256dd4237a52be13a206284cfea1cddb45d736011"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "failure_sync",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 554,
+        "sha256": "f38aac1f826b6991eab0bf810f218a6a19e505f2e5de9c9d4252d6e9c9b87d08"
+      }
+    },
+    {
+      "expected_error": "E0599",
+      "name": "failure_clone",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 525,
+        "sha256": "b23f073205645d1b416bc001cfd799951433321acd6f41ea5ea1c4083a30f72a"
+      }
+    },
+    {
+      "expected_error": "E0451",
+      "name": "failure_forge",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 579,
+        "sha256": "41f69e43581409e7cd44a6cb08ae3e8a8b14376000ed5981c6d109f41cc91b9b"
+      }
+    },
+    {
+      "expected_error": "E0505",
+      "name": "poisoned_drop",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 554,
+        "sha256": "01ad2379c778cc4c5f4c24c6b72d4ebc7b7022ab1804fac7c82d00796e2dba2f"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "poisoned_send",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 572,
+        "sha256": "d4a5242cf138a205c7718a21c67e579cc5c718aa5c44981dee4e3384cfd307b7"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "poisoned_sync",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 561,
+        "sha256": "c317e70a9cfa7f6bfecbf6a016778814d896e55dfad6092cde762e2e5e6df9a3"
+      }
+    },
+    {
+      "expected_error": "E0599",
+      "name": "poisoned_clone",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 532,
+        "sha256": "767204fac280b89231c1a1fb931324bdca4ab755c21140d18e22e53f299db172"
+      }
+    },
+    {
+      "expected_error": "E0451",
+      "name": "poisoned_forge",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 585,
+        "sha256": "0a7461e8cbe4bd114e4713e7ed0f348ed117a1374a556e24b75c3c9cc2064bca"
+      }
+    }
+  ],
+  "parent": "fe3c47f0979d2b1a0f0c1c643464d387ca905438",
+  "patch": {
+    "bytes": 87097,
+    "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v1/manual-pending-final.patch",
+    "sha256": "8e608402e7e947b501a94aea6633fd95f67c496da9315c4759672fcce0c218a5"
+  },
+  "prior_cloud_bundle_was_lost_in_executor_home_reset": true,
+  "receipt_files": {
+    "manual_pending_final_r4_0.json": {
+      "bytes": 1014,
+      "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v1/process-receipts/manual_pending_final_r4_0.json",
+      "sha256": "02b7d5568b8710dae1930e1aa0fccfc9daf01ae995ce1f68b9ae9fe9e4853a3f"
+    },
+    "manual_pending_final_r4_1.json": {
+      "bytes": 5305,
+      "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v1/process-receipts/manual_pending_final_r4_1.json",
+      "sha256": "8db8c907617cd5c7a7ed8ca6373b55771acfc7b7ce023d21eab9069839e9c16b"
+    },
+    "manual_pending_gate_retirement_r1.json": {
+      "bytes": 1387,
+      "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v1/process-receipts/manual_pending_gate_retirement_r1.json",
+      "sha256": "11e61b8ba63c54d253b952a61a7d1f05d66b1beb150a0406ed8a47ee07ce38bf"
+    },
+    "manual_pending_gate_retirement_r3.json": {
+      "bytes": 1387,
+      "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v1/process-receipts/manual_pending_gate_retirement_r3.json",
+      "sha256": "14e47f4ea95f1be6adbfbb0f9e518e4f544e315c4a49b971c18d7d8e5b1de0b4"
+    },
+    "manual_pending_gate_start_r4.json": {
+      "bytes": 2748,
+      "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v1/process-receipts/manual_pending_gate_start_r4.json",
+      "sha256": "b4ea3fc84ba8b6d1621375b3195d49bfef788fbdc54ba28029cb5bbad81ec0fe"
+    },
+    "manual_pending_remote_handoff_start.json": {
+      "bytes": 5149,
+      "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v1/process-receipts/manual_pending_remote_handoff_start.json",
+      "sha256": "90acf9e10ec08881ae6a4c5a61e4187a2dcfc380e6e97dd4530dab06a17c16dc"
+    }
+  },
+  "remote_commit_attempt_failed_missing_author_identity": true,
+  "remote_handoff_is_actual_staged_source_patch": true,
+  "result": {
+    "bytes": 30429,
+    "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/result.json",
+    "sha256": "3be28ec860aeaec706ced858be24cd73386d96680c146b04b953912cceb8a431"
+  },
+  "result_r2": {
+    "bytes": 30429,
+    "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r2/result.json",
+    "sha256": "ff138957bdd2c3b8ccd298f3bfe33da2b746a8541770f1fc20f1543f063a3ffc"
+  },
+  "same_five_source_bytes_as_qualified_r4": true,
+  "schema": "trnm.manual-pending-error-source-handoff.v1",
+  "source_after": {
+    "bytes": 71893,
+    "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/source-after.json",
+    "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+  },
+  "source_before": {
+    "bytes": 71893,
+    "path": "/home/qq/chain-90ce-work/manual-pending-error-v4/gate-r4/source-before.json",
+    "sha256": "7ab336686796a2c0547563390751527dd2ed07987a91d96546befb9899f0dc10"
+  },
+  "source_count": 428,
+  "source_unchanged": true,
+  "sum_command_wall_seconds": 50.76674003759399,
+  "tested_source_context": [
+    "fe3c47f0979d2b1a0f0c1c643464d387ca905438",
+    "3ed596ff9c6b4af2920a55120d0557348ab3fb40"
+  ],
+  "tree": "7f6a1ff6c99048f15201738b681e85876085d866"
+}

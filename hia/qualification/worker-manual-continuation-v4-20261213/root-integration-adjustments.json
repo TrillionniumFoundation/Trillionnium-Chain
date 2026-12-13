@@ -1,0 +1,24 @@
+{
+  "hia/platform/worker_private_manual_continuation_v4/qualify.py": {
+    "before": {
+      "bytes": 38234,
+      "sha256": "0be71e1d09afe1c2912abca53199c66dca9c1a098f238c452e8026dee3f29c8b"
+    },
+    "after": {
+      "bytes": 38233,
+      "sha256": "52f2c6c1be2c5c9b145f3bc25cf0c47246e8f257490e83c13beec198b8a710ff"
+    },
+    "scope": "surplus final blank-line normalization; manual wrapper's descriptive docstring corrected"
+  },
+  "hia/tests/test_worker_private_manual_continuation_v4.py": {
+    "before": {
+      "bytes": 1749,
+      "sha256": "cef21d119630a3108f80a8b6b47003890600db53f47dc247df7938edeab52fbd"
+    },
+    "after": {
+      "bytes": 1744,
+      "sha256": "ec9a88b5adce36341b454a3972160f25e9ad66871cf21cea6677df19bdda9804"
+    },
+    "scope": "surplus final blank-line normalization; manual wrapper's descriptive docstring corrected"
+  }
+}

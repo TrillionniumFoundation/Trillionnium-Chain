@@ -1,0 +1,323 @@
+{
+  "status": "PREPARED",
+  "base": "364551244e173a088b867ac3507b441b5e8c41ad",
+  "core_merge_parent": "b21583faaf238fc345db3ce389899c3aaa07defd",
+  "manual_source_files": 15,
+  "core_source_files": 5,
+  "all_authored_source_bytes_verified_before_documented_normalization": true,
+  "worktree_status": [
+    " M .github/workflows/hia-native-migration.yml",
+    " M config/hia-migration-v1.json",
+    "A  hia/platform/worker_private_manual_pending_error_bridge/README.md",
+    "A  hia/platform/worker_private_manual_pending_error_bridge/adapter.rs",
+    "A  hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs",
+    "A  hia/platform/worker_private_manual_pending_error_bridge/qualify.py",
+    " M hia/tests/test_component_partition.py",
+    "A  hia/tests/test_worker_private_manual_pending_error_bridge.py",
+    "?? hia/platform/worker_private_manual_continuation_v4/",
+    "?? hia/tests/test_worker_private_manual_continuation_v4.py"
+  ],
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0323229911737144,
+      "stdout": {
+        "bytes": 163,
+        "sha256": "c36978ab9baa08f1ebe6a5778bade4195021e094558adfd9816fcb1b8bc6e83b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0011499361135065556,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "f48fbdfee548898300355b6718605248b7864ece812cf3fdd0824f4ae68c7ba6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "clean",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7335339947603643,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "core-bundle-verify",
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v2/manual-pending-final.bundle"
+      ],
+      "exit_code": 0,
+      "seconds": 0.029070813208818436,
+      "stdout": {
+        "bytes": 190,
+        "sha256": "3b9517ce0e35bab8dd53f8bef9bfeb5cd103adc7d7f1b27f7795685e601e56bc"
+      },
+      "stderr": {
+        "bytes": 96,
+        "sha256": "d9190b0dbdec90551c3050f54993cc55bc851708d032869639c67a55edc41ef0"
+      }
+    },
+    {
+      "name": "core-bundle-heads",
+      "argv": [
+        "git",
+        "bundle",
+        "list-heads",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v2/manual-pending-final.bundle"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0008789408020675182,
+      "stdout": {
+        "bytes": 46,
+        "sha256": "1a1b61c2c859a749d7a4fa16e31fea46aa1f4d9cef4da1855dc9e1bcb312ce6a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "core-bundle-fetch",
+      "argv": [
+        "git",
+        "fetch",
+        "/home/qq/chain-90ce-work/manual-pending-error-v4/handoff-v2/manual-pending-final.bundle",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.40660350397229195,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 141,
+        "sha256": "340d3d9111aa73b1d50191cbf96dc7d17c5fb0be3a0b0640dac79c8302416376"
+      }
+    },
+    {
+      "name": "core-commit-tree",
+      "argv": [
+        "git",
+        "rev-parse",
+        "FETCH_HEAD",
+        "FETCH_HEAD^{tree}",
+        "FETCH_HEAD^"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0013529341667890549,
+      "stdout": {
+        "bytes": 123,
+        "sha256": "b24f91f4d33783d52242e69f64ae8b288beb7ba91f90762e16fe9d1de67ee279"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "core-exact-files",
+      "argv": [
+        "git",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "b21583faaf238fc345db3ce389899c3aaa07defd"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0061267768032848835,
+      "stdout": {
+        "bytes": 334,
+        "sha256": "a80a46fb9e7bcbf3980bba9a492d51d87997776e96c699fa02e311837fdff3d4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "core-genuine-blob-0",
+      "argv": [
+        "git",
+        "show",
+        "b21583faaf238fc345db3ce389899c3aaa07defd:hia/platform/worker_private_manual_pending_error_bridge/README.md"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0014313599094748497,
+      "stdout": {
+        "bytes": 6466,
+        "sha256": "168d5e17328aed3e37af3d4039aa77607d9ba31d3f5b26f06458e947622b2ff2"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "core-genuine-blob-1",
+      "argv": [
+        "git",
+        "show",
+        "b21583faaf238fc345db3ce389899c3aaa07defd:hia/platform/worker_private_manual_pending_error_bridge/adapter.rs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0012496896088123322,
+      "stdout": {
+        "bytes": 6990,
+        "sha256": "a4ae3d08b3fc818be59b3a1c0db8a28f90d5d3bba1eb728f3da66762b224cd98"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "core-genuine-blob-2",
+      "argv": [
+        "git",
+        "show",
+        "b21583faaf238fc345db3ce389899c3aaa07defd:hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs"
+      ],
+      "exit_code": 0,
+      "seconds": 0.001336744986474514,
+      "stdout": {
+        "bytes": 42015,
+        "sha256": "16730f1e1522127f1f9730473688001a4aedb62446ec0d5d551ed2f8698ec259"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "core-genuine-blob-3",
+      "argv": [
+        "git",
+        "show",
+        "b21583faaf238fc345db3ce389899c3aaa07defd:hia/platform/worker_private_manual_pending_error_bridge/qualify.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.001393652055412531,
+      "stdout": {
+        "bytes": 27279,
+        "sha256": "d990e8e38de7cdb9fdedbb294829fba87b3835601870c6925d91d65ba1b1d6d7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "core-genuine-blob-4",
+      "argv": [
+        "git",
+        "show",
+        "b21583faaf238fc345db3ce389899c3aaa07defd:hia/tests/test_worker_private_manual_pending_error_bridge.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.001028622966259718,
+      "stdout": {
+        "bytes": 1055,
+        "sha256": "673e93fd5dee389369e1d7384ad9c58e80e06debe921304f03e64c2a96598016"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "merge-core-without-commit",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Codex",
+        "-c",
+        "user.email=codex@openai.com",
+        "merge",
+        "--no-commit",
+        "--no-ff",
+        "b21583faaf238fc345db3ce389899c3aaa07defd"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11064435774460435,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 66,
+        "sha256": "96bb6a194a796153cbd0c640642866371219451832063763d544b942a8d97c4e"
+      }
+    },
+    {
+      "name": "register-manual-v4",
+      "argv": [
+        "python3",
+        "-B",
+        "/home/qq/chain-90ce-work/manual-v4-integration-v1/integrate-registration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.05209959391504526,
+      "stdout": {
+        "bytes": 1110,
+        "sha256": "a38093d854af0a0206ca0c9a866db11a85349460da1dd1a3bfe22735dce29edb"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "prepared-status",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06338176177814603,
+      "stdout": {
+        "bytes": 582,
+        "sha256": "0933f183a96bcc6e7af0546a127e7f180290758105319f940e7497a391a8f216"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

@@ -1877,6 +1877,8 @@ jobs:
           HIA_WORKER_PRIVATE_RESOURCE_CUSTODY_V3_EVIDENCE: ${{ runner.temp }}/hia-observations/private-resource-custody-v3
           HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V3_EVIDENCE: ${{ runner.temp }}/hia-observations/private-automatic-continuation-v3
           HIA_WORKER_PRIVATE_PENDING_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-pending-error-bridge
+          HIA_WORKER_PRIVATE_MANUAL_CONTINUATION_V4_EVIDENCE: ${{ runner.temp }}/hia-observations/private-manual-continuation-v4
+          HIA_WORKER_MANUAL_PENDING_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-manual-pending-error-bridge
           TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
@@ -8331,9 +8333,6 @@ jobs:
         run: |
           set -euo pipefail
           cargo fetch --locked --manifest-path trillionnium/Cargo.toml >"$CS_OBSERVATIONS/cargo-fetch.stdout.raw" 2>"$CS_OBSERVATIONS/cargo-fetch.stderr.raw"
-          # Original() independently forces offline mode, clears wrappers/flags/
-          # inherited target directories, checks the actual 1.95.0 x86_64 host,
-          # and builds a fresh private target. No cached .rlib is an oracle input.
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: |
           set -euo pipefail
