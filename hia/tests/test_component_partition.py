@@ -768,6 +768,9 @@ class ComponentPartitions(unittest.TestCase):
             ("test_worker_private_pending_error_bridge", 1, "HIA_WORKER_PRIVATE_PENDING_ERROR_BRIDGE_EVIDENCE", "private-pending-error-bridge"),
             ("test_worker_private_manual_continuation_v4", 1, "HIA_WORKER_PRIVATE_MANUAL_CONTINUATION_V4_EVIDENCE", "private-manual-continuation-v4"),
             ("test_worker_private_manual_pending_error_bridge", 1, "HIA_WORKER_MANUAL_PENDING_ERROR_BRIDGE_EVIDENCE", "private-manual-pending-error-bridge"),
+            ("test_worker_private_automatic_continuation_v5", 1, "HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V5_EVIDENCE", "private-automatic-continuation-v5"),
+            ("test_worker_private_automatic_poison_error_bridge", 1, "HIA_AUTOMATIC_V5_POISON_ERROR_EVIDENCE", "automatic-v5-poison-error"),
+            ("test_worker_private_submission_facade_v6", 1, "HIA_WORKER_PRIVATE_SUBMISSION_FACADE_V6_EVIDENCE", "private-submission-facade-v6"),
             ("test_worker_ingress_flush_update", 2, "TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE", "worker-ingress-flush-update"),
             ("test_worker_suite", 5, "HIA_WORKER_SUITE_EVIDENCE", "worker-suite-processes"),
         )
@@ -1133,6 +1136,9 @@ class ComponentPartitions(unittest.TestCase):
             '          HIA_WORKER_PRIVATE_PENDING_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-pending-error-bridge\n'
             '          HIA_WORKER_PRIVATE_MANUAL_CONTINUATION_V4_EVIDENCE: ${{ runner.temp }}/hia-observations/private-manual-continuation-v4\n'
             '          HIA_WORKER_MANUAL_PENDING_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-manual-pending-error-bridge\n'
+            '          HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V5_EVIDENCE: ${{ runner.temp }}/hia-observations/private-automatic-continuation-v5\n'
+            '          HIA_AUTOMATIC_V5_POISON_ERROR_EVIDENCE: ${{ runner.temp }}/hia-observations/automatic-v5-poison-error\n'
+            '          HIA_WORKER_PRIVATE_SUBMISSION_FACADE_V6_EVIDENCE: ${{ runner.temp }}/hia-observations/private-submission-facade-v6\n'
             '          TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update\n'
             '          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes\n'
         )

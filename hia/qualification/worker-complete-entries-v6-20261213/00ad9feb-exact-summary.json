@@ -1,0 +1,1896 @@
+{
+  "schema": "trnm.hia.exact-commit-qualification-summary.v4",
+  "status": "PASS",
+  "head": "00ad9febdbdc614aac174415b843f939c59c3370",
+  "tree": "d98a34b21c0ae646b6fa58448b41a15f023faca7",
+  "global_source": {
+    "base": null,
+    "candidate": "00ad9febdbdc614aac174415b843f939c59c3370",
+    "kind": "head",
+    "prospective_merge": null,
+    "schema": "trnm-ci-source-v1",
+    "tested_commit": "00ad9febdbdc614aac174415b843f939c59c3370",
+    "tested_tree": "d98a34b21c0ae646b6fa58448b41a15f023faca7",
+    "tests_executed_by_identity_check": false,
+    "tracked_bytes": 7803214167,
+    "tracked_entries": 47840,
+    "tracked_worktree_verified": true
+  },
+  "cargo_graphs": {
+    "default": {
+      "workspace_packages": 28,
+      "dependency_nodes": 137,
+      "dependency_edges": 307,
+      "filter_platform": "x86_64-unknown-linux-gnu"
+    },
+    "all-features": {
+      "workspace_packages": 28,
+      "dependency_nodes": 142,
+      "dependency_edges": 327,
+      "filter_platform": "x86_64-unknown-linux-gnu"
+    }
+  },
+  "lockfile_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+  "native_commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.03167842887341976,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 163,
+        "sha256": "c36978ab9baa08f1ebe6a5778bade4195021e094558adfd9816fcb1b8bc6e83b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.0013888250105082989,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 82,
+        "sha256": "4ba23ecef30cd2252886db37e39cad64f33e9f5e9815f35847b9439d378750c8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-clean-before",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.06366195110604167,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "private-owner-ci",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 25.250877152197063,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 299,
+        "sha256": "b6f27f404c88b071fb90258018474df3669ab8b06190ddf27abb1388b3045ba2"
+      }
+    },
+    {
+      "name": "private-source-v2",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_consumer_source_v2_qualification"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 17.686224625911564,
+      "timeout_seconds": 300,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 331,
+        "sha256": "b93998e38fa805bb9e86c3444442d64e6325b5a04f25f8626d733dc489a97ea3"
+      }
+    },
+    {
+      "name": "private-live-json-errors",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_error_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 81.41568058775738,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 274,
+        "sha256": "425e9172dcc7b1d86a78b317c02536a8d89cf9656a4af701fe703f07371c09ce"
+      }
+    },
+    {
+      "name": "private-io-errors",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_io_error_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 19.99350498430431,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 293,
+        "sha256": "4f94897d0b2bb3e1724bda342c41bf8bff8c58bb8c087eef02e31dce603a505f"
+      }
+    },
+    {
+      "name": "private-resource-custody",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_resource_custody_v3"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 21.843116581905633,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 277,
+        "sha256": "97a9daa94f659e4cca0e065049c2c9927fe48119c69bbd9107772bb073301b3a"
+      }
+    },
+    {
+      "name": "private-domain-errors",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_domain_error_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 30.797233248129487,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 309,
+        "sha256": "66d9070363fb190140327692d71099f90fe77a669c5e2e1c0bf209fc6a013174"
+      }
+    },
+    {
+      "name": "private-automatic-continuation",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_automatic_continuation_v3"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 32.51109948800877,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 327,
+        "sha256": "7090db48469945623c65c808e85f37ced38cc8f989a213622350de128efff746"
+      }
+    },
+    {
+      "name": "private-pending-errors",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_pending_error_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 101.57736879913136,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 295,
+        "sha256": "3f939eb2b1768a46b5b55a5011dc697d5492ad7509532fec7a48f335b1579b25"
+      }
+    },
+    {
+      "name": "private-manual-continuation",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_manual_continuation_v4"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 45.63586456514895,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 319,
+        "sha256": "a3a3c44b41c7b2585f817a8f628fa4a08eaa6453bb0afb7f8f8cdfedcc10f429"
+      }
+    },
+    {
+      "name": "private-manual-pending-errors",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_manual_pending_error_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 53.69691752968356,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 335,
+        "sha256": "4a9efc4e4701f1aff7f330a0eaa173f1eeb97f2cf3103b7a514afd747e8c70ab"
+      }
+    },
+    {
+      "name": "distributed-source-pack",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.tests.check_worker_ack_source_pack",
+        "--with-log",
+        "--with-ingress",
+        "--output",
+        "/home/qq/chain-90ce-work/00ad9feb-native-v1/sourcepack",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/00ad9feb-native-v1/sourcepack-target"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 18.742875585332513,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 188,
+        "sha256": "1251a3b4c81f1e72498f8abb193fea00e6ab0e51b41e3010381ca1f82241e17d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "cargo-graph-default",
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384/trillionnium",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.16450431942939758,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 695776,
+        "sha256": "2133365b19b44bf98d0ca2e395b4a81fc94b2556042085820c671b6ab0a15a39"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "cargo-graph-all-features",
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu",
+        "--all-features"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384/trillionnium",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.11500217719003558,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 711888,
+        "sha256": "5b4c1a11ebb985bcd8faaf4234df2657d6656568ce7e680b38dfd18403c7c386"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "workspace-fmt",
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384/trillionnium",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 7.374571812804788,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "workspace-clippy",
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/00ad9feb-native-v1/tmp/trnm-private-owner-bridge-target-xlawiwts",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384/trillionnium",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 68.9765704292804,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 6683,
+        "sha256": "79d81d105505eb47e44c93bdb593a16ee72966ef894fd85add068a04eba64de0"
+      }
+    },
+    {
+      "name": "source-clean-after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.06404463900253177,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-head-after",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.001623610034584999,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 82,
+        "sha256": "4ba23ecef30cd2252886db37e39cad64f33e9f5e9815f35847b9439d378750c8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "global_summary": {
+    "path": "/home/qq/chain-90ce-work/00ad9feb-global-v1/summary.json",
+    "bytes": 6624,
+    "sha256": "67529c98a9adb52ad83c31c19532f627388b8c95118cb44cc6bb0d13e7da4b9d"
+  },
+  "native_summary": {
+    "path": "/home/qq/chain-90ce-work/00ad9feb-native-v1/summary.json",
+    "bytes": 5249071,
+    "sha256": "fe9aedbcc95d7a51bb99387e99ac824b0d1caee76be47395c1c784575f22c106"
+  },
+  "original_environment_guard": {
+    "policy": "reject-unbound-rust-cargo-loader-v1",
+    "overrides": [],
+    "cargo_configuration": []
+  },
+  "all_current_command_streams_reverified": true,
+  "bridge": {
+    "status": "PASS",
+    "execution": {
+      "complete_roster_executed": true,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_names": [],
+      "passed": 8,
+      "status": "PASS",
+      "summary": [
+        [
+          "ok",
+          "8",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "timed_out": false
+    },
+    "command_count": 22,
+    "source_unchanged": true,
+    "genuine_hia_texts": 11
+  },
+  "live_json": {
+    "status": "PASS",
+    "execution": {
+      "complete_roster_executed": true,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_names": [],
+      "passed": 10,
+      "status": "PASS",
+      "summary": [
+        [
+          "ok",
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "timed_out": false
+    },
+    "command_count": 14,
+    "source_unchanged": true,
+    "coverage": {
+      "all_corpus_rows_accounted": true,
+      "all_reachable_original_json_codes": true,
+      "codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "explicit_scope_exclusions": 7452,
+      "live_owned_json_pairs": 17298,
+      "original_complete_function_used": true,
+      "original_corpus_cases": 24750
+    },
+    "copied_diagnostic_controls": 28,
+    "lifetime_cases": 3,
+    "genuine_hia_texts": 11,
+    "schema": "trnm.worker-private-owner-live-json-error-bridge.v2",
+    "genuine_chain_debug_equal": true
+  },
+  "io_error": {
+    "status": "PASS",
+    "execution": {
+      "complete_roster_executed": true,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_names": [],
+      "passed": 5,
+      "status": "PASS",
+      "summary": [
+        [
+          "ok",
+          "5",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "timed_out": false
+    },
+    "command_count": 14,
+    "source_unchanged": true,
+    "complete_owner_pairs": 48
+  },
+  "resource_custody": {
+    "status": "PASS",
+    "source_unchanged": true,
+    "fresh_processes": 7,
+    "full_submission_compatibility": false,
+    "native": {
+      "bytes": 1379856,
+      "sha256": "dd9bcf465ef678c06c8f1f91392cb2983e3689f3219af21e877bc13ce96e94a4"
+    },
+    "original": {
+      "bytes": 672040,
+      "sha256": "7f77a8f50e1958ee9a40ef290e9b29e717bee3ff91223375912c15f12c9b9b74"
+    },
+    "real_panic_hook_File_and_guard_observed": true,
+    "native_File_closed_before_rust_guard_drop": true,
+    "real_Rust_guard_poisoned_during_actual_unwind": true,
+    "same_Rust_custodian_for_three_resource_roles": true,
+    "all_clock_calls_match_observed_original_phase_counts": true,
+    "original_clock_u128_preserved": true,
+    "resource_only_success_does_not_append": true,
+    "release_consumption_control": {
+      "artifact": {
+        "bytes": 16872,
+        "sha256": "86d70b3cfce9ff02053a204ff2238e2588dfe8a343604ace9ab8d479155c207e"
+      },
+      "consumed_mapping_still_present": true,
+      "filesystem": {
+        "journal": {
+          "bytes": 0,
+          "device": 66306,
+          "gid": 1000,
+          "inode": 81414458,
+          "kind": "file",
+          "links": 1,
+          "mode": 384,
+          "retained_bytes": "bytes/journal",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "uid": 1000
+        },
+        "replacement": {
+          "bytes": 0,
+          "device": 66306,
+          "gid": 1000,
+          "inode": 81414459,
+          "kind": "file",
+          "links": 1,
+          "mode": 384,
+          "retained_bytes": "bytes/replacement",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "uid": 1000
+        }
+      },
+      "inactive_release_status": 17179869187,
+      "mapping_release_return": -5,
+      "munmap_status": 4294967301,
+      "native_context_released": true,
+      "no_new_privs": true,
+      "ptrace_used": false,
+      "replacement_descriptor": 3,
+      "replacement_preserved": true,
+      "rust_clock_boundary_executed": false,
+      "scope": "own-process exact-token seccomp",
+      "status": "PASS"
+    },
+    "ownership_compile_fail_controls": [
+      {
+        "case": "clone",
+        "diagnostic": "E0599",
+        "rejected": true,
+        "source": {
+          "bytes": 311,
+          "sha256": "1d52a2856e5088802c59873a934c22625667eb1826ed30ba3994f8b8446d7d61"
+        }
+      },
+      {
+        "case": "send",
+        "diagnostic": "E0277",
+        "rejected": true,
+        "source": {
+          "bytes": 353,
+          "sha256": "df0524d2a9207159f592eea72345ed62f8fcea6b7e1a72ad0aa58c25265ba817"
+        }
+      },
+      {
+        "case": "borrowed_release",
+        "diagnostic": "E0505",
+        "rejected": true,
+        "source": {
+          "bytes": 378,
+          "sha256": "a6000fe52294c76a5faf949c2792422600d5de6bbae62bc618b4b29e9390b0ae"
+        }
+      },
+      {
+        "case": "forge_owner",
+        "diagnostic": "E0451",
+        "rejected": true,
+        "source": {
+          "bytes": 210,
+          "sha256": "29ee97d827872c791bd8cf1f550bdb09e02ea3b30c67a7bc5c2392b4524f8f8b"
+        }
+      },
+      {
+        "case": "forge_token",
+        "diagnostic": "E0451",
+        "rejected": true,
+        "source": {
+          "bytes": 369,
+          "sha256": "6e60a4035a56b8f762c0473a94a98e34beaa4a7305daa51b0719b3697128d281"
+        }
+      }
+    ],
+    "c_abi_controls": [
+      {
+        "artifact": {
+          "bytes": 16432,
+          "sha256": "38e72e8c5b2f72234a7f79a2d5b1b6a7a73a09f07ddc228c739e315b93fca921"
+        },
+        "language": "c11",
+        "result": {
+          "controls": 7,
+          "resources_acquired": false,
+          "status": "PASS"
+        }
+      },
+      {
+        "artifact": {
+          "bytes": 16432,
+          "sha256": "38e72e8c5b2f72234a7f79a2d5b1b6a7a73a09f07ddc228c739e315b93fca921"
+        },
+        "language": "cxx17",
+        "result": {
+          "controls": 7,
+          "resources_acquired": false,
+          "status": "PASS"
+        }
+      }
+    ],
+    "legacy_entries_use_rust_custodian": false,
+    "automatic_replay_append_continuation_implemented": false,
+    "ptrace_used": false,
+    "whole_worker_native": false,
+    "production_activation": false,
+    "genuine_hia_texts": 11,
+    "original_environment_guard": {
+      "cargo_configuration": [],
+      "overrides": [],
+      "policy": "reject-unbound-rust-cargo-loader-v1"
+    }
+  },
+  "domain_error": {
+    "status": "PASS",
+    "execution": {
+      "complete_roster_executed": true,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_names": [],
+      "passed": 5,
+      "status": "PASS",
+      "summary": [
+        [
+          "ok",
+          "5",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "timed_out": false
+    },
+    "command_count": 14,
+    "source_unchanged": true,
+    "observations": {
+      "actual_unrelated_refusals": 5,
+      "automatic_literal_details": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        12
+      ],
+      "automatic_literal_pairs": 28,
+      "automatic_utf8_pairs": 650,
+      "complete_owner_pairs": 690,
+      "copied_diagnostic_or_status_refusals": 22,
+      "lifetime": {
+        "actual_owned_static_str_downcast_equal": true,
+        "actual_owned_utf8_downcast_equal": true,
+        "error_survived_outcome_release_and_owner_reuse": true,
+        "journal_reread_by_adapter": false,
+        "owned_descriptors": 0,
+        "path_absent_during_error_reconstruction": true,
+        "same_invocation_fields_unchanged": true,
+        "utf8": {
+          "debug": "Utf8Error { valid_up_to: 6, error_len: Some(2) }",
+          "display": "invalid utf-8 sequence of 2 bytes from index 6",
+          "error_len": 2,
+          "source": null,
+          "valid_up_to": 6
+        }
+      },
+      "manual_pairs": 12,
+      "raw_observations": {
+        "automatic.json": {
+          "bytes": 91458,
+          "sha256": "e39c0424eaecd13440b62b8842897a5f94df318a51c2586674f0691d784fa14c"
+        },
+        "lifetime.json": {
+          "bytes": 521,
+          "sha256": "3fcd72cb8bcf0e46cace12f54180e211a19eb3d748873d638f9d1d4fc69aabd2"
+        },
+        "manual.json": {
+          "bytes": 34773,
+          "sha256": "38050ad1e6d5086d769b3e3af16ec81f36bae6ef248ed6b4c958d1f456dd04c5"
+        },
+        "refusals.json": {
+          "bytes": 1752,
+          "sha256": "650134889e41ca3b403c17d32e10dc2dcc53c4df51c6b02a8a6dbaf2d65fbd0f"
+        },
+        "utf8.json": {
+          "bytes": 2350769,
+          "sha256": "588f64d0ec79964d137367183c663d7772c5a7252772fb1797b7a09cc74548d8"
+        }
+      },
+      "utf8_error_lengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    "literal_source_binding": {
+      "automatic": {
+        "1": "invalid worker identity",
+        "2": "invalid result digest",
+        "3": "invalid proposed salt",
+        "4": "private automatic submission journal required",
+        "5": "submission log capacity",
+        "6": "incomplete submission log; refuse replay",
+        "8": "empty submission log row",
+        "10": "conflicting task submission identity",
+        "11": "tampered retained commitment",
+        "12": "conflicting duplicate submission records",
+        "13": "retained submission journal replaced during replay",
+        "14": "submission journal replaced during commit"
+      },
+      "literal_payload_type": "&'static str",
+      "manual": {
+        "1": "manual submission requires one complete JSON line",
+        "2": "private manual submission journal required",
+        "4": "manual submission journal capacity",
+        "5": "incomplete manual submission log",
+        "6": "manual submission journal replaced during append"
+      },
+      "source_bound_but_not_executed_owner_histories": [
+        "manual/6",
+        "automatic/13",
+        "automatic/14"
+      ],
+      "whole_source_declarations_unchanged": true
+    },
+    "genuine_literal_utf8_and_anyhow_observations_equal": true,
+    "same_invocation_utf8_fields_used": true,
+    "classified_utf8_position_buffer_used": true,
+    "actual_complete_native_outcomes_used": true,
+    "caller_paths_passed_to_adapter": false,
+    "all_owner_domain_histories_exercised": false,
+    "backtrace_capture_location_equivalence": false,
+    "allocator_diagnostic_time_equivalence": false,
+    "panic_poisoning_clock_equivalence": false,
+    "all_native_error_categories_adapted": false,
+    "worker_consumer_selected": false,
+    "production_activation": false
+  },
+  "source_domains": {
+    "status": "PASS",
+    "candidate_commit": "00ad9febdbdc614aac174415b843f939c59c3370",
+    "reference_commit": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+    "candidate_source_count": 9850,
+    "reference_source_count": 9752,
+    "historical_source_union_count": 231,
+    "candidate_reference_both_unchanged": true,
+    "reference_reproduction": {
+      "actual_archive_readback": true,
+      "archive": {
+        "bytes": 1381714,
+        "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+      },
+      "dynamic_reference": {
+        "bytes": 1378752,
+        "sha256": "67b553e01c9b106bbe979de71f081fbf550db9ea2c6775a4edc88f799b9e784b"
+      },
+      "genuine_hia_objects": 11,
+      "member_count": 16,
+      "public": [
+        "trnm_worker_private_automatic_diagnostic_release_v2",
+        "trnm_worker_private_automatic_submission_v1",
+        "trnm_worker_private_automatic_submission_v2",
+        "trnm_worker_private_manual_append_v1",
+        "trnm_worker_private_manual_submission_v1",
+        "trnm_worker_private_owner_context_v1"
+      ],
+      "runtime_imports": [
+        "__errno_location",
+        "calloc",
+        "clock_gettime",
+        "free"
+      ],
+      "semantic_qualification_reexecuted": false,
+      "source_count": 360,
+      "static_manifest": {
+        "bytes": 89766,
+        "sha256": "9dece51f441d87b9cdb01e8ec395dabf5e52e43010c972c513cb715748bfd6eb"
+      },
+      "unchanged_builder": true
+    },
+    "scope": {
+      "candidate_source_is_actual_raw": true,
+      "clock_unwind_poisoning_equivalence": false,
+      "historical_raw_bindings_unchanged": true,
+      "identity_inverse_only": true,
+      "original_full_test_suite_executed": false,
+      "production_activation": false,
+      "ptrace_invoked": false,
+      "reference_source_is_actual_raw": true,
+      "worker_error_abi_equivalence": false,
+      "worker_runtime_selection": false
+    }
+  },
+  "source_pack": {
+    "status": "PASS",
+    "files": 2118,
+    "bytes": 42431448,
+    "actual_include_bytes_extraction": true
+  },
+  "raw_observations_retained_on_original_host": true,
+  "raw_archive_saved": false,
+  "worker_consumer_selected": false,
+  "whole_chain_native": false,
+  "production_activation": false,
+  "scope": "Exact global and twenty native commands; the complete Desktop split result is independently retained in its own original-host receipt.",
+  "automatic_continuation": {
+    "actual_error_factories_precede_native_cleanup": true,
+    "arbitrary_allocation_panic_equivalence": false,
+    "clock_replayed": false,
+    "complete_raw_typed_v3_operations": false,
+    "fresh_processes": 52,
+    "genuine_hia_replay_hash_record_append_executed": true,
+    "head": "00ad9febdbdc614aac174415b843f939c59c3370",
+    "legacy_entries_use_rust_custodian": false,
+    "ordinary_complete_automatic_pairs": 26,
+    "original_body_modified": false,
+    "original_clock_u128_preserved": true,
+    "poisoned_raw_typed_followups_are_resource_prerequisites": true,
+    "production_activation": false,
+    "ptrace_used": false,
+    "retained_success_uses_zero_clock": true,
+    "schema": "trnm.worker-private-automatic-continuation-qualification.v3",
+    "scope": "Source-bound automatic suspension/resumption with actual Rust clock and live error factories",
+    "source_unchanged": true,
+    "status": "PASS",
+    "whole_worker_native": false,
+    "native": {
+      "bytes": 1390760,
+      "sha256": "a429402ccb25edc317d48abd300a05bd995711c67ddefedb07b60e29b21e37bc"
+    },
+    "original": {
+      "bytes": 672040,
+      "sha256": "7f77a8f50e1958ee9a40ef290e9b29e717bee3ff91223375912c15f12c9b9b74"
+    },
+    "ownership_compile_fail_controls": [
+      {
+        "case": "clone",
+        "diagnostic": "E0599",
+        "rejected": true,
+        "source": {
+          "bytes": 533,
+          "sha256": "8b025d121ae87c0cda0c197225f709c0d029b72e0fd0e6d1ab6eb5989c2c652a"
+        }
+      },
+      {
+        "case": "send",
+        "diagnostic": "E0277",
+        "rejected": true,
+        "source": {
+          "bytes": 565,
+          "sha256": "bfe58ec153cd71141ec240849523e30b552b6a3bc62c32ff40ba2633ed0ba59d"
+        }
+      },
+      {
+        "case": "failure-send",
+        "diagnostic": "E0277",
+        "rejected": true,
+        "source": {
+          "bytes": 580,
+          "sha256": "1926928263863709a0d95f76881b57e22cc63f64a339b135b12ee21a4c423837"
+        }
+      },
+      {
+        "case": "failure-sync",
+        "diagnostic": "E0277",
+        "rejected": true,
+        "source": {
+          "bytes": 580,
+          "sha256": "5f2ffd6c539e387fd6586cb3ffc1813af99deb460ab9716d76dafcb1d26cfa00"
+        }
+      },
+      {
+        "case": "borrow-release",
+        "diagnostic": "E0505",
+        "rejected": true,
+        "source": {
+          "bytes": 575,
+          "sha256": "9e303c2207d96329d1c480ec622b8559f406ba429874c2eb86f3d3aa4d082f98"
+        }
+      },
+      {
+        "case": "file-borrow-release",
+        "diagnostic": "E0505",
+        "rejected": true,
+        "source": {
+          "bytes": 593,
+          "sha256": "2dbfd6096ab398635b76e2c1bd57bb59b0f3686fe47243596b15534d431cd3aa"
+        }
+      },
+      {
+        "case": "forge-failure",
+        "diagnostic": "E0451",
+        "rejected": true,
+        "source": {
+          "bytes": 559,
+          "sha256": "68bbd6a21e1701829c4b32c46aba6aea6190f9959584d315a4648bc79e6207e4"
+        }
+      },
+      {
+        "case": "reconstruct-owner",
+        "diagnostic": "E0509",
+        "rejected": true,
+        "source": {
+          "bytes": 537,
+          "sha256": "c1e727186ef96c0551059e209a6fe803cf1eac90ffa0d2ac6181ddfe3d1d3774"
+        }
+      },
+      {
+        "case": "private-raw-token",
+        "diagnostic": "E0616",
+        "rejected": true,
+        "source": {
+          "bytes": 529,
+          "sha256": "eb5a3449dda025349b1558ad7f669f6ae5e6abd8de9c9623cf5eca61f7913423"
+        }
+      },
+      {
+        "case": "reuse-consumed-clock",
+        "diagnostic": "E0382",
+        "rejected": true,
+        "source": {
+          "bytes": 563,
+          "sha256": "5212e9299d88f700da844e741f34dd1bad5ef2eb69532a80610a7c9a87339737"
+        }
+      }
+    ],
+    "c_abi_controls": [
+      {
+        "artifact": {
+          "bytes": 16808,
+          "sha256": "251f1c0ef658d08ce30f3693dd46c2a6787c92ad4236449a62ea211614147fca"
+        },
+        "language": "c11",
+        "result": {
+          "controls": 15,
+          "native_context_acquired": false,
+          "rust_clock_called": false,
+          "status": "PASS"
+        }
+      },
+      {
+        "artifact": {
+          "bytes": 16824,
+          "sha256": "df01051cc69e38b549b7e82242a721e399de83b67a1da8af8b0831db0ef1d790"
+        },
+        "language": "cxx17",
+        "result": {
+          "controls": 15,
+          "native_context_acquired": false,
+          "rust_clock_called": false,
+          "status": "PASS"
+        }
+      }
+    ]
+  },
+  "pending_errors": {
+    "actual_history_and_diagnostic_borrowed_from_live_pending": true,
+    "allocator_failure_and_allocation_timing_equivalence": false,
+    "clock_poisoning_qualified_by_this_gate": false,
+    "command_count": 21,
+    "complete_backtrace_positions_equal": false,
+    "full_original_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "original_error_types_and_chains_equal": true,
+    "owned_errors_survive_actual_release": true,
+    "production_activation": false,
+    "projected_lock_sha256": "78656e958151f66ec6b6729cb0516dbc7e8b4a82390a00a52f9bb9c2a1b0b3da",
+    "ptrace_invoked": false,
+    "raw_typed_continuation_implemented_here": false,
+    "schema": "trnm.worker-private-live-pending-error-bridge.v1",
+    "serde_position_factory_has_original_time_cost": false,
+    "source_unchanged": true,
+    "static_worker_dispatch_changed": false,
+    "status": "PASS",
+    "strict_clippy": true,
+    "worker_consumer_selected": false,
+    "execution": {
+      "complete_roster_executed": true,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_names": [],
+      "passed": 21,
+      "status": "PASS",
+      "summary": [
+        [
+          "ok",
+          "21",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "timed_out": false
+    },
+    "observations": {
+      "complete_original_native_error_pairs": 17992,
+      "copied_diagnostic_refusals": 28,
+      "copied_status_refusals": 16,
+      "forged_live_pending_views": 0,
+      "io_pairs": 16,
+      "json": {
+        "all_corpus_rows_accounted": true,
+        "codes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "complete_original_function_used": true,
+        "exclusions": 7452,
+        "pairs": 17298,
+        "same_live_pending": true,
+        "total": 24750
+      },
+      "lifetime_histories": 3,
+      "literal_domain_pairs": 28,
+      "path_replacement_domains_and_native_zero_write_eof_not_executed": true,
+      "separate_standard_constructor_controls": 3,
+      "utf8_pairs": 650
+    }
+  },
+  "current_result_files": {
+    "automatic_continuation": {
+      "path": "/home/qq/chain-90ce-work/00ad9feb-native-v1/automatic-continuation/qualification/result.json",
+      "bytes": 364873,
+      "sha256": "36481f72a072aff46e96479fa45819c97f9c5cfa861c619939fdd69822e5341a"
+    },
+    "pending_errors": {
+      "path": "/home/qq/chain-90ce-work/00ad9feb-native-v1/pending-errors/gate/result.json",
+      "bytes": 30078,
+      "sha256": "c14fef0104c77d722e7cb259b61b7a6ed83725b4ec59931737e444184de8bc36"
+    },
+    "manual_continuation": {
+      "path": "/home/qq/chain-90ce-work/00ad9feb-native-v1/manual-continuation/qualification/result.json",
+      "bytes": 644113,
+      "sha256": "4747614d5149279a59228a064f151ab9f6e38ea93725c62971cdcd9c0bf6f5bf"
+    },
+    "manual_pending_errors": {
+      "path": "/home/qq/chain-90ce-work/00ad9feb-native-v1/manual-pending-errors/gate/result.json",
+      "bytes": 30443,
+      "sha256": "13062cffe3a6e4ae22dbaaa616b889537729f62a1d0af18604cdd0238fa072a5"
+    }
+  },
+  "global_commands": [
+    {
+      "name": "preflight-before-update",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03164190985262394,
+      "stdout_sha256": "c36978ab9baa08f1ebe6a5778bade4195021e094558adfd9816fcb1b8bc6e83b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "old-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0013814661651849747,
+      "stdout_sha256": "aa10adeface4a0eb65fb87de0324dfb73f01bcb44a29e423b05419837bae609d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "old-clean",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06376663502305746,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "head-tree",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0037431479431688786,
+      "stdout_sha256": "4ba23ecef30cd2252886db37e39cad64f33e9f5e9815f35847b9439d378750c8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preflight-audit",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03167315945029259,
+      "stdout_sha256": "0d7642eb12049efec500783fb0f5fde287c88fd3b8b88804823a07a9dc360a15",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "raw-source-before",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/verify_ci_source.py",
+        "--kind",
+        "head",
+        "--expected-head",
+        "00ad9febdbdc614aac174415b843f939c59c3370",
+        "--output",
+        "/home/qq/chain-90ce-work/00ad9feb-global-v1/raw-source-before.json"
+      ],
+      "exit_code": 0,
+      "seconds": 16.453623908106238,
+      "stdout_sha256": "32dddfe239130e8590abe113dc772ac8d6338b9b01b004fc6dc30b03d6697657",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "migration",
+      "argv": [
+        "python3",
+        "-B",
+        "hia/tools/check_migration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3143770885653794,
+      "stdout_sha256": "b54184f96ab68ba9d5182958bfa36b6f56ee12556062dfa826f6e1f92d97d88c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "repository",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/check_repository.py"
+      ],
+      "exit_code": 0,
+      "seconds": 8.000409271102399,
+      "stdout_sha256": "411b2383158a4e1befdcb1ea58a337450a4c52e9942cf9cfe3abdab648ec2d5d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pq-current-corpus",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/check_pq_research_integration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5150247160345316,
+      "stdout_sha256": "dd4704f6aa7af122fc2f599c54886115adf47d6c271a72217b06474ff833675f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ci-and-inventory",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_consumer_source_v2",
+        "hia.tests.test_worker_private_main_split_v2",
+        "hia.tests.test_component_partition.ComponentPartitions.test_worker_journal_transactions_keep_ci_ownership_and_evidence",
+        "hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines",
+        "hia.tests.test_component_partition.ComponentReadback.test_all_37_artifacts_require_the_complete_snapshot_execution",
+        "hia.tests.test_migration_inventory"
+      ],
+      "exit_code": 0,
+      "seconds": 4.732303717173636,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b6e3ee582024d7a365817a9f62e32a356ccc4dbd9280924f18f24605a508f68b"
+    },
+    {
+      "name": "source-integrity",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_ci_source_integrity.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.8733607097528875,
+      "stdout_sha256": "935643f08044b8af0caa88afb31ea99d0372b8d2d678d7c7c7a75ff1ecb83440",
+      "stderr_sha256": "1e6dd0c1c46d5fb0651043fe443b533086c15696315e59b0e9bced9cee3a479a"
+    },
+    {
+      "name": "raw-source-after",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/verify_ci_source.py",
+        "--kind",
+        "head",
+        "--expected-head",
+        "00ad9febdbdc614aac174415b843f939c59c3370",
+        "--output",
+        "/home/qq/chain-90ce-work/00ad9feb-global-v1/raw-source-after.json"
+      ],
+      "exit_code": 0,
+      "seconds": 9.237279556225985,
+      "stdout_sha256": "32dddfe239130e8590abe113dc772ac8d6338b9b01b004fc6dc30b03d6697657",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "manual_continuation": {
+    "all_three_new_operations_share_actual_custodian": true,
+    "arbitrary_allocator_equivalence": false,
+    "clock_replayed": false,
+    "complete_original_function_pairs": 52,
+    "complete_raw_typed_continuations": true,
+    "fresh_processes": 86,
+    "frozen_automatic_poison_factory_timing_closed": false,
+    "head": "00ad9febdbdc614aac174415b843f939c59c3370",
+    "legacy_entries_use_rust_custodian": false,
+    "native_file_then_rust_guard_then_typed_outer_cleanup": true,
+    "original_body_modified": false,
+    "paired_histories": 43,
+    "production_activation": false,
+    "ptrace_used": false,
+    "raw_typed_error_factories_precede_cleanup": true,
+    "schema": "trnm.worker-private-manual-continuation-qualification.v4",
+    "scope": "Complete raw/typed continuations sharing the real automatic Rust custodian",
+    "source_unchanged": true,
+    "status": "PASS",
+    "typed_clock_precedes_parent_and_guard": true,
+    "typed_templates_precede_actual_clock": true,
+    "whole_worker_native": false,
+    "native": {
+      "bytes": 1397952,
+      "sha256": "676226a6498e15007a3886e7d627a45df1eb6e7df64939a6e7c96c732b2838ff"
+    },
+    "original": {
+      "bytes": 672040,
+      "sha256": "7f77a8f50e1958ee9a40ef290e9b29e717bee3ff91223375912c15f12c9b9b74"
+    },
+    "ownership_compile_fail_controls": [
+      {
+        "case": "clone",
+        "diagnostic": "E0599",
+        "rejected": true,
+        "source": {
+          "bytes": 543,
+          "sha256": "dea2c55a22b533eded7f1086e380e9fc4863e6454cfcbedaf3d76a1f9cf10416"
+        }
+      },
+      {
+        "case": "send",
+        "diagnostic": "E0277",
+        "rejected": true,
+        "source": {
+          "bytes": 575,
+          "sha256": "d40e33593a8efa5f4b2f18f639e1443cf8c9e4928cab6dcac29e781379a02f5f"
+        }
+      },
+      {
+        "case": "failure-send",
+        "diagnostic": "E0277",
+        "rejected": true,
+        "source": {
+          "bytes": 590,
+          "sha256": "604e1caeef3e170fa65f9dc9d7d1c8af332a9b16f05c55326ee3e76a7881b2a5"
+        }
+      },
+      {
+        "case": "failure-sync",
+        "diagnostic": "E0277",
+        "rejected": true,
+        "source": {
+          "bytes": 590,
+          "sha256": "293154bbf16c2c542cb8466947bb0f0e3d9229ed169ec6e3e6ade815b68fd062"
+        }
+      },
+      {
+        "case": "borrow-release",
+        "diagnostic": "E0505",
+        "rejected": true,
+        "source": {
+          "bytes": 585,
+          "sha256": "dde0af8527f1fa4887f31a7c586e824bc904cbc0257a0137c35bb0d213a74870"
+        }
+      },
+      {
+        "case": "file-borrow-release",
+        "diagnostic": "E0505",
+        "rejected": true,
+        "source": {
+          "bytes": 603,
+          "sha256": "b2b7cbc86d235d6396cdbfe622c6829cfba0658d52e6fc7181845d121fd36688"
+        }
+      },
+      {
+        "case": "forge-failure",
+        "diagnostic": "E0451",
+        "rejected": true,
+        "source": {
+          "bytes": 569,
+          "sha256": "6c4787b1ecf34488068f25f0c690eb439408da1918baaf3e2e6ed35df465db9f"
+        }
+      },
+      {
+        "case": "reconstruct-owner",
+        "diagnostic": "E0509",
+        "rejected": true,
+        "source": {
+          "bytes": 547,
+          "sha256": "3953159770c16907f8d816c814d7b0c329dfcfaf76252ab939703792d912c580"
+        }
+      },
+      {
+        "case": "private-token",
+        "diagnostic": "E0616",
+        "rejected": true,
+        "source": {
+          "bytes": 539,
+          "sha256": "460d5c4ca4f0b8f007f89d10f67d2adf24f84075fb2fddfaff530c6aaba33a35"
+        }
+      },
+      {
+        "case": "reuse-consumed-clock",
+        "diagnostic": "E0382",
+        "rejected": true,
+        "source": {
+          "bytes": 574,
+          "sha256": "efae2579fb8c8d25ee78fdae4645a59c2f599a3b1c3c49cfc7e0c44a7d60354a"
+        }
+      },
+      {
+        "case": "poison-send",
+        "diagnostic": "E0277",
+        "rejected": true,
+        "source": {
+          "bytes": 589,
+          "sha256": "4303637069a26658038514384c8e9c275467a84cc2a8f0f14b046019dda2b0b4"
+        }
+      },
+      {
+        "case": "poison-sync",
+        "diagnostic": "E0277",
+        "rejected": true,
+        "source": {
+          "bytes": 589,
+          "sha256": "969ba2bebc5e4936bdb257a8bcfa309d4c5b19c7b7a913fcefb4d89bfbfb7332"
+        }
+      },
+      {
+        "case": "poison-borrow-release",
+        "diagnostic": "E0505",
+        "rejected": true,
+        "source": {
+          "bytes": 603,
+          "sha256": "84e113f60caf60dddd1125ffa863ceae7fecef1afeb0fde8de5ebfca9d934e65"
+        }
+      },
+      {
+        "case": "forge-poison",
+        "diagnostic": "E0451",
+        "rejected": true,
+        "source": {
+          "bytes": 568,
+          "sha256": "06c81b415eef01a5902a92f16c18cc9f82dcba740747e2c327f04fc33599b875"
+        }
+      }
+    ],
+    "c_abi_controls": [
+      {
+        "artifact": {
+          "bytes": 16632,
+          "sha256": "460093fa5997826e52220b6762dada7465e23ea8e318a08b25af940c33965f40"
+        },
+        "language": "c11",
+        "result": {
+          "controls": 22,
+          "native_context_acquired": false,
+          "rust_clock_called": false,
+          "status": "PASS"
+        }
+      },
+      {
+        "artifact": {
+          "bytes": 16632,
+          "sha256": "460093fa5997826e52220b6762dada7465e23ea8e318a08b25af940c33965f40"
+        },
+        "language": "cxx17",
+        "result": {
+          "controls": 22,
+          "native_context_acquired": false,
+          "rust_clock_called": false,
+          "status": "PASS"
+        }
+      }
+    ],
+    "actual_poison_guard_factory_observation": {
+      "all_allocation_sequences_equal": false,
+      "compiler": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      },
+      "frozen_automatic_error_allocation_guard_equal": false,
+      "observations": {
+        "native": {
+          "lock_states": {
+            "0": "Uninitialized",
+            "1": "Available",
+            "2": "Held",
+            "3": "PoisonedAvailable"
+          },
+          "observations": [
+            {
+              "clock_calls": 0,
+              "error": "submission owner lock poisoned",
+              "events": [
+                {
+                  "bytes": 1,
+                  "lock_state": 2,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 72,
+                  "lock_state": 2,
+                  "poisoned": true
+                }
+              ],
+              "journal_exists": false,
+              "operation": "raw",
+              "owner_poisoned_after": true
+            },
+            {
+              "clock_calls": 1,
+              "error": "submission owner lock poisoned",
+              "events": [
+                {
+                  "bytes": 255,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 72,
+                  "lock_state": 2,
+                  "poisoned": true
+                }
+              ],
+              "journal_exists": false,
+              "operation": "typed",
+              "owner_poisoned_after": true
+            },
+            {
+              "clock_calls": 0,
+              "error": "submission owner lock poisoned",
+              "events": [
+                {
+                  "bytes": 191,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 72,
+                  "lock_state": 3,
+                  "poisoned": true
+                }
+              ],
+              "journal_exists": false,
+              "operation": "automatic",
+              "owner_poisoned_after": true
+            }
+          ],
+          "original_body_modified": false,
+          "ptrace": false,
+          "role": "native"
+        },
+        "original": {
+          "lock_states": {
+            "0": "Uninitialized",
+            "1": "Available",
+            "2": "Held",
+            "3": "PoisonedAvailable"
+          },
+          "observations": [
+            {
+              "clock_calls": 0,
+              "error": "submission owner lock poisoned",
+              "events": [
+                {
+                  "bytes": 1,
+                  "lock_state": 2,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 72,
+                  "lock_state": 2,
+                  "poisoned": true
+                }
+              ],
+              "journal_exists": false,
+              "operation": "raw",
+              "owner_poisoned_after": true
+            },
+            {
+              "clock_calls": 1,
+              "error": "submission owner lock poisoned",
+              "events": [
+                {
+                  "bytes": 15,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 64,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 60,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 120,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 64,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 64,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 58,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 116,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 232,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 15,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 64,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 64,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 64,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 128,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 256,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 512,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 1024,
+                  "lock_state": 3,
+                  "poisoned": true
+                },
+                {
+                  "bytes": 72,
+                  "lock_state": 2,
+                  "poisoned": true
+                }
+              ],
+              "journal_exists": false,
+              "operation": "typed",
+              "owner_poisoned_after": true
+            },
+            {
+              "clock_calls": 0,
+              "error": "submission owner lock poisoned",
+              "events": [
+                {
+                  "bytes": 72,
+                  "lock_state": 2,
+                  "poisoned": true
+                }
+              ],
+              "journal_exists": false,
+              "operation": "automatic",
+              "owner_poisoned_after": true
+            }
+          ],
+          "original_body_modified": false,
+          "ptrace": false,
+          "role": "original"
+        }
+      },
+      "observer": {
+        "bytes": 799128,
+        "sha256": "b7daf4c460cb8aae15fec7adb1a0686ac3868565bb67d7b7af61e22a9378583a"
+      },
+      "raw_typed_genuine_error_allocation_guard_equal": true,
+      "source": {
+        "bytes": 29530,
+        "sha256": "30ab7f22ed82d9a054cda0211c6a6b917536b8c2977f87a09a054578470d590d"
+      },
+      "status": "OBSERVED"
+    }
+  },
+  "manual_pending_errors": {
+    "actual_failure_and_poisoned_owner_loans_borrow_live_pending": true,
+    "allocator_failure_and_allocation_timing_equivalence": false,
+    "borrowed_manual_error_factories_implemented_here": true,
+    "clock_poisoning_qualified_by_this_gate": false,
+    "command_count": 26,
+    "complete_backtrace_positions_equal": false,
+    "full_original_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "original_error_types_and_chains_equal": true,
+    "owned_errors_survive_actual_release": true,
+    "poison_error_allocation_events_counted_here": false,
+    "poison_error_guard_held_during_factory": true,
+    "production_activation": false,
+    "projected_lock_sha256": "2683da726cd071d305a572873875d0f7d02f71155c147b9c931b35b4fee33bb5",
+    "ptrace_invoked": false,
+    "raw_typed_continuation_implemented_here": false,
+    "schema": "trnm.worker-private-live-manual-pending-error-bridge.v1",
+    "source_unchanged": true,
+    "static_worker_dispatch_changed": false,
+    "status": "PASS",
+    "strict_clippy": true,
+    "worker_consumer_selected": false,
+    "execution": {
+      "complete_roster_executed": true,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_names": [],
+      "passed": 15,
+      "status": "PASS",
+      "summary": [
+        [
+          "ok",
+          "15",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "timed_out": false
+    },
+    "observations": {
+      "actual_nonfailure_phase_controls": 5,
+      "allocator_event_count_observed_by_this_gate": false,
+      "complete_original_native_normal_error_pairs": 54,
+      "copied_status_stage_refusals": 323,
+      "forged_live_pending_views": 0,
+      "io_pairs": 32,
+      "lifetime_histories": 4,
+      "literal_domain_pairs": 22,
+      "original_clock_error_history_executed_by_this_gate": false,
+      "path_replacement_domain_and_native_zero_write_eof_not_executed": true,
+      "poison_setup_is_real_guard_unwind_primitive_control": true,
+      "poisoned_owner_fresh_processes": 1,
+      "separate_poisoned_owner_original_error_pairs": 2,
+      "separate_standard_constructor_controls": 3,
+      "shared_owner_followup_success_pairs": 4
+    }
+  }
+}

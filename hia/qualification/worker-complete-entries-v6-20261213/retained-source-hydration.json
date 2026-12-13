@@ -1,0 +1,177 @@
+{
+  "status": "HYDRATED",
+  "normal_git_checkout": true,
+  "pending_source_bytes_preserved": 21,
+  "original_migration_checker_unchanged": true,
+  "prior_registration_attempt_remains_fail": true,
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.031091634184122086,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "d10abdaa425840447520ec06d077696e05f6071faccf6b11078d92a94cbf7970"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "worktree-status-before",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "seconds": 0.021810312755405903,
+      "stdout": {
+        "bytes": 909,
+        "sha256": "67a55620aa10f2696568070bfb2819b3b7ed31b210c8fe52606630c6fa30a9ba"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "parents-before",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "MERGE_HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0020265942439436913,
+      "stdout": {
+        "bytes": 82,
+        "sha256": "c73b6aabbe78c6171019b15e44ddbfdb7cee739eddacc1e918316db7bdbcdef9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "normal-full-worktree-hydration",
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "disable"
+      ],
+      "exit_code": 0,
+      "seconds": 28.89312185999006,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "worktree-status-after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "seconds": 0.07616505492478609,
+      "stdout": {
+        "bytes": 909,
+        "sha256": "67a55620aa10f2696568070bfb2819b3b7ed31b210c8fe52606630c6fa30a9ba"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "parents-after",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "MERGE_HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0020136269740760326,
+      "stdout": {
+        "bytes": 82,
+        "sha256": "c73b6aabbe78c6171019b15e44ddbfdb7cee739eddacc1e918316db7bdbcdef9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "migration",
+      "argv": [
+        "python3",
+        "-B",
+        "hia/tools/check_migration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3109144880436361,
+      "stdout": {
+        "bytes": 685,
+        "sha256": "b54184f96ab68ba9d5182958bfa36b6f56ee12556062dfa826f6e1f92d97d88c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "ci-partition",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_component_partition.ComponentPartitions.test_worker_journal_transactions_keep_ci_ownership_and_evidence",
+        "hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines",
+        "hia.tests.test_component_partition.ComponentReadback.test_all_37_artifacts_require_the_complete_snapshot_execution"
+      ],
+      "exit_code": 0,
+      "seconds": 4.872597910929471,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 662,
+        "sha256": "6b717546d83f3351deddd7a87e738f03ab59cd82aadf714b049af5bd36a09217"
+      }
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.029302699957042933,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

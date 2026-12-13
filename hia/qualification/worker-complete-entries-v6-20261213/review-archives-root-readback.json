@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "archives": [
+    {
+      "role": "automatic-v5",
+      "bytes": 456980,
+      "sha256": "93a86e785e87185d2f9547211620e6c4dc14724212660dabd82e41bbb86bb8fd",
+      "payloads": 818,
+      "members": 819,
+      "payload_bytes": 18405984,
+      "all_payload_bytes_modes_sha256_reverified": true,
+      "complete_archive_proof": {
+        "all_member_bytes_modes_and_links_verified": true,
+        "archive": "/home/qq/chain-90ce-work/validation/automatic-continuation-v5-handoff-v2/automatic-continuation-v5-complete-evidence.tar.xz",
+        "bytes": 62365836,
+        "hardlinks": 0,
+        "manifest_sha256": "8ac39a1e386e327205db69a5c2e22e7122e4a77d805a13d23128fb21d212f4f1",
+        "members": 12285,
+        "omitted_reproducible_directories": [
+          "target",
+          "__pycache__"
+        ],
+        "raw_file_bytes": 1176921166,
+        "sha256": "cbbfab182418cc666158f847c5ba7ec553a27403e8a7884488284e4f0f74637f",
+        "source_inputs_unchanged": true,
+        "symlinks": 4
+      }
+    },
+    {
+      "role": "facade-v6",
+      "bytes": 256020,
+      "sha256": "b68c7aad81b64ec13c75eb29901070828ba10fadfdd840f5ed6d5f14ffaac268",
+      "payloads": 826,
+      "members": 827,
+      "payload_bytes": 14848839,
+      "all_payload_bytes_modes_sha256_reverified": true,
+      "complete_archive_proof": {
+        "all_member_bytes_modes_and_links_verified": true,
+        "archive": "/home/qq/chain-90ce-work/validation/submission-facade-v6-handoff-v1/submission-facade-v6-complete-evidence.tar.xz",
+        "bytes": 28802076,
+        "hardlinks": 4,
+        "manifest_sha256": "b4663707ffd032d861b954f0e160c7cb70fd1928ba0993f637fe3a6a2a2fc0ee",
+        "members": 6287,
+        "omitted_reproducible_directories": [
+          "target",
+          "__pycache__"
+        ],
+        "raw_file_bytes": 2178613705,
+        "sha256": "4561166686f04689588d82f204a8da4a59d7642c74224b7ce81c829148dc8d9b",
+        "source_inputs_unchanged": true,
+        "symlinks": 6
+      }
+    }
+  ]
+}

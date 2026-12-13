@@ -1,0 +1,176 @@
+{
+  "status": "MATERIALIZED",
+  "generated": {
+    "private_owner_bridge_source.json": {
+      "before": {
+        "bytes": 160442,
+        "sha256": "5bd04decb9c56c7772e5e595f5a2748aea3bb9b4d08773bb91f7c6976b478ed2"
+      },
+      "after": {
+        "bytes": 160442,
+        "sha256": "184fd4ec88955e0fdff202bfb9a1dd381e0ed6efd48680cbbd46d6a7f577d8a6"
+      }
+    },
+    "private_owner_bridge_binding.rs": {
+      "before": {
+        "bytes": 51558,
+        "sha256": "ce8cf65ffda0c490454113e40f59010c82d88aa02e3171f0d7f88bcea9083c5c"
+      },
+      "after": {
+        "bytes": 51558,
+        "sha256": "10b9fb679d1570cdc1d746ef0004b14d991edcc64109c2fb212992e7edc167b3"
+      }
+    },
+    "private_owner_bridge_selfhost.hex": {
+      "before": {
+        "bytes": 2785018,
+        "sha256": "250257f753f3b6710ce7ab1f7188b13d1c521193d3053f4c11d1695a988385c8"
+      },
+      "after": {
+        "bytes": 2785018,
+        "sha256": "250257f753f3b6710ce7ab1f7188b13d1c521193d3053f4c11d1695a988385c8"
+      }
+    },
+    "private_owner_bridge_sections.ld": {
+      "before": {
+        "bytes": 438,
+        "sha256": "ba9a82f18df0a81ce8c3072dff1b560b1c14c704779dc6a39f395366387e0894"
+      },
+      "after": {
+        "bytes": 438,
+        "sha256": "ba9a82f18df0a81ce8c3072dff1b560b1c14c704779dc6a39f395366387e0894"
+      }
+    }
+  },
+  "review_archives": [
+    {
+      "role": "automatic-v5",
+      "bytes": 456980,
+      "sha256": "93a86e785e87185d2f9547211620e6c4dc14724212660dabd82e41bbb86bb8fd",
+      "payloads": 818,
+      "members": 819,
+      "payload_bytes": 18405984,
+      "all_payload_bytes_modes_sha256_reverified": true,
+      "complete_archive_proof": {
+        "all_member_bytes_modes_and_links_verified": true,
+        "archive": "/home/qq/chain-90ce-work/validation/automatic-continuation-v5-handoff-v2/automatic-continuation-v5-complete-evidence.tar.xz",
+        "bytes": 62365836,
+        "hardlinks": 0,
+        "manifest_sha256": "8ac39a1e386e327205db69a5c2e22e7122e4a77d805a13d23128fb21d212f4f1",
+        "members": 12285,
+        "omitted_reproducible_directories": [
+          "target",
+          "__pycache__"
+        ],
+        "raw_file_bytes": 1176921166,
+        "sha256": "cbbfab182418cc666158f847c5ba7ec553a27403e8a7884488284e4f0f74637f",
+        "source_inputs_unchanged": true,
+        "symlinks": 4
+      }
+    },
+    {
+      "role": "facade-v6",
+      "bytes": 256020,
+      "sha256": "b68c7aad81b64ec13c75eb29901070828ba10fadfdd840f5ed6d5f14ffaac268",
+      "payloads": 826,
+      "members": 827,
+      "payload_bytes": 14848839,
+      "all_payload_bytes_modes_sha256_reverified": true,
+      "complete_archive_proof": {
+        "all_member_bytes_modes_and_links_verified": true,
+        "archive": "/home/qq/chain-90ce-work/validation/submission-facade-v6-handoff-v1/submission-facade-v6-complete-evidence.tar.xz",
+        "bytes": 28802076,
+        "hardlinks": 4,
+        "manifest_sha256": "b4663707ffd032d861b954f0e160c7cb70fd1928ba0993f637fe3a6a2a2fc0ee",
+        "members": 6287,
+        "omitted_reproducible_directories": [
+          "target",
+          "__pycache__"
+        ],
+        "raw_file_bytes": 2178613705,
+        "sha256": "4561166686f04689588d82f204a8da4a59d7642c74224b7ce81c829148dc8d9b",
+        "source_inputs_unchanged": true,
+        "symlinks": 6
+      }
+    }
+  ],
+  "evidence_files": 24,
+  "sole_plan_and_readme_pending": true,
+  "pq_plan_and_generator_pins_pending": true,
+  "whole_chain_native": false,
+  "production_activation": false,
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03333656629547477,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "d10abdaa425840447520ec06d077696e05f6071faccf6b11078d92a94cbf7970"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "parents",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "MERGE_HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0007783290930092335,
+      "stdout": {
+        "bytes": 82,
+        "sha256": "c73b6aabbe78c6171019b15e44ddbfdb7cee739eddacc1e918316db7bdbcdef9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "refresh-inventory",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/refresh_distributed_source_inventory.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.21223887195810676,
+      "stdout": {
+        "bytes": 35,
+        "sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06140910414978862,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

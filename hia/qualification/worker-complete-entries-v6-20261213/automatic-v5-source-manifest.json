@@ -1,0 +1,68 @@
+{
+  "automatic_v3_manual_v4_frozen": true,
+  "base_commit": "fe3c47f0979d2b1a0f0c1c643464d387ca905438",
+  "external_factories": {
+    "hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs": {
+      "bytes": 1607,
+      "mode": 384,
+      "sha256": "42c078ae830a748643e52398c18dcb8a9ebb8882d340dafbd29bb2b818476e44"
+    },
+    "hia/platform/worker_private_manual_pending_error_bridge/adapter.rs": {
+      "bytes": 6990,
+      "mode": 384,
+      "sha256": "a4ae3d08b3fc818be59b3a1c0db8a28f90d5d3bba1eb728f3da66762b224cd98"
+    },
+    "hia/platform/worker_private_pending_error_bridge/adapter.rs": {
+      "bytes": 12847,
+      "mode": 384,
+      "sha256": "d55def495ed8b034adf5afc10879c0cc0a4010d2aeb37500f5150a1e691d9c25"
+    }
+  },
+  "source_files": {
+    "hia/platform/worker_private_automatic_continuation_v5/README.md": {
+      "bytes": 4914,
+      "mode": 384,
+      "sha256": "ddaf9292fafd3aa9cbcdf23c64342290540c64be617ba982bae24e5adad132c4"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/build.py": {
+      "bytes": 2772,
+      "mode": 384,
+      "sha256": "3aa5bccfa1dccaf5ec374118fae80530ec24678686a92922db4cf5f8c53207d1"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/compose.py": {
+      "bytes": 667,
+      "mode": 384,
+      "sha256": "899d5f666c8edc240aee85a2f163d994439c29d94fd795f5e957a3745ec39930"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/derive.py": {
+      "bytes": 5058,
+      "mode": 384,
+      "sha256": "804c7ec4bee93b83fa7e85a54be47b51ad58614708d6ff0037bc867df1dc1515"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/poison_observation.rs": {
+      "bytes": 8721,
+      "mode": 384,
+      "sha256": "0b3ba14e64d7033e584d6496a4b1125e597357a5231aad8ac57a7170a3e435b3"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/qualification.rs": {
+      "bytes": 22385,
+      "mode": 384,
+      "sha256": "c54ca9fd0103042ffe029e562aaa8ced0e9cf948d50f9766bd21f4b89713b208"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/qualify.py": {
+      "bytes": 37522,
+      "mode": 384,
+      "sha256": "878ef62f5f291b4649dffe680af9d31cb8874e78c071ef074ecfaaa7add0a049"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/rust_boundary.rs": {
+      "bytes": 16237,
+      "mode": 384,
+      "sha256": "8e33cec70a4749e8fe74191652d7964c0b1154541925353bdda445597f1ac7b7"
+    },
+    "hia/tests/test_worker_private_automatic_continuation_v5.py": {
+      "bytes": 1983,
+      "mode": 384,
+      "sha256": "a0fb292c2af9ac3011ed04b3cbe0ffb37c9e034b3e769c19c990795ef5832efa"
+    }
+  }
+}

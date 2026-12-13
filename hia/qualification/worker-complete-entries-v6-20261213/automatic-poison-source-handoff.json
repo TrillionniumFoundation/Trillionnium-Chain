@@ -1,0 +1,1206 @@
+{
+  "bundle": {
+    "bytes": 17425,
+    "path": "/home/qq/chain-90ce-work/automatic-poison-error-v5/handoff-v1/automatic-poison-factory.bundle",
+    "sha256": "a43f2edf2a3789418e699d5d24b56bf344a3047c117fa05e5805f315b9903a06"
+  },
+  "command_count": 26,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/000-preflight",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "preflight",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 170,
+        "sha256": "3485ea3af1f5a5eb9e8169bdafb155ff3e17b277616b503f65e182c278d7002e"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.16768451919779181
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/001-actual-head",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "actual-head",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "sha256": "02f382cc8830cbf1249a21464799972f96c4d80d0c3beb2ac8ef03aea5fe2671"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.12215504935011268
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/002-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.26937388302758336
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/003-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 60,
+        "sha256": "b2c86c3163ef9532125d4eafaeb5fa8fa62887e0a740bf6dd8900434003f725b"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.13691257638856769
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/004-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "wall_seconds": 0.17715306393802166
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "906e6320803fc3218f0f3b87de4d1c714873b2c4:trillionnium"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/005-frozen-tree",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "frozen-tree",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "d22a3a7f2ed0ef6d7fb457a99dd83880c4cf52b9b34498a5e320d00370cd82b6"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.17096293065696955
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "ls-tree",
+        "-r",
+        "-z",
+        "906e6320803fc3218f0f3b87de4d1c714873b2c4",
+        "--",
+        "trillionnium/crates/trnm-worker-agent",
+        "trillionnium/crates/trnm-types",
+        "trillionnium/Cargo.toml",
+        "trillionnium/Cargo.lock"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/006-frozen-sources",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "frozen-sources",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 39073,
+        "sha256": "3725d5b1871b54c05718ea28d77b191e0b8155346b61e090845f64db955eba55"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.13969774404540658
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_private_automatic_continuation_v5.build",
+        "--output",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/native"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/007-actual-continuation-build",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "actual-continuation-build",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 253,
+        "sha256": "0f982a5209f98d5a2d544bdf7089b58feb2ca45e4518adc31ea04ab6dc076a39"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 12.616176560055465
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--format-version=1",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project/Cargo.toml"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/008-locked-metadata",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "locked-metadata",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 168651,
+        "sha256": "1083cb342e88b2d62eb123a589becf5ebc9d16e2f0e0ee661caadc121db253fe"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.4231138429604471
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/target-r1",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/009-unselected-build",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "unselected-build",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1075,
+        "sha256": "65d55b9aac5017d6044afb1b3c8f3b563dd63f3c0069ede4d57f2fa47cc3c78a"
+      },
+      "stdout": {
+        "bytes": 41507,
+        "sha256": "329c42144030f1b4174e894697e7973b4e91e4eefb85a74fb31b7c051e80fc36"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 5.2403835486620665
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/target-r1/debug/deps/trnm_worker_private_automatic_poison_error_qualification-3c63190dc38c11ea",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/010-unselected-list",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "unselected-list",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.1093345913104713
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/target-r1",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/011-selected-build",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "selected-build",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 207,
+        "sha256": "f2c98f7087605d54a064172eececa380ef7986d10861b2b942f4233361635999"
+      },
+      "stdout": {
+        "bytes": 41645,
+        "sha256": "ee267fd5bf005f28e4f14ce736b1e5b610feb6e4d4d2cb9e2ea681c7fe550d6b"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.7704200609587133
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/target-r1/debug/deps/trnm_worker_private_automatic_poison_error_qualification-3c63190dc38c11ea",
+        "--list",
+        "--format=terse"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/012-selected-list",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "selected-list",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1892,
+        "sha256": "aa711f47f6690eeba4e908a09faa0edd5c721a0065463e0912d087829dabd65b"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.10594296595081687
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/target-r1/debug/deps/trnm_worker_private_automatic_poison_error_qualification-3c63190dc38c11ea",
+        "--test-threads=1",
+        "--format=pretty"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5/trillionnium/crates/trnm-worker-agent",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/013-live-pending-errors-run",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "live-pending-errors-run",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2141,
+        "sha256": "2d08b7226296df1920541dd5e10e5c4c772f5445309cc6f4ed40d0971d4ab08d"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 118.71422381233424
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/target-r1",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/project",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/014-strict-selected-clippy",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "strict-selected-clippy",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 799,
+        "sha256": "f6a7a0a0709a88b003b4c49a46a2785a2a0c2d3a2e0b938d2e364ae41a959ce0"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 2.179236226249486
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_drop.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_drop.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/015-failure_drop",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_drop",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1645,
+        "sha256": "4cce27ae0171269bd9f2c5013069cb5415f348b3e3b14fcf6b163503037be4dc"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.21918778494000435
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_send.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_send.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/016-failure_send",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_send",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 7158,
+        "sha256": "b2d3463d63fbda5c034f75ad996e0de136ca4f344af7ae35114092ea45b8b7ae"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.2192255430854857
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_sync.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_sync.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/017-failure_sync",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_sync",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 5721,
+        "sha256": "c0faa556b43b86421e3861e9ba7f7d4d9191080596586b00fdcafc2036f62140"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.21982487104833126
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_clone.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_clone.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/018-failure_clone",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_clone",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 992,
+        "sha256": "87927acef0a756ea519567d67c3a55d36dddefdde3559d17ecb0af0867847739"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.23343648295849562
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_forge.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/failure_forge.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/019-failure_forge",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "failure_forge",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 970,
+        "sha256": "5f46a4be3b208c9554691748497a93952de67a19cd24701bd46f102bf6706255"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.21949105011299253
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_drop.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_drop.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/020-poisoned_drop",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_drop",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1662,
+        "sha256": "4a2054b402795fc47e7f03c50583c79e41be74f9375acb44d7186743f4ccd9be"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22245355928316712
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_send.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_send.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/021-poisoned_send",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_send",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 7155,
+        "sha256": "de9def6794c62e1c3d66706ab7c21266bc0ee443c6a1d3a634987376bb4537d1"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22315619001165032
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_sync.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_sync.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/022-poisoned_sync",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_sync",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 5715,
+        "sha256": "b7fd1baa75e83f916739f212058aae0d3c3e8ae53dac645fb0cfd1d60904cddc"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.2215668368153274
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_clone.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_clone.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/023-poisoned_clone",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_clone",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 989,
+        "sha256": "cc6a3b94bf3f15874dd58e45e57e35bd875a01b0d91d8a8c08eb3060b83ca872"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.22391609009355307
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_forge.rs",
+        "-o",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/ownership-controls/poisoned_forge.rmeta"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/024-poisoned_forge",
+      "exit_code": 1,
+      "launch_error": null,
+      "name": "poisoned_forge",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 971,
+        "sha256": "8a1eadb6a5b3943984552ccafdc404aafda4b283c988ced85922dea3afc9d81c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.2248120317235589
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition=2021",
+        "--check",
+        "--config",
+        "skip_children=true",
+        "/home/qq/chain-90ce-automatic-poison-error-v5/hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs",
+        "/home/qq/chain-90ce-automatic-poison-error-v5/hia/platform/worker_private_automatic_poison_error_bridge/adapter_tests.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-automatic-poison-error-v5",
+      "directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/commands/025-mapper-rustfmt",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "mapper-rustfmt",
+      "selected_task_lock_profile": null,
+      "source_after": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_before": {
+        "bytes": 74222,
+        "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+      },
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "wall_seconds": 0.13859885511919856
+    }
+  ],
+  "execution": {
+    "complete_roster_executed": true,
+    "exit_code": 0,
+    "failed": 0,
+    "failed_names": [],
+    "passed": 22,
+    "status": "PASS",
+    "summary": [
+      [
+        "ok",
+        "22",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "timed_out": false
+  },
+  "failed_or_unknown_gate_attempts": [],
+  "files": {
+    "hia/platform/worker_private_automatic_poison_error_bridge/README.md": {
+      "bytes": 5386,
+      "sha256": "fa7786157b724b9b8e766dd02374070ced568b8bc35ffe8a6825f20f0bee8254"
+    },
+    "hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs": {
+      "bytes": 1607,
+      "sha256": "42c078ae830a748643e52398c18dcb8a9ebb8882d340dafbd29bb2b818476e44"
+    },
+    "hia/platform/worker_private_automatic_poison_error_bridge/adapter_tests.rs": {
+      "bytes": 9322,
+      "sha256": "1c2fc4a35d88423d67e1f8425a8b64ab3a262ae04dbd4e4cbf738f3d9171a5b0"
+    },
+    "hia/platform/worker_private_automatic_poison_error_bridge/derive.py": {
+      "bytes": 2444,
+      "sha256": "9831f073edfe4ae2b5c50c6097a3da24592aa8457ed57614fd187cdbba97eee2"
+    },
+    "hia/platform/worker_private_automatic_poison_error_bridge/qualify.py": {
+      "bytes": 28461,
+      "sha256": "a94f6eafebcceae84bb91cee37e475eb0f84d1116f3b804df45d7fe382477ff9"
+    },
+    "hia/tests/test_worker_private_automatic_poison_error_bridge.py": {
+      "bytes": 1067,
+      "sha256": "7c2508b0e7263e8ce4ec932fd0baeb6847011c0294500165c17a98bac12f8aae"
+    }
+  },
+  "gate_captured_before_commit": true,
+  "head": "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af",
+  "library_saved": false,
+  "native_artifact": {
+    "bytes": 1397952,
+    "sha256": "676226a6498e15007a3886e7d627a45df1eb6e7df64939a6e7c96c732b2838ff"
+  },
+  "normal_test_derivation": {
+    "derived_tests": {
+      "bytes": 43223,
+      "sha256": "fad3c746507d837bb560fba4bc8da81bb1bbc622b555e034cc6865a3f54e030e"
+    },
+    "factory_bytes_modified": false,
+    "frozen_factory": {
+      "bytes": 12847,
+      "sha256": "d55def495ed8b034adf5afc10879c0cc0a4010d2aeb37500f5150a1e691d9c25"
+    },
+    "frozen_test_source": {
+      "bytes": 43220,
+      "sha256": "1f1c050431b3fbc189156080a4fcce2283b4d56956b2e82f745d315fda33d259"
+    },
+    "new_entry": ".prepare_automatic_v5(",
+    "old_entry": ".prepare_automatic(",
+    "original_business_functions_modified": false,
+    "original_test_source_modified": false,
+    "reviewed_test_entry_substitutions": 1
+  },
+  "observations": {
+    "allocator_event_count_observed_by_this_gate": false,
+    "complete_original_native_error_pairs": 17992,
+    "copied_diagnostic_refusals": 28,
+    "copied_status_refusals": 16,
+    "forged_live_pending_views": 0,
+    "io_pairs": 16,
+    "json": {
+      "all_corpus_rows_accounted": true,
+      "codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "complete_original_function_used": true,
+      "exclusions": 7452,
+      "pairs": 17298,
+      "same_live_pending": true,
+      "total": 24750
+    },
+    "lifetime_histories": 3,
+    "literal_domain_pairs": 28,
+    "original_clock_error_history_executed_by_this_gate": false,
+    "path_replacement_domains_and_native_zero_write_eof_not_executed": true,
+    "poison_setup_is_real_guard_unwind_primitive_control": true,
+    "poisoned_owner_fresh_processes": 1,
+    "separate_poisoned_owner_original_error_pairs": 3,
+    "separate_standard_constructor_controls": 3,
+    "utf8_pairs": 650
+  },
+  "ownership_compile_refusals": [
+    {
+      "expected_error": "E0505",
+      "name": "failure_drop",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 552,
+        "sha256": "2cede9cc01e68630cc53761d5ef0a7af2879d67e45ac3f599b6e2f4515b91c28"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "failure_send",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 581,
+        "sha256": "3fd7bcaa754780c1bc8be92ef36b10c0b2cf11342c9190b36f9e60dad974f981"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "failure_sync",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 570,
+        "sha256": "8798815937ad5d76567c50725325ce2e1af57f814a2fbbc670a1bd5c57140b88"
+      }
+    },
+    {
+      "expected_error": "E0599",
+      "name": "failure_clone",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 541,
+        "sha256": "f5d021fac615a19a5c3d287e0ddf0286bb32e3c407d07585a3742fb52e3a671b"
+      }
+    },
+    {
+      "expected_error": "E0451",
+      "name": "failure_forge",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 598,
+        "sha256": "ab43efd315e741ed389730a5a5c70613dc18e06a699fed39d185b482904c1a56"
+      }
+    },
+    {
+      "expected_error": "E0505",
+      "name": "poisoned_drop",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 570,
+        "sha256": "a5c92ef725d4cdfd7ef2ecc530f6197e728be36cefb857428f30a76e73a53ba3"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "poisoned_send",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 588,
+        "sha256": "26139eec4ead1fe5bac723bbf7661c2abd81605b82df82da55070d35da61fa0c"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "poisoned_sync",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 577,
+        "sha256": "e9d66a70837ead21c42835fd70cab8755f7376e4bdb5dccd01b7d106915cb04e"
+      }
+    },
+    {
+      "expected_error": "E0599",
+      "name": "poisoned_clone",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 548,
+        "sha256": "6d24bf2195c109b4280430f87bf77dd120ac5a44ce5e5b4bf3912ebaed829e23"
+      }
+    },
+    {
+      "expected_error": "E0451",
+      "name": "poisoned_forge",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 604,
+        "sha256": "f8e76e971231b94486dd5d64e73ba74da9b5ef510885be77160a6d03ea9e1c99"
+      }
+    }
+  ],
+  "parent": "b21583faaf238fc345db3ce389899c3aaa07defd",
+  "patch": {
+    "bytes": 50993,
+    "path": "/home/qq/chain-90ce-work/automatic-poison-error-v5/handoff-v1/automatic-poison-factory.patch",
+    "sha256": "368264c227fdd801b5254b298628ac6ece0cdbb404ef4417ec542a60985e4ec6"
+  },
+  "result": {
+    "bytes": 33631,
+    "path": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1/result.json",
+    "sha256": "ce2757b6ffd84e66edc2e7b49fc0052780e7df1ecc3f7bcff0bef2aaadd72e22"
+  },
+  "schema": "trnm.automatic-v5-poison-error-handoff.v1",
+  "source_after": {
+    "bytes": 74222,
+    "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+  },
+  "source_before": {
+    "bytes": 74222,
+    "sha256": "04cce3221689ca91ba59bc026e6b2a71e51a0d44e6d10c39b599f574ddec3078"
+  },
+  "source_count": 441,
+  "source_unchanged": true,
+  "strict_clippy": true,
+  "sum_command_wall_seconds": 143.70844067027792,
+  "tested_source_context": [
+    "b21583faaf238fc345db3ce389899c3aaa07defd",
+    "7f6a1ff6c99048f15201738b681e85876085d866"
+  ],
+  "tree": "47d3a2c93cd88007dd29c865b9cd13fedbec9cb1"
+}

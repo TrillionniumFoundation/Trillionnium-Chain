@@ -1879,6 +1879,9 @@ jobs:
           HIA_WORKER_PRIVATE_PENDING_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-pending-error-bridge
           HIA_WORKER_PRIVATE_MANUAL_CONTINUATION_V4_EVIDENCE: ${{ runner.temp }}/hia-observations/private-manual-continuation-v4
           HIA_WORKER_MANUAL_PENDING_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-manual-pending-error-bridge
+          HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V5_EVIDENCE: ${{ runner.temp }}/hia-observations/private-automatic-continuation-v5
+          HIA_AUTOMATIC_V5_POISON_ERROR_EVIDENCE: ${{ runner.temp }}/hia-observations/automatic-v5-poison-error
+          HIA_WORKER_PRIVATE_SUBMISSION_FACADE_V6_EVIDENCE: ${{ runner.temp }}/hia-observations/private-submission-facade-v6
           TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
@@ -8372,11 +8375,6 @@ jobs:
           (out / 'qualification-process.json').write_text(json.dumps(receipt, sort_keys=True, indent=2) + '\n')
           raise SystemExit(process.returncode)
           PY
-          # This one entry runs 29 compiler/emit stages; 77 original tests with
-          # zero filtered/ignored; adapter rustfmt --edition 2021; cargo fmt;
-          # --locked --offline --all-features --all-targets Clippy -D warnings;
-          # 792 observations and all 31 negative controls. It never skips a denied
-          # Unix socket, ptrace, fsync, test binary, compiler or original oracle.
       - name: Verify every current source byte after success or failure
         if: always()
         run: |

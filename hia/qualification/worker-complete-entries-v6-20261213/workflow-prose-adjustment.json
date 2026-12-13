@@ -1,0 +1,17 @@
+{
+  "removed_shell_comment_after_completed_heredoc": "          # This one entry runs 29 compiler/emit stages; 77 original tests with\n          # zero filtered/ignored; adapter rustfmt --edition 2021; cargo fmt;\n          # --locked --offline --all-features --all-targets Clippy -D warnings;\n          # 792 observations and all 31 negative controls. It never skips a denied\n          # Unix socket, ptrace, fsync, test binary, compiler or original oracle.\n",
+  "new_evidence_bindings": [
+    [
+      "HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V5_EVIDENCE",
+      "private-automatic-continuation-v5"
+    ],
+    [
+      "HIA_AUTOMATIC_V5_POISON_ERROR_EVIDENCE",
+      "automatic-v5-poison-error"
+    ]
+  ],
+  "workflow_bytes": 489779,
+  "original_executable_commands_changed": false,
+  "original_deadlines_changed": false,
+  "original_37_groups_changed": false
+}

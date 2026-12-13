@@ -1,3 +1,35 @@
+## 2026-12-13：automatic v5／完整三入口 façade v6 的独立资格与待整合边界
+
+**当前结论：已发布基线 `00ad9febdbdc614aac174415b843f939c59c3370` 的精确全局、原生及双域完整 Worker 门已通过；automatic v5、真实 poison factory、完整三入口 façade v6 已取得各自作者来源绑定的资格结果。根整合提交尚须单独记录最终 HEAD/tree、完整来源映射及实际门禁结果，不能把作者 PASS 提前归到该未来提交。** 本批证据目录为 [worker-complete-entries-v6-20261213](../../hia/qualification/worker-complete-entries-v6-20261213/README.md)。
+
+### 本批实现与作者结果
+
+- `worker_private_automatic_continuation_v5` 通过唯一、受检的 splice 派生冻结 v3 Rust 边界。真正的失败 `Mutex::lock` 返回值 `PoisonError<MutexGuard>` 保存在 Pending 的 `PoisonedHeld` 中；sealed loan 让真实 Anyhow poison error 在同一把 poisoned guard 尚持有时构造。该分支不取得 native File/context；原 native v3 协议、11 个 HIA 业务文本及 manual-v4 组合保持原样，共用实际 Rust custodian。作者上下文是 `fe3c47f0979d2b1a0f0c1c643464d387ca905438` 加捕获的新增源码、414 个实际输入，不能视为仅该 commit 的干净完整树。最终作者门 **28 histories / 37 完整原函数 pairs / 56 fresh history processes、14 个真实 ownership 编译拒绝**，另有一对独立 allocator observer，wrapper **42.246653 s PASS**。
+
+- `worker_private_automatic_poison_error_bridge` 仅接受真实借用的 failed-lock guard，保留普通错误工厂 `d55def49…` 原字节。广门派生测试工件只把原测试源中唯一 `.prepare_automatic(` 改为 `.prepare_automatic_v5(`，明确标记派生，不宣称工件仍是原测试原字节。作者门在 `b21583faaf238fc345db3ce389899c3aaa07defd`／tree `7f6a1ff6c99048f15201738b681e85876085d866` 加 captured additions 的 **441 输入**上执行；**22/22 Rust tests、17,992 正常完整 pairs、另列 3 poisoned-owner pairs、10 ownership refusals PASS**。17,992 = JSON 17,298 + UTF-8 650 + I/O 16 + literal 28；JSON 总 corpus 24,750 中另列 7,452 exclusions。28 copied-diagnostic / 16 copied-status refusals 和 3 个 std constructor controls 不冒充真实 native branch pairs。该 factory gate 的 poison 来自真实 guard-unwind primitive，不冒称它执行原 clock-error history 或观测 allocator 次数；相关完整 clock/allocator 证据属于 v5/v6 门。六文件随后提交为 `47ee0c3a2fabe8827a8e145ee6ad416596f4a1af`／tree `47d3a2c93cd88007dd29c865b9cd13fedbec9cb1`；`gate_captured_before_commit=true` 保留。26 命令的 **143.708441 s 是求和，不是 wrapper wall**。
+
+- `worker_private_submission_facade_v6` 新增独立安全入口 `append_raw`、`append_typed`、`journal_automatic`，只在自己的资格 observer 中调用，不修改或激活 ordinary Worker。三者驱动原有 raw/typed v4 与 automatic v5 到结束，共用实际 custodian，返回 `Result<anyhow::Result<T>, RefusedPrivateEntry>`。内层保留原业务错误的 concrete type/完整 chain，外层显式表示 protocol/factory refusal，调用者不得静默 fallback 或压平为原业务错误。正常错误与 owned salt 在 Pending cleanup 前完成构造，资源随后按既有顺序释放。`fn() -> u128` 类型拒绝 captured environment；后续实际 Worker source contract 仍须单独绑定它确为原 `now_ms`。作者 `fe3c47f0… + captured additions`、**422 输入**上完整门 **68 histories / 77 完整原函数 pairs / 136 fresh history processes、3 个真实 caller 编译拒绝**，另有一对 allocator observer，wrapper **54.288740 s PASS**。所有 native 侧观察均调用 public façade；完整原函数、chain Debug/downcast、时钟计数、实际 owner 状态、文件系统 bytes/mode 均列入比较。
+
+三项资格使用的 native image 均为 **1,397,952 B / SHA-256 `676226a6498e15007a3886e7d627a45df1eb6e7df64939a6e7c96c732b2838ff`**，11 个 genuine HIA 文本逐字检查；源码间隔、strict Clippy、格式检查和旧 C11/C++17／ownership 门继续各自保留。作者来源清单、原始输出、完整文件系统证据和 readback 哈希由证据 README 索引；compact review 包不冒充完整 payload。
+
+### 已缩小的边界与仍为 OPEN 的义务
+
+真实 allocator observer 确认 raw、typed、被选择的 automatic 构造 **72 B poisoned-owner error** 时均持有真正 poisoned guard。两个记录同时保留 `all_allocation_sequences_equal=false`；typed/automatic 的准备分配仍不同。因此本批只缩小这一具体 guard/错误构造时序边界，不验收任意分配失败、unwind、cleanup failure、调试位置或回溯一致性。冻结 automatic v3 的旧时序差异继续按原结果保存，未被新入口追溯改写。
+
+ordinary Worker 三入口接线仍须另起受检、可逆的显式 source version；当前 TaskLock/Ack/Log 双域版本只接受既有 main/include 与七路径变换，不准顺带扩大到 private dispatch。接线时必须一次选择三个入口、原始时钟与同一 custodian，保留真实 reference/candidate Git 域、原 109/138/167 清单与旧 raw gates，执行完整原测试和最终 HIA ELF 验证。当前 **16-object bridge 不能冒充完整 19-object continuation static 包**，后者资格另列。旧 v1/v2/v3 bypass、任意 allocation/unwind/cleanup、跨进程/crash、跨目标、原 500 ms 并发门和此前被拒绝的 inode 观察均 OPEN。不得改权限或换主机重试该拒绝操作。production、whole-Worker-native、retirement 标志保持 false。
+
+根当前待整合登记为 **20 个新 caller、994 HIA sources / 558 kernels / 188 foundations、26 Rust packages / 0 retired / 9 OPEN**。这些是源码归属与前置条件登记，不是全量 HIA 完成证据；最终值须由实际提交重新审计，不下调 OPEN 数或提高完成状态。
+
+### 失败、基线和 CI 时限原样保留
+
+v5 首轮新 qualifier 的 successful-followup 检查错误地要求进程累计 clock counter 为零，而同进程前一 typed 调用已经采样。原版／native 完整观察一致，原失败来源间隔未变化；窄修只比较当前操作起点计数，仍要求 commitment 前新增调用为零、之后保持原唯一时钟调用。原 FAIL、前后 qualifier 与 diagnosis 全保留，未改 producer、原函数、fixture 或 deadline。
+
+根新整合 checkout 的原 migration checker 曾正确拒绝稀疏树缺历史索引；随后正常 `git sparse-checkout disable` 用 **28.893 s** 补齐实际文件，pending 源 bytes、双 parent 与状态未变，原 checker 和 3 项 CI 控制通过。原拒绝仍保存。另一次 `00ad9feb` 摘要导出器出现 `launch_unknown` 并已正式 fence；未知仅属于导出器，原完整门有 authoritative success。v2 仅重新读取／导出既存 raw，不把未知写成成功，也不借此重跑原完整门。
+
+已发布 `00ad9feb…`／tree `d98a34b21c0ae646b6fa58448b41a15f023faca7` 已正常快进及精确 GitHub 读回：**47,840 tracked / 7,803,214,167 B；9,850 / 9,752 source domains；2,118 entries / 42,431,448 B source pack；global 46 + 43 PASS，20 个原生命令全部 PASS**。manual **45.635865 s**、manual error **53.696918 s**、Clippy **68.976570 s**，原 Clippy **240 s** 未改。Desktop 完整双域 main-split wrapper **750.415772 s PASS**，两域各 **390 + 5 + 5** 全部执行，source-after 与 HEAD 一致。它验收的是已发布基线，不能替代新增 v5/v6 根提交的精确复验。
+
+已发布 `00ad9feb` 基线 CI 为 **37 外层组、Worker 111 modules / 377 tests、并发 2 和 20 分钟组预算**；本批另登记三个完整资格 wrapper，最终数量以实际整合 roster 为准。完整 split 位于 index 99 的排程风险已单列；core 正准备调度修复，但尚未合入／实测时不得写预算 PASS。作者单门时间、独立 Desktop 时间或命令求和都不能替代实际组 wall。保留全部既有 roster、失败、分组与时限；新批次最终提交及其 exact native/global/source-pack/CI 回执由根整合后单独登记。
+
 ## 2026-12-13 — 完整 raw／typed 提交续体与真实 Pending 错误工厂
 
 已正常推送 `364551244e173a088b867ac3507b441b5e8c41ad`，远端提交与 tree
