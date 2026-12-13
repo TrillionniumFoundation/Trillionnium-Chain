@@ -1,0 +1,31 @@
+{
+  "schema": "q24-existing-rust-residual-run-v1",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "source_sha256": "4c2e919eabc4945e7d3af11771b3f051411f52a2e803947d14c0794bac4284d1",
+  "input_sha256": "433a619a1f1db1c5de9da66ac30266ee73e3f7dbe0612520921c250268e8559d",
+  "case_count": 971,
+  "compile_command": [
+    "/home/qian-qi/.cargo/bin/rustc",
+    "+1.95.0",
+    "--edition=2024",
+    "-Dwarnings",
+    "-C",
+    "opt-level=0",
+    "/home/qian-qi/neuron-q24-residual-48de-v1/q24_ridge_residual_reference.rs",
+    "-o",
+    "/home/qian-qi/neuron-q24-residual-48de-v1/oracle"
+  ],
+  "compile_wall_ns": 1411075289,
+  "compile_exit": 0,
+  "compile_stderr": "",
+  "runtime_wall_ns": 5597315,
+  "run_exit": 0,
+  "run_stderr": "",
+  "output_bytes": 15536,
+  "output_sha256": "e514e5cd5adf52f39cf8e0e3ff5c382604ecf0985cfcbec95397297e5c7b8241",
+  "binary_sha256": "54fc6b149d07e5d3d61ea02cf9b2633524159e178a86d97e167206d1146efa76",
+  "matches_expected_abs": true,
+  "host": "desktop",
+  "job_id": "1a23991c765-e37d-2151",
+  "scope": "Standalone standard-library Rust adapter containing the exact existing Hepta residual-construction block; no Cargo workspace/Node/owner execution."
+}
