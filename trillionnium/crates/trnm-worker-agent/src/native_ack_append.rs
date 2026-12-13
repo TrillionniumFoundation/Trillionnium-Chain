@@ -199,7 +199,7 @@ mod consumer_tests {
         // Only the owned external-command fixture supplies receipts. The Ack
         // itself uses the real clock, HIA encoder and complete journal owner.
         let adapter = root.join("receipt-fixture");
-        fs::write(&adapter, b"#!/bin/sh\ncase \"$1\" in\ncommit) printf 'tx_hash=0xc0ffee\\n';;\nreveal) printf 'tx_hash=0xdecaf\\n';;\n*) exit 2;;\nesac\n").unwrap();
+        fs::write(&adapter, b"#!/bin/sh\ncase \"$1\" in\ncommit) printf 'tx_hash=0xc0ffee01\\n';;\nreveal) printf 'tx_hash=0xdecaf001\\n';;\n*) exit 2;;\nesac\n").unwrap();
         fs::set_permissions(&adapter, fs::Permissions::from_mode(0o700)).unwrap();
         super::super::process_submission_record(
             &record(),
@@ -226,8 +226,8 @@ mod consumer_tests {
         let row = rows.into_iter().next().unwrap();
         assert_eq!(row["task_id"], 42);
         assert_eq!(row["status"], "accepted");
-        assert_eq!(row["commit_tx_hash"], "0xc0ffee");
-        assert_eq!(row["reveal_tx_hash"], "0xdecaf");
+        assert_eq!(row["commit_tx_hash"], "c0ffee01");
+        assert_eq!(row["reveal_tx_hash"], "decaf001");
         assert_eq!(row["reason_code"], "idempotent_ok");
         assert_eq!(row["run_id"], "native-ack-consumer");
         assert_eq!(row.as_object().unwrap().len(), 7);
