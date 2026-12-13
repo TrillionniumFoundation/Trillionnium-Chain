@@ -1,0 +1,133 @@
+{
+  "capacity_controls": 12223,
+  "durable_job": "1a26da3bdc7-10ced-114ae",
+  "full_clippy_seconds": 66.8921515699476,
+  "full_validation": {
+    "bytes": 10315,
+    "path": "/home/qq/chain-hia-ingress-pure-final-a7f/full-validation-v1/report.json",
+    "sha256": "04d0f760853fed42ae5eaded4374c8db0faaf940b3ed728a4dd807f7615fa490"
+  },
+  "head": "96982fce827a465000c7daa7412c026d2e7cb9b4",
+  "historical_root_32250ac_attempt": "INCOMPLETE_RETAINED",
+  "historical_unfixed_dcba_attempt": "FAIL_RETAINED",
+  "large_cases": [
+    {
+      "complete_bytes_equal": true,
+      "input_bytes": 10600112,
+      "name": "count-100000-matching",
+      "native_encoder_status": 46500000,
+      "native_images_distinct": true,
+      "native_status": 0,
+      "original_payload_bytes": 46500000,
+      "original_status": 0
+    },
+    {
+      "complete_bytes_equal": true,
+      "input_bytes": 10600112,
+      "name": "count-100000-unmatched",
+      "native_encoder_status": null,
+      "native_images_distinct": true,
+      "native_status": 1,
+      "original_payload_bytes": 0,
+      "original_status": 1
+    },
+    {
+      "complete_bytes_equal": true,
+      "input_bytes": 67109097,
+      "name": "wire-over-64mib-unmatched",
+      "native_encoder_status": null,
+      "native_images_distinct": true,
+      "native_status": 1,
+      "original_payload_bytes": 0,
+      "original_status": 1
+    },
+    {
+      "complete_bytes_equal": true,
+      "input_bytes": 67109083,
+      "name": "wire-over-64mib-status-replaced",
+      "native_encoder_status": 465,
+      "native_images_distinct": true,
+      "native_status": 0,
+      "original_payload_bytes": 465,
+      "original_status": 0
+    },
+    {
+      "complete_bytes_equal": true,
+      "input_bytes": 67109091,
+      "name": "wire-over-64mib-commit-replaced",
+      "native_encoder_status": 465,
+      "native_images_distinct": true,
+      "native_status": 0,
+      "original_payload_bytes": 465,
+      "original_status": 0
+    },
+    {
+      "complete_bytes_equal": true,
+      "input_bytes": 67108616,
+      "name": "json-67108863",
+      "native_encoder_status": 67108863,
+      "native_images_distinct": true,
+      "native_status": 0,
+      "original_payload_bytes": 67108863,
+      "original_status": 0
+    },
+    {
+      "complete_bytes_equal": true,
+      "input_bytes": 67108617,
+      "name": "json-67108864",
+      "native_encoder_status": 67108864,
+      "native_images_distinct": true,
+      "native_status": 0,
+      "original_payload_bytes": 67108864,
+      "original_status": 0
+    },
+    {
+      "complete_bytes_equal": true,
+      "input_bytes": 67108618,
+      "name": "json-67108865",
+      "native_encoder_status": 4294967292,
+      "native_images_distinct": true,
+      "native_status": 0,
+      "original_payload_bytes": 28,
+      "original_status": 4
+    }
+  ],
+  "large_commands": 17,
+  "large_result": {
+    "bytes": 59154,
+    "path": "/home/qq/chain-hia-ingress-pure-final-a7f/full-validation-v1/ingress-pure/large/result.json",
+    "sha256": "849d39e5ada32693e02a89e2ac5d60802c7d942498f8c02aae35e79ff1dba4ed"
+  },
+  "large_seconds": 32.406945172231644,
+  "native_encoder_cases": 1285,
+  "new_checkout_clean": true,
+  "original_result": {
+    "bytes": 61302,
+    "path": "/home/qq/chain-hia-ingress-pure-final-a7f/full-validation-v1/ingress-pure/original/result.json",
+    "sha256": "3c7c10986d2ed4439422bc2c4c3560b1634ecd3dccc9b12099eb2367c8d3c06f"
+  },
+  "original_tests": 7,
+  "original_timeouts_seconds": 60,
+  "os_owner_qualified": false,
+  "outer_unittest_timeout_seconds": 900,
+  "parent": "dd4a3ab5c4e855b70fe8e1570c78c973a8091147",
+  "private_refusals": 2708,
+  "production_qualified": false,
+  "publication_base": "a7f740965137951afff97e1e795a84433f6cc76f",
+  "pure_result": {
+    "bytes": 171052,
+    "path": "/home/qq/chain-hia-ingress-pure-final-a7f/full-validation-v1/ingress-pure/result.json",
+    "sha256": "db62fd5a09745394bdba9f2d0aa6bcb33f8b01280f56b8e4343cd8fa6d3a68cf"
+  },
+  "pure_seconds": 58.313507828395814,
+  "regular_commands": 462,
+  "regular_seconds": 17.34564076177776,
+  "schema": "trnm.ingress-pure-independent-readback.v1",
+  "source_unchanged": true,
+  "sources": 260,
+  "status": "PASS",
+  "tree": "d7c8e8e1146a21e7eb4c43b78573e82b1e392bbb",
+  "typed_original_cases": 4105,
+  "whole_worker_native": false,
+  "workspace_controls": 1032
+}

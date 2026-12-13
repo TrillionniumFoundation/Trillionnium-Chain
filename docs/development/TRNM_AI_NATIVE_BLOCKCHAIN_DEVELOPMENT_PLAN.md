@@ -15,9 +15,18 @@ Event／Progress整门：57条命令、四执行配置390／399／399／404项un
 初版真实常规差分已完成4105个原Rust／HIA案例，1285个成功wire经真正HIA编码后完整JSON
 逐字节相同；12223个容量、2708个非法private输入、1032个工作区控制通过，462命令41.821秒。
 原状态模块7项测试及strict Clippy实际通过。首次本地运行因sparse工作树缺少已追踪的
-compiler-binding.json而拒绝，补回原Git blob后另起完整运行；原失败保留。当前候选进一步
-强制原锁crate归档逐文件核验、独立十万条记录、typed wire超过64 MiB及原JSON三侧边界，
-其最终精确提交资格另行执行和记录，不把初版有限结果转记为完整事务通过。
+compiler-binding.json而拒绝，补回原Git blob后另起完整运行；原失败保留。
+
+精确发布提交 `96982fce827a465000c7daa7412c026d2e7cb9b4` 已在独立 Linux 工作树完成
+全新纯组件整门：原锁 crate 归档逐文件核验、原状态模块 7 项测试、全部 4105 个常规案例、
+1285 次实际 HIA 编码、12223 个容量／2708 个 private／1032 个工作区控制全部通过。
+8 个独立大边界覆盖十万条记录、typed wire 超过 64 MiB、原 JSON 长度 64 MiB−1／等于／加一，
+全部原版行为及完整字节一致；462 条常规与 17 条大边界命令保持原 60 秒进程限时和 900 秒外层限时，
+纯门 58.313508 秒。全部源围栏、13＋43 项源负控、完整依赖图、链接、格式、全 workspace strict Clippy
+通过。详见[精确纯组件资格与完整原始观察](../../hia/qualification/worker-automatic-ingress-pure-20261212/README.md)。
+首次 dcba 大边界 FAIL 与根工作树 32250ac 的 INCOMPLETE 原样保留；仅验收加载器保留两份独立
+sealed memfd，HIA update 字节不变。此项完成的是纯类型更新及原编码器对照，snapshot／错误生命周期／
+CAS／Ack／Event／Progress 完整 OS owner、整 Worker 和 production 仍未闭合。
 
 [自动提交诊断v2](../../hia/platform/worker_private_automatic_submission_v2/README.md)保留原74个
 helper，只替换四个传播函数并从同次失败decoder的live scratch复制完整诊断。实际24750个

@@ -1,0 +1,39 @@
+{
+  "cases": 24750,
+  "complete_filesystem_owner": false,
+  "controls": 342,
+  "durable_job": "1a26d9b3f35-10ced-113c5",
+  "full_clippy_seconds": 84.00320316804573,
+  "full_validation": {
+    "bytes": 10103,
+    "path": "/home/qq/chain-hia-d0bb-full-source/full-validation-automatic-v2-a7f7409-v1/report.json",
+    "sha256": "fa4ba5ee985166748172b88dbe62b0a3d403cfa679f183c1e18f936b8f6d7550"
+  },
+  "genuine_serde_downcasts": true,
+  "head": "a7f740965137951afff97e1e795a84433f6cc76f",
+  "original_and_candidate_complete_errors_equal": true,
+  "parent": "e89f6d846a9fe651ff298306c8e6afd6a8ac479b",
+  "production_qualified": false,
+  "pure_result": {
+    "bytes": 132079,
+    "path": "/home/qq/chain-hia-d0bb-full-source/full-validation-automatic-v2-a7f7409-v1/automatic-v2-pure/result.json",
+    "sha256": "4d5e03383ccdc6cc0d72c3fbd2eb681bcd986c1f5fbda81f0ec8a10f13967d8b"
+  },
+  "pure_seconds": 14.050854458007962,
+  "rust_tests": 6,
+  "schema": "trnm.automatic-v2-independent-readback.v1",
+  "source_after": {
+    "bytes": 44593,
+    "path": "/home/qq/chain-hia-d0bb-full-source/full-validation-automatic-v2-a7f7409-v1/automatic-v2-pure/source-after.json",
+    "sha256": "8fe39851127e6962c7289142d3f585c354318d9e0bd5685a0ac420c0bf15bf2b"
+  },
+  "source_before": {
+    "bytes": 44593,
+    "path": "/home/qq/chain-hia-d0bb-full-source/full-validation-automatic-v2-a7f7409-v1/automatic-v2-pure/source-before.json",
+    "sha256": "8fe39851127e6962c7289142d3f585c354318d9e0bd5685a0ac420c0bf15bf2b"
+  },
+  "source_unchanged": true,
+  "status": "PASS",
+  "tree": "2ffa8b883d58f3f38abcd066ec739455dcdcdca7",
+  "whole_worker_native": false
+}
