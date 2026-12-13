@@ -1,3 +1,35 @@
+## 2026-12-12 — 完整 Ack owner 接入真实 flush
+
+在已推送的 `aec3844` TaskLock 接线之上，实际 flush 的 Ack 调用新增显式
+`TRNM_WORKER_ACK_APPEND_PROFILE=selfhost` 选择，复用既有
+`worker-task-state-candidate` feature；不改原 `main.rs`、Cargo 图或 flush 业务体。
+18-word 借用字段帧只在 Rust 栈上构造，原生入口先读时钟，再检查总长度、分配、
+执行真正 HIA 的完整 Ack JSON 序列化和保留的完整文件追加事务。旧 v1 入口的前
+679 字节机器码完全一致；六对象静态库绑定138项输入与全部23项实际重定位。
+
+四种 C/C++ 配置的旧入口、新借用入口与独立clock/mmap控制均实际通过；新入口
+共664次业务调用、424次framing/alias拒绝及8次clock-before-allocation控制。
+保留的原Ack整套7/7通过。完整Rust桥在42组、161次实际请求上与未改动的原版
+classifier和完整文件状态一致，另10项std I/O、rustix、UTF-8、Serde、clock String
+panic payload及原锁展开测试通过。第一次测试装配遗漏原try_lock_path依赖的
+E0425失败保留；修复仅补齐原函数声明，没有改原操作或classifier。
+
+真实Worker保留全部原测试，最终新增9项候选测试；首轮8项版本的实际flush测试在当前执行器中
+被原子进程回收路径阻断，自己的procfs thread-children接口返回ENOENT。
+这些失败不算通过，也不通过忽略ENOENT、放宽截止时间或成功stub消除。
+单独与组合profile的实际构建、最终ELF、完整原测试与负控分别记录。
+旧TaskLock的109项输入保持逐字节一致。分布式源码清单1843→1943，原条目零删除；
+独立源码包入口真正编译include_bytes清单、逐字节提取无.git源码，再构建双原生
+profile并核对最终ELF。具体观察见[本批资格记录](../../hia/qualification/worker-ack-append-consumer-20261212/README.md)。
+
+Serde私有错误通过固定负向诊断片段的公开API构造真实错误类型，不重放journal或
+业务操作；诊断位置仍有线性时间成本。最终Rust边界另修正Ack和TaskLock的NUL
+路径错误：固定非法诊断路径取得标准库原有常量错误，保留Debug、get_ref/get_mut、
+source与into_inner公开行为；不传入真实journal路径。新精确对照与源码包观察独立记录，
+不把修复前整套Worker失败改写为通过。panic源位置及分配失败等价性未接受。
+原26个Rust包仍保留，九个总门仍OPEN。下一段继续事件／进度追加与共享journal
+owner组合；私有自动／手工提交的共享互斥体、完整Node与原栈退役仍需独立闭合。
+
 ## 2026-12-12 — TaskLock 接入真实 Worker flush 消费路径
 
 完整原生TaskLock通过显式feature/profile接入真正的process_submission_record。

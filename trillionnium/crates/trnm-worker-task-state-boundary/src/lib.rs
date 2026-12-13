@@ -2,6 +2,9 @@
 //! values; the separately selected task_lock module owns a real native lock.
 #![deny(unsafe_op_in_unsafe_fn)]
 
+#[cfg(worker_ack_append_hia)]
+pub mod ack_append;
+
 #[cfg(worker_task_lock_hia)]
 pub mod task_lock;
 

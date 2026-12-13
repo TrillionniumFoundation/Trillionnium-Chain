@@ -1,4 +1,4 @@
 {
-  global: trnm_worker_journal_append_ack_v1;
+  global: trnm_worker_journal_append_ack_borrowed_v1; trnm_worker_journal_append_ack_v1;
   local: *;
 };

@@ -1,5 +1,36 @@
 # HIA native implementation
 
+## Ordinary Worker Ack append consumer, 2026-12-12
+
+The real flush call now has an explicit `TRNM_WORKER_ACK_APPEND_PROFILE=selfhost`
+selection through the existing `worker-task-state-candidate` feature. Its
+borrowed 18-word native entry calls the clock before its length sum and private
+allocation; genuine HIA owns the complete JSON serialization and journal
+admission. The original Rust function and full flush body remain the oracle.
+The previous v1 entry's 679 instruction bytes are unchanged. The six-object
+static archive binds 138 inputs and all 23 linked relocations.
+
+Four old-entry, four borrowed and four independent clock-order C/C++ consumers
+pass. The retained Ack suite passes 7/7. Complete typed Rust comparisons pass
+42 pairs / 161 requests and ten error/panic/unwind tests with the unchanged
+original classifier. The actual Worker retains its complete original roster
+and now adds nine native tests. The first eight-test observation's real flush calls encounter the retained child
+cleanup refusal when the current executor lacks its own procfs thread-children
+interface. That failure remains distinct from build, static-owner and bridge
+observations. The 1,943-item embedded source pack preserves every prior item
+and both complete native source closures. See the
+[consumer qualification record](qualification/worker-ack-append-consumer-20261212/README.md)
+for actual outcomes, including failures and independent source-pack execution.
+
+The final Rust boundary also preserves the standard NUL-path error's public
+Debug and inner-error behavior for Ack and TaskLock through a fixed invalid
+diagnostic path; the real journal path is never replayed. Its new exact tests
+are recorded separately from the earlier whole-Worker failure.
+
+Diagnostic-only Serde construction has linear position cost. Allocation-failure
+and panic-source-location equivalence, complete Worker/Node acceptance, package
+retirement and production activation remain unaccepted.
+
 ## Ordinary Worker TaskLock consumer, 2026-12-12
 
 The real `process_submission_record` can now select the complete native TaskLock

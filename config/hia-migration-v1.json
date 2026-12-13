@@ -10051,7 +10051,7 @@
       "id": "platform/worker-journal-ack-append",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Complete original append_ack composition: actual clock acquisition, genuine HIA full AckRecord serialization and the unchanged ordinary native journal append transaction. Exact scoped ELF imports, linked instruction readback and ordinary C/C++ consumers are qualified locally; final committed-source original comparison remains a separate gate. Explicit clock refusal does not qualify original panic/unwind equivalence, complete Worker integration, other targets or retirement.",
+      "scope": "Complete append_ack composition with clock-first borrowed UTF-8 fields, genuine HIA full AckRecord serialization and the retained ordinary native journal append transaction. The source-bound static archive has typed Rust error/panic bridging and explicit Worker flush selection. Ordinary C/C++ and unchanged-original Rust comparisons remain separately recorded qualification gates. Allocation failure and panic source-location equivalence, whole Worker/Node integration, other targets and retirement remain unaccepted.",
       "sources": [
         "hia/platform/worker_journal_ack_append/append_shared_emitter.hepta",
         "hia/platform/worker_journal_ack_append/emitter.hepta"
@@ -10059,13 +10059,20 @@
       "tests": [
         "hia/platform/worker_journal_ack_append/authoring/generate_append_shared.py",
         "hia/platform/worker_journal_ack_append/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_ack_append/borrowed_consumer.c",
+        "hia/platform/worker_journal_ack_append/borrowed_qualify.py",
         "hia/platform/worker_journal_ack_append/build.py",
         "hia/platform/worker_journal_ack_append/contract.py",
         "hia/platform/worker_journal_ack_append/observe.c",
         "hia/platform/worker_journal_ack_append/original.py",
         "hia/platform/worker_journal_ack_append/qualify.py",
+        "hia/platform/worker_journal_ack_append/rust_bridge_tests.rs",
+        "hia/platform/worker_journal_ack_append/rust_qualify.py",
         "hia/platform/worker_journal_ack_append/rust_reference.rs",
+        "hia/platform/worker_journal_ack_append/static_build.py",
+        "hia/platform/worker_journal_ack_append/static_consumer.c",
         "hia/platform/worker_journal_ack_append/worker_journal_ack_append.h",
+        "hia/tests/check_worker_ack_append_consumer.py",
         "hia/tests/test_worker_journal_ack_append.py"
       ]
     },

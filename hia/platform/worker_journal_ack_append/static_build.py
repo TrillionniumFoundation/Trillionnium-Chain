@@ -21,6 +21,7 @@ from .authoring import generate_append_shared as append_shared
 from hia.platform.worker_journal_write.contract import COMPILER_SHA256, elf
 
 SCHEMA = "trnm.worker-ack-append-static-binding.v1"
+BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/native"
 MEMBERS = (
     ("ack-adapter.o", "adapter.o"),
     ("append-shared.o", "append-shared/owner.o"),
@@ -42,6 +43,41 @@ TEXT_ENTRIES = {
     "clock-adapter.o": "trnm_worker_now_ms_v1",
     "clock-millis.o": "wnow_millis_hia",
 }
+
+
+def rust_binding(manifest, raw):
+    """Project actual reviewed metadata without changing the Cargo graph."""
+    def quoted(value):
+        require(isinstance(value, str) and value.isascii(), "Non-ASCII build binding constant")
+        return json.dumps(value)
+
+    lines = ["// Generated from the actually qualified static Ack owner; do not edit.",
+             "// No JSON parser or new Cargo dependency is needed by the build."]
+    strings = {
+        "SCHEMA": manifest["schema"], "TARGET": manifest["target"],
+        "TOOLCHAIN_REVISION": manifest["toolchain_revision"],
+        "COMPILER_SHA256": manifest["compiler_sha256"],
+        "MANIFEST_SHA256": hashlib.sha256(raw).hexdigest(),
+        "ARCHIVE_SHA256": manifest["archive"]["sha256"],
+        "SCRIPT_PATH": manifest["linker_script"]["path"],
+        "SCRIPT_SHA256": manifest["linker_script"]["sha256"],
+    }
+    for name, value in strings.items():
+        lines.extend(["#[rustfmt::skip]", f"pub const {name}: &str = {quoted(value)};"])
+    for name, value in (("ARCHIVE_BYTES", manifest["archive"]["bytes"]),
+                        ("SCRIPT_BYTES", manifest["linker_script"]["bytes"])):
+        require(type(value) is int and value >= 0, "Invalid Ack build binding extent")
+        lines.append(f"pub const {name}: usize = {value};")
+    for name, values in (("EXPORTS", manifest["exports"]),
+                         ("RUNTIME_IMPORTS", manifest["runtime_imports"])):
+        lines.extend(["#[rustfmt::skip]", f"pub const {name}: &[&str] = &["])
+        lines.extend("    " + quoted(value) + "," for value in values)
+        lines.append("];")
+    lines.extend(["#[rustfmt::skip]", "pub const SOURCES: &[(&str, usize, &str)] = &["])
+    for name, value in sorted(manifest["sources"].items()):
+        lines.append(f"    ({quoted(name)}, {value['bytes']}, {quoted(value['sha256'])}),")
+    lines.append("];")
+    return ("\n".join(lines) + "\n").encode()
 
 
 def command(argv, directory, *, cwd=None, timeout=60):
@@ -96,9 +132,12 @@ def plt_target(sections, symbols, name):
         section = sections.get(label)
         if section is None:
             continue
-        step = section["entry_bytes"]
-        require(step == 16 and section["bytes"] % step == 0,
+        # The actual pinned Rust LLD executable records sh_entsize=0 for
+        # its ordinary x86-64 16-byte PLT. Validate the instructions and their
+        # relocated GOT destination below instead of requiring GNU's metadata.
+        require(section["entry_bytes"] in (0, 16) and section["bytes"] % 16 == 0,
                 "Unsupported final static Ack PLT layout")
+        step = 16
         for at in range(0, section["bytes"], step):
             entry = section["data"][at:at + step]
             # GNU x86-64 PLT, with an optional CET ENDBR64 prefix.
@@ -302,13 +341,15 @@ def package(output):
         "archive": identity(archive), "members": {name: identity(path) for name, path in objects.items()},
         "sources": before, "exports": list(PUBLIC), "defined_globals": sorted(definitions),
         "runtime_imports": list(RUNTIME_IMPORTS), "append_projection": projection,
-        "linker_script": {"path": "hia/platform/worker_journal_append/owner_sections.ld", **identity(script)},
+        "linker_script": {"path": BOUNDARY + "/ack_append_sections.ld", **identity(script)},
         "genuine_hia_serialization": True, "genuine_hia_journal_admission": True,
         "genuine_hia_time_conversion": True, "platform_isa_boundary": True,
         "runtime_host_business_proxy": False, "panic_unwind_equivalence": False,
         "whole_worker_native": False, "production_activation": False,
     }
     save(output / "ack_append_source.json", manifest)
+    (output / "ack_append_binding.rs").write_bytes(
+        rust_binding(manifest, (output / "ack_append_source.json").read_bytes()))
     encoded = archive.read_bytes().hex()
     (output / "ack_append_selfhost.hex").write_text("\n".join(encoded[i:i + 96] for i in range(0, len(encoded), 96)) + "\n")
     result = {"schema": "trnm.worker-ack-append-static-consumers.v1", "status": "PASS",

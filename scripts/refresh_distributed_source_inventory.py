@@ -34,6 +34,15 @@ TASK_LOCK_STATIC_INPUTS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_sections.ld",
 )
 
+ACK_APPEND_MANIFEST = "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_source.json"
+ACK_APPEND_MANIFEST_SHA256 = "027e723878c5f4bfa79ef6d76b0f3ffae4148ce903ac77e4efd6b689b39ae513"
+ACK_APPEND_STATIC_INPUTS = (
+    ACK_APPEND_MANIFEST,
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_sections.ld",
+)
+
 
 def source_file(name):
     """Resolve only canonical, unaliased files beneath this repository root."""
@@ -74,6 +83,25 @@ def task_lock_inputs():
     return set(inputs) | set(TASK_LOCK_STATIC_INPUTS)
 
 
+def ack_append_inputs():
+    """Retain the qualified Ack closure and four binding files explicitly."""
+    raw = source_file(ACK_APPEND_MANIFEST).read_bytes()
+    if sha256(raw).hexdigest() != ACK_APPEND_MANIFEST_SHA256:
+        raise ValueError("reviewed Worker Ack manifest identity differs")
+    manifest = json.loads(raw)
+    inputs = manifest["sources"]
+    if (manifest["schema"] != "trnm.worker-ack-append-static-binding.v1"
+            or manifest["target"] != "x86_64-unknown-linux-gnu"
+            or len(inputs) != 138
+            or manifest["linker_script"]["path"] != ACK_APPEND_STATIC_INPUTS[3]):
+        raise ValueError("reviewed Worker Ack source closure differs")
+    for name, expected in inputs.items():
+        content = source_file(name).read_bytes()
+        if expected != {"bytes": len(content), "sha256": sha256(content).hexdigest()}:
+            raise ValueError(f"Worker Ack source identity differs: {name}")
+    return set(inputs) | set(ACK_APPEND_STATIC_INPUTS)
+
+
 def render():
     if shutil.which("rg"):
         args = ["rg", "--files", "trillionnium/crates", "config", "-g", "*.rs", "-g", "Cargo.toml", "-g", "*.json", "-g", "*.der"]
@@ -89,6 +117,7 @@ def render():
     paths.update(("trillionnium/Cargo.toml", "trillionnium/Cargo.lock", str(OUTPUT.relative_to(ROOT))))
     paths.update(WORKER_STATIC_INPUTS)
     paths.update(task_lock_inputs())
+    paths.update(ack_append_inputs())
     rows = ["// Embedded exact bytes. Regenerate inventory when adding native source files.", "pub const FILES: &[(&str, &[u8])] = &["]
     for path in sorted(paths):
         source_file(path)

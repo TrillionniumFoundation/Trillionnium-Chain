@@ -14,7 +14,8 @@ git archive "$frozen" trillionnium | tar -xf - -C "$source"
 mkdir -p "$RUNNER_TEMP/hia-worker-cli-observations"
 qualify() {
   local module="$1" evidence="$RUNNER_TEMP/hia-worker-cli-observations/$2"
-  python3 -B -m "$module" >"$evidence.json" 2>"$evidence.stderr" || {
+  shift 2
+  python3 -B -m "$module" "$@" >"$evidence.json" 2>"$evidence.stderr" || {
     cat "$evidence.stderr" >&2
     return 1
   }
@@ -27,3 +28,6 @@ qualify hia.tests.check_worker_task_state_advance_cli worker-cli-task-state
 cargo fetch --locked --target x86_64-unknown-linux-gnu --manifest-path trillionnium/Cargo.toml
 qualify hia.tests.check_worker_task_state_normal_cli worker-cli-task-state-normal
 qualify hia.tests.check_worker_task_lock_consumer worker-cli-task-lock-consumer
+qualify hia.tests.check_worker_ack_append_consumer worker-cli-ack-append-consumer
+qualify hia.tests.check_worker_ack_source_pack worker-cli-ack-source-pack \
+  --output "$RUNNER_TEMP/hia-worker-cli-observations/ack-source-pack"

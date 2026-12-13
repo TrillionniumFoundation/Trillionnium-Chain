@@ -1,8 +1,8 @@
 # Ack append Rust caller boundary
 
-This note records the remaining interface work after static packaging. It does
-not change the retained original, register a completed Worker integration, or
-authorize a native-error fallback through the original operation.
+This note records the candidate typed interface, its required original
+observations, and the remaining equivalence limits. It does not register a
+completed Worker integration or authorize an original-operation fallback.
 
 ## Actual caller and source preservation
 
@@ -12,16 +12,19 @@ alive. A selected native import can replace that one call without changing
 `main.rs`, which remains the byte-for-byte original oracle. Ack failure must
 still return before ingress update, event append and final progress append.
 
-The new Rust wrapper must pack the original typed arguments into `WJACKR01`:
-all five string spans, exact optional presence, full task ID and valid UTF-8.
-The original arguments and raw Unix path remain borrowed for the synchronous
-native call. The native owner replaces timestamp words in its private copy;
-the wrapper must not acquire time or serialize JSON itself. No successful
-partial result, reduced string limit or retry through Rust is permitted.
+The new Rust wrapper places only 18 words of `WJAFB01` metadata on its stack:
+the full task ID and five present/pointer/length triples. Optional presence is
+independent of an empty value. All typed strings and the raw Unix path remain
+borrowed through one synchronous native call. The native borrowed entry obtains
+the real clock before summing string lengths or allocating and copying its
+private `WJACKR01` packet. Thus the Rust wrapper performs no pre-clock DTO
+allocation. It neither acquires time nor serializes JSON. No successful partial
+result, reduced string limit or retry through Rust is permitted.
 
-The static archive has eight global definitions and two external imports.
-Its public operation is `trnm_worker_journal_append_ack_v1`; the other definitions
-compose the admitted append/clock owners and three HIA objects. The final Worker
+The static archive has nine global definitions and two external imports.
+Its public operations are `trnm_worker_journal_append_ack_v1` and
+`trnm_worker_journal_append_ack_borrowed_v1`; the other definitions compose the
+admitted append/clock owners and three HIA objects. The final Worker
 link must apply the retained reader section assertions, as dependency build
 script linker arguments do not automatically reach a consuming executable.
 The archive and script must be checked against their actual source manifest.
@@ -41,7 +44,7 @@ complete 64-byte clock result and complete 64-byte append diagnostic.
 | --- | --- |
 | Success | Return `Ok(())` after the complete append, sync and cleanup. |
 | std I/O errno | Construct `std::io::Error::from_raw_os_error` with the exact errno. |
-| std I/O WriteZero | Preserve `std::io::ErrorKind::WriteZero`. |
+| std I/O WriteZero | Obtain std's exact WriteZero constant through a fixed empty-memory writer. |
 | rustix errno | Preserve the original `rustix::io::Errno` category and number. |
 | Journal semantic reason | Keep the exact original reason string and context. |
 | JSON syntax/EOF | Keep the complete reason, line, column, category and proposed/history phase. |
@@ -56,16 +59,29 @@ original diagnostic text. The code-to-string mapping exists in the retained
 must verify this mapping against the real original errors, including the
 `invalid worker journal record` context for invalid history.
 
-That information does not by itself create a public `serde_json::Error` with
-the original internal error kind. Likewise, the UTF-8 scalar fields do not
-directly construct `std::str::Utf8Error`, whose fields are private. A custom
-native diagnostic can preserve text and structured fields, but changes Rust
-`anyhow::Error::downcast_ref` behavior. Do not claim that those error types are
-unchanged. Before closing full caller equivalence, either the actual caller
-contract must explicitly admit a typed native error, or an independently
-qualified diagnostic bridge must preserve the required original behavior.
-Do not use unsafe Rust-layout fabrication or reread a changed journal to
-reconstruct the earlier failure.
+Those fields do not directly construct Serde's private error representation.
+The candidate `native_ack_json_error.rs` instead parses fixed negative diagnostic
+fragments through the pinned Serde public API. Synthetic newlines/spaces place
+the genuine error at its reported location; no original field or journal bytes
+enter that parser. A virtual `Read` supplies this prefix with constant storage,
+but consumes time linear in the diagnostic position. Serde still allocates its
+ordinary error and bounded fragment storage. This cost is explicit and does
+not establish allocation or diagnostic-time equivalence.
+
+The generic diagnostic factory exercises all 23 reasons. The Ack entry admits
+only the 19 reasons reachable from prevalidated UTF-8 history parsed as
+`serde_json::Value`: it refuses numeric map-key reasons 10/17, invalid raw UTF-8
+reason 14 and serializer-only non-finite map-key reason 18. It requires history
+phase, line one, and a positive column strictly below the unchanged 64 MiB file
+cap. It also checks the real error's category, line, column and message before
+returning it with the original `invalid worker journal record` context.
+
+The UTF-8 bridge similarly creates a diagnostic-only witness to obtain an
+actual `std::str::Utf8Error` through `std::str::from_utf8`. This preserves
+`valid_up_to`, `error_len` and downcast type without replaying the file read.
+Its witness allocation is bounded by the retained reader limit; resource
+equivalence is not claimed. Neither bridge uses unsafe Rust-layout fabrication
+or reopens a potentially changed journal.
 
 This append diagnostic is less restrictive than the separate typed Ack reader:
 the latter records an arbitrary unexpected string's length and raw offsets,
@@ -86,14 +102,16 @@ clock instead returns `(6 << 32) | errno` in outer phase 1 before record/output
 allocation or filesystem effects. The complete original suite deliberately
 records these as different outcomes; static linking does not close that gap.
 
-The result contains enough errno/phase information for a Rust wrapper to take
-an explicit panic path after native return. That must unwind the actual live
-task-lock guard and match the retained panic payload behavior and selected
-panic strategy. Returning a normal business `Err` changes the original behavior.
-Calling Rust `SystemTime::now` again is not a substitute: the second clock may
-succeed or return a different value. Actual caught-unwind and panic-abort
-observations remain required before claiming this boundary is closed. Panic
-source-location equality is not established merely by reproducing errno text.
+The Rust adapter uses the errno/phase fields to panic only after the native
+frame returned, so Rust unwinding never crosses assembly. OS clock failures
+unwrap an actual `std::io::Error::from_raw_os_error`; invalid nanoseconds carry
+the pinned Rust 1.95 private constant's exact String panic payload. The tests
+must compare those payloads to the real original, preserve the one-clock-call
+count, and verify the original live task-lock guard releases even while another
+descriptor for the same open file description remains held. Calling Rust
+`SystemTime::now` again is not a substitute. The retained ordinary build uses
+unwinding; other panic strategies and panic source-location equality remain
+separate obligations.
 
 The private native adapter also reports allocation errors instead of preserving
 Rust allocation abort/panic behavior. Static consumer qualification makes no
@@ -110,6 +128,15 @@ Check success and error effect ordering, all option states and full scalar
 domains, late byte/record capacities, malformed history, lock release, raw Unix
 paths and the outer task-lock lifetime. Preserve existing semantic deadlines.
 
+`rust_qualify.py` compiles the complete original and retains its unchanged
+classifier, including real Serde and UTF-8 downcasts. It compares the typed
+bridge on all 117 ordinary requests, all original filesystem cases, the full
+64 MiB boundaries and three clock-error/recovery pairs. Its separate Rust tests
+exercise original error chains and held-guard unwind behavior. The actual
+static native text is read back from the linked Rust executable as well.
+
 The static packaging result leaves `whole_worker_native`,
-`production_activation` and `panic_unwind_equivalence` false. New test results
-must be reported as their actual scope rather than inherited component status.
+`production_activation` and `panic_unwind_equivalence` false. The typed bridge
+separately records its actual diagnostic and clock observations; its results
+keep allocation-failure and panic source-location equivalence false. New test
+results must be reported as their actual scope, not inherited component status.

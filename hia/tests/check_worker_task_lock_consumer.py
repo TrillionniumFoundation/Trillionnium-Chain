@@ -66,6 +66,19 @@ mod native_task_lock;
 use native_task_lock::try_acquire_task_lock;
 
 """
+ORIGINAL_ACK_IMPORT = b"    append_ack, append_event, append_progress, is_idempotent_duplicate_ok, is_task_acked,\n"
+CANDIDATE_ACK_IMPORT = b"    append_event, append_progress, is_idempotent_duplicate_ok, is_task_acked,\n"
+ACK_SELECTION = b"""// The selected complete Ack owner performs one clock/encode/append operation.
+// The unchanged original remains the paired oracle; failures never retry it.
+#[cfg(not(worker_ack_append_hia))]
+use crate::append_ack;
+#[cfg(worker_ack_append_hia)]
+#[path = "native_ack_append.rs"]
+mod native_ack_append;
+#[cfg(worker_ack_append_hia)]
+use native_ack_append::append_ack;
+
+"""
 
 
 def inventory():
@@ -145,7 +158,8 @@ def fixed_toolchain(commands):
 
     with patch.object(rust_tools, "call", recorded):
         cargo, build_env, runtime = rust_tools.toolchain()
-    for name in (PROFILE, "TRNM_WORKER_TASK_STATE_PROFILE", "TRNM_WORKER_PAYLOAD_DIGEST_PROFILE"):
+    for name in (PROFILE, "TRNM_WORKER_TASK_STATE_PROFILE", "TRNM_WORKER_PAYLOAD_DIGEST_PROFILE",
+                 "TRNM_WORKER_ACK_APPEND_PROFILE"):
         build_env.pop(name, None)
     runtime = {key: value for key, value in runtime.items() if not key.startswith("TRNM_")}
     runtime["PATH"] = "/usr/bin:/bin"
@@ -176,6 +190,9 @@ def original_sources(commands):
         if name in permitted:
             continue
         if name == flush:
+            require(raw.count(CANDIDATE_ACK_IMPORT) == 1 and raw.count(ACK_SELECTION) == 1,
+                    "Reviewed real flush Ack import splice differs")
+            raw = raw.replace(CANDIDATE_ACK_IMPORT, ORIGINAL_ACK_IMPORT, 1).replace(ACK_SELECTION, b"", 1)
             require(raw.count(CANDIDATE_IMPORTS) == 1, "Reviewed real flush import splice differs")
             raw = raw.replace(CANDIDATE_IMPORTS, ORIGINAL_IMPORTS, 1)
         header = b"blob " + str(len(raw)).encode() + b"\0"
@@ -184,7 +201,9 @@ def original_sources(commands):
         preserved[name] = sha256(raw).hexdigest()
     actual = {path.relative_to(ROOT).as_posix() for path in AGENT.rglob("*") if path.is_file()}
     expected = {name for name in original if name.startswith(AGENT.relative_to(ROOT).as_posix() + "/")}
-    require(actual == expected | {(AGENT / "src/native_task_lock.rs").relative_to(ROOT).as_posix()},
+    additions = {(AGENT / ("src/" + name)).relative_to(ROOT).as_posix() for name in (
+        "native_task_lock.rs", "native_ack_append.rs", "native_ack_json_error.rs")}
+    require(actual == expected | additions,
             "Unreviewed ordinary Worker source addition or removal")
     require(preserved["trillionnium/Cargo.lock"] ==
             "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",

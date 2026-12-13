@@ -86,6 +86,7 @@ wjaa_record_ok:
  mov [rdx+96],rax
  mov rax,[r8+80]
  mov [rdx+104],rax
+wjaa_allocate_output:
  xor edi,edi
  mov rsi,[rsp+56]
  mov edx,3
@@ -182,4 +183,190 @@ wjaa_initial_abi:
  movabs rax,0x400000001
  ret
 .size trnm_worker_journal_append_ack_v1,.-trnm_worker_journal_append_ack_v1
+
+/* Borrowed fields let Rust retain the original clock-before-allocation order.
+ * Framing and output alias validation have no observable side effects. Valid
+ * input spans remain caller-owned and immutable for the complete call. */
+.globl trnm_worker_journal_append_ack_borrowed_v1
+.type trnm_worker_journal_append_ack_borrowed_v1,@function
+trnm_worker_journal_append_ack_borrowed_v1:
+ test r8,r8
+ jz wjaa_initial_abi
+ cmp rcx,144
+ jne wjaa_initial_abi
+ test rdx,rdx
+ jz wjaa_initial_abi
+ test rsi,rsi
+ js wjaa_initial_abi
+ test rdi,rdi
+ jnz wjaa_borrowed_path_ok
+ test rsi,rsi
+ jnz wjaa_initial_abi
+wjaa_borrowed_path_ok:
+ push rbx
+ push rbp
+ push r12
+ push r13
+ push r14
+ push r15
+ sub rsp,312
+ mov [rsp],rdi
+ mov [rsp+8],rsi
+ mov [rsp+16],rdx
+ mov [rsp+24],rcx
+ mov [rsp+32],r8
+ mov qword ptr [rsp+48],0
+ mov qword ptr [rsp+56],0
+ mov qword ptr [rsp+72],0
+ mov r12,r8
+ add r12,160
+ jc wjaa_borrowed_bad_frame
+ mov rax,rdx
+ add rax,144
+ jc wjaa_borrowed_bad_frame
+ cmp rdx,r12
+ jae wjaa_borrowed_frame_disjoint
+ cmp r8,rax
+ jb wjaa_borrowed_bad_frame
+wjaa_borrowed_frame_disjoint:
+ test rsi,rsi
+ jz wjaa_borrowed_path_disjoint
+ mov rax,rdi
+ add rax,rsi
+ jc wjaa_borrowed_bad_frame
+ cmp rdi,r12
+ jae wjaa_borrowed_path_disjoint
+ cmp r8,rax
+ jb wjaa_borrowed_bad_frame
+wjaa_borrowed_path_disjoint:
+ movabs rax,0x0031304246414a57
+ cmp [rdx],rax
+ jne wjaa_borrowed_bad_frame
+ cmp qword ptr [rdx+8],144
+ jne wjaa_borrowed_bad_frame
+ cmp qword ptr [rdx+24],1
+ jne wjaa_borrowed_bad_frame
+ lea r13,[rdx+24]
+ mov r14d,5
+wjaa_borrowed_validate_field:
+ mov rax,[r13]
+ cmp rax,1
+ ja wjaa_borrowed_bad_frame
+ test rax,rax
+ jnz wjaa_borrowed_present_field
+ mov rax,[r13+8]
+ or rax,[r13+16]
+ jnz wjaa_borrowed_bad_frame
+ jmp wjaa_borrowed_next_field
+wjaa_borrowed_present_field:
+ mov rcx,[r13+16]
+ test rcx,rcx
+ js wjaa_borrowed_bad_frame
+ jz wjaa_borrowed_next_field
+ mov rdx,[r13+8]
+ test rdx,rdx
+ jz wjaa_borrowed_bad_frame
+ mov rax,rdx
+ add rax,rcx
+ jc wjaa_borrowed_bad_frame
+ cmp rdx,r12
+ jae wjaa_borrowed_next_field
+ cmp r8,rax
+ jb wjaa_borrowed_bad_frame
+wjaa_borrowed_next_field:
+ add r13,24
+ dec r14d
+ jnz wjaa_borrowed_validate_field
+ mov rdi,r8
+ xor eax,eax
+ mov ecx,20
+ cld
+ rep stosq
+ movabs rax,LOG_APPEND_MAGIC
+ mov [r8],rax
+ mov qword ptr [r8+8],1
+ lea rdi,[r8+32]
+ call trnm_worker_now_ms_v1
+ test rax,rax
+ jnz wjaa_cleanup
+ mov r8,[rsp+32]
+ mov qword ptr [r8+8],2
+ /* Capacity arithmetic and both mappings follow the clock. */
+ mov rdx,[rsp+16]
+ lea r13,[rdx+24]
+ mov r14d,5
+ mov eax,256
+wjaa_borrowed_sum:
+ add rax,[r13+16]
+ jo wjaa_allocation_capacity
+ add r13,24
+ dec r14d
+ jnz wjaa_borrowed_sum
+ mov [rsp+24],rax
+ imul rax,rax,6
+ jo wjaa_allocation_capacity
+ add rax,1024
+ jo wjaa_allocation_capacity
+ mov [rsp+56],rax
+ xor edi,edi
+ mov rsi,[rsp+24]
+ mov edx,3
+ mov r10d,0x22
+ mov r8,-1
+ xor r9d,r9d
+ mov eax,9
+ syscall
+ cmp rax,-4095
+ jae wjaa_allocation_errno
+ mov [rsp+72],rax
+ mov rdi,rax
+ xor eax,eax
+ mov ecx,32
+ cld
+ rep stosq
+ mov rdx,[rsp+72]
+ movabs rax,0x3130524b43414a57
+ mov [rdx],rax
+ mov rax,[rsp+24]
+ mov [rdx+8],rax
+ mov qword ptr [rdx+80],-1
+ mov r8,[rsp+32]
+ mov rax,[r8+72]
+ mov [rdx+96],rax
+ mov rax,[r8+80]
+ mov [rdx+104],rax
+ mov rsi,[rsp+16]
+ mov rax,[rsi+16]
+ mov [rdx+112],rax
+ lea r13,[rsi+24]
+ lea r14,[rdx+128]
+ lea r15,[rdx+256]
+ xor ebp,ebp
+ mov ebx,1
+ mov r12d,5
+wjaa_borrowed_copy_field:
+ cmp qword ptr [r13],0
+ je wjaa_borrowed_copy_next
+ mov [r14],rbp
+ mov rcx,[r13+16]
+ mov [r14+8],rcx
+ or [rdx+120],rbx
+ add rbp,rcx
+ mov rsi,[r13+8]
+ mov rdi,r15
+ rep movsb
+ mov r15,rdi
+wjaa_borrowed_copy_next:
+ add r13,24
+ add r14,16
+ shl rbx,1
+ dec r12d
+ jnz wjaa_borrowed_copy_field
+ mov [rdx+208],rbp
+ jmp wjaa_allocate_output
+wjaa_borrowed_bad_frame:
+ movabs rax,0x400000001
+ mov [rsp+64],rax
+ jmp wjaa_return
+.size trnm_worker_journal_append_ack_borrowed_v1,.-trnm_worker_journal_append_ack_borrowed_v1
 .section .note.GNU-stack,"",@progbits

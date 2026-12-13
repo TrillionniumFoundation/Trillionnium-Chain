@@ -645,10 +645,444 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/platform/worker_clock/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/authoring/generate_emitter.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/authoring/generate_emitter.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/elf_profile.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/elf_profile.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/owned.map",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/owned.map"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/qualification/caller.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/qualification/caller.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/qualification/clock_fixture.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/qualification/clock_fixture.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/qualification/original.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/qualification/original.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_clock/worker_clock.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_clock/worker_clock.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/append_shared_emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/append_shared_emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/authoring/generate_append_shared.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/authoring/generate_append_shared.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/authoring/generate_emitter.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/authoring/generate_emitter.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/borrowed_consumer.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/borrowed_consumer.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/borrowed_qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/borrowed_qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/contract.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/contract.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/observe.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/observe.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/original.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/owned.map",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/owned.map"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/rust_boundary_requirements.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/rust_boundary_requirements.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/rust_bridge_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/rust_bridge_tests.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/rust_qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/rust_qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/rust_reference.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/rust_reference.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/static_build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/static_build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/static_consumer.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/static_consumer.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_append/worker_journal_ack_append.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_append/worker_journal_ack_append.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/abi.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/abi.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/authoring/generate_encoder.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/authoring/generate_encoder.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/original.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/owned.map",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/owned.map"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/qualification/cases.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/qualification/cases.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/qualification/legacy_string.hepta.txt",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/qualification/legacy_string.hepta.txt"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/qualification/observe.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/qualification/observe.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/qualification/oracle.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/qualification/oracle.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_ack_encode/worker_journal_ack_encode.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_ack_encode/worker_journal_ack_encode.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/.gitattributes",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/.gitattributes"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/abi.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/abi.json"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/authoring/generate_emitter.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/authoring/generate_emitter.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/caller.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/caller.c"
+        )),
+    ),
+    (
         "hia/platform/worker_journal_append/contract.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/platform/worker_journal_append/contract.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/fixtures.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/fixtures.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/normal_linux_x64.inc",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/normal_linux_x64.inc"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/observe.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/observe.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/original.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/owned.map",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/owned.map"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/owner_sections.ld",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/owner_sections.ld"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/rust_reference.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/rust_reference.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/verification.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/verification.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_append/worker_journal_append.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_append/worker_journal_append.h"
         )),
     ),
     (
@@ -806,10 +1240,38 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/platform/worker_journal_log_append/cases.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_log_append/cases.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_log_append/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_log_append/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_log_encode/qualification/cases.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_log_encode/qualification/cases.py"
+        )),
+    ),
+    (
         "hia/platform/worker_journal_next_task/contract.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/platform/worker_journal_next_task/contract.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_next_task/original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_next_task/original.py"
         )),
     ),
     (
@@ -820,10 +1282,66 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/platform/worker_journal_read/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_read/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_read/abi.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_read/abi.json"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_read/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_read/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_read/authoring/generate_emitter.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_read/authoring/generate_emitter.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_read/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_read/build.py"
+        )),
+    ),
+    (
         "hia/platform/worker_journal_read/contract.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/platform/worker_journal_read/contract.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_read/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_read/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_read/validator.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_read/validator.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_read/worker_journal_read.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_read/worker_journal_read.h"
         )),
     ),
     (
@@ -1023,6 +1541,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/src/bench/workload.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/bench/workload.hepta"
+        )),
+    ),
+    (
+        "hia/src/codec/json_number.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/codec/json_number.hepta"
+        )),
+    ),
+    (
         "hia/src/codec/json_primitives.hepta",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1037,10 +1569,73 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/src/math/binary64.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/math/binary64.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/clock_millis.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/clock_millis.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/clock_millis.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/clock_millis.md"
+        )),
+    ),
+    (
         "hia/src/worker_agent/execute_payload_digest.hepta",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/src/worker_agent/execute_payload_digest.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/journal_ack_record_encode.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/journal_ack_record_encode.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/journal_append_policy.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/journal_append_policy.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/journal_stream_validate.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/journal_stream_validate.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/journal_stream_validate.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/journal_stream_validate.md"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/journal_value_validate.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/journal_value_validate.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/journal_value_validate.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/journal_value_validate.md"
         )),
     ),
     (
@@ -1079,6 +1674,48 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/tests/test_worker_clock.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_clock.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_journal_ack_append.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_journal_ack_append.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_journal_ack_encode.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_journal_ack_encode.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_journal_append.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_journal_append.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_journal_stream_validate.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_journal_stream_validate.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_journal_value_validate.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_journal_value_validate.py"
+        )),
+    ),
+    (
         "hia/tests/test_worker_task_lock.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1097,6 +1734,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/tools/generate_worker_automatic_submission_replay.py"
+        )),
+    ),
+    (
+        "hia/tools/generate_worker_clock_millis.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tools/generate_worker_clock_millis.py"
         )),
     ),
     (
@@ -11747,6 +12391,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-worker-agent/src/native_ack_append.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-agent/src/native_ack_append.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-agent/src/native_ack_json_error.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-agent/src/native_ack_json_error.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-worker-agent/src/native_task_lock.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -12832,10 +13490,45 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_build.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/ack_append_build.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-task-state-boundary/build.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_binding.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_binding.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_sections.ld",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_sections.ld"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_selfhost.hex",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_selfhost.hex"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_source.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_source.json"
         )),
     ),
     (
@@ -12878,6 +13571,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_source.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/src/ack_append.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/src/ack_append.rs"
         )),
     ),
     (

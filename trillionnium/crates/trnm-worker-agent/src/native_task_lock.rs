@@ -26,11 +26,14 @@ fn original_error(error: Error) -> anyhow::Error {
         Error::Journal(3) => anyhow!("worker journal path was replaced"),
         Error::Journal(4) => anyhow!("worker journal inode was replaced"),
         Error::Journal(5) => anyhow!("worker journal lock deadline"),
-        Error::Journal(6) => std::io::Error::new(
-            std::io::ErrorKind::InvalidInput,
-            "file name contained an unexpected NUL byte",
-        )
-        .into(),
+        Error::Journal(6) => {
+            // Pinned Rust 1.95 small_c_string::run_with_cstr_stack returns
+            // NUL_ERR before its filesystem closure. The actual journal path
+            // is never passed to this fixed diagnostic or replayed.
+            std::fs::metadata("\0")
+                .expect_err("the fixed NUL diagnostic cannot name a file")
+                .into()
+        }
         Error::InvalidInput => anyhow!("invalid native Worker task-lock input"),
         Error::Allocation(errno) => anyhow!(
             "native Worker task-lock allocation failed: {}",
@@ -121,6 +124,15 @@ mod tests {
             native.downcast_ref::<std::io::Error>().unwrap().kind(),
             original.downcast_ref::<std::io::Error>().unwrap().kind()
         );
+        let mut native = native.downcast::<std::io::Error>().unwrap();
+        let mut original = original.downcast::<std::io::Error>().unwrap();
+        assert_eq!(format!("{native:?}"), format!("{original:?}"));
+        assert_eq!(native.raw_os_error(), original.raw_os_error());
+        assert!(original.get_ref().is_none() && native.get_ref().is_none());
+        assert!(original.get_mut().is_none() && native.get_mut().is_none());
+        assert!(std::error::Error::source(&original).is_none());
+        assert!(std::error::Error::source(&native).is_none());
+        assert!(original.into_inner().is_none() && native.into_inner().is_none());
     }
 
     fn record() -> crate::SubmissionRecord {
