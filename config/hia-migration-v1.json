@@ -10164,7 +10164,7 @@
       "id": "platform/worker-private-automatic-diagnostics-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Fresh explicit v2 pure automatic replay boundary preserves the first complete SubmissionRecord decoder diagnostic and its already decoded unexpected string without reading the journal again. Genuine selfhost HIA retains the original complete replay and first-error order; a real public Serde factory is compared with the unchanged original argument/replay prefix, including Data type, message, position and Anyhow chain. The original v1 remains byte exact. Full v2 filesystem owner, owned diagnostic release, Worker selection, allocator/unwind equivalence and retirement remain separately required.",
+      "scope": "Explicit v2 preserves the first complete SubmissionRecord decoder diagnostic and decoded unexpected string from one immutable snapshot without reparsing the journal. The filesystem owner and owned diagnostic release are implemented with one shared private mutex, File image and statx cache across automatic v1/v2 and raw/typed manual APIs; the complete shared static owner is qualified as packaging with ordinary C11/C++17 consumers. The frozen v1 ABI remains byte exact. The denied original named-inode observation gate remains OPEN; the typed Worker consumer, allocation/panic/unwind equivalence, production selection and retirement are not accepted.",
       "sources": [
         "hia/platform/worker_private_automatic_submission_v2/replay_v2.hepta",
         "hia/platform/worker_private_automatic_submission_v2/owner_emitter.hepta"
@@ -10185,14 +10185,18 @@
         "hia/platform/worker_private_automatic_submission_v2/owner_observer.py",
         "hia/platform/worker_private_automatic_submission_v2/ownership_client.c",
         "hia/platform/worker_private_automatic_submission_v2/qualify_owner.py",
-        "hia/tests/test_worker_private_automatic_owner_v2.py"
+        "hia/tests/test_worker_private_automatic_owner_v2.py",
+        "hia/platform/worker_private_automatic_submission_v2/static_owner.py",
+        "hia/platform/worker_private_automatic_submission_v2/static_owner_clients.py",
+        "hia/platform/worker_private_automatic_submission_v2/qualify_static_owner.py",
+        "hia/tests/test_worker_private_automatic_owner_static_v2.py"
       ]
     },
     {
       "id": "platform/worker-ingress-flush-update",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Complete typed ingress mutation after durable Ack, with all 22 fields, full integer and Option widths, unchanged request-state helpers, first-error order, no-match no-save behavior and measured private output. Original Rust/Serde and full-capacity qualification remain source-bound; complete snapshot/CAS owner integration, allocation/panic equivalence, production selection and retirement remain separate.",
+      "scope": "Complete typed ingress mutation after durable Ack preserves all 22 fields, full integer and Option widths, unchanged request-state helpers, first-error order, no-match no-save behavior and measured private output. An explicit selfhost candidate Worker consumer is implemented with the original snapshot/CAS wrappers retained. Original Rust/Serde and full-capacity qualification remain source-bound; the full OS owner, allocation/panic equivalence, production activation and retirement remain OPEN.",
       "sources": [
         "hia/platform/worker_ingress_flush_update/update.hepta"
       ],
