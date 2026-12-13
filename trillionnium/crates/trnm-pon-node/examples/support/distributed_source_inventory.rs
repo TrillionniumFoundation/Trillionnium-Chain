@@ -1618,6 +1618,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/examples/quantized_window_selected_memo_positive_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/quantized_window_selected_memo_positive_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/store_pack_batched_16k_positive_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/store_pack_batched_16k_positive_v1.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/bin/cell_closure/mod.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -2623,6 +2637,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/cell/pq/version/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/quantized_window_selected_memo_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/quantized_window_selected_memo_v1.rs"
         )),
     ),
     (

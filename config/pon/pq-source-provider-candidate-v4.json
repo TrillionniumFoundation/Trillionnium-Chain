@@ -1,5 +1,5 @@
 {
-  "candidate_content_map_sha256": "b719d9f2ae7fa4f9c73e879f170db6d23e341a56de06173a3a210e61998239d6",
+  "candidate_content_map_sha256": "140b6f83d540cd8b577cb262d92ad6a0c408d21947941a9817d69cbef8fe624c",
   "independent_fuzz_lock": {
     "fuzz_code_executed": false,
     "original_result_path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/input-a-commit-result.json",
@@ -102,9 +102,9 @@
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
       "baseline_git_blob": "a68bb609d4e8d253aefb46aeae04a25dd9763efe",
-      "candidate_git_blob": "64d1a348861431a6578f16c6d06bb427d2b7b357",
-      "candidate_sha256": "b7e90e813366dda989a30735f216e6cc3c0fb5081aecfdc5391228147e2e6a04",
-      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations. Append the exact reviewed lifetime/closure and provider/interop notices to the sole existing plan; preserve its1348852 original bytes and every unresolved production/theorem obligation. Append the reviewed current V4 owner and caller scope to the sole plan without modifying its original prefix or prior observations. Preserve the full sole plan prefix and append the reviewed actual owner-domain correction. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration. Explicit reviewed system-accounting research archive; only this existing plan row and the original2676 content-map digest change. No production or new execution qualification. Explicit reviewed B09 historical two-probe observation companion; only this existing plan row and the original2676 content-map digest change. No new model execution, capability, adoption or production qualification. Explicit reviewed isolation of the pinned funded-observation Rustup installation; only this existing plan row and the original2676 content-map digest change. Four workflow environment lines remain separately bound; no native, model, Node, post-quantum or production qualification is inferred. Sole reviewed append records V6 current owner routing with actual source identities and pending qualification boundaries."
+      "candidate_git_blob": "42ba2306585fdd2fa8af0f082a7b0bb0c25568c1",
+      "candidate_sha256": "1032c291052b669aa1ce6b4b58738b68b2bbecfb30c9f99805d6bcc480abdbaf",
+      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations. Append the exact reviewed lifetime/closure and provider/interop notices to the sole existing plan; preserve its1348852 original bytes and every unresolved production/theorem obligation. Append the reviewed current V4 owner and caller scope to the sole plan without modifying its original prefix or prior observations. Preserve the full sole plan prefix and append the reviewed actual owner-domain correction. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration. Explicit reviewed system-accounting research archive; only this existing plan row and the original2676 content-map digest change. No production or new execution qualification. Explicit reviewed B09 historical two-probe observation companion; only this existing plan row and the original2676 content-map digest change. No new model execution, capability, adoption or production qualification. Explicit reviewed isolation of the pinned funded-observation Rustup installation; only this existing plan row and the original2676 content-map digest change. Four workflow environment lines remain separately bound; no native, model, Node, post-quantum or production qualification is inferred. Sole reviewed append records V6 current owner routing with actual source identities and pending qualification boundaries. Append only the exact QW selected-window and opt-in pack integration notice, preserving the full 1374001-byte 9066 plan prefix. Keep both actual isolated positive executions separate from future committed-source checks and all unresolved qualifications."
     },
     "scripts/ci/check_ci_contract.py": {
       "baseline_git_blob": "15b46bfe343fa711658143b617f003331e462c54",
@@ -172,6 +172,12 @@
       "candidate_sha256": "a0d0547a16c8777db71f8e774c9e9c35fc791c9f906614a76ad13c2dd204d706",
       "reason": "Exact direct ML-DSA declaration upgraded to =0.1.3 with prior optional/default/feature settings retained."
     },
+    "trillionnium/crates/trnm-data-availability/src/cell.rs": {
+      "baseline_git_blob": "95434970d6f1608c81c97d5ad65dc0f94fd05bc0",
+      "candidate_git_blob": "ffa9e81647d977755e832b4ebae53e7697a24846",
+      "candidate_sha256": "4e8a7a18b1605da8189dac57548507bf076d792eb3efb5ac226f6f0bf1c7f995",
+      "reason": "Explicit reviewed opt-in QW1 selected-owner encoded-byte memo registration. Preserve the complete predecessor cell.rs prefix, old APIs, owner/revocation/next-use boundaries, release caps and false qualifications; isolated positive evidence is not combined-commit qualification."
+    },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": {
       "baseline_git_blob": "938abb0e069d0f252d9c61dc1d220d506a6c7d96",
       "candidate_git_blob": "877c765d07f97b62e0535f6f3470d6cc7b2828a5",
@@ -208,6 +214,12 @@
       "candidate_sha256": "5da547b91b62a9f103fac9d7a44028ec641cbfbdeac1512ecdb19697f858c454",
       "reason": "Explicit blocking mode for accepted bounded TCP streams and existing bounded test peers; retain absolute deadlines, byte budgets, original assertions and join-all error handling, with one ordinary valid split-request regression."
     },
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs": {
+      "baseline_git_blob": "eb18bccfc79019c6fe2a8231c7ad92f90991bfcd",
+      "candidate_git_blob": "0ae1cd703a283318c7b5c688e201b8f0e11f527f",
+      "candidate_sha256": "0fbe8bb6f7b98e906836d28f56c349afd45f180975dcb460c254e1f10cd53948",
+      "reason": "Explicit reviewed opt-in 16-KiB pack method with at most eight chunks per original writer call and one shared caller deadline. Preserve the complete predecessor store.rs prefix and original writers/quotas/sidecar semantics; successful TCM equivalence does not imply failure-prefix equivalence, rollback, fsync counts or production qualification."
+    },
     "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
       "baseline_git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
       "candidate_git_blob": "e39a55492e662b6fbe6f088091229ea3dc50a30f",
@@ -216,9 +228,9 @@
     },
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
       "baseline_git_blob": "75e4594851039a8a209abd6a700a8b3c8112dc8b",
-      "candidate_git_blob": "b84b08eb15a84b415d8da9350bed3760f2e28d08",
-      "candidate_sha256": "5b0d71f66484b7d11ef0da3d86020f038f1ddad47094cabb0ac94768c933ce98",
-      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred. Refresh the original deterministic embedded-source inventory for exactly three added config/pon JSON inputs; old 1840 entries preserved and original generator must check the actual working tree before staging. Add exactly four new configuration JSON inputs to the original1843-entry deterministic distributed inventory, preserving every prior entry; original generator must verify the real working tree before staging. Retain the reviewed current caller and source-inventory correspondence. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration. Original generator actually adds exactly the two V6 JSON profiles to1856, yielding1858; no other inventory selection changes."
+      "candidate_git_blob": "614135b0576f37e63db86e22f57dae007b5fe19e",
+      "candidate_sha256": "b1297ca205e63da4fdb9033e1507c544bc02d262af118e3e34132eae75e39da3",
+      "reason": "Original generator refresh after complete actual input-set verification, adding Runtime527 V3 and explicit provider V3/V4 config paths; no Rust execution is inferred. Explicit CI migration adds only config/pon/cpq1-provider-current-gate-v2.json to the actual native source inventory; the staged inventory must equal the original generator format over the full staged input set. No Rust execution is inferred. Refresh the original deterministic embedded-source inventory for exactly three added config/pon JSON inputs; old 1840 entries preserved and original generator must check the actual working tree before staging. Add exactly four new configuration JSON inputs to the original1843-entry deterministic distributed inventory, preserving every prior entry; original generator must verify the real working tree before staging. Retain the reviewed current caller and source-inventory correspondence. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration. Original generator actually adds exactly the two V6 JSON profiles to1856, yielding1858; no other inventory selection changes. The unchanged original inventory generator must actually add exactly the QW module and two positive Rust examples to 1858, yielding 1861 entries. The complete staged artifact must equal that original output; no old source or execution qualification is transferred."
     },
     "trillionnium/crates/trnm-protocol/Cargo.toml": {
       "baseline_git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",

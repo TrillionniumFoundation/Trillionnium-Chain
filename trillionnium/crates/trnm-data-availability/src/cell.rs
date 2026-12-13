@@ -368,3 +368,5 @@ mod delta_network_tests;
 
 #[cfg(test)]
 mod tensor_tests;
+
+pub mod quantized_window_selected_memo_v1;

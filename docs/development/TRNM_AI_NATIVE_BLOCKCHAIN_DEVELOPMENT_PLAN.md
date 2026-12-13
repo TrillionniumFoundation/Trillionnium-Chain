@@ -18551,3 +18551,55 @@ The closure roster keeps 115 full test identities: 84 unchanged identities and 3
 The implementation consists of ten reviewed candidate paths, this append to the sole development plan, the original generator's actual native source inventory, and the provider configuration derived from the actual staged source. The two new configuration files enter the native inventory; the four new Python files do not. The provider's historical 2676-path domain, one supplemental source, 31 reviewed rows and original metadata execution identities are preserved. Only the six existing affected rows and the complete content-map digest may change. Actual stage, inventory and provider output hashes must come from the observed files; candidate preparation is not execution evidence.
 
 At preparation time the later retained baseline snapshot records 21 jobs: 13 successful, 7 failed and one queued, with non-atomic API queries. The original protocol confirmation-target failures and the head runtime failure remain separate open outcomes. This migration grants no waiver for graph/lock checks, retained tests, strict Clippy, formatting, source integrity, Markdown links or checks of the exact committed source, and grants no production, model-usefulness, PoN or post-quantum qualification.
+
+### CCEE9C: explicit selected-window memo and opt-in 16-KiB pack candidate
+
+Preserve the complete 1,374,001-byte plan at integration commit
+`9066b71854a3f0be6e4300d0548c3b964e684a63`. This addition binds the versioned
+QW selected-owner encoded-byte memo, its ordinary example and independent byte
+reference, plus a separately reviewed opt-in 16-KiB pack API and positive
+equivalence example. Existing pack callers, schemas, owner/withdrawal checks,
+Cargo declarations and locks remain unchanged. M09 remains a portable component
+with production_activation=false and consensus_authority=false.
+
+The isolated QW run `1a26eabb0b5-10ced-12c09` actually completed with the original
+logical reservation 10/50,064, four backend reads/16,784 bytes, four misses and
+six hits. Its 27,296 returned F32 values matched the independent reference
+exactly (153 checks). The memo holds only verified encoded chunks inside one
+selected owner/version/layout guard. It gives no cross-guard freshness or
+CURRENT/FinalUse permission. No wall-time speedup or model-quality conclusion is
+inferred. The separate pack run `1a26ed00ee5-10ced-12e51` actually completed
+metadata, build, positive fixture and reference with exit zero. Its three
+147,530-byte-total inputs produced equal complete TCM1/IDs and six exact
+restored files; each cache held 11 chunks, three manifests and 149,106 logical
+bytes. The independent reference passed 76 checks. Preserve its distinct source,
+ELF, terminal and capture identity; this does not transfer prior B3 timings or
+certify the future combined committed source.
+
+The new pack method uses original batch/manifest writers and an absolute
+deadline; it does not replace the old API. For the three ordinary input files,
+source-derived chunk-helper calls are 11 versus four, with three unchanged
+manifest calls: 14 versus seven total successful helper calls. Logical SQL
+payload rows are unchanged; fsync counts are not measured. Failure prefixes and
+post-COMMIT errors do not imply rollback or whole-file atomicity.
+
+Keep the coupled bounds explicit: fixed 16 KiB and 16,384 references allow at
+most 256 MiB per Cell, while complete-release V2/QW sum every canonical TCV
+member's payload and chunk references, including environment. Their independent
+16-GiB/4,096-reference caps allow at most 64 MiB when all referenced chunks are
+16 KiB. This opt-in method is not a new large-model default. Window checks do
+not establish the old whole-file SHA relation or unread payload availability.
+
+The three added Rust files enter the original generated inventory (1,858 to
+1,861 if the exact declared set is adopted). Six new source/research paths are
+bound by the separate publication manifest. The provider's historical 2,676
+paths plus one supplemental input remain fixed; the two previously unchanged
+cell.rs/store.rs paths require two new explicit reviewed rows (31 to 33), and
+the existing plan/inventory rows and complete content-map digest must match
+the actual staged source. Original provider metadata execution ownership is
+unchanged; new example targets are not certified by that historical metadata.
+
+The combined committed source still needs the unchanged full AGENTS checks.
+Keep historical failures, future selected-component results and source-only
+gates separate. No Node, adoption, reward, full-model, throughput, whole-chain
+PQ or production qualification is granted, and no top-level blocker closes.
