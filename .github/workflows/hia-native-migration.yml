@@ -88,9 +88,8 @@ jobs:
           path: ${{ runner.temp }}/hia-source-observations/
           if-no-files-found: error
           retention-days: 30
-  # Keep the complete native corpus, physical OS/storage controls and original
-  # executor comparison independent: each retains its 20-minute job limit,
-  # exact source/compiler binding and all original service resource limits.
+  # Independent native corpus, physical OS/storage and original-executor jobs
+  # retain 20-minute limits, exact source/compiler bindings and service limits.
   native-components:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -1875,6 +1874,7 @@ jobs:
           HIA_PRIVATE_SOURCE_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/private-source-v2
           HIA_WORKER_PRIVATE_OWNER_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-error-bridge
           HIA_WORKER_PRIVATE_OWNER_IO_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-io-error-bridge
+          HIA_WORKER_PRIVATE_OWNER_DOMAIN_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-domain-error-bridge
           HIA_WORKER_PRIVATE_RESOURCE_CUSTODY_V3_EVIDENCE: ${{ runner.temp }}/hia-observations/private-resource-custody-v3
           TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
@@ -2896,7 +2896,7 @@ jobs:
             ${{ runner.temp }}/hia-research-state-observations/
           if-no-files-found: error
           retention-days: 30
-  # Release PQ's standalone actual-original qualifiers do not enter unittest discovery.
+  # Standalone actual-original PQ qualifiers stay outside unittest discovery.
   native-release-pq:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -4264,7 +4264,7 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Download only this run and attempt's exact native dependency
-        # Downloads use this run; exact artifact names bind head, run and attempt.
+        # Exact artifact names bind head, run and attempt.
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: hia-typed-store-native-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -4338,7 +4338,7 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Download only this run and attempt's exact produce dependency
-        # Downloads use this run; exact artifact names bind head, run and attempt.
+        # Exact artifact names bind head, run and attempt.
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: hia-typed-store-produce-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -4412,7 +4412,7 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Download only this run and attempt's exact cold dependency
-        # Downloads use this run; exact artifact names bind head, run and attempt.
+        # Exact artifact names bind head, run and attempt.
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: hia-typed-store-cold-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}

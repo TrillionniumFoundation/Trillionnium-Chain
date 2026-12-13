@@ -1,3 +1,63 @@
+## Exact fe3c47f0 resource gate and genuine domain errors
+
+[Exact integrated summary](fe3c47f0-exact-summary.json) binds published
+`fe3c47f0979d2b1a0f0c1c643464d387ca905438`, tree
+`3ed596ff9c6b4af2920a55120d0557348ab3fb40`. All fifteen native commands and the
+complete global gate pass. Resource custody takes 21.640708 seconds; strict
+workspace Clippy takes 80.831675 seconds under its unchanged 240-second limit.
+The complete tracked source has 47735 entries / 7801244005 bytes. The actual
+source domains have 9795/9752 files; the actual 2118-file source pack has
+42424948 bytes. Current native command streams were all read back and hashed.
+
+The [original-environment refusal](fe3c47f0-native-v1-environment-refusal.json)
+remains FAIL. The first orchestration script supplied RUSTC and a Cargo debug
+profile override; the unchanged oracle guard stopped at RUSTC before that
+oracle compiled. A separate complete run removes those launcher-supplied
+overrides and uses the same pinned toolchain through PATH. No guard, source or
+deadline changes. The [earlier unknown-launch fence](custody-integration-global-launch-v1-fence.json)
+only fences future execution of its original identity; historical execution and
+process quiescence remain unknown. The observed global job has its own identity.
+
+The [standalone corrected custody summary](private-custody-v3-standalone-summary.json)
+retains seven fresh processes, five ownership compile refusals, C11/C++17
+seven-control clients and actual unwind/poisoning. Its native 1379856-byte image
+has SHA-256 `dd9bcf465ef678c06c8f1f91392cb2983e3689f3219af21e877bc13ce96e94a4`,
+which is also reproduced by the exact integrated gate. The one standalone
+wrapper takes 24.325 seconds. [Compact raw observations](private-custody-v3-compact-observations.tar.xz)
+contain 199992 bytes, SHA-256
+`ef7948a0df3406ec1353109e57392170b08ca51882c11bfb5129a4b95021f111`.
+All 323 payload members and their modes, plus the manifest, were read back.
+The 5626553 raw payload bytes include every current filesystem byte capture.
+The [full remote archive proof](private-custody-v3-full-archive-proof.json)
+binds 76196172 bytes, including the earlier u64 compilation refusal and earlier
+and corrected gates in separate directories. [Readback details](private-custody-v3-evidence-readback.json)
+preserve the original standalone source identity.
+
+The [domain handoff](private-domain-error-r1-handoff.json) records the first
+71d5 portable-v2 qualification: five Rust tests, fourteen commands and 690
+complete original-function/native-owner pairs. There are twelve raw/typed,
+twenty-eight automatic literal-domain and 650 actual UTF-8 pairs. Twenty-two
+copied-diagnostic refusals and five unrelated real-outcome refusals remain
+separate. All eleven HIA bodies, complete source intervals, strict Clippy and
+formatting pass. Independent narrow review found no blocking defect.
+
+The [saved-byte receipt](private-domain-error-raw-save.json) binds 1917620 bytes,
+SHA-256 `98b5ea54e039376864ea8706be1f3a0e175ed7d11a85a06f9c3d0e37474ad2b1`.
+Its 281 files contain 32450360 raw bytes. The saved artifact was fully read back;
+the preceding five I/O sources remain unchanged. That saved artifact survives
+the later local temporary-directory reset; the receipt's old local paths record
+where the initial qualification occurred, not a promise of continued existence.
+
+The [adapter](../../platform/worker_private_owner_domain_error_bridge/README.md)
+preserves genuine Anyhow static-string payloads and Utf8Error fields/downcasts.
+The classified-position buffer is explicitly synthetic, never an original
+journal or oracle. Linear allocation and construction timing remain open.
+Manual/6 and automatic/13/14 replacement histories are source-bound but not
+executed here. Unknown, poisoning and separately owned JSON categories refuse.
+One extra final blank line in each new README/test wrapper is normalized; the
+exact integration receives separate qualification. Shortened workflow comments
+preserve all commands, jobs, time limits and the 490000-byte guard.
+
 ## Exact 9e74d315 execution and resource custody v3
 
 [Exact integrated summary](9e74d315-exact-summary.json) binds the published

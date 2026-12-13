@@ -1,0 +1,207 @@
+{
+  "actual_complete_native_outcomes_used": true,
+  "all_owner_domain_histories_exercised": false,
+  "allocator_diagnostic_time_equivalence": false,
+  "backtrace_capture_location_equivalence": false,
+  "base_commit": "71d5c3a057115b42bc92b647990224406c0378a8",
+  "caller_paths_passed_to_adapter": false,
+  "classified_utf8_position_buffer_used": true,
+  "command_count": 14,
+  "evidence_root": "/home/agent/chain-90ce-private-domain-work/cloud-r1",
+  "execution": {
+    "complete_roster_executed": true,
+    "exit_code": 0,
+    "failed": 0,
+    "failed_names": [],
+    "passed": 5,
+    "status": "PASS",
+    "summary": [
+      [
+        "ok",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "timed_out": false
+  },
+  "genuine_hia_bodies": 11,
+  "genuine_literal_utf8_and_anyhow_observations_equal": true,
+  "literal_source_binding": {
+    "automatic": {
+      "1": "invalid worker identity",
+      "10": "conflicting task submission identity",
+      "11": "tampered retained commitment",
+      "12": "conflicting duplicate submission records",
+      "13": "retained submission journal replaced during replay",
+      "14": "submission journal replaced during commit",
+      "2": "invalid result digest",
+      "3": "invalid proposed salt",
+      "4": "private automatic submission journal required",
+      "5": "submission log capacity",
+      "6": "incomplete submission log; refuse replay",
+      "8": "empty submission log row"
+    },
+    "literal_payload_type": "&'static str",
+    "manual": {
+      "1": "manual submission requires one complete JSON line",
+      "2": "private manual submission journal required",
+      "4": "manual submission journal capacity",
+      "5": "incomplete manual submission log",
+      "6": "manual submission journal replaced during append"
+    },
+    "source_bound_but_not_executed_owner_histories": [
+      "manual/6",
+      "automatic/13",
+      "automatic/14"
+    ],
+    "whole_source_declarations_unchanged": true
+  },
+  "native_test_roster": [
+    "adapter::tests::actual_complete_utf8_failures_retain_genuine_type_and_positions",
+    "adapter::tests::complete_automatic_literal_domain_errors_match",
+    "adapter::tests::complete_raw_and_typed_literal_domain_errors_match",
+    "adapter::tests::genuine_errors_outlive_outcomes_and_absent_journal_paths",
+    "adapter::tests::unknown_domains_and_unavailable_utf8_diagnostics_are_refused"
+  ],
+  "observations": {
+    "actual_unrelated_refusals": 5,
+    "automatic_literal_details": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11,
+      12
+    ],
+    "automatic_literal_pairs": 28,
+    "automatic_utf8_pairs": 650,
+    "complete_owner_pairs": 690,
+    "copied_diagnostic_or_status_refusals": 22,
+    "lifetime": {
+      "actual_owned_static_str_downcast_equal": true,
+      "actual_owned_utf8_downcast_equal": true,
+      "error_survived_outcome_release_and_owner_reuse": true,
+      "journal_reread_by_adapter": false,
+      "owned_descriptors": 0,
+      "path_absent_during_error_reconstruction": true,
+      "same_invocation_fields_unchanged": true,
+      "utf8": {
+        "debug": "Utf8Error { valid_up_to: 6, error_len: Some(2) }",
+        "display": "invalid utf-8 sequence of 2 bytes from index 6",
+        "error_len": 2,
+        "source": null,
+        "valid_up_to": 6
+      }
+    },
+    "manual_pairs": 12,
+    "utf8_error_lengths": [
+      1,
+      2,
+      3
+    ]
+  },
+  "original": {
+    "compiled_prefix": {
+      "bytes": 10787,
+      "sha256": "bb5d4e0bf4133e520ff94cd1f4d70cd130c1b19c268e16d69a2232797a1cde67"
+    },
+    "complete_automatic_body_unchanged": true,
+    "complete_manual_body_unchanged": true,
+    "complete_source": {
+      "bytes": 20087,
+      "sha256": "a59c7da0ce65e4ec78c2d412237c7458f48de0f9e8f0e4ed21a8229d0635f350"
+    },
+    "complete_typed_manual_body_unchanged": true,
+    "declarations": {
+      "LOCAL_OWNER": {
+        "bytes": 59,
+        "sha256": "e8b58560863fd78d74926bb1339f523b67aedde49b1367a2234c86a0aa78482b"
+      },
+      "MAX_LOG_BYTES": {
+        "bytes": 45,
+        "sha256": "091b7b99d11331e74316376c510d119215a1b148b854a86e89d4bdb993741395"
+      },
+      "SubmissionRecord_with_derive": {
+        "bytes": 383,
+        "sha256": "9172b80d63fe8edb9c2b0e856f31aa4f653138e843f736eabf501b34fc614f5a"
+      },
+      "append_private_manual_submission": {
+        "bytes": 2065,
+        "sha256": "14c7ec1e2560f669c57e5992a3b9c5805fe4112bf747ec8b88b3d2ab41e8a2d5"
+      },
+      "append_submission": {
+        "bytes": 813,
+        "sha256": "29ed41ed7d2095f4204432471d2e030ef84615335e7b38a33214935accbb5689"
+      },
+      "commitment": {
+        "bytes": 306,
+        "sha256": "03260e10be126564c302aa2b046fe11c3b64fe6a0b4bb46c2afe260a8ed887ed"
+      },
+      "journal_automatic_submission": {
+        "bytes": 5640,
+        "sha256": "8b9bdcb4224c67035af45dea7e8473a18e42d4386515c779a1704b2d902871b0"
+      },
+      "now_ms": {
+        "bytes": 147,
+        "sha256": "51e3cd4aa82c750f98dee2f37147a0fc847fcd5adc76c26a2f4cbfd419883805"
+      },
+      "workflow_templates": {
+        "bytes": 834,
+        "sha256": "ddc1c03d683a581b10f2c18fce6177a7b11ccbd870b5bfa6cbff1f561eafaeba"
+      }
+    },
+    "one_original_LOCAL_OWNER": true,
+    "original_business_body_instrumented": false,
+    "removed_observation_transport": true,
+    "removed_unused_observation_imports": 2
+  },
+  "panic_poisoning_clock_equivalence": false,
+  "patch": {
+    "bytes": 66785,
+    "sha256": "1d75ab44819eb6274bf1eefbdc1160967af1f71b7152178af7e2b4461f0bea62"
+  },
+  "portable_package_schema": "trnm.worker-private-owner-rust-bridge.v2",
+  "production_activation": false,
+  "ptrace_invoked": false,
+  "rust_runtime_dependencies": [
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+  ],
+  "same_invocation_utf8_fields_used": true,
+  "schema": "trnm.worker-private-owner-domain-error-bridge.v1",
+  "source_files": {
+    "hia/platform/worker_private_owner_domain_error_bridge/README.md": {
+      "bytes": 6126,
+      "sha256": "e3cdd5dd07aa8f1e0d4a232b38aa576163ff7c971638aec459edb094197ce93c"
+    },
+    "hia/platform/worker_private_owner_domain_error_bridge/adapter.rs": {
+      "bytes": 7092,
+      "sha256": "dc841aa490b17e437dc36ef2e588afab591a6940beb0d8d14a58971c902f35c9"
+    },
+    "hia/platform/worker_private_owner_domain_error_bridge/adapter_tests.rs": {
+      "bytes": 25668,
+      "sha256": "fd29940a3bf857589369d863e950d5cba8355d46746d8a4a3d868847d54e7971"
+    },
+    "hia/platform/worker_private_owner_domain_error_bridge/qualify.py": {
+      "bytes": 23872,
+      "sha256": "1945d76dd9df10411b1526646932a9e261b8cd596c66f0a04173fbf6f52fe20c"
+    },
+    "hia/tests/test_worker_private_owner_domain_error_bridge.py": {
+      "bytes": 1138,
+      "sha256": "bf56f7af50f4a371c4030076647d343cda6fa683094d09df70aeded54e108593"
+    }
+  },
+  "source_root": "/home/agent/chain-90ce-private-io-local",
+  "source_unchanged": true,
+  "status": "PASS",
+  "strict_clippy": true,
+  "worker_consumer_selected": false
+}

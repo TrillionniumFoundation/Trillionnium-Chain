@@ -1,3 +1,34 @@
+## 2026-12-13 — 领域／UTF-8 真实错误与已验证资源托管
+
+已正常发布 `fe3c47f0979d2b1a0f0c1c643464d387ca905438`。该精确提交的全局门通过，
+15 条完整原生命令通过：安全桥、双源码域、JSON、I/O、资源托管、实际源码包、
+Cargo 图、fmt 与 strict workspace Clippy。资源托管完整门 21.640708 秒，Clippy
+80.831675 秒／原 240 秒；完整跟踪来源 47735 文件／7801244005 字节前后一致。
+实际源码域 9795／9752 文件，源码包 2118 文件／42424948 字节。首次原生门因运行器
+传入 RUSTC 被原 oracle 环境守卫拒绝；该失败保留。去掉运行器自己加入的 RUSTC／
+Cargo profile 覆盖后，在同一精确源码和原时限下执行另一完整门通过，没有修改守卫。
+此前另一次启动结果未知，仅封止该身份未来执行，不宣称它从未运行或进程静止。
+完整来源与独立成功／失败记录见[资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+新增[领域／UTF-8 适配](../../hia/platform/worker_private_owner_domain_error_bridge/README.md)：
+完整 raw、typed、automatic 实际 outcome 的领域错误保留原 Anyhow `&'static str`
+payload、完整链和 owned downcast；typed 只接受真实嵌套 manual 阶段。UTF-8 只读取
+同次原生结果的 history length、valid_up_to 和 error_len，用公开标准库构造真正
+Utf8Error。未知类别、原 poisoning、溢出以及独立 JSON 类别明确拒绝。
+
+实际 71d5 portable-v2 基线整门 5 项 Rust／14 命令通过；690 对完整原函数／原生 owner
+包含 raw／typed 12 对、automatic literal 28 对、UTF-8 650 对，另有 22 项复制诊断
+与 5 项真实无关 outcome 拒绝。11 个完整 HIA text、严格 Clippy／fmt、来源区间通过，
+独立审查无阻塞。原始归档 1917620 字节，281 文件／32450360 原字节，保存后完整读回。
+原 I/O 五个文件不变。整合仅规范新 README／测试 wrapper 的末尾空行，另做精确门。
+
+用于公开 UTF-8 构造的位置 buffer 明确为合成数据，不是原 journal 或原函数 oracle；
+额外线性分配、诊断与回溯时机仍 OPEN。manual/6、automatic/13/14 替换历史只绑定
+精确原文，没有宣称已执行。持有资源的真实借用 history 适配继续独立实现。371 输入
+桥接重新实际构建，交付 archive 原字节不变；缩短 workflow 注释以保持 490000 字节
+上限，全部命令和时限不变。当前 558 kernels／188 foundations／992 HIA，26 原 Rust
+包、0 退役、九门 OPEN；普通 Worker private 选择、完整节点与生产启用均未接受。
+
 ## 2026-12-13 — 真实 File／guard 资源托管与清理消费语义
 
 已正常快进发布 `9e74d315af33e120e95149b4ba2c16da1be2366f`。精确来源的全局门及

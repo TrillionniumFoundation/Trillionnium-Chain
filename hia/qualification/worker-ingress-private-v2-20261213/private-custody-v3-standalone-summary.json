@@ -1,0 +1,155 @@
+{
+  "all_clock_calls_match_observed_original_phase_counts": true,
+  "automatic_replay_append_continuation_implemented": false,
+  "c_abi_controls": [
+    {
+      "artifact": {
+        "bytes": 16432,
+        "sha256": "f4ff3cfe73c5dd081661a3e4c0c93f88fa21d57b833d253e329beddbb21955d0"
+      },
+      "language": "c11",
+      "result": {
+        "controls": 7,
+        "resources_acquired": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 16432,
+        "sha256": "f4ff3cfe73c5dd081661a3e4c0c93f88fa21d57b833d253e329beddbb21955d0"
+      },
+      "language": "cxx17",
+      "result": {
+        "controls": 7,
+        "resources_acquired": false,
+        "status": "PASS"
+      }
+    }
+  ],
+  "clock_replayed": false,
+  "fresh_processes": 7,
+  "full_submission_compatibility": false,
+  "head": "55f08a7949aec3ea033d5ded331cdcf473b48432",
+  "legacy_entries_use_rust_custodian": false,
+  "native": {
+    "bytes": 1379856,
+    "sha256": "dd9bcf465ef678c06c8f1f91392cb2983e3689f3219af21e877bc13ce96e94a4"
+  },
+  "native_File_closed_before_rust_guard_drop": true,
+  "native_genuine_hia_functions": 11,
+  "original": {
+    "bytes": 671976,
+    "sha256": "99792dc7fe089fcdbe290c9b315798ca0228f938ebe468e9d07fade34fbd14e1"
+  },
+  "original_body_modified": false,
+  "original_clock_u128_preserved": true,
+  "ownership_compile_fail_controls": [
+    {
+      "case": "clone",
+      "diagnostic": "E0599",
+      "rejected": true,
+      "source": {
+        "bytes": 327,
+        "sha256": "953c01e75304a7b2246bee39fd5656a935fa24a335b37ef5a514647819d1af88"
+      }
+    },
+    {
+      "case": "send",
+      "diagnostic": "E0277",
+      "rejected": true,
+      "source": {
+        "bytes": 369,
+        "sha256": "1bd88e5c7cf443283054968d780159ef6f0acbf8ed1e0dd52bf27045e85fcdd9"
+      }
+    },
+    {
+      "case": "borrowed_release",
+      "diagnostic": "E0505",
+      "rejected": true,
+      "source": {
+        "bytes": 394,
+        "sha256": "836a5107952ede39f8e902b4ba149791bf08d3bb9b50e258394ab74dc8bce5f3"
+      }
+    },
+    {
+      "case": "forge_owner",
+      "diagnostic": "E0451",
+      "rejected": true,
+      "source": {
+        "bytes": 226,
+        "sha256": "18f660ab2143465a387bd35b5c5ac30943a57adc73fb0f2280f5ad8991513513"
+      }
+    },
+    {
+      "case": "forge_token",
+      "diagnostic": "E0451",
+      "rejected": true,
+      "source": {
+        "bytes": 385,
+        "sha256": "047733e01cd70439cafc8c27a056fc09413a2d15b3d04166900d3b7bc69e98aa"
+      }
+    }
+  ],
+  "poison_bit_set_or_cleared": false,
+  "production_activation": false,
+  "ptrace_used": false,
+  "real_Rust_guard_poisoned_during_actual_unwind": true,
+  "real_panic_hook_File_and_guard_observed": true,
+  "release_consumption_control": {
+    "artifact": {
+      "bytes": 16872,
+      "sha256": "2c2de8180e07f1d28bb1fea6930fb753054d71a7785326b85398d93cc00ff5e9"
+    },
+    "consumed_mapping_still_present": true,
+    "filesystem": {
+      "journal": {
+        "bytes": 0,
+        "device": 66306,
+        "gid": 1000,
+        "inode": 78278115,
+        "kind": "file",
+        "links": 1,
+        "mode": 384,
+        "retained_bytes": "bytes/journal",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1000
+      },
+      "replacement": {
+        "bytes": 0,
+        "device": 66306,
+        "gid": 1000,
+        "inode": 78278116,
+        "kind": "file",
+        "links": 1,
+        "mode": 384,
+        "retained_bytes": "bytes/replacement",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uid": 1000
+      }
+    },
+    "inactive_release_status": 17179869187,
+    "mapping_release_return": -5,
+    "munmap_status": 4294967301,
+    "native_context_released": true,
+    "no_new_privs": true,
+    "ptrace_used": false,
+    "replacement_descriptor": 3,
+    "replacement_preserved": true,
+    "rust_clock_boundary_executed": false,
+    "scope": "own-process exact-token seccomp",
+    "status": "PASS"
+  },
+  "resource_only_success_does_not_append": true,
+  "same_Rust_custodian_for_three_resource_roles": true,
+  "schema": "trnm.worker-private-resource-custody-qualification.v3",
+  "scope": "Resource custody, real Rust clock and mutex poisoning prerequisites only",
+  "source_entries": 371,
+  "source_manifest": {
+    "bytes": 2659,
+    "sha256": "007d47cf44bd01285db3603c2811960987309302f7ba9a74b09e3ada0679d9f2"
+  },
+  "source_unchanged": true,
+  "status": "PASS",
+  "whole_worker_native": false
+}

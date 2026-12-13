@@ -1,0 +1,81 @@
+{
+  "all_current_filesystem_byte_captures_included": true,
+  "all_member_bytes_and_modes_verified": true,
+  "archive": "/workspace/scratch/90ceee212355/custody-v3-consumed-handoff/custody-v3-compact-evidence-v2.tar.xz",
+  "archive_bytes": 199992,
+  "archive_sha256": "ef7948a0df3406ec1353109e57392170b08ca51882c11bfb5129a4b95021f111",
+  "extracted": [
+    {
+      "bytes": 471,
+      "path": "FULL-ARCHIVE-PROOF.json",
+      "sha256": "3718470edc41969cf4ad861775e8e659b99cc591ae87133a065f674eaba22b75"
+    },
+    {
+      "bytes": 4506,
+      "path": "MEASURED-SUMMARY.json",
+      "sha256": "53ad0b548b4088ff64ce98f995117c519d6238827cee2b9c26111def336a5ef1"
+    },
+    {
+      "bytes": 1176,
+      "path": "consumed-unittest/qualification/release-consumption-build/command.json",
+      "sha256": "7b7d55a6e3acbbab781ea4dd6f308c433fd98491657f7343902a141b5f313313"
+    },
+    {
+      "bytes": 0,
+      "path": "consumed-unittest/qualification/release-consumption-build/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "consumed-unittest/qualification/release-consumption-build/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 812,
+      "path": "consumed-unittest/qualification/release-consumption-run/command.json",
+      "sha256": "91fd93fe6c3c15c1f5b517c67a4cba5e9ebafff7662f082c2183cd10def3b3e8"
+    },
+    {
+      "bytes": 0,
+      "path": "consumed-unittest/qualification/release-consumption-run/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 355,
+      "path": "consumed-unittest/qualification/release-consumption-run/stdout.raw",
+      "sha256": "9e69c8becfd72b08c3f9aef4c228c73c4e805371ac9b4c8132dbbf205f094c54"
+    },
+    {
+      "bytes": 145313,
+      "path": "consumed-unittest/qualification/result.json",
+      "sha256": "3a9f742f86fde088c341651485ccb21f98295a37f997376dcc3fbc9bc8b7f5fb"
+    },
+    {
+      "bytes": 469,
+      "path": "consumed-unittest/unittest-entry.json",
+      "sha256": "ccfa065e6cf999d76fafa680aa9f7f806bcf152f9a96594c160d80eb249c622c"
+    },
+    {
+      "bytes": 1193,
+      "path": "handoff/JOB-RECEIPT.json",
+      "sha256": "7e47f9c570b1330b7e9ea52ff20876a68c4143093aa12531482f4d33538bc9c3"
+    },
+    {
+      "bytes": 277,
+      "path": "handoff/unittest.stderr.raw",
+      "sha256": "7cd42cb3f6d7b712219f8156e2a863150271162d081e20564f1b037b2eab54b8"
+    },
+    {
+      "bytes": 0,
+      "path": "handoff/unittest.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 69606,
+      "path": "COMPACT-MANIFEST-v2.json",
+      "sha256": "f956a56b0b0fd3244b7e60feabfb4463b9ee4d0b0489129c7193eacbda0537ba"
+    }
+  ],
+  "full_remote_archive_sha256": "a11027d0267f1fd70536d130a4a27e47ce1c2ac22fc860b7f991ec22e05714ee",
+  "members_verified": 323
+}
