@@ -60,11 +60,32 @@
   },
   "failed_integrated_commit": "eddc71ef032a9ca61ed47e83c5dfe54b44f80e23",
   "portable_source_binding_schema": "trnm.worker-private-owner-rust-bridge.v2",
-  "portable_binding_v2_exact_commit_gate": "PENDING",
+  "portable_binding_v2_exact_commit_gate": "PASS",
   "delivered_native_archive_unchanged": true,
   "retained_failure_archive": {
     "file": "private-bridge-portable-v1-failure.tar.xz",
     "bytes": 136072,
     "sha256": "3ea3087d7f0555e21f4b801892cf3f48ffd8be4f3341f692051c29127f0b89ce"
+  },
+  "portable_binding_v2_tested_commit": "71d5c3a057115b42bc92b647990224406c0378a8",
+  "portable_binding_v2_tested_tree": "6f0177302543b35a9a5c5e123d8836ca89b4157d",
+  "portable_binding_v2_raw_archive": {
+    "file": "71d5c3a0-qualified-observations.tar.xz",
+    "bytes": 887540,
+    "sha256": "8392246c3e00ca36e98c81161a8e33bfbc0186668790dd4507711ecf819738f5",
+    "retained_regular_files": 702,
+    "payload_bytes": 62984638
+  },
+  "portable_binding_v2_source_pack": {
+    "files": 2118,
+    "bytes": 42422056,
+    "controls": 46,
+    "actual_include_bytes_extraction": true
+  },
+  "portable_binding_v2_runtime_tests": 8,
+  "portable_binding_v2_strict_workspace_clippy": {
+    "status": "PASS",
+    "seconds": 69.96038867207244,
+    "timeout_seconds": 240
   }
 }

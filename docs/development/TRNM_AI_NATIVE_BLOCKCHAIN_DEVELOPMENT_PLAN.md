@@ -1,3 +1,40 @@
+## 2026-12-13 — 完整原生 owner 的真实 JSON 错误适配与双源码域迁移
+
+已正常快进发布 `eddc71ef` 与 `71d5c3a0`。后者在精确 commit/tree 上实际执行完整安全桥：
+8 项 Rust 测试、22 条门命令、四项所有权编译拒绝、11 个完整 HIA text 与单一共享 context
+全部通过。实际 include_bytes 源码包 2118 文件／42422056 字节，组合 Worker 构建及 46 项
+拒绝控制通过；全 workspace 格式与 all-target/all-feature strict Clippy 通过，Clippy 为
+69.960389 秒、原限时 240 秒。原始前后 47689 个跟踪文件／7799802541 字节一致。
+28 个 workspace 包的 Linux x64 Cargo 图为 default 137 nodes／307 edges，all-features
+142／327；这两项是显式平台过滤后的图，不与先前无过滤计数混用。此前 eddc 的可分发
+清单失败仍保留，不改写成成功。完整门和当前失败边界见
+[资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+新增[完整 owner 的 live JSON 错误适配](../../hia/platform/worker_private_owner_error_bridge/README.md)。
+安全适配器只接收真实 move-only outcome，从同次失败的 WARDS002／WJSUBD01 owned mapping
+取得诊断及 decoded token，调用原字节 Serde factory，产生真正 serde_json::Error 和原始
+Anyhow context；不接收 journal 路径或原行，不重新解析 journal。返回的真正错误拥有自身
+数据，native mapping 释放后仍有效。原 eddc 同机基线整门实际 10 项 Rust 测试、14 命令通过；
+24750 原 corpus 行逐项记账，其中 17298 对完整 automatic 调用产生的 JSON 错误逐字一致，
+其余 7452 行按真实范围明确排除，不能计入 live JSON 成功对数。25 个可达诊断 code、
+28 项复制记录拒绝、三个 None／empty／UTF-8 生命周期、全部 11 HIA text 与 strict Clippy
+通过。该观察没有宣称其它错误类别、分配时序或 panic 等价；本次整合源码另做精确门。
+
+新增[显式候选／历史参考双源码域](../../hia/platform/worker_private_consumer_source_v2/README.md)。
+保留 70819 字节原 main，并从真实 906e6320 Git blob 与原 Rust tree 验证；真实参考 clone
+固定为已发布 cd269c1a，明确区别于原始 Rust commit。109／138／167 三份原 manifest、
+231 路径并集、11 个原 binding/hex/布局文件和全部 16 个 raw-main gate 原字节不变。
+初步仅允许恒等逆变换，candidate main 有任何改动均拒绝，不将投影伪装成当前源。
+独立 c4c62560 精确源的 24 项测试与 20 项拒绝通过，真实参考 cwd 中未修改构建器复现
+1381714 字节 archive 与 1378752 字节 dynamic image；9760 candidate／9752 reference
+active 文件前后相同。两种源码域及真实原始记录明确保留。新增 CI wrapper 在真实整合候选
+上完整执行该门并禁止进程的独立回读；保持既有 37 组与 Worker 20 分钟预算。
+
+普通 Worker private profile 仍拒绝，时钟 panic／File 清理／Mutex poisoning 的实测差异仍 OPEN。
+继续实现真实资源持有和原错误类别，再进行可逆 main 拆分与候选运行时接线。全局仍为
+558 kernels／188 foundations／991 HIA，26 个原 Rust 包保留、0 退役、九门 OPEN；
+`old_stack_can_be_removed`、`whole_chain_native`、production activation 均为 false。
+
 ## 2026-12-13 — 私有提交 Rust 所有权桥、完整来源分发与失败边界
 
 已发布静态 owner 的 CI 增量 `cd269c1a2bec55c784a05e18c4673f8712e52206`。

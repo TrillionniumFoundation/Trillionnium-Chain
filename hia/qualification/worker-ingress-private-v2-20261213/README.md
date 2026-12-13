@@ -1,3 +1,61 @@
+## Exact portable binding and new consumer prerequisites
+
+The published `71d5c3a057115b42bc92b647990224406c0378a8`, tree
+`6f0177302543b35a9a5c5e123d8836ca89b4157d`, passed the actual complete Rust
+bridge, distributed source-pack build, formatting and strict all-workspace
+Clippy gates. The earlier exact `eddc71ef` native gate remains FAIL before Rust
+execution; the successful portable-v2 gate is a separate observation.
+
+- [Native gate summary](71d5c3a0-native-summary.json): 8 actual Rust tests,
+  22 bridge commands, all 11 HIA texts, four ownership compile refusals, and
+  exact default-versus-selected Rust dynamic dependencies. The actual source
+  pack contains 2118 files and 42422056 bytes; all 46 controls pass.
+- [Global gate summary](71d5c3a0-global-summary.json): raw tracked-source checks
+  before/after, repository and PQ validation, 12 CI/inventory tests and 43
+  source-integrity regressions pass. The complete tracked checkout has 47689
+  files and 7799802541 bytes. The retained unknown-launch fence makes no claim
+  about that earlier attempt's historical outcome.
+- [Raw observations](71d5c3a0-qualified-observations.tar.xz): 887540 bytes,
+  SHA-256 `8392246c3e00ca36e98c81161a8e33bfbc0186668790dd4507711ecf819738f5`.
+  Its manifest binds 702 files and 62984638 raw bytes. All retained command
+  streams and selected bridge/source-pack JSON are included; compiled binaries,
+  duplicate source snapshots, temporary trees and Cargo targets remain outside
+  this compact archive. Every member was read back and verified.
+
+The explicit Linux x64 Cargo graphs contain 28 workspace packages, 137 nodes /
+307 edges by default and 142 nodes / 327 edges with all features. Those counts
+use `--filter-platform x86_64-unknown-linux-gnu`. Strict workspace Clippy passes
+in 69.960389 seconds under its unchanged 240-second limit.
+
+[Live JSON handoff](private-live-json-error-r4-handoff.json) retains the first
+complete-owner-to-genuine-Serde/Anyhow qualification on the actual eddc baseline:
+10 real Rust tests, 14 commands, 17298 live JSON pairs over the 24750 original
+corpus rows, 7452 explicit exclusions, all 25 reachable codes, 28 copied-record
+refusals and three move/release/path-replacement histories. The genuine error
+outlives the original mapping. No original row enters the error factory.
+This covers normal JSON errors only; other error categories and allocation,
+clock, unwind and poisoning equivalence remain open. The qualifier delegates
+to the current package API; its first same-host result does not claim portable-v2
+qualification on the later integrated source.
+
+The [source-domain stage-1 handoff](private-source-v2-stage1-handoff.json) and
+[actual result](private-source-v2-stage1-result.json) retain the exact c4c62560
+candidate and genuine cd269c1a reference. All 24 unit tests and 20 refusal
+controls pass; the unchanged builder actually reproduces the full archive.
+Original manifests, their 231-path union, all 16 raw-main gates and the 70819-byte
+main payload remain exact. This first stage admits only the identity inverse;
+ordinary Worker selection and complete original Worker suite execution are false.
+The full 8515796-byte raw archive has SHA-256
+`f3d5a15c6a9cd1af289982f2d0f10f26ea5fccddf10cf3af675c2f38e47f4703`;
+its 3802 regular files / 182900191 raw bytes were fully read back. The handoff
+records its persistent receipt and genuine reference checkout identity.
+
+The newly integrated source domains and live JSON adapter have separate
+post-commit qualification; these initial source-bound observations are never
+relabelled as that later commit. The ordinary Worker full-suite deadline failure,
+clock/poisoning mismatch and denied original named-inode observation remain as
+previously recorded. No production activation or Rust retirement is claimed.
+
 # Worker ingress consumer and private automatic v2 qualification
 
 This record separates completed source-bound observations from open runtime and

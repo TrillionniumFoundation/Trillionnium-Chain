@@ -1,0 +1,37 @@
+{
+  "schema": "trnm.private-consumer-prerequisite-precommit.v1",
+  "base_commit": "71d5c3a057115b42bc92b647990224406c0378a8",
+  "candidate_committed": false,
+  "source_domain_unit_tests": 24,
+  "ci_inventory_tests": 12,
+  "combined_tests": 36,
+  "combined_seconds": 11.295,
+  "combined_result": "PASS",
+  "initial_combined_result": {
+    "status": "FAIL",
+    "tests": 36,
+    "failures": 1,
+    "test": "hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines",
+    "reason": "New evidence variables were registered in the workflow and ownership roster but were initially absent from the independently retained exact Worker environment template. Added exactly those two variables; all exact-job/deadline checks remain intact."
+  },
+  "sparse_root_pq_attempt": {
+    "status": "HOLD_NO_GO",
+    "missing_source": "evidence/cell-storage-convergence-f2568-20261109/controls/original-auth-server-tests.rs",
+    "full_exact_commit_check_required_on_materialized_checkout": true
+  },
+  "bridge_reproduction": {
+    "status": "PASS",
+    "source_inputs": 371,
+    "archive": {
+      "bytes": 1381714,
+      "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+    },
+    "manifest_sha256": "be3b8c351d13d258fd75136129fb8c519e2c00fc52fbfca8c2cfb8f80e4f1d72",
+    "binding_sha256": "9281332030ca4554cfd22c45ada15a7924ea4df28dfe221d70d059d4ab175b5b"
+  },
+  "distributed_inventory_check": "PASS",
+  "independent_live_json_review": "No blocking integration defect found; 17298 actual native pairs and 7452 explicit exclusions separately retained.",
+  "post_commit_source_domain_and_live_json_gates": "PENDING",
+  "worker_consumer_selected": false,
+  "production_activation": false
+}

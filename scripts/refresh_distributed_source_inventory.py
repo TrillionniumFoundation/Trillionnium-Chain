@@ -60,8 +60,8 @@ INGRESS_FLUSH_UPDATE_STATIC_INPUTS = (
 )
 
 PRIVATE_OWNER_BRIDGE_MANIFEST = "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_source.json"
-PRIVATE_OWNER_BRIDGE_MANIFEST_SHA256 = "d332c204b8cc98e2914d4f42fddc3b78eacec54a01f2886d27df4e581be0e6eb"
-PRIVATE_OWNER_BRIDGE_BINDING_SHA256 = "de086f4bb7704a6a9a915a11e0b78da1c0d7cce42369e1b718f09c72be9247cd"
+PRIVATE_OWNER_BRIDGE_MANIFEST_SHA256 = "be3b8c351d13d258fd75136129fb8c519e2c00fc52fbfca8c2cfb8f80e4f1d72"
+PRIVATE_OWNER_BRIDGE_BINDING_SHA256 = "9281332030ca4554cfd22c45ada15a7924ea4df28dfe221d70d059d4ab175b5b"
 PRIVATE_OWNER_BRIDGE_STATIC_INPUTS = (
     PRIVATE_OWNER_BRIDGE_MANIFEST,
     "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_selfhost.hex",

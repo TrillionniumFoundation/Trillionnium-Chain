@@ -1872,6 +1872,8 @@ jobs:
           HIA_WORKER_AUTOMATIC_OWNER_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-automatic-owner-v2
           HIA_WORKER_AUTOMATIC_OWNER_STATIC_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-automatic-owner-static-v2
           HIA_PRIVATE_OWNER_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-bridge
+          HIA_PRIVATE_SOURCE_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/private-source-v2
+          HIA_WORKER_PRIVATE_OWNER_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-error-bridge
           TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |

@@ -1,0 +1,12 @@
+{
+  "schema": "trnm.worker-private-live-json-observation-archive.v1",
+  "archive": {
+    "bytes": 7067100,
+    "sha256": "724bba38f723d7439f17b82bba33a5ee744f291c2e32321144c914f2ccde9143"
+  },
+  "actual_remote_retained_path": "/home/agent/chain-90ce-private-error-work/live-json-error-raw-receipts-r4.tar.xz",
+  "regular_files": 75309,
+  "payload_bytes": 404156076,
+  "scope": "r1/r2/r3 failed attempts and r4 success retain actual streams, source maps, observations and final Rust images. Full member readback and persistent receipt are recorded separately once completed.",
+  "full_readback_verified_by_root": false
+}
