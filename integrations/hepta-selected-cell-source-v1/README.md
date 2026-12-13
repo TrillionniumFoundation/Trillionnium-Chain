@@ -4,9 +4,59 @@ This is a separate, explicitly selected integration crate. It does not join the
 default Chain workspace, change a consensus rule, activate a model, or issue an
 effect permit.
 
-## Current selected source and validation boundary
+## Published durable-Revoke candidate and exact evidence
 
-The current migration selects unchanged Chain dependency sources at
+The current durable-Revoke integration requires the real sibling
+`hepta-private-ci` checkout at
+[1bce98a6658fda4be816f29649c84c1b386a988e](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1bce98a6658fda4be816f29649c84c1b386a988e).
+Its predecessor
+[9dbfa1c53902d28910ffc389bf89f13c4b5aab79](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9dbfa1c53902d28910ffc389bf89f13c4b5aab79)
+contains the provenance increment. No private implementation is copied into
+this public crate. Original workspace inheritance and path dependencies remain intact.
+
+The native source was frozen before these commits were published. This mapping
+preserves that execution's identities; publishing the same source does not create
+a new test run.
+
+| Object | Exact native source identity | Published identity |
+|---|---|---|
+| Private source | a324 base plus 16-path effective patch, tree `55c4605599a92c1ba5b6497b963dbd34acb147e1` | private commit `1bce98a6658fda4be816f29649c84c1b386a988e` |
+| Public bridge | 7abd base plus seven-path effective patch, tree `7597e6b4e32c5e522740a333f3a2f1889f0ad76e` | public native-source commit `15257e1f429d838a16c1ec73591c7e96fc790909` |
+| This documentation | Follow-up description of the frozen sources | Documentation changes do not alter executed Rust source |
+
+The private effective patch SHA-256 is
+`54f84859e9201d3673b1cd9f02ffb642d6f39706ec1a8b6b0720f4f7460ec5a7`;
+the public effective patch SHA-256 is
+`0b73a063ab635fbba84e47ecd97627823d9814f79d178a8abfbe880f338ee227`.
+All 7,098 materialized private files and 1,848 materialized public files were
+checked before and after the original native commands and remained identical.
+
+The actual original-target run passed **eight private normal/control test
+functions and one real public bridge Revoke consumer**, with strict Clippy and
+the original formatting workflow. The private test ELF SHA-256 is
+`7231a93e00d814bd188b4a9114694ac67903c110257b0078bd114d6ed3a0761c`;
+the public test ELF SHA-256 is
+`c7b8ce6c44907c60b90e4e7f92c6d195634ab8e41b5b39fb7f4d766c012c2b96`.
+These nine functions are separate from both the three migration controls and
+the historical 22-function execution below.
+
+The public normal control uses the real owner, publication service, signed
+CURRENT, selected-source consumer and original readback budget. It publishes
+the Revoke successor, observes the old selected owner close without refunding
+its prior budget, then reopens the durable result and checks the exact ACK.
+This closes that concrete ordinary publication/readback integration path.
+
+The result does not qualify arbitrary partial final-file writes, power-loss
+recovery, recovery after signed-head expiry, authenticated source-frontier
+distribution, a durable distributed outbox, FinalUse effect fencing, model
+quality, activation or decentralized evolution. The separate Prepared-only
+termination candidate is not part of this frozen native cohort. Source-authority
+Ed25519 remains classical; this is not an end-to-end post-quantum result.
+Overall system qualification remains `HOLD_NO_GO`.
+
+## Retained a324 migration source and validation boundary
+
+The retained migration stage selected unchanged Chain dependency sources at
 `7abd83da8f7e26c14de95822d0d9e5e6e8a72fe2` and the real Hepta workspace at
 `a3246fc5f208441da844f5bafaddc2fd0cbc9c09`. The actual Hepta workspace now uses
 Ed25519 3.0.0 and no longer contains its former curve25519-dalek 4.1.3 patch
@@ -14,7 +64,7 @@ directory. This crate removes that absent path patch and selects the matching
 3.0.0 fixture signer. Its Rust 1.96.0 toolchain file and package MSRV prevent an
 implicit build under the default Chain toolchain.
 
-The unchanged Hepta source remains the sibling `hepta-private-ci` beside the
+For that migration stage, unchanged Hepta source is the sibling `hepta-private-ci` beside the
 Chain checkout. Do not copy its implementation into this public integration
 crate or replace its workspace inheritance with local fallback manifests. Bind
 the actual dependency files and Cargo lock to the selected source before each
@@ -29,13 +79,20 @@ controls can be rerun against this same selected source. These are local normal
 operation and contract controls. They do not implement artifact Revoke, ordinary
 model adoption, model efficacy or FinalUse.
 
-**Current-source native verification is pending.** The retained 22-test result
-below applies only to its original source and lock. Regenerate and retain the
-current lock with actual Cargo before using `--locked`; record any first failure
-and the fresh executable's own test inventory. Do not relabel the historical
-test count or relax `check_hepta_source_native.py` to grant it to changed source.
-That readback deliberately compares the old execution's exact files; a changed
-Cargo manifest/lock needs separate, actual current-source execution evidence.
+**This migration stage has separate native evidence for three normal controls:**
+`published_source_reopens_after_writer_drop_and_reads_original_content`,
+`nine_real_tcp_members_reach_complete_readback_and_exact_sealed_fds`, and
+`legitimate_unrelated_register_head_advance_is_strictly_terminal`.
+They ran under the actual Rust 1.96.0 toolchain and 144-package Cargo graph;
+strict all-targets Clippy passed. Original full-workspace formatting passed
+after missing original Rust modules were recovered. Earlier failed runs remain
+retained. These three controls are separate from the historical 22-function
+execution and the later private eight plus public one Revoke cohort.
+
+The 144-package lock SHA-256 is
+`25f046dfb2ea12748420acf323b011161ba930592f6afc3f52c26a6fcadc2cfe`.
+The historical `check_hepta_source_native.py` compares the old execution's exact
+files; changed manifests, locks and sources must not acquire that old qualification.
 
 ## Retained historical native evidence
 
@@ -152,11 +209,13 @@ effects, resource custody, once-only effect delivery and reclamation remain with
 their real owners. Source roots do not make the existing Ed25519/SHA-256 source
 authority chain post-quantum secure.
 
-## Explicit upstream gap: Revoke to signed CURRENT
+## Revoke gap recorded at the unchanged a324 source
 
-The original acceptance condition **“actual dataset/artifact Revoke publication
-updates signed CURRENT and closes the old bridge” remains OPEN**. A legitimate
-Register head advance and a scheduled signer revocation do not satisfy it.
+At the unchanged a324 source, **actual dataset/artifact Revoke publication to
+signed CURRENT and closure of the old bridge was OPEN**. Register head advance
+and scheduled signer revocation do not satisfy that condition. The separate
+published extension and limited native result above supersede this gap only
+for their exact normal transaction.
 
 At the fixed Hepta source, `prepare_dataset_revocation` returns a candidate
 registry successor. The ordinary publication transaction requires its final
@@ -172,8 +231,9 @@ durable snapshot plus signed witness/head, monotone floor and CURRENT publicatio
 crash reconciliation and exact same-ID replay/conflict rules. The original reader
 must reopen that durable result successfully. That transaction still cannot close
 FinalUse: effect issuance and revocation need a shared authoritative ordering and
-an enforced fence at the actual effect recipient. This upstream work is outside
-this candidate and is not simulated by a bool-returning authority.
+an enforced fence at the actual effect recipient. The private extension described above supplies the ordinary durable transaction
+without treating a bool-returning authority as publication evidence. Broader
+recovery, authenticated distribution and effect-ordering obligations remain open.
 
 ## Retained historical build inputs and checks
 
@@ -238,7 +298,7 @@ or establish that another host has those upstream source bytes. For a new native
 run, stage the pinned unchanged Hepta workspace as the documented sibling and
 verify every dependency blob against the source projection manifest first.
 
-## Current source references
+## Retained a324 migration source references
 
 - [Selected Hepta toolchain](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a3246fc5f208441da844f5bafaddc2fd0cbc9c09/codex-rs/rust-toolchain.toml)
 - [Selected Hepta workspace](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a3246fc5f208441da844f5bafaddc2fd0cbc9c09/codex-rs/Cargo.toml)
