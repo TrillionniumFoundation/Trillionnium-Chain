@@ -1,0 +1,28 @@
+{
+  "schema": "trnm.static-owner-ci-complete-observations.v1",
+  "qualified_commit": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+  "qualified_tree": "607d3e27a76c37020dd12953eb83198727f1a377",
+  "archive": {
+    "name": "static-ci-cd269c-observations.tar.xz",
+    "bytes": 3923596,
+    "sha256": "c61f87311a227dafe6d0b4bacc678a084bbe2e9f043a3af9f28ceeb41442cd0d",
+    "regular_files": 1944,
+    "payload_bytes": 77378936,
+    "every_regular_file_read_back": true,
+    "delivery": "separate-complete-observation-archive"
+  },
+  "qualification_proof": {
+    "bytes": 383891,
+    "sha256": "bc8f9279219384ae110dfce2b7d2e8a64e2e586bd8332d97813326c1a212c178"
+  },
+  "tests": {
+    "actual_static_consumer_wrapper": 2,
+    "ci_retention_and_inventory": 12,
+    "source_integrity_regressions": 43
+  },
+  "source_inputs": 360,
+  "source_unchanged": true,
+  "denied_named_inode_gate_closed": false,
+  "whole_worker_native": false,
+  "whole_chain_native": false
+}

@@ -1,0 +1,794 @@
+{
+  "all_original_worker_sources_retained": true,
+  "allocator_panic_poisoning_clock_equivalence": false,
+  "archive": {
+    "bytes": 1381714,
+    "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+  },
+  "command_count": 22,
+  "execution": {
+    "complete_roster_executed": true,
+    "exit_code": 0,
+    "failed": 0,
+    "failed_names": [],
+    "passed": 8,
+    "status": "PASS",
+    "summary": [
+      [
+        "ok",
+        "8",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "timed_out": false
+  },
+  "final_image": {
+    "archive_runtime_imports": [
+      "__errno_location",
+      "calloc",
+      "clock_gettime",
+      "free"
+    ],
+    "artifact": {
+      "bytes": 2669656,
+      "sha256": "86fca0ec12dff1db3e5f4c0e84bec3e1589589bd9d8cea5008e38be933867c5b"
+    },
+    "bind_now": true,
+    "exactly_one_private_context_and_cache": true,
+    "executable_stack": false,
+    "genuine_hia_text": {
+      "wms_encode_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 83051,
+        "linked_text_sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980",
+        "original_text_sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980",
+        "relocations": []
+      },
+      "wms_prepare_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 17494,
+        "linked_text_sha256": "037e7dea4907436dddd24372823579666686a288acd21a3c4c8004b4e29d1886",
+        "original_text_sha256": "037e7dea4907436dddd24372823579666686a288acd21a3c4c8004b4e29d1886",
+        "relocations": []
+      },
+      "wms_record_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 19781,
+        "linked_text_sha256": "021a1b7fab71aefc2daf8ed1317e8063a8d1ec4e1cf922deaa81b34b3fd074e1",
+        "original_text_sha256": "021a1b7fab71aefc2daf8ed1317e8063a8d1ec4e1cf922deaa81b34b3fd074e1",
+        "relocations": []
+      },
+      "wms_template_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 28283,
+        "linked_text_sha256": "dc9856da142ad9388a9c3ba95917e078fcca4a89b6523786fffe98ee3233ee92",
+        "original_text_sha256": "dc9856da142ad9388a9c3ba95917e078fcca4a89b6523786fffe98ee3233ee92",
+        "relocations": []
+      },
+      "wpa_commitment_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 92868,
+        "linked_text_sha256": "6ebd11b70b93abea323b453b809391e7ca85d873935ae371f26dfd7094d1b422",
+        "original_text_sha256": "6ebd11b70b93abea323b453b809391e7ca85d873935ae371f26dfd7094d1b422",
+        "relocations": []
+      },
+      "wpa_policy_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 11521,
+        "linked_text_sha256": "a6649db2cbe2f11b2e383e893a9f4de8ec5c9e90e37055dbf01b19ce329420e2",
+        "original_text_sha256": "a6649db2cbe2f11b2e383e893a9f4de8ec5c9e90e37055dbf01b19ce329420e2",
+        "relocations": []
+      },
+      "wpa_record_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 219491,
+        "linked_text_sha256": "62118db18cb4af1bb15ce90c5f9216401f8831f59c3e6dcb57ac9c8b0eb214a1",
+        "original_text_sha256": "03bc1967e1e4baf818aa11b4b29e359fb994afd2201487f19c64161f6b4aed05",
+        "relocations": [
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 522,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 1628,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 1688,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 6239,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 6716,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 9714,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 9735,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 9779,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 9840,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 9861,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 11214,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 13771,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 13931,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 14489,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 15794,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 15838,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 16520,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 17965,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 18009,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 19159,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 24847,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 24891,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 25173,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 25952,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 26328,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 28612,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 28656,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 28717,
+            "symbol": "free",
+            "target": 2306288
+          }
+        ]
+      },
+      "wpa_replay_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 417253,
+        "linked_text_sha256": "eaa9aa4e470b9fc5a2d11dc7698b4a752db852f222f1e1931b5f2c2e5b84fe55",
+        "original_text_sha256": "0f14f6505060180c6b1408b869dfdfe3b348d3d316ded8576100986f9537d254",
+        "relocations": [
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 735,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 1900,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 1960,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 13240,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 14080,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 14124,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 14430,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 15073,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 16888,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 16909,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 16953,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 17014,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 17035,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 26683,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 27542,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 30230,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 30251,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 30295,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 30356,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 30377,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 30707,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 31240,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 35480,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 35501,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 35545,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 35606,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 35627,
+            "symbol": "free",
+            "target": 2306288
+          }
+        ]
+      },
+      "wpav2_replay_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 423327,
+        "linked_text_sha256": "4db323b919bb235800e2c01b9fc2895031699b737a633b18f1b3863d43d3c4ce",
+        "original_text_sha256": "2af01bf0537fbdb8f8f0222ad682a8b14563e63844fa6972263b5feb44ecd6b1",
+        "relocations": [
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 851,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 2044,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 2104,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 14367,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 15291,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 15335,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 15669,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 16368,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 19222,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 19243,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 19287,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 19348,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 19369,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 29017,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 29876,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 32564,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 32585,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 32629,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 32690,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 32711,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 33041,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 33574,
+            "symbol": "calloc",
+            "target": 2306272
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 37814,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 37835,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 37879,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 37940,
+            "symbol": "free",
+            "target": 2306288
+          },
+          {
+            "addend": -4,
+            "kind": 4,
+            "offset": 37961,
+            "symbol": "free",
+            "target": 2306288
+          }
+        ]
+      },
+      "wpm_policy_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 10155,
+        "linked_text_sha256": "b504cc169ec5b1b7d2c9bbc8e3c52f10a5c39630f47535ac688eac9775bf0c70",
+        "original_text_sha256": "b504cc169ec5b1b7d2c9bbc8e3c52f10a5c39630f47535ac688eac9775bf0c70",
+        "relocations": []
+      },
+      "wpov2_millis_hia": {
+        "all_instruction_bytes_compared": true,
+        "bytes": 6709,
+        "linked_text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a",
+        "original_text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a",
+        "relocations": []
+      }
+    },
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "private_file_image": {
+      "bytes": 12288,
+      "sha256": "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6"
+    },
+    "public": [
+      "trnm_worker_private_automatic_diagnostic_release_v2",
+      "trnm_worker_private_automatic_submission_v1",
+      "trnm_worker_private_automatic_submission_v2",
+      "trnm_worker_private_manual_append_v1",
+      "trnm_worker_private_manual_submission_v1",
+      "trnm_worker_private_owner_context_v1"
+    ],
+    "relro": true,
+    "rwx": false,
+    "shared_symbols": {
+      "wpm_context": 2360512,
+      "wpm_context_acquire": 884812,
+      "wpm_context_release": 884902,
+      "wpm_statx_state": 2371584
+    },
+    "static_owner_dynamic_symbols": [],
+    "whole_executable_static": false
+  },
+  "native_test_roster": [
+    "private_owner::tests::invalid_owned_metadata_is_rejected_without_dereference_or_release",
+    "private_owner::tests::native_admission_failures_do_not_create_paths",
+    "private_owner::tests::native_automatic_retains_original_salt_across_all_three_apis",
+    "private_owner::tests::native_diagnostic_drop_releases_during_rust_unwind",
+    "private_owner::tests::native_owned_diagnostic_survives_replacement_and_move",
+    "private_owner::tests::native_raw_and_typed_reuse_one_private_journal",
+    "private_owner::tests::native_shared_owner_serializes_mixed_threads",
+    "private_owner::tests::request_preserves_full_width_and_arbitrary_utf8"
+  ],
+  "ordinary_worker_default_built": true,
+  "ordinary_worker_selection_refused": true,
+  "original_rust_error_equivalence": false,
+  "ownership_compile_controls": {
+    "no-clone": {
+      "expected_rust_error": "E0599",
+      "source": {
+        "bytes": 123,
+        "sha256": "657668df952e877be7093f3a55344f27e0c423122d273866ce407ae4a2029e7f"
+      },
+      "status": "REJECTED"
+    },
+    "no-copy": {
+      "expected_rust_error": "E0382",
+      "source": {
+        "bytes": 136,
+        "sha256": "37ab158098b1df58a58317fac0f8eae0a170292c4f5aaed564e25df1b0db9264"
+      },
+      "status": "REJECTED"
+    },
+    "no-forged-owner": {
+      "expected_rust_error": "E0451",
+      "source": {
+        "bytes": 144,
+        "sha256": "014714c7a1a2004cad2697d8df9c1f3a24e0176d93cc22439f1be36daa7b792d"
+      },
+      "status": "REJECTED"
+    },
+    "no-release-while-borrowed": {
+      "expected_rust_error": "E0502",
+      "source": {
+        "bytes": 200,
+        "sha256": "120b9800fa5bc1134242f66c6c5ef08325e7dcb4d48a5ce7deacbb7caccc0197"
+      },
+      "status": "REJECTED"
+    }
+  },
+  "production_activation": false,
+  "ptrace_invoked": false,
+  "rust_runtime_dependencies": [
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+  ],
+  "schema": "trnm.worker-private-owner-rust-bridge-qualification.v1",
+  "source_unchanged": true,
+  "stale_source_refusal": {
+    "copy_mutation": {
+      "bytes": 19348,
+      "sha256": "cef8a1d41f4ac4431ba39009451a882059c7c93e41daab72292da4cef8d0b2cd"
+    },
+    "staged_outputs": [],
+    "status": "REJECTED"
+  },
+  "status": "PASS",
+  "strict_clippy": true,
+  "unknown_profile_refused": true,
+  "worker_consumer_selected": false
+}

@@ -1,4 +1,10 @@
 fn main() {
+    const PRIVATE_BRIDGE_PROFILE: &str = "TRNM_WORKER_PRIVATE_OWNER_BRIDGE_PROFILE";
+    println!("cargo::rerun-if-env-changed={PRIVATE_BRIDGE_PROFILE}");
+    assert!(
+        std::env::var_os(PRIVATE_BRIDGE_PROFILE).is_none(),
+        "private-owner bridge does not select the ordinary Worker"
+    );
     // Only this ordinary Worker build supplies the full flush context used by
     // the paired original/native branch tests. Standalone boundary oracles do
     // not compile that context, even when rustc itself builds a test harness.

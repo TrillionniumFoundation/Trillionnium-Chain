@@ -10164,7 +10164,7 @@
       "id": "platform/worker-private-automatic-diagnostics-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Explicit v2 preserves the first complete SubmissionRecord decoder diagnostic and decoded unexpected string from one immutable snapshot without reparsing the journal. The filesystem owner and owned diagnostic release are implemented with one shared private mutex, File image and statx cache across automatic v1/v2 and raw/typed manual APIs; the complete shared static owner is qualified as packaging with ordinary C11/C++17 consumers. The frozen v1 ABI remains byte exact. The denied original named-inode observation gate remains OPEN; the typed Worker consumer, allocation/panic/unwind equivalence, production selection and retirement are not accepted.",
+      "scope": "Explicit v2 preserves the first complete SubmissionRecord decoder diagnostic and decoded unexpected string from one immutable snapshot without reparsing the journal. The filesystem owner and owned diagnostic release are implemented with one shared private mutex, File image and statx cache across automatic v1/v2 and raw/typed manual APIs; the complete shared static owner is qualified as packaging with ordinary C11/C++17 consumers. A safe Rust prerequisite now supplies borrowed requests and move-only diagnostics with a separate Rust final-image profile; ordinary Worker private selection is explicitly refused. The frozen v1 ABI remains byte exact. The denied original named-inode observation gate remains OPEN; the typed Worker consumer, allocation/panic/unwind equivalence, production selection and retirement are not accepted.",
       "sources": [
         "hia/platform/worker_private_automatic_submission_v2/replay_v2.hepta",
         "hia/platform/worker_private_automatic_submission_v2/owner_emitter.hepta"
@@ -10189,7 +10189,11 @@
         "hia/platform/worker_private_automatic_submission_v2/static_owner.py",
         "hia/platform/worker_private_automatic_submission_v2/static_owner_clients.py",
         "hia/platform/worker_private_automatic_submission_v2/qualify_static_owner.py",
-        "hia/tests/test_worker_private_automatic_owner_static_v2.py"
+        "hia/tests/test_worker_private_automatic_owner_static_v2.py",
+        "hia/platform/worker_private_owner_bridge/image.py",
+        "hia/platform/worker_private_owner_bridge/package.py",
+        "hia/tests/check_worker_private_owner_bridge.py",
+        "hia/tests/test_worker_private_owner_bridge.py"
       ]
     },
     {

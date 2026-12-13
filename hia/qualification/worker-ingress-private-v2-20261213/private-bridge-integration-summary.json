@@ -1,0 +1,61 @@
+{
+  "schema": "trnm.private-owner-bridge-integration-observation.v1",
+  "base_commit": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+  "integrated_source_inputs": 371,
+  "generated_binding_files": 4,
+  "runtime_source_bound_gate": "private-bridge-r4-summary.json",
+  "runtime_gate_source_inputs": 370,
+  "ci_and_inventory_tests": 12,
+  "source_pack_rows": {
+    "before": 1992,
+    "after": 2118,
+    "removed": 0,
+    "added": 126
+  },
+  "source_pack_control_counts": {
+    "default": 34,
+    "log": 42,
+    "log_and_ingress": 46
+  },
+  "original_source_pack_controls_retained": true,
+  "exact_integrated_commit_runtime_gate": "PENDING",
+  "worker_consumer_selected": false,
+  "original_rust_error_equivalence": false,
+  "allocator_panic_poisoning_clock_equivalence": false,
+  "whole_worker_native": false,
+  "production_activation": false,
+  "reproduced_archive": {
+    "bytes": 1381714,
+    "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+  },
+  "artifacts": {
+    "private-bridge-precommit-summary.json": {
+      "bytes": 4126,
+      "sha256": "653946ff388a318076b36ada6321582076ee0383ec4df10b1da7f4996a62a967"
+    },
+    "private-bridge-precommit-controls.tar.xz": {
+      "bytes": 249556,
+      "sha256": "95b6fbf288da19948a15ad80627360e575017d264527c7f81ff7e55cf179a060"
+    },
+    "private-bridge-r4-summary.json": {
+      "bytes": 21251,
+      "sha256": "b50f3d1bf372b3a6aebabf6eee76110b1738fd33f81a0e673d7b5cb243978824"
+    },
+    "private-bridge-r4-receipts.tar.xz": {
+      "bytes": 42488,
+      "sha256": "52ac59871fa0cd9b98c98a7058bd418e7e27d7dc9df7f3bc35aa0a5d5b38b8cf"
+    },
+    "desktop-worker-full-archive-binding.json": {
+      "bytes": 598,
+      "sha256": "d0ed4b6029253f9f305b74a1e2bccac715060280142ae696dc58c9effa643821"
+    },
+    "desktop-worker-summary.json": {
+      "bytes": 15211,
+      "sha256": "ad6a34798162479e3d39d7249960899e8bb4cd0a033abf29620c0aa687db3789"
+    },
+    "desktop-worker-observations-v1.tar.xz": {
+      "bytes": 120044,
+      "sha256": "ab497d9515e1f03c521fdeda898f77946a09b73366db554a1abe6bc535891714"
+    }
+  }
+}

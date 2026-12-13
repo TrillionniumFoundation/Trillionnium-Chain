@@ -9,6 +9,8 @@ both original owners and their complete checks. It shares Ack's single reader
 and section script and performs no additional native source compilation.
 --with-ingress adds the import-free HIA ingress update. It authenticates the
 complete source closure and all instruction bytes from the extracted archive.
+The private-owner Rust prerequisite is carried with its complete bindings but
+remains unselected in the ordinary Worker; all six native entries must be absent.
 """
 from __future__ import annotations
 
@@ -163,6 +165,10 @@ def verified_inventory(generator, *, with_log=False, with_ingress=False):
         required, manifest = verified_ingress_binding(generator)
         require(set(required) <= set(names), "Embedded inventory omitted an ingress source or binding")
         manifests["ingress_flush_update"] = manifest
+    required = generator.private_owner_bridge_inputs()
+    require(required <= set(names), "Embedded inventory omitted a private-owner bridge source or binding")
+    manifests["private_owner_bridge"] = json.loads(
+        generator.source_file(generator.PRIVATE_OWNER_BRIDGE_MANIFEST).read_bytes())
     return names, manifests
 
 
@@ -222,6 +228,8 @@ def path_controls(generator, output, *, with_log=False, with_ingress=False):
     owners = [
         ("task_lock", generator.task_lock_inputs, generator.TASK_LOCK_MANIFEST),
         ("ack_append", generator.ack_append_inputs, generator.ACK_APPEND_MANIFEST),
+        ("private_owner_bridge", generator.private_owner_bridge_inputs,
+         generator.PRIVATE_OWNER_BRIDGE_MANIFEST),
     ]
     if with_log:
         owners.append(("log_append", generator.log_append_inputs, generator.LOG_APPEND_MANIFEST))
@@ -325,8 +333,39 @@ def path_controls(generator, output, *, with_log=False, with_ingress=False):
                 else:
                     raise ValueError("Changed ingress native binding was accepted: " + label)
             require(original_path.read_bytes() == original, "A real ingress binding was changed by a control")
+    resolve = generator.source_file
+    changed = output / "changed-private-owner-bridge-bytes"
+    changed.mkdir()
+    for label, name, message in (
+        ("private-bridge-archive-byte", generator.PRIVATE_OWNER_BRIDGE_STATIC_INPUTS[1],
+         "private-owner bridge archive identity differs"),
+        ("private-bridge-binding-byte", generator.PRIVATE_OWNER_BRIDGE_STATIC_INPUTS[2],
+         "private-owner bridge typed binding identity differs"),
+        ("private-bridge-section-plan-byte", generator.PRIVATE_OWNER_BRIDGE_STATIC_INPUTS[3],
+         "private-owner bridge section plan identity differs"),
+    ):
+        original_path = resolve(name)
+        original = original_path.read_bytes()
+        mutated = ((b"1" if original[:1] == b"0" else b"0") + original[1:]
+                   if name.endswith(".hex") else original + b"\n")
+        replacement = changed / label
+        replacement.write_bytes(mutated)
+
+        def replaced(requested, *, selected=name, owned=replacement):
+            actual = resolve(requested)
+            return owned if requested == selected else actual
+
+        with patch.object(generator, "source_file", replaced):
+            try:
+                generator.private_owner_bridge_inputs()
+            except ValueError as error:
+                require(message in str(error), "Private bridge rejection happened at the wrong boundary")
+                results.append({"case": label, "status": "REJECTED", "reason": str(error)})
+            else:
+                raise ValueError("Changed private-owner bridge binding was accepted: " + label)
+        require(original_path.read_bytes() == original, "A real private bridge binding changed during a control")
     require(identity(outside / "sentinel") == sentinel
-            and len(results) == 29 + 8 * int(with_log) + 4 * int(with_ingress),
+            and len(results) == 34 + 8 * int(with_log) + 4 * int(with_ingress),
             "Owned path controls changed their sentinel or omitted a case")
     result = {"status": "PASS", "canonical_paths": 2, "rejected_paths_and_identities": results,
               "outside_owned_sentinel_unchanged": True, "host_private_directories_scanned": False}
@@ -628,6 +667,14 @@ def build_worker(commands, pack, target, cargo, env, manifests, *, with_log=Fals
     }
     raw = preserved.read_bytes()
     _, _, symbols, _ = elf(raw)
+    private = manifests["private_owner_bridge"]
+    require(not any(row["name"] in private["six_public_entries"] and row["section"]
+                    for row in symbols(".symtab")),
+            "Unselected source-pack Worker linked the private-owner prerequisite")
+    inspection["private_owner_bridge"] = {
+        "complete_source_inputs_carried": len(private["sources"]),
+        "worker_consumer_selected": False, "public_native_entries_in_worker": [],
+    }
     if with_log:
         log = unpack_archive(commands, pack, "log_append", manifests["log_append"])
         recovered["log_append"] = log
@@ -684,6 +731,8 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False,
     stage, commands = "path-controls", None
     small_names = [GENERATOR.relative_to(ROOT).as_posix(), Path(__file__).relative_to(ROOT).as_posix(),
                    generator.TASK_LOCK_MANIFEST, generator.ACK_APPEND_MANIFEST]
+    private = json.loads(generator.source_file(generator.PRIVATE_OWNER_BRIDGE_MANIFEST).read_bytes())
+    small_names += [*private["sources"], *generator.PRIVATE_OWNER_BRIDGE_STATIC_INPUTS]
     if with_log:
         log_manifest = json.loads(generator.source_file(generator.LOG_APPEND_MANIFEST).read_bytes())
         small_names += [*log_manifest["sources"], *generator.LOG_APPEND_STATIC_INPUTS,

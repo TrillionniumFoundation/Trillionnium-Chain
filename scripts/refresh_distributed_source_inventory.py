@@ -59,6 +59,16 @@ INGRESS_FLUSH_UPDATE_STATIC_INPUTS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_binding.rs",
 )
 
+PRIVATE_OWNER_BRIDGE_MANIFEST = "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_source.json"
+PRIVATE_OWNER_BRIDGE_MANIFEST_SHA256 = "b8a098d6bacf0aac733cb468791542c8e98afc9022dec6bfa76fb0abab161178"
+PRIVATE_OWNER_BRIDGE_BINDING_SHA256 = "d611ff6f4751a0fdd34f799f0f8f9561bb77dac93045f00d1399326923a054b3"
+PRIVATE_OWNER_BRIDGE_STATIC_INPUTS = (
+    PRIVATE_OWNER_BRIDGE_MANIFEST,
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_sections.ld",
+)
+
 
 def source_file(name):
     """Resolve only canonical, unaliased files beneath this repository root."""
@@ -186,6 +196,46 @@ def ingress_flush_update_inputs():
     return set(inputs) | set(INGRESS_FLUSH_UPDATE_STATIC_INPUTS)
 
 
+def private_owner_bridge_inputs():
+    """Carry the admitted boundary prerequisite without selecting the Worker."""
+    raw = source_file(PRIVATE_OWNER_BRIDGE_MANIFEST).read_bytes()
+    if sha256(raw).hexdigest() != PRIVATE_OWNER_BRIDGE_MANIFEST_SHA256:
+        raise ValueError("reviewed private-owner bridge manifest identity differs")
+    manifest = json.loads(raw)
+    inputs = manifest["sources"]
+    if (manifest["schema"] != "trnm.worker-private-owner-rust-bridge.v1"
+            or manifest["target"] != "x86_64-unknown-linux-gnu"
+            or manifest["backend"] != "selfhost"
+            or manifest["self_hosted"] is not True
+            or manifest["whole_archive"] is not True
+            or manifest["fallback_used"] is not False
+            or manifest["worker_consumer_selected"] is not False
+            or manifest["original_rust_error_equivalence"] is not False
+            or manifest["allocator_panic_poisoning_clock_equivalence"] is not False
+            or manifest["production_activation"] is not False
+            or manifest["genuine_hia_objects"] != 11 or len(inputs) != 371
+            or manifest["archive"] != {"bytes": 1381714,
+                "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"}):
+        raise ValueError("reviewed private-owner bridge scope or source closure differs")
+    for name, expected in inputs.items():
+        content = source_file(name).read_bytes()
+        if expected != {"bytes": len(content), "sha256": sha256(content).hexdigest()}:
+            raise ValueError(f"private-owner bridge source identity differs: {name}")
+    encoded = source_file(PRIVATE_OWNER_BRIDGE_STATIC_INPUTS[1]).read_bytes()
+    if re.fullmatch(rb"[0-9a-f\n]+", encoded) is None:
+        raise ValueError("private-owner bridge archive encoding differs")
+    archive = bytes.fromhex(encoded.decode("ascii"))
+    if manifest["archive"] != {"bytes": len(archive), "sha256": sha256(archive).hexdigest()}:
+        raise ValueError("private-owner bridge archive identity differs")
+    binding = source_file(PRIVATE_OWNER_BRIDGE_STATIC_INPUTS[2]).read_bytes()
+    if sha256(binding).hexdigest() != PRIVATE_OWNER_BRIDGE_BINDING_SHA256:
+        raise ValueError("private-owner bridge typed binding identity differs")
+    script = source_file(PRIVATE_OWNER_BRIDGE_STATIC_INPUTS[3]).read_bytes()
+    if manifest["linker_script"] != {"bytes": len(script), "sha256": sha256(script).hexdigest()}:
+        raise ValueError("private-owner bridge section plan identity differs")
+    return set(inputs) | set(PRIVATE_OWNER_BRIDGE_STATIC_INPUTS)
+
+
 def render():
     if shutil.which("rg"):
         args = ["rg", "--files", "trillionnium/crates", "config", "-g", "*.rs", "-g", "Cargo.toml", "-g", "*.json", "-g", "*.der"]
@@ -204,6 +254,7 @@ def render():
     paths.update(ack_append_inputs())
     paths.update(log_append_inputs())
     paths.update(ingress_flush_update_inputs())
+    paths.update(private_owner_bridge_inputs())
     rows = ["// Embedded exact bytes. Regenerate inventory when adding native source files.", "pub const FILES: &[(&str, &[u8])] = &["]
     for path in sorted(paths):
         source_file(path)

@@ -1,0 +1,221 @@
+{
+  "status": "PASS",
+  "head": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+  "tree": "607d3e27a76c37020dd12953eb83198727f1a377",
+  "commands": [
+    {
+      "name": "preflight-before-update",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.07095844391733408,
+      "stdout_sha256": "c36978ab9baa08f1ebe6a5778bade4195021e094558adfd9816fcb1b8bc6e83b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "old-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0029909610748291016,
+      "stdout_sha256": "f9a1218361fca9185907c47445d64d25c41f5d66fbd39c1d68e66cb6d2278f16",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "old-clean",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2101867999881506,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "bundle-verify",
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "/home/qq/chain-90ce-work/cd269c1a-global-v1/source.bundle"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03149283491075039,
+      "stdout_sha256": "f30b9efb69dcf3886bb0c6cb4b1a2ce55b919230220e01d7857bec6210cb9e88",
+      "stderr_sha256": "7e3b9cf8583f33edf4b43012f7d8201ea414593fed1e0f8cc21fbc70fae9abaf"
+    },
+    {
+      "name": "bundle-fetch",
+      "argv": [
+        "git",
+        "fetch",
+        "/home/qq/chain-90ce-work/cd269c1a-global-v1/source.bundle",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5897826529107988,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "60df7b56379f79b92cb26b4adad493ebb5aa7b6bf10c4727191987b91a011286"
+    },
+    {
+      "name": "source-fast-forward",
+      "argv": [
+        "git",
+        "merge",
+        "--ff-only",
+        "cd269c1a2bec55c784a05e18c4673f8712e52206"
+      ],
+      "exit_code": 0,
+      "seconds": 0.08298979792743921,
+      "stdout_sha256": "c3ad0b0de1b2089acfdb90ea24da8e79c15c187e3324bb281d7eb42de12a5079",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "head-tree",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "exit_code": 0,
+      "seconds": 0.002042238600552082,
+      "stdout_sha256": "dbfcaa990fc91da756fb17bcf0d86cdf96e8c17407e7ba581732bee78f64540a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preflight-audit",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "exit_code": 0,
+      "seconds": 0.05640487000346184,
+      "stdout_sha256": "0d7642eb12049efec500783fb0f5fde287c88fd3b8b88804823a07a9dc360a15",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "raw-source-before",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/verify_ci_source.py",
+        "--kind",
+        "head",
+        "--expected-head",
+        "cd269c1a2bec55c784a05e18c4673f8712e52206",
+        "--output",
+        "/home/qq/chain-90ce-work/cd269c1a-global-v1/raw-source-before.json"
+      ],
+      "exit_code": 0,
+      "seconds": 24.15545616624877,
+      "stdout_sha256": "d748557865b348cea5016ea1b2fdb85b7b44c7e80004b8b9f2d7e6f5b87415ae",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "migration",
+      "argv": [
+        "python3",
+        "-B",
+        "hia/tools/check_migration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3135431599803269,
+      "stdout_sha256": "ed4f144be8365aafe5ae1ee11cd0e51847500006626b52dcb24d13203ea2072c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "repository",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/check_repository.py"
+      ],
+      "exit_code": 0,
+      "seconds": 8.650713238865137,
+      "stdout_sha256": "921f870a100d4a2210413aebc25d46ba4d819f278d11772d711283a0ab4f9aa9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pq-current-corpus",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/check_pq_research_integration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.592426779679954,
+      "stdout_sha256": "dd4704f6aa7af122fc2f599c54886115adf47d6c271a72217b06474ff833675f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "raw-source-after",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/verify_ci_source.py",
+        "--kind",
+        "head",
+        "--expected-head",
+        "cd269c1a2bec55c784a05e18c4673f8712e52206",
+        "--output",
+        "/home/qq/chain-90ce-work/cd269c1a-global-v1/raw-source-after.json"
+      ],
+      "exit_code": 0,
+      "seconds": 14.36974367313087,
+      "stdout_sha256": "d748557865b348cea5016ea1b2fdb85b7b44c7e80004b8b9f2d7e6f5b87415ae",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "retained-rust-tree",
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "eef8400ed0aeb6b77f4934e0ba67f166fa0012ad",
+        "HEAD",
+        "--",
+        "trillionnium"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0012237108312547207,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "rust_source_unchanged_from": "eef8400ed0aeb6b77f4934e0ba67f166fa0012ad",
+  "source_before": {
+    "base": null,
+    "candidate": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+    "kind": "head",
+    "prospective_merge": null,
+    "schema": "trnm-ci-source-v1",
+    "tested_commit": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+    "tested_tree": "607d3e27a76c37020dd12953eb83198727f1a377",
+    "tests_executed_by_identity_check": false,
+    "tracked_bytes": 7795922052,
+    "tracked_entries": 47658,
+    "tracked_worktree_verified": true
+  },
+  "source_after": {
+    "base": null,
+    "candidate": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+    "kind": "head",
+    "prospective_merge": null,
+    "schema": "trnm-ci-source-v1",
+    "tested_commit": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+    "tested_tree": "607d3e27a76c37020dd12953eb83198727f1a377",
+    "tests_executed_by_identity_check": false,
+    "tracked_bytes": 7795922052,
+    "tracked_entries": 47658,
+    "tracked_worktree_verified": true
+  }
+}

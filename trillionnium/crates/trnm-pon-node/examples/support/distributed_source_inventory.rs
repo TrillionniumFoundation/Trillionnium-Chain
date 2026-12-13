@@ -1,6 +1,13 @@
 // Embedded exact bytes. Regenerate inventory when adding native source files.
 pub const FILES: &[(&str, &[u8])] = &[
     (
+        "AGENTS.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../AGENTS.md"
+        )),
+    ),
+    (
         "PROJECT_BOUNDARY.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1562,6 +1569,27 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/platform/worker_journal_submission_decode/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_submission_decode/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_submission_decode/original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_submission_decode/original.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_journal_submission_decode/qualification/cases.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_journal_submission_decode/qualification/cases.py"
+        )),
+    ),
+    (
         "hia/platform/worker_journal_write/contract.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1580,6 +1608,650 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/platform/worker_pipe_drain/original.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/authoring/generate_emitter.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/authoring/generate_emitter.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/authoring/generate_policy.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/authoring/generate_policy.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/cases.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/cases.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/concurrency.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/concurrency.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/contract.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/contract.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/dependency-pins.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/dependency-pins.json"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/observe.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/observe.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/original.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/owned.map",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/owned.map"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/policy.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/policy.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/qualification/caller.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/qualification/caller.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/qualification/caller_common.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/qualification/caller_common.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/qualification/reuse_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/qualification/reuse_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/qualification/thread_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/qualification/thread_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/rust_reference.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/rust_reference.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission/worker_private_automatic_submission.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission/worker_private_automatic_submission.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/STATIC_OWNER.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/STATIC_OWNER.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/build_owner.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/build_owner.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/build_replay.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/build_replay.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/generate_owner.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/generate_owner.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/generate_replay.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/generate_replay.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/owner_emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/owner_emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/owner_observer.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/owner_observer.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/ownership_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/ownership_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/qualify_owner.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/qualify_owner.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/qualify_replay.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/qualify_replay.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/qualify_static_owner.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/qualify_static_owner.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/replay-source-pins.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/replay-source-pins.json"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/replay_v2.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/replay_v2.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/serde_error.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/serde_error.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/serde_error_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/serde_error_tests.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/serde_oracle.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/serde_oracle.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/static_owner.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/static_owner.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/static_owner_clients.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/static_owner_clients.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/worker_automatic_replay_diagnostic_v2.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/worker_automatic_replay_diagnostic_v2.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_submission_v2/worker_private_automatic_submission_v2.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_submission_v2/worker_private_automatic_submission_v2.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/INTERNAL_ABI.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/INTERNAL_ABI.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/abi.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/abi.json"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/authoring/generate_emitter.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/authoring/generate_emitter.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/cases.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/cases.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/concurrency.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/concurrency.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/contract.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/contract.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/observe.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/observe.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/original.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/owned.map",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/owned.map"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/owner_context.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/owner_context.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/owner_sections.ld",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/owner_sections.ld"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/policy.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/policy.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/qualification/caller.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/qualification/caller.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/qualification/caller_common.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/qualification/caller_common.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/qualification/reuse_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/qualification/reuse_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/qualification/thread_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/qualification/thread_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/rust_reference.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/rust_reference.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_append/worker_private_manual_append.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_append/worker_private_manual_append.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/authoring/generate_emitter.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/authoring/generate_emitter.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/authoring/generate_values.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/authoring/generate_values.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/cases.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/cases.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/concurrency.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/concurrency.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/contract.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/contract.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/observe.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/observe.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/original.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/owned.map",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/owned.map"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/prepare.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/prepare.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/qualification/caller.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/qualification/caller.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/qualification/caller_common.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/qualification/caller_common.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/qualification/reuse_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/qualification/reuse_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/qualification/thread_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/qualification/thread_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/record.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/record.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/rust_reference.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/rust_reference.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/value-helper-pins.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/value-helper-pins.json"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/value_qualification.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/value_qualification.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_submission/worker_private_manual_submission.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_submission/worker_private_manual_submission.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_owner_bridge/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_owner_bridge/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_owner_bridge/image.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_owner_bridge/image.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_owner_bridge/package.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_owner_bridge/package.py"
         )),
     ),
     (
@@ -1814,6 +2486,27 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/src/worker_agent/automatic_submission_record.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/automatic_submission_record.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/automatic_submission_record.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/automatic_submission_record.md"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/automatic_submission_replay.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/automatic_submission_replay.hepta"
+        )),
+    ),
+    (
         "hia/src/worker_agent/clock_millis.hepta",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1828,10 +2521,24 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/src/worker_agent/commitment_hash.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/commitment_hash.hepta"
+        )),
+    ),
+    (
         "hia/src/worker_agent/execute_payload_digest.hepta",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/src/worker_agent/execute_payload_digest.hepta"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/journal_ack_record_decode.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/journal_ack_record_decode.hepta"
         )),
     ),
     (
@@ -1856,6 +2563,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/src/worker_agent/journal_state_parse.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/journal_state_parse.hepta"
+        )),
+    ),
+    (
         "hia/src/worker_agent/journal_stream_validate.hepta",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1867,6 +2581,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/src/worker_agent/journal_stream_validate.md"
+        )),
+    ),
+    (
+        "hia/src/worker_agent/journal_submission_record_decode.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/journal_submission_record_decode.hepta"
         )),
     ),
     (
@@ -1898,6 +2619,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/src/worker_agent/workflow_templates.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/worker_agent/workflow_templates.hepta"
+        )),
+    ),
+    (
+        "hia/tests/check_worker_private_owner_bridge.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/check_worker_private_owner_bridge.py"
+        )),
+    ),
+    (
         "hia/tests/native_support.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1919,10 +2654,38 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/tests/test_worker_audit_active_scope.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_audit_active_scope.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_automatic_submission_record.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_automatic_submission_record.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_automatic_submission_replay.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_automatic_submission_replay.py"
+        )),
+    ),
+    (
         "hia/tests/test_worker_clock.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/tests/test_worker_clock.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_commitment_hash.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_commitment_hash.py"
         )),
     ),
     (
@@ -1975,6 +2738,48 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/tests/test_worker_private_automatic_diagnostics_v2.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_automatic_diagnostics_v2.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_private_automatic_owner_v2.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_automatic_owner_v2.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_private_automatic_submission.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_automatic_submission.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_private_manual_append.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_manual_append.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_private_manual_submission.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_manual_submission.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_private_owner_bridge.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_owner_bridge.py"
+        )),
+    ),
+    (
         "hia/tests/test_worker_task_lock.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1982,10 +2787,38 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/tests/test_worker_workflow_templates.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_workflow_templates.py"
+        )),
+    ),
+    (
+        "hia/tests/worker_automatic_submission_record_original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/worker_automatic_submission_record_original.py"
+        )),
+    ),
+    (
+        "hia/tests/worker_automatic_submission_replay_original.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/worker_automatic_submission_replay_original.py"
+        )),
+    ),
+    (
         "hia/toolchain.lock.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/toolchain.lock.json"
+        )),
+    ),
+    (
+        "hia/tools/generate_worker_automatic_submission_record.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tools/generate_worker_automatic_submission_record.py"
         )),
     ),
     (
@@ -13868,6 +14701,34 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_binding.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_binding.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_sections.ld",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_sections.ld"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_selfhost.hex",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_selfhost.hex"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_source.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_source.json"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-worker-task-state-boundary/native/selfhost.hex",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -13903,6 +14764,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-worker-task-state-boundary/private_owner_bridge_build.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/private_owner_bridge_build.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-worker-task-state-boundary/src/ack_append.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -13928,6 +14796,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-task-state-boundary/src/log_append.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/src/private_owner.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/src/private_owner.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/src/private_owner_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/src/private_owner_tests.rs"
         )),
     ),
     (

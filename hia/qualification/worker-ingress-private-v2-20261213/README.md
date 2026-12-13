@@ -12,6 +12,8 @@ does not qualify the complete Worker, Node, consensus, or chain.
 | `ffeeae9ad6f5354a777470509c4e6dea50819c4a` | Wire genuine HIA ingress mutation into the ordinary Worker and implement automatic-v2 owned diagnostics. |
 | `d2de7e45588d84ba578d341eca3c53f19f5fd764` | Carry the complete ingress source closure in the distributed Worker source pack. |
 | `384eae91288214a649e5d92f13d5d232560f858d` | Package the complete shared private owner as one reproducible static archive. |
+| `eef8400ed0aeb6b77f4934e0ba67f166fa0012ad` | Retain exact implementation and qualification boundaries, including prior failures. |
+| `cd269c1a2bec55c784a05e18c4673f8712e52206` | Run complete static-owner qualification and independent retained readback in the existing Worker CI shard. |
 
 The frozen original Worker remains
 `906e6320803fc3218f0f3b87de4d1c714873b2c4`, with Rust tree
@@ -66,8 +68,54 @@ every test. Five new semantic tests executed successfully in the original
 executor. The sixth actual-flush test failed before entering the ingress
 operation because the unchanged descendant cleanup could not read its procfs
 thread-children entry. The failure is retained. The unchanged complete runtime
-suite is a separate observation; it must be recorded before claiming runtime
-qualification of these four profiles.
+suite is a separate observation. Its subsequent completed result is recorded
+below and remains FAIL.
+
+### Complete ordinary Worker execution and retained deadline failure
+
+On exact `d2de7e4`, the complete gate finished all 44 commands in 853.342476
+seconds with 571 source inputs unchanged. The preceding complete Rust Log bridge
+passed in 552.163 seconds under its original 900-second limit. The gate's actual
+execution results are:
+
+| Profile | Unit execution | Integration execution |
+| --- | --- | --- |
+| Default | 390/390 passed | 5/5 + 5/5 passed |
+| Feature present, native profile unselected | Build, list and image inspection only | Listed, not executed |
+| Ingress | 395/396 passed; one original test failed | 5/5 + 5/5 passed |
+| Ingress + Log + Ack + TaskLock | 410/410 passed | 5/5 + 5/5 passed |
+
+All six added ingress tests passed in both selected profiles. All 15 original
+flush-branch observations matched in the three executed profiles. Complete HIA
+text checks and all seven negative controls passed. These partial successes do
+not override the complete gate's FAIL.
+
+The original `concurrent_task_identity_allocation_is_unique_and_survives_reopen`
+test failed at `next_task_id(...).unwrap()` with `worker journal lock deadline`.
+Three children reached the unchanged 500-millisecond lock deadline; their
+parent then failed at join. The test did not reach its final unique-ID assertion.
+No duplicate task identity was observed. Its temporary directory was deleted by
+the original unwind cleanup, so there is no retained same-run journal payload.
+
+Three bounded pairs then used the identical retained default/ingress executables,
+test arguments, environment and deadlines on the same ext4 filesystem. Default
+passed twice and failed once with the same deadline; ingress passed three times.
+The affected task-ID path remained original Rust: neither profile selected
+`worker_task_state_hia`. A single additional diagnostic pair changed only TMPDIR
+to a fresh owned tmpfs directory. Both executables passed in approximately 16
+milliseconds. This demonstrates storage sensitivity; aggregate disk statistics
+do not establish a specific slow syscall or a new ingress code defect. The full
+gate was not rerun on tmpfs, and physical durability is not qualified by this
+diagnostic. The complete gate remains FAIL.
+
+The [actual summary](desktop-worker-summary.json) and
+[compact raw observations](desktop-worker-observations-v1.tar.xz) retain all 44
+command records and raw streams, original failed assertions, source maps and the
+bounded diagnoses. The separate [complete archive binding](desktop-worker-full-archive-binding.json)
+records 87,007,876 compressed bytes and SHA-256
+`96698f95f0c170d475d0ce892cec8bd22e0fb7d729430257b680f77ec29b1166`.
+The compact handoff is not presented as that complete binary archive. Earlier
+missing sparse input and inherited-locale attempts remain in the observations.
 
 ## Automatic v2 owner and diagnostic ownership
 
@@ -130,6 +178,69 @@ retained; r3 uses the precise payload-and-stable-words comparison description.
 This static gate does not use ptrace or qualify original-Rust semantics again.
 It does not select a Worker private-submission profile.
 
+### Exact static-owner CI qualification
+
+Exact committed `cd269c1a` passed the new two-method CI wrapper in 26.978 seconds.
+It executes the complete static gate, then verifies retained evidence while
+process creation is forbidden. All 360 inputs remained unchanged, and the
+archive and dynamic-owner identities match those above. Its distinct complete
+proof is 383,891 bytes with SHA-256
+`bc8f9279219384ae110dfce2b7d2e8a64e2e586bd8332d97813326c1a212c178`.
+The [native summary](static-ci-native-summary.json),
+[CI/source guard summary](static-ci-guards-summary.json), and
+[complete raw archive binding](static-ci-archive-binding.json) retain those
+observations. The latter archive is 3,923,596 bytes and contains 1,944 regular
+files, including all final images and native streams.
+
+The existing 37 CI groups, command limits and 20-minute Worker job limit are
+unchanged. Twelve CI/inventory tests and 43 source-integrity regressions passed.
+Full raw checkout checks, migration, repository/Markdown and PQ checks also
+passed on that exact commit: 47,658 entries and 7,795,922,052 source bytes.
+See [full checkout summary](static-ci-global-guards-summary.json) and
+[raw command receipts](cd269c1a-global-guards-v1.tar.xz). These are local exact
+source observations; they do not assert completion of hosted workflows.
+
+## Safe Rust private-owner prerequisite
+
+The [new boundary](../../platform/worker_private_owner_bridge/README.md) supplies
+borrowed raw/typed/automatic requests and a move-only automatic diagnostic owner.
+Safe callers never supply result addresses or native context pointers. Native
+diagnostic payloads remain tied to the failing invocation, survive later calls
+and journal replacement, and cannot be released while borrowed. Explicit release
+preserves ownership on OS refusal. Drop attempts release and records a failed
+drop without disguising the retained mapping as original allocator parity.
+
+The original r4 [runtime gate](private-bridge-r4-summary.json) passed eight actual
+Rust tests and 22 recorded commands, with 370 source inputs plus four generated
+files. It checked all 11 complete HIA bodies in the Rust ELF, the same single
+context/cache, exact Rust runtime dependencies, four ownership compile refusals,
+stale-source refusal before staging, selected strict Clippy, the default ordinary
+Worker build, and refusal of unknown or attempted Worker private selection.
+Its [raw receipts](private-bridge-r4-receipts.tar.xz) also retain earlier fixture
+and formatting failures.
+
+Integration adds one complete-gate CI wrapper and binds its source, increasing
+the manifest to 371 inputs without changing the 1,381,714-byte native archive.
+The complete reproduction again produced SHA-256
+`324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7`.
+The distributed source pack retains every old row and adds the complete closure:
+1,992 to 2,118 rows, 126 additions and no removals. Five new source/artifact/section
+refusals supplement all original controls: 34 default, 42 with Log and 46 with
+Log plus ingress. All three sets and the 12 CI/inventory checks passed; see
+[precommit summary](private-bridge-precommit-summary.json) and
+[raw controls](private-bridge-precommit-controls.tar.xz).
+The [integration summary](private-bridge-integration-summary.json) distinguishes
+this reproduction/precommit scope from the separately required exact committed
+runtime gate.
+
+Ordinary Worker private selection remains explicitly refused. This increment
+does not reconstruct the original `std::io`, rustix, UTF-8, Serde and Anyhow error
+types or qualify their downcasts. Automatic clock failure currently releases the
+native owner before returning, whereas the original panic hook runs with the
+File and poisonable mutex still held. A panic after native return or an external
+poison flag does not preserve that ordering. Source-version selection, authentic
+errors, allocation, cleanup, panic and poisoning remain independent obligations.
+
 ## Actual distributed-source consumer
 
 The source inventory grows from 1,978 to 1,992 rows. Every original row remains
@@ -185,8 +296,9 @@ retirements. The nine global gates remain OPEN: system I/O, persistent Node,
 cryptography, Node integration, service budget, cross-target support, actual
 model loop, consensus research, and retirement.
 
-In particular, an ordinary Worker private caller still requires a complete
-typed/error/ownership bridge and explicit source-version integration. The typed
+In particular, an ordinary Worker private caller still requires authentic typed
+errors and unwind semantics beyond the admitted ownership prerequisite, plus
+explicit source-version integration. The typed
 manual entry lives in `main.rs`, whose complete bytes are bound by all three
 frozen TaskLock/Ack/Log manifests. A new cfg splice cannot silently change those
 existing identities. Original allocation, clock panic, mutex poisoning, unwind,

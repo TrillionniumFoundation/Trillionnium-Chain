@@ -1,3 +1,39 @@
+## 2026-12-13 — 私有提交 Rust 所有权桥、完整来源分发与失败边界
+
+已发布静态 owner 的 CI 增量 `cd269c1a2bec55c784a05e18c4673f8712e52206`。
+精确提交完整静态门与禁止启动进程的独立读回两项通过，12 项 CI／来源登记测试和
+43 项来源完整性回归通过；完整原始源码前后检查、Markdown、PQ 检查通过。
+37 个既有 CI 组、Worker 20 分钟预算和全部原进程限时保持不变。
+
+新增[私有 owner Rust 安全桥](../../hia/platform/worker_private_owner_bridge/README.md)：
+raw manual／typed manual／automatic v2 使用同一静态 owner，借用请求不向安全调用方暴露
+地址或可修改结果帧；owned 诊断保留同次失败字节，move 后与 journal 替换后仍有效，
+借用期间释放在编译期拒绝。显式释放失败保留所有权，Drop 失败保留映射并记录计数。
+初始 r4 的 8 项真实 Rust 测试、22 条命令、四项编译拒绝、全部 11 个 HIA text、
+单一 context／cache、Rust 最终 ELF 运行库约束、strict Clippy 与默认 Worker 构建通过。
+整合 CI wrapper 后，来源清单 370→371；完整原生 archive 逐字节仍为 1381714 字节、
+SHA256 `324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7`。
+分布式源码清单 1992→2118，旧行零删除；五项新增来源／archive／binding／布局拒绝均通过，
+default／Log／Log＋ingress 控制合计 34／42／46。整合后的精确提交整门另行记录，
+不把初始 r4 来源等同于加入 CI wrapper 后的来源。原始收据见
+[本批资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+普通 Worker 私有 profile 仍显式拒绝：原类型错误及 Anyhow 下转型、时钟 panic hook、
+File 清理顺序、mutex poisoning、allocator／unwind 和版本化来源迁移尚未闭合。
+原自动提交 panic hook 执行时仍持有 File 与 Rust mutex；当前 native 时钟失败返回前已清理
+并解锁，返回后才 panic 或补一个 poison 标志不能宣称原顺序等价。
+
+精确 `d2de7e4` 普通 Worker 整门已完成 44 条命令，853.342476 秒，最终仍 FAIL。
+默认 390／390 与组合配置 410／410 unit 通过；ingress 单选 395／396，其中原任务号并发
+测试触发不变的 500ms journal lock deadline。三种实际执行配置的集成各 5＋5 全过；
+feature-unselected 只构建／列出／检查 ELF，没有执行。六项新 ingress 测试与 15 个原分支
+观察均通过，但不覆盖完整门失败。相同二进制的三组磁盘对照中默认版也复现一次原期限失败；
+仅诊断的一组自有 tmpfs 对照两版约 16ms 通过，证明存储敏感性，不证明物理持久性，
+不修改测试／deadline，也不在 tmpfs 重跑整门取代失败。
+
+全局仍为 558 kernels／188 foundations／991 HIA，26 个原 Rust 包保留、0 退役、九门 OPEN。
+`old_stack_can_be_removed` 与 `whole_chain_native` 均为 false；继续正常快进发布完成部分。
+
 ## 2026-12-13 — 普通 Worker 入口接线、完整源码包与私有提交共享静态库
 
 已发布 `cc7cbf3f`、`ffeeae9a`、`d2de7e45` 三个增量，分别保留既有 CI 组的成功／失败观察、
