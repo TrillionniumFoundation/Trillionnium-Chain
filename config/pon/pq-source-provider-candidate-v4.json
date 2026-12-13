@@ -1,5 +1,5 @@
 {
-  "candidate_content_map_sha256": "140b6f83d540cd8b577cb262d92ad6a0c408d21947941a9817d69cbef8fe624c",
+  "candidate_content_map_sha256": "c12ba091451bb6ede1a089aaa56f142b69888db5016568c9009815dc088c6b9e",
   "independent_fuzz_lock": {
     "fuzz_code_executed": false,
     "original_result_path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/input-a-commit-result.json",
@@ -100,11 +100,23 @@
       "candidate_sha256": "8708ff6cac9cdae648ee76f06278edd038f1fa38ecae4e3f633416f5a2e383dc",
       "reason": "Versioned OpenSSL3.5.10 provider/current CPQ V4 migration with nine reversible workflows/twelve preparation calls; preserve all42 original native/graph/quality commands and410-minute ceiling. Add separately bounded four-cell ordinary interop with actual before/after ELF records; historical owners/failures and all false qualification flags remain."
     },
+    "config/pon/pq128-lifetime-composition-current-v3.json": {
+      "baseline_git_blob": "06a830f63cc61fccdc3c2e8690bfc4ef805175b4",
+      "candidate_git_blob": "140edc8e0e95ed24e7577b37a7785028ef3cd400",
+      "candidate_sha256": "7128441ae6870e38818c649f99c60321e926df6acc8a769591dcf1da30f3bf9e",
+      "reason": "Explicit current composition revision binds the reviewed current correspondence SHA and snapshot. Preserve the frozen composition V2 identity, mathematical assumptions, arithmetic, shared-source relations and all false/null qualifications."
+    },
+    "config/pon/pq128-source-correspondence-current-v2.json": {
+      "baseline_git_blob": "49829300ce3beecc1ca1e43cbe25af667286539a",
+      "candidate_git_blob": "3c45494ce8e72e0bde558958e035fedbd92cdcb2",
+      "candidate_sha256": "cbb56c3046152a8115a2c75b19ed796fcf3fcc48f0ea207f5e0c52b1e07ed753",
+      "reason": "Explicit current declared-name revision after the actual bbd88 event-owner refusal: bind the unchanged 21-name set to the current cell.rs module declaration and its exact snapshot. Preserve frozen budget/source inputs, historical identities and false/null qualifications; this is not a transitive dependency proof."
+    },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
       "baseline_git_blob": "a68bb609d4e8d253aefb46aeae04a25dd9763efe",
-      "candidate_git_blob": "42ba2306585fdd2fa8af0f082a7b0bb0c25568c1",
-      "candidate_sha256": "1032c291052b669aa1ce6b4b58738b68b2bbecfb30c9f99805d6bcc480abdbaf",
-      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations. Append the exact reviewed lifetime/closure and provider/interop notices to the sole existing plan; preserve its1348852 original bytes and every unresolved production/theorem obligation. Append the reviewed current V4 owner and caller scope to the sole plan without modifying its original prefix or prior observations. Preserve the full sole plan prefix and append the reviewed actual owner-domain correction. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration. Explicit reviewed system-accounting research archive; only this existing plan row and the original2676 content-map digest change. No production or new execution qualification. Explicit reviewed B09 historical two-probe observation companion; only this existing plan row and the original2676 content-map digest change. No new model execution, capability, adoption or production qualification. Explicit reviewed isolation of the pinned funded-observation Rustup installation; only this existing plan row and the original2676 content-map digest change. Four workflow environment lines remain separately bound; no native, model, Node, post-quantum or production qualification is inferred. Sole reviewed append records V6 current owner routing with actual source identities and pending qualification boundaries. Append only the exact QW selected-window and opt-in pack integration notice, preserving the full 1374001-byte 9066 plan prefix. Keep both actual isolated positive executions separate from future committed-source checks and all unresolved qualifications."
+      "candidate_git_blob": "ea3876277e9c0040f89530df97eccae713f4a24a",
+      "candidate_sha256": "2a7a08e834fb7dad0ee269ce27a5a07a6b1a3a845331fcb906655ae022c669f1",
+      "reason": "Append only the independently reviewed current-provider CI and finite declared-source revocation research/evidence notice to the complete existing development plan. All original plan bytes are preserved. The separate new research/doc/evidence paths are bound by their reviewed external package manifest, not imported into this historical 2676-path domain; no native, production, whole-chain PQ or old-campaign qualification is inferred. Append only the exact separately reviewed TCP portability, QROM current source/Hosted routing and CPQ V3 scheduling notices to the sole existing plan; preserve every original plan byte and all unclosed production/theorem obligations. Append the exact reviewed lifetime/closure and provider/interop notices to the sole existing plan; preserve its1348852 original bytes and every unresolved production/theorem obligation. Append the reviewed current V4 owner and caller scope to the sole plan without modifying its original prefix or prior observations. Preserve the full sole plan prefix and append the reviewed actual owner-domain correction. Explicit reviewed Serde A/B source and actual metadata ownership migration. Explicit reviewed current metadata trigger and controlled historical-artifact upload migration. Explicit reviewed system-accounting research archive; only this existing plan row and the original2676 content-map digest change. No production or new execution qualification. Explicit reviewed B09 historical two-probe observation companion; only this existing plan row and the original2676 content-map digest change. No new model execution, capability, adoption or production qualification. Explicit reviewed isolation of the pinned funded-observation Rustup installation; only this existing plan row and the original2676 content-map digest change. Four workflow environment lines remain separately bound; no native, model, Node, post-quantum or production qualification is inferred. Sole reviewed append records V6 current owner routing with actual source identities and pending qualification boundaries. Append only the exact QW selected-window and opt-in pack integration notice, preserving the full 1374001-byte 9066 plan prefix. Keep both actual isolated positive executions separate from future committed-source checks and all unresolved qualifications. Append the exact current event/composition binding revision and preserved bbd88 gate refusal to the sole plan, preserving all 1377420 prior bytes. Keep the 77 historical inputs and 112 original controls separate from the current 21/46/66 declared-name observation, record the new module identity with transitive closure false, and retain all AGENTS and production obligations."
     },
     "scripts/ci/check_ci_contract.py": {
       "baseline_git_blob": "15b46bfe343fa711658143b617f003331e462c54",
@@ -117,6 +129,18 @@
       "candidate_git_blob": "45cabc5883e8e55f4274e1de12f395f9f3e4a22a",
       "candidate_sha256": "b1f2337e0debaa88e7c9d959edd2dcc8e9b7decf1edc239218c573cf56a57b90",
       "reason": "Explicit lifetime V3 and complete current closure 115-name successor, with original65 plus all31 versioned closure controls, separate8 migration controls, actual V1/V2 refusals, unchanged historical job/semantic locks and budgets; three baseline callers migrate only the same three argv. No qualification transfer. Bind the explicit current V4 closure and exact combined caller transitions while retaining predecessor assertions and budgets. Explicit reviewed Serde A/B source and actual metadata ownership migration. V6 explicit current owner routing preserves fixed historical gates and identities; no qualification transfer."
+    },
+    "scripts/ci/pq_lifetime_composition.py": {
+      "baseline_git_blob": "d83290e9f5406b643c12d44aa6fd5b9b9b12e4cc",
+      "candidate_git_blob": "394900ae86acab61891fe1775ed07a7f4e7e184f",
+      "candidate_sha256": "a7eaa417498e8da1354819dd21d823523d360602c5855a3ba0d68727edf38207",
+      "reason": "Explicit current composition reader revision changes only the current correspondence constant. Preserve all original mathematical and validation functions byte-for-byte and retain fixed historical identities and control ownership; no gate success is inferred."
+    },
+    "scripts/ci/pq_lifetime_current_v2.py": {
+      "baseline_git_blob": "0bb0b71147f2f57fa2e66434081eb52053f0dff8",
+      "candidate_git_blob": "1a96db9b37224cf51539a0db992f9950137e3a8c",
+      "candidate_sha256": "f150259e44db601dc781d0e222520d9d0694b2a03fc2203a72bc20a40fe3be67",
+      "reason": "Explicit current reader revision binds only the reviewed current map SHA and 21-name snapshot SHA. Every original function, comparison, cap and qualification field remains unchanged; historical success is not transferred."
     },
     "scripts/ci/test_ci_contract.py": {
       "baseline_git_blob": "feb3dbd288928f9a4351aac238b24c768337dca4",

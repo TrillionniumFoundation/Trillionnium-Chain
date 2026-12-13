@@ -18603,3 +18603,16 @@ The combined committed source still needs the unchanged full AGENTS checks.
 Keep historical failures, future selected-component results and source-only
 gates separate. No Node, adoption, reward, full-model, throughput, whole-chain
 PQ or production qualification is granted, and no top-level blocker closes.
+
+
+### 当前 event-source 绑定修订：保留历史 owner 与全部 HOLD 边界
+
+实际 integration 提交 `bbd88f298cb5803aeeca6005f152a91e2e2670f3`（tree `d711df01015e19ea4c49bf832986699422af5049`）已纳入先前独立实测的 QW memo 与显式 opt-in Store API。其后原七项源码门的前三项通过，第四项 `root-current-observation` 实际退出 2，首因是 `event owner source correspondence differs`；原失败、未运行后续门和当次完整源记录必须保留。
+
+本次只修订当前来源绑定：`cell.rs` 原 16,204 字节前缀不变，新增 44 字节公开模块声明；旧 event map 与 owner profile 仍固定旧前缀的 SHA，因此严格门正确拒绝。六个现有 current-binding 文件同步更新这一个实际 event-source SHA、21 项规范化 snapshot、两处 current contract 引用及 owner profile 的四个 current frozen-input SHA；比较谓词、数学函数、范围和资源限额均不变。原 schema 名称仍表示既有数据格式，本次修订身份由完整新源码 SHA、独立修订 receipt 和未来实际提交确定，不是旧验收结果的延续。
+
+历史 owner `433e57ced96d3d4add7e904a5ba414e8d36b1a3b`、77 个历史输入和 52＋60 个原 controls 保持原字节身份。当前 21 event／46 root／1 shared／66 union 仍是声明命名域观察；新增 `trillionnium/crates/trnm-data-availability/src/cell/quantized_window_selected_memo_v1.rs` 为 33,313 字节、SHA-256 `ab5f02ea38bbb777b6913c394ba69118773990184cb3cd7270d771a43feabc31`，另由实际 bbd88 库存绑定。该观察不证明新模块的传递源码或密码依赖闭包。
+
+provider 保持原 2,676 项历史域和独立 1 项 supplemental 域：四个原域内 current-binding 文件以真实 baseline OID 新增 reviewed rows，33→37；只更新本计划的原有 reviewed row，并由实际完整内容表重算其 digest。两个 owner 文件不加入旧域。原 corpus V1/V2、QROM V6 caller/roster、历史资格和拒绝原件均不改。现有 native inventory 的 1,861 条路径没有新增或删除，仍须用原生成器 `--check` 实测；内容嵌入会随当前真实源码编译，不能借用先前 ELF。
+
+本记录不表示新 source gates、完整 AGENTS、原生构建或生产资格已经通过。`production_activation`、`whole_chain_pq_qualified`、`composition_coverage_proved`、`transitive_dependency_closure_proved`、`theorem_applicability_verified` 均保持 false，实际 lifetime failure bound 保持 null；保留全部未闭合义务。后续结果只按本次实际源／命令／终态原件接受。

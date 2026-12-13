@@ -11,7 +11,7 @@ import sys
 SELF = "scripts/ci/pq_root_composition_current_owner_v4.py"
 PROFILE = "config/pon/pq-root-composition-current-owners-v4.json"
 EVENT_MAP = "config/pon/pq128-source-correspondence-current-v2.json"
-PROFILE_SHA256 = "225db7a8efcab76c9e783a8801486452daea596c5f17966c6080826912c6767a"
+PROFILE_SHA256 = "f196ca38f5c97485140550835c32b6e3974ed7530157d663e6d2c7d1a0139610"
 HISTORICAL_COMMIT = "433e57ced96d3d4add7e904a5ba414e8d36b1a3b"
 HISTORICAL_TREE = "ab5b13b7047cccc5ed4984a95bc5cebaa60323a6"
 PROVIDER = "scripts/ci/check_pq_source_provider_candidate_v4.py"

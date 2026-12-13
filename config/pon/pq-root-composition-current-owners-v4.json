@@ -3,7 +3,7 @@
     "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
     "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b",
     "trillionnium/crates/trnm-crypto-primitives/src/pq_profile_auth.rs": "e91a1c00a2b5e1cc598a8ca615a8f19adb51470f0575106140891e60b6d4ca37",
-    "trillionnium/crates/trnm-data-availability/src/cell.rs": "6d49293dea663558a58d2ab0ec46ec72a10064c2c4448f75fe937a3595b21ca5",
+    "trillionnium/crates/trnm-data-availability/src/cell.rs": "4e8a7a18b1605da8189dac57548507bf076d792eb3efb5ac226f6f0bf1c7f995",
     "trillionnium/crates/trnm-data-availability/src/cell/manifest.rs": "cf945af731b8172d6b093bded63d546ac3f3a15756524e739a50187dcdaebdc5",
     "trillionnium/crates/trnm-data-availability/src/cell/model_root.rs": "6311b100634a1358e2d1aad2d9b71300e75f599326f9f5c61d4eff8149ac3915",
     "trillionnium/crates/trnm-data-availability/src/cell/pq.rs": "906e3c38a8f038a346e589c514b69dcb585f4d930bd7167d83aa6c495dd2ed33",
@@ -33,7 +33,7 @@
     },
     "config/pon/pq128-lifetime-composition-current-v3.json": {
       "bytes": 13647,
-      "sha256": "31ac083dde253c03407eaa768f6d6ffb7d63580e69e86adc0bdf1eee6862791e"
+      "sha256": "7128441ae6870e38818c649f99c60321e926df6acc8a769591dcf1da30f3bf9e"
     },
     "config/pon/pq128-lifetime-composition-v2.json": {
       "bytes": 13166,
@@ -41,7 +41,7 @@
     },
     "config/pon/pq128-source-correspondence-current-v2.json": {
       "bytes": 3782,
-      "sha256": "ff9e9d762ab4f79b3c807e7819500be93ae3f8de4dda4dc629fb139bd50e477e"
+      "sha256": "cbb56c3046152a8115a2c75b19ed796fcf3fcc48f0ea207f5e0c52b1e07ed753"
     },
     "config/pon/pq128-source-lock-v1.json": {
       "bytes": 3017,
@@ -57,11 +57,11 @@
     },
     "scripts/ci/pq_lifetime_composition.py": {
       "bytes": 28724,
-      "sha256": "2d057c7c499546dfc6b54c4e5a59db88688cf5f972c5a03ba513bd4a99e391a6"
+      "sha256": "a7eaa417498e8da1354819dd21d823523d360602c5855a3ba0d68727edf38207"
     },
     "scripts/ci/pq_lifetime_current_v2.py": {
       "bytes": 10522,
-      "sha256": "de68d2faa40df4eda0bc0b89d7e819d5a8717bf4427163642ab491d8e055769a"
+      "sha256": "f150259e44db601dc781d0e222520d9d0694b2a03fc2203a72bc20a40fe3be67"
     },
     "scripts/ci/pq_root_dependency_register.py": {
       "bytes": 25957,
