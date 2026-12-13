@@ -10178,6 +10178,26 @@
         "hia/platform/worker_private_automatic_submission_v2/worker_automatic_replay_diagnostic_v2.h",
         "hia/tests/test_worker_private_automatic_diagnostics_v2.py"
       ]
+    },
+    {
+      "id": "platform/worker-ingress-flush-update",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete typed ingress mutation after durable Ack, with all 22 fields, full integer and Option widths, unchanged request-state helpers, first-error order, no-match no-save behavior and measured private output. Original Rust/Serde and full-capacity qualification remain source-bound; complete snapshot/CAS owner integration, allocation/panic equivalence, production selection and retirement remain separate.",
+      "sources": [
+        "hia/platform/worker_ingress_flush_update/update.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+        "hia/platform/worker_ingress_flush_update/build.py",
+        "hia/platform/worker_ingress_flush_update/cases.py",
+        "hia/platform/worker_ingress_flush_update/contract.py",
+        "hia/platform/worker_ingress_flush_update/large.py",
+        "hia/platform/worker_ingress_flush_update/original.py",
+        "hia/platform/worker_ingress_flush_update/qualify.py",
+        "hia/platform/worker_ingress_flush_update/rust_reference.rs",
+        "hia/tests/test_worker_ingress_flush_update.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,

@@ -1,3 +1,36 @@
+## 2026-12-12 — 入口完整类型更新与自动提交原始诊断继续原生化
+
+已发布的2fdac8da6ba6264e6e241144d6ef9e585db93a94在独立Linux工作树完成真实
+Event／Progress整门：57条命令、四执行配置390／399／399／404项unit全部通过，
+每配置两套集成各5／5；原383项unit全部保留并执行。完整fresh Rust桥54组、12项测试，
+556项来源前后相同；完整源码、依赖图、格式、全workspace strict Clippy通过。
+旧launch-unknown及其未来执行fence与本次实际成功分开保留，旧FAIL／INCOMPLETE不改写。
+
+新增[入口类型更新](../../hia/platform/worker_ingress_flush_update/README.md)，真正HIA执行
+原flush中快照读取之后、CAS保存之前的完整22字段循环。五个替换字段、完整u128／u64／i32、
+所有Option及嵌套provenance均保留；所有匹配记录按原顺序处理，首个状态错误不被后续覆盖，
+无匹配时不要求JSON编码或保存。新WJIGFU01／WJIGFR01私有域先验证／计量，再发布完整wire；
+旧request-status的22个helper逐字保留，既有全局component manifest不改。
+
+初版真实常规差分已完成4105个原Rust／HIA案例，1285个成功wire经真正HIA编码后完整JSON
+逐字节相同；12223个容量、2708个非法private输入、1032个工作区控制通过，462命令41.821秒。
+原状态模块7项测试及strict Clippy实际通过。首次本地运行因sparse工作树缺少已追踪的
+compiler-binding.json而拒绝，补回原Git blob后另起完整运行；原失败保留。当前候选进一步
+强制原锁crate归档逐文件核验、独立十万条记录、typed wire超过64 MiB及原JSON三侧边界，
+其最终精确提交资格另行执行和记录，不把初版有限结果转记为完整事务通过。
+
+[自动提交诊断v2](../../hia/platform/worker_private_automatic_submission_v2/README.md)保留原74个
+helper，只替换四个传播函数并从同次失败decoder的live scratch复制完整诊断。实际24750个
+原版／HIA案例覆盖25种可达reason及20个合法code／kind组合，真实Serde类型、下转型、完整
+Anyhow错误链和位置一致；6项factory测试及strict Clippy通过。此增量仅闭合纯重放／诊断边界，
+完整v2 OS owner及三处生产提交入口共享单一mutex／cache仍分别推进。
+
+本候选实际登记558 kernels／188 foundations／990 HIA；26个原Rust包保留、0退役、九门OPEN。
+入口snapshot错误必须保留同一次decoder的完整诊断和原资源生命周期，CAS／Ack／Event／Progress
+顺序不改；allocation／panic／unwind等价性、完整Node、跨目标及原栈退役尚未接受。
+既有ptrace EPERM不换机重试。所有完成部分继续由ProfHepta通过既有渠道正常快进发布；
+本文件继续是唯一开发计划。
+
 ## 2026-12-12 — Event／Progress 接入实际 flush，并保留唯一共享追加 owner
 
 实际 flush 的六处 Progress 与一处 Event 调用新增显式
