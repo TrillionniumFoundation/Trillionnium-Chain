@@ -10166,7 +10166,8 @@
       "retirement_accepted": false,
       "scope": "Fresh explicit v2 pure automatic replay boundary preserves the first complete SubmissionRecord decoder diagnostic and its already decoded unexpected string without reading the journal again. Genuine selfhost HIA retains the original complete replay and first-error order; a real public Serde factory is compared with the unchanged original argument/replay prefix, including Data type, message, position and Anyhow chain. The original v1 remains byte exact. Full v2 filesystem owner, owned diagnostic release, Worker selection, allocator/unwind equivalence and retirement remain separately required.",
       "sources": [
-        "hia/platform/worker_private_automatic_submission_v2/replay_v2.hepta"
+        "hia/platform/worker_private_automatic_submission_v2/replay_v2.hepta",
+        "hia/platform/worker_private_automatic_submission_v2/owner_emitter.hepta"
       ],
       "tests": [
         "hia/platform/worker_private_automatic_submission_v2/build_replay.py",
@@ -10176,7 +10177,15 @@
         "hia/platform/worker_private_automatic_submission_v2/serde_error_tests.rs",
         "hia/platform/worker_private_automatic_submission_v2/serde_oracle.rs",
         "hia/platform/worker_private_automatic_submission_v2/worker_automatic_replay_diagnostic_v2.h",
-        "hia/tests/test_worker_private_automatic_diagnostics_v2.py"
+        "hia/tests/test_worker_private_automatic_diagnostics_v2.py",
+        "hia/platform/worker_private_automatic_submission_v2/adapter_linux_x64.S",
+        "hia/platform/worker_private_automatic_submission_v2/build_owner.py",
+        "hia/platform/worker_private_automatic_submission_v2/generate_owner.py",
+        "hia/platform/worker_private_automatic_submission_v2/worker_private_automatic_submission_v2.h",
+        "hia/platform/worker_private_automatic_submission_v2/owner_observer.py",
+        "hia/platform/worker_private_automatic_submission_v2/ownership_client.c",
+        "hia/platform/worker_private_automatic_submission_v2/qualify_owner.py",
+        "hia/tests/test_worker_private_automatic_owner_v2.py"
       ]
     },
     {
@@ -10196,7 +10205,9 @@
         "hia/platform/worker_ingress_flush_update/original.py",
         "hia/platform/worker_ingress_flush_update/qualify.py",
         "hia/platform/worker_ingress_flush_update/rust_reference.rs",
-        "hia/tests/test_worker_ingress_flush_update.py"
+        "hia/tests/test_worker_ingress_flush_update.py",
+        "hia/platform/worker_ingress_flush_update/static_build.py",
+        "hia/tests/check_worker_ingress_flush_update_consumer.py"
       ]
     }
   ],

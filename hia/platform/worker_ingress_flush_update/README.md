@@ -11,6 +11,48 @@ Ack/Event/Progress owners and production dispatch are separate components.
 This pure operation has no clock, file, lock, digest or Rust business callback.
 The original Rust implementation and all original tests remain present.
 
+## Ordinary Worker consumer
+
+The normal Worker can select this operation at build time:
+
+`TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE=selfhost cargo build --locked --offline --manifest-path trillionnium/Cargo.toml -p trnm-worker-agent --features worker-task-state-candidate`
+
+The selected `flush_submission` branch keeps the original snapshot read and
+digest-bound save. Its Rust boundary only marshals the complete 22-field typed
+representation, including all five nested provenance options. HIA chooses every
+matching record, validates each state transition and produces the replacement
+wire. The boundary measures first, allocates the reported output and publishes
+only after the second native call agrees with the first. It verifies the complete
+u64 foreign return, result metadata, exact wire extent and untouched suffixes.
+
+No-match results do not request a save. State failures retain the original
+message-only `anyhow` error and do not publish the temporary snapshot; the
+durable Ack still precedes this operation. Every unrecognized Ack status keeps
+the original failed-submission target. A native refusal is terminal for the
+selected call and never retries the Rust mutation loop.
+
+The independently selected profile uses the existing
+`worker-task-state-candidate` feature on an x86-64 GNU/Linux host and target.
+An absent profile leaves the original consumer selected, including when Cargo
+enables all features. Runtime environment variables cannot change the compiled
+selection. The optional Ack, Log and TaskLock profiles can be composed with it.
+
+`static_build.py` reproduces the import-free Selfhost object, renames its sole
+public symbol and packs a deterministic static archive. Cargo verifies its
+complete source manifest and archive before linking. The ordinary consumer gate
+checks the entire entry and helper instruction section in each selected Worker:
+
+```sh
+python3 -B -m hia.tests.check_worker_ingress_flush_update_consumer \
+  --output /absolute/new/path/ingress-consumer \
+  --target-dir /absolute/isolated/path/ingress-target
+```
+
+Snapshot I/O, digest/CAS ownership, JSON serialization, command execution and
+other Worker policies still have their existing owners. This selection neither
+retires the Worker package nor closes its complete native-owner or service-budget
+obligations.
+
 ## Private input
 
 The stock selfhost entry is `f0(readbuf, mutbuf, mutbuf) -> u32`. Its foreign

@@ -101,10 +101,50 @@ and live-span canaries are required. Every command retains raw output,
 exit/timeout and source before/after observations. TaskLock 109, Ack 138 and
 Log 167 source manifests are checked without modification.
 
-This first increment is a pure replay/error consumer. The complete
-`trnm_worker_private_automatic_submission_v2` OS owner, its separately owned
-diagnostic mmap/release API, the production three-entry selection, and the
-whole Worker gates remain separate work. No ptrace-dependent test is executed
-by this gate; previously rejected inode-observation gates remain open. The
-unchanged original full-capacity suites are retained and are not replaced by
-these new ordinary diagnostic observations.
+This gate qualifies the pure replay/error consumer. It does not execute the
+ptrace-dependent tests or qualify the complete filesystem operation.
+
+## Complete automatic owner candidate
+
+`trnm_worker_private_automatic_submission_v2` composes the genuine replay v2
+entry with the frozen complete automatic platform operation. The new image
+also exports unchanged automatic v1, raw manual and typed manual entries.
+All operations share exactly one process mutex, File image and statx cache.
+Constructor object literals are platform ISA, separately bound to genuine
+HIA admission, replay, hashing, record and clock-conversion functions.
+
+The new `WPAUTO02` result preserves the original 320-byte layout through word
+34. On the first JSON decoder failure, words 35–38 carry the owned diagnostic
+address, mapped extent, published extent and `WADOWN02` tag. The same replay
+invocation writes these bytes before history cleanup. Other outcomes retain
+no diagnostic allocation. No reopen, second replay or host parser obtains
+the error. See [the owner ABI](worker_private_automatic_submission_v2.h).
+
+`trnm_worker_private_automatic_diagnostic_release_v2` releases this move-only
+owner. It clears ownership only after successful `munmap`; an actual OS error
+preserves the record. Releasing a valid empty/already-released v2 result
+succeeds. Release before reusing a result and serialize access. Copied owner
+records are not independent owners.
+
+```sh
+python3 -B -m unittest -v hia.tests.test_worker_private_automatic_owner_v2
+```
+
+`HIA_WORKER_AUTOMATIC_OWNER_V2_EVIDENCE` selects a fresh evidence directory.
+The separate gate retains all 421 full-original ordinary cases, 42 actual I/O
+faults, 13 real capacity/count cases, inode/metadata/mutex controls and ordinary
+C11/C++17 consumers. Nine extra histories exercise owned first-failure bytes,
+later rows, CRLF and strings/positions over 1 MiB. Its test observer validates
+the actual v2 ABI, retains diagnostics, executes release, then normalizes only
+version fields for the unchanged original semantic/filesystem comparator.
+
+Lifetime clients keep diagnostics across journal overwrite and later v1/v2
+calls, test move/release and idempotence, observe actual unmapping, and deny
+`munmap` in an isolated child to verify preserved ownership on OS failure.
+All eleven genuine HIA text bodies and exact allocator fixups are inspected.
+The pure qualification remains the independent typed Serde diagnostic gate;
+the owner's pure/published payload comparison proves transport identity.
+
+Source presence does not establish a passing gate; retained native build and
+qualification receipts are required. Production three-entry selection, whole
+Worker, allocator/panic/unwind and latency parity remain open.

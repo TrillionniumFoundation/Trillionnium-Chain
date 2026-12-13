@@ -9,6 +9,7 @@ use std::{
 
 const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
 mod ack_append_build;
+mod ingress_flush_update_build;
 mod log_append_build;
 mod task_lock_build;
 const SOURCE_SHA: &str = "c2d98be27ead133f92716cbab7ecb4cc00626e2cc4b3143e5d4423500b38fbd9";
@@ -41,6 +42,7 @@ fn main() {
     task_lock_build::configure();
     log_append_build::configure();
     ack_append_build::configure();
+    ingress_flush_update_build::configure();
 }
 
 fn select_task_state() {

@@ -9,6 +9,9 @@ fn main() {
     const TASK_LOCK_PROFILE: &str = "TRNM_WORKER_TASK_LOCK_PROFILE";
     const ACK_APPEND_PROFILE: &str = "TRNM_WORKER_ACK_APPEND_PROFILE";
     const LOG_APPEND_PROFILE: &str = "TRNM_WORKER_LOG_APPEND_PROFILE";
+    const INGRESS_PROFILE: &str = "TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_ingress_flush_update_hia)");
+    println!("cargo::rerun-if-env-changed={INGRESS_PROFILE}");
     println!("cargo::rustc-check-cfg=cfg(worker_log_append_hia)");
     println!("cargo::rerun-if-env-changed={LOG_APPEND_PROFILE}");
     println!("cargo::rustc-check-cfg=cfg(worker_ack_append_hia)");
@@ -99,6 +102,29 @@ fn main() {
         println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-T,{script}");
         println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now");
         println!("cargo::rustc-cfg=worker_ack_append_hia");
+    }
+    if let Some(profile) = std::env::var_os(INGRESS_PROFILE) {
+        assert!(
+            std::env::var_os("CARGO_FEATURE_WORKER_TASK_STATE_CANDIDATE").is_some(),
+            "Worker ingress update profile requires --features worker-task-state-candidate"
+        );
+        assert_eq!(
+            profile,
+            std::ffi::OsStr::new("selfhost"),
+            "unsupported Worker ingress update profile"
+        );
+        assert!(
+            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+            "native Worker ingress update requires x86_64-unknown-linux-gnu host and target"
+        );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_INGRESS_FLUSH_UPDATE").as_deref(),
+            Ok("selfhost"),
+            "verified native Worker ingress update metadata is missing"
+        );
+        println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-z,noexecstack,-z,relro,-z,now");
+        println!("cargo::rustc-cfg=worker_ingress_flush_update_hia");
     }
     if let Some(profile) = std::env::var_os(LOG_APPEND_PROFILE) {
         assert!(

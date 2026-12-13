@@ -753,6 +753,7 @@ class ComponentPartitions(unittest.TestCase):
             ("test_worker_journal_ingress_pack", 4, "HIA_WORKER_JOURNAL_INGRESS_PACK_EVIDENCE", "worker-journal-ingress-pack"),
             ("test_worker_journal_ack_set", 4, "HIA_WORKER_JOURNAL_ACK_SET_EVIDENCE", "worker-journal-ack-set"),
             ("test_worker_private_automatic_diagnostics_v2", 1, "HIA_WORKER_AUTOMATIC_DIAGNOSTIC_V2_EVIDENCE", "worker-automatic-diagnostic-v2"),
+            ("test_worker_private_automatic_owner_v2", 6, "HIA_WORKER_AUTOMATIC_OWNER_V2_EVIDENCE", "worker-private-automatic-owner-v2"),
             ("test_worker_ingress_flush_update", 2, "TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE", "worker-ingress-flush-update"),
             ("test_worker_suite", 5, "HIA_WORKER_SUITE_EVIDENCE", "worker-suite-processes"),
         )
@@ -1105,6 +1106,7 @@ class ComponentPartitions(unittest.TestCase):
             '          TRNM_JOURNAL_STRING_DECODE_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-string-decode-runs\n'
             '          TRNM_JOURNAL_UTF8_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-utf8-runs\n'
             '          HIA_WORKER_AUTOMATIC_DIAGNOSTIC_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-automatic-diagnostic-v2\n'
+            '          HIA_WORKER_AUTOMATIC_OWNER_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-automatic-owner-v2\n'
             '          TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update\n'
             '          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes\n'
         )

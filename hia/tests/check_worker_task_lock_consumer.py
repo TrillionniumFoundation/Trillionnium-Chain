@@ -110,6 +110,60 @@ use native_log_append::{append_event, append_progress};
 """
 
 
+# These exact additions select the new update while retaining the complete
+# original mutation loop. Inverting them must still recover the frozen blob.
+INGRESS_ORIGINAL_IMPORTS = b"""    should_execute_reveal, transition_request_status, trim_boundary_audit_fillers,
+    AdapterExecResult, ProgressRecord, SubmissionRecord, WorkerEvent, RC_SKIPPED,
+"""
+INGRESS_CANDIDATE_IMPORTS = b"""    should_execute_reveal, trim_boundary_audit_fillers, AdapterExecResult, ProgressRecord,
+    SubmissionRecord, WorkerEvent, RC_SKIPPED,
+"""
+INGRESS_SELECTION = b"""// Select the existing pure HIA update without changing the snapshot read/CAS.
+#[cfg(not(worker_ingress_flush_update_hia))]
+use crate::transition_request_status;
+#[cfg(worker_ingress_flush_update_hia)]
+#[path = "native_ingress_flush_update.rs"]
+mod native_ingress_flush_update;
+
+"""
+INGRESS_ORIGINAL_LOOP_PREFIX = b"""    if update_ingress {
+        let mut ingress = load_ingress_snapshot(ingress_file)?;
+        let mut changed = false;
+"""
+INGRESS_CANDIDATE_LOOP_PREFIX = b"    #[cfg(not(worker_ingress_flush_update_hia))]\n" + INGRESS_ORIGINAL_LOOP_PREFIX
+INGRESS_NATIVE_LOOP = b"""    #[cfg(worker_ingress_flush_update_hia)]
+    if update_ingress {
+        let mut ingress = load_ingress_snapshot(ingress_file)?;
+        if native_ingress_flush_update::update(
+            &mut ingress,
+            rec.task_id,
+            ack_status,
+            commit_tx_hash_for_ack.as_deref(),
+            reveal_tx_hash_for_ack.as_deref(),
+            reason_code,
+        )? {
+            save_ingress_snapshot(ingress_file, &ingress)?;
+        }
+    }
+
+"""
+INGRESS_ORIGINAL_HELPER = b"fn verifier_status_for_ack_status(ack_status: &str) -> &'static str {\n"
+INGRESS_CANDIDATE_HELPER = b"#[cfg(any(test, not(worker_ingress_flush_update_hia)))]\n" + INGRESS_ORIGINAL_HELPER
+
+
+def restore_ingress_selection(raw):
+    for candidate, original in (
+        (INGRESS_CANDIDATE_IMPORTS, INGRESS_ORIGINAL_IMPORTS),
+        (INGRESS_SELECTION, b""),
+        (INGRESS_CANDIDATE_LOOP_PREFIX, INGRESS_ORIGINAL_LOOP_PREFIX),
+        (INGRESS_NATIVE_LOOP, b""),
+        (INGRESS_CANDIDATE_HELPER, INGRESS_ORIGINAL_HELPER),
+    ):
+        require(raw.count(candidate) == 1, "Reviewed real flush ingress selection differs")
+        raw = raw.replace(candidate, original, 1)
+    return raw
+
+
 def inventory():
     result = sources()
     for directory in (AGENT, BOUNDARY, WORKSPACE / "crates/trnm-types"):
@@ -188,7 +242,8 @@ def fixed_toolchain(commands):
     with patch.object(rust_tools, "call", recorded):
         cargo, build_env, runtime = rust_tools.toolchain()
     for name in (PROFILE, "TRNM_WORKER_TASK_STATE_PROFILE", "TRNM_WORKER_PAYLOAD_DIGEST_PROFILE",
-                 "TRNM_WORKER_ACK_APPEND_PROFILE", "TRNM_WORKER_LOG_APPEND_PROFILE"):
+                 "TRNM_WORKER_ACK_APPEND_PROFILE", "TRNM_WORKER_LOG_APPEND_PROFILE",
+                 "TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE"):
         build_env.pop(name, None)
     runtime = {key: value for key, value in runtime.items() if not key.startswith("TRNM_")}
     runtime["PATH"] = "/usr/bin:/bin"
@@ -219,6 +274,7 @@ def original_sources(commands):
         if name in permitted:
             continue
         if name == flush:
+            raw = restore_ingress_selection(raw)
             require(raw.count(LOG_CANDIDATE_PREFIX) == 1,
                     "Reviewed real flush Log import splice differs")
             raw = raw.replace(LOG_CANDIDATE_PREFIX, LOG_ORIGINAL_IMPORTS, 1)
@@ -235,14 +291,16 @@ def original_sources(commands):
     expected = {name for name in original if name.startswith(AGENT.relative_to(ROOT).as_posix() + "/")}
     additions = {(AGENT / ("src/" + name)).relative_to(ROOT).as_posix() for name in (
         "native_task_lock.rs", "native_ack_append.rs", "native_ack_json_error.rs",
-        "native_log_append.rs")}
+        "native_log_append.rs", "native_ingress_flush_update.rs")}
     require(actual == expected | additions,
             "Unreviewed ordinary Worker source addition or removal")
     require(preserved["trillionnium/Cargo.lock"] ==
             "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
             "Original locked graph changed")
     result = {"commit": BASE, "rust_tree": BASE_RUST, "preserved": preserved,
-              "flush_original_restored_by_import_splice_only": True}
+              "flush_original_restored_by_import_splice_only": False,
+              "flush_original_restored_by_exact_reviewed_splices": True,
+              "original_ingress_mutation_loop_preserved": True}
     save(commands.output / "original-source-binding.json", result)
     return result
 

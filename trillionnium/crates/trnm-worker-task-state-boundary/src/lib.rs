@@ -5,6 +5,9 @@
 #[cfg(worker_ack_append_hia)]
 pub mod ack_append;
 
+#[cfg(worker_ingress_flush_update_hia)]
+pub mod ingress_flush_update;
+
 #[cfg(worker_log_append_hia)]
 pub mod log_append;
 

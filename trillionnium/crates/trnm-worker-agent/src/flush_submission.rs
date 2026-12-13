@@ -5,8 +5,8 @@ use anyhow::Result;
 use crate::{
     is_idempotent_duplicate_ok, is_task_acked, load_ingress_snapshot,
     persisted_ack_hashes_for_task, run_adapter_with_retry_bounded, save_ingress_snapshot,
-    should_execute_reveal, transition_request_status, trim_boundary_audit_fillers,
-    AdapterExecResult, ProgressRecord, SubmissionRecord, WorkerEvent, RC_SKIPPED,
+    should_execute_reveal, trim_boundary_audit_fillers, AdapterExecResult, ProgressRecord,
+    SubmissionRecord, WorkerEvent, RC_SKIPPED,
 };
 
 // Event and Progress retain the caller's timestamp and share the selected Ack
@@ -39,6 +39,13 @@ use crate::try_acquire_task_lock;
 mod native_task_lock;
 #[cfg(worker_task_lock_hia)]
 use native_task_lock::try_acquire_task_lock;
+
+// Select the existing pure HIA update without changing the snapshot read/CAS.
+#[cfg(not(worker_ingress_flush_update_hia))]
+use crate::transition_request_status;
+#[cfg(worker_ingress_flush_update_hia)]
+#[path = "native_ingress_flush_update.rs"]
+mod native_ingress_flush_update;
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum FlushRecordOutcome {
@@ -220,6 +227,7 @@ pub(crate) fn process_submission_record(
         Some(run_id.to_string()),
     )?;
 
+    #[cfg(not(worker_ingress_flush_update_hia))]
     if update_ingress {
         let mut ingress = load_ingress_snapshot(ingress_file)?;
         let mut changed = false;
@@ -246,6 +254,21 @@ pub(crate) fn process_submission_record(
             }
         }
         if changed {
+            save_ingress_snapshot(ingress_file, &ingress)?;
+        }
+    }
+
+    #[cfg(worker_ingress_flush_update_hia)]
+    if update_ingress {
+        let mut ingress = load_ingress_snapshot(ingress_file)?;
+        if native_ingress_flush_update::update(
+            &mut ingress,
+            rec.task_id,
+            ack_status,
+            commit_tx_hash_for_ack.as_deref(),
+            reveal_tx_hash_for_ack.as_deref(),
+            reason_code,
+        )? {
             save_ingress_snapshot(ingress_file, &ingress)?;
         }
     }
@@ -350,6 +373,7 @@ fn receipt_hash_observed(
     observed_tx_hash.is_some() || stage_tx_hash_for_ack(None, previous_tx_hash, rc).is_some()
 }
 
+#[cfg(any(test, not(worker_ingress_flush_update_hia)))]
 fn verifier_status_for_ack_status(ack_status: &str) -> &'static str {
     match ack_status {
         "accepted" => "accepted",
