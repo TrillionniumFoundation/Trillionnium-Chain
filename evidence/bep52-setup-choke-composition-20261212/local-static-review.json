@@ -1,0 +1,61 @@
+{
+  "core5_bytes_match_desktop_candidate": true,
+  "current_map_digest_and_all_declared_rosters_checked": true,
+  "full_corpus_pass_claimed": false,
+  "materialized_declared_files_checked": 1314,
+  "materialized_mismatches": [],
+  "missing_declared_files": 1358,
+  "native_validation_not_rerun_locally": true,
+  "new_relative_markdown_links": [
+    {
+      "exists": true,
+      "from": "evidence/bep52-setup-choke-composition-20261212/README.md",
+      "to": "source-record.json"
+    },
+    {
+      "exists": true,
+      "from": "evidence/bep52-setup-choke-composition-20261212/README.md",
+      "to": "desktop-reported-validation.json"
+    },
+    {
+      "exists": true,
+      "from": "evidence/bep52-setup-choke-composition-20261212/README.md",
+      "to": "local-native-attempts.json"
+    },
+    {
+      "exists": true,
+      "from": "evidence/bep52-setup-choke-composition-20261212/README.md",
+      "to": "local-native-first.stderr"
+    },
+    {
+      "exists": true,
+      "from": "evidence/bep52-setup-choke-composition-20261212/README.md",
+      "to": "local-native-first.stdout"
+    },
+    {
+      "exists": true,
+      "from": "evidence/bep52-setup-choke-composition-20261212/README.md",
+      "to": "local-native-second.stderr"
+    },
+    {
+      "exists": true,
+      "from": "evidence/bep52-setup-choke-composition-20261212/README.md",
+      "to": "local-native-second.stdout"
+    },
+    {
+      "exists": true,
+      "from": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "to": "../../evidence/bep52-setup-choke-composition-20261212/README.md"
+    }
+  ],
+  "original_frozen_required_paths_count": 2517,
+  "schema": "trnm-bep52-setup-choke-local-static-review-v1",
+  "unchanged_controls_and_build_inputs": {
+    "scripts/ci/pq_corpus_current_required_controls_v2.json": true,
+    "scripts/ci/test_pq_corpus_current_v2.py": true,
+    "scripts/ci/test_pq_research_integration.py": true,
+    "scripts/refresh_distributed_source_inventory.py": true,
+    "trillionnium/Cargo.lock": true,
+    "trillionnium/Cargo.toml": true
+  }
+}

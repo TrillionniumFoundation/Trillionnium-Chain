@@ -1,0 +1,135 @@
+{
+  "base": "1461a5cb87070e791ec1ea979a3cafa946a56c14",
+  "reference": "68b9154d8453d595886419862410b368f656ec36",
+  "env": {
+    "RUSTUP_HOME": "/workspace/scratch/10f3476c7de3/toolchain/rustup",
+    "CARGO_HOME": "/workspace/scratch/10f3476c7de3/toolchain/cargo",
+    "CARGO_TARGET_DIR": "/workspace/scratch/10f3476c7de3/bt-target",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "steps": [
+    {
+      "name": "preflight_before_format",
+      "args": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "started_at_unix": 1797120359.7172751,
+      "state": "finished",
+      "exit": 0,
+      "seconds": 0.11484813690185547
+    },
+    {
+      "name": "format_initial",
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/timing_tests.rs",
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/composition_positive.rs"
+      ],
+      "started_at_unix": 1797120359.8343687,
+      "state": "finished",
+      "exit": 0,
+      "seconds": 0.16625690460205078
+    },
+    {
+      "name": "preflight_before_metadata",
+      "args": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "started_at_unix": 1797120360.0012877,
+      "state": "finished",
+      "exit": 0,
+      "seconds": 0.06490325927734375
+    },
+    {
+      "name": "locked_metadata",
+      "args": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--format-version",
+        "1",
+        "--no-deps"
+      ],
+      "started_at_unix": 1797120360.0669866,
+      "state": "finished",
+      "exit": 0,
+      "seconds": 0.16834211349487305
+    },
+    {
+      "name": "preflight_before_timing_tests",
+      "args": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "started_at_unix": 1797120360.2364006,
+      "state": "finished",
+      "exit": 0,
+      "seconds": 0.11437201499938965
+    },
+    {
+      "name": "timing_tests_first",
+      "args": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "cell::bep52_storage::peer::parallel::timing_tests",
+        "--",
+        "--test-threads=1"
+      ],
+      "started_at_unix": 1797120360.3515773,
+      "state": "finished",
+      "exit": 101,
+      "seconds": 70.54037618637085
+    },
+    {
+      "name": "preflight_after_own_cache_cleanup",
+      "args": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "started_at_unix": 1797120585.3019876,
+      "state": "finished",
+      "profile_changes": false,
+      "exit": 0,
+      "seconds": 0.11426401138305664
+    },
+    {
+      "name": "timing_tests_second",
+      "args": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "cell::bep52_storage::peer::parallel::timing_tests",
+        "--",
+        "--test-threads=1"
+      ],
+      "started_at_unix": 1797120585.417106,
+      "state": "finished",
+      "profile_changes": false,
+      "exit": 101,
+      "seconds": 122.10792946815491
+    }
+  ]
+}

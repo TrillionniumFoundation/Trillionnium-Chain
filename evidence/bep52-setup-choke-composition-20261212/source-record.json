@@ -1,0 +1,64 @@
+{
+  "base_sha": "1461a5cb87070e791ec1ea979a3cafa946a56c14",
+  "cargo_graph_or_lock_changed": false,
+  "choke_reference_sha": "68b9154d8453d595886419862410b368f656ec36",
+  "common_stack_base_sha": "a1ec973d8be0927f2ad3ee877074f67cc8e27770",
+  "core_patch_bytes": 18035,
+  "core_patch_sha256": "0cb947e25b40ab8e4b0e0249a4d23ea6bb084811113d7a7fb1577d3ffa469601",
+  "files": [
+    {
+      "bytes": 11944,
+      "new_git_blob": "69c9d5f54624c0e7b6cea6f48f1305e7cc789f92",
+      "new_sha256": "365b53ff54f37c8b4206a092edf7865169c69d1f8ffb434e5fb8c83324d5c5e2",
+      "old_git_blob": "bbda01016d4bd095531d678aa30b44cc0e4366be",
+      "old_sha256": "b461eb0ecf655967e48fdf9a04719c61fb524478624ea95c62fbb885f45bd0d9",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs"
+    },
+    {
+      "bytes": 9476,
+      "new_git_blob": "8cf73deec5916e22434b849cadec984ee3707812",
+      "new_sha256": "fad9b9ef012faeb9b89ade4ee1760e152c1bcb2db524d9182df4e901cec23a12",
+      "old_git_blob": "26c611a7624ec90ee2db3d66fab2b3a96c2be930",
+      "old_sha256": "c2c179a43fe8a7ecb9406b5d0c7f4aaf5c56226b3afafabda1ff14bbf7e5dd89",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs"
+    },
+    {
+      "bytes": 5579,
+      "new_git_blob": "08b91aa95b6f5e55e4e22b505709f3f452bbfe4d",
+      "new_sha256": "fcf85fc4f68825a2da9f78d96fcaf6523168eb18ac3ed54184da3d4c58115381",
+      "old_git_blob": null,
+      "old_sha256": null,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/timing_tests.rs"
+    },
+    {
+      "bytes": 18894,
+      "new_git_blob": "9437c58a35937a4d67c0503be286ef578c137006",
+      "new_sha256": "7895e78195541c9d473c7155b4fb1f77a1ad512d14447ff7a2e6e60f4eaa17b2",
+      "old_git_blob": "f06c7fa6dab015afaf75aa1d4ec079d9fad4b1b7",
+      "old_sha256": "44b67b4d9e63407f683bd238e878294e2aac22a24ca0c06d6ecd03a09f7d1ce4",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs"
+    },
+    {
+      "bytes": 4497,
+      "new_git_blob": "6eba861c6073c68a6df26e517f784c0e3a4e2717",
+      "new_sha256": "baa49b16d93d88c83c869fd58cc25f35dad5295e9734844a673d69aa46d7856c",
+      "old_git_blob": null,
+      "old_sha256": null,
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/composition_positive.rs"
+    }
+  ],
+  "local_compiler_sigkill_attempts": 2,
+  "local_failure_cause": "SIGKILL observed; exact kernel/resource cause not established",
+  "local_native_attempts_passed": false,
+  "local_native_tests_executed": 0,
+  "native_success_provenance": "desktop-reported-validation.json; parent owns raw receipts",
+  "new_test_methods": 4,
+  "original_owner_budgets_and_cancellation_preserved": true,
+  "performance_experiment_included": false,
+  "production_files_changed": 2,
+  "public_api_changed": false,
+  "qualification_granted": false,
+  "runtime_profile_changed": false,
+  "schema": "trnm-bep52-setup-choke-source-record-v1",
+  "status": "HOLD"
+}

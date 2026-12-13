@@ -1,0 +1,122 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.0596,
+      "exit_code": 0,
+      "name": "preflight",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "db5e59851a4466c02a3ffea3c43471044e80bf26a44fcb07b8463070bc50ad1f"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "elapsed_seconds": 0.0785,
+      "exit_code": 0,
+      "name": "inventory",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8bd8670851048e151182dd0f0bc26834d54e151f39ca53f06c98e06c4479c51a"
+    },
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "elapsed_seconds": 19.7054,
+      "exit_code": 1,
+      "name": "workspace_fmt",
+      "stderr_sha256": "9a15dac9e1bedb991a020eb6c14f69746d8e2226c4f1d8e80c6d9d1546ce0129",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--format-version",
+        "1",
+        "--no-deps"
+      ],
+      "elapsed_seconds": 0.0732,
+      "exit_code": 0,
+      "name": "locked_graph",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d712c9a58717eacd4a32a5b8c979a0c16da37ec10ba4853856cbed76293cbb5b",
+      "workspace_packages": 26
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/ci/pq_corpus_current_v2.py"
+      ],
+      "elapsed_seconds": 0.0881,
+      "exit_code": 2,
+      "name": "current_corpus_original_reader",
+      "refusal": "{\"actual_lifetime_failure_bound\": null, \"complete_dependency_coverage_proved\": false, \"frozen_source_accepted\": false, \"native_cryptography_qualified\": false, \"old_campaign_qualification_transferred\": false, \"production_activation\": false, \"reason\": \"missing source: .github/workflows/chain-hepta-closure-candidate.yml\", \"schema\": \"trnm-pq-corpus-current-source-result-v2\", \"status\": \"REFUSE\", \"theorem_applicability_verified\": false, \"whole_chain_pq_qualified\": false}",
+      "stderr_sha256": "4a899d2c12b6e869d837a4f456f62c7e3d82819c81a6bc5d6b216af24159385b",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/ci/test_pq_corpus_current_v2.py"
+      ],
+      "elapsed_seconds": 0.2312,
+      "exit_code": 0,
+      "name": "current_corpus_synthetic_metadata_controls",
+      "stderr_sha256": "133d7b6cda42b88dae0332892de7b1455167771b8bf7fb77f6d739c3d24a2b73",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal_stderr": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.081s\n\nOK"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "elapsed_seconds": 0.0455,
+      "exit_code": 0,
+      "name": "diff_check",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--package",
+        "trnm-data-availability",
+        "--",
+        "--check"
+      ],
+      "elapsed_seconds": 1.8975,
+      "exit_code": 0,
+      "name": "package_fmt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "native_compile_or_test_retries": 0,
+  "schema": "trnm-bep52-setup-choke-metadata-checks-v1",
+  "scope_notes": {
+    "current_corpus_sparse_checkout_refusal": "missing original .github/workflows/chain-hepta-closure-candidate.yml; 1358 of 2672 declared paths not materialized; no full correspondence pass claimed",
+    "native_compile_or_test_retries": 0,
+    "synthetic_metadata_controls": "original 18 tests pass on local synthetic metadata fixtures; no remote or peer traffic",
+    "workspace_fmt_sparse_checkout_failure": "missing original tests/fuzz/fuzz_targets/support/work_certificate.rs; unchanged parent desktop workspace fmt already passed; no local workspace fmt pass claimed"
+  }
+}

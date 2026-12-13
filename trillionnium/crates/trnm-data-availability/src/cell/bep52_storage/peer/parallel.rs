@@ -57,7 +57,7 @@ struct ActivePeer {
     incoming: IncomingFrame,
     outgoing: VecDeque<(u32, OutgoingFrame)>,
     chunk: Option<ChunkStaging>,
-    initial_unchoke_deadline: Instant,
+    choke_deadline: Option<Instant>,
 }
 
 impl ActivePeer {
@@ -94,17 +94,33 @@ impl ActivePeer {
         window: CellBep52StorageRequestWindowV1,
         session: &mut CellBep52PeerSessionV1,
     ) -> CellResultV1<bool> {
+        // Initial waiting starts on the first actual data-phase service. A
+        // later unchoked-to-choked transition fixes the next episode below.
+        // The same episode remains bounded while a chunk is still staged.
+        let choke_deadline = if self.state.choked {
+            Some(match self.choke_deadline {
+                Some(deadline) => deadline,
+                None => {
+                    let deadline = session.request_deadline()?;
+                    self.choke_deadline = Some(deadline);
+                    deadline
+                }
+            })
+        } else {
+            None
+        };
         let deadline = if let Some(chunk) = &mut self.chunk {
             while let Some((begin, body)) = chunk.next_request(&self.state, window, session)? {
                 self.outgoing
                     .push_back((begin, OutgoingFrame::new(&body, session)?));
             }
             chunk.deadline(session)?
-        } else if self.state.choked {
-            self.initial_unchoke_deadline
         } else {
             session.deadline()
         };
+        // Never replace an outstanding request's original deadline. If its
+        // chunk drains while still choked, retain the earlier episode bound.
+        let deadline = choke_deadline.map_or(deadline, |choke| deadline.min(choke));
         session.check(deadline)?;
         let mut progress = false;
         if let Some((begin, frame)) = self.outgoing.front_mut() {
@@ -118,14 +134,16 @@ impl ActivePeer {
         let (body, made_progress) = self.incoming.step(&mut self.stream, session, deadline)?;
         progress |= made_progress;
         if let Some(body) = body {
+            let was_choked = self.state.choked;
             if let Some(chunk) = &mut self.chunk {
                 chunk.accept(&body, &mut self.state, session)?;
             } else {
-                let was_choked = self.state.choked;
                 self.state.control(&body)?;
-                if !was_choked && self.state.choked {
-                    self.initial_unchoke_deadline = session.request_deadline()?;
-                }
+            }
+            match (was_choked, self.state.choked) {
+                (false, true) => self.choke_deadline = Some(session.request_deadline()?),
+                (true, false) => self.choke_deadline = None,
+                _ => {}
             }
         }
         Ok(progress)
@@ -167,14 +185,9 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
             }
             session.connection()?;
             let connection = (|| {
-                let (mut stream, mut state) = connect_peer(binding, *peer, local_peer_id, session)?;
-                let initial_unchoke_deadline = session.request_deadline()?;
-                while state.choked {
-                    let body = session
-                        .read_frame(&mut stream, initial_unchoke_deadline, false)?
-                        .unwrap();
-                    state.control(&body)?;
-                }
+                let (stream, state) = connect_peer(binding, *peer, local_peer_id, session)?;
+                // Non-Unix setup remains serial, but ordinary unchoke waits
+                // belong to the shared data loop rather than admission.
                 stream.set_nonblocking(true)?;
                 Ok(ActivePeer {
                     address: *peer,
@@ -183,7 +196,7 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
                     incoming: IncomingFrame::default(),
                     outgoing: VecDeque::new(),
                     chunk: None,
-                    initial_unchoke_deadline,
+                    choke_deadline: None,
                 })
             })();
             match connection {
@@ -307,3 +320,6 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
         peak_staged_payload_bytes,
     })
 }
+
+#[cfg(test)]
+mod timing_tests;

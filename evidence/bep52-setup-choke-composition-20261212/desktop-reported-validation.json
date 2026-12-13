@@ -1,0 +1,33 @@
+{
+  "base_sha": "1461a5cb87070e791ec1ea979a3cafa946a56c14",
+  "core_patch_sha256": "0cb947e25b40ab8e4b0e0249a4d23ea6bb084811113d7a7fb1577d3ffa469601",
+  "final_committed_source_native_binding_owner": "parent release workflow",
+  "final_metadata_added_after_native_run": true,
+  "job_id": "1a26cc66298-10ced-10470",
+  "local_failures_not_relabelled": true,
+  "log_path": "/home/qian-qi/hepta-audit-work/chain-continue-20261212-2307/v2-native-r1",
+  "provenance": "parent root tool observation relayed to child; receipts owned by parent",
+  "qualification": {
+    "full_system_qualified": false,
+    "model_efficacy_qualified": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "raw_receipts_location": "parent-owned HeptaRuntime desktop log_path; not reconstructed in this report",
+  "reported_before_after_source_hashes_equal": true,
+  "reported_commands_passed": 8,
+  "reported_locked_graph": "PASS",
+  "reported_materialized_tracked_paths": 1958,
+  "reported_new_functional_tests_passed": 4,
+  "reported_strict_clippy": "lib/tests/examples PASS",
+  "reported_test_methods": [
+    "cell::bep52_storage::peer::parallel::timing_tests::initial_service_and_legal_choke_cycles_keep_one_deadline_per_episode",
+    "cell::bep52_storage::peer::parallel::timing_tests::original_pending_timer_and_caller_cancellation_survive_a_choke_episode",
+    "cell::bep52_storage::peer::parallel::timing_tests::original_owner_deadline_caps_all_legal_choke_episodes",
+    "cell::bep52_storage::peer::tests::window::composition_positive::composed_setup_and_legal_choke_cycles_preserve_original_chunks_and_owner"
+  ],
+  "reported_workspace_format": "PASS",
+  "schema": "trnm-bep52-setup-choke-desktop-report-v1",
+  "throughput_measured_by_this_slice": false,
+  "whole_da_test_suite_executed_by_this_slice": false
+}

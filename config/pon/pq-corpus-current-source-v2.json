@@ -121,16 +121,20 @@
       "current_sha256": "2d27e700ae2430ef439570e5f9f703c8c32b0fb4dbb249f1d74a18b5a6080356"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": {
-      "current_git_blob": "bbda01016d4bd095531d678aa30b44cc0e4366be",
-      "current_sha256": "b461eb0ecf655967e48fdf9a04719c61fb524478624ea95c62fbb885f45bd0d9"
+      "current_git_blob": "69c9d5f54624c0e7b6cea6f48f1305e7cc789f92",
+      "current_sha256": "365b53ff54f37c8b4206a092edf7865169c69d1f8ffb434e5fb8c83324d5c5e2"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": {
-      "current_git_blob": "26c611a7624ec90ee2db3d66fab2b3a96c2be930",
-      "current_sha256": "c2c179a43fe8a7ecb9406b5d0c7f4aaf5c56226b3afafabda1ff14bbf7e5dd89"
+      "current_git_blob": "8cf73deec5916e22434b849cadec984ee3707812",
+      "current_sha256": "fad9b9ef012faeb9b89ade4ee1760e152c1bcb2db524d9182df4e901cec23a12"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs": {
       "current_git_blob": "803edee64ffa1aa05942c1f214c285ed947432d0",
       "current_sha256": "15a0c52cab4dbae3316c8e7ede9f22e201f8351a26339b14d156f4cb2da71952"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/timing_tests.rs": {
+      "current_git_blob": "08b91aa95b6f5e55e4e22b505709f3f452bbfe4d",
+      "current_sha256": "fcf85fc4f68825a2da9f78d96fcaf6523168eb18ac3ed54184da3d4c58115381"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs": {
       "current_git_blob": "03fdf8d24b928c14779ce0f2818ceaaa4c4e62b4",
@@ -145,8 +149,12 @@
       "current_sha256": "3e02fb8f8412e0095fceb99357d0a8abd1f6b808b09b5c77f308edf110d5e42f"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs": {
-      "current_git_blob": "f06c7fa6dab015afaf75aa1d4ec079d9fad4b1b7",
-      "current_sha256": "44b67b4d9e63407f683bd238e878294e2aac22a24ca0c06d6ecd03a09f7d1ce4"
+      "current_git_blob": "9437c58a35937a4d67c0503be286ef578c137006",
+      "current_sha256": "7895e78195541c9d473c7155b4fb1f77a1ad512d14447ff7a2e6e60f4eaa17b2"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/composition_positive.rs": {
+      "current_git_blob": "6eba861c6073c68a6df26e517f784c0e3a4e2717",
+      "current_sha256": "baa49b16d93d88c83c869fd58cc25f35dad5295e9734844a673d69aa46d7856c"
     },
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs": {
       "current_git_blob": "3e82c266434a143a4da5fb8a9f5bd275d7d584f3",
@@ -229,7 +237,7 @@
       "current_sha256": "dfff162c0ef6346ef0be260accb76f9f5487b8968d064f29cfe8371b0e326c3c"
     }
   },
-  "current_git_blob_map_sha256": "cf9292cc6560a978ba72988a3e055f7e1ba2490715b7938e9723b12424cee253",
+  "current_git_blob_map_sha256": "c4df66a0c4c8a222b6184f6ae419331f639ac1b7e3e107c7a45993af37258e36",
   "frozen_inputs_sha256": {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -323,8 +331,8 @@
       "frozen_git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "current_git_blob": "45b121d548a3427994a24e73e98fa53ab90d1ed5",
-      "current_sha256": "8a5cdbc99d568d2ca4453654177a9eae2169ae26ca973824e49e792ca64da029",
+      "current_git_blob": "aa4eac650285acca8901eaadcf065bb6ad573b5d",
+      "current_sha256": "98dfcf00d561a308e47417c11c2fd8ca9bb2ad3e3fac906880d82d6dc24c8eeb",
       "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
     },
     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": {
@@ -528,8 +536,8 @@
       "frozen_git_blob": "c297ce187ba0e6603fe6ca92832e6d6a26abf9f0"
     },
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
-      "current_git_blob": "5f9bb8d8d5d2566b397ca34953f83f9f9036f2af",
-      "current_sha256": "fe526eaf63e903b337fece7f392d8044eaaac579ba9334c2667e479610cf4ff3",
+      "current_git_blob": "998e06232b83229a67703bfdd96617cda4a89305",
+      "current_sha256": "8d11b6bc7857e99d9d5051d877e9636cf018c9d6eae7f293a06b0f3275d1c531",
       "frozen_git_blob": "2fcc8124549bc94a237f4d84194b5e44d28a0182"
     },
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": {

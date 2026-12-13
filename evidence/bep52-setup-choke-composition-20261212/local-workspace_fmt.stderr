@@ -1,0 +1,7 @@
+error: couldn't read `/tmp/trnm-v2-compose-20261212/trillionnium/crates/trnm-pon-node/tests/../../../../tests/fuzz/fuzz_targets/support/work_certificate.rs`: No such file or directory (os error 2)
+ --> /tmp/trnm-v2-compose-20261212/trillionnium/crates/trnm-pon-node/tests/work_fuzz_semantics.rs:3:1
+  |
+3 | mod checks;
+  | ^^^^^^^^^^^
+
+Error writing files: failed to resolve mod `checks`: /tmp/trnm-v2-compose-20261212/trillionnium/crates/trnm-pon-node/tests/../../../../tests/fuzz/fuzz_targets/support/work_certificate.rs does not exist

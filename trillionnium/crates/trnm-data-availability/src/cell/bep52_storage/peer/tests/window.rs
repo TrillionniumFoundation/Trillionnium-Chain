@@ -1,6 +1,7 @@
 //! Real native TCP controls for the explicit bounded request window.
 use super::*;
 
+mod composition_positive;
 mod parallel_controls;
 #[cfg(unix)]
 mod parallel_setup_controls;

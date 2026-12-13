@@ -17816,3 +17816,40 @@ Original full-lane results, cloud component observations, final native ELF and
 independent-client interoperability must each retain their own source, lock,
 budget and execution identities. No system security or product qualification is
 granted by repairing correspondence or by a checker correctly returning HOLD.
+
+## 2026-12-12: compose bounded parallel setup and fixed choke episodes
+
+Continue the existing V2 stack at #1085
+1461a5cb87070e791ec1ea979a3cafa946a56c14 and compose the choke semantics reviewed
+on sibling #1083 68b9154d8453d595886419862410b368f656ec36. Preserve #1085's bounded
+Unix nonblocking connection/handshake/metadata/data service. Start the initial
+choke wait at the first actual data-phase service, retain one fixed deadline per
+real choke episode, and take its minimum with the original pending/chunk and
+owner deadlines. Ordinary controls and pending completion do not extend an
+unfinished episode. Move the same socket, parser cursor and mutable owner from
+setup; preserve cancellation, connection/wire/frame budgets, original chunk CAS
+and complete ordered payload verification. Non-Unix retains bounded serial
+connection/metadata setup and shares only the data-phase timing semantics.
+
+The [composition evidence](../../evidence/bep52-setup-choke-composition-20261212/README.md)
+freezes two production-file changes, one existing module declaration and two new
+test modules. Parent-owned HeptaRuntime desktop job 1a26cc66298-10ced-10470 reports
+three timing methods and one complete positive V2 storage-consumer method passing,
+plus strict DA Clippy for library/tests/examples, workspace formatting and the
+locked 26-package graph. Its eight successful commands are not eight tests;
+window 1/16/64 are cases within one method. The job reports 1,958 materialized
+tracked files with unchanged before/after hashes. Keep the attributed report and
+raw-log location separate from final committed-source binding, because this plan
+and correspondence metadata were added after the native run. Retain both earlier
+local SIGKILL compiler failures and their exact stderr/commands; no test executed
+in those attempts, and the precise kernel/resource cause remains unestablished.
+
+Refresh only the reviewed current correspondence rows, the two current addition
+requirements and aggregate digest constants, plus the generated inventory's two
+new Rust paths. Preserve checker function bodies, the frozen source manifest and
+its required_paths, qualification flags and control roster. The public storage
+consumer's normal CAS/warm-owner test does not establish higher-level release
+consumer throughput. Keep the finite cold/warm release-owner performance and
+persistence experiment as a separate follow-up. Full system, model efficacy,
+independent operators, PoN/PQ and production qualification remain HOLD under their
+original acceptance conditions.
