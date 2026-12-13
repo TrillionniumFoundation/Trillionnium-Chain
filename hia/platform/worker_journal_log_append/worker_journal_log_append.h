@@ -35,6 +35,23 @@ uint64_t trnm_worker_journal_log_append_progress_v1(
     const uint8_t *path, uint64_t path_length,
     const uint8_t *record, uint64_t record_length,
     trnm_worker_journal_log_append_result *out);
+/* Borrowed typed fields: exactly 16 little-endian u64 words, 128 bytes.
+ * [WJLFB01\0, 128, kind, timestamp_low, timestamp_high, task_id,
+ *  commit_rc_u32, reveal_rc_u32, (pointer,length) * 4]. Event kind1 uses
+ * run_id/event_type/status/reason_code; Progress kind2 uses run_id/state/note,
+ * with both RC words and the final pointer/length pair zero. Event RC words
+ * hold zero-extended i32 bit patterns. Empty required strings are valid.
+ * All input spans are immutable, live and may overlap one another. The full
+ * 96-byte output is disjoint from every nonempty input and from the frame.
+ * Framing/alias rejection returns category4 low1 without changing the output.
+ * Native code owns the private DTO allocation and calls the same v1 encoder
+ * and append owner above. The timestamp is passed unchanged; no clock call is
+ * added. Neither a journal cap nor file effects precede complete serialization.
+ */
+uint64_t trnm_worker_journal_append_log_borrowed_v1(
+    const uint8_t *path, uint64_t path_length,
+    const uint64_t fields[16], uint64_t fields_bytes,
+    trnm_worker_journal_log_append_result *out);
 #ifdef __cplusplus
 }
 #endif
