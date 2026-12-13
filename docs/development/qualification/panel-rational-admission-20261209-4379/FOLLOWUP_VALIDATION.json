@@ -1,0 +1,98 @@
+{
+  "schema": "chain-panel-spec-admission-validation-v1",
+  "parent": "e83ab92b85136f7db6cdfca6f89815fe841dc34b",
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 79874587,
+      "stdout_sha256": "6961625c257fecab789c5be255a7d4f8978ffee70759e2dd48c0621929f17dca",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "panels",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_dev_retained_panel*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 377527460,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "503d96d77729041fb33f0c06a9835ab0f12a3b1ce668a82a8e7e5adb25ab013f"
+    },
+    {
+      "name": "ledger",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_dev_clustered_usefulness*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 9246548493,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "291065bf6f7ae51909a18eb39d59e6669e0459986e410ccb10c8916c76978900"
+    },
+    {
+      "name": "source-integrity",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_ci_source_integrity.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 3547263969,
+      "stdout_sha256": "8545c4f59fa519360f273525015d376b4817bd270c48c78fb18a29db57eab5dd",
+      "stderr_sha256": "c8847a2ddcd5ed26447e0d62a378783bd1d3896636a10663ce54dbe80a0fce2e"
+    },
+    {
+      "name": "whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 35595155,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_passed": true,
+  "distinct_test_methods": 94,
+  "panel_tests": 24,
+  "ledger_tests": 27,
+  "source_integrity_tests": 43,
+  "source_sha256": {
+    "scripts/dev_retained_panel_ledger.py": "5c6f61755d09b1ce49b5a8d780ebdcb90e5e91a04caf1dcefffd2dfb24dfb4dc",
+    "scripts/test_dev_retained_panel_rationals.py": "7f15c25f58edaa5e6bf0121250a330d936dc8bcbf4aeb2b958d00f314aed377a",
+    "scripts/dev_clustered_usefulness.py": "264d9268b13783e9ee3ad4e3d66ed309f84121b4a954988ed2692e001d4db40c"
+  },
+  "native_execution": false,
+  "rust_build_executed": false
+}
