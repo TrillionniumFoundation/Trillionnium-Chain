@@ -1,3 +1,46 @@
+## Exact 9e74d315 execution and resource custody v3
+
+[Exact integrated summary](9e74d315-exact-summary.json) binds the published
+`9e74d315af33e120e95149b4ba2c16da1be2366f`, tree
+`4de29751ddf1337f4baf5474b1e130f19b71c56c`. The full global gate and all fourteen
+native commands pass. The bridge executes 8 Rust tests, live JSON 10 tests and
+17298 complete-owner pairs, and normal I/O 5 tests and 48 complete-owner pairs.
+The full tracked source has 47720 entries / 7801072903 bytes. Actual source
+domains have 9783/9752 active files, and the actual 2118-file source pack has
+42423676 bytes. Strict workspace Clippy takes 67.310350 seconds under the
+unchanged 240-second limit.
+
+The first native summary remains FAIL: the aggregator incorrectly expected
+`io-errors/qualification/result.json` instead of the wrapper's actual
+`io-errors/gate/result.json`. A later readback verifies every original command
+name, exit code, raw-stream byte count and SHA-256, the actual successful gate
+results, exact clean commit/tree, both dependency graphs and lockfile. It does
+not rerun tests or overwrite the original failed summary. Its first readback
+attempt also retains a wrong command-count assertion; the successful attempt
+checks the complete fourteen-name roster. The exact summary binds these
+distinct observations. Full raw trees remain on the original host.
+
+The [resource custody source handoff](private-custody-v3-source-handoff.json)
+and [local source readback](private-custody-v3-source-readback.json) bind twelve
+files from the separately qualified prerequisite. The new
+[versioned package](../../platform/worker_private_resource_custody_v3/README.md)
+holds the actual native File/flock/context across one direct Rust clock call.
+Its private move-only facade retains a real Rust guard until native cleanup
+finishes, so actual Rust unwind supplies poisoning. Typed and automatic clock
+phases remain distinct, and the original u128 result is preserved.
+
+A valid release consumes the token before closing its File. The real
+own-process exact-token munmap-refusal control verifies that an inactive
+remaining mapping cannot close a subsequently reused descriptor. This adds no
+ptrace permission or host setting. Early ABI refusals do not consume a live
+token. No already-unmapped pointer is accepted as a valid ownership operation.
+
+The new HIA constructor emits resource-only platform ISA. It is not counted as
+new business HIA logic. Original replay/append/fsync resumption, allocation and
+arbitrary cleanup-failure equivalence, old-entry Rust custodian participation,
+ordinary Worker selection and retirement remain open. The exact integrated
+commit receives its own gate; prior source-bound observations are not relabelled.
+
 ## Exact 77111384 execution and the I/O error adapter
 
 [Exact integrated summary](77111384-exact-summary.json) records published

@@ -1,3 +1,32 @@
+## 2026-12-13 — 真实 File／guard 资源托管与清理消费语义
+
+已正常快进发布 `9e74d315af33e120e95149b4ba2c16da1be2366f`。精确来源的全局门及
+14 条原生命令全部成功：真实 bridge 8 项 Rust、JSON 10 项／17298 对、I/O 5 项／48 对、
+双域复现、实际源码包、两种 Cargo 图、fmt 与 strict workspace Clippy 均通过。完整来源
+47720 文件／7801072903 字节前后一致；源码包 2118 文件／42423676 字节，Clippy
+67.310350 秒／原 240 秒。首次汇总读取了错误的 I/O 子目录，汇总 FAIL 原样保留；
+独立读回实际 `io-errors/gate/result.json`，核验全部原命令流长度和哈希后形成新回执，
+没有重跑测试来替换失败，也没有将汇总错误改成执行失败。见
+[精确回执](../../hia/qualification/worker-ingress-private-v2-20261213/9e74d315-exact-summary.json)。
+
+新增[版本化资源托管 v3](../../hia/platform/worker_private_resource_custody_v3/README.md)：
+真实 Rust MutexGuard 先于原生 context／File 获取，借用 File 的 Pending 不可复制、
+伪造或跨线程转移。automatic-clock 在资源仍持有时直接调用一次原 Rust 时钟；
+typed-clock 在资源获取前调用。真实 unwind 先清理 File／原生 context，再由普通
+Rust guard 析构自然产生 poisoning。时钟保留 u128，资源成功不冒充提交成功。
+
+有效 release 在 close 前消耗 token；即使后续 munmap 返回错误，也不能再次关闭
+已经复用的描述符。独立新进程仅限制自身 token 的 munmap，以真实系统调用错误验证
+残留映射已无资源所有权。早期 ABI 拒绝保持原 token 和输出不变。独立审查后保留
+12 个完整来源，既有 v1／v2 入口不变，普通 Worker private profile 仍拒绝选择。
+
+新 HIA 构造器显式属于平台 ISA 边界，不把其中对象字节记作业务 HIA。原 bridge 的
+371 个来源重新实际构建；交付 archive 仍为 1381714 字节及原 SHA256。CI 增加完整
+资源门与成功／失败回执目录，Worker 20 分钟与全部原时限不变。整合来源另做精确门。
+完整 replay／commit／append／fsync 恢复、跨旧入口 poisoning、任意分配／清理失败
+及旧 Worker 完整门仍 OPEN；原 u64 收窄编译失败与旧 clock／poison 不等价保留。
+当前 558 kernels／188 foundations／992 HIA，26 原 Rust 包保留、0 退役、九门 OPEN。
+
 ## 2026-12-13 — 完整 owner 的真实 I/O 错误类型继续接入
 
 精确 `771113842111d36e4ee2650acf526350b0000e75` 已通过全局原始源码、Markdown、PQ、
