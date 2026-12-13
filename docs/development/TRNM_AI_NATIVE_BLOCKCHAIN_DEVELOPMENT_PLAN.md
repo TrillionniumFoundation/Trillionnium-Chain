@@ -18541,3 +18541,13 @@ exception to AGENTS is introduced, and no old result is transferred to the new
 commit. Preserve all previous failures and pending checks; this draft source
 publication grants no model adoption, reward, Node, whole-chain post-quantum,
 release or production qualification and closes no top-level blocker.
+
+### CCEE9C: explicit current V6 closure ownership and baseline routing
+
+This source change addresses the retained baseline repository-truth refusal at the historical current-V2 mapper. It introduces an explicit V6 closure owner over the already versioned current-provider V4 reader. Historical V1/V2/V3 refusals, the six V5 owner/profile/roster files, the historical workflow job, and all prior qualification boundaries remain evidence of their original sources. No historical pass is transferred to the current source.
+
+The closure roster keeps 115 full test identities: 84 unchanged identities and 31 explicitly versioned closure identities. The eight migration controls retain a separate denominator. The three baseline callers change the four current command routes and their scope comment consistently. Full literal predecessor views, inherited retained-research caller binding, pinned source profiles, and the inventory-generator workflow trigger accompany that migration.
+
+The implementation consists of ten reviewed candidate paths, this append to the sole development plan, the original generator's actual native source inventory, and the provider configuration derived from the actual staged source. The two new configuration files enter the native inventory; the four new Python files do not. The provider's historical 2676-path domain, one supplemental source, 31 reviewed rows and original metadata execution identities are preserved. Only the six existing affected rows and the complete content-map digest may change. Actual stage, inventory and provider output hashes must come from the observed files; candidate preparation is not execution evidence.
+
+At preparation time the later retained baseline snapshot records 21 jobs: 13 successful, 7 failed and one queued, with non-atomic API queries. The original protocol confirmation-target failures and the head runtime failure remain separate open outcomes. This migration grants no waiver for graph/lock checks, retained tests, strict Clippy, formatting, source integrity, Markdown links or checks of the exact committed source, and grants no production, model-usefulness, PoN or post-quantum qualification.

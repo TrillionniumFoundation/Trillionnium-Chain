@@ -3197,18 +3197,18 @@ class MergedQualificationLaneTests(unittest.TestCase):
                 '    python3 -B scripts/ci/test_fresh_rejection_report.py\n',
             ), '    # These in-memory counterexamples use unchanged retained inputs, not a new hardware observation.\n'
             '    python3 scripts/ci/test_pon_w1_budget_readers.py --raw-dir evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54\n'),
-        'qrom_current_source': ('repository-truth', '    python3 scripts/ci/test_pq_chain_claim_guard.py\n    # Current selected-source mapping retains the historical V1 refusal and all HOLD flags.\n', (
-            '    python3 scripts/ci/test_w1_qrom_current_implementation_audit.py\n',
-            '    python3 scripts/w1_qrom_current_implementation_audit.py\n',
+        'qrom_current_source': ('repository-truth', '    python3 scripts/ci/test_pq_chain_claim_guard.py\n    # Current V4 source owner retains historical V1/V2 refusals and all HOLD flags.\n', (
+            '    python3 scripts/ci/test_w1_qrom_current_provider_v4.py\n',
+            '    python3 scripts/ci/w1_qrom_current_provider_v4.py --root "$PWD" --expected-commit "$(git rev-parse --verify HEAD)"\n',
         ), '    python3 scripts/ci/test_w1_upstream_security.py\n'),
-        'upstream_security': ('repository-truth', '    python3 scripts/w1_qrom_current_implementation_audit.py\n', (
+        'upstream_security': ('repository-truth', '    python3 scripts/ci/w1_qrom_current_provider_v4.py --root "$PWD" --expected-commit "$(git rev-parse --verify HEAD)"\n', (
             '    python3 scripts/ci/test_w1_upstream_security.py\n',
             '    python3 scripts/ci/w1_upstream_security.py\n',
             '    python3 scripts/ci/test_pq_proof_profile_binding.py\n',
             '    python3 scripts/ci/pq_proof_profile_binding.py\n',
-            '    python3 scripts/ci/test_w1_qrom_current_ci.py\n',
+            '    python3 scripts/ci/test_w1_qrom_provider_ci_v4.py\n',
         ), '    # Exact field/source correspondence does not discharge STARK/QROM obligations.\n    python3 scripts/ci/test_w1_stark_field_certificates.py\n'),
-        'stark_routes_and_fields': ('repository-truth', '    python3 scripts/ci/test_w1_qrom_current_ci.py\n    # Exact field/source correspondence does not discharge STARK/QROM obligations.\n', (
+        'stark_routes_and_fields': ('repository-truth', '    python3 scripts/ci/test_w1_qrom_provider_ci_v4.py\n    # Exact field/source correspondence does not discharge STARK/QROM obligations.\n', (
             '    python3 scripts/ci/test_w1_stark_field_certificates.py\n',
             '    python3 scripts/w1_stark_field_certificates.py\n',
             '    python3 scripts/ci/test_w1_stark_route_audit.py\n',
@@ -3221,7 +3221,7 @@ class MergedQualificationLaneTests(unittest.TestCase):
         'lifetime_current_source': ('repository-truth', '    python3 scripts/w1_fri_query_replay.py --ideal-sampler-law\n    # Current lifetime source observation is separate from historical positive replay.\n', (
             '    python3 scripts/ci/test_w1_lifetime_current_observation_v4.py\n',
             '    python3 scripts/w1_lifetime_current_observation_v4.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"\n',
-            '    python3 scripts/ci/test_w1_qrom_closure_current_controls_v5.py\n',
+            '    python3 scripts/ci/test_w1_qrom_closure_current_controls_v6.py\n',
         ), "    python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v\n"),
         'posterior_policy': ('repository-truth',
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_adversarial_search.py' -v\n", (

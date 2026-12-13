@@ -829,14 +829,14 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 scripts/ci/test_ci_observation_process.py
     python3 scripts/ci/test_authenticated_suite_count.py
     python3 scripts/ci/test_pq_chain_claim_guard.py
-    # Current selected-source mapping retains the historical V1 refusal and all HOLD flags.
-    python3 scripts/ci/test_w1_qrom_current_implementation_audit.py
-    python3 scripts/w1_qrom_current_implementation_audit.py
+    # Current V4 source owner retains historical V1/V2 refusals and all HOLD flags.
+    python3 scripts/ci/test_w1_qrom_current_provider_v4.py
+    python3 scripts/ci/w1_qrom_current_provider_v4.py --root "$PWD" --expected-commit "$(git rev-parse --verify HEAD)"
     python3 scripts/ci/test_w1_upstream_security.py
     python3 scripts/ci/w1_upstream_security.py
     python3 scripts/ci/test_pq_proof_profile_binding.py
     python3 scripts/ci/pq_proof_profile_binding.py
-    python3 scripts/ci/test_w1_qrom_current_ci.py
+    python3 scripts/ci/test_w1_qrom_provider_ci_v4.py
     # Exact field/source correspondence does not discharge STARK/QROM obligations.
     python3 scripts/ci/test_w1_stark_field_certificates.py
     python3 scripts/w1_stark_field_certificates.py
@@ -848,7 +848,7 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     # Current lifetime source observation is separate from historical positive replay.
     python3 scripts/ci/test_w1_lifetime_current_observation_v4.py
     python3 scripts/w1_lifetime_current_observation_v4.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"
-    python3 scripts/ci/test_w1_qrom_closure_current_controls_v5.py
+    python3 scripts/ci/test_w1_qrom_closure_current_controls_v6.py
     python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v
     python3 scripts/ci/pq_authority_surface_scan.py --summary-only
     python3 scripts/ci/test_hash_use_contract.py
@@ -1707,12 +1707,12 @@ def check_independent_conformance(script: str, required: set[str]) -> None:
         require(code_lines(lanes['repository-truth']).count(command) == 1
                 and code_lines(script).count(command) == 1,
                 'hash-purpose controls must execute exactly once in repository-truth')
-    for command in ('python3 scripts/ci/test_w1_qrom_current_implementation_audit.py',
-                    'python3 scripts/w1_qrom_current_implementation_audit.py',
-                    'python3 scripts/ci/test_w1_qrom_current_ci.py',
+    for command in ('python3 scripts/ci/test_w1_qrom_current_provider_v4.py',
+                    'python3 scripts/ci/w1_qrom_current_provider_v4.py --root "$PWD" --expected-commit "$(git rev-parse --verify HEAD)"',
+                    'python3 scripts/ci/test_w1_qrom_provider_ci_v4.py',
                     'python3 scripts/ci/test_w1_lifetime_current_observation_v4.py',
                     'python3 scripts/w1_lifetime_current_observation_v4.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"',
-                    'python3 scripts/ci/test_w1_qrom_closure_current_controls_v5.py'):
+                    'python3 scripts/ci/test_w1_qrom_closure_current_controls_v6.py'):
         require(code_lines(lanes['repository-truth']).count(command) == 1
                 and code_lines(script).count(command) == 1,
                 'current W1 source mapping controls must execute exactly once in repository-truth')
