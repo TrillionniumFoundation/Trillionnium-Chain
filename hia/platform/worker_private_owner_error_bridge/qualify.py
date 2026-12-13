@@ -246,6 +246,7 @@ def observe(output, corpus_record):
     require(len(pairs) == coverage["live_owned_json_pairs"]
             and all(row["equal"] and row["mapping_released"]
                     and row["original"] == row["candidate"] == row["candidate_before_release"]
+                    and len(row["candidate"]["chain_debug"]) == len(row["candidate"]["chain"]) == 2
                     and row["original_journal_unchanged"] and row["native_journal_unchanged"]
                     and row["candidate"]["serde_downcast"] is not None
                     and row["candidate"]["root_serde_downcast"] is not None for row in pairs),
@@ -264,7 +265,8 @@ def observe(output, corpus_record):
     require(refused == {"success_refused": True, "unrelated_domain_refused": True,
                         "released_diagnostic_refused": True, "previous_genuine_error_survived": True},
             "Unrelated or released native outcomes were normalized")
-    return {"coverage": coverage, "lifetime": lifetime, "copied_diagnostic_controls": controls,
+    return {"coverage": coverage, "genuine_chain_debug_equal": True,
+            "lifetime": lifetime, "copied_diagnostic_controls": controls,
             "unrelated_refusals": refused,
             "raw_observations": {path.name: identity(path) for path in sorted(folder.glob("*.json"))}}
 
@@ -276,7 +278,7 @@ def qualify(output, target):
             "Start the error gate without an ambient selected qualification or boundary profile")
     output.mkdir(parents=True, exist_ok=False); target.mkdir(parents=True, exist_ok=True)
     commands = Commands(output)
-    result = {"schema": "trnm.worker-private-owner-live-json-error-bridge.v1", "status": "FAIL",
+    result = {"schema": "trnm.worker-private-owner-live-json-error-bridge.v2", "status": "FAIL",
               "worker_consumer_selected": False, "production_activation": False, "ptrace_invoked": False,
               "allocator_diagnostic_time_equivalence": False, "panic_poisoning_clock_equivalence": False,
               "all_native_error_categories_adapted": False}

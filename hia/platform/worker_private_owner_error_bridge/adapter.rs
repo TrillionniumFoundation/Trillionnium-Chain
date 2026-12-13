@@ -6,6 +6,7 @@
 //! of the native mapping. Allocation, diagnostic time, panic/poisoning, and
 //! ordinary Worker selection remain separate obligations.
 
+use anyhow::Context;
 use std::fmt;
 use trnm_worker_task_state_boundary::private_owner::{AutomaticOutcome, Category};
 
@@ -215,7 +216,9 @@ pub fn original_submission_error(
         "safe owned decoded-token views disagree",
     )?;
     let error = genuine::original_submission_error(&diagnostic).map_err(RefusedDiagnostic)?;
-    Ok(anyhow::Error::new(error).context("invalid submission log row"))
+    Ok(Err::<(), serde_json::Error>(error)
+        .context("invalid submission log row")
+        .expect_err("a genuine Serde error cannot become success"))
 }
 
 #[cfg(test)]

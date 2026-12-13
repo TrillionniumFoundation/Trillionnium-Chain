@@ -1872,6 +1872,7 @@ jobs:
           HIA_WORKER_AUTOMATIC_OWNER_STATIC_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-automatic-owner-static-v2
           HIA_PRIVATE_OWNER_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-bridge
           HIA_PRIVATE_SOURCE_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/private-source-v2
+          HIA_PRIVATE_MAIN_SPLIT_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/private-main-split-v2
           HIA_WORKER_PRIVATE_OWNER_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-error-bridge
           HIA_WORKER_PRIVATE_OWNER_IO_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-io-error-bridge
           HIA_WORKER_PRIVATE_OWNER_DOMAIN_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-domain-error-bridge
@@ -4264,7 +4265,6 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Download only this run and attempt's exact native dependency
-        # Exact artifact names bind head, run and attempt.
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: hia-typed-store-native-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -4338,7 +4338,6 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Download only this run and attempt's exact produce dependency
-        # Exact artifact names bind head, run and attempt.
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: hia-typed-store-produce-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -4412,7 +4411,6 @@ jobs:
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
       - name: Download only this run and attempt's exact cold dependency
-        # Exact artifact names bind head, run and attempt.
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: hia-typed-store-cold-${{ env.TRNM_EXPECTED_SOURCE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}

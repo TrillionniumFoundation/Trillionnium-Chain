@@ -1,3 +1,39 @@
+## 2026-12-13 — 真实可逆入口拆分与 JSON 错误链修正
+
+已正常发布 `a6776cccf44c709e41fb8add417655aa03e87800`。该精确提交的完整全局门和
+16 条原生命令均通过：安全桥、双源码域、live JSON、I/O、资源托管、领域／UTF-8、
+实际源码包、两种 Cargo 图、fmt 和 strict workspace Clippy。领域门 31.208787 秒，
+Clippy 70.656854 秒／原 240 秒；完整跟踪来源 47749 文件／7801562660 字节前后一致。
+实际源码域 9800／9752，源码包 2118 文件／42425625 字节。690 个领域／UTF-8 完整对照、
+17298 个既有 JSON 对照和 48 个 I/O 对照分别保留各自观察范围。全局和原生命令流重新
+读取并核验哈希，见[精确回执](../../hia/qualification/worker-ingress-private-v2-20261213/a6776ccc-exact-summary.json)。
+
+新增[真实可逆入口拆分门](../../hia/platform/worker_private_main_split_v2/README.md)。
+运行器从真实父提交建立独立 reference 和真正两文件 child commit：提取原完整
+813 字节 append_submission，在原位置放入 include，逆变换恢复全部 70819 字节原 main。
+实际根仓 main 尚未替换。整个 Git tree 只能有这两处差异，旧 231 输入并集、11 个原
+binding／archive／layout 与 16 个 raw-main 守卫保留，旧守卫必须拒绝真实 changed main。
+真实 partial clone 的子仓继承其既有 canonical-origin promisor 元数据，使用正常 Git
+提交；不把缺失对象伪造为存在，不向旧门输入重建的参考字节冒充当前候选。
+
+新 CI wrapper 要求 reference／candidate 各自实际编译并执行完整 390＋5＋5 Worker
+测试、9 个拒绝控制、格式与严格 Clippy；来源、生成的真实 candidate bundle、完整命令
+及失败记录全部保留。42 项纯源码／CI／库存回归已通过；整合后的完整执行另绑定精确提交。
+CI 保留 37 组、Worker 20 分钟和 490000 字节上限，只删去重复说明注释腾出新增 env。
+371 输入桥实际重建，archive 的 1381714 字节及 SHA256 与原资格完全相同。
+
+新的 held-resource 错误门实测发现 Anyhow chain 首层 Debug 差异：原函数对具体
+Serde Error 的 Result 调用 context；先转为 Anyhow 再附加 context 的路径显示不同。
+首次 21 项执行为 15 PASS／6 FAIL：首个完整链断言失败，另五项因实际持锁 unwind
+自然 poisoning 连带失败，[原失败](../../hia/qualification/worker-ingress-private-v2-20261213/private-pending-error-r1-failure.json)保留。
+已发布 returned-outcome JSON 适配使用同一构造顺序，本增量同步改为具体 Result::context。
+原 factory 原字节不变；新 v2 门在全部实际 JSON 对照中增加两个 chain entry 的 Debug
+比较，既有 v1 PASS 只保留其较窄观察含义，不声称覆盖新性质。
+
+本增量不接受普通 Worker private 选择或生产启用。任意分配／异常时序、完整自动恢复、
+跨旧入口 poisoning、原 Worker 500ms 锁期限失败与原 denied inode 观察仍分别保留。
+当前 558 kernels／188 foundations／992 HIA，26 原 Rust 包保留、0 退役、九门 OPEN。
+
 ## 2026-12-13 — 领域／UTF-8 真实错误与已验证资源托管
 
 已正常发布 `fe3c47f0979d2b1a0f0c1c643464d387ca905438`。该精确提交的全局门通过，

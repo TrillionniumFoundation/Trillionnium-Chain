@@ -82,6 +82,7 @@ fn anyhow_observation(error: &anyhow::Error) -> Value {
         "alternate_display": format!("{error:#}"),
         "debug": format!("{error:?}"),
         "chain": error.chain().map(ToString::to_string).collect::<Vec<_>>(),
+        "chain_debug": error.chain().map(|cause| format!("{cause:?}")).collect::<Vec<_>>(),
         "root_cause": error.root_cause().to_string(),
         "serde_downcast": error.downcast_ref::<serde_json::Error>().map(serde_observation),
         "root_serde_downcast": error.root_cause().downcast_ref::<serde_json::Error>().map(serde_observation),

@@ -20,6 +20,22 @@ The returned Anyhow error owns its error text and type independently of the
 native mapping. The caller still owns the AutomaticOutcome and releases it
 through its real native release operation or Drop.
 
+## Concrete Serde context and versioned chain observations
+
+The adapter preserves the concrete `serde_json::Error` until the original
+`Result::context` operation. Wrapping it first with `anyhow::Error::new` changes
+the Debug representation of the context entry returned by `Error::chain`,
+even when the outer Display/Debug, chain Display and Serde downcasts agree.
+A later held-resource comparison exposed that difference; its failed run is
+retained separately. Earlier version-1 results checked chain Display and do
+not qualify the additional chain-Debug observation.
+
+The version-2 gate records and compares Debug for both actual chain entries
+in every live complete-owner JSON pair, before and after mapping release.
+The original Serde factory and all six original factory tests remain unchanged.
+This correction does not establish resource-custody or backtrace timing
+compatibility for the returned-outcome adapter.
+
 ## Qualification
 
 Use the exact HIA, compiler, Rust 1.95 and isolated Cargo environment required

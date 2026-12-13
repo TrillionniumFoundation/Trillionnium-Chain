@@ -1,3 +1,34 @@
+## Exact a6776ccc execution and stronger JSON-chain regression
+
+[Exact integrated summary](a6776ccc-exact-summary.json) binds published
+`a6776cccf44c709e41fb8add417655aa03e87800`, tree
+`75dab0d448b2ed3c2e50f8cd7f2393e4f8a785e3`. The complete global gate and all
+sixteen native commands pass. The domain/UTF-8 gate executes five Rust tests
+and 690 complete owner pairs in 31.208787 seconds; strict workspace Clippy
+passes in 70.656854 seconds under its original 240-second limit. All current
+command streams from both gates were independently read back and hashed.
+The tracked source has 47749 entries / 7801562660 bytes; the active source
+domains contain 9800/9752 files and the actual source pack contains 2118 files /
+42425625 bytes. The native custody image is unchanged from its prior exact run.
+
+The [later held-resource failure](private-pending-error-r1-failure.json) remains
+FAIL: 15 of 21 tests passed. The first failure exposed different Debug on the
+Anyhow context chain entry; five subsequent tests observed the real poisoned
+Rust guard after that assertion unwound. This bounded receipt includes the
+complete test stdout, gate stderr/result, actual source identities and command
+outcomes; it is not a claim that the new Pending package is integrated here.
+The previously published live adapter used the same Error::new-before-context
+construction. Its correction preserves the concrete Serde error for the
+original Result::context operation. A new version-2 live gate explicitly
+compares chain Debug across all original/native pairs. Older PASS records
+remain limited to the properties that their original tests actually observed.
+
+The [local integration observations](main-split-local-integration-failures-v1.json)
+retain the omitted compiler-hash environment input and the first missing exact
+CI expected binding. Their source guards and equality assertions are unchanged.
+The corrected 371-input native bridge is actually rebuilt; all 42 source/CI/inventory
+regressions pass. The separate exact committed integration receives full gates.
+
 ## Exact fe3c47f0 resource gate and genuine domain errors
 
 [Exact integrated summary](fe3c47f0-exact-summary.json) binds published

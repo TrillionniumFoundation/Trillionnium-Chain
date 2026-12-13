@@ -758,6 +758,8 @@ class ComponentPartitions(unittest.TestCase):
             ("test_worker_private_owner_bridge", 1, "HIA_PRIVATE_OWNER_BRIDGE_EVIDENCE", "private-owner-bridge"),
             ("test_worker_private_consumer_source_v2", 24, "HIA_PRIVATE_SOURCE_V2_EVIDENCE", "private-source-v2"),
             ("test_worker_private_consumer_source_v2_qualification", 1, "HIA_PRIVATE_SOURCE_V2_EVIDENCE", "private-source-v2"),
+            ("test_worker_private_main_split_v2", 6, "HIA_PRIVATE_MAIN_SPLIT_V2_EVIDENCE", "private-main-split-v2"),
+            ("test_worker_private_main_split_v2_qualification", 1, "HIA_PRIVATE_MAIN_SPLIT_V2_EVIDENCE", "private-main-split-v2"),
             ("test_worker_private_owner_error_bridge", 1, "HIA_WORKER_PRIVATE_OWNER_ERROR_BRIDGE_EVIDENCE", "private-owner-error-bridge"),
             ("test_worker_private_owner_io_error_bridge", 1, "HIA_WORKER_PRIVATE_OWNER_IO_ERROR_BRIDGE_EVIDENCE", "private-owner-io-error-bridge"),
             ("test_worker_private_owner_domain_error_bridge", 1, "HIA_WORKER_PRIVATE_OWNER_DOMAIN_ERROR_BRIDGE_EVIDENCE", "private-owner-domain-error-bridge"),
@@ -1118,6 +1120,7 @@ class ComponentPartitions(unittest.TestCase):
             '          HIA_WORKER_AUTOMATIC_OWNER_STATIC_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-private-automatic-owner-static-v2\n'
             '          HIA_PRIVATE_OWNER_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-bridge\n'
             '          HIA_PRIVATE_SOURCE_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/private-source-v2\n'
+            '          HIA_PRIVATE_MAIN_SPLIT_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/private-main-split-v2\n'
             '          HIA_WORKER_PRIVATE_OWNER_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-error-bridge\n'
             '          HIA_WORKER_PRIVATE_OWNER_IO_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-io-error-bridge\n'
             '          HIA_WORKER_PRIVATE_OWNER_DOMAIN_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-domain-error-bridge\n'
