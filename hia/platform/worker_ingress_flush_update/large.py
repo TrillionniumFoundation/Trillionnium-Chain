@@ -60,12 +60,16 @@ def load_entry(path, digest):
             position += got
         fcntl.fcntl(fd, getattr(fcntl, "F_ADD_SEALS", 1033), 15)
         library = ctypes.CDLL("/proc/self/fd/" + str(fd))
-    finally:
+    except BaseException:
         os.close(fd)
+        raise
     function = library.f0
     function.argtypes = (ctypes.c_void_p, ctypes.c_uint64) * 3
     function.restype = ctypes.c_uint64
-    return library, function
+    # Retain this descriptor until both images are released. Closing it here
+    # permits a later memfd to reuse the same /proc/self/fd path, which dlopen
+    # can resolve to its cached first image instead of the new file.
+    return library, function, fd
 
 
 def worker(request_path):
@@ -76,8 +80,11 @@ def worker(request_path):
     request = json.loads(Path(request_path).read_bytes())
     raw = lzma.decompress(Path(request["input"]).read_bytes())
     require(identity(raw) == request["input_identity"], "Large private input changed")
-    update_library, update = load_entry(request["update"], request["update_sha256"])
-    encode_library, encoder = load_entry(request["encoder"], request["encoder_sha256"])
+    update_library, update, update_fd = load_entry(request["update"], request["update_sha256"])
+    encode_library, encoder, encoder_fd = load_entry(request["encoder"], request["encoder_sha256"])
+    require(update_fd != encoder_fd and update_library._handle != encode_library._handle
+            and ctypes.cast(update, ctypes.c_void_p).value != ctypes.cast(encoder, ctypes.c_void_p).value,
+            "The two independently captured native entries alias")
     source = ctypes.create_string_buffer(raw + FILL * 17, len(raw) + 17)
     capacity = request["updated_capacity"]
     output = ctypes.create_string_buffer(FILL * (capacity + 17), capacity + 17)
@@ -95,7 +102,7 @@ def worker(request_path):
     require(identity(updated) == request["updated_identity"], "Large update fields differ")
     result = {"status": status, "input": identity(raw), "updated": identity(updated),
               "metadata": metadata, "update_seconds": time.monotonic() - started,
-              "input_and_output_canaries": True, "workspace_suffix": True}
+              "input_and_output_canaries": True, "workspace_suffix": True, "native_images_distinct": True}
     if status == 0:
         encode_capacity = request["encode_capacity"]
         encoded = ctypes.create_string_buffer(FILL * (encode_capacity + 17), encode_capacity + 17)
@@ -116,6 +123,7 @@ def worker(request_path):
             result["encoded"] = None
     require(update_library is not None and encode_library is not None, "Native image lifetime ended early")
     require(not any(name.startswith("hepta") for name in sys.modules), "Large native child loaded a compiler module")
+    os.close(encoder_fd); os.close(update_fd)
     save(Path(request["directory"]) / "native-result.json", result)
     print(json.dumps(result, sort_keys=True))
 
