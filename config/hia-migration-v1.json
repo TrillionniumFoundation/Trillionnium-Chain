@@ -10159,6 +10159,25 @@
         "hia/tests/check_worker_task_lock_consumer.py",
         "hia/tests/test_worker_task_lock.py"
       ]
+    },
+    {
+      "id": "platform/worker-private-automatic-diagnostics-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Fresh explicit v2 pure automatic replay boundary preserves the first complete SubmissionRecord decoder diagnostic and its already decoded unexpected string without reading the journal again. Genuine selfhost HIA retains the original complete replay and first-error order; a real public Serde factory is compared with the unchanged original argument/replay prefix, including Data type, message, position and Anyhow chain. The original v1 remains byte exact. Full v2 filesystem owner, owned diagnostic release, Worker selection, allocator/unwind equivalence and retirement remain separately required.",
+      "sources": [
+        "hia/platform/worker_private_automatic_submission_v2/replay_v2.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_private_automatic_submission_v2/build_replay.py",
+        "hia/platform/worker_private_automatic_submission_v2/generate_replay.py",
+        "hia/platform/worker_private_automatic_submission_v2/qualify_replay.py",
+        "hia/platform/worker_private_automatic_submission_v2/serde_error.rs",
+        "hia/platform/worker_private_automatic_submission_v2/serde_error_tests.rs",
+        "hia/platform/worker_private_automatic_submission_v2/serde_oracle.rs",
+        "hia/platform/worker_private_automatic_submission_v2/worker_automatic_replay_diagnostic_v2.h",
+        "hia/tests/test_worker_private_automatic_diagnostics_v2.py"
+      ]
     }
   ],
   "old_stack_can_be_removed": false,
