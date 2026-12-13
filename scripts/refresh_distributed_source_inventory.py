@@ -51,6 +51,14 @@ LOG_APPEND_STATIC_INPUTS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_binding.rs",
 )
 
+INGRESS_FLUSH_UPDATE_MANIFEST = "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_source.json"
+INGRESS_FLUSH_UPDATE_MANIFEST_SHA256 = "47c7971d5e92cb75bfeae00d7693954274d78398340e95b1b3bb9bdab9c3fcef"
+INGRESS_FLUSH_UPDATE_STATIC_INPUTS = (
+    INGRESS_FLUSH_UPDATE_MANIFEST,
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_binding.rs",
+)
+
 
 def source_file(name):
     """Resolve only canonical, unaliased files beneath this repository root."""
@@ -155,6 +163,29 @@ def log_append_inputs():
     return set(inputs) | set(LOG_APPEND_STATIC_INPUTS) | {ACK_APPEND_STATIC_INPUTS[3]}
 
 
+def ingress_flush_update_inputs():
+    """Carry the complete import-free ingress input closure and its exact archive."""
+    raw = source_file(INGRESS_FLUSH_UPDATE_MANIFEST).read_bytes()
+    if sha256(raw).hexdigest() != INGRESS_FLUSH_UPDATE_MANIFEST_SHA256:
+        raise ValueError("reviewed Worker ingress manifest identity differs")
+    manifest = json.loads(raw)
+    inputs = manifest["sources"]
+    if (manifest["schema"] != "trnm.worker-ingress-flush-update-static.v1"
+            or manifest["target"] != "x86_64-unknown-linux-gnu"
+            or manifest["backend"] != "selfhost"
+            or manifest["self_hosted"] is not True
+            or manifest["fallback_used"] is not False
+            or manifest["imports"] != []
+            or manifest["symbol"] != "trnm_worker_ingress_flush_update_hia_v1"
+            or len(inputs) != 15):
+        raise ValueError("reviewed Worker ingress source closure differs")
+    for name, expected in inputs.items():
+        content = source_file(name).read_bytes()
+        if expected != {"bytes": len(content), "sha256": sha256(content).hexdigest()}:
+            raise ValueError(f"Worker ingress source identity differs: {name}")
+    return set(inputs) | set(INGRESS_FLUSH_UPDATE_STATIC_INPUTS)
+
+
 def render():
     if shutil.which("rg"):
         args = ["rg", "--files", "trillionnium/crates", "config", "-g", "*.rs", "-g", "Cargo.toml", "-g", "*.json", "-g", "*.der"]
@@ -172,6 +203,7 @@ def render():
     paths.update(task_lock_inputs())
     paths.update(ack_append_inputs())
     paths.update(log_append_inputs())
+    paths.update(ingress_flush_update_inputs())
     rows = ["// Embedded exact bytes. Regenerate inventory when adding native source files.", "pub const FILES: &[(&str, &[u8])] = &["]
     for path in sorted(paths):
         source_file(path)

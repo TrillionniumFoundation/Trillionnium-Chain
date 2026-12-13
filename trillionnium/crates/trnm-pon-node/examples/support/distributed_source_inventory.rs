@@ -722,6 +722,41 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_ingress_flush_update/authoring/generate_update.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_ingress_flush_update/authoring/receipt.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_ingress_flush_update/authoring/receipt.json"
+        )),
+    ),
+    (
+        "hia/platform/worker_ingress_flush_update/contract.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_ingress_flush_update/contract.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_ingress_flush_update/static_build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_ingress_flush_update/static_build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_ingress_flush_update/update.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_ingress_flush_update/update.hepta"
+        )),
+    ),
+    (
         "hia/platform/worker_journal_ack_append/README.md",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1744,6 +1779,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/src/control_plane/core.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/control_plane/core.hepta"
+        )),
+    ),
+    (
         "hia/src/crypto/sha256_stream.hepta",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1755,6 +1797,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/src/math/binary64.hepta"
+        )),
+    ),
+    (
+        "hia/src/oracle/values.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/oracle/values.hepta"
+        )),
+    ),
+    (
+        "hia/src/types/request_status.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/src/types/request_status.hepta"
         )),
     ),
     (
@@ -12608,6 +12664,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-worker-agent/src/native_ingress_flush_update.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-agent/src/native_ingress_flush_update.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-worker-agent/src/native_log_append.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -13714,6 +13777,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-worker-task-state-boundary/ingress_flush_update_build.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/ingress_flush_update_build.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-worker-task-state-boundary/log_append_build.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -13746,6 +13816,27 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_source.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_binding.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_binding.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_selfhost.hex",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_selfhost.hex"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_source.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_source.json"
         )),
     ),
     (
@@ -13816,6 +13907,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-task-state-boundary/src/ack_append.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/src/ingress_flush_update.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/src/ingress_flush_update.rs"
         )),
     ),
     (

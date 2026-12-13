@@ -7,6 +7,8 @@ checks the final ELF against the exact archives carried by that source pack.
 --with-log additionally selects the thin Event/Progress owner while retaining
 both original owners and their complete checks. It shares Ack's single reader
 and section script and performs no additional native source compilation.
+--with-ingress adds the import-free HIA ingress update. It authenticates the
+complete source closure and all instruction bytes from the extracted archive.
 """
 from __future__ import annotations
 
@@ -27,6 +29,7 @@ from unittest.mock import patch
 from hia.platform.auth_delta_candidate import run_signed_h1 as rust_tools
 from hia.platform.worker_journal_ack_append import static_build as ack_static
 from hia.platform.worker_journal_log_append import static_build as log_static
+from hia.platform.worker_ingress_flush_update import static_build as ingress_static
 from hia.platform.worker_task_lock import static_build as lock_static
 from hia.platform.worker_journal_write.contract import elf
 from hia.tests import check_worker_ack_append_consumer as ack_consumer
@@ -37,6 +40,8 @@ BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/native"
 LOCK_PIN = "ce77c4607a17e50a733c4f203206e6c38183abdd3aa335d5c706a9d7a4a21068"
 ACK_PIN = "027e723878c5f4bfa79ef6d76b0f3ffae4148ce903ac77e4efd6b689b39ae513"
 LOG_PIN = "392935f5118437967494a3b3dab9b9709648ef9842df05dbeb13b6c59790294e"
+INGRESS_PIN = "47c7971d5e92cb75bfeae00d7693954274d78398340e95b1b3bb9bdab9c3fcef"
+INGRESS_BINDING_PIN = "9fc3b0d26989adfa49133f05e8575ff3280a36044c83298d4689895e46841c76"
 LEGACY_INPUTS = {
     "hia/src/crypto/sha256_stream.hepta",
     "hia/src/worker_agent/execute_payload_digest.hepta",
@@ -102,7 +107,25 @@ def verified_log_binding(generator):
     return required, manifest
 
 
-def verified_inventory(generator, *, with_log=False):
+def verified_ingress_binding(generator):
+    require(generator.INGRESS_FLUSH_UPDATE_MANIFEST_SHA256 == INGRESS_PIN,
+            "Reviewed ingress source-pack identity changed")
+    required = generator.ingress_flush_update_inputs()
+    raw = generator.source_file(generator.INGRESS_FLUSH_UPDATE_MANIFEST).read_bytes()
+    require(sha256(raw).hexdigest() == INGRESS_PIN, "Native ingress source manifest differs")
+    manifest = json.loads(raw)
+    encoded = generator.source_file(BOUNDARY + "/ingress_flush_update_selfhost.hex").read_bytes()
+    require(re.fullmatch(rb"[0-9a-f\n\r\t ]+", encoded) is not None,
+            "Unexpected ingress archive encoding")
+    archive = bytes.fromhex(encoded.decode("ascii"))
+    require(manifest["archive"] == {"bytes": len(archive), "sha256": sha256(archive).hexdigest()},
+            "Native ingress archive identity differs")
+    require(identity(generator.source_file(BOUNDARY + "/ingress_flush_update_binding.rs"))["sha256"]
+            == INGRESS_BINDING_PIN, "Native ingress generated typed binding differs")
+    return required, manifest
+
+
+def verified_inventory(generator, *, with_log=False, with_ingress=False):
     require(generator.TASK_LOCK_MANIFEST_SHA256 == LOCK_PIN
             and generator.ACK_APPEND_MANIFEST_SHA256 == ACK_PIN
             and set(generator.WORKER_STATIC_INPUTS) == LEGACY_INPUTS,
@@ -136,10 +159,14 @@ def verified_inventory(generator, *, with_log=False):
                 and manifest["shared_ack"]["members"] == manifests["ack_append"]["members"],
                 "Thin Log did not select the same already-verified shared owner")
         manifests["log_append"] = manifest
+    if with_ingress:
+        required, manifest = verified_ingress_binding(generator)
+        require(set(required) <= set(names), "Embedded inventory omitted an ingress source or binding")
+        manifests["ingress_flush_update"] = manifest
     return names, manifests
 
 
-def path_controls(generator, output, *, with_log=False):
+def path_controls(generator, output, *, with_log=False, with_ingress=False):
     """All mutations stay in fresh, owned fixtures outside the repository."""
     output.mkdir(parents=True, exist_ok=False)
     fixture, outside = output / "root", output / "owned-outside"
@@ -198,6 +225,9 @@ def path_controls(generator, output, *, with_log=False):
     ]
     if with_log:
         owners.append(("log_append", generator.log_append_inputs, generator.LOG_APPEND_MANIFEST))
+    if with_ingress:
+        owners.append(("ingress_flush_update", generator.ingress_flush_update_inputs,
+                       generator.INGRESS_FLUSH_UPDATE_MANIFEST))
     for owner, function, relative in owners:
         target = fixture / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -265,7 +295,38 @@ def path_controls(generator, output, *, with_log=False):
                 else:
                     raise ValueError("Changed thin/shared native binding was accepted: " + label)
             require(original_path.read_bytes() == original, "A real native binding was changed by a control")
-    require(identity(outside / "sentinel") == sentinel and len(results) == (37 if with_log else 29),
+    if with_ingress:
+        resolve = generator.source_file
+        changed = output / "changed-ingress-bytes"
+        changed.mkdir()
+        for label, name, message in (
+            ("ingress-native-archive-byte", BOUNDARY + "/ingress_flush_update_selfhost.hex",
+             "Native ingress archive identity differs"),
+            ("ingress-native-binding-byte", BOUNDARY + "/ingress_flush_update_binding.rs",
+             "Native ingress generated typed binding differs"),
+        ):
+            original_path = resolve(name)
+            original = original_path.read_bytes()
+            mutated = ((b"1" if original[:1] == b"0" else b"0") + original[1:]
+                       if name.endswith(".hex") else original + b"\n")
+            replacement = changed / label
+            replacement.write_bytes(mutated)
+
+            def replaced(requested, *, selected=name, owned=replacement):
+                actual = resolve(requested)
+                return owned if requested == selected else actual
+
+            with patch.object(generator, "source_file", replaced):
+                try:
+                    verified_ingress_binding(generator)
+                except ValueError as error:
+                    require(message in str(error), "Ingress rejection happened at the wrong boundary")
+                    results.append({"case": label, "status": "REJECTED", "reason": str(error)})
+                else:
+                    raise ValueError("Changed ingress native binding was accepted: " + label)
+            require(original_path.read_bytes() == original, "A real ingress binding was changed by a control")
+    require(identity(outside / "sentinel") == sentinel
+            and len(results) == 29 + 8 * int(with_log) + 4 * int(with_ingress),
             "Owned path controls changed their sentinel or omitted a case")
     result = {"status": "PASS", "canonical_paths": 2, "rejected_paths_and_identities": results,
               "outside_owned_sentinel_unchanged": True, "host_private_directories_scanned": False}
@@ -299,6 +360,7 @@ class Commands:
             Path(ack_consumer.retained.__file__).relative_to(ROOT).as_posix(),
             Path(ack_static.__file__).relative_to(ROOT).as_posix(),
             Path(log_static.__file__).relative_to(ROOT).as_posix(),
+            Path(ingress_static.__file__).relative_to(ROOT).as_posix(),
             Path(lock_static.__file__).relative_to(ROOT).as_posix(),
             Path(rust_tools.__file__).relative_to(ROOT).as_posix(),
         })
@@ -347,6 +409,7 @@ class Commands:
             "ack_profile": (env or os.environ).get("TRNM_WORKER_ACK_APPEND_PROFILE"),
             "task_lock_profile": (env or os.environ).get("TRNM_WORKER_TASK_LOCK_PROFILE"),
             "log_profile": (env or os.environ).get("TRNM_WORKER_LOG_APPEND_PROFILE"),
+            "ingress_profile": (env or os.environ).get("TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE"),
         }
         save(directory / "command.json", row)
         self.records.append({"directory": str(directory), **row})
@@ -369,7 +432,7 @@ def fixed_toolchain(commands):
         cargo, env, runtime = rust_tools.toolchain()
     for key in ("TRNM_WORKER_TASK_STATE_PROFILE", "TRNM_WORKER_PAYLOAD_DIGEST_PROFILE",
                 "TRNM_WORKER_TASK_LOCK_PROFILE", "TRNM_WORKER_ACK_APPEND_PROFILE",
-                "TRNM_WORKER_LOG_APPEND_PROFILE"):
+                "TRNM_WORKER_LOG_APPEND_PROFILE", "TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE"):
         env.pop(key, None)
     return cargo, env, runtime
 
@@ -487,7 +550,33 @@ def unpack_archive(commands, pack, owner, manifest):
     return output
 
 
-def build_worker(commands, pack, target, cargo, env, manifests, *, with_log=False):
+def unpack_ingress_archive(commands, pack, manifest):
+    """Read the exact one-object ingress archive actually extracted from Rust."""
+    output = commands.output / "ingress-archive"
+    output.mkdir()
+    encoded = (pack / BOUNDARY / "ingress_flush_update_selfhost.hex").read_bytes()
+    require(re.fullmatch(rb"[0-9a-f\n\r\t ]+", encoded) is not None,
+            "Extracted ingress archive encoding differs")
+    archive = output / "owner.a"
+    archive.write_bytes(bytes.fromhex(encoded.decode("ascii")))
+    require(identity(archive) == manifest["archive"], "Extracted ingress archive identity differs")
+    ar = Path("/usr/bin/ar").resolve(strict=True)
+    members = commands.run("ingress-archive-members", [ar, "t", archive], timeout=30)
+    require(not members.stderr and members.stdout == b"ingress_update.o\n",
+            "Extracted ingress archive member roster differs")
+    member = commands.run("ingress-read-object", [ar, "p", archive, "ingress_update.o"], timeout=30)
+    require(not member.stderr, "Ingress archive member read emitted diagnostics")
+    obj = output / "ingress_update.o"
+    obj.write_bytes(member.stdout)
+    require(identity(obj) == manifest["renamed_object"], "Extracted ingress object identity differs")
+    shutil.copyfile(pack / BOUNDARY / "ingress_flush_update_source.json",
+                    output / "ingress_flush_update_source.json")
+    save(output / "recovered.json", {"archive": identity(archive), "object": identity(obj),
+         "origin": "actual-extracted-source-pack-archive", "git_metadata_required": False})
+    return output
+
+
+def build_worker(commands, pack, target, cargo, env, manifests, *, with_log=False, with_ingress=False):
     workspace = pack / "trillionnium"
     rust_tools.check_cargo_context(workspace, env)
     metadata = commands.run("pack-workspace-metadata", [cargo, "metadata", "--locked", "--offline",
@@ -502,6 +591,8 @@ def build_worker(commands, pack, target, cargo, env, manifests, *, with_log=Fals
                 "TRNM_WORKER_TASK_LOCK_PROFILE": "selfhost"}
     if with_log:
         selected["TRNM_WORKER_LOG_APPEND_PROFILE"] = "selfhost"
+    if with_ingress:
+        selected["TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE"] = "selfhost"
     rust_tools.check_cargo_context(workspace, selected)
     features = ["worker-task-lock-candidate", "worker-task-state-candidate"]
     build = commands.run("build-native-worker-from-pack", [cargo, "build", "--locked", "--offline",
@@ -558,6 +649,21 @@ def build_worker(commands, pack, target, cargo, env, manifests, *, with_log=Fals
     else:
         require(not any(row["name"] in log_static.DEFINITIONS and row["section"]
                         for row in symbols(".symtab")), "Unselected source-pack build contains native Log")
+    if with_ingress:
+        manifest = manifests["ingress_flush_update"]
+        ingress = unpack_ingress_archive(commands, pack, manifest)
+        inspection["ingress_flush_update"] = {
+            "artifact": identity(preserved),
+            "text": ingress_static.inspect_linked_text(raw, ingress),
+            "archive": identity(ingress / "owner.a"),
+            "source_inputs": len(manifest["sources"]),
+        }
+        require(identity(ingress / "owner.a") == manifest["archive"]
+                and identity(ingress / "ingress_update.o") == manifest["renamed_object"],
+                "Recovered ingress reference bytes changed during final ELF checks")
+    else:
+        require(not any(row["name"] == ingress_static.SYMBOL and row["section"]
+                        for row in symbols(".symtab")), "Unselected source-pack build contains native ingress")
     for owner, directory in recovered.items():
         require(identity(directory / "owner.a") == manifests[owner]["archive"]
                 and {name: identity(directory / "objects" / name) for name in manifests[owner]["members"]}
@@ -569,7 +675,8 @@ def build_worker(commands, pack, target, cargo, env, manifests, *, with_log=Fals
     return inspection
 
 
-def qualify(output, target=None, *, controls_only=False, reuse_target=False, with_log=False):
+def qualify(output, target=None, *, controls_only=False, reuse_target=False,
+            with_log=False, with_ingress=False):
     output = Path(output).resolve()
     require(not output.is_relative_to(ROOT), "Source-pack evidence must be outside the repository")
     output.mkdir(parents=True, exist_ok=False)
@@ -581,10 +688,14 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False, wit
         log_manifest = json.loads(generator.source_file(generator.LOG_APPEND_MANIFEST).read_bytes())
         small_names += [*log_manifest["sources"], *generator.LOG_APPEND_STATIC_INPUTS,
                         *generator.ACK_APPEND_STATIC_INPUTS]
+    if with_ingress:
+        ingress_manifest = json.loads(generator.source_file(generator.INGRESS_FLUSH_UPDATE_MANIFEST).read_bytes())
+        small_names += [*ingress_manifest["sources"], *generator.INGRESS_FLUSH_UPDATE_STATIC_INPUTS]
     small_before = snapshot(generator, small_names)
     save(output / "controls-source-before.json", small_before)
     try:
-        controls = path_controls(generator, output / "path-controls", with_log=with_log)
+        controls = path_controls(generator, output / "path-controls", with_log=with_log,
+                                 with_ingress=with_ingress)
         small_after = snapshot(generator, small_names)
         save(output / "controls-source-after.json", small_after)
         require(small_before == small_after, "Path-control sources changed during execution")
@@ -595,9 +706,12 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False, wit
             if with_log:
                 result["schema"] = "trnm.worker-log-source-pack-controls.v1"
                 result["with_log"] = True
+            if with_ingress:
+                result["schema"] = "trnm.worker-ingress-source-pack-controls.v1"
+                result["with_ingress"] = True
         else:
             stage = "current-embedded-inventory"
-            names, manifests = verified_inventory(generator, with_log=with_log)
+            names, manifests = verified_inventory(generator, with_log=with_log, with_ingress=with_ingress)
             commands = Commands(output, generator, names)
             target = Path(target or output / "target").resolve()
             require(not target.is_relative_to(ROOT) and not target.is_relative_to(output / "source-pack"),
@@ -609,7 +723,8 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False, wit
             stage = "actual-include-bytes-extraction"
             pack = extract_inventory(commands, generator, names, env, runtime)
             stage = "native-worker-build-and-elf"
-            inspection = build_worker(commands, pack, target, cargo, env, manifests, with_log=with_log)
+            inspection = build_worker(commands, pack, target, cargo, env, manifests,
+                                      with_log=with_log, with_ingress=with_ingress)
             after = snapshot(generator, commands.names)
             save(output / "source-after.json", after)
             pack_after = extracted_snapshot(generator, pack, names)
@@ -636,6 +751,10 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False, wit
                                "log_binding_files": list(generator.LOG_APPEND_STATIC_INPUTS),
                                "shared_append_script": generator.ACK_APPEND_STATIC_INPUTS[3],
                                "one_append_reader_cache": True})
+            if with_ingress:
+                result.update({"schema": "trnm.worker-ingress-embedded-source-pack.v1", "with_ingress": True,
+                               "ingress_source_inputs": 15,
+                               "ingress_binding_files": list(generator.INGRESS_FLUSH_UPDATE_STATIC_INPUTS)})
         save(output / "result.json", result)
         return result
     except Exception as error:
@@ -643,7 +762,7 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False, wit
         save(output / "result.json", {
             "schema": "trnm.worker-ack-source-pack-failure.v1", "status": "FAIL",
             "stage": stage, "error": repr(error), "controls_only": controls_only,
-            "with_log": with_log,
+            "with_log": with_log, "with_ingress": with_ingress,
             "commands_completed": len(commands.records) if commands else 0,
             "failure_observations_retained": True,
         })
@@ -657,10 +776,11 @@ if __name__ == "__main__":
     parser.add_argument("--target-dir", type=Path)
     parser.add_argument("--reuse-target", action="store_true")
     parser.add_argument("--with-log", action="store_true")
+    parser.add_argument("--with-ingress", action="store_true")
     args = parser.parse_args()
     result = qualify(args.output, args.target_dir, controls_only=args.controls_only,
-                     reuse_target=args.reuse_target, with_log=args.with_log)
+                     reuse_target=args.reuse_target, with_log=args.with_log, with_ingress=args.with_ingress)
     print(json.dumps({"status": result["status"], "controls_only": args.controls_only,
                       "files": result.get("files"), "worker_built": result["worker_built"],
-                      "with_log": args.with_log,
+                      "with_log": args.with_log, "with_ingress": args.with_ingress,
                       "output": str(args.output.resolve())}, sort_keys=True))
