@@ -1868,6 +1868,8 @@ jobs:
           TRNM_JOURNAL_STRING_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-string-runs
           TRNM_JOURNAL_STRING_DECODE_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-string-decode-runs
           TRNM_JOURNAL_UTF8_RUNS_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-utf8-runs
+          HIA_WORKER_AUTOMATIC_DIAGNOSTIC_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-automatic-diagnostic-v2
+          TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
           set -euo pipefail
