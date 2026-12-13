@@ -40,6 +40,7 @@ pub struct HeptaFixture {
     pub withdrawals: DatasetWithdrawalRegistry,
     pub trust: ArtifactOwnerTrustV1,
     pub selector_trust: ArtifactSelectionTrustV1,
+    pub writer_lease: SignedArtifactWriterLeaseV1,
     key: SigningKey,
     selector: SigningKey,
     head_generation: u64,
@@ -100,7 +101,8 @@ impl HeptaFixture {
         };
         lease.signature = key.sign(&lease.signing_bytes()).to_bytes();
         let owner =
-            LearningArtifactOwnerHost::open(directory.path(), trust.clone(), lease, clock).unwrap();
+            LearningArtifactOwnerHost::open(directory.path(), trust.clone(), lease.clone(), clock)
+                .unwrap();
         let selector_trust = ArtifactSelectionTrustV1 {
             registry_id: trust.registry_id.clone(),
             withdrawal_scope_digest: scope,
@@ -122,6 +124,7 @@ impl HeptaFixture {
             withdrawals,
             trust,
             selector_trust,
+            writer_lease: lease,
             key,
             selector,
             head_generation: 0,

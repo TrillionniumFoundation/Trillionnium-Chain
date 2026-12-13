@@ -2,14 +2,51 @@
 
 This is a separate, explicitly selected integration crate. It does not join the
 default Chain workspace, change a consensus rule, activate a model, or issue an
-effect permit. **The exact candidate passed 22 Linux integration contract tests,
-strict Clippy and formatting checks under installed Rust 1.96.0 on 2026-12-10.**
-The genuine combined Cargo.lock is included. The [execution readback](../../evidence/system-audit-20261209-a04f/phase7/hepta-source-native/RUN_READBACK_ZH.md)
+effect permit.
+
+## Current selected source and validation boundary
+
+The current migration selects unchanged Chain dependency sources at
+`7abd83da8f7e26c14de95822d0d9e5e6e8a72fe2` and the real Hepta workspace at
+`a3246fc5f208441da844f5bafaddc2fd0cbc9c09`. The actual Hepta workspace now uses
+Ed25519 3.0.0 and no longer contains its former curve25519-dalek 4.1.3 patch
+directory. This crate removes that absent path patch and selects the matching
+3.0.0 fixture signer. Its Rust 1.96.0 toolchain file and package MSRV prevent an
+implicit build under the default Chain toolchain.
+
+The unchanged Hepta source remains the sibling `hepta-private-ci` beside the
+Chain checkout. Do not copy its implementation into this public integration
+crate or replace its workspace inheritance with local fallback manifests. Bind
+the actual dependency files and Cargo lock to the selected source before each
+native run. `chain_source` identifies the unchanged dependency baseline, while
+the integration candidate's own source identity is recorded by that fresh run.
+
+The new `current_source` test publishes through the actual Hepta owner, drops
+the publisher and its in-memory registry, reopens the durable CURRENT reader,
+and uses the original selected-source owner for complete original-byte readback.
+The existing normal nine-member TCP and legitimate Register-head-advance
+controls can be rerun against this same selected source. These are local normal
+operation and contract controls. They do not implement artifact Revoke, ordinary
+model adoption, model efficacy or FinalUse.
+
+**Current-source native verification is pending.** The retained 22-test result
+below applies only to its original source and lock. Regenerate and retain the
+current lock with actual Cargo before using `--locked`; record any first failure
+and the fresh executable's own test inventory. Do not relabel the historical
+test count or relax `check_hepta_source_native.py` to grant it to changed source.
+That readback deliberately compares the old execution's exact files; a changed
+Cargo manifest/lock needs separate, actual current-source execution evidence.
+
+## Retained historical native evidence
+
+The original candidate passed 22 Linux integration contract tests, strict Clippy
+and formatting checks under installed Rust 1.96.0 on 2026-12-10. Its historical
+combined lock and [execution readback](../../evidence/system-audit-20261209-a04f/phase7/hepta-source-native/RUN_READBACK_ZH.md)
 retains the first compile failure, the second Clippy failure and the third complete
 pass. This is fixture-based source and complete-byte contract evidence; it grants
 no model efficacy, distributed consensus, FinalUse or production qualification.
 
-The baseline is Chain `da605300b1c8c6810b27805236e3aedb00a3c519` and Hepta
+That historical baseline is Chain `da605300b1c8c6810b27805236e3aedb00a3c519` and Hepta
 `7b19b2269f57776d464d0f5364dd601a2765ba2b`. Both repositories were publicly
 accessible at the fixed audit observation. The harness packages only required,
 unchanged dependency blobs and source metadata, with their Git blob identity,
@@ -138,13 +175,14 @@ FinalUse: effect issuance and revocation need a shared authoritative ordering an
 an enforced fence at the actual effect recipient. This upstream work is outside
 this candidate and is not simulated by a bool-returning authority.
 
-## Build inputs and planned checks
+## Retained historical build inputs and checks
 
-The real Hepta learning-artifacts crate depends on its real types crate and
-Ed25519 2.2.0; types uses SHA-256. Its workspace patches curve25519-dalek 4.1.3 to
-repository source, so this integration repeats that **exact path patch** at its
-own root. Removing it would silently substitute a different cryptographic
-implementation. Chain's Ed25519 3.x/curve25519 5.x remain separate dependencies.
+The historical Hepta learning-artifacts crate depends on its real types crate and
+Ed25519 2.2.0; types uses SHA-256. Its workspace patched curve25519-dalek 4.1.3 to
+repository source, so that historical integration repeated the **exact path patch**
+at its own root. Removing it from that old source combination would have
+substituted a different cryptographic implementation. That historical graph kept
+Chain's Ed25519 3.x/curve25519 5.x as separate dependencies.
 Other upstream patches that are not on this graph are not imported wholesale.
 
 The first real offline prepare retained an actual Cargo manifest failure: placing
@@ -192,14 +230,22 @@ weakened. The unchanged vendored curve25519 4.1.3 emitted 27 compiler warnings;
 strict Clippy passed for the selected integration target, not a rewritten vendor
 crate or a blanket warning-free claim for every upstream dependency.
 
-Run `python scripts/ci/check_hepta_source_native.py` from the Chain root to compare
-the current bridge's exact code, Cargo manifests/lock and retained original
-execution evidence. That readback does not compile, execute tests, fetch Hepta,
+On the fixed historical source, `python scripts/ci/check_hepta_source_native.py`
+compares that bridge's exact code, Cargo manifests/lock and retained original
+execution evidence. The current migration changes those source identities and
+does not satisfy the historical correspondence claim. That readback does not compile, execute tests, fetch Hepta,
 or establish that another host has those upstream source bytes. For a new native
 run, stage the pinned unchanged Hepta workspace as the documented sibling and
 verify every dependency blob against the source projection manifest first.
 
-## Fixed source references
+## Current source references
+
+- [Selected Hepta toolchain](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a3246fc5f208441da844f5bafaddc2fd0cbc9c09/codex-rs/rust-toolchain.toml)
+- [Selected Hepta workspace](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a3246fc5f208441da844f5bafaddc2fd0cbc9c09/codex-rs/Cargo.toml)
+- [Selected CURRENT reader](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a3246fc5f208441da844f5bafaddc2fd0cbc9c09/codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs)
+- [Selected publication transaction](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a3246fc5f208441da844f5bafaddc2fd0cbc9c09/codex-rs/hepta-learning-artifacts/src/publication.rs)
+
+## Historical source references
 
 - [Hepta CURRENT reader](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs)
 - [Hepta selection and actual loader](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/hepta-learning-artifacts/src/selection.rs)
