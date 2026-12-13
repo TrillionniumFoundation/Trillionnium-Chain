@@ -1,0 +1,35 @@
+[package]
+name = "trnm-hepta-selected-cell-source-v1"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# Deliberately separate from the default Chain workspace. Both repositories
+# are public. Exact dependency blobs are staged and hash-checked by the reviewed
+# harness. The Hepta projection is a sibling of the Chain checkout, outside
+# this workspace, so its unchanged manifests inherit their own workspace root.
+[workspace]
+
+[dependencies]
+trnm-data-availability = { path = "../../trillionnium/crates/trnm-data-availability" }
+codex-hepta-learning-artifacts = { path = "../../../hepta-private-ci/codex-rs/hepta-learning-artifacts" }
+codex-hepta-types = { path = "../../../hepta-private-ci/codex-rs/hepta-types" }
+
+# A dependency's own workspace-root patches are not inherited. Preserve the
+# actual Hepta cryptographic implementation explicitly; no registry fallback.
+[patch.crates-io]
+curve25519-dalek = { path = "../../../hepta-private-ci/codex-rs/third_party/curve25519-dalek-4.1.3" }
+
+[dev-dependencies]
+hepta-ed25519 = { package = "ed25519-dalek", version = "=2.2.0", features = ["pkcs8"] }
+sha2 = "=0.10.9"
+tempfile = "=3.27.0"
+
+[package.metadata.trnm]
+profile = "hepta-selected-cell-source-v1"
+production_activation = false
+consensus_authority = false
+final_use_authority = false
+chain_source = "da605300b1c8c6810b27805236e3aedb00a3c519"
+hepta_source = "7b19b2269f57776d464d0f5364dd601a2765ba2b"

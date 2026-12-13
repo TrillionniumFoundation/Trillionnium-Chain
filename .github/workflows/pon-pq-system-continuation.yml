@@ -2,6 +2,8 @@ name: PoN PQ network and rollback witness
 on:
   pull_request:
     paths:
+      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**
+      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**
       - trillionnium/**
       - config/pon/pq-cross-branch-corpus-v1.json
       - config/pon/pq-system-required-tests-v1.json
@@ -27,8 +29,37 @@ on:
       - .github/workflows/pon-pq-system-continuation.yml
       - scripts/ci/cpq1_current_gate.py
       - scripts/ci/test_cpq1_current_gate.py
+      - scripts/ci/cpq1_ci_migration_v3.py
+      - scripts/ci/cpq1_provider_current_gate_v3.py
+      - scripts/ci/run_cpq1_shard_v3.py
+      - scripts/ci/check_cpq1_shards_v3.py
+      - scripts/ci/test_cpq1_shards_v3.py
+      - config/pon/cpq1-orchestration-v3.json
+      - scripts/ci/**
+      - config/**
+      - tests/fuzz/**
+      - scripts/project-preflight.sh
+      - scripts/refresh_distributed_source_inventory.py
+      - rust-toolchain.toml
+      - scripts/ci/cpq1_provider_current_gate_v2.py
+      - scripts/ci/cpq1_ci_migration_v2.py
+      - scripts/ci/test_cpq1_provider_current_gate_v2.py
+      - scripts/ci/test_pq_provider_current_ci_v4.py
+      - config/pon/cpq1-provider-current-gate-v2.json
+      - scripts/ci/check_pq_source_provider_candidate_v4.py
+      - config/pon/pq-source-provider-candidate-v4.json
+      - .github/workflows/cpq1-full-content.yml
+      - .github/workflows/pon-throughput-evidence.yml
       - scripts/ci/pq_corpus_current_v2.py
       - config/pon/pq-corpus-current-source-v2.json
+      - .github/workflows/pon-baseline-diagnostic-readback.yml
+      - .github/workflows/pon-branch-encoding-acceptance.yml
+      - .github/workflows/pon-legacy-reorg-cost-20261104.yml
+      - .github/workflows/pon-original-workspace-large-state-cpu.yml
+      - .github/workflows/pon-pq-provider-interop-v4.yml
+      - .github/workflows/pon-recent-batch-acceptance.yml
+      - .github/workflows/pon-w1-work-security.yml
+      - .github/workflows/trnm-required-baseline.yml
 permissions:
   contents: read
 jobs:
@@ -422,7 +453,8 @@ jobs:
           for test_file in test_ci_source_integrity.py test_record_pq_native_command.py test_pq_research_integration.py test_pq_chain_claim_guard.py test_pq_authority_surface_scan.py; do
             bash "$PQ_OUT/run-command.sh" "${test_file%.py}" python3 -m unittest discover -s scripts/ci -p "$test_file" -v
           done
-          bash "$PQ_OUT/run-command.sh" pq-source python3 -B scripts/ci/cpq1_current_gate.py
+          bash "$PQ_OUT/run-command.sh" provider-current-contract-controls python3 -B scripts/ci/test_cpq1_provider_current_gate_v2.py -v
+          bash "$PQ_OUT/run-command.sh" pq-source python3 -B scripts/ci/cpq1_provider_current_gate_v4.py --kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --base "$EXPECTED_BASE" --expected-commit "$EXPECTED_TESTED"
           bash "$PQ_OUT/run-command.sh" pq-hold python3 scripts/ci/pq_chain_claim_guard.py
           bash "$PQ_OUT/run-command.sh" repository python3 scripts/ci/check_repository.py
           bash "$PQ_OUT/run-command.sh" inventory python3 scripts/refresh_distributed_source_inventory.py --check
@@ -433,7 +465,7 @@ jobs:
         run: |
           set -euo pipefail
           export TRNM_CI_RECEIPT_DIR="$PQ_OUT"
-          bash scripts/ci/prepare_pq_provider.sh
+          bash scripts/ci/prepare_pq_provider_3510_v1.sh
       - name: Record compiler, exact locked graph and formatting
         id: pq_build
         shell: bash

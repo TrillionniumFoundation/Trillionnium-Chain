@@ -1,0 +1,32 @@
+{
+  "schema": "trnm-conditional-credit-freedman-arithmetic-v1",
+  "evidence_kind": "derived-arithmetic-not-an-experiment-or-security-proof",
+  "assumptions": [
+    "predictable classical target",
+    "conditionally uniform 256-bit ticket",
+    "all W_i bounded by b",
+    "V_n <= n*b",
+    "fixed finite horizon n"
+  ],
+  "epsilon": "0.1",
+  "tail_target": "2^-128",
+  "coefficient_n_over_b": "18336.05341641241991845051371964029748082389688760995232233905518446523927983832421016043787681192901",
+  "rows": [
+    {
+      "credit_cap_b": "1",
+      "sufficient_fixed_horizon_n_for_this_coarse_bound": "18337"
+    },
+    {
+      "credit_cap_b": "1048576",
+      "sufficient_fixed_horizon_n_for_this_coarse_bound": "19226745548"
+    },
+    {
+      "credit_cap_b": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "sufficient_fixed_horizon_n_for_this_coarse_bound": "1061584966726711711884480439635461199596249896942629693776985127538354630938167066"
+    }
+  ],
+  "physical_budget_to_opportunities_proved": false,
+  "qrom_applicability_proved": false,
+  "consensus_gate_closed": false,
+  "source": "Tropp 2011 Theorem 1.1, https://arxiv.org/abs/1101.3039"
+}

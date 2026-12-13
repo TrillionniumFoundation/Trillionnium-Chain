@@ -1,0 +1,22 @@
+     Locking 17 packages to latest Rust 1.96.0 compatible versions
+ Downgrading bumpalo v3.20.3 -> v3.19.1
+      Adding codex-hepta-learning-artifacts v0.0.0 (/home/qian-qi/trnm-6e512-integration-bridge-01/hepta-private-ci/codex-rs/hepta-learning-artifacts)
+      Adding codex-hepta-types v0.0.0 (/home/qian-qi/trnm-6e512-integration-bridge-01/hepta-private-ci/codex-rs/hepta-types)
+      Adding const-oid v0.9.6
+      Adding curve25519-dalek v4.1.3 (/home/qian-qi/trnm-6e512-integration-bridge-01/hepta-private-ci/codex-rs/third_party/curve25519-dalek-4.1.3)
+      Adding der v0.7.10
+      Adding ed25519 v2.2.3
+      Adding ed25519-dalek v2.2.0
+      Adding fiat-crypto v0.2.9
+    Updating libc v0.2.184 -> v0.2.186
+      Adding pkcs8 v0.10.2
+ Downgrading rand_core v0.10.1 -> v0.6.4
+ Downgrading rustversion v1.0.23 -> v1.0.22
+      Adding signature v2.2.0
+      Adding spki v0.7.3
+ Downgrading syn v3.0.9 -> v3.0.3
+ Downgrading typenum v1.20.1 -> v1.20.0
+error: failed to download `bitflags v2.11.0`
+
+Caused by:
+  attempting to make an HTTP request, but --offline was specified

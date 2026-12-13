@@ -1,0 +1,20 @@
+{
+  "audit_recorded": true,
+  "job_id": "1a268cb3472-10ced-c9c8",
+  "stderr": {
+    "bytes_hex": "",
+    "eof": true,
+    "next_offset": 0,
+    "offset": 0,
+    "size": 0,
+    "text": ""
+  },
+  "stdout": {
+    "bytes_hex": "7b22726573756c74223a20225245434f524445445f4d455441444154415f534f555243455f4f42534552564154494f4e222c20226d657461646174615f617474656d707473223a20312c2022736f757263655f636f6d6d6974223a202231383462376636326539633165353962373836376130653531353865633135356162643762336664222c20226661696c757265223a206e756c6c2c202266696e616c5f67756172645f6572726f72223a206e756c6c2c202261727469666163745f6d616e69666573745f7772697474656e223a20747275657d0a",
+    "eof": true,
+    "next_offset": 215,
+    "offset": 0,
+    "size": 215,
+    "text": "{\"result\": \"RECORDED_METADATA_SOURCE_OBSERVATION\", \"metadata_attempts\": 1, \"source_commit\": \"184b7f62e9c1e59b7867a0e5158ec155abd7b3fd\", \"failure\": null, \"final_guard_error\": null, \"artifact_manifest_written\": true}\n"
+  }
+}

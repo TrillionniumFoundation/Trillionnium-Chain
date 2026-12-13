@@ -1,0 +1,19 @@
+{
+  "schema": "trnm-initial-work-reference-attempt-record-v1",
+  "attempt": "corrected_integer_json_output",
+  "original": {
+    "args": {
+      "cmd": "python3 -B /dev/shm/trnm-ccee9c-checkpoint-20261212/agent_notes/accepted_goodput_accounting_v2/initial_work_reference.py",
+      "yield_time_ms": 10000,
+      "max_output_tokens": 1000
+    },
+    "result": {
+      "chunk_id": "d12ec0",
+      "wall_time_seconds": 0.000027851,
+      "exit_code": 0,
+      "original_token_count": 47,
+      "output": "{\"schema\": \"trnm-initial-inflight-credit-finite-correction-v1\", \"traces_checked\": 110, \"per_resource_equalities\": 220, \"mismatches\": 0, \"old_zero_carry_formula_rejected_equalities\": 136}\n"
+    }
+  },
+  "project_native_cloud_or_prover": false
+}

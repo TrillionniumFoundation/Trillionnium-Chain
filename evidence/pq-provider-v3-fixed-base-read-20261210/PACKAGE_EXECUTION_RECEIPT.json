@@ -1,0 +1,28 @@
+{
+  "schema": "trnm-provider-v3-fixed-base-package-execution-v1",
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "evidence/pq-provider-v3-fixed-base-read-20261210/verify_baseline.py",
+    "--repo",
+    "."
+  ],
+  "cwd": "/dev/shm/chain-mldsa-provider-v3-6e512",
+  "started_utc": "2026-12-10T16:26:15.367270+00:00",
+  "finished_utc": "2026-12-10T16:26:18.070871+00:00",
+  "exit_code": 0,
+  "stdout": {
+    "path": "PACKAGE_READBACK.json",
+    "bytes": 1433,
+    "sha256": "a22b5621e1db84613ebeef1ff51269bf8279d82742c974c3c69e9cb00c109193"
+  },
+  "stderr": {
+    "path": "PACKAGE_READBACK.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_scope": "fixed 948 Git snapshot; carrier HEAD observed separately",
+  "reran_provider_or_model": false,
+  "independent_execution_attestation": false
+}

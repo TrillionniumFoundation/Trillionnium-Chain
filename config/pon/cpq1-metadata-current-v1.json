@@ -1,0 +1,603 @@
+{
+  "actual_current_trigger_path_count": 2709,
+  "additional_metadata_control_ids": [
+    "MetadataCurrentV1Controls.test_actual_receipt_adds_four_transitive_originals_to_two_top_inputs",
+    "MetadataCurrentV1Controls.test_changed_owner_provenance_or_false_as_integer_refuses",
+    "MetadataCurrentV1Controls.test_current_caller_deltas_are_exact_and_reversible",
+    "MetadataCurrentV1Controls.test_every_current_workflow_triggers_all_six_actual_metadata_inputs",
+    "MetadataCurrentV1Controls.test_hidden_historical_workflows_are_retained_only_under_owned_output",
+    "MetadataCurrentV1Controls.test_missing_transitive_input_or_wrong_removed_path_cannot_change_domain",
+    "MetadataCurrentV1Controls.test_original_metadata_execution_and_current_binding_remain_distinct",
+    "MetadataCurrentV1Controls.test_original_shared_eight_and_ten_assertions_survive_import_migration",
+    "MetadataCurrentV1Controls.test_unchanged_old_v4_profile_does_not_accept_current_owner"
+  ],
+  "baseline_commit": "06b35d4a68612b8a863aa3b92ebbb1a5c63dfc3d",
+  "baseline_tree": "8c55f104a4482a3526ff8b4eced6c64907412429",
+  "code_deltas": {
+    "scripts/ci/check_cpq1_provider_interop_v4.py": {
+      "baseline_sha256": "018ba0ad90506e7cdb7c1208f7b350fe22258396f5decb6a57768e8be0693e58",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        },
+        {
+          "after": "\"original_cpq_commands_replaced\": 0, \"historical_359_evidence_transferred\": False,\n            \"metadata_binding\": profile[\"current_metadata_owner\"],",
+          "before": "\"original_cpq_commands_replaced\": 0, \"historical_359_evidence_transferred\": False,"
+        }
+      ],
+      "current_sha256": "1310c9bbb2baaaf8b2a3a831e263d164d64f99d17d4003abcc33eddcb74af755"
+    },
+    "scripts/ci/check_cpq1_shards_v4.py": {
+      "baseline_sha256": "bdd3963800b766e5534aeaf5ea5ac72a6d53322a7ac2213c24991708e1f3aaf3",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        },
+        {
+          "after": "def metadata_binding_matches(value, profile):\n    return (type(value) is dict\n            and migration.canonical(value) == migration.canonical(profile[\"current_metadata_owner\"]))\n\ndef validate_gate_result(log, commit, tree, profile, kind=\"head\", candidate=None, base=None):",
+          "before": "def validate_gate_result(log, commit, tree, profile, kind=\"head\", candidate=None, base=None):"
+        },
+        {
+          "after": "    require(value.get(\"current_source_owner\") == \"CPQ-V4-METADATA-CURRENT-V1\"\n            and metadata_binding_matches(value.get(\"metadata_binding\"), profile),\n            \"current metadata source owner is missing or different\")\n    migrated, provider = value.get(\"workflow_migration\"), value.get(\"provider_correspondence\")",
+          "before": "    migrated, provider = value.get(\"workflow_migration\"), value.get(\"provider_correspondence\")"
+        },
+        {
+          "after": "            and migrated.get(\"historical_359_evidence_transferred\") is False\n            and metadata_binding_matches(migrated.get(\"metadata_binding\"), profile)\n            and migrated.get(\"historical_v4_migration_accepted_new_metadata\") is False,",
+          "before": "            and migrated.get(\"historical_359_evidence_transferred\") is False,"
+        },
+        {
+          "after": "[\"python3\", \"-B\", \"scripts/ci/test_cpq1_metadata_current_v1.py\", \"-v\"]",
+          "before": "[\"python3\", \"-B\", \"scripts/ci/test_cpq1_shards_v4.py\", \"-v\"]"
+        },
+        {
+          "after": "and invocation.get(\"profile_sha256\") == migration.original_v4.PROFILE_SHA256",
+          "before": "and invocation.get(\"profile_sha256\") == migration.PROFILE_SHA256"
+        },
+        {
+          "after": "\"source_integrity_argv_migration\": \"V2-to-V3-to-V4 explicit current-owner entry only\",\n            \"metadata_binding\": profile[\"current_metadata_owner\"],\n            \"additional_original_command_argv_changes\": 0,",
+          "before": "\"source_integrity_argv_migration\": \"V2-to-V3-to-V4 explicit current-owner entry only\","
+        }
+      ],
+      "current_sha256": "65ceca8520fabce4fb220255c18fef0c96c89b31cc0c7e69a496d693f583c888"
+    },
+    "scripts/ci/cpq1_provider_current_gate_v4.py": {
+      "baseline_sha256": "d4e4d0d216dcd1ffb6cbb1fe8c98421eb5a98baedde02ab9ec3d1bb55e6254cb",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        },
+        {
+          "after": "\"current_source_owner\": \"CPQ-V4-METADATA-CURRENT-V1\",\n            \"metadata_binding\": profile[\"current_metadata_owner\"],",
+          "before": "\"current_source_owner\": \"CPQ-V4\","
+        }
+      ],
+      "current_sha256": "660f05b6a12ef17aee640eb2f887c72ee52bf40fe794b9c6dbd0b21e91bff0f5"
+    },
+    "scripts/ci/observe_cpq1_interop_binaries_v4.py": {
+      "baseline_sha256": "5d8d7f6449ae040849f1fd10c7f0ee9faeed474aa130562761156650108de6bc",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        }
+      ],
+      "current_sha256": "f085e98b2f652bdfede0264cbe175975dc9fd35df89fcb6a63f42377d9a238d9"
+    },
+    "scripts/ci/pq_provider_wiring_3510_v1.py": {
+      "baseline_sha256": "7f7a65067a1caebcfa00ea9473693cb7b5ceaee1e853a413ae659b83fc5a66b7",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        }
+      ],
+      "current_sha256": "174fd53fe9a2d11241382d830d52fab1eaed256bbef80aa475156e74fc7aa9de"
+    },
+    "scripts/ci/run_cpq1_provider_interop_v4.py": {
+      "baseline_sha256": "c69f127da7d7b62d8838c8be8e7fca10f000aff3af4e17eb9e5bf6bb99266cba",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        }
+      ],
+      "current_sha256": "332ad3efef55b26a9b5e2419144fd02953fe205ec73293eb50b29d648c05a811"
+    },
+    "scripts/ci/run_cpq1_shard_v4.py": {
+      "baseline_sha256": "d44a89e2d4a5869d5079435c62ced4a586be8ec34bac05479ce441b432d6af96",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        }
+      ],
+      "current_sha256": "e67a5486fd2eb6b51a0c08d04813f89330b4543b278e0614ea075833d3efb5bc"
+    },
+    "scripts/ci/test_cpq1_current_gate.py": {
+      "baseline_sha256": "5e6e37fbb6696d9188f8b8087f41763460df8e291dd7fd3bc235a52daf45c508",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        }
+      ],
+      "current_sha256": "396779adec80f72da975b68fcabed9594e20dd01b3be19d6489721f4712d03d3"
+    },
+    "scripts/ci/test_pq_provider_current_ci_v4.py": {
+      "baseline_sha256": "aaad69b7a4b7c03377df13446413acfa330523218b224e9a60e6c130ec357090",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        }
+      ],
+      "current_sha256": "62b5b61f7838b410e35e33173732849f3b49c4ac75099ffedb01b9699049860f"
+    }
+  },
+  "current_control_mapping": {
+    "baseline_path": "scripts/ci/test_cpq1_shards_v4.py",
+    "delta": {
+      "baseline_sha256": "2ca4c8bc8d92481db75565faaf604582aa90dd203e8f7494bcbe537023bd5fcf",
+      "changes": [
+        {
+          "after": "import cpq1_metadata_current_v1 as migration\n",
+          "before": "import cpq1_ci_migration_v4 as migration\n"
+        },
+        {
+          "after": "b\"import cpq1_metadata_current_v1 as migration\", b\"import cpq1_ci_migration_v3 as migration\"",
+          "before": "b\"import cpq1_ci_migration_v4 as migration\", b\"import cpq1_ci_migration_v3 as migration\""
+        },
+        {
+          "after": "\"profile_sha256\": migration.original_v4.PROFILE_SHA256, \"historical_input_sha256\": self.profile[\"historical_input_sha256\"],",
+          "before": "\"profile_sha256\": migration.PROFILE_SHA256, \"historical_input_sha256\": self.profile[\"historical_input_sha256\"],"
+        },
+        {
+          "after": "class MetadataCurrentV1Controls(unittest.TestCase):\n    @classmethod\n    def setUpClass(cls):\n        cls.binding, _ = migration.load_binding(ROOT)\n        cls.profile, _ = migration.load_profile(ROOT)\n\n    def refusal(self, function, *args):\n        with self.assertRaises((ValueError, OSError, KeyError, TypeError)):\n            function(*args)\n\n    def test_actual_receipt_adds_four_transitive_originals_to_two_top_inputs(self):\n        config = json.loads(migration.read_regular(ROOT, migration.CURRENT_MUTABLE_INPUTS[0]))\n        record = config['metadata']\n        receipt = json.loads(migration.read_regular(ROOT, record['receipt_path']))\n        top = {record['gzip_path'], record['receipt_path']}\n        transitive = {row['path'] for row in receipt['original_bindings'].values()}\n        self.assertEqual((len(top), len(transitive), len(top | transitive)), (2, 4, 6))\n        self.assertEqual(set(self.binding['metadata_inputs']), top | transitive)\n        for path, row in self.binding['metadata_inputs'].items():\n            raw = migration.read_regular(ROOT, path)\n            self.assertEqual((len(raw), migration.sha(raw)), (row['bytes'], row['sha256']))\n        self.assertEqual(self.profile['source_trigger_inputs'], migration.actual_source_trigger_inputs(ROOT))\n\n    def test_unchanged_old_v4_profile_does_not_accept_current_owner(self):\n        old, raw = migration.original_v4.load_profile(ROOT)\n        self.assertEqual(migration.sha(raw), migration.original_v4.PROFILE_SHA256)\n        self.assertNotEqual(migration.PROFILE_SHA256, migration.original_v4.PROFILE_SHA256)\n        self.assertEqual(len(old['source_trigger_inputs']), 2705)\n        self.assertEqual(len(self.profile['source_trigger_inputs']), 2709)\n        self.refusal(migration.original_v4.validate_profile, self.profile)\n        self.assertEqual(set(old['source_trigger_inputs']) - set(self.profile['source_trigger_inputs']),\n                         set(self.binding['trigger_delta']['removed']))\n\n    def test_every_current_workflow_triggers_all_six_actual_metadata_inputs(self):\n        required = set(self.binding['metadata_inputs'])\n        self.assertEqual(len(required), 6)\n        filtered = 0\n        for path in self.binding['workflow_deltas']:\n            raw = migration.read_regular(ROOT, path)\n            migration.verify_trigger_domain(raw, required)\n            if migration.trigger_patterns(raw) == ['**']:\n                continue\n            filtered += 1\n            line = b'      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**\\n'\n            self.assertEqual(raw.count(line), 1)\n            for required_path in required:\n                self.refusal(migration.verify_trigger_domain, raw.replace(line, b''), [required_path])\n        self.assertEqual(filtered, 8)\n\n    def test_missing_transitive_input_or_wrong_removed_path_cannot_change_domain(self):\n        old, _ = migration.original_v4.load_profile(ROOT)\n        for key in ('added', 'removed'):\n            changed = deepcopy(self.binding)\n            changed['trigger_delta'][key].pop()\n            self.refusal(migration.trigger_successor, old['source_trigger_inputs'], changed)\n        changed = deepcopy(self.binding)\n        changed['trigger_delta']['removed'][0] = 'scripts/ci/cpq1_ci_migration_v4.py'\n        self.refusal(migration.trigger_successor, old['source_trigger_inputs'], changed)\n\n    def test_current_caller_deltas_are_exact_and_reversible(self):\n        for path, row in self.binding['code_deltas'].items():\n            raw = migration.read_regular(ROOT, path)\n            before = migration.restore_delta(raw, row)\n            self.assertEqual(migration.apply_delta(before, row), raw)\n            self.refusal(migration.restore_delta, raw + b'# undeclared caller change\\n', row)\n\n    def test_original_shared_eight_and_ten_assertions_survive_import_migration(self):\n        for path, (_, count) in migration.TESTS.items():\n            current = migration.read_regular(ROOT, path)\n            before = migration.restore_delta(current, self.binding['code_deltas'][path])\n            self.assertEqual(migration.named_tests(before), migration.named_tests(current))\n            self.assertEqual(len(migration.named_tests(current)), count)\n            self.assertEqual(migration.assertion_ast(before), migration.assertion_ast(current))\n\n    def test_original_metadata_execution_and_current_binding_remain_distinct(self):\n        observed = self.profile['current_metadata_owner']\n        self.assertEqual(observed['metadata_execution_commit'], '184b7f62e9c1e59b7867a0e5158ec155abd7b3fd')\n        self.assertEqual(observed['metadata_execution_tree'], '77b5dac8dd8d0cafdd7e95537d8573e8af837bba')\n        self.assertEqual(observed['metadata_original_job_id'], '1a268cb3472-10ced-c9c8')\n        self.assertEqual(len(self.binding['metadata_execution']['input_sha256']), 28)\n        self.assertFalse(observed['historical_metadata_execution_transferred'])\n        self.assertFalse(observed['native_executed_by_metadata_check'])\n        self.assertNotEqual(observed['metadata_execution_commit'], migration.MIGRATION_BASE_COMMIT)\n\n    def test_changed_owner_provenance_or_false_as_integer_refuses(self):\n        for key, value in (('metadata_execution_commit', '1' * 40),\n                           ('metadata_original_job_id', 'ordinary-other-job'),\n                           ('historical_metadata_execution_transferred', 0)):\n            changed = deepcopy(self.profile)\n            changed['current_metadata_owner'][key] = value\n            self.refusal(migration.validate_profile, changed)\n        owner = self.profile['current_metadata_owner']\n        self.assertTrue(reader.metadata_binding_matches(owner, self.profile))\n        for key in ('historical_metadata_execution_transferred', 'native_executed_by_metadata_check'):\n            for value in (0, 0.0, True, None, 'false'):\n                changed = deepcopy(owner); changed[key] = value\n                self.assertFalse(reader.metadata_binding_matches(changed, self.profile))\n        for changed in (None, [], {**owner, 'unreviewed': False}):\n            self.assertFalse(reader.metadata_binding_matches(changed, self.profile))\n        changed = deepcopy(owner); del changed['native_executed_by_metadata_check']\n        self.assertFalse(reader.metadata_binding_matches(changed, self.profile))\n\n    def test_hidden_historical_workflows_are_retained_only_under_owned_output(self):\n        raw = migration.read_regular(ROOT, '.github/workflows/cpq1-full-content.yml').decode()\n        clause = ('          path: ${{ runner.temp }}/cpq1-full-content-v4/\\n'\n                  '          include-hidden-files: true\\n'\n                  '          if-no-files-found: error\\n')\n        self.assertEqual(raw.count(clause), 1)\n        self.assertEqual(raw.count('include-hidden-files:'), 1)\n        names = set(self.profile['historical_input_sha256'])\n        self.assertEqual(len(names), 27)\n        hidden = {p for p in names if any(part.startswith('.') for part in p.split('/'))}\n        self.assertEqual(hidden, {p for p in names if p.startswith('.github/workflows/')})\n        self.assertTrue(hidden)\n        self.assertFalse(any('.git' in p.split('/') or '.env' in p.split('/') for p in names))\n        reader_source = migration.read_regular(ROOT, reader.SELF)\n        self.assertIn(b'historical-controls/historical-source/', reader_source)\n        self.assertIn(b'\"historical source snapshot differs\"', reader_source)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+          "before": "if __name__ == \"__main__\":\n    unittest.main()\n"
+        }
+      ],
+      "current_sha256": "d077c6402d45eb255e39a41b855fc53d563d0b993b9041f8a828974f39217557"
+    }
+  },
+  "current_controls": {
+    "named_test_ids": [
+      "CurrentProviderV4Controls.test_all_nine_current_workflows_keep_twelve_declared_calls",
+      "CurrentProviderV4Controls.test_binary_header_and_dynamic_provider_refusals_are_metadata_only",
+      "CurrentProviderV4Controls.test_binary_metadata_requires_explicit_target_and_actual_source_package",
+      "CurrentProviderV4Controls.test_binary_observation_stages_do_not_expand_original_command_denominator",
+      "CurrentProviderV4Controls.test_historical_named_controls_require_all_registered_started_successful",
+      "CurrentProviderV4Controls.test_historical_owner_and_scope_cannot_fill_current_native_matrix",
+      "CurrentProviderV4Controls.test_merge_source_receipts_require_actual_distinct_relation",
+      "CurrentProviderV4Controls.test_new_interop_workflow_is_a_fixed_source_input",
+      "CurrentProviderV4Controls.test_new_lane_covers_actual_preserved_maps_and_native_inputs",
+      "CurrentProviderV4Controls.test_ordinary_interop_requires_one_actual_named_test_not_compilation",
+      "CurrentProviderV4Controls.test_original_provider_and_reviewed_two_literal_candidate_are_distinct",
+      "CurrentProviderV4Controls.test_original_three_missing_provider_triggers_and_new_lane_cover_all_inputs",
+      "CurrentProviderV4Controls.test_provider_359_artifacts_do_not_satisfy_current_3510_reader",
+      "CurrentProviderV4Controls.test_separate_additional_budget_does_not_expand_existing_jobs",
+      "CurrentProviderV4Controls.test_separate_interop_artifact_matrix_is_not_original_cpq_matrix",
+      "CurrentProviderV4Controls.test_unfiltered_pr_and_explicit_paths_remain_distinct",
+      "MetadataCurrentV1Controls.test_actual_receipt_adds_four_transitive_originals_to_two_top_inputs",
+      "MetadataCurrentV1Controls.test_changed_owner_provenance_or_false_as_integer_refuses",
+      "MetadataCurrentV1Controls.test_current_caller_deltas_are_exact_and_reversible",
+      "MetadataCurrentV1Controls.test_every_current_workflow_triggers_all_six_actual_metadata_inputs",
+      "MetadataCurrentV1Controls.test_hidden_historical_workflows_are_retained_only_under_owned_output",
+      "MetadataCurrentV1Controls.test_missing_transitive_input_or_wrong_removed_path_cannot_change_domain",
+      "MetadataCurrentV1Controls.test_original_metadata_execution_and_current_binding_remain_distinct",
+      "MetadataCurrentV1Controls.test_original_shared_eight_and_ten_assertions_survive_import_migration",
+      "MetadataCurrentV1Controls.test_unchanged_old_v4_profile_does_not_accept_current_owner",
+      "ShardV4Controls.test_absent_or_repeated_transformations_refuse",
+      "ShardV4Controls.test_actual0238_original_command_roster_is_preserved",
+      "ShardV4Controls.test_all_bound_inputs_trigger_all_nine_workflows",
+      "ShardV4Controls.test_all_nine_workflows_have_exact_reversible_transformations",
+      "ShardV4Controls.test_cancelled_running_failed_and_boolean_exit_receipts_refuse",
+      "ShardV4Controls.test_compile_only_and_missing_cargo_harnesses_do_not_pass",
+      "ShardV4Controls.test_complete_receipt_requires_real_before_after_and_full_log",
+      "ShardV4Controls.test_complete_shard_summary_requires_all_its_original_labels",
+      "ShardV4Controls.test_distinct_current_provider_record_cannot_fill_another_shard",
+      "ShardV4Controls.test_duplicate_json_and_nonfinite_values_refuse",
+      "ShardV4Controls.test_duplicate_missing_and_reassigned_command_is_refused",
+      "ShardV4Controls.test_every_original_label_has_exactly_one_shard_owner",
+      "ShardV4Controls.test_exact_2_by_5_artifact_inventory_is_required",
+      "ShardV4Controls.test_fixed_profile_is_an_explicit_hold_scope",
+      "ShardV4Controls.test_head_and_ordered_merge_owners_remain_distinct",
+      "ShardV4Controls.test_matrix_cancellation_cannot_be_backfilled_by_old_success",
+      "ShardV4Controls.test_native_args_and_original_quality_scope_cannot_change",
+      "ShardV4Controls.test_noncanonical_oversized_and_symlink_artifact_members_refuse",
+      "ShardV4Controls.test_only_current_source_entry_has_an_explicit_argv_migration",
+      "ShardV4Controls.test_original_cancellation_and_new_budget_are_not_relabelled",
+      "ShardV4Controls.test_original_v2_gate_profile_and_13_controls_are_frozen",
+      "ShardV4Controls.test_partial_source_guard_cannot_replace_complete_v3_and_v4",
+      "ShardV4Controls.test_provider_metadata_never_becomes_native_or_production_qualification",
+      "ShardV4Controls.test_provider_requires_original_archive_smoke_and_five_inputs",
+      "ShardV4Controls.test_provider_upgrade_and_qualification_are_separate",
+      "ShardV4Controls.test_runner_requires_all_seven_provider_exports_and_actual_architecture",
+      "ShardV4Controls.test_runner_temp_is_resolved_in_a_run_step_not_job_env",
+      "ShardV4Controls.test_source_and_merge_observations_cannot_replace_head_receipts",
+      "ShardV4Controls.test_target_inside_source_and_changed_compiler_flags_refuse",
+      "ShardV4Controls.test_two_existing_control_imports_preserve_every_other_byte_and_id",
+      "ShardV4Controls.test_unittest_skips_and_missing_named_controls_refuse",
+      "ShardV4Controls.test_wrong_run_attempt_architecture_or_argv_refuses"
+    ],
+    "path": "scripts/ci/test_cpq1_metadata_current_v1.py",
+    "sha256": "d077c6402d45eb255e39a41b855fc53d563d0b993b9041f8a828974f39217557"
+  },
+  "current_trigger_domain_sha256": "5c651b3a3db68c56b8db709578c19f066a89845edc9cbe79a4b937ae1e748264",
+  "historical_metadata_execution_transferred": false,
+  "independent_upload_fix": {
+    "historical_source_paths": 27,
+    "include_hidden_files": true,
+    "reader_source_hash_requirement_preserved": true,
+    "scope": "${{ runner.temp }}/cpq1-full-content-v4/"
+  },
+  "metadata_execution": {
+    "input_sha256": {
+      "trillionnium/Cargo.lock": "97ff9661eb8b3285221cecd698dcd41faddc32234b230a6c8ed15028df42446c",
+      "trillionnium/Cargo.toml": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a",
+      "trillionnium/crates/trnm-audit-events/Cargo.toml": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81",
+      "trillionnium/crates/trnm-bench/Cargo.toml": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3",
+      "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c",
+      "trillionnium/crates/trnm-checkpoint-types/Cargo.toml": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15",
+      "trillionnium/crates/trnm-control-plane/Cargo.toml": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf",
+      "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209",
+      "trillionnium/crates/trnm-data-availability/Cargo.toml": "a0d0547a16c8777db71f8e774c9e9c35fc791c9f906614a76ad13c2dd204d706",
+      "trillionnium/crates/trnm-escrow-vault/Cargo.toml": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e",
+      "trillionnium/crates/trnm-executor/Cargo.toml": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3",
+      "trillionnium/crates/trnm-governance-guard/Cargo.toml": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf",
+      "trillionnium/crates/trnm-mempool/Cargo.toml": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624",
+      "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": "4effdcd78b3f1928075c42b6603050dc11d9d234cf95f8f3f0baac09a78e754d",
+      "trillionnium/crates/trnm-oracle/Cargo.toml": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004",
+      "trillionnium/crates/trnm-peer-lease/Cargo.toml": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f",
+      "trillionnium/crates/trnm-pon-node/Cargo.toml": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+      "trillionnium/crates/trnm-protocol/Cargo.toml": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90",
+      "trillionnium/crates/trnm-release-bundle/Cargo.toml": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e",
+      "trillionnium/crates/trnm-research-protocol/Cargo.toml": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b",
+      "trillionnium/crates/trnm-service-settlement/Cargo.toml": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e",
+      "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986",
+      "trillionnium/crates/trnm-state-import/Cargo.toml": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04",
+      "trillionnium/crates/trnm-task-kernel/Cargo.toml": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738",
+      "trillionnium/crates/trnm-transport/Cargo.toml": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7",
+      "trillionnium/crates/trnm-types/Cargo.toml": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538",
+      "trillionnium/crates/trnm-verification-profiles/Cargo.toml": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155",
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml": "e1b14fd7b321e47f46e61ce1ac229a62720370b1b022d8017a1f16d88629105f"
+    },
+    "job_id": "1a268cb3472-10ced-c9c8",
+    "source_commit": "184b7f62e9c1e59b7867a0e5158ec155abd7b3fd",
+    "source_tree": "77b5dac8dd8d0cafdd7e95537d8573e8af837bba"
+  },
+  "metadata_inputs": {
+    "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/metadata-correspondence.receipt.json": {
+      "bytes": 6781,
+      "git_blob": "ad7ba908e00d726f0552d441b5f774e6ae42d872",
+      "sha256": "885be571a316cbe8fe35150e4be6d6b44e4f789d7c567b694d38451ba790ed93"
+    },
+    "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/SOURCE_BEFORE.json": {
+      "bytes": 4361,
+      "git_blob": "89eb9bd0d49302aba27982c47ee5d45a63a1dfad",
+      "sha256": "d186ff85a817eea48a95106a8857ac901c30b24148b9cd8cffe4446bba60d6dd"
+    },
+    "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/metadata.json.gz": {
+      "bytes": 53095,
+      "git_blob": "e0a9c73fb608c040148c41f178bc495819307529",
+      "sha256": "0df31597a4ad56ac9ec9229f19ce0e4d6b3a18394658d8486f9f60cf389e88d2"
+    },
+    "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/native-default-filtered-metadata.receipt.json": {
+      "bytes": 1102,
+      "git_blob": "d7e0785d73e71c112a5915a04d3d77426423d0df",
+      "sha256": "5c867b0728ae5cd800f9d19218dd1a6ec92c80c561af587337cac24839456e56"
+    },
+    "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/runtime/h-launch.original-payload.json": {
+      "bytes": 2066,
+      "git_blob": "1add3f094a34c2664bc777bf24a14f5f295d2810",
+      "sha256": "d681ab66f030437d75582abfaca30880328cfe6f31f8a4be233d1326c95b2ffa"
+    },
+    "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/runtime/h-terminal.original-payload.json": {
+      "bytes": 730,
+      "git_blob": "6c9d79c2dbab9e10fad5d47678c71447fbe9db47",
+      "sha256": "16f1b763eaae209f8addfee38ebad6666ba4d6d06ebf23d2ee570c2d3ba591c1"
+    }
+  },
+  "metadata_record": {
+    "gzip_path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/metadata.json.gz",
+    "gzip_sha256": "0df31597a4ad56ac9ec9229f19ce0e4d6b3a18394658d8486f9f60cf389e88d2",
+    "platform": "mac",
+    "raw_bytes": 701663,
+    "raw_sha256": "447a8394711a47f3fdef7cc9d49f59a3fdc6dc8826570795ddb4b61392349ad8",
+    "receipt_path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/metadata-correspondence.receipt.json",
+    "receipt_sha256": "885be571a316cbe8fe35150e4be6d6b44e4f789d7c567b694d38451ba790ed93",
+    "target": "aarch64-apple-darwin"
+  },
+  "original_bindings": {
+    "argv": {
+      "json_pointer": "/argv",
+      "path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/native-default-filtered-metadata.receipt.json",
+      "sha256": "5c867b0728ae5cd800f9d19218dd1a6ec92c80c561af587337cac24839456e56"
+    },
+    "cwd": {
+      "json_pointer": "/cwd",
+      "path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/native-default-filtered-metadata.receipt.json",
+      "sha256": "5c867b0728ae5cd800f9d19218dd1a6ec92c80c561af587337cac24839456e56"
+    },
+    "exit_code": {
+      "json_pointer": "/exit_code",
+      "path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/native-default-filtered-metadata.receipt.json",
+      "sha256": "5c867b0728ae5cd800f9d19218dd1a6ec92c80c561af587337cac24839456e56"
+    },
+    "job_id": {
+      "json_pointer": "/job_id",
+      "path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/runtime/h-terminal.original-payload.json",
+      "sha256": "16f1b763eaae209f8addfee38ebad6666ba4d6d06ebf23d2ee570c2d3ba591c1"
+    },
+    "metadata_sha256": {
+      "json_pointer": "/stdout/sha256",
+      "path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/native-default-filtered-metadata.receipt.json",
+      "sha256": "5c867b0728ae5cd800f9d19218dd1a6ec92c80c561af587337cac24839456e56"
+    },
+    "platform": {
+      "json_pointer": "/job/host",
+      "path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/runtime/h-launch.original-payload.json",
+      "sha256": "d681ab66f030437d75582abfaca30880328cfe6f31f8a4be233d1326c95b2ffa"
+    },
+    "source_commit": {
+      "json_pointer": "/source_commit",
+      "path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/SOURCE_BEFORE.json",
+      "sha256": "d186ff85a817eea48a95106a8857ac901c30b24148b9cd8cffe4446bba60d6dd"
+    },
+    "source_root": {
+      "json_pointer": "/source_root",
+      "path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/SOURCE_BEFORE.json",
+      "sha256": "d186ff85a817eea48a95106a8857ac901c30b24148b9cd8cffe4446bba60d6dd"
+    },
+    "source_tree": {
+      "json_pointer": "/source_tree",
+      "path": "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/SOURCE_BEFORE.json",
+      "sha256": "d186ff85a817eea48a95106a8857ac901c30b24148b9cd8cffe4446bba60d6dd"
+    }
+  },
+  "original_control_ids": [
+    "CurrentProviderV4Controls.test_all_nine_current_workflows_keep_twelve_declared_calls",
+    "CurrentProviderV4Controls.test_binary_header_and_dynamic_provider_refusals_are_metadata_only",
+    "CurrentProviderV4Controls.test_binary_metadata_requires_explicit_target_and_actual_source_package",
+    "CurrentProviderV4Controls.test_binary_observation_stages_do_not_expand_original_command_denominator",
+    "CurrentProviderV4Controls.test_historical_named_controls_require_all_registered_started_successful",
+    "CurrentProviderV4Controls.test_historical_owner_and_scope_cannot_fill_current_native_matrix",
+    "CurrentProviderV4Controls.test_merge_source_receipts_require_actual_distinct_relation",
+    "CurrentProviderV4Controls.test_new_interop_workflow_is_a_fixed_source_input",
+    "CurrentProviderV4Controls.test_new_lane_covers_actual_preserved_maps_and_native_inputs",
+    "CurrentProviderV4Controls.test_ordinary_interop_requires_one_actual_named_test_not_compilation",
+    "CurrentProviderV4Controls.test_original_provider_and_reviewed_two_literal_candidate_are_distinct",
+    "CurrentProviderV4Controls.test_original_three_missing_provider_triggers_and_new_lane_cover_all_inputs",
+    "CurrentProviderV4Controls.test_provider_359_artifacts_do_not_satisfy_current_3510_reader",
+    "CurrentProviderV4Controls.test_separate_additional_budget_does_not_expand_existing_jobs",
+    "CurrentProviderV4Controls.test_separate_interop_artifact_matrix_is_not_original_cpq_matrix",
+    "CurrentProviderV4Controls.test_unfiltered_pr_and_explicit_paths_remain_distinct",
+    "ShardV4Controls.test_absent_or_repeated_transformations_refuse",
+    "ShardV4Controls.test_actual0238_original_command_roster_is_preserved",
+    "ShardV4Controls.test_all_bound_inputs_trigger_all_nine_workflows",
+    "ShardV4Controls.test_all_nine_workflows_have_exact_reversible_transformations",
+    "ShardV4Controls.test_cancelled_running_failed_and_boolean_exit_receipts_refuse",
+    "ShardV4Controls.test_compile_only_and_missing_cargo_harnesses_do_not_pass",
+    "ShardV4Controls.test_complete_receipt_requires_real_before_after_and_full_log",
+    "ShardV4Controls.test_complete_shard_summary_requires_all_its_original_labels",
+    "ShardV4Controls.test_distinct_current_provider_record_cannot_fill_another_shard",
+    "ShardV4Controls.test_duplicate_json_and_nonfinite_values_refuse",
+    "ShardV4Controls.test_duplicate_missing_and_reassigned_command_is_refused",
+    "ShardV4Controls.test_every_original_label_has_exactly_one_shard_owner",
+    "ShardV4Controls.test_exact_2_by_5_artifact_inventory_is_required",
+    "ShardV4Controls.test_fixed_profile_is_an_explicit_hold_scope",
+    "ShardV4Controls.test_head_and_ordered_merge_owners_remain_distinct",
+    "ShardV4Controls.test_matrix_cancellation_cannot_be_backfilled_by_old_success",
+    "ShardV4Controls.test_native_args_and_original_quality_scope_cannot_change",
+    "ShardV4Controls.test_noncanonical_oversized_and_symlink_artifact_members_refuse",
+    "ShardV4Controls.test_only_current_source_entry_has_an_explicit_argv_migration",
+    "ShardV4Controls.test_original_cancellation_and_new_budget_are_not_relabelled",
+    "ShardV4Controls.test_original_v2_gate_profile_and_13_controls_are_frozen",
+    "ShardV4Controls.test_partial_source_guard_cannot_replace_complete_v3_and_v4",
+    "ShardV4Controls.test_provider_metadata_never_becomes_native_or_production_qualification",
+    "ShardV4Controls.test_provider_requires_original_archive_smoke_and_five_inputs",
+    "ShardV4Controls.test_provider_upgrade_and_qualification_are_separate",
+    "ShardV4Controls.test_runner_requires_all_seven_provider_exports_and_actual_architecture",
+    "ShardV4Controls.test_runner_temp_is_resolved_in_a_run_step_not_job_env",
+    "ShardV4Controls.test_source_and_merge_observations_cannot_replace_head_receipts",
+    "ShardV4Controls.test_target_inside_source_and_changed_compiler_flags_refuse",
+    "ShardV4Controls.test_two_existing_control_imports_preserve_every_other_byte_and_id",
+    "ShardV4Controls.test_unittest_skips_and_missing_named_controls_refuse",
+    "ShardV4Controls.test_wrong_run_attempt_architecture_or_argv_refuses"
+  ],
+  "original_main_commands_changed": 0,
+  "original_v4_profile_sha256": "5c21e8cfcdb1e9713f1f58185a261b9453316afbb6b1e693a6a563415da8aefe",
+  "preserved_b_source": {
+    "config/pon/cpq1-orchestration-v4.json": {
+      "bytes": 616897,
+      "git_blob": "503d80737a875ecf4799c4c876d8c8a7fe7ed336",
+      "sha256": "5c21e8cfcdb1e9713f1f58185a261b9453316afbb6b1e693a6a563415da8aefe"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/metadata-correspondence.receipt.json": {
+      "bytes": 6816,
+      "git_blob": "3a3a61ef5851e4ccee6c29dfc63b6db975f6fc1e",
+      "sha256": "3f3e393bd0ad9c2565e0ea9cf6fe0a41c4e8ef504d1a0a19a0c221f81de0c1d4"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/metadata-job05-terminal.original-payload.json": {
+      "bytes": 734,
+      "git_blob": "8a3cfaa900c27078b05eb2ce0ea836560325a85b",
+      "sha256": "ea9f291393fb6c43bcc00e3f72816d6864888f4c7edce3c597066659eb20e953"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/metadata-source-inputs.original.json": {
+      "bytes": 3742,
+      "git_blob": "0c5abb50298ab27958654bb45a4ffad3b8b3899d",
+      "sha256": "6a0d862fe025e796801ede4d101e35f0da84e9cd7264af4c11b3d8beb428195c"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/native-metadata-locked.original.receipt.json": {
+      "bytes": 1051,
+      "git_blob": "a5ff37cf300fd85dd8bffd2da555922c7dc08159",
+      "sha256": "a24af6bd8ef472c1d1384c448ad01734dfb38acc177cddbf5380cb981a5b2021"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/native-metadata.original.json.gz": {
+      "bytes": 53037,
+      "git_blob": "93801a77d7c8170928f504f6522b1d7fbbbc67cb",
+      "sha256": "7c734cc153df89196526defe2655ab596ddb0f7e0b191175a653439c7b898842"
+    },
+    "scripts/ci/cpq1_ci_migration_v4.py": {
+      "bytes": 27178,
+      "git_blob": "d96389f71bd30506c4230e2ecc943382df508c6e",
+      "sha256": "06fc87f4fd21ab97a138c96bdb9bf25ce5e579cf013e64786f0ecefbc8cd7e2a"
+    },
+    "scripts/ci/cpq1_historical_controls_worker_v4.py": {
+      "bytes": 6063,
+      "git_blob": "b85197704b8fc8b1f008524a1afdee4a05191885",
+      "sha256": "45032acb639aa8578a0856d1862d3a9dacbbb0363044a82c636a1302bb062396"
+    },
+    "scripts/ci/prepare_pq_provider_3510_v1.sh": {
+      "bytes": 8111,
+      "git_blob": "9e546c5def49509c341991bf8a00db044fbea16b",
+      "sha256": "ca071784947ae74e71f75383bfad645feddab9b33d6ba2add54ad92da1fc38f7"
+    },
+    "scripts/ci/run_cpq1_historical_controls_v4.py": {
+      "bytes": 7094,
+      "git_blob": "38e86a29f1913b6dee26bba3f9c1e20b8bda8cd9",
+      "sha256": "0523824d133db1e8f89be16312a4d90d12f3e7f99e27acf8182c6f87f50bcade"
+    },
+    "scripts/ci/test_cpq1_shards_v4.py": {
+      "bytes": 31936,
+      "git_blob": "c64597a9caef3db18aa1ecef2cfa3c48bbc9b4f2",
+      "sha256": "2ca4c8bc8d92481db75565faaf604582aa90dd203e8f7494bcbe537023bd5fcf"
+    }
+  },
+  "qualification": {
+    "historical_359_evidence_transferred": false,
+    "native_profile_qualification_granted": false,
+    "old_cancelled_run_relabelled_pass": false,
+    "old_native_evidence_transferred_to_current_commit": false,
+    "openssl_3510_rust_interop_qualified_by_metadata": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "resource_limits": {
+    "cpq_aggregate_timeout_minutes": 10,
+    "cpq_shards": 10,
+    "cpq_timeout_minutes_per_shard": 40,
+    "separate_interop_aggregate_timeout_minutes": 10,
+    "separate_interop_cells": 4,
+    "separate_interop_timeout_minutes_per_cell": 20
+  },
+  "retained_original_native_commands_per_arch": 21,
+  "schema": "trnm-cpq1-metadata-current-binding-v1",
+  "status": "HOLD",
+  "trigger_delta": {
+    "added": [
+      "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/metadata-correspondence.receipt.json",
+      "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/SOURCE_BEFORE.json",
+      "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/metadata.json.gz",
+      "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/original/native-default-filtered-metadata.receipt.json",
+      "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/runtime/h-launch.original-payload.json",
+      "evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/runtime/h-terminal.original-payload.json"
+    ],
+    "removed": [
+      "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/metadata-correspondence.receipt.json",
+      "evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/native-metadata.original.json.gz"
+    ]
+  },
+  "workflow_deltas": {
+    ".github/workflows/cpq1-full-content.yml": {
+      "baseline_sha256": "07b04788f138e9933850b65c02dff67eedd43d8be5b1652c945b46466a989bca",
+      "changes": [
+        {
+          "after": "    paths:\n      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**\n      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**\n",
+          "before": "    paths:\n"
+        },
+        {
+          "after": "-- python3 -B scripts/ci/test_cpq1_metadata_current_v1.py -v\n",
+          "before": "-- python3 -B scripts/ci/test_cpq1_shards_v4.py -v\n"
+        },
+        {
+          "after": "          path: ${{ runner.temp }}/cpq1-full-content-v4/\n          include-hidden-files: true\n          if-no-files-found: error\n",
+          "before": "          path: ${{ runner.temp }}/cpq1-full-content-v4/\n          if-no-files-found: error\n"
+        }
+      ],
+      "current_sha256": "f8e9ea8a2346afae53ac75cf69c57cc582741dd6f68b6eca67bc9b90456dc479"
+    },
+    ".github/workflows/pon-baseline-diagnostic-readback.yml": {
+      "baseline_sha256": "124f5a36d720492f684963d03ef6faebd2eabe471ef59bb7bd323b5c362822f6",
+      "changes": [
+        {
+          "after": "    paths:\n      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**\n      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**\n      - config/pon/cpq1-metadata-current-v1.json\n      - scripts/ci/cpq1_metadata_current_v1.py\n      - scripts/ci/test_cpq1_metadata_current_v1.py\n",
+          "before": "    paths:\n"
+        }
+      ],
+      "current_sha256": "efd57272038f631a8373720f54f9b019a1f496cb4bd5c0c6931cf8df08bcd68f"
+    },
+    ".github/workflows/pon-branch-encoding-acceptance.yml": {
+      "baseline_sha256": "be403b57d8168815e5fb610f567895463125865f45c67255481a2b43ef3dff8d",
+      "changes": [
+        {
+          "after": "    paths:\n      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**\n      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**\n      - config/pon/cpq1-metadata-current-v1.json\n      - scripts/ci/cpq1_metadata_current_v1.py\n      - scripts/ci/test_cpq1_metadata_current_v1.py\n      - trillionnium/Cargo.lock\n      - trillionnium/Cargo.toml\n      - trillionnium/crates/trnm-audit-events/Cargo.toml\n      - trillionnium/crates/trnm-bench/Cargo.toml\n      - trillionnium/crates/trnm-checkpoint-store/Cargo.toml\n      - trillionnium/crates/trnm-checkpoint-types/Cargo.toml\n      - trillionnium/crates/trnm-control-plane/Cargo.toml\n      - trillionnium/crates/trnm-crypto-primitives/Cargo.toml\n      - trillionnium/crates/trnm-data-availability/Cargo.toml\n      - trillionnium/crates/trnm-escrow-vault/Cargo.toml\n      - trillionnium/crates/trnm-executor/Cargo.toml\n      - trillionnium/crates/trnm-governance-guard/Cargo.toml\n      - trillionnium/crates/trnm-mempool/Cargo.toml\n      - trillionnium/crates/trnm-mvcc-fee/Cargo.toml\n      - trillionnium/crates/trnm-oracle/Cargo.toml\n      - trillionnium/crates/trnm-peer-lease/Cargo.toml\n      - trillionnium/crates/trnm-pon-node/Cargo.toml\n      - trillionnium/crates/trnm-protocol/Cargo.toml\n      - trillionnium/crates/trnm-release-bundle/Cargo.toml\n      - trillionnium/crates/trnm-research-protocol/Cargo.toml\n      - trillionnium/crates/trnm-service-settlement/Cargo.toml\n      - trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml\n      - trillionnium/crates/trnm-state-import/Cargo.toml\n      - trillionnium/crates/trnm-task-kernel/Cargo.toml\n      - trillionnium/crates/trnm-transport/Cargo.toml\n      - trillionnium/crates/trnm-types/Cargo.toml\n      - trillionnium/crates/trnm-verification-profiles/Cargo.toml\n      - trillionnium/crates/trnm-worker-agent/Cargo.toml\n",
+          "before": "    paths:\n"
+        }
+      ],
+      "current_sha256": "e550dca780847f36c94933776519aef4309c848badcdd3eb041fa114e40f0072"
+    },
+    ".github/workflows/pon-original-workspace-large-state-cpu.yml": {
+      "baseline_sha256": "c467231b5c899ccf12160391a402d2d0b697c71fa468c25b31c5d88defd9b7b3",
+      "changes": [],
+      "current_sha256": "c467231b5c899ccf12160391a402d2d0b697c71fa468c25b31c5d88defd9b7b3"
+    },
+    ".github/workflows/pon-pq-provider-interop-v4.yml": {
+      "baseline_sha256": "51f6b2e321826a672e163ecadc10a7c56f30115e9f2c794440bb7dc47c9e0353",
+      "changes": [
+        {
+          "after": "    paths:\n      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**\n",
+          "before": "    paths:\n"
+        }
+      ],
+      "current_sha256": "c2c706740d46c294af267c47fecd934c16628597db6ee70a1028807b6b883179"
+    },
+    ".github/workflows/pon-pq-system-continuation.yml": {
+      "baseline_sha256": "51556d25f236ff95973c51eab7d49472f99d6c5f21f688cfe842a53fcd3b089c",
+      "changes": [
+        {
+          "after": "    paths:\n      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**\n      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**\n",
+          "before": "    paths:\n"
+        }
+      ],
+      "current_sha256": "750b4f7236676e986601d21437896cc0584a662d3251caeaf6800f5c711b3f16"
+    },
+    ".github/workflows/pon-recent-batch-acceptance.yml": {
+      "baseline_sha256": "335ca805edef279bf2344c6b76d29bab6f4efee8729a95ddb85994d0cb253d59",
+      "changes": [
+        {
+          "after": "    paths:\n      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**\n      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**\n      - config/pon/cpq1-metadata-current-v1.json\n      - scripts/ci/cpq1_metadata_current_v1.py\n      - scripts/ci/test_cpq1_metadata_current_v1.py\n      - trillionnium/Cargo.lock\n      - trillionnium/Cargo.toml\n      - trillionnium/crates/trnm-audit-events/Cargo.toml\n      - trillionnium/crates/trnm-bench/Cargo.toml\n      - trillionnium/crates/trnm-checkpoint-store/Cargo.toml\n      - trillionnium/crates/trnm-checkpoint-types/Cargo.toml\n      - trillionnium/crates/trnm-control-plane/Cargo.toml\n      - trillionnium/crates/trnm-crypto-primitives/Cargo.toml\n      - trillionnium/crates/trnm-data-availability/Cargo.toml\n      - trillionnium/crates/trnm-escrow-vault/Cargo.toml\n      - trillionnium/crates/trnm-executor/Cargo.toml\n      - trillionnium/crates/trnm-governance-guard/Cargo.toml\n      - trillionnium/crates/trnm-mempool/Cargo.toml\n      - trillionnium/crates/trnm-mvcc-fee/Cargo.toml\n      - trillionnium/crates/trnm-oracle/Cargo.toml\n      - trillionnium/crates/trnm-peer-lease/Cargo.toml\n      - trillionnium/crates/trnm-pon-node/Cargo.toml\n      - trillionnium/crates/trnm-protocol/Cargo.toml\n      - trillionnium/crates/trnm-release-bundle/Cargo.toml\n      - trillionnium/crates/trnm-research-protocol/Cargo.toml\n      - trillionnium/crates/trnm-service-settlement/Cargo.toml\n      - trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml\n      - trillionnium/crates/trnm-state-import/Cargo.toml\n      - trillionnium/crates/trnm-task-kernel/Cargo.toml\n      - trillionnium/crates/trnm-transport/Cargo.toml\n      - trillionnium/crates/trnm-types/Cargo.toml\n      - trillionnium/crates/trnm-verification-profiles/Cargo.toml\n      - trillionnium/crates/trnm-worker-agent/Cargo.toml\n",
+          "before": "    paths:\n"
+        }
+      ],
+      "current_sha256": "cf37234e48576fd31cb5ace12f73dbd316b21257949cce87a83893689b3b456b"
+    },
+    ".github/workflows/pon-throughput-evidence.yml": {
+      "baseline_sha256": "89850ed9c8904e03637ba282f3a12bb08fb21eabe775e9b6972a852b396c0afe",
+      "changes": [
+        {
+          "after": "    paths:\n      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**\n      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**\n",
+          "before": "    paths:\n"
+        }
+      ],
+      "current_sha256": "7d84460929609eaf5305d59cb2ec3dd8504fa2d4eac1c5fbb9c521f93c10342a"
+    },
+    ".github/workflows/pon-w1-work-security.yml": {
+      "baseline_sha256": "c986e3b8d6138d27869e454568fbd33d8b14821c6d8c39ddd6094d57521dc3a7",
+      "changes": [
+        {
+          "after": "    paths:\n      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**\n      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**\n",
+          "before": "    paths:\n"
+        }
+      ],
+      "current_sha256": "2fe83923cf445a65fca44f7c9aa23c95585ce8119a73d572040fcd1ca6a25083"
+    },
+    ".github/workflows/trnm-required-baseline.yml": {
+      "baseline_sha256": "8708ff6cac9cdae648ee76f06278edd038f1fa38ecae4e3f633416f5a2e383dc",
+      "changes": [],
+      "current_sha256": "8708ff6cac9cdae648ee76f06278edd038f1fa38ecae4e3f633416f5a2e383dc"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "base": "97fac0fd3fc37bc971be6341bfebd8cd4b070847",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_pq_lifetime_current_v2"
+  ],
+  "returncode": 1,
+  "seconds": 0.3288841600000296,
+  "change": "positive control before every negative fixture mutation"
+}

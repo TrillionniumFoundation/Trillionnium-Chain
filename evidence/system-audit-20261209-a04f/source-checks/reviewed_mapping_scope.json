@@ -1,0 +1,39 @@
+[
+  {
+    "path": "trillionnium/crates/trnm-pon-node/src/lib.rs",
+    "delta": "104-byte export-only CPU-ceiling module declaration",
+    "reconstructed_previous_pin": "b58502defcf490f6844d1e775de8cd2dc14b6ab2dbbcb0b7c078b55830fa4fdb"
+  },
+  {
+    "path": "config/pon/pq128-lifetime-budget-v1.json",
+    "unchanged_sha256": "0315e07ca2988b3b209a6fd2980ca6d9aa22a5bb3aa98b5444a041852b2f0afd"
+  },
+  {
+    "path": "config/pon/pq128-source-lock-v1.json",
+    "unchanged_sha256": "094dcae805f3872ee621d6554ab26a7a3a34c498e21be669740949ada424ccb2"
+  },
+  {
+    "path": "config/pon/pq128-lifetime-composition-v2.json",
+    "unchanged_sha256": "5b527fbd56885bf7a7cba7516a45f0f911479b0d2867d03ff5361ee3e7a8b052"
+  },
+  {
+    "path": "config/pon/joint-consensus-qualification-v1.json",
+    "unchanged_sha256": "fc54008059ea37e74bcaef9da314275c12ff82c8ebb8b23977e3c7a10165e355"
+  },
+  {
+    "path": "config/consensus-mainline.json",
+    "unchanged_sha256": "a3a703bd9fc1244f0c0190fee52b9cfae68c2a2c0008bbdf704bf0c0b03416f3"
+  },
+  {
+    "path": "config/pon/pq128-source-correspondence-current-v2.json",
+    "non_source_mapping_semantics_unchanged": true
+  },
+  {
+    "path": "config/pon/pq128-lifetime-composition-current-v3.json",
+    "non_source_mapping_semantics_unchanged": true
+  },
+  {
+    "path": "config/pon/hash-use-contract-v1.json",
+    "non_source_mapping_semantics_unchanged": true
+  }
+]

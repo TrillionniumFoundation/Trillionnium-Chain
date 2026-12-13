@@ -1,0 +1,137 @@
+{
+  "all_member_bytes_hashes_verified": true,
+  "cloud_execution_not_counted_as_model_tests": true,
+  "errors": 0,
+  "expected_and_started_unique_test_ids_equal": true,
+  "failures": 0,
+  "job_id": "1a2602c1ebb-10ced-4047",
+  "member_count": 29,
+  "members": {
+    "bootstrap-install-report.json": {
+      "bytes": 5949,
+      "sha256": "2124ad4f95b2f42820b2dffd91923ce98a2938a177497c27c5c147c4589475a1"
+    },
+    "bootstrap-payload.json": {
+      "bytes": 212,
+      "sha256": "501687598d41619cd5a260ee99cac3888c8bd5f410d2be9622595248d4387c3d"
+    },
+    "cache-extraction-validation.json": {
+      "bytes": 12183,
+      "sha256": "729474dceffc94622d7c8ed0b416cd24ce14856602d65e4ae9401db5c6794c83"
+    },
+    "environment.json": {
+      "bytes": 833,
+      "sha256": "f6bb28ba210de28506d207cfed2be52363ae68c5ef0f8b0b3d93685ede9bcc5c"
+    },
+    "exact-versions.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "exact-versions.stdout": {
+      "bytes": 3108,
+      "sha256": "ff109882e0954a041d404a61293e4672f2791b1195b9e0a96dd5a04fbd5776f6"
+    },
+    "final-cache-integrity.json": {
+      "bytes": 15095,
+      "sha256": "938ee71a8aa6c7616453ee79bdbe3b32de99aa9c3e13adc8ca383654157182ba"
+    },
+    "final-source-integrity.json": {
+      "bytes": 5340,
+      "sha256": "420c70a2798f631a16ad91eba84a57a24b628338d74ccbbb590c5d904493e896"
+    },
+    "install-report-validation.json": {
+      "bytes": 284,
+      "sha256": "3a3b19338dde3331b5b2f4958250d5b1e8ade6b54262540cc8cb385ec00afc41"
+    },
+    "install-report.json": {
+      "bytes": 724695,
+      "sha256": "a33c2e98da0bcb814fcf8a0e61e6d33f040844fa49be6c47357f885d39c48822"
+    },
+    "interpreter-end-integrity.json": {
+      "bytes": 1820,
+      "sha256": "6652504910692e0e6dae412949168708381abf970b7bf67c4a8be3d681c5ad6b"
+    },
+    "interpreter-start-integrity.json": {
+      "bytes": 1820,
+      "sha256": "6652504910692e0e6dae412949168708381abf970b7bf67c4a8be3d681c5ad6b"
+    },
+    "offline-lock-receipt.json": {
+      "bytes": 306,
+      "sha256": "1132cde7241e7e8e18e915441ce1e48e207b34a6ceee6e71808fd9f1e1528356"
+    },
+    "pip-bootstrap-version.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pip-bootstrap-version.stdout": {
+      "bytes": 5,
+      "sha256": "7ea3adf32c70e23114e337539cf80f41485e48bfeb00a34e7ca8e783e79184b6"
+    },
+    "pip-bootstrap.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pip-bootstrap.stdout": {
+      "bytes": 263,
+      "sha256": "3aa5b92da44f41af846be5bc4ad415fc2dc97582c617710a4244ee65dba52c20"
+    },
+    "pip-check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pip-check.stdout": {
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    "pip-install.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pip-install.stdout": {
+      "bytes": 11012,
+      "sha256": "61bfe28cca8d6d410078f269479aa609b54ddee68c72ddab367f9bfe874d4757"
+    },
+    "run-summary.json": {
+      "bytes": 45822,
+      "sha256": "43b54d2c2735e9f87841eb98126984b712873476160a059018ff475d99ae1f15"
+    },
+    "runtime527-actual-tests.stderr": {
+      "bytes": 12893,
+      "sha256": "cd4afef114334e26d38c800ce2c08ed9626131577f46cd39a38bc524d34910e9"
+    },
+    "runtime527-actual-tests.stdout": {
+      "bytes": 9371,
+      "sha256": "4118b66e9a5683c49dc277908a973dcc2608321cfeb252da76ca4b5d3bb5c5e1"
+    },
+    "source-capsule-receipt.json": {
+      "bytes": 5417,
+      "sha256": "a954e3f25a5aa9e39b2cbfb1f0f7ca5e0421072c8f12721acc7de75ee650b0ca"
+    },
+    "steps.json": {
+      "bytes": 34158,
+      "sha256": "2ec41c3f38b2032b387cb502af072ecacff85a0357f2c69d356b644320425689"
+    },
+    "tests-summary.json": {
+      "bytes": 9711,
+      "sha256": "ebc08f6eb8c579791c6e768e9bab79568e7081a2c2d96abc4e33e3311ac7f520"
+    },
+    "venv-create.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "venv-create.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "model_tests_scope": "32 CPU tiny normal adapter/API controls; no pretrained model download or qualification",
+  "qualification": false,
+  "raw_bundle_bytes": 1251659,
+  "raw_bundle_sha256": "7ee6dd377912481b808335a9229c253ee65eb242e0ebcc9f019cda20414b8299",
+  "schema": "trnm-runtime527-v6-independent-evidence-validation-v1",
+  "skipped": 0,
+  "source_capsule_sha256": "a9c1c161cf7c398bebe968992cbdabcaec637aa06e54190b06c2515018cd4feb",
+  "source_members_end_rehashed": 14,
+  "terminal_authoritative_success": true,
+  "tests_run": 32
+}

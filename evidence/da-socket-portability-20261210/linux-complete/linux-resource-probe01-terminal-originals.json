@@ -1,0 +1,28 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796922730327,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a260f0e050-10ced-504b\",\n  \"launch_nonce\": \"816ba0e79cfe035622113828c68c32ec\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 1055,\n      \"stored\": 1055\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a260f0e050-10ced-504b\",\n  \"stderr\": {\n    \"bytes_hex\": \"202046696c6520223c737472696e673e222c206c696e6520380a202020207072696e74286a736f6e2e64756d7073287b27736368656d61273a2764612d6c696e75782d726561646f6e6c792d7265736f757263652d70726f62652d7631272c276d616368696e65273a706c6174666f726d2e6d616368696e6528292c276c6f676963616c5f63707573273a6f732e6370755f636f756e7428292c276c6f61645f61766572616765273a6f732e6765746c6f616461766728292c276d656d6f7279273a6d656d2c27686f6d655f667265655f6279746573273a73687574696c2e6469736b5f757361676528272f686f6d652f7169616e2d716927292e667265652c27726f6f7473273a7b7374722870293a7b27657869737473273a702e69735f64697228292c276368696c6472656e273a5b782e6e616d6520666f72207820696e20702e6974657264697228295d20696620702e69735f646972282920656c7365205b5d7d20666f72207020696e20726f6f74737d2c277275737475705f746f6f6c636861696e73273a5b702e6e616d6520666f72207020696e205061746828272f686f6d652f7169616e2d71692f2e7275737475702f746f6f6c636861696e7327292e6974657264697228295d206966205061746828272f686f6d652f7169616e2d71692f2e7275737475702f746f6f6c636861696e7327292e69735f646972282920656c7365205b5d7d2929290a202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e0a53796e7461784572726f723a20756e6d617463686564202729270a\",\n    \"eof\": true,\n    \"next_offset\": 1055,\n    \"offset\": 0,\n    \"size\": 1055,\n    \"text\": \"  File \\\"<string>\\\", line 8\\n    print(json.dumps({'schema':'da-linux-readonly-resource-probe-v1','machine':platform.machine(),'logical_cpus':os.cpu_count(),'load_average':os.getloadavg(),'memory':mem,'home_free_bytes':shutil.disk_usage('/home/qian-qi').free,'roots':{str(p):{'exists':p.is_dir(),'children':[x.name for x in p.iterdir()] if p.is_dir() else []} for p in roots},'rustup_toolchains':[p.name for p in Path('/home/qian-qi/.rustup/toolchains').iterdir()] if Path('/home/qian-qi/.rustup/toolchains').is_dir() else []})))\\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^\\nSyntaxError: unmatched ')'\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+]

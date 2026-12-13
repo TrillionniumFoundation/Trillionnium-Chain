@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/trnm-6e512-integration-inputs-01/run_native_bridge.py", line 82, in main
+    build = base.run(evidence, 'cargo-test-compile', cargo + [
+        'test', '--locked', '--offline', '--test', 'source_root', '--no-run',
+        '--message-format=json'], integration, env, 600)
+  File "/home/qian-qi/trnm-6e512-integration-inputs-01/prepare_base.py", line 85, in run
+    raise RuntimeError(f'{label} failed; original stderr/receipt retained')
+RuntimeError: cargo-test-compile failed; original stderr/receipt retained

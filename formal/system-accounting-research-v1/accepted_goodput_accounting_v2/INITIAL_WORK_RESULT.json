@@ -1,0 +1,87 @@
+{
+  "PoN13_obligations_closed": 0,
+  "counterexample": {
+    "accepted_reward_rate": {
+      "denominator": 2,
+      "numerator": 1
+    },
+    "corrected_bound": {
+      "denominator": 2,
+      "numerator": 1
+    },
+    "corrected_remaining_lower": 0,
+    "end": 2,
+    "end_inflight_full_prefix": 0,
+    "full_completed_cost": 7,
+    "horizon": 2,
+    "initial_inflight_credit": 5,
+    "old_incorrect_bound": {
+      "denominator": 7,
+      "numerator": 1
+    },
+    "old_incorrect_remaining_lower": 5,
+    "start": -5,
+    "window_service": {
+      "denominator": 1,
+      "numerator": 2
+    }
+  },
+  "event_options": 10,
+  "general_proof_supplied_by_finite_examples": false,
+  "mismatches": 0,
+  "native_cloud_proof_network_execution": false,
+  "old_zero_carry_formula_rejected_equalities": 136,
+  "per_resource_equalities": 220,
+  "positive_total_cost_edge_cases": [
+    {
+      "costs": [
+        2
+      ],
+      "defined": true,
+      "ratio": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "rewards": [
+        0
+      ]
+    },
+    {
+      "costs": [
+        8
+      ],
+      "defined": true,
+      "ratio": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "rewards": [
+        1
+      ]
+    },
+    {
+      "costs": [
+        0
+      ],
+      "defined": false,
+      "ratio": null,
+      "rewards": [
+        0
+      ]
+    },
+    {
+      "costs": [
+        0
+      ],
+      "defined": false,
+      "ratio": null,
+      "rewards": [
+        1
+      ]
+    }
+  ],
+  "production_authority": false,
+  "schema": "trnm-initial-inflight-credit-finite-correction-v1",
+  "source_sha256": "8cb450c10fa6dc6dcfb759583b72d1e5c7194b67a7fac4b715f98c86f09c5afc",
+  "traces_checked": 110
+}

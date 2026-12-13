@@ -513,3 +513,5 @@ fn seed_detects_changed_source_before_caching_a_served_piece() {
 #[cfg(target_os = "linux")]
 mod source;
 mod window;
+
+mod strong_content;

@@ -1,0 +1,17 @@
+test_actual_redirect_handler_refuses_even_allowlisted_targets_without_followup_get (__main__.AcquisitionControls.test_actual_redirect_handler_refuses_even_allowlisted_targets_without_followup_get) ... ok
+test_both_descriptor_hash_guards_reject_aliases_and_size_mismatch (__main__.AcquisitionControls.test_both_descriptor_hash_guards_reject_aliases_and_size_mismatch) ... ok
+test_complete_acquisition_manifest_matches_frozen_model_payloads (__main__.AcquisitionControls.test_complete_acquisition_manifest_matches_frozen_model_payloads) ... ok
+test_complete_local_payload_requires_and_preserves_full_hash (__main__.AcquisitionControls.test_complete_local_payload_requires_and_preserves_full_hash) ... ok
+test_original_14_sources_and_28_test_code_are_unchanged (__main__.AcquisitionControls.test_original_14_sources_and_28_test_code_are_unchanged) ... ok
+test_overlapping_or_gapped_resume_ranges_are_rejected (__main__.AcquisitionControls.test_overlapping_or_gapped_resume_ranges_are_rejected) ... ok
+test_range_ignored_200_refuses_before_reading_body (__main__.AcquisitionControls.test_range_ignored_200_refuses_before_reading_body) ... ok
+test_short_and_wrong_hash_payloads_never_publish_complete_member (__main__.AcquisitionControls.test_short_and_wrong_hash_payloads_never_publish_complete_member) ... ok
+test_stored_zip_wire_shape_for_the_reviewed_47_filenames (__main__.AcquisitionControls.test_stored_zip_wire_shape_for_the_reviewed_47_filenames) ... ok
+test_wrong_206_extent_refuses_before_reading_body (__main__.AcquisitionControls.test_wrong_206_extent_refuses_before_reading_body) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.051s
+
+OK
+{"downloads_executed": false, "errors": 0, "failures": 0, "native_model_tests_run": 0, "passed": true, "qualification": false, "schema": "trnm-runtime527-local-transport-controls-v1", "skipped": 0, "source_hashes": {"acquire_runtime527_ai395_v3_once.py": "505f0e9ce8c97e6225b74d5720e6188e89f8040de54ca97ad1976135647755da", "run_runtime527_cpu312_offline_v3_once.py": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"}, "tests_run": 10}
+

@@ -1,0 +1,105 @@
+{
+  "schema": "trnm-accepted-goodput-research-freeze-v2",
+  "files": [
+    {
+      "path": "CORRECTION_REVIEW.json",
+      "bytes": 967,
+      "sha256": "545ea789c955ea292495f40199bb5a41a498487862161fd29811dc13791ab20a"
+    },
+    {
+      "path": "EVALUATION_RECEIPT.json",
+      "bytes": 759,
+      "sha256": "7abd90b8732eeffb2ab0257dd20462fddfc2ffbf154b178fdfd9e30953537743"
+    },
+    {
+      "path": "EXISTING_W1_COST_ACCOUNTING.json",
+      "bytes": 1598,
+      "sha256": "b60cc6214905726f93a08366ff557eb0af4bcc0ccb1d0c5689848bc691241887"
+    },
+    {
+      "path": "EXPERIMENT_ACCOUNTING_CONTRACT.json",
+      "bytes": 3577,
+      "sha256": "3f61bdc8bd39e5f481bd7ab47c45a463713babdc349d93f6fa7d50dd82e3f91b"
+    },
+    {
+      "path": "INITIAL_WORK_ATTEMPT1.original.json",
+      "bytes": 2158,
+      "sha256": "f5a204ada0cec49d7bbe6a93971e14240655f99ed256f7c034096409c3ffca8f"
+    },
+    {
+      "path": "INITIAL_WORK_ATTEMPT2.original.json",
+      "bytes": 759,
+      "sha256": "8ad8f19b1ad9ab1bfd320cfd99b098cb8dd606c7849c66c6a58afaa8c353c0a3"
+    },
+    {
+      "path": "INITIAL_WORK_RESULT.json",
+      "bytes": 1716,
+      "sha256": "cb799163a6470a7ca8b3f7191d5ce08a10418de3691a15133b2a684570f51f94"
+    },
+    {
+      "path": "METHOD_V1_TO_V2.diff",
+      "bytes": 14442,
+      "sha256": "3f369014782929fdc78867f05e6728f53fc05d9e4feb588c9ac53ca9c9c4bae3"
+    },
+    {
+      "path": "METHOD_ZH.md",
+      "bytes": 17752,
+      "sha256": "56751b66ee7324c91322e1890a102eefa6a536d5bc903c14c0baf38469865b7c"
+    },
+    {
+      "path": "PREDECESSOR_FREEZE.original.json",
+      "bytes": 1985,
+      "sha256": "9d7c40b02ea8b6b90fd1d418b7c9f8b7e4b1e0f187512aafb44000c11f990f92"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 49201,
+      "sha256": "d2fff076af1b5da70afeffa264eefaa5fa35923bc97cf43aabaa15a4de61801c"
+    },
+    {
+      "path": "SOURCE_REFERENCES.json",
+      "bytes": 1717,
+      "sha256": "7e992fc264859e51cbd7eb5011f1dac15177f4755db3496a7cab93f7378ee3e5"
+    },
+    {
+      "path": "initial_work_reference.attempt1.original.py",
+      "bytes": 4488,
+      "sha256": "cc3d72c3590e02428a2cdb47b61f4455f21b192eaa7e9272eb6cda1b8d0fa6ad"
+    },
+    {
+      "path": "initial_work_reference.py",
+      "bytes": 4498,
+      "sha256": "8cb450c10fa6dc6dcfb759583b72d1e5c7194b67a7fac4b715f98c86f09c5afc"
+    },
+    {
+      "path": "inputs/partial_outer_result.original.json",
+      "bytes": 20619,
+      "sha256": "54ebcb871a5fd0b586bd5da83692ab08c4626c46596a2a4a224d82467af4bbbd"
+    },
+    {
+      "path": "inputs/receipt0_result.original.json",
+      "bytes": 1115,
+      "sha256": "106fb944a36ca07241f89d4d2e0ea148e1c39f278f1c76d9cf4a8cbbd2cdc568"
+    },
+    {
+      "path": "inputs/weight_fault_domain_METHODOLOGY_ZH.original.md",
+      "bytes": 6170,
+      "sha256": "e7db07380313e8df05bc4766422471774f5224917455f2071f7305947937cd82"
+    },
+    {
+      "path": "inputs/weight_serving_METHOD_ZH.original.md",
+      "bytes": 7795,
+      "sha256": "5cde78e9b6d7dcc4f7008097789d80e1dc05216000d3522f50770ebfdb9bd839"
+    },
+    {
+      "path": "reference_model.py",
+      "bytes": 9809,
+      "sha256": "457baab07758a61ea3fd16fb7cb3664684074f154baaab3473ef796709a4d2dc"
+    }
+  ],
+  "original_v1_preserved": true,
+  "new_finite_attempts": 2,
+  "new_finite_completed_results": 1,
+  "project_native_proof_cloud_runs": 0,
+  "qualification": false
+}

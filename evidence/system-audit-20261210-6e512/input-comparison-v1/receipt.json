@@ -1,0 +1,50 @@
+{
+  "schema": "chain-audit-input-comparison-validation-v1",
+  "base": "da605300b1c8c6810b27805236e3aedb00a3c519",
+  "source_before": {
+    "scripts/ci/run_pon_budget_controls.py": "31e1d95ea5f7c38c83977efeef31fbaeac92c21adb2bfc7fde9357a641d7d776",
+    "scripts/ci/test_pon_budget_controls.py": "f09f13e948e5424c6c194942b853bb987f1a6f7d0c28e99f257a3663bce0da41"
+  },
+  "source_after": {
+    "scripts/ci/run_pon_budget_controls.py": "31e1d95ea5f7c38c83977efeef31fbaeac92c21adb2bfc7fde9357a641d7d776",
+    "scripts/ci/test_pon_budget_controls.py": "f09f13e948e5424c6c194942b853bb987f1a6f7d0c28e99f257a3663bce0da41"
+  },
+  "source_unchanged": true,
+  "started_at_utc": "2026-12-10T13:32:49.433459+00:00",
+  "results": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0702197159989737,
+      "stdout_sha256": "78b1a6cd6c8cde5bc75c0901d34bf801c9888bd72ad71976df8c3a5c24e10ba4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/ci/test_pon_budget_controls.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5089502619957784,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "53e517138a00f54cbd50fe38b6bcb16f1955651961a5129260d23da20cfe4ce2"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0290858689986635,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "validation_scope": "Python evidence-reader and mock-orchestration controls only; no native protocol or service execution",
+  "production_activation": false
+}

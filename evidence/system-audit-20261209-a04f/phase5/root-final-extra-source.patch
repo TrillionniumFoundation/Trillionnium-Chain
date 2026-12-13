@@ -1,0 +1,509 @@
+diff --git a/config/pon/hash-use-contract-v1.json b/config/pon/hash-use-contract-v1.json
+index 61b5ba34f..510d03d3e 100644
+--- a/config/pon/hash-use-contract-v1.json
++++ b/config/pon/hash-use-contract-v1.json
+@@ -1646,8 +1646,8 @@
+       "sha256": "dd4755bab39ba4f60887f298b7616493c389c39e299aa1e05eb22d4573d0e3cc"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell.rs": {
+-      "bytes": 15868,
+-      "sha256": "04dfe56d75e7574b4bbc94333811a612c82e6b779d228b4872ebfa3cb9f13c5e"
++      "bytes": 16204,
++      "sha256": "6d49293dea663558a58d2ab0ec46ec72a10064c2c4448f75fe937a3595b21ca5"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/content_graph_v3.rs": {
+       "bytes": 23468,
+diff --git a/config/pon/pq-corpus-current-source-v2.json b/config/pon/pq-corpus-current-source-v2.json
+index 7601946b3..ea65601e2 100644
+--- a/config/pon/pq-corpus-current-source-v2.json
++++ b/config/pon/pq-corpus-current-source-v2.json
+@@ -8,6 +8,10 @@
+       "current_git_blob": "91fe3f694376dca8161615a96d98d99d74894b31",
+       "current_sha256": "a3dfdaac60a0687b1eb4529df957ddd85f37791bfc766a0f60647308d88bbff4"
+     },
++    "docs/development/specs/pon/CELL_BEP52_RELEASE_CONTENT_V3.md": {
++      "current_git_blob": "d330313f1de93376d9ab2d8ec23c0dc12d4277b9",
++      "current_sha256": "3ce13045aa076796be77324e8bb64710cca559625d30f2ed8bdbfab7da40f0a5"
++    },
+     "evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json": {
+       "current_git_blob": "cb9e6d67babddf50d1ab5c38662e80d15fbe97a9",
+       "current_sha256": "8604161da990568566993ed0acd2f2421c03e845b8832e1faf20d977a46aa61a"
+@@ -108,6 +112,18 @@
+       "current_git_blob": "b12b48429fac684e9846675e29f197b8172252e5",
+       "current_sha256": "a2102a6bdbc6784edddc753dcead73729edeeda274fc5af7dc97340dea831a88"
+     },
++    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs": {
++      "current_git_blob": "9842377c5f84846885c40b011e14d44a3bb6d3a8",
++      "current_sha256": "03e956897859d1d14f6d4ab70e51afdd66fec2d3f0f8bc854f886600eaf480f3"
++    },
++    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs": {
++      "current_git_blob": "6d2d98da4229f1806f8f551e7691804a24c5052c",
++      "current_sha256": "695a4b1c2e11493b9106670e07cf77f1a51aef70fa72ca5f517c1c75a737bbf7"
++    },
++    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs": {
++      "current_git_blob": "639e8258184bf1395ad4f14e43260abdce9c8b54",
++      "current_sha256": "5858dbefe38a64d969337a361f2f35192eb9cc88c2f7328f3f3d0bed9cdf068d"
++    },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs": {
+       "current_git_blob": "338fa767a41c317e2dd99dc0c3fa6537dbf6e4cb",
+       "current_sha256": "50617aaa1e2fe976f57ed7f4a23addbd96f27a312567f63e1a0152e5c1d0e81b"
+@@ -149,8 +165,8 @@
+       "current_sha256": "3e02fb8f8412e0095fceb99357d0a8abd1f6b808b09b5c77f308edf110d5e42f"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs": {
+-      "current_git_blob": "a2b99e75a53f592113205b60c0fc056d1e7bb807",
+-      "current_sha256": "eb5b82ec54f70b0d16083749dca3eed379d92d52445eaea1b565088bede3f5fb"
++      "current_git_blob": "663af7c219738cf7b587a9ff47910de35411c721",
++      "current_sha256": "e358cef808de30f93bd32e6bf787076b33739c63dd2aeccc1baef72a641405e2"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs": {
+       "current_git_blob": "fb07651f66cd27f2e7acbd3b2b1b63524a502f4f",
+@@ -237,7 +253,7 @@
+       "current_sha256": "dfff162c0ef6346ef0be260accb76f9f5487b8968d064f29cfe8371b0e326c3c"
+     }
+   },
+-  "current_git_blob_map_sha256": "7c2ed12a901f1b65d9876c6852cf030a893cd3fc83e333700b0849a573b9cffe",
++  "current_git_blob_map_sha256": "965fbc82b38518a64909ecf008f65630d5b24fc2ff60149ff33111b3833e08eb",
+   "frozen_inputs_sha256": {
+     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
+     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
+@@ -276,8 +292,8 @@
+       "frozen_git_blob": "217249fb98ba5169984414e06f4c8d7658a35faf"
+     },
+     "config/pon/hash-use-contract-v1.json": {
+-      "current_git_blob": "61b5ba34f6720f3fbef356be8bc192495b4bc9d3",
+-      "current_sha256": "d3e501e81f4cd72e40a41a7d6f4a197221338323d4c0b8d654373c15ffded37d",
++      "current_git_blob": "510d03d3ea44ae4a2f44bdf0317f52af788f98b8",
++      "current_sha256": "e234b4718f5d5d3876bcf977232743f2d8041283997a496ff12fc3d3a05d28c9",
+       "frozen_git_blob": "20edf2ad65dd2e2b1feb0e8eb3b9bce197d8cebd"
+     },
+     "config/pon/joint-consensus-qualification-v1.json": {
+@@ -301,13 +317,13 @@
+       "frozen_git_blob": "1e59559f598ed1935432b81eb00419f604341dba"
+     },
+     "config/pon/pq128-lifetime-composition-current-v3.json": {
+-      "current_git_blob": "6e33621fb596cca7f416e2dc4ca23d5fecc2b21c",
+-      "current_sha256": "72b16a3d89602bff2616f5cda94f1c991c103d878a8343c622ffd959ea4c0658",
++      "current_git_blob": "06a830f63cc61fccdc3c2e8690bfc4ef805175b4",
++      "current_sha256": "31ac083dde253c03407eaa768f6d6ffb7d63580e69e86adc0bdf1eee6862791e",
+       "frozen_git_blob": "9a82a3cb4538a8c3c28b356faf0b51356237491a"
+     },
+     "config/pon/pq128-source-correspondence-current-v2.json": {
+-      "current_git_blob": "8788e9acbd89ee33874b81a369f8ce49b0f2b14a",
+-      "current_sha256": "16d4509aa192dcf5ca09d16e19deca5cd03af9b32a498c8e72ad3eb9f7d062aa",
++      "current_git_blob": "49829300ce3beecc1ca1e43cbe25af667286539a",
++      "current_sha256": "ff9e9d762ab4f79b3c807e7819500be93ae3f8de4dda4dc629fb139bd50e477e",
+       "frozen_git_blob": "7692d1ad8f1aba6b8ed0b544da52fb304dee65ca"
+     },
+     "config/pon/w1-lifetime-current-source-v2.json": {
+@@ -331,8 +347,8 @@
+       "frozen_git_blob": "f326b9fe18a1b273c4de0e485d8363eab158b1ff"
+     },
+     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+-      "current_git_blob": "b15abe76e7e46d2913219aaea2e404f03ba78cf2",
+-      "current_sha256": "a12c1bb5c6a21bd5d319f803dff6ae2e050643dd9f8c780aef30b3d9720eb4a8",
++      "current_git_blob": "48cc9c8011031d314c25b85470be5faf8ff241ee",
++      "current_sha256": "3184168a6a8ee9d12edfdbbd4cecb3099fe1f663d05ef46b0195fc23db4214f9",
+       "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
+     },
+     "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md": {
+@@ -361,23 +377,28 @@
+       "frozen_git_blob": "5867dfea3f3fc61145902c3a09783926aff1c3bf"
+     },
+     "scripts/ci/hash_use_contract.py": {
+-      "current_git_blob": "68a0c2e5508571585822af31a44d561d6e05aa2a",
+-      "current_sha256": "552aced50ebcf43f8d7166d0d0f7bb3e72c5cb19ccd6cc3e957f5d1f5668a9f9",
++      "current_git_blob": "691e2bf3b03e94312f70e06e1e49d9b6c418e4a3",
++      "current_sha256": "2227867fc9f3bc0f28fa9d47f878a9da9a10c8df34ccceb563212b1a5fcded60",
+       "frozen_git_blob": "bfe426e42fb0010e9a3febbfccee973029336d56"
+     },
++    "scripts/ci/model-runtime-cpu-requirements.txt": {
++      "current_git_blob": "b7022e8fc30bfff4cbd10edcefc460010c198a1b",
++      "current_sha256": "d8318822df643cb5e01576d369a73afcd529d0c22731c88a56ab8f91a8d202bf",
++      "frozen_git_blob": "6796d0737af36e1521d89f6937df288fe67167a1"
++    },
+     "scripts/ci/pq_authority_effect_register.py": {
+       "current_git_blob": "3a3cf04d6e9c3b054112c84426160653d8c89316",
+       "current_sha256": "d9619ccd557984ef8633e8320561e70b68a2eea8bba6f4c3fc1c15243f3f4634",
+       "frozen_git_blob": "d982a13f36afdd35c1b0cb00db769f8ad656bcd6"
+     },
+     "scripts/ci/pq_lifetime_composition.py": {
+-      "current_git_blob": "570466b22a457cacad9f393c756799d5693606df",
+-      "current_sha256": "4ed46028cb3f388e80beb3233e71fb3c992c9f8ce0c2bac7649dcf2d7ccb504a",
++      "current_git_blob": "d83290e9f5406b643c12d44aa6fd5b9b9b12e4cc",
++      "current_sha256": "2d057c7c499546dfc6b54c4e5a59db88688cf5f972c5a03ba513bd4a99e391a6",
+       "frozen_git_blob": "68a224ef3de327a8a86df1f2327e925cb690610f"
+     },
+     "scripts/ci/pq_lifetime_current_v2.py": {
+-      "current_git_blob": "4dd8bcc2ebfeed461fc1ff9e2053723cff56d6b0",
+-      "current_sha256": "294eef62cc14f5252988f837ae246df7d22cebece57489330f83c796836c94a0",
++      "current_git_blob": "0bb0b71147f2f57fa2e66434081eb52053f0dff8",
++      "current_sha256": "de68d2faa40df4eda0bc0b89d7e819d5a8717bf4427163642ab491d8e055769a",
+       "frozen_git_blob": "82468a45e454928dbe9b16eb38fa7e77feeefcbe"
+     },
+     "scripts/ci/pq_root_dependency_register.py": {
+@@ -496,13 +517,13 @@
+       "frozen_git_blob": "b89112abb32b692c83cf94a3e85fce58c5798628"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell.rs": {
+-      "current_git_blob": "bd7d9623b41ba3e7b7fbaa27f06e2c010c33c8ab",
+-      "current_sha256": "04dfe56d75e7574b4bbc94333811a612c82e6b779d228b4872ebfa3cb9f13c5e",
++      "current_git_blob": "95434970d6f1608c81c97d5ad65dc0f94fd05bc0",
++      "current_sha256": "6d49293dea663558a58d2ab0ec46ec72a10064c2c4448f75fe937a3595b21ca5",
+       "frozen_git_blob": "5dfe1c4fe26b53940cdfedea887bab08cc6bcd26"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs": {
+-      "current_git_blob": "439b97bc4e7ad8b4b197aefa4f7fb3117d71fc41",
+-      "current_sha256": "971cb0e43d2a826bc12fc241c657d60a76059f311921ace787fd1d053fb79fe8",
++      "current_git_blob": "ad826c7e10aec9da8ebdb4d548086771236f3f48",
++      "current_sha256": "d2f1c70b5aaca1b145f82ef9b3c7ab3237e5f2d9f843e417e26907cebd97d174",
+       "frozen_git_blob": "5895ac1f316b267913386240384e22104e427471"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs": {
+@@ -516,8 +537,8 @@
+       "frozen_git_blob": "609d070e46963ffefa5ba6b651bc2291ac367597"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs": {
+-      "current_git_blob": "1ebdf58f9f25eb700c6ba4f4d6411a322ea6219b",
+-      "current_sha256": "4b5b3d57767fcf9c0fd1e11929ecfe71e63b61847474792c140ad003ca944e01",
++      "current_git_blob": "72ac829fdf272e0da85af48417fc074d62e12ec8",
++      "current_sha256": "6d0470661c755a7a3e331276e7c647f18fc82179a445917af2afbc8f27361ca9",
+       "frozen_git_blob": "755a932e31c51a4a4c0f52c465341ee88dccc7b8"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs": {
+@@ -526,13 +547,13 @@
+       "frozen_git_blob": "e284a9167a209a51faa1c1f07eb9de65c9807478"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs": {
+-      "current_git_blob": "8bdeefe0af491e9e9588930d91b00a1d8bbcfeb7",
+-      "current_sha256": "92ec3bd1dd3fb35d6ae1928fd6745bd325a9aca3331c783639e2148fe6b4d20f",
++      "current_git_blob": "0a44e53acee0daa753d132de7b2d22fbcb02c793",
++      "current_sha256": "ffd31479d2938ca4d339dd888ece0bd1b695b45822e5620476d1ba33b7ee42e9",
+       "frozen_git_blob": "7e6e6cfe54a5484f7471fad7f657de5c98766e03"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs": {
+-      "current_git_blob": "8a7260025a7f0f2218c738a51a78481d3ebddb0f",
+-      "current_sha256": "7ac13dc8c78a1f80ee74c74520e8ce808818a03eb26e8d2425f207c60fb5abe1",
++      "current_git_blob": "14ba436ce9022545ac4d39cc2224abd2cf080cb4",
++      "current_sha256": "af755c1707dfc79db87e37a81f0c736fde19352e3338a697bfb55f90e6e02ff0",
+       "frozen_git_blob": "8d72f106ad0dbcbeeedefb7d75fa98aad7c83a83"
+     },
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs": {
+@@ -540,9 +561,24 @@
+       "current_sha256": "7ce05ac20e9787dc1c0673be72960d45029fcf0356825c5132dc6a4863088c53",
+       "frozen_git_blob": "c297ce187ba0e6603fe6ca92832e6d6a26abf9f0"
+     },
++    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs": {
++      "current_git_blob": "7194c767be70ff41aaa097bfbaae26d23224ded9",
++      "current_sha256": "71d99e86f9c1cdc4e5065c1696baa6a6d074f9f0c55ce8ed687c08cf02523e57",
++      "frozen_git_blob": "00beb54459c1fe18c7aaaf0ee3dc2ebf8f276b78"
++    },
++    "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": {
++      "current_git_blob": "8e401ef0a10c16fcf25bc8867546dfa5ecc5d95a",
++      "current_sha256": "34a0af3447bf09a13f61e734127c266addaf1a621993371521bc4a52c4fa04bd",
++      "frozen_git_blob": "880cae5f3ee7c9bcc1e8444d4193cd884acddf93"
++    },
++    "trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs": {
++      "current_git_blob": "5bb57fdfa232d1fad200fe1d22daef7675ab8228",
++      "current_sha256": "6f2281961c547492675151c5dc647ce4563eb5f9d83a8a1a7760785b6ffa2556",
++      "frozen_git_blob": "6735f581a019e8388fd3bd46846210a72aed1dfe"
++    },
+     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
+-      "current_git_blob": "35fe17bd7689853984b78a5059a3a671246868ff",
+-      "current_sha256": "d349c2e6c3a4e6f4e726436411bc23ddaa62048e63fc9cc396925a4128b85420",
++      "current_git_blob": "75e4594851039a8a209abd6a700a8b3c8112dc8b",
++      "current_sha256": "4e2a90d2314b2d2dea23542729490599f995e9fad93cd7a4daa6f0f8a9acc481",
+       "frozen_git_blob": "2fcc8124549bc94a237f4d84194b5e44d28a0182"
+     },
+     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs": {
+diff --git a/config/pon/pq128-lifetime-composition-current-v3.json b/config/pon/pq128-lifetime-composition-current-v3.json
+index 6e33621fb..06a830f63 100644
+--- a/config/pon/pq128-lifetime-composition-current-v3.json
++++ b/config/pon/pq128-lifetime-composition-current-v3.json
+@@ -122,8 +122,8 @@
+   },
+   "current_lifetime_correspondence": {
+     "path": "config/pon/pq128-source-correspondence-current-v2.json",
+-    "sha256": "16d4509aa192dcf5ca09d16e19deca5cd03af9b32a498c8e72ad3eb9f7d062aa",
+-    "source_snapshot_sha256": "97e44f7d1770fe3eeac35a1195562a18710dfdac0ef262ccf0452fb16862b979"
++    "sha256": "ff9e9d762ab4f79b3c807e7819500be93ae3f8de4dda4dc629fb139bd50e477e",
++    "source_snapshot_sha256": "0ab78e41c12ac087f3f83c7b84b08de90812d680d64af9735b7f050966bd57bd"
+   },
+   "experiment": {
+     "authority_after_retirement_included": true,
+diff --git a/config/pon/pq128-source-correspondence-current-v2.json b/config/pon/pq128-source-correspondence-current-v2.json
+index 8788e9acb..49829300c 100644
+--- a/config/pon/pq128-source-correspondence-current-v2.json
++++ b/config/pon/pq128-source-correspondence-current-v2.json
+@@ -12,13 +12,13 @@
+     "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "7a5f4b72fe9c236ff42ca90329badce900542972bda19a16fdeb75a42e5511c4",
+     "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b",
+     "trillionnium/crates/trnm-crypto-primitives/src/pq_profile_auth.rs": "e91a1c00a2b5e1cc598a8ca615a8f19adb51470f0575106140891e60b6d4ca37",
+-    "trillionnium/crates/trnm-data-availability/src/cell.rs": "04dfe56d75e7574b4bbc94333811a612c82e6b779d228b4872ebfa3cb9f13c5e",
++    "trillionnium/crates/trnm-data-availability/src/cell.rs": "6d49293dea663558a58d2ab0ec46ec72a10064c2c4448f75fe937a3595b21ca5",
+     "trillionnium/crates/trnm-data-availability/src/cell/manifest.rs": "cf945af731b8172d6b093bded63d546ac3f3a15756524e739a50187dcdaebdc5",
+     "trillionnium/crates/trnm-data-availability/src/cell/model_root.rs": "6311b100634a1358e2d1aad2d9b71300e75f599326f9f5c61d4eff8149ac3915",
+     "trillionnium/crates/trnm-data-availability/src/cell/pq.rs": "906e3c38a8f038a346e589c514b69dcb585f4d930bd7167d83aa6c495dd2ed33",
+     "trillionnium/crates/trnm-data-availability/src/cell/retained.rs": "e9b4e6e1dde309ec644e0a80ed702eb098c3a5cb788f9153ffa1de0c78354128",
+     "trillionnium/crates/trnm-data-availability/src/cell/version.rs": "e0d11e7cddbb670af8411bed97612e738edf9a7c89b161e1ee4cdd9178cda832",
+-    "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": "4b1df7fd0500303667873e560c66f90a86ed7cae0ae7784cc46bcc49e69ef57c",
++    "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": "34a0af3447bf09a13f61e734127c266addaf1a621993371521bc4a52c4fa04bd",
+     "trillionnium/crates/trnm-data-availability/src/cell/version_content_closure_v3.rs": "65bd7171aa9f70d8c2c426f9e024d47e0c98728d804896f3bd41c807e254227a",
+     "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/pq_accounts_v2/migration.rs": "c26d0f9838628a0a254e803f231dee8781c31899b2d5de6f7e9f8b18af3aec3d",
+     "trillionnium/crates/trnm-pon-node/src/consensus.rs": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+@@ -31,7 +31,7 @@
+     "trillionnium/crates/trnm-research-protocol/src/hepta_handoff/pq.rs": "68381031cf7b4bd11605648ea787223c155df44431045fd84f822abd37285fd0",
+     "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+   },
+-  "current_source_snapshot_sha256": "97e44f7d1770fe3eeac35a1195562a18710dfdac0ef262ccf0452fb16862b979",
++  "current_source_snapshot_sha256": "0ab78e41c12ac087f3f83c7b84b08de90812d680d64af9735b7f050966bd57bd",
+   "qualification": {
+     "actual_lifetime_failure_bound": null,
+     "whole_chain_pq_qualified": false,
+diff --git a/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md b/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+index b15abe76e..48cc9c801 100644
+--- a/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
++++ b/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+@@ -17832,7 +17832,7 @@ against both full-content commitments before incrementing completed fetches.
+ The old entry and its declared contract remain available without a silent
+ promotion. A plan hash over old digests is not a replacement for these byte checks.
+ 
+-Retain the existing 4 MiB staging limit, connection/window policy, absolute owner
++Retain the existing 4 MiB per-peer staging limit, connection/window policy, absolute owner
+ deadline, cumulative wire charges and irreversible cancellation. Twelve new
+ controls cover real two-peer and cache acquisitions, wrong/foreign manifests,
+ strong chunk and payload mismatches, duplicate old locators, charged retries,
+@@ -17855,3 +17855,85 @@ This does not upgrade a complete release, the default product loader, current
+ authorization, service-wide admission, hard-real-time cancellation, persistent
+ data availability or whole-chain PQ qualification. All original false/null
+ qualification fields and all thirteen OPEN consensus obligations remain.
++
++## 2026-12-09: measure strong content and remove same-borrow duplicate hashing
++
++The [phase-four matched observation](../../evidence/system-audit-20261209-a04f/phase4/READBACK_ZH.md)
++uses exact production source `bf8121942397043195a1f82e295786f668668b0b`:
++32 MiB, W64, one/two peers, old/strong APIs and three paired repetitions.
++All twelve rows, the single registration, both final source counters and six
++negative evidence-reader controls are retained. Source owners keep their
++original cumulative budgets and deadlines. Fully validated goodput includes
++an independent complete destination readback; the old API already verifies
++chunks and ordered SHA-256 payload. Median goodput is 27.353/46.061 MiB/s for
++the old one/two-peer path and 24.999/39.843 for strong content. Paired strong
++two/one-peer goodput is 1.5862x, with 1.1431x complete process CPU. These are
++same-host, 20 ms proxy, warm/unspecified source-cache observations, not WAN,
++p99, a complete model, an SLA or isolated SHA-512 cost. Staging is 4 MiB per
++peer; the observed two-peer aggregate is 8 MiB.
++
++An internal immutable `CheckedStorageBytes` borrow is constructible only after
++the original deadline-bounded SHA-256/BEP52 checks. The pinned content helper
++rechecks its exact manifest/index and actual SHA-512 bytes while omitting only
++the identical legacy hash already proved on that borrow. The public content
++chunk method retains its strong-then-legacy checks and error order. CAS writes,
++fresh SQL reads, final ordered payload commitments, cancellation, refusal and
++all original budgets remain. A token for an earlier read cannot authorize a
++later cache row. Exact source, functional controls and the separate matched
++performance continuation must be recorded before claiming any speedup.
++
++The [phase-four-b exact-source record](../../evidence/system-audit-20261209-a04f/phase4b/READBACK_ZH.md)
++now retains the reviewed six-file patch, four new controls, 1,078 passing DA
++all-target cases, 17 passing doctests, strict Clippy, format and the unchanged
++26-member/183-node locked graph. Its single matched twelve-row observation
++uses the same observer, content and original budgets. Strong one/two-peer
++fully validated median goodput is 25.316/41.125 MiB/s. Per-repeat cross-campaign
++ratios show client CPU reductions of 6.54%/6.97% and goodput increases of
++1.39%/3.08%; all three values per arm and the unfavorable observation remain.
++Two separate time windows with three repeats do not establish causal,
++steady-state, p99 or network-scale improvement. Source work credits are not
++reduced and the old public verification path keeps its original behavior.
++
++The Python CPU model lock separately replaces filelock 4.2.4 with the official
++4.4.2 wheel and its complete SHA-256. Ordinary lock controls and parser/source
++controls do not qualify the complete Torch/Transformers runtime; its explicit
++tiny tensor checks require a real exact-platform dependency closure. Preserve
++the old frozen corpus and historical runtime/campaign identities, update only
++reviewed current-source correspondence, and retain unresolved Transformers
++and Rust dependency migrations. The known RISC Zero 3.0.6 proof-profile
++withdrawal and empty approved-current list remain in force; dependency or
++storage tests never restore proof-use, consensus, model or release authority.
++
++## 2026-12-09: retain one strong-content owner for a complete release
++
++Add the explicit [complete-release content V3 component](specs/pon/CELL_BEP52_RELEASE_CONTENT_V3.md).
++Its fresh local root binds the exact complete TCV1 transport plan and TCV2
++content record. The consumer supplies the expected root independently before
++cache or socket effects. One non-cloneable session keeps the original network
++budget, absolute deadline, cancellation latch and refused peers across every
++model and environment member. Separate finite member-attempt and two-pass
++cache-read reservations cover all-cache calls and failures; one cumulative
++complete readback ledger remains the only spendable final-scan allowance.
++
++The complete scanner re-reads every declared byte, retains its legacy and
++strong chunk/ordered-payload checks, and adds each original BEP52 mapping's
++validation on the same actual chunk slice. The public V2 scanner preserves
++its original control checkpoints. A private complete-readback observation
++contains this owner's allocation identity, so even owners with the same
++public operation ID and root cannot interchange observations.
++
++On Linux the paired handoff checks the actual immutable model/environment
++objects and their private post-seal byte digests, then retains borrows of
++those exact objects. Controls use real nine-member TCP acquisition, complete
++readback and FD reads, independent environment/hash/mapping corruption,
++charged retries, finite cached work, cross-owner observations and late
++sealed-file/paired-return cancellation. Exact execution receipts distinguish
++the initial fourteen targeted controls from the additional late control and
++the subsequent combined-source regression.
++
++This component accepts an asserted current loader context and already-created
++sealed snapshots. It does not query live selection/withdrawal authority,
++create a durable service-wide reservation, prepare device memory, execute a
++model or supply FinalUse. Source uses of the new APIs remain outside the old
++nineteen-use hash semantics inventory. Default APIs, historical namespaces,
++frozen proof inputs and all false/null qualification fields remain unchanged.
+diff --git a/scripts/ci/hash_use_contract.py b/scripts/ci/hash_use_contract.py
+index 68a0c2e55..691e2bf3b 100644
+--- a/scripts/ci/hash_use_contract.py
++++ b/scripts/ci/hash_use_contract.py
+@@ -45,7 +45,7 @@ REVIEWED_SEMANTICS_SHA256 = "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa6
+ # This literal binds the same 31-path map; inspect never regenerates it.
+ # New exported APIs remain outside these declared uses and do not acquire
+ # whole-callgraph coverage. The selected upstream profile remains withdrawn.
+-REVIEWED_SOURCE_MAP_SHA256 = "010b1280fe28c3866e24dc65134b550f6e6b974eca1ff85f80fcf7ef9e709a2d"
++REVIEWED_SOURCE_MAP_SHA256 = "6d48ba2da135829ca48956c741c75cbdfd700450eca28caf9d1f85b719d57f90"
+ 
+ USES = {
+     "model-legacy-root": "model",
+diff --git a/scripts/ci/model-runtime-cpu-requirements.txt b/scripts/ci/model-runtime-cpu-requirements.txt
+index 6796d0737..b7022e8fc 100644
+--- a/scripts/ci/model-runtime-cpu-requirements.txt
++++ b/scripts/ci/model-runtime-cpu-requirements.txt
+@@ -1,6 +1,7 @@
+ # CPU-only small unit controls; CPython3.12 Linux x64/ARM64. No pretrained weights.
+ # Full default dependency closure, including original formal numpy/cryptography.
+-# Versions mirror the reviewed controlled CPU environment; no optional extras.
++# Existing model versions remain pinned; filelock is updated for known security fixes.
++# Historical execution evidence retains its original source/lock identities; no optional extras.
+ accelerate==1.15.0 \
+     --hash=sha256:97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec
+ certifi==2026.10.23 \
+@@ -14,8 +15,8 @@ charset-normalizer==3.5.2 \
+ cryptography==50.0.2 \
+     --hash=sha256:87e9ce85beb6b328ba370cc6e6aea483c92617b4c95b1d33a49297eb662bfb04 \
+     --hash=sha256:9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079
+-filelock==4.2.4 \
+-    --hash=sha256:301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e
++filelock==4.4.2 \
++    --hash=sha256:6387bd4d45630542a034e393a66e014c9b65a31c5f384b8bdbe383084d9ff55d
+ fsspec==2026.9.0 \
+     --hash=sha256:8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f
+ hf-xet==1.7.0 \
+diff --git a/scripts/ci/pq_corpus_current_v2.py b/scripts/ci/pq_corpus_current_v2.py
+index 3de1a43d8..4430bae7b 100644
+--- a/scripts/ci/pq_corpus_current_v2.py
++++ b/scripts/ci/pq_corpus_current_v2.py
+@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
+ MAX_MAP_BYTES = 64 * 1024
+ MAX_REPORT_BYTES = 64 * 1024
+ EXPECTED_FROZEN_PIN_COUNT = 2613
+-EXPECTED_MAP_SHA256 = "16ce08133eaa66af5699c1f66c06e3969f3f39d8317385ba1a57ec544f0d2e82"
+-EXPECTED_CURRENT_BLOBS_SHA256 = "7c2ed12a901f1b65d9876c6852cf030a893cd3fc83e333700b0849a573b9cffe"
++EXPECTED_MAP_SHA256 = "cb3278ef47ddabb178a663b17ec4269872baea56291ecb7256dfbf0fd9ca8b92"
++EXPECTED_CURRENT_BLOBS_SHA256 = "965fbc82b38518a64909ecf008f65630d5b24fc2ff60149ff33111b3833e08eb"
+ FROZEN_INPUTS_SHA256 = {
+     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
+     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
+@@ -57,6 +57,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
+     "scripts/ci/check_ci_contract.py",
+     "scripts/ci/ci_job.sh",
+     "scripts/ci/hash_use_contract.py",
++    "scripts/ci/model-runtime-cpu-requirements.txt",
+     "scripts/ci/pq_authority_effect_register.py",
+     "scripts/ci/pq_lifetime_composition.py",
+     "scripts/ci/pq_lifetime_current_v2.py",
+@@ -92,6 +93,9 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
++    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs",
++    "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs",
++    "trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs",
+     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent_resource_tests.rs",
+@@ -117,6 +121,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
+ EXPECTED_ADDED_PATHS = frozenset((
+     ".github/workflows/pon-owned-process-cleanup.yml",
+     ".github/workflows/pon-throughput-evidence.yml",
++    "docs/development/specs/pon/CELL_BEP52_RELEASE_CONTENT_V3.md",
+     "evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json",
+     "evidence/pft-causal-feature-readout-20261129/replay_original_features.py",
+     "evidence/pft-causal-feature-readout-20261129/run_causal_native.py",
+@@ -142,6 +147,9 @@ EXPECTED_ADDED_PATHS = frozenset((
+     "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs",
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
++    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs",
++    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs",
++    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs",
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
+     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs",
+diff --git a/scripts/ci/pq_lifetime_composition.py b/scripts/ci/pq_lifetime_composition.py
+index 570466b22..d83290e9f 100644
+--- a/scripts/ci/pq_lifetime_composition.py
++++ b/scripts/ci/pq_lifetime_composition.py
+@@ -45,7 +45,7 @@ INPUTS = {
+     },
+ }
+ FROZEN_COMPOSITION = {'path': 'config/pon/pq128-lifetime-composition-v2.json', 'sha256': '5b527fbd56885bf7a7cba7516a45f0f911479b0d2867d03ff5361ee3e7a8b052'}
+-CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': '16d4509aa192dcf5ca09d16e19deca5cd03af9b32a498c8e72ad3eb9f7d062aa', 'source_snapshot_sha256': '97e44f7d1770fe3eeac35a1195562a18710dfdac0ef262ccf0452fb16862b979'}
++CURRENT_CORRESPONDENCE = {'path': 'config/pon/pq128-source-correspondence-current-v2.json', 'sha256': 'ff9e9d762ab4f79b3c807e7819500be93ae3f8de4dda4dc629fb139bd50e477e', 'source_snapshot_sha256': '0ab78e41c12ac087f3f83c7b84b08de90812d680d64af9735b7f050966bd57bd'}
+ PRIMITIVES = {
+     "sha256": "FIPS180-4/SHA-256", "sha512": "FIPS180-4/SHA-512",
+     "shake128": "FIPS202/SHAKE128", "shake256": "FIPS202/SHAKE256",
+diff --git a/scripts/ci/pq_lifetime_current_v2.py b/scripts/ci/pq_lifetime_current_v2.py
+index 4dd8bcc2e..0bb0b7114 100644
+--- a/scripts/ci/pq_lifetime_current_v2.py
++++ b/scripts/ci/pq_lifetime_current_v2.py
+@@ -23,8 +23,8 @@ DEFAULT_MAP = "config/pon/pq128-source-correspondence-current-v2.json"
+ FROZEN_REVISION = "0f9b30549328e5be20f4d3e6e27bd132b42d90de"
+ MANIFEST_SHA256 = "0315e07ca2988b3b209a6fd2980ca6d9aa22a5bb3aa98b5444a041852b2f0afd"
+ SOURCE_LOCK_SHA256 = "094dcae805f3872ee621d6554ab26a7a3a34c498e21be669740949ada424ccb2"
+-EXPECTED_MAP_SHA256 = "16d4509aa192dcf5ca09d16e19deca5cd03af9b32a498c8e72ad3eb9f7d062aa"
+-EXPECTED_CURRENT_FILES_SHA256 = "97e44f7d1770fe3eeac35a1195562a18710dfdac0ef262ccf0452fb16862b979"
++EXPECTED_MAP_SHA256 = "ff9e9d762ab4f79b3c807e7819500be93ae3f8de4dda4dc629fb139bd50e477e"
++EXPECTED_CURRENT_FILES_SHA256 = "0ab78e41c12ac087f3f83c7b84b08de90812d680d64af9735b7f050966bd57bd"
+ EXPECTED_PATHS = frozenset((
+     "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+     "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs",
+diff --git a/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs b/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
+index 35fe17bd7..75e459485 100644
+--- a/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
+@@ -1673,6 +1673,27 @@ pub const FILES: &[(&str, &[u8])] = &[
+             "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs"
+         )),
+     ),
++    (
++        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs",
++        include_bytes!(concat!(
++            env!("CARGO_MANIFEST_DIR"),
++            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs"
++        )),
++    ),
++    (
++        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs",
++        include_bytes!(concat!(
++            env!("CARGO_MANIFEST_DIR"),
++            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs"
++        )),
++    ),
++    (
++        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs",
++        include_bytes!(concat!(
++            env!("CARGO_MANIFEST_DIR"),
++            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs"
++        )),
++    ),
+     (
+         "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
+         include_bytes!(concat!(

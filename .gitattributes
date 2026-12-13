@@ -57,3 +57,15 @@ evidence/pon-client-confirmation-v1/**/*.log -text -whitespace
 /evidence/pon-problem-one-20261108/metering/fixed_packet_identity_probe.py -text -whitespace
 /evidence/pon-problem-one-20261108/metering/metering-final.diff -text -whitespace
 /evidence/pon-problem-one-20261108/validation/native/pon-work-retained.stdout -text -whitespace
+
+# These exact retained captures are hash-bound; preserve original whitespace and CRLF.
+/evidence/system-audit-20261209-a04f/phase6/ci-repair/acquisition-and-repair01-readback/repair-01/reviewed.patch -text -whitespace
+/evidence/system-audit-20261209-a04f/phase6/ci-repair/job-148905691774.log -text -whitespace
+/evidence/system-audit-20261209-a04f/phase6/ci-repair/job-148905692087.log -text -whitespace
+/evidence/system-audit-20261209-a04f/phase6/ci-repair/job-148907177131.log -text -whitespace
+/evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/review-before-redirect-rejection/runtime527-v2-to-offline-v3-runner.diff -text -whitespace
+/evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/review-before-redirect-rejection/runtime527-v3-complete-47-payloads.csv -text -whitespace
+/evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/runtime527-redirect-controls-command-output.log -text -whitespace
+/evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/runtime527-redirect-rejection-delta.diff -text -whitespace
+/evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/runtime527-v2-to-offline-v3-runner.diff -text -whitespace
+/evidence/system-audit-20261209-a04f/phase6/runtime527/acquisition/runtime527-v3-complete-47-payloads.csv -text -whitespace

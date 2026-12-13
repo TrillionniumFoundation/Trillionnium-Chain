@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/dev/shm/trnm-provider-v3-source395-6e512-01/chain",
+    "index-pack",
+    "--strict",
+    "/dev/shm/trnm-provider-v4-deliverables-6e512/source33e8_final03/candidate-relative-395.pack"
+  ],
+  "exit_code": 128,
+  "elapsed_seconds": 0.06820822900044732,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "3b6ff9f31a94e871339112c1e1569bcb69c54240445f2c03b03b1ebbd29f59a3",
+  "original_strict01_numeric_exit_code": null,
+  "original_strict01_nonzero_observed": true,
+  "original_strict01_outer_python_exit_code": 1,
+  "new_exact_read_not_a_relabel_of_the_first_wrapper": true,
+  "does_not_change_v4_source_gate": true
+}

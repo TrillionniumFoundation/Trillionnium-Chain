@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/a04fb8dfc74f/audit/storage/phase4b/plot_optimization.py", line 14, in <module>
+    before = {(r['mode'], r['repeat']): r for r in before if r['event'] == 'observation'}
+KeyError: 'mode'

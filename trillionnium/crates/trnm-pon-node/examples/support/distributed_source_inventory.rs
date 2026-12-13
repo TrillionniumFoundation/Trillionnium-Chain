@@ -57,6 +57,34 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/cpq1-metadata-current-v1.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/cpq1-metadata-current-v1.json"
+        )),
+    ),
+    (
+        "config/pon/cpq1-orchestration-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/cpq1-orchestration-v3.json"
+        )),
+    ),
+    (
+        "config/pon/cpq1-orchestration-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/cpq1-orchestration-v4.json"
+        )),
+    ),
+    (
+        "config/pon/cpq1-provider-current-gate-v2.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/cpq1-provider-current-gate-v2.json"
+        )),
+    ),
+    (
         "config/pon/decentralization-audit-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -190,6 +218,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/model-runtime-transformers527-cpu-candidate-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/model-runtime-transformers527-cpu-candidate-v3.json"
+        )),
+    ),
+    (
         "config/pon/model-source-composition-v6.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -316,6 +351,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/pq-root-composition-current-owners-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/pq-root-composition-current-owners-v4.json"
+        )),
+    ),
+    (
         "config/pon/pq-root-custody-review-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -341,6 +383,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../config/pon/pq-root-migration-review-v1.json"
+        )),
+    ),
+    (
+        "config/pon/pq-source-provider-candidate-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/pq-source-provider-candidate-v3.json"
+        )),
+    ),
+    (
+        "config/pon/pq-source-provider-candidate-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/pq-source-provider-candidate-v4.json"
         )),
     ),
     (
@@ -477,6 +533,48 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/w1-lifetime-current-source-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-lifetime-current-source-v3.json"
+        )),
+    ),
+    (
+        "config/pon/w1-lifetime-current-source-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-lifetime-current-source-v4.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-closure-current-migration-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-migration-v3.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-closure-current-migration-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-migration-v4.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-closure-current-migration-v5.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-migration-v5.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-closure-current-migration-v6.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-migration-v6.json"
+        )),
+    ),
+    (
         "config/pon/w1-qrom-closure-current-required-tests-v2.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -484,10 +582,66 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/pon/w1-qrom-closure-current-required-tests-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-required-tests-v3.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-closure-current-required-tests-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-required-tests-v4.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-closure-current-required-tests-v5.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-required-tests-v5.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-closure-current-required-tests-v6.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-closure-current-required-tests-v6.json"
+        )),
+    ),
+    (
         "config/pon/w1-qrom-closure-required-tests-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../config/pon/w1-qrom-closure-required-tests-v1.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-current-provider-tests-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-current-provider-tests-v3.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-current-provider-tests-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-current-provider-tests-v4.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-current-provider-v3.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-current-provider-v3.json"
+        )),
+    ),
+    (
+        "config/pon/w1-qrom-current-provider-v4.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/pon/w1-qrom-current-provider-v4.json"
         )),
     ),
     (
@@ -1464,6 +1618,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/examples/quantized_window_selected_memo_positive_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/quantized_window_selected_memo_positive_v1.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/examples/store_pack_batched_16k_positive_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/examples/store_pack_batched_16k_positive_v1.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/bin/cell_closure/mod.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1646,6 +1814,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/tests.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1664,6 +1839,27 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs"
         )),
     ),
     (
@@ -1730,6 +1926,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1765,6 +1968,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1776,6 +1986,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs"
         )),
     ),
     (
@@ -2420,6 +2637,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-data-availability/src/cell/pq/version/tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-data-availability/src/cell/quantized_window_selected_memo_v1.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-data-availability/src/cell/quantized_window_selected_memo_v1.rs"
         )),
     ),
     (
@@ -5748,6 +5972,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_signed_dual_tests.rs"
+        )),
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1.rs",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -5759,6 +5997,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_cell_head_v1_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_action_contract.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_action_contract.rs"
         )),
     ),
     (
@@ -5822,6 +6067,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_target_tests.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/examples/support/hepta_head_unique_maximum_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/examples/support/hepta_head_unique_maximum_tests.rs"
         )),
     ),
     (
@@ -8937,6 +9189,111 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_dense_head_v1/replay-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/EXACT_SIGNED_IDENTITY_ABI.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/EXACT_SIGNED_IDENTITY_ABI.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/PROVENANCE.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/PROVENANCE.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/RUNTIME_SOURCE_IDENTITY.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/RUNTIME_SOURCE_IDENTITY.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/TESTED_SOURCE_01_MANIFEST.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/TESTED_SOURCE_01_MANIFEST.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/all-exposed-domain.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/all-exposed-domain.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/candidate-artifact.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/candidate-artifact.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/parent-artifact.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/parent-artifact.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/replay-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_signed_dual_head_v1/replay-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/PROVENANCE.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/PROVENANCE.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/candidate-artifact.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/candidate-artifact.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/known-inputs-all-exposed.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/known-inputs-all-exposed.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/labels-all-exposed.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/labels-all-exposed.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/parent-artifact.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/parent-artifact.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/replay-contract.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/replay-contract.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/worker-request.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-pon-node/tests/fixtures/hepta_unique_maximum_controls_v1/worker-request.json"
         )),
     ),
     (

@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/Users/qianqi/.rustup/toolchains/1.95.0-aarch64-apple-darwin/bin/cargo",
+    "metadata",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--format-version",
+    "1",
+    "--filter-platform",
+    "aarch64-apple-darwin"
+  ],
+  "cache_wait_scope": "not separately observed; included in command wall time",
+  "cache_wait_seconds": null,
+  "cwd": "/Users/qianqi/chain-current-provider-ccee9c",
+  "elapsed_seconds": 0.544327209237963,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-12T05:48:01.950566+00:00",
+  "label": "native-default-filtered-metadata",
+  "pid": 84464,
+  "started_at_utc": "2026-12-12T05:48:01.406154+00:00",
+  "status": "SUCCESS",
+  "stderr": {
+    "bytes": 0,
+    "path": "native-default-filtered-metadata.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 701663,
+    "path": "native-default-filtered-metadata.stdout",
+    "sha256": "447a8394711a47f3fdef7cc9d49f59a3fdc6dc8826570795ddb4b61392349ad8"
+  },
+  "timeout": false,
+  "timeout_seconds": 180
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "trnm-ci9ce-source-preserving-merge-review-v1",
+  "base": "dd73e5aca48c12fcb34886fffd9dd07f7c0b4f24",
+  "actual_candidate_execution_commit": "9ce5aa0ad2cde90209de8f6189c2b91872bb5dff",
+  "actual_candidate_execution_tree": "d3bec1b678399d8b318de4a6ce778bb9a5b42578",
+  "source_changes": {
+    ".github/workflows/pq-corpus-current-source-v2.yml": {
+      "bytes": 8408,
+      "sha256": "0e5698a1446cabfd9b84e65ae911ce1c0dc5293e9ee5616d10bea866a8dcb38b",
+      "mode": "100644",
+      "git_blob": "5289c7b327e1e30a111255884d534b409ee9a505"
+    },
+    "docs/development/PQ_PROVIDER_CURRENT_V4_CI_CANDIDATE_20261210.md": {
+      "bytes": 6676,
+      "sha256": "061d124e9ddbb530c55f8fb151241093d1fe105f77b6f1b9ca7626757c6a75db",
+      "mode": "100644",
+      "git_blob": "d6556e954d73243ecce437902c04df33d5d23950"
+    },
+    "scripts/ci/pq_provider_current_ci_v4.py": {
+      "bytes": 20901,
+      "sha256": "b59fa625c3f9bdbfa8bb020ba30b14a3d266ba467411ee7d3b47333b55925625",
+      "mode": "100644",
+      "git_blob": "03067a22bb2b18a41f13b84487d90b794e4fbe6e"
+    },
+    "scripts/ci/test_pq_provider_current_ci_v4.py": {
+      "bytes": 8066,
+      "sha256": "f949789e140cfab85a68d9708d9b0344263141404292c8cd3ae428914419777b",
+      "mode": "100644",
+      "git_blob": "bde313059894834771b9c54cd4eccaf0349fac25"
+    }
+  },
+  "evidence_files": {
+    "evidence/provider-v4-current-ci-20261210/ROOT_REVIEW.json": {
+      "bytes": 16245,
+      "sha256": "5f1cbbbc92735b41802d06c4a2b2688e6d29f51bf16cadfd0e2b42cde2958667"
+    },
+    "evidence/provider-v4-current-ci-20261210/root-review-attempt01-preflight-cwd.json": {
+      "bytes": 287,
+      "sha256": "138bd36d41eae78fbf0f0d4d95752686c94dc4a36db75708ad3c26d0b23e75c7"
+    },
+    "evidence/provider-v4-current-ci-20261210/FINAL_CHECKPOINT_ZH.md": {
+      "bytes": 5900,
+      "sha256": "3816543f3265f29d5155a36c12bdb3779258bffb4541a42d521bc2c7fb08e42d"
+    },
+    "evidence/hepta45d-source-delta-20261210/HEPTA_45D_SOURCE_DELTA_ZH.md": {
+      "bytes": 8394,
+      "sha256": "7d086bb5ad2a21ee136ebf83525984714166ae27c8aa3c08069af08743d72fc0"
+    },
+    "evidence/hepta45d-source-delta-20261210/SOURCE_MANIFEST.json": {
+      "bytes": 14387,
+      "sha256": "8965bc722499c2efe615ec8fafa4ded8a04bda7b0edea805a4ccfd8793c2f64c"
+    },
+    "evidence/hepta45d-source-delta-20261210/HISTORICAL_NORMALIZATION_ROOT_REVIEW.json": {
+      "bytes": 2200,
+      "sha256": "d9fede63ab5d9e818c92a65d12728a7d6d83ce472564c92f7657dddba8e3ece8"
+    },
+    "evidence/timeuniform-credit-20261210/CONDITIONAL_TIMEUNIFORM_CREDIT.md": {
+      "bytes": 9177,
+      "sha256": "d36c61e399f6e20d90df41270c25a62a5ef680716c4e483f9a4d702724fc6488"
+    },
+    "evidence/timeuniform-credit-20261210/check_timeuniform_credit_exact.py": {
+      "bytes": 5195,
+      "sha256": "02f748ebd740817ff8e8ee12a37dd50abbfbb96c40958404b6f14577186e021e"
+    },
+    "evidence/timeuniform-credit-20261210/INDEPENDENT_REVIEW_CONSENSUS_PQ.md": {
+      "bytes": 4801,
+      "sha256": "891d5206b0f5c23196a74658e9404ea5a1e19ca02fd603161eb9101f464f9fa1"
+    },
+    "evidence/timeuniform-credit-20261210/ordinary-control.receipt.json": {
+      "bytes": 1057,
+      "sha256": "bfc8e074bd4cfea62099cca5b9dd01290a660ba1fe4d8c9b0272b1ae889a6495"
+    },
+    "evidence/timeuniform-credit-20261210/post-review-clarification.json": {
+      "bytes": 579,
+      "sha256": "b6fd53093261a01d40a55b39cb6d053fefd759d82ebaeaddbaeb7e4776a146b3"
+    },
+    "evidence/managed-transfer01-20261210/root-review.json": {
+      "bytes": 827,
+      "sha256": "d05452f730e753fa679476604b952fd6ca0331e588cf286c38dd125833ab7673"
+    },
+    "evidence/managed-transfer01-20261210/reader.stdout": {
+      "bytes": 1576,
+      "sha256": "62f1f9dec4517d465c6527146964556cf8cdd93364e2bea6cd945d2287059841"
+    },
+    "evidence/managed-transfer01-20261210/reader.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/provider-v4-current-ci-20261210/ci9ce-review-originals.tar.gz": {
+      "bytes": 532425,
+      "sha256": "41ebc0718d8257b8b91afdc1318803b5592d9fef66f867705df9aece7f77151b"
+    },
+    "evidence/hepta45d-source-delta-20261210/hepta45d-reviewed-sources.tar.gz": {
+      "bytes": 530032,
+      "sha256": "048ac6763856ea6a39e35f660598eff667d18f492be52335bd1907eb15f4b401"
+    },
+    "evidence/timeuniform-credit-20261210/timeuniform-originals.tar.gz": {
+      "bytes": 9036,
+      "sha256": "e6f838433feb4ef1189ac81f69c398fde18a2b959de2731608b6b4c48adbc830"
+    },
+    "evidence/managed-transfer01-20261210/managed-transfer-experiment01-evidence.tar.gz": {
+      "bytes": 131210,
+      "sha256": "601cbc0b8ba9c8acee9dd9408eed55a67a337d2028fb4a777cb8065b1b989efb"
+    },
+    "evidence/b69-dd73-original-ci-20261210/b69-dd73-original-ci.tar.gz": {
+      "bytes": 304530,
+      "sha256": "a8a55c613d613dd7c4fb586c2c22099dce4cb4f0b15bd1e1be5554c7bce45a5a"
+    }
+  },
+  "root_static_review_completed": true,
+  "original_current_v4": "PASS/HOLD",
+  "original_new_controls": 31,
+  "original_retained131_serial_attempts": [
+    "FAIL_IMPORT_MATERIALIZATION",
+    "TIMEOUT_300_SECONDS"
+  ],
+  "hosted_ci_pass_claimed": false,
+  "native_three_caller_migration_complete": false,
+  "qualification_changed": false,
+  "new_native_or_fuzz_executions": 0,
+  "actual_merged_head_full_gate": "required after commit, recorded in external root receipt",
+  "created_at_utc": "2026-12-10T19:00:31.254923+00:00"
+}

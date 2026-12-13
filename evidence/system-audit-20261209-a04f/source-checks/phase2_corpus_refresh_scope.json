@@ -1,0 +1,158 @@
+[
+  {
+    "path": "config/pon/hash-use-contract-v1.json",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "config/pon/joint-consensus-qualification-v1.json",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "config/pon/pq-root-dependency-register-v3.json",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "config/pon/pq128-lifetime-composition-current-v3.json",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "config/pon/pq128-source-correspondence-current-v2.json",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "scripts/ci/hash_use_contract.py",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "scripts/ci/pq_lifetime_composition.py",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "scripts/ci/pq_lifetime_current_v2.py",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "scripts/ci/pq_root_dependency_register.py",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "scripts/ci/test_pq_chain_claim_guard.py",
+    "kind": "replacement",
+    "previously_reviewed": false,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "scripts/ci/test_pq_lifetime_current_v2.py",
+    "kind": "replacement",
+    "previously_reviewed": false,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "scripts/ci/test_pq_root_dependency_register.py",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs",
+    "kind": "replacement",
+    "previously_reviewed": false,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs",
+    "kind": "replacement",
+    "previously_reviewed": false,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
+    "kind": "addition",
+    "previously_reviewed": false,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
+    "kind": "addition",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "kind": "addition",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
+    "kind": "addition",
+    "previously_reviewed": false,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+    "kind": "addition",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs",
+    "kind": "addition",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs",
+    "kind": "addition",
+    "previously_reviewed": false,
+    "changes_declared_bytes": true
+  },
+  {
+    "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+    "kind": "replacement",
+    "previously_reviewed": true,
+    "changes_declared_bytes": true
+  }
+]

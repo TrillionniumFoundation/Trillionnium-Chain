@@ -1,0 +1,32 @@
+{
+  "base": "bf8121942397043195a1f82e295786f668668b0b",
+  "patch_sha256": "b186bef3ea04b6ac0c25a9d99c33697576ed621428ba55c889a34e05f73107d7",
+  "patch_bytes": 15224,
+  "files": {
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs": {
+      "sha256": "cee1752ce257aa7edaec865107837f7510f84832462c4d38878fd00c9b3d5f0d",
+      "bytes": 28788
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs": {
+      "sha256": "af755c1707dfc79db87e37a81f0c736fde19352e3338a697bfb55f90e6e02ff0",
+      "bytes": 30009
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs": {
+      "sha256": "e358cef808de30f93bd32e6bf787076b33739c63dd2aeccc1baef72a641405e2",
+      "bytes": 28837
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs": {
+      "sha256": "3cd5687ea789085e17e3876f5a55aa61c6a6e5ade3f5136acccc49028838cb4e",
+      "bytes": 22204
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs": {
+      "sha256": "59a809767261ad7117d32573dd77385a80fe6c24d0d9a2598aef3cffc5d55962",
+      "bytes": 22590
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs": {
+      "sha256": "09343c43e1ecb54722d7b5ffd2d32c8cdc485c84cf6993cd36fade3650dd425b",
+      "bytes": 16131
+    }
+  },
+  "status": "WRITTEN_NOT_NATIVE_TESTED_NOT_FORMATTED"
+}

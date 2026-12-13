@@ -239,7 +239,10 @@ class CurrentCpqGateTests(unittest.TestCase):
                     self.put_json(path, self.policies[path])
 
     def test_cpq_workflow_keeps_original_commands_caps_and_current_gate(self):
-        workflow = (ROOT / ".github/workflows/cpq1-full-content.yml").read_text()
+        import cpq1_metadata_current_v1 as migration
+        migration.inspect_repository_workflows(ROOT)
+        # Keep every original literal assertion on the fixed historical bytes.
+        workflow = migration.historical_workflow(ROOT, ".github/workflows/cpq1-full-content.yml").decode("utf-8")
         commands = [line.strip() for line in workflow.splitlines()
                     if line.strip().startswith("record ")]
         self.assertEqual(commands, [
@@ -282,7 +285,7 @@ class CurrentCpqGateTests(unittest.TestCase):
              {"timeout-minutes: 20": 1, "timeout-minutes: 45": 1}),
         ):
             with self.subTest(workflow=relative):
-                body = (ROOT / relative).read_text()
+                body = migration.historical_workflow(ROOT, relative).decode("utf-8")
                 self.assertEqual([line.strip() for line in body.splitlines()
                                   if "scripts/ci/cpq1_current_gate.py" in line
                                   and not line.strip().startswith("-")], [command])

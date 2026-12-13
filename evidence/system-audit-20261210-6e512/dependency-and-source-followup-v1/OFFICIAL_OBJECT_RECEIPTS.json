@@ -1,0 +1,47 @@
+[
+  {
+    "schema": "trnm-provider-v3-official-source-object-read-v1",
+    "actual_tree_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+    "path": "config/pon/pq-corpus-current-source-v2.json",
+    "canonical_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/948770dc3cc30e242afe8981d6940780ee961784/config/pon/pq-corpus-current-source-v2.json",
+    "git_blob": "c776634f7160dfdb9906492c6c8e3b7a53dadc01",
+    "bytes": 41923,
+    "sha256": "6a10c0d170d1a1484c831add6415f32d75d17bc0bbb17355877f16298d1b3479",
+    "v2_replacements": 83,
+    "v2_additions": 63,
+    "map_sha256": "dc04d4dd8fe35a32d3791ff6e21d34c6bd2e9ebcbc4c0a56186b98bf8bfcc836",
+    "wrote_only_private_object_store": "/dev/shm/chain-mldsa-provider-v3-6e512",
+    "source_tree_and_working_files_unmodified": true,
+    "transport_note": "Official base64 CR/LF wrapping removed before strict decode; the earlier unnormalized strict decode failed before any Git write."
+  },
+  {
+    "schema": "trnm-provider-v3-official-source-completion-v1",
+    "commit": "948770dc3cc30e242afe8981d6940780ee961784",
+    "files": [
+      {
+        "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+        "canonical_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/948770dc3cc30e242afe8981d6940780ee961784/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+        "git_blob": "a68bb609d4e8d253aefb46aeae04a25dd9763efe",
+        "bytes": 1336169,
+        "sha256": "c202bdc3d0c83a4925e45faec15b90d1ec73821f166805cc0081460716838d5d"
+      },
+      {
+        "path": "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md",
+        "canonical_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/948770dc3cc30e242afe8981d6940780ee961784/docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md",
+        "git_blob": "53ca510a1ea63a615ad05812d00507e3a7c04bfd",
+        "bytes": 11112,
+        "sha256": "61aff4d203cc21ac38a239f9c98246b101a6fb0961d85afac8f067d1d7c00c32"
+      }
+    ],
+    "private_object_store": "/dev/shm/chain-mldsa-provider-v3-6e512",
+    "working_tree_and_source_tree_unchanged": true
+  },
+  {
+    "path": "scripts/ci/pq_corpus_current_v2.py",
+    "git_blob": "677b17582febd2742de01219c288d2a1c576fe95",
+    "bytes": 21103,
+    "sha256": "ad376cf331e25cee5e7bac37d38e5f3530930cc970894d221979ee6d5da2d7f5",
+    "canonical_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/948770dc3cc30e242afe8981d6940780ee961784/scripts/ci/pq_corpus_current_v2.py",
+    "only_private_object_store_written": "/dev/shm/chain-mldsa-provider-v3-6e512"
+  }
+]

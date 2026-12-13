@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path; import sys; p=Path('/Users/qianqi/trnm-6e512-da-socket-portable-01.py'); raw=sys.stdin.buffer.read(); f=p.open('xb'); f.write(raw); f.close(); exec(compile(raw,str(p),'exec'),{'__name__':'__main__'})\"\n    ],\n    \"created_unix_ms\": 1796921079799,\n    \"cwd\": \"/Users/qianqi\",\n    \"env_keys\": [],\n    \"executable\": \"/opt/homebrew/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a260d7b7f7-10ced-4f02\",\n    \"idempotency_key\": \"trnm-6e512-da-socket-macos-candidate01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a260d7b7f7-10ced-4f02\",\n    \"request_digest\": \"1cd5d3d25c8e6f2b0bc86a6c25fa5d7fe60a3f58590344852787ec66e16647f1\",\n    \"request_fingerprint\": 2077799703550783275,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a260d7b7f7-10ced-4f02\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 53630,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a260d7b7f7-10ced-4f02\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

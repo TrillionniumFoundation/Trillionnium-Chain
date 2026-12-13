@@ -1,0 +1,33 @@
+{
+  "schema": "trnm-reviewed-plan-current-correspondence-update-v1",
+  "reviewed_changed_source": [
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  ],
+  "old_plan_identity": {
+    "current_git_blob": "970b4a7731a4b56c714175ad3890161bce8cd1f0",
+    "current_sha256": "05e94eb2efe93c11bbca1c1793e41bf8ff38bb4bf8d22c774fd786abf1b79c80",
+    "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
+  },
+  "new_plan_identity": {
+    "current_git_blob": "570cecede49cb12c72f58f68caa60a26137803a3",
+    "current_sha256": "59f1f148c43653a7fc8f57c2c5976190aac29611bfe8e01cc87b3573eceb515a",
+    "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
+  },
+  "old_map_sha256": "f234385c25d3104a78de279d54c2d663cfd113d27b2cec45b76329744cded2a0",
+  "new_map_sha256": "9cd5dafbb5b73e3a9f5725ef68c41879ebc182b79b04ef07586454a4e31641cc",
+  "old_reader_sha256": "d58e43432a295170269b60ffafbc608bdf8097ec3504b4bddc39551f6eebd470",
+  "new_reader_sha256": "5782d61ed6f986a7b8a195b0eeb22373074d7266aa9502e8cc74f9882962225a",
+  "frozen_inputs_changed": false,
+  "roster_changed": false,
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "complete_dependency_coverage_proved": false,
+    "frozen_source_accepted": false,
+    "native_cryptography_qualified": false,
+    "old_campaign_qualification_transferred": false,
+    "production_activation": false,
+    "theorem_applicability_verified": false,
+    "whole_chain_pq_qualified": false
+  },
+  "security_qualification": false
+}

@@ -1,0 +1,116 @@
+{
+  "host": "rog",
+  "durable_job": "1a25e20099e-10ced-b5b",
+  "stdout": {
+    "ok": true,
+    "result": {
+      "account": "qiqian",
+      "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+      "created_at": "2026-12-10T04:03:32.300989+00:00",
+      "digest": "f335f546b176c4cde731c25e5c4725d1e9a7e7ae2305954ae5a53bff4614d8a5",
+      "effects": {
+        "submit": {
+          "at": "2026-12-10T04:04:52.289484+00:00",
+          "error_code": "HTTP_ERROR",
+          "status": "unknown"
+        }
+      },
+      "evaluation": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-10T04:03:32.296625+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-10T04:03:22.221299+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligible": true,
+              "remaining_seconds": 98408.057
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          }
+        ],
+        "elapsed_seconds": 10.076,
+        "observed_at": "2026-12-10T04:03:32.296914+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      },
+      "events": [
+        {
+          "at": "2026-12-10T04:03:32.301000+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-10T04:04:49.592244+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-10T04:04:52.289510+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit"
+        },
+        {
+          "at": "2026-12-10T04:05:07.328951+00:00",
+          "error_code": "HTTP_ERROR",
+          "event": "effect_response_unconfirmed",
+          "stage": "submit"
+        },
+        {
+          "at": "2026-12-10T04:05:07.360021+00:00",
+          "error_code": "HTTP_ERROR",
+          "event": "execution_needs_observation"
+        },
+        {
+          "at": "2026-12-10T04:05:12.915099+00:00",
+          "event": "observed_original_binding"
+        }
+      ],
+      "execution_configuration": {
+        "network": "enabled",
+        "visibility": "private_notebook"
+      },
+      "execution_source": {
+        "manifest_name": "hepta-execution-manifest.json",
+        "original_sha256": "abb24d6dc7eeb2ff3aaae38b7c27cd2e8d559fca2897b63d15f57296c27fde54",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/6834afdd913f83cab8142c954ef412a664e91cf76052120df36193d85f002b27/execution.py",
+        "protocol": "kaggle-execution-manifest-v1",
+        "sha256": "b5b94cb3d7be66620b61679606e73272194ae14a2716ba825ebd638d88e95149"
+      },
+      "intent": {
+        "accelerator": "cpu",
+        "artifacts": [
+          "filelock442-environment.json",
+          "filelock442-evidence.json",
+          "filelock442-summary.json"
+        ],
+        "kaggle_internet": true,
+        "kaggle_private": true,
+        "requested_account": "qiqian",
+        "requested_provider": "kaggle",
+        "source_sha256": "abb24d6dc7eeb2ff3aaae38b7c27cd2e8d559fca2897b63d15f57296c27fde54",
+        "timeout": 600
+      },
+      "last_error": "HTTP_ERROR",
+      "lease_until": 0,
+      "observation_error": "HTTP_ERROR",
+      "provider": "kaggle",
+      "provider_request_id": "hc-6834afdd913f83cab8142c954ef412a664e91cf7",
+      "provision_key": "hc-6834afdd913f83cab8142c954ef412a664e91cf7",
+      "receipts": {},
+      "request_id": "trnm-a04fb8df-kaggle-filelock442-02",
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+      "schema": "hepta-compute-job-v1",
+      "source": "/home/qian-qi/.local/state/hepta-compute/jobs/6834afdd913f83cab8142c954ef412a664e91cf76052120df36193d85f002b27/source.py",
+      "state": "RECONCILIATION_REQUIRED",
+      "updated_at": "2026-12-10T04:05:12.915078+00:00"
+    }
+  },
+  "stderr": ""
+}

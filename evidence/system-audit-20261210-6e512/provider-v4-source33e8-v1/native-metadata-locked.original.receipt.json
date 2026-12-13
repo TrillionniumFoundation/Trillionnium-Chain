@@ -1,0 +1,29 @@
+{
+  "source_commit": "33e8a7256f54328c8bb764d3fa09f75bf52fa3a9",
+  "source_tree": "7fda444731acb216d71e1e765083dc3a3655cb67",
+  "request_key": "trnm-6e512-root-fuzz-lock-align05",
+  "stdout_retained": true,
+  "started_utc": "2026-12-10T17:38:42.356058+00:00",
+  "finished_utc": "2026-12-10T17:38:42.434240+00:00",
+  "argv": [
+    "/Users/qianqi/.rustup/toolchains/1.95.0-aarch64-apple-darwin/bin/cargo",
+    "metadata",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--format-version",
+    "1",
+    "--filter-platform",
+    "aarch64-apple-darwin"
+  ],
+  "cwd": "/Users/qianqi/trnm-6e512-root-fuzz-lock-align-03/chain",
+  "exit_code": 0,
+  "started_at_utc": "2026-12-10T17:38:42.356058+00:00",
+  "finished_at_utc": "2026-12-10T17:38:42.434263+00:00",
+  "seconds": 0.07820891682058573,
+  "stdout_bytes": 702210,
+  "stdout_sha256": "8e5a0522559cf620bb8eb13384a08a02959e7cfd9bb9e3d8e2f0e5f7bf6d2d11",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,19 @@
+{
+  "source_root": "/home/qian-qi/chain-audit-20261209-a04f",
+  "patch_sha256": "06f590db4db95440ae73fc9c57850598e8c429bc6b4b9d47f9a561c138239363",
+  "Cargo.lock": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+  "files": {
+    "trillionnium/crates/trnm-data-availability/src/cell.rs": "04dfe56d75e7574b4bbc94333811a612c82e6b779d228b4872ebfa3cb9f13c5e",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs": "92ec3bd1dd3fb35d6ae1928fd6745bd325a9aca3331c783639e2148fe6b4d20f",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs": "7ac13dc8c78a1f80ee74c74520e8ce808818a03eb26e8d2425f207c60fb5abe1",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": "e9650568bb66172c8e35df6834cb2ed53a4ec22074a5707644eb1625a58c06ef",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs": "7ce05ac20e9787dc1c0673be72960d45029fcf0356825c5132dc6a4863088c53",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs": "726ab60f1359e6842f9320a3c0309914f96a30b296b458da09b2a912cd2d68ab",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs": "eb5b82ec54f70b0d16083749dca3eed379d92d52445eaea1b565088bede3f5fb",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs": "f2247ea7c0e066c1616d32e247c337a9948de27b13bb26667c36b3838067ef6b"
+  },
+  "all_rust_sources_sha256": "3cdebb752d34248d7601c7695733bae04d5b013bb7ed8d1611b70e54c547131a",
+  "rust_source_count": 1686,
+  "prior_source_manifest_sha256": "4e9a99d57277b198c965db47e43da0a6039b41bb6bad48a8768f49f8bff4bef7",
+  "additional_test_fixture_patch_sha256": "63a2e16b08683d6f5cd66aa977b69f8b554ed910db7ad3e68c63bb4ec087f9b5"
+}

@@ -1,0 +1,738 @@
+{
+  "baseline_commit": "0238dcc20039f71b78c34eddfcbc848fd1cf6550",
+  "baseline_tree": "533a79a6d11460dc97c4e8a734c7f5b806103deb",
+  "commands": [
+    {
+      "current_argv": [
+        "rustc",
+        "+1.95.0",
+        "-Vv"
+      ],
+      "label": "compiler",
+      "original_argv": [
+        "rustc",
+        "+1.95.0",
+        "-Vv"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--format-version",
+        "1"
+      ],
+      "label": "locked-graph",
+      "original_argv": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--format-version",
+        "1"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--locked",
+        "--manifest-path",
+        "tests/fuzz/Cargo.toml",
+        "--format-version",
+        "1"
+      ],
+      "label": "locked-fuzz-graph",
+      "original_argv": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--locked",
+        "--manifest-path",
+        "tests/fuzz/Cargo.toml",
+        "--format-version",
+        "1"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "scripts/ci/check_content_commitment_vectors.py"
+      ],
+      "label": "vectors",
+      "original_argv": [
+        "python3",
+        "scripts/ci/check_content_commitment_vectors.py"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "scripts/ci/check_cell_content_graph_vectors_v3.py"
+      ],
+      "label": "graph-vectors",
+      "original_argv": [
+        "python3",
+        "scripts/ci/check_cell_content_graph_vectors_v3.py"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "scripts/ci/test_hash_use_contract.py"
+      ],
+      "label": "hash-purpose-controls",
+      "original_argv": [
+        "python3",
+        "scripts/ci/test_hash_use_contract.py"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "scripts/ci/hash_use_contract.py"
+      ],
+      "label": "hash-purpose-source",
+      "original_argv": [
+        "python3",
+        "scripts/ci/hash_use_contract.py"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_cpq1_current_gate.py",
+        "-v"
+      ],
+      "label": "current-source-contract-controls",
+      "original_argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_cpq1_current_gate.py",
+        "-v"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_cpq1_provider_current_gate_v2.py",
+        "-v"
+      ],
+      "label": "provider-current-contract-controls",
+      "original_argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_cpq1_provider_current_gate_v2.py",
+        "-v"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "-B",
+        "scripts/ci/cpq1_provider_current_gate_v3.py",
+        "--kind",
+        "head",
+        "--candidate",
+        "@EXPECTED_COMMIT@",
+        "--expected-commit",
+        "@EXPECTED_COMMIT@"
+      ],
+      "label": "source-integrity",
+      "original_argv": [
+        "python3",
+        "-B",
+        "scripts/ci/cpq1_provider_current_gate_v2.py",
+        "--kind",
+        "head",
+        "--candidate",
+        "@EXPECTED_COMMIT@",
+        "--expected-commit",
+        "@EXPECTED_COMMIT@"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_pq_research_integration.py",
+        "-v"
+      ],
+      "label": "source-controls",
+      "original_argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_pq_research_integration.py",
+        "-v"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_record_pq_native_command.py",
+        "-v"
+      ],
+      "label": "recorder-controls",
+      "original_argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_record_pq_native_command.py",
+        "-v"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "scripts/ci/check_repository.py"
+      ],
+      "label": "repository",
+      "original_argv": [
+        "python3",
+        "scripts/ci/check_repository.py"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "label": "inventory",
+      "original_argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "-p",
+        "trnm-crypto-primitives",
+        "-p",
+        "trnm-data-availability",
+        "-p",
+        "trnm-mvcc-fee",
+        "-p",
+        "trnm-release-bundle",
+        "--lib"
+      ],
+      "label": "retained-libraries",
+      "original_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "-p",
+        "trnm-crypto-primitives",
+        "-p",
+        "trnm-data-availability",
+        "-p",
+        "trnm-mvcc-fee",
+        "-p",
+        "trnm-release-bundle",
+        "--lib"
+      ],
+      "shard": "libraries"
+    },
+    {
+      "current_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "-p",
+        "trnm-crypto-primitives",
+        "-p",
+        "trnm-data-availability",
+        "-p",
+        "trnm-mvcc-fee",
+        "-p",
+        "trnm-release-bundle",
+        "--all-features",
+        "--lib"
+      ],
+      "label": "retained-feature-libraries",
+      "original_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "-p",
+        "trnm-crypto-primitives",
+        "-p",
+        "trnm-data-availability",
+        "-p",
+        "trnm-mvcc-fee",
+        "-p",
+        "trnm-release-bundle",
+        "--all-features",
+        "--lib"
+      ],
+      "shard": "libraries"
+    },
+    {
+      "current_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "-p",
+        "trnm-crypto-primitives",
+        "-p",
+        "trnm-data-availability",
+        "-p",
+        "trnm-mvcc-fee",
+        "-p",
+        "trnm-release-bundle",
+        "--doc"
+      ],
+      "label": "retained-docs",
+      "original_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "-p",
+        "trnm-crypto-primitives",
+        "-p",
+        "trnm-data-availability",
+        "-p",
+        "trnm-mvcc-fee",
+        "-p",
+        "trnm-release-bundle",
+        "--doc"
+      ],
+      "shard": "libraries"
+    },
+    {
+      "current_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "store::migration_history_v2",
+        "--",
+        "--test-threads=1"
+      ],
+      "label": "native-history",
+      "original_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "store::migration_history_v2",
+        "--",
+        "--test-threads=1"
+      ],
+      "shard": "history-default"
+    },
+    {
+      "current_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--lib",
+        "store::migration_history_v2",
+        "--",
+        "--test-threads=1"
+      ],
+      "label": "native-history-features",
+      "original_argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--lib",
+        "store::migration_history_v2",
+        "--",
+        "--test-threads=1"
+      ],
+      "shard": "history-all-features"
+    },
+    {
+      "current_argv": [
+        "cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "label": "format",
+      "original_argv": [
+        "cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "shard": "contracts"
+    },
+    {
+      "current_argv": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "-p",
+        "trnm-crypto-primitives",
+        "-p",
+        "trnm-data-availability",
+        "-p",
+        "trnm-mvcc-fee",
+        "-p",
+        "trnm-release-bundle",
+        "-p",
+        "trnm-pon-node",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "label": "strict-clippy",
+      "original_argv": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "-p",
+        "trnm-crypto-primitives",
+        "-p",
+        "trnm-data-availability",
+        "-p",
+        "trnm-mvcc-fee",
+        "-p",
+        "trnm-release-bundle",
+        "-p",
+        "trnm-pon-node",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "shard": "strict-clippy"
+    }
+  ],
+  "new_controls": {
+    "named_test_ids": [
+      "ShardV3Controls.test_absent_or_repeated_transformations_refuse",
+      "ShardV3Controls.test_actual0238_original_command_roster_is_preserved",
+      "ShardV3Controls.test_all_bound_inputs_trigger_all_three_workflows",
+      "ShardV3Controls.test_all_three_workflows_have_exact_reversible_transformations",
+      "ShardV3Controls.test_cancelled_running_failed_and_boolean_exit_receipts_refuse",
+      "ShardV3Controls.test_compile_only_and_missing_cargo_harnesses_do_not_pass",
+      "ShardV3Controls.test_complete_receipt_requires_real_before_after_and_full_log",
+      "ShardV3Controls.test_complete_shard_summary_requires_all_its_original_labels",
+      "ShardV3Controls.test_distinct_current_provider_record_cannot_fill_another_shard",
+      "ShardV3Controls.test_duplicate_json_and_nonfinite_values_refuse",
+      "ShardV3Controls.test_duplicate_missing_and_reassigned_command_is_refused",
+      "ShardV3Controls.test_every_original_label_has_exactly_one_shard_owner",
+      "ShardV3Controls.test_exact_2_by_5_artifact_inventory_is_required",
+      "ShardV3Controls.test_fixed_profile_is_an_explicit_hold_scope",
+      "ShardV3Controls.test_head_and_ordered_merge_owners_remain_distinct",
+      "ShardV3Controls.test_matrix_cancellation_cannot_be_backfilled_by_old_success",
+      "ShardV3Controls.test_native_args_and_original_quality_scope_cannot_change",
+      "ShardV3Controls.test_noncanonical_oversized_and_symlink_artifact_members_refuse",
+      "ShardV3Controls.test_only_current_source_entry_has_an_explicit_argv_migration",
+      "ShardV3Controls.test_original_cancellation_and_new_budget_are_not_relabelled",
+      "ShardV3Controls.test_original_v2_gate_profile_and_13_controls_are_frozen",
+      "ShardV3Controls.test_partial_source_guard_cannot_replace_complete_v3_and_v4",
+      "ShardV3Controls.test_provider_metadata_never_becomes_native_or_production_qualification",
+      "ShardV3Controls.test_provider_requires_original_archive_smoke_and_five_inputs",
+      "ShardV3Controls.test_provider_upgrade_and_qualification_are_separate",
+      "ShardV3Controls.test_runner_requires_all_seven_provider_exports_and_actual_architecture",
+      "ShardV3Controls.test_runner_temp_is_resolved_in_a_run_step_not_job_env",
+      "ShardV3Controls.test_source_and_merge_observations_cannot_replace_head_receipts",
+      "ShardV3Controls.test_target_inside_source_and_changed_compiler_flags_refuse",
+      "ShardV3Controls.test_two_existing_control_imports_preserve_every_other_byte_and_id",
+      "ShardV3Controls.test_unittest_skips_and_missing_named_controls_refuse",
+      "ShardV3Controls.test_wrong_run_attempt_architecture_or_argv_refuses"
+    ],
+    "path": "scripts/ci/test_cpq1_shards_v3.py",
+    "sha256": "e26600af015335087e63b2a5e245322d80bddb95ed30ffc9b9fac38d1bf3227e"
+  },
+  "orchestration_paths": [
+    "scripts/ci/cpq1_ci_migration_v3.py",
+    "scripts/ci/cpq1_provider_current_gate_v3.py",
+    "scripts/ci/run_cpq1_shard_v3.py",
+    "scripts/ci/check_cpq1_shards_v3.py",
+    "scripts/ci/test_cpq1_shards_v3.py",
+    "config/pon/cpq1-orchestration-v3.json",
+    "scripts/ci/test_cpq1_current_gate.py",
+    "scripts/ci/test_pq_provider_current_ci_v4.py",
+    ".github/workflows/cpq1-full-content.yml",
+    ".github/workflows/pon-pq-system-continuation.yml",
+    ".github/workflows/pon-throughput-evidence.yml"
+  ],
+  "original_complete_commands_per_arch": 18,
+  "original_incomplete_commands": [
+    "native-history-features"
+  ],
+  "original_overall_result": "cancelled",
+  "original_unstarted_commands": [
+    "format",
+    "strict-clippy"
+  ],
+  "preserved_source_sha256": {
+    "config/pon/cpq1-provider-current-gate-v2.json": "6132b1d188f46a8333b969fa881f5295bf39d9beaa13b2103fd8408d06f549fe",
+    "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
+    "scripts/ci/check_pq_source_provider_candidate_v4.py": "57c13d38906aa3913ea2eb9d37d46af92ea8a56fba3b3df95bf8c929eba47776",
+    "scripts/ci/cpq1_ci_migration_v2.py": "25c8c9368f0ac0977adb456f1734c2384cc1cfa4021dc0a6361497812bf76791",
+    "scripts/ci/cpq1_current_gate.py": "e65f5ed81577e311c1525f567aa38553a8597a11862a77082ff91b9fb4a05d75",
+    "scripts/ci/cpq1_provider_current_gate_v2.py": "6fc23a10a00ca472fcf82094fba64d0081d7a61f6313acbf1c4d53a8a18d2a4f",
+    "scripts/ci/pq_corpus_current_v2.py": "ad376cf331e25cee5e7bac37d38e5f3530930cc970894d221979ee6d5da2d7f5",
+    "scripts/ci/pq_source_reader.py": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb",
+    "scripts/ci/record_pq_native_command.py": "6f117f6c324828ead80b3110993767bc06abdc435e1d3d452877fbc03a275711",
+    "scripts/ci/test_cpq1_provider_current_gate_v2.py": "5a2e213670068a3a656b6ebef9fc5c7abf0c9276cdb57aa33eec86b28575e9e2"
+  },
+  "preserved_v2_control_ids": [
+    "ExplicitCiMigrationControls.test_absent_or_repeated_substitution_is_refused",
+    "ExplicitCiMigrationControls.test_changes_are_ordered_and_each_requires_one_match",
+    "ExplicitCiMigrationControls.test_every_bound_orchestration_path_triggers_each_workflow",
+    "ExplicitCiMigrationControls.test_head_requires_exact_candidate_and_tested_commit",
+    "ExplicitCiMigrationControls.test_historical_bytes_and_workflow_domain_cannot_be_substituted",
+    "ExplicitCiMigrationControls.test_manifest_refuses_provider_relabelling_and_qualification",
+    "ExplicitCiMigrationControls.test_manifest_refuses_unlisted_paths_missing_guard_and_incomplete_digest",
+    "ExplicitCiMigrationControls.test_manifest_remains_an_explicit_separate_hold_domain",
+    "ExplicitCiMigrationControls.test_merge_requires_exact_ordered_base_and_candidate_parents",
+    "ExplicitCiMigrationControls.test_partial_identity_and_unknown_source_kind_are_refused",
+    "ExplicitCiMigrationControls.test_regular_source_read_and_noncanonical_paths_are_distinct",
+    "ExplicitCiMigrationControls.test_strict_json_rejects_ambiguous_or_nonfinite_manifest_values",
+    "ExplicitCiMigrationControls.test_unique_transform_preserves_every_other_byte"
+  ],
+  "provider": {
+    "archive_sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "independent_implementation_claim": false,
+    "preparations_per_arch": 5,
+    "script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
+    "version": "3.5.9"
+  },
+  "qualification": {
+    "native_profile_qualification_granted": false,
+    "old_cancelled_run_relabelled_pass": false,
+    "old_native_evidence_transferred_to_current_commit": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "resources": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "RUST_TEST_THREADS": "1",
+    "aggregate_cost_unchanged": false,
+    "aggregate_job_timeout_minutes": 10,
+    "new_matrix_runner_minutes_upper_bound": 400,
+    "original_matrix_runner_minutes_upper_bound": 80,
+    "timeout_minutes_per_native_job": 40
+  },
+  "runner_architectures": {
+    "ubuntu-24.04": "X64",
+    "ubuntu-24.04-arm": "ARM64"
+  },
+  "schema": "trnm-cpq1-orchestration-profile-v3",
+  "scope": "exact-current-source-orchestration-and-complete-command-records-only",
+  "shards": [
+    "contracts",
+    "libraries",
+    "history-default",
+    "history-all-features",
+    "strict-clippy"
+  ],
+  "source_kind": "head",
+  "status": "HOLD",
+  "test_transformations": {
+    "scripts/ci/test_cpq1_current_gate.py": {
+      "baseline_sha256": "cca4687a38926f94303e5286f3491166a9bd53934e338407d37aa5bf5e0b45b8",
+      "changes": [
+        {
+          "after": "import cpq1_ci_migration_v3 as migration",
+          "before": "import cpq1_ci_migration_v2 as migration"
+        }
+      ],
+      "current_sha256": "4af8dda2f147e1c05bce76f2e92c6d384a6ddc8ec1ce338e658b37645ae6fc02",
+      "named_test_ids": [
+        "CurrentCpqGateTests.test_account_bounds_and_all_original_false_flags_refuse",
+        "CurrentCpqGateTests.test_cpq_workflow_keeps_original_commands_caps_and_current_gate",
+        "CurrentCpqGateTests.test_current_refusal_and_midinspection_contract_rewrite_fail_closed",
+        "CurrentCpqGateTests.test_evidence_locator_missing_file_and_symlink_are_refused",
+        "CurrentCpqGateTests.test_guarded_current_success_keeps_hold_and_false_qualification",
+        "CurrentCpqGateTests.test_installed_consensus_devnet_pq_and_overwrites_guards_refuse",
+        "CurrentCpqGateTests.test_original_namespace_provenance_and_activation_predicates_refuse",
+        "CurrentCpqGateTests.test_transport_types_required_roster_and_declared_shapes_refuse"
+      ]
+    },
+    "scripts/ci/test_pq_provider_current_ci_v4.py": {
+      "baseline_sha256": "885375b114737babab882589f94d36736cdf73d6ac1509280257eaf5600daafc",
+      "changes": [
+        {
+          "after": "import cpq1_ci_migration_v3 as migration",
+          "before": "import cpq1_ci_migration_v2 as migration"
+        }
+      ],
+      "current_sha256": "e0aa02785cdd5da44a2a680470947ff3db0719bd60bf99ad7afae245c4db6886",
+      "named_test_ids": [
+        "CurrentProviderCiControls.test_changed_source_identity_or_qualification_is_refused",
+        "CurrentProviderCiControls.test_duplicate_json_key_is_refused",
+        "CurrentProviderCiControls.test_every_required_stage_must_succeed",
+        "CurrentProviderCiControls.test_exact_current_report_requires_fresh_complete_result",
+        "CurrentProviderCiControls.test_extra_stage_cannot_replace_a_required_stage",
+        "CurrentProviderCiControls.test_historical_report_cannot_be_relabelled_current",
+        "CurrentProviderCiControls.test_named_controls_require_every_started_successful_id",
+        "CurrentProviderCiControls.test_original_native_workflows_are_not_silently_migrated",
+        "CurrentProviderCiControls.test_skips_failures_and_expected_failures_are_not_success",
+        "CurrentProviderCiControls.test_workflow_retains_original_controls_clock_and_source_binding"
+      ]
+    }
+  },
+  "workflow_transformations": {
+    ".github/workflows/cpq1-full-content.yml": {
+      "baseline_sha256": "cc85d0cbd74694cb04bb8cb54d1d7a3fd5a0c3b3e0a5d4d07c39aff0f3cacb9f",
+      "changes": [
+        {
+          "after": "      - scripts/ci/test_cpq1_current_gate.py\n      - scripts/ci/cpq1_ci_migration_v3.py\n      - scripts/ci/cpq1_provider_current_gate_v3.py\n      - scripts/ci/run_cpq1_shard_v3.py\n      - scripts/ci/check_cpq1_shards_v3.py\n      - scripts/ci/test_cpq1_shards_v3.py\n      - config/pon/cpq1-orchestration-v3.json\n      - scripts/ci/**\n      - config/**\n      - trillionnium/**\n      - tests/fuzz/**\n      - scripts/project-preflight.sh\n      - scripts/refresh_distributed_source_inventory.py\n      - rust-toolchain.toml\n",
+          "before": "      - scripts/ci/test_cpq1_current_gate.py\n"
+        },
+        {
+          "after": "jobs:\n  native-components:\n    name: CPQ1 V3 (${{ matrix.runner }}, ${{ matrix.shard }})\n    strategy:\n      fail-fast: false\n      matrix:\n        runner: [ubuntu-24.04, ubuntu-24.04-arm]\n        shard: [contracts, libraries, history-default, history-all-features, strict-clippy]\n    runs-on: ${{ matrix.runner }}\n    timeout-minutes: 40\n    env:\n      CARGO_BUILD_JOBS: \"2\"\n      CARGO_INCREMENTAL: \"0\"\n      RUST_TEST_THREADS: \"1\"\n      PYTHONDONTWRITEBYTECODE: \"1\"\n      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}\n      CPQ_RUNNER: ${{ matrix.runner }}\n      CPQ_SHARD: ${{ matrix.shard }}\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\n        with:\n          ref: ${{ github.event.pull_request.head.sha || github.sha }}\n          fetch-depth: 0\n          persist-credentials: false\n      - name: Install pinned compiler and original quality tools\n        run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy\n      - name: Bind the real current workflow and source before every shard\n        shell: bash\n        run: |\n          set -euo pipefail\n          export CARGO_TARGET_DIR=\"$RUNNER_TEMP/cpq1-full-content-v3-target\"\n          printf '%s\\n' \"CARGO_TARGET_DIR=$CARGO_TARGET_DIR\" >> \"$GITHUB_ENV\"\n          bash scripts/project-preflight.sh --audit\n          out=\"$RUNNER_TEMP/cpq1-full-content-v3\"\n          mkdir \"$out\"\n          mkdir \"$out/guards\"\n          python3 scripts/ci/record_pq_native_command.py --kind head --candidate \"$EXPECTED_HEAD\" --tested \"$EXPECTED_HEAD\" --label shard-source --output \"$out/guards\" -- python3 -B scripts/ci/cpq1_provider_current_gate_v3.py --kind head --candidate \"$EXPECTED_HEAD\" --expected-commit \"$EXPECTED_HEAD\"\n      - name: Run the finite V3 orchestration controls\n        if: matrix.shard == 'contracts'\n        shell: bash\n        run: |\n          set -euo pipefail\n          out=\"$RUNNER_TEMP/cpq1-full-content-v3\"\n          python3 scripts/ci/record_pq_native_command.py --kind head --candidate \"$EXPECTED_HEAD\" --tested \"$EXPECTED_HEAD\" --label v3-controls --output \"$out/guards\" -- python3 -B scripts/ci/test_cpq1_shards_v3.py -v\n      - name: Prepare and record the unchanged pinned optional-feature provider\n        shell: bash\n        run: |\n          set -euo pipefail\n          bash scripts/project-preflight.sh --audit\n          out=\"$RUNNER_TEMP/cpq1-full-content-v3/provider\"\n          mkdir \"$out\"\n          export TRNM_CI_RECEIPT_DIR=\"$out\"\n          python3 scripts/ci/record_pq_native_command.py --kind head --candidate \"$EXPECTED_HEAD\" --tested \"$EXPECTED_HEAD\" --label provider --output \"$out\" -- bash scripts/ci/prepare_pq_provider.sh\n      - name: Execute exactly the assigned original commands and explicit V3 source entry\n        shell: bash\n        run: |\n          set -euo pipefail\n          bash scripts/project-preflight.sh --audit\n          python3 -B scripts/ci/run_cpq1_shard_v3.py --root \"$GITHUB_WORKSPACE\" --expected-commit \"$EXPECTED_HEAD\" --runner \"$CPQ_RUNNER\" --shard \"$CPQ_SHARD\" --output \"$RUNNER_TEMP/cpq1-full-content-v3\"\n      - name: Retain every shard including incomplete and failed command records\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: cpq1-full-content-v3-${{ matrix.runner }}-${{ matrix.shard }}-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}\n          path: ${{ runner.temp }}/cpq1-full-content-v3/\n          if-no-files-found: error\n          retention-days: 14\n  complete-records:\n    name: CPQ1 V3 complete matrix records\n    needs: native-components\n    if: always()\n    runs-on: ubuntu-24.04\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      actions: read\n    env:\n      PYTHONDONTWRITEBYTECODE: \"1\"\n      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\n        with:\n          ref: ${{ github.event.pull_request.head.sha || github.sha }}\n          fetch-depth: 0\n          persist-credentials: false\n      - name: Bind the complete current source before reading artifacts\n        shell: bash\n        run: |\n          set -euo pipefail\n          bash scripts/project-preflight.sh --audit\n          mkdir \"$RUNNER_TEMP/cpq1-v3-aggregate\"\n          python3 scripts/ci/verify_ci_source.py --kind head --expected-head \"$EXPECTED_HEAD\" --output \"$RUNNER_TEMP/cpq1-v3-aggregate/source-before.json\"\n      - name: Read only this run's exact current matrix artifacts\n        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093\n        with:\n          pattern: cpq1-full-content-v3-*-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}\n          path: ${{ runner.temp }}/cpq1-v3-artifacts\n          merge-multiple: false\n      - name: Require every original command, current source owner and provider record\n        shell: bash\n        run: |\n          set -euo pipefail\n          python3 -B scripts/ci/check_cpq1_shards_v3.py --root \"$GITHUB_WORKSPACE\" --artifacts \"$RUNNER_TEMP/cpq1-v3-artifacts\" --expected-commit \"$EXPECTED_HEAD\" --run-id \"$GITHUB_RUN_ID\" --run-attempt \"$GITHUB_RUN_ATTEMPT\" --matrix-result \"${{ needs.native-components.result }}\" > \"$RUNNER_TEMP/cpq1-v3-aggregate/result.json\" 2> \"$RUNNER_TEMP/cpq1-v3-aggregate/reader.stderr\"\n      - name: Retain exact source identity after the matrix read attempt\n        if: always()\n        shell: bash\n        run: |\n          set -euo pipefail\n          python3 scripts/ci/verify_ci_source.py --kind head --expected-head \"$EXPECTED_HEAD\" --output \"$RUNNER_TEMP/cpq1-v3-aggregate/source-after.json\"\n          cmp \"$RUNNER_TEMP/cpq1-v3-aggregate/source-before.json\" \"$RUNNER_TEMP/cpq1-v3-aggregate/source-after.json\"\n      - name: Retain aggregate observations including refusals\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: cpq1-v3-aggregate-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}\n          path: ${{ runner.temp }}/cpq1-v3-aggregate/\n          if-no-files-found: error\n          retention-days: 14\n",
+          "before": "jobs:\n  native-components:\n    strategy:\n      fail-fast: false\n      matrix:\n        runner: [ubuntu-24.04, ubuntu-24.04-arm]\n    runs-on: ${{ matrix.runner }}\n    timeout-minutes: 40\n    env:\n      CARGO_BUILD_JOBS: \"2\"\n      CARGO_INCREMENTAL: \"0\"\n      RUST_TEST_THREADS: \"1\"\n      PYTHONDONTWRITEBYTECODE: \"1\"\n      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}\n    steps:\n      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd\n        with:\n          ref: ${{ github.event.pull_request.head.sha || github.sha }}\n          fetch-depth: 0\n          persist-credentials: false\n      - name: Install pinned compiler and original quality tools\n        run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy\n      - name: Prepare and record the pinned optional-feature provider\n        shell: bash\n        run: |\n          set -euo pipefail\n          bash scripts/project-preflight.sh --audit\n          out=\"$RUNNER_TEMP/cpq1-full-content-provider\"\n          mkdir \"$out\"\n          export TRNM_CI_RECEIPT_DIR=\"$out\"\n          python3 scripts/ci/record_pq_native_command.py --kind head --candidate \"$EXPECTED_HEAD\" --tested \"$EXPECTED_HEAD\" --label provider --output \"$out\" -- bash scripts/ci/prepare_pq_provider.sh\n      - name: Validate exact-source content implementations\n        shell: bash\n        run: |\n          set -euo pipefail\n          out=\"$RUNNER_TEMP/cpq1-full-content\"\n          mkdir \"$out\"\n          export CARGO_TARGET_DIR=\"$RUNNER_TEMP/cpq1-full-content-target\"\n          packages=(-p trnm-protocol -p trnm-crypto-primitives -p trnm-data-availability -p trnm-mvcc-fee -p trnm-release-bundle)\n          record() {\n            label=\"$1\"\n            shift\n            python3 scripts/ci/record_pq_native_command.py --kind head --candidate \"$EXPECTED_HEAD\" --tested \"$EXPECTED_HEAD\" --label \"$label\" --output \"$out\" -- \"$@\"\n          }\n          bash scripts/project-preflight.sh --audit\n          record compiler rustc +1.95.0 -Vv\n          record locked-graph cargo +1.95.0 metadata --locked --manifest-path trillionnium/Cargo.toml --format-version 1\n          record locked-fuzz-graph cargo +1.95.0 metadata --locked --manifest-path tests/fuzz/Cargo.toml --format-version 1\n          record vectors python3 scripts/ci/check_content_commitment_vectors.py\n          record graph-vectors python3 scripts/ci/check_cell_content_graph_vectors_v3.py\n          record hash-purpose-controls python3 scripts/ci/test_hash_use_contract.py\n          record hash-purpose-source python3 scripts/ci/hash_use_contract.py\n          record current-source-contract-controls python3 -B scripts/ci/test_cpq1_current_gate.py -v\n          record provider-current-contract-controls python3 -B scripts/ci/test_cpq1_provider_current_gate_v2.py -v\n          record source-integrity python3 -B scripts/ci/cpq1_provider_current_gate_v2.py --kind head --candidate \"$EXPECTED_HEAD\" --expected-commit \"$EXPECTED_HEAD\"\n          record source-controls python3 -m unittest discover -s scripts/ci -p test_pq_research_integration.py -v\n          record recorder-controls python3 -m unittest discover -s scripts/ci -p test_record_pq_native_command.py -v\n          record repository python3 scripts/ci/check_repository.py\n          record inventory python3 scripts/refresh_distributed_source_inventory.py --check\n          record retained-libraries cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml \"${packages[@]}\" --lib\n          record retained-feature-libraries cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml \"${packages[@]}\" --all-features --lib\n          record retained-docs cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml \"${packages[@]}\" --doc\n          record native-history cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib store::migration_history_v2 -- --test-threads=1\n          record native-history-features cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-features --lib store::migration_history_v2 -- --test-threads=1\n          record format cargo +1.95.0 fmt --manifest-path trillionnium/Cargo.toml --all -- --check\n          record strict-clippy cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml \"${packages[@]}\" -p trnm-pon-node --all-targets --all-features -- -D warnings\n      - name: Retain complete command records and failures\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: cpq1-full-content-${{ matrix.runner }}-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}\n          path: |\n            ${{ runner.temp }}/cpq1-full-content/\n            ${{ runner.temp }}/cpq1-full-content-provider/\n          if-no-files-found: error\n          retention-days: 14\n"
+        }
+      ],
+      "current_sha256": "ac3c86e0ede1278b91c31162d11eeec6fdb89742a8abdf659fa3600d44f24aee"
+    },
+    ".github/workflows/pon-pq-system-continuation.yml": {
+      "baseline_sha256": "67a0f6e3c8c2b9340ecc85d63499eaf82e0b9a719e12a15f3a9b0aed596b05b1",
+      "changes": [
+        {
+          "after": "      - scripts/ci/test_cpq1_current_gate.py\n      - scripts/ci/cpq1_ci_migration_v3.py\n      - scripts/ci/cpq1_provider_current_gate_v3.py\n      - scripts/ci/run_cpq1_shard_v3.py\n      - scripts/ci/check_cpq1_shards_v3.py\n      - scripts/ci/test_cpq1_shards_v3.py\n      - config/pon/cpq1-orchestration-v3.json\n      - scripts/ci/**\n      - config/**\n      - tests/fuzz/**\n      - scripts/project-preflight.sh\n      - scripts/refresh_distributed_source_inventory.py\n      - rust-toolchain.toml\n",
+          "before": "      - scripts/ci/test_cpq1_current_gate.py\n"
+        },
+        {
+          "after": "scripts/ci/cpq1_provider_current_gate_v3.py --kind ",
+          "before": "scripts/ci/cpq1_provider_current_gate_v2.py --kind "
+        }
+      ],
+      "current_sha256": "254e2d07d5025f27a702e18eb251299e3a7113fad1e46e7df16c656eab193bd9"
+    },
+    ".github/workflows/pon-throughput-evidence.yml": {
+      "baseline_sha256": "d968dafe4fc3852afabb4b1b952767c5368ecdc5bddd4fc509902be3ea00f4d6",
+      "changes": [
+        {
+          "after": "      - scripts/ci/test_cpq1_current_gate.py\n      - scripts/ci/cpq1_ci_migration_v3.py\n      - scripts/ci/cpq1_provider_current_gate_v3.py\n      - scripts/ci/run_cpq1_shard_v3.py\n      - scripts/ci/check_cpq1_shards_v3.py\n      - scripts/ci/test_cpq1_shards_v3.py\n      - config/pon/cpq1-orchestration-v3.json\n      - scripts/ci/**\n      - config/**\n      - trillionnium/**\n      - tests/fuzz/**\n      - scripts/project-preflight.sh\n      - scripts/refresh_distributed_source_inventory.py\n      - rust-toolchain.toml\n",
+          "before": "      - scripts/ci/test_cpq1_current_gate.py\n"
+        },
+        {
+          "after": "scripts/ci/cpq1_provider_current_gate_v3.py --kind ",
+          "before": "scripts/ci/cpq1_provider_current_gate_v2.py --kind "
+        }
+      ],
+      "current_sha256": "a8e3748fab3795b21c83b4e02703f67afc1f9a96194ecb29b34791cb83c9dfd2"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796923964726,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a26103af06-10ced-5169\",\n  \"launch_nonce\": \"f6769ad98e2a7c2f3f0fd62cec709462\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 808,\n      \"stored\": 808\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a26103af06-10ced-5169\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22736368656d61223a202264612d65766964656e63652d7061636b6167652d726573756c742d7631222c2022737461747573223a2022504153535f425954455f5052455345525645445f5041434b4147494e475f4f4e4c59222c202266696c6573223a203133342c2022756e697175655f6f626a65637473223a2038322c20226f726967696e616c5f6279746573223a2033313530373635342c2022756e697175655f6f626a6563745f6279746573223a20393433353432382c2022696e6465785f736861323536223a202263366131313033373763643137616565616361383237386162613264616633333533313430323564306563316165303862313038666238363164656663346363222c202261726368697665223a20222f686f6d652f7169616e2d71692f74726e6d2d36653531322d64612d736f636b65742d6c696e75782d30312f65766964656e63652d7061636b61676530312f6f726967696e616c2d6c696e75782d65766964656e63652d6361732e7461722e787a222c2022617263686976655f6279746573223a20313433303032382c2022617263686976655f736861323536223a202262656165613837353962363363633362616531323862326666373833336434396231623831373337643465656665653433383535646339626632333635663338222c20227175616c696669636174696f6e223a2066616c73652c202270726f64756374696f6e5f61637469766174696f6e223a2066616c73652c20226e61746976655f74657374735f7265706561746564223a2066616c73652c20227461725f6279746573223a20393534333638302c20227461725f736861323536223a202266623464613433636633656637633433653434323661653633323538393833393731363431666634646133633737386237626563613538656530636639653731222c2022736f757263655f636f6d6d6974223a202233393530383434626162356330333437646530643435366330333437366638393561376332363666222c2022736f757263655f74726565223a202230643331323034663236633738313066303664666339316635323531366637373330343066376262227d0a\",\n    \"eof\": true,\n    \"next_offset\": 808,\n    \"offset\": 0,\n    \"size\": 808,\n    \"text\": \"{\\\"schema\\\": \\\"da-evidence-package-result-v1\\\", \\\"status\\\": \\\"PASS_BYTE_PRESERVED_PACKAGING_ONLY\\\", \\\"files\\\": 134, \\\"unique_objects\\\": 82, \\\"original_bytes\\\": 31507654, \\\"unique_object_bytes\\\": 9435428, \\\"index_sha256\\\": \\\"c6a110377cd17aeeaca8278aba2daf335314025d0ec1ae08b108fb861defc4cc\\\", \\\"archive\\\": \\\"/home/qian-qi/trnm-6e512-da-socket-linux-01/evidence-package01/original-linux-evidence-cas.tar.xz\\\", \\\"archive_bytes\\\": 1430028, \\\"archive_sha256\\\": \\\"beaea8759b63cc3bae128b2ff7833d49b1b81737d4eefee43855dc9bf2365f38\\\", \\\"qualification\\\": false, \\\"production_activation\\\": false, \\\"native_tests_repeated\\\": false, \\\"tar_bytes\\\": 9543680, \\\"tar_sha256\\\": \\\"fb4da43cf3ef7c43e4426ae63258983971641ff4da3c778b7beca58ee0cf9e71\\\", \\\"source_commit\\\": \\\"3950844bab5c0347de0d456c03476f895a7c266f\\\", \\\"source_tree\\\": \\\"0d31204f26c7810f06dfc91f52516f773040f7bb\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "schema": "TRNM-TRANSFER01-ROOT-ARCHIVE-REVIEW-V1",
+  "archive_bytes": 131210,
+  "archive_sha256": "601cbc0b8ba9c8acee9dd9408eed55a67a337d2028fb4a777cb8065b1b989efb",
+  "all_regular_members": 64,
+  "declared_hashed_files": 63,
+  "exact_member_set": true,
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "verify_evidence.py"
+  ],
+  "cwd": "/dev/shm/chain-root-transfer01-review-6e512/experiment01-deliverable",
+  "returncode": 0,
+  "elapsed_seconds": 0.045383333002973814,
+  "stdout_sha256": "62f1f9dec4517d465c6527146964556cf8cdd93364e2bea6cd945d2287059841",
+  "reader_sha256": "c03c5942c87e612e87ec3ab16f710c2f4a401c9cdb78473ae041b3856e6fbb5d",
+  "new_native_or_network_execution": false,
+  "experiment_outcome": "FAILED",
+  "new_qualification": false
+}

@@ -1,0 +1,55 @@
+name: Declared-source revocation finite model
+on:
+  pull_request:
+    paths:
+      - formal/source-revocation-dag-v1/**
+      - evidence/system-audit-20261210-ccee9c/revocation-dag-colab-v1/**
+      - .github/workflows/source-revocation-dag-v1.yml
+      - scripts/project-preflight.sh
+      - scripts/ci/**
+      - config/portability-inventory-v1.json
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Checkout the actual candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind source and run the complete finite plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/source-revocation-dag-v1"
+          mkdir "$out"
+          bash scripts/project-preflight.sh --audit > "$out/preflight.stdout" 2> "$out/preflight.stderr"
+          python3 -B scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_HEAD" --output "$out/source-before.json" > "$out/source-before.stdout" 2> "$out/source-before.stderr"
+          python3 -B formal/source-revocation-dag-v1/verify_retained_colab_v1.py > "$out/retained-cloud-readback.json" 2> "$out/retained-cloud-readback.stderr"
+          python3 -B formal/source-revocation-dag-v1/test_finite_record_metadata.py -v > "$out/metadata-controls.stdout" 2> "$out/metadata-controls.stderr"
+          python3 -B formal/source-revocation-dag-v1/run_validation.py --output "$out/current-run" > "$out/current-run-summary.json" 2> "$out/current-run.stderr"
+          python3 -B formal/source-revocation-dag-v1/check_finite_record.py "$out/current-run/validation.json" > "$out/current-run-check.json" 2> "$out/current-run-check.stderr"
+      - name: Recheck actual source after the attempt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/source-revocation-dag-v1"
+          mkdir -p "$out"
+          python3 -B scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPECTED_HEAD" --output "$out/source-after.json" > "$out/source-after.stdout" 2> "$out/source-after.stderr"
+      - name: Retain finite results and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-revocation-dag-v1-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-revocation-dag-v1/
+          if-no-files-found: error
+          retention-days: 14

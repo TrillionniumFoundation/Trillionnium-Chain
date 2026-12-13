@@ -1,0 +1,14 @@
+[
+  {
+    "test": "cell::bep52_storage::peer::parallel::setup::socket_configuration_tests::kernel_flags_are_nonblocking_and_cloexec_before_connect",
+    "result": "PASS"
+  },
+  {
+    "test": "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_peers_both_observe_requests_before_either_can_reply",
+    "result": "PASS"
+  },
+  {
+    "test": "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_native_window_accepts_reverse_replies_and_the_original_short_tail",
+    "result": "PASS"
+  }
+]

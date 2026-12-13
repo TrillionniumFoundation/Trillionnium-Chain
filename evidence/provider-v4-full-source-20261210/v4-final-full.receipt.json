@@ -1,0 +1,24 @@
+{
+  "schema": "trnm-provider-source-gate-local-execution-v1",
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/check_pq_source_provider_candidate_v4.py",
+    "--repo",
+    "/dev/shm/trnm-provider-v3-source395-6e512-01/chain"
+  ],
+  "cwd": "/dev/shm/trnm-provider-v3-source395-6e512-01/chain",
+  "source_commit": "ff296105c8b2adb9173823254e0ef7901f89debc",
+  "source_tree": "f9c1dc9728ac23952e1f176a831484d2ab86bdbb",
+  "started_utc": "2026-12-10T17:51:32.769399+00:00",
+  "elapsed_seconds": 4.404758853001113,
+  "exit_code": 0,
+  "stdout_sha256": "4a3b2ba1c3a818f03158ec468880717edb0523eb4047964fa5fbc4b4e2554488",
+  "stdout_bytes": 10053,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 0,
+  "reader_sha256": "57c13d38906aa3913ea2eb9d37d46af92ea8a56fba3b3df95bf8c929eba47776",
+  "config_sha256": "5c0034033f069427dafc9f4dc33cc728d97d273d9430b3384b077032fe2e92df",
+  "target_code_executed": false,
+  "network_requests": false
+}

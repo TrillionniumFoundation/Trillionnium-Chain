@@ -1,0 +1,44 @@
+{
+  "source_commit": "da605300b1c8c6810b27805236e3aedb00a3c519",
+  "original_path": "evidence/pon-w1-full-v2-20261105/proof-result.json",
+  "git_blob_sha1": "882a48d27c8ad7848c7a9e7eb6b2efcc6459e76a",
+  "execution_source_commit": "2810f7c2b1b5e549302b3fdb2cf41b2a6ee19bff",
+  "profile": "trnm-w1-risc0-3.0.6-poseidon2-join-v2",
+  "fresh_pipeline_seconds": 6248.484106799,
+  "cumulative_bounded_wall_seconds": 6253.711474144,
+  "independent_full_proof_trials_observed": 1,
+  "input_fixture_construction_included": false,
+  "scope": "preparation, full execution, all segments, recursion, source/checkpoint checks, controller pauses, and fresh strict verification; starts after fixture availability; excludes build/setup",
+  "benchmarks": {
+    "fresh": {
+      "n": 1,
+      "min_ns": 18210936,
+      "median_ns": 18210936,
+      "max_ns": 18210936
+    },
+    "native": {
+      "n": 1000,
+      "min_ns": 448141,
+      "median_ns": 954983.5,
+      "max_ns": 7287306
+    },
+    "transparent": {
+      "n": 100,
+      "min_ns": 17566284,
+      "median_ns": 28882359.5,
+      "max_ns": 52819761
+    }
+  },
+  "receipt_bytes": 257014,
+  "receipt_sha256": "6c72828c9d05a62175e08fa3e7e1d0d5e85e785ad96b5beb5ec7a2e2490c26ee",
+  "complete_proof_claim": true,
+  "benefit_gate_passed": null,
+  "production_qualification": false,
+  "consensus_admission": false,
+  "prover_p99_established": false,
+  "prover_resource_completeness_established": false,
+  "aggregate_process_tree_peak_rss_bytes": null,
+  "local_transport_scope": "experimental envelope; actual single-host TCP loopback; no production wire format or real peer admission",
+  "new_execution": false,
+  "current_sdk_310_result": false
+}

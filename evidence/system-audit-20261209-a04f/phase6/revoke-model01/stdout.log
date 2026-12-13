@@ -1,0 +1,8 @@
+{"case": "shared_transaction_protocol", "states": 3280, "status": "FINITE_BOUND_EXHAUSTED_NO_SAFETY_VIOLATION", "transitions": 10024}
+{"case": "unchecked_last_current", "states": 106, "status": "EXPECTED_COUNTEREXAMPLES_FOUND", "transitions": 177}
+{"case": "effect_before_durable_dedup", "states": 261, "status": "EXPECTED_COUNTEREXAMPLES_FOUND", "transitions": 503}
+{"case": "publication_ack_before_fence", "states": 553, "status": "EXPECTED_COUNTEREXAMPLES_FOUND", "transitions": 1187}
+{"case": "rollback_couples_local_authority", "states": 134, "status": "EXPECTED_COUNTEREXAMPLES_FOUND", "transitions": 223}
+{"case": "exact_expected_head_cas", "states": 680, "status": "FINITE_BOUND_EXHAUSTED_NO_SAFETY_VIOLATION", "transitions": 1700}
+{"case": "ignore_expected_head", "states": 57, "status": "EXPECTED_COUNTEREXAMPLES_FOUND", "transitions": 88}
+{"elapsed_seconds": 0.3043801849707961, "peak_rss_kib": 25924, "production_gap_closed": false, "result": {"bytes": 50901, "path": "/home/qian-qi/chain-a04f-revoke-finaluse-model-01/result.json", "sha256": "14cbb22eb7633c0d371bc7073e20856b04d7122c532b96a00a3e290ee5f2fc7c"}, "status": "FINITE_MODEL_AND_LOCAL_JOURNAL_CONTROLS_PASS", "task_id": "trnm-a04fb8df-revoke-finaluse-model-01"}

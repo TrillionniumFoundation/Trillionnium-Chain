@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_pq_lifetime_current_v2"
+  ],
+  "source": "97fac0fd3fc37bc971be6341bfebd8cd4b070847",
+  "returncode": 1,
+  "seconds": 0.26489294600003177
+}

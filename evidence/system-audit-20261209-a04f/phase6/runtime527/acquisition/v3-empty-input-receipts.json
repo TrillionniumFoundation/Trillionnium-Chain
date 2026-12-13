@@ -1,0 +1,59 @@
+{
+  "status": {
+    "at_unix_ms": 1796892128883,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a25f1df211-10ced-24b2",
+    "launch_nonce": "3c01e0c51e85cd465820c4daff53f1f9",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 134,
+        "stored": 134
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "read": {
+    "audit_recorded": true,
+    "job_id": "1a25f1df211-10ced-24b2",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b226469726563746f72795f656d707479223a20747275652c202266696c655f636f70795f73746172746564223a2066616c73652c20226d6f6465223a2022306f373030222c202270617468223a20222f686f6d652f71712f636861696e2d613034662d72756e74696d653532372d776865656c63616368652d30332f696e70757473227d0a",
+      "eof": true,
+      "next_offset": 134,
+      "offset": 0,
+      "size": 134,
+      "text": "{\"directory_empty\": true, \"file_copy_started\": false, \"mode\": \"0o700\", \"path\": \"/home/qq/chain-a04f-runtime527-wheelcache-03/inputs\"}\n"
+    }
+  }
+}

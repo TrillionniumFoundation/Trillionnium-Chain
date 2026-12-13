@@ -1,0 +1,34 @@
+{
+  "baseline_commit": "fb77b83597e913c476876cb221ca9dfa5dbe8646",
+  "candidate_provider": "RustCrypto/ml-dsa-0.1.3",
+  "historical_provider": "RustCrypto/ml-dsa-0.1.1",
+  "orchestration_paths": [
+    "scripts/ci/cpq1_provider_current_gate_v2.py",
+    "scripts/ci/cpq1_ci_migration_v2.py",
+    "scripts/ci/test_cpq1_provider_current_gate_v2.py",
+    "config/pon/cpq1-provider-current-gate-v2.json",
+    "scripts/ci/test_cpq1_current_gate.py",
+    "scripts/ci/test_pq_provider_current_ci_v4.py",
+    ".github/workflows/cpq1-full-content.yml",
+    ".github/workflows/pon-pq-system-continuation.yml",
+    ".github/workflows/pon-throughput-evidence.yml"
+  ],
+  "preserved_execution_modules_sha256": {
+    "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
+    "scripts/ci/check_pq_source_provider_candidate_v4.py": "57c13d38906aa3913ea2eb9d37d46af92ea8a56fba3b3df95bf8c929eba47776",
+    "scripts/ci/cpq1_current_gate.py": "e65f5ed81577e311c1525f567aa38553a8597a11862a77082ff91b9fb4a05d75",
+    "scripts/ci/pq_corpus_current_v2.py": "ad376cf331e25cee5e7bac37d38e5f3530930cc970894d221979ee6d5da2d7f5",
+    "scripts/ci/pq_source_reader.py": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb"
+  },
+  "qualification": {
+    "native_cryptography_qualified": false,
+    "native_profile_contract_qualified": false,
+    "old_campaign_qualification_transferred": false,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false
+  },
+  "required_integration": "Recompute changed-existing-path V4 reviewed_changes and complete candidate content-map on actual committed source. No placeholder digest is accepted.",
+  "schema": "trnm-cpq1-provider-current-gate-source-v2",
+  "scope": "new-CI-orchestration-domain; original-V4-provider-domain-separate",
+  "status": "HOLD"
+}

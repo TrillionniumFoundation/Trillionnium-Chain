@@ -1,0 +1,13 @@
+test_changed_dependency_path_is_refused (test_hepta_source_native.SourceNativeCorrespondenceTests.test_changed_dependency_path_is_refused) ... ok
+test_changed_source_is_refused (test_hepta_source_native.SourceNativeCorrespondenceTests.test_changed_source_is_refused) ... ok
+test_changed_test_plan_is_refused (test_hepta_source_native.SourceNativeCorrespondenceTests.test_changed_test_plan_is_refused) ... ok
+test_deleting_original_failure_is_refused (test_hepta_source_native.SourceNativeCorrespondenceTests.test_deleting_original_failure_is_refused) ... ok
+test_exact_candidate_and_original_receipts (test_hepta_source_native.SourceNativeCorrespondenceTests.test_exact_candidate_and_original_receipts) ... ok
+test_missing_lock_is_refused (test_hepta_source_native.SourceNativeCorrespondenceTests.test_missing_lock_is_refused) ... ok
+test_replacing_success_archive_is_refused (test_hepta_source_native.SourceNativeCorrespondenceTests.test_replacing_success_archive_is_refused) ... ok
+test_same_bytes_symlink_is_refused (test_hepta_source_native.SourceNativeCorrespondenceTests.test_same_bytes_symlink_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.360s
+
+OK

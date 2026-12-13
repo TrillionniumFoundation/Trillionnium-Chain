@@ -1,0 +1,46 @@
+{
+  "schema": "trnm-existing-W1-cost-accounting-extraction-v1",
+  "origin": "Exact retained segment0 and outer JSON; no new execution.",
+  "receipt0": {
+    "proof_api_wall_seconds": "208.86949927",
+    "verify_wall_seconds": "0.659753094",
+    "receipt_bytes": 255892,
+    "receipt_sha256": "5591378c22f0d491501fc60f08a5d2c6485c05d53abd8d3af5b6bcb7501a1501",
+    "index": 0,
+    "selected_run": "run-01",
+    "segment_receipt_verified": true,
+    "full_session_verified": false
+  },
+  "outer": {
+    "elapsed_seconds": "431.863184889",
+    "proof_aggregate_wall_seconds": "298.007098879",
+    "Cargo_waited_seconds": "98.279854108",
+    "proof_attempt_intents": 2,
+    "proof_api_returns": 1,
+    "segments_verified": 1,
+    "segments_required": 42,
+    "status": "FAILED_OR_PARTIAL_RETAINED",
+    "error": {
+      "message": "Command failed: prove-selected-segment-001, exit=124",
+      "type": "RuntimeError"
+    }
+  },
+  "all_waited_child_usage": {
+    "scope": "all waited tool/Cargo/prover/verifier descendants, not proof-only",
+    "user_seconds": "622.637371",
+    "system_seconds": "25.549651",
+    "sum_user_plus_system_seconds": "648.187022",
+    "max_rss_kib": 2414076,
+    "proof_only_attribution": false
+  },
+  "numerator_scope": {
+    "new_verified_segment_receipts": 1,
+    "full_work_accepted_in_this_attempt": 0,
+    "ordering_DA_loading_next_use": null,
+    "reverified_receipt_is_new_proof": false
+  },
+  "overlapping_wall_times_must_not_be_summed": true,
+  "all42_duration_estimate": null,
+  "runtime_goodput_distribution_established": false,
+  "production_authority": false
+}

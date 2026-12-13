@@ -662,6 +662,13 @@ fn serve_cells_persistent_inner(
                     let store = readers[index].take().unwrap();
                     let connection_deadline =
                         deadline.min(Instant::now() + limits.serving.request_timeout);
+                    // Darwin may inherit O_NONBLOCK from the listener. The
+                    // deadline helpers use blocking I/O; retain the deadline
+                    // computed above and the ordinary join-all failure path.
+                    if let Err(error) = stream.set_nonblocking(false) {
+                        failure = Some(error.into());
+                        break;
+                    }
                     let responses = &responses;
                     let requests_left = &requests_left;
                     match thread::Builder::new()

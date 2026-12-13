@@ -1,0 +1,34 @@
+{
+  "executable": "/usr/bin/python3.12",
+  "libc": [
+    "glibc",
+    "2.43"
+  ],
+  "machine": "x86_64",
+  "modified": false,
+  "paths": [
+    {
+      "exists": false,
+      "free_parent_bytes": 287051968512,
+      "parent_directory": true,
+      "path": "/home/qian-qi/chain-a04f-runtime527-offline-cpu312-03",
+      "symlink": false
+    },
+    {
+      "exists": false,
+      "free_parent_bytes": 287051968512,
+      "parent_directory": true,
+      "path": "/home/qian-qi/chain-a04f-runtime527-received-cache-03",
+      "symlink": false
+    },
+    {
+      "exists": false,
+      "free_parent_bytes": 287051968512,
+      "parent_directory": true,
+      "path": "/home/qian-qi/chain-a04f-runtime527-offline-source-03",
+      "symlink": false
+    }
+  ],
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "schema": "trnm-runtime527-v3-private-target-readonly-v1"
+}

@@ -23,13 +23,22 @@ The union needed for storage accounting is the set of exact content objects
 referenced by `R`; the execution owner still selects one complete version and
 its compatible composition and router.
 
-The current archive catalog persists release-root duties. TCV1 custody and
-continuation pair model and environment observations, but they do not yet form
-a persistent atomic owner of `R`. That owner must bind both components to one
-generation, preserve pending operations across restart, retain rollback and
-successor obligations, and reconcile unknown outcomes before changing `R`.
-A transient list or a signed promise is insufficient evidence that those
-transactions have happened.
+The [TCA3 complete-version owner](../../../../trillionnium/crates/trnm-data-availability/src/cell/version_retention.rs)
+now commits TCV1, independent model/environment loader pins, original physical
+contracts and the complete Pending intent together. Pending, Active and
+expired-but-unretired duties protect their dependencies; only explicit
+retirement removes a reference after the required original-target
+reconciliation. An independently retained catalog anchor detects restoration
+of an older catalog. This is a bounded persistent owner of the local retained
+set, not an independent authority when both catalog and anchor can be replaced.
+
+The [storage convergence](CELL_STORAGE_CONVERGENCE_DEV_V1.md) and
+[four-gate continuation](CELL_STORAGE_FOUR_GATE_CONTINUATION_V1.md#3-repair-admission-and-finite-retention)
+also record finite CPS1 snapshot schedules and physical CSP1 shard owners with
+original funding-operation bindings and separately charged repair. These
+components do not establish independent-provider migration, paid renewal or
+sustained remote custody. A transient list or signed promise remains
+insufficient evidence that the required storage transactions have happened.
 
 ## Content, delta and snapshot semantics
 
@@ -63,11 +72,14 @@ operators, power supplies, networks, administrators or recovery procedures.
 
 The [RS(6,4) codec](CELL_RS46_CHUNK_V1.md) validates shards and reconstructs from
 four correct shards. Its 6/4 encoded-payload ratio does not include metadata,
-repair traffic, backups or operational headroom. A shard lifecycle owner still
-needs to assign authenticated placements, track missing/corrupt shards, reserve
-repair resources, select replacement failure domains, verify actual repaired
-bytes, and close the original repair operation exactly once. The codec alone
-does not perform those steps.
+repair traffic, backups or operational headroom. Existing CSP1 owners and
+bounded repair operations retain original placements, funding bindings,
+resource charges and actual readback; the codec alone does not supply them.
+The [remaining successor lifecycle](CELL_STORAGE_FOUR_GATE_CONTINUATION_V1.md#3-repair-admission-and-finite-retention)
+must still independently admit a replacement failure domain and its funding,
+preserve the old duty, verify actual replacement bytes, commit the successor
+and reconcile uncertain outcomes without duplicate effects. Same-provider
+repair and six local slots do not establish that independent-domain lifecycle.
 
 An acceptance campaign freezes independent control domains, placement, surviving
 paths, workload, deadlines and capacity before faults. Include correlated loss,
@@ -139,9 +151,9 @@ remain in the same denominator and reconcile without duplicate effects.
 
 | Mechanism | Present component mechanism | Remaining qualification |
 | --- | --- | --- |
-| Content/version | Immutable TCM1 content, TCX1 complete-target delta, TMR1/TCD1/TCV1 closure and CPV3 binding | Actual loader dependency inventory and persistent complete-version retained-set owner |
-| Placement/recovery | Complete-replica intersection/readback; RS(6,4) codec and verified recovery | Audited independent placement, shard lifecycle and executed paid repair |
-| Economy/retention | Durable release duties, protected shared-object GC, paired renewal/repair work items | Real funding, successor handoff, unknown-effect reconciliation and sustainable capacity |
+| Content/version | Immutable TCM1 content, TCX1 complete-target delta, TMR1/TCD1/TCV1 closure, CPV3 binding and TCA3 persistent complete-version duties | Actual loader dependency inventory and sustained complete-version recovery under independent failure domains |
+| Placement/recovery | Complete-replica intersection/readback; RS(6,4), physical CSP1 owners and bounded original-provider repair | Audited independent placement, replacement-domain successor lifecycle and executed paid repair |
+| Economy/retention | TCA3 protected duties, finite CPS1 schedules, protected shared-object GC and original funding/repair-operation bindings | Real provider payment/renewal, successor handoff, cross-provider unknown-effect reconciliation and sustainable capacity |
 | Discovery | Explicit authenticated epoch V3 component, finite recovery and original aggregate budgets | Explicit deployment adoption, independent bootstraps, open-network Sybil model and WAN cohorts |
 | Actual use | Complete pinned cold bytes, pre-transfer RAM admission, task-local RAM access | Real restricted loader/device and Hepta CURRENT/resource/FinalUse/next-task trace |
 

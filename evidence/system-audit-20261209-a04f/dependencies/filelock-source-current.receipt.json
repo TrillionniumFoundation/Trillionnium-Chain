@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "test_pq_lifetime_current_v2",
+    "test_pq_lifetime_composition",
+    "test_pq_chain_claim_guard",
+    "test_hash_use_contract",
+    "test_pq_lifetime_budget",
+    "test_pq_root_dependency_register",
+    "test_pq_corpus_current_v2"
+  ],
+  "cwd": "/workspace/scratch/a04fb8dfc74f/chain-integration/scripts/ci",
+  "returncode": 0,
+  "timed_out": false,
+  "seconds": 4.614427194999735,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "95a0e5ceebab79677fe2e503e56554d7994a71716b0bbdb1738bd58dc29b76b2",
+  "scope": "source/CI/parser controls; no full native model-runtime qualification"
+}

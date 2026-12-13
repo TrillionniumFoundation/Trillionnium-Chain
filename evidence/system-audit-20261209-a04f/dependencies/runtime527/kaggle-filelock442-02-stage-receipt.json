@@ -1,0 +1,23 @@
+{
+  "host": "rog",
+  "path": "/home/qian-qi/chain-a04f-kaggle-filelock442-02/kaggle_filelock442_02.py",
+  "upload": {
+    "committed": true,
+    "mode": 384,
+    "reused": false,
+    "sha256": "abb24d6dc7eeb2ff3aaae38b7c27cd2e8d559fca2897b63d15f57296c27fde54",
+    "size": 135992,
+    "version": "66306:31720721:135992:1796875381549075949:1796875388470083406"
+  },
+  "cloud_execution": "NOT_STARTED",
+  "plan_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"plan\",\n      \"--provider\",\n      \"kaggle\",\n      \"--account\",\n      \"qiqian\",\n      \"--accelerator\",\n      \"cpu\",\n      \"--timeout\",\n      \"600\",\n      \"--request-id\",\n      \"trnm-a04fb8df-kaggle-filelock442-02\",\n      \"--source\",\n      \"/home/qian-qi/chain-a04f-kaggle-filelock442-02/kaggle_filelock442_02.py\",\n      \"--internet\",\n      \"--artifact\",\n      \"filelock442-environment.json\",\n      \"--artifact\",\n      \"filelock442-summary.json\",\n      \"--artifact\",\n      \"filelock442-evidence.json\",\n      \"--json\"\n    ],\n    \"created_unix_ms\": 1796875400385,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25e1eb4c1-10ced-b2b\",\n    \"idempotency_key\": \"chain-a04f-kaggle-filelock442-02-official-plan-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25e1eb4c1-10ced-b2b\",\n    \"request_digest\": \"5ffe8bcffdc32522f1c7f98f7394af9b664e32e713484229f76e416e22ba45e7\",\n    \"request_fingerprint\": 6917119803119576354,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25e1eb4c1-10ced-b2b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25e1eb4c1-10ced-b2b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

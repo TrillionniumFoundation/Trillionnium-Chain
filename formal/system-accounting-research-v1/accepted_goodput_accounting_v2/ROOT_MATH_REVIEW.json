@@ -1,0 +1,28 @@
+{
+  "schema": "TRNM-ROOT-GOODPUT-V2-MATH-REVIEW1",
+  "reviewed_at_utc": "2026-12-12T09:50:33.429332+00:00",
+  "freeze_sha256": "fdd31b37c02d57b312b042905e6c9bd29155aa05693ac0586cdfe19149ee774c",
+  "frozen_files_checked": 19,
+  "v1_files_preserved_checked": 11,
+  "full_method_and_actual_diff_read": true,
+  "new_initial_work_script_and_result_read": true,
+  "finite_script_rerun": false,
+  "corrections": [
+    "Add initial in-flight full-prefix credit P(0) to both conservation and capacity bounds; subtract it from remaining-work bound.",
+    "Initial completed inventory is distinct from carry-in; failed prefix and reusable checkpoint costs must not overlap.",
+    "Batch waiting table is initial empty-system waiting only; lambda4 exceeds every stated capacity.",
+    "Reward/cost ratios require positive total cost; empty success/failure classes use zero category total."
+  ],
+  "finite_results": {
+    "traces": 110,
+    "equalities": 220,
+    "mismatches": 0,
+    "old_formula_rejected": 136
+  },
+  "must_fix": [],
+  "conditional_theory_only": true,
+  "capacity_is_upper_bound_not_achievability": true,
+  "new_native_or_project_runs": 0,
+  "PoN13_obligations_closed": 0,
+  "qualification": false
+}

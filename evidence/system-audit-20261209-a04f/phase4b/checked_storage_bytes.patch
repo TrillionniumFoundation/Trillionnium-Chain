@@ -1,0 +1,376 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs
+index 8bdeefe..0a44e53 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs
+@@ -16,6 +16,7 @@ use super::{
+ };
+ 
+ mod peer;
++pub(super) use checked_bytes::CheckedStorageBytes;
+ pub(in crate::cell) use peer::SourceWorkBudget;
+ pub use peer::{
+     fetch_cell_bep52_storage_parallel_v1, fetch_cell_bep52_storage_parallel_with_content_v2,
+@@ -330,6 +331,15 @@ impl CellBep52StorageBindingV2 {
+         Ok(())
+     }
+ 
++    fn checked_storage_bytes_until<'a>(
++        &'a self,
++        index: u32,
++        bytes: &'a [u8],
++        deadline: Instant,
++    ) -> CellResultV1<CheckedStorageBytes<'a>> {
++        CheckedStorageBytes::new(self, index, bytes, deadline)
++    }
++
+     fn checked_chunk_levels(
+         &self,
+         index: u32,
+@@ -455,6 +465,51 @@ impl CellBep52StorageBindingV2 {
+     }
+ }
+ 
++// The private fields live in a child module so even the receiving peer module
++// cannot fabricate a witness. Its only constructor performs the complete
++// original byte and BEP52 checks under the caller's unchanged deadline.
++mod checked_bytes {
++    use super::{CellBep52StorageBindingV2, CellDigestV1, CellManifestV1, CellResultV1, Instant};
++
++    pub(in crate::cell) struct CheckedStorageBytes<'a> {
++        binding: &'a CellBep52StorageBindingV2,
++        storage_index: u32,
++        bytes: &'a [u8],
++    }
++
++    impl<'a> CheckedStorageBytes<'a> {
++        pub(super) fn new(
++            binding: &'a CellBep52StorageBindingV2,
++            storage_index: u32,
++            bytes: &'a [u8],
++            deadline: Instant,
++        ) -> CellResultV1<Self> {
++            binding.verify_storage_chunk_until(storage_index, bytes, Some(deadline))?;
++            Ok(Self {
++                binding,
++                storage_index,
++                bytes,
++            })
++        }
++
++        pub(in crate::cell) fn manifest(&self) -> &CellManifestV1 {
++            self.binding.manifest()
++        }
++
++        pub(in crate::cell) fn manifest_id(&self) -> CellDigestV1 {
++            self.binding.manifest_id()
++        }
++
++        pub(in crate::cell) fn index(&self) -> usize {
++            self.storage_index as usize
++        }
++
++        pub(in crate::cell) fn bytes(&self) -> &[u8] {
++            self.bytes
++        }
++    }
++}
++
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub struct CellBep52LeafLocationV2 {
+     pub leaf_index: u32,
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs
+index 8a72600..14ba436 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs
+@@ -215,9 +215,11 @@ fn verify_pinned_storage_chunk(
+     bytes: &[u8],
+     deadline: Instant,
+ ) -> CellResultV1<()> {
+-    binding.verify_storage_chunk_until(index as u32, bytes, Some(deadline))?;
+     if let Some(content) = content {
+-        content.verify_chunk(binding.manifest_id(), index, bytes)?;
++        let checked = binding.checked_storage_bytes_until(index as u32, bytes, deadline)?;
++        content.verify_checked_storage_chunk(&checked)?;
++    } else {
++        binding.verify_storage_chunk_until(index as u32, bytes, Some(deadline))?;
+     }
+     check_deadline(deadline)
+ }
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs
+index a2b99e7..663af7c 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs
+@@ -194,6 +194,107 @@ fn copy_chunks(f: &StrongFixture, store: &CellStoreV1) {
+     }
+ }
+ 
++#[test]
++fn checked_storage_witness_preserves_strong_digest_and_exact_manifest_checks() {
++    let f = strong_fixture(65_536, false);
++    let pinned = content_pin(&f.content);
++    let bytes = &f.transport.bytes[..65_536];
++    let checked = f
++        .transport
++        .binding
++        .checked_storage_bytes_until(0, bytes, limits().deadline)
++        .unwrap();
++    pinned.verify_checked_storage_chunk(&checked).unwrap();
++    let changed = changed_digest(&f, Some(0));
++    let changed_pin = content_pin(&changed);
++    changed_pin.verify_manifest(checked.manifest()).unwrap();
++    assert!(matches!(
++        changed_pin.verify_checked_storage_chunk(&checked),
++        Err(CellErrorV1::Invalid("content SHA512 chunk"))
++    ));
++    let foreign = fixture(65_787, 65_536);
++    let foreign_checked = foreign
++        .binding
++        .checked_storage_bytes_until(0, &foreign.bytes[..65_536], limits().deadline)
++        .unwrap();
++    assert!(matches!(
++        pinned.verify_checked_storage_chunk(&foreign_checked),
++        Err(CellErrorV1::Invalid("content undeclared file"))
++    ));
++}
++
++#[test]
++fn checked_storage_witness_cannot_replace_final_actual_cache_readback() {
++    let f = strong_fixture(65_536, false);
++    let pinned = content_pin(&f.content);
++    let path = f.transport.directory.path().join("final-readback.sqlite");
++    let destination = CellStoreV1::open(&path, config()).unwrap();
++    copy_chunks(&f, &destination);
++    let mut session = CellBep52PeerSessionV1::new([204; 32], limits()).unwrap();
++    let original_deadline = session.deadline();
++    let (missing, report) = prepare_fetch_pinned(
++        &destination,
++        &f.transport.binding,
++        Some(&pinned),
++        &[],
++        &mut session,
++    )
++    .unwrap();
++    assert!(missing.is_empty());
++    assert_eq!(report.cached_chunks, 2);
++    verify_complete_pinned(
++        &destination,
++        &f.transport.binding,
++        Some(&pinned),
++        &mut session,
++    )
++    .unwrap();
++    let chunk = &f.transport.binding.manifest().chunks()[0];
++    let earlier_bytes = destination.chunk(chunk.sha256).unwrap().unwrap();
++    let checked = f
++        .transport
++        .binding
++        .checked_storage_bytes_until(0, &earlier_bytes, original_deadline)
++        .unwrap();
++    pinned.verify_checked_storage_chunk(&checked).unwrap();
++    let mut corrupt = earlier_bytes.clone();
++    corrupt[0] ^= 1;
++    let connection = rusqlite::Connection::open(&path).unwrap();
++    assert_eq!(
++        connection
++            .execute(
++                "UPDATE cell_chunks_v1 SET bytes=?1 WHERE hash=?2",
++                rusqlite::params![corrupt, chunk.sha256.as_slice()],
++            )
++            .unwrap(),
++        1
++    );
++    // The earlier immutable borrow is still valid. It must never authorize a
++    // later SQL read; the production final scan must observe the corrupt row.
++    pinned.verify_checked_storage_chunk(&checked).unwrap();
++    let before = session.usage().clone();
++    assert!(matches!(
++        verify_complete_pinned(
++            &destination,
++            &f.transport.binding,
++            Some(&pinned),
++            &mut session,
++        ),
++        Err(CellErrorV1::Unavailable)
++    ));
++    assert_eq!(session.usage(), &before);
++    assert_eq!(session.usage().completed_fetches, 0);
++    assert_eq!(session.deadline(), original_deadline);
++    destination.put_chunk(chunk, &earlier_bytes).unwrap();
++    verify_complete_pinned(
++        &destination,
++        &f.transport.binding,
++        Some(&pinned),
++        &mut session,
++    )
++    .unwrap();
++}
++
+ #[test]
+ fn parallel_strong_content_cold_and_cached_4mib_member_retains_the_original_owner() {
+     let f = strong_fixture(MAX_CHUNK_BYTES, false);
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs
+index 00beb54..7194c76 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs
+@@ -66,6 +66,55 @@ fn cache(path: &std::path::Path) -> CellStoreV1 {
+     .unwrap()
+ }
+ 
++#[test]
++fn checked_storage_bytes_requires_original_hash_bep52_shape_and_deadline() {
++    let bytes: Vec<_> = (0..65_787).map(|i| (i % 251) as u8).collect();
++    let mapped = binding(&bytes, 65_536);
++    let deadline = Instant::now() + Duration::from_secs(15);
++    let original = &bytes[..65_536];
++    let checked = mapped
++        .checked_storage_bytes_until(0, original, deadline)
++        .unwrap();
++    assert_eq!(checked.manifest(), mapped.manifest());
++    assert_eq!(checked.manifest_id(), mapped.manifest_id());
++    assert_eq!(checked.index(), 0);
++    assert_eq!(checked.bytes().as_ptr(), original.as_ptr());
++    assert_eq!(checked.bytes(), original);
++    let tail = mapped
++        .checked_storage_bytes_until(1, &bytes[65_536..], deadline)
++        .unwrap();
++    assert_eq!(tail.index(), 1);
++    assert_eq!(tail.bytes().len(), 251);
++    assert!(matches!(
++        mapped.checked_storage_bytes_until(u32::MAX, original, deadline),
++        Err(CellErrorV1::Invalid("BEP52 storage chunk index"))
++    ));
++    assert!(matches!(
++        mapped.checked_storage_bytes_until(0, &original[..original.len() - 1], deadline),
++        Err(CellErrorV1::Invalid("chunk length"))
++    ));
++    let mut changed = original.to_vec();
++    changed[0] ^= 1;
++    assert!(matches!(
++        mapped.checked_storage_bytes_until(0, &changed, deadline),
++        Err(CellErrorV1::Invalid("chunk digest"))
++    ));
++    let mut roots = mapped.piece_roots().to_vec();
++    roots[0][0] ^= 1;
++    let wrong_root =
++        CellBep52StorageBindingV2::from_roots(mapped.manifest(), mapped.manifest_id(), roots);
++    // The original bytes/digest still pass, so this reaches the distinct
++    // BEP52 subtree check rather than failing an earlier legacy premise.
++    verify_chunk_with_deadline(&mapped.manifest().chunks()[0], original, Some(deadline)).unwrap();
++    assert!(matches!(
++        wrong_root.checked_storage_bytes_until(0, original, deadline),
++        Err(CellErrorV1::Invalid("BEP52 storage chunk subtree"))
++    ));
++    assert!(mapped
++        .checked_storage_bytes_until(0, original, Instant::now())
++        .is_err());
++}
++
+ #[test]
+ fn same_bytes_have_same_bep52_root_across_storage_sizes_and_short_file_boundaries() {
+     for size in [
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/version_content.rs b/trillionnium/crates/trnm-data-availability/src/cell/version_content.rs
+index 880cae5..a60a955 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/version_content.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/version_content.rs
+@@ -254,6 +254,16 @@ impl CellVersionContentV2 {
+     }
+ 
+     fn verify_chunk(&self, manifest: CellDigestV1, index: usize, bytes: &[u8]) -> CellResultV1<()> {
++        let declared = self.verify_strong_chunk(manifest, index, bytes)?;
++        super::store::verify_chunk(declared, bytes)
++    }
++
++    fn verify_strong_chunk(
++        &self,
++        manifest: CellDigestV1,
++        index: usize,
++        bytes: &[u8],
++    ) -> CellResultV1<&super::CellChunkV1> {
+         let position = self
+             .contents
+             .binary_search_by_key(&manifest, |f| f.manifest)
+@@ -270,7 +280,7 @@ impl CellVersionContentV2 {
+             chunk_digest(bytes) == self.contents[position].chunks_sha512[index],
+             "content SHA512 chunk",
+         )?;
+-        super::store::verify_chunk(declared, bytes)
++        Ok(declared)
+     }
+ 
+     /// Complete actual readback against an independent 64-byte content pin.
+@@ -425,6 +435,23 @@ impl PinnedCellVersionContentV2<'_> {
+     ) -> CellResultV1<()> {
+         self.content.verify_chunk(manifest, index, bytes)
+     }
++
++    /// Internal same-borrow composition only. The witness has already checked
++    /// legacy SHA256 and BEP52 on these exact immutable bytes. Rebind its whole
++    /// manifest and retain the independent strong check; public verify_chunk
++    /// still performs both hashes for callers without this witness.
++    pub(super) fn verify_checked_storage_chunk(
++        &self,
++        checked: &super::bep52_storage::CheckedStorageBytes<'_>,
++    ) -> CellResultV1<()> {
++        self.verify_manifest(checked.manifest())?;
++        self.content.verify_strong_chunk(
++            checked.manifest_id(),
++            checked.index(),
++            checked.bytes(),
++        )?;
++        Ok(())
++    }
+ }
+ 
+ #[cfg(target_os = "linux")]
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs b/trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs
+index 6735f58..04f392f 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs
+@@ -181,6 +181,47 @@ fn full_content_chunk_checker_rejects_unpinned_or_changed_chunks() {
+         .is_err());
+ }
+ 
++#[test]
++fn public_chunk_checker_retains_independent_legacy_hash_and_error_order() {
++    let (_dir, store, content) = captured();
++    let model = owner(content.version().model().closure(), CellFileRoleV1::Base);
++    let environment = owner(
++        content.version().environment(),
++        CellFileRoleV1::Configuration,
++    );
++    let expected = CellVersionLoaderContextV1 {
++        commitment: content.version().commitment(),
++        model: &model,
++        environment: &environment,
++    };
++    let manifest = &content.version().manifests()[0];
++    let original = store.chunk(manifest.chunks()[0].sha256).unwrap().unwrap();
++    let pinned = content
++        .pin_for_owner(&expected, content.commitment())
++        .unwrap();
++    pinned.verify_chunk(manifest.id(), 0, &original).unwrap();
++    let mut changed_bytes = original.clone();
++    changed_bytes[0] ^= 1;
++    // Both hashes disagree: the unchanged public order reports strong first.
++    assert!(matches!(
++        pinned.verify_chunk(manifest.id(), 0, &changed_bytes),
++        Err(CellErrorV1::Invalid("content SHA512 chunk"))
++    ));
++    // Pin a real strong digest of the changed bytes while retaining the old
++    // TCM1 declaration. Metadata admission succeeds and SHA512 passes; only
++    // the public legacy check can reject these same-length changed bytes.
++    let mut strong_matches = content.clone();
++    strong_matches.contents[0].chunks_sha512[0] = chunk_digest(&changed_bytes);
++    let changed_pin = strong_matches
++        .pin_for_owner(&expected, strong_matches.commitment())
++        .unwrap();
++    changed_pin.verify_manifest(manifest).unwrap();
++    assert!(matches!(
++        changed_pin.verify_chunk(manifest.id(), 0, &changed_bytes),
++        Err(CellErrorV1::Invalid("chunk digest"))
++    ));
++}
++
+ #[test]
+ fn content_failed_scan_reservations_and_original_deadline_are_not_refunded() {
+     let (_dir, store, content) = captured();

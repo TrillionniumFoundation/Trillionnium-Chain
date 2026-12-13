@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"execute\",\n      \"--request-id\",\n      \"trnm-a04fb8df-kaggle-filelock442-02\"\n    ],\n    \"created_unix_ms\": 1796875487646,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/.local/bin/hepta-compute\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25e20099e-10ced-b5b\",\n    \"idempotency_key\": \"chain-a04f-kaggle-filelock442-02-official-execute-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25e20099e-10ced-b5b\",\n    \"request_digest\": \"660e3229ddb372ce852b171a88475f9fcd44a01fc5041307db8fa1ef278f1e3b\",\n    \"request_fingerprint\": 7353870396937171662,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25e20099e-10ced-b5b\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25e20099e-10ced-b5b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

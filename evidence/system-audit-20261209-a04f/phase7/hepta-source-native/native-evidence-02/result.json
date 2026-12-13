@@ -1,0 +1,23 @@
+{
+  "schema": "trnm.integration.native.v1",
+  "status": "FAILED",
+  "phase": "strict_clippy",
+  "chain_source": "da605300b1c8c6810b27805236e3aedb00a3c519",
+  "hepta_source": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "candidate": "02-public-pack-file-fixture",
+  "planned_tests": 22,
+  "tests_executed": 22,
+  "qualification": false,
+  "production_activation": false,
+  "consensus_authority": false,
+  "final_use_authority": false,
+  "network_downloads": false,
+  "prior_failures_retained": true,
+  "passed": 22,
+  "failed": 0,
+  "ignored": 0,
+  "error": "RuntimeError('strict-clippy failed; original stderr/receipt retained')",
+  "failure_phase": "strict_clippy",
+  "frozen_sources_unchanged": true,
+  "locked_file_unchanged": true
+}

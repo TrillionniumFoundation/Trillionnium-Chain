@@ -1,0 +1,34 @@
+{
+  "actual_declared_bytes": 216664097,
+  "baseline_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+  "baseline_tree": "320ee2bc1aa9806e132313943be7848a879c8ce2",
+  "content_map_sha256_canonical": "2926bc49505c2cdf45bf4be6e4318e524b617554d9e21c42639d26a9154c3c06",
+  "current_pq_covered": 267,
+  "declared_paths": 2676,
+  "elapsed_seconds": 4.217049963997852,
+  "full_v3_executed": false,
+  "observed_changed_paths": [
+    "trillionnium/Cargo.lock",
+    "trillionnium/Cargo.toml",
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+    "trillionnium/crates/trnm-data-availability/Cargo.toml",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+  ],
+  "preserved_inputs": 7,
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "complete_dependency_coverage_proved": false,
+    "frozen_source_accepted": false,
+    "native_cryptography_qualified": false,
+    "old_campaign_qualification_transferred": false,
+    "production_activation": false,
+    "theorem_applicability_verified": false,
+    "whole_chain_pq_qualified": false
+  },
+  "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "source_tree": "0d31204f26c7810f06dfc91f52516f773040f7bb",
+  "status": "ACTUAL_OBJECT_PREPARATION_ONLY",
+  "unique_actual_blobs": 2447
+}

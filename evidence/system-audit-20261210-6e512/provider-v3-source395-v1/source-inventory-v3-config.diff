@@ -1,0 +1,18 @@
+diff --git a/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs b/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
+index 8d69e2225..104fb640e 100644
+--- a/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
++++ b/trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs
+@@ -350,6 +350,13 @@ pub const FILES: &[(&str, &[u8])] = &[
+             "/../../../config/pon/pq-root-migration-review-v1.json"
+         )),
+     ),
++    (
++        "config/pon/pq-source-provider-candidate-v3.json",
++        include_bytes!(concat!(
++            env!("CARGO_MANIFEST_DIR"),
++            "/../../../config/pon/pq-source-provider-candidate-v3.json"
++        )),
++    ),
+     (
+         "config/pon/pq-system-required-tests-v1.json",
+         include_bytes!(concat!(

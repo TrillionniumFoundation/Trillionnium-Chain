@@ -653,7 +653,7 @@ class EvaluationQuorumLaneTests(unittest.TestCase):
                         self.script.replace(CREDIT_MODEL_PREFIX, replacement), self.lanes)
     def test_native_v3_and_dependency_commands_cannot_disappear_or_skip(self):
         for file in ('run_pq_root_native_v3.py', 'test_run_pq_root_native_v3.py',
-                     'test_pq_root_dependency_register.py', 'pq_root_dependency_register.py',
+                     'test_pq_root_dependency_current_v4.py', 'pq_root_dependency_current_v4.py',
                      'run_pq_root_continuation_v4.py', 'test_run_pq_root_continuation_v4.py',
                      'run_pq_root_witness_v5.py', 'test_run_pq_root_witness_v5.py',
                      'test_ci_observation_process.py',
@@ -3175,8 +3175,8 @@ class MergedQualificationLaneTests(unittest.TestCase):
             '    python3 formal/pon-nakamoto-v1/test_pq_root_recovery_signatures_v2.py -v\n',
             '    python3 formal/pon-nakamoto-v1/test_pq_root_effect_readback_v2.py -v\n',
             '    python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v\n',
-            '    python3 scripts/ci/test_pq_root_dependency_register.py\n',
-            '    python3 scripts/ci/pq_root_dependency_register.py\n',
+            '    python3 scripts/ci/test_pq_root_dependency_current_v4.py\n',
+            '    python3 scripts/ci/pq_root_dependency_current_v4.py\n',
             '    python3 scripts/ci/test_run_pq_root_native_v3.py\n',
             '    python3 scripts/ci/test_pq_root_custody_review_v1.py\n',
             '    python3 scripts/ci/pq_root_custody_review_v1.py\n',
@@ -3197,18 +3197,18 @@ class MergedQualificationLaneTests(unittest.TestCase):
                 '    python3 -B scripts/ci/test_fresh_rejection_report.py\n',
             ), '    # These in-memory counterexamples use unchanged retained inputs, not a new hardware observation.\n'
             '    python3 scripts/ci/test_pon_w1_budget_readers.py --raw-dir evidence/pon-upgrade-implementation-20261018/native-rounds/chain-p0-native-54\n'),
-        'qrom_current_source': ('repository-truth', '    python3 scripts/ci/test_pq_chain_claim_guard.py\n    # Current selected-source mapping retains the historical V1 refusal and all HOLD flags.\n', (
-            '    python3 scripts/ci/test_w1_qrom_current_implementation_audit.py\n',
-            '    python3 scripts/w1_qrom_current_implementation_audit.py\n',
+        'qrom_current_source': ('repository-truth', '    python3 scripts/ci/test_pq_chain_claim_guard.py\n    # Current V4 source owner retains historical V1/V2 refusals and all HOLD flags.\n', (
+            '    python3 scripts/ci/test_w1_qrom_current_provider_v4.py\n',
+            '    python3 scripts/ci/w1_qrom_current_provider_v4.py --root "$PWD" --expected-commit "$(git rev-parse --verify HEAD)"\n',
         ), '    python3 scripts/ci/test_w1_upstream_security.py\n'),
-        'upstream_security': ('repository-truth', '    python3 scripts/w1_qrom_current_implementation_audit.py\n', (
+        'upstream_security': ('repository-truth', '    python3 scripts/ci/w1_qrom_current_provider_v4.py --root "$PWD" --expected-commit "$(git rev-parse --verify HEAD)"\n', (
             '    python3 scripts/ci/test_w1_upstream_security.py\n',
             '    python3 scripts/ci/w1_upstream_security.py\n',
             '    python3 scripts/ci/test_pq_proof_profile_binding.py\n',
             '    python3 scripts/ci/pq_proof_profile_binding.py\n',
-            '    python3 scripts/ci/test_w1_qrom_current_ci.py\n',
+            '    python3 scripts/ci/test_w1_qrom_provider_ci_v4.py\n',
         ), '    # Exact field/source correspondence does not discharge STARK/QROM obligations.\n    python3 scripts/ci/test_w1_stark_field_certificates.py\n'),
-        'stark_routes_and_fields': ('repository-truth', '    python3 scripts/ci/test_w1_qrom_current_ci.py\n    # Exact field/source correspondence does not discharge STARK/QROM obligations.\n', (
+        'stark_routes_and_fields': ('repository-truth', '    python3 scripts/ci/test_w1_qrom_provider_ci_v4.py\n    # Exact field/source correspondence does not discharge STARK/QROM obligations.\n', (
             '    python3 scripts/ci/test_w1_stark_field_certificates.py\n',
             '    python3 scripts/w1_stark_field_certificates.py\n',
             '    python3 scripts/ci/test_w1_stark_route_audit.py\n',
@@ -3217,11 +3217,11 @@ class MergedQualificationLaneTests(unittest.TestCase):
         'conditional_sampler': ('repository-truth', '    python3 scripts/w1_stark_route_audit.py\n    # Conditional iid counting does not establish the actual transcript distribution.\n', (
             '    python3 scripts/ci/test_w1_fri_ideal_sampler.py\n',
             '    python3 scripts/w1_fri_query_replay.py --ideal-sampler-law\n',
-        ), '    # Current lifetime source observation is separate from historical positive replay.\n    python3 scripts/ci/test_w1_lifetime_current_observation.py\n'),
+        ), '    # Current lifetime source observation is separate from historical positive replay.\n    python3 scripts/ci/test_w1_lifetime_current_observation_v4.py\n'),
         'lifetime_current_source': ('repository-truth', '    python3 scripts/w1_fri_query_replay.py --ideal-sampler-law\n    # Current lifetime source observation is separate from historical positive replay.\n', (
-            '    python3 scripts/ci/test_w1_lifetime_current_observation.py\n',
-            '    python3 scripts/w1_lifetime_current_observation.py\n',
-            '    python3 scripts/ci/test_w1_qrom_closure_current_controls.py\n',
+            '    python3 scripts/ci/test_w1_lifetime_current_observation_v4.py\n',
+            '    python3 scripts/w1_lifetime_current_observation_v4.py --root "$PWD" --expected-source "$(git rev-parse --verify HEAD)"\n',
+            '    python3 scripts/ci/test_w1_qrom_closure_current_controls_v6.py\n',
         ), "    python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v\n"),
         'posterior_policy': ('repository-truth',
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_quantum_adversarial_search.py' -v\n", (

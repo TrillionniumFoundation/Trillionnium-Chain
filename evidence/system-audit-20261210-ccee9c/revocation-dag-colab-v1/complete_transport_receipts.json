@@ -1,0 +1,116 @@
+{
+  "schema": "exact-bounded-binary-transfer-v1",
+  "host": "rog",
+  "receipts": [
+    {
+      "local_name": "collect.stdout.json",
+      "chunk_sha256": "208123160ebf97aff6d571259833b4449edae21a0020793b1c50d5a7a7dbf7fd",
+      "eof": true,
+      "next_offset": 9486,
+      "offset": 0,
+      "path": "/home/qian-qi/chain-ccee9c-colab-collect.stdout",
+      "size": 9486,
+      "version": "66306:27031034:9486:1796953223565871266:1796953223565871266"
+    },
+    {
+      "local_name": "router-receipt.json",
+      "chunk_sha256": "d32646737bd24bced9009e56c3d8a31fe4eb22ba8fc390b9f649239247b44f87",
+      "eof": true,
+      "next_offset": 9465,
+      "offset": 0,
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/19b1753590878dc16ba1b1191366e1912b6518cf8d80843ba627b8794d96c1cd/outputs/router-receipt.json",
+      "size": 9465,
+      "version": "66306:31079283:9465:1796953223551075973:1796953223551075973"
+    },
+    {
+      "local_name": "revocation_report.json",
+      "chunk_sha256": "8d451dbff3964b1a0644fcec0bb80e9b22789ca5bddd533695cf80f7cc14511e",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/19b1753590878dc16ba1b1191366e1912b6518cf8d80843ba627b8794d96c1cd/outputs/artifacts/revocation_report.json",
+      "size": 86419,
+      "version": "66306:31079265:86419:1796953214473704829:1796953214475909010"
+    },
+    {
+      "local_name": "revocation_report.json",
+      "chunk_sha256": "c3f4e221824cdcbdec99093d9c3cc1f466b654fd70349b27569a9b9ddc0f58d6",
+      "eof": true,
+      "next_offset": 86419,
+      "offset": 65536,
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/19b1753590878dc16ba1b1191366e1912b6518cf8d80843ba627b8794d96c1cd/outputs/artifacts/revocation_report.json",
+      "size": 86419,
+      "version": "66306:31079265:86419:1796953214473704829:1796953214475909010"
+    },
+    {
+      "local_name": "revocation_benchmark.csv",
+      "chunk_sha256": "04f9ad5ad4590256ade8caeca966cecb6ae9341cb3c2a9a7ca56d01c3c25c784",
+      "eof": true,
+      "next_offset": 4004,
+      "offset": 0,
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/19b1753590878dc16ba1b1191366e1912b6518cf8d80843ba627b8794d96c1cd/outputs/artifacts/revocation_benchmark.csv",
+      "size": 4004,
+      "version": "66306:31079261:4004:1796953213657929086:1796953213661912390"
+    },
+    {
+      "local_name": "revocation_tests.txt",
+      "chunk_sha256": "359841544873b046dc98476170330e558f64f23b67d1b24288d72b814da4c49f",
+      "eof": true,
+      "next_offset": 6162,
+      "offset": 0,
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/19b1753590878dc16ba1b1191366e1912b6518cf8d80843ba627b8794d96c1cd/outputs/artifacts/revocation_tests.txt",
+      "size": 6162,
+      "version": "66306:31079267:6162:1796953215297005808:1796953215299905588"
+    },
+    {
+      "local_name": "stdout.log",
+      "chunk_sha256": "91bf6a446b611a802a1548441bf7c0b13e22495ff0cc7879e7a585eb75a49414",
+      "eof": true,
+      "next_offset": 269,
+      "offset": 0,
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/19b1753590878dc16ba1b1191366e1912b6518cf8d80843ba627b8794d96c1cd/outputs/logs/stdout.log",
+      "size": 269,
+      "version": "66306:31079253:269:1796953212123016439:1796953212125918769"
+    },
+    {
+      "local_name": "stderr.log",
+      "chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "path": "/home/qian-qi/.local/state/hepta-compute/jobs/19b1753590878dc16ba1b1191366e1912b6518cf8d80843ba627b8794d96c1cd/outputs/logs/stderr.log",
+      "size": 0,
+      "version": "66306:31079260:0:1796953212893915580:1796953212905915530"
+    },
+    {
+      "local_name": "collect.stderr",
+      "chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "path": "/home/qian-qi/chain-ccee9c-colab-collect.stderr",
+      "size": 0,
+      "version": "66306:27031050:0:1796953223565871266:1796953223565871266"
+    },
+    {
+      "local_name": "execute.stderr",
+      "chunk_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "path": "/home/qian-qi/chain-ccee9c-colab-execute.stderr",
+      "size": 0,
+      "version": "66306:27031048:0:1796953057464582745:1796953057464582745"
+    },
+    {
+      "local_name": "execute.stdout.json",
+      "chunk_sha256": "4222e9476ac3727a6e420e70548eb0c3ad8711f9715e6ee0e252cfd76d5e093b",
+      "eof": true,
+      "next_offset": 6914,
+      "offset": 0,
+      "path": "/home/qian-qi/chain-ccee9c-colab-execute.stdout",
+      "size": 6914,
+      "version": "66306:27031001:6914:1796953057464582745:1796953057464582745"
+    }
+  ]
+}

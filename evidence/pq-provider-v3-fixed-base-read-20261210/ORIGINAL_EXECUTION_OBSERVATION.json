@@ -1,0 +1,21 @@
+{
+  "schema": "trnm-provider-v3-original-local-execution-observation-v1",
+  "provenance": "Tool terminal transcribed from this session; not a preserved raw tool-response envelope. The separate program-created result is retained unchanged.",
+  "program_created_result": "FIXED_BASE_COMPLETE_READ.json",
+  "program_created_result_sha256": "90c94baa76a3ab3d7cfd3178a0ec9fd050fa8dacfc1e0317e96989be81a70c5e",
+  "observed_exec_session_id": 58335,
+  "initial_exec_chunk_id": "88c48a",
+  "final_write_stdin_chunk_id": "7f8a61",
+  "observed_exit_code": 0,
+  "original_tool_envelope_retained": false,
+  "original_inline_command_source_retained": false,
+  "qualification_transferred": false,
+  "later_reproducible_readback_command": [
+    "python3",
+    "-I",
+    "-B",
+    "evidence/pq-provider-v3-fixed-base-read-20261210/verify_baseline.py",
+    "--repo",
+    "."
+  ]
+}

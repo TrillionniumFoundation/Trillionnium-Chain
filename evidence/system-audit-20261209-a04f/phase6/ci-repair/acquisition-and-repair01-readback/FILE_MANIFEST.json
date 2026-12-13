@@ -1,0 +1,170 @@
+{
+  "acquisition/RESULT.json": {
+    "bytes": 2463,
+    "sha256": "66b360df6ab0ebec8766f360c4c43d0e571e4fc0a357184faea16914f6dd23a8"
+  },
+  "acquisition/acquisition-completed.json": {
+    "bytes": 138,
+    "sha256": "906e822bc4f5adb6a40c274875591ea2af49ae6c275185c3786a9554d81e5415"
+  },
+  "acquisition/acquisition-started.json": {
+    "bytes": 371,
+    "sha256": "cf401fa53f12c6198c1c3db32e970583a4adf3daf786032785ef645fd078c220"
+  },
+  "acquisition/complete-json-diagnostic.json": {
+    "bytes": 588,
+    "sha256": "f9c50b531d7c0dae3da214b17e039d3ed22a2551a959ccb0991d7f84843e46d9"
+  },
+  "acquisition/git-init.receipt.json": {
+    "bytes": 174,
+    "sha256": "16ffb3a9c684cd826edbf94204a576bfbef59bccf6248affa64eff7f715095ed"
+  },
+  "acquisition/git-init.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acquisition/git-init.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acquisition/git-origin.receipt.json": {
+    "bytes": 193,
+    "sha256": "dfdaa32a741efd0c5758c4f503eb7f547e0cec24c0e829f2055a8eb5cf7b3c2f"
+  },
+  "acquisition/git-origin.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acquisition/git-origin.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acquisition/original-repository-gate.receipt.json": {
+    "bytes": 142,
+    "sha256": "15eb07f7c5b02cfaf6ca0bc49782898b3c2159ccaa1b209c811059b379949319"
+  },
+  "acquisition/original-repository-gate.stderr": {
+    "bytes": 67,
+    "sha256": "5e8610b346cfa17ef786bfcc81d3c40d8ef14d98804c57b6794de809f0eee970"
+  },
+  "acquisition/original-repository-gate.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acquisition/preflight.receipt.json": {
+    "bytes": 118,
+    "sha256": "68c171c31d10702d76ccf8fcfb9f217cb2e584acfea73a59ce3bade7b9083c82"
+  },
+  "acquisition/preflight.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acquisition/preflight.stdout": {
+    "bytes": 171,
+    "sha256": "1cb3b7b8d165682c6f46d7c0df1e6392e132844ae1e086cc3d979997ad44da25"
+  },
+  "repair-01/all-repository-controls.stderr": {
+    "bytes": 2168,
+    "sha256": "8ebb27131dd83efd0fe87c91205766eae7074328d9c718fa04268ba84962e49b"
+  },
+  "repair-01/all-repository-controls.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/apply-reviewed-patch.receipt.json": {
+    "bytes": 259,
+    "sha256": "76cf4ee6f6d98bc9331e832507bcbc7fc6ebb4ecf93429e4ad5614ae3ad814a6"
+  },
+  "repair-01/apply-reviewed-patch.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/apply-reviewed-patch.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/candidate-source-before-tests.json": {
+    "bytes": 116,
+    "sha256": "f5797148c8342051e6f9d6aed9178566386adb377a3907fee241cac822813579"
+  },
+  "repair-01/complete-repository-validation-core.receipt.json": {
+    "bytes": 297,
+    "sha256": "de5a67fb9a5ba8ab4bf2c3e8a5aadc331e900be45e77eadd74f6779166b71e9e"
+  },
+  "repair-01/complete-repository-validation-core.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/complete-repository-validation-core.stdout": {
+    "bytes": 168,
+    "sha256": "1db42d2098fb40b2ad7d9d80c3f6f41ef84225d9541bcbd99ff66ed0f89638d0"
+  },
+  "repair-01/copy-exact-base.receipt.json": {
+    "bytes": 300,
+    "sha256": "d52df41ef26e0839a7ce5e6d18435fa99ea183418e1598d395bb974e823f4ad2"
+  },
+  "repair-01/copy-exact-base.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/copy-exact-base.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/driver.py": {
+    "bytes": 6858,
+    "sha256": "fa94d3d208d7ec2231d16cadafa33fb03b8dfc7072f1dba2db4cb542ef32d2fc"
+  },
+  "repair-01/original-source-readback.json": {
+    "bytes": 116,
+    "sha256": "9a79734ac323f9909bbc0138a4eb0f4fc497f949523dcfc174bcb5c78a98c151"
+  },
+  "repair-01/patch-check.receipt.json": {
+    "bytes": 272,
+    "sha256": "d5a0dd82760958b313f89781795a584a2d4092b73b813afb0dce59b59959fb01"
+  },
+  "repair-01/patch-check.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/patch-check.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/preflight-before-edit.receipt.json": {
+    "bytes": 195,
+    "sha256": "e39e99cac24d206ba58c6db2fb7061aa2b5391ed8482820597d640869e1b8ec0"
+  },
+  "repair-01/preflight-before-edit.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/preflight-before-edit.stdout": {
+    "bytes": 171,
+    "sha256": "1cb3b7b8d165682c6f46d7c0df1e6392e132844ae1e086cc3d979997ad44da25"
+  },
+  "repair-01/preflight-before-validation.receipt.json": {
+    "bytes": 195,
+    "sha256": "90a5c793a20ab682d67b85846a1f4fa66de6edc460850d8c64340adbc93b2725"
+  },
+  "repair-01/preflight-before-validation.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repair-01/preflight-before-validation.stdout": {
+    "bytes": 171,
+    "sha256": "1cb3b7b8d165682c6f46d7c0df1e6392e132844ae1e086cc3d979997ad44da25"
+  },
+  "repair-01/reviewed.patch": {
+    "bytes": 11358,
+    "sha256": "870c664b5b70a717d94e7fe841b0fa78eb1b8f37e97aede591681167005995bb"
+  },
+  "repair-01/source-capsule.json": {
+    "bytes": 15569,
+    "sha256": "86198d1de08ece0d23d89034a6cbea931a44fc5d5cb8b0b8bfbd789040cf9e5f"
+  },
+  "repair-01/test-recorder.py": {
+    "bytes": 1178,
+    "sha256": "df7ff68c4e79c2afb8b3aa84ab5dc01e1a0b69083852154b66c1c7f546a058de"
+  }
+}

@@ -67,6 +67,55 @@ fn cache(path: &std::path::Path) -> CellStoreV1 {
 }
 
 #[test]
+fn checked_storage_bytes_requires_original_hash_bep52_shape_and_deadline() {
+    let bytes: Vec<_> = (0..65_787).map(|i| (i % 251) as u8).collect();
+    let mapped = binding(&bytes, 65_536);
+    let deadline = Instant::now() + Duration::from_secs(15);
+    let original = &bytes[..65_536];
+    let checked = mapped
+        .checked_storage_bytes_until(0, original, deadline)
+        .unwrap();
+    assert_eq!(checked.manifest(), mapped.manifest());
+    assert_eq!(checked.manifest_id(), mapped.manifest_id());
+    assert_eq!(checked.index(), 0);
+    assert_eq!(checked.bytes().as_ptr(), original.as_ptr());
+    assert_eq!(checked.bytes(), original);
+    let tail = mapped
+        .checked_storage_bytes_until(1, &bytes[65_536..], deadline)
+        .unwrap();
+    assert_eq!(tail.index(), 1);
+    assert_eq!(tail.bytes().len(), 251);
+    assert!(matches!(
+        mapped.checked_storage_bytes_until(u32::MAX, original, deadline),
+        Err(CellErrorV1::Invalid("BEP52 storage chunk index"))
+    ));
+    assert!(matches!(
+        mapped.checked_storage_bytes_until(0, &original[..original.len() - 1], deadline),
+        Err(CellErrorV1::Invalid("chunk length"))
+    ));
+    let mut changed = original.to_vec();
+    changed[0] ^= 1;
+    assert!(matches!(
+        mapped.checked_storage_bytes_until(0, &changed, deadline),
+        Err(CellErrorV1::Invalid("chunk digest"))
+    ));
+    let mut roots = mapped.piece_roots().to_vec();
+    roots[0][0] ^= 1;
+    let wrong_root =
+        CellBep52StorageBindingV2::from_roots(mapped.manifest(), mapped.manifest_id(), roots);
+    // The original bytes/digest still pass, so this reaches the distinct
+    // BEP52 subtree check rather than failing an earlier legacy premise.
+    verify_chunk_with_deadline(&mapped.manifest().chunks()[0], original, Some(deadline)).unwrap();
+    assert!(matches!(
+        wrong_root.checked_storage_bytes_until(0, original, deadline),
+        Err(CellErrorV1::Invalid("BEP52 storage chunk subtree"))
+    ));
+    assert!(mapped
+        .checked_storage_bytes_until(0, original, Instant::now())
+        .is_err());
+}
+
+#[test]
 fn same_bytes_have_same_bep52_root_across_storage_sizes_and_short_file_boundaries() {
     for size in [
         1, 16_383, 16_384, 16_385, 32_768, 32_769, 65_536, 65_537, 81_923,

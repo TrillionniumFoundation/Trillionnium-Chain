@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/test_llm_base_material.py"
+  ],
+  "cwd": "/workspace/scratch/a04fb8dfc74f/chain-integration",
+  "returncode": 0,
+  "timed_out": false,
+  "seconds": 0.214766019000308,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "2d407504d003cfe404f23be48347e686ae1f67393860d4067d9a0bf06b1ddd60",
+  "scope": "source/CI/parser controls; no full native model-runtime qualification"
+}

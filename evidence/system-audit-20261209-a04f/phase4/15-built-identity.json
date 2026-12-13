@@ -1,0 +1,30 @@
+{
+  "source": {
+    "reference_commit": "bf8121942397043195a1f82e295786f668668b0b",
+    "production_files_checked": 1790,
+    "production_mismatches": [],
+    "observer_files": {
+      "trillionnium/crates/trnm-data-availability/examples/strong_parallel_throughput_observer.rs": {
+        "sha256": "38698b14990f20659c1f6f2555b22bb30ace5479d6c2ce6eb55549e98c5c33b8",
+        "bytes": 23016
+      },
+      "trillionnium/crates/trnm-data-availability/examples/strong_parallel_throughput_observer/fixture.rs": {
+        "sha256": "9c235f2a6d47f078a2aa3e5851948db551a050fb7362962193b7a9b7265976a6",
+        "bytes": 7102
+      },
+      "trillionnium/crates/trnm-data-availability/examples/strong_parallel_throughput_observer/sources.rs": {
+        "sha256": "aec9df6ef1a956a860e508c0ad11a71d6b06b9cdf7dca42aeff7346212d353a3",
+        "bytes": 11259
+      }
+    },
+    "cargo_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+  },
+  "executable": "/home/qian-qi/chain-audit-target-20261209-a04f/release/examples/strong_parallel_throughput_observer",
+  "executable_sha256": "ec40dd407e576a4459c480b7318645c56e6f3fdf2ae0f2b0d3bdd7f087d58904",
+  "workspace_members": 26,
+  "resolved_nodes": 183,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "hostname": "qian-qi-ROG-Flow-Z13-GZ302EA-GZ302EA",
+  "qualifies": "LOCAL_OBSERVER_ONLY",
+  "experiment_executed": false
+}

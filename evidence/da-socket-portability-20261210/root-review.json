@@ -1,0 +1,238 @@
+{
+  "schema": "trnm-da-source-preserving-merge-v1",
+  "parent": "5b2d859e5a2f216406ba5cb4db330311772f60a0",
+  "actual_execution_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "actual_execution_tree": "0d31204f26c7810f06dfc91f52516f773040f7bb",
+  "native_source_files": {
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": {
+      "bytes": 11255,
+      "sha256": "69d38df19663d3ce4e67c2b055d8a8355c2528c99ef62c0e8268beb827ddbd3c"
+    },
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
+      "bytes": 513009,
+      "sha256": "24bcf47a615d3c8855cd5cb1423b595af5757941370547c2ca38ed4ca0818402"
+    }
+  },
+  "evidence_files": {
+    "evidence/da-socket-portability-20261210/macos/FILES.json": {
+      "bytes": 3075,
+      "sha256": "5d5544f068711f820ea404ea80fb2112a2b9b7f520a57344e12cd7781562bf56"
+    },
+    "evidence/da-socket-portability-20261210/macos/README.md": {
+      "bytes": 5885,
+      "sha256": "2ab7e289839e394bb63375303c81ae7e060443c2cd21978e02dc72be0564afd8"
+    },
+    "evidence/da-socket-portability-20261210/macos/TRANSPORT_RESULT.json": {
+      "bytes": 346,
+      "sha256": "33e5d1aa386a9012aed8593bbc0a46d1d5e3b4108ae45620a61e424efb5e8177"
+    },
+    "evidence/da-socket-portability-20261210/macos/VERIFY.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/da-socket-portability-20261210/macos/VERIFY.stdout": {
+      "bytes": 1771,
+      "sha256": "6ba0bc2b3e7f65de43a7b23ed5dc161bcc8463b40336d93d536e12b69dd9d22b"
+    },
+    "evidence/da-socket-portability-20261210/macos/VERIFY_EXECUTION.json": {
+      "bytes": 812,
+      "sha256": "601bb290fc6660c215c633889b926088c23ae235cf96d54c5108067abc67c5c4"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-candidate01-failure-originals.json": {
+      "bytes": 7201,
+      "sha256": "ee7971649fc037c0fadd2456e013c3844d1ee75dd54fb5c3e510753f4d343c9d"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-candidate01-start-original.json": {
+      "bytes": 1562,
+      "sha256": "bf36462b0ad97e437d180fc7a70722d6fb06720a86d54f8a27ddc4af554516ec"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-export01-start-original.json": {
+      "bytes": 1549,
+      "sha256": "a28b6106594b51ed78c42bed0a0f2eed24ac45895a062e104cda0ea919506180"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-export01-terminal-originals.json": {
+      "bytes": 9246,
+      "sha256": "1b58d19673c3b0e4c679aad2b206c5a55d12b5db1de7828ef36f3c32390009fa"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-native03-start-original.json": {
+      "bytes": 1557,
+      "sha256": "b468ab8253c9894d5580453359074b224ab8205fd43ac32a5acdc2e56f9e99f3"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-native03-terminal-originals.json": {
+      "bytes": 26225,
+      "sha256": "61fae4a4d60bb8b0fc25cd110ee9c899f08287b783ab63d9497e25df86ea2e2a"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-package01-start-original.json": {
+      "bytes": 1561,
+      "sha256": "7b908fdee8f41b5fb692b46c8ab9edbdeddfadce0412a3d2c668b8cb26d11662"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-repack02-start-original.json": {
+      "bytes": 2993,
+      "sha256": "13ab014dc682bbb5b84ceacf0440c6e797f82801e96d6b6bc6cdf8d33db92e03"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-source02-start-original.json": {
+      "bytes": 1564,
+      "sha256": "d9c787b0cdec30f59fb7861a63821ee64f6d5191c06982494d28d1650cc0fcad"
+    },
+    "evidence/da-socket-portability-20261210/macos/macos-source02-terminal-originals.json": {
+      "bytes": 3762,
+      "sha256": "3a86d7b8e7503e3be71cfd96098798bcbe037cd09a667f5dac2d5bc896808cc9"
+    },
+    "evidence/da-socket-portability-20261210/macos/verify_original_evidence.py": {
+      "bytes": 5460,
+      "sha256": "08413ec7fc02433ae6c7fd655a27e935248a06d56c2e2f18a205c7750a39c159"
+    },
+    "evidence/da-socket-portability-20261210/macos/xz-package-and-linux-prepare-originals.json": {
+      "bytes": 4931,
+      "sha256": "6d6eff97c2927c6099173628f55bd3d1a3e4fc98805fdfe65420a393230834c8"
+    },
+    "evidence/da-socket-portability-20261210/linux/actual-resource-controller-readback.json": {
+      "bytes": 198,
+      "sha256": "7ecb755844b5f6116fba04fa80d2a7664c0d329ca5976235011ebe4ebf4510a4"
+    },
+    "evidence/da-socket-portability-20261210/linux/cargo-check-four.receipt.json": {
+      "bytes": 1033,
+      "sha256": "9077e96758ce9d13c13c363c90178e7313c1873f3818c969db6221280ca2f3e8"
+    },
+    "evidence/da-socket-portability-20261210/linux/cargo-clippy-four.receipt.json": {
+      "bytes": 1035,
+      "sha256": "bca56d58cd948939f9700c662d2b9f57b951fb9187f07d8f8bb96877836e1c26"
+    },
+    "evidence/da-socket-portability-20261210/linux/cargo-fmt-all.receipt.json": {
+      "bytes": 836,
+      "sha256": "9d0922233bbcd05545dbd172504cd7d514d3ce1296f967421147a76bbcfe90d5"
+    },
+    "evidence/da-socket-portability-20261210/linux/cargo-metadata.receipt.json": {
+      "bytes": 931,
+      "sha256": "a7c9a95aebba7b02e462c77127a0c0ba535c5fb77879a8af6e1136f184f4442b"
+    },
+    "evidence/da-socket-portability-20261210/linux/cargo-test-compile.receipt.json": {
+      "bytes": 937,
+      "sha256": "7d78ae542e65f29fa6b8fa4c49f111e0a850ec33fe4a2a418e6fa347a94d5b94"
+    },
+    "evidence/da-socket-portability-20261210/linux/metadata-source-inputs.json": {
+      "bytes": 3743,
+      "sha256": "52bf4987b7a6e546cb1c7d359fbba00716b81cfe9e26abeaad59e86bd7b9128c"
+    },
+    "evidence/da-socket-portability-20261210/linux/status.json": {
+      "bytes": 1304,
+      "sha256": "0ec01a28e69b32089a27fd7887264534533e872b7d2f2cc66a237518596e5e3c"
+    },
+    "evidence/da-socket-portability-20261210/linux/test-executable.json": {
+      "bytes": 1381,
+      "sha256": "d52f58397f6e66f36693d4cfb7f4a60b917d77b73dc86ff5f44beef0b7663630"
+    },
+    "evidence/da-socket-portability-20261210/linux/test-outcomes.json": {
+      "bytes": 531,
+      "sha256": "bcf0d9b1b99d44eea391227554b9fabf8fd599d86717375a4a971e94ca8373c7"
+    },
+    "evidence/da-socket-portability-20261210/root-cas-independent-review.json": {
+      "bytes": 1910,
+      "sha256": "c61acc3656d5e381977409494a96a7d2b9146fa48b0b2ae5b79e1b5456ea2637"
+    },
+    "evidence/da-socket-portability-20261210/original-source-export.json": {
+      "bytes": 2774,
+      "sha256": "a235de354c0b43902c1adf35fe96b4b89d518b527ecf1ec233ee9ac265bf234f"
+    },
+    "evidence/da-socket-portability-20261210/source-inventory-review.md": {
+      "bytes": 4320,
+      "sha256": "4f656da519e290fdca25400ec5e81f58bf031b6c5257e1c514c458c8a486100a"
+    },
+    "evidence/da-socket-portability-20261210/macos/original-evidence-cas.tar.xz": {
+      "bytes": 1604016,
+      "sha256": "fe92c41de999184598ebdf07bc12bbead1c472b8ead925d89eeffcf93f37935c"
+    },
+    "evidence/da-socket-portability-20261210/linux/normal-test-1.stdout.gz": {
+      "bytes": 192,
+      "sha256": "f4239c7f5d29507e133dba5ed28805273b2983ddbe99ce0a3cb29617eb3aa9bf"
+    },
+    "evidence/da-socket-portability-20261210/linux/normal-test-2.stdout.gz": {
+      "bytes": 194,
+      "sha256": "99f6db6f8cac514c94a9fe6b3e960c85e2532bee442423f040b229084b9eef0d"
+    },
+    "evidence/da-socket-portability-20261210/linux/normal-test-3.stdout.gz": {
+      "bytes": 193,
+      "sha256": "e1daafe7b09080943b488ad4ee6afb66e85f10cd61b19cf2ffc2c80d063efd13"
+    },
+    "evidence/da-socket-portability-20261210/linux/raw-test-output-encoding.json": {
+      "bytes": 1706,
+      "sha256": "215fc6018d254f723ef779ff8ad6a34c30a97c0f65aa282dfcd2a3e3c15a7dc6"
+    }
+  },
+  "actual_original_base_blobs": {
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs": {
+      "git_blob": "938abb0e069d0f252d9c61dc1d220d506a6c7d96",
+      "bytes": 9630,
+      "sha256": "f06dd88c131325887cc8d98013b8d07a3e06a73f6f0016ff4a551a09fd50a973"
+    },
+    "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs": {
+      "git_blob": "75e4594851039a8a209abd6a700a8b3c8112dc8b",
+      "bytes": 512751,
+      "sha256": "4e2a90d2314b2d2dea23542729490599f995e9fad93cd7a4daa6f0f8a9acc481"
+    }
+  },
+  "mac_original_job": "1a260ebdd96-10ced-4fe4",
+  "linux_original_job": "1a260f9c151-10ced-50dd",
+  "scope": {
+    "platforms": [
+      "aarch64-apple-darwin",
+      "x86_64-unknown-linux-gnu"
+    ],
+    "four_consumers_check_and_strict_clippy": true,
+    "ordinary_unique_test_ids": 3,
+    "ordinary_executions_per_platform": 3,
+    "compiled_test_counts_not_executed": {
+      "mac": 994,
+      "linux": 1025
+    },
+    "actual_committed_inputs_per_platform": 1926,
+    "full_macos_retained_cas_files": 294,
+    "mac_original_unretained_batch_stdout": 5,
+    "linux_selected_original_receipts_included": true,
+    "linux_complete_raw_archive_included": false,
+    "apple_process_fork_exec_exclusion_proved": false,
+    "whole_chain_or_product_qualification": false,
+    "new_root_native_execution": false
+  },
+  "root_independent_cas_checks": {
+    "objects": 163,
+    "original_files": 294,
+    "receipt_stream_pairs": 171
+  },
+  "created_at_utc": "2026-12-10T17:33:25.809389+00:00",
+  "staging_reconciliation": {
+    "schema": "trnm-lossless-original-stdout-storage-v1",
+    "original_failed_job": "1a261045be5-10ced-5176",
+    "original_failure": "git diff --cached --check rejected original test output blank lines at EOF",
+    "raw_originals_edited": false,
+    "quality_gate_modified": false,
+    "encoding": "gzip with original bytes preserved",
+    "outputs": [
+      {
+        "original_path": "evidence/da-socket-portability-20261210/linux/normal-test-1.stdout",
+        "original_bytes": 255,
+        "original_sha256": "67f362033343487080caff02941a180ca002f0976a3182f65ecb28362c19ff35",
+        "gzip_path": "evidence/da-socket-portability-20261210/linux/normal-test-1.stdout.gz",
+        "gzip_bytes": 192,
+        "gzip_sha256": "f4239c7f5d29507e133dba5ed28805273b2983ddbe99ce0a3cb29617eb3aa9bf"
+      },
+      {
+        "original_path": "evidence/da-socket-portability-20261210/linux/normal-test-2.stdout",
+        "original_bytes": 256,
+        "original_sha256": "6b69e4588c82676591a70b98795c7b640fdc6223538a034a8c5027ae14c665cf",
+        "gzip_path": "evidence/da-socket-portability-20261210/linux/normal-test-2.stdout.gz",
+        "gzip_bytes": 194,
+        "gzip_sha256": "99f6db6f8cac514c94a9fe6b3e960c85e2532bee442423f040b229084b9eef0d"
+      },
+      {
+        "original_path": "evidence/da-socket-portability-20261210/linux/normal-test-3.stdout",
+        "original_bytes": 263,
+        "original_sha256": "0b45f79442504c693b4749783feab97b768b32821478a09d7712c7a5a74d76cc",
+        "gzip_path": "evidence/da-socket-portability-20261210/linux/normal-test-3.stdout.gz",
+        "gzip_bytes": 193,
+        "gzip_sha256": "e1daafe7b09080943b488ad4ee6afb66e85f10cd61b19cf2ffc2c80d063efd13"
+      }
+    ],
+    "reconciled_at_utc": "2026-12-10T17:36:15.310158+00:00"
+  }
+}

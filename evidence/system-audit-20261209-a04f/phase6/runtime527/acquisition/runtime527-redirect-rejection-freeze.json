@@ -1,0 +1,57 @@
+{
+  "acquirer": {
+    "bytes": 20340,
+    "path": "audit/dependencies/runtime527/acquisition/acquire_runtime527_ai395_v3_once.py",
+    "sha256": "505f0e9ce8c97e6225b74d5720e6188e89f8040de54ca97ad1976135647755da"
+  },
+  "all_16_original_files_preserved": true,
+  "all_redirects_refused": true,
+  "local_controls": {
+    "downloads_executed": false,
+    "errors": 0,
+    "failures": 0,
+    "native_model_tests_run": 0,
+    "passed": true,
+    "qualification": false,
+    "schema": "trnm-runtime527-local-transport-controls-v1",
+    "skipped": 0,
+    "source_hashes": {
+      "acquire_runtime527_ai395_v3_once.py": "505f0e9ce8c97e6225b74d5720e6188e89f8040de54ca97ad1976135647755da",
+      "run_runtime527_cpu312_offline_v3_once.py": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"
+    },
+    "tests_run": 10
+  },
+  "maximum_payload_GET_attempts": 49,
+  "offline_runner": {
+    "bytes": 26679,
+    "path": "audit/dependencies/runtime527/acquisition/run_runtime527_cpu312_offline_v3_once.py",
+    "sha256": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"
+  },
+  "original_model_capsule": {
+    "bytes": 364953,
+    "path": "audit/dependencies/runtime527/runtime527-cpu312-v2-source-capsule.json",
+    "sha256": "4f76db7c1216bb6cfa7a0d200c3d0c69cb1d6806015368a02675392a164c0271"
+  },
+  "original_review_manifest_sha256": "5280e064df1533f288d3593f1a5574a0a94f2c400571bc2242f40b0061b82117",
+  "preparation_capsule": {
+    "bytes": 57760,
+    "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-preparation-v3-capsule.json",
+    "sha256": "0514a5ebf67dd86d8cbefea94607c783f8ce15285106473bd988f07888613121"
+  },
+  "preparer": {
+    "bytes": 2225,
+    "path": "audit/dependencies/runtime527/acquisition/prepare_runtime527_acquisition_v3_once.py",
+    "sha256": "ab1ab3f52ddf92e4dfd632046336611869173264ec4dfa62e5923ac37aa0eb1a"
+  },
+  "proposal": {
+    "bytes": 18474,
+    "path": "audit/dependencies/runtime527/acquisition/runtime527-acquisition-offline-v3-proposal.json",
+    "sha256": "fe9b097753a4f8d160ff3e12e69573336a433b41623f0f0b6638caac0022e69f"
+  },
+  "same_original_14_source_capsule": true,
+  "same_original_28_tests": true,
+  "same_resource_and_byte_budgets": true,
+  "same_six_idempotency_keys": true,
+  "schema": "trnm-runtime527-v3-redirect-rejection-freeze-v1",
+  "status": "FROZEN_NOT_EXECUTED"
+}

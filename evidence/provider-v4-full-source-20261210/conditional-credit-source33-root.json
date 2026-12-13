@@ -1,0 +1,53 @@
+{
+  "source_commit": "33e8a7256f54328c8bb764d3fa09f75bf52fa3a9",
+  "actual_git_blob_correspondence": [
+    {
+      "path": "config/pon/joint-consensus-qualification-v1.json",
+      "git_blob": "2ebb1d212f7dad6da1fe0275e4cb622c5feecd61",
+      "bytes": 10339,
+      "sha256": "ccb82c25642ab07058f0eaf951449a6f781d3e395c0b848a1a0a08b254f26701",
+      "read_line_scope": null
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/consensus.rs",
+      "git_blob": "2213a39b14c03d9476c35b80a30fcb8414d459f0",
+      "bytes": 20510,
+      "sha256": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+      "read_line_scope": [
+        110,
+        216
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "git_blob": "895a4a41f365496b2b9ff19f78702894208407fc",
+      "bytes": 394856,
+      "sha256": "0ea5d0a0029c1c687f2a5c40f1f6cdb4cfd8d66c8d68cbc917eaf7beed8ab4c2",
+      "read_line_scope": [
+        4170,
+        4225
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store/growth.rs",
+      "git_blob": "a6e6453812f9f76e093555bc57c73f56c951fcbd",
+      "bytes": 34979,
+      "sha256": "79d4048bf04061cb839bb3c23f19ef1c63b0bdabb77aa68dc981abc152131ea2",
+      "read_line_scope": [
+        620,
+        675
+      ]
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule.rs",
+      "git_blob": "5dca81f8c0182b1db69c509de2a456855f36441d",
+      "bytes": 33431,
+      "sha256": "0f473982fe4a7252830ac869b7cb6b8a2716691cf80067d8a263bb95733bbbfd",
+      "read_line_scope": [
+        40,
+        95
+      ]
+    }
+  ],
+  "claim": "conditional fixed-profile target bound only; arbitrary helper callers not covered"
+}

@@ -1,0 +1,650 @@
+{
+  "bytes": 3884771,
+  "count": 159,
+  "files": {
+    "REVOCATION_CURRENT_GAP_ROOT_REVIEW_ZH.md": {
+      "bytes": 6222,
+      "sha256": "49f2711b9a6e526026cb743ced617f090f7f21c36b69629ae41046f38cb38e79"
+    },
+    "ROOT_REVOKE_MODEL_REVIEW.json": {
+      "bytes": 1163,
+      "sha256": "9f78c1759a3f58c0f2ba88ee619479912fac6bed740b2dd925bc3ea49efcf71e"
+    },
+    "ci-repair/RAW_CAPTURE_CLASSIFICATION.json": {
+      "bytes": 2605,
+      "sha256": "cc6891ddf399938d1c593bc15723a3121ff929ab8733a932b3975f2dc2a7eb20"
+    },
+    "ci-repair/READBACK_ZH.md": {
+      "bytes": 6202,
+      "sha256": "e3887f113c66fd7b349c7daf34f9afa345e9b8fa1f621b32196d709261e0bf90"
+    },
+    "ci-repair/acquire_full_tree_ai395.py": {
+      "bytes": 8972,
+      "sha256": "3d44503a129c3f0226366dd3483f93933451d7ede13e8cb5ded2d3daf8e6a0ad"
+    },
+    "ci-repair/acquire_full_tree_ai395_02.py": {
+      "bytes": 12752,
+      "sha256": "30526ebba8209f0369160c751a31e6e9405d4c2aa5e38def6873ec7e48fd6631"
+    },
+    "ci-repair/acquisition-and-repair01-readback/FILE_MANIFEST.json": {
+      "bytes": 6215,
+      "sha256": "2c77a093eccf0328486a8b3423070f0199d6c9aaa0407d0ab2b62d0bd485d57d"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/RESULT.json": {
+      "bytes": 2463,
+      "sha256": "66b360df6ab0ebec8766f360c4c43d0e571e4fc0a357184faea16914f6dd23a8"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/acquisition-completed.json": {
+      "bytes": 138,
+      "sha256": "906e822bc4f5adb6a40c274875591ea2af49ae6c275185c3786a9554d81e5415"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/acquisition-started.json": {
+      "bytes": 371,
+      "sha256": "cf401fa53f12c6198c1c3db32e970583a4adf3daf786032785ef645fd078c220"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/complete-json-diagnostic.json": {
+      "bytes": 588,
+      "sha256": "f9c50b531d7c0dae3da214b17e039d3ed22a2551a959ccb0991d7f84843e46d9"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/git-init.receipt.json": {
+      "bytes": 174,
+      "sha256": "16ffb3a9c684cd826edbf94204a576bfbef59bccf6248affa64eff7f715095ed"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/git-init.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/git-init.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/git-origin.receipt.json": {
+      "bytes": 193,
+      "sha256": "dfdaa32a741efd0c5758c4f503eb7f547e0cec24c0e829f2055a8eb5cf7b3c2f"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/git-origin.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/git-origin.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/original-repository-gate.receipt.json": {
+      "bytes": 142,
+      "sha256": "15eb07f7c5b02cfaf6ca0bc49782898b3c2159ccaa1b209c811059b379949319"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/original-repository-gate.stderr": {
+      "bytes": 67,
+      "sha256": "5e8610b346cfa17ef786bfcc81d3c40d8ef14d98804c57b6794de809f0eee970"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/original-repository-gate.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/preflight.receipt.json": {
+      "bytes": 118,
+      "sha256": "68c171c31d10702d76ccf8fcfb9f217cb2e584acfea73a59ce3bade7b9083c82"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/preflight.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/acquisition/preflight.stdout": {
+      "bytes": 171,
+      "sha256": "1cb3b7b8d165682c6f46d7c0df1e6392e132844ae1e086cc3d979997ad44da25"
+    },
+    "ci-repair/acquisition-and-repair01-readback/cleanup-receipt.json": {
+      "bytes": 333,
+      "sha256": "c59cfc5dc3f7aff4799ebe57654fb0ac54e80e9223fdf36bdc01c85f16ff7597"
+    },
+    "ci-repair/acquisition-and-repair01-readback/interrupted-mutation-fixture-inventory.json.gz": {
+      "bytes": 761959,
+      "sha256": "e8afdc63cc16feacf7959cb59c87624800ff362a11cd172bd714d9b16fa10f3b"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/all-repository-controls.stderr": {
+      "bytes": 2168,
+      "sha256": "8ebb27131dd83efd0fe87c91205766eae7074328d9c718fa04268ba84962e49b"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/all-repository-controls.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/apply-reviewed-patch.receipt.json": {
+      "bytes": 259,
+      "sha256": "76cf4ee6f6d98bc9331e832507bcbc7fc6ebb4ecf93429e4ad5614ae3ad814a6"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/apply-reviewed-patch.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/apply-reviewed-patch.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/candidate-source-before-tests.json": {
+      "bytes": 116,
+      "sha256": "f5797148c8342051e6f9d6aed9178566386adb377a3907fee241cac822813579"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/complete-repository-validation-core.receipt.json": {
+      "bytes": 297,
+      "sha256": "de5a67fb9a5ba8ab4bf2c3e8a5aadc331e900be45e77eadd74f6779166b71e9e"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/complete-repository-validation-core.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/complete-repository-validation-core.stdout": {
+      "bytes": 168,
+      "sha256": "1db42d2098fb40b2ad7d9d80c3f6f41ef84225d9541bcbd99ff66ed0f89638d0"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/copy-exact-base.receipt.json": {
+      "bytes": 300,
+      "sha256": "d52df41ef26e0839a7ce5e6d18435fa99ea183418e1598d395bb974e823f4ad2"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/copy-exact-base.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/copy-exact-base.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/driver.py": {
+      "bytes": 6858,
+      "sha256": "fa94d3d208d7ec2231d16cadafa33fb03b8dfc7072f1dba2db4cb542ef32d2fc"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/original-source-readback.json": {
+      "bytes": 116,
+      "sha256": "9a79734ac323f9909bbc0138a4eb0f4fc497f949523dcfc174bcb5c78a98c151"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/patch-check.receipt.json": {
+      "bytes": 272,
+      "sha256": "d5a0dd82760958b313f89781795a584a2d4092b73b813afb0dce59b59959fb01"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/patch-check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/patch-check.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/preflight-before-edit.receipt.json": {
+      "bytes": 195,
+      "sha256": "e39e99cac24d206ba58c6db2fb7061aa2b5391ed8482820597d640869e1b8ec0"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/preflight-before-edit.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/preflight-before-edit.stdout": {
+      "bytes": 171,
+      "sha256": "1cb3b7b8d165682c6f46d7c0df1e6392e132844ae1e086cc3d979997ad44da25"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/preflight-before-validation.receipt.json": {
+      "bytes": 195,
+      "sha256": "90a5c793a20ab682d67b85846a1f4fa66de6edc460850d8c64340adbc93b2725"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/preflight-before-validation.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/preflight-before-validation.stdout": {
+      "bytes": 171,
+      "sha256": "1cb3b7b8d165682c6f46d7c0df1e6392e132844ae1e086cc3d979997ad44da25"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/reviewed.patch": {
+      "bytes": 11358,
+      "sha256": "870c664b5b70a717d94e7fe841b0fa78eb1b8f37e97aede591681167005995bb"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/source-capsule.json": {
+      "bytes": 15569,
+      "sha256": "86198d1de08ece0d23d89034a6cbea931a44fc5d5cb8b0b8bfbd789040cf9e5f"
+    },
+    "ci-repair/acquisition-and-repair01-readback/repair-01/test-recorder.py": {
+      "bytes": 1178,
+      "sha256": "df7ff68c4e79c2afb8b3aa84ab5dc01e1a0b69083852154b66c1c7f546a058de"
+    },
+    "ci-repair/ci-repair-source-capsule01.json": {
+      "bytes": 15569,
+      "sha256": "86198d1de08ece0d23d89034a6cbea931a44fc5d5cb8b0b8bfbd789040cf9e5f"
+    },
+    "ci-repair/complete-source-acquisition-01.json": {
+      "bytes": 16570,
+      "sha256": "fe31a589bee36ebc0dea247faa31b27f292493b9a39507aa796f166047a397f0"
+    },
+    "ci-repair/cpq1-arm64-73c7-original.zip": {
+      "bytes": 193149,
+      "sha256": "09258ee8020e0fa0dd1a88868c82a62d2491878253f10f289b95baf8c4083fe3"
+    },
+    "ci-repair/cpq1-x64-73c7-original.zip": {
+      "bytes": 194830,
+      "sha256": "4abe301d5f784a002b9c9eda7a1368cd0e86c82e432cfc9aed6a5b4180cb695e"
+    },
+    "ci-repair/expected-full-git-tree.json.gz": {
+      "bytes": 1330615,
+      "sha256": "30a0225b38784cdc47489a5c7a05c94f47c1dfc9bb7abbb3502a057ff69cf03c"
+    },
+    "ci-repair/full-source-and-repair01-runtime-receipts.json": {
+      "bytes": 61019,
+      "sha256": "41c1a0b7087b7a91660dd97596b0ce26a111af6e83d2b9ebc4e44cd857ff69e4"
+    },
+    "ci-repair/full-tree-json-diagnostic-01.json": {
+      "bytes": 6522,
+      "sha256": "ffe4e4f9b48a093b838c9407424523abfd2dbb462c00358a2bcd0203434b8d25"
+    },
+    "ci-repair/full-tree-json-diagnostic-02.json": {
+      "bytes": 6497,
+      "sha256": "dfa6eb2ed01d619e92902ec89cb28224bdc3809696b6a71e8201cab782817cf9"
+    },
+    "ci-repair/full_tree_json_diagnostic.py": {
+      "bytes": 2673,
+      "sha256": "ec4a0c662f650eda67d382d9ba21b25f0d08108f484e435e48a87d192bc3871b"
+    },
+    "ci-repair/full_tree_json_diagnostic02.py": {
+      "bytes": 2944,
+      "sha256": "2834861203d32269d632892e826575e241c5245b64537401828b10c475bd66f0"
+    },
+    "ci-repair/github-readonly-state.json": {
+      "bytes": 44036,
+      "sha256": "7a3d0362aa7629b367b5f9f4df6645422621d778e7e0745794a5fcea54536e75"
+    },
+    "ci-repair/independent-retained-raw-review-blocker-ledger.json": {
+      "bytes": 2927,
+      "sha256": "e74fec363fd86342cd88c21416d1f3847f72dc9510c1e1cadd59e999409eae4d"
+    },
+    "ci-repair/initial-staged-whitespace-diagnostic.json": {
+      "bytes": 50093,
+      "sha256": "2246e7c01c1f80eafd46995094a170a0e64165dd222e795b6ab723889a393e12"
+    },
+    "ci-repair/job-148905691774.log": {
+      "bytes": 65726,
+      "sha256": "a524b221ebcb27ad7b6e5ff4ca108af62196a7ff71198bda51ec34de3e0496be"
+    },
+    "ci-repair/job-148905692087.log": {
+      "bytes": 65934,
+      "sha256": "4c18a8ccb7dad5b9d06d1cf8d3277e4d91a0a9eb856c48dd0f10cecc73f68f08"
+    },
+    "ci-repair/job-148907177131.log": {
+      "bytes": 142032,
+      "sha256": "51f51e273ee353e679f8718a4d2707dedfaf754801d7ad69c082af4d4631a834"
+    },
+    "ci-repair/repair01-oom-diagnostic-runtime-read.json": {
+      "bytes": 25365,
+      "sha256": "cdf3e09643758f0d9a81a5d4cb6d4839ae76f3426273b8bbc5c45b4ed283745a"
+    },
+    "ci-repair/repair02-and-collection-runtime-receipts.json": {
+      "bytes": 32677,
+      "sha256": "d7169a8007625e65ceafb61748645510a52d7b86e014611c8ab19c902434a301"
+    },
+    "ci-repair/repair02-validation-evidence/RESULT.json": {
+      "bytes": 12933,
+      "sha256": "fc74e382556b97e4ae6bcd72cae5f3cb02c86d00fba4290f73772a48f5ed7408"
+    },
+    "ci-repair/repair02-validation-evidence/all-repository-controls.receipt.json": {
+      "bytes": 1580,
+      "sha256": "3910d9bd107acc04d7b5913ce013994accc1da70251d829d00e739f16685ca66"
+    },
+    "ci-repair/repair02-validation-evidence/all-repository-controls.stderr": {
+      "bytes": 8777,
+      "sha256": "5d11032766397524aabcd7cec4d44cf7d6590009b72924b830819ce04bd37014"
+    },
+    "ci-repair/repair02-validation-evidence/all-repository-controls.stdout": {
+      "bytes": 11088,
+      "sha256": "7139b2e2e1ee04151898e5adac9a70c656381f3d8d6ca03e483cccdedf1fe7b5"
+    },
+    "ci-repair/repair02-validation-evidence/driver.py": {
+      "bytes": 6055,
+      "sha256": "f822706895a9899909aaedda25a55661763bd5ac48eb1c965861fb249e4d0b62"
+    },
+    "ci-repair/repair02-validation-evidence/preflight-before-validation.receipt.json": {
+      "bytes": 269,
+      "sha256": "63db9ac0b45c5d3b4e925431d3b6204a9d37eee7eea494a7b0a9ab1a1c7e3cf6"
+    },
+    "ci-repair/repair02-validation-evidence/preflight-before-validation.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci-repair/repair02-validation-evidence/preflight-before-validation.stdout": {
+      "bytes": 171,
+      "sha256": "1cb3b7b8d165682c6f46d7c0df1e6392e132844ae1e086cc3d979997ad44da25"
+    },
+    "ci-repair/repair02-validation-evidence/source-after-controls.json": {
+      "bytes": 116,
+      "sha256": "f5797148c8342051e6f9d6aed9178566386adb377a3907fee241cac822813579"
+    },
+    "ci-repair/repair02-validation-evidence/source-before-controls.json": {
+      "bytes": 116,
+      "sha256": "f5797148c8342051e6f9d6aed9178566386adb377a3907fee241cac822813579"
+    },
+    "ci-repair/repair02-validation-evidence/source-capsule.json": {
+      "bytes": 15569,
+      "sha256": "86198d1de08ece0d23d89034a6cbea931a44fc5d5cb8b0b8bfbd789040cf9e5f"
+    },
+    "ci-repair/repair02-validation-evidence/temporary-filesystem.json": {
+      "bytes": 117,
+      "sha256": "1ceec479dc0d05f95b0e70c96ce673eec1b1ef21579da6c65b5cb5ff46cd116d"
+    },
+    "ci-repair/repair02-validation-evidence/test-recorder.py": {
+      "bytes": 1178,
+      "sha256": "df7ff68c4e79c2afb8b3aa84ab5dc01e1a0b69083852154b66c1c7f546a058de"
+    },
+    "ci-repair/repair02-validation-evidence/tests-summary.json": {
+      "bytes": 11674,
+      "sha256": "56acef74cf2ef1c2a6ec1bbcde753af93ddc2aaff1bf0abd6f3b45bbada8fe28"
+    },
+    "ci-repair/validate_repair01.py": {
+      "bytes": 6858,
+      "sha256": "fa94d3d208d7ec2231d16cadafa33fb03b8dfc7072f1dba2db4cb542ef32d2fc"
+    },
+    "ci-repair/validate_repair02.py": {
+      "bytes": 6055,
+      "sha256": "f822706895a9899909aaedda25a55661763bd5ac48eb1c965861fb249e4d0b62"
+    },
+    "revoke-model01/LOCAL_EVIDENCE_CHECK.json": {
+      "bytes": 534,
+      "sha256": "1edc9b6ce66342f8ca7487b5f0043d52fcc71870fb20312009df1ca858438922"
+    },
+    "revoke-model01/PROTOCOL_CONTRACT_AND_RESULT_ZH.md": {
+      "bytes": 10662,
+      "sha256": "e58b02a9aeeef0f5df2832b1d7ef511cd6564d9f08e5511593acc98bd86e8845"
+    },
+    "revoke-model01/PUBLISH_MANIFEST.json": {
+      "bytes": 2443,
+      "sha256": "bd6cc150102bb4f1bcf9f09c9e4e0662a240686d7556354ad6b42b7da9ac9ee6"
+    },
+    "revoke-model01/RUN_STARTED.json": {
+      "bytes": 283,
+      "sha256": "c4fa339418698a4288ea3474fc24c8e5ae2ad1545d756e0a49749028f0091b14"
+    },
+    "revoke-model01/download-receipt.json": {
+      "bytes": 641,
+      "sha256": "4fdccd09e91e39a2dd3c9f8782f34eab5b36c0425dc7eeccde41c1072095c012"
+    },
+    "revoke-model01/failed-monitoring.json": {
+      "bytes": 750,
+      "sha256": "622141b11a22be95be0dc8ddce70ff41451be492f01c86a3c954334847f7e6ea"
+    },
+    "revoke-model01/model-plan.json": {
+      "bytes": 2961,
+      "sha256": "01d72310c34bb1a4eb49fb04d8dd86436c4bca37981c1f7627e9aa9ec77d978a"
+    },
+    "revoke-model01/protocol_model.py": {
+      "bytes": 34541,
+      "sha256": "977b1f7eb40e3c89f761eeb9fcce824703940c94b27749e5637b9f2509e7377d"
+    },
+    "revoke-model01/result.json": {
+      "bytes": 50901,
+      "sha256": "14cbb22eb7633c0d371bc7073e20856b04d7122c532b96a00a3e290ee5f2fc7c"
+    },
+    "revoke-model01/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "revoke-model01/stdout.log": {
+      "bytes": 1235,
+      "sha256": "d527ac88cd10e74cbd74d537584bd21699ee766614fc1e9baefd2fbd1defbef4"
+    },
+    "revoke-model01/terminal-process-read.json": {
+      "bytes": 4559,
+      "sha256": "8d18f7e53359cea873669f0e1e01ed4471dfe1353a574d6dd270545becec8e7c"
+    },
+    "revoke-model01/terminal-process-status.json": {
+      "bytes": 1013,
+      "sha256": "b430b247443c38b4b6ee9f6e2942cee596f4d5eb1b3cce8446f0ee410ebfc5e7"
+    },
+    "revoke-model01/transport-and-start.json": {
+      "bytes": 5675,
+      "sha256": "eade045a06898f20c10be3671ea1ad114c3dac434180a7e5c96b286031c49a2c"
+    },
+    "runtime527/RUNTIME527_ACTIVE_ENTRY_AND_TRUST_BOUNDARY_ZH.md": {
+      "bytes": 4885,
+      "sha256": "f851ec9b47be1b5905563203ff901c9a3f07d50f7a556bf90404e988e3b413f2"
+    },
+    "runtime527/acquisition/FAILED_RUNTIME527_V3_TRANSFER_ZH.md": {
+      "bytes": 3924,
+      "sha256": "5781f3a77e1c76bb9e86dfec0647aab969ea162a23c6643d129a6e0eff0ca875"
+    },
+    "runtime527/acquisition/RUNTIME527_V3_FAILURE_PUBLISH_MANIFEST.json": {
+      "bytes": 13646,
+      "sha256": "c8ce035ff71402d5cb5187aa4f9c500a771311c4dab44c4eec044c2a69c40952"
+    },
+    "runtime527/acquisition/RUNTIME527_V3_REVIEW_MANIFEST.json": {
+      "bytes": 4296,
+      "sha256": "346199c1b9a532c83713279985f6333d24e9e4d51639308a5e046282aee4effc"
+    },
+    "runtime527/acquisition/RUNTIME527_V3_REVIEW_ZH.md": {
+      "bytes": 7903,
+      "sha256": "240c59f3cd6892d7fe6513e0fca0c0a722af443d897b6faf90294b652378d8e2"
+    },
+    "runtime527/acquisition/acquire_runtime527_ai395_v3_once.py": {
+      "bytes": 20340,
+      "sha256": "505f0e9ce8c97e6225b74d5720e6188e89f8040de54ca97ad1976135647755da"
+    },
+    "runtime527/acquisition/colab-cpu312-inventory-01-collect02-receipts.json": {
+      "bytes": 17611,
+      "sha256": "f4d8b251d691015d4ebf5596fa8dc7029eaecc0be0e2e98d9431788de498fe9f"
+    },
+    "runtime527/acquisition/colab-cpu312-inventory-01-collect02-status-final.json": {
+      "bytes": 733,
+      "sha256": "848fa5571fd38534d374c71e855440a85bf349aa224881c563c9357542f4c1a1"
+    },
+    "runtime527/acquisition/colab-cpu312-inventory-01-inspect02-receipts.json": {
+      "bytes": 17514,
+      "sha256": "dab7344882bf8779bc39fde9df27d90215cddcfd7065c85392d7cd842e1e13a3"
+    },
+    "runtime527/acquisition/kaggle-filelock442-02-inspect06-receipts.json": {
+      "bytes": 13340,
+      "sha256": "0209460f9cd34ffebcbbb68c64161515c550437dc7faa4dd8bae45b98f03159e"
+    },
+    "runtime527/acquisition/offline_cache_helpers.py": {
+      "bytes": 5958,
+      "sha256": "df7032e9302d39e293635a8d44b7c90b96be4e3692e6b400962cb89f7324c3a2"
+    },
+    "runtime527/acquisition/prepare_runtime527_acquisition_v3_once.py": {
+      "bytes": 2225,
+      "sha256": "ab1ab3f52ddf92e4dfd632046336611869173264ec4dfa62e5923ac37aa0eb1a"
+    },
+    "runtime527/acquisition/reconciliation-unsupported-json-flag-receipts.json": {
+      "bytes": 6754,
+      "sha256": "bc1e905d16992d197c88ea9963921c041accb98d344b242d916904594ba5e7bc"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/ARCHIVE_LOCATOR.json": {
+      "bytes": 6048,
+      "sha256": "e8bce6857555dba7ea7f015f802d1bdbf99140caf8a66260cd884a7c44174f64"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/RUNTIME527_V3_REVIEW_MANIFEST.json": {
+      "bytes": 3376,
+      "sha256": "5280e064df1533f288d3593f1a5574a0a94f2c400571bc2242f40b0061b82117"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/RUNTIME527_V3_REVIEW_ZH.md": {
+      "bytes": 7260,
+      "sha256": "005f2c882c22c337ebc44493cf1ee3d7aad567bc617092fff89690e20dac7081"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/acquire_runtime527_ai395_v3_once.py": {
+      "bytes": 20350,
+      "sha256": "2c9e5e8953596a96097d922a7de8790870b5e1ef852b204692591c9b6472b473"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/offline_cache_helpers.py": {
+      "bytes": 5958,
+      "sha256": "df7032e9302d39e293635a8d44b7c90b96be4e3692e6b400962cb89f7324c3a2"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/prepare_runtime527_acquisition_v3_once.py": {
+      "bytes": 2225,
+      "sha256": "9fdcd012471ca00f31a6a4f3b7148dc3bcabb6a030363d9b11419c0ed48a5bea"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/run_runtime527_cpu312_offline_v3_once.py": {
+      "bytes": 26679,
+      "sha256": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/runtime527-acquisition-native-v3-input.json": {
+      "bytes": 22421,
+      "sha256": "4186c3b3a81631b3c30baa2fb78b6ea4315554a0fa2dae25b36bff5d44478d47"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/runtime527-acquisition-offline-v3-proposal.json": {
+      "bytes": 18239,
+      "sha256": "57fb1f275bff68ddd6291750718d666305a332917b9d6a67132b1c88829f7561"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/runtime527-acquisition-preparation-v3-capsule.json": {
+      "bytes": 57776,
+      "sha256": "84339e94b465b577dcedd9c288f9ff13c4600eb99cccb1524fdd159843a6675e"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/runtime527-local-transport-controls.json": {
+      "bytes": 486,
+      "sha256": "a9c1eeb0644bb13e89217c9e2a1ed45a3b2404e10494f7142225214ac64eb666"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/runtime527-offline-cpu312-x86_64-requirements.txt": {
+      "bytes": 4589,
+      "sha256": "f90b011d0eba55e11c42a7f42400caed32715c865ad57235214e92e5c87e251a"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/runtime527-v2-to-offline-v3-runner.diff": {
+      "bytes": 16254,
+      "sha256": "8d601c5b64b6d736a33395966c0d3eef27718e4f5ef96142e1c49e78d4eb9ac1"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/runtime527-v3-ai395-private-targets-readonly.json": {
+      "bytes": 461,
+      "sha256": "f8596dfb6725a4dfd24e3bfae3f961c45de91b38c739fa4f79be0a49f6825010"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/runtime527-v3-complete-47-payloads.csv": {
+      "bytes": 13420,
+      "sha256": "98b8a366a22f5ea76a6d0819701984d7c0de57d7312633d9f73eaeeb0fdde0b0"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/runtime527-v3-rog-private-targets-readonly.json": {
+      "bytes": 879,
+      "sha256": "d640c60cb7bc07bbe4c1d0dddc8ced1e0fd392536175aea77c2d401af355a909"
+    },
+    "runtime527/acquisition/review-before-redirect-rejection/test_runtime527_acquisition_controls.py": {
+      "bytes": 8775,
+      "sha256": "2dfff1a7778c03f5a95e63ea5c4780681d146173c49bcc8379415950e51b4035"
+    },
+    "runtime527/acquisition/run_runtime527_cpu312_offline_v3_once.py": {
+      "bytes": 26679,
+      "sha256": "31dea59d83f054e5749a0fc7214bfe8dac4829cd312da6196c55a611ada8f409"
+    },
+    "runtime527/acquisition/runtime527-acquisition-native-v3-input.json": {
+      "bytes": 22421,
+      "sha256": "4186c3b3a81631b3c30baa2fb78b6ea4315554a0fa2dae25b36bff5d44478d47"
+    },
+    "runtime527/acquisition/runtime527-acquisition-offline-v3-proposal.json": {
+      "bytes": 18474,
+      "sha256": "fe9b097753a4f8d160ff3e12e69573336a433b41623f0f0b6638caac0022e69f"
+    },
+    "runtime527/acquisition/runtime527-acquisition-preparation-v3-capsule.json": {
+      "bytes": 57760,
+      "sha256": "0514a5ebf67dd86d8cbefea94607c783f8ce15285106473bd988f07888613121"
+    },
+    "runtime527/acquisition/runtime527-local-transport-controls.json": {
+      "bytes": 487,
+      "sha256": "431b762d5bd2689f149489a3063ced764074b4ec7d6143818344cc091570f1e0"
+    },
+    "runtime527/acquisition/runtime527-offline-cpu312-x86_64-requirements.txt": {
+      "bytes": 4589,
+      "sha256": "f90b011d0eba55e11c42a7f42400caed32715c865ad57235214e92e5c87e251a"
+    },
+    "runtime527/acquisition/runtime527-redirect-controls-command-output.log": {
+      "bytes": 2149,
+      "sha256": "900e099dcd60d1dafb35574913a8232d13d30f5e20d362550d0b4f64ca35e3b9"
+    },
+    "runtime527/acquisition/runtime527-redirect-controls-command-receipt.json": {
+      "bytes": 2322,
+      "sha256": "c414575ef93e3843e7984a2014c554d374ae977ada399dc9a4cd35a5ebbf1039"
+    },
+    "runtime527/acquisition/runtime527-redirect-rejection-delta.diff": {
+      "bytes": 2751,
+      "sha256": "4420f3195990c2231817db9db059562c35b89d057ddb6af0ae25daa767fb7cc0"
+    },
+    "runtime527/acquisition/runtime527-redirect-rejection-freeze.json": {
+      "bytes": 2364,
+      "sha256": "6b42f7c39cd3a7b762a4fe321bea4bb6fe179d3e4fde85413a97f6e1947c4c37"
+    },
+    "runtime527/acquisition/runtime527-v2-to-offline-v3-runner.diff": {
+      "bytes": 16254,
+      "sha256": "8d601c5b64b6d736a33395966c0d3eef27718e4f5ef96142e1c49e78d4eb9ac1"
+    },
+    "runtime527/acquisition/runtime527-v3-ai395-private-targets-readonly.json": {
+      "bytes": 461,
+      "sha256": "f8596dfb6725a4dfd24e3bfae3f961c45de91b38c739fa4f79be0a49f6825010"
+    },
+    "runtime527/acquisition/runtime527-v3-complete-47-payloads.csv": {
+      "bytes": 13420,
+      "sha256": "98b8a366a22f5ea76a6d0819701984d7c0de57d7312633d9f73eaeeb0fdde0b0"
+    },
+    "runtime527/acquisition/runtime527-v3-rog-private-targets-readonly.json": {
+      "bytes": 879,
+      "sha256": "d640c60cb7bc07bbe4c1d0dddc8ced1e0fd392536175aea77c2d401af355a909"
+    },
+    "runtime527/acquisition/runtime527-v3-transfer-failure-verified.json": {
+      "bytes": 1429,
+      "sha256": "be72446f119975c1a0ad0830ac02038992cbbd7e2f85bcf26ef904f73e28067a"
+    },
+    "runtime527/acquisition/test_runtime527_acquisition_controls.py": {
+      "bytes": 9462,
+      "sha256": "a4232fad97b5e96944b45dd686cdb4409fe155fa4294a1ebd7bddffce10572d0"
+    },
+    "runtime527/acquisition/v3-empty-input-receipts.json": {
+      "bytes": 1606,
+      "sha256": "203c1358242cdf2e97b5de47e57014b3a3c5807ff1f5ed8e943674e331a69bcb"
+    },
+    "runtime527/acquisition/v3-empty-input-start.json": {
+      "bytes": 1341,
+      "sha256": "73ae5688cc2dc8785949b9dc73ba9289be81ba614f5840db697ff0c7817dc505"
+    },
+    "runtime527/acquisition/v3-partial-destination-after-timeout.json": {
+      "bytes": 538,
+      "sha256": "bfc2730dac48dff7c2153547ff4eee031632ecf261d028f79e939aabd59e35d4"
+    },
+    "runtime527/acquisition/v3-partial-source-after-timeout.json": {
+      "bytes": 594,
+      "sha256": "69dfc58f57530a8ef205f2bcc8cc35be333657f3fd40d1aad97ce6ac7028af9e"
+    },
+    "runtime527/acquisition/v3-partial-source-before.json": {
+      "bytes": 594,
+      "sha256": "69dfc58f57530a8ef205f2bcc8cc35be333657f3fd40d1aad97ce6ac7028af9e"
+    },
+    "runtime527/acquisition/v3-stage01-prepare-start.json": {
+      "bytes": 3255,
+      "sha256": "bd0f744141f3281a7aaa0da4501ec8d4098bd8d96b4481cd8d3208c404b8d150"
+    },
+    "runtime527/acquisition/v3-stage01-prepare-status.json": {
+      "bytes": 731,
+      "sha256": "58d091b6af3093c66650d6a5fb16ccdd270d867bb507641002a09e49ce6c82f9"
+    },
+    "runtime527/acquisition/v3-stage01-prepared-source-collection.json": {
+      "bytes": 46882,
+      "sha256": "3290dd5c2749fe2b3fa47d179bde804f3245fbe30c865be89611c154e85754ac"
+    },
+    "runtime527/acquisition/v3-stage01-verified.json": {
+      "bytes": 249,
+      "sha256": "95ae4ebbf61539501a4f911a98465a601e6e60533151dbfc068d502bb422d85b"
+    },
+    "runtime527/acquisition/v3-stage02-copy-partial-observation03.json": {
+      "bytes": 728,
+      "sha256": "87c1a72b0e1ae78b66b2b2d47443a8517f8f74e5e7e393a3a83f56a9fed132b2"
+    },
+    "runtime527/acquisition/v3-stage02-copy-partial-output-final.json": {
+      "bytes": 319,
+      "sha256": "ccf00011682527901dc07554ab160eb4c516c1514a1140782c19feeb482181c9"
+    },
+    "runtime527/acquisition/v3-stage02-copy-partial-start.json": {
+      "bytes": 1424,
+      "sha256": "762e1d7d8e9f0c118c40d3d04e601daf2a9c44a9950bcaa89ea876bac5088a46"
+    },
+    "runtime527/acquisition/v3-stage02-copy-partial-status-final.json": {
+      "bytes": 728,
+      "sha256": "87c1a72b0e1ae78b66b2b2d47443a8517f8f74e5e7e393a3a83f56a9fed132b2"
+    },
+    "runtime527/runtime527-active-entry-source-map.json": {
+      "bytes": 1385,
+      "sha256": "0071eb183163d5bfb1fb6d7d61aa4590583754064e532ab09a99a9cc581290bd"
+    }
+  },
+  "production_gates_closed": false,
+  "schema": "trnm-phase6-completed-evidence-files-v1",
+  "scopes": [
+    "repository CI repair component",
+    "finite revocation protocol model",
+    "runtime migration V3 retained failed transfer"
+  ],
+  "source_head": "73c7e2b51aecc8358dff733e2a75826e61c5da8b"
+}

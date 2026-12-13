@@ -1,0 +1,39 @@
+{
+  "all_lock_packages_required_in_filtered_metadata": false,
+  "complete_locked_packages": 188,
+  "expanded_kind_target_records": 323,
+  "full_provider_inspect_executed": false,
+  "metadata_sha256": "447a8394711a47f3fdef7cc9d49f59a3fdc6dc8826570795ddb4b61392349ad8",
+  "native_execution_or_memory_erasure_proved": false,
+  "node_dependency_records": 297,
+  "original_checker_sha256": "57c13d38906aa3913ea2eb9d37d46af92ea8a56fba3b3df95bf8c929eba47776",
+  "package_count": 132,
+  "qualification_granted": false,
+  "resolve_node_count": 132,
+  "resolved_graph_sha256": "299ff78a9e24c67a38b8dde007254a4467c0edb640c4dc7ee61ed53b51e3bd80",
+  "resolved_zeroize_features": {
+    "hybrid-array 0.4.15 (registry+https://github.com/rust-lang/crates.io-index)": [
+      "alloc",
+      "ctutils",
+      "extra-sizes",
+      "zeroize"
+    ],
+    "ml-dsa 0.1.3 (registry+https://github.com/rust-lang/crates.io-index)": [
+      "alloc",
+      "default",
+      "getrandom",
+      "pkcs8",
+      "rand_core",
+      "zeroize"
+    ],
+    "module-lattice 0.2.6 (registry+https://github.com/rust-lang/crates.io-index)": [
+      "alloc",
+      "ctutils",
+      "zeroize"
+    ],
+    "shake 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)": [
+      "zeroize"
+    ]
+  },
+  "scope": "recorded-target-filtered-Cargo-resolver-metadata-not-compiler-unit-features"
+}

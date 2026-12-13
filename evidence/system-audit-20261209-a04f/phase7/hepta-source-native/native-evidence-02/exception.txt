@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/trnm-6e512-integration-inputs-01/run_native_bridge02.py", line 138, in main
+    base.run(evidence, 'strict-clippy', cargo + [
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'clippy', '--locked', '--offline', '--all-targets', '--', '-D', 'warnings'], integration, env, 300)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/trnm-6e512-integration-inputs-01/prepare_base.py", line 85, in run
+    raise RuntimeError(f'{label} failed; original stderr/receipt retained')
+RuntimeError: strict-clippy failed; original stderr/receipt retained

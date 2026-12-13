@@ -1,0 +1,42 @@
+{
+  "schema": "trnm-combined-native-local-archive-verification-v1",
+  "archive_sha256": "7d1dd6bf61666f64795509ec78840ff86c5266c1c4fb9958e370b576b7b2d612",
+  "archive_bytes": 687709,
+  "archive_regular_files": 49,
+  "source_manifest_sha256": "a8ca734df19bbc3ffe67824e363a246d6703c30a1f5a4e1f19e3887e0f3dfb57",
+  "source_files_checked_each_time": 1886,
+  "source_checks_verified": [
+    "05-exact-frozen-source-before-gates.source.json",
+    "10-after-da-alltargets.source.json",
+    "11-after-da-doctests.source.json",
+    "12-after-clippy.source.json",
+    "14-after-graph.source.json",
+    "15-after-inventory.source.json",
+    "16-final-exact-frozen-source.source.json"
+  ],
+  "command_receipts_verified": [
+    "00-preflight-before-final-inputs",
+    "01-materialize-sole-plan-original",
+    "02-track-only-materialized-plan",
+    "03-final-increment-check",
+    "04-apply-final-increment",
+    "06-preflight-before-native",
+    "10-da-alltargets",
+    "11-da-doctests",
+    "12-da-strict-clippy",
+    "13-workspace-format-check",
+    "14-locked-offline-graph",
+    "15-generated-inventory-check",
+    "16-generated-consumer-examples-check"
+  ],
+  "all_receipt_stream_hashes_verified": true,
+  "root_manifest_and_patch_exact_bytes_match": true,
+  "DA_default_all_targets": 1093,
+  "DA_library": 1024,
+  "DA_other_targets": 69,
+  "DA_doctests": 17,
+  "late_sealed_control_found_passed_once": true,
+  "targeted_tests_are_subsets_not_added": true,
+  "new_performance_experiments": false,
+  "qualification": false
+}

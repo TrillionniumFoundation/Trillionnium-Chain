@@ -1,0 +1,80 @@
+{
+  "schema": "trnm-phase5-failure-observations-v1",
+  "baseline_commit": "bf8121942397043195a1f82e295786f668668b0b",
+  "scope": "Observed read-only monitoring and postprocessing failures; no native compilation/test failure, native restart, source repair or mutation replay occurred in these three jobs.",
+  "events": [
+    {
+      "id": "P5-PATCH-ABBREVIATION-MISMATCH",
+      "stage": "local targeted archive postprocessing",
+      "observation": "Literal diff text comparison initially rejected differing Git index-object abbreviations (native 7 characters, local 9); all nine source byte hashes already matched.",
+      "resolution": "A command-local core.abbrev=7 render matched the native patch exactly. No global configuration, source, test or execution changed.",
+      "evidence": {
+        "path": "postprocess-attempt01.json",
+        "bytes": 576,
+        "sha256": "85b06f28e9c1d6a7a4ea69397db613c63c556ee3569b5f0426c293ba97e3fe14"
+      }
+    },
+    {
+      "id": "P5-NONJSON-STATUS-RESPONSE",
+      "stage": "first read-only poll of the original combined job",
+      "job_id": "1a25e256100-10ced-c0b",
+      "observation": "JSON parser rejected a non-JSON remote-helper response. The complete original error body was not retained before parsing.",
+      "complete_original_error_body_retained": false,
+      "resolution": "A subsequent read of the same job returned its authoritative running state and original durable output. No native verdict was inferred from the parse error.",
+      "evidence": {
+        "path": "combined-first-poll-observation.json",
+        "bytes": 709,
+        "sha256": "9f8443c244a4415fcf09761a3c1cb1cbc2d7021b646f2279bff3ebb4034ed1ea"
+      }
+    },
+    {
+      "id": "P5-MONITOR-TRANSPORT-UNAVAILABLE",
+      "stage": "read-only status/log retrieval while original combined job was active",
+      "job_id": "1a25e256100-10ced-c0b",
+      "observation": "Status/read retrieval encountered endpoint transport failures, including timeout, SSH banner deadline and local address binding failure. Native result remained unknown until reconciliation.",
+      "resolution": "After official host-health recovery, reads of the same original job returned authoritative succeeded/0 and its complete original output.",
+      "native_job_restarted": false,
+      "mutation_replayed": false,
+      "local_raw_evidence": {
+        "path": "native-combined-monitoring-transport-failure.json",
+        "bytes": 3378,
+        "sha256": "53770e3779b666422c6a74168887d1c9003bbd75255df8abea5cd0a0bcd56bc5"
+      },
+      "publication_redaction": "Private route addresses are omitted from this summary; the full local diagnostic is retained and hashed, but excluded from the publish map."
+    },
+    {
+      "id": "P5-ARCHIVE-CHUNK-READ-RETRY",
+      "stage": "read-only download of completed immutable archive",
+      "job_id": "1a25e256100-10ced-c0b",
+      "chunk_offset": 196608,
+      "observation": "One archive range read failed because its SSH connection closed.",
+      "resolution": "The same offset was retried against the same pinned immutable archive version. All 11 chunk hashes and the complete archive hash were then verified. No native execution was repeated.",
+      "archive_sha256": "7d1dd6bf61666f64795509ec78840ff86c5266c1c4fb9958e370b576b7b2d612",
+      "local_raw_evidence": {
+        "path": "native-combined-archive-read-transport-failure.local.json",
+        "bytes": 324,
+        "sha256": "ccea9becc0c94f86f18b69659ee378b53601bcde7bf12128f87294333593c3c0"
+      },
+      "publication_redaction": "Private endpoint metadata remains only in the locally retained hashed diagnostic."
+    },
+    {
+      "id": "P5-ROOT-POSTPROCESS-TYPEERROR",
+      "stage": "root independent read-only archive and source verification",
+      "observation": "The first verifier treated the numeric manifest.files count as a mapping and raised TypeError.",
+      "resolution": "The corrected verifier used the input map and independently verified all 1,886 current files plus the 49-entry archive. No source was changed and no test was executed or restarted.",
+      "evidence": {
+        "path": "root-final-readback-verification.json",
+        "bytes": 647,
+        "sha256": "1f7cd683616e78fabbd1a7ec91fab87100964606a36ae120713c36c8af5ebedc"
+      }
+    }
+  ],
+  "authoritative_final_verdict": {
+    "job_id": "1a25e256100-10ced-c0b",
+    "state": "succeeded",
+    "exit_code": 0,
+    "terminal_receipt": "native-combined-terminal.json",
+    "result": "combined-native/result.json"
+  },
+  "qualification": false
+}

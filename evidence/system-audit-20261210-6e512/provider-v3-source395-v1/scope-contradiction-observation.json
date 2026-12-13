@@ -1,0 +1,112 @@
+{
+  "correspondence_requirements": {
+    "PROVIDER_CHANGES_subset_of_reviewed_changes": true,
+    "reviewed_changes_subset_of_2676_pins": true
+  },
+  "historical_2676_preserved": true,
+  "reader_sha256": "b797c42470f39188f2a3d671c01aef9cc78e692b705e08966111a14c471d5078",
+  "required_provider_changes": [
+    {
+      "actual_base": {
+        "bytes": 42127,
+        "git_blob": "d26255730e3c5500742c0ca1c941b109a44d51ae",
+        "mode": "100644",
+        "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+      },
+      "actual_source": {
+        "bytes": 42182,
+        "git_blob": "ecd52e1471a4fb21a5ffb53eeb08a8e4afcd7688",
+        "mode": "100644",
+        "sha256": "b255badd8a690bde171450f1a25449085411ffad53c8b72b21b507585431cea8"
+      },
+      "in_preserved_2676": true,
+      "path": "trillionnium/Cargo.lock"
+    },
+    {
+      "actual_base": {
+        "bytes": 2845,
+        "git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+        "mode": "100644",
+        "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032"
+      },
+      "actual_source": {
+        "bytes": 2845,
+        "git_blob": "f9ea9ca126b41aa4d6c3944d6cf3b2d0ed29243f",
+        "mode": "100644",
+        "sha256": "6a01ce94d84bf6d139807397db2e18e2567a3740f344e5924478c7591c4ae09a"
+      },
+      "in_preserved_2676": true,
+      "path": "trillionnium/Cargo.toml"
+    },
+    {
+      "actual_base": {
+        "bytes": 1016,
+        "git_blob": "433712fbe135626c520b88e55c58e62198d50d07",
+        "mode": "100644",
+        "sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
+      },
+      "actual_source": {
+        "bytes": 1016,
+        "git_blob": "4cec86b114cbad5bde39a751ef85ae67f1b6b0fa",
+        "mode": "100644",
+        "sha256": "2a943d4159486f381a61ae7f8f360cd319bd609675145f2c3ce1006690051209"
+      },
+      "in_preserved_2676": true,
+      "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml"
+    },
+    {
+      "actual_base": {
+        "bytes": 1261,
+        "git_blob": "c8587cf09dc20b7b5b463bbbcade44957d707415",
+        "mode": "100644",
+        "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9"
+      },
+      "actual_source": {
+        "bytes": 1261,
+        "git_blob": "87a3c343a65654dab532405cb733fb2f8d051ff6",
+        "mode": "100644",
+        "sha256": "a0d0547a16c8777db71f8e774c9e9c35fc791c9f906614a76ad13c2dd204d706"
+      },
+      "in_preserved_2676": true,
+      "path": "trillionnium/crates/trnm-data-availability/Cargo.toml"
+    },
+    {
+      "actual_base": {
+        "bytes": 998,
+        "git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+        "mode": "100644",
+        "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+      },
+      "actual_source": {
+        "bytes": 998,
+        "git_blob": "e39a55492e662b6fbe6f088091229ea3dc50a30f",
+        "mode": "100644",
+        "sha256": "4effdcd78b3f1928075c42b6603050dc11d9d234cf95f8f3f0baac09a78e754d"
+      },
+      "in_preserved_2676": true,
+      "path": "trillionnium/crates/trnm-mvcc-fee/Cargo.toml"
+    },
+    {
+      "actual_base": {
+        "bytes": 684,
+        "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+        "mode": "100644",
+        "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+      },
+      "actual_source": {
+        "bytes": 684,
+        "git_blob": "0689916a9dbc3b64d14ab3d7818a32e753aecadf",
+        "mode": "100644",
+        "sha256": "1952e7bf425e5fd3be6173aa6da334fc79d956b9e894ad0e78fa4cef1daead90"
+      },
+      "in_preserved_2676": false,
+      "path": "trillionnium/crates/trnm-protocol/Cargo.toml"
+    }
+  ],
+  "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "source_tree": "0d31204f26c7810f06dfc91f52516f773040f7bb",
+  "status": "OBSERVED_READER_SCOPE_CONTRADICTION",
+  "unsatisfiable_required_path": [
+    "trillionnium/crates/trnm-protocol/Cargo.toml"
+  ]
+}

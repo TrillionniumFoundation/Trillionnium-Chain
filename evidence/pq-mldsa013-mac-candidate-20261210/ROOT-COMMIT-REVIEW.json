@@ -1,0 +1,17 @@
+{
+  "commit": "b96732a64989089fa2579e075025da82f9ec3f0e",
+  "parent": "948770dc3cc30e242afe8981d6940780ee961784",
+  "tree": "65d4b5fcd6fedf82964c3315ca72913adf55ae35",
+  "actual_commit_object_sha256": "89b3c52629986881b4b6e67122ff8ec807b76a74131d14ad7a4f08dc4bf97a3f",
+  "pack_sha256": "40e1921f5762d0facc09310bad055783bdf11ca3f0ff5e0f315a45bc6c5a7c2c",
+  "diff_sha256": "eba7486b9ed5d8e5d310f29b8dc0e1d76ab9644aee75aee9226afa2673c134bb",
+  "changed_paths": [
+    "trillionnium/Cargo.lock",
+    "trillionnium/Cargo.toml",
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+    "trillionnium/crates/trnm-data-availability/Cargo.toml",
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+    "trillionnium/crates/trnm-protocol/Cargo.toml"
+  ],
+  "root_review_scope": "actual object bytes and manifest/lock delta; native scope remains separately recorded"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "trnm-ci9ce-root-merge-continuation-review-v1",
+  "prior_merge_commit_created": false,
+  "prior_failure": "normal diff check lacked original old workflow Git blob 961d39cf4d66cc0cc8a0d54ef9ce3013e3b020e2",
+  "correction": "imported the one original actual Git object in an ordinary Git-created pack; no source content change",
+  "normal_fetch_attempt01": "preflight failed because default Python lacked tomllib; no fetch performed",
+  "normal_fetch_attempt02": "correct preflight and ProfHepta authenticated Git channel; explicit blob fetch returned bad revision and did not send required objects; failure retained",
+  "original_receipts": {
+    "merge-v1.json": {
+      "bytes": 7389,
+      "sha256": "2576402fa72ab15791e79695216ab90d0d885b908e76f0fdaf7148fb32c4ef37"
+    },
+    "object-availability01.json": {
+      "bytes": 114733,
+      "sha256": "e435756d3035fff0ded0b0570f09a4bc420d59612bc36a1ac28708e0bb5655b6"
+    },
+    "normal-object-fetch01.json": {
+      "bytes": 889,
+      "sha256": "0d1d06f8d1a0b9a36700e3b8e13967345e10651482a8cd3ab7c8bdd0305a9717"
+    },
+    "normal-object-fetch02.json": {
+      "bytes": 116487,
+      "sha256": "a98103d1c19b44068b5b041097a7c57e82b690fc2b54429b56c86593e22c3f51"
+    }
+  },
+  "actual_merged_current_full_gate": "pending root execution against this actual merge identity, using already available actual declared source objects; no prior pass transferred",
+  "qualification": false,
+  "production_activation": false
+}

@@ -1,0 +1,500 @@
+{
+  "GitHub_API_called": false,
+  "absent_tracked_paths": 43449,
+  "actual_prior_join_sha256": "3aab2b37b4f7221832cddc4c3648dcc6b8f969b439d5fa156d30d5f7b5b84262",
+  "actual_prior_push_refusal_sha256": "7a9c08ba300488d7a343858e94aaaacfa4b3ea9c7cf43f4cbe1d2d77e8805857",
+  "actual_prior_tail_result_sha256": "a85cc840fd27f55b16bb28666dc2d8a0c603964e6c8d5fd3f8fa8bba91a75e3c",
+  "after": {
+    "absent_tracked_paths": 43449,
+    "branch": "fix/chain-current-provider-native-20261210-ccee9c",
+    "head": "184b7f62e9c1e59b7867a0e5158ec155abd7b3fd",
+    "index_sha256": "3619d9fa5547a5ed72ef9d681423d1474a398735137a6c8fa6a94fe799dbc7ea",
+    "materialized_identity_sha256": "b303f93d83408fb1a0a6f4530712efd1bbe2c5570a89e0187141a43f12510ab9",
+    "normal_flags_sha256": "d9f799746dde41cebad0d66b8b5f96eb6d2c56ed131f38c21edcae10f5b3cc4c",
+    "parent": "16238e5c278b7b011e140877d6c76998d520186c",
+    "phase": "committed-input-only",
+    "provider_config_sha256": "f771157a9a02770adfe60a9be0d2491e95cfba7cbe640ea676f69841fe96dd55",
+    "refs_sha256": "fc02fd8b7a0bddd69c112439e980cd1948b31b82275da014966c9401abecf558",
+    "source_paths": 2811,
+    "staged_paths": [],
+    "stored_flags_sha256": "87bda256b2c52a214927456e2ae75589d966a69ae267e50dfe23437a37e044cc",
+    "tracked_entries": 46260,
+    "tree": "77b5dac8dd8d0cafdd7e95537d8573e8af837bba",
+    "untracked_paths": [],
+    "working_paths": []
+  },
+  "approved_changed_paths": 25,
+  "approved_new_paths": 16,
+  "automatic_rollback": false,
+  "base_commit": "16238e5c278b7b011e140877d6c76998d520186c",
+  "base_source_inventory_sha256": "e8a19e26e21f77a9ee6b44af3a0358cfb059ddf08f45d914abf3e7a7402309ef",
+  "base_tree": "dea813970dd438fa7dc7294ab042dd1029f5e6f2",
+  "before": {
+    "absent_tracked_paths": 43449,
+    "branch": "fix/chain-current-provider-native-20261210-ccee9c",
+    "head": "16238e5c278b7b011e140877d6c76998d520186c",
+    "index_sha256": "5b727cba930ff5b084a5836e1e32fca2b5e9e897cc9691fe0c9072afe292b0dc",
+    "materialized_identity_sha256": "414e7bafb6d92a39ac35d28d26fc0cb38a580d4e52a71ee9cd21980ce4a5e09a",
+    "normal_flags_sha256": "e8e64e7a9d23f6b513ad93b8b327a908733c7107056a3f3fd9ad5f565d8143dc",
+    "parent": "d2bed08553068b44d2e93241d387d54f50fbdca4",
+    "phase": "clean-input-parent",
+    "provider_config_sha256": "f771157a9a02770adfe60a9be0d2491e95cfba7cbe640ea676f69841fe96dd55",
+    "refs_sha256": "ab75c40cb4b2a24ff44dcfaae78e233070b0a3d9f7fba9cd10c1a1c1069980dc",
+    "source_paths": 2795,
+    "staged_paths": [],
+    "stored_flags_sha256": "d98c35375a22cb2b698f4478254bf68a3a2cec206dc4726fc2c88006e49614dc",
+    "tracked_entries": 46244,
+    "tree": "dea813970dd438fa7dc7294ab042dd1029f5e6f2",
+    "untracked_paths": [],
+    "working_paths": []
+  },
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "budget_seconds": 120,
+      "exit_code": 0,
+      "external_snapshot_index": null,
+      "label": "original-preflight-before-source-writes",
+      "seconds": 0.08876445796340704,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 180,
+        "sha256": "5056ce005158e841c3e6aea08810edcc08b5ae1a130b9ad51d12462f17c13c93"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "budget_seconds": 120,
+      "exit_code": 0,
+      "external_snapshot_index": null,
+      "label": "original-preflight-before-exact25-stage",
+      "seconds": 0.09049891633912921,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 180,
+        "sha256": "5056ce005158e841c3e6aea08810edcc08b5ae1a130b9ad51d12462f17c13c93"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "--literal-pathspecs",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.sparseCheckout=false",
+        "add",
+        "--sparse",
+        "--",
+        ".github/workflows/pon-w1-qrom-closure.yml",
+        ".github/workflows/pon-w1-qrom-implementation.yml",
+        "config/pon/w1-lifetime-current-source-v4.json",
+        "config/pon/w1-qrom-closure-current-migration-v5.json",
+        "config/pon/w1-qrom-closure-current-required-tests-v5.json",
+        "config/pon/w1-qrom-current-provider-tests-v4.json",
+        "config/pon/w1-qrom-current-provider-v4.json",
+        "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+        "docs/specs/serde-source-evidence-ownership-v1.md",
+        "scripts/ci/check_ci_contract.py",
+        "scripts/ci/ci_job.sh",
+        "scripts/ci/test_ci_contract.py",
+        "scripts/ci/test_w1_lifetime_current_observation_v4.py",
+        "scripts/ci/test_w1_qrom_closure_current_controls_v5.py",
+        "scripts/ci/test_w1_qrom_closure_current_migration_v5.py",
+        "scripts/ci/test_w1_qrom_current_provider_v4.py",
+        "scripts/ci/test_w1_qrom_provider_ci_v4.py",
+        "scripts/ci/w1_qrom_closure_current_controls_v5.py",
+        "scripts/ci/w1_qrom_closure_current_migration_v5.py",
+        "scripts/ci/w1_qrom_current_provider_v4.py",
+        "scripts/ci/w1_qrom_provider_ci_v4.py",
+        "scripts/w1_lifetime_current_observation_v4.py",
+        "tests/fuzz/Cargo.lock",
+        "tests/fuzz/Cargo.toml",
+        "trillionnium/Cargo.lock"
+      ],
+      "budget_seconds": 120,
+      "exit_code": 0,
+      "external_snapshot_index": null,
+      "label": "git-add-exact25-inputs",
+      "seconds": 0.08435804210603237,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "--literal-pathspecs",
+        "-c",
+        "core.fsmonitor=false",
+        "write-tree"
+      ],
+      "budget_seconds": 120,
+      "exit_code": 0,
+      "external_snapshot_index": "/Users/qianqi/chain-ccee9c-serde-input-a-commit-v1/staged-index-snapshot.bin",
+      "label": "external-snapshot-write-tree",
+      "seconds": 0.04788391711190343,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "1294501ead2853cf892716b628306b91eff7d4150764c8c9fead293f2949a08a"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "--literal-pathspecs",
+        "-c",
+        "core.fsmonitor=false",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "budget_seconds": 120,
+      "exit_code": 0,
+      "external_snapshot_index": null,
+      "label": "git-diff-cached-check",
+      "seconds": 0.02457812475040555,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--staged"
+      ],
+      "budget_seconds": 120,
+      "exit_code": 0,
+      "external_snapshot_index": null,
+      "label": "original-preflight-staged",
+      "seconds": 0.3864156659692526,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 183,
+        "sha256": "f94d77e81d9f6a61f100712290da99c5cd84040f8962c08f83633bf74ba3fd08"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "--literal-pathspecs",
+        "-c",
+        "core.fsmonitor=false",
+        "-c",
+        "core.sparseCheckout=false",
+        "commit",
+        "-m",
+        "fix: stage reviewed Serde dependency source inputs and versioned owners"
+      ],
+      "budget_seconds": 900,
+      "exit_code": 0,
+      "external_snapshot_index": null,
+      "label": "git-commit-exact25-inputs",
+      "seconds": 0.04846387496218085,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1287,
+        "sha256": "f9fef42f171312e46f669672a1c8168d8d7bfac348ede1f3acb2d47c5d774327"
+      },
+      "timed_out": false
+    }
+  ],
+  "commit_attempted": true,
+  "current_provider_gate_passed": false,
+  "expected_source_tree": "77b5dac8dd8d0cafdd7e95537d8573e8af837bba",
+  "failure": null,
+  "final_guard_error": null,
+  "helper_sha256": "737b32838246af52d55779cc73f62f1a29d8a270f89d0cdc1ec14a0f4a6417c7",
+  "materialization_result_sha256": "b54150a7e33345402d24835340da10a8c09c6ab868873d97c5210370f60ccf78",
+  "materialized_source_paths": 2811,
+  "metadata_executed": false,
+  "native_executed": false,
+  "native_inventory_refreshed": false,
+  "observed_head": "184b7f62e9c1e59b7867a0e5158ec155abd7b3fd",
+  "original_failed_source_result_sha256": "c11524efbf20875bea78af71fd520e7217af61f31027afce27f25cbf4cec23c7",
+  "production_authority": false,
+  "provider_map_refreshed": false,
+  "publication_pending": true,
+  "pushed": false,
+  "reviewed_manifest_sha256": "6a0cb2d41c1872e64cfd365d4dbeb43668c228ed78b3740e648ece0de544246c",
+  "schema": "trnm-serde-source-input-actual-commit-v1",
+  "source_commit": "184b7f62e9c1e59b7867a0e5158ec155abd7b3fd",
+  "source_input_candidate_freeze_sha256": "0dec6c3e475bc3237d0ec62f5c2ae332eca2923b3bbbe0b1e88ac729d549d9f8",
+  "source_inventory_path": "/Users/qianqi/chain-ccee9c-serde-input-a-commit-v1/source-inventory.json",
+  "source_inventory_sha256": "70d4e7bd751c50a1217ff316f24a56dff5bd7637954d832132c4a1b134cbca7c",
+  "source_tests_executed": false,
+  "source_writes": [
+    {
+      "backup": "source-before-0.bin",
+      "kind": "modified",
+      "new_sha256": "9d5dad298054e67621cef7fca8c20493c8ebf97f82a285f32e6d78d7fbdd492b",
+      "old_sha256": "2d9a3e99e20d9bde4ac30e1c0e5172c5f77cae4028cbc00ea25b9f5dbebb0da3",
+      "path": ".github/workflows/pon-w1-qrom-closure.yml",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": "source-before-1.bin",
+      "kind": "modified",
+      "new_sha256": "36b87981d2d73f8ef7b8f1085d2996a77ae7745c38da5dca09ee3c747e9b4e46",
+      "old_sha256": "8b59903d9ee90af27a8aeb396d8828e344ec74639f1e1b7d85c83d4822f594cf",
+      "path": ".github/workflows/pon-w1-qrom-implementation.yml",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "662a9c79c14f6b13f0ff84291beb2cf8fe65f01f9020ca24f0e5e96cfc4c4b9c",
+      "old_sha256": null,
+      "path": "config/pon/w1-lifetime-current-source-v4.json",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "55e3ca3222560aba965f378743a0139f3725cf9c12e53af5f0f21bd521f80c72",
+      "old_sha256": null,
+      "path": "config/pon/w1-qrom-closure-current-migration-v5.json",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "de1e6dc4c6071335b3d3a2445fbce74033440526ee4998bb17598bbe74b3a116",
+      "old_sha256": null,
+      "path": "config/pon/w1-qrom-closure-current-required-tests-v5.json",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "1bb7ce3ac80fa5f05ef9c5d4a118b7780e9b05a0fbd9bde59b13317e6738c0c2",
+      "old_sha256": null,
+      "path": "config/pon/w1-qrom-current-provider-tests-v4.json",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "9bd1416230c7c47c1cbe97354cc10eb2ef37d13d15e58629ed204110a6676709",
+      "old_sha256": null,
+      "path": "config/pon/w1-qrom-current-provider-v4.json",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": "source-before-7.bin",
+      "kind": "modified",
+      "new_sha256": "cc3c8ca0bc02468530d8a24268d15d222a2cf55751b93715e2f9b71020353eea",
+      "old_sha256": "8a29659bcc1e149c6282fd9f189909e5ba136e4567f0096790aa52853611f535",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "f9cb5964ea430d0d8758c509bb75c7779a800c90af02e3cf0cfed2b01cc20dd2",
+      "old_sha256": null,
+      "path": "docs/specs/serde-source-evidence-ownership-v1.md",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": "source-before-9.bin",
+      "kind": "modified",
+      "new_sha256": "eaf9eee4c4f77870163eb23348f9195840b1c0a7a8bd587c4beb494682e8e838",
+      "old_sha256": "5bbabaa184d9606e8f380185c32ceb4594ceca59b6c5c7281e2ccc41b283c4e5",
+      "path": "scripts/ci/check_ci_contract.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": "source-before-10.bin",
+      "kind": "modified",
+      "new_sha256": "3dea13bd3441364e915f9be0b3e97a60491d4200869a83b0d5f52c02114e4f8b",
+      "old_sha256": "3825aaa95aa20429f61c4e64fd8b74372ec0118ba89c6110385a8b6139b81f22",
+      "path": "scripts/ci/ci_job.sh",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": "source-before-11.bin",
+      "kind": "modified",
+      "new_sha256": "ae3633fc21cafe90f86c2e45a1222907c104ba71db4308324e42335a03a79d8b",
+      "old_sha256": "6e6dda18abfd9ad8884ad4d6441c4d16d313d459a0e731732213e79bb38a2edf",
+      "path": "scripts/ci/test_ci_contract.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "e2b9e23a52d3605be87580af56f9e7288ffe465de57e0c3dcb2b17e9b4ad2898",
+      "old_sha256": null,
+      "path": "scripts/ci/test_w1_lifetime_current_observation_v4.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "49af788dcec72880bffcaad42923067674897a6559ab097459535d439f6f9d1b",
+      "old_sha256": null,
+      "path": "scripts/ci/test_w1_qrom_closure_current_controls_v5.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "408ed7187274ea41c7b638b3c5924f559fd6e147de948ae0b16a43ff4596db2b",
+      "old_sha256": null,
+      "path": "scripts/ci/test_w1_qrom_closure_current_migration_v5.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "1a651265080ef6e900cb5c9992653e7b5167a0a2b4c2235c163ae2d49824c166",
+      "old_sha256": null,
+      "path": "scripts/ci/test_w1_qrom_current_provider_v4.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "aee780e6fe04b7ad52e078e71e86c72978c4495f445374076e81f04d879a4d55",
+      "old_sha256": null,
+      "path": "scripts/ci/test_w1_qrom_provider_ci_v4.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "6eb57d369afac07e2c5bfa7ca1334803e8e8cb1e4d73924f1cf8b044af4f1060",
+      "old_sha256": null,
+      "path": "scripts/ci/w1_qrom_closure_current_controls_v5.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "18427dcbd60b3aff7ca57f8d3256e6ccf523296e7004a03f75d08a1a21e45127",
+      "old_sha256": null,
+      "path": "scripts/ci/w1_qrom_closure_current_migration_v5.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "2c0c8dbc82ac44b4019b2e3a45afb82760ab2f5c6226190924bae4d104e73280",
+      "old_sha256": null,
+      "path": "scripts/ci/w1_qrom_current_provider_v4.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "9685f75e77e53eda79bea6f94eac2bed9e8b280e566cb9b80e3628fe1626f1b5",
+      "old_sha256": null,
+      "path": "scripts/ci/w1_qrom_provider_ci_v4.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": null,
+      "kind": "new",
+      "new_sha256": "6d38cda6ce176b7bae75838bf3cc549f5f1b1c2ee1a345bd041d85759a95dafc",
+      "old_sha256": null,
+      "path": "scripts/w1_lifetime_current_observation_v4.py",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": "source-before-22.bin",
+      "kind": "modified",
+      "new_sha256": "0399dbce281567af88d8836efa5d638f175bede7d685b8f793cfba2590bdf034",
+      "old_sha256": "5736de32eb479e0be47c134e2c479ccdad0dd740c4a847e766e05616c67921bd",
+      "path": "tests/fuzz/Cargo.lock",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": "source-before-23.bin",
+      "kind": "modified",
+      "new_sha256": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5",
+      "old_sha256": "4c9521a3eacb98598cfc0b7c8f2b52cced5fa9b3eba3d0c41d9cb0594fe15321",
+      "path": "tests/fuzz/Cargo.toml",
+      "write_attempted": true,
+      "write_completed": true
+    },
+    {
+      "backup": "source-before-24.bin",
+      "kind": "modified",
+      "new_sha256": "97ff9661eb8b3285221cecd698dcd41faddc32234b230a6c8ed15028df42446c",
+      "old_sha256": "b255badd8a690bde171450f1a25449085411ffad53c8b72b21b507585431cea8",
+      "path": "trillionnium/Cargo.lock",
+      "write_attempted": true,
+      "write_completed": true
+    }
+  ],
+  "status": "COMMITTED_INPUT_ONLY",
+  "tracked_entries": 46260
+}

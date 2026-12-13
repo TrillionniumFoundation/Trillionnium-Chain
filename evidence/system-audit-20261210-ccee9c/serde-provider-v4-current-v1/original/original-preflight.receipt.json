@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "bash",
+    "scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "cache_wait_scope": "not separately observed; included in command wall time",
+  "cache_wait_seconds": null,
+  "cwd": "/Users/qianqi/chain-current-provider-ccee9c",
+  "elapsed_seconds": 0.10843254113569856,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-12T05:47:59.236510+00:00",
+  "label": "original-preflight",
+  "pid": 84386,
+  "started_at_utc": "2026-12-12T05:47:59.127832+00:00",
+  "status": "SUCCESS",
+  "stderr": {
+    "bytes": 0,
+    "path": "original-preflight.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 180,
+    "path": "original-preflight.stdout",
+    "sha256": "5056ce005158e841c3e6aea08810edcc08b5ae1a130b9ad51d12462f17c13c93"
+  },
+  "timeout": false,
+  "timeout_seconds": 120
+}

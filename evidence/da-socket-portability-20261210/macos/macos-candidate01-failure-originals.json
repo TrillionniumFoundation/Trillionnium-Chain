@@ -1,0 +1,38 @@
+{
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796921082188,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 2,\n  \"job_id\": \"1a260d7b7f7-10ced-4f02\",\n  \"launch_nonce\": \"c6152ef9b0cf54bf0d7c29f9d9e05de9\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 707,\n      \"stored\": 707\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "output": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a260d7b7f7-10ced-4f02\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22736368656d61223a202274726e6d2d64612d736f636b65742d706f72746162696c6974792d6e6f726d616c2d7631222c2022737461747573223a20224641494c4544222c20227068617365223a202270726570617265222c2022726571756573745f6b6579223a202274726e6d2d36653531322d64612d736f636b65742d6d61636f732d63616e6469646174653031222c2022686f7374223a20226d6163222c2022746172676574223a2022616172636836342d6170706c652d64617277696e222c2022626173655f636f6d6d6974223a202262393637333261363439383930383966613235373965303735303235646138326639656333663065222c2022626173655f74726565223a202236356434623566636436666564663832393634633333313563613732393133616466353561653335222c20227175616c696669636174696f6e223a2066616c73652c202270726f64756374696f6e5f61637469766174696f6e223a2066616c73652c2022636f6e73656e7375735f617574686f72697479223a2066616c73652c20226f726967696e616c5f6661696c7572655f6d6f646966696564223a2066616c73652c20226e6574776f726b5f646f776e6c6f616473223a2066616c73652c2022636172676f5f6275696c645f6a6f6273223a20322c20226370755f71756f74615f656e666f72636564223a2066616c73652c20226d656d6f72795f71756f74615f656e666f72636564223a2066616c73652c202274657374735f6578656375746564223a20302c20226572726f72223a202252756e74696d654572726f722827636f6d6d6974206661696c65643b206f726967696e616c20726563656970742072657461696e65642729222c20226661696c7572655f7068617365223a202270726570617265222c20227465726d696e616c5f736f757263655f726561646261636b5f706173736564223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 707,\n    \"offset\": 0,\n    \"size\": 707,\n    \"text\": \"{\\\"schema\\\": \\\"trnm-da-socket-portability-normal-v1\\\", \\\"status\\\": \\\"FAILED\\\", \\\"phase\\\": \\\"prepare\\\", \\\"request_key\\\": \\\"trnm-6e512-da-socket-macos-candidate01\\\", \\\"host\\\": \\\"mac\\\", \\\"target\\\": \\\"aarch64-apple-darwin\\\", \\\"base_commit\\\": \\\"b96732a64989089fa2579e075025da82f9ec3f0e\\\", \\\"base_tree\\\": \\\"65d4b5fcd6fedf82964c3315ca72913adf55ae35\\\", \\\"qualification\\\": false, \\\"production_activation\\\": false, \\\"consensus_authority\\\": false, \\\"original_failure_modified\\\": false, \\\"network_downloads\\\": false, \\\"cargo_build_jobs\\\": 2, \\\"cpu_quota_enforced\\\": false, \\\"memory_quota_enforced\\\": false, \\\"tests_executed\\\": 0, \\\"error\\\": \\\"RuntimeError('commit failed; original receipt retained')\\\", \\\"failure_phase\\\": \\\"prepare\\\", \\\"terminal_source_readback_passed\\\": false}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "files": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/Users/qianqi/trnm-6e512-da-socket-portable-01/evidence/commit.stderr\",\"sha256\":\"67995768ea038808a837fee34972ae7cdcf9c7f392a169b40899deec899b1f8e\",\"size\":222,\"text\":\"error: invalid object 100755 2148e91174f7b80ee88b60a193be8dd2648ec519 for '.githooks/pre-commit'\\nerror: invalid object 100755 2148e91174f7b80ee88b60a193be8dd2648ec519 for '.githooks/pre-commit'\\nerror: Error building trees\\n\",\"version\":\"16777233:688512182:222:1796921082076367360:1796921082076367360\"},{\"eof\":true,\"path\":\"/Users/qianqi/trnm-6e512-da-socket-portable-01/evidence/commit.receipt.json\",\"sha256\":\"95c65244890fd678a9eaf7c83a9dbb14b6281cef1213bb475543a37432af65cd\",\"size\":784,\"text\":\"{\\n  \\\"argv\\\": [\\n    \\\"git\\\",\\n    \\\"--no-replace-objects\\\",\\n    \\\"commit\\\",\\n    \\\"-m\\\",\\n    \\\"fix(storage): configure nonblocking Apple peer sockets\\\"\\n  ],\\n  \\\"cwd\\\": \\\"/Users/qianqi/trnm-6e512-da-socket-portable-01/chain\\\",\\n  \\\"started_utc\\\": \\\"2026-12-10T16:44:42.048917+00:00\\\",\\n  \\\"finished_utc\\\": \\\"2026-12-10T16:44:42.089391+00:00\\\",\\n  \\\"exit_code\\\": 1,\\n  \\\"timed_out\\\": false,\\n  \\\"request_key\\\": \\\"trnm-6e512-da-socket-macos-candidate01\\\",\\n  \\\"source_commit\\\": \\\"b96732a64989089fa2579e075025da82f9ec3f0e\\\",\\n  \\\"source_tree\\\": \\\"65d4b5fcd6fedf82964c3315ca72913adf55ae35\\\",\\n  \\\"stdout_bytes\\\": 0,\\n  \\\"stdout_sha256\\\": \\\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\\",\\n  \\\"stderr_bytes\\\": 222,\\n  \\\"stderr_sha256\\\": \\\"67995768ea038808a837fee34972ae7cdcf9c7f392a169b40899deec899b1f8e\\\",\\n  \\\"stdout_retained\\\": true\\n}\\n\",\"version\":\"16777233:688512185:784:1796921082089556140:1796921082089556140\"},{\"eof\":true,\"path\":\"/Users/qianqi/trnm-6e512-da-socket-portable-01/evidence/exception.txt\",\"sha256\":\"2619fe2c9dae55490e9eec0ffa5ef8d2a3f502551f982417ce9bd2dd4fcf8475\",\"size\":858,\"text\":\"Traceback (most recent call last):\\n  File \\\"/Users/qianqi/trnm-6e512-da-socket-portable-01.py\\\", line 112, in <module>\\n    git('commit','commit','-m','fix(storage): configure nonblocking Apple peer sockets')\\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/Users/qianqi/trnm-6e512-da-socket-portable-01.py\\\", line 46, in git\\n    def git(label,*args,data=None):return run(label,['git','--no-replace-objects',*args],data=data)\\n                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/Users/qianqi/trnm-6e512-da-socket-portable-01.py\\\", line 44, in run\\n    if code!=0:raise RuntimeError(label+' failed; original receipt retained')\\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nRuntimeError: commit failed; original receipt retained\\n\",\"version\":\"16777233:688512186:858:1796921082090208358:1796921082090208358\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

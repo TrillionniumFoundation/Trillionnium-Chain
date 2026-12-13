@@ -1,0 +1,22 @@
+{
+  "schema": "trnm-independent-execution-source-review-v1",
+  "reviewed_at": "2026-12-10T03:51:17.301245+00:00",
+  "request_id": "trnm-a04fb8df-kaggle-filelock442-01",
+  "source_sha256": "7de8fbc93be15723f20b09b5bdab526a201f7bf4eb6f7701b86b48084b4278a1",
+  "frozen_source_reviewed": true,
+  "plan_reviewed": true,
+  "existing_files_exact_current_tree": 11,
+  "new_normal_control_files": 1,
+  "actual_planned_tests": 9,
+  "original_tiny_tests": 7,
+  "new_normal_dependency_tests": 2,
+  "expected_pretrained_weight_bytes": 0,
+  "authorization": "user-authorized research and original HeptaRuntime route; execute single frozen plan",
+  "resource_semantics": {
+    "wall": "580-second sampled task stop inside official 600-second task",
+    "CPU": "one affinity CPU, thread environment limits",
+    "RSS": "250-ms summed child process-group VmRSS observation and stop; not a cgroup hard limit",
+    "disk": "end-of-run private-tree measurement against 2 GiB, not a runtime hard limit"
+  },
+  "qualification": false
+}

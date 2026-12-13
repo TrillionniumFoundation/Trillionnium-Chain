@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/check_ci_contract.py"
+  ],
+  "cwd": "/workspace/scratch/a04fb8dfc74f/chain-integration",
+  "returncode": 0,
+  "seconds": 0.22407067399944935,
+  "stdout_sha256": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

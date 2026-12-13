@@ -1,0 +1,16 @@
+{
+  "error": "new source path needs an explicit coverage-version review",
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "complete_dependency_coverage_proved": false,
+    "frozen_source_accepted": false,
+    "native_cryptography_qualified": false,
+    "old_campaign_qualification_transferred": false,
+    "production_activation": false,
+    "theorem_applicability_verified": false,
+    "whole_chain_pq_qualified": false
+  },
+  "result": "FAIL",
+  "schema": "trnm-pq-source-provider-candidate-result-v3",
+  "status": "HOLD"
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796923016527,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a260f537b8-10ced-50a3\",\n  \"launch_nonce\": \"2b5d53a41dea4db3c478725103318fea\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 713,\n      \"stored\": 713\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a260f537b8-10ced-50a3\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22736368656d61223a2022627974652d70726573657276696e672d65766964656e63652d7472616e73636f64652d7631222c2022737461747573223a2022504153535f45584143545f5441525f53545245414d5f505245534552564544222c2022736f757263655f677a69705f736861323536223a202237373266346532383664343738346231343662376338633466353130373865346534353564353964663536306530313530373337633135376366643233313135222c20227461725f6279746573223a2033353035313532302c20227461725f736861323536223a202261633761626138333636656663633537316663666239663166343936653233633232363539653938353839326238653532373666656365663437663963346563222c202261726368697665223a20222f55736572732f7169616e71692f74726e6d2d36653531322d64612d736f636b65742d706f727461626c652d30312f65766964656e63652d7061636b61676530312f6f726967696e616c2d65766964656e63652d6361732e7461722e787a222c2022617263686976655f6279746573223a20313630343031362c2022617263686976655f736861323536223a202266653932633431646539393931383435393865626466303762633132626265616431633437326238656164393235643839656566666366393366333739333563222c2022696e6465785f736861323536223a202266656530623833303337626333623534343465653565366530333032353032373763616532366336316266663264346361326436353265396362643638363932222c202272657461696e65645f6f726967696e616c5f66696c6573223a203239342c2022756e697175655f627974655f6f626a65637473223a203136332c20227175616c696669636174696f6e223a2066616c73652c20226e61746976655f74657374735f7265706561746564223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 713,\n    \"offset\": 0,\n    \"size\": 713,\n    \"text\": \"{\\\"schema\\\": \\\"byte-preserving-evidence-transcode-v1\\\", \\\"status\\\": \\\"PASS_EXACT_TAR_STREAM_PRESERVED\\\", \\\"source_gzip_sha256\\\": \\\"772f4e286d4784b146b7c8c4f51078e4e455d59df560e0150737c157cfd23115\\\", \\\"tar_bytes\\\": 35051520, \\\"tar_sha256\\\": \\\"ac7aba8366efcc571fcfb9f1f496e23c22659e985892b8e5276fecef47f9c4ec\\\", \\\"archive\\\": \\\"/Users/qianqi/trnm-6e512-da-socket-portable-01/evidence-package01/original-evidence-cas.tar.xz\\\", \\\"archive_bytes\\\": 1604016, \\\"archive_sha256\\\": \\\"fe92c41de999184598ebdf07bc12bbead1c472b8ead925d89eeffcf93f37935c\\\", \\\"index_sha256\\\": \\\"fee0b83037bc3b5444ee5e6e030250277cae26c61bff2d4ca2d652e9cbd68692\\\", \\\"retained_original_files\\\": 294, \\\"unique_byte_objects\\\": 163, \\\"qualification\\\": false, \\\"native_tests_repeated\\\": false}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1796923179771,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a260f7b783-10ced-50c5\",\n  \"launch_nonce\": \"d729f75eb98329adbddc4e68506b9291\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 845,\n      \"stored\": 845\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "schema": "trnm-independent-v3-source-review-v1",
+  "reviewed_at": "2026-12-10T03:51:53.721364+00:00",
+  "patch_sha256": "3ec377049197dc54a53769471a0d57ef26d907d865d5d70083f5a52215807a08",
+  "files": 9,
+  "new_targeted_tests": 14,
+  "status": "STATIC_REVIEWED_NATIVE_PENDING",
+  "reviewed_properties": [
+    "fresh V3 root binds complete original transport plus independently expected content",
+    "non-cloneable owner retains original network budget/deadline/cancellation/refusals",
+    "finite pre-I/O cache work and final-readback admission; failure charges retained",
+    "full scanner original and strong verification plus same-byte BEP52 validation",
+    "sealed pair exact immutable object borrows, independent owner allocation identity",
+    "actual positive-and-negative controls, no product qualification/default activation"
+  ],
+  "limitations": [
+    "caller-supplied current context is not a live authority check",
+    "in-memory resource owner has no cross-restart global quota",
+    "cooperative checks do not hard-bound CPU/RSS",
+    "sealed-object creation and FinalUse are external"
+  ],
+  "native_runner_reviewed": true,
+  "qualification": false
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "trnm-provider-v3-reader-integration-v1",
+  "base": "101cad07a8e8036efaa6262515193a9d07c03a0c",
+  "source_files": {
+    "scripts/ci/check_pq_source_provider_candidate_v3.py": {
+      "bytes": 37165,
+      "sha256": "b797c42470f39188f2a3d671c01aef9cc78e692b705e08966111a14c471d5078"
+    },
+    "scripts/ci/test_pq_source_provider_candidate_v3.py": {
+      "bytes": 8341,
+      "sha256": "58e9a636354d9d10ae9af3ca3ed114f7a72c1d64f118c28f76e963e61d4e9b3b"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/CHECKPOINT.json": {
+      "bytes": 3683,
+      "sha256": "f621eb09570f1997e249ffb33be5309f6d99acab2c2fe919b28b8b8c1fe72eee"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/TEST_IDS.json": {
+      "bytes": 1874,
+      "sha256": "21d527acb286eff0b015ff517006aeea7b5c4c9575a27caf55c1c92cce8e6c75"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/ordinary-controls.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/ordinary-controls.stderr": {
+      "bytes": 2535,
+      "sha256": "8ce89ec1341be572f6537f9b041c484886cb80b75bb9deb3ca52b86a78b00557"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/preflight-dev.stdout": {
+      "bytes": 177,
+      "sha256": "96fc56c2b36295718d58242b3ce7d36b5ee3fe451b8a12093bde42331ada6f81"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/preflight-dev.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/preflight-staged.stdout": {
+      "bytes": 180,
+      "sha256": "8033c3cc64b659fcdb272abc338484292f888958b75495b0bd870d6c5f777ba9"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/preflight-staged.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/diff-check.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/diff-check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/system-audit-20261210-6e512/provider-v3-reader-controls-v1/README_ZH.md": {
+      "bytes": 1070,
+      "sha256": "8ed4c397741543c377daf15ecac4fcc9a8c09c8995f4c9623b3bb6ce12adaf9b"
+    }
+  },
+  "static_review_only": true,
+  "new_native_execution": false,
+  "full_v3_gate_executed": false,
+  "new_provider_config_created": false,
+  "ordinary_controls_observed": 13,
+  "candidate_note": "13 ordinary controls on exact source bytes; no full provider/native acceptance",
+  "consensus_obligations_closed": 0,
+  "production_qualification": false,
+  "reviewed_at_utc": "2026-12-10T15:43:53.056092+00:00",
+  "preflight": {
+    "result": "PASS",
+    "mode": "--audit",
+    "project": "trillionnium-chain",
+    "packages": 26,
+    "branch": "fix/chain-audit-publication-20261209-a04f",
+    "remote_policy_mutated": false
+  }
+}

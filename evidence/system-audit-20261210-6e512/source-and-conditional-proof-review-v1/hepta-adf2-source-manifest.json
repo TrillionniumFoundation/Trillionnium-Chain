@@ -1,0 +1,268 @@
+{
+  "schema": "hepta-adf2-static-source-manifest-v1",
+  "source_commit": "adf2b4fa67d9c8e4a1856ad390d94772cad5403c",
+  "baseline": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "git_blob_objects_recomputed": 27,
+  "native_tests_executed": 0,
+  "entries": [
+    {
+      "path": "AGENTS.md",
+      "blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/AGENTS.md",
+      "actual_bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "original_metadata_bytes": 22485,
+      "bytes": 22519
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/task_head_native.rs",
+      "blob": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-neuron/src/task_head_native.rs",
+      "actual_bytes": 12910,
+      "sha256": "a75cdad0fbcb4e99141e1b35d6525f595b06a1759e56e32fe0f4df7f3986c227",
+      "original_metadata_bytes": 12910,
+      "bytes": 12910
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "blob": "bda29308481c7481ca4eedf791e8c804724d0328",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-neuron/src/lib.rs",
+      "actual_bytes": 13488,
+      "sha256": "c901615ee5b720d7da7b9656fc816db83a67952d80d4d53b31cc1611d2573bca",
+      "original_metadata_bytes": 13488,
+      "bytes": 13488
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/qualification.rs",
+      "blob": "95e5db16f8d9b4264cb5108b7249912b1926ef10",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-neuron/src/qualification.rs",
+      "actual_bytes": 8654,
+      "sha256": "a5b63d2996ab67576bbfe649910d07448707971a81bf614eba6de71bef89806e",
+      "original_metadata_bytes": 8654,
+      "bytes": 8654
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/native_task_head.rs",
+      "blob": "bf9d603c7d5b5283aa4222ecb1167755ead45756",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-neuron/examples/native_task_head.rs",
+      "actual_bytes": 3774,
+      "sha256": "289cac5d0d8197a60a662592b735d460b0371778251bc39c2e45b9ca11091770",
+      "original_metadata_bytes": 3774,
+      "bytes": 3774
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/native_task_head_pool.rs",
+      "blob": "1db89274d023530966b2a6c43fb51458dafe2c50",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-neuron/examples/native_task_head_pool.rs",
+      "actual_bytes": 10996,
+      "sha256": "6294c5786f5223cacc3f74a62e6e0b5908bdad7653eabf25106cfd597c7ff0ed",
+      "original_metadata_bytes": 10996,
+      "bytes": 10996
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/cell_worker.rs",
+      "blob": "c3175676336b200af083f0a98955880a5574f2b0",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-infer-core/src/cell_worker.rs",
+      "actual_bytes": 12225,
+      "sha256": "9fd416e687ec1dfd90e7e335db7e436a58cab3e07efb64ebb79950228c7439c3",
+      "original_metadata_bytes": 12225,
+      "bytes": 12225
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/cell_batch.rs",
+      "blob": "fa8bbe165f0d400599e60715e0d00088c0e2468d",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-infer-core/src/cell_batch.rs",
+      "actual_bytes": 14116,
+      "sha256": "3455c3f901895fa2c1d96fe1cf231b219d4b09dc009a8fd13859af70913535ef",
+      "original_metadata_bytes": 14116,
+      "bytes": 14116
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
+      "blob": "6047dadb9bfa88708cc229943b9324b713df7739",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs",
+      "actual_bytes": 14483,
+      "sha256": "7d0b992fdd93a02747bbea82c1c3487a7e5bdfd952954fb72d4e0a9270f99fc6",
+      "original_metadata_bytes": 14483,
+      "bytes": 14483
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/witness.rs",
+      "blob": "af0c935c3a3a0a7641e2e2d1a8c079811679a662",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-learning-ledger/src/witness.rs",
+      "actual_bytes": 9237,
+      "sha256": "04199c73b263dc44ef9a970bd0fd118465a34d3ff970b3d87de9b5833635ea71",
+      "original_metadata_bytes": 9237,
+      "bytes": 9237
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "blob": "1130d5149bf07c308392692f3f3c9ee797552ca5",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "actual_bytes": 207272,
+      "sha256": "be6c22263965e163ac7c1fb5335a44621a697294dd82831d9bbf53ab3ad32952",
+      "original_metadata_bytes": 207272,
+      "bytes": 207272
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "blob": "174aafd5408b5145c3910010ad43e1739c86b66d",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/Cargo.lock",
+      "actual_bytes": 421080,
+      "sha256": "05854d1491b232a6e6995a2649c05863e034f56afc1eedc9ce9bb22bad3771cc",
+      "original_metadata_bytes": 421080,
+      "bytes": 421080
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/cell_worker.rs",
+      "side": "base",
+      "blob": "8f32c88d4ba17a6bf88670367a2a722ddbc21081",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/hepta-infer-core/src/cell_worker.rs",
+      "actual_bytes": 7757,
+      "sha256": "120b17d888369ee2d34fcccb41c305143e177c170f58da299e81cceb9f853339",
+      "original_metadata_bytes": 7757,
+      "bytes": 7757
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/cell_batch.rs",
+      "side": "base",
+      "blob": "edb648d02a3fad3eb7b5636e5228f05f4fd82a03",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/hepta-infer-core/src/cell_batch.rs",
+      "actual_bytes": 12854,
+      "sha256": "1bfd2948f7fc0ae0a8be1625e8f9e14d59ecfd1cd715bcf4efbe74baceb04f9a",
+      "original_metadata_bytes": 12854,
+      "bytes": 12854
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "side": "base",
+      "blob": "3e7856fc44de06de3176d754197f39b0a7e4c8e9",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/Cargo.lock",
+      "actual_bytes": 421080,
+      "sha256": "fb44c80635050e54d2afa5a6bef3412be804b7f83585c683f3c111cb45e0b1d2",
+      "original_metadata_bytes": 421080,
+      "bytes": 421080
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/task_head_native_tests.rs",
+      "side": "source",
+      "blob": "6d244ef0d48c2c3278aa93e6af63625fa8060346",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-neuron/src/task_head_native_tests.rs",
+      "actual_bytes": 12689,
+      "sha256": "c965602418ccd8fa1e005fd8a4fdeb67bba321cf5b6f14bf39554c4a6be455c6",
+      "original_metadata_bytes": 12689,
+      "bytes": 12689
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/cell_worker_tests.rs",
+      "side": "source",
+      "blob": "381f368a184ee129972e28a9025f6ca862023a6c",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-infer-core/src/cell_worker_tests.rs",
+      "actual_bytes": 18942,
+      "sha256": "c21543df0373848ede2aac8d3117a93ec44d7c50cf60e0d7993a3b76246795ec",
+      "original_metadata_bytes": 18942,
+      "bytes": 18942
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/witness_tests.rs",
+      "side": "source",
+      "blob": "df04fee5daa91f7d03648422b058a94b4661b3d7",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-learning-ledger/src/witness_tests.rs",
+      "actual_bytes": 3661,
+      "sha256": "e9ca4a8f89ced7a01ae2f77f19c392edcc87bd9c4045bc4111e07b8e80ab629f",
+      "original_metadata_bytes": 3661,
+      "bytes": 3661
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+      "side": "source",
+      "blob": "38195d147db10f80c5f8cda1914c58df3b6c52a1",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+      "actual_bytes": 102753,
+      "sha256": "03a9cba1b1a4f3547491ed0185814d2155eaa7f952185a88361c77a9e0d76e7b",
+      "original_metadata_bytes": 102753,
+      "bytes": 102753
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "side": "source",
+      "blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "actual_bytes": 2221,
+      "sha256": "d97993fc823d4167a4d2f1b9e89187a0b8b33915008c857d98f3d66639ef4342",
+      "original_metadata_bytes": 2221,
+      "bytes": 2221
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "side": "source",
+      "blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-agentd/src/config.rs",
+      "actual_bytes": 24990,
+      "sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+      "original_metadata_bytes": 24990,
+      "bytes": 24990
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "side": "source",
+      "blob": "5d931c9800e28d9f0b92cc5fb3cf87d8cb1bd361",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "actual_bytes": 84679,
+      "sha256": "6f3cbffd58e568aa8b3984277616745082eb3d98629a6eaa0350569dc20b9319",
+      "original_metadata_bytes": 84679,
+      "bytes": 84679
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use.rs",
+      "side": "source",
+      "blob": "3cc75fab4185789514e4ecc7522e52f1ca59249f",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-contracts/src/final_use.rs",
+      "actual_bytes": 38020,
+      "sha256": "0c15ccb2541340cf48a790fdb2019334859f5bb36d984453bd57b4177bac14aa",
+      "original_metadata_bytes": 38020,
+      "bytes": 38020
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "side": "source",
+      "blob": "5201bc68fe1224413c66d1dcce799118ca9a8d27",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-neuron/src/metrics.rs",
+      "actual_bytes": 16339,
+      "sha256": "4b2950ac99003e67126c8faa285f64098b92477139642fde50c37e1638ab27f8",
+      "original_metadata_bytes": 16339,
+      "bytes": 16339
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics_tests.rs",
+      "side": "source",
+      "blob": "194359af1d5e68684989c9752478ba0c363de6be",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-neuron/src/metrics_tests.rs",
+      "actual_bytes": 6790,
+      "sha256": "924784f3c9db919dd443682bdf7592ee90bea17a5e3d52575d3dd62ca732f906",
+      "original_metadata_bytes": 6790,
+      "bytes": 6790
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/qualification_tests.rs",
+      "side": "source",
+      "blob": "38c54f30be9155921f7ccf9a1aa91198a9ecc666",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/adf2b4fa67d9c8e4a1856ad390d94772cad5403c/codex-rs/hepta-neuron/src/qualification_tests.rs",
+      "actual_bytes": 5690,
+      "sha256": "3059fa2f7b9ee82399bf646fd55a7b56ac24b1505214f13ea93a6a2bb217ff00",
+      "original_metadata_bytes": 5690,
+      "bytes": 5690
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics.rs",
+      "side": "base",
+      "blob": "b83a3659d9dc0e33be40da656e6b20b7a966b00f",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7b19b2269f57776d464d0f5364dd601a2765ba2b/codex-rs/hepta-neuron/src/metrics.rs",
+      "actual_bytes": 16295,
+      "sha256": "aae3218d8f694bbd5368b36ed378bc41010640f379f71821835dac76c06a91d4",
+      "original_metadata_bytes": 16295,
+      "bytes": 16295
+    }
+  ],
+  "note": "Git blob SHA1 and SHA256 recomputed from complete retrieved bytes. AGENTS metadata size differed; its actual blob and content match. No source copied into this manifest."
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "TRNM-FINAL-USE-FINITE-EXECUTION1",
+  "started_at_utc": "2026-12-12T10:14:29.591134+00:00",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/dev/shm/trnm-ccee9c-checkpoint-20261212/agent_notes/final_use_ordering_model_v1/check_ordering.py",
+    "/dev/shm/trnm-ccee9c-checkpoint-20261212/agent_notes/final_use_ordering_model_v1/RESULT.json"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "outer_wall_seconds": 1.4186263989977306,
+  "rlimit_CPU_seconds": 15,
+  "rlimit_AS_bytes": 536870912,
+  "supervisor_wall_limit_seconds": 20,
+  "source_unchanged": true,
+  "streams": [
+    {
+      "path": "run.stdout",
+      "bytes": 1325,
+      "sha256": "f411c118b106962468597293052c49b49924c3226759abf0ddb8571379cffff1"
+    },
+    {
+      "path": "run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "new_project_or_network_calls": false
+}

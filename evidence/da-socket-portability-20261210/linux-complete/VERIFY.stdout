@@ -1,0 +1,41 @@
+{
+  "schema": "da-original-evidence-verification-v1",
+  "result": "PASS_RETAINED_BYTES_RECEIPTS_AND_OPTIONAL_RESTORE_ONLY",
+  "archive_sha256": "beaea8759b63cc3bae128b2ff7833d49b1b81737d4eefee43855dc9bf2365f38",
+  "index_sha256": "c6a110377cd17aeeaca8278aba2daf335314025d0ec1ae08b108fb861defc4cc",
+  "retained_original_files": 134,
+  "unique_byte_objects": 82,
+  "receipt_stream_bindings_checked": 38,
+  "original_unretained_batch_stdout": [
+    {
+      "receipt": "prepare01/actual-committed-build-inputs-objects.receipt.json",
+      "sha256": "39a5439f824aab0b5ca3043774fe35349505aa340ddd201a5667a45a189f5f41",
+      "bytes": 32601820
+    },
+    {
+      "receipt": "native01/actual-source-before-native-objects.receipt.json",
+      "sha256": "39a5439f824aab0b5ca3043774fe35349505aa340ddd201a5667a45a189f5f41",
+      "bytes": 32601820
+    },
+    {
+      "receipt": "native01/terminal-source-objects.receipt.json",
+      "sha256": "39a5439f824aab0b5ca3043774fe35349505aa340ddd201a5667a45a189f5f41",
+      "bytes": 32601820
+    }
+  ],
+  "source_map_before_after_paths": 1926,
+  "observed_normal_controls": 3,
+  "compiled_tests_listed": 1025,
+  "resource_controller": {
+    "proc_self_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a260f9c151-10ced-50dd.service\n",
+    "cpu.max": "200000 100000",
+    "memory.max": "8589934592"
+  },
+  "restore_root": "/dev/shm/da-socket-evidence-6e512/linux/restored",
+  "target_code_executed": false,
+  "network_used": false,
+  "git_source_independently_read": false,
+  "independent_execution_attestation": false,
+  "qualification": false,
+  "production_activation": false
+}

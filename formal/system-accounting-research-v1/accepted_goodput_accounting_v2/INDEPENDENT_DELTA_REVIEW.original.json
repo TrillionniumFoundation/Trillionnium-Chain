@@ -1,0 +1,31 @@
+{
+  "code_or_model_executed": false,
+  "conditional_proof_observation": "Under the stated exhaustive disjoint service accounting, each initial prefix plus window service ends in completed whole cost, failed whole cost, or unfinished whole prefix; then the completed-set split and nonnegative inequalities follow. The finite trace count is corroboration only.",
+  "freeze_sha256": "fdd31b37c02d57b312b042905e6c9bd29155aa05693ac0586cdfe19149ee774c",
+  "method_sha256": "56751b66ee7324c91322e1890a102eefa6a536d5bc903c14c0baf38469865b7c",
+  "must_fix": [],
+  "prior_findings_resolved": [
+    "Initial paid work P_r(0) enters left-hand service balance. Newly completed and failed operations use full lifetime cost, end-inflight P_r(T) uses full prefix; prewindow terminal events are excluded from new costs and completed inventory is not charged twice.",
+    "Throughput bound adds P_r(0) once, distinct from completed-inventory/shared-work beta; backlog bound subtracts the same initial credit and keeps capacity a necessary lower-bound argument.",
+    "lambda4 batch table explicitly describes first empty-system fill time, acknowledges overload for every listed batch and excludes subsequent growing queue.",
+    "Finite reward/resource ratio requires positive denominator; p0/1 empty categories use zero class resource totals, not an undefined sample mean."
+  ],
+  "production_or_PoN_qualification": false,
+  "result_read_without_rerun": {
+    "corrected_remaining_lower": 0,
+    "counterexample_full_cost": 7,
+    "initial_prefix": 5,
+    "mismatches": 0,
+    "old_zero_carry_rejected": 136,
+    "resource_equalities": 220,
+    "traces_checked": 110,
+    "window_service": 2
+  },
+  "schema": "trnm-accepted-goodput-v2-pon-independent-delta-review-v1",
+  "scope": "METHOD_V1_TO_V2.diff and INITIAL_WORK_RESULT.json; 19-file freeze hash check; no model execution",
+  "scope_limits": [
+    "No proof of real deployment cost lower bounds, adversarial incentives, QROM theorem, PoN13 closure or throughput achievability.",
+    "Initial prefix must be observed or conservatively bounded; unknown is not zero.",
+    "No review claim that v1 was generally correct; its frozen results and failed JSON serialization attempt remain distinct."
+  ]
+}

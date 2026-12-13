@@ -1,0 +1,19 @@
+{
+  "schema": "trnm-initial-work-reference-attempt-record-v1",
+  "attempt": "initial_output_serialization_failed",
+  "original": {
+    "args": {
+      "cmd": "python3 -B /dev/shm/trnm-ccee9c-checkpoint-20261212/agent_notes/accepted_goodput_accounting_v2/initial_work_reference.py",
+      "yield_time_ms": 10000,
+      "max_output_tokens": 1000
+    },
+    "result": {
+      "chunk_id": "5db0ac",
+      "wall_time_seconds": 0.000037997,
+      "exit_code": 1,
+      "original_token_count": 390,
+      "output": "Traceback (most recent call last):\n  File \"/dev/shm/trnm-ccee9c-checkpoint-20261212/agent_notes/accepted_goodput_accounting_v2/initial_work_reference.py\", line 86, in <module>\n    raw = (json.dumps(result, sort_keys=True, indent=2) + '\\n').encode()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n          ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 202, in encode\n    chunks = list(chunks)\n             ^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 432, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 406, in _iterencode_dict\n    yield from chunks\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 439, in _iterencode\n    o = _default(o)\n        ^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py\", line 180, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type Fraction is not JSON serializable\n"
+    }
+  },
+  "tests_are_not_project_tests": true
+}

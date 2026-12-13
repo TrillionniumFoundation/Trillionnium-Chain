@@ -1,0 +1,73 @@
+{
+  "schema": "trnm-provider-v3-fixed-base-size-terminal-v1",
+  "stable_key": "trnm-6e512-provider-v3-base-size-readonly-01",
+  "initial_response": "MCP request timed out; retained as an unknown start observation",
+  "reconciliation_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-\"\n    ],\n    \"created_unix_ms\": 1796917326752,\n    \"cwd\": \"/Users/qianqi/chain-audit-publication-20261209-a04f\",\n    \"env_keys\": [\n      \"GIT_NO_LAZY_FETCH\",\n      \"GIT_OPTIONAL_LOCKS\",\n      \"GIT_TERMINAL_PROMPT\",\n      \"PATH\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"mac\",\n    \"id\": \"1a2609e73a0-10ced-4aa8\",\n    \"idempotency_key\": \"trnm-6e512-provider-v3-base-size-readonly-01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2609e73a0-10ced-4aa8\",\n    \"request_digest\": \"5c2bc87aaade61f5944451ea1802c6020c6c113d015d3c58c867b2a65769b726\",\n    \"request_fingerprint\": 6641622504666194421,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2609e73a0-10ced-4aa8\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 74461,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2609e73a0-10ced-4aa8\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1796917327066,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2609e73a0-10ced-4aa8",
+    "launch_nonce": "b26db7e2fa6eb21b8c62a9ae8eefe534",
+    "log_bytes": {
+      "stderr": {
+        "seen": 894,
+        "stored": 894
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "output": {
+    "audit_recorded": true,
+    "job_id": "1a2609e73a0-10ced-4aa8",
+    "stderr": {
+      "bytes_hex": "666174616c3a20626164206f626a65637420393438373730646333636333306532343261666538393831643639343037383065653936313738343a636f6e6669672f706f6e2f70712d63726f73732d6272616e63682d636f727075732d76312e6a736f6e0a54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520223c737464696e3e222c206c696e6520362c20696e203c6d6f64756c653e0a202046696c6520223c737464696e3e222c206c696e6520342c20696e20670a202046696c6520222f4170706c69636174696f6e732f58636f64652e6170702f436f6e74656e74732f446576656c6f7065722f4c6962726172792f4672616d65776f726b732f507974686f6e332e6672616d65776f726b2f56657273696f6e732f332e392f6c69622f707974686f6e332e392f73756270726f636573732e7079222c206c696e65203432342c20696e20636865636b5f6f75747075740a2020202072657475726e2072756e282a706f70656e617267732c207374646f75743d504950452c2074696d656f75743d74696d656f75742c20636865636b3d547275652c0a202046696c6520222f4170706c69636174696f6e732f58636f64652e6170702f436f6e74656e74732f446576656c6f7065722f4c6962726172792f4672616d65776f726b732f507974686f6e332e6672616d65776f726b2f56657273696f6e732f332e392f6c69622f707974686f6e332e392f73756270726f636573732e7079222c206c696e65203532382c20696e2072756e0a2020202072616973652043616c6c656450726f636573734572726f7228726574636f64652c2070726f636573732e617267732c0a73756270726f636573732e43616c6c656450726f636573734572726f723a20436f6d6d616e6420275b27676974272c20272d2d6e6f2d7265706c6163652d6f626a65637473272c20272d43272c20272f55736572732f7169616e71692f636861696e2d61756469742d7075626c69636174696f6e2d32303236313230392d61303466272c202773686f77272c2027393438373730646333636333306532343261666538393831643639343037383065653936313738343a636f6e6669672f706f6e2f70712d63726f73732d6272616e63682d636f727075732d76312e6a736f6e275d272072657475726e6564206e6f6e2d7a65726f206578697420737461747573203132382e0a",
+      "eof": true,
+      "next_offset": 894,
+      "offset": 0,
+      "size": 894,
+      "text": "fatal: bad object 948770dc3cc30e242afe8981d6940780ee961784:config/pon/pq-cross-branch-corpus-v1.json\nTraceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\n  File \"<stdin>\", line 4, in g\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 424, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 528, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '--no-replace-objects', '-C', '/Users/qianqi/chain-audit-publication-20261209-a04f', 'show', '948770dc3cc30e242afe8981d6940780ee961784:config/pon/pq-cross-branch-corpus-v1.json']' returned non-zero exit status 128.\n"
+    },
+    "stdout": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    }
+  },
+  "conclusion": "No size total obtained. The actual Mac partial clone lacks the frozen corpus blob at fixed 948 when lazy fetch is disabled. No Git object or working-tree mutation was performed."
+}

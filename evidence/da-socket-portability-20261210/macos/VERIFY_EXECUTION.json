@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/dev/shm/da-socket-evidence-6e512/mac/verify_original_evidence.py",
+    "/dev/shm/da-socket-evidence-6e512/mac/original-evidence-cas.tar.xz",
+    "--restore",
+    "/dev/shm/da-socket-evidence-6e512/mac/restored"
+  ],
+  "cwd": "/workspace/scratch/6e512ffe68cd",
+  "started_utc": "2026-12-10T17:28:36.082372+00:00",
+  "finished_utc": "2026-12-10T17:28:36.823010+00:00",
+  "exit_code": 0,
+  "reader_sha256": "08413ec7fc02433ae6c7fd655a27e935248a06d56c2e2f18a205c7750a39c159",
+  "stdout_bytes": 1771,
+  "stdout_sha256": "6ba0bc2b3e7f65de43a7b23ed5dc161bcc8463b40336d93d536e12b69dd9d22b",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

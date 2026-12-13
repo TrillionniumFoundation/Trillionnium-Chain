@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path; import sys; p=Path('/home/qian-qi/trnm-6e512-da-socket-linux-package01.py'); raw=sys.stdin.buffer.read(); f=p.open('xb'); f.write(raw); f.close(); exec(compile(raw,str(p),'exec'),{'__name__':'__main__'})\"\n    ],\n    \"created_unix_ms\": 1796923961094,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a26103af06-10ced-5169\",\n    \"idempotency_key\": \"trnm-6e512-da-socket-linux-evidence-package01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a26103af06-10ced-5169\",\n    \"request_digest\": \"11fa22de32e3e5c63fb6016c3601b1bfc47b84cfd3b9199a2fb6d758e1c66aeb\",\n    \"request_fingerprint\": 1295386180554319302,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a26103af06-10ced-5169\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a26103af06-10ced-5169\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -1,0 +1,2156 @@
+{
+  "PoN13_obligations_closed": 0,
+  "ancestry_accounting": {
+    "assumed_capacities": [
+      4,
+      8,
+      2,
+      6,
+      2
+    ],
+    "completed_dependency_ideals": 130,
+    "finite_states_checked": 15426,
+    "graph_and_costs_are_project_measurements": false,
+    "graph_nodes": 13,
+    "initial_intermediate_ideals": 113,
+    "mismatches": 0,
+    "per_resource_equalities_checked": 77130,
+    "resources": [
+      "CPU_quanta",
+      "ingress_bytes",
+      "ordering_quanta",
+      "local_IO_bytes",
+      "next_use_quanta"
+    ],
+    "toy_naively_duplicated_shared_ancestor_work": [
+      32,
+      24,
+      2,
+      12,
+      4
+    ],
+    "toy_unique_work_for_two_effects": [
+      31,
+      16,
+      2,
+      12,
+      4
+    ]
+  },
+  "benchmark_or_security_proof": false,
+  "conditional_general_proof_is_in": "METHOD_ZH.md",
+  "finite_reference_wall_seconds": 0.3793089009996038,
+  "population_area": {
+    "horizon": 3,
+    "individual_interval_choices": 17,
+    "long_run_stationarity_established": false,
+    "mismatches": 0,
+    "traces_checked": 5219,
+    "with_window_censoring": 4400
+  },
+  "production_authority": false,
+  "project_or_cloud_execution": false,
+  "retry_batch_arithmetic": {
+    "batch_cases": [
+      {
+        "batch": 1,
+        "first_item_fill_delay_at_regular_arrival": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "mean_fill_delay_at_regular_arrival": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "resource_only_goodput_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "work_per_effect": {
+          "denominator": 1,
+          "numerator": 8
+        }
+      },
+      {
+        "batch": 2,
+        "first_item_fill_delay_at_regular_arrival": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "mean_fill_delay_at_regular_arrival": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "resource_only_goodput_bound": {
+          "denominator": 5,
+          "numerator": 8
+        },
+        "work_per_effect": {
+          "denominator": 1,
+          "numerator": 5
+        }
+      },
+      {
+        "batch": 4,
+        "first_item_fill_delay_at_regular_arrival": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "mean_fill_delay_at_regular_arrival": {
+          "denominator": 8,
+          "numerator": 3
+        },
+        "resource_only_goodput_bound": {
+          "denominator": 7,
+          "numerator": 16
+        },
+        "work_per_effect": {
+          "denominator": 2,
+          "numerator": 7
+        }
+      },
+      {
+        "batch": 8,
+        "first_item_fill_delay_at_regular_arrival": {
+          "denominator": 4,
+          "numerator": 7
+        },
+        "mean_fill_delay_at_regular_arrival": {
+          "denominator": 8,
+          "numerator": 7
+        },
+        "resource_only_goodput_bound": {
+          "denominator": 11,
+          "numerator": 32
+        },
+        "work_per_effect": {
+          "denominator": 4,
+          "numerator": 11
+        }
+      }
+    ],
+    "cases": [
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 16
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 4
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 4
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 16
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 19,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 19,
+          "numerator": 4
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 19,
+          "numerator": 4
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 19,
+          "numerator": 16
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 10,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 2
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 2
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 8
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 22,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 11,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 11,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 11,
+          "numerator": 8
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 2
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 14,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 2
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 2
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 8
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 26,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 13,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 13,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 13,
+          "numerator": 8
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 16
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 4
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 4
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 16
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 4
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 4
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 16
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 6,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 8
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 10,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 8
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 2
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 10,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 2
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 2
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 8
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 14,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 8
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 16
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 3
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 12
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 12
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 48
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 4
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 4
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 16
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 14,
+          "numerator": 3
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 6
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 6
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 7,
+          "numerator": 24
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 6,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 3,
+          "numerator": 8
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 2
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 26,
+          "numerator": 3
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 13,
+          "numerator": 6
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 13,
+          "numerator": 6
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 13,
+          "numerator": 24
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 10,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 5,
+          "numerator": 8
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 4,
+          "numerator": 3
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 16
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 16
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 16
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 1
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 4,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 4
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 4
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 2
+        },
+        "failed_work": 0,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 2
+        },
+        "failed_work": 2,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 8,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 1,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 1,
+        "effective_reward_rate_bound": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      },
+      {
+        "batch_reward": 4,
+        "capacity": 4,
+        "effective_reward_rate_bound": {
+          "denominator": 1,
+          "numerator": 2
+        },
+        "failed_work": 6,
+        "success_fraction": {
+          "denominator": 1,
+          "numerator": 1
+        },
+        "success_work": 8
+      }
+    ],
+    "iid_or_stationary_runtime_established": false,
+    "mismatches": 0,
+    "ratio_cases": 144
+  },
+  "schema": "trnm-accepted-goodput-finite-reference-v1",
+  "source_sha256": "457baab07758a61ea3fd16fb7cb3664684074f154baaab3473ef796709a4d2dc"
+}

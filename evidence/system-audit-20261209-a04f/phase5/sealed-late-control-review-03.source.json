@@ -1,0 +1,23 @@
+{
+  "schema": "trnm.test_only_exact_patch.v1",
+  "parent_formatted_patch_sha256": "d9953816d4e4b58b969a1cf8d7a2998a6981cdb276b010dc3f87b519bb214f62",
+  "delta_patch": "/workspace/scratch/a04fb8dfc74f/audit/storage/phase5/sealed-late-control-review-03.patch",
+  "delta_sha256": "d062cce24c33a5de9659247837d8873a82ddaf77769f81f2d682b87fec754773",
+  "delta_bytes": 6815,
+  "full_patch_sha256": "858c402e96a60027ed9483031af71dddead91c62adcfcaa3831ce0e8bf9e9878",
+  "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs",
+  "original_sha256": "35c3cc99138cf2393cf9b6a790626be1c8b901938f0ae7b4f7f13111d160d9d5",
+  "new_sha256": "5858dbefe38a64d969337a361f2f35192eb9cc88c2f7328f3f3d0bed9cdf068d",
+  "all_other_eight_files_unchanged": true,
+  "new_tests": 1,
+  "fault_cases": [
+    "after last environment file before returning its checked bundle",
+    "final paired-return checkpoint"
+  ],
+  "positive_baseline": "real full readback, real two sealed bundles and both original V3 and controlled paired success before each fault",
+  "actual_progress": "independent full raw FD reads and TCV2 payload hashes immediately before signalling original cancellation handle",
+  "cancellation_continuation": "original peer engine check latches; clearing external bool cannot resume original public paired API",
+  "new_test_native_executed": false,
+  "production_changes": false,
+  "prior_14_targeted_evidence_unchanged": true
+}

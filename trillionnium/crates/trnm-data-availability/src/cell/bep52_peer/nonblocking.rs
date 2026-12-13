@@ -75,6 +75,15 @@ pub(in crate::cell) struct OutgoingFrame {
 }
 
 impl OutgoingFrame {
+    /// The fixed protocol handshake is not a length-prefixed peer message.
+    #[cfg(unix)]
+    pub(in crate::cell) fn handshake(bytes: [u8; 68]) -> Self {
+        Self {
+            bytes: bytes.to_vec(),
+            written: 0,
+        }
+    }
+
     pub(in crate::cell) fn new(
         body: &[u8],
         session: &mut CellBep52PeerSessionV1,
@@ -115,7 +124,7 @@ impl OutgoingFrame {
     }
 }
 
-fn read_available(
+pub(in crate::cell) fn read_available(
     stream: &mut TcpStream,
     bytes: &mut [u8],
     session: &mut CellBep52PeerSessionV1,

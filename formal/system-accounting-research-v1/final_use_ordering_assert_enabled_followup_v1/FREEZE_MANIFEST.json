@@ -1,0 +1,37 @@
+{
+  "schema": "TRNM-FINALUSE-ASSERTION-FOLLOWUP-FREEZE1",
+  "files": [
+    {
+      "path": "EXECUTION_RECEIPT.json",
+      "bytes": 2377,
+      "sha256": "13fe1c41039e1bad243ef2656fb6bb600f16490e575897a3c06489754fed786f"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 1462,
+      "sha256": "2e3aa74ccf4518e292408d474d57ed24f3e82884ab84876c9e0831859802dbc2"
+    },
+    {
+      "path": "ROOT_ACTUAL_ACCEPTANCE.json",
+      "bytes": 951,
+      "sha256": "da67aa58c31519a4599eba75176927d0435d7b2ffd8bda1f6f8eb755306d9cda"
+    },
+    {
+      "path": "assertion_wrapper.py.txt",
+      "bytes": 433,
+      "sha256": "7811d7e5177dff28859081b86591b3bfda3d5b8ebe4a62f1508b8ae5e567520a"
+    },
+    {
+      "path": "run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run.stdout",
+      "bytes": 1473,
+      "sha256": "ec05914f4e8ee5d4807bddfcf5f00177b0b8f9a637a23180d714034fd178db7f"
+    }
+  ],
+  "source_program_relative": "../final_use_ordering_model_v1/check_ordering.py",
+  "source_program_sha256": "3178b25221d2bc3fc81d1d73e670049d616ce7ce91a906b0af59df06181cee56"
+}

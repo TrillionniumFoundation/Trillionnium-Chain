@@ -1,0 +1,97 @@
+{
+  "source_initial_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\n{\"attempts\": [{\"address\": \"10.77.0.1\", \"check_ssh_banner\": true, \"elapsed_ms\": 850.346, \"errno\": null, \"error\": \"timed out\", \"interface\": \"bridge0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"10.77.0.3\", \"status\": \"failed\", \"timeout\": 0.85, \"transport\": \"usb4\"}, {\"address\": \"192.168.0.10\", \"check_ssh_banner\": true, \"elapsed_ms\": 1203.029, \"errno\": null, \"error\": \"timed out\", \"interface\": \"en0\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": null, \"status\": \"failed\", \"timeout\": 1.2, \"transport\": \"wifi\"}, {\"address\": \"100.118.166.22\", \"check_ssh_banner\": true, \"elapsed_ms\": 0.162, \"errno\": 49, \"error\": \"[Errno 49] Can't assign requested address\", \"interface\": \"utun4\", \"interface_bound\": true, \"interface_policy\": \"required\", \"port\": 22, \"source\": \"100.77.61.24\", \"status\": \"failed\", \"timeout\": 3.0, \"transport\": \"tailscale\"}], \"elapsed_ms\": 2053.563, \"error\": \"no eligible reachable endpoint\", \"peer\": \"rog\", \"selected\": null}\nmm_receive_fd: recvmsg: expected received 1 got 0\r\nproxy dialer did not pass back a connection"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "plan_upload": {
+    "content": [
+      {
+        "type": "text",
+        "text": "File created successfully with 2961 bytes"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "source_absence_check": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'protocol_model.py'"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "plan_identity": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/chain-a04f-revoke-finaluse-model-01/model-plan.json\",\"sha256\":\"01d72310c34bb1a4eb49fb04d8dd86436c4bca37981c1f7627e9aa9ec77d978a\",\"size\":2961,\"version\":\"66306:28323950:2961:1796892459738857487:1796892459740281543\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "source_create_after_confirmed_absent": {
+    "content": [
+      {
+        "type": "text",
+        "text": "File created successfully with 34541 bytes"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "source_identity": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":432,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":432,\"path\":\"/home/qian-qi/chain-a04f-revoke-finaluse-model-01/protocol_model.py\",\"sha256\":\"977b1f7eb40e3c89f761eeb9fcce824703940c94b27749e5637b9f2509e7377d\",\"size\":34541,\"version\":\"66306:28323953:34541:1796892514432102518:1796892514812108195\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "job_args": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "/home/qian-qi/chain-a04f-revoke-finaluse-model-01/protocol_model.py",
+      "977b1f7eb40e3c89f761eeb9fcce824703940c94b27749e5637b9f2509e7377d",
+      "01d72310c34bb1a4eb49fb04d8dd86436c4bca37981c1f7627e9aa9ec77d978a"
+    ],
+    "idempotency_key": "chain-a04f-revoke-finaluse-model-once-01",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 10,
+    "timeout_seconds": 120
+  },
+  "job_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"/home/qian-qi/chain-a04f-revoke-finaluse-model-01/protocol_model.py\",\n      \"977b1f7eb40e3c89f761eeb9fcce824703940c94b27749e5637b9f2509e7377d\",\n      \"01d72310c34bb1a4eb49fb04d8dd86436c4bca37981c1f7627e9aa9ec77d978a\"\n    ],\n    \"created_unix_ms\": 1796892535251,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a25f2429d3-10ced-2538\",\n    \"idempotency_key\": \"chain-a04f-revoke-finaluse-model-once-01\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a25f2429d3-10ced-2538\",\n    \"request_digest\": \"d4decf9de26287cf66a91488ffc506bc53c550aa0fb02f0705342f10e0e14a79\",\n    \"request_fingerprint\": 15338925657885411279,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a25f2429d3-10ced-2538\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a25f2429d3-10ced-2538\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

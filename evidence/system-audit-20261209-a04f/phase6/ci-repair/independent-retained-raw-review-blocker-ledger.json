@@ -1,0 +1,59 @@
+{
+  "schema": "trnm.ci.retained-raw-capture-independent-review.v1",
+  "reviewer": "blocker_ledger",
+  "status": "STATIC_REVIEW_NO_NEW_GATE_BYPASS_FOUND",
+  "base_commit": "73c7e2b51aecc8358dff733e2a75826e61c5da8b",
+  "source_files": {
+    "scripts/ci/check_repository.py": {
+      "bytes": 15960,
+      "sha256": "dd00c940b02a8553fcea7477f395d53e2d1f83172fe8484bc52fffe512a0cc92"
+    },
+    "scripts/ci/test_repository.py": {
+      "bytes": 19647,
+      "sha256": "312e48d4ce44a4c71b406ac49db47495758e7ae6e70686530f68e00b9b7f29db"
+    }
+  },
+  "diff": {
+    "bytes": 11358,
+    "sha256": "870c664b5b70a717d94e7fe841b0fa78eb1b8f37e97aede591681167005995bb"
+  },
+  "original_git_blob_checks": [
+    {
+      "path": "evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic.stdout.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/bep52-libtorrent-interop-20261207-7dca/attempt02-metadata-diagnostic-receipt.json",
+      "bytes": 1610,
+      "sha256": "ed66fdeac00d2a40c5e11f1bf7aa1046c97aa89ceeae487026b5268d32dde8f6",
+      "actual_exit_code": 1
+    }
+  ],
+  "findings": [
+    "exact full relative capture path only; no suffix/directory exception",
+    "mandatory capture and original receipt checked before directory walk, so absence cannot silently skip",
+    "contained rejects escaping paths and final/ancestor symlinks before resolve",
+    "size+1 bounded read plus full fixed SHA requires exact original raw bytes and failure receipt",
+    "JSON loader still rejects empty/nonfinite/duplicate-key/invalid-UTF8; new Invalid includes exact path",
+    "as_posix normalizes registry key comparison across path separators",
+    "formerly broad startswith exclusions replaced with exactly three existing files; similar-prefix JSON now checked",
+    "all other same-basename captures outside exact path remain strict JSON by direct set membership"
+  ],
+  "new_test_methods": {
+    "local_retained_capture_controls": 9,
+    "repository_walk_mutants": 3,
+    "similar_prefix_subcases_in_one_method": 3,
+    "methods_total": 12
+  },
+  "causal_test_review": [
+    "original positive pairs real historical stdout and exit1 receipt and separately proves load still rejects raw bytes",
+    "byte changes, missing stdout, missing receipt, rewritten success, two final symlinks and ancestor alias hit exact guard",
+    "repository mutants call actual check(root), then assert diagnostic names the intended changed file, preventing unrelated earlier failures from counting",
+    "similar-prefix mutant covers script checker, script test and inventory prefixes, with restoration in finally"
+  ],
+  "tests_executed_by_reviewer": 0,
+  "root_files_modified_by_reviewer": false,
+  "hosted_ci_green_claim": false,
+  "scope_limit": "static source review and actual immutable Git blob verification; parent owns test/CI execution"
+}

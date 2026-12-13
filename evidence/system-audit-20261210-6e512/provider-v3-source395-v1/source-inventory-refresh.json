@@ -1,0 +1,43 @@
+{
+  "status": "PASS_COMPLETE_ORIGINAL_INPUTS_AND_NEW_CONFIG_PATH_REFRESH",
+  "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f",
+  "original_inputs": 1837,
+  "new_input": "config/pon/pq-source-provider-candidate-v3.json",
+  "physical_inputs": 1838,
+  "commands": [
+    {
+      "label": "before",
+      "argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "cwd": "/dev/shm/trnm-provider-v3-source395-6e512-01/chain",
+      "exit_code": 1,
+      "elapsed_seconds": 0.11758483499579597
+    },
+    {
+      "label": "refresh",
+      "argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py"
+      ],
+      "cwd": "/dev/shm/trnm-provider-v3-source395-6e512-01/chain",
+      "exit_code": 0,
+      "elapsed_seconds": 0.09164129100099672
+    },
+    {
+      "label": "after",
+      "argv": [
+        "python3",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "cwd": "/dev/shm/trnm-provider-v3-source395-6e512-01/chain",
+      "exit_code": 0,
+      "elapsed_seconds": 0.11775610400218284
+    }
+  ],
+  "output_sha256": "3f1a74db16b88a717fe915ed51142868a959c1f9d2df972f29d63dd2dea3a656",
+  "native_code_executed": false
+}

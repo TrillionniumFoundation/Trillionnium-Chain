@@ -1,0 +1,35 @@
+{
+  "schema": "trnm-lossless-original-stdout-storage-v1",
+  "original_failed_job": "1a261045be5-10ced-5176",
+  "original_failure": "git diff --cached --check rejected original test output blank lines at EOF",
+  "raw_originals_edited": false,
+  "quality_gate_modified": false,
+  "encoding": "gzip with original bytes preserved",
+  "outputs": [
+    {
+      "original_path": "evidence/da-socket-portability-20261210/linux/normal-test-1.stdout",
+      "original_bytes": 255,
+      "original_sha256": "67f362033343487080caff02941a180ca002f0976a3182f65ecb28362c19ff35",
+      "gzip_path": "evidence/da-socket-portability-20261210/linux/normal-test-1.stdout.gz",
+      "gzip_bytes": 192,
+      "gzip_sha256": "f4239c7f5d29507e133dba5ed28805273b2983ddbe99ce0a3cb29617eb3aa9bf"
+    },
+    {
+      "original_path": "evidence/da-socket-portability-20261210/linux/normal-test-2.stdout",
+      "original_bytes": 256,
+      "original_sha256": "6b69e4588c82676591a70b98795c7b640fdc6223538a034a8c5027ae14c665cf",
+      "gzip_path": "evidence/da-socket-portability-20261210/linux/normal-test-2.stdout.gz",
+      "gzip_bytes": 194,
+      "gzip_sha256": "99f6db6f8cac514c94a9fe6b3e960c85e2532bee442423f040b229084b9eef0d"
+    },
+    {
+      "original_path": "evidence/da-socket-portability-20261210/linux/normal-test-3.stdout",
+      "original_bytes": 263,
+      "original_sha256": "0b45f79442504c693b4749783feab97b768b32821478a09d7712c7a5a74d76cc",
+      "gzip_path": "evidence/da-socket-portability-20261210/linux/normal-test-3.stdout.gz",
+      "gzip_bytes": 193,
+      "gzip_sha256": "e1daafe7b09080943b488ad4ee6afb66e85f10cd61b19cf2ffc2c80d063efd13"
+    }
+  ],
+  "reconciled_at_utc": "2026-12-10T17:36:15.310158+00:00"
+}

@@ -1,0 +1,17 @@
+{
+  "official_commit": "fc98aad550b2d562f5472cbbfe798156a8fabbe4",
+  "official_response_sha256": "dafbceb2899824a6f08cc233fd3e6cad8e57f14de064dc7851c072e92e02bbd6",
+  "method": "exact added lines from complete official new-file patches; no per-file blob field was returned",
+  "files": {
+    "scripts/ci/check_pq_source_provider_candidate_v3.py": {
+      "sha256": "b797c42470f39188f2a3d671c01aef9cc78e692b705e08966111a14c471d5078",
+      "bytes": 37165,
+      "computed_git_blob": "f15dcca882ea91822a6a925768bb0358410daf4d"
+    },
+    "scripts/ci/test_pq_source_provider_candidate_v3.py": {
+      "sha256": "58e9a636354d9d10ae9af3ca3ed114f7a72c1d64f118c28f76e963e61d4e9b3b",
+      "bytes": 8341,
+      "computed_git_blob": "efb784ccf2e7876a9f759276cfce9162e5537de6"
+    }
+  }
+}

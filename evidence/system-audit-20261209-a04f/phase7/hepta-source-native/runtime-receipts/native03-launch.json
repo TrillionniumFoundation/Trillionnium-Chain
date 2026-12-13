@@ -1,0 +1,32 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "/home/qian-qi/trnm-6e512-integration-inputs-01/run_native_bridge03.py"
+    ],
+    "created_unix_ms": 1796910657341,
+    "cwd": "/home/qian-qi/trnm-6e512-integration-bridge-01",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a26038af3d-10ced-41f9",
+    "idempotency_key": "trnm-6e512ffe-integration-native-contract-03",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a26038af3d-10ced-41f9",
+    "request_digest": "02852a834a46d8d6c442d982c33dfd72b68cfad496fd2fbac527afbdcea9beac",
+    "request_fingerprint": 181598103353612500,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a26038af3d-10ced-41f9"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a26038af3d-10ced-41f9"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,408 @@
+{
+  "schema": "trnm-strong-hash-optimization-readback-v1",
+  "qualification": "HOLD_NO_GO",
+  "baseline_raw_sha256": "24f2b6219da1fa913ff581237c1834e1150e06a968edb40a47692fc7da1bcef9",
+  "optimized_raw_sha256": "2ca34e5ff66261e954f53bb25f8883acac8969a9bc83988cfeb0bf8ffb6bee2b",
+  "reader_sha256": "8869611f6544414c8bb679fd0f87faf5807da9e8f6c80dbe3ea8dd4ffc112a92",
+  "baseline_observations": 12,
+  "optimized_observations": 12,
+  "fixed_profile_and_content_and_observer_identical": true,
+  "source_read_and_hash_credit_per_tuple_unchanged": true,
+  "cross_campaign_matched_tuple_ratios": [
+    {
+      "mode": "parallel_1_w64",
+      "n": 3,
+      "fully_validated_goodput_mib_s_optimized_over_baseline": {
+        "values": [
+          1.0107669783761817,
+          0.9955096878247199,
+          0.9888341833834242
+        ],
+        "median": 0.9955096878247199,
+        "range": [
+          0.9888341833834242,
+          1.0107669783761817
+        ]
+      },
+      "transfer_goodput_mib_s_optimized_over_baseline": {
+        "values": [
+          1.011023374182072,
+          0.9964271699600943,
+          0.9902895568314087
+        ],
+        "median": 0.9964271699600943,
+        "range": [
+          0.9902895568314087,
+          1.011023374182072
+        ]
+      },
+      "fully_validated_process_cpu_ns_optimized_over_baseline": {
+        "values": [
+          1.0242002435436544,
+          1.029584941547918,
+          1.0015457239963947
+        ],
+        "median": 1.0242002435436544,
+        "range": [
+          1.0015457239963947,
+          1.029584941547918
+        ]
+      },
+      "complete_transfer_process_cpu_ns_optimized_over_baseline": {
+        "values": [
+          1.0268351034361716,
+          1.028835556916029,
+          0.9956229183872876
+        ],
+        "median": 1.0268351034361716,
+        "range": [
+          0.9956229183872876,
+          1.028835556916029
+        ]
+      },
+      "client_fetch_thread_cpu_ns_optimized_over_baseline": {
+        "values": [
+          1.0557907831089983,
+          1.0262230258233673,
+          0.978573691976735
+        ],
+        "median": 1.0262230258233673,
+        "range": [
+          0.978573691976735,
+          1.0557907831089983
+        ]
+      }
+    },
+    {
+      "mode": "parallel_2_w64",
+      "n": 3,
+      "fully_validated_goodput_mib_s_optimized_over_baseline": {
+        "values": [
+          0.9747062473869612,
+          0.9911846038622298,
+          1.0008928831926387
+        ],
+        "median": 0.9911846038622298,
+        "range": [
+          0.9747062473869612,
+          1.0008928831926387
+        ]
+      },
+      "transfer_goodput_mib_s_optimized_over_baseline": {
+        "values": [
+          0.9740811456193469,
+          0.9916305892504527,
+          0.9978063795864712
+        ],
+        "median": 0.9916305892504527,
+        "range": [
+          0.9740811456193469,
+          0.9978063795864712
+        ]
+      },
+      "fully_validated_process_cpu_ns_optimized_over_baseline": {
+        "values": [
+          1.0617815313760082,
+          1.038981645261315,
+          1.0049679269954992
+        ],
+        "median": 1.038981645261315,
+        "range": [
+          1.0049679269954992,
+          1.0617815313760082
+        ]
+      },
+      "complete_transfer_process_cpu_ns_optimized_over_baseline": {
+        "values": [
+          1.0658836632025588,
+          1.040668846828422,
+          1.010363003656056
+        ],
+        "median": 1.040668846828422,
+        "range": [
+          1.010363003656056,
+          1.0658836632025588
+        ]
+      },
+      "client_fetch_thread_cpu_ns_optimized_over_baseline": {
+        "values": [
+          1.0398515759450988,
+          1.0303991757223498,
+          0.91940399614823
+        ],
+        "median": 1.0303991757223498,
+        "range": [
+          0.91940399614823,
+          1.0398515759450988
+        ]
+      }
+    },
+    {
+      "mode": "strong_parallel_1_w64",
+      "n": 3,
+      "fully_validated_goodput_mib_s_optimized_over_baseline": {
+        "values": [
+          1.0138629867131745,
+          1.017785666948569,
+          0.9908347764954932
+        ],
+        "median": 1.0138629867131745,
+        "range": [
+          0.9908347764954932,
+          1.017785666948569
+        ]
+      },
+      "transfer_goodput_mib_s_optimized_over_baseline": {
+        "values": [
+          1.0154838705585378,
+          1.0182288911937767,
+          0.9913834309572506
+        ],
+        "median": 1.0154838705585378,
+        "range": [
+          0.9913834309572506,
+          1.0182288911937767
+        ]
+      },
+      "fully_validated_process_cpu_ns_optimized_over_baseline": {
+        "values": [
+          0.9613652672528472,
+          0.967150695932932,
+          1.0340393710309588
+        ],
+        "median": 0.967150695932932,
+        "range": [
+          0.9613652672528472,
+          1.0340393710309588
+        ]
+      },
+      "complete_transfer_process_cpu_ns_optimized_over_baseline": {
+        "values": [
+          0.9551797098152813,
+          0.9648424089218302,
+          1.0343246908876587
+        ],
+        "median": 0.9648424089218302,
+        "range": [
+          0.9551797098152813,
+          1.0343246908876587
+        ]
+      },
+      "client_fetch_thread_cpu_ns_optimized_over_baseline": {
+        "values": [
+          0.9345913649265621,
+          0.910133321465676,
+          0.9954844104431304
+        ],
+        "median": 0.9345913649265621,
+        "range": [
+          0.910133321465676,
+          0.9954844104431304
+        ]
+      }
+    },
+    {
+      "mode": "strong_parallel_2_w64",
+      "n": 3,
+      "fully_validated_goodput_mib_s_optimized_over_baseline": {
+        "values": [
+          1.038345144314061,
+          1.0307714615645898,
+          1.0113180258761871
+        ],
+        "median": 1.0307714615645898,
+        "range": [
+          1.0113180258761871,
+          1.038345144314061
+        ]
+      },
+      "transfer_goodput_mib_s_optimized_over_baseline": {
+        "values": [
+          1.0404636296068852,
+          1.0311916332542812,
+          1.0115592189423412
+        ],
+        "median": 1.0311916332542812,
+        "range": [
+          1.0115592189423412,
+          1.0404636296068852
+        ]
+      },
+      "fully_validated_process_cpu_ns_optimized_over_baseline": {
+        "values": [
+          0.9795662144932515,
+          0.9885502559428112,
+          0.9847904910977655
+        ],
+        "median": 0.9847904910977655,
+        "range": [
+          0.9795662144932515,
+          0.9885502559428112
+        ]
+      },
+      "complete_transfer_process_cpu_ns_optimized_over_baseline": {
+        "values": [
+          0.9776823796950569,
+          0.9891934095532415,
+          0.9841962962724419
+        ],
+        "median": 0.9841962962724419,
+        "range": [
+          0.9776823796950569,
+          0.9891934095532415
+        ]
+      },
+      "client_fetch_thread_cpu_ns_optimized_over_baseline": {
+        "values": [
+          0.9303420298373949,
+          0.9338134142142402,
+          0.9221411881354686
+        ],
+        "median": 0.9303420298373949,
+        "range": [
+          0.9221411881354686,
+          0.9338134142142402
+        ]
+      }
+    }
+  ],
+  "normalized_within_campaign_strong_old_ratios": [
+    {
+      "peers": 1,
+      "n": 3,
+      "definition": "(strong/old within optimized campaign) / (strong/old within baseline campaign)",
+      "fully_validated_goodput_mib_s_normalized_ratio": {
+        "values": [
+          1.0030630287724345,
+          1.0223764563984548,
+          1.0020231836092315
+        ],
+        "median": 1.0030630287724345,
+        "range": [
+          1.0020231836092315,
+          1.0223764563984548
+        ]
+      },
+      "transfer_goodput_mib_s_normalized_ratio": {
+        "values": [
+          1.004411862762396,
+          1.0218798943775844,
+          1.0011046002841248
+        ],
+        "median": 1.004411862762396,
+        "range": [
+          1.0011046002841248,
+          1.0218798943775844
+        ]
+      },
+      "fully_validated_process_cpu_ns_normalized_ratio": {
+        "values": [
+          0.938649715534725,
+          0.9393597914115569,
+          1.032443498340652
+        ],
+        "median": 0.9393597914115569,
+        "range": [
+          0.938649715534725,
+          1.032443498340652
+        ]
+      },
+      "complete_transfer_process_cpu_ns_normalized_ratio": {
+        "values": [
+          0.9302172341195731,
+          0.9378004117722947,
+          1.0388719180581543
+        ],
+        "median": 0.9378004117722947,
+        "range": [
+          0.9302172341195731,
+          1.0388719180581543
+        ]
+      },
+      "client_fetch_thread_cpu_ns_normalized_ratio": {
+        "values": [
+          0.8852050802853771,
+          0.8868767300708836,
+          1.017280986199655
+        ],
+        "median": 0.8868767300708836,
+        "range": [
+          0.8852050802853771,
+          1.017280986199655
+        ]
+      }
+    },
+    {
+      "peers": 2,
+      "n": 3,
+      "definition": "(strong/old within optimized campaign) / (strong/old within baseline campaign)",
+      "fully_validated_goodput_mib_s_normalized_ratio": {
+        "values": [
+          1.0652903344958606,
+          1.039938935237802,
+          1.0104158425527958
+        ],
+        "median": 1.039938935237802,
+        "range": [
+          1.0104158425527958,
+          1.0652903344958606
+        ]
+      },
+      "transfer_goodput_mib_s_normalized_ratio": {
+        "values": [
+          1.0681488234179202,
+          1.0398949411531684,
+          1.013783074188772
+        ],
+        "median": 1.0398949411531684,
+        "range": [
+          1.013783074188772,
+          1.0681488234179202
+        ]
+      },
+      "fully_validated_process_cpu_ns_normalized_ratio": {
+        "values": [
+          0.9225685186139845,
+          0.9514607504872525,
+          0.9799223086073432
+        ],
+        "median": 0.9514607504872525,
+        "range": [
+          0.9225685186139845,
+          0.9799223086073432
+        ]
+      },
+      "complete_transfer_process_cpu_ns_normalized_ratio": {
+        "values": [
+          0.9172505531771713,
+          0.9505361984919038,
+          0.9741016770319891
+        ],
+        "median": 0.9505361984919038,
+        "range": [
+          0.9172505531771713,
+          0.9741016770319891
+        ]
+      },
+      "client_fetch_thread_cpu_ns_normalized_ratio": {
+        "values": [
+          0.8946873297680267,
+          0.906263743427008,
+          1.0029771373614926
+        ],
+        "median": 0.906263743427008,
+        "range": [
+          0.8946873297680267,
+          1.0029771373614926
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "two temporally separate completed campaigns",
+    "not randomized cross-campaign causal evidence",
+    "three observations per mode; no p99/CI/SLA qualification",
+    "same-host synthetic member; no WAN/full-model claim",
+    "all old/strong complete payload and resource checks retained; no source credits lowered"
+  ]
+}

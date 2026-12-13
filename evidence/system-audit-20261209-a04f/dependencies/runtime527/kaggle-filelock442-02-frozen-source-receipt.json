@@ -1,0 +1,35 @@
+{
+  "request_id": "trnm-a04fb8df-kaggle-filelock442-02",
+  "provider": "kaggle",
+  "account": "qiqian",
+  "private": true,
+  "internet": true,
+  "maximum_wall_seconds": 600,
+  "source_bytes": 135992,
+  "source_sha256": "abb24d6dc7eeb2ff3aaae38b7c27cd2e8d559fca2897b63d15f57296c27fde54",
+  "capsule_sha256": "e0908316794fe3d0d024fc91c92d6aac5cd286ca586c76eb0821412d78133eed",
+  "harness_sha256": "6fd63d50a0724bbd323c3540ac87ec86872f06c49bec262d14ad7c3c72eeaf89",
+  "original_test_and_lock_capsule_unchanged": true,
+  "model_wheel_count": 31,
+  "model_wheel_bytes": 242104054,
+  "extra_installer_pip_wheel_bytes": 1950951,
+  "total_wheel_bytes": 244055005,
+  "adaptation_scope": "private installer bootstrap; does not establish original failure cause",
+  "source_execution": "NOT_RUN",
+  "compatibility_acceptance": {
+    "child_exit_code": 0,
+    "tests_run": 9,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "exact_versions": true,
+    "lock_hashes_verified": true
+  },
+  "collector_completion_is_not_test_success": true,
+  "qualification": false,
+  "artifacts": [
+    "filelock442-environment.json",
+    "filelock442-summary.json",
+    "filelock442-evidence.json"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "trnm.revoke-finaluse-evidence-publish-manifest.v1",
+  "base": "audit/integration/phase6/revoke-model01",
+  "files": [
+    {
+      "path": "LOCAL_EVIDENCE_CHECK.json",
+      "bytes": 534,
+      "sha256": "1edc9b6ce66342f8ca7487b5f0043d52fcc71870fb20312009df1ca858438922"
+    },
+    {
+      "path": "PROTOCOL_CONTRACT_AND_RESULT_ZH.md",
+      "bytes": 10662,
+      "sha256": "e58b02a9aeeef0f5df2832b1d7ef511cd6564d9f08e5511593acc98bd86e8845"
+    },
+    {
+      "path": "RUN_STARTED.json",
+      "bytes": 283,
+      "sha256": "c4fa339418698a4288ea3474fc24c8e5ae2ad1545d756e0a49749028f0091b14"
+    },
+    {
+      "path": "download-receipt.json",
+      "bytes": 641,
+      "sha256": "4fdccd09e91e39a2dd3c9f8782f34eab5b36c0425dc7eeccde41c1072095c012"
+    },
+    {
+      "path": "failed-monitoring.json",
+      "bytes": 750,
+      "sha256": "622141b11a22be95be0dc8ddce70ff41451be492f01c86a3c954334847f7e6ea"
+    },
+    {
+      "path": "model-plan.json",
+      "bytes": 2961,
+      "sha256": "01d72310c34bb1a4eb49fb04d8dd86436c4bca37981c1f7627e9aa9ec77d978a"
+    },
+    {
+      "path": "protocol_model.py",
+      "bytes": 34541,
+      "sha256": "977b1f7eb40e3c89f761eeb9fcce824703940c94b27749e5637b9f2509e7377d"
+    },
+    {
+      "path": "result.json",
+      "bytes": 50901,
+      "sha256": "14cbb22eb7633c0d371bc7073e20856b04d7122c532b96a00a3e290ee5f2fc7c"
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stdout.log",
+      "bytes": 1235,
+      "sha256": "d527ac88cd10e74cbd74d537584bd21699ee766614fc1e9baefd2fbd1defbef4"
+    },
+    {
+      "path": "terminal-process-read.json",
+      "bytes": 4559,
+      "sha256": "8d18f7e53359cea873669f0e1e01ed4471dfe1353a574d6dd270545becec8e7c"
+    },
+    {
+      "path": "terminal-process-status.json",
+      "bytes": 1013,
+      "sha256": "b430b247443c38b4b6ee9f6e2942cee596f4d5eb1b3cce8446f0ee410ebfc5e7"
+    },
+    {
+      "path": "transport-and-start.json",
+      "bytes": 5675,
+      "sha256": "eade045a06898f20c10be3671ea1ad114c3dac434180a7e5c96b286031c49a2c"
+    }
+  ],
+  "total_bytes": 113755,
+  "source_ref": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "scope": "finite protocol and new isolated SQLite journals only; no Hepta implementation or FinalUse closure",
+  "remote_raw_databases_retained": true,
+  "remote_database_row_dumps_complete_in_result": true
+}

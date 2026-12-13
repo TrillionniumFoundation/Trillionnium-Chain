@@ -1,0 +1,22 @@
+{
+  "schema": "trnm.integration.bridge-prepare.v1",
+  "status": "PREPARATION_FAILED",
+  "phase": "offline_lock_resolution",
+  "chain_commit": "da605300b1c8c6810b27805236e3aedb00a3c519",
+  "hepta_commit": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+  "source_scope": "unchanged fixed Chain workspace and required real Hepta workspace/dependency projection plus original bridge candidate; no whole Git-tree claim",
+  "tests_planned": 22,
+  "tests_executed": 0,
+  "production_activation": false,
+  "final_use_authority": false,
+  "network_downloads": false,
+  "error": "RuntimeError('offline-lock-resolution failed; original stderr/receipt retained')",
+  "failure_phase": "offline_lock_resolution",
+  "source_readback": {
+    "status": "PASS_EXACT_OR_PERMITTED_FORMAT_PATHS",
+    "attempted_files": 2058,
+    "unexpected_changes": [],
+    "formatting_changes": [],
+    "errors": {}
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5885,
+      "sha256": "2ab7e289839e394bb63375303c81ae7e060443c2cd21978e02dc72be0564afd8"
+    },
+    {
+      "path": "TRANSPORT_RESULT.json",
+      "bytes": 346,
+      "sha256": "33e5d1aa386a9012aed8593bbc0a46d1d5e3b4108ae45620a61e424efb5e8177"
+    },
+    {
+      "path": "VERIFY.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "VERIFY.stdout",
+      "bytes": 1771,
+      "sha256": "6ba0bc2b3e7f65de43a7b23ed5dc161bcc8463b40336d93d536e12b69dd9d22b"
+    },
+    {
+      "path": "VERIFY_EXECUTION.json",
+      "bytes": 812,
+      "sha256": "601bb290fc6660c215c633889b926088c23ae235cf96d54c5108067abc67c5c4"
+    },
+    {
+      "path": "macos-candidate01-failure-originals.json",
+      "bytes": 7201,
+      "sha256": "ee7971649fc037c0fadd2456e013c3844d1ee75dd54fb5c3e510753f4d343c9d"
+    },
+    {
+      "path": "macos-candidate01-start-original.json",
+      "bytes": 1562,
+      "sha256": "bf36462b0ad97e437d180fc7a70722d6fb06720a86d54f8a27ddc4af554516ec"
+    },
+    {
+      "path": "macos-export01-start-original.json",
+      "bytes": 1549,
+      "sha256": "a28b6106594b51ed78c42bed0a0f2eed24ac45895a062e104cda0ea919506180"
+    },
+    {
+      "path": "macos-export01-terminal-originals.json",
+      "bytes": 9246,
+      "sha256": "1b58d19673c3b0e4c679aad2b206c5a55d12b5db1de7828ef36f3c32390009fa"
+    },
+    {
+      "path": "macos-native03-start-original.json",
+      "bytes": 1557,
+      "sha256": "b468ab8253c9894d5580453359074b224ab8205fd43ac32a5acdc2e56f9e99f3"
+    },
+    {
+      "path": "macos-native03-terminal-originals.json",
+      "bytes": 26225,
+      "sha256": "61fae4a4d60bb8b0fc25cd110ee9c899f08287b783ab63d9497e25df86ea2e2a"
+    },
+    {
+      "path": "macos-package01-start-original.json",
+      "bytes": 1561,
+      "sha256": "7b908fdee8f41b5fb692b46c8ab9edbdeddfadce0412a3d2c668b8cb26d11662"
+    },
+    {
+      "path": "macos-repack02-start-original.json",
+      "bytes": 2993,
+      "sha256": "13ab014dc682bbb5b84ceacf0440c6e797f82801e96d6b6bc6cdf8d33db92e03"
+    },
+    {
+      "path": "macos-source02-start-original.json",
+      "bytes": 1564,
+      "sha256": "d9c787b0cdec30f59fb7861a63821ee64f6d5191c06982494d28d1650cc0fcad"
+    },
+    {
+      "path": "macos-source02-terminal-originals.json",
+      "bytes": 3762,
+      "sha256": "3a86d7b8e7503e3be71cfd96098798bcbe037cd09a667f5dac2d5bc896808cc9"
+    },
+    {
+      "path": "original-evidence-cas.tar.xz",
+      "bytes": 1604016,
+      "sha256": "fe92c41de999184598ebdf07bc12bbead1c472b8ead925d89eeffcf93f37935c"
+    },
+    {
+      "path": "verify_original_evidence.py",
+      "bytes": 5460,
+      "sha256": "08413ec7fc02433ae6c7fd655a27e935248a06d56c2e2f18a205c7750a39c159"
+    },
+    {
+      "path": "xz-package-and-linux-prepare-originals.json",
+      "bytes": 4931,
+      "sha256": "6d6eff97c2927c6099173628f55bd3d1a3e4fc98805fdfe65420a393230834c8"
+    }
+  ],
+  "qualification": false,
+  "source_commit": "3950844bab5c0347de0d456c03476f895a7c266f"
+}

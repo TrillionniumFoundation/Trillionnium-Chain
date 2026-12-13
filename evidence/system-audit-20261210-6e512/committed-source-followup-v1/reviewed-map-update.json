@@ -1,0 +1,35 @@
+{
+  "schema": "trnm-reviewed-current-source-map-followup-v1",
+  "changed_source_paths": [
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md"
+  ],
+  "old_map_sha256": "9cd5dafbb5b73e3a9f5725ef68c41879ebc182b79b04ef07586454a4e31641cc",
+  "new_map_sha256": "6a10c0d170d1a1484c831add6415f32d75d17bc0bbb17355877f16298d1b3479",
+  "new_replacement_paths": [
+    "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md"
+  ],
+  "frozen_inputs_changed": false,
+  "qualification_changed": false,
+  "reason": "reviewed storage documentation was omitted from the current replacement roster; retain earlier filesystem-only result with its original non-revision-bound scope",
+  "old_mapping": {
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "current_git_blob": "570cecede49cb12c72f58f68caa60a26137803a3",
+      "current_sha256": "59f1f148c43653a7fc8f57c2c5976190aac29611bfe8e01cc87b3573eceb515a",
+      "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432"
+    },
+    "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md": null
+  },
+  "new_mapping": {
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "frozen_git_blob": "a80c2c3157f6c55e7e9583d4f71ae7b5abe72432",
+      "current_git_blob": "a68bb609d4e8d253aefb46aeae04a25dd9763efe",
+      "current_sha256": "c202bdc3d0c83a4925e45faec15b90d1ec73821f166805cc0081460716838d5d"
+    },
+    "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md": {
+      "frozen_git_blob": "edd0f3942e798f20fd78474f451b28147adce191",
+      "current_git_blob": "53ca510a1ea63a615ad05812d00507e3a7c04bfd",
+      "current_sha256": "61aff4d203cc21ac38a239f9c98246b101a6fb0961d85afac8f067d1d7c00c32"
+    }
+  }
+}

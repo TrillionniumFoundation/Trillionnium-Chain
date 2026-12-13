@@ -2,6 +2,39 @@ name: PoN branch encoding exact-source acceptance
 on:
   pull_request:
     paths:
+      - evidence/system-audit-20261210-ccee9c/serde-provider-v4-current-v1/**
+      - evidence/system-audit-20261210-6e512/provider-v4-source33e8-v1/**
+      - config/pon/cpq1-metadata-current-v1.json
+      - scripts/ci/cpq1_metadata_current_v1.py
+      - scripts/ci/test_cpq1_metadata_current_v1.py
+      - trillionnium/Cargo.lock
+      - trillionnium/Cargo.toml
+      - trillionnium/crates/trnm-audit-events/Cargo.toml
+      - trillionnium/crates/trnm-bench/Cargo.toml
+      - trillionnium/crates/trnm-checkpoint-store/Cargo.toml
+      - trillionnium/crates/trnm-checkpoint-types/Cargo.toml
+      - trillionnium/crates/trnm-control-plane/Cargo.toml
+      - trillionnium/crates/trnm-crypto-primitives/Cargo.toml
+      - trillionnium/crates/trnm-data-availability/Cargo.toml
+      - trillionnium/crates/trnm-escrow-vault/Cargo.toml
+      - trillionnium/crates/trnm-executor/Cargo.toml
+      - trillionnium/crates/trnm-governance-guard/Cargo.toml
+      - trillionnium/crates/trnm-mempool/Cargo.toml
+      - trillionnium/crates/trnm-mvcc-fee/Cargo.toml
+      - trillionnium/crates/trnm-oracle/Cargo.toml
+      - trillionnium/crates/trnm-peer-lease/Cargo.toml
+      - trillionnium/crates/trnm-pon-node/Cargo.toml
+      - trillionnium/crates/trnm-protocol/Cargo.toml
+      - trillionnium/crates/trnm-release-bundle/Cargo.toml
+      - trillionnium/crates/trnm-research-protocol/Cargo.toml
+      - trillionnium/crates/trnm-service-settlement/Cargo.toml
+      - trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml
+      - trillionnium/crates/trnm-state-import/Cargo.toml
+      - trillionnium/crates/trnm-task-kernel/Cargo.toml
+      - trillionnium/crates/trnm-transport/Cargo.toml
+      - trillionnium/crates/trnm-types/Cargo.toml
+      - trillionnium/crates/trnm-verification-profiles/Cargo.toml
+      - trillionnium/crates/trnm-worker-agent/Cargo.toml
       - trillionnium/crates/trnm-protocol/src/pon_wire.rs
       - trillionnium/crates/trnm-pon-node/src/consensus.rs
       - trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs
@@ -15,6 +48,57 @@ on:
       - scripts/ci/test_branch_migration_count.py
       - evidence/branch-migration-count-20261106/**
       - .github/workflows/pon-branch-encoding-acceptance.yml
+      - .github/workflows/cpq1-full-content.yml
+      - .github/workflows/pon-baseline-diagnostic-readback.yml
+      - .github/workflows/pon-legacy-reorg-cost-20261104.yml
+      - .github/workflows/pon-original-workspace-large-state-cpu.yml
+      - .github/workflows/pon-pq-provider-interop-v4.yml
+      - .github/workflows/pon-pq-system-continuation.yml
+      - .github/workflows/pon-recent-batch-acceptance.yml
+      - .github/workflows/pon-throughput-evidence.yml
+      - .github/workflows/pon-w1-work-security.yml
+      - .github/workflows/trnm-required-baseline.yml
+      - config/pon/cpq1-orchestration-v3.json
+      - config/pon/cpq1-orchestration-v4.json
+      - config/pon/cpq1-provider-current-gate-v2.json
+      - config/pon/pq-corpus-current-source-v2.json
+      - config/pon/pq-cross-branch-corpus-v1.json
+      - config/pon/pq-source-provider-candidate-v4.json
+      - scripts/ci/check_cpq1_provider_interop_v4.py
+      - scripts/ci/check_cpq1_shards_v3.py
+      - scripts/ci/check_cpq1_shards_v4.py
+      - scripts/ci/check_pq_research_integration.py
+      - scripts/ci/check_pq_source_provider_candidate_v4.py
+      - scripts/ci/cpq1_ci_migration_v2.py
+      - scripts/ci/cpq1_ci_migration_v3.py
+      - scripts/ci/cpq1_ci_migration_v4.py
+      - scripts/ci/cpq1_current_gate.py
+      - scripts/ci/cpq1_historical_controls_worker_v4.py
+      - scripts/ci/cpq1_provider_current_gate_v2.py
+      - scripts/ci/cpq1_provider_current_gate_v3.py
+      - scripts/ci/cpq1_provider_current_gate_v4.py
+      - scripts/ci/observe_cpq1_interop_binaries_v4.py
+      - scripts/ci/pinned_native_process.py
+      - scripts/ci/pq_corpus_current_v2.py
+      - scripts/ci/pq_provider_current_ci_v4.py
+      - scripts/ci/pq_provider_wiring_3510_v1.py
+      - scripts/ci/pq_source_reader.py
+      - scripts/ci/prepare_pq_provider.sh
+      - scripts/ci/prepare_pq_provider_3510_v1.sh
+      - scripts/ci/record_pq_native_command.py
+      - scripts/ci/run_cpq1_historical_controls_v4.py
+      - scripts/ci/run_cpq1_provider_interop_v4.py
+      - scripts/ci/run_cpq1_shard_v3.py
+      - scripts/ci/run_cpq1_shard_v4.py
+      - scripts/ci/test_cpq1_current_gate.py
+      - scripts/ci/test_cpq1_provider_current_gate_v2.py
+      - scripts/ci/test_cpq1_shards_v3.py
+      - scripts/ci/test_cpq1_shards_v4.py
+      - scripts/ci/test_pq_provider_ci.py
+      - scripts/ci/test_pq_provider_current_ci_v4.py
+      - scripts/ci/verify_ci_source.py
+      - trillionnium/crates/trnm-crypto-primitives/tests/pq_openssl_native.rs
+      - trillionnium/crates/trnm-crypto-primitives/tests/pq_root_v3_native.rs
 permissions:
   contents: read
 jobs:
@@ -63,13 +147,13 @@ jobs:
           bash scripts/project-preflight.sh --audit
       - name: Install pinned native compiler and lint tools
         run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
-      - name: Prepare pinned OpenSSL 3.5.9 PQ provider
+      - name: Prepare pinned OpenSSL 3.5.10 PQ provider
         id: pq_provider
         shell: bash
         run: |
           set -euo pipefail
           export TRNM_CI_RECEIPT_DIR="$OUT"
-          bash scripts/ci/prepare_pq_provider.sh
+          bash scripts/ci/prepare_pq_provider_3510_v1.sh
       - name: Check committed formatting without rewriting source
         shell: bash
         run: |

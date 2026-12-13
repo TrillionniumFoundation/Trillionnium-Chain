@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "packages": 106,
+  "local_packages": {
+    "codex-hepta-learning-artifacts": "/home/qian-qi/trnm-6e512-integration-bridge-01/hepta-private-ci/codex-rs/hepta-learning-artifacts/Cargo.toml",
+    "codex-hepta-types": "/home/qian-qi/trnm-6e512-integration-bridge-01/hepta-private-ci/codex-rs/hepta-types/Cargo.toml",
+    "curve25519-dalek": "/home/qian-qi/trnm-6e512-integration-bridge-01/hepta-private-ci/codex-rs/third_party/curve25519-dalek-4.1.3/Cargo.toml",
+    "trnm-crypto-primitives": "/home/qian-qi/trnm-6e512-integration-bridge-01/checkout/trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+    "trnm-data-availability": "/home/qian-qi/trnm-6e512-integration-bridge-01/checkout/trillionnium/crates/trnm-data-availability/Cargo.toml",
+    "trnm-hepta-selected-cell-source-v1": "/home/qian-qi/trnm-6e512-integration-bridge-01/checkout/integrations/hepta-selected-cell-source-v1/Cargo.toml",
+    "trnm-protocol": "/home/qian-qi/trnm-6e512-integration-bridge-01/checkout/trillionnium/crates/trnm-protocol/Cargo.toml"
+  },
+  "no_mocks": true
+}

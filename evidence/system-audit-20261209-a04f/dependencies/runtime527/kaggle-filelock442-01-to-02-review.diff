@@ -1,0 +1,128 @@
+--- Kaggle01-child
++++ Kaggle02-child
+@@ -13,6 +13,7 @@
+ import subprocess
+ import sys
+ import time
++import urllib.request
+ 
+ ROOT=Path(os.environ['TRNM_DEPENDENCY_PRIVATE_ROOT'])
+ START=time.monotonic()
+@@ -62,8 +63,29 @@
+                TOKENIZERS_PARALLELISM='false',TMPDIR=str(ROOT/'tmp'),
+                TRNM_ACTUAL_DECODER_TENSOR_TESTS='1')
+     try:
+-        run('venv-create',[sys.executable,'-m','venv',str(ROOT/'venv')],env,60)
++        run('venv-create',[sys.executable,'-m','venv','--without-pip',str(ROOT/'venv')],env,60)
+         py=str(ROOT/'venv/bin/python')
++        # Explicit private installer adaptation. It is not a claim about the
++        # inaccessible child failure in Kaggle request 01.
++        bootstrap = dict(version='26.3', bytes=1950951,
++            sha256='f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13',
++            url='https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl')
++        before=time.monotonic()
++        with urllib.request.urlopen(bootstrap['url'], timeout=30) as response:
++            payload=response.read(bootstrap['bytes']+1)
++        if len(payload)!=bootstrap['bytes'] or hashlib.sha256(payload).hexdigest()!=bootstrap['sha256']:
++            raise RuntimeError('pinned pip bootstrap payload mismatch')
++        wheel=ROOT/'pip-26.3-py3-none-any.whl';wheel.write_bytes(payload)
++        store('bootstrap-payload.json',dict(bootstrap,payload_hash_verified=True,download_seconds=time.monotonic()-before))
++        requirement=ROOT/'pip-bootstrap-requirements.txt'
++        requirement.write_text('pip @ '+wheel.as_uri()+' --hash=sha256:'+bootstrap['sha256']+'\n')
++        bootstrap_code='import sys,runpy;sys.path.insert(0,sys.argv.pop(1));runpy.run_module("pip",run_name="__main__")'
++        run('pip-bootstrap',[py,'-I','-c',bootstrap_code,str(wheel),'--isolated','install',
++            '--disable-pip-version-check','--no-index','--no-deps','--only-binary=:all:',
++            '--require-hashes','--report',str(ROOT/'evidence/bootstrap-install-report.json'),
++            '-r',str(requirement)],env,60)
++        run('pip-bootstrap-version',[py,'-I','-c',
++            'import importlib.metadata as m;v=m.version("pip");print(v);assert v=="26.3"'],env,15)
+         run('pip-install',[py,'-m','pip','--isolated','install','--disable-pip-version-check',
+             '--index-url','https://pypi.org/simple','--only-binary=:all:','--require-hashes','--no-cache-dir',
+             '--report',str(ROOT/'evidence/install-report.json'),
+--- Kaggle01-template
++++ Kaggle02-template
+@@ -17,14 +17,14 @@
+ import tempfile
+ import time
+ 
+-REQUEST='trnm-a04fb8df-kaggle-filelock442-01'
++REQUEST='trnm-a04fb8df-kaggle-filelock442-02'
+ CAPSULE_B64='__CAPSULE_GZIP_BASE64__'
+ CAPSULE_SHA='__CAPSULE_SHA256__'
+ HARNESS_B64='__HARNESS_GZIP_BASE64__'
+ HARNESS_SHA='__HARNESS_SHA256__'
+ START=time.monotonic()
+ OUT=Path.cwd()
+-BUDGET={'wheel_bytes':242104054,'wheel_count':31,'disk_bytes':2*1024**3,
++BUDGET={'wheel_bytes':242104054,'wheel_count':31,'pip_bootstrap_bytes':1950951,'total_wheel_bytes':244055005,'disk_bytes':2*1024**3,
+         'child_process_group_rss_bytes':2*1024**3,'maximum_wall_seconds':600,'threads':1,
+         'pretrained_weight_bytes':0,'interpreter_install_allowed':False}
+ 
+@@ -59,10 +59,10 @@
+         'task_python':sys.version,'task_executable':sys.executable,'cpu_count':os.cpu_count(),
+         'disk_free_bytes':shutil.disk_usage('/tmp').free,'budget':BUDGET,'candidates':[],
+         'private_notebook_expected_from_dispatcher':True,'internet_requested_for_hash_locked_wheels':True}
+-    summary={'schema':'trnm-kaggle-filelock442-normal-compatibility-v1','request_id':REQUEST,
++    summary={'schema':'trnm-kaggle-filelock442-normal-compatibility-v2','request_id':REQUEST,
+         'status':'NOT_RUN','reason':None,'actual_test_count':0,'qualification':False,
+         'original_campaign_executed':False,'pretrained_weights_downloaded':False,
+-        'frozen_capsule_sha256':CAPSULE_SHA,'frozen_harness_sha256':HARNESS_SHA,'budget':BUDGET}
++        'collector_completion_is_not_test_success':True,'frozen_capsule_sha256':CAPSULE_SHA,'frozen_harness_sha256':HARNESS_SHA,'budget':BUDGET}
+     artifacts={}; private=None; proc=None
+     try:
+         candidates=[sys.executable,shutil.which('python3.12'),'/opt/conda/bin/python3.12',
+@@ -117,17 +117,29 @@
+         artifacts['task.stdout']=(private/'task.stdout').read_bytes()
+         artifacts['task.stderr']=(private/'task.stderr').read_bytes()
+         test=artifacts.get('evidence/tests-summary.json')
+-        if test:summary['actual_test_count']=json.loads(test)['tests_run']
++        test_result=json.loads(test) if test else {}
++        if test:summary['actual_test_count']=test_result['tests_run']
+         run=artifacts.get('evidence/run-summary.json')
+         result=json.loads(run) if run else {}
+         summary['status']='PASS' if (proc.returncode==0 and summary['actual_test_count']==9 and
+-            result.get('status')=='PASS' and result.get('within_disk_budget') is True and limit_reason is None) else 'FAIL'
++            test_result.get('skipped')==0 and test_result.get('errors')==0 and test_result.get('failures')==0 and
++            test_result.get('was_successful') is True and result.get('status')=='PASS' and
++            result.get('within_disk_budget') is True and limit_reason is None) else 'FAIL'
+         return 0 if summary['status']=='PASS' else 1
+     except Exception as error:
+         summary.update(status='FAIL',reason=type(error).__name__+': '+str(error))
+         if proc is not None:stop_owned(proc)
+         return 1
+     finally:
++        # Even a failed native step is an observation whose complete evidence
++        # must survive the provider's COMPLETE-only artifact publication route.
++        if private is not None:
++            for path in sorted((private/'run/evidence').glob('*')):
++                if path.is_file():artifacts['evidence/'+path.name]=path.read_bytes()
++            for name in ['task.stdout','task.stderr']:
++                path=private/name
++                if path.is_file():artifacts[name]=path.read_bytes()
++        summary['compatibility_passed']=(summary['status']=='PASS')
+         summary['elapsed_seconds']=time.monotonic()-START
+         environment['task_scope']='exact old CPU dependency lock with filelock442; seven actual tiny controls plus two normal PEFT/Hub controls'
+         bundle={'schema':'trnm-filelock442-raw-evidence-bundle-v1','summary':summary,'environment':environment,
+@@ -136,6 +148,21 @@
+         (OUT/'filelock442-environment.json').write_text(json.dumps(environment,sort_keys=True,indent=2)+'\n')
+         (OUT/'filelock442-summary.json').write_text(json.dumps(summary,sort_keys=True,indent=2)+'\n')
+         (OUT/'filelock442-evidence.json').write_text(json.dumps(bundle,sort_keys=True)+'\n')
++        print(json.dumps({'environment_observation':environment},sort_keys=True),flush=True)
++        for name in ['evidence/steps.json','evidence/failure.json']:
++            if name in artifacts:
++                print(json.dumps({'diagnostic_file':name,'sha256':digest(artifacts[name]),
++                    'data':json.loads(artifacts[name])},sort_keys=True),flush=True)
++        for name,raw in sorted(artifacts.items()):
++            if name.endswith(('.stdout','.stderr')) and raw:
++                print(json.dumps({'diagnostic_stream':name,'total_bytes':len(raw),'sha256':digest(raw),
++                    'tail_only':len(raw)>8000,'text':raw[-8000:].decode('utf-8',errors='replace')},sort_keys=True),flush=True)
+         print(json.dumps(summary,sort_keys=True),flush=True)
+ 
+-if __name__=='__main__':raise SystemExit(main())
++if __name__=='__main__':
++    compatibility_exit=main()
++    # Exit zero only means the evidence collector finished. The child exit,
++    # exact environment and every failed/skipped test remain in the artifacts.
++    # Downstream acceptance must require compatibility_passed=true plus 9/0/0/0.
++    print(json.dumps({'collector_completed':True,'compatibility_exit':compatibility_exit,
++                      'compatibility_passed':compatibility_exit==0,'qualification':False}),flush=True)

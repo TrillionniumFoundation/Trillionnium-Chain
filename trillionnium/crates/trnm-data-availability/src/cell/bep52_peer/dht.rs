@@ -5,12 +5,32 @@
 use std::net::{Ipv4Addr, SocketAddrV4, UdpSocket};
 
 use super::*;
+use crate::cell::CellBep52StorageBindingV2;
 
 mod lookup;
 pub use lookup::{
-    lookup_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtLookupReportV1,
-    CellBep52DhtLookupStopV1,
+    lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers_v2,
+    CellBep52DhtEndpointPolicyV1, CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1,
 };
+
+// Only the two already-validated binding types can enter the shared query
+// engine. A discovered raw infohash never becomes an independently pinned
+// binding, and this private trait does not widen either public profile.
+trait PinnedDhtBinding {
+    fn dht_info_hash(&self) -> CellDigestV1;
+}
+
+impl PinnedDhtBinding for CellBep52BindingV1 {
+    fn dht_info_hash(&self) -> CellDigestV1 {
+        self.info_hash()
+    }
+}
+
+impl PinnedDhtBinding for CellBep52StorageBindingV2 {
+    fn dht_info_hash(&self) -> CellDigestV1 {
+        self.info_hash()
+    }
+}
 
 pub const MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1: usize = 1_200;
 // A full IPv4 UDP payload fits, even when it violates the admitted 1200-byte
@@ -46,6 +66,30 @@ pub struct CellBep52DhtHintsV1 {
 /// A lookup exposes the truncated content identifier to that queried endpoint.
 pub fn query_cell_bep52_dht_peers(
     binding: &CellBep52BindingV1,
+    bootstrap: SocketAddrV4,
+    node_id: [u8; 20],
+    transaction_id: [u8; 8],
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52DhtHintsV1> {
+    query_binding(binding, bootstrap, node_id, transaction_id, session)
+}
+
+/// Explicit storage-piece V2 discovery. Uses the CBM2 binding's full infohash
+/// as the owner's lookup context and its 20-byte BEP5 prefix on the wire.
+/// The hints grant no content or execution authority; the later V2 TCP fetch
+/// must verify the same independent CBM2/TCM1 pins under this same session.
+pub fn query_cell_bep52_storage_dht_peers_v2(
+    binding: &CellBep52StorageBindingV2,
+    bootstrap: SocketAddrV4,
+    node_id: [u8; 20],
+    transaction_id: [u8; 8],
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52DhtHintsV1> {
+    query_binding(binding, bootstrap, node_id, transaction_id, session)
+}
+
+fn query_binding(
+    binding: &impl PinnedDhtBinding,
     bootstrap: SocketAddrV4,
     node_id: [u8; 20],
     transaction_id: [u8; 8],
@@ -98,11 +142,15 @@ pub fn query_cell_bep52_dht_peers(
     result
 }
 
-fn query_bytes(binding: &CellBep52BindingV1, node_id: [u8; 20], transaction: [u8; 8]) -> Vec<u8> {
+fn query_bytes(
+    binding: &impl PinnedDhtBinding,
+    node_id: [u8; 20],
+    transaction: [u8; 8],
+) -> Vec<u8> {
     let mut bytes = b"d1:ad2:id20:".to_vec();
     bytes.extend_from_slice(&node_id);
     bytes.extend_from_slice(b"9:info_hash20:");
-    bytes.extend_from_slice(&binding.info_hash()[..20]);
+    bytes.extend_from_slice(&binding.dht_info_hash()[..20]);
     bytes.extend_from_slice(b"e1:q9:get_peers2:roi1e1:t8:");
     bytes.extend_from_slice(&transaction);
     bytes.extend_from_slice(b"1:y1:qe");
@@ -110,7 +158,7 @@ fn query_bytes(binding: &CellBep52BindingV1, node_id: [u8; 20], transaction: [u8
 }
 
 fn query_inner(
-    binding: &CellBep52BindingV1,
+    binding: &impl PinnedDhtBinding,
     bootstrap: SocketAddrV4,
     transaction: [u8; 8],
     query: &[u8],
@@ -198,7 +246,7 @@ fn compact_endpoint(bytes: &[u8]) -> CellResultV1<SocketAddrV4> {
 
 fn parse_response(
     bytes: &[u8],
-    binding: &CellBep52BindingV1,
+    binding: &impl PinnedDhtBinding,
     bootstrap: SocketAddrV4,
     transaction: [u8; 8],
     operation_id: CellDigestV1,
@@ -259,7 +307,7 @@ fn parse_response(
     }
     Ok(CellBep52DhtHintsV1 {
         operation_id,
-        info_hash: binding.info_hash(),
+        info_hash: binding.dht_info_hash(),
         queried_endpoint: bootstrap,
         response_node_id: response_id.try_into().unwrap(),
         peer_candidates: peers,
@@ -269,3 +317,6 @@ fn parse_response(
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod storage_tests;

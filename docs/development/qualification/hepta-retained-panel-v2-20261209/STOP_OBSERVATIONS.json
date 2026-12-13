@@ -1,0 +1,35 @@
+{
+  "schema": "original-job-stop-observations-v1",
+  "build": {
+    "original_stdout_sha256": "c56e16b444f94ecff91a73e34d08f7131db195d7e4d5fc3f2af2c8611cc3699c",
+    "observation": {
+      "schema": "original-h-job-cgroup-stop-observation-v1",
+      "job_id": "1a25aea8525-e37d-230d2",
+      "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25aea8525-e37d-230d2.service",
+      "unit": "hepta-runtime-job-1a25aea8525-e37d-230d2.service",
+      "terminal_receipt_sha256": "dae8af5f830b50d3961f2273ef6e4db67d164464dcbfe7c12d5baca2c2dac681",
+      "observed_utc": "2026-12-09T13:11:22.751663+00:00",
+      "no_signal_sent": true,
+      "no_model_or_native_call": true,
+      "read_only": true,
+      "no_tasks_in_original_cgroup_or_descendants_at_observation": true,
+      "state": "REMOVED"
+    }
+  },
+  "qualification": {
+    "original_stdout_sha256": "fdc87a1a305045449cbf53ba7c509cbb96466a806ea4f5ace54e1064f51d7bd6",
+    "observation": {
+      "schema": "original-h-job-cgroup-stop-observation-v1",
+      "job_id": "1a25aef3776-e37d-2311f",
+      "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a25aef3776-e37d-2311f.service",
+      "unit": "hepta-runtime-job-1a25aef3776-e37d-2311f.service",
+      "terminal_receipt_sha256": "ee124a79a18b6146385849edd38259f9d59733ec115aa4b99ea5042d9f6db6f1",
+      "observed_utc": "2026-12-09T13:20:39.384572+00:00",
+      "no_signal_sent": true,
+      "no_model_or_native_call": true,
+      "read_only": true,
+      "no_tasks_in_original_cgroup_or_descendants_at_observation": true,
+      "state": "REMOVED"
+    }
+  }
+}

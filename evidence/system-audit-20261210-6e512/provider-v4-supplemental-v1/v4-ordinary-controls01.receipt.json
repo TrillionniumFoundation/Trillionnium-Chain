@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_pq_source_provider_candidate_v4.py",
+    "-v"
+  ],
+  "cwd": "/dev/shm/trnm-provider-v3-source395-6e512-01/chain",
+  "started_utc": "2026-12-10T17:24:15.441112+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.6548732519950136,
+  "source_sha256": {
+    "scripts/ci/check_pq_source_provider_candidate_v4.py": "57c13d38906aa3913ea2eb9d37d46af92ea8a56fba3b3df95bf8c929eba47776",
+    "scripts/ci/test_pq_source_provider_candidate_v4.py": "3694c4ef1eb930b4104e105eb4b368359731ab55d67862a21af3be9f827683a1"
+  },
+  "same_bytes_after": true,
+  "source_committed_at_execution": false,
+  "actual_head": "5ef164e951072c18cad4d3b1b9756b461e4244cc",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "693db7c257c7d8f1363d4f480f52d06b16c869a6ae69950352f1a83d656239e2",
+  "scope": "ordinary Python metadata and temporary Git object controls; no cryptographic target code or exploit reproduction"
+}

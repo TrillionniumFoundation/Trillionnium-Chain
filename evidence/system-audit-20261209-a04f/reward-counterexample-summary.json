@@ -1,0 +1,59 @@
+{
+  "scope": "retained native component counterexample, no PNW1 chain-security or public reward claim",
+  "source_base": "97fac0fd3fc37bc971be6341bfebd8cd4b070847",
+  "native_command": {
+    "command": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-pon-node",
+      "--test",
+      "model_composition_v4",
+      "same_full_bundle_admits_split_reward_redistribution_with_known_aliases",
+      "--",
+      "--nocapture"
+    ],
+    "returncode": 0,
+    "seconds": 169.40022119897185,
+    "stdout_sha256": "f2ed049c80f9a4906b86272b010b12c7ec9a1a169d597be124254ea5dc720d76",
+    "stderr_sha256": "e40a1b2e2763def1a615b595b2127eeb821fb15f6ddcdd697dd35579de972cad"
+  },
+  "stderr_sha256": "e40a1b2e2763def1a615b595b2127eeb821fb15f6ddcdd697dd35579de972cad",
+  "facts": {
+    "PNW1_chain_verified": false,
+    "continuity_profile": "consensus-maintenance-continuity-dev-v1",
+    "economic_security_qualified": false,
+    "evaluation_profile": "native-public-evaluation-dev-v1",
+    "family": "10a70afed4f66fd952a053162440cde2dda10bf39c3d470c91b43699c65cf520",
+    "genesis_state_root": "8264f3f9d1ee6b2795cc87b79299090e7254b3b2772667913d85f7fa5a0bf90b",
+    "independent_History_confirmation_verified": false,
+    "initialization": "ordinary-Node-open-genesis-state-only",
+    "max_intakes_per_source_round": 4,
+    "max_reserved_units_per_source_round": 100000,
+    "model_profile": "linear-factor-composition-dev-v4",
+    "network": "eb75d01795a569fc7b86b6e4ea3c4e2eb881385db718bfe438ad00edbdce28d5",
+    "ordinary_Node_submission_verified": false,
+    "parameters": "979a2d7c7326bcb5dcea4c5175fe3e5d6034181bfdc55644cd72b42078f5db2a",
+    "plan": "6fcd3ed9258f32dad234cf6a4ad50d0e8eff63b59448115cc656c1854bb6c5d6",
+    "production_activation": false,
+    "public_historical_rows": 25,
+    "same_complete_bundle": true,
+    "schema": "native-model-composition-v4-split-counterexample-v1",
+    "source_cap_bypassed": false,
+    "unauthorized_payer_debit": false,
+    "unknown_common_control_discovered": false
+  },
+  "original": {
+    "alias_gross_payment": 66666,
+    "alias_net_account_change_after_all_own_fees": "60051"
+  },
+  "split": {
+    "alias_gross_payment": 96551,
+    "alias_net_account_change_after_all_own_fees": "86865"
+  }
+}

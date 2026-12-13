@@ -1,0 +1,70 @@
+{
+  "schema": "trnm.exact_patch_review.v1",
+  "baseline_commit": "bf8121942397043195a1f82e295786f668668b0b",
+  "worktree": "/workspace/scratch/a04fb8dfc74f/chain-complete-strong-v3",
+  "patch": "/workspace/scratch/a04fb8dfc74f/audit/storage/phase5/complete-strong-v3-review-01.patch",
+  "patch_sha256": "e71fc409f31072d248457e709669484810126ed8f10d5fed928b548c398fdc4b",
+  "patch_bytes": 78453,
+  "status": "IMPLEMENTED_PENDING_STATIC_REVIEW_AND_NATIVE",
+  "source_files": [
+    {
+      "path": "docs/development/specs/pon/CELL_BEP52_RELEASE_CONTENT_V3.md",
+      "sha256": "3ce13045aa076796be77324e8bb64710cca559625d30f2ed8bdbfab7da40f0a5",
+      "bytes": 8724
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+      "sha256": "83b53e784b9964b1d5d2aa7bcdca2750385edbfda6aa20ac352b0a0b9a807640",
+      "bytes": 16204
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+      "sha256": "96b7d38f1f3eed08544f8f177adee009bb0ce2180aa0ec6a37d8d84733d8c441",
+      "bytes": 40336
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+      "sha256": "5871e6fa3647856955627fe8c31e950e2b7092a23aa87af08c70605c721b4d11",
+      "bytes": 13960
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs",
+      "sha256": "ce07c3d6e28746788c4c29158495184be0d0c305f5b639247236f3d8adeb018c",
+      "bytes": 15382
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs",
+      "sha256": "97c56272ad614ea5aa80016f3a7e561ddae66735cccde446f10a9780d5d5f0b7",
+      "bytes": 16461
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs",
+      "sha256": "e91bf03657001f1b7d78b1a1bce6b6cf704f7f7bf456c277c95a851578a9565b",
+      "bytes": 20837
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs",
+      "sha256": "8e56384e73cb318e183b78a7bcfecee7bc88afa2c6415b2fe82db2d50d082bee",
+      "bytes": 24641
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs",
+      "sha256": "5a7fa0db672d5bda9f1d6319aede6e9d7fafd3dd854a7d85aedc745a50afeb33",
+      "bytes": 17453
+    }
+  ],
+  "checks": {
+    "git_diff_check": "PASS",
+    "native_build_or_test_executed": false,
+    "formatted_with_rustfmt": false,
+    "note": "Local rustfmt is unavailable. Native formatting/build/tests follow root exact-patch review; all resulting source changes require an updated source identity."
+  },
+  "scope_exclusions": [
+    "default switching",
+    "old V2 meaning changes",
+    "snapshot creation or global resource ownership",
+    "Hepta execution",
+    "current/frozen source maps",
+    "GitHub writes"
+  ]
+}

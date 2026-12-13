@@ -1,0 +1,975 @@
+﻿2026-12-10T06:51:50.5840039Z Current runner version: '2.338.2'
+2026-12-10T06:51:50.5875657Z ##[group]Runner Image Provisioner
+2026-12-10T06:51:50.5877277Z Hosted Compute Agent
+2026-12-10T06:51:50.5878354Z Version: 20261111.635
+2026-12-10T06:51:50.5879643Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T06:51:50.5881013Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T06:51:50.5882292Z Worker ID: {5128b9ee-28e3-45d1-b3de-cd3114bfe9c6}
+2026-12-10T06:51:50.5883739Z Region: eastus
+2026-12-10T06:51:50.5884973Z Cloud: Azure
+2026-12-10T06:51:50.5885969Z ##[endgroup]
+2026-12-10T06:51:50.5888351Z ##[group]Operating System
+2026-12-10T06:51:50.5889632Z Ubuntu
+2026-12-10T06:51:50.5890709Z 24.04.5
+2026-12-10T06:51:50.5891596Z LTS
+2026-12-10T06:51:50.5892558Z ##[endgroup]
+2026-12-10T06:51:50.5893615Z ##[group]Runner Image
+2026-12-10T06:51:50.5894925Z Image: ubuntu-24.04
+2026-12-10T06:51:50.5896232Z Version: 20261129.29.1
+2026-12-10T06:51:50.5898561Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T06:51:50.5901341Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T06:51:50.5903117Z ##[endgroup]
+2026-12-10T06:51:50.5905436Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T06:51:50.5908442Z Contents: read
+2026-12-10T06:51:50.5909438Z Metadata: read
+2026-12-10T06:51:50.5910382Z ##[endgroup]
+2026-12-10T06:51:50.5913809Z Secret source: Actions
+2026-12-10T06:51:50.5915582Z Cache mode: write
+2026-12-10T06:51:50.5917221Z Prepare workflow directory
+2026-12-10T06:51:50.6724141Z Prepare all required actions
+2026-12-10T06:51:50.6799853Z Getting action download info
+2026-12-10T06:51:50.9360182Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T06:51:51.1034141Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T06:51:51.3080573Z Complete job name: evidence-controls
+2026-12-10T06:51:51.4069870Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-10T06:51:51.4071039Z with:
+2026-12-10T06:51:51.4071738Z   ref: 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:51:51.4072383Z   fetch-depth: 0
+2026-12-10T06:51:51.4072882Z   persist-credentials: false
+2026-12-10T06:51:51.4073538Z   repository: TrillionniumFoundation/Trillionnium-Chain
+2026-12-10T06:51:51.4077656Z   token: ***
+2026-12-10T06:51:51.4078140Z   ssh-strict: true
+2026-12-10T06:51:51.4078653Z   ssh-user: git
+2026-12-10T06:51:51.4079107Z   clean: true
+2026-12-10T06:51:51.4079637Z   sparse-checkout-cone-mode: true
+2026-12-10T06:51:51.4080210Z   fetch-tags: false
+2026-12-10T06:51:51.4080734Z   show-progress: true
+2026-12-10T06:51:51.4081216Z   lfs: false
+2026-12-10T06:51:51.4081659Z   submodules: false
+2026-12-10T06:51:51.4082145Z   set-safe-directory: true
+2026-12-10T06:51:51.4082690Z   allow-unsafe-pr-checkout: false
+2026-12-10T06:51:51.4083563Z env:
+2026-12-10T06:51:51.4084122Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T06:51:51.4084995Z   TRNM_EXPECTED_SOURCE_SHA: 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:51:51.4085755Z ##[endgroup]
+2026-12-10T06:51:51.6808577Z Syncing repository: TrillionniumFoundation/Trillionnium-Chain
+2026-12-10T06:51:51.6811871Z ##[group]Getting Git version info
+2026-12-10T06:51:51.6813478Z Working directory is '/home/runner/work/Trillionnium-Chain/Trillionnium-Chain'
+2026-12-10T06:51:51.6816063Z [command]/usr/bin/git version
+2026-12-10T06:51:51.6870786Z git version 2.56.1
+2026-12-10T06:51:51.6904803Z ##[endgroup]
+2026-12-10T06:51:51.6926166Z Temporarily overriding HOME='/home/runner/work/_temp/ffa8b14b-282e-4111-ae5c-f3d6929a7381' before making global git config changes
+2026-12-10T06:51:51.6932566Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T06:51:51.6935407Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+2026-12-10T06:51:51.6991383Z Deleting the contents of '/home/runner/work/Trillionnium-Chain/Trillionnium-Chain'
+2026-12-10T06:51:51.6997325Z ##[group]Initializing the repository
+2026-12-10T06:51:51.7003823Z [command]/usr/bin/git init /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+2026-12-10T06:51:51.7117457Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T06:51:51.7119491Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T06:51:51.7121217Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T06:51:51.7122587Z hint: call:
+2026-12-10T06:51:51.7123333Z hint:
+2026-12-10T06:51:51.7124254Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T06:51:51.7125684Z hint:
+2026-12-10T06:51:51.7126760Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T06:51:51.7128508Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T06:51:51.7129940Z hint:
+2026-12-10T06:51:51.7130777Z hint: 	git branch -m <name>
+2026-12-10T06:51:51.7131695Z hint:
+2026-12-10T06:51:51.7132857Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T06:51:51.7147411Z Initialized empty Git repository in /home/runner/work/Trillionnium-Chain/Trillionnium-Chain/.git/
+2026-12-10T06:51:51.7165065Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/Trillionnium-Chain
+2026-12-10T06:51:51.7219075Z ##[endgroup]
+2026-12-10T06:51:51.7220143Z ##[group]Disabling automatic garbage collection
+2026-12-10T06:51:51.7222956Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T06:51:51.7261166Z ##[endgroup]
+2026-12-10T06:51:51.7262178Z ##[group]Setting up auth
+2026-12-10T06:51:51.7270216Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T06:51:51.7317314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T06:51:51.7767982Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T06:51:51.7819670Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T06:51:51.8085177Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T06:51:51.8131517Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T06:51:51.8379236Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T06:51:51.8431612Z ##[endgroup]
+2026-12-10T06:51:51.8432757Z ##[group]Fetching the repository
+2026-12-10T06:51:51.8445932Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-10T06:52:54.2947079Z From https://github.com/TrillionniumFoundation/Trillionnium-Chain
+2026-12-10T06:52:54.2952593Z  * [new branch]          audit/chain-paired-qualification-20261201-fadf -> origin/audit/chain-paired-qualification-20261201-fadf
+2026-12-10T06:52:54.2954792Z  * [new branch]          audit/chain-pressure-readback-20261201-fadf -> origin/audit/chain-pressure-readback-20261201-fadf
+2026-12-10T06:52:54.2956573Z  * [new branch]          audit/chain-selected-readout-20261128-5bdf -> origin/audit/chain-selected-readout-20261128-5bdf
+2026-12-10T06:52:54.2958282Z  * [new branch]          checkpoint/chain-owned-recovery-20261130-f84b -> origin/checkpoint/chain-owned-recovery-20261130-f84b
+2026-12-10T06:52:54.2960152Z  * [new branch]          chore/chain-rust-unify-20261117 -> origin/chore/chain-rust-unify-20261117
+2026-12-10T06:52:54.2961533Z  * [new branch]          dependabot/cargo/trillionnium/cc-1.11.2 -> origin/dependabot/cargo/trillionnium/cc-1.11.2
+2026-12-10T06:52:54.2963410Z  * [new branch]          dependabot/cargo/trillionnium/clap-4.6.8 -> origin/dependabot/cargo/trillionnium/clap-4.6.8
+2026-12-10T06:52:54.2965208Z  * [new branch]          dependabot/cargo/trillionnium/thiserror-2.0.21 -> origin/dependabot/cargo/trillionnium/thiserror-2.0.21
+2026-12-10T06:52:54.2966572Z  * [new branch]          dependabot/github_actions/actions/download-artifact-8.0.2 -> origin/dependabot/github_actions/actions/download-artifact-8.0.2
+2026-12-10T06:52:54.2967652Z  * [new branch]          dependabot/github_actions/actions/setup-python-7.1.0 -> origin/dependabot/github_actions/actions/setup-python-7.1.0
+2026-12-10T06:52:54.2968731Z  * [new branch]          dependabot/github_actions/actions/upload-artifact-7.0.2 -> origin/dependabot/github_actions/actions/upload-artifact-7.0.2
+2026-12-10T06:52:54.2969806Z  * [new branch]          dependabot/github_actions/github/codeql-action/analyze-4.39.3 -> origin/dependabot/github_actions/github/codeql-action/analyze-4.39.3
+2026-12-10T06:52:54.2971131Z  * [new branch]          dependabot/github_actions/github/codeql-action/init-4.39.3 -> origin/dependabot/github_actions/github/codeql-action/init-4.39.3
+2026-12-10T06:52:54.2973169Z  * [new branch]          docs/chain-cell-task-computation-qualification-20261201-fadf -> origin/docs/chain-cell-task-computation-qualification-20261201-fadf
+2026-12-10T06:52:54.2975239Z  * [new branch]          docs/chain-cookie-observation-20261201-fadf -> origin/docs/chain-cookie-observation-20261201-fadf
+2026-12-10T06:52:54.2976850Z  * [new branch]          docs/chain-cost-json-qualification-20261201-fadf -> origin/docs/chain-cost-json-qualification-20261201-fadf
+2026-12-10T06:52:54.2978642Z  * [new branch]          docs/chain-executed-deltas-f0-20261118-2e9b -> origin/docs/chain-executed-deltas-f0-20261118-2e9b
+2026-12-10T06:52:54.2980185Z  * [new branch]          docs/chain-native-cohort-20261201-fadf -> origin/docs/chain-native-cohort-20261201-fadf
+2026-12-10T06:52:54.2981553Z  * [new branch]          docs/chain-native-operation-readback-f0-20261119-2e9b -> origin/docs/chain-native-operation-readback-f0-20261119-2e9b
+2026-12-10T06:52:54.2982676Z  * [new branch]          docs/chain-native-owned-append-f0-20261119-2e9b -> origin/docs/chain-native-owned-append-f0-20261119-2e9b
+2026-12-10T06:52:54.2983640Z  * [new branch]          docs/chain-native-root-body-delay-f0-20261119-2e9b -> origin/docs/chain-native-root-body-delay-f0-20261119-2e9b
+2026-12-10T06:52:54.2984856Z  * [new branch]          docs/chain-pft-negative-cost-20261129-c157 -> origin/docs/chain-pft-negative-cost-20261129-c157
+2026-12-10T06:52:54.2985762Z  * [new branch]          docs/chain-real-owner-gate-evidence-20261128 -> origin/docs/chain-real-owner-gate-evidence-20261128
+2026-12-10T06:52:54.2986651Z  * [new branch]          docs/chain-record-frontier-f0-20261118-2e9b -> origin/docs/chain-record-frontier-f0-20261118-2e9b
+2026-12-10T06:52:54.2987495Z  * [new branch]          docs/chain-record-graph-f0-20261118-2e9b -> origin/docs/chain-record-graph-f0-20261118-2e9b
+2026-12-10T06:52:54.2988430Z  * [new branch]          docs/chain-selected-owner-validation-records-20261128 -> origin/docs/chain-selected-owner-validation-records-20261128
+2026-12-10T06:52:54.2989421Z  * [new branch]          dot/bep52-original-release-window-geometry -> origin/dot/bep52-original-release-window-geometry
+2026-12-10T06:52:54.2990284Z  * [new branch]          dot/chain-hia-bench-original-path-carrier -> origin/dot/chain-hia-bench-original-path-carrier
+2026-12-10T06:52:54.2991220Z  * [new branch]          dot/chain-hia-component-artifact-boundary -> origin/dot/chain-hia-component-artifact-boundary
+2026-12-10T06:52:54.2992116Z  * [new branch]          dot/chain-payload-metadata-inventory -> origin/dot/chain-payload-metadata-inventory
+2026-12-10T06:52:54.2992999Z  * [new branch]          evidence/chain-original-records-20261118-392934 -> origin/evidence/chain-original-records-20261118-392934
+2026-12-10T06:52:54.2994329Z  * [new branch]          feat/hia-q24-residual-native-20261202-48de -> origin/feat/hia-q24-residual-native-20261202-48de
+2026-12-10T06:52:54.2995540Z  * [new branch]          feature/chain-hepta-head-replay-20261207-5ff3 -> origin/feature/chain-hepta-head-replay-20261207-5ff3
+2026-12-10T06:52:54.2996532Z  * [new branch]          feature/chain-hepta-live-owned-target-20261207-5ff3 -> origin/feature/chain-hepta-live-owned-target-20261207-5ff3
+2026-12-10T06:52:54.2997526Z  * [new branch]          feature/chain-hepta-owned-process-20261207-5ff3 -> origin/feature/chain-hepta-owned-process-20261207-5ff3
+2026-12-10T06:52:54.2998553Z  * [new branch]          feature/chain-hepta-prospective-intake-20261207-5ff3 -> origin/feature/chain-hepta-prospective-intake-20261207-5ff3
+2026-12-10T06:52:54.2999590Z  * [new branch]          feature/chain-hepta-retained-panel-20261207-5ff3 -> origin/feature/chain-hepta-retained-panel-20261207-5ff3
+2026-12-10T06:52:54.3000412Z  * [new branch]          feature/chain-hia-dot-native -> origin/feature/chain-hia-dot-native
+2026-12-10T06:52:54.3001039Z  * [new branch]          feature/chain-hia-native -> origin/feature/chain-hia-native
+2026-12-10T06:52:54.3001736Z  * [new branch]          feature/chain-hia-native-value-ports -> origin/feature/chain-hia-native-value-ports
+2026-12-10T06:52:54.3002728Z  * [new branch]          feature/chain-hia-optimized-storage-qualifier-20261116-v8 -> origin/feature/chain-hia-optimized-storage-qualifier-20261116-v8
+2026-12-10T06:52:54.3003774Z  * [new branch]          feature/chain-inline-trained-source-exposure -> origin/feature/chain-inline-trained-source-exposure
+2026-12-10T06:52:54.3004862Z  * [new branch]          feature/chain-native-learning-contract -> origin/feature/chain-native-learning-contract
+2026-12-10T06:52:54.3005723Z  * [new branch]          feature/chain-offline-circuit-evaluation -> origin/feature/chain-offline-circuit-evaluation
+2026-12-10T06:52:54.3006724Z  * [new branch]          feature/chain-paired-intake-evaluation -> origin/feature/chain-paired-intake-evaluation
+2026-12-10T06:52:54.3007549Z  * [new branch]          feature/chain-paired-score-readback -> origin/feature/chain-paired-score-readback
+2026-12-10T06:52:54.3008375Z  * [new branch]          feature/chain-prepare-learning-request -> origin/feature/chain-prepare-learning-request
+2026-12-10T06:52:54.3009239Z  * [new branch]          feature/chain-public-history-evaluation -> origin/feature/chain-public-history-evaluation
+2026-12-10T06:52:54.3010214Z  * [new branch]          fix/chain-admission-commit-attribution-20261130-3346 -> origin/fix/chain-admission-commit-attribution-20261130-3346
+2026-12-10T06:52:54.3011204Z  * [new branch]          fix/chain-archived-admission-20261130-f84b -> origin/fix/chain-archived-admission-20261130-f84b
+2026-12-10T06:52:54.3012076Z  * [new branch]          fix/chain-artifact-identity-20261125-7c9e -> origin/fix/chain-artifact-identity-20261125-7c9e
+2026-12-10T06:52:54.3013090Z  * [new branch]          fix/chain-authority-current-source-register-20261126-7c9e -> origin/fix/chain-authority-current-source-register-20261126-7c9e
+2026-12-10T06:52:54.3014161Z  * [new branch]          fix/chain-backpressure-source-bindings-20261118 -> origin/fix/chain-backpressure-source-bindings-20261118
+2026-12-10T06:52:54.3015399Z  * [new branch]          fix/chain-bound-learning-loop-20261124 -> origin/fix/chain-bound-learning-loop-20261124
+2026-12-10T06:52:54.3016184Z  * [new branch]          fix/chain-bt-interop-20261207-7dca -> origin/fix/chain-bt-interop-20261207-7dca
+2026-12-10T06:52:54.3016960Z  * [new branch]          fix/chain-bt-multi-peer-20261207-7dca -> origin/fix/chain-bt-multi-peer-20261207-7dca
+2026-12-10T06:52:54.3017778Z  * [new branch]          fix/chain-bt-source-budget-20261207-7dca -> origin/fix/chain-bt-source-budget-20261207-7dca
+2026-12-10T06:52:54.3018905Z  * [new branch]          fix/chain-bt-window-20261207-7dca -> origin/fix/chain-bt-window-20261207-7dca
+2026-12-10T06:52:54.3019931Z  * [new branch]          fix/chain-budget-dual-generation-481716 -> origin/fix/chain-budget-dual-generation-481716
+2026-12-10T06:52:54.3021145Z  * [new branch]          fix/chain-cell-task-computation-ci-20261201-fadf -> origin/fix/chain-cell-task-computation-ci-20261201-fadf
+2026-12-10T06:52:54.3022794Z  * [new branch]          fix/chain-choke-progress-20261208-7846 -> origin/fix/chain-choke-progress-20261208-7846
+2026-12-10T06:52:54.3023687Z  * [new branch]          fix/chain-ci-audit-20261208-25c24 -> origin/fix/chain-ci-audit-20261208-25c24
+2026-12-10T06:52:54.3109665Z  * [new branch]          fix/chain-circuit-evidence-audit-20261203 -> origin/fix/chain-circuit-evidence-audit-20261203
+2026-12-10T06:52:54.3111873Z  * [new branch]          fix/chain-circuit-runtime-caps-20261205-67ad8f -> origin/fix/chain-circuit-runtime-caps-20261205-67ad8f
+2026-12-10T06:52:54.3113529Z  * [new branch]          fix/chain-circuit-source-audit-20261204 -> origin/fix/chain-circuit-source-audit-20261204
+2026-12-10T06:52:54.3115257Z  * [new branch]          fix/chain-circuit-timing-audit-20261204 -> origin/fix/chain-circuit-timing-audit-20261204
+2026-12-10T06:52:54.3116790Z  * [new branch]          fix/chain-circuit-work-readback-20261202-17dd -> origin/fix/chain-circuit-work-readback-20261202-17dd
+2026-12-10T06:52:54.3118416Z  * [new branch]          fix/chain-closure-20261207-7dca -> origin/fix/chain-closure-20261207-7dca
+2026-12-10T06:52:54.3119964Z  * [new branch]          fix/chain-clustered-usefulness-20261207 -> origin/fix/chain-clustered-usefulness-20261207
+2026-12-10T06:52:54.3121663Z  * [new branch]          fix/chain-codeql-default-scope-20261125-7c9e -> origin/fix/chain-codeql-default-scope-20261125-7c9e
+2026-12-10T06:52:54.3123325Z  * [new branch]          fix/chain-composition-corpus-20261125-7c9e -> origin/fix/chain-composition-corpus-20261125-7c9e
+2026-12-10T06:52:54.3125344Z  * [new branch]          fix/chain-cookie-original-pressure-20261201-fadf -> origin/fix/chain-cookie-original-pressure-20261201-fadf
+2026-12-10T06:52:54.3127469Z  * [new branch]          fix/chain-cookie-wire-cost-20261129-481716 -> origin/fix/chain-cookie-wire-cost-20261129-481716
+2026-12-10T06:52:54.3129139Z  * [new branch]          fix/chain-cost-json-feature-20261201-fadf -> origin/fix/chain-cost-json-feature-20261201-fadf
+2026-12-10T06:52:54.3130831Z  * [new branch]          fix/chain-current-composition-20261125-7c9e -> origin/fix/chain-current-composition-20261125-7c9e
+2026-12-10T06:52:54.3132616Z  * [new branch]          fix/chain-current-contract-gates-20261126-7c9e -> origin/fix/chain-current-contract-gates-20261126-7c9e
+2026-12-10T06:52:54.3134226Z  * [new branch]          fix/chain-dalek-security-20261129-c157 -> origin/fix/chain-dalek-security-20261129-c157
+2026-12-10T06:52:54.3135929Z  * [new branch]          fix/chain-development-payment-bindings-20261129-255f -> origin/fix/chain-development-payment-bindings-20261129-255f
+2026-12-10T06:52:54.3136971Z  * [new branch]          fix/chain-distributed-receipts-20261203-3f50 -> origin/fix/chain-distributed-receipts-20261203-3f50
+2026-12-10T06:52:54.3138318Z  * [new branch]          fix/chain-dual-head-pair-20261208-7846 -> origin/fix/chain-dual-head-pair-20261208-7846
+2026-12-10T06:52:54.3139442Z  * [new branch]          fix/chain-early-engineering-controls-20261125-7c9e -> origin/fix/chain-early-engineering-controls-20261125-7c9e
+2026-12-10T06:52:54.3140471Z  * [new branch]          fix/chain-evaluation-and-owner-pins-20261204-3a1d -> origin/fix/chain-evaluation-and-owner-pins-20261204-3a1d
+2026-12-10T06:52:54.3141445Z  * [new branch]          fix/chain-evaluation-attempt-cost-20261125-7c9e -> origin/fix/chain-evaluation-attempt-cost-20261125-7c9e
+2026-12-10T06:52:54.3142574Z  * [new branch]          fix/chain-evaluation-deadline-20261129-3346 -> origin/fix/chain-evaluation-deadline-20261129-3346
+2026-12-10T06:52:54.3143773Z  * [new branch]          fix/chain-executed-deltas-20261118-2e9b -> origin/fix/chain-executed-deltas-20261118-2e9b
+2026-12-10T06:52:54.3145527Z  * [new branch]          fix/chain-funded-owned-cost-20261130-d965 -> origin/fix/chain-funded-owned-cost-20261130-d965
+2026-12-10T06:52:54.3147468Z  * [new branch]          fix/chain-funded-toolchain-isolation-20261202-48de -> origin/fix/chain-funded-toolchain-isolation-20261202-48de
+2026-12-10T06:52:54.3148602Z  * [new branch]          fix/chain-hash-purpose-continuation-20261130-f84b -> origin/fix/chain-hash-purpose-continuation-20261130-f84b
+2026-12-10T06:52:54.3149463Z  * [new branch]          fix/chain-host-stat-20261118-2e9b -> origin/fix/chain-host-stat-20261118-2e9b
+2026-12-10T06:52:54.3150252Z  * [new branch]          fix/chain-isolated-toolchain-20261202-17dd -> origin/fix/chain-isolated-toolchain-20261202-17dd
+2026-12-10T06:52:54.3151152Z  * [new branch]          fix/chain-joint-lifetime-service-20261117-8e76 -> origin/fix/chain-joint-lifetime-service-20261117-8e76
+2026-12-10T06:52:54.3152118Z  * [new branch]          fix/chain-kernel-core-sched-counter-20261126-7c9e -> origin/fix/chain-kernel-core-sched-counter-20261126-7c9e
+2026-12-10T06:52:54.3153081Z  * [new branch]          fix/chain-kernel-cpu-observation-20261126-7c9e -> origin/fix/chain-kernel-cpu-observation-20261126-7c9e
+2026-12-10T06:52:54.3154019Z  * [new branch]          fix/chain-known-invalid-backpressure-20261118 -> origin/fix/chain-known-invalid-backpressure-20261118
+2026-12-10T06:52:54.3155154Z  * [new branch]          fix/chain-learning-audit-20261202-48de -> origin/fix/chain-learning-audit-20261202-48de
+2026-12-10T06:52:54.3156116Z  * [new branch]          fix/chain-learning-audit-20261202-84ee -> origin/fix/chain-learning-audit-20261202-84ee
+2026-12-10T06:52:54.3157050Z  * [new branch]          fix/chain-learning-boundary-audit-20261204-5362 -> origin/fix/chain-learning-boundary-audit-20261204-5362
+2026-12-10T06:52:54.3158038Z  * [new branch]          fix/chain-learning-contract-bindings-20261202-e649 -> origin/fix/chain-learning-contract-bindings-20261202-e649
+2026-12-10T06:52:54.3159033Z  * [new branch]          fix/chain-legacy-successor-material-20261129-c157 -> origin/fix/chain-legacy-successor-material-20261129-c157
+2026-12-10T06:52:54.3160207Z  * [new branch]          fix/chain-legacy-tail-source-control-20261129-c157 -> origin/fix/chain-legacy-tail-source-control-20261129-c157
+2026-12-10T06:52:54.3161196Z  * [new branch]          fix/chain-linear-test-attribution-20261125-7c9e -> origin/fix/chain-linear-test-attribution-20261125-7c9e
+2026-12-10T06:52:54.3162019Z  * [new branch]          fix/chain-liveness-e1e6-20261118 -> origin/fix/chain-liveness-e1e6-20261118
+2026-12-10T06:52:54.3162781Z  * [new branch]          fix/chain-measured-window-20261118-2e9b -> origin/fix/chain-measured-window-20261118-2e9b
+2026-12-10T06:52:54.3163639Z  * [new branch]          fix/chain-ml-dsa-test-profile-20261126-7c9e -> origin/fix/chain-ml-dsa-test-profile-20261126-7c9e
+2026-12-10T06:52:54.3164791Z  * [new branch]          fix/chain-native-operation-readback-20261119-2e9b -> origin/fix/chain-native-operation-readback-20261119-2e9b
+2026-12-10T06:52:54.3165745Z  * [new branch]          fix/chain-native-owned-append-20261119-2e9b -> origin/fix/chain-native-owned-append-20261119-2e9b
+2026-12-10T06:52:54.3166720Z  * [new branch]          fix/chain-native-owned-cost-validation-20261201-d965 -> origin/fix/chain-native-owned-cost-validation-20261201-d965
+2026-12-10T06:52:54.3167707Z  * [new branch]          fix/chain-native-record-frontier-20261118-2e9b -> origin/fix/chain-native-record-frontier-20261118-2e9b
+2026-12-10T06:52:54.3168610Z  * [new branch]          fix/chain-native-record-graph-20261118-2e9b -> origin/fix/chain-native-record-graph-20261118-2e9b
+2026-12-10T06:52:54.3169514Z  * [new branch]          fix/chain-native-root-body-delay-20261119-2e9b -> origin/fix/chain-native-root-body-delay-20261119-2e9b
+2026-12-10T06:52:54.3170680Z  * [new branch]          fix/chain-negative-diagnostics-20261130-3346 -> origin/fix/chain-negative-diagnostics-20261130-3346
+2026-12-10T06:52:54.3172162Z  * [new branch]          fix/chain-owned-ci-inputs-20261201-fadf -> origin/fix/chain-owned-ci-inputs-20261201-fadf
+2026-12-10T06:52:54.3173520Z  * [new branch]          fix/chain-owned-evaluation-cpu-20261128 -> origin/fix/chain-owned-evaluation-cpu-20261128
+2026-12-10T06:52:54.3174922Z  * [new branch]          fix/chain-owned-evaluation-v2-20261130-f84b -> origin/fix/chain-owned-evaluation-v2-20261130-f84b
+2026-12-10T06:52:54.3175806Z  * [new branch]          fix/chain-owned-json-numbers-20261202-e649 -> origin/fix/chain-owned-json-numbers-20261202-e649
+2026-12-10T06:52:54.3176667Z  * [new branch]          fix/chain-paired-denominator-20261201-fadf -> origin/fix/chain-paired-denominator-20261201-fadf
+2026-12-10T06:52:54.3177508Z  * [new branch]          fix/chain-panel-cluster-join-20261207 -> origin/fix/chain-panel-cluster-join-20261207
+2026-12-10T06:52:54.3178344Z  * [new branch]          fix/chain-pft-file-input-boundary-20261128 -> origin/fix/chain-pft-file-input-boundary-20261128
+2026-12-10T06:52:54.3179162Z  * [new branch]          fix/chain-pft-native-loader-20261128 -> origin/fix/chain-pft-native-loader-20261128
+2026-12-10T06:52:54.3180017Z  * [new branch]          fix/chain-pft-native-loader-controls-20261128 -> origin/fix/chain-pft-native-loader-controls-20261128
+2026-12-10T06:52:54.3180952Z  * [new branch]          fix/chain-pft-normal-equation-readback-20261128 -> origin/fix/chain-pft-normal-equation-readback-20261128
+2026-12-10T06:52:54.3182205Z  * [new branch]          fix/chain-pft-raw-recovery-20261130-d965 -> origin/fix/chain-pft-raw-recovery-20261130-d965
+2026-12-10T06:52:54.3183581Z  * [new branch]          fix/chain-pft-reference-consumption-20261128 -> origin/fix/chain-pft-reference-consumption-20261128
+2026-12-10T06:52:54.3185025Z  * [new branch]          fix/chain-pft-research-candidate-readback-20261128 -> origin/fix/chain-pft-research-candidate-readback-20261128
+2026-12-10T06:52:54.3186673Z  * [new branch]          fix/chain-pft-resident-selected-20261130-6b5e -> origin/fix/chain-pft-resident-selected-20261130-6b5e
+2026-12-10T06:52:54.3188660Z  * [new branch]          fix/chain-pft-source-bindings-20261128-481716 -> origin/fix/chain-pft-source-bindings-20261128-481716
+2026-12-10T06:52:54.3190478Z  * [new branch]          fix/chain-pft-typed-f64-historical-20261128 -> origin/fix/chain-pft-typed-f64-historical-20261128
+2026-12-10T06:52:54.3192111Z  * [new branch]          fix/chain-pft-typed-f64-preparation-20261128 -> origin/fix/chain-pft-typed-f64-preparation-20261128
+2026-12-10T06:52:54.3193595Z  * [new branch]          fix/chain-pouw-audit-20261209-4379 -> origin/fix/chain-pouw-audit-20261209-4379
+2026-12-10T06:52:54.3195518Z  * [new branch]          fix/chain-pouw-composed-guards-20261206-dcd208 -> origin/fix/chain-pouw-composed-guards-20261206-dcd208
+2026-12-10T06:52:54.3197140Z  * [new branch]          fix/chain-pouw-frozen-json-20261207-5ff3 -> origin/fix/chain-pouw-frozen-json-20261207-5ff3
+2026-12-10T06:52:54.3198819Z  * [new branch]          fix/chain-pq-current-map-refresh-20261125-7c9e -> origin/fix/chain-pq-current-map-refresh-20261125-7c9e
+2026-12-10T06:52:54.3200469Z  * [new branch]          fix/chain-pq-current-source-20261125-7c9e -> origin/fix/chain-pq-current-source-20261125-7c9e
+2026-12-10T06:52:54.3202009Z  * [new branch]          fix/chain-pq-failure-phases-20261202-17dd -> origin/fix/chain-pq-failure-phases-20261202-17dd
+2026-12-10T06:52:54.3203738Z  * [new branch]          fix/chain-pq-owned-two-process-controls-20261126-7c9e -> origin/fix/chain-pq-owned-two-process-controls-20261126-7c9e
+2026-12-10T06:52:54.3205616Z  * [new branch]          fix/chain-pq-private-tmpfs-20261125-7c9e -> origin/fix/chain-pq-private-tmpfs-20261125-7c9e
+2026-12-10T06:52:54.3207161Z  * [new branch]          fix/chain-pq-source-owner-pin-20261204-cdaf -> origin/fix/chain-pq-source-owner-pin-20261204-cdaf
+2026-12-10T06:52:54.3208733Z  * [new branch]          fix/chain-pq-workflow-context-20261125-7c9e -> origin/fix/chain-pq-workflow-context-20261125-7c9e
+2026-12-10T06:52:54.3210258Z  * [new branch]          fix/chain-pressure-overlap-20261125-7c9e -> origin/fix/chain-pressure-overlap-20261125-7c9e
+2026-12-10T06:52:54.3211962Z  * [new branch]          fix/chain-profile-mapping-continuation-20261129-3346 -> origin/fix/chain-profile-mapping-continuation-20261129-3346
+2026-12-10T06:52:54.3213867Z  * [new branch]          fix/chain-public-cpu-fairness-20261118 -> origin/fix/chain-public-cpu-fairness-20261118
+2026-12-10T06:52:54.3215567Z  * [new branch]          fix/chain-queue-toolchain-stage-20261202-17dd -> origin/fix/chain-queue-toolchain-stage-20261202-17dd
+2026-12-10T06:52:54.3217136Z  * [new branch]          fix/chain-raw-owned-timeval-20261201-d965 -> origin/fix/chain-raw-owned-timeval-20261201-d965
+2026-12-10T06:52:54.3218654Z  * [new branch]          fix/chain-response-signing-20261125-7c9e -> origin/fix/chain-response-signing-20261125-7c9e
+2026-12-10T06:52:54.3220042Z  * [new branch]          fix/chain-retained-panel-20261207 -> origin/fix/chain-retained-panel-20261207
+2026-12-10T06:52:54.3221505Z  * [new branch]          fix/chain-retained-panel-inputs-20261208-a892 -> origin/fix/chain-retained-panel-inputs-20261208-a892
+2026-12-10T06:52:54.3223151Z  * [new branch]          fix/chain-security-integration-20261129-3346 -> origin/fix/chain-security-integration-20261129-3346
+2026-12-10T06:52:54.3224914Z  * [new branch]          fix/chain-selected-manifest-guard-20261128 -> origin/fix/chain-selected-manifest-guard-20261128
+2026-12-10T06:52:54.3226484Z  * [new branch]          fix/chain-selected-pft-inspection-20261128 -> origin/fix/chain-selected-pft-inspection-20261128
+2026-12-10T06:52:54.3228032Z  * [new branch]          fix/chain-selected-readout-20261128-5bdf -> origin/fix/chain-selected-readout-20261128-5bdf
+2026-12-10T06:52:54.3229681Z  * [new branch]          fix/chain-semantic-receipt-bindings-20261129-c157 -> origin/fix/chain-semantic-receipt-bindings-20261129-c157
+2026-12-10T06:52:54.3231359Z  * [new branch]          fix/chain-semantic-unique-max-20261208-7846 -> origin/fix/chain-semantic-unique-max-20261208-7846
+2026-12-10T06:52:54.3232841Z  * [new branch]          fix/chain-system-audit-20261207-06bb -> origin/fix/chain-system-audit-20261207-06bb
+2026-12-10T06:52:54.3234801Z  * [new branch]          fix/chain-usefulness-mixture-current-20261209-0910 -> origin/fix/chain-usefulness-mixture-current-20261209-0910
+2026-12-10T06:52:54.3236453Z  * [new branch]          fix/chain-w1-noise-frame-20261125-7c9e -> origin/fix/chain-w1-noise-frame-20261125-7c9e
+2026-12-10T06:52:54.3237903Z  * [new branch]          fix/chain-w1-provenance-bridge-20261117 -> origin/fix/chain-w1-provenance-bridge-20261117
+2026-12-10T06:52:54.3239565Z  * [new branch]          fix/chain-witness-boundary-w1-current-20261125-7c9e -> origin/fix/chain-witness-boundary-w1-current-20261125-7c9e
+2026-12-10T06:52:54.3241386Z  * [new branch]          fix/chain-witness-phase-diagnostics-20261125-7c9e -> origin/fix/chain-witness-phase-diagnostics-20261125-7c9e
+2026-12-10T06:52:54.3242594Z  * [new branch]          main       -> origin/main
+2026-12-10T06:52:54.3243838Z  * [new branch]          research/chain-source-security-review-20261125-7c9e -> origin/research/chain-source-security-review-20261125-7c9e
+2026-12-10T06:52:54.3245867Z  * [new branch]          research/consumer-ledger-cross-readback-20261123 -> origin/research/consumer-ledger-cross-readback-20261123
+2026-12-10T06:52:54.3247419Z  * [new branch]          research/mm3-packed-dense-20261205-f0372 -> origin/research/mm3-packed-dense-20261205-f0372
+2026-12-10T06:52:54.3248918Z  * [new branch]          test/chain-cross-user-admission-20261202-17dd -> origin/test/chain-cross-user-admission-20261202-17dd
+2026-12-10T06:52:54.3250524Z  * [new branch]          test/chain-host-capacity-boundary-20261202-17dd -> origin/test/chain-host-capacity-boundary-20261202-17dd
+2026-12-10T06:52:54.3252329Z  * [new branch]          test/chain-nondeployable-budget-v2-driver-20261129-481716 -> origin/test/chain-nondeployable-budget-v2-driver-20261129-481716
+2026-12-10T06:52:54.3254167Z  * [new branch]          test/chain-nondeployable-budget-v3-20261129-481716 -> origin/test/chain-nondeployable-budget-v3-20261129-481716
+2026-12-10T06:52:54.3256109Z  * [new branch]          test/chain-nondeployable-pool-scan-v3-20261129-481716 -> origin/test/chain-nondeployable-pool-scan-v3-20261129-481716
+2026-12-10T06:52:54.3258056Z  * [new branch]          test/chain-nondeployable-pool-v3-20261129-481716 -> origin/test/chain-nondeployable-pool-v3-20261129-481716
+2026-12-10T06:52:54.3259846Z  * [new branch]          test/chain-physical-arbitration-readiness-20261202-17dd -> origin/test/chain-physical-arbitration-readiness-20261202-17dd
+2026-12-10T06:52:54.3261518Z  * [new branch]          test/chain-pon-budget-before-v4-20261204 -> origin/test/chain-pon-budget-before-v4-20261204
+2026-12-10T06:52:54.3262919Z  * [new branch]          test/chain-pon-pool-before-v4-20261204 -> origin/test/chain-pon-pool-before-v4-20261204
+2026-12-10T06:52:54.3264367Z  * [new branch]          test/chain-pon-pool-scan-before-v3-20261204 -> origin/test/chain-pon-pool-scan-before-v3-20261204
+2026-12-10T06:52:54.3266112Z  * [new branch]          test/chain-replay-owner-admission-20261202-17dd -> origin/test/chain-replay-owner-admission-20261202-17dd
+2026-12-10T06:52:54.3267759Z  * [new branch]          test/chain-selected-pft-owner-controls-20261128 -> origin/test/chain-selected-pft-owner-controls-20261128
+2026-12-10T06:52:54.3269435Z  * [new branch]          test/chain-sequential-benefit-proof-20261202-17dd -> origin/test/chain-sequential-benefit-proof-20261202-17dd
+2026-12-10T06:52:54.3271074Z  * [new branch]          test/chain-useful-work-boundary-20261202-17dd -> origin/test/chain-useful-work-boundary-20261202-17dd
+2026-12-10T06:52:54.3272505Z  * [new tag]             archive/all-branches-20261115-32989461a183 -> archive/all-branches-20261115-32989461a183
+2026-12-10T06:52:54.3273827Z  * [new tag]             archive/all-branches-20261115-3ae705ab542b -> archive/all-branches-20261115-3ae705ab542b
+2026-12-10T06:52:54.3275323Z  * [new tag]             archive/all-branches-20261115-c3e53d2ff55d -> archive/all-branches-20261115-c3e53d2ff55d
+2026-12-10T06:52:54.3277055Z  * [new tag]             archive/branches-before-consolidation-20261113-5954 -> archive/branches-before-consolidation-20261113-5954
+2026-12-10T06:52:54.3278896Z  * [new tag]             archive/branches-before-consolidation-20261114-dc42ce4df5cf-v2 -> archive/branches-before-consolidation-20261114-dc42ce4df5cf-v2
+2026-12-10T06:52:54.3280518Z  * [new tag]             archive/chain-rust-cleanup-20261116 -> archive/chain-rust-cleanup-20261116
+2026-12-10T06:52:54.3281989Z  * [new tag]             archive/execution-receipts-20261114-2a86462a1ab2-v1 -> archive/execution-receipts-20261114-2a86462a1ab2-v1
+2026-12-10T06:52:54.3283489Z  * [new tag]             archive/h5df-followup-audit-20261114-v1 -> archive/h5df-followup-audit-20261114-v1
+2026-12-10T06:52:54.3285358Z  * [new tag]             archive/post-publication-diagnostics-20261114-2a86462a1ab2-v1 -> archive/post-publication-diagnostics-20261114-2a86462a1ab2-v1
+2026-12-10T06:52:54.3287158Z  * [new tag]             audit/branch-consolidation-review-20261115-e0098 -> audit/branch-consolidation-review-20261115-e0098
+2026-12-10T06:52:54.3288732Z  * [new tag]             audit/chain-consolidation-source-f0f13d8f4388 -> audit/chain-consolidation-source-f0f13d8f4388
+2026-12-10T06:52:54.3290444Z  * [new tag]             diagnostic/h5df-native-stage2-tracepoint-20261114-v1 -> diagnostic/h5df-native-stage2-tracepoint-20261114-v1
+2026-12-10T06:52:54.3292374Z  * [new tag]             diagnostic/h5df-native-stage2-tracepoint-capacity-20261114-v2 -> diagnostic/h5df-native-stage2-tracepoint-capacity-20261114-v2
+2026-12-10T06:52:54.3294294Z  * [new tag]             diagnostic/h5df-owned-capability-fork-errno-20261114-v1 -> diagnostic/h5df-owned-capability-fork-errno-20261114-v1
+2026-12-10T06:52:54.3296244Z  * [new tag]             diagnostic/h5df-owned-tracepoint-capability-20261114-v1 -> diagnostic/h5df-owned-tracepoint-capability-20261114-v1
+2026-12-10T06:52:54.3297919Z  * [new tag]             diagnostic/h5df-pq-witness-phases-20261114-v1 -> diagnostic/h5df-pq-witness-phases-20261114-v1
+2026-12-10T06:52:54.3299857Z  * [new tag]             diagnostic/h5df-pq-witness-phases-d2-20261114-v1 -> diagnostic/h5df-pq-witness-phases-d2-20261114-v1
+2026-12-10T06:52:54.3301341Z  * [new tag]             diagnostic/r1-native-stage1-20261114-r1-v3 -> diagnostic/r1-native-stage1-20261114-r1-v3
+2026-12-10T06:52:54.3304225Z [command]/usr/bin/git rev-parse --verify --quiet 73c7e2b51aecc8358dff733e2a75826e61c5da8b^{object}
+2026-12-10T06:52:54.3305426Z 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:52:54.3306967Z ##[endgroup]
+2026-12-10T06:52:54.3307776Z ##[group]Determining the checkout info
+2026-12-10T06:52:54.3308630Z ##[endgroup]
+2026-12-10T06:52:54.3309126Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T06:52:54.3310622Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T06:52:54.3312279Z ##[group]Checking out the ref
+2026-12-10T06:52:54.3313125Z [command]/usr/bin/git checkout --progress --force 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:52:55.4879813Z Updating files:  11% (5281/45568)
+2026-12-10T06:52:55.5102497Z Updating files:  12% (5469/45568)
+2026-12-10T06:52:55.5379650Z Updating files:  13% (5924/45568)
+2026-12-10T06:52:55.6107522Z Updating files:  14% (6380/45568)
+2026-12-10T06:52:55.6595190Z Updating files:  15% (6836/45568)
+2026-12-10T06:52:55.6975673Z Updating files:  16% (7291/45568)
+2026-12-10T06:52:55.7374264Z Updating files:  17% (7747/45568)
+2026-12-10T06:52:55.7650228Z Updating files:  18% (8203/45568)
+2026-12-10T06:52:55.7865457Z Updating files:  19% (8658/45568)
+2026-12-10T06:52:55.8168241Z Updating files:  20% (9114/45568)
+2026-12-10T06:52:55.8426251Z Updating files:  21% (9570/45568)
+2026-12-10T06:52:55.8733019Z Updating files:  22% (10025/45568)
+2026-12-10T06:52:55.8999204Z Updating files:  23% (10481/45568)
+2026-12-10T06:52:55.9400651Z Updating files:  24% (10937/45568)
+2026-12-10T06:52:56.0067589Z Updating files:  25% (11392/45568)
+2026-12-10T06:52:56.0447443Z Updating files:  26% (11848/45568)
+2026-12-10T06:52:56.0763959Z Updating files:  27% (12304/45568)
+2026-12-10T06:52:56.4685452Z Updating files:  28% (12760/45568)
+2026-12-10T06:52:57.2487700Z Updating files:  28% (13018/45568)
+2026-12-10T06:52:57.2823224Z Updating files:  29% (13215/45568)
+2026-12-10T06:52:57.3346237Z Updating files:  30% (13671/45568)
+2026-12-10T06:52:57.3687519Z Updating files:  31% (14127/45568)
+2026-12-10T06:52:57.4068660Z Updating files:  31% (14363/45568)
+2026-12-10T06:52:58.1856445Z Updating files:  32% (14582/45568)
+2026-12-10T06:52:58.2631229Z Updating files:  33% (15038/45568)
+2026-12-10T06:52:58.3456369Z Updating files:  34% (15494/45568)
+2026-12-10T06:52:58.3745226Z Updating files:  35% (15949/45568)
+2026-12-10T06:52:58.4118527Z Updating files:  35% (16188/45568)
+2026-12-10T06:52:58.4586417Z Updating files:  36% (16405/45568)
+2026-12-10T06:52:58.5622647Z Updating files:  37% (16861/45568)
+2026-12-10T06:52:58.5828594Z Updating files:  38% (17316/45568)
+2026-12-10T06:52:58.6136800Z Updating files:  39% (17772/45568)
+2026-12-10T06:52:58.6736091Z Updating files:  40% (18228/45568)
+2026-12-10T06:52:58.7403162Z Updating files:  41% (18683/45568)
+2026-12-10T06:52:58.7719231Z Updating files:  42% (19139/45568)
+2026-12-10T06:52:58.8018348Z Updating files:  43% (19595/45568)
+2026-12-10T06:52:58.8946492Z Updating files:  44% (20050/45568)
+2026-12-10T06:52:58.9643516Z Updating files:  45% (20506/45568)
+2026-12-10T06:52:59.3690373Z Updating files:  46% (20962/45568)
+2026-12-10T06:52:59.4526317Z Updating files:  46% (21032/45568)
+2026-12-10T06:52:59.5747442Z Updating files:  47% (21417/45568)
+2026-12-10T06:52:59.6316634Z Updating files:  48% (21873/45568)
+2026-12-10T06:52:59.7344233Z Updating files:  49% (22329/45568)
+2026-12-10T06:52:59.8180807Z Updating files:  50% (22784/45568)
+2026-12-10T06:52:59.8624322Z Updating files:  51% (23240/45568)
+2026-12-10T06:52:59.9298647Z Updating files:  52% (23696/45568)
+2026-12-10T06:52:59.9590230Z Updating files:  53% (24152/45568)
+2026-12-10T06:52:59.9807064Z Updating files:  54% (24607/45568)
+2026-12-10T06:53:00.0525141Z Updating files:  55% (25063/45568)
+2026-12-10T06:53:00.1516679Z Updating files:  56% (25519/45568)
+2026-12-10T06:53:00.2589637Z Updating files:  57% (25974/45568)
+2026-12-10T06:53:00.3689508Z Updating files:  58% (26430/45568)
+2026-12-10T06:53:00.4014783Z Updating files:  58% (26832/45568)
+2026-12-10T06:53:00.4394913Z Updating files:  59% (26886/45568)
+2026-12-10T06:53:00.5449840Z Updating files:  60% (27341/45568)
+2026-12-10T06:53:00.8278100Z Updating files:  61% (27797/45568)
+2026-12-10T06:53:01.2383289Z Updating files:  62% (28253/45568)
+2026-12-10T06:53:01.3688143Z Updating files:  63% (28708/45568)
+2026-12-10T06:53:01.4622785Z Updating files:  63% (28998/45568)
+2026-12-10T06:53:01.6850425Z Updating files:  64% (29164/45568)
+2026-12-10T06:53:01.7562107Z Updating files:  65% (29620/45568)
+2026-12-10T06:53:01.7965001Z Updating files:  66% (30075/45568)
+2026-12-10T06:53:01.8207661Z Updating files:  67% (30531/45568)
+2026-12-10T06:53:01.8640295Z Updating files:  68% (30987/45568)
+2026-12-10T06:53:01.8980280Z Updating files:  69% (31442/45568)
+2026-12-10T06:53:01.9770989Z Updating files:  70% (31898/45568)
+2026-12-10T06:53:02.0798394Z Updating files:  71% (32354/45568)
+2026-12-10T06:53:02.1560710Z Updating files:  72% (32809/45568)
+2026-12-10T06:53:02.2649866Z Updating files:  73% (33265/45568)
+2026-12-10T06:53:02.3688703Z Updating files:  74% (33721/45568)
+2026-12-10T06:53:02.5821851Z Updating files:  74% (33791/45568)
+2026-12-10T06:53:02.6951910Z Updating files:  75% (34176/45568)
+2026-12-10T06:53:02.7537065Z Updating files:  76% (34632/45568)
+2026-12-10T06:53:02.9612080Z Updating files:  77% (35088/45568)
+2026-12-10T06:53:03.2333346Z Updating files:  78% (35544/45568)
+2026-12-10T06:53:03.3649098Z Updating files:  79% (35999/45568)
+2026-12-10T06:53:03.3688974Z Updating files:  80% (36455/45568)
+2026-12-10T06:53:03.9398816Z Updating files:  80% (36521/45568)
+2026-12-10T06:53:03.9922284Z Updating files:  81% (36911/45568)
+2026-12-10T06:53:04.2098154Z Updating files:  82% (37366/45568)
+2026-12-10T06:53:04.3687701Z Updating files:  83% (37822/45568)
+2026-12-10T06:53:04.3740218Z Updating files:  83% (38193/45568)
+2026-12-10T06:53:04.4033984Z Updating files:  84% (38278/45568)
+2026-12-10T06:53:04.4469441Z Updating files:  85% (38733/45568)
+2026-12-10T06:53:04.4830784Z Updating files:  86% (39189/45568)
+2026-12-10T06:53:04.5321733Z Updating files:  87% (39645/45568)
+2026-12-10T06:53:04.5927049Z Updating files:  88% (40100/45568)
+2026-12-10T06:53:04.6760472Z Updating files:  89% (40556/45568)
+2026-12-10T06:53:04.7051012Z Updating files:  90% (41012/45568)
+2026-12-10T06:53:04.7529953Z Updating files:  91% (41467/45568)
+2026-12-10T06:53:04.7811345Z Updating files:  92% (41923/45568)
+2026-12-10T06:53:04.8327315Z Updating files:  93% (42379/45568)
+2026-12-10T06:53:04.9154061Z Updating files:  94% (42834/45568)
+2026-12-10T06:53:04.9653649Z Updating files:  95% (43290/45568)
+2026-12-10T06:53:05.0189100Z Updating files:  96% (43746/45568)
+2026-12-10T06:53:05.0612558Z Updating files:  97% (44201/45568)
+2026-12-10T06:53:05.1125102Z Updating files:  98% (44657/45568)
+2026-12-10T06:53:05.1470488Z Updating files:  99% (45113/45568)
+2026-12-10T06:53:05.1475530Z Updating files: 100% (45568/45568)
+2026-12-10T06:53:05.1476333Z Updating files: 100% (45568/45568), done.
+2026-12-10T06:53:05.3341989Z Note: switching to '73c7e2b51aecc8358dff733e2a75826e61c5da8b'.
+2026-12-10T06:53:05.3342587Z 
+2026-12-10T06:53:05.3342930Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T06:53:05.3343791Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T06:53:05.3344939Z state without impacting any branches by switching back to a branch.
+2026-12-10T06:53:05.3345512Z 
+2026-12-10T06:53:05.3345861Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T06:53:05.3346675Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T06:53:05.3347190Z 
+2026-12-10T06:53:05.3347382Z   git switch -c <new-branch-name>
+2026-12-10T06:53:05.3347725Z 
+2026-12-10T06:53:05.3347906Z Or undo this operation with:
+2026-12-10T06:53:05.3348558Z 
+2026-12-10T06:53:05.3348734Z   git switch -
+2026-12-10T06:53:05.3348983Z 
+2026-12-10T06:53:05.3349555Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T06:53:05.3350211Z 
+2026-12-10T06:53:05.3350658Z HEAD is now at 73c7e2b51 fix(da): bind complete releases to strong content owners
+2026-12-10T06:53:05.3785177Z ##[endgroup]
+2026-12-10T06:53:05.3875938Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T06:53:05.3907099Z 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:53:05.3918982Z ##[group]Removing auth
+2026-12-10T06:53:05.3923700Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T06:53:05.3969501Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T06:53:05.4325826Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T06:53:05.4362344Z http.https://github.com/.extraheader
+2026-12-10T06:53:05.4373299Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T06:53:05.4770185Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T06:53:05.5107710Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T06:53:05.5155269Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T06:53:05.5507464Z ##[endgroup]
+2026-12-10T06:53:05.6840695Z ##[group]Run set -euo pipefail
+2026-12-10T06:53:05.6841146Z [36;1mset -euo pipefail[0m
+2026-12-10T06:53:05.6841472Z [36;1mbash scripts/project-preflight.sh --audit[0m
+2026-12-10T06:53:05.6842345Z [36;1mpython3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/throughput-evidence/source-before.json"[0m
+2026-12-10T06:53:05.6896629Z shell: /usr/bin/bash -e {0}
+2026-12-10T06:53:05.6896925Z env:
+2026-12-10T06:53:05.6897196Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T06:53:05.6897553Z   TRNM_EXPECTED_SOURCE_SHA: 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:53:05.6897985Z ##[endgroup]
+2026-12-10T06:53:05.7957330Z {"result": "PASS", "mode": "--audit", "project": "trillionnium-chain", "packages": 26, "branch": "", "remote_policy_mutated": false}
+2026-12-10T06:53:11.1865619Z {
+2026-12-10T06:53:11.1865997Z   "base": null,
+2026-12-10T06:53:11.1866437Z   "candidate": "73c7e2b51aecc8358dff733e2a75826e61c5da8b",
+2026-12-10T06:53:11.1867047Z   "kind": "head",
+2026-12-10T06:53:11.1867383Z   "prospective_merge": null,
+2026-12-10T06:53:11.1867769Z   "schema": "trnm-ci-source-v1",
+2026-12-10T06:53:11.1868241Z   "tested_commit": "73c7e2b51aecc8358dff733e2a75826e61c5da8b",
+2026-12-10T06:53:11.1868876Z   "tested_tree": "5f68ca4e8e24dba43d03055d911c0d66cf271f0e",
+2026-12-10T06:53:11.1869423Z   "tests_executed_by_identity_check": false,
+2026-12-10T06:53:11.1869860Z   "tracked_bytes": 4057621540,
+2026-12-10T06:53:11.1870216Z   "tracked_entries": 45568,
+2026-12-10T06:53:11.1870599Z   "tracked_worktree_verified": true
+2026-12-10T06:53:11.1870967Z }
+2026-12-10T06:53:11.2006523Z ##[group]Run set -euo pipefail
+2026-12-10T06:53:11.2006880Z [36;1mset -euo pipefail[0m
+2026-12-10T06:53:11.2007273Z [36;1mtest -f formal/pon-native-fullpath-v1/test_transaction_throughput.py[0m
+2026-12-10T06:53:11.2007863Z [36;1mpython3 -m unittest discover -s formal/pon-native-fullpath-v1 -p 'test_*.py' -v[0m
+2026-12-10T06:53:11.2008395Z [36;1mpython3 formal/throughput-v1/test_proof_cpu_metrics.py -v[0m
+2026-12-10T06:53:11.2008842Z [36;1mpython3 formal/throughput-v1/test_cell_model_metrics.py -v[0m
+2026-12-10T06:53:11.2009283Z [36;1mpython3 formal/throughput-v1/test_useful_task_metrics.py -v[0m
+2026-12-10T06:53:11.2009944Z [36;1mpython3 formal/throughput-v1/test_whole_block_cost_metrics.py -v[0m
+2026-12-10T06:53:11.2010446Z [36;1mpython3 formal/throughput-v1/test_component_observations.py -v[0m
+2026-12-10T06:53:11.2010903Z [36;1mpython3 formal/throughput-v1/test_reproduce_reports.py -v[0m
+2026-12-10T06:53:11.2011414Z [36;1mpython3 formal/throughput-v1/test_execution_report.py -v[0m
+2026-12-10T06:53:11.2011864Z [36;1mpython3 formal/throughput-v1/test_sqlite_syscall_profile.py -v[0m
+2026-12-10T06:53:11.2012314Z [36;1mpython3 scripts/ci/test_pon_public_v3_phase_read.py -v[0m
+2026-12-10T06:53:11.2012727Z [36;1mpython3 scripts/ci/test_smollm_command_receipts.py -v[0m
+2026-12-10T06:53:11.2055919Z shell: /usr/bin/bash -e {0}
+2026-12-10T06:53:11.2056183Z env:
+2026-12-10T06:53:11.2056398Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T06:53:11.2056743Z   TRNM_EXPECTED_SOURCE_SHA: 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:53:11.2057115Z ##[endgroup]
+2026-12-10T06:53:11.4490112Z test_four_original_starts_and_failures_survive_normalization (test_adapt_native.AdapterTests.test_four_original_starts_and_failures_survive_normalization) ... ok
+2026-12-10T06:53:11.4575801Z test_launch_failure_with_null_pid_and_exit_keeps_all_four_starts (test_adapt_native.AdapterTests.test_launch_failure_with_null_pid_and_exit_keeps_all_four_starts) ... ok
+2026-12-10T06:53:11.4667503Z test_original_digest_and_fixed_business_thresholds_cannot_be_relaxed (test_adapt_native.AdapterTests.test_original_digest_and_fixed_business_thresholds_cannot_be_relaxed) ... ok
+2026-12-10T06:53:11.4791346Z test_preregistered_parent_and_task_must_match_original_native_context (test_adapt_native.AdapterTests.test_preregistered_parent_and_task_must_match_original_native_context) ... ok
+2026-12-10T06:53:11.4883918Z test_raw_stdout_cannot_be_replaced_by_aggregate_success_fields (test_adapt_native.AdapterTests.test_raw_stdout_cannot_be_replaced_by_aggregate_success_fields) ... ok
+2026-12-10T06:53:11.5041110Z test_same_callback_counts_with_local_error_are_not_product_rejection (test_adapt_native.AdapterTests.test_same_callback_counts_with_local_error_are_not_product_rejection) ... ok
+2026-12-10T06:53:11.5198032Z test_success_stdout_and_zero_exit_cannot_hide_error_in_original_stderr (test_adapt_native.AdapterTests.test_success_stdout_and_zero_exit_cannot_hide_error_in_original_stderr) ... ok
+2026-12-10T06:53:11.5351422Z test_timeout_exit_zero_and_cleanup_do_not_become_success (test_adapt_native.AdapterTests.test_timeout_exit_zero_and_cleanup_do_not_become_success) ... ok
+2026-12-10T06:53:11.5498923Z test_unresolved_process_owner_cannot_be_success (test_adapt_native.AdapterTests.test_unresolved_process_owner_cannot_be_success) ... ok
+2026-12-10T06:53:11.5640791Z test_unstable_stream_and_unavailable_resource_counters_preserve_failure (test_adapt_native.AdapterTests.test_unstable_stream_and_unavailable_resource_counters_preserve_failure) ... ok
+2026-12-10T06:53:11.5777267Z test_zero_progress_duplicate_cannot_be_called_new_acceptance (test_adapt_native.AdapterTests.test_zero_progress_duplicate_cannot_be_called_new_acceptance) ... ok
+2026-12-10T06:53:11.6159828Z test_cleanup_failure_keeps_every_frozen_attempt (test_collect_native.CollectorLifecycleTests.test_cleanup_failure_keeps_every_frozen_attempt) ... ok
+2026-12-10T06:53:11.6198990Z test_cleanup_failure_never_invents_reap_and_blocks_dispatch (test_collect_native.CollectorLifecycleTests.test_cleanup_failure_never_invents_reap_and_blocks_dispatch) ... ok
+2026-12-10T06:53:11.7227552Z test_complete_event_cannot_hide_error_on_either_stream (test_collect_native.CollectorLifecycleTests.test_complete_event_cannot_hide_error_on_either_stream) ... ok
+2026-12-10T06:53:11.8087175Z test_exited_leader_with_inherited_pipe_keeps_evidence_and_stops_dispatch (test_collect_native.CollectorLifecycleTests.test_exited_leader_with_inherited_pipe_keeps_evidence_and_stops_dispatch) ... ok
+2026-12-10T06:53:11.8234234Z test_failed_raw_source_postflight_keeps_every_frozen_attempt (test_collect_native.CollectorLifecycleTests.test_failed_raw_source_postflight_keeps_every_frozen_attempt) ... ok
+2026-12-10T06:53:11.8577075Z test_incomplete_stdin_does_not_promote_a_zero_exit (test_collect_native.CollectorLifecycleTests.test_incomplete_stdin_does_not_promote_a_zero_exit) ... ok
+2026-12-10T06:53:11.8759993Z test_preflight_context_failure_saves_logs_without_freezing_a_schedule (test_collect_native.CollectorLifecycleTests.test_preflight_context_failure_saves_logs_without_freezing_a_schedule) ... ok
+2026-12-10T06:53:12.8865948Z test_process_lookup_race_still_waits_and_retains_the_row (test_collect_native.CollectorLifecycleTests.test_process_lookup_race_still_waits_and_retains_the_row) ... ok
+2026-12-10T06:53:12.9063381Z test_startup_oserror_keeps_every_frozen_attempt (test_collect_native.CollectorLifecycleTests.test_startup_oserror_keeps_every_frozen_attempt) ... ok
+2026-12-10T06:53:13.9172162Z test_timeout_exit_zero_is_not_complete (test_collect_native.CollectorLifecycleTests.test_timeout_exit_zero_is_not_complete) ... ok
+2026-12-10T06:53:13.9471902Z test_assume_unchanged_cannot_hide_changed_source (test_collect_native.RawSourceAuditTests.test_assume_unchanged_cannot_hide_changed_source) ... ok
+2026-12-10T06:53:14.0072221Z test_clean_filter_cannot_hide_changed_raw_source (test_collect_native.RawSourceAuditTests.test_clean_filter_cannot_hide_changed_raw_source) ... ok
+2026-12-10T06:53:14.0479277Z test_clean_source_captures_actual_tree_and_raw_entry_count (test_collect_native.RawSourceAuditTests.test_clean_source_captures_actual_tree_and_raw_entry_count) ... ok
+2026-12-10T06:53:14.0764224Z test_invalid_raw_source_precedes_native_context_execution (test_collect_native.RawSourceAuditTests.test_invalid_raw_source_precedes_native_context_execution) ... ok
+2026-12-10T06:53:14.1070643Z test_skip_worktree_cannot_hide_changed_source (test_collect_native.RawSourceAuditTests.test_skip_worktree_cannot_hide_changed_source) ... ok
+2026-12-10T06:53:14.1290292Z test_wrong_head_does_not_freeze_an_experiment_schedule (test_collect_native.RawSourceAuditTests.test_wrong_head_does_not_freeze_an_experiment_schedule) ... ok
+2026-12-10T06:53:14.1347600Z test_accepted_needs_actual_canonical_snapshot_bound_to_acceptance (test_fullpath_gate.ReadbackTests.test_accepted_needs_actual_canonical_snapshot_bound_to_acceptance) ... ok
+2026-12-10T06:53:14.1360126Z test_actual_pgh2_fixed_vectors (test_fullpath_gate.ReadbackTests.test_actual_pgh2_fixed_vectors) ... ok
+2026-12-10T06:53:14.1378122Z test_artifact_hash_missing_and_path_boundaries (test_fullpath_gate.ReadbackTests.test_artifact_hash_missing_and_path_boundaries) ... ok
+2026-12-10T06:53:14.1410646Z test_component_never_upgrades_even_if_all_recorded_arithmetic_matches (test_fullpath_gate.ReadbackTests.test_component_never_upgrades_even_if_all_recorded_arithmetic_matches) ... ok
+2026-12-10T06:53:14.1438356Z test_deadline_includes_search_queue_and_all_later_work (test_fullpath_gate.ReadbackTests.test_deadline_includes_search_queue_and_all_later_work) ... ok
+2026-12-10T06:53:14.1473187Z test_duplicate_block_never_adds_progress (test_fullpath_gate.ReadbackTests.test_duplicate_block_never_adds_progress) ... ok
+2026-12-10T06:53:14.1511287Z test_duplicate_observation_ids_and_unscheduled_ids_rejected (test_fullpath_gate.ReadbackTests.test_duplicate_observation_ids_and_unscheduled_ids_rejected) ... ok
+2026-12-10T06:53:14.1524057Z test_exact_body_and_witness_digest_scopes (test_fullpath_gate.ReadbackTests.test_exact_body_and_witness_digest_scopes) ... ok
+2026-12-10T06:53:14.1568982Z test_failed_resource_counters_are_not_optional (test_fullpath_gate.ReadbackTests.test_failed_resource_counters_are_not_optional) ... ok
+2026-12-10T06:53:14.1597742Z test_frozen_manifest_digest_is_external (test_fullpath_gate.ReadbackTests.test_frozen_manifest_digest_is_external) ... ok
+2026-12-10T06:53:14.1693239Z test_full_path_requires_every_phase_and_complete_native_return (test_fullpath_gate.ReadbackTests.test_full_path_requires_every_phase_and_complete_native_return) ... ok
+2026-12-10T06:53:14.1733874Z test_integer_types_and_overflow_are_strict (test_fullpath_gate.ReadbackTests.test_integer_types_and_overflow_are_strict) ... ok
+2026-12-10T06:53:14.1749366Z test_json_duplicate_keys_nonfinite_and_oversize_are_refused (test_fullpath_gate.ReadbackTests.test_json_duplicate_keys_nonfinite_and_oversize_are_refused) ... ok
+2026-12-10T06:53:14.1762949Z test_late_product_invalid_preserves_block_but_changes_packet_claim (test_fullpath_gate.ReadbackTests.test_late_product_invalid_preserves_block_but_changes_packet_claim) ... ok
+2026-12-10T06:53:14.1816817Z test_local_failure_after_product_is_not_a_mathematical_rejection (test_fullpath_gate.ReadbackTests.test_local_failure_after_product_is_not_a_mathematical_rejection) ... ok
+2026-12-10T06:53:14.1860542Z test_membership_boolean_alone_and_forged_depth_cannot_pass (test_fullpath_gate.ReadbackTests.test_membership_boolean_alone_and_forged_depth_cannot_pass) ... ok
+2026-12-10T06:53:14.1888564Z test_missing_rows_remain_denominator_even_at_low_ratio (test_fullpath_gate.ReadbackTests.test_missing_rows_remain_denominator_even_at_low_ratio) ... ok
+2026-12-10T06:53:14.1912516Z test_mixed_success_and_error_receipt_cannot_complete_phase (test_fullpath_gate.ReadbackTests.test_mixed_success_and_error_receipt_cannot_complete_phase) ... ok
+2026-12-10T06:53:14.1937594Z test_native_duplicate_callback_zeros_not_new_verification (test_fullpath_gate.ReadbackTests.test_native_duplicate_callback_zeros_not_new_verification) ... ok
+2026-12-10T06:53:14.1965289Z test_native_receipts_cannot_be_relabelled_compressed_qualification (test_fullpath_gate.ReadbackTests.test_native_receipts_cannot_be_relabelled_compressed_qualification) ... ok
+2026-12-10T06:53:14.1992608Z test_no_hostile_cohort_is_never_complete_arithmetic (test_fullpath_gate.ReadbackTests.test_no_hostile_cohort_is_never_complete_arithmetic) ... ok
+2026-12-10T06:53:14.2007906Z test_packet_encoding_and_binding_failures (test_fullpath_gate.ReadbackTests.test_packet_encoding_and_binding_failures) ... ok
+2026-12-10T06:53:14.2041423Z test_parent_link_and_work_delta_are_recomputed (test_fullpath_gate.ReadbackTests.test_parent_link_and_work_delta_are_recomputed) ... ok
+2026-12-10T06:53:14.2084833Z test_parent_task_context_and_clock_cannot_be_spliced (test_fullpath_gate.ReadbackTests.test_parent_task_context_and_clock_cannot_be_spliced) ... ok
+2026-12-10T06:53:14.2110156Z test_partial_native_tiles_not_full_replay (test_fullpath_gate.ReadbackTests.test_partial_native_tiles_not_full_replay) ... ok
+2026-12-10T06:53:14.2144758Z test_phase_after_cancel_and_overlapping_or_backward_clocks_rejected (test_fullpath_gate.ReadbackTests.test_phase_after_cancel_and_overlapping_or_backward_clocks_rejected) ... ok
+2026-12-10T06:53:14.2177532Z test_phase_claim_changed_or_receipt_spliced (test_fullpath_gate.ReadbackTests.test_phase_claim_changed_or_receipt_spliced) ... ok
+2026-12-10T06:53:14.2207203Z test_relabeling_scope_cannot_qualify_development_collector (test_fullpath_gate.ReadbackTests.test_relabeling_scope_cannot_qualify_development_collector) ... ok
+2026-12-10T06:53:14.2236769Z test_reorg_then_recovery_does_not_erase_observed_loss (test_fullpath_gate.ReadbackTests.test_reorg_then_recovery_does_not_erase_observed_loss) ... ok
+2026-12-10T06:53:14.2263877Z test_required_depth_does_not_shrink_to_recorded_depth (test_fullpath_gate.ReadbackTests.test_required_depth_does_not_shrink_to_recorded_depth) ... ok
+2026-12-10T06:53:14.2300624Z test_terminal_cancel_callback_cannot_be_promoted_to_completed_work (test_fullpath_gate.ReadbackTests.test_terminal_cancel_callback_cannot_be_promoted_to_completed_work) ... ok
+2026-12-10T06:53:14.2340511Z test_terminal_observation_and_window_end_must_be_covered (test_fullpath_gate.ReadbackTests.test_terminal_observation_and_window_end_must_be_covered) ... ok
+2026-12-10T06:53:14.2342447Z test_rate_null_zero_and_noninteger (test_transaction_throughput.ArithmeticTests.test_rate_null_zero_and_noninteger) ... ok
+2026-12-10T06:53:14.2344358Z test_tail_sample_resolution_is_not_population_qualification (test_transaction_throughput.ArithmeticTests.test_tail_sample_resolution_is_not_population_qualification) ... ok
+2026-12-10T06:53:14.3943594Z test_ack_and_history_do_not_replace_failed_confirmation (test_transaction_throughput.HostProjectionTests.test_ack_and_history_do_not_replace_failed_confirmation) ... ok
+2026-12-10T06:53:14.4523037Z test_exact_four_second_native_confirmation_is_late (test_transaction_throughput.HostProjectionTests.test_exact_four_second_native_confirmation_is_late) ... ok
+2026-12-10T06:53:14.5469655Z test_host_projection_reuses_native_binding_and_keeps_cohorts_separate (test_transaction_throughput.HostProjectionTests.test_host_projection_reuses_native_binding_and_keeps_cohorts_separate) ... ok
+2026-12-10T06:53:14.5688952Z test_host_report_requires_external_digest (test_transaction_throughput.HostProjectionTests.test_host_report_requires_external_digest) ... ok
+2026-12-10T06:53:14.5695629Z test_host_snapshot_duplicate_json_rejected (test_transaction_throughput.HostProjectionTests.test_host_snapshot_duplicate_json_rejected) ... ok
+2026-12-10T06:53:14.6511734Z test_late_positive_preserves_original_zero_in_window_outcome (test_transaction_throughput.HostProjectionTests.test_late_positive_preserves_original_zero_in_window_outcome) ... ok
+2026-12-10T06:53:14.7205243Z test_missing_native_confirmation_remains_unknown (test_transaction_throughput.HostProjectionTests.test_missing_native_confirmation_remains_unknown) ... ok
+2026-12-10T06:53:14.7973253Z test_positive_cannot_borrow_other_transaction_receipt (test_transaction_throughput.HostProjectionTests.test_positive_cannot_borrow_other_transaction_receipt) ... ok
+2026-12-10T06:53:14.8571217Z test_positive_depth_zero_report_refused_not_converted_to_measured_zero (test_transaction_throughput.HostProjectionTests.test_positive_depth_zero_report_refused_not_converted_to_measured_zero) ... ok
+2026-12-10T06:53:14.9396294Z test_positive_underpaid_work_report_refused (test_transaction_throughput.HostProjectionTests.test_positive_underpaid_work_report_refused) ... ok
+2026-12-10T06:53:15.0167644Z test_reorged_positive_native_observation_refused (test_transaction_throughput.HostProjectionTests.test_reorged_positive_native_observation_refused) ... ok
+2026-12-10T06:53:15.0984888Z test_unreturned_independent_confirmation_cannot_count (test_transaction_throughput.HostProjectionTests.test_unreturned_independent_confirmation_cannot_count) ... ok
+2026-12-10T06:53:15.1799725Z test_untimed_positive_with_zero_aggregate_keeps_supported_count_unknown (test_transaction_throughput.HostProjectionTests.test_untimed_positive_with_zero_aggregate_keeps_supported_count_unknown) ... ok
+2026-12-10T06:53:15.2611900Z test_zero_cannot_hide_in_window_positive_native_observation (test_transaction_throughput.HostProjectionTests.test_zero_cannot_hide_in_window_positive_native_observation) ... ok
+2026-12-10T06:53:15.3308397Z test_zero_with_short_capture_has_unknown_complete_window_rate (test_transaction_throughput.HostProjectionTests.test_zero_with_short_capture_has_unknown_complete_window_rate) ... ok
+2026-12-10T06:53:15.3482531Z test_original_process_record_cannot_be_replaced_by_cached_green_summary (test_transaction_throughput.OriginalProcessProjectionTests.test_original_process_record_cannot_be_replaced_by_cached_green_summary) ... ok
+2026-12-10T06:53:15.3749913Z test_original_processes_are_rechecked_and_never_new_preregistration (test_transaction_throughput.OriginalProcessProjectionTests.test_original_processes_are_rechecked_and_never_new_preregistration) ... ok
+2026-12-10T06:53:15.3851823Z test_accepted_hostile_input_does_not_become_honest_transaction_progress (test_transaction_throughput.TransactionObservationTests.test_accepted_hostile_input_does_not_become_honest_transaction_progress) ... ok
+2026-12-10T06:53:15.3925025Z test_cli_reports_valid_hold_and_invalid_evidence_separately (test_transaction_throughput.TransactionObservationTests.test_cli_reports_valid_hold_and_invalid_evidence_separately) ... ok
+2026-12-10T06:53:15.4112732Z test_conflicting_forks_cannot_sum_distinct_transactions (test_transaction_throughput.TransactionObservationTests.test_conflicting_forks_cannot_sum_distinct_transactions) ... ok
+2026-12-10T06:53:15.4214109Z test_context_risk_or_campaign_booleans_cannot_promote_qualification (test_transaction_throughput.TransactionObservationTests.test_context_risk_or_campaign_booleans_cannot_promote_qualification) ... ok
+2026-12-10T06:53:15.4312621Z test_depth_and_work_eligibility_has_separate_exact_observation_rate (test_transaction_throughput.TransactionObservationTests.test_depth_and_work_eligibility_has_separate_exact_observation_rate) ... ok
+2026-12-10T06:53:15.4363195Z test_depth_zero_admission_is_not_independent_confirmation (test_transaction_throughput.TransactionObservationTests.test_depth_zero_admission_is_not_independent_confirmation) ... ok
+2026-12-10T06:53:15.4395168Z test_duplicate_json_keys_cannot_change_confirmation_inputs (test_transaction_throughput.TransactionObservationTests.test_duplicate_json_keys_cannot_change_confirmation_inputs) ... ok
+2026-12-10T06:53:15.4581945Z test_duplicate_resubmission_does_not_reset_earliest_matching_start (test_transaction_throughput.TransactionObservationTests.test_duplicate_resubmission_does_not_reset_earliest_matching_start) ... ok
+2026-12-10T06:53:15.4713667Z test_empty_block_growth_has_zero_transaction_numerator (test_transaction_throughput.TransactionObservationTests.test_empty_block_growth_has_zero_transaction_numerator) ... ok
+2026-12-10T06:53:15.4742917Z test_every_signature_byte_is_in_transaction_identity (test_transaction_throughput.TransactionObservationTests.test_every_signature_byte_is_in_transaction_identity) ... ok
+2026-12-10T06:53:15.4847272Z test_exact_duplicate_receipt_can_expose_loss_of_original_admission (test_transaction_throughput.TransactionObservationTests.test_exact_duplicate_receipt_can_expose_loss_of_original_admission) ... ok
+2026-12-10T06:53:15.4930585Z test_exact_original_deadline_is_late (test_transaction_throughput.TransactionObservationTests.test_exact_original_deadline_is_late) ... ok
+2026-12-10T06:53:15.4963628Z test_foreign_clock_rejected (test_transaction_throughput.TransactionObservationTests.test_foreign_clock_rejected) ... ok
+2026-12-10T06:53:15.5040537Z test_forged_work_delta_rejected (test_transaction_throughput.TransactionObservationTests.test_forged_work_delta_rejected) ... ok
+2026-12-10T06:53:15.5070540Z test_frozen_manifest_hash_is_external (test_transaction_throughput.TransactionObservationTests.test_frozen_manifest_hash_is_external) ... ok
+2026-12-10T06:53:15.5196382Z test_hard_descendants_pay_both_conditions (test_transaction_throughput.TransactionObservationTests.test_hard_descendants_pay_both_conditions) ... ok
+2026-12-10T06:53:15.5307583Z test_hostile_packet_sharing_tx_bytes_does_not_veto_honest_admission (test_transaction_throughput.TransactionObservationTests.test_hostile_packet_sharing_tx_bytes_does_not_veto_honest_admission) ... ok
+2026-12-10T06:53:15.5357562Z test_incomplete_observation_window_has_no_zero_rate (test_transaction_throughput.TransactionObservationTests.test_incomplete_observation_window_has_no_zero_rate) ... ok
+2026-12-10T06:53:15.5433707Z test_insufficient_depth_fails_even_with_sufficient_work (test_transaction_throughput.TransactionObservationTests.test_insufficient_depth_fails_even_with_sufficient_work) ... ok
+2026-12-10T06:53:15.5607885Z test_joint_canonical_cut_can_cover_two_distinct_included_blocks (test_transaction_throughput.TransactionObservationTests.test_joint_canonical_cut_can_cover_two_distinct_included_blocks) ... ok
+2026-12-10T06:53:15.5688841Z test_late_confirmation_remains_late (test_transaction_throughput.TransactionObservationTests.test_late_confirmation_remains_late) ... ok
+2026-12-10T06:53:15.5722198Z test_missing_packet_is_unknown_not_zero_offered_transactions (test_transaction_throughput.TransactionObservationTests.test_missing_packet_is_unknown_not_zero_offered_transactions) ... ok
+2026-12-10T06:53:15.5786950Z test_missing_parent_packet_rejected (test_transaction_throughput.TransactionObservationTests.test_missing_parent_packet_rejected) ... ok
+2026-12-10T06:53:15.5883885Z test_missing_start_keeps_denominator_and_rate_unknown (test_transaction_throughput.TransactionObservationTests.test_missing_start_keeps_denominator_and_rate_unknown) ... ok
+2026-12-10T06:53:15.5912080Z test_mutated_committed_body_rejected_before_transaction_counting (test_transaction_throughput.TransactionObservationTests.test_mutated_committed_body_rejected_before_transaction_counting) ... ok
+2026-12-10T06:53:15.5955455Z test_native_authority_boolean_cannot_upgrade_growth_snapshot (test_transaction_throughput.TransactionObservationTests.test_native_authority_boolean_cannot_upgrade_growth_snapshot) ... ok
+2026-12-10T06:53:15.6053244Z test_one_sample_does_not_create_tail_estimates (test_transaction_throughput.TransactionObservationTests.test_one_sample_does_not_create_tail_estimates) ... ok
+2026-12-10T06:53:15.6096724Z test_original_window_cannot_be_extended (test_transaction_throughput.TransactionObservationTests.test_original_window_cannot_be_extended) ... ok
+2026-12-10T06:53:15.6143069Z test_oversized_or_symlink_packet_refused (test_transaction_throughput.TransactionObservationTests.test_oversized_or_symlink_packet_refused) ... ok
+2026-12-10T06:53:15.6182924Z test_queue_start_cannot_move_deadline (test_transaction_throughput.TransactionObservationTests.test_queue_start_cannot_move_deadline) ... ok
+2026-12-10T06:53:15.6283038Z test_regressed_snapshot_generation_refused (test_transaction_throughput.TransactionObservationTests.test_regressed_snapshot_generation_refused) ... ok
+2026-12-10T06:53:15.6382339Z test_reorg_then_recovery_preserves_loss (test_transaction_throughput.TransactionObservationTests.test_reorg_then_recovery_preserves_loss) ... ok
+2026-12-10T06:53:15.6424266Z test_required_depth_cannot_be_lowered_for_new_tx_reader (test_transaction_throughput.TransactionObservationTests.test_required_depth_cannot_be_lowered_for_new_tx_reader) ... ok
+2026-12-10T06:53:15.6598464Z test_same_tip_with_incompatible_generation_does_not_form_joint_cut (test_transaction_throughput.TransactionObservationTests.test_same_tip_with_incompatible_generation_does_not_form_joint_cut) ... ok
+2026-12-10T06:53:15.6781875Z test_same_transaction_in_distinct_blocks_is_not_additional_progress (test_transaction_throughput.TransactionObservationTests.test_same_transaction_in_distinct_blocks_is_not_additional_progress) ... ok
+2026-12-10T06:53:15.6909249Z test_six_easy_descendants_do_not_pay_harder_included_work (test_transaction_throughput.TransactionObservationTests.test_six_easy_descendants_do_not_pay_harder_included_work) ... ok
+2026-12-10T06:53:15.7038273Z test_two_distinct_transactions_have_distinct_numerator (test_transaction_throughput.TransactionObservationTests.test_two_distinct_transactions_have_distinct_numerator) ... ok
+2026-12-10T06:53:15.7165283Z test_two_entries_of_same_transaction_count_once (test_transaction_throughput.TransactionObservationTests.test_two_entries_of_same_transaction_count_once) ... ok
+2026-12-10T06:53:15.7166861Z 
+2026-12-10T06:53:15.7167274Z ----------------------------------------------------------------------
+2026-12-10T06:53:15.7167718Z Ran 116 tests in 4.291s
+2026-12-10T06:53:15.7167888Z 
+2026-12-10T06:53:15.7168001Z OK
+2026-12-10T06:53:15.8061093Z test_boolean_false_is_not_a_success_exit_code (__main__.ProofCpuMetricsTests.test_boolean_false_is_not_a_success_exit_code) ... ok
+2026-12-10T06:53:15.8064224Z test_cpu_parse_rejects_missing_duplicate_negative_and_nonfinite_fields (__main__.ProofCpuMetricsTests.test_cpu_parse_rejects_missing_duplicate_negative_and_nonfinite_fields) ... ok
+2026-12-10T06:53:15.8215460Z test_declared_counts_require_integer_json_types (__main__.ProofCpuMetricsTests.test_declared_counts_require_integer_json_types) ... ok
+2026-12-10T06:53:15.8243223Z test_duplicate_record_does_not_increase_completion_count (__main__.ProofCpuMetricsTests.test_duplicate_record_does_not_increase_completion_count) ... ok
+2026-12-10T06:53:15.8277987Z test_exact_published_corpus_reproduces_cpu_and_keeps_tps_unknown (__main__.ProofCpuMetricsTests.test_exact_published_corpus_reproduces_cpu_and_keeps_tps_unknown) ... ok
+2026-12-10T06:53:15.8356762Z test_extreme_decimal_and_duration_are_bounded_before_arithmetic (__main__.ProofCpuMetricsTests.test_extreme_decimal_and_duration_are_bounded_before_arithmetic) ... ok
+2026-12-10T06:53:15.8382203Z test_failed_verifier_cpu_is_retained_but_excluded_from_success_median (__main__.ProofCpuMetricsTests.test_failed_verifier_cpu_is_retained_but_excluded_from_success_median) ... ok
+2026-12-10T06:53:15.8384259Z test_json_rejects_duplicate_keys_and_nonfinite_numbers (__main__.ProofCpuMetricsTests.test_json_rejects_duplicate_keys_and_nonfinite_numbers) ... ok
+2026-12-10T06:53:15.8451660Z test_malformed_nested_objects_raise_controlled_value_error (__main__.ProofCpuMetricsTests.test_malformed_nested_objects_raise_controlled_value_error) ... ok
+2026-12-10T06:53:15.8460270Z test_missing_manifest_keeps_eight_unknown_slots (__main__.ProofCpuMetricsTests.test_missing_manifest_keeps_eight_unknown_slots) ... ok
+2026-12-10T06:53:15.8485578Z test_missing_receipt_is_unknown_not_zero (__main__.ProofCpuMetricsTests.test_missing_receipt_is_unknown_not_zero) ... ok
+2026-12-10T06:53:15.8511112Z test_missing_run_keeps_original_plan_and_unknown_exit (__main__.ProofCpuMetricsTests.test_missing_run_keeps_original_plan_and_unknown_exit) ... ok
+2026-12-10T06:53:15.8537051Z test_nonstring_argv_is_invalid_without_attribute_error (__main__.ProofCpuMetricsTests.test_nonstring_argv_is_invalid_without_attribute_error) ... ok
+2026-12-10T06:53:15.8562684Z test_nonzero_exit_diagnostic_overrides_contradictory_printed_zero (__main__.ProofCpuMetricsTests.test_nonzero_exit_diagnostic_overrides_contradictory_printed_zero) ... ok
+2026-12-10T06:53:15.8588120Z test_pipeline_does_not_substitute_one_fast_phase (__main__.ProofCpuMetricsTests.test_pipeline_does_not_substitute_one_fast_phase) ... ok
+2026-12-10T06:53:15.8613222Z test_receipt_from_another_run_fails_command_binding (__main__.ProofCpuMetricsTests.test_receipt_from_another_run_fails_command_binding) ... ok
+2026-12-10T06:53:15.8646600Z test_resolved_merge_and_published_commit_are_not_relabelled (__main__.ProofCpuMetricsTests.test_resolved_merge_and_published_commit_are_not_relabelled) ... ok
+2026-12-10T06:53:15.8672223Z test_same_fixture_is_not_two_distinct_inputs (__main__.ProofCpuMetricsTests.test_same_fixture_is_not_two_distinct_inputs) ... ok
+2026-12-10T06:53:15.8698484Z test_signal_with_gnu_time_exit_zero_is_not_success (__main__.ProofCpuMetricsTests.test_signal_with_gnu_time_exit_zero_is_not_success) ... ok
+2026-12-10T06:53:15.8723212Z test_source_change_invalidates_completed_observations (__main__.ProofCpuMetricsTests.test_source_change_invalidates_completed_observations) ... ok
+2026-12-10T06:53:15.8749077Z test_summary_tampering_is_detected_by_recomputed_median (__main__.ProofCpuMetricsTests.test_summary_tampering_is_detected_by_recomputed_median) ... ok
+2026-12-10T06:53:15.8754186Z test_symlink_is_not_promoted_to_original_receipt (__main__.ProofCpuMetricsTests.test_symlink_is_not_promoted_to_original_receipt) ... ok
+2026-12-10T06:53:15.8807389Z test_tampered_receipt_cannot_repin_itself (__main__.ProofCpuMetricsTests.test_tampered_receipt_cannot_repin_itself) ... ok
+2026-12-10T06:53:15.8861711Z test_timeout_and_unknown_timeout_remain_distinct (__main__.ProofCpuMetricsTests.test_timeout_and_unknown_timeout_remain_distinct) ... ok
+2026-12-10T06:53:15.8894821Z test_unplanned_record_is_retained_as_error (__main__.ProofCpuMetricsTests.test_unplanned_record_is_retained_as_error) ... ok
+2026-12-10T06:53:15.8920823Z test_wrong_case_or_variant_is_not_reclassified (__main__.ProofCpuMetricsTests.test_wrong_case_or_variant_is_not_reclassified) ... ok
+2026-12-10T06:53:15.8921557Z 
+2026-12-10T06:53:15.8921737Z ----------------------------------------------------------------------
+2026-12-10T06:53:15.8922161Z Ran 26 tests in 0.091s
+2026-12-10T06:53:15.8922334Z 
+2026-12-10T06:53:15.8922425Z OK
+2026-12-10T06:53:15.9752508Z test_duplicate_key_nonfinite_and_huge_number_refused (__main__.BoundedFileTests.test_duplicate_key_nonfinite_and_huge_number_refused) ... ok
+2026-12-10T06:53:15.9842171Z test_failed_attempt_cannot_be_omitted_from_manifest (__main__.BoundedFileTests.test_failed_attempt_cannot_be_omitted_from_manifest) ... ok
+2026-12-10T06:53:15.9950821Z test_file_size_bound_precedes_hashing (__main__.BoundedFileTests.test_file_size_bound_precedes_hashing) ... ok
+2026-12-10T06:53:16.0044368Z test_hardlink_and_special_file_refused_before_read (__main__.BoundedFileTests.test_hardlink_and_special_file_refused_before_read) ... ok
+2026-12-10T06:53:16.0159547Z test_path_traversal_absolute_and_noncanonical_paths_refused (__main__.BoundedFileTests.test_path_traversal_absolute_and_noncanonical_paths_refused) ... ok
+2026-12-10T06:53:16.0244606Z test_symlink_directory_refused (__main__.BoundedFileTests.test_symlink_directory_refused) ... ok
+2026-12-10T06:53:16.0336624Z test_symlink_leaf_refused (__main__.BoundedFileTests.test_symlink_leaf_refused) ... ok
+2026-12-10T06:53:16.0431034Z test_wrong_top_level_pin_and_raw_blob_mutation_fail (__main__.BoundedFileTests.test_wrong_top_level_pin_and_raw_blob_mutation_fail) ... ok
+2026-12-10T06:53:16.0477495Z test_bad_tcr1_length_and_order_refused (__main__.HistoricalProjectionTests.test_bad_tcr1_length_and_order_refused) ... ok
+2026-12-10T06:53:16.0587137Z test_boolean_and_decimal_count_aliases_refused (__main__.HistoricalProjectionTests.test_boolean_and_decimal_count_aliases_refused) ... ok
+2026-12-10T06:53:16.0647433Z test_duplicate_member_and_completion_marker_tamper_rejected (__main__.HistoricalProjectionTests.test_duplicate_member_and_completion_marker_tamper_rejected) ... ok
+2026-12-10T06:53:16.0698818Z test_duplicate_or_misplaced_member_destination_cannot_complete_version (__main__.HistoricalProjectionTests.test_duplicate_or_misplaced_member_destination_cannot_complete_version) ... ok
+2026-12-10T06:53:16.0745990Z test_every_qualification_flag_remains_false (__main__.HistoricalProjectionTests.test_every_qualification_flag_remains_false) ... ok
+2026-12-10T06:53:16.0750501Z test_failed_or_duplicate_stage_preserves_failure (__main__.HistoricalProjectionTests.test_failed_or_duplicate_stage_preserves_failure) ... ok
+2026-12-10T06:53:16.0798339Z test_historical_180_second_cohort_does_not_upgrade_original_35_seconds (__main__.HistoricalProjectionTests.test_historical_180_second_cohort_does_not_upgrade_original_35_seconds) ... ok
+2026-12-10T06:53:16.0875848Z test_incomplete_or_duplicate_forward_denominator_rejected (__main__.HistoricalProjectionTests.test_incomplete_or_duplicate_forward_denominator_rejected) ... ok
+2026-12-10T06:53:16.0899960Z test_incomplete_version_members_rejected (__main__.HistoricalProjectionTests.test_incomplete_version_members_rejected) ... ok
+2026-12-10T06:53:16.0918475Z test_materialization_must_read_the_acquired_consumer_cache (__main__.HistoricalProjectionTests.test_materialization_must_read_the_acquired_consumer_cache) ... ok
+2026-12-10T06:53:16.0974767Z test_native_authority_and_termination_flags_not_coerced (__main__.HistoricalProjectionTests.test_native_authority_and_termination_flags_not_coerced) ... ok
+2026-12-10T06:53:16.1002299Z test_native_command_cannot_be_replaced_by_successful_probe (__main__.HistoricalProjectionTests.test_native_command_cannot_be_replaced_by_successful_probe) ... ok
+2026-12-10T06:53:16.1029659Z test_native_returncode_alias_refused (__main__.HistoricalProjectionTests.test_native_returncode_alias_refused) ... ok
+2026-12-10T06:53:16.1057162Z test_original_budget_cannot_be_silently_changed (__main__.HistoricalProjectionTests.test_original_budget_cannot_be_silently_changed) ... ok
+2026-12-10T06:53:16.1105768Z test_original_files_project_with_complete_explicit_denominators (__main__.HistoricalProjectionTests.test_original_files_project_with_complete_explicit_denominators) ... ok
+2026-12-10T06:53:16.1108275Z test_partial_stage_prefix_never_becomes_complete_load_metric (__main__.HistoricalProjectionTests.test_partial_stage_prefix_never_becomes_complete_load_metric) ... ok
+2026-12-10T06:53:16.1161379Z test_real_training_stage_scopes_do_not_supply_cold_first_response_or_full_cost (__main__.HistoricalProjectionTests.test_real_training_stage_scopes_do_not_supply_cold_first_response_or_full_cost) ... ok
+2026-12-10T06:53:16.1231459Z test_relabelled_adoption_and_fake_quality_rejected (__main__.HistoricalProjectionTests.test_relabelled_adoption_and_fake_quality_rejected) ... ok
+2026-12-10T06:53:16.1268492Z test_signalled_negative_command_is_not_normal_transport_refusal (__main__.HistoricalProjectionTests.test_signalled_negative_command_is_not_normal_transport_refusal) ... ok
+2026-12-10T06:53:16.1316219Z test_single_token_score_forwards_never_become_generated_token_rate (__main__.HistoricalProjectionTests.test_single_token_score_forwards_never_become_generated_token_rate) ... ok
+2026-12-10T06:53:16.1404056Z test_successful_training_cannot_omit_setup_or_report_a_gpu_cost (__main__.HistoricalProjectionTests.test_successful_training_cannot_omit_setup_or_report_a_gpu_cost) ... ok
+2026-12-10T06:53:16.1479810Z test_transfer_peers_are_bound_to_original_provider_role (__main__.HistoricalProjectionTests.test_transfer_peers_are_bound_to_original_provider_role) ... ok
+2026-12-10T06:53:16.1492631Z test_wrong_cohort_cannot_reuse_success (__main__.HistoricalProjectionTests.test_wrong_cohort_cannot_reuse_success) ... ok
+2026-12-10T06:53:16.1636025Z test_wrong_request_model_profile_and_clock_refused (__main__.HistoricalProjectionTests.test_wrong_request_model_profile_and_clock_refused) ... ok
+2026-12-10T06:53:16.1637123Z 
+2026-12-10T06:53:16.1637385Z ----------------------------------------------------------------------
+2026-12-10T06:53:16.1637951Z Ran 32 tests in 0.197s
+2026-12-10T06:53:16.1638156Z 
+2026-12-10T06:53:16.1638277Z OK
+2026-12-10T06:53:16.3614381Z test_cli_valid_hold_and_bad_pin_have_distinct_exit_statuses (__main__.RetainedWorkObservationTests.test_cli_valid_hold_and_bad_pin_have_distinct_exit_statuses) ... ok
+2026-12-10T06:53:16.3689252Z test_enclosing_intervals_and_missing_stages_cannot_complete_total_cost (__main__.RetainedWorkObservationTests.test_enclosing_intervals_and_missing_stages_cannot_complete_total_cost) ... ok
+2026-12-10T06:53:16.3756664Z test_every_observed_cost_has_original_byte_and_pointer_provenance (__main__.RetainedWorkObservationTests.test_every_observed_cost_has_original_byte_and_pointer_provenance) ... ok
+2026-12-10T06:53:16.3760455Z test_missing_failed_attempt_cannot_reduce_retained_denominator (__main__.RetainedWorkObservationTests.test_missing_failed_attempt_cannot_reduce_retained_denominator) ... ok
+2026-12-10T06:53:16.3828539Z test_missing_io_retains_partial_cost_and_does_not_become_observed_zero (__main__.RetainedWorkObservationTests.test_missing_io_retains_partial_cost_and_does_not_become_observed_zero) ... ok
+2026-12-10T06:53:16.3894699Z test_original_costs_and_all_retained_command_outcomes_are_present (__main__.RetainedWorkObservationTests.test_original_costs_and_all_retained_command_outcomes_are_present) ... ok
+2026-12-10T06:53:16.3908176Z test_report_output_is_create_only_and_outside_source (__main__.RetainedWorkObservationTests.test_report_output_is_create_only_and_outside_source) ... ok
+2026-12-10T06:53:16.3976195Z test_reused_operation_label_never_erases_cost_or_establishes_task_identity (__main__.RetainedWorkObservationTests.test_reused_operation_label_never_erases_cost_or_establishes_task_identity) ... ok
+2026-12-10T06:53:16.4000919Z test_self_declared_independent_acceptance_is_not_an_input_extension (__main__.RetainedWorkObservationTests.test_self_declared_independent_acceptance_is_not_an_input_extension) ... ok
+2026-12-10T06:53:16.4066558Z test_two_model_arms_and_correct_answers_do_not_create_useful_tasks (__main__.RetainedWorkObservationTests.test_two_model_arms_and_correct_answers_do_not_create_useful_tasks) ... ok
+2026-12-10T06:53:16.4071905Z test_unchanged_pin_rejects_changed_raw_cost (__main__.RetainedWorkObservationTests.test_unchanged_pin_rejects_changed_raw_cost) ... ok
+2026-12-10T06:53:16.4074955Z test_unobserved_values_and_observed_zero_have_different_aggregates (__main__.RetainedWorkObservationTests.test_unobserved_values_and_observed_zero_have_different_aggregates) ... ok
+2026-12-10T06:53:16.4076192Z 
+2026-12-10T06:53:16.4076442Z ----------------------------------------------------------------------
+2026-12-10T06:53:16.4077274Z Ran 12 tests in 0.169s
+2026-12-10T06:53:16.4077484Z 
+2026-12-10T06:53:16.4077610Z OK
+2026-12-10T06:53:16.4809034Z test_changed_work_signature_or_warmup_is_rejected (__main__.CompleteBlockReadbackTests.test_changed_work_signature_or_warmup_is_rejected) ... ok
+2026-12-10T06:53:16.4826612Z test_complete_census_keeps_warmups_but_not_in_wall_comparison (__main__.CompleteBlockReadbackTests.test_complete_census_keeps_warmups_but_not_in_wall_comparison) ... ok
+2026-12-10T06:53:16.4885315Z test_cpu_or_confirmation_claim_cannot_upgrade_v1 (__main__.CompleteBlockReadbackTests.test_cpu_or_confirmation_claim_cannot_upgrade_v1) ... ok
+2026-12-10T06:53:16.4899565Z test_different_canonical_root_is_not_comparable (__main__.CompleteBlockReadbackTests.test_different_canonical_root_is_not_comparable) ... ok
+2026-12-10T06:53:16.4906178Z test_duplicate_json_keys_are_not_silently_overridden (__main__.CompleteBlockReadbackTests.test_duplicate_json_keys_are_not_silently_overridden) ... ok
+2026-12-10T06:53:16.4930975Z test_duplicate_or_reordered_pair_cannot_cherry_pick (__main__.CompleteBlockReadbackTests.test_duplicate_or_reordered_pair_cannot_cherry_pick) ... ok
+2026-12-10T06:53:16.4963775Z test_exact_bytes_digest_is_checked (__main__.CompleteBlockReadbackTests.test_exact_bytes_digest_is_checked) ... ok
+2026-12-10T06:53:16.4971027Z test_extra_process_error_or_other_test_identity_is_not_silently_discarded (__main__.CompleteBlockReadbackTests.test_extra_process_error_or_other_test_identity_is_not_silently_discarded) ... ok
+2026-12-10T06:53:16.4978357Z test_failed_or_ignored_native_test_cannot_report_success (__main__.CompleteBlockReadbackTests.test_failed_or_ignored_native_test_cannot_report_success) ... ok
+2026-12-10T06:53:16.4996750Z test_impossible_rust_duration_and_oversized_logs_are_rejected (__main__.CompleteBlockReadbackTests.test_impossible_rust_duration_and_oversized_logs_are_rejected) ... ok
+2026-12-10T06:53:16.5010818Z test_missing_warmup_or_measurement_is_not_a_smaller_success (__main__.CompleteBlockReadbackTests.test_missing_warmup_or_measurement_is_not_a_smaller_success) ... ok
+2026-12-10T06:53:16.5017063Z test_nonrecord_in_the_fixed_roster_is_not_filtered_out (__main__.CompleteBlockReadbackTests.test_nonrecord_in_the_fixed_roster_is_not_filtered_out) ... ok
+2026-12-10T06:53:16.5089450Z test_process_failure_or_different_command_cannot_reuse_successful_stdout (__main__.CompleteBlockReadbackTests.test_process_failure_or_different_command_cannot_reuse_successful_stdout) ... ok
+2026-12-10T06:53:16.5122378Z test_process_receipt_and_both_raw_streams_require_independent_byte_binding (__main__.CompleteBlockReadbackTests.test_process_receipt_and_both_raw_streams_require_independent_byte_binding) ... ok
+2026-12-10T06:53:16.5146038Z test_stderr_error_and_nonfinite_whole_process_cpu_are_not_dropped (__main__.CompleteBlockReadbackTests.test_stderr_error_and_nonfinite_whole_process_cpu_are_not_dropped) ... ok
+2026-12-10T06:53:16.5152838Z test_truncated_footer_or_terminal_newline_cannot_close_the_observation (__main__.CompleteBlockReadbackTests.test_truncated_footer_or_terminal_newline_cannot_close_the_observation) ... ok
+2026-12-10T06:53:16.5211356Z test_zero_missing_boolean_or_negative_time_is_not_observed_time (__main__.CompleteBlockReadbackTests.test_zero_missing_boolean_or_negative_time_is_not_observed_time) ... ok
+2026-12-10T06:53:16.5212529Z 
+2026-12-10T06:53:16.5213296Z ----------------------------------------------------------------------
+2026-12-10T06:53:16.5213858Z Ran 17 tests in 0.047s
+2026-12-10T06:53:16.5214078Z 
+2026-12-10T06:53:16.5214193Z OK
+2026-12-10T06:53:16.6646436Z test_cancellation_unit_controls_retain_original_module_names (__main__.NativeSelectorTests.test_cancellation_unit_controls_retain_original_module_names) ... ok
+2026-12-10T06:53:16.6651327Z test_duplicate_v3_inventory_is_still_rejected (__main__.NativeSelectorTests.test_duplicate_v3_inventory_is_still_rejected) ... ok
+2026-12-10T06:53:16.6657433Z test_multiple_names_matching_pinned_v3_owner_are_rejected (__main__.NativeSelectorTests.test_multiple_names_matching_pinned_v3_owner_are_rejected) ... ok
+2026-12-10T06:53:16.6662446Z test_v2_and_v3_share_function_name_but_only_v3_is_selected (__main__.NativeSelectorTests.test_v2_and_v3_share_function_name_but_only_v3_is_selected) ... ok
+2026-12-10T06:53:16.6667715Z test_v2_cannot_substitute_for_missing_v3_owner (__main__.NativeSelectorTests.test_v2_cannot_substitute_for_missing_v3_owner) ... ok
+2026-12-10T06:53:16.6668627Z 
+2026-12-10T06:53:16.6668874Z ----------------------------------------------------------------------
+2026-12-10T06:53:16.6669402Z Ran 5 tests in 0.003s
+2026-12-10T06:53:16.6669610Z 
+2026-12-10T06:53:16.6669727Z OK
+2026-12-10T06:53:16.7632469Z test_canonical_outside_path_reaches_create_only_boundary (__main__.OutputBoundaryTests.test_canonical_outside_path_reaches_create_only_boundary) ... ok
+2026-12-10T06:53:16.7641852Z test_external_symlink_parent_cannot_enter_source (__main__.OutputBoundaryTests.test_external_symlink_parent_cannot_enter_source) ... ok
+2026-12-10T06:53:16.7650977Z test_parent_traversal_cannot_enter_source (__main__.OutputBoundaryTests.test_parent_traversal_cannot_enter_source) ... ok
+2026-12-10T06:53:16.7651571Z 
+2026-12-10T06:53:16.7651754Z ----------------------------------------------------------------------
+2026-12-10T06:53:16.7652150Z Ran 3 tests in 0.004s
+2026-12-10T06:53:16.7652305Z 
+2026-12-10T06:53:16.7652391Z OK
+2026-12-10T06:53:16.9926911Z test_absent_evidence_keeps_both_original_plans_and_never_becomes_zero (__main__.ReportTests.test_absent_evidence_keeps_both_original_plans_and_never_becomes_zero) ... ok
+2026-12-10T06:53:16.9939972Z test_actual_first_errors_are_not_owner_close_or_later_error_codes (__main__.ReportTests.test_actual_first_errors_are_not_owner_close_or_later_error_codes) ... ok
+2026-12-10T06:53:17.0030855Z test_actual_phase_window_and_attack_plan_cannot_be_relaxed (__main__.ReportTests.test_actual_phase_window_and_attack_plan_cannot_be_relaxed) ... ok
+2026-12-10T06:53:17.0044954Z test_ambiguous_body_claim_is_not_an_attributed_malicious_rejection (__main__.ReportTests.test_ambiguous_body_claim_is_not_an_attributed_malicious_rejection) ... ok
+2026-12-10T06:53:17.0053124Z test_build_failure_retains_all_twenty_seven_unknown_rounds (__main__.ReportTests.test_build_failure_retains_all_twenty_seven_unknown_rounds) ... ok
+2026-12-10T06:53:17.0267086Z test_campaign_deduplicates_same_transaction_across_all_phases_and_runs (__main__.ReportTests.test_campaign_deduplicates_same_transaction_across_all_phases_and_runs) ... ok
+2026-12-10T06:53:17.0275175Z test_cancel_after_dispatch_does_not_erase_dispatch_result (__main__.ReportTests.test_cancel_after_dispatch_does_not_erase_dispatch_result) ... ok
+2026-12-10T06:53:17.0290673Z test_cancellation_report_does_not_change_any_historical_projection_field (__main__.ReportTests.test_cancellation_report_does_not_change_any_historical_projection_field) ... ok
+2026-12-10T06:53:17.0299754Z test_cancellation_report_exposes_bounds_without_replacing_original_unknown_stop (__main__.ReportTests.test_cancellation_report_exposes_bounds_without_replacing_original_unknown_stop) ... ok
+2026-12-10T06:53:17.0312889Z test_cancellation_report_keeps_cleanup_and_unknown_sources_separate (__main__.ReportTests.test_cancellation_report_keeps_cleanup_and_unknown_sources_separate) ... ok
+2026-12-10T06:53:17.0373928Z test_cancellation_report_minimum_samples_apply_to_bound_percentiles (__main__.ReportTests.test_cancellation_report_minimum_samples_apply_to_bound_percentiles) ... ok
+2026-12-10T06:53:17.0392078Z test_cancellation_report_withholds_complete_tail_for_unfinished_or_lost_workers (__main__.ReportTests.test_cancellation_report_withholds_complete_tail_for_unfinished_or_lost_workers) ... ok
+2026-12-10T06:53:17.0439510Z test_cli_valid_hold_is_one_and_existing_output_is_never_overwritten (__main__.ReportTests.test_cli_valid_hold_is_one_and_existing_output_is_never_overwritten) ... ok
+2026-12-10T06:53:17.0443459Z test_cumulative_sql_observations_never_become_fsync_or_request_tail (__main__.ReportTests.test_cumulative_sql_observations_never_become_fsync_or_request_tail) ... ok
+2026-12-10T06:53:17.0447200Z test_disconnected_native_identity_cannot_be_counted_as_confirmation (__main__.ReportTests.test_disconnected_native_identity_cannot_be_counted_as_confirmation) ... ok
+2026-12-10T06:53:17.0449914Z test_distinct_timely_transaction_hashes_remain_separate_observations (__main__.ReportTests.test_distinct_timely_transaction_hashes_remain_separate_observations) ... ok
+2026-12-10T06:53:17.0488360Z test_duplicate_run_and_round_cannot_replace_missing_slots (__main__.ReportTests.test_duplicate_run_and_round_cannot_replace_missing_slots) ... ok
+2026-12-10T06:53:17.0506940Z test_error_capture_failure_and_historical_missing_events_withhold_complete_max (__main__.ReportTests.test_error_capture_failure_and_historical_missing_events_withhold_complete_max) ... ok
+2026-12-10T06:53:17.0510222Z test_exact_deadline_is_late_and_early_negative_remains_unknown (__main__.ReportTests.test_exact_deadline_is_late_and_early_negative_remains_unknown) ... ok
+2026-12-10T06:53:17.0584744Z test_failed_report_keeps_missing_runs_and_rounds (__main__.ReportTests.test_failed_report_keeps_missing_runs_and_rounds) ... ok
+2026-12-10T06:53:17.1404993Z test_four_second_window_cannot_be_changed_to_thirty_seconds (__main__.ReportTests.test_four_second_window_cannot_be_changed_to_thirty_seconds) ... ok
+2026-12-10T06:53:17.1418150Z test_frame_io_wrapper_census_is_not_physical_network_or_per_call_tail (__main__.ReportTests.test_frame_io_wrapper_census_is_not_physical_network_or_per_call_tail) ... ok
+2026-12-10T06:53:17.1421895Z test_latency_tails_keep_unknown_duration_and_sample_resolution (__main__.ReportTests.test_latency_tails_keep_unknown_duration_and_sample_resolution) ... ok
+2026-12-10T06:53:17.1431927Z test_live_owner_keeps_first_event_but_not_complete_error_tail (__main__.ReportTests.test_live_owner_keeps_first_event_but_not_complete_error_tail) ... ok
+2026-12-10T06:53:17.1528293Z test_loss_and_measurement_failures_cannot_qualify_complete_tails (__main__.ReportTests.test_loss_and_measurement_failures_cannot_qualify_complete_tails) ... ok
+2026-12-10T06:53:17.1531251Z test_missing_campaign_preserves_unique_identity_unknown_denominator (__main__.ReportTests.test_missing_campaign_preserves_unique_identity_unknown_denominator) ... ok
+2026-12-10T06:53:17.1551304Z test_missing_listed_file_and_hash_mismatch_do_not_become_valid_unknowns (__main__.ReportTests.test_missing_listed_file_and_hash_mismatch_do_not_become_valid_unknowns) ... ok
+2026-12-10T06:53:17.1553607Z test_missing_round_or_positive_identity_keeps_unique_total_unknown (__main__.ReportTests.test_missing_round_or_positive_identity_keeps_unique_total_unknown) ... ok
+2026-12-10T06:53:17.1593896Z test_original_contract_changes_are_rejected_even_if_new_report_claims_success (__main__.ReportTests.test_original_contract_changes_are_rejected_even_if_new_report_claims_success) ... ok
+2026-12-10T06:53:17.2720317Z test_original_four_second_reader_is_reused_and_outputs_stay_separate (__main__.ReportTests.test_original_four_second_reader_is_reused_and_outputs_stay_separate) ... ok
+2026-12-10T06:53:17.2734856Z test_owner_lifetime_keeps_late_work_after_socket_close (__main__.ReportTests.test_owner_lifetime_keeps_late_work_after_socket_close) ... ok
+2026-12-10T06:53:17.2737280Z test_repeated_attempts_do_not_fill_planned_submission_slots (__main__.ReportTests.test_repeated_attempts_do_not_fill_planned_submission_slots) ... ok
+2026-12-10T06:53:17.2740602Z test_repeated_confirmed_transaction_does_not_become_three_unique_transactions (__main__.ReportTests.test_repeated_confirmed_transaction_does_not_become_three_unique_transactions) ... ok
+2026-12-10T06:53:17.2749165Z test_report_missing_from_producer_manifest_preserves_run_record (__main__.ReportTests.test_report_missing_from_producer_manifest_preserves_run_record) ... ok
+2026-12-10T06:53:17.2800310Z test_startup_failure_is_not_zero_completion_or_missing_denominator (__main__.ReportTests.test_startup_failure_is_not_zero_completion_or_missing_denominator) ... ok
+2026-12-10T06:53:17.2903041Z test_unfinished_queue_wait_does_not_disappear_from_tail_denominator (__main__.ReportTests.test_unfinished_queue_wait_does_not_disappear_from_tail_denominator) ... ok
+2026-12-10T06:53:17.2904363Z 
+2026-12-10T06:53:17.2904879Z ----------------------------------------------------------------------
+2026-12-10T06:53:17.2905365Z Ran 36 tests in 0.299s
+2026-12-10T06:53:17.2905559Z 
+2026-12-10T06:53:17.2905688Z OK
+2026-12-10T06:53:17.3651736Z test_all_write_families_use_returned_bytes_and_preserve_errors (__main__.SyscallProfileTests.test_all_write_families_use_returned_bytes_and_preserve_errors) ... ok
+2026-12-10T06:53:17.3727067Z test_capture_hashes_filtered_commands_and_binary_exec_must_match (__main__.SyscallProfileTests.test_capture_hashes_filtered_commands_and_binary_exec_must_match) ... ok
+2026-12-10T06:53:17.3737465Z test_complete_trace_keeps_failed_native_exit_and_fsync_error_denominator (__main__.SyscallProfileTests.test_complete_trace_keeps_failed_native_exit_and_fsync_error_denominator) ... ok
+2026-12-10T06:53:17.3747701Z test_interleaved_resume_counts_once_and_fd_reuse_uses_each_calls_path (__main__.SyscallProfileTests.test_interleaved_resume_counts_once_and_fd_reuse_uses_each_calls_path) ... ok
+2026-12-10T06:53:17.3802723Z test_partial_unknown_and_restart_results_are_not_successful_zero (__main__.SyscallProfileTests.test_partial_unknown_and_restart_results_are_not_successful_zero) ... ok
+2026-12-10T06:53:17.3835979Z test_pid_reuse_truncation_missing_exits_and_unknown_lines_force_partial (__main__.SyscallProfileTests.test_pid_reuse_truncation_missing_exits_and_unknown_lines_force_partial) ... ok
+2026-12-10T06:53:17.3900839Z test_unknown_exec_result_cannot_inherit_previously_bound_binary (__main__.SyscallProfileTests.test_unknown_exec_result_cannot_inherit_previously_bound_binary) ... ok
+2026-12-10T06:53:17.3950411Z test_unmatched_wrong_name_and_ambiguous_resumes_never_inherit_fd (__main__.SyscallProfileTests.test_unmatched_wrong_name_and_ambiguous_resumes_never_inherit_fd) ... ok
+2026-12-10T06:53:17.3968449Z test_unparseable_line_quarantines_pending_call_and_duplicate_receipt_refuses (__main__.SyscallProfileTests.test_unparseable_line_quarantines_pending_call_and_duplicate_receipt_refuses) ... ok
+2026-12-10T06:53:17.3969814Z 
+2026-12-10T06:53:17.3970059Z ----------------------------------------------------------------------
+2026-12-10T06:53:17.3970589Z Ran 9 tests in 0.033s
+2026-12-10T06:53:17.3970815Z 
+2026-12-10T06:53:17.3970941Z OK
+2026-12-10T06:53:17.5374706Z test_arithmetic_attributes_do_not_turn_reuse_into_recomputation_or_absence_into_zero (__main__.ReaderTests.test_arithmetic_attributes_do_not_turn_reuse_into_recomputation_or_absence_into_zero) ... ok
+2026-12-10T06:53:17.5522022Z test_arithmetic_report_cannot_claim_raw_policy_schema_owner_or_success (__main__.ReaderTests.test_arithmetic_report_cannot_claim_raw_policy_schema_owner_or_success) ... ok
+2026-12-10T06:53:17.5637470Z test_arithmetic_report_recomputes_identity_and_preserves_path_unknowns_and_failure (__main__.ReaderTests.test_arithmetic_report_recomputes_identity_and_preserves_path_unknowns_and_failure) ... ok
+2026-12-10T06:53:17.5639851Z test_boolean_and_negative_timing_are_not_integer_cpu (__main__.ReaderTests.test_boolean_and_negative_timing_are_not_integer_cpu) ... ok
+2026-12-10T06:53:17.5642751Z test_business_confirmation_cannot_renew_original_deadline_or_remove_scheduler_wait (__main__.ReaderTests.test_business_confirmation_cannot_renew_original_deadline_or_remove_scheduler_wait) ... ok
+2026-12-10T06:53:17.5645441Z test_business_confirmation_does_not_drop_duplicate_or_extra_rounds (__main__.ReaderTests.test_business_confirmation_does_not_drop_duplicate_or_extra_rounds) ... ok
+2026-12-10T06:53:17.5648501Z test_business_confirmation_requires_original_depth_work_and_matching_context (__main__.ReaderTests.test_business_confirmation_requires_original_depth_work_and_matching_context) ... ok
+2026-12-10T06:53:17.5651654Z test_business_extension_preserves_strict_confirmed_clock_gate (__main__.ReaderTests.test_business_extension_preserves_strict_confirmed_clock_gate) ... ok
+2026-12-10T06:53:17.5657367Z test_business_latency_includes_original_scheduled_wait_and_fixed_denominator (__main__.ReaderTests.test_business_latency_includes_original_scheduled_wait_and_fixed_denominator) ... ok
+2026-12-10T06:53:17.5659958Z test_cancellation_cleanup_and_already_returned_worker_are_not_zero_latency_success (__main__.ReaderTests.test_cancellation_cleanup_and_already_returned_worker_are_not_zero_latency_success) ... ok
+2026-12-10T06:53:17.5662457Z test_cancellation_closed_output_does_not_claim_a_live_worker_has_stopped (__main__.ReaderTests.test_cancellation_closed_output_does_not_claim_a_live_worker_has_stopped) ... ok
+2026-12-10T06:53:17.5665199Z test_cancellation_earlier_unobserved_signal_and_missing_historical_data_stay_unknown (__main__.ReaderTests.test_cancellation_earlier_unobserved_signal_and_missing_historical_data_stay_unknown) ... ok
+2026-12-10T06:53:17.5679054Z test_cancellation_extension_leaves_original_fields_and_historical_output_exact (__main__.ReaderTests.test_cancellation_extension_leaves_original_fields_and_historical_output_exact) ... ok
+2026-12-10T06:53:17.5681603Z test_cancellation_keeps_signal_bracket_worker_return_and_all_owners_distinct (__main__.ReaderTests.test_cancellation_keeps_signal_bracket_worker_return_and_all_owners_distinct) ... ok
+2026-12-10T06:53:17.5684094Z test_cancellation_overlapping_signal_bracket_preserves_unknown_event_order (__main__.ReaderTests.test_cancellation_overlapping_signal_bracket_preserves_unknown_event_order) ... ok
+2026-12-10T06:53:17.5693244Z test_cancellation_rejects_wrong_epoch_flag_clock_and_scope_claims (__main__.ReaderTests.test_cancellation_rejects_wrong_epoch_flag_clock_and_scope_claims) ... ok
+2026-12-10T06:53:17.5695616Z test_cancellation_unentered_task_unknown_signal_clock_and_capture_failure (__main__.ReaderTests.test_cancellation_unentered_task_unknown_signal_clock_and_capture_failure) ... ok
+2026-12-10T06:53:17.6358115Z test_client_history_import_binds_actual_request_and_supplied_count (__main__.ReaderTests.test_client_history_import_binds_actual_request_and_supplied_count) ... ok
+2026-12-10T06:53:17.6363583Z test_client_history_import_preserves_native_success_followed_by_final_host_refusal (__main__.ReaderTests.test_client_history_import_preserves_native_success_followed_by_final_host_refusal) ... ok
+2026-12-10T06:53:17.6377565Z test_client_history_import_readback_keeps_failure_unknowns_and_legacy_denominators (__main__.ReaderTests.test_client_history_import_readback_keeps_failure_unknowns_and_legacy_denominators) ... ok
+2026-12-10T06:53:17.6388738Z test_client_history_import_rejects_bad_shapes_clocks_and_missing_host_data (__main__.ReaderTests.test_client_history_import_rejects_bad_shapes_clocks_and_missing_host_data) ... ok
+2026-12-10T06:53:17.6391166Z test_confirmed_round_requires_known_ordered_clocks_inside_original_window (__main__.ReaderTests.test_confirmed_round_requires_known_ordered_clocks_inside_original_window) ... ok
+2026-12-10T06:53:17.6393673Z test_confirmed_round_requires_the_original_six_depth_observation (__main__.ReaderTests.test_confirmed_round_requires_the_original_six_depth_observation) ... ok
+2026-12-10T06:53:17.6436973Z test_cpu_settlement_keeps_native_outcomes_unknowns_and_separate_failure_causes (__main__.ReaderTests.test_cpu_settlement_keeps_native_outcomes_unknowns_and_separate_failure_causes) ... ok
+2026-12-10T06:53:17.6475066Z test_cpu_settlement_rejects_bad_scope_types_and_inconsistent_or_missing_phase (__main__.ReaderTests.test_cpu_settlement_rejects_bad_scope_types_and_inconsistent_or_missing_phase) ... ok
+2026-12-10T06:53:17.6743640Z test_cpu_settlement_scope_changes_only_reports_with_the_optional_extension (__main__.ReaderTests.test_cpu_settlement_scope_changes_only_reports_with_the_optional_extension) ... ok
+2026-12-10T06:53:17.6785764Z test_current_derivation_separates_unobserved_startup_rounds_and_preserves_v2 (__main__.ReaderTests.test_current_derivation_separates_unobserved_startup_rounds_and_preserves_v2) ... ok
+2026-12-10T06:53:17.6797201Z test_current_v4_consumer_rejects_opt_in_authenticated_caller_v5 (__main__.ReaderTests.test_current_v4_consumer_rejects_opt_in_authenticated_caller_v5) ... ok
+2026-12-10T06:53:17.6821708Z test_duplicate_nested_observation_cannot_overwrite_failure_or_missing_duration (__main__.ReaderTests.test_duplicate_nested_observation_cannot_overwrite_failure_or_missing_duration) ... ok
+2026-12-10T06:53:17.6824079Z test_error_timing_does_not_call_an_open_owner_population_final (__main__.ReaderTests.test_error_timing_does_not_call_an_open_owner_population_final) ... ok
+2026-12-10T06:53:17.6826338Z test_error_timing_keeps_unknown_failed_and_historical_coverage (__main__.ReaderTests.test_error_timing_keeps_unknown_failed_and_historical_coverage) ... ok
+2026-12-10T06:53:17.6876532Z test_error_timing_quantile_is_per_event_and_lost_event_disables_population_claim (__main__.ReaderTests.test_error_timing_quantile_is_per_event_and_lost_event_disables_population_claim) ... ok
+2026-12-10T06:53:17.6902394Z test_error_timing_rejects_bad_epoch_scope_and_first_event_shape (__main__.ReaderTests.test_error_timing_rejects_bad_epoch_scope_and_first_event_shape) ... ok
+2026-12-10T06:53:17.6907053Z test_error_timing_uses_first_bound_event_not_last_error_or_owner_close (__main__.ReaderTests.test_error_timing_uses_first_bound_event_not_last_error_or_owner_close) ... ok
+2026-12-10T06:53:17.6912735Z test_exact_hash_mismatch_rejects_before_parsing (__main__.ReaderTests.test_exact_hash_mismatch_rejects_before_parsing) ... ok
+2026-12-10T06:53:17.6977355Z test_exact_policy_metadata_distinguishes_r11_r12_r13_and_does_not_relabel_history (__main__.ReaderTests.test_exact_policy_metadata_distinguishes_r11_r12_r13_and_does_not_relabel_history) ... ok
+2026-12-10T06:53:17.6981809Z test_failed_campaign_keeps_explicit_partial_rounds_without_restoring_acceptance (__main__.ReaderTests.test_failed_campaign_keeps_explicit_partial_rounds_without_restoring_acceptance) ... ok
+2026-12-10T06:53:17.6984378Z test_failed_late_or_cold_business_observation_cannot_be_counted_as_confirmation (__main__.ReaderTests.test_failed_late_or_cold_business_observation_cannot_be_counted_as_confirmation) ... ok
+2026-12-10T06:53:17.6986872Z test_failed_startup_does_not_change_fixed_round_denominator (__main__.ReaderTests.test_failed_startup_does_not_change_fixed_round_denominator) ... ok
+2026-12-10T06:53:17.7010875Z test_historical_derivation_is_explicit_and_cannot_downgrade_paid_cpu_or_policy (__main__.ReaderTests.test_historical_derivation_is_explicit_and_cannot_downgrade_paid_cpu_or_policy) ... ok
+2026-12-10T06:53:17.7017548Z test_known_body_role_does_not_absorb_unknown_receiver_records (__main__.ReaderTests.test_known_body_role_does_not_absorb_unknown_receiver_records) ... ok
+2026-12-10T06:53:17.7019489Z test_late_ack_is_separate_from_on_time_and_confirmation (__main__.ReaderTests.test_late_ack_is_separate_from_on_time_and_confirmation) ... ok
+2026-12-10T06:53:17.7021505Z test_missing_actual_start_does_not_invent_zero_wait_or_started_latency (__main__.ReaderTests.test_missing_actual_start_does_not_invent_zero_wait_or_started_latency) ... ok
+2026-12-10T06:53:17.7026416Z test_missing_business_end_clock_keeps_native_flag_but_cannot_supply_finite_confirmation_tail (__main__.ReaderTests.test_missing_business_end_clock_keeps_native_flag_but_cannot_supply_finite_confirmation_tail) ... ok
+2026-12-10T06:53:17.7036835Z test_missing_business_round_is_in_denominator_and_cannot_have_all_offered_tail (__main__.ReaderTests.test_missing_business_round_is_in_denominator_and_cannot_have_all_offered_tail) ... ok
+2026-12-10T06:53:17.7039178Z test_missing_confirmation_observation_cannot_be_supplied_by_successful_ack (__main__.ReaderTests.test_missing_confirmation_observation_cannot_be_supplied_by_successful_ack) ... ok
+2026-12-10T06:53:17.7040510Z test_missing_terminal_clock_cannot_produce_all_terminal_p99 (__main__.ReaderTests.test_missing_terminal_clock_cannot_produce_all_terminal_p99) ... ok
+2026-12-10T06:53:17.7041485Z test_missing_v2_phase_slot_rejects (__main__.ReaderTests.test_missing_v2_phase_slot_rejects) ... ok
+2026-12-10T06:53:17.7042523Z test_native_phase_success_cannot_contradict_missing_confirmations (__main__.ReaderTests.test_native_phase_success_cannot_contradict_missing_confirmations) ... ok
+2026-12-10T06:53:17.7043952Z test_nested_native_refusal_and_legacy_error_preserve_real_cause (__main__.ReaderTests.test_nested_native_refusal_and_legacy_error_preserve_real_cause) ... ok
+2026-12-10T06:53:17.7051587Z test_new_diagnostic_extensions_leave_historical_derivation_fields_exact (__main__.ReaderTests.test_new_diagnostic_extensions_leave_historical_derivation_fields_exact) ... ok
+2026-12-10T06:53:18.0024960Z test_original_native_raw_report_remains_historical_and_cannot_claim_arithmetic (__main__.ReaderTests.test_original_native_raw_report_remains_historical_and_cannot_claim_arithmetic) ... ok
+2026-12-10T06:53:18.0050510Z test_original_settlement_values_keep_all_costs_outcomes_and_unknown_denominators (__main__.ReaderTests.test_original_settlement_values_keep_all_costs_outcomes_and_unknown_denominators) ... ok
+2026-12-10T06:53:18.0090231Z test_original_settlement_values_refuse_missing_negative_overflow_bool_and_forged_sums (__main__.ReaderTests.test_original_settlement_values_refuse_missing_negative_overflow_bool_and_forged_sums) ... ok
+2026-12-10T06:53:18.0096411Z test_paid_envelope_v3_requires_exact_scope_and_preserves_legacy_meaning (__main__.ReaderTests.test_paid_envelope_v3_requires_exact_scope_and_preserves_legacy_meaning) ... ok
+2026-12-10T06:53:18.0181100Z test_per_request_queue_p99_is_order_statistic_not_waiter_total (__main__.ReaderTests.test_per_request_queue_p99_is_order_statistic_not_waiter_total) ... ok
+2026-12-10T06:53:18.0330052Z test_phase_process_and_setup_clocks_preserve_native_widths_and_unknowns (__main__.ReaderTests.test_phase_process_and_setup_clocks_preserve_native_widths_and_unknowns) ... ok
+2026-12-10T06:53:18.0332457Z test_phase_tails_preserve_unknown_outcomes_and_inclusive_costs (__main__.ReaderTests.test_phase_tails_preserve_unknown_outcomes_and_inclusive_costs) ... ok
+2026-12-10T06:53:18.0540101Z test_preparation_clocks_validate_without_changing_retained_derivations (__main__.ReaderTests.test_preparation_clocks_validate_without_changing_retained_derivations) ... ok
+2026-12-10T06:53:18.0652457Z test_r13_registry_scope_is_bounded_explicit_and_never_added_to_r12 (__main__.ReaderTests.test_r13_registry_scope_is_bounded_explicit_and_never_added_to_r12) ... ok
+2026-12-10T06:53:18.0764197Z test_r14_policy_preserves_failures_and_cannot_relabel_r13_phases (__main__.ReaderTests.test_r14_policy_preserves_failures_and_cannot_relabel_r13_phases) ... ok
+2026-12-10T06:53:18.0904225Z test_r15_policy_preserves_failures_and_cannot_relabel_predecessor_phases (__main__.ReaderTests.test_r15_policy_preserves_failures_and_cannot_relabel_predecessor_phases) ... ok
+2026-12-10T06:53:18.0907241Z test_reactor_io_capture_failure_cannot_promote_known_partial_cost_to_total (__main__.ReaderTests.test_reactor_io_capture_failure_cannot_promote_known_partial_cost_to_total) ... ok
+2026-12-10T06:53:18.0909590Z test_reactor_io_keeps_returned_errors_and_partial_clock_subtotals (__main__.ReaderTests.test_reactor_io_keeps_returned_errors_and_partial_clock_subtotals) ... ok
+2026-12-10T06:53:18.0912734Z test_reactor_io_rejects_fabricated_zero_or_mismatched_call_coverage (__main__.ReaderTests.test_reactor_io_rejects_fabricated_zero_or_mismatched_call_coverage) ... ok
+2026-12-10T06:53:18.0915224Z test_repeated_confirmation_round_and_inflated_aggregate_reject (__main__.ReaderTests.test_repeated_confirmation_round_and_inflated_aggregate_reject) ... ok
+2026-12-10T06:53:18.0929980Z test_report_descriptor_bounds_exact_limit_and_overflow (__main__.ReaderTests.test_report_descriptor_bounds_exact_limit_and_overflow) ... ok
+2026-12-10T06:53:18.0938227Z test_report_growth_after_descriptor_stat_is_bounded (__main__.ReaderTests.test_report_growth_after_descriptor_stat_is_bounded) ... ok
+2026-12-10T06:53:18.0945914Z test_report_path_replacement_does_not_switch_open_input (__main__.ReaderTests.test_report_path_replacement_does_not_switch_open_input) ... ok
+2026-12-10T06:53:18.0950499Z test_report_short_reads_continue_to_eof (__main__.ReaderTests.test_report_short_reads_continue_to_eof) ... ok
+2026-12-10T06:53:18.0957724Z test_report_symlink_directory_and_fifo_are_refused_without_blocking (__main__.ReaderTests.test_report_symlink_directory_and_fifo_are_refused_without_blocking) ... ok
+2026-12-10T06:53:18.0979071Z test_request_error_diagnostic_extension_retains_legacy_unknown_and_typed_separation (__main__.ReaderTests.test_request_error_diagnostic_extension_retains_legacy_unknown_and_typed_separation) ... ok
+2026-12-10T06:53:18.0996965Z test_request_error_diagnostic_keeps_distinct_terminal_cause_and_truncation (__main__.ReaderTests.test_request_error_diagnostic_keeps_distinct_terminal_cause_and_truncation) ... ok
+2026-12-10T06:53:18.1038140Z test_request_error_diagnostic_keeps_predispatch_errors_and_legal_kind_overrides (__main__.ReaderTests.test_request_error_diagnostic_keeps_predispatch_errors_and_legal_kind_overrides) ... ok
+2026-12-10T06:53:18.1046177Z test_request_error_diagnostic_rejects_bad_scope_unbounded_or_reclassified_data (__main__.ReaderTests.test_request_error_diagnostic_rejects_bad_scope_unbounded_or_reclassified_data) ... ok
+2026-12-10T06:53:18.1074690Z test_request_owner_clocks_keep_post_disconnect_tail_and_unfinished_costs (__main__.ReaderTests.test_request_owner_clocks_keep_post_disconnect_tail_and_unfinished_costs) ... ok
+2026-12-10T06:53:18.1114759Z test_request_owner_clocks_reject_early_terminal_and_invalid_unknown_claims (__main__.ReaderTests.test_request_owner_clocks_reject_early_terminal_and_invalid_unknown_claims) ... ok
+2026-12-10T06:53:18.1253771Z test_requested_profile_pin_cannot_relabel_missing_or_mismatched_historical_input (__main__.ReaderTests.test_requested_profile_pin_cannot_relabel_missing_or_mismatched_historical_input) ... ok
+2026-12-10T06:53:18.1255632Z test_round_success_flag_must_be_a_boolean (__main__.ReaderTests.test_round_success_flag_must_be_a_boolean) ... ok
+2026-12-10T06:53:18.1259852Z test_same_known_body_across_roles_stays_ambiguous (__main__.ReaderTests.test_same_known_body_across_roles_stays_ambiguous) ... ok
+2026-12-10T06:53:18.1306029Z test_three_consistent_confirmations_keep_the_original_read_only_scope (__main__.ReaderTests.test_three_consistent_confirmations_keep_the_original_read_only_scope) ... ok
+2026-12-10T06:53:18.1308045Z test_unentered_and_entered_unknown_cpu_are_distinct (__main__.ReaderTests.test_unentered_and_entered_unknown_cpu_are_distinct) ... ok
+2026-12-10T06:53:18.1320550Z test_unfinished_elapsed_does_not_enter_terminal_tail_or_erase_failure (__main__.ReaderTests.test_unfinished_elapsed_does_not_enter_terminal_tail_or_erase_failure) ... ok
+2026-12-10T06:53:18.1322279Z test_unfinished_outcome_is_not_successful_or_rejected (__main__.ReaderTests.test_unfinished_outcome_is_not_successful_or_rejected) ... ok
+2026-12-10T06:53:18.1339542Z test_unknown_body_digest_never_becomes_a_role_identity (__main__.ReaderTests.test_unknown_body_digest_never_becomes_a_role_identity) ... ok
+2026-12-10T06:53:18.1341324Z test_unknown_business_outcomes_and_startup_failures_remain_unknown (__main__.ReaderTests.test_unknown_business_outcomes_and_startup_failures_remain_unknown) ... ok
+2026-12-10T06:53:18.1343456Z test_unknown_failed_round_clocks_keep_the_original_denominator (__main__.ReaderTests.test_unknown_failed_round_clocks_keep_the_original_denominator) ... ok
+2026-12-10T06:53:18.1350012Z test_unknown_original_total_is_not_reconstructed_from_readable_component_clocks (__main__.ReaderTests.test_unknown_original_total_is_not_reconstructed_from_readable_component_clocks) ... ok
+2026-12-10T06:53:18.1351321Z test_v1_does_not_fabricate_phase_cost_from_dispatch (__main__.ReaderTests.test_v1_does_not_fabricate_phase_cost_from_dispatch) ... ok
+2026-12-10T06:53:18.1360754Z test_v2_budget_success_requires_a_known_original_residual (__main__.ReaderTests.test_v2_budget_success_requires_a_known_original_residual) ... ok
+2026-12-10T06:53:18.1369227Z test_v2_original_residual_cannot_be_missing_with_known_nonnegative_subtraction (__main__.ReaderTests.test_v2_original_residual_cannot_be_missing_with_known_nonnegative_subtraction) ... ok
+2026-12-10T06:53:18.1380325Z test_v4_nested_failed_and_cancelled_intervals_are_separate (__main__.ReaderTests.test_v4_nested_failed_and_cancelled_intervals_are_separate) ... ok
+2026-12-10T06:53:18.1397252Z test_v4_rejects_missing_nonfinite_and_inconsistent_slots (__main__.ReaderTests.test_v4_rejects_missing_nonfinite_and_inconsistent_slots) ... ok
+2026-12-10T06:53:18.1407384Z test_v4_scope_is_explicit_and_does_not_relabel_v3 (__main__.ReaderTests.test_v4_scope_is_explicit_and_does_not_relabel_v3) ... ok
+2026-12-10T06:53:18.1411751Z test_zero_body_digest_is_known_but_malformed_digest_rejects (__main__.ReaderTests.test_zero_body_digest_is_known_but_malformed_digest_rejects) ... ok
+2026-12-10T06:53:18.1415640Z test_zero_or_nonmultiple_required_work_cannot_satisfy_original_confirmation_policy (__main__.ReaderTests.test_zero_or_nonmultiple_required_work_cannot_satisfy_original_confirmation_policy) ... ok
+2026-12-10T06:53:18.1416712Z 
+2026-12-10T06:53:18.1416901Z ----------------------------------------------------------------------
+2026-12-10T06:53:18.1417334Z Ran 96 tests in 0.606s
+2026-12-10T06:53:18.1417504Z 
+2026-12-10T06:53:18.1417597Z OK
+2026-12-10T06:53:18.2972853Z test_expected_refusal_is_not_relabelled_exit_zero (__main__.CommandReceiptTests.test_expected_refusal_is_not_relabelled_exit_zero) ... ok
+2026-12-10T06:53:18.2989355Z test_launch_failure_retains_attempt (__main__.CommandReceiptTests.test_launch_failure_retains_attempt) ... ok
+2026-12-10T06:53:18.3098303Z test_nonzero_is_retained_before_propagating_original_failure (__main__.CommandReceiptTests.test_nonzero_is_retained_before_propagating_original_failure) ... ok
+2026-12-10T06:53:18.3113790Z test_partial_timeout_bytes_preserved_without_extending_budget (__main__.CommandReceiptTests.test_partial_timeout_bytes_preserved_without_extending_budget) ... ok
+2026-12-10T06:53:18.5143523Z test_real_timeout_is_retained_and_not_a_completed_native_observation (__main__.CommandReceiptTests.test_real_timeout_is_retained_and_not_a_completed_native_observation) ... ok
+2026-12-10T06:53:18.5264741Z test_success_keeps_text_api_and_exact_separate_bytes (__main__.CommandReceiptTests.test_success_keeps_text_api_and_exact_separate_bytes) ... ok
+2026-12-10T06:53:18.5386288Z test_undecodable_output_keeps_original_bytes_and_failure (__main__.CommandReceiptTests.test_undecodable_output_keeps_original_bytes_and_failure) ... ok
+2026-12-10T06:53:18.5494595Z test_unexpected_negative_control_success_still_refuses (__main__.CommandReceiptTests.test_unexpected_negative_control_success_still_refuses) ... ok
+2026-12-10T06:53:18.5495316Z 
+2026-12-10T06:53:18.5495477Z ----------------------------------------------------------------------
+2026-12-10T06:53:18.5495848Z Ran 8 tests in 0.264s
+2026-12-10T06:53:18.5495989Z 
+2026-12-10T06:53:18.5496076Z OK
+2026-12-10T06:53:18.5712071Z ##[group]Run python3 formal/throughput-v1/reproduce_reports.py --output "$RUNNER_TEMP/throughput-evidence/reproduced"
+2026-12-10T06:53:18.5712967Z [36;1mpython3 formal/throughput-v1/reproduce_reports.py --output "$RUNNER_TEMP/throughput-evidence/reproduced"[0m
+2026-12-10T06:53:18.5754897Z shell: /usr/bin/bash -e {0}
+2026-12-10T06:53:18.5755152Z env:
+2026-12-10T06:53:18.5755368Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T06:53:18.5755724Z   TRNM_EXPECTED_SOURCE_SHA: 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:53:18.5756091Z ##[endgroup]
+2026-12-10T06:53:18.9092431Z {"fresh_native_executions_by_reproducer": 0, "historical_record_readbacks": 3, "new_native_record_readbacks": 1, "original_pressure_gate": "NOT_RUN", "production_activation": false, "qualification": "HOLD_NO_GO", "qualified_confirmed_tps": null, "qualified_wan_tps": null, "reports_match_retained_bytes": true, "reproductions": 4, "schema": "trnm-throughput-reproduction-v1"}
+2026-12-10T06:53:18.9212193Z ##[group]Run set -euo pipefail
+2026-12-10T06:53:18.9212540Z [36;1mset -euo pipefail[0m
+2026-12-10T06:53:18.9212834Z [36;1mpython3 -B scripts/ci/cpq1_current_gate.py[0m
+2026-12-10T06:53:18.9213255Z [36;1mpython3 scripts/refresh_distributed_source_inventory.py --check[0m
+2026-12-10T06:53:18.9213860Z [36;1mpython3 scripts/ci/check_ci_contract.py[0m
+2026-12-10T06:53:18.9214204Z [36;1mpython3 scripts/ci/check_repository.py[0m
+2026-12-10T06:53:18.9215008Z [36;1mpython3 -m unittest discover -s scripts/ci -p test_ci_source_integrity.py -v[0m
+2026-12-10T06:53:18.9215575Z [36;1mpython3 -m unittest discover -s scripts/ci -p test_from_zero_host_ci.py -v[0m
+2026-12-10T06:53:18.9257445Z shell: /usr/bin/bash -e {0}
+2026-12-10T06:53:18.9257709Z env:
+2026-12-10T06:53:18.9257925Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T06:53:18.9258284Z   TRNM_EXPECTED_SOURCE_SHA: 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:53:18.9258650Z ##[endgroup]
+2026-12-10T06:53:20.0903822Z {"actual_lifetime_failure_bound": null, "added_current_paths": [".github/workflows/pon-owned-process-cleanup.yml", ".github/workflows/pon-throughput-evidence.yml", "docs/development/specs/pon/CELL_BEP52_RELEASE_CONTENT_V3.md", "evidence/pft-candidate-readback-20261128/SYNTHETIC_CANDIDATE.json", "evidence/pft-causal-feature-readout-20261129/replay_original_features.py", "evidence/pft-causal-feature-readout-20261129/run_causal_native.py", "evidence/pft-historical-selected-readout-20261128/HISTORICAL_CANDIDATE.json", "evidence/pft-historical-selected-readout-20261128/prepare_bundle.py", "evidence/pft-native-loader-20261128/SYNTHETIC_EXPECTED.json", "evidence/pft-native-loader-20261128/SYNTHETIC_FEATURES.json", "evidence/pft-selected-inspection-20261128/SYNTHETIC_BINDING_EXPECTED.json", "evidence/pft-selected-owner-controls-20261128/SYNTHETIC_OWNER_FIXTURE.json", "evidence/pft-selected-readout-20261128/SYNTHETIC_OWNER_FIXTURE.json", "evidence/pft-selected-readout-20261128/build_fixture.py", "formal/pon-nakamoto-v1/test_bounded_process_darwin.py", "formal/pon-nakamoto-v1/test_bounded_process_darwin_transition.py", "scripts/ci/cpq1_current_gate.py", "scripts/ci/test_cpq1_current_gate.py", "scripts/test_pon_history_kernel_cpu_observation.py", "trillionnium/crates/trnm-crypto-primitives/src/pon_work/noise_frame.rs", "trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer.rs", "trillionnium/crates/trnm-data-availability/examples/bep52_interop_observer/libtorrent_runner.py", "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs", "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs", "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs", "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/content_v3/tests/controls.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/source.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/source/tests.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/source.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/strong_content.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs", "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs", "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs", "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/response_signing_tests.rs", "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1.rs", "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/adversarial_tests.rs", "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/json.rs", "trillionnium/crates/trnm-pon-node/src/pft_native_loader_v1/tests.rs", "trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1.rs", "trillionnium/crates/trnm-pon-node/src/pft_readout_f64_v1/tests.rs", "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1.rs", "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding.rs", "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/binding_tests.rs", "trillionnium/crates/trnm-pon-node/src/pft_selected_inspection_v1/owner_tests.rs", "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1.rs", "trillionnium/crates/trnm-pon-node/src/pft_selected_readout_v1/tests.rs", "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness/development_observation.rs", "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests/failure_observation.rs"], "changed_from_frozen_paths": [".github/workflows/chain-hepta-closure-candidate.yml", ".github/workflows/cpq1-full-content.yml", ".github/workflows/pon-pq-system-continuation.yml", ".github/workflows/pon-recent-batch-acceptance.yml", "config/pon/hash-use-contract-v1.json", "config/pon/joint-consensus-qualification-v1.json", "config/pon/pq-authority-effects-v1.json", "config/pon/pq-proof-profile-binding-v1.json", "config/pon/pq-root-dependency-register-v3.json", "config/pon/pq128-lifetime-composition-current-v3.json", "config/pon/pq128-source-correspondence-current-v2.json", "config/pon/w1-lifetime-current-source-v2.json", "config/pon/w1-qrom-implementation-current-v2.json", "config/pon/w1-stark-route-registry-v1.json", "config/pon/w1-upstream-security-v1.json", "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md", "docs/security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md", "formal/pon-nakamoto-v1/bounded_process.py", "formal/pon-nakamoto-v1/joint_consensus_qualification.py", "scripts/ci/check_ci_contract.py", "scripts/ci/ci_job.sh", "scripts/ci/hash_use_contract.py", "scripts/ci/model-runtime-cpu-requirements.txt", "scripts/ci/pq_authority_effect_register.py", "scripts/ci/pq_lifetime_composition.py", "scripts/ci/pq_lifetime_current_v2.py", "scripts/ci/pq_root_dependency_register.py", "scripts/ci/run_from_zero_native.py", "scripts/ci/test_ci_contract.py", "scripts/ci/test_legacy_activation_tail_diagnostic.py", "scripts/ci/test_pq_authority_effect_register.py", "scripts/ci/test_pq_chain_claim_guard.py", "scripts/ci/test_pq_lifetime_current_v2.py", "scripts/ci/test_pq_proof_profile_binding.py", "scripts/ci/test_pq_root_dependency_register.py", "scripts/ci/test_run_from_zero_native.py", "scripts/ci/test_w1_lifetime_current_observation.py", "scripts/ci/test_w1_qrom_current_ci.py", "scripts/ci/test_w1_qrom_current_implementation_audit.py", "scripts/pon_public_v3_phase_read.py", "scripts/test_w1_owned_process_collector_v1.py", "scripts/w1_lifetime_current_observation.py", "scripts/w1_owned_process_collector_v1.py", "scripts/w1_qrom_current_implementation_audit.py", "scripts/w1_stark_route_audit.py", "tests/fuzz/Cargo.lock", "trillionnium/Cargo.lock", "trillionnium/Cargo.toml", "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs", "trillionnium/crates/trnm-data-availability/src/cell.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs", "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs", "trillionnium/crates/trnm-data-availability/src/cell/version_content.rs", "trillionnium/crates/trnm-data-availability/src/cell/version_content/tests.rs", "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs", "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs", "trillionnium/crates/trnm-pon-node/src/host_kernel_parent_resource_tests.rs", "trillionnium/crates/trnm-pon-node/src/ingress.rs", "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs", "trillionnium/crates/trnm-pon-node/src/ingress/history_import/observation.rs", "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs", "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/request_observation.rs", "trillionnium/crates/trnm-pon-node/src/lib.rs", "trillionnium/crates/trnm-pon-node/src/packet_observer_cli.rs", "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs", "trillionnium/crates/trnm-pon-node/src/pq_tls_cli.rs", "trillionnium/crates/trnm-pon-node/src/pq_tls_cli_witness.rs", "trillionnium/crates/trnm-pon-node/src/store.rs", "trillionnium/crates/trnm-pon-node/src/store/historical_commitment_tests.rs", "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests.rs", "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs", "trillionnium/crates/trnm-pon-node/tests/pq_tls_refusal_diagnostics.rs", "trillionnium/crates/trnm-pon-node/tests/pq_tls_witness_cli/refusal_diagnostics.rs", "trillionnium/crates/trnm-pon-node/tests/pq_tls_witness_cli/support.rs", "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs"], "complete_dependency_coverage_proved": false, "current_declared_path_count": 2676, "current_git_blob_map_sha256": "965fbc82b38518a64909ecf008f65630d5b24fc2ff60149ff33111b3833e08eb", "current_source_correspondence_checked": true, "frozen_declared_path_count": 2613, "frozen_inputs_sha256": {"config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176", "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f", "scripts/ci/pq_source_reader.py": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb", "scripts/ci/test_pq_research_integration.py": "3e28aa336967d1916612d9a62d2ea0726e1b7211cbdfdac58d0a3219b17ea3d0"}, "frozen_source_accepted": false, "map_sha256": "cb3278ef47ddabb178a663b17ec4269872baea56291ecb7256dfbf0fd9ca8b92", "native_cryptography_qualified": false, "note": "This entry checks a reviewed declared-path correspondence and the original bounded coverage/provider guards. It does not make the frozen V1 entry accept current source, prove a Git revision or complete dependency graph, or transfer native, security, deployment or campaign qualification. The new current reader and workflow require independent exact-source CI binding.", "old_campaign_qualification_transferred": false, "original_profile_contracts_checked": true, "production_activation": false, "schema": "trnm-cpq1-current-source-gate-v1", "source_binding_scope": "frozen-declared-paths-plus-reviewed-native-additions-only", "source_revision_bound": false, "status": "HOLD", "theorem_applicability_verified": false, "whole_chain_pq_qualified": false}
+2026-12-10T06:53:20.1870738Z distributed source inventory: PASS
+2026-12-10T06:53:20.3638980Z {"artifact_comparison_jobs": 1, "head_jobs": 5, "inline_source_pins": 26, "merge_lanes": 5, "native_cost_architectures": 2, "pq_release_authority_controls": {"complete_release": 55, "groups": {"cch1_content_binding": 3, "initial_root_material": 6, "original_release": 37, "quorum_preflight": 9}, "platform_scope": "unix", "python_test_doubles": 18, "tests_executed": false}, "pq_system_controls": {"retained_meaningful_controls": 52, "selected_meaningful_controls": 63, "supplemental_meaningful_controls": 11, "tests_executed": false}, "tests_executed": false, "typed_pending_worker_controls": {"original_controls": {"test_llm_runtime_exit_binding_pending": 10, "test_llm_runtime_exit_initial_pending": 14, "test_llm_runtime_exit_post_binding_retirement": 12}, "selected_original_controls": 36, "tests_executed": false}, "w1_actual_reuse_v3_cells": 4}
+2026-12-10T06:53:24.5963003Z Repository check failed: Expecting value: line 1 column 1 (char 0)
+2026-12-10T06:53:24.6505862Z ##[error]Process completed with exit code 2.
+2026-12-10T06:53:24.6559403Z ##[group]Run python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/throughput-evidence/source-after.json"
+2026-12-10T06:53:24.6560619Z [36;1mpython3 scripts/ci/verify_ci_source.py --kind head --expected-head "$TRNM_EXPECTED_SOURCE_SHA" --output "$RUNNER_TEMP/throughput-evidence/source-after.json"[0m
+2026-12-10T06:53:24.6602124Z shell: /usr/bin/bash -e {0}
+2026-12-10T06:53:24.6602378Z env:
+2026-12-10T06:53:24.6602597Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T06:53:24.6602944Z   TRNM_EXPECTED_SOURCE_SHA: 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:53:24.6603308Z ##[endgroup]
+2026-12-10T06:53:29.7448160Z {
+2026-12-10T06:53:29.7448540Z   "base": null,
+2026-12-10T06:53:29.7448993Z   "candidate": "73c7e2b51aecc8358dff733e2a75826e61c5da8b",
+2026-12-10T06:53:29.7449511Z   "kind": "head",
+2026-12-10T06:53:29.7449847Z   "prospective_merge": null,
+2026-12-10T06:53:29.7450243Z   "schema": "trnm-ci-source-v1",
+2026-12-10T06:53:29.7452478Z   "tested_commit": "73c7e2b51aecc8358dff733e2a75826e61c5da8b",
+2026-12-10T06:53:29.7453237Z   "tested_tree": "5f68ca4e8e24dba43d03055d911c0d66cf271f0e",
+2026-12-10T06:53:29.7453774Z   "tests_executed_by_identity_check": false,
+2026-12-10T06:53:29.7454213Z   "tracked_bytes": 4057621540,
+2026-12-10T06:53:29.7454801Z   "tracked_entries": 45568,
+2026-12-10T06:53:29.7455178Z   "tracked_worktree_verified": true
+2026-12-10T06:53:29.7455549Z }
+2026-12-10T06:53:29.7681465Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-10T06:53:29.7681896Z with:
+2026-12-10T06:53:29.7682212Z   name: throughput-evidence-73c7e2b51aecc8358dff733e2a75826e61c5da8b-1
+2026-12-10T06:53:29.7682657Z   path: /home/runner/work/_temp/throughput-evidence/
+2026-12-10T06:53:29.7682993Z   if-no-files-found: error
+2026-12-10T06:53:29.7683288Z   retention-days: 30
+2026-12-10T06:53:29.7683511Z   compression-level: 6
+2026-12-10T06:53:29.7683731Z   overwrite: false
+2026-12-10T06:53:29.7683946Z   include-hidden-files: false
+2026-12-10T06:53:29.7684176Z env:
+2026-12-10T06:53:29.7684375Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-10T06:53:29.7685070Z   TRNM_EXPECTED_SOURCE_SHA: 73c7e2b51aecc8358dff733e2a75826e61c5da8b
+2026-12-10T06:53:29.7685427Z ##[endgroup]
+2026-12-10T06:53:29.9449854Z (node:2730) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T06:53:29.9450898Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T06:53:29.9815393Z With the provided path, there will be 58 files uploaded
+2026-12-10T06:53:29.9815924Z Artifact name is valid!
+2026-12-10T06:53:29.9816177Z Root directory input is valid!
+2026-12-10T06:53:30.2142847Z Beginning upload of artifact content to blob storage
+2026-12-10T06:53:30.2981556Z (node:2730) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T06:53:30.3616189Z Uploaded bytes 146045
+2026-12-10T06:53:30.3806045Z Finished uploading artifact content to blob storage!
+2026-12-10T06:53:30.3807425Z SHA256 digest of uploaded artifact zip is 93808ec7dc07134a4da166f546f326a3a3f27643a7a08da3c80727df17e4cc5f
+2026-12-10T06:53:30.3809011Z Finalizing artifact upload
+2026-12-10T06:53:30.7213764Z Artifact throughput-evidence-73c7e2b51aecc8358dff733e2a75826e61c5da8b-1.zip successfully finalized. Artifact ID 16374487504
+2026-12-10T06:53:30.7216557Z Artifact throughput-evidence-73c7e2b51aecc8358dff733e2a75826e61c5da8b-1 has been successfully uploaded! Final size is 146045 bytes. Artifact ID is 16374487504
+2026-12-10T06:53:30.7222211Z Artifact download URL: https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/48474215410/artifacts/16374487504
+2026-12-10T06:53:30.7473343Z Post job cleanup.
+2026-12-10T06:53:30.8411878Z [command]/usr/bin/git version
+2026-12-10T06:53:30.8462350Z git version 2.56.1
+2026-12-10T06:53:30.8545788Z Temporarily overriding HOME='/home/runner/work/_temp/bc5e703b-dd0e-42e8-a5c6-5eafcfd8bf50' before making global git config changes
+2026-12-10T06:53:30.8547236Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T06:53:30.8547983Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Trillionnium-Chain/Trillionnium-Chain
+2026-12-10T06:53:30.8598269Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T06:53:30.8650750Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T06:53:30.9067396Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T06:53:30.9113719Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T06:53:30.9492772Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T06:53:30.9544709Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T06:53:31.0049040Z Cleaning up orphan processes
+2026-12-10T06:53:31.0416599Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

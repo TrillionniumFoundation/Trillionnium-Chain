@@ -1,12 +1,14 @@
 //! Explicit bounded parallel data phase for independently pinned BEP52 chunks.
-//! Peer connection/metadata admission remains serial and bounded. Data frames
-//! then use nonblocking cursors under the single caller-owned session.
+//! Unix connect/handshake/metadata and data cursors share the original owner.
+//! Other platforms retain bounded serial setup and nonblocking data cursors.
 
 use std::collections::VecDeque;
 
 use super::*;
 use crate::cell::bep52_peer::{IncomingFrame, OutgoingFrame};
 
+#[cfg(unix)]
+mod setup;
 mod staging;
 use staging::ChunkStaging;
 
@@ -101,8 +103,8 @@ impl ActivePeer {
             match self.initial_unchoke_deadline {
                 Some(deadline) => deadline,
                 None => {
-                    // Metadata admission for other peers is still serial.
-                    // Start this phase once it can actually be serviced,
+                    // The serial setup fallback must not start this phase
+                    // before it can actually be serviced,
                     // always within the unchanged owner deadline.
                     let deadline = session.request_deadline()?;
                     self.initial_unchoke_deadline = Some(deadline);
@@ -152,16 +154,68 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
     policy: CellBep52StorageParallelismV1,
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<CellBep52StorageParallelFetchReportV1> {
+    fetch_parallel_pinned(store, binding, None, peers, local_peer_id, policy, session)
+}
+
+/// Acquire one member under an independently pinned TCV2 content view. The
+/// complete original manifest, cached bytes and private received chunks must
+/// match that view. A final ordered scan checks both full payload digests before
+/// recording completion. The original 4 MiB storage-chunk cap is unchanged.
+///
+/// The SHA-256 CAS and BEP52 identifiers remain locators. Their collision or
+/// unavailability can still cause refusal; they cannot replace the strong byte
+/// checks on this path. This is not complete-version approval, authentication,
+/// current permission, a FinalUse grant or whole-system PQ qualification.
+/// The legacy parallel entry point retains its original contract.
+pub fn fetch_cell_bep52_storage_parallel_with_content_v2(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    content: &PinnedCellVersionContentV2<'_>,
+    peers: &[SocketAddr],
+    local_peer_id: [u8; 20],
+    policy: CellBep52StorageParallelismV1,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52StorageParallelFetchReportV1> {
+    fetch_parallel_pinned(
+        store,
+        binding,
+        Some(content),
+        peers,
+        local_peer_id,
+        policy,
+        session,
+    )
+}
+
+fn fetch_parallel_pinned(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    content: Option<&PinnedCellVersionContentV2<'_>>,
+    peers: &[SocketAddr],
+    local_peer_id: [u8; 20],
+    policy: CellBep52StorageParallelismV1,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52StorageParallelFetchReportV1> {
     require(
         peers.len() <= policy.maximum_peers,
         "BEP52 parallel endpoint reservation",
     )?;
-    let (mut missing, mut report) = prepare_fetch(store, binding, peers, session)?;
+    let (mut missing, mut report) = prepare_fetch_pinned(store, binding, content, peers, session)?;
     let mut active = Vec::new();
+    #[cfg(unix)]
+    let mut pending = if missing.is_empty() {
+        Vec::new()
+    } else {
+        setup::admit(binding, peers, local_peer_id, session)?
+    };
+    #[cfg(not(unix))]
     if !missing.is_empty() {
         for peer in peers {
             if session.refused_peer(*peer) {
                 continue;
+            }
+            if !active.is_empty() && !session.has_connection_allowance() {
+                break;
             }
             session.connection()?;
             let connection = (|| {
@@ -187,12 +241,23 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
             session.check(session.deadline())?;
         }
     }
-    let peak_active_peers = active.len();
+    let mut peak_active_peers = active.len();
     let mut peak_staged_payload_bytes = 0;
     let mut assigned = BTreeSet::new();
-    while !missing.is_empty() && !active.is_empty() {
+    while !missing.is_empty() {
         session.check(session.deadline())?;
         let mut progress = false;
+        #[cfg(unix)]
+        let setup_pending = {
+            progress |= setup::advance(&mut pending, &mut active, binding, session)?;
+            !pending.is_empty()
+        };
+        #[cfg(not(unix))]
+        let setup_pending = false;
+        peak_active_peers = peak_active_peers.max(active.len());
+        if active.is_empty() && !setup_pending {
+            break;
+        }
         let mut position = 0;
         while position < active.len() {
             let already_staged: usize = active
@@ -214,10 +279,12 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
                 progress |= peer.step(policy.window, session)?;
                 if peer.chunk.as_ref().is_some_and(ChunkStaging::complete) {
                     let chunk = peer.chunk.as_ref().unwrap();
-                    binding.verify_storage_chunk_until(
-                        chunk.index,
+                    verify_pinned_storage_chunk(
+                        binding,
+                        content,
+                        chunk.index as usize,
                         &chunk.bytes,
-                        Some(session.deadline()),
+                        session.deadline(),
                     )?;
                     session.check(session.deadline())?;
                     store.put_chunk_with_deadline(
@@ -258,7 +325,11 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
                     missing.contains(&chunk.sha256) && !peer.state.known_absent(index)
                 })
         });
-        if assigned.is_empty() && !active.iter().any(|peer| peer.state.choked) && !any_eligible {
+        if !setup_pending
+            && assigned.is_empty()
+            && !active.iter().any(|peer| peer.state.choked)
+            && !any_eligible
+        {
             break;
         }
         if !progress {
@@ -267,6 +338,10 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
             std::thread::sleep(Duration::from_millis(1));
         }
     }
+    // Unneeded setup sockets are dropped with their already-spent costs.
+    // No worker or detached socket outlives the caller-owned operation.
+    #[cfg(unix)]
+    drop(pending);
     for peer in active {
         let _ = peer.stream.shutdown(Shutdown::Write);
     }
@@ -274,7 +349,7 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
         missing.is_empty(),
         "BEP52 storage pinned chunks unavailable",
     )?;
-    verify_complete(store, binding, session)?;
+    verify_complete_pinned(store, binding, content, session)?;
     session.record_completed_fetch()?;
     Ok(CellBep52StorageParallelFetchReportV1 {
         fetch: report,

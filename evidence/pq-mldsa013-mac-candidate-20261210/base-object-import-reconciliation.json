@@ -1,0 +1,45 @@
+{
+  "schema": "trnm-actual-base-object-import-reconciliation-v1",
+  "original_failed_job": "1a260e4af64-10ced-4f89",
+  "failure": "cached diff lacked original Cargo.lock object in partial clone",
+  "actual_source_checkout": "/Users/qianqi/trnm-6e512-mldsa013-mac-05/chain",
+  "fixed_original_commit": "948770dc3cc30e242afe8981d6940780ee961784",
+  "actual_base": "032a4051cbbf7cc8f7d65fa5ece19e9595515394",
+  "objects": {
+    "trillionnium/Cargo.lock": {
+      "git_blob": "d26255730e3c5500742c0ca1c941b109a44d51ae",
+      "bytes": 42127,
+      "sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e"
+    },
+    "trillionnium/Cargo.toml": {
+      "git_blob": "cfa08f8838b0a80f915a3d90ced1d3ae98fc791d",
+      "bytes": 2845,
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "git_blob": "433712fbe135626c520b88e55c58e62198d50d07",
+      "bytes": 1016,
+      "sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "git_blob": "c8587cf09dc20b7b5b463bbbcade44957d707415",
+      "bytes": 1261,
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "git_blob": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+      "bytes": 998,
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "git_blob": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "bytes": 684,
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    }
+  },
+  "normal_pack_bytes": 13205,
+  "normal_pack_sha256": "a47a89a047c4d0ded5e9c0efebd900c34d281c898672b78005132d674e4695da",
+  "expected_pin_contents_synthesized": false,
+  "actual_readback_passed": true,
+  "reconciled_at_utc": "2026-12-10T17:00:50.941361+00:00"
+}

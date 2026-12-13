@@ -61,10 +61,10 @@ jobs:
     - name: Install the source-pinned native toolchain
       id: toolchain
       run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
-    - name: Prepare the original pinned OpenSSL 3.5.9 PQ provider
+    - name: Prepare the original pinned OpenSSL 3.5.10 PQ provider
       id: pq_provider
       shell: bash
-      run: bash scripts/ci/prepare_pq_provider.sh
+      run: bash scripts/ci/prepare_pq_provider_3510_v1.sh
     - name: Build the original complete workspace in the unchanged test profile
       id: build
       shell: bash
@@ -118,7 +118,7 @@ jobs:
             assert profile["debug-assertions"] is True and profile["overflow-checks"] is True
         provider = json.loads((root / "pq-provider/provider.json").read_text())
         assert provider["result"] == "PREPARED_AND_SMOKE_VERIFIED" and provider["exit_code"] == 0
-        assert env["OPENSSL_STATIC"] == "1" and env["TRNM_PQ_OPENSSL_VERSION"] == "3.5.9"
+        assert env["OPENSSL_STATIC"] == "1" and env["TRNM_PQ_OPENSSL_VERSION"] == "3.5.10"
         PYENV
         input_reader=$?
         set -e
