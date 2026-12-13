@@ -1,0 +1,640 @@
+{
+  "advisory_reproduction_inputs_executed": false,
+  "artifact_save_completed": true,
+  "compiled_tests_not_passes": 22,
+  "consensus_authority": false,
+  "elapsed_seconds": 90.938166707,
+  "expected_candidate_lock_sha256": "baa964f07952ac52caff08fd6d2d16dc08c03919ca9d126fd6b45c8182e184ff",
+  "expected_source": "9f53ce833268a0734a0e22df1f3e412f5a357bb2",
+  "final_use_authority": false,
+  "finished_utc": "2026-12-12T06:58:15Z",
+  "hepta_source": "5ae7312e0f586ed186b3dae0d42c1e53ce4d30a7",
+  "host": {
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+  },
+  "normal_tests_passed": 1,
+  "observed_candidate_lock_sha256": "baa964f07952ac52caff08fd6d2d16dc08c03919ca9d126fd6b45c8182e184ff",
+  "observed_source": "9f53ce833268a0734a0e22df1f3e412f5a357bb2",
+  "path_packages": [
+    {
+      "manifest_path": "/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "name": "codex-hepta-learning-artifacts",
+      "source": null,
+      "version": "0.0.0"
+    },
+    {
+      "manifest_path": "/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/codex-rs/hepta-types/Cargo.toml",
+      "name": "codex-hepta-types",
+      "source": null,
+      "version": "0.0.0"
+    },
+    {
+      "manifest_path": "/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/codex-rs/third_party/getrandom-0.2.17/Cargo.toml",
+      "name": "getrandom",
+      "source": null,
+      "version": "0.2.17"
+    },
+    {
+      "manifest_path": "/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "name": "trnm-crypto-primitives",
+      "source": null,
+      "version": "0.1.0"
+    },
+    {
+      "manifest_path": "/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "name": "trnm-data-availability",
+      "source": null,
+      "version": "0.1.0"
+    },
+    {
+      "manifest_path": "/tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+      "name": "trnm-hepta-selected-cell-current-source-v1",
+      "source": null,
+      "version": "0.1.0"
+    },
+    {
+      "manifest_path": "/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-protocol/Cargo.toml",
+      "name": "trnm-protocol",
+      "source": null,
+      "version": "0.1.0"
+    }
+  ],
+  "phase": "hepta-final-tracked-diff",
+  "process_limits": {
+    "RLIMIT_AS": [
+      -1,
+      -1
+    ],
+    "RLIMIT_CPU": [
+      -1,
+      -1
+    ],
+    "RLIMIT_FSIZE": [
+      -1,
+      -1
+    ]
+  },
+  "production_activation": false,
+  "qualification": "HOLD_NO_GO",
+  "resource_limits_changed": false,
+  "root_patch_intersection": [
+    "getrandom"
+  ],
+  "rust_version": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "rustup_installer_sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+  "schema": "hepta-current-source-positive-contract-v1",
+  "scope": "One same-host composition: nine loopback listeners, one sequential source worker, one selected peer per member; not independent-node, fault-domain, concurrency or throughput evidence",
+  "selected_test": "nine_real_tcp_members_reach_complete_readback_and_exact_sealed_fds",
+  "source_inputs_before_and_after_verified": true,
+  "source_script_sha256": "9bc51675b8da1260ae43726dcdadb4b7f6bdb634ff25b129c210ce6221b175c4",
+  "started_utc": "2026-12-12T06:56:44Z",
+  "status": "PASS_CURRENT_SOURCE_POSITIVE_CONTRACT_ONLY",
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "/tmp/trnm-current-bridge-eh743qx7/chain"
+      ],
+      "exit_code": 0,
+      "label": "chain-init",
+      "started_after_seconds": 0.006913976000021194,
+      "stderr_bytes": 485,
+      "stderr_sha256": "7cc74f74cc8a8f9938bd00571e2c171ce3c59d048f2242a836ccca722182d430",
+      "stderr_tail": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\n",
+      "stdout_bytes": 82,
+      "stdout_sha256": "40c58f44035aedb50eab9ccec017da91a198d65d2645f4fa82bf081ac64091e7",
+      "stdout_tail": "Initialized empty Git repository in /tmp/trnm-current-bridge-eh743qx7/chain/.git/\n",
+      "wall_seconds": 0.11594815099999778
+    },
+    {
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+      ],
+      "exit_code": 0,
+      "label": "chain-remote",
+      "started_after_seconds": 0.15321295100000043,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 0.01620502100001886
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "protocol.version=2",
+        "fetch",
+        "--depth",
+        "1",
+        "--filter=blob:none",
+        "origin",
+        "9f53ce833268a0734a0e22df1f3e412f5a357bb2"
+      ],
+      "exit_code": 0,
+      "label": "chain-fetch",
+      "started_after_seconds": 0.17230304100002058,
+      "stderr_bytes": 142,
+      "stderr_sha256": "4d73a49a40388d5ccc6161367680cd4716d865f234946a14804838fef71acf3a",
+      "stderr_tail": "From https://github.com/TrillionniumFoundation/Trillionnium-Chain\n * branch            9f53ce833268a0734a0e22df1f3e412f5a357bb2 -> FETCH_HEAD\n",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 1.569584210999949
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "exit_code": 0,
+      "label": "chain-sparse-init",
+      "started_after_seconds": 1.7456908510000062,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 0.00404116800001475
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "/AGENTS.md",
+        "/PROJECT_ID",
+        "/PROJECT_BOUNDARY.json",
+        "/rust-toolchain.toml",
+        "/.gitignore",
+        "/.gitattributes",
+        "/.githooks/",
+        "/config/",
+        "/schemas/",
+        "/trillionnium/",
+        "/scripts/",
+        "/integrations/hepta-selected-cell-source-v1/"
+      ],
+      "exit_code": 0,
+      "label": "chain-sparse-paths",
+      "started_after_seconds": 1.7541737360000411,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 0.004082538000034219
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "9f53ce833268a0734a0e22df1f3e412f5a357bb2"
+      ],
+      "exit_code": 0,
+      "label": "chain-checkout",
+      "started_after_seconds": 1.7630184520000398,
+      "stderr_bytes": 90,
+      "stderr_sha256": "3a43972657deb5d09489ec0e2fdf65cb307a8e91dceb0e63fbbb38398572b579",
+      "stderr_tail": "HEAD is now at 9f53ce8 fix: version current closure checks and upgrade native PQ provider\n",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 4.378526633000035
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "label": "chain-head",
+      "started_after_seconds": 6.147061441000005,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 41,
+      "stdout_sha256": "1c603d46f363a76eb1baff58d77806ae28cfb4620b78c1b4ab2e2809f9c44439",
+      "stdout_tail": "9f53ce833268a0734a0e22df1f3e412f5a357bb2\n",
+      "wall_seconds": 0.0038629780000292158
+    },
+    {
+      "argv": [
+        "git",
+        "init",
+        "/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci"
+      ],
+      "exit_code": 0,
+      "label": "hepta-init",
+      "started_after_seconds": 6.157378907000009,
+      "stderr_bytes": 485,
+      "stderr_sha256": "7cc74f74cc8a8f9938bd00571e2c171ce3c59d048f2242a836ccca722182d430",
+      "stderr_tail": "hint: Using 'master' as the name for the initial branch. This default branch name\nhint: is subject to change. To configure the initial branch name to use in all\nhint: of your new repositories, which will suppress this warning, call:\nhint: \nhint: \tgit config --global init.defaultBranch <name>\nhint: \nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint: \nhint: \tgit branch -m <name>\n",
+      "stdout_bytes": 93,
+      "stdout_sha256": "dc77588f9b8ef16abceee375600e1664130ba37d3a63d9913fa30100c64386ba",
+      "stdout_tail": "Initialized empty Git repository in /tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/.git/\n",
+      "wall_seconds": 0.003841137999984312
+    },
+    {
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+      ],
+      "exit_code": 0,
+      "label": "hepta-remote",
+      "started_after_seconds": 6.168351231000031,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 0.003973298999994768
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "protocol.version=2",
+        "fetch",
+        "--depth",
+        "1",
+        "--filter=blob:none",
+        "origin",
+        "5ae7312e0f586ed186b3dae0d42c1e53ce4d30a7"
+      ],
+      "exit_code": 0,
+      "label": "hepta-fetch",
+      "started_after_seconds": 6.180227665000018,
+      "stderr_bytes": 140,
+      "stderr_sha256": "68df0c26bedede6c2f921053ab1d8ad3fed3bf61ff589548b88de03fc411a085",
+      "stderr_tail": "From https://github.com/TrillionniumFoundation/hepta-private-ci\n * branch            5ae7312e0f586ed186b3dae0d42c1e53ce4d30a7 -> FETCH_HEAD\n",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 1.4190566890000014
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "exit_code": 0,
+      "label": "hepta-sparse-init",
+      "started_after_seconds": 7.607845870000006,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 0.003889918000027137
+    },
+    {
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "/codex-rs/Cargo.toml",
+        "/codex-rs/rust-toolchain.toml",
+        "/codex-rs/hepta-learning-artifacts/",
+        "/codex-rs/hepta-types/",
+        "/codex-rs/third_party/getrandom-0.2.17/"
+      ],
+      "exit_code": 0,
+      "label": "hepta-sparse-paths",
+      "started_after_seconds": 7.620801212999993,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 0.0039020780000100785
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "5ae7312e0f586ed186b3dae0d42c1e53ce4d30a7"
+      ],
+      "exit_code": 0,
+      "label": "hepta-checkout",
+      "started_after_seconds": 7.634775456,
+      "stderr_bytes": 150,
+      "stderr_sha256": "d20a954e7f94e7f56ab65504dd993d2ce23ee1db408b7f8b01985e5d43510890",
+      "stderr_tail": "HEAD is now at 5ae7312 Merge pull request #8423 from TrillionniumFoundation/integration/rust-consolidation-six-original-runtime-cohorts-20261212-5760\n",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 1.4191460079999842
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "label": "hepta-head",
+      "started_after_seconds": 9.064001879000045,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 41,
+      "stdout_sha256": "54e8181ec605d96c9de458464b5f287c4faa8828ac8304215fac74a52b64dab0",
+      "stdout_tail": "5ae7312e0f586ed186b3dae0d42c1e53ce4d30a7\n",
+      "wall_seconds": 0.0037296780000133367
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "exit_code": 0,
+      "label": "preflight-before-profile",
+      "started_after_seconds": 9.078044602000034,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 133,
+      "stdout_sha256": "a47133fd7030ccda88d70f7e8f0c9df1ffb0fc5fd3257ed034439bbe6fc6e2e0",
+      "stdout_tail": "{\"result\": \"PASS\", \"mode\": \"--audit\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"\", \"remote_policy_mutated\": false}\n",
+      "wall_seconds": 0.1648206659999687
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "exit_code": 0,
+      "label": "preflight-candidate",
+      "started_after_seconds": 9.271311491999995,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 133,
+      "stdout_sha256": "a47133fd7030ccda88d70f7e8f0c9df1ffb0fc5fd3257ed034439bbe6fc6e2e0",
+      "stdout_tail": "{\"result\": \"PASS\", \"mode\": \"--audit\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"\", \"remote_policy_mutated\": false}\n",
+      "wall_seconds": 0.11446683100001565
+    },
+    {
+      "argv": [
+        "/tmp/trnm-current-bridge-eh743qx7/rustup-init",
+        "-y",
+        "--no-modify-path",
+        "--profile",
+        "minimal",
+        "--default-toolchain",
+        "1.96.0",
+        "--component",
+        "clippy",
+        "--component",
+        "rustfmt",
+        "--component",
+        "rust-src"
+      ],
+      "exit_code": 0,
+      "label": "rust-toolchain",
+      "started_after_seconds": 9.93522347000004,
+      "stderr_bytes": 318,
+      "stderr_sha256": "fba4315edee49969bba07ab7c2339faa0204095a46a160090df6764357999bb2",
+      "stderr_tail": "info: profile set to minimal\ninfo: default host tuple is x86_64-unknown-linux-gnu\ninfo: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu\ninfo: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)\ninfo: downloading 6 components\ninfo: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu\n",
+      "stdout_bytes": 1619,
+      "stdout_sha256": "483e0bad800bdb9cc824a96305bb3271e616818fed19971a92fb8e5906b3a9aa",
+      "stdout_tail": "\n  1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)\n\n\nRust is installed now. Great!\n\nTo get started you need Cargo's bin directory \n(/tmp/trnm-current-bridge-eh743qx7/cargo-home/bin) in your PATH\nenvironment variable. This has not been done automatically.\n\nTo configure your current shell, you need to source\nthe corresponding env file under /tmp/trnm-current-bridge-eh743qx7/cargo-home.\n\nConsider running the right command for your shell (note the leading DOT):\n. \"/tmp/trnm-current-bridge-eh743qx7/cargo-home/env\" # For \nsh/ash/dash/pdksh/bash\ncargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu\nCC_x86_64-unknown-linux-gnu = None\ncargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu\nCC_x86_64_unknown_linux_gnu = None\ncargo:rerun-if-env-changed=HOST_CC\nHOST_CC = None\ncargo:rerun-if-env-changed=CC\nCC = None\ncargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT\ncargo:rerun-if-env-changed=CPATH\ncargo:rerun-if-env-changed=C_INCLUDE_PATH\ncargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH\ncargo:rerun-if-env-changed=OBJC_INCLUDE_PATH\ncargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH\ncargo:rerun-if-env-changed=COMPILER_PATH\ncargo:rerun-if-env-changed=SOURCE_DATE_EPOCH\ncargo:rerun-if-env-changed=GCC_EXEC_PREFIX\ncargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS\nCRATE_CC_NO_DEFAULTS = None\ncargo:rerun-if-env-changed=CFLAGS\nCFLAGS = None\ncargo:rerun-if-env-changed=HOST_CFLAGS\nHOST_CFLAGS = None\ncargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu\nCFLAGS_x86_64_unknown_linux_gnu = None\ncargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu\nCFLAGS_x86_64-unknown-linux-gnu = None\n",
+      "wall_seconds": 11.300565720999998
+    },
+    {
+      "argv": [
+        "/tmp/trnm-current-bridge-eh743qx7/cargo-home/bin/rustc",
+        "+1.96.0",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "label": "rust-version",
+      "started_after_seconds": 21.249202570000023,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 196,
+      "stdout_sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc",
+      "stdout_tail": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "wall_seconds": 0.01610528300000169
+    },
+    {
+      "argv": [
+        "/tmp/trnm-current-bridge-eh743qx7/cargo-home/bin/cargo",
+        "+1.96.0",
+        "metadata",
+        "--locked",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 0,
+      "label": "current-metadata",
+      "started_after_seconds": 21.279114928000013,
+      "stderr_bytes": 2824,
+      "stderr_sha256": "6beb822f8c9a56714069860885fb9147dedad698c5ac7edbb263490ee6946352",
+      "stderr_tail": "5\n  Downloaded cfg_aliases v0.2.2\n  Downloaded fastrand v2.3.0\n  Downloaded ed25519 v3.0.0\n  Downloaded cpufeatures v0.2.17\n  Downloaded generic-array v0.14.7\n  Downloaded sha2-asm v0.6.4\n  Downloaded block-buffer v0.12.1\n  Downloaded sponge-cursor v0.1.0\n  Downloaded fs2 v0.4.3\n  Downloaded errno v0.3.14\n  Downloaded spki v0.8.1\n  Downloaded rustc_version v0.4.1\n  Downloaded itoa v1.0.18\n  Downloaded subtle v2.6.1\n  Downloaded curve25519-dalek-derive v0.1.1\n  Downloaded fallible-streaming-iterator v0.1.9\n  Downloaded equivalent v1.0.2\n  Downloaded crypto-common v0.1.7\n  Downloaded hex v0.4.3\n  Downloaded thiserror v1.0.69\n  Downloaded zmij v1.0.21\n  Downloaded thiserror-impl v1.0.69\n  Downloaded zeroize v1.9.1\n  Downloaded toml_datetime v1.1.1+spec-1.1.0\n  Downloaded tempfile v3.27.0\n  Downloaded proc-macro2 v1.0.106\n  Downloaded borsh-derive v1.8.1\n  Downloaded once_cell v1.21.4\n  Downloaded toml_parser v1.1.3+spec-1.1.0\n  Downloaded unicode-ident v1.0.24\n  Downloaded getrandom v0.4.2\n  Downloaded typenum v1.20.0\n  Downloaded serde v1.0.229\n  Downloaded indexmap v2.13.1\n  Downloaded hashbrown v0.16.1\n  Downloaded serde_json v1.0.157\n  Downloaded winnow v1.0.4\n  Downloaded rusqlite v0.41.1\n  Downloaded hashbrown v0.17.1\n  Downloaded vcpkg v0.2.15\n  Downloaded ed25519-dalek v3.0.0\n  Downloaded der v0.8.3\n  Downloaded borsh v1.8.1\n  Downloaded syn v2.0.117\n  Downloaded syn v3.0.3\n  Downloaded memchr v2.8.0\n  Downloaded shake v0.1.0\n  Downloaded curve25519-dalek v5.1.0\n  Downloaded rustix v1.1.6\n  Downloaded cc v1.2.59\n  Downloaded bytes v1.12.1\n  Downloaded const-oid v0.10.2\n  Downloaded serde_derive v1.0.229\n  Downloaded num-traits v0.2.19\n  Downloaded ml-dsa v0.1.3\n  Downloaded toml_edit v0.25.13+spec-1.1.0\n  Downloaded serde_core v1.0.229\n  Downloaded hybrid-array v0.4.15\n  Downloaded smallvec v1.15.1\n  Downloaded hashlink v0.12.2\n  Downloaded ctutils v0.4.9\n  Downloaded sha2 v0.11.1\n  Downloaded keccak v0.2.2\n  Downloaded digest v0.11.3\n  Downloaded semver v1.0.27\n  Downloaded quote v1.0.45\n  Downloaded pkg-config v0.3.32\n  Downloaded pkcs8 v0.11.0\n  Downloaded module-lattice v0.2.6\n  Downloaded foldhash v0.2.0\n  Downloaded libc v0.2.186\n  Downloaded find-msvc-tools v0.1.9\n  Downloaded fallible-iterator v0.3.0\n  Downloaded crypto-common v0.2.2\n  Downloaded cmov v0.5.4\n  Downloaded shlex v1.3.0\n  Downloaded sha2 v0.10.9\n  Downloaded proc-macro-crate v3.5.0\n  Downloaded digest v0.10.7\n  Downloaded linux-raw-sys v0.12.1\n  Downloaded libsqlite3-sys v0.39.1\n",
+      "stdout_bytes": 440956,
+      "stdout_sha256": "82ca1a9b4405426faaf6f91ff33f61da6b2bc7346faf98833af151c9d859bd38",
+      "stdout_tail": "ry+https://github.com/rust-lang/crates.io-index#hex@0.4.3\",\"registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229\",\"registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9\",\"registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69\"],\"deps\":[{\"name\":\"hex\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#hex@0.4.3\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]},{\"name\":\"serde\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]},{\"name\":\"sha2\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9\",\"dep_kinds\":[{\"kind\":null,\"target\":null},{\"kind\":null,\"target\":\"cfg(all(target_os = \\\"linux\\\", any(target_arch = \\\"x86_64\\\", target_arch = \\\"aarch64\\\")))\"}]},{\"name\":\"thiserror\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]}],\"features\":[]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#typenum@1.20.0\",\"dependencies\":[],\"deps\":[],\"features\":[\"const-generics\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#unicode-ident@1.0.24\",\"dependencies\":[],\"deps\":[],\"features\":[]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#vcpkg@0.2.15\",\"dependencies\":[],\"deps\":[],\"features\":[]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#version_check@0.9.5\",\"dependencies\":[],\"deps\":[],\"features\":[]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#winnow@1.0.4\",\"dependencies\":[\"registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0\"],\"deps\":[{\"name\":\"memchr\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]}],\"features\":[\"alloc\",\"ascii\",\"binary\",\"default\",\"parser\",\"std\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#zeroize@1.9.1\",\"dependencies\":[],\"deps\":[],\"features\":[\"alloc\",\"default\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":\"path+file:///tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1#trnm-hepta-selected-cell-current-source-v1@0.1.0\"},\"target_directory\":\"/tmp/trnm-current-bridge-eh743qx7/target\",\"build_directory\":\"/tmp/trnm-current-bridge-eh743qx7/target\",\"version\":1,\"workspace_root\":\"/tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1\",\"metadata\":null}\n",
+      "wall_seconds": 2.7731628999999884
+    },
+    {
+      "argv": [
+        "/tmp/trnm-current-bridge-eh743qx7/cargo-home/bin/cargo",
+        "+1.96.0",
+        "tree",
+        "--locked",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "-e",
+        "features",
+        "-i",
+        "serde_json@1.0.157"
+      ],
+      "exit_code": 0,
+      "label": "serde-features",
+      "started_after_seconds": 24.09153774600003,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 973,
+      "stdout_sha256": "26f996fb34f8bd58a385444f5184f8b9af664fac8ed1d1b779500e374582e421",
+      "stdout_tail": "serde_json v1.0.157\n\u251c\u2500\u2500 serde_json feature \"default\"\n\u2502   \u251c\u2500\u2500 trnm-crypto-primitives v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-crypto-primitives)\n\u2502   \u2502   \u2514\u2500\u2500 trnm-crypto-primitives feature \"default\"\n\u2502   \u2502       \u2514\u2500\u2500 trnm-data-availability v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-data-availability)\n\u2502   \u2502           \u2514\u2500\u2500 trnm-data-availability feature \"default\"\n\u2502   \u2502               \u2514\u2500\u2500 trnm-hepta-selected-cell-current-source-v1 v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1)\n\u2502   \u2502                   \u2514\u2500\u2500 trnm-hepta-selected-cell-current-source-v1 feature \"default\" (command-line)\n\u2502   \u2514\u2500\u2500 trnm-data-availability v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-data-availability) (*)\n\u2514\u2500\u2500 serde_json feature \"std\"\n    \u2514\u2500\u2500 serde_json feature \"default\" (*)\n",
+      "wall_seconds": 0.11471528599997782
+    },
+    {
+      "argv": [
+        "/tmp/trnm-current-bridge-eh743qx7/cargo-home/bin/cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "--test",
+        "source_root_current",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "exit_code": 0,
+      "label": "compile-positive-target",
+      "started_after_seconds": 24.24256131300001,
+      "stderr_bytes": 3656,
+      "stderr_sha256": "976455431c7cc5d367e03959eb1b86339058494ce3b14d1f4a84d94f80ea1eb5",
+      "stderr_tail": "g equivalent v1.0.2\n   Compiling sha2 v0.10.9\n   Compiling indexmap v2.13.1\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling pkcs8 v0.11.0\n   Compiling curve25519-dalek-derive v0.1.1\n   Compiling pkg-config v0.3.32\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling thiserror v1.0.69\n   Compiling zmij v1.0.21\n   Compiling serde v1.0.229\n   Compiling subtle v2.6.1\n   Compiling vcpkg v0.2.15\n   Compiling libsqlite3-sys v0.39.1\n   Compiling toml_edit v0.25.13+spec-1.1.0\n   Compiling ed25519 v3.0.0\n   Compiling serde_derive v1.0.229\n   Compiling sha2 v0.11.1\n   Compiling thiserror-impl v1.0.69\n   Compiling keccak v0.2.2\n   Compiling sponge-cursor v0.1.0\n   Compiling serde_json v1.0.157\n   Compiling rustix v1.1.6\n   Compiling bitflags v2.11.0\n   Compiling foldhash v0.2.0\n   Compiling cfg_aliases v0.2.2\n   Compiling anyhow v1.0.103\n   Compiling borsh v1.8.1\n   Compiling hashbrown v0.17.1\n   Compiling shake v0.1.0\n   Compiling ed25519-dalek v3.0.0\n   Compiling module-lattice v0.2.6\n   Compiling proc-macro-crate v3.5.0\n   Compiling memchr v2.8.0\n   Compiling once_cell v1.21.4\n   Compiling linux-raw-sys v0.12.1\n   Compiling hex v0.4.3\n   Compiling itoa v1.0.18\n   Compiling trnm-protocol v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-protocol)\n   Compiling borsh-derive v1.8.1\n   Compiling ml-dsa v0.1.3\n   Compiling hashlink v0.12.2\n   Compiling fallible-streaming-iterator v0.1.9\n   Compiling smallvec v1.15.1\n   Compiling getrandom v0.4.2\n   Compiling fallible-iterator v0.3.0\n   Compiling rusqlite v0.41.1\n   Compiling trnm-crypto-primitives v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-crypto-primitives)\n   Compiling getrandom v0.2.17 (/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/codex-rs/third_party/getrandom-0.2.17)\n   Compiling fs2 v0.4.3\n   Compiling codex-hepta-types v0.0.0 (/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/codex-rs/hepta-types)\n   Compiling trnm-data-availability v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-data-availability)\n   Compiling codex-hepta-learning-artifacts v0.0.0 (/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/codex-rs/hepta-learning-artifacts)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-hepta-selected-cell-current-source-v1 v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.55s\n",
+      "stdout_bytes": 102047,
+      "stdout_sha256": "9fd7465baa054347f09bbede855700724148a29674f831dd8561b94703ef91a0",
+      "stdout_tail": "rnm_hepta_selected_cell_source_v1\",\"src_path\":\"/tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1/../hepta-selected-cell-source-v1/src/lib.rs\",\"edition\":\"2024\",\"doc\":true,\"doctest\":true,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":2,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[],\"filenames\":[\"/tmp/trnm-current-bridge-eh743qx7/target/debug/deps/libtrnm_hepta_selected_cell_source_v1-d668be201c2f5eca.rlib\",\"/tmp/trnm-current-bridge-eh743qx7/target/debug/deps/libtrnm_hepta_selected_cell_source_v1-d668be201c2f5eca.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-data-availability#0.1.0\",\"manifest_path\":\"/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-data-availability/Cargo.toml\",\"target\":{\"kind\":[\"lib\"],\"crate_types\":[\"lib\"],\"name\":\"trnm_data_availability\",\"src_path\":\"/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-data-availability/src/lib.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":true,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":2,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\"],\"filenames\":[\"/tmp/trnm-current-bridge-eh743qx7/target/debug/deps/libtrnm_data_availability-6f8425ec9121ea85.rlib\",\"/tmp/trnm-current-bridge-eh743qx7/target/debug/deps/libtrnm_data_availability-6f8425ec9121ea85.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1#trnm-hepta-selected-cell-current-source-v1@0.1.0\",\"manifest_path\":\"/tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1/Cargo.toml\",\"target\":{\"kind\":[\"test\"],\"crate_types\":[\"bin\"],\"name\":\"source_root_current\",\"src_path\":\"/tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1/../hepta-selected-cell-source-v1/tests/source_root.rs\",\"edition\":\"2024\",\"doc\":false,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":2,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":true},\"features\":[],\"filenames\":[\"/tmp/trnm-current-bridge-eh743qx7/target/debug/deps/source_root_current-a8439dee00f742c5\"],\"executable\":\"/tmp/trnm-current-bridge-eh743qx7/target/debug/deps/source_root_current-a8439dee00f742c5\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n",
+      "wall_seconds": 46.57461593099998
+    },
+    {
+      "argv": [
+        "/tmp/trnm-current-bridge-eh743qx7/target/debug/deps/source_root_current-a8439dee00f742c5",
+        "--list"
+      ],
+      "exit_code": 0,
+      "label": "compiled-inventory",
+      "started_after_seconds": 70.96737246200001,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 1709,
+      "stdout_sha256": "d781098f613de63478487ecb62907e6516b9edacb8c3093445dba29f4a56fa59",
+      "stdout_tail": "all_cached_member_attempts_share_original_reservations_without_network_renewal: test\nartifact_current_model_and_environment_generations_are_independent_but_each_bound: test\nauthenticated_floor_rejects_rollback_and_restoration_does_not_reopen_instance: test\ndescriptor_is_exact_bounded_and_canonical: test\nfirst_open_failure_is_charged_and_restoring_store_does_not_reset_admission: test\nfull_cache_retries_spend_one_source_ledger_and_one_v3_readback_budget: test\ngenuine_old_artifact_kind_or_profile_is_not_reinterpreted: test\nindependently_changed_environment_content_root_is_refused_before_v3_creation: test\nindependently_changed_model_content_root_is_refused_before_v3_creation: test\nlegitimate_unrelated_register_head_advance_is_strictly_terminal: test\nmissing_environment_retry_keeps_original_v3_charge_and_repairs_only_bytes: test\nnine_real_tcp_members_reach_complete_readback_and_exact_sealed_fds: test\nobserved_original_cancellation_cannot_be_cleared_to_revive_source_owner: test\noriginal_absolute_deadline_is_frozen_before_first_current_io: test\nother_environment_sealed_object_cannot_replace_exact_selected_pair: test\npost_query_budget_refusal_withholds_an_actual_completed_full_readback: test\nprogress::real_head_change_after_receiver_chunk_commit_withholds_success_and_keeps_all_charges: test\nraw_selected_descriptor_bytes_are_checked_by_actual_hepta_loader: test\nreal_current_snapshot_failure_closes_original_consumer_even_after_repair: test\nreal_scheduled_current_signer_revocation_is_not_an_artifact_withdrawal_claim: test\nsame_public_operation_id_cannot_exchange_two_individually_valid_owner_readbacks: test\nselection_signature_failure_has_no_fresh_owner_fallback: test\n\n22 tests, 0 benchmarks\n",
+      "wall_seconds": 0.003949416000011752
+    },
+    {
+      "argv": [
+        "/tmp/trnm-current-bridge-eh743qx7/target/debug/deps/source_root_current-a8439dee00f742c5",
+        "nine_real_tcp_members_reach_complete_readback_and_exact_sealed_fds",
+        "--exact",
+        "--test-threads=1"
+      ],
+      "exactly_one_test_passed": true,
+      "exit_code": 0,
+      "label": "one-positive-current-source-case",
+      "started_after_seconds": 71.01452794100004,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 192,
+      "stdout_sha256": "d6305b52ff6cdacc98e2982ac1cfd1de2df0e73f28effb35741c51597a8a2a3e",
+      "stdout_tail": "\nrunning 1 test\ntest nine_real_tcp_members_reach_complete_readback_and_exact_sealed_fds ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 3.46s\n\n",
+      "wall_seconds": 3.4741019239999673
+    },
+    {
+      "argv": [
+        "/tmp/trnm-current-bridge-eh743qx7/cargo-home/bin/cargo",
+        "+1.96.0",
+        "clippy",
+        "--locked",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "label": "strict-current-profile-clippy",
+      "started_after_seconds": 74.55581179300003,
+      "stderr_bytes": 2773,
+      "stderr_sha256": "0c799be5f21051fe597f1a77148e706bf199b9a11f2d000c8c0c0f3c33c42fe9",
+      "stderr_tail": " block-buffer v0.12.1\n    Checking crypto-common v0.2.2\n    Checking block-buffer v0.10.4\n    Checking crypto-common v0.1.7\n    Checking sha2-asm v0.6.4\n    Checking digest v0.10.7\n    Checking spki v0.8.1\n    Checking cpufeatures v0.2.17\n    Checking cpufeatures v0.3.1\n    Checking sha2 v0.10.9\n    Checking digest v0.11.3\n    Checking pkcs8 v0.11.0\n    Checking signature v3.0.0\n    Checking libc v0.2.186\n    Checking serde_core v1.0.229\n    Checking subtle v2.6.1\n    Checking curve25519-dalek v5.1.0\n    Checking num-traits v0.2.19\n    Checking ed25519 v3.0.0\n    Checking sha2 v0.11.1\n    Checking keccak v0.2.2\n    Checking sponge-cursor v0.1.0\n    Checking foldhash v0.2.0\n    Checking bitflags v2.11.0\n    Checking hashbrown v0.17.1\n    Checking ed25519-dalek v3.0.0\n    Checking shake v0.1.0\n    Checking thiserror v1.0.69\n    Checking serde v1.0.229\n    Checking module-lattice v0.2.6\n    Checking zmij v1.0.21\n    Checking linux-raw-sys v0.12.1\n    Checking hex v0.4.3\n    Checking memchr v2.8.0\n    Checking itoa v1.0.18\n    Checking serde_json v1.0.157\n    Checking rustix v1.1.6\n    Checking trnm-protocol v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-protocol)\n    Checking libsqlite3-sys v0.39.1\n    Checking ml-dsa v0.1.3\n    Checking hashlink v0.12.2\n    Checking anyhow v1.0.103\n    Checking fallible-iterator v0.3.0\n    Checking smallvec v1.15.1\n    Checking fallible-streaming-iterator v0.1.9\n    Checking trnm-crypto-primitives v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-crypto-primitives)\n    Checking rusqlite v0.41.1\n    Checking borsh v1.8.1\n    Checking getrandom v0.2.17 (/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/codex-rs/third_party/getrandom-0.2.17)\n    Checking fs2 v0.4.3\n    Checking codex-hepta-types v0.0.0 (/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/codex-rs/hepta-types)\n    Checking codex-hepta-learning-artifacts v0.0.0 (/tmp/trnm-current-bridge-eh743qx7/hepta-private-ci/codex-rs/hepta-learning-artifacts)\n    Checking trnm-data-availability v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/trillionnium/crates/trnm-data-availability)\n    Checking getrandom v0.4.2\n    Checking once_cell v1.21.4\n    Checking fastrand v2.3.0\n    Checking tempfile v3.27.0\n    Checking trnm-hepta-selected-cell-current-source-v1 v0.1.0 (/tmp/trnm-current-bridge-eh743qx7/chain/integrations/hepta-selected-cell-current-source-v1)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.86s\n",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 15.916131237000002
+    },
+    {
+      "argv": [
+        "/tmp/trnm-current-bridge-eh743qx7/cargo-home/bin/cargo",
+        "+1.96.0",
+        "fmt",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "label": "current-profile-format",
+      "started_after_seconds": 90.51493786600003,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 0.11479230300000154
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "label": "chain-final-tracked-diff",
+      "started_after_seconds": 90.79606449700003,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 0.03263544800000773
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "label": "hepta-final-tracked-diff",
+      "started_after_seconds": 90.87398344100001,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_tail": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "wall_seconds": 0.0162514589999887
+    }
+  ],
+  "test_binary": {
+    "bytes": 85117312,
+    "name": "source_root_current-a8439dee00f742c5",
+    "sha256": "1f72ff26407669569fba9da9cf77d14c11f31a0649716fce4b032d580e49b40a"
+  }
+}

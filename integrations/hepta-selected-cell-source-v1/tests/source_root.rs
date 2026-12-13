@@ -6,11 +6,13 @@ use codex_hepta_types::Digest32;
 use common::*;
 use std::{
     fs::{self, File},
-    net::TcpListener,
-    sync::atomic::{AtomicBool, Ordering},
+    sync::atomic::Ordering,
     thread,
     time::{Duration, Instant},
 };
+#[cfg(target_os = "linux")]
+use std::{net::TcpListener, sync::atomic::AtomicBool};
+#[cfg(target_os = "linux")]
 use trnm_data_availability::cell::*;
 use trnm_hepta_selected_cell_source_v1::*;
 

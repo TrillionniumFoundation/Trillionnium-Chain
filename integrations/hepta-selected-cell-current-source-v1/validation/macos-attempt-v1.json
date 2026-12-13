@@ -1,0 +1,404 @@
+{
+  "schema": "current-hepta-source-normal-mac-validation-v1",
+  "chain_source": "9f53ce833268a0734a0e22df1f3e412f5a357bb2",
+  "hepta_source": "5ae7312e0f586ed186b3dae0d42c1e53ce4d30a7",
+  "status": "FAILED_OR_INCOMPLETE",
+  "commands": [
+    {
+      "label": "head",
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.012508375104516745,
+      "stdout": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/head.stdout",
+        "bytes": 41,
+        "sha256": "1c603d46f363a76eb1baff58d77806ae28cfb4620b78c1b4ab2e2809f9c44439",
+        "tail": "9f53ce833268a0734a0e22df1f3e412f5a357bb2\n"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/head.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      }
+    },
+    {
+      "label": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.08577841566875577,
+      "stdout": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/preflight.stdout",
+        "bytes": 170,
+        "sha256": "950b86a2e9e7e8e93508493cef5af11c5242982250b552b35a06bca84791718f",
+        "tail": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-hepta-current-source-20261212\", \"remote_policy_mutated\": false}\n"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/preflight.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      }
+    },
+    {
+      "label": "rust-version",
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/rustc",
+        "+1.96.0",
+        "-vV"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.14127479121088982,
+      "stdout": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/rust-version.stdout",
+        "bytes": 192,
+        "sha256": "aea7c77c2b0d24444d07240e4d785e4ba73b6c9e786748af2ddc22bbf4c104bf",
+        "tail": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/rust-version.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      }
+    },
+    {
+      "label": "resolve-current-profile",
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/cargo",
+        "+1.96.0",
+        "update",
+        "--offline",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "-p",
+        "serde_json",
+        "--precise",
+        "1.0.157"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.2700306661427021,
+      "stdout": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/resolve-current-profile.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stderr": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/resolve-current-profile.stderr",
+        "bytes": 835,
+        "sha256": "f35ead349d5f32975d0778cbc500db96c88d178b817e308182a3222827718b2b",
+        "tail": "    Removing const-oid v0.9.6\n    Updating ctutils v0.4.6 -> v0.4.9\n    Removing der v0.7.10\n    Removing ed25519 v2.2.3\n    Removing ed25519-dalek v2.2.0\n    Removing fiat-crypto v0.2.9\n      Adding getrandom v0.2.17 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/hepta-private-ci/codex-rs/third_party/getrandom-0.2.17)\n    Removing getrandom v0.2.17\n    Updating ml-dsa v0.1.1 -> v0.1.3\n    Updating module-lattice v0.2.3 -> v0.2.6\n    Removing pkcs8 v0.10.2\n    Removing rand_core v0.6.4\n    Updating serde_json v1.0.149 -> v1.0.157\n    Removing signature v2.2.0\n    Removing spki v0.7.3\n      Adding trnm-hepta-selected-cell-current-source-v1 v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/integrations/hepta-selected-cell-current-source-v1)\nnote: pass `--verbose` to see 34 unchanged dependencies behind latest\n"
+      }
+    },
+    {
+      "label": "metadata-host-target",
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/cargo",
+        "+1.96.0",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "--filter-platform",
+        "aarch64-apple-darwin",
+        "--format-version",
+        "1"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.14087295811623335,
+      "stdout": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/metadata-host-target.stdout",
+        "bytes": 423982,
+        "sha256": "6fcf32c11d40af05e0938e1b3671d43657fe886bbd8ce802d39840386ac6931b",
+        "tail": "st-lang/crates.io-index#sha2@0.10.9\",\"registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69\"],\"deps\":[{\"name\":\"hex\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#hex@0.4.3\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]},{\"name\":\"serde\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]},{\"name\":\"sha2\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9\",\"dep_kinds\":[{\"kind\":null,\"target\":null},{\"kind\":null,\"target\":\"cfg(all(target_os = \\\"linux\\\", any(target_arch = \\\"x86_64\\\", target_arch = \\\"aarch64\\\")))\"}]},{\"name\":\"thiserror\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#thiserror@1.0.69\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]}],\"features\":[]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#typenum@1.20.0\",\"dependencies\":[],\"deps\":[],\"features\":[\"const-generics\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#unicode-ident@1.0.24\",\"dependencies\":[],\"deps\":[],\"features\":[]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#vcpkg@0.2.15\",\"dependencies\":[],\"deps\":[],\"features\":[]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#version_check@0.9.5\",\"dependencies\":[],\"deps\":[],\"features\":[]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#winnow@1.0.4\",\"dependencies\":[\"registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0\"],\"deps\":[{\"name\":\"memchr\",\"pkg\":\"registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]}],\"features\":[\"alloc\",\"ascii\",\"binary\",\"default\",\"parser\",\"std\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#zeroize@1.9.1\",\"dependencies\":[],\"deps\":[],\"features\":[\"alloc\",\"default\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":\"path+file:///Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/integrations/hepta-selected-cell-current-source-v1#trnm-hepta-selected-cell-current-source-v1@0.1.0\"},\"target_directory\":\"/Users/qianqi/trnm-hepta-current-20261212-3d666e/target\",\"build_directory\":\"/Users/qianqi/trnm-hepta-current-20261212-3d666e/target\",\"version\":1,\"workspace_root\":\"/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/integrations/hepta-selected-cell-current-source-v1\",\"metadata\":null}\n"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/metadata-host-target.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      }
+    },
+    {
+      "label": "serde-features",
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/cargo",
+        "+1.96.0",
+        "tree",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "-e",
+        "features",
+        "-i",
+        "serde_json@1.0.157"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 0.08959929225966334,
+      "stdout": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/serde-features.stdout",
+        "bytes": 1033,
+        "sha256": "79c2f72df84391e116c2c59a61945139c3641230e7eb9749093b6521dc31cd9d",
+        "tail": "serde_json v1.0.157\n\u251c\u2500\u2500 serde_json feature \"default\"\n\u2502   \u251c\u2500\u2500 trnm-crypto-primitives v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-crypto-primitives)\n\u2502   \u2502   \u2514\u2500\u2500 trnm-crypto-primitives feature \"default\"\n\u2502   \u2502       \u2514\u2500\u2500 trnm-data-availability v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-data-availability)\n\u2502   \u2502           \u2514\u2500\u2500 trnm-data-availability feature \"default\"\n\u2502   \u2502               \u2514\u2500\u2500 trnm-hepta-selected-cell-current-source-v1 v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/integrations/hepta-selected-cell-current-source-v1)\n\u2502   \u2502                   \u2514\u2500\u2500 trnm-hepta-selected-cell-current-source-v1 feature \"default\" (command-line)\n\u2502   \u2514\u2500\u2500 trnm-data-availability v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-data-availability) (*)\n\u2514\u2500\u2500 serde_json feature \"std\"\n    \u2514\u2500\u2500 serde_json feature \"default\" (*)\n"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/serde-features.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      }
+    },
+    {
+      "label": "current-profile-library-check",
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/cargo",
+        "+1.96.0",
+        "check",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "--lib"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 17.423211583402008,
+      "stdout": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/current-profile-library-check.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stderr": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/current-profile-library-check.stderr",
+        "bytes": 4029,
+        "sha256": "1ae78ff7ad3bf1c9097cf7e55141594072bf5894c959d8987c3b3b14cb4bb855",
+        "tail": ".0\n   Compiling serde_derive v1.0.229\n    Checking keccak v0.2.2\n    Checking sha2 v0.11.1\n    Checking sponge-cursor v0.1.0\n   Compiling serde_json v1.0.157\n   Compiling anyhow v1.0.103\n   Compiling cfg_aliases v0.2.2\n    Checking foldhash v0.2.0\n    Checking hashbrown v0.17.1\n   Compiling borsh v1.8.1\n    Checking shake v0.1.0\n    Checking ed25519-dalek v3.0.0\n    Checking module-lattice v0.2.6\n   Compiling proc-macro-crate v3.5.0\n    Checking itoa v1.0.18\n    Checking hex v0.4.3\n   Compiling once_cell v1.21.4\n    Checking memchr v2.8.0\n   Compiling rustix v1.1.6\n    Checking bitflags v2.11.0\n   Compiling borsh-derive v1.8.1\n    Checking trnm-protocol v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-protocol)\n    Checking ml-dsa v0.1.3\n    Checking hashlink v0.12.2\n    Checking errno v0.3.14\n    Checking fallible-streaming-iterator v0.1.9\n    Checking fallible-iterator v0.3.0\n    Checking smallvec v1.15.1\n    Checking rusqlite v0.41.1\n    Checking trnm-crypto-primitives v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-crypto-primitives)\n    Checking codex-hepta-types v0.0.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/hepta-private-ci/codex-rs/hepta-types)\n    Checking getrandom v0.2.17 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/hepta-private-ci/codex-rs/third_party/getrandom-0.2.17)\n    Checking fs2 v0.4.3\n    Checking codex-hepta-learning-artifacts v0.0.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/hepta-private-ci/codex-rs/hepta-learning-artifacts)\n    Checking trnm-data-availability v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-data-availability)\n    Checking trnm-hepta-selected-cell-current-source-v1 v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/integrations/hepta-selected-cell-current-source-v1)\nwarning: field `owner` is never read\n   --> ../hepta-selected-cell-source-v1/src/source_owner.rs:594:5\n    |\n591 | pub struct SelectedCellSourceReadbackV1<'plan> {\n    |            ---------------------------- field in this struct\n...\n594 |     owner: Arc<()>,\n    |     ^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `trnm-hepta-selected-cell-current-source-v1` (lib) generated 1 warning\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.35s\n"
+      }
+    },
+    {
+      "label": "current-profile-test-compilation",
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/cargo",
+        "+1.96.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "--test",
+        "source_root_current",
+        "--no-run"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 12.748023666907102,
+      "stdout": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/current-profile-test-compilation.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stderr": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/current-profile-test-compilation.stderr",
+        "bytes": 4814,
+        "sha256": "1818f0f3b8be26ba21f34454cb806ca8d70c3250b98a5d8ed6100ad1c4887613",
+        "tail": "/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-data-availability)\n   Compiling once_cell v1.21.4\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-hepta-selected-cell-current-source-v1 v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/integrations/hepta-selected-cell-current-source-v1)\nwarning: field `owner` is never read\n   --> ../hepta-selected-cell-source-v1/src/source_owner.rs:594:5\n    |\n591 | pub struct SelectedCellSourceReadbackV1<'plan> {\n    |            ---------------------------- field in this struct\n...\n594 |     owner: Arc<()>,\n    |     ^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `trnm-hepta-selected-cell-current-source-v1` (lib) generated 1 warning\nwarning: unused imports: `Read` and `sync::atomic::AtomicBool`\n --> ../hepta-selected-cell-source-v1/tests/common/mod.rs:4:16\n  |\n4 |     io::{self, Read},\n  |                ^^^^\n...\n7 |     sync::atomic::AtomicBool,\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused import: `Sha512`\n  --> ../hepta-selected-cell-source-v1/tests/common/mod.rs:15:20\n   |\n15 | use sha2::{Digest, Sha512};\n   |                    ^^^^^^\n\nwarning: unused imports: `AtomicBool` and `net::TcpListener`\n  --> ../hepta-selected-cell-source-v1/tests/source_root.rs:9:5\n   |\n 9 |     net::TcpListener,\n   |     ^^^^^^^^^^^^^^^^\n10 |     sync::atomic::{AtomicBool, Ordering},\n   |                    ^^^^^^^^^^\n\nwarning: unused import: `trnm_data_availability::cell::*`\n  --> ../hepta-selected-cell-source-v1/tests/source_root.rs:14:5\n   |\n14 | use trnm_data_availability::cell::*;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `Digest`\n  --> ../hepta-selected-cell-source-v1/tests/common/mod.rs:15:12\n   |\n15 | use sha2::{Digest, Sha512};\n   |            ^^^^^^\n\nwarning: `trnm-hepta-selected-cell-current-source-v1` (test \"source_root_current\") generated 5 warnings (run `cargo fix --test \"source_root_current\" -p trnm-hepta-selected-cell-current-source-v1` to apply 4 suggestions)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.68s\n  Executable ../hepta-selected-cell-source-v1/tests/source_root.rs (/Users/qianqi/trnm-hepta-current-20261212-3d666e/target/debug/deps/source_root_current-daa6f66562194ab2)\n"
+      }
+    },
+    {
+      "label": "current-profile-strict-clippy",
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/cargo",
+        "+1.96.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 101,
+      "timed_out": false,
+      "seconds": 0.389979540836066,
+      "stdout": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/current-profile-strict-clippy.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stderr": {
+        "path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/normal-validation-01/current-profile-strict-clippy.stderr",
+        "bytes": 979,
+        "sha256": "34f9fc720e01844248cf9d785e0ce4e4d73e665aee679aa70e4a7e3fa05a0fb4",
+        "tail": "    Checking getrandom v0.4.2\n    Checking once_cell v1.21.4\n    Checking fastrand v2.3.0\n    Checking trnm-hepta-selected-cell-current-source-v1 v0.1.0 (/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/integrations/hepta-selected-cell-current-source-v1)\n    Checking tempfile v3.27.0\nerror: field `owner` is never read\n   --> ../hepta-selected-cell-source-v1/src/source_owner.rs:594:5\n    |\n591 | pub struct SelectedCellSourceReadbackV1<'plan> {\n    |            ---------------------------- field in this struct\n...\n594 |     owner: Arc<()>,\n    |     ^^^^^\n    |\n    = note: `-D dead-code` implied by `-D warnings`\n    = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`\n\nerror: could not compile `trnm-hepta-selected-cell-current-source-v1` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `trnm-hepta-selected-cell-current-source-v1` (lib test) due to 1 previous error\n"
+      }
+    }
+  ],
+  "test_executions": 0,
+  "scope": "normal resolver and current-profile build on macOS; Linux positive case not executed here",
+  "production_activation": false,
+  "rust": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "resolved_lock_sha256": "baa964f07952ac52caff08fd6d2d16dc08c03919ca9d126fd6b45c8182e184ff",
+  "root_patch_names": [
+    "age",
+    "anymap2",
+    "aws-config",
+    "crossterm",
+    "crypto_box",
+    "getrandom",
+    "i18n-config",
+    "imbl",
+    "matrix-sdk-sqlite",
+    "oauth2",
+    "pagable",
+    "rama-crypto",
+    "rmcp",
+    "secret-service",
+    "serde-saphyr",
+    "sqlx-sqlite",
+    "starlark",
+    "tokio-tungstenite",
+    "tungstenite",
+    "x25519-dalek",
+    "zbus-secret-service-keyring-store",
+    "zip"
+  ],
+  "lock_patch_name_intersection": [
+    "getrandom"
+  ],
+  "package_records": 144,
+  "key_packages": [
+    {
+      "name": "curve25519-dalek",
+      "version": "5.1.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f",
+      "dependencies": [
+        "cfg-if",
+        "cpufeatures 0.3.1",
+        "curve25519-dalek-derive",
+        "digest 0.11.3",
+        "fiat-crypto",
+        "rustc_version",
+        "subtle",
+        "zeroize"
+      ]
+    },
+    {
+      "name": "ed25519-dalek",
+      "version": "3.0.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de",
+      "dependencies": [
+        "curve25519-dalek",
+        "ed25519",
+        "serde",
+        "sha2 0.11.1",
+        "signature",
+        "subtle",
+        "zeroize"
+      ]
+    },
+    {
+      "name": "getrandom",
+      "version": "0.2.17",
+      "dependencies": [
+        "cfg-if",
+        "libc",
+        "wasi"
+      ]
+    },
+    {
+      "name": "getrandom",
+      "version": "0.4.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "0de51e6874e94e7bf76d726fc5d13ba782deca734ff60d5bb2fb2607c7406555",
+      "dependencies": [
+        "cfg-if",
+        "libc",
+        "r-efi",
+        "wasip2",
+        "wasip3"
+      ]
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.157",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+      "dependencies": [
+        "itoa",
+        "memchr",
+        "serde",
+        "serde_core",
+        "zmij"
+      ]
+    }
+  ],
+  "metadata_path_packages": [
+    {
+      "name": "codex-hepta-learning-artifacts",
+      "version": "0.0.0",
+      "manifest_path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/hepta-private-ci/codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "source": null
+    },
+    {
+      "name": "codex-hepta-types",
+      "version": "0.0.0",
+      "manifest_path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/hepta-private-ci/codex-rs/hepta-types/Cargo.toml",
+      "source": null
+    },
+    {
+      "name": "getrandom",
+      "version": "0.2.17",
+      "manifest_path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/hepta-private-ci/codex-rs/third_party/getrandom-0.2.17/Cargo.toml",
+      "source": null
+    },
+    {
+      "name": "trnm-crypto-primitives",
+      "version": "0.1.0",
+      "manifest_path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "source": null
+    },
+    {
+      "name": "trnm-data-availability",
+      "version": "0.1.0",
+      "manifest_path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "source": null
+    },
+    {
+      "name": "trnm-hepta-selected-cell-current-source-v1",
+      "version": "0.1.0",
+      "manifest_path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/integrations/hepta-selected-cell-current-source-v1/Cargo.toml",
+      "source": null
+    },
+    {
+      "name": "trnm-protocol",
+      "version": "0.1.0",
+      "manifest_path": "/Users/qianqi/trnm-hepta-current-20261212-3d666e/chain/trillionnium/crates/trnm-protocol/Cargo.toml",
+      "source": null
+    }
+  ],
+  "exception": "current-profile-strict-clippy failed",
+  "finished_at_utc": "2026-12-12T06:44:26Z"
+}

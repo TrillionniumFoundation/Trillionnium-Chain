@@ -1,0 +1,168 @@
+{
+  "schema": "current-hepta-bridge-frozen-rustsec-match-v1",
+  "host": "rog",
+  "started_at_utc": "2026-12-12T06:48:59.705394+00:00",
+  "finished_at_utc": "2026-12-12T06:48:59.911816+00:00",
+  "profile": "hepta-selected-cell-current-source-v1",
+  "chain_base": "9f53ce833268a0734a0e22df1f3e412f5a357bb2",
+  "hepta_source": "5ae7312e0f586ed186b3dae0d42c1e53ce4d30a7",
+  "source_commit": null,
+  "candidate_status": "uncommitted independent current-source profile",
+  "lockfile": "/home/qian-qi/trnm-audit-3d666-deps/current-hepta-bridge-baa964f07952ac52/candidate.Cargo.lock",
+  "lock_sha256": "baa964f07952ac52caff08fd6d2d16dc08c03919ca9d126fd6b45c8182e184ff",
+  "lock_bytes": 33340,
+  "package_records": 144,
+  "path_packages": [
+    {
+      "name": "codex-hepta-learning-artifacts",
+      "version": "0.0.0",
+      "dependencies": [
+        "codex-hepta-types",
+        "ed25519-dalek"
+      ]
+    },
+    {
+      "name": "codex-hepta-types",
+      "version": "0.0.0",
+      "dependencies": [
+        "sha2 0.10.9"
+      ]
+    },
+    {
+      "name": "getrandom",
+      "version": "0.2.17",
+      "dependencies": [
+        "cfg-if",
+        "libc",
+        "wasi"
+      ]
+    },
+    {
+      "name": "trnm-crypto-primitives",
+      "version": "0.1.0",
+      "dependencies": [
+        "anyhow",
+        "ed25519-dalek",
+        "hex",
+        "ml-dsa",
+        "serde_json",
+        "sha2 0.10.9",
+        "trnm-protocol",
+        "zeroize"
+      ]
+    },
+    {
+      "name": "trnm-data-availability",
+      "version": "0.1.0",
+      "dependencies": [
+        "borsh",
+        "ed25519-dalek",
+        "fs2",
+        "getrandom 0.2.17",
+        "libc",
+        "rusqlite",
+        "rustix",
+        "serde",
+        "serde_json",
+        "sha2 0.10.9",
+        "trnm-crypto-primitives",
+        "trnm-protocol",
+        "zeroize"
+      ]
+    },
+    {
+      "name": "trnm-hepta-selected-cell-current-source-v1",
+      "version": "0.1.0",
+      "dependencies": [
+        "codex-hepta-learning-artifacts",
+        "codex-hepta-types",
+        "ed25519-dalek",
+        "sha2 0.10.9",
+        "tempfile",
+        "trnm-data-availability"
+      ]
+    },
+    {
+      "name": "trnm-protocol",
+      "version": "0.1.0",
+      "dependencies": [
+        "hex",
+        "serde",
+        "sha2 0.10.9",
+        "thiserror 1.0.69"
+      ]
+    }
+  ],
+  "binary_path": "/home/qian-qi/trnm-audit-3d666-deps/cargo-audit-0.23.0/cargo-audit",
+  "binary_sha256": "ae133cc7bdfc6d61d1f9d000da3259423f1a232e6275e9ade45b4b4c67207b64",
+  "version": "cargo-audit 0.23.0",
+  "database_before": {
+    "commit": "9af89d8dc6de67777f9d58b78106c8add835ea2b",
+    "tree": "22fb5a73f93b3f0b7e6ea791c85f387345261883",
+    "clean": true
+  },
+  "database_after": {
+    "commit": "9af89d8dc6de67777f9d58b78106c8add835ea2b",
+    "tree": "22fb5a73f93b3f0b7e6ea791c85f387345261883",
+    "clean": true
+  },
+  "argv": [
+    "/home/qian-qi/trnm-audit-3d666-deps/cargo-audit-0.23.0/cargo-audit",
+    "audit",
+    "--file",
+    "/home/qian-qi/trnm-audit-3d666-deps/current-hepta-bridge-baa964f07952ac52/candidate.Cargo.lock",
+    "--db",
+    "/home/qian-qi/trnm-audit-3d666-deps/rustsec-advisory-db",
+    "--no-fetch",
+    "--no-yanked",
+    "--json",
+    "--color",
+    "never"
+  ],
+  "cwd": "/home/qian-qi/trnm-audit-3d666-deps/cargo-audit-0.23.0",
+  "returncode": 0,
+  "elapsed_seconds": 0.027247502002865076,
+  "stdout": {
+    "path": "/home/qian-qi/trnm-audit-3d666-deps/current-hepta-bridge-baa964f07952ac52/scan.stdout.json",
+    "bytes": 314,
+    "sha256": "f415643dc826f9798969202c19b68bd0f8918fa660b5818510d52055bb450d0c"
+  },
+  "stderr": {
+    "path": "/home/qian-qi/trnm-audit-3d666-deps/current-hepta-bridge-baa964f07952ac52/scan.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "database_report": {
+    "advisory-count": 1641,
+    "last-commit": null,
+    "last-updated": null
+  },
+  "lockfile_report": {
+    "dependency-count": 144
+  },
+  "settings_report": {
+    "target_arch": [],
+    "target_os": [],
+    "severity": null,
+    "ignore": [],
+    "informational_warnings": [
+      "unmaintained",
+      "unsound",
+      "notice"
+    ]
+  },
+  "vulnerability_count": 0,
+  "vulnerabilities": [],
+  "warning_counts": {},
+  "warnings": {},
+  "raw_streams_kept_remote_only": true,
+  "metadata_only_receipt": true,
+  "yanked_check": "OMITTED_EXPLICIT_NO_YANKED_OFFLINE_SNAPSHOT",
+  "path_forks_implementation_audited_by_scanner": false,
+  "project_code_executed": false,
+  "advisory_reproduction": false,
+  "dependency_modification": false,
+  "global_install": false,
+  "database_fetch": false,
+  "path_or_home_modified": false
+}
