@@ -31,3 +31,6 @@ qualify hia.tests.check_worker_task_lock_consumer worker-cli-task-lock-consumer
 qualify hia.tests.check_worker_ack_append_consumer worker-cli-ack-append-consumer
 qualify hia.tests.check_worker_ack_source_pack worker-cli-ack-source-pack \
   --output "$RUNNER_TEMP/hia-worker-cli-observations/ack-source-pack"
+qualify hia.tests.check_worker_log_append_consumer worker-cli-log-append-consumer
+qualify hia.tests.check_worker_ack_source_pack worker-cli-log-source-pack \
+  --with-log --output "$RUNNER_TEMP/hia-worker-cli-observations/log-source-pack"

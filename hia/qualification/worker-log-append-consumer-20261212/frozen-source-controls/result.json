@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_worker_frozen_original"
+  ],
+  "exit_code": 0,
+  "seconds": 9.830907146000754,
+  "status": "PASS",
+  "candidate_rust_tree": "fe587bf877c2ef4cde40d7470fce4eea0964fcda"
+}

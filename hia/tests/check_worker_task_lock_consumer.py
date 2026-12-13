@@ -81,6 +81,35 @@ use native_ack_append::append_ack;
 """
 
 
+LOG_ORIGINAL_IMPORTS = b"""use crate::{
+    append_event, append_progress, is_idempotent_duplicate_ok, is_task_acked,
+    load_ingress_snapshot, persisted_ack_hashes_for_task, run_adapter_with_retry_bounded,
+    save_ingress_snapshot, should_execute_reveal, transition_request_status,
+    trim_boundary_audit_fillers, AdapterExecResult, ProgressRecord, SubmissionRecord, WorkerEvent,
+    RC_SKIPPED,
+};
+
+"""
+LOG_CANDIDATE_PREFIX = b"""use crate::{
+    is_idempotent_duplicate_ok, is_task_acked, load_ingress_snapshot,
+    persisted_ack_hashes_for_task, run_adapter_with_retry_bounded, save_ingress_snapshot,
+    should_execute_reveal, transition_request_status, trim_boundary_audit_fillers,
+    AdapterExecResult, ProgressRecord, SubmissionRecord, WorkerEvent, RC_SKIPPED,
+};
+
+// Event and Progress retain the caller's timestamp and share the selected Ack
+// append owner. The same branch tests also execute the original Rust imports.
+#[cfg(not(worker_log_append_hia))]
+use crate::{append_event, append_progress};
+#[cfg(any(test, worker_log_append_hia))]
+#[path = "native_log_append.rs"]
+mod native_log_append;
+#[cfg(worker_log_append_hia)]
+use native_log_append::{append_event, append_progress};
+
+"""
+
+
 def inventory():
     result = sources()
     for directory in (AGENT, BOUNDARY, WORKSPACE / "crates/trnm-types"):
@@ -159,7 +188,7 @@ def fixed_toolchain(commands):
     with patch.object(rust_tools, "call", recorded):
         cargo, build_env, runtime = rust_tools.toolchain()
     for name in (PROFILE, "TRNM_WORKER_TASK_STATE_PROFILE", "TRNM_WORKER_PAYLOAD_DIGEST_PROFILE",
-                 "TRNM_WORKER_ACK_APPEND_PROFILE"):
+                 "TRNM_WORKER_ACK_APPEND_PROFILE", "TRNM_WORKER_LOG_APPEND_PROFILE"):
         build_env.pop(name, None)
     runtime = {key: value for key, value in runtime.items() if not key.startswith("TRNM_")}
     runtime["PATH"] = "/usr/bin:/bin"
@@ -190,6 +219,9 @@ def original_sources(commands):
         if name in permitted:
             continue
         if name == flush:
+            require(raw.count(LOG_CANDIDATE_PREFIX) == 1,
+                    "Reviewed real flush Log import splice differs")
+            raw = raw.replace(LOG_CANDIDATE_PREFIX, LOG_ORIGINAL_IMPORTS, 1)
             require(raw.count(CANDIDATE_ACK_IMPORT) == 1 and raw.count(ACK_SELECTION) == 1,
                     "Reviewed real flush Ack import splice differs")
             raw = raw.replace(CANDIDATE_ACK_IMPORT, ORIGINAL_ACK_IMPORT, 1).replace(ACK_SELECTION, b"", 1)
@@ -202,7 +234,8 @@ def original_sources(commands):
     actual = {path.relative_to(ROOT).as_posix() for path in AGENT.rglob("*") if path.is_file()}
     expected = {name for name in original if name.startswith(AGENT.relative_to(ROOT).as_posix() + "/")}
     additions = {(AGENT / ("src/" + name)).relative_to(ROOT).as_posix() for name in (
-        "native_task_lock.rs", "native_ack_append.rs", "native_ack_json_error.rs")}
+        "native_task_lock.rs", "native_ack_append.rs", "native_ack_json_error.rs",
+        "native_log_append.rs")}
     require(actual == expected | additions,
             "Unreviewed ordinary Worker source addition or removal")
     require(preserved["trillionnium/Cargo.lock"] ==

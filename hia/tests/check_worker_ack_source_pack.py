@@ -4,6 +4,9 @@
 The complete gate compiles the real include_bytes! inventory, extracts it into
 a fresh directory without Git, builds both explicit native profiles there, and
 checks the final ELF against the exact archives carried by that source pack.
+--with-log additionally selects the thin Event/Progress owner while retaining
+both original owners and their complete checks. It shares Ack's single reader
+and section script and performs no additional native source compilation.
 """
 from __future__ import annotations
 
@@ -23,6 +26,7 @@ from unittest.mock import patch
 
 from hia.platform.auth_delta_candidate import run_signed_h1 as rust_tools
 from hia.platform.worker_journal_ack_append import static_build as ack_static
+from hia.platform.worker_journal_log_append import static_build as log_static
 from hia.platform.worker_task_lock import static_build as lock_static
 from hia.platform.worker_journal_write.contract import elf
 from hia.tests import check_worker_ack_append_consumer as ack_consumer
@@ -32,6 +36,7 @@ GENERATOR = ROOT / "scripts/refresh_distributed_source_inventory.py"
 BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/native"
 LOCK_PIN = "ce77c4607a17e50a733c4f203206e6c38183abdd3aa335d5c706a9d7a4a21068"
 ACK_PIN = "027e723878c5f4bfa79ef6d76b0f3ffae4148ce903ac77e4efd6b689b39ae513"
+LOG_PIN = "392935f5118437967494a3b3dab9b9709648ef9842df05dbeb13b6c59790294e"
 LEGACY_INPUTS = {
     "hia/src/crypto/sha256_stream.hepta",
     "hia/src/worker_agent/execute_payload_digest.hepta",
@@ -73,7 +78,31 @@ def snapshot(generator, names, root=ROOT):
         return {name: identity(generator.source_file(name)) for name in sorted(names)}
 
 
-def verified_inventory(generator):
+def verified_log_binding(generator):
+    """Validate the actual thin artifact and the existing shared dependency."""
+    require(generator.LOG_APPEND_MANIFEST_SHA256 == LOG_PIN,
+            "Reviewed thin Log source-pack identity changed")
+    required = generator.log_append_inputs()
+    raw = generator.source_file(generator.LOG_APPEND_MANIFEST).read_bytes()
+    require(sha256(raw).hexdigest() == LOG_PIN, "Native Log source manifest differs")
+    manifest = json.loads(raw)
+    encoded = generator.source_file(BOUNDARY + "/log_append_selfhost.hex").read_bytes()
+    require(re.fullmatch(rb"[0-9a-f\n\r\t ]+", encoded) is not None,
+            "Unexpected thin Log archive encoding")
+    archive = bytes.fromhex(encoded.decode("ascii"))
+    require(manifest["archive"] == {"bytes": len(archive), "sha256": sha256(archive).hexdigest()},
+            "Native Log archive identity differs")
+    require(log_static.rust_binding(manifest, raw)
+            == generator.source_file(BOUNDARY + "/log_append_binding.rs").read_bytes(),
+            "Native Log generated typed binding differs")
+    require(manifest["shared_linker_script"] == {
+        "path": generator.ACK_APPEND_STATIC_INPUTS[3],
+        **identity(generator.source_file(generator.ACK_APPEND_STATIC_INPUTS[3])),
+    }, "Thin Log source pack introduced a different reader layout")
+    return required, manifest
+
+
+def verified_inventory(generator, *, with_log=False):
     require(generator.TASK_LOCK_MANIFEST_SHA256 == LOCK_PIN
             and generator.ACK_APPEND_MANIFEST_SHA256 == ACK_PIN
             and set(generator.WORKER_STATIC_INPUTS) == LEGACY_INPUTS,
@@ -100,10 +129,17 @@ def verified_inventory(generator):
         require(script == {"path": BOUNDARY + "/" + owner + "_sections.ld",
                            **identity(base / (owner + "_sections.ld"))}, "Native section script differs")
         manifests[owner] = manifest
+    if with_log:
+        required, manifest = verified_log_binding(generator)
+        require(set(required) <= set(names), "Embedded inventory omitted a thin Log source or binding")
+        require(manifest["shared_ack"]["archive"] == manifests["ack_append"]["archive"]
+                and manifest["shared_ack"]["members"] == manifests["ack_append"]["members"],
+                "Thin Log did not select the same already-verified shared owner")
+        manifests["log_append"] = manifest
     return names, manifests
 
 
-def path_controls(generator, output):
+def path_controls(generator, output, *, with_log=False):
     """All mutations stay in fresh, owned fixtures outside the repository."""
     output.mkdir(parents=True, exist_ok=False)
     fixture, outside = output / "root", output / "owned-outside"
@@ -156,10 +192,13 @@ def path_controls(generator, output):
                 results.append({"case": label, "path": supplied, "status": "REJECTED", "reason": str(error)})
             else:
                 raise ValueError("Unsafe source path was accepted: " + label)
-    for owner, function, relative in (
+    owners = [
         ("task_lock", generator.task_lock_inputs, generator.TASK_LOCK_MANIFEST),
         ("ack_append", generator.ack_append_inputs, generator.ACK_APPEND_MANIFEST),
-    ):
+    ]
+    if with_log:
+        owners.append(("log_append", generator.log_append_inputs, generator.LOG_APPEND_MANIFEST))
+    for owner, function, relative in owners:
         target = fixture / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         original = (ROOT / relative).read_bytes()
@@ -185,7 +224,48 @@ def path_controls(generator, output):
                 results.append({"case": owner + "-source-byte", "status": "REJECTED", "reason": str(error)})
             else:
                 raise ValueError("Changed reviewed source byte was accepted")
-    require(identity(outside / "sentinel") == sentinel and len(results) == 29,
+    if with_log:
+        # Each replacement is a new owned copy. Resolve and validate the real
+        # canonical path first, then substitute only that one known input.
+        resolve = generator.source_file
+        mutations = [
+            ("log-shared-ack-" + Path(name).name, name, generator.log_append_inputs,
+             "shared Ack manifest identity differs" if name == generator.ACK_APPEND_MANIFEST
+             else "shared Ack binding identity differs")
+            for name in generator.ACK_APPEND_STATIC_INPUTS
+        ]
+        mutations += [
+            ("log-native-archive-byte", BOUNDARY + "/log_append_selfhost.hex",
+             lambda: verified_log_binding(generator), "Native Log archive identity differs"),
+            ("log-native-binding-byte", BOUNDARY + "/log_append_binding.rs",
+             lambda: verified_log_binding(generator), "Native Log generated typed binding differs"),
+        ]
+        changed = output / "changed-binding-bytes"
+        changed.mkdir()
+        for label, name, verify, message in mutations:
+            original_path = resolve(name)
+            original = original_path.read_bytes()
+            if name.endswith(".hex"):
+                mutated = (b"1" if original[:1] == b"0" else b"0") + original[1:]
+            else:
+                mutated = original + b"\n"
+            replacement = changed / label
+            replacement.write_bytes(mutated)
+
+            def replaced(requested, *, selected=name, owned=replacement):
+                actual = resolve(requested)
+                return owned if requested == selected else actual
+
+            with patch.object(generator, "source_file", replaced):
+                try:
+                    verify()
+                except ValueError as error:
+                    require(message in str(error), "Shared-owner rejection happened at the wrong boundary")
+                    results.append({"case": label, "status": "REJECTED", "reason": str(error)})
+                else:
+                    raise ValueError("Changed thin/shared native binding was accepted: " + label)
+            require(original_path.read_bytes() == original, "A real native binding was changed by a control")
+    require(identity(outside / "sentinel") == sentinel and len(results) == (37 if with_log else 29),
             "Owned path controls changed their sentinel or omitted a case")
     result = {"status": "PASS", "canonical_paths": 2, "rejected_paths_and_identities": results,
               "outside_owned_sentinel_unchanged": True, "host_private_directories_scanned": False}
@@ -216,7 +296,9 @@ class Commands:
         self.names = sorted(set(names) | {
             GENERATOR.relative_to(ROOT).as_posix(), Path(__file__).relative_to(ROOT).as_posix(),
             Path(ack_consumer.__file__).relative_to(ROOT).as_posix(),
+            Path(ack_consumer.retained.__file__).relative_to(ROOT).as_posix(),
             Path(ack_static.__file__).relative_to(ROOT).as_posix(),
+            Path(log_static.__file__).relative_to(ROOT).as_posix(),
             Path(lock_static.__file__).relative_to(ROOT).as_posix(),
             Path(rust_tools.__file__).relative_to(ROOT).as_posix(),
         })
@@ -264,6 +346,7 @@ class Commands:
             "stdout": identity(directory / "stdout.raw"), "stderr": identity(directory / "stderr.raw"),
             "ack_profile": (env or os.environ).get("TRNM_WORKER_ACK_APPEND_PROFILE"),
             "task_lock_profile": (env or os.environ).get("TRNM_WORKER_TASK_LOCK_PROFILE"),
+            "log_profile": (env or os.environ).get("TRNM_WORKER_LOG_APPEND_PROFILE"),
         }
         save(directory / "command.json", row)
         self.records.append({"directory": str(directory), **row})
@@ -285,7 +368,8 @@ def fixed_toolchain(commands):
     with patch.object(rust_tools, "call", recorded):
         cargo, env, runtime = rust_tools.toolchain()
     for key in ("TRNM_WORKER_TASK_STATE_PROFILE", "TRNM_WORKER_PAYLOAD_DIGEST_PROFILE",
-                "TRNM_WORKER_TASK_LOCK_PROFILE", "TRNM_WORKER_ACK_APPEND_PROFILE"):
+                "TRNM_WORKER_TASK_LOCK_PROFILE", "TRNM_WORKER_ACK_APPEND_PROFILE",
+                "TRNM_WORKER_LOG_APPEND_PROFILE"):
         env.pop(key, None)
     return cargo, env, runtime
 
@@ -351,7 +435,14 @@ def unpack_archive(commands, pack, owner, manifest):
             "Extracted source-pack archive differs")
     archive = output / "owner.a"
     archive.write_bytes(raw)
-    members = [name for name, _ in ack_static.MEMBERS] if owner == "ack_append" else list(lock_static.MEMBERS)
+    if owner == "ack_append":
+        members = [name for name, _ in ack_static.MEMBERS]
+    elif owner == "task_lock":
+        members = list(lock_static.MEMBERS)
+    elif owner == "log_append":
+        members = [name for name, _ in log_static.MEMBERS]
+    else:
+        raise ValueError("Unknown source-pack native owner: " + owner)
     ar = Path("/usr/bin/ar").resolve(strict=True)
     listing = commands.run(owner + "-archive-members", [ar, "t", archive], timeout=30)
     require(not listing.stderr and listing.stdout == ("\n".join(members) + "\n").encode()
@@ -375,20 +466,28 @@ def unpack_archive(commands, pack, owner, manifest):
         reader = native / "append/reader/owner.elf"
         reader.parent.mkdir(parents=True, exist_ok=True)
         reader.write_bytes(sections[".wja_read_rx"]["data"] + sections[".wja_read_rw"]["data"])
-    else:
+    elif owner == "task_lock":
         for member in members:
             shutil.copyfile(objects / member, native / member)
         _, sections, _, _ = elf((objects / "adapter.o").read_bytes())
         reader = native / "lock/owner.elf"
         reader.parent.mkdir()
         reader.write_bytes(sections[".wtl_lock_rx"]["data"] + sections[".wtl_lock_rw"]["data"])
+    else:
+        # The thin archive carries no reader image. Its exact objects use the
+        # already recovered Ack reader/cache and are checked in the final ELF.
+        for member, relative in log_static.MEMBERS:
+            shutil.copyfile(objects / member, native / relative)
+        reader = None
     save(output / "recovered.json", {"archive": identity(archive),
          "members": {name: identity(objects / name) for name in members},
-         "reader_image": identity(reader), "origin": "actual-extracted-source-pack-archive"})
+         "reader_image": identity(reader) if reader else None,
+         "shared_reader_owner": "ack_append" if owner == "log_append" else None,
+         "origin": "actual-extracted-source-pack-archive"})
     return output
 
 
-def build_worker(commands, pack, target, cargo, env, manifests):
+def build_worker(commands, pack, target, cargo, env, manifests, *, with_log=False):
     workspace = pack / "trillionnium"
     rust_tools.check_cargo_context(workspace, env)
     metadata = commands.run("pack-workspace-metadata", [cargo, "metadata", "--locked", "--offline",
@@ -401,6 +500,8 @@ def build_worker(commands, pack, target, cargo, env, manifests):
                     for package in graph["packages"]), "Extracted Cargo workspace graph differs")
     selected = {**env, "TRNM_WORKER_ACK_APPEND_PROFILE": "selfhost",
                 "TRNM_WORKER_TASK_LOCK_PROFILE": "selfhost"}
+    if with_log:
+        selected["TRNM_WORKER_LOG_APPEND_PROFILE"] = "selfhost"
     rust_tools.check_cargo_context(workspace, selected)
     features = ["worker-task-lock-candidate", "worker-task-state-candidate"]
     build = commands.run("build-native-worker-from-pack", [cargo, "build", "--locked", "--offline",
@@ -428,16 +529,47 @@ def build_worker(commands, pack, target, cargo, env, manifests):
     require(before == identity(binary) == identity(preserved), "Extracted Worker changed during preservation")
     ack = unpack_archive(commands, pack, "ack_append", manifests["ack_append"])
     lock = unpack_archive(commands, pack, "task_lock", manifests["task_lock"])
+    recovered = {"ack_append": ack, "task_lock": lock}
     inspection = {
         "artifact": identity(preserved),
         "ack_append": ack_consumer.inspect_image(preserved, ack, True),
         "task_lock": lock_static.inspect_static_consumer(preserved, lock / "native"),
     }
+    raw = preserved.read_bytes()
+    _, _, symbols, _ = elf(raw)
+    if with_log:
+        log = unpack_archive(commands, pack, "log_append", manifests["log_append"])
+        recovered["log_append"] = log
+        objects = {name: log / "objects" / name for name, _ in log_static.MEMBERS}
+        require(not any(row["name"] in log_static.DEFINITIONS and not row["section"]
+                        for row in symbols(".dynsym")), "Thin native Log operation remained a runtime import")
+        thin = log_static.inspect_thin_objects(objects)
+        text = log_static.inspect_thin_text(raw, objects)
+        require(inspection["ack_append"]["reader_image_exact"]
+                and inspection["ack_append"]["single_embedded_reader_cache"],
+                "Thin Log must share the already-qualified Ack reader/cache")
+        inspection["log_append"] = {
+            "artifact": identity(preserved), "thin_object_contract": thin, "text": text,
+            "shared_append_objects": len(ack_static.MEMBERS), "thin_objects": len(log_static.MEMBERS),
+            "shared_linker_script": manifests["log_append"]["shared_linker_script"],
+            "one_append_reader_cache": True, "second_reader_image_in_archive": False,
+            "rwx": False, "executable_stack": False, "relro": True,
+        }
+    else:
+        require(not any(row["name"] in log_static.DEFINITIONS and row["section"]
+                        for row in symbols(".symtab")), "Unselected source-pack build contains native Log")
+    for owner, directory in recovered.items():
+        require(identity(directory / "owner.a") == manifests[owner]["archive"]
+                and {name: identity(directory / "objects" / name) for name in manifests[owner]["members"]}
+                == manifests[owner]["members"], "Recovered native reference bytes changed during final ELF checks")
+    require(identity(preserved) == before
+            and all(inspection[owner]["artifact"] == before for owner in recovered),
+            "Final owner checks did not inspect the same preserved Worker bytes")
     save(commands.output / "final-worker.json", inspection)
     return inspection
 
 
-def qualify(output, target=None, *, controls_only=False, reuse_target=False):
+def qualify(output, target=None, *, controls_only=False, reuse_target=False, with_log=False):
     output = Path(output).resolve()
     require(not output.is_relative_to(ROOT), "Source-pack evidence must be outside the repository")
     output.mkdir(parents=True, exist_ok=False)
@@ -445,10 +577,14 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False):
     stage, commands = "path-controls", None
     small_names = [GENERATOR.relative_to(ROOT).as_posix(), Path(__file__).relative_to(ROOT).as_posix(),
                    generator.TASK_LOCK_MANIFEST, generator.ACK_APPEND_MANIFEST]
+    if with_log:
+        log_manifest = json.loads(generator.source_file(generator.LOG_APPEND_MANIFEST).read_bytes())
+        small_names += [*log_manifest["sources"], *generator.LOG_APPEND_STATIC_INPUTS,
+                        *generator.ACK_APPEND_STATIC_INPUTS]
     small_before = snapshot(generator, small_names)
     save(output / "controls-source-before.json", small_before)
     try:
-        controls = path_controls(generator, output / "path-controls")
+        controls = path_controls(generator, output / "path-controls", with_log=with_log)
         small_after = snapshot(generator, small_names)
         save(output / "controls-source-after.json", small_after)
         require(small_before == small_after, "Path-control sources changed during execution")
@@ -456,9 +592,12 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False):
             result = {"schema": "trnm.worker-ack-source-pack-controls.v1", "status": "PASS",
                       "mode": "controls-only", "controls": controls, "source_unchanged": True,
                       "source_pack_extracted": False, "worker_built": False}
+            if with_log:
+                result["schema"] = "trnm.worker-log-source-pack-controls.v1"
+                result["with_log"] = True
         else:
             stage = "current-embedded-inventory"
-            names, manifests = verified_inventory(generator)
+            names, manifests = verified_inventory(generator, with_log=with_log)
             commands = Commands(output, generator, names)
             target = Path(target or output / "target").resolve()
             require(not target.is_relative_to(ROOT) and not target.is_relative_to(output / "source-pack"),
@@ -470,7 +609,7 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False):
             stage = "actual-include-bytes-extraction"
             pack = extract_inventory(commands, generator, names, env, runtime)
             stage = "native-worker-build-and-elf"
-            inspection = build_worker(commands, pack, target, cargo, env, manifests)
+            inspection = build_worker(commands, pack, target, cargo, env, manifests, with_log=with_log)
             after = snapshot(generator, commands.names)
             save(output / "source-after.json", after)
             pack_after = extracted_snapshot(generator, pack, names)
@@ -491,6 +630,12 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False):
                 "original_worker_tests_run": False, "whole_worker_native": False,
                 "production_activation": False,
             }
+            if with_log:
+                result.update({"schema": "trnm.worker-log-embedded-source-pack.v1", "with_log": True,
+                               "log_source_inputs": 167,
+                               "log_binding_files": list(generator.LOG_APPEND_STATIC_INPUTS),
+                               "shared_append_script": generator.ACK_APPEND_STATIC_INPUTS[3],
+                               "one_append_reader_cache": True})
         save(output / "result.json", result)
         return result
     except Exception as error:
@@ -498,6 +643,7 @@ def qualify(output, target=None, *, controls_only=False, reuse_target=False):
         save(output / "result.json", {
             "schema": "trnm.worker-ack-source-pack-failure.v1", "status": "FAIL",
             "stage": stage, "error": repr(error), "controls_only": controls_only,
+            "with_log": with_log,
             "commands_completed": len(commands.records) if commands else 0,
             "failure_observations_retained": True,
         })
@@ -510,8 +656,11 @@ if __name__ == "__main__":
     parser.add_argument("--controls-only", action="store_true")
     parser.add_argument("--target-dir", type=Path)
     parser.add_argument("--reuse-target", action="store_true")
+    parser.add_argument("--with-log", action="store_true")
     args = parser.parse_args()
-    result = qualify(args.output, args.target_dir, controls_only=args.controls_only, reuse_target=args.reuse_target)
+    result = qualify(args.output, args.target_dir, controls_only=args.controls_only,
+                     reuse_target=args.reuse_target, with_log=args.with_log)
     print(json.dumps({"status": result["status"], "controls_only": args.controls_only,
                       "files": result.get("files"), "worker_built": result["worker_built"],
+                      "with_log": args.with_log,
                       "output": str(args.output.resolve())}, sort_keys=True))

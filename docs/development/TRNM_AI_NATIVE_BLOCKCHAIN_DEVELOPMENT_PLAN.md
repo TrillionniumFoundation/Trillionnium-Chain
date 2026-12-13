@@ -1,3 +1,44 @@
+## 2026-12-12 — Event／Progress 接入实际 flush，并保留唯一共享追加 owner
+
+实际 flush 的六处 Progress 与一处 Event 调用新增显式
+TRNM_WORKER_LOG_APPEND_PROFILE=selfhost，要求同选既有 Ack profile 与
+worker-task-state-candidate；原业务体、原main／journal／测试不改。
+16-word借用帧直接保留调用方u128时间、u64任务号、i32返回码和全部字符串。
+该入口不读取实时钟，不制造Ack结果；真正HIA编码后进入原有完整追加事务。
+Log薄静态库只有adapter与encoder两个对象，依赖已发布Ack的六对象、同一reader／cache
+和同一链接脚本，最终八对象全部25项重定位均逐字节核对。旧v1的前551字节保持不变。
+
+167项精确来源的Log库为87710字节，SHA256
+4068a69b7fc770774939f4d66da0ec311dfb0728d8c592567c8833e38ebec556。
+原TaskLock109项与Ack138项来源及四个Ack绑定保持逐字节一致。
+旧Ack、旧Log、新借用入口及分配失败控制共16种实际C/C++执行通过；保留的原Log整套6/6通过。
+真实Rust消费桥首轮54组、210次请求及12项类型／错误／时间戳测试全部实际通过；
+其总门因既有最大诊断列测试输出一条性能测量而记为FAIL，原记录保留。
+修正规则仅接受该条完整既有测量格式，并固定全部12项测试，不删除测试或接受任意stderr。
+第二轮本地会话终态丢失时只保留39组已完成观察，记录INCOMPLETE，不推断通过或退出原因。
+
+真实Worker新增7组共同分支测试，默认与原生路径对15种完整观察逐字比较，
+覆盖早退、processing、三种结束状态及Ack／ingress／Event／最终Progress错误顺序。
+新门保留原383项unit和两套各5项集成测试，并分别验证默认、feature未选择、
+Ack、Log＋Ack与Log＋Ack＋TaskLock配置。独立完整profile结果单列，
+不把既有Ack成功当作新Log profile成功。
+分布式源码清单1943→1978，旧条目零删除；新增Log三个绑定复用原Ack脚本。
+原29项源码包负控保留，新模式37项负控通过，实际无.git提取／构建另设完整门。
+本批原始观察与限制见[日志消费者资格记录](../../hia/qualification/worker-log-append-consumer-20261212/README.md)。
+
+此前e367c25在独立Linux主机的原383项全部通过，新增Ack两项测试因短于原规则的
+fixture哈希失败。91486b8只修四处测试数据／规范化断言，原解析器不改；
+该提交独立整门结果为default383/383、Ack392/392、组合397/397，
+所有执行profile的flush与private集成各5/5，完整源码、185／190依赖图、格式和
+全workspace strict Clippy通过，随后已由ProfHepta正常FF推送。
+两提交失败／成功及AEC hosted CI旧树绑定拒绝分别留存，原失败不改写。
+
+全局仍为558 kernels／186 foundations／988 HIA、26个原Rust包保留、0退役、九门OPEN。
+panic源位置、分配失败等价性、私有提交共享互斥体、完整Node与原栈退役尚未接受。
+自动提交原版ptrace EPERM仍独立未闭合，不迁移到其它主机重试该被拒绝操作。
+继续推进真实ingress状态保存与私有提交消费者，以及严格区分候选源码与冻结原版的CI绑定。
+本文件继续是唯一开发计划。
+
 ## 2026-12-12 — 完整 Ack owner 接入真实 flush
 
 在已推送的 `aec3844` TaskLock 接线之上，实际 flush 的 Ack 调用新增显式

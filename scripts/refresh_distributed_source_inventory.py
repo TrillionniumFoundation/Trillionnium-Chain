@@ -43,6 +43,14 @@ ACK_APPEND_STATIC_INPUTS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_sections.ld",
 )
 
+LOG_APPEND_MANIFEST = "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_source.json"
+LOG_APPEND_MANIFEST_SHA256 = "392935f5118437967494a3b3dab9b9709648ef9842df05dbeb13b6c59790294e"
+LOG_APPEND_STATIC_INPUTS = (
+    LOG_APPEND_MANIFEST,
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_binding.rs",
+)
+
 
 def source_file(name):
     """Resolve only canonical, unaliased files beneath this repository root."""
@@ -102,6 +110,51 @@ def ack_append_inputs():
     return set(inputs) | set(ACK_APPEND_STATIC_INPUTS)
 
 
+def log_append_inputs():
+    """Carry the exact thin Log closure and reuse the existing shared owner."""
+    raw = source_file(LOG_APPEND_MANIFEST).read_bytes()
+    if sha256(raw).hexdigest() != LOG_APPEND_MANIFEST_SHA256:
+        raise ValueError("reviewed Worker Log manifest identity differs")
+    manifest = json.loads(raw)
+    inputs = manifest["sources"]
+    if (manifest["schema"] != "trnm.worker-log-append-static-binding.v1"
+            or manifest["target"] != "x86_64-unknown-linux-gnu"
+            or len(inputs) != 167
+            or set(manifest["members"]) != {"log-adapter.o", "log-encoder.o"}
+            or manifest["exports"] != ["trnm_worker_journal_append_log_borrowed_v1",
+                                       "trnm_worker_journal_log_append_event_v1",
+                                       "trnm_worker_journal_log_append_progress_v1"]
+            or manifest["required_imports"] != ["trnm_worker_journal_append_v1"]
+            or manifest["reader_or_cache_storage"] is not False
+            or manifest["standalone_start"] is not False
+            or manifest["one_append_reader_cache"] is not True
+            or manifest["shared_linker_script"]["path"] != ACK_APPEND_STATIC_INPUTS[3]):
+        raise ValueError("reviewed Worker Log source closure differs")
+    for name, expected in inputs.items():
+        content = source_file(name).read_bytes()
+        if expected != {"bytes": len(content), "sha256": sha256(content).hexdigest()}:
+            raise ValueError(f"Worker Log source identity differs: {name}")
+    ack_raw = source_file(ACK_APPEND_MANIFEST).read_bytes()
+    ack_identity = {"bytes": len(ack_raw), "sha256": sha256(ack_raw).hexdigest()}
+    if (ack_identity["sha256"] != ACK_APPEND_MANIFEST_SHA256
+            or manifest["shared_ack"]["manifest"] != ack_identity
+            or manifest["shared_ack"]["source_inputs"] != 138):
+        raise ValueError("Worker Log shared Ack manifest identity differs")
+    ack = json.loads(ack_raw)
+    if (manifest["shared_ack"]["archive"] != ack["archive"]
+            or manifest["shared_ack"]["members"] != ack["members"]
+            or manifest["shared_linker_script"] != ack["linker_script"]):
+        raise ValueError("Worker Log shared Ack owner identity differs")
+    expected_files = manifest["shared_ack"]["binding_files"]
+    if set(expected_files) != {Path(name).name for name in ACK_APPEND_STATIC_INPUTS}:
+        raise ValueError("Worker Log shared Ack binding roster differs")
+    for name in ACK_APPEND_STATIC_INPUTS:
+        content = source_file(name).read_bytes()
+        if expected_files[Path(name).name] != {"bytes": len(content), "sha256": sha256(content).hexdigest()}:
+            raise ValueError(f"Worker Log shared Ack binding identity differs: {name}")
+    return set(inputs) | set(LOG_APPEND_STATIC_INPUTS) | {ACK_APPEND_STATIC_INPUTS[3]}
+
+
 def render():
     if shutil.which("rg"):
         args = ["rg", "--files", "trillionnium/crates", "config", "-g", "*.rs", "-g", "Cargo.toml", "-g", "*.json", "-g", "*.der"]
@@ -118,6 +171,7 @@ def render():
     paths.update(WORKER_STATIC_INPUTS)
     paths.update(task_lock_inputs())
     paths.update(ack_append_inputs())
+    paths.update(log_append_inputs())
     rows = ["// Embedded exact bytes. Regenerate inventory when adding native source files.", "pub const FILES: &[(&str, &[u8])] = &["]
     for path in sorted(paths):
         source_file(path)

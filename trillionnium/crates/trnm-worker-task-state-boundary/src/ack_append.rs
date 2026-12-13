@@ -153,30 +153,37 @@ fn decode(status: u64, out: &[u64; 20], input_bytes: Option<u64>) -> Result<(), 
     let max_json = input_bytes
         .and_then(|n| n.checked_mul(6))
         .and_then(|n| n.checked_add(1024));
-    if out[1] != 3
-        || out[3] != 0
-        || out[2] == 0
-        || max_json.is_none_or(|n| out[2] > n)
-        || out[12] != APPEND_MAGIC
-    {
+    if out[1] != 3 || out[3] != 0 || out[2] == 0 || max_json.is_none_or(|n| out[2] > n) {
         return Err(Error::InvalidResponse);
     }
+    decode_append_diagnostic(status, &out[12..])
+}
+
+/// The unchanged ordinary append result shared by the complete Ack and Log
+/// owners. Outer phases are checked by each caller; no clock response is
+/// synthesized for an owner whose original API never reads the clock.
+pub(crate) fn decode_append_diagnostic(status: u64, out: &[u64]) -> Result<(), Error> {
+    if out.len() != 8 || out[0] != APPEND_MAGIC {
+        return Err(Error::InvalidResponse);
+    }
+    let category = status >> 32;
+    let reason = status as u32;
     if category == 9 {
         let expected_category = if (1..=4).contains(&reason) { 3 } else { 1 };
         if !(1..=23).contains(&reason)
-            || out[15] != expected_category
-            || out[16] != u64::from(reason)
-            || out[17] != 2
-            || out[18..] != [0; 2]
-            || out[13] == 0
-            || out[13] > MAX_LOG_BYTES
-            || out[14] > MAX_LOG_BYTES
+            || out[3] != expected_category
+            || out[4] != u64::from(reason)
+            || out[5] != 2
+            || out[6..] != [0; 2]
+            || out[1] == 0
+            || out[1] > MAX_LOG_BYTES
+            || out[2] > MAX_LOG_BYTES
         {
             return Err(Error::InvalidResponse);
         }
         return Err(Error::Json(JsonError {
-            line: out[13],
-            column: out[14],
+            line: out[1],
+            column: out[2],
             category: if expected_category == 3 {
                 JsonCategory::Eof
             } else {
@@ -187,19 +194,19 @@ fn decode(status: u64, out: &[u64; 20], input_bytes: Option<u64>) -> Result<(), 
         }));
     }
     if category == 6 && reason == 0 {
-        if out[13..18] != [0; 5] || out[18] > MAX_LOG_BYTES || out[19] > 3 {
+        if out[1..6] != [0; 5] || out[6] > MAX_LOG_BYTES || out[7] > 3 {
             return Err(Error::InvalidResponse);
         }
         return Err(Error::Utf8 {
-            valid_up_to: out[18] as usize,
-            error_len: if out[19] == 0 {
+            valid_up_to: out[6] as usize,
+            error_len: if out[7] == 0 {
                 None
             } else {
-                Some(out[19] as usize)
+                Some(out[7] as usize)
             },
         });
     }
-    if out[13..] != [0; 7] {
+    if out[1..] != [0; 7] {
         return Err(Error::InvalidResponse);
     }
     match (category, reason) {

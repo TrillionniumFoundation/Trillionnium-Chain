@@ -59,7 +59,7 @@ fn utf8_error(valid_up_to: usize, error_len: Option<usize>) -> anyhow::Error {
     }
 }
 
-fn original_error(error: Error) -> anyhow::Error {
+pub(crate) fn original_error(error: Error) -> anyhow::Error {
     // Rust 1.95 Timespec::now unwraps the original cvt/Timespec::new result.
     // Unwrap after the native frame has returned: no unwind crosses assembly,
     // and the real caller's task-lock guard remains subject to normal Drop.

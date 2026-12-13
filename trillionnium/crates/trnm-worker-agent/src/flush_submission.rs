@@ -3,12 +3,21 @@ use std::collections::HashSet;
 use anyhow::Result;
 
 use crate::{
-    append_event, append_progress, is_idempotent_duplicate_ok, is_task_acked,
-    load_ingress_snapshot, persisted_ack_hashes_for_task, run_adapter_with_retry_bounded,
-    save_ingress_snapshot, should_execute_reveal, transition_request_status,
-    trim_boundary_audit_fillers, AdapterExecResult, ProgressRecord, SubmissionRecord, WorkerEvent,
-    RC_SKIPPED,
+    is_idempotent_duplicate_ok, is_task_acked, load_ingress_snapshot,
+    persisted_ack_hashes_for_task, run_adapter_with_retry_bounded, save_ingress_snapshot,
+    should_execute_reveal, transition_request_status, trim_boundary_audit_fillers,
+    AdapterExecResult, ProgressRecord, SubmissionRecord, WorkerEvent, RC_SKIPPED,
 };
+
+// Event and Progress retain the caller's timestamp and share the selected Ack
+// append owner. The same branch tests also execute the original Rust imports.
+#[cfg(not(worker_log_append_hia))]
+use crate::{append_event, append_progress};
+#[cfg(any(test, worker_log_append_hia))]
+#[path = "native_log_append.rs"]
+mod native_log_append;
+#[cfg(worker_log_append_hia)]
+use native_log_append::{append_event, append_progress};
 
 // The selected complete Ack owner performs one clock/encode/append operation.
 // The unchanged original remains the paired oracle; failures never retry it.

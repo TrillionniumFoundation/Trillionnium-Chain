@@ -1,12 +1,12 @@
 {
-  "candidate_rust_tree": "b157119dfa9405510fe07a7af53683e58464be94",
+  "candidate_rust_tree": "fe587bf877c2ef4cde40d7470fce4eea0964fcda",
   "changes": [
     {
       "after": {
-        "bytes": 531349,
-        "git_blob": "536c1a315d4d138b6ce4256b7e54cf6f1f1d4ef9",
+        "bytes": 540025,
+        "git_blob": "7243a96fcb6b57e1b50bc2e65963f8e102d333f0",
         "mode": "100644",
-        "sha256": "683c5b52bfaf7cf9e3d98864be7a7940cec920ca0e01c6260b7b1ef5c07a9dd4"
+        "sha256": "e7894ce9938da7a71b9349e8126bf150017a739ccf3c5f8332917dfb7a2bf0ec"
       },
       "before": {
         "bytes": 489317,
@@ -33,10 +33,10 @@
     },
     {
       "after": {
-        "bytes": 4786,
-        "git_blob": "48ae562e96c9d96a97cdae59272364a9fa47f75d",
+        "bytes": 6808,
+        "git_blob": "1ad75d15d84864a4f4dd7f612805fca865be5688",
         "mode": "100644",
-        "sha256": "5cc3762d09e0feb64edf252b04b6334469c096b86505e877b1290f52bbe51ca1"
+        "sha256": "685b7824a9288bff6567139bca3ebcc2964d2f87f661013d90f583573cc8be6d"
       },
       "before": {
         "bytes": 1381,
@@ -48,10 +48,10 @@
     },
     {
       "after": {
-        "bytes": 24766,
-        "git_blob": "ff7ceefe00f01deb946ccd0b182cada49a0645c8",
+        "bytes": 25152,
+        "git_blob": "b5582ea0cdd7e623705a659a441cc360933f177a",
         "mode": "100644",
-        "sha256": "f8d024c24f28e5d1d721bfe5b58c4345815a71b4302c6dd5ac0050716af456a7"
+        "sha256": "9a8433ff02b694107fe992c55c7dc66fa9d78f98ae07e63583b250c9340b6a90"
       },
       "before": {
         "bytes": 23980,
@@ -63,10 +63,10 @@
     },
     {
       "after": {
-        "bytes": 13530,
-        "git_blob": "830f78c4ecb2ae1eee48005885a358644c0ab80f",
+        "bytes": 13541,
+        "git_blob": "76719dcbbe530107962022c896afc9a7beaab434",
         "mode": "100644",
-        "sha256": "88ce2ee99138cd6c856c3d0b66b6640fdf53b0dde932738eec4311883db6987f"
+        "sha256": "da1ef207cffcbe2e24e6a089df7a87f51f73fc3efc3cb5c6f1df44af91a7ada1"
       },
       "before": null,
       "path": "trillionnium/crates/trnm-worker-agent/src/native_ack_append.rs"
@@ -80,6 +80,16 @@
       },
       "before": null,
       "path": "trillionnium/crates/trnm-worker-agent/src/native_ack_json_error.rs"
+    },
+    {
+      "after": {
+        "bytes": 19794,
+        "git_blob": "c3f6a6fd808b9906d84accce7c68cf4a8bc43b54",
+        "mode": "100644",
+        "sha256": "24ba3bf06d7b7db85aeac85a4d8aa8fed803073143398f319d6cfcaedd20ff34"
+      },
+      "before": null,
+      "path": "trillionnium/crates/trnm-worker-agent/src/native_log_append.rs"
     },
     {
       "after": {
@@ -118,10 +128,10 @@
     },
     {
       "after": {
-        "bytes": 8097,
-        "git_blob": "369353256b017bff233ef53769621fee5c00b378",
+        "bytes": 8154,
+        "git_blob": "fa62d5cd939136ecf64d80c5100bec58f9923df9",
         "mode": "100644",
-        "sha256": "006f5dc8db014aa251707268ad7e4ae3e5ae9ec1fff1b02f3fde41583d5cf3b5"
+        "sha256": "87af753f6ed852ceb047153f87dcee75c7b731a53475b698ce9e91f98aa0f2f8"
       },
       "before": {
         "bytes": 7985,
@@ -130,6 +140,16 @@
         "sha256": "a8bef9399be326d4847ee0ef21c2ede657d06b47a587de3ecb7cb26ca8e66b33"
       },
       "path": "trillionnium/crates/trnm-worker-task-state-boundary/build.rs"
+    },
+    {
+      "after": {
+        "bytes": 11660,
+        "git_blob": "93e06fbc710fa01426eeab1ef4755bdd4abf127c",
+        "mode": "100644",
+        "sha256": "e27b22e417bca27133ce7f9c7c521678daa8ed44a57e12206ce63f6840f93abc"
+      },
+      "before": null,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/log_append_build.rs"
     },
     {
       "after": {
@@ -173,6 +193,36 @@
     },
     {
       "after": {
+        "bytes": 23698,
+        "git_blob": "4e5722960d5cdaf34f98862ca19a3cc91d5ea67b",
+        "mode": "100644",
+        "sha256": "b7f45372fb9140b419da97b392df68afc53e95ff9effb175b096b7b0b6e7d910"
+      },
+      "before": null,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_binding.rs"
+    },
+    {
+      "after": {
+        "bytes": 177248,
+        "git_blob": "b381bfb92fb23d725b88c9b0650fcbed0cfbdfcc",
+        "mode": "100644",
+        "sha256": "342b4fff55b339f2e65db6ecc67f7ce5c06ccb2d2ffd4a51897316806552b7c9"
+      },
+      "before": null,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_selfhost.hex"
+    },
+    {
+      "after": {
+        "bytes": 31666,
+        "git_blob": "5831e06bbd26549d2a3007b8c59fc5645847a275",
+        "mode": "100644",
+        "sha256": "392935f5118437967494a3b3dab9b9709648ef9842df05dbeb13b6c59790294e"
+      },
+      "before": null,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_source.json"
+    },
+    {
+      "after": {
         "bytes": 15232,
         "git_blob": "5725ff1979b0ad37c5ac4d0a3660c26443d5d229",
         "mode": "100644",
@@ -213,20 +263,20 @@
     },
     {
       "after": {
-        "bytes": 8794,
-        "git_blob": "848f7cd02f2593d37486b55e2d1dc36160cdab61",
+        "bytes": 9240,
+        "git_blob": "d909f8fb969a92814113884d192888403e07a0b1",
         "mode": "100644",
-        "sha256": "257e6323fd027e81c6bf2c2f7b0db49378cd2fe58281ba205977d638892e8e71"
+        "sha256": "78ed03d0caaec217b5684c1c109d94c2d52b4cd5f8013245f8cbe5f49944c574"
       },
       "before": null,
       "path": "trillionnium/crates/trnm-worker-task-state-boundary/src/ack_append.rs"
     },
     {
       "after": {
-        "bytes": 4303,
-        "git_blob": "d7c3b67fc70eaa0356751b4c186909434b082962",
+        "bytes": 4354,
+        "git_blob": "96bd3fc2507373c8381ad139a2f6f8339d2a6adb",
         "mode": "100644",
-        "sha256": "da59db02a0a8411236c593101aeea7552387dba23dcf0b836e29a391f3e57c07"
+        "sha256": "a50112124b0671b9e0ffc777593a8ce4251f34eb705d837edf5fecf0a95345fa"
       },
       "before": {
         "bytes": 4138,
@@ -235,6 +285,16 @@
         "sha256": "8754084b94e2aefdc04dc728633e4aae1cc57a0d0668444cd87ac97fea6de97e"
       },
       "path": "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs"
+    },
+    {
+      "after": {
+        "bytes": 7915,
+        "git_blob": "4eb684e4d7cc62d18c56acb5dd2558afc43eca95",
+        "mode": "100644",
+        "sha256": "1f59f10e74215bb3f068366ef2c8f5fbe9109b7d8d164900d2f49d8b178faee5"
+      },
+      "before": null,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/src/log_append.rs"
     },
     {
       "after": {

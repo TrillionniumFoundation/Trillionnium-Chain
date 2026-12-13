@@ -5,6 +5,9 @@
 #[cfg(worker_ack_append_hia)]
 pub mod ack_append;
 
+#[cfg(worker_log_append_hia)]
+pub mod log_append;
+
 #[cfg(worker_task_lock_hia)]
 pub mod task_lock;
 
