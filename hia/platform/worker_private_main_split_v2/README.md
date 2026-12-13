@@ -45,12 +45,19 @@ than compiler-binding.json, are identified by the real tree but are not claimed
 to be materialized. The checkout retains real original Git history needed by
 the unchanged source validators and normal project preflight.
 
-For an actual `blob:none` partial-clone producer, new shared local checkouts
-preserve its existing canonical-origin promisor metadata. Git therefore retains
-the genuine promises for omitted archive objects when creating the child tree.
-An ordinary incomplete source is not relabeled as a partial clone. Active
-sources and both entire Git trees are still checked, and normal `git commit`
-must succeed without a missing-object override.
+For an actual `blob:none` partial-clone producer, new shared-object checkouts
+preserve its existing canonical-origin promisor metadata. An ordinary `git init`
+creates each fresh destination. The actual transitive object-store directories
+are recorded and installed as deepest-first alternates, before normal checkout
+of the genuine commit. This avoids upload-pack eagerly demanding deliberately
+omitted archive objects and nested alternate lookup exhausting Git's limit.
+Every original alternate file retains its raw bytes, hash and held inode
+metadata; discovery rejects cycles, unsupported quoting, symlinks and shared
+metadata inodes. The source closure must stay identical through checkout and
+preflight. No source repository metadata or Git object bytes are manufactured
+or rewritten. An ordinary incomplete source is not relabeled as a partial
+clone. Active sources and both entire Git trees are still checked, and normal
+`git commit` must succeed without a missing-object override.
 
 The unchanged private replay raw-source gate is actually invoked in the
 candidate and must refuse its changed main. The existing selected TaskLock
@@ -81,7 +88,7 @@ A fresh process imports the unchanged static builder from the actual reference
 checkout, verifies its real ROOT, and reproduces the qualified archive:
 1,381,714 bytes, SHA-256
 `324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7`.
-All 360 current reference inputs, sixteen archive members, eleven genuine HIA
+All actual current reference inputs, sixteen archive members, eleven genuine HIA
 objects, six public exports and four imports remain checked. This is a fresh
 archive reproduction, not a rerun of every earlier static semantic observation.
 
@@ -91,7 +98,9 @@ execute the full 390-test main roster and both five-test integration rosters,
 retaining all names, complete execution summaries and original deadlines. No
 test is filtered, ignored or rewritten. The reference additionally runs the
 unchanged original-source validator; all earlier 24 source-contract unit tests
-run there. Six new source-boundary tests run in both domains. Formatting and
+run there. Ten source-boundary and actual Git metadata controls run in both
+domains, including reading a genuine object through eight recorded stores.
+Formatting and
 strict default Worker Clippy are required separately in each actual checkout.
 
 The actual selected TaskLock profile refusal occurs only after the candidate's

@@ -1,0 +1,542 @@
+{
+  "status": "PASS",
+  "scope": "actual Git source materialization only; no full Worker gate",
+  "reference": {
+    "role": "reference",
+    "root": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/reference-checkout",
+    "head": "9d6b477bd3f7150871b385c7cecc4cee964e920c",
+    "tree": "00b43974882c0388ba9ce27a91739bdfbbc4c1e4",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "clean_worktree": true,
+    "reference_is_original_rust_commit": false
+  },
+  "candidate": {
+    "role": "candidate",
+    "root": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+    "head": "afddbb679b7c6914b07b22604f1cfc9016a4b460",
+    "tree": "e12b84e3b22571045f6e475281cd9b390bef16fb",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "clean_worktree": true,
+    "reference_is_original_rust_commit": null
+  },
+  "historical_union": 231,
+  "old_raw_gates": 16,
+  "commands": [
+    {
+      "name": "reference-checkout-init",
+      "directory": "000-reference-checkout-init",
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/reference-checkout"
+      ],
+      "cwd": "/home/qq/chain-90ce-native-source-v2",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.0035148318856954575,
+      "stdout": {
+        "bytes": 118,
+        "sha256": "4d6ee5dea8ab08151ffaf9f28436313982fdb78fe813abe0dd507cf22e93e104"
+      },
+      "stderr": {
+        "bytes": 586,
+        "sha256": "3e70934f1909b0f5a846d62237fcc1509d733b9fb0321187024723dfc67176d3"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "reference-checkout-origin",
+      "directory": "001-reference-checkout-origin",
+      "argv": [
+        "/usr/bin/git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/reference-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.0034699225798249245,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "reference-checkout-source-promisor",
+      "directory": "002-reference-checkout-source-promisor",
+      "argv": [
+        "/usr/bin/git",
+        "config",
+        "--local",
+        "--get-regexp",
+        "^remote\\.origin\\.(promisor|partialclonefilter)$"
+      ],
+      "cwd": "/home/qq/chain-90ce-native-source-v2",
+      "exit_code": 1,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.0020987638272345066,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "reference-checkout-checkout",
+      "directory": "003-reference-checkout-checkout",
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.sparseCheckout=true",
+        "-c",
+        "core.sparseCheckoutCone=false",
+        "checkout",
+        "--detach",
+        "9d6b477bd3f7150871b385c7cecc4cee964e920c"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/reference-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.8431667289696634,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 96,
+        "sha256": "dfcb4b51749bc7fa7364fae315c4191650a4f03f259dd0ca54cf1b7cd8ad0df2"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "reference-checkout-preflight",
+      "directory": "004-reference-checkout-preflight",
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/reference-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "seconds": 0.031744614243507385,
+      "stdout": {
+        "bytes": 133,
+        "sha256": "0d1696def5ae78bf1355b7406fb83509591998c2bba4aff4535192b9671be0e7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      },
+      "tool_after": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      }
+    },
+    {
+      "name": "candidate-checkout-init",
+      "directory": "005-candidate-checkout-init",
+      "argv": [
+        "/usr/bin/git",
+        "init",
+        "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/reference-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.002265586983412504,
+      "stdout": {
+        "bytes": 118,
+        "sha256": "4a5da5f1dd1803e978b1ecf57f5f4a7f47684e48861c6ba927336c1a5b9faa2c"
+      },
+      "stderr": {
+        "bytes": 586,
+        "sha256": "3e70934f1909b0f5a846d62237fcc1509d733b9fb0321187024723dfc67176d3"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "candidate-checkout-origin",
+      "directory": "006-candidate-checkout-origin",
+      "argv": [
+        "/usr/bin/git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.0024180319160223007,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "candidate-checkout-source-promisor",
+      "directory": "007-candidate-checkout-source-promisor",
+      "argv": [
+        "/usr/bin/git",
+        "config",
+        "--local",
+        "--get-regexp",
+        "^remote\\.origin\\.(promisor|partialclonefilter)$"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/reference-checkout",
+      "exit_code": 1,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.002440981101244688,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "candidate-checkout-checkout",
+      "directory": "008-candidate-checkout-checkout",
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.sparseCheckout=true",
+        "-c",
+        "core.sparseCheckoutCone=false",
+        "checkout",
+        "-b",
+        "feature/chain-private-native-source-v2-qualified",
+        "9d6b477bd3f7150871b385c7cecc4cee964e920c"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.6631109868176281,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 76,
+        "sha256": "b6ce17efc1c7fbc9fc252ba0d16175f9714fc7008b984f8b6114091e7598bf25"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "candidate-checkout-preflight",
+      "directory": "009-candidate-checkout-preflight",
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "seconds": 0.02686496078968048,
+      "stdout": {
+        "bytes": 179,
+        "sha256": "2d76d9560aadd049e156d9d060a3b930ff354be8fc0432a7df5b8c0b34d7857b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      },
+      "tool_after": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      }
+    },
+    {
+      "name": "candidate-stage-seven-paths",
+      "directory": "010-candidate-stage-seven-paths",
+      "argv": [
+        "/usr/bin/git",
+        "add",
+        "--",
+        "trillionnium/crates/trnm-worker-agent/src/main.rs",
+        "trillionnium/crates/trnm-worker-agent/src/private_submission_entry.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/source_domain_v2.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/task_lock_v2_build.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_v2_build.rs",
+        "trillionnium/crates/trnm-worker-task-state-boundary/log_append_v2_build.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.29856577096506953,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "candidate-staged-preflight",
+      "directory": "011-candidate-staged-preflight",
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--staged"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "seconds": 0.21028187684714794,
+      "stdout": {
+        "bytes": 182,
+        "sha256": "1aff2570091a97e05b488038ecf3ed5cd501ea071cd86a9650578a608854efc4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      },
+      "tool_after": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      }
+    },
+    {
+      "name": "candidate-whitespace",
+      "directory": "012-candidate-whitespace",
+      "argv": [
+        "/usr/bin/git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.0063647679053246975,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "candidate-real-commit",
+      "directory": "013-candidate-real-commit",
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "user.name=Codex",
+        "-c",
+        "user.email=codex@openai.com",
+        "commit",
+        "-m",
+        "refactor(worker): admit exact split through explicit native source domains"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.028072896879166365,
+      "stdout": {
+        "bytes": 655,
+        "sha256": "c8c063861327f8b13262f5a17245776b25aa2c73e63411a224e8020d5da16c04"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "candidate-bundle",
+      "directory": "014-candidate-bundle",
+      "argv": [
+        "/usr/bin/git",
+        "bundle",
+        "create",
+        "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/actual-candidate.bundle",
+        "9d6b477bd3f7150871b385c7cecc4cee964e920c..HEAD"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.01375132892280817,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    },
+    {
+      "name": "candidate-bundle-verify",
+      "directory": "015-candidate-bundle-verify",
+      "argv": [
+        "/usr/bin/git",
+        "bundle",
+        "verify",
+        "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/actual-candidate.bundle"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/candidate-checkout",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "seconds": 0.03214063914492726,
+      "stdout": {
+        "bytes": 190,
+        "sha256": "4ca41b89d26907cb9d905ad426b2673ff4b8edb8b179e41c1733ef1ede3b393f"
+      },
+      "stderr": {
+        "bytes": 89,
+        "sha256": "273eebed8949ac38624a6ade5fe988f26015fe7016bb7e07d63376067da2aba8"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    }
+  ],
+  "producer_unchanged": true
+}

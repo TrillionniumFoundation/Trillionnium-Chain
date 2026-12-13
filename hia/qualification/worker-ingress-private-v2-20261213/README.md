@@ -1,3 +1,52 @@
+## Genuine Git object transport and retained exact integration results
+
+The [exact cad22414 result](cad22414-exact-summary.json) records successful
+complete global validation and eighteen native commands on that committed
+source. All 47791 tracked entries / 7802175724 bytes remain identical.
+The automatic continuation and live Pending factory pass their complete gates
+in 39.375707 and 108.864318 seconds. The stronger JSON gate requires genuine
+chain Debug equality. Strict whole-workspace Clippy passes in 73.228695 seconds
+under the original 240-second bound. Both source domains remain unchanged,
+and all current global/native raw command streams were read back and hashed.
+
+The separate [Desktop split failure](cad22414-main-split-failure.json) remains
+FAIL. Its actual reference clone exited 128 before Rust compilation: upload-pack
+attempted to fetch intentionally absent archive blob
+8437900e5c318d7578e0ae0b79f24f05b6a278ac from a genuine partial-clone source.
+The receipt retains its full 580-byte stderr, command and terminal metadata.
+It is not converted into successful Worker execution by the native component
+passes. The [global summary](cad22414-global-summary.json) is independently
+retained with its own precise scope.
+
+The new transport initializes a fresh owned Git repository, records the actual
+transitive object-store closure, installs deepest-first genuine alternates,
+copies only the actual canonical-origin promisor pair, and performs normal
+checkout. All original source maps, full trees, staged preflight, real commits
+and bundle verification remain required. Metadata bytes and held inode versions
+are checked before and after; destination metadata is created exclusively.
+Four new real-Git controls check eight-store blob lookup and reject cycles,
+malformed metadata, symlinks and shared metadata inodes. Together with the
+six existing boundary controls, all ten pass; 46 combined source/CI/inventory
+controls pass in 12.530 seconds.
+
+The author's [actual materialization result](git-object-domain-materialization.json)
+uses reference 9d6b477bd3f7150871b385c7cecc4cee964e920c and genuine seven-path
+candidate afddbb679b7c6914b07b22604f1cfc9016a4b460, with unchanged producer,
+231 historical inputs and sixteen original gates. The actual
+[reference stores](git-reference-object-stores.json) and
+[candidate stores](git-candidate-object-stores.json) retain their raw metadata.
+That is source materialization evidence, not a full Worker result for this
+later two-path integration; the final committed-source full gate is separate.
+
+The [automatic raw review archive](automatic-continuation-v3-review-receipts.tar.xz)
+contains 776 payload files plus its manifest. Independent
+[member readback](automatic-continuation-v3-review-readback.json) verifies every
+length and SHA-256: archive 124408 bytes, 9374654 payload bytes. It includes the
+actual earlier v2/v3 FAIL streams and v4 PASS streams, command metadata,
+comparisons and source captures. Full observed filesystem payloads remain in
+the separately verified remote full/compact archives; this review archive
+makes no claim to include those larger payloads.
+
 ## Automatic continuation v3 and live borrowed error qualification
 
 [Automatic source manifest](automatic-continuation-v3-source-handoff.json) and

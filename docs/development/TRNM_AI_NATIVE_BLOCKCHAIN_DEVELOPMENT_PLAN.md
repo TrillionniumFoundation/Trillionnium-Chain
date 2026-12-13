@@ -1,3 +1,31 @@
+## 2026-12-13 — 真实 Git 对象库接线与完整提交验证
+
+`cad22414ba234c1d6c62f1aff5857e0e99f274ef` 的完整全局门和十八条原生命令通过，
+跟踪来源 47791 文件／7802175724 字节前后一致；实际源码域 9830／9752，源码包
+2118 文件／42428991 字节。自动续体完整门 39.375707 秒、持锁真实错误工厂完整门
+108.864318 秒、strict workspace Clippy 73.228695 秒／原 240 秒。JSON v2 的
+逐层真实 chain Debug 比较通过，所有全局／原生命令原始流均重新读回核验。
+精确 [PASS 回执](../../hia/qualification/worker-ingress-private-v2-20261213/cad22414-exact-summary.json)
+只涵盖上述范围；独立 [Desktop 拆分 FAIL](../../hia/qualification/worker-ingress-private-v2-20261213/cad22414-main-split-failure.json)
+原样保留：真实 partial clone 的 upload-pack 试图打包未物化归档 blob，exit 128，
+尚未进入 Rust 编译。原 r4 错误诊断期望失败及原 Worker 500ms 失败也未改写。
+
+新的 [checkout 实现](../../hia/platform/worker_private_main_split_v2/README.md)正常 git init，
+记录真实对象库传递闭包与各 alternates 的原始字节、哈希及持有 inode 版本，按最深依赖
+优先创建独占 alternates，再正常检出真实提交。只复制来源中原本存在的 canonical-origin
+promisor 对；拒绝循环、非支持编码、软链接与共享 metadata inode，检出／preflight 后
+再次核对来源闭包。实际当前来源、整个 Git tree、正常 staged preflight／commit／bundle
+仍分别核验。八层真实 blob 读取与三类拒绝控制通过，现有六项边界控制全保留；46 项
+源码／CI／库存回归 12.530 秒通过，37 CI 组及所有原期限保持不变。
+
+作者的七路径新候选真实物化已通过，原来源不变、231 输入并集及十六旧门保持原字节；
+该观察不替代本次两路径最终提交的完整 Worker 门。新完整门仍要求 reference／candidate
+各实际执行 390＋5＋5、严格 Clippy／fmt、完整来源区间和旧 TaskLock 精确拒绝。
+另独立读回自动续体 raw review archive 的全部 776 个 payload 和 manifest，保留两轮
+FAIL 与最终 PASS；9374654 字节 payload 全部哈希匹配，大型文件系统 payload 仍分别
+保留于已核验完整／compact 归档。详见 [资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+当前仍 558 kernels／188 foundations／993 HIA、26 原 Rust 包保留、0 退役、九门 OPEN。
+
 ## 2026-12-13 — 完整自动提交续体与持锁真实错误工厂
 
 新增[自动续体 v3](../../hia/platform/worker_private_automatic_continuation_v3/README.md)与
