@@ -5,6 +5,18 @@ source-bound native Log owner. It retains the original Worker business body,
 types, journal implementation, tests, and default implementation. It does not
 retire the Worker or qualify the complete chain.
 
+## Later complete committed qualification
+
+The [exact 2fd Linux qualification](../worker-log-append-2fdac8d-20261212/README.md)
+records a later complete fresh gate for commit
+2fdac8da6ba6264e6e241144d6ef9e585db93a94: 57 commands, four complete
+Worker rosters (390/399/399/404), both integration suites for each, all 54
+bridge groups and 12 bridge tests, full tracked-source checks, locked graphs,
+formatting, whole-workspace strict Clippy and ordinary ProfHepta publication.
+The earlier FAIL, INCOMPLETE and UNKNOWN observations below remain historical
+outcomes. The later completion has separate source and durable execution
+receipts. Original hosted composed/shadow qualification remains pending.
+
 ## Exact implementation
 
 The explicit selection is TRNM_WORKER_LOG_APPEND_PROFILE=selfhost together with
@@ -180,8 +192,9 @@ own-child procfs cases and four new Log cases using those command paths. The
 feature-unselected profile was built and listed, not executed. The Ack-only
 run lost its command session without a terminal receipt. The original raw
 streams, completed commands and interruption record are retained without an
-invented exit status. A fresh complete gate on the independently supported
-ordinary own-child interface is required before accepting the new Log profile.
+invented exit status. This incomplete local attempt did not accept the new Log profile.
+The later complete, independently source-bound Linux qualification is recorded
+in the exact 2fd evidence linked above; this local failure record is retained.
 
 ## Remaining boundaries
 

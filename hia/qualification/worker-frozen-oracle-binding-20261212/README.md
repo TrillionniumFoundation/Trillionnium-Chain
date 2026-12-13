@@ -30,6 +30,20 @@ python3 -B -m unittest -v hia.tests.test_worker_frozen_original
 
 The three hosted job families fetch and verify the immutable original explicitly. Replay, its downstream lockstep/attempt comparisons, composed flush and normal-flush shadow pass the exact candidate HEAD to the explicit entry. Existing selectors, deadlines, branch restrictions and required hosted-runner checks remain intact.
 
+## Recorded scoped qualification
+
+The [2fd qualification and parent raw archives](../worker-log-append-2fdac8d-20261212/README.md)
+retain exact 8fb source fences, all 13 candidate boundary controls, all 43
+original source controls and the actual local original-owner replay PASS.
+The first invalid module invocation of the source test script remains a
+separate import failure. The later run uses its unchanged original entry.
+Ordinary-host composed/shadow checks retain their required-host NOT_QUALIFIED
+results; the original hosted workflow remains pending in the recorded snapshot.
+At 2fd the complete 28-path review and original-body restoration pass all 13
+controls again. Its independent complete native Log Worker gate is recorded
+separately. The immutable oracle, original main/test pins and default refusal
+remain unchanged.
+
 ## Separate unresolved workspace bindings
 
 This scoped repair leaves these active historical-workspace families for separate review and complete differential qualification:

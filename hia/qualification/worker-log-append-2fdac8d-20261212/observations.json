@@ -1,0 +1,339 @@
+{
+  "archives": [
+    {
+      "bytes": 890760,
+      "entries": 1714,
+      "excluded": 1774,
+      "manifest_member": "MANIFEST.json",
+      "path": "runtime-observations.tar.xz",
+      "sha256": "a1a8acbfe76295b330a15c27078d9b12369afd4bacc16b1767cc8ae4f270664f"
+    },
+    {
+      "bytes": 69696,
+      "entries": 90,
+      "excluded": 0,
+      "manifest_member": "MANIFEST.json",
+      "path": "source-and-publication-observations.tar.xz",
+      "sha256": "9e6709cef98c1f6d99e0bb0cf3559d4880cf02eb83a2bd7fb88efaff49d5d9d2"
+    },
+    {
+      "bytes": 979752,
+      "path": "parent-f04-observations.tar.xz",
+      "sha256": "5bfa24b84e5ddde3f0545f9db9982a2ed0ffbc6d4803fe6815f68034dfe9637b"
+    },
+    {
+      "bytes": 55736,
+      "path": "parent-8fb-observations.tar.xz",
+      "sha256": "a8afa39f5fb86088736a31459a4880727c727a929be1571d029d7ab725d024e2"
+    }
+  ],
+  "compact_archives_not_full_runtime_filesystem": true,
+  "complete_source_gate": {
+    "cargo_lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "graphs": {
+      "all-features": {
+        "full_graph": true,
+        "nodes": 190,
+        "packages": 190,
+        "sha256": "3a6374fbe5b97754c33786efbe2e2bc2d657f130f3be31bd92391cf101426a91",
+        "workspace_members": 28
+      },
+      "default": {
+        "full_graph": true,
+        "nodes": 185,
+        "packages": 185,
+        "sha256": "0f1a76703dd3f5cbe5bc527960670339b4b5e2fcd4529c6c1e99464d96b562ae",
+        "workspace_members": 28
+      }
+    },
+    "report_sha256": "ed82d9442a9a5a79994c4c374aad2a447e79d4fb7f496eedc60e5e292fc5946e",
+    "source_controls": [
+      13,
+      43
+    ],
+    "status": "PASS",
+    "strict_clippy_seconds": 65.92327775107697,
+    "targets_separate": true
+  },
+  "historical": {
+    "8fb_actual_local_replay": "PASS",
+    "8fb_first_source_control_invocation_failed_at_import": true,
+    "8fb_later_original_source_controls_passed": 43,
+    "8fb_new_source_boundary_controls_passed": 13,
+    "denied_ptrace_retried": false,
+    "f04_C_consumers_passed": 16,
+    "f04_first_log_setup_failed_before_tests": true,
+    "f04_later_unchanged_original_log_tests_passed": 6,
+    "local_log_failed_and_incomplete_observations_retained": true,
+    "ordinary_host_composed_and_shadow": "NOT_QUALIFIED: original hosted requirements",
+    "remote_initial_launch": "UNKNOWN",
+    "retirement_scope": "future-launch fence only",
+    "retroactive_unknown_resolution": false
+  },
+  "hosted_runs": [
+    {
+      "actor": "ProfHepta",
+      "conclusion": null,
+      "event": "pull_request",
+      "head_branch": "feature/chain-hia-native",
+      "head_sha": "8fb3d5061bf340658e500b7bdf239e3948d4255e",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49059687440",
+      "id": 49059687440,
+      "status": "queued",
+      "updated_at": "2026-12-13T03:05:10Z"
+    },
+    {
+      "actor": "ProfHepta",
+      "conclusion": null,
+      "event": "pull_request",
+      "head_branch": "feature/chain-hia-native",
+      "head_sha": "2fdac8da6ba6264e6e241144d6ef9e585db93a94",
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49061210067",
+      "id": 49061210067,
+      "status": "queued",
+      "updated_at": "2026-12-13T03:22:46Z"
+    }
+  ],
+  "limitations": {
+    "HIA_sources": 988,
+    "PQ": "HOLD_NO_GO",
+    "allocation_failure_equivalence": false,
+    "foundations": 186,
+    "global_retirement_gates_open": 9,
+    "kernels": 558,
+    "panic_source_location_equivalence": false,
+    "production_activation": false,
+    "retained_original_packages": 26,
+    "retired_original_packages": 0,
+    "whole_worker_native": false
+  },
+  "parent": "8fb3d5061bf340658e500b7bdf239e3948d4255e",
+  "publication": {
+    "activated": false,
+    "actor": "ProfHepta",
+    "branch": "feature/chain-hia-native",
+    "clean": true,
+    "forced": false,
+    "merged": false,
+    "method": "ordinary Git fast-forward with original pre-push hook",
+    "remote_readback": "2fdac8da6ba6264e6e241144d6ef9e585db93a94",
+    "report_sha256": "1123444646462992a46cc8ff65a5802404f13fbed92e0bec226717733e1266e5",
+    "status": "PUBLISHED"
+  },
+  "qualified_implementation_commit": "2fdac8da6ba6264e6e241144d6ef9e585db93a94",
+  "qualified_rust_tree": "fe587bf877c2ef4cde40d7470fce4eea0964fcda",
+  "qualified_tree": "c3578b6e2e1aa7e6ce86a01aae61ba7c7a8bc532",
+  "runtime": {
+    "allocation_failure_equivalence": false,
+    "bridge": {
+      "capacity_pairs": 17,
+      "component_tests": 12,
+      "filesystem_pairs": 35,
+      "groups": 54,
+      "ordinary_requests": 116,
+      "private_observer_refusals": 42
+    },
+    "bridge_result": {
+      "bytes": 182865,
+      "sha256": "3feca6d305d0789b10326213e6bf8ef966f67ca1a2a4c80ac8af8009013f57c6"
+    },
+    "built_profiles": 5,
+    "clean": true,
+    "command_count": 57,
+    "commands": {
+      "bytes": 78976,
+      "sha256": "d8358ad0a9513c214f15f76eb7beedab1d80347231c3dc14c44351f5334dc610"
+    },
+    "commit": "2fdac8da6ba6264e6e241144d6ef9e585db93a94",
+    "decoder_tests": 3,
+    "executed_profiles": 4,
+    "launch_result": {
+      "bytes": 437,
+      "sha256": "36b67656ff73dfff3a6adcf8e71384e06db96388110b4ac9c9c9191959d4b337"
+    },
+    "negative_controls": 10,
+    "original_unknown_future_launch_fenced": true,
+    "original_unknown_retained": true,
+    "paired_branch_cases": 15,
+    "paired_observations": {
+      "bytes": 3271,
+      "sha256": "949ebc89bf50cd4c4059a4429208dd65332ffbf757dec673c345bc8dd23bbc12"
+    },
+    "panic_source_location_equivalence": false,
+    "production_activation": false,
+    "profiles": {
+      "ack-selfhost": {
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 5,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 5,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 5
+        },
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 399,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 399
+        }
+      },
+      "default": {
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 5,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 5,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 5
+        },
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 390,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 390
+        }
+      },
+      "feature-unselected": {
+        "flush_bounded_runtime": {
+          "execution": null,
+          "roster": 5
+        },
+        "private_submit_stdio": {
+          "execution": null,
+          "roster": 5
+        },
+        "trnm-worker-agent": {
+          "execution": null,
+          "roster": 390
+        }
+      },
+      "log-ack-task-lock-selfhost": {
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 5,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 5,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 5
+        },
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 404,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 404
+        }
+      },
+      "log-and-ack-selfhost": {
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 5,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 5,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 5
+        },
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "failed": 0,
+            "passed": 399,
+            "status": "PASS",
+            "timed_out": false
+          },
+          "roster": 399
+        }
+      }
+    },
+    "recovery_admission": {
+      "bytes": 276,
+      "sha256": "0e51170197f32a26b19495eba0d525fb981daacd071588c54a4a82fa7fbc5d89"
+    },
+    "result": {
+      "bytes": 652413,
+      "sha256": "251bc153d13a1c37a817c2b09ef32bdfa6f880935d9aabef761169b06bb4918d"
+    },
+    "source_count": 556,
+    "source_unchanged": true,
+    "sources_after": {
+      "bytes": 98626,
+      "sha256": "b96791a0a9615fb644b559eada6ad99dbd9aabfbf1253e7e2fd63f306c8d8483"
+    },
+    "sources_before": {
+      "bytes": 98626,
+      "sha256": "b96791a0a9615fb644b559eada6ad99dbd9aabfbf1253e7e2fd63f306c8d8483"
+    },
+    "status": "PASS",
+    "unknown_raw": {
+      "bytes": 13994,
+      "sha256": "98e321abe1bb051f1ef1ca01d3b5949d69c60e66089f83318545c71d94950d76"
+    },
+    "wall_seconds": 173.82889833999798,
+    "whole_worker_native": false
+  },
+  "schema": "trnm.worker-log-exact-qualification.v1",
+  "status": "SCOPED_LOG_CONSUMER_PASS"
+}
