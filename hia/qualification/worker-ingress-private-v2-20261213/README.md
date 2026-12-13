@@ -1,3 +1,38 @@
+## Exact 77111384 execution and the I/O error adapter
+
+[Exact integrated summary](77111384-exact-summary.json) records published
+`771113842111d36e4ee2650acf526350b0000e75`, tree
+`2e793426125b7042d18f73faf8d4348ab29d7693`. All native gates, the actual source
+pack, both Cargo graphs, fmt and strict workspace Clippy pass. The live JSON
+and Clippy gates take 97.078597 and 72.467681 seconds. The actual source domains
+contain 9778/9752 active files, with the unchanged 231-path union. The full
+tracked checkout contains 47711 entries / 7800994050 bytes; the actual
+2118-file source pack contains 42423160 bytes.
+
+The summary binds the raw archive retained on the original qualification host:
+6353940 bytes, SHA-256
+`41d41727178fba4871fd0ec1feea48eb1da8c15fb19d01bdde421f94b2014c4f`.
+Its 26327 files / 245699880 raw bytes include every live JSON case and selected
+raw command streams. All archive members were read back and checked there.
+Compiled images, duplicate source/reference checkouts, registry copies and
+Cargo targets remain in their original qualification directories. This archive
+is separate from the earlier standalone [JSON archive receipt](private-live-json-raw-save.json).
+
+The [I/O handoff](private-io-error-r1-handoff.json) retains the first actual
+71d5 portable-v2 gate: 5 Rust tests, 14 commands, 48 complete-owner pairs,
+15 copied-status and 5 actual unrelated-outcome refusals. Standard I/O and
+rustix errno retain distinct concrete types within Anyhow. Independent review
+found no blocking defect. The [raw archive receipt](private-io-error-raw-save.json)
+binds 1843592 bytes, SHA-256
+`ed8fd138b76ab82f02969ac6ab6ed01361693dd80382eec4762c4cca2acd23a5`,
+with complete saved-byte readback.
+
+Public standard-library EOF and zero-write constructors are checked separately;
+the corresponding native syscall failure histories remain unexecuted and false.
+Allocation, backtrace location, clock, panic, poisoning and ordinary Worker
+selection remain open. Two final blank lines in new documentation/test wrapper
+are normalized during integration; post-commit gates bind the actual new bytes.
+
 ## Exact portable binding and new consumer prerequisites
 
 The published `71d5c3a057115b42bc92b647990224406c0378a8`, tree

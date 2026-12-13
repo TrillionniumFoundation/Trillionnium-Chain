@@ -1,0 +1,148 @@
+{
+  "actual_complete_native_outcomes_used": true,
+  "actual_owner_write_zero_or_eof_branches_exercised": false,
+  "actual_unrelated_refusals": 5,
+  "allocator_diagnostic_time_equivalence": false,
+  "backtrace_capture_location_equivalence": false,
+  "base_commit": "71d5c3a057115b42bc92b647990224406c0378a8",
+  "caller_paths_passed_to_adapter": false,
+  "categories": [
+    "RustixIo/2",
+    "RustixIo/21",
+    "RustixIo/22",
+    "RustixIo/36",
+    "RustixIo/40",
+    "StandardIo/17",
+    "StandardIo/20",
+    "StandardIo/36",
+    "StandardIo/65538"
+  ],
+  "command_count": 14,
+  "complete_owner_pairs": 48,
+  "copied_status_refusals": 15,
+  "evidence_root": "/home/agent/chain-90ce-private-io-work/cloud-r1",
+  "execution": {
+    "complete_roster_executed": true,
+    "exit_code": 0,
+    "failed": 0,
+    "failed_names": [],
+    "passed": 5,
+    "status": "PASS",
+    "summary": [
+      [
+        "ok",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "timed_out": false
+  },
+  "genuine_hia_bodies": 11,
+  "genuine_std_rustix_and_anyhow_observations_equal": true,
+  "native_test_roster": [
+    "adapter::tests::complete_original_and_shared_native_io_errors_match_for_all_three_entries",
+    "adapter::tests::genuine_standard_specials_use_original_public_error_representations",
+    "adapter::tests::genuine_std_and_rustix_errno_types_remain_distinct",
+    "adapter::tests::owned_error_types_survive_owner_reuse_and_downcast_by_value",
+    "adapter::tests::unrelated_outcomes_and_unadmitted_status_details_are_refused"
+  ],
+  "original": {
+    "compiled_prefix": {
+      "bytes": 10787,
+      "sha256": "bb5d4e0bf4133e520ff94cd1f4d70cd130c1b19c268e16d69a2232797a1cde67"
+    },
+    "complete_automatic_body_unchanged": true,
+    "complete_manual_body_unchanged": true,
+    "complete_source": {
+      "bytes": 20087,
+      "sha256": "a59c7da0ce65e4ec78c2d412237c7458f48de0f9e8f0e4ed21a8229d0635f350"
+    },
+    "complete_typed_manual_body_unchanged": true,
+    "declarations": {
+      "LOCAL_OWNER": {
+        "bytes": 59,
+        "sha256": "e8b58560863fd78d74926bb1339f523b67aedde49b1367a2234c86a0aa78482b"
+      },
+      "MAX_LOG_BYTES": {
+        "bytes": 45,
+        "sha256": "091b7b99d11331e74316376c510d119215a1b148b854a86e89d4bdb993741395"
+      },
+      "SubmissionRecord_with_derive": {
+        "bytes": 383,
+        "sha256": "9172b80d63fe8edb9c2b0e856f31aa4f653138e843f736eabf501b34fc614f5a"
+      },
+      "append_private_manual_submission": {
+        "bytes": 2065,
+        "sha256": "14c7ec1e2560f669c57e5992a3b9c5805fe4112bf747ec8b88b3d2ab41e8a2d5"
+      },
+      "append_submission": {
+        "bytes": 813,
+        "sha256": "29ed41ed7d2095f4204432471d2e030ef84615335e7b38a33214935accbb5689"
+      },
+      "commitment": {
+        "bytes": 306,
+        "sha256": "03260e10be126564c302aa2b046fe11c3b64fe6a0b4bb46c2afe260a8ed887ed"
+      },
+      "journal_automatic_submission": {
+        "bytes": 5640,
+        "sha256": "8b9bdcb4224c67035af45dea7e8473a18e42d4386515c779a1704b2d902871b0"
+      },
+      "now_ms": {
+        "bytes": 147,
+        "sha256": "51e3cd4aa82c750f98dee2f37147a0fc847fcd5adc76c26a2f4cbfd419883805"
+      },
+      "workflow_templates": {
+        "bytes": 834,
+        "sha256": "ddc1c03d683a581b10f2c18fce6177a7b11ccbd870b5bfa6cbff1f561eafaeba"
+      }
+    },
+    "one_original_LOCAL_OWNER": true,
+    "original_business_body_instrumented": false,
+    "removed_observation_transport": true,
+    "removed_unused_observation_imports": 2
+  },
+  "panic_poisoning_clock_equivalence": false,
+  "patch": {
+    "bytes": 55500,
+    "sha256": "fb26e36887703317b1f399b34fa4f7dcbf27be32b0d0fd26ef523098f76a331c"
+  },
+  "portable_package_schema": "trnm.worker-private-owner-rust-bridge.v2",
+  "production_activation": false,
+  "ptrace_invoked": false,
+  "rust_runtime_dependencies": [
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+  ],
+  "schema": "trnm.worker-private-owner-io-error-bridge.v1",
+  "source_files": {
+    "hia/platform/worker_private_owner_io_error_bridge/README.md": {
+      "bytes": 6187,
+      "sha256": "0fae3600bf68e1f9fa09dad5d0f9111f1314b639f8f03961e916c959ba0396ca"
+    },
+    "hia/platform/worker_private_owner_io_error_bridge/adapter.rs": {
+      "bytes": 3129,
+      "sha256": "f27798b9aeb26bdfd6ec8d9391ba76fc4ea3674140cca036616411c7f8e0c509"
+    },
+    "hia/platform/worker_private_owner_io_error_bridge/adapter_tests.rs": {
+      "bytes": 20852,
+      "sha256": "e7dfb144764f4c0bb19d6477127c431e5d6f78b96556dfaef196091037033e9c"
+    },
+    "hia/platform/worker_private_owner_io_error_bridge/qualify.py": {
+      "bytes": 21694,
+      "sha256": "fe9eb4191225318dbc6e47aea6630a94c01b698cbf571eb9e5bfdd5dc5d8e39b"
+    },
+    "hia/tests/test_worker_private_owner_io_error_bridge.py": {
+      "bytes": 1119,
+      "sha256": "b881d892c3fb210ab6526fd1c85b8866c56da4dbb5b8e694a90ad51ad06054ae"
+    }
+  },
+  "source_root": "/home/agent/chain-90ce-private-io-local",
+  "source_unchanged": true,
+  "status": "PASS",
+  "strict_clippy": true,
+  "worker_consumer_selected": false
+}

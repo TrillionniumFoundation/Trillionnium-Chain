@@ -10164,7 +10164,7 @@
       "id": "platform/worker-private-automatic-diagnostics-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Explicit v2 preserves the first complete SubmissionRecord decoder diagnostic and decoded unexpected string from one immutable snapshot without reparsing the journal. The filesystem owner and owned diagnostic release use one shared private mutex, File image and statx cache across automatic v1/v2 and raw/typed manual APIs. Complete static packaging and a safe Rust prerequisite retain borrowed requests, move-only diagnostics and exact Rust final-image bindings. A separate live-owner adapter reconstructs genuine Serde/Anyhow JSON errors from the owned diagnostic and retains explicit exclusions for other errors. Separate actual candidate and frozen-reference source domains preserve the original 109/138/167 manifests, their 231-path union, sixteen raw-main gates and the complete original main; this stage accepts only an identity inverse. Ordinary Worker private selection is refused. The denied original named-inode observation gate remains OPEN; full typed Worker integration, allocation/panic/unwind/clock/poisoning equivalence, production selection and retirement are not accepted.",
+      "scope": "Explicit v2 preserves the first complete SubmissionRecord decoder diagnostic and decoded unexpected string from one immutable snapshot without reparsing the journal. The filesystem owner and owned diagnostic release use one shared private mutex, File image and statx cache across automatic v1/v2 and raw/typed manual APIs. Complete static packaging and a safe Rust prerequisite retain borrowed requests, move-only diagnostics and exact Rust final-image bindings. A separate live-owner adapter reconstructs genuine Serde/Anyhow JSON errors from the owned diagnostic and retains explicit exclusions for other errors. A separate normal I/O adapter preserves genuine std::io::Error and rustix::io::Errno types across all three complete owner entries; native zero-write/truncated-tail execution, allocation and backtrace timing remain unqualified. Separate actual candidate and frozen-reference source domains preserve the original 109/138/167 manifests, their 231-path union, sixteen raw-main gates and the complete original main; this stage accepts only an identity inverse. Ordinary Worker private selection is refused. The denied original named-inode observation gate remains OPEN; full typed Worker integration, allocation/panic/unwind/clock/poisoning equivalence, production selection and retirement are not accepted.",
       "sources": [
         "hia/platform/worker_private_automatic_submission_v2/replay_v2.hepta",
         "hia/platform/worker_private_automatic_submission_v2/owner_emitter.hepta"
@@ -10205,7 +10205,11 @@
         "hia/platform/worker_private_owner_error_bridge/adapter.rs",
         "hia/platform/worker_private_owner_error_bridge/adapter_tests.rs",
         "hia/platform/worker_private_owner_error_bridge/qualify.py",
-        "hia/tests/test_worker_private_owner_error_bridge.py"
+        "hia/tests/test_worker_private_owner_error_bridge.py",
+        "hia/platform/worker_private_owner_io_error_bridge/adapter.rs",
+        "hia/platform/worker_private_owner_io_error_bridge/adapter_tests.rs",
+        "hia/platform/worker_private_owner_io_error_bridge/qualify.py",
+        "hia/tests/test_worker_private_owner_io_error_bridge.py"
       ]
     },
     {

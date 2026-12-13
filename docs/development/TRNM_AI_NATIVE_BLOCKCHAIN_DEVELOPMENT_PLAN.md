@@ -1,3 +1,24 @@
+## 2026-12-13 — 完整 owner 的真实 I/O 错误类型继续接入
+
+精确 `771113842111d36e4ee2650acf526350b0000e75` 已通过全局原始源码、Markdown、PQ、
+36项双域／CI／登记及43项来源回归并正常推送。实际bridge8项Rust、live JSON10项Rust／
+17298对真实错误、双域完整复现及禁止进程读回全部通过。双域实际9778／9752文件，
+旧231路径并集不变。源码包2118文件／42423160字节；fmt和strict workspace Clippy通过，
+后者72.467681秒／原240秒。完整跟踪来源前后47711文件／7800994050字节一致。
+
+新增[真正I/O错误适配](../../hia/platform/worker_private_owner_io_error_bridge/README.md)：
+完整raw、typed、automatic三入口分别还原真正std::io::Error或rustix::io::Errno，保持原
+Anyhow链与owned downcast，不把同errno／显示文本当成同类型。原71d5基线首次整门5项
+实际Rust测试、14命令／45.39秒通过；16场景×3入口=48对完整操作及文件效果一致，
+9类category/errno、15项复制status拒绝、5项实际无关outcome拒绝、11个完整HIA代码体
+和strict Clippy通过。独立审查无阻塞。EOF／WriteZero／NUL真实公共构造单独验证；
+前两种native syscall失败分支没有执行，明确false，不计入48对。两处新文件末尾空行
+在整合时规范，实际整合来源另做精确门。allocation、诊断时机、回溯位置、panic／poison／
+clock与普通Worker接线仍OPEN。原冻结main、Cargo、三份manifest和原型字节不变。
+
+本批精确来源和原始记录见[资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+全局26原Rust包、0退役、九门OPEN不变；局部错误类型等价不替代完整节点验收。
+
 ## 2026-12-13 — 完整原生 owner 的真实 JSON 错误适配与双源码域迁移
 
 已正常快进发布 `eddc71ef` 与 `71d5c3a0`。后者在精确 commit/tree 上实际执行完整安全桥：

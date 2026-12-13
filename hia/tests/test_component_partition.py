@@ -759,6 +759,7 @@ class ComponentPartitions(unittest.TestCase):
             ("test_worker_private_consumer_source_v2", 24, "HIA_PRIVATE_SOURCE_V2_EVIDENCE", "private-source-v2"),
             ("test_worker_private_consumer_source_v2_qualification", 1, "HIA_PRIVATE_SOURCE_V2_EVIDENCE", "private-source-v2"),
             ("test_worker_private_owner_error_bridge", 1, "HIA_WORKER_PRIVATE_OWNER_ERROR_BRIDGE_EVIDENCE", "private-owner-error-bridge"),
+            ("test_worker_private_owner_io_error_bridge", 1, "HIA_WORKER_PRIVATE_OWNER_IO_ERROR_BRIDGE_EVIDENCE", "private-owner-io-error-bridge"),
             ("test_worker_ingress_flush_update", 2, "TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE", "worker-ingress-flush-update"),
             ("test_worker_suite", 5, "HIA_WORKER_SUITE_EVIDENCE", "worker-suite-processes"),
         )
@@ -1116,6 +1117,7 @@ class ComponentPartitions(unittest.TestCase):
             '          HIA_PRIVATE_OWNER_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-bridge\n'
             '          HIA_PRIVATE_SOURCE_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/private-source-v2\n'
             '          HIA_WORKER_PRIVATE_OWNER_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-error-bridge\n'
+            '          HIA_WORKER_PRIVATE_OWNER_IO_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-io-error-bridge\n'
             '          TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update\n'
             '          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes\n'
         )
