@@ -764,6 +764,8 @@ class ComponentPartitions(unittest.TestCase):
             ("test_worker_private_owner_io_error_bridge", 1, "HIA_WORKER_PRIVATE_OWNER_IO_ERROR_BRIDGE_EVIDENCE", "private-owner-io-error-bridge"),
             ("test_worker_private_owner_domain_error_bridge", 1, "HIA_WORKER_PRIVATE_OWNER_DOMAIN_ERROR_BRIDGE_EVIDENCE", "private-owner-domain-error-bridge"),
             ("test_worker_private_resource_custody_v3", 1, "HIA_WORKER_PRIVATE_RESOURCE_CUSTODY_V3_EVIDENCE", "private-resource-custody-v3"),
+            ("test_worker_private_automatic_continuation_v3", 1, "HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V3_EVIDENCE", "private-automatic-continuation-v3"),
+            ("test_worker_private_pending_error_bridge", 1, "HIA_WORKER_PRIVATE_PENDING_ERROR_BRIDGE_EVIDENCE", "private-pending-error-bridge"),
             ("test_worker_ingress_flush_update", 2, "TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE", "worker-ingress-flush-update"),
             ("test_worker_suite", 5, "HIA_WORKER_SUITE_EVIDENCE", "worker-suite-processes"),
         )
@@ -1125,6 +1127,8 @@ class ComponentPartitions(unittest.TestCase):
             '          HIA_WORKER_PRIVATE_OWNER_IO_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-io-error-bridge\n'
             '          HIA_WORKER_PRIVATE_OWNER_DOMAIN_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-domain-error-bridge\n'
             '          HIA_WORKER_PRIVATE_RESOURCE_CUSTODY_V3_EVIDENCE: ${{ runner.temp }}/hia-observations/private-resource-custody-v3\n'
+            '          HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V3_EVIDENCE: ${{ runner.temp }}/hia-observations/private-automatic-continuation-v3\n'
+            '          HIA_WORKER_PRIVATE_PENDING_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-pending-error-bridge\n'
             '          TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update\n'
             '          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes\n'
         )

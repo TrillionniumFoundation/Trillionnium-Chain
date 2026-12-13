@@ -1,3 +1,58 @@
+## Automatic continuation v3 and live borrowed error qualification
+
+[Automatic source manifest](automatic-continuation-v3-source-handoff.json) and
+[source readback](automatic-continuation-v3-source-readback.json) bind fifteen
+actual source files and three explicit dependencies. The integrated mapper has
+the required d55def49 source identity. Repository files use normal non-executable
+Git modes; the source handoff retains its original filesystem modes.
+
+The [standalone automatic result](automatic-continuation-v3-standalone-summary.json)
+is PASS: one wrapper in 41.180 seconds, 26 complete original/native pairs in
+52 fresh processes, actual File/flock/guard and clock/unwind observations,
+full chain Debug, ten ownership compile refusals and C11/C++17 fifteen-control
+clients. All 388 source inputs remain unchanged. Its native image contains
+1390760 bytes, SHA-256
+a429402ccb25edc317d48abd300a05bd995711c67ddefedb07b60e29b21e37bc.
+
+The [standalone live factory result](pending-error-v3-standalone-result.json)
+is a complete 30064-byte result read back from the actual r3 gate. Its 21 actual
+commands and 21 Rust tests pass, including 17992 whole-function error pairs,
+three live mapping histories, 28 diagnostic and sixteen status refusals, five
+ownership compile refusals, all eleven complete HIA text bodies and strict
+Clippy. The complete original JSON corpus has 24750 rows; 17298 are actual
+JSON pairs and 7452 are explicit exclusions. Additional pairs comprise
+650 UTF-8, sixteen automatic I/O and 28 automatic literal-domain histories.
+Its native artifact equals the independently qualified automatic image.
+The original [r1 failure](private-pending-error-r1-failure.json) and
+[r2 Clippy failure](private-pending-error-r2-clippy-failure.json) remain FAIL.
+The latter passed all 21 runtime tests but failed producer Clippy.
+
+These standalone gates used the actual fe3 baseline plus exact authored inputs;
+they are not labeled as qualifications of a later integrated Git tree. Complete
+raw trees remain at their original host locations. Final integrated source
+qualification is separate. The error wrapper's default temporary output now
+survives both success and failure, as the explicit CI output already did.
+Integration also normalizes one extra final blank line in the new automatic
+qualifier; the standalone source handoff continues to identify its original bytes.
+
+[Main-split r4](main-split-r4-failed-summary.json) remains FAIL after 795.467
+seconds, despite both complete 390+5+5 Worker rosters, formatting and strict
+Clippy passing with unchanged source intervals. The new harness expected the
+wrong old-guard diagnostic. Its [actual stderr](main-split-r4-tasklock.stderr.raw)
+shows the unchanged TaskLock guard rejecting 70047 bytes against required 70819
+with exit 101. The new predicate now requires exactly that diagnostic and both
+fixed lengths. The [bounded actual refusal readback](main-split-tasklock-refusal-readback.json)
+passes and rejects four altered/unrelated diagnostics; it does not relabel the
+original complete gate as PASS. A fresh complete final-source gate is required.
+
+The [bc88 global result](bc88d109-global-summary.json) passes complete raw-source,
+repository, PQ, 42 source/CI/inventory and 43 source-integrity checks. It does not
+claim an executed complete split or a native runtime gate on that commit.
+Current integration retains all nine global OPEN gates, all 26 original Rust
+packages, no retirement and no production selection. Legacy entry mixing,
+complete raw/typed resumption, arbitrary allocation/cleanup, the earlier full
+Worker lock-deadline failure and original denied inode observation remain open.
+
 ## Exact a6776ccc execution and stronger JSON-chain regression
 
 [Exact integrated summary](a6776ccc-exact-summary.json) binds published

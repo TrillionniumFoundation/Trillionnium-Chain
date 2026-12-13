@@ -1,3 +1,45 @@
+## 2026-12-13 — 完整自动提交续体与持锁真实错误工厂
+
+新增[自动续体 v3](../../hia/platform/worker_private_automatic_continuation_v3/README.md)与
+[真实借用错误工厂](../../hia/platform/worker_private_pending_error_bridge/README.md)，整合二十个
+实际作者文件及各自完整 CI wrapper。请求校验和 parent 创建保持在 Rust custodian 初始化前；
+真实 Rust guard 先于 native context／File 获取。retained 分支零次 clock，新记录先执行原
+HIA replay／commitment，持有同一 File／context 后暂停，直接调用一次原 Rust u128 时钟，
+再恢复原 HIA record／append／fsync。错误工厂在真实 Pending 借用期间构造真正的 Rust 错误，
+随后先释放 native 资源，再由真实 Rust guard 析构自然产生 poisoning。
+
+独立自动续体整门一项 wrapper 41.180 秒通过：26 对完整原函数／原生操作、52 个新进程，
+逐层 chain Debug、panic hook 中 File／flock／guard、实际时钟与三种共享 guard followup，
+十项真实所有权编译拒绝、C11／C++17 各十五项 ABI 控制及 strict Clippy／fmt 全过。
+388 个来源前后一致，native image 为 1390760 字节，SHA256
+`a429402ccb25edc317d48abd300a05bd995711c67ddefedb07b60e29b21e37bc`。
+这些 raw／typed poison followup 使用资源前置接口；完整 raw／typed v3 操作仍单独实现。
+
+独立错误工厂 r3 完整门 21 命令／21 项 Rust 测试通过，414 来源不变，实际 17992 对完整操作：
+17298 JSON、650 UTF-8、16 automatic I/O、28 literal-domain。JSON corpus 的 24750 行全部
+记账，7452 行明确排除；三项实际 mapping 生命周期、28＋16 复制诊断／状态拒绝、五项
+借用释放／Send／Sync／Clone／伪造编译拒绝、11 个完整 HIA text、strict Clippy／fmt 均过。
+UTF-8 直接使用同次持有的真实 history，不再分配合成位置 buffer；原 Serde factory 保持
+原字节，具体 Result::context 保留逐层 Debug。r1 的链差异／poison 连带 FAIL 与 r2 的
+producer Clippy FAIL 均保留，不能将 r2 的 21 项通过冒充整门通过。上述两个独立资格均为
+fe3 基线加精确作者文件，本次最终整合提交另做完整门，见[资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+可逆拆分 r4 的 reference／candidate 各完整 390＋5＋5、fmt／strict Clippy 全通过，来源
+9787／9788 不变，795.467 秒原总门仍 FAIL：新验收脚本误预期旧 TaskLock 的 SHA 诊断，
+实际旧守卫先以 byte-count／left 70047／right 70819、exit 101 拒绝。此次只修正新脚本的
+精确期望并保留原 stderr 身份；未修改旧守卫。有限实际原 build-script 复验及四项错误
+诊断拒绝通过，原总门仍保留 FAIL。修正后的最终整合提交执行新的完整双源码域门。
+`bc88d1098f61700abe1113687f3bf6b5484e9ffe` 的完整来源、仓库、PQ、42 项源码／CI／库存、
+43 项来源回归已通过；它尚不单独声称完整拆分资格。
+
+整合再次实际重建 371 输入桥，原 1381714 字节 archive 完全相同；42 项登记与源码回归
+通过，CI 仍为 37 组和 Worker 20 分钟，workflow 为 489919 字节。默认无 env 的 Pending
+wrapper 改为保留临时目录，成功和失败均留下实际证据。新增 HIA 构造器仅构造平台 ISA，
+业务运算继续由原独立绑定的 HIA 执行，不将构造器算作新增业务内核。
+当前 558 kernels／188 foundations／993 HIA，26 原 Rust 包保留、0 退役、九门 OPEN。
+旧 v1／v2 custodian bypass、任意 allocator／cleanup、完整 raw／typed、普通 Worker
+private 选择、旧完整 Worker 500ms 失败和原 denied inode 门均未接受退役或生产结论。
+
 ## 2026-12-13 — 真实可逆入口拆分与 JSON 错误链修正
 
 已正常发布 `a6776cccf44c709e41fb8add417655aa03e87800`。该精确提交的完整全局门和

@@ -100,10 +100,17 @@ def qualify(output, target, role):
             refused = commands.run("unchanged-native-profile-refuses-actual-split",
                 retained.cargo_argv(cargo, target, "selfhost"), env=selected,
                 cwd=retained.WORKSPACE, succeeds=False)
-            c.require(refused.returncode != 0 and
-                      b"native Worker task-lock source/artifact identity differs" in refused.stderr,
+            c.require(refused.returncode == 101 and
+                      b"native Worker task-lock byte count differs" in refused.stderr and
+                      ("left: " + str(c.CANDIDATE_MAIN["bytes"])).encode() in refused.stderr and
+                      ("right: " + str(c.original.MAIN_IDENTITY["bytes"])).encode() in refused.stderr,
                       "The old selected native profile did not refuse the actual changed source")
             result["unchanged_native_profile_refuses_candidate"] = True
+            result["unchanged_native_profile_refusal"] = {
+                "exit_code": refused.returncode, "diagnostic": "native Worker task-lock byte count differs",
+                "actual_candidate_bytes": c.CANDIDATE_MAIN["bytes"],
+                "original_required_bytes": c.original.MAIN_IDENTITY["bytes"],
+                "raw_stderr": c.identity(refused.stderr)}
         registry_after = registry_inputs(metadata, lock, registry)
         c.save(output / "registry-after.json", registry_after)
         c.require(registry_before == registry_after, "Actual locked crate sources changed")

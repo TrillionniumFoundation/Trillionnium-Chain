@@ -1,0 +1,147 @@
+   Compiling typenum v1.20.1
+   Compiling trnm-worker-agent v0.1.0 (/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-worker-agent)
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling trnm-worker-task-state-boundary v0.1.0 (/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-worker-task-state-boundary)
+error: failed to run custom build command for `trnm-worker-task-state-boundary v0.1.0 (/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-worker-task-state-boundary)`
+
+Caused by:
+  process didn't exit successfully: `/home/qian-qi/chain-90ce-work/main-split-v2/targets-r4/candidate/debug/build/trnm-worker-task-state-boundary-93bd82f67ec8c112/build-script-build` (exit status: 101)
+  --- stdout
+  cargo::rustc-check-cfg=cfg(worker_task_state_hia)
+  cargo::rerun-if-env-changed=TRNM_WORKER_TASK_STATE_PROFILE
+  cargo::rerun-if-changed=build.rs
+  cargo::rerun-if-changed=../../../hia/src/worker_agent/task_state_advance.hepta
+  cargo::rerun-if-changed=native/selfhost.hex
+  cargo::rustc-check-cfg=cfg(worker_payload_digest_hia)
+  cargo::rerun-if-env-changed=TRNM_WORKER_PAYLOAD_DIGEST_PROFILE
+  cargo::rerun-if-changed=../../../hia/src/worker_agent/execute_payload_digest.hepta
+  cargo::rerun-if-changed=../../../hia/src/crypto/sha256_stream.hepta
+  cargo::rerun-if-changed=native/payload_selfhost.hex
+  cargo::rerun-if-changed=../../../hia/toolchain.lock.json
+  cargo::rustc-check-cfg=cfg(worker_task_lock_hia)
+  cargo::rerun-if-env-changed=TRNM_WORKER_TASK_LOCK_PROFILE
+  cargo::rerun-if-changed=task_lock_build.rs
+  cargo::rerun-if-changed=native/task_lock_source.json
+  cargo::rerun-if-changed=native/task_lock_binding.rs
+  cargo::rerun-if-changed=native/task_lock_selfhost.hex
+  cargo::rerun-if-changed=native/task_lock_sections.ld
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/PROJECT_BOUNDARY.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/PROJECT_ID
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/config/portability-inventory-v1.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/components.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/bench/main_build.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/build.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/elf_object_storage.md
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/elf_object_storage.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/qualification_preflight.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_append/contract.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/README.md
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/abi.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/adapter_linux_x64.S
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/authoring/generate_emitter.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/build.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/contract.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/emitter.hepta
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/observe.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/original.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_file/worker_journal_file.h
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/README.md
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/abi.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/adapter_linux_x64.S
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/authoring/generate_emitter.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/authoring/path_parts_source.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/build.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/contract.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/emitter.hepta
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/observe.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/original.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/rust_reference.rs
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_lock/worker_journal_lock.h
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_next_task/contract.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_next_task/state_parser.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_read/contract.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_journal_write/contract.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_pipe_drain/contract.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_pipe_drain/original.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_proc_identity/authoring/generate_emitter.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_proc_identity/build.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_subreaper_install/original.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/README.md
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/abi.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/adapter_linux_x64.S
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/authoring/generate_emitter.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/authoring/generate_path.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/authoring/path_helpers.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/build.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/cases.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/contract.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/emitter.hepta
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/observe.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/original.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/owned.map
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/owner_sections.ld
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/qualification/reuse_client.c
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/qualify.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/rust_reference.rs
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/static_build.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/value_qualification.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/platform/worker_task_lock/worker_task_lock.h
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/qualification/compiler-binding.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/src/bench/text.hepta
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/src/codec/json_primitives.hepta
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/src/crypto/sha256_stream.hepta
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/src/worker_agent/task_lock_path.hepta
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/tests/native_support.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/tests/original_locked_graph.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/tests/test_elf_object_storage.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/tests/test_worker_task_lock.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/toolchain.lock.json
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/tools/generate_worker_automatic_submission_replay.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/tools/generate_worker_commitment_hash.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/tools/ml_dsa_original.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/hia/tools/toolchain.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/rust-toolchain.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/scripts/ci/project_boundary.py
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/scripts/project-preflight.sh
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/Cargo.lock
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-audit-events/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-bench/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-checkpoint-store/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-checkpoint-types/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-control-plane/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-crypto-primitives/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-data-availability/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-escrow-vault/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-executor/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-governance-guard/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-mempool/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-mvcc-fee/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-oracle/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-peer-lease/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-pon-node/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-protocol/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-release-bundle/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-research-protocol/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-service-settlement/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-state-import/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-task-kernel/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-transport/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-types/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-verification-profiles/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-worker-agent/Cargo.toml
+  cargo::rerun-if-changed=/home/qian-qi/chain-90ce-work/main-split-v2/qualification-r4/candidate-checkout/trillionnium/crates/trnm-worker-agent/src/main.rs
+
+  --- stderr
+
+  thread 'main' (3900031) panicked at crates/trnm-worker-task-state-boundary/task_lock_build.rs:102:5:
+  assertion `left == right` failed: native Worker task-lock byte count differs
+    left: 70047
+   right: 70819
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

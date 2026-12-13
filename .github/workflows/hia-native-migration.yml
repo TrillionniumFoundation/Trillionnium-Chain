@@ -88,8 +88,6 @@ jobs:
           path: ${{ runner.temp }}/hia-source-observations/
           if-no-files-found: error
           retention-days: 30
-  # Independent native corpus, physical OS/storage and original-executor jobs
-  # retain 20-minute limits, exact source/compiler bindings and service limits.
   native-components:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -1877,6 +1875,8 @@ jobs:
           HIA_WORKER_PRIVATE_OWNER_IO_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-io-error-bridge
           HIA_WORKER_PRIVATE_OWNER_DOMAIN_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-owner-domain-error-bridge
           HIA_WORKER_PRIVATE_RESOURCE_CUSTODY_V3_EVIDENCE: ${{ runner.temp }}/hia-observations/private-resource-custody-v3
+          HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V3_EVIDENCE: ${{ runner.temp }}/hia-observations/private-automatic-continuation-v3
+          HIA_WORKER_PRIVATE_PENDING_ERROR_BRIDGE_EVIDENCE: ${{ runner.temp }}/hia-observations/private-pending-error-bridge
           TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
@@ -2897,7 +2897,6 @@ jobs:
             ${{ runner.temp }}/hia-research-state-observations/
           if-no-files-found: error
           retention-days: 30
-  # Standalone actual-original PQ qualifiers stay outside unittest discovery.
   native-release-pq:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
