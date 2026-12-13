@@ -1,3 +1,46 @@
+## 2026-12-13 — 普通 Worker 入口接线、完整源码包与私有提交共享静态库
+
+已发布 `cc7cbf3f`、`ffeeae9a`、`d2de7e45` 三个增量，分别保留既有 CI 组的成功／失败观察、
+接入真正 HIA ingress 更新与自动提交 v2 诊断所有权、补齐分布式 Worker 源码包。
+完整静态 owner 的新实现已整合为 `384eae91288214a649e5d92f13d5d232560f858d`。
+具体版本、真实通过／失败边界与原始收据见
+[本批资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+普通 Worker 的显式 ingress selfhost profile 在原 snapshot 与 CAS 之间执行完整 22 字段
+HIA 更新；未选择配置保留原 1068 字节循环，不使用运行时失败回退。最终 Worker 与测试 ELF
+均核对全部 117106 字节 HIA text。精确 `ffeeae9` 纯组件整门两项通过，含 4105 对原版比较、
+1285 次真实 HIA 编码、12223／2708／1032 项控制及八个十万记录／64 MiB 大边界。
+四配置构建／发现／ELF 门通过，unit roster 为 390／390／396／410，集成各 5＋5，
+原 383 项 unit 完整保留；这份构建证据不计作四配置完整执行通过。
+原执行器的实际 flush 测试仍在 ingress 之前因 procfs thread-children ENOENT 失败，失败保留；
+完整 Worker runtime 继续在独立、真实 procfs 与可写临时目录的环境按原测试和原限额验收。
+
+自动 v2 owner 从同次失败复制不可变 owned mapping，显式释放在 munmap 成功后清空所有权字，
+失败时保留；与原 automatic v1、raw manual、typed manual 共用唯一 mutex／File／statx cache。
+精确源的 allowed-scope 485 对观察、81 个完整诊断 payload、四配置 lifetime 与 reuse 均通过。
+单独完整六项 owner 门仍因原 named-inode 的 PTRACE_SEIZE EPERM 保持 OPEN；不换机重试该操作。
+
+新共享静态库由 16 个真实对象组成，含 11 个完整 HIA 代码体和六个原公共入口；仅在静态副本
+重命名两个内部时钟符号，与冻结 Ack 实际局部链接通过，原指令／常量／重定位不变。
+可复现 archive 为 1381714 字节；C11／C++17 的 O0／O2 共八对静态／动态消费者、24 次复用序列、
+owned 诊断生命周期和释放通过。八个最终 ELF 完整核对 11 个代码体，三项拒绝控制通过，
+360 项输入在整合后逐项相同。此项闭合静态包装前提，不宣称普通 Worker 私有提交已切换。
+typed manual 入口所在 main.rs 被既有 TaskLock109／Ack138／Log167 来源清单逐字节绑定；
+下一步先完成真实类型／错误／所有权桥，再做显式版本迁移，保留冻结来源及原错误语义。
+
+分布式清单 1978→1992，旧行零删除且逐字不变；真实 include_bytes 提取 37108540 字节无.git
+源码包后构建组合 Worker，并与包内原生对象完整对照，41 项控制通过。
+精确 `d2de7e4` 整门在 AI395 实际 17.89 秒通过；此前云端 SIGKILL 与首次远端缺少固定 rustc
+环境的失败独立保留，不修改测试或延长限时。
+同一精确提交完整 Cargo 图、lock、格式、全 workspace all-target/all-feature strict Clippy、
+原始源码前后及 Markdown 检查通过；242 项 PQ／项目边界／来源完整性／仓库回归通过。
+hosted CI 仍须看自己的实际终态，不能用本地证据宣称远端工作流成功。
+
+全局实际仍为 558 kernels／188 foundations／991 HIA，26 个原 Rust 包保留、0 退役、九门 OPEN。
+allocation／panic／poisoning／unwind 与原 source location、完整 Node、跨目标、模型闭环、
+共识研究和原服务预算尚未接受。`old_stack_can_be_removed` 与 `whole_chain_native` 均为 false。
+继续正常快进发布已完成部分，本文件仍是唯一开发计划。
+
 ## 2026-12-12 — 入口完整类型更新与自动提交原始诊断继续原生化
 
 已发布的2fdac8da6ba6264e6e241144d6ef9e585db93a94在独立Linux工作树完成真实
