@@ -1,0 +1,9 @@
+{
+  "host_alias": "desktop",
+  "scope": "R2 host only, no thermal/isolation claim",
+  "machine": "x86_64",
+  "kernel_release": "7.0.0-43-generic",
+  "cpu_model": "Intel(R) Xeon(R) CPU E5-2673 v3 @ 2.40GHz",
+  "logical_cpu_count": 48,
+  "affinity_count": 48
+}

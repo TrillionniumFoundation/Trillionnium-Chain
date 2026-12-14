@@ -1,0 +1,1308 @@
+{
+  "schema": "trnm-bep52-complete-release-independent-summary-v1",
+  "base_commit": "c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685",
+  "raw_stdout": {
+    "bytes": 53643,
+    "sha256": "c84fdfebd0e913fa1f41e5b527e1667cfcb65ef4adb9b5fc5bfa6f0cff47e4f1"
+  },
+  "source_observation_schema": "trnm-bep52-complete-release-observation-v2",
+  "observation_rows": 27,
+  "cases": 9,
+  "member_fetch_calls": 243,
+  "complete_readbacks": 27,
+  "tcp_connections": 81,
+  "groups": [
+    {
+      "window": 1,
+      "mode": "cold-sqlite",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 1.802156564,
+        "median": 1.805916731,
+        "max": 1.912177233
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 2.6155395598543127,
+        "median": 2.769438431192129,
+        "max": 2.7752168142724463
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 1639907554,
+        "median": 1647335854,
+        "max": 1757905918
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 154271315,
+        "median": 154820710,
+        "max": 166009177
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 5251577,
+        "median": 5251577,
+        "max": 5251577
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 6799,
+        "median": 6799,
+        "max": 6799
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 1048576,
+        "median": 1048576,
+        "max": 1048576
+      },
+      "source_chunk_loads": {
+        "n": 3,
+        "min": 28,
+        "median": 28,
+        "max": 28
+      },
+      "source_reserved_read_bytes": {
+        "n": 3,
+        "min": 234881024,
+        "median": 234881024,
+        "max": 234881024
+      },
+      "source_reserved_hash_bytes": {
+        "n": 3,
+        "min": 261185514,
+        "median": 261185514,
+        "max": 261185514
+      },
+      "source_thread_cpu_ns": {
+        "n": 3,
+        "min": 402926287,
+        "median": 426273075,
+        "max": 497056046
+      },
+      "manifest_wire_bytes": {
+        "n": 3,
+        "min": 2610,
+        "median": 2610,
+        "max": 2610
+      },
+      "cas_key_charge_bytes": {
+        "n": 3,
+        "min": 736,
+        "median": 736,
+        "max": 736
+      },
+      "cache_files_apparent_bytes": {
+        "n": 3,
+        "min": 5324904,
+        "median": 5324904,
+        "max": 5324904
+      },
+      "cache_files_allocated_bytes": {
+        "n": 3,
+        "min": 5328896,
+        "median": 5328896,
+        "max": 5332992
+      },
+      "consumer_phase_ns": {
+        "n": 3,
+        "min": 1877022687,
+        "median": 1879013428,
+        "max": 1987311700
+      },
+      "independent_compare_ns": {
+        "n": 3,
+        "min": 73037406,
+        "median": 74810965,
+        "max": 75074618
+      },
+      "source_join_wait_ns": {
+        "n": 3,
+        "min": 2474,
+        "median": 2588,
+        "max": 3415
+      },
+      "cache_file_snapshot_ns": {
+        "n": 3,
+        "min": 25348,
+        "median": 31566,
+        "max": 32531
+      },
+      "case_fixture_ns": {
+        "n": 3,
+        "min": 576673049,
+        "median": 641522601,
+        "max": 654985190
+      },
+      "case_mapping_ns": {
+        "n": 3,
+        "min": 137237353,
+        "median": 154144474,
+        "max": 162017485
+      },
+      "case_setup_ns": {
+        "n": 3,
+        "min": 29978155,
+        "median": 30776534,
+        "max": 32479809
+      },
+      "case_cumulative_ns": {
+        "n": 3,
+        "min": 2645692521,
+        "median": 2702013984,
+        "max": 2815459621
+      }
+    },
+    {
+      "window": 1,
+      "mode": "warm-live",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.358962526,
+        "median": 0.384001768,
+        "max": 0.432043241
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 11.576098695093942,
+        "median": 13.024354612774225,
+        "max": 13.93286161119854
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 235724897,
+        "median": 253542933,
+        "max": 279068513
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 123237629,
+        "median": 130458835,
+        "max": 152974728
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "manifest_wire_bytes": {
+        "n": 3,
+        "min": 2610,
+        "median": 2610,
+        "max": 2610
+      },
+      "cas_key_charge_bytes": {
+        "n": 3,
+        "min": 736,
+        "median": 736,
+        "max": 736
+      },
+      "cache_files_apparent_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "cache_files_allocated_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5316608
+      },
+      "consumer_phase_ns": {
+        "n": 3,
+        "min": 428918041,
+        "median": 457545200,
+        "max": 523828844
+      },
+      "independent_compare_ns": {
+        "n": 3,
+        "min": 69910786,
+        "median": 73496759,
+        "max": 91739602
+      },
+      "source_join_wait_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cache_file_snapshot_ns": {
+        "n": 3,
+        "min": 21574,
+        "median": 21627,
+        "max": 21676
+      },
+      "case_fixture_ns": {
+        "n": 3,
+        "min": 576673049,
+        "median": 641522601,
+        "max": 654985190
+      },
+      "case_mapping_ns": {
+        "n": 3,
+        "min": 137237353,
+        "median": 154144474,
+        "max": 162017485
+      },
+      "case_setup_ns": {
+        "n": 3,
+        "min": 29978155,
+        "median": 30776534,
+        "max": 32479809
+      },
+      "case_cumulative_ns": {
+        "n": 3,
+        "min": 3074719180,
+        "median": 3225944653,
+        "max": 3273105398
+      }
+    },
+    {
+      "window": 1,
+      "mode": "warm-reopened",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.337049783,
+        "median": 0.338514878,
+        "max": 0.377894882
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 13.234831792096772,
+        "median": 14.774461990897361,
+        "max": 14.838683929264711
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 216879841,
+        "median": 219486338,
+        "max": 242305620
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 117563445,
+        "median": 121635037,
+        "max": 135589262
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 5909981,
+        "median": 7258271,
+        "max": 7841269
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "manifest_wire_bytes": {
+        "n": 3,
+        "min": 2610,
+        "median": 2610,
+        "max": 2610
+      },
+      "cas_key_charge_bytes": {
+        "n": 3,
+        "min": 736,
+        "median": 736,
+        "max": 736
+      },
+      "cache_files_apparent_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "cache_files_allocated_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5316608
+      },
+      "consumer_phase_ns": {
+        "n": 3,
+        "min": 411032872,
+        "median": 414623487,
+        "max": 458417606
+      },
+      "independent_compare_ns": {
+        "n": 3,
+        "min": 66098232,
+        "median": 68793377,
+        "max": 74546456
+      },
+      "source_join_wait_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cache_file_snapshot_ns": {
+        "n": 3,
+        "min": 19278,
+        "median": 20550,
+        "max": 24042
+      },
+      "case_fixture_ns": {
+        "n": 3,
+        "min": 576673049,
+        "median": 641522601,
+        "max": 654985190
+      },
+      "case_mapping_ns": {
+        "n": 3,
+        "min": 137237353,
+        "median": 154144474,
+        "max": 162017485
+      },
+      "case_setup_ns": {
+        "n": 3,
+        "min": 29978155,
+        "median": 30776534,
+        "max": 32479809
+      },
+      "case_cumulative_ns": {
+        "n": 3,
+        "min": 3489434395,
+        "median": 3684266267,
+        "max": 3684457548
+      }
+    },
+    {
+      "window": 16,
+      "mode": "cold-sqlite",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 1.487494379,
+        "median": 1.492128705,
+        "max": 1.505412077
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 3.322263235944704,
+        "median": 3.351839007992449,
+        "max": 3.362281746386524
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 1330363349,
+        "median": 1350391804,
+        "max": 1354287441
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 137841264,
+        "median": 155020273,
+        "max": 157131030
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 5251577,
+        "median": 5251577,
+        "max": 5251577
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 6799,
+        "median": 6799,
+        "max": 6799
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 1048576,
+        "median": 1048576,
+        "max": 1048576
+      },
+      "source_chunk_loads": {
+        "n": 3,
+        "min": 28,
+        "median": 28,
+        "max": 28
+      },
+      "source_reserved_read_bytes": {
+        "n": 3,
+        "min": 234881024,
+        "median": 234881024,
+        "max": 234881024
+      },
+      "source_reserved_hash_bytes": {
+        "n": 3,
+        "min": 261185514,
+        "median": 261185514,
+        "max": 261185514
+      },
+      "source_thread_cpu_ns": {
+        "n": 3,
+        "min": 431655165,
+        "median": 442609209,
+        "max": 461667644
+      },
+      "manifest_wire_bytes": {
+        "n": 3,
+        "min": 2610,
+        "median": 2610,
+        "max": 2610
+      },
+      "cas_key_charge_bytes": {
+        "n": 3,
+        "min": 736,
+        "median": 736,
+        "max": 736
+      },
+      "cache_files_apparent_bytes": {
+        "n": 3,
+        "min": 5324904,
+        "median": 5324904,
+        "max": 5324904
+      },
+      "cache_files_allocated_bytes": {
+        "n": 3,
+        "min": 5328896,
+        "median": 5328896,
+        "max": 5328896
+      },
+      "consumer_phase_ns": {
+        "n": 3,
+        "min": 1557760243,
+        "median": 1567427223,
+        "max": 1579399216
+      },
+      "independent_compare_ns": {
+        "n": 3,
+        "min": 70216389,
+        "median": 73928710,
+        "max": 75246699
+      },
+      "source_join_wait_ns": {
+        "n": 3,
+        "min": 2531,
+        "median": 3102,
+        "max": 3541
+      },
+      "cache_file_snapshot_ns": {
+        "n": 3,
+        "min": 20833,
+        "median": 22187,
+        "max": 24438
+      },
+      "case_fixture_ns": {
+        "n": 3,
+        "min": 633593703,
+        "median": 633860904,
+        "max": 664171696
+      },
+      "case_mapping_ns": {
+        "n": 3,
+        "min": 138786567,
+        "median": 158727089,
+        "max": 165033351
+      },
+      "case_setup_ns": {
+        "n": 3,
+        "min": 29778721,
+        "median": 34166933,
+        "max": 59482692
+      },
+      "case_cumulative_ns": {
+        "n": 3,
+        "min": 2359919922,
+        "median": 2400489453,
+        "max": 2461782099
+      }
+    },
+    {
+      "window": 16,
+      "mode": "warm-live",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.361481873,
+        "median": 0.367474599,
+        "max": 0.387751671
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 12.898397537439001,
+        "median": 13.610124922850131,
+        "max": 13.83575656742339
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 227921483,
+        "median": 236300543,
+        "max": 254558911
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 131174056,
+        "median": 133192760,
+        "max": 133560390
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "manifest_wire_bytes": {
+        "n": 3,
+        "min": 2610,
+        "median": 2610,
+        "max": 2610
+      },
+      "cas_key_charge_bytes": {
+        "n": 3,
+        "min": 736,
+        "median": 736,
+        "max": 736
+      },
+      "cache_files_apparent_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "cache_files_allocated_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "consumer_phase_ns": {
+        "n": 3,
+        "min": 428365024,
+        "median": 442027519,
+        "max": 462720810
+      },
+      "independent_compare_ns": {
+        "n": 3,
+        "min": 66817080,
+        "median": 74506752,
+        "max": 74922528
+      },
+      "source_join_wait_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cache_file_snapshot_ns": {
+        "n": 3,
+        "min": 21773,
+        "median": 21842,
+        "max": 22102
+      },
+      "case_fixture_ns": {
+        "n": 3,
+        "min": 633593703,
+        "median": 633860904,
+        "max": 664171696
+      },
+      "case_mapping_ns": {
+        "n": 3,
+        "min": 138786567,
+        "median": 158727089,
+        "max": 165033351
+      },
+      "case_setup_ns": {
+        "n": 3,
+        "min": 29778721,
+        "median": 34166933,
+        "max": 59482692
+      },
+      "case_cumulative_ns": {
+        "n": 3,
+        "min": 2788378148,
+        "median": 2863311763,
+        "max": 2903917103
+      }
+    },
+    {
+      "window": 16,
+      "mode": "warm-reopened",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.332375625,
+        "median": 0.33551697,
+        "max": 0.346593294
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 14.430097999427126,
+        "median": 14.906474621430498,
+        "max": 15.047358537089648
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 213571684,
+        "median": 213946051,
+        "max": 228864803
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 117728491,
+        "median": 118803941,
+        "max": 121570919
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 6661758,
+        "median": 6681187,
+        "max": 6852684
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "manifest_wire_bytes": {
+        "n": 3,
+        "min": 2610,
+        "median": 2610,
+        "max": 2610
+      },
+      "cas_key_charge_bytes": {
+        "n": 3,
+        "min": 736,
+        "median": 736,
+        "max": 736
+      },
+      "cache_files_apparent_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "cache_files_allocated_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "consumer_phase_ns": {
+        "n": 3,
+        "min": 406150949,
+        "median": 410466052,
+        "max": 420236145
+      },
+      "independent_compare_ns": {
+        "n": 3,
+        "min": 66939060,
+        "median": 67041776,
+        "max": 68047745
+      },
+      "source_join_wait_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cache_file_snapshot_ns": {
+        "n": 3,
+        "min": 19714,
+        "median": 26161,
+        "max": 29880
+      },
+      "case_fixture_ns": {
+        "n": 3,
+        "min": 633593703,
+        "median": 633860904,
+        "max": 664171696
+      },
+      "case_mapping_ns": {
+        "n": 3,
+        "min": 138786567,
+        "median": 158727089,
+        "max": 165033351
+      },
+      "case_setup_ns": {
+        "n": 3,
+        "min": 29778721,
+        "median": 34166933,
+        "max": 59482692
+      },
+      "case_cumulative_ns": {
+        "n": 3,
+        "min": 3194623796,
+        "median": 3273875772,
+        "max": 3324251626
+      }
+    },
+    {
+      "window": 64,
+      "mode": "cold-sqlite",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 1.438678731,
+        "median": 1.488670415,
+        "max": 1.512660906
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 3.3063426036372077,
+        "median": 3.3596255745864725,
+        "max": 3.4763669543428164
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 1284614024,
+        "median": 1342582949,
+        "max": 1356736541
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 146087466,
+        "median": 154064707,
+        "max": 155924365
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 5251577,
+        "median": 5251577,
+        "max": 5251577
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 6799,
+        "median": 6799,
+        "max": 6799
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 1048576,
+        "median": 1048576,
+        "max": 1048576
+      },
+      "source_chunk_loads": {
+        "n": 3,
+        "min": 28,
+        "median": 28,
+        "max": 28
+      },
+      "source_reserved_read_bytes": {
+        "n": 3,
+        "min": 234881024,
+        "median": 234881024,
+        "max": 234881024
+      },
+      "source_reserved_hash_bytes": {
+        "n": 3,
+        "min": 261185514,
+        "median": 261185514,
+        "max": 261185514
+      },
+      "source_thread_cpu_ns": {
+        "n": 3,
+        "min": 436572574,
+        "median": 440038872,
+        "max": 451926072
+      },
+      "manifest_wire_bytes": {
+        "n": 3,
+        "min": 2610,
+        "median": 2610,
+        "max": 2610
+      },
+      "cas_key_charge_bytes": {
+        "n": 3,
+        "min": 736,
+        "median": 736,
+        "max": 736
+      },
+      "cache_files_apparent_bytes": {
+        "n": 3,
+        "min": 5324904,
+        "median": 5324904,
+        "max": 5324904
+      },
+      "cache_files_allocated_bytes": {
+        "n": 3,
+        "min": 5328896,
+        "median": 5328896,
+        "max": 5328896
+      },
+      "consumer_phase_ns": {
+        "n": 3,
+        "min": 1512541656,
+        "median": 1565414266,
+        "max": 1588073414
+      },
+      "independent_compare_ns": {
+        "n": 3,
+        "min": 73810148,
+        "median": 75366549,
+        "max": 76678107
+      },
+      "source_join_wait_ns": {
+        "n": 3,
+        "min": 1926,
+        "median": 2401,
+        "max": 3100
+      },
+      "cache_file_snapshot_ns": {
+        "n": 3,
+        "min": 19702,
+        "median": 22981,
+        "max": 24690
+      },
+      "case_fixture_ns": {
+        "n": 3,
+        "min": 619917802,
+        "median": 638296392,
+        "max": 646007033
+      },
+      "case_mapping_ns": {
+        "n": 3,
+        "min": 153519169,
+        "median": 155422678,
+        "max": 161716331
+      },
+      "case_setup_ns": {
+        "n": 3,
+        "min": 30982381,
+        "median": 31647518,
+        "max": 33790862
+      },
+      "case_cumulative_ns": {
+        "n": 3,
+        "min": 2318865625,
+        "median": 2406929619,
+        "max": 2411537395
+      }
+    },
+    {
+      "window": 64,
+      "mode": "warm-live",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.374846773,
+        "median": 0.381793087,
+        "max": 0.390685678
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 12.801531973138411,
+        "median": 13.099700776835329,
+        "max": 13.342452326151564
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 243076140,
+        "median": 250297478,
+        "max": 256540205
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 131495609,
+        "median": 131770633,
+        "max": 134145473
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "manifest_wire_bytes": {
+        "n": 3,
+        "min": 2610,
+        "median": 2610,
+        "max": 2610
+      },
+      "cas_key_charge_bytes": {
+        "n": 3,
+        "min": 736,
+        "median": 736,
+        "max": 736
+      },
+      "cache_files_apparent_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "cache_files_allocated_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "consumer_phase_ns": {
+        "n": 3,
+        "min": 449056312,
+        "median": 456186158,
+        "max": 466827308
+      },
+      "independent_compare_ns": {
+        "n": 3,
+        "min": 74161031,
+        "median": 74341918,
+        "max": 76095195
+      },
+      "source_join_wait_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cache_file_snapshot_ns": {
+        "n": 3,
+        "min": 23421,
+        "median": 23749,
+        "max": 25747
+      },
+      "case_fixture_ns": {
+        "n": 3,
+        "min": 619917802,
+        "median": 638296392,
+        "max": 646007033
+      },
+      "case_mapping_ns": {
+        "n": 3,
+        "min": 153519169,
+        "median": 155422678,
+        "max": 161716331
+      },
+      "case_setup_ns": {
+        "n": 3,
+        "min": 30982381,
+        "median": 31647518,
+        "max": 33790862
+      },
+      "case_cumulative_ns": {
+        "n": 3,
+        "min": 2775150423,
+        "median": 2856090389,
+        "max": 2878454988
+      }
+    },
+    {
+      "window": 64,
+      "mode": "warm-reopened",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.335914893,
+        "median": 0.3476581,
+        "max": 0.374835444
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 13.342855587488833,
+        "median": 14.385901546272782,
+        "max": 14.888816490682531
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 218586030,
+        "median": 221311180,
+        "max": 238944241
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 117328863,
+        "median": 126346920,
+        "max": 135891203
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 7079641,
+        "median": 7291593,
+        "max": 7913752
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "manifest_wire_bytes": {
+        "n": 3,
+        "min": 2610,
+        "median": 2610,
+        "max": 2610
+      },
+      "cas_key_charge_bytes": {
+        "n": 3,
+        "min": 736,
+        "median": 736,
+        "max": 736
+      },
+      "cache_files_apparent_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "cache_files_allocated_bytes": {
+        "n": 3,
+        "min": 5312512,
+        "median": 5312512,
+        "max": 5312512
+      },
+      "consumer_phase_ns": {
+        "n": 3,
+        "min": 409847982,
+        "median": 426309840,
+        "max": 459692790
+      },
+      "independent_compare_ns": {
+        "n": 3,
+        "min": 66808286,
+        "median": 71315962,
+        "max": 76890884
+      },
+      "source_join_wait_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "cache_file_snapshot_ns": {
+        "n": 3,
+        "min": 21180,
+        "median": 21583,
+        "max": 28663
+      },
+      "case_fixture_ns": {
+        "n": 3,
+        "min": 619917802,
+        "median": 638296392,
+        "max": 646007033
+      },
+      "case_mapping_ns": {
+        "n": 3,
+        "min": 153519169,
+        "median": 155422678,
+        "max": 161716331
+      },
+      "case_setup_ns": {
+        "n": 3,
+        "min": 30982381,
+        "median": 31647518,
+        "max": 33790862
+      },
+      "case_cumulative_ns": {
+        "n": 3,
+        "min": 3201564608,
+        "median": 3266050246,
+        "max": 3338240828
+      }
+    }
+  ],
+  "timing_scope": "fetch_plus_readback is the sum of nine public member calls and verify_complete; excludes fixture/mapping/setup, reopen, independent comparison, source join, file snapshot and logging. V2 records additional stages and consumer_phase_ns separately. Case setup overlaps source worker execution.",
+  "billing_scope": "CAS logical charge includes unique bytes, 32-byte keys and manifest wire bytes; file apparent length/stat allocation snapshots are not physical write counters.",
+  "source_work_scope": "source work counters are cumulative cold-case totals; warm rows repeat the same source observation, not new source work.",
+  "qualification": {
+    "synthetic_fixture": true,
+    "loopback": true,
+    "full_llm_recovery": false,
+    "wan": false,
+    "independent_domains": false,
+    "model_execution_or_quality": false,
+    "os_page_cache_controlled": false,
+    "production_activation": false
+  },
+  "statistics_scope": "All three samples per group are retained. Median/min/max are descriptive only; no p95, significance or population throughput claim."
+}

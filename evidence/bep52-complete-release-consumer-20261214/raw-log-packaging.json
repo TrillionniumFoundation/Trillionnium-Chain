@@ -1,0 +1,23 @@
+{
+  "state": "LOSSLESS_RAW_LOG_PACKAGING",
+  "rows": [
+    {
+      "revision": "r1",
+      "raw_bytes": 36552,
+      "raw_sha256": "3a1d709d106240af50d3510d49eb995dd6f4b11a36ce64fa29c35f833dfcca1f",
+      "compressed_bytes": 1809,
+      "compressed_sha256": "7a59393b278568ff0c060cb42545c7af646711423bdc7b8139569e8598833930",
+      "path": "r1/raw.stdout.gz"
+    },
+    {
+      "revision": "r2",
+      "raw_bytes": 53643,
+      "raw_sha256": "c84fdfebd0e913fa1f41e5b527e1667cfcb65ef4adb9b5fc5bfa6f0cff47e4f1",
+      "compressed_bytes": 3167,
+      "compressed_sha256": "16171a034aa566b9a10292044421f57ce77b21c6c5f37571a46027bff0bc42ab",
+      "path": "r2/raw.stdout.gz"
+    }
+  ],
+  "original_operator_logs_unchanged": true,
+  "production_source_changed": false
+}
