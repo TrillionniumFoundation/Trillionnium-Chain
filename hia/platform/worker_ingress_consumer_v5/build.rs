@@ -303,10 +303,14 @@ fn bind_sources(root: &Path) {
 fn artifacts(root: &Path) -> Vec<(String, Vec<u8>, Vec<u8>)> {
     assert_eq!(
         binding::ARCHIVES.len(),
-        5,
+        ROLES.len(),
         "composed archive roster differs"
     );
-    assert_eq!(binding::SCRIPTS.len(), 5, "composed script roster differs");
+    assert_eq!(
+        binding::SCRIPTS.len(),
+        ROLES.len(),
+        "composed script roster differs"
+    );
     ROLES
         .iter()
         .enumerate()

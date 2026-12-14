@@ -1,0 +1,59 @@
+{
+  "after_build": {
+    "bytes": 23895,
+    "sha256": "52bc19ec0fc34bc96d6ddf17900c72ebf5ed11bd05252fa2fce47327e9478aea"
+  },
+  "before_build": {
+    "bytes": 23845,
+    "sha256": "78a50dfb72c812d29d9490864097fbe4fbbb22a29a3f8c4f11b4efe828df0a51"
+  },
+  "cancelled_attempt_relabelled": false,
+  "correction": "Both exact roster checks now derive their count from ROLES.len(); original path checks derive it from ORIGINALS.len(). Every exact role, source identity, member and global remains required.",
+  "git_worktree_was_clean_before_correction": true,
+  "historical_output_directory": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v5-r2",
+  "native_capsule_changed": false,
+  "prior_1f47a2d9_full_failure_preserved": true,
+  "production_activation": false,
+  "reason": "Independent source review found the archive and linker-script roster checks still expected five roles while the actual six-role profile requires six. The owned run was cancelled before repeating a predictably rejected candidate.",
+  "runtime_acceptance_claimed": false,
+  "schema": "trnm.worker-six-owner-cancelled-known-role-defect.v1",
+  "source_head": "eaa7654f5af963ab9dccfb8ea0c368a94d79ab5b",
+  "status": "CANCELLED",
+  "terminal": {
+    "at_unix_ms": 1797239243741,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": true,
+    "exit_code": -15,
+    "job_id": "1a273ccf021-10ced-17a15",
+    "launch_nonce": "8ba51e0079f9aed179551dff3d079827",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 500,
+        "stored": 500
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "cancelled",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}
