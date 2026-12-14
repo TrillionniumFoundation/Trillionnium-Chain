@@ -290,7 +290,11 @@ fn bind_sources(root: &Path) {
         }
         let _ = bound_file(root, name, bytes, digest);
     }
-    assert_eq!(overwritten, 6, "composed original overlap differs");
+    assert_eq!(
+        overwritten,
+        ORIGINALS.len(),
+        "composed original overlap differs"
+    );
     for &(name, bytes, digest) in candidate {
         let _ = bound_file(root, name, bytes, digest);
     }
