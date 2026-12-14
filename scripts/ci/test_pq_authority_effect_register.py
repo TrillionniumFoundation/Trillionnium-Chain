@@ -69,11 +69,11 @@ class AuthorityEffectTests(unittest.TestCase):
         self.assertEqual(result['curated_routes_checked'], 7)
         self.assertEqual(len(result['source_files_sha256']), 44)
         self.assertEqual(result['reviewed_source_lock_sha256'],
-                         '67583ec38887eabe00536dc4cd5ec7cc7fd48acc4397a52165bf4f591c9fa4a7')
+                         '710451a54474be0208462b79a383a2a8c9e3d1a85b3cf3ef671a168e7686736e')
         self.assertEqual({row['id']: row['effect_scope'] for row in result['routes']},
                          EXPECTED_SCOPES)
         self.assertEqual(result['source_revision'],
-                         '5c04c60e463462d9df8884786e0d5bb32af08a64')
+                         'd0b9e9954893150f142757b56b3cba202a57e09c')
         self.assertEqual(result['source_files_sha256'], self.original['source_files_sha256'])
         for name in ('coverage_complete', 'whole_chain_pq_qualified', 'production_activation',
                      'provenance_authenticated', 'call_graph_proved',
@@ -152,6 +152,7 @@ class AuthorityEffectTests(unittest.TestCase):
 
     def test_source_revision_schema_purpose_and_route_context_drift_refuse(self):
         for field, value in (('source_revision', '0' * 40),
+                             ('source_revision', '5c04c60e463462d9df8884786e0d5bb32af08a64'),
                              ('source_revision', 'fc39da5f35298ce8a4c34aa5bdb25849648612f9'),
                              ('source_revision', '332d7f723d71707d88a2cffa52b3754579a46926'),
                              ('source_revision', 'c82c6eabe8f27e2b918de850d237f6b0b06444bb'),
@@ -239,6 +240,14 @@ class AuthorityEffectTests(unittest.TestCase):
         self.data['source_files_sha256'][
             'trillionnium/crates/trnm-data-availability/src/cell/discovery/tests.rs'
         ] = 'e01a83b518933310f16f19b4dae63f00813e4244975e4a4805a918bc87145554'
+        self.refused('fixed reviewed lock')
+
+        # The mainline ingress predates the explicit native classical-auth path.
+        # Its valid historical digest cannot describe this reviewed checkpoint.
+        self.data = deepcopy(self.original)
+        self.data['source_files_sha256'][
+            'trillionnium/crates/trnm-pon-node/src/ingress.rs'
+        ] = 'b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f'
         self.refused('fixed reviewed lock')
 
     def test_unreviewed_files_do_not_make_the_partial_register_complete(self):

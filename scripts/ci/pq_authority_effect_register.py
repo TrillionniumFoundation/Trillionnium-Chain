@@ -22,16 +22,15 @@ RESULT_SCHEMA = 'trnm-pq-authority-effects-result-v1'
 DEFAULT_MANIFEST = 'config/pon/pq-authority-effects-v1.json'
 # The seven route definitions and 44 source paths retain their reviewed scope.
 # Prior review lineages are documented in PQ_AUTHORITY_EFFECT_REGISTER_V1.md.
-SOURCE_REVISION = '5c04c60e463462d9df8884786e0d5bb32af08a64'
+SOURCE_REVISION = 'd0b9e9954893150f142757b56b3cba202a57e09c'
 PURPOSE = 'curated-source-consistency-only'
 MAX_BYTES = 1024 * 1024
 # SHA-256 of canonical {"source_revision": SOURCE_REVISION, "files": ...}.
-# Historical revision anchors retain review lineage, not current source identity.
-# The reviewed map binds current candidate bytes, including uncommitted changes.
-# It does not establish exact git-show identity at an anchor or a candidate commit.
+# All 44 listed blobs were read from SOURCE_REVISION for this correspondence.
+# The reader still checks regular-file bytes, not Git provenance or execution.
+# Historical locks and execution observations retain their original identities.
 # Source consistency does not authenticate provenance or grant qualification.
-# SOURCE_REVISION is the retained anchor; the lock also covers the current map.
-REVIEWED_SOURCE_LOCK_SHA256 = "67583ec38887eabe00536dc4cd5ec7cc7fd48acc4397a52165bf4f591c9fa4a7"
+REVIEWED_SOURCE_LOCK_SHA256 = "710451a54474be0208462b79a383a2a8c9e3d1a85b3cf3ef671a168e7686736e"
 
 CRATES = 'trillionnium/crates/'
 TRANSFER = CRATES + 'trnm-types/src/transfer.rs'

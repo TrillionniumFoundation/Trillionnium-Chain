@@ -1,3 +1,18 @@
+## 2026-12-13：全系统审计发现的权限来源映射修复
+
+对冻结候选 `d0b9e9954893150f142757b56b3cba202a57e09c` 的当前 GitHub CI
+读取确认 repository-truth 被权限来源清单拒绝。44 个登记文件中仅 ingress.rs
+仍绑定旧 main 字节，实际候选已经加入显式 HIA classical-auth 选择与不支持平台拒绝。
+逐字读取全部 44 个原 Git blob、审阅唯一实际差分后，当前清单与独立 reader 绑定
+该精确候选；旧映射、旧 hosted FAIL 和历史执行证据保持原身份。
+
+18 项完整来源登记控制通过，增加旧 revision 与旧 ingress 摘要的明确拒绝；七条
+登记路径、44 文件集合、schema、资源限额和全部 false 资格字段保持原义。
+该项只修复当前来源记录，reader 仍为 HOLD，不验收整链 PQ、完整 HIA Node、
+独立运营、真实模型收益或 release。其它 hosted 失败、九项整体 OPEN 与三个
+候选栈的组合资格仍须按各自原门处理。具体来源与范围见
+[PQ 权限来源记录](../security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md)。
+
 ## 2026-12-13：automatic v5／完整三入口 façade v6 的独立资格与待整合边界
 
 **当前结论：已发布基线 `00ad9febdbdc614aac174415b843f939c59c3370` 的精确全局、原生及双域完整 Worker 门已通过；automatic v5、真实 poison factory、完整三入口 façade v6 已取得各自作者来源绑定的资格结果。根整合提交尚须单独记录最终 HEAD/tree、完整来源映射及实际门禁结果，不能把作者 PASS 提前归到该未来提交。** 本批证据目录为 [worker-complete-entries-v6-20261213](../../hia/qualification/worker-complete-entries-v6-20261213/README.md)。

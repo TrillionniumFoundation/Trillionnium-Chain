@@ -4,7 +4,7 @@
 
 The [register](../../config/pon/pq-authority-effects-v1.json) binds seven reviewed
 routes to the current listed source checkpoint
-`5c04c60e463462d9df8884786e0d5bb32af08a64`. The
+`d0b9e9954893150f142757b56b3cba202a57e09c`. The
 [checker](../../scripts/ci/pq_authority_effect_register.py) enforces their exact
 effect scopes and source sets, and compares 44 actual regular files with a fixed
 reviewed SHA-256 lock. Successful checking reports `source_consistency: PASS`
@@ -17,6 +17,39 @@ classic transfer type is not interchangeable with the native account owner, and
 a signature, context comparison, downloaded artifact or certificate observation
 must not be recorded as a different downstream permission. That original source
 inventory did not itself establish a classical bypass of a PQ owner.
+
+## Current HIA candidate correspondence, 2026-12-13
+
+The current review reads all 44 regular Git blobs from
+`d0b9e9954893150f142757b56b3cba202a57e09c`, tree
+`ef57362f7b5343d9e957f865e6c220c19d536fac`. The revision-plus-file lock is
+`710451a54474be0208462b79a383a2a8c9e3d1a85b3cf3ef671a168e7686736e`.
+The preceding active lock was
+`67583ec38887eabe00536dc4cd5ec7cc7fd48acc4397a52165bf4f591c9fa4a7`;
+its original reader refuses the current ingress bytes. The hosted
+[repository-truth failure](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49120838061/job/151175759910)
+remains a failed observation on the original candidate.
+
+Only `trillionnium/crates/trnm-pon-node/src/ingress.rs` changes in this
+44-path map: 221,433 bytes / SHA-256
+`b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f`
+becomes 228,234 bytes /
+`e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964`.
+Its exact mainline-to-candidate diff introduces explicit
+`hia-classical-auth-native` selection, the Linux x86-64 consumer route,
+unsupported-target refusals and their source controls. The ordinary classical
+profile and the distinct PQ account/network profile remain separate.
+This correspondence does not add transitive coverage for the new HIA module,
+prove its runtime semantics, or turn classical authentication into PQ authentication.
+
+The other 43 source digests, seven route definitions, effect scopes, schema,
+limits and false qualification fields are unchanged. The previous revision and
+ingress digest remain explicit stale-correspondence controls. The retained
+18-test source-register suite passes with the updated correspondence; these
+are metadata and reader controls, not native protocol or whole-workspace tests.
+The reader continues to return `status: HOLD`, including when source consistency
+passes. Earlier review maps and native observations below keep their original
+identities. Fresh integrated CI and all release obligations remain separate.
 
 ## Selected source correspondence after ordering review, 2026-11-14
 
