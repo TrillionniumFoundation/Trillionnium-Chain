@@ -1,0 +1,192 @@
+{
+  "actual_source_domains_unchanged": true,
+  "archive": {
+    "bytes": 22417921,
+    "path": "/tmp/trnm-chain-hia-b95d52bd/carrier-successor-cas-base-v1/created/composed-source-pack-v1.tar.gz",
+    "sha256": "f300f78ab779e822f53fffde5aac0a36844cb5788033fa2b4b0c08184a6018b5"
+  },
+  "base": "005bd4e0a95346eada867971e2f99befa71c3b0b",
+  "bundle": {
+    "bytes": 257295,
+    "path": "/tmp/trnm-chain-hia-b95d52bd/carrier-successor-cas-base-v1/carrier-successor-cas-producer.bundle",
+    "sha256": "8de365ba366219d227870810d25bd370697ad6a659cd0e601449046886456f8c"
+  },
+  "candidate_bundle": {
+    "bytes": 845789,
+    "path": "/tmp/trnm-chain-hia-b95d52bd/carrier-successor-cas-base-v1/prepared/actual-candidate.bundle",
+    "sha256": "e09c05f5698de081dd9efeecb5b5c86bba5abfd9e6664b6edd24b3d0bde7f8ba"
+  },
+  "candidate_head": "e03431c12734e4b9344eb6b63022ee9d8144053f",
+  "candidate_root": "/tmp/trnm-chain-hia-b95d52bd/carrier-successor-cas-base-v1/prepared/candidate-checkout",
+  "delivered_tools_verify_and_unpack": true,
+  "directory_receipt_schema": "trnm.worker-composed-consumer-source-directory-verification.v1",
+  "directory_scope": {
+    "archive_readback_verified": false,
+    "archive_write_verified": false,
+    "candidate_tree_unmodified_by_packaging": true,
+    "complete_worktree_bytes_qualified": false,
+    "composed_private_and_ingress_candidate": true,
+    "directory_payload_verified": true,
+    "original_only_pack_accepted_as_selected": false,
+    "original_or_selected_worker_executed": false,
+    "production_activation": false,
+    "selected_worker_built": false,
+    "source_pack_only": true
+  },
+  "earlier_pair_runtime_relabelled": false,
+  "earlier_qualified_pair": {
+    "candidate": "4742c44acb5f466c82d504404983d2a3c97a2fa2",
+    "receipt": "../worker-composed-source-carrier-v1/qualification-v1.json",
+    "reference": "8b2c34bae7b4bfc48b3d06f1904e851a117a9098",
+    "relabelled_as_successor_runtime": false,
+    "source_build_runtime_scope_retained": true
+  },
+  "final_receipt_commit_runtime_executed": false,
+  "focused_controls": 16,
+  "focused_controls_stderr": {
+    "bytes": 3434,
+    "file": "sixteen-controls.stderr.raw",
+    "sha256": "135057077e9c46d34aa0347ac4c522ef7273166ecdeb3842090a3217542e615f"
+  },
+  "original_extraction": {
+    "actual_include_bytes_extraction": true,
+    "bytes": 46683898,
+    "extractor": {
+      "bytes": 51406056,
+      "sha256": "4f70110b712d147d6843f229b033fe0c9393a93be8afdd94211cf5484510891c"
+    },
+    "files": 2196,
+    "git_metadata_present": false,
+    "original_inventory_unchanged": true,
+    "rust_source": {
+      "bytes": 1075,
+      "sha256": "a59e012f42bea281faaa0b1f3a00d0251d6db14671abd5260b465e4768defce1"
+    },
+    "source_modes_restored_from_genuine_git_entries": true
+  },
+  "raw_receipts": {
+    "created/result.json": {
+      "bytes": 24199,
+      "sha256": "daf77348bf99d8b4cab0dd3e87686405cb1a95e4a47b04a32f491787dea7c228"
+    },
+    "prepared/result.json": {
+      "bytes": 22852,
+      "sha256": "15ea39927e98cd46071b19350d1c20a6ddd6af0f80ee7109dfab547da10e1e93"
+    }
+  },
+  "raw_results": {
+    "created-result": {
+      "compressed": {
+        "bytes": 4630,
+        "sha256": "6cb09fe2b3c4df836a20cb30c5db88cbd190f85ecb835e8db6ce5b7a35647415"
+      },
+      "file": "created-result.json.gz",
+      "uncompressed": {
+        "bytes": 24199,
+        "sha256": "daf77348bf99d8b4cab0dd3e87686405cb1a95e4a47b04a32f491787dea7c228"
+      }
+    },
+    "prepared-result": {
+      "compressed": {
+        "bytes": 3733,
+        "sha256": "93b1d044b992771c5229a24982185aada594c4e557a2f351d9260b12ab0e99e3"
+      },
+      "file": "prepared-result.json.gz",
+      "uncompressed": {
+        "bytes": 22852,
+        "sha256": "15ea39927e98cd46071b19350d1c20a6ddd6af0f80ee7109dfab547da10e1e93"
+      }
+    },
+    "validation-result": {
+      "compressed": {
+        "bytes": 4431,
+        "sha256": "1efb4620dcd4f804ec8703a32f6c2bd3b630975cc1b5e1c9a9fa8d5d35cf796d"
+      },
+      "file": "validation-result.json.gz",
+      "uncompressed": {
+        "bytes": 25556,
+        "sha256": "8e3f22d3780460838123c60a19e2001d3c5dbda70d2b3398dbba870faf312ba5"
+      }
+    }
+  },
+  "reference_head": "731800a253387b664037074eb16b5b0fdf0b3f41",
+  "schema": "trnm.composed-source-carrier-successor-exact-pair-receipt.v1",
+  "selected_extraction": {
+    "actual_include_bytes_extraction": true,
+    "bytes": 53554581,
+    "extractor": {
+      "bytes": 55426984,
+      "sha256": "9ea23982561fba4c162866d8299e652bbca0f1cf05d0c9458c9ca62e016133ac"
+    },
+    "files": 2334,
+    "git_metadata_present": false,
+    "original_inventory_unchanged": true,
+    "rust_source": {
+      "bytes": 1329,
+      "sha256": "e7916c80bead1b9a07e1c96b47c87f14243eddb364dbc57b13ffab825f6a2759"
+    },
+    "source_modes_restored_from_genuine_git_entries": true
+  },
+  "selected_worker_built": false,
+  "source": "/tmp/trnm-chain-hia-b95d52bd/carrier-successor-cas-producer-v1",
+  "source_files": {
+    "hia/platform/worker_composed_consumer_source_pack_v1/README.md": {
+      "bytes": 6917,
+      "sha256": "e1d9f7af4677884519c6a16d229dd1ef241117529127f2b27e1e55a10065d769"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v1/construction_inputs_v1.json": {
+      "bytes": 148158,
+      "sha256": "10d488feaa9a052c32364c17414a69836fb228a5411c79df184e370a7f3a0aba"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v1/contract.py": {
+      "bytes": 18289,
+      "sha256": "6c125dd05731602556705b34459dfa7d5a5df330018cc1d200925f968bf13779"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v1/pack.py": {
+      "bytes": 27495,
+      "sha256": "fb7bf6c500ee925bc76ed50eb21308f3af6fe99d216b5c91e01704417bb59fc6"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v1/qualify.py": {
+      "bytes": 11604,
+      "sha256": "d6771a3dc6f506361495891681d7115f8946f88576e67b1ae5ebb911c96dcfac"
+    },
+    "hia/tests/test_worker_composed_consumer_source_pack_v1.py": {
+      "bytes": 17094,
+      "sha256": "babdb3bb24d26766f255b7c4081b73e287a32889c1d2684f049d495a82bdd743"
+    }
+  },
+  "source_manifest": {
+    "bytes": 20251775,
+    "sha256": "cd986f18451ff344bdb943cba7eebd33c4c3d9442014a872d94457278dc8aab1"
+  },
+  "source_pack_create_executed": true,
+  "source_pack_round_trip_verified": true,
+  "source_programs": {
+    "hia/platform/worker_composed_consumer_source_pack_v1/README.md": {
+      "bytes": 6917,
+      "sha256": "e1d9f7af4677884519c6a16d229dd1ef241117529127f2b27e1e55a10065d769"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v1/construction_inputs_v1.json": {
+      "bytes": 148158,
+      "sha256": "10d488feaa9a052c32364c17414a69836fb228a5411c79df184e370a7f3a0aba"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v1/contract.py": {
+      "bytes": 18289,
+      "sha256": "6c125dd05731602556705b34459dfa7d5a5df330018cc1d200925f968bf13779"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v1/pack.py": {
+      "bytes": 27495,
+      "sha256": "fb7bf6c500ee925bc76ed50eb21308f3af6fe99d216b5c91e01704417bb59fc6"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v1/qualify.py": {
+      "bytes": 11604,
+      "sha256": "d6771a3dc6f506361495891681d7115f8946f88576e67b1ae5ebb911c96dcfac"
+    },
+    "hia/tests/test_worker_composed_consumer_source_pack_v1.py": {
+      "bytes": 17094,
+      "sha256": "babdb3bb24d26766f255b7c4081b73e287a32889c1d2684f049d495a82bdd743"
+    }
+  },
+  "status": "PASS",
+  "worker_runtime_executed": false
+}
