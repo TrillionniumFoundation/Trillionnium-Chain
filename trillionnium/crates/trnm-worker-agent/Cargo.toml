@@ -7,6 +7,8 @@ license.workspace = true
 authors.workspace = true
 
 [features]
+worker-composed-native-v6-candidate = []
+worker-private-submission-candidate = []
 worker-task-state-candidate = ["dep:trnm-worker-task-state-boundary"]
 worker-task-lock-candidate = [
     "dep:trnm-worker-task-state-boundary",
@@ -32,3 +34,16 @@ rustix = { version = "1.1.6", features = ["fs", "process"] }
 
 [dev-dependencies]
 tempfile = "3"
+
+# This new library target is compiled by the ordinary Worker. Its dedicated
+# component observer harnesses remain in their original qualification gates;
+# every original Worker binary test stays enabled.
+[lib]
+name = "trnm_worker_private_submission_v6"
+path = "src/private_submission_v6.rs"
+test = false
+doctest = false
+
+[build-dependencies]
+hex = "0.4"
+sha2 = "0.10"

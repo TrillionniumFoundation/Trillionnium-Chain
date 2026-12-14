@@ -7,7 +7,7 @@
 use anyhow::{anyhow, Result};
 use std::os::unix::ffi::OsStrExt;
 use std::path::Path;
-use trnm_worker_task_state_boundary::task_lock::{self, Error, TaskLock};
+use trnm_worker_private_submission_v6::task_lock_boundary::{self as task_lock, Error, TaskLock};
 
 // Retain the exact original callable/type for the paired tests without adding
 // a runtime fallback or editing its source-owned main.rs declaration. This

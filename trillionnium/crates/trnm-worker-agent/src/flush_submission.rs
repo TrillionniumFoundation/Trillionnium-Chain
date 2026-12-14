@@ -14,7 +14,7 @@ use crate::{
 #[cfg(not(worker_log_append_hia))]
 use crate::{append_event, append_progress};
 #[cfg(any(test, worker_log_append_hia))]
-#[path = "native_log_append.rs"]
+#[path = "native_log_append_v2.rs"]
 mod native_log_append;
 #[cfg(worker_log_append_hia)]
 use native_log_append::{append_event, append_progress};
@@ -24,7 +24,7 @@ use native_log_append::{append_event, append_progress};
 #[cfg(not(worker_ack_append_hia))]
 use crate::append_ack;
 #[cfg(worker_ack_append_hia)]
-#[path = "native_ack_append.rs"]
+#[path = "native_ack_append_v2.rs"]
 mod native_ack_append;
 #[cfg(worker_ack_append_hia)]
 use native_ack_append::append_ack;
