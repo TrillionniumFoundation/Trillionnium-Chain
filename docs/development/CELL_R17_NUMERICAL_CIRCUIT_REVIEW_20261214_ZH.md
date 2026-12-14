@@ -1,6 +1,6 @@
 # Cell R17：原生数值接入、Circuit 收益与 Chain 有用性接口
 
-日期：2026-12-14。本文是 [Chain PR 1103](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1103) 对 [Hepta PR 8569](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8569) 的固定证据复核，不替代[唯一开发计划](TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md)。本次 Chain 变更仅涉及研究文档；下文区分 Hepta 的实际原生执行、Kaggle 数值实验和条件数学推导。
+日期：2026-12-14。本文是 [Chain PR 1103](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1103) 对 [Hepta PR 8569](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8569) 的固定证据复核，不替代[唯一开发计划](TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md)。本次 Chain 变更仅涉及研究文档；下文区分 Hepta 的实际原生执行、Kaggle/Colab/本地有限数值实验和条件数学推导。
 
 ## 结论与固定来源
 
@@ -10,7 +10,8 @@
 |---|---|---|
 |Chain 文档起点|[012bc4a49e38ecf83785ff8f90bdd0f8e4d86d33](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/012bc4a49e38ecf83785ff8f90bdd0f8e4d86d33)|保留父提交 `432b52fa…`、原 R15 复核及既有 V2 接口说明|
 |实际编译的 Hepta 原生源码|[4740b5d39213ee9e807586de92b5119c446a5e18](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4740b5d39213ee9e807586de92b5119c446a5e18)|沿用 CellHeadV1、SharedEncoderOwnerV1 和 HeadLearningContractV1|
-|本次 Hepta 结果包|[c2db50cdf1cd898301887508dd268daba06c5bcd](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c2db50cdf1cd898301887508dd268daba06c5bcd/qualification/decentralized-cell-learning-r17-20261214)|本文 native、fast、circuit、population、event_process 与联合数值核验来源|
+|首批 Hepta 结果包|[c2db50cdf1cd898301887508dd268daba06c5bcd](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c2db50cdf1cd898301887508dd268daba06c5bcd/qualification/decentralized-cell-learning-r17-20261214)|本文 native、fast、circuit、population、event_process 与联合数值核验来源|
+|R17 最终固定复核|[3dad9d9e41a6a80ea1a029e268b8bb7141061d41](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214)|Direct 两环境、范数/残差核验、增长条件及 HIA 实际状态；见第 7 节|
 
 R17 新重建的快照不等于当时已保存的 R16 checkpoint；后继提交也不能自动继承原二进制或原实验的执行身份。
 
@@ -99,3 +100,41 @@ Chain 已有 [V2 精确混合账本](CLUSTERED_NET_USEFULNESS_V2.md)、[MixtureE
 原 update 是候选 proposal；reset/delete 的 writer frontier、generation 与 checkpoint 测试不能替代去除被撤回样本影响的重训练证明。旧 head 与同代旧 batch 的历史离线计算仍合法，不应误报为撤回失败。真正的当前消费资格必须从现有当前性 owner 获取，不能只靠 head 内的 generation 比较。
 
 HIA 可表达确定的算子、布局、状态和资源契约，并帮助实现可核验 kernel。编译成功、张量同形或语言名称不会证明失败门正确、外部副作用可撤销、分布不漂移或全成本净收益为正。27 类有限线性读出与两槽任务重试，也不构成统一 latent foundation model 已经形成的证据。
+
+## 7. R17 后续固定核验：完整成本与实际执行状态
+
+本节固定到上述 `3dad9d9e…`；[完整入口](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/README.zh-CN.md)、[系统评估](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/SYSTEM_REVIEW.zh-CN.md)、[逐项资格增量](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/QUALIFICATION_DELTA.zh-CN.md)保留全部适用前提。首批 `c2db50cd…` 证据仍按其原身份引用，后续结果没有追溯改写旧二进制或旧实验。
+
+### Direct 两环境对照
+
+[Direct 原始记录与分析](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/direct/README.md)保存 Colab 和独立本地环境各 18 次、合计 36 次运行。每个环境均保留两批量、三重复、RLS/Direct/浮点三臂；42 个数组、1,310,988 个元素与冻结输出一致，15/6 次拒绝保持。下表所有比值均在同一环境内部计算；“中位数之比”不等于配对比值的中位数。
+
+|环境|批量|RLS CPU 中位数 ÷ Direct CPU 中位数|Direct CPU 中位数 ÷ 浮点 CPU 中位数|逐次配对 RLS ÷ Direct 范围|
+|---|---:|---:|---:|---:|
+|独立本地|8|0.8691|9.2368|0.7444–1.5990|
+|独立本地|256|1.3524|12.1500|0.8811–1.5544|
+|Colab|8|0.9922|9.0034|0.7514–1.1399|
+|Colab|256|2.1440|12.3083|1.5144–2.1539|
+
+Colab 批量 256 的三次 Direct 均快于同环境 RLS；批量 8 没有稳定优势，本地两个配对范围也跨 1。所有 Direct 路径仍明显贵于本对照中的无精确证书浮点重解，且没有 BP 训练臂。诊断、输入重建和外层成本另列，不能把在线片段当作全部训练费用。Colab 原计算完成且原 ZIP/回执已恢复；原 collect 的 `FIXED_RUNTIME_NOT_FOUND` 保留，清理成功未获确认。原 Direct Kaggle 请求仍为未知状态，未用新身份重放；见[云执行记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/cloud/README.zh-CN.md)。
+
+### 共享范数和条件残差核验
+
+[范数连接](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/norm_bridge/README.md)在同一 256 条旧查询、6,656 个竞争比较上保留全部原决策。13,392 B 完整残差与 432 B 列范数的 31 倍仅是裸数组载荷比。[残差核验组件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/witness/README.zh-CN.md)首次仍接收完整 Q/R 并重算范数：接收方已有受信 G/T，独立验证真实及声称残差的绝对值都小于 2^55，先固定承诺，再对 p=2^61−1 使用两个独立均匀新挑战，每个固定错误声明的条件误接率至多 p^-2。全部尝试需计入预算，旧挑战重放不增加证据。
+
+该结果不认证 G/T 的数据来源、owner、generation、撤回 frontier 或实际采用权限。原 owner 字段明确为未认证占位值；缓存必须绑定同一已合法核验快照，并由真实当前性接口决定使用资格。首次完整传输、认证、随机源、重试和缓存维护均不能从 31 倍数组比中删除。
+
+### HIA：准入、编码、独立证明与有限执行分列
+
+|候选|真实完成的层级|必须保留的状态|
+|---|---|---|
+|[完整精确两范数门](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/hia_gate/README.zh-CN.md)|Core admission 与同实现 encoding check 为 proved；256 MiB 工作量完成，128 个固定输入（21 接受、107 拒绝），两条 native 与两条 VM 轨共 512 项一致，native 调用共 256 次|独立 lowering refinement 对 `int.mul.checked` 返回 unsupported；没有全输入机器语义证明；未采用。原 64 MiB VM 故障及其未完成工作量原样保留|
+|[保守比较门](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/hia_conservative/NATIVE_STATUS.md)|数学充分子域与旧 6,656 对比较的覆盖已完成；Core/工作量原件已保留|原 immutable-context 操作仍为 `HIA_OPERATION_UNKNOWN`；后续 admission、证明、native evaluation 和 adoption 均未发起，不能借用另一候选的成功回执|
+
+精确门的四轨通过是固定工作量的实际执行证据。它没有把 unsupported 改为 proved，也没有证明 HIA 全语言健全、网络吞吐或训练速度优势。两个候选及各自失败、未知状态继续分开保留。
+
+### 增长、采用与发布范围
+
+[增长推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/growth/README.zh-CN.md)给出固定目标的充分统计合并、特征变换的适用范围及当前父版本下的条件单调性。增加节点复制同一数据不会创造信息；统一净效用的提高也不保证每个领域或每位教师的长处都保留。条件单调性需要同时有效的候选证据、完整成本、采用点的原子当前性检查，并计入回滚与漂移损失；它没有保证一定找到下一个更好模型。
+
+原 57 项义务仍按原范围保留：16 项原先局部通过，41 项仍有部件、协议、集成或科学义务，不能用本节的较窄子结论统称闭合。既有 V2、artifact、withdrawal 和 currentness 接口继续沿用。[发布核验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3dad9d9e41a6a80ea1a029e268b8bb7141061d41/qualification/decentralized-cell-learning-r17-20261214/PUBLICATION_VERIFIED.json)核对了实质结果包的 296 个文件身份，以及 55 项其他根条目、66 项旧 qualification 条目的保留；后续回执提交只增加校验记录。该核验是内容与变更范围证明，不是全仓逐行审计、合并许可或生产部署证明。本次 Chain 增量仍只有这一份研究文档。
