@@ -1,0 +1,251 @@
+{
+  "commands": [
+    {
+      "name": "preflight-before-scope-correction",
+      "exit_code": 0,
+      "elapsed_s": 0.09291129885241389,
+      "stdout": {
+        "bytes": 169,
+        "sha256": "53d22997c0693655857a67fe88e0a2c2475812cee40ec38f0f851ae638164eea"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "argv_display": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ]
+    },
+    {
+      "name": "format-edition-2021",
+      "exit_code": 0,
+      "elapsed_s": 0.10271179676055908,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "argv_display": [
+        "rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/complete_observation.rs"
+      ]
+    },
+    {
+      "name": "preflight",
+      "exit_code": 0,
+      "elapsed_s": 0.09596500871703029,
+      "stdout": {
+        "bytes": 169,
+        "sha256": "53d22997c0693655857a67fe88e0a2c2475812cee40ec38f0f851ae638164eea"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "argv_display": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ]
+    },
+    {
+      "name": "metadata",
+      "exit_code": 0,
+      "elapsed_s": 0.10498268296942115,
+      "stdout": {
+        "bytes": 211729,
+        "sha256": "2a319d22c8a10807317a13a7772998076d5540de7f43e3501a387941ecb5195a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "argv_display": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--no-deps",
+        "--format-version",
+        "1"
+      ]
+    },
+    {
+      "name": "rustc",
+      "exit_code": 0,
+      "elapsed_s": 0.056545890867710114,
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "argv_display": [
+        "rustc",
+        "-vV"
+      ]
+    },
+    {
+      "name": "original-nine-members",
+      "exit_code": 0,
+      "elapsed_s": 163.74754614196718,
+      "stdout": {
+        "bytes": 240,
+        "sha256": "2a0e840b6f55aa7e37366a155d1622eb991ebf878e01f9b2b09128187a9fd746"
+      },
+      "stderr": {
+        "bytes": 407,
+        "sha256": "606eb6070f19d59520d01fc2eba072afdc3ebb2b056b5a2e43e139d3138f8001"
+      },
+      "argv_display": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "cell::bep52_peer::release::tests::release_nine_real_tcp_members_share_one_reservation_and_refuse_tenth_connection",
+        "--",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "name": "original-parallel-consumer",
+      "exit_code": 0,
+      "elapsed_s": 1.1547028496861458,
+      "stdout": {
+        "bytes": 252,
+        "sha256": "8a8518ac0d622be97c7adcfb265ad55644d464fe9215b1af95a12714f95ec6a0"
+      },
+      "stderr": {
+        "bytes": 238,
+        "sha256": "16ef40ff734be50e82784f528f8994596dea08f30caa4efeb1feaf787528ec89"
+      },
+      "argv_display": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "cell::bep52_peer::release::tests::parallel::parallel_member_api_keeps_nine_member_plan_context_and_one_connection_reservation",
+        "--",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "name": "normal-complete-release-r2",
+      "exit_code": 0,
+      "elapsed_s": 30.68358190311119,
+      "stdout": {
+        "bytes": 53643,
+        "sha256": "c84fdfebd0e913fa1f41e5b527e1667cfcb65ef4adb9b5fc5bfa6f0cff47e4f1"
+      },
+      "stderr": {
+        "bytes": 238,
+        "sha256": "9edfdcbd4ccca8e83360920b32841aa957d85ecafae134640ebe99de19e50359"
+      },
+      "argv_display": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--release",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "cell::bep52_peer::release::tests::complete_observation::complete_release_cold_warm_reopen_windows_observation",
+        "--",
+        "--ignored",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ]
+    },
+    {
+      "name": "strict-clippy",
+      "exit_code": 0,
+      "elapsed_s": 38.95024577807635,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 2279,
+        "sha256": "d0557e15a071eb5d1e106ac672f0dc6484ef0f29add3af1a7373f99253152723"
+      },
+      "argv_display": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--release",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "--tests",
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "name": "format-check",
+      "exit_code": 0,
+      "elapsed_s": 0.08214632607996464,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "argv_display": [
+        "rustfmt",
+        "--check",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+        "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/complete_observation.rs"
+      ]
+    }
+  ],
+  "argv_display_normalizes_executable_path": true,
+  "raw_command_receipt": {
+    "bytes": 6314,
+    "sha256": "ce100d245a0f69979a04a101a977bbd94131f408fd68fff78371974e090de832"
+  },
+  "source_unchanged": true,
+  "production_activation": false
+}

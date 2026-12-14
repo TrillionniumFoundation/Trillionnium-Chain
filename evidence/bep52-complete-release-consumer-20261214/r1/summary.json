@@ -1,0 +1,660 @@
+{
+  "schema": "trnm-bep52-complete-release-independent-summary-v1",
+  "base_commit": "c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685",
+  "raw_stdout": {
+    "bytes": 36552,
+    "sha256": "3a1d709d106240af50d3510d49eb995dd6f4b11a36ce64fa29c35f833dfcca1f"
+  },
+  "source_observation_schema": "trnm-bep52-complete-release-observation-v1",
+  "observation_rows": 27,
+  "cases": 9,
+  "member_fetch_calls": 243,
+  "complete_readbacks": 27,
+  "tcp_connections": 81,
+  "groups": [
+    {
+      "window": 1,
+      "mode": "cold-sqlite",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 1.600088711,
+        "median": 1.615079123,
+        "max": 1.821917531
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 2.745116128071473,
+        "median": 3.0966750341458398,
+        "max": 3.125686197260008
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 1463003459,
+        "median": 1466466573,
+        "max": 1654836328
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 137085252,
+        "median": 148612550,
+        "max": 167081203
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 5251577,
+        "median": 5251577,
+        "max": 5251577
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 6799,
+        "median": 6799,
+        "max": 6799
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 1048576,
+        "median": 1048576,
+        "max": 1048576
+      },
+      "source_chunk_loads": {
+        "n": 3,
+        "min": 28,
+        "median": 28,
+        "max": 28
+      },
+      "source_reserved_read_bytes": {
+        "n": 3,
+        "min": 234881024,
+        "median": 234881024,
+        "max": 234881024
+      },
+      "source_reserved_hash_bytes": {
+        "n": 3,
+        "min": 261185514,
+        "median": 261185514,
+        "max": 261185514
+      },
+      "source_thread_cpu_ns": {
+        "n": 3,
+        "min": 333426474,
+        "median": 361884406,
+        "max": 448706247
+      }
+    },
+    {
+      "window": 1,
+      "mode": "warm-live",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.354735869,
+        "median": 0.403790983,
+        "max": 0.409732279
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 12.206446635277809,
+        "median": 12.386049735945337,
+        "max": 14.09887083723202
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 233681818,
+        "median": 264604538,
+        "max": 268037249
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 121054051,
+        "median": 139186445,
+        "max": 141695030
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    {
+      "window": 1,
+      "mode": "warm-reopened",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.32679436,
+        "median": 0.338262456,
+        "max": 0.345215844
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 14.487675711559339,
+        "median": 14.785487155465631,
+        "max": 15.304349800786824
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 209351319,
+        "median": 217452427,
+        "max": 219826968
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 117443041,
+        "median": 120810029,
+        "max": 125388876
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 6460413,
+        "median": 6653045,
+        "max": 6694049
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    {
+      "window": 16,
+      "mode": "cold-sqlite",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 1.334542681,
+        "median": 1.367137632,
+        "max": 1.489646391
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 3.357424438833993,
+        "median": 3.6582821519203548,
+        "max": 3.7476322560299273
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 1167006773,
+        "median": 1203120131,
+        "max": 1313416040
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 164017501,
+        "median": 167535908,
+        "max": 176230351
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 5251577,
+        "median": 5251577,
+        "max": 5251577
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 6799,
+        "median": 6799,
+        "max": 6799
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 1048576,
+        "median": 1048576,
+        "max": 1048576
+      },
+      "source_chunk_loads": {
+        "n": 3,
+        "min": 28,
+        "median": 28,
+        "max": 28
+      },
+      "source_reserved_read_bytes": {
+        "n": 3,
+        "min": 234881024,
+        "median": 234881024,
+        "max": 234881024
+      },
+      "source_reserved_hash_bytes": {
+        "n": 3,
+        "min": 261185514,
+        "median": 261185514,
+        "max": 261185514
+      },
+      "source_thread_cpu_ns": {
+        "n": 3,
+        "min": 348021333,
+        "median": 349207917,
+        "max": 428627351
+      }
+    },
+    {
+      "window": 16,
+      "mode": "warm-live",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.371798287,
+        "median": 0.410443043,
+        "max": 0.41149936
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 12.154029105572018,
+        "median": 12.185308738109754,
+        "max": 13.451851106469078
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 242849493,
+        "median": 263636104,
+        "max": 273916336
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 128948794,
+        "median": 137583024,
+        "max": 146806939
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    {
+      "window": 16,
+      "mode": "warm-reopened",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.331016316,
+        "median": 0.368896244,
+        "max": 0.379015825
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 13.195689647956673,
+        "median": 13.557674494414906,
+        "max": 15.10915008299548
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 211685950,
+        "median": 228321581,
+        "max": 244362045
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 119330366,
+        "median": 134653780,
+        "max": 140574663
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 5647816,
+        "median": 6543722,
+        "max": 9118104
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    {
+      "window": 64,
+      "mode": "cold-sqlite",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 1.277062752,
+        "median": 1.341792395,
+        "max": 1.42448999
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 3.5109935720673318,
+        "median": 3.7273837718869007,
+        "max": 3.91631123101166
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 1124592441,
+        "median": 1179070460,
+        "max": 1267315936
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 152470311,
+        "median": 157174054,
+        "max": 162721935
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 5251577,
+        "median": 5251577,
+        "max": 5251577
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 6799,
+        "median": 6799,
+        "max": 6799
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 1048576,
+        "median": 1048576,
+        "max": 1048576
+      },
+      "source_chunk_loads": {
+        "n": 3,
+        "min": 28,
+        "median": 28,
+        "max": 28
+      },
+      "source_reserved_read_bytes": {
+        "n": 3,
+        "min": 234881024,
+        "median": 234881024,
+        "max": 234881024
+      },
+      "source_reserved_hash_bytes": {
+        "n": 3,
+        "min": 261185514,
+        "median": 261185514,
+        "max": 261185514
+      },
+      "source_thread_cpu_ns": {
+        "n": 3,
+        "min": 332031597,
+        "median": 340780752,
+        "max": 398937084
+      }
+    },
+    {
+      "window": 64,
+      "mode": "warm-live",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.375917943,
+        "median": 0.385435009,
+        "max": 0.429689939
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 11.63949802968102,
+        "median": 12.975923519091277,
+        "max": 13.304433298530414
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 236788660,
+        "median": 246420038,
+        "max": 277058611
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 139014971,
+        "median": 139129283,
+        "max": 152631328
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    {
+      "window": 64,
+      "mode": "warm-reopened",
+      "sample_count": 3,
+      "payload_bytes": 5244322,
+      "unique_bytes": 5244322,
+      "logical_cache_bytes": 5247668,
+      "fetch_plus_readback_seconds": {
+        "n": 3,
+        "min": 0.354869926,
+        "median": 0.370109711,
+        "max": 0.370342788
+      },
+      "payload_MiB_per_second_fetch_plus_readback": {
+        "n": 3,
+        "min": 13.504718764401208,
+        "median": 13.513223375985014,
+        "max": 14.09354479467572
+      },
+      "fetch_ns": {
+        "n": 3,
+        "min": 236249457,
+        "median": 244032007,
+        "max": 244428526
+      },
+      "complete_readback_ns": {
+        "n": 3,
+        "min": 118620469,
+        "median": 125681185,
+        "max": 126310781
+      },
+      "reopen_ns": {
+        "n": 3,
+        "min": 7215534,
+        "median": 7372228,
+        "max": 7646601
+      },
+      "received_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "sent_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_active_peers": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "peak_staged_payload_bytes": {
+        "n": 3,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    }
+  ],
+  "timing_scope": "fetch_plus_readback is the sum of nine public member calls and verify_complete; excludes fixture/mapping/setup, reopen, independent comparison, source join, file snapshot and logging. V2 records additional stages and consumer_phase_ns separately. Case setup overlaps source worker execution.",
+  "billing_scope": "CAS logical charge includes unique bytes, 32-byte keys and manifest wire bytes; file apparent length/stat allocation snapshots are not physical write counters.",
+  "source_work_scope": "source work counters are cumulative cold-case totals; warm rows repeat the same source observation, not new source work.",
+  "qualification": {
+    "synthetic_fixture": true,
+    "loopback": true,
+    "full_llm_recovery": false,
+    "wan": false,
+    "independent_domains": false,
+    "model_execution_or_quality": false,
+    "os_page_cache_controlled": false,
+    "production_activation": false
+  },
+  "statistics_scope": "All three samples per group are retained. Median/min/max are descriptive only; no p95, significance or population throughput claim."
+}

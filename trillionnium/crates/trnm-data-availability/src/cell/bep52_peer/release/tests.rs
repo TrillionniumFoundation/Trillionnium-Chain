@@ -1,5 +1,7 @@
 use super::*;
 
+#[cfg(target_os = "linux")]
+mod complete_observation;
 mod parallel;
 use crate::cell::{
     release_snapshot::tests::{expected as owner_expected, fixture, owners},
