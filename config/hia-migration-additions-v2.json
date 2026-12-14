@@ -46,7 +46,15 @@
       "hia/platform/worker_ingress_consumer_v3/qualify.py",
       "hia/platform/worker_ingress_consumer_v3/transform.py",
       "hia/platform/worker_ingress_consumer_v3/worker.py",
-      "hia/tests/test_worker_ingress_consumer_v3.py"
+      "hia/tests/test_worker_ingress_consumer_v3.py",
+      "hia/platform/worker_ingress_consumer_v4/build.rs",
+      "hia/platform/worker_ingress_consumer_v4/contract.py",
+      "hia/platform/worker_ingress_consumer_v4/native.py",
+      "hia/platform/worker_ingress_consumer_v4/package.py",
+      "hia/platform/worker_ingress_consumer_v4/qualify.py",
+      "hia/platform/worker_ingress_consumer_v4/transform.py",
+      "hia/platform/worker_ingress_consumer_v4/worker.py",
+      "hia/tests/test_worker_ingress_consumer_v4.py"
     ],
     "platform/worker-journal-replace": [
       "hia/platform/worker_journal_replace_v2/build.py",
@@ -67,7 +75,29 @@
       "hia/platform/worker_ingress_consumer_v3/qualify.py",
       "hia/platform/worker_ingress_consumer_v3/transform.py",
       "hia/platform/worker_ingress_consumer_v3/worker.py",
-      "hia/tests/test_worker_ingress_consumer_v3.py"
+      "hia/tests/test_worker_ingress_consumer_v3.py",
+      "hia/platform/worker_ingress_consumer_v4/build.rs",
+      "hia/platform/worker_ingress_consumer_v4/contract.py",
+      "hia/platform/worker_ingress_consumer_v4/native.py",
+      "hia/platform/worker_ingress_consumer_v4/package.py",
+      "hia/platform/worker_ingress_consumer_v4/qualify.py",
+      "hia/platform/worker_ingress_consumer_v4/transform.py",
+      "hia/platform/worker_ingress_consumer_v4/worker.py",
+      "hia/tests/test_worker_ingress_consumer_v4.py"
+    ],
+    "platform/worker-task-lock": [
+      "hia/platform/worker_task_lock_static_v2/build.py",
+      "hia/platform/worker_task_lock_static_v2/owner_sections.ld",
+      "hia/platform/worker_task_lock_static_v2/qualify.py",
+      "hia/tests/test_worker_task_lock_static_v2.py",
+      "hia/platform/worker_ingress_consumer_v4/build.rs",
+      "hia/platform/worker_ingress_consumer_v4/contract.py",
+      "hia/platform/worker_ingress_consumer_v4/native.py",
+      "hia/platform/worker_ingress_consumer_v4/package.py",
+      "hia/platform/worker_ingress_consumer_v4/qualify.py",
+      "hia/platform/worker_ingress_consumer_v4/transform.py",
+      "hia/platform/worker_ingress_consumer_v4/worker.py",
+      "hia/tests/test_worker_ingress_consumer_v4.py"
     ]
   },
   "native_foundations": [
@@ -161,7 +191,15 @@
         "hia/platform/worker_ingress_consumer_v3/qualify.py",
         "hia/platform/worker_ingress_consumer_v3/transform.py",
         "hia/platform/worker_ingress_consumer_v3/worker.py",
-        "hia/tests/test_worker_ingress_consumer_v3.py"
+        "hia/tests/test_worker_ingress_consumer_v3.py",
+        "hia/platform/worker_ingress_consumer_v4/build.rs",
+        "hia/platform/worker_ingress_consumer_v4/contract.py",
+        "hia/platform/worker_ingress_consumer_v4/native.py",
+        "hia/platform/worker_ingress_consumer_v4/package.py",
+        "hia/platform/worker_ingress_consumer_v4/qualify.py",
+        "hia/platform/worker_ingress_consumer_v4/transform.py",
+        "hia/platform/worker_ingress_consumer_v4/worker.py",
+        "hia/tests/test_worker_ingress_consumer_v4.py"
       ]
     },
     {
@@ -209,7 +247,15 @@
         "hia/platform/worker_ingress_consumer_v3/qualify.py",
         "hia/platform/worker_ingress_consumer_v3/transform.py",
         "hia/platform/worker_ingress_consumer_v3/worker.py",
-        "hia/tests/test_worker_ingress_consumer_v3.py"
+        "hia/tests/test_worker_ingress_consumer_v3.py",
+        "hia/platform/worker_ingress_consumer_v4/build.rs",
+        "hia/platform/worker_ingress_consumer_v4/contract.py",
+        "hia/platform/worker_ingress_consumer_v4/native.py",
+        "hia/platform/worker_ingress_consumer_v4/package.py",
+        "hia/platform/worker_ingress_consumer_v4/qualify.py",
+        "hia/platform/worker_ingress_consumer_v4/transform.py",
+        "hia/platform/worker_ingress_consumer_v4/worker.py",
+        "hia/tests/test_worker_ingress_consumer_v4.py"
       ]
     }
   ],
