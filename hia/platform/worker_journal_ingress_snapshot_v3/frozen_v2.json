@@ -1,0 +1,81 @@
+{
+  "base_commit": "fcc7436b7103f9b0cf71199787084c4392c7d4c3",
+  "source_inputs": {
+    "hia/platform/worker_journal_ingress_snapshot_v2/README.md": {
+      "bytes": 10951,
+      "sha256": "8b2b2f3dc078d014afbad7b4acc3d18b7dfd58b8aac6a951a334163d0efa86f0"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/adapter_linux_x64.S": {
+      "bytes": 15656,
+      "sha256": "4768fbb8d3ecabeb2e952068c753aa3bc938dbc0e316f0a6b1178ec4a3dfb27d"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/authoring/generate_emitter.py": {
+      "bytes": 6858,
+      "sha256": "fcf119bf2600d7f1f357710c44d050012bbafcde34128f3d59a9fbf0159c640c"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/build.py": {
+      "bytes": 13076,
+      "sha256": "d7595184ff3444fe36337bcb7bae4f71df37e7584866c09723aa853e97fe85da"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/caller.c": {
+      "bytes": 1800,
+      "sha256": "aa075767bc8ee739b7608031d59ef7ba17af57d99d923372324c742be6ef7aa0"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/capture.hepta": {
+      "bytes": 8711,
+      "sha256": "eb6fb01a9d60ef3695fb13421b1e08df6981f6d631a96fd51497f6362f0f1edc"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/compose_adapter.py": {
+      "bytes": 5583,
+      "sha256": "740538146dd26ba233c60b4075979374e8863938aa288b9a4d2db9a69cdea34b"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/contract.py": {
+      "bytes": 2093,
+      "sha256": "37830ad8d4aa32b6c19675b966bd45299795683d9009c80b28abc5ed3bb98fc4"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/emitter.hepta": {
+      "bytes": 134039,
+      "sha256": "a83921a47f4425ee29222a6cd125c298200993698581533e79a91da36071b248"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/generate_capture.py": {
+      "bytes": 4391,
+      "sha256": "00e7c97fb3693ba6ba2eaa35acba6516a98f622766864f5c723e86bb0fe84f36"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/observe.py": {
+      "bytes": 8140,
+      "sha256": "e1e3cd3823dab922a37da8ed63e3f0bb4ee5728e0dfbff54fb06d1b044841158"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/owned.map": {
+      "bytes": 527,
+      "sha256": "6ab57d838e0767ef6cf38fdf23b06daaf93d0a39f52723ee63e593ca55c2812a"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/qualify_rust.py": {
+      "bytes": 22092,
+      "sha256": "733569242bcdeb6bc1486824ebaf610c89b9aafb75096b22490d901e2fef74df"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary.rs": {
+      "bytes": 16840,
+      "sha256": "7f91444c598b5b9287dd35c4ab63c0662c290f07ee85d32535209c2e1ce395aa"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary_tests.rs": {
+      "bytes": 15058,
+      "sha256": "776b2c54e0a3d5df5a4002eeeb9bc377a24dbbedbdae6bfdf7700aeb3d6873d3"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/serde_error.rs": {
+      "bytes": 16106,
+      "sha256": "02445ece48788bdf48cb5941c051fac1864f9bceb89ccbf370a271dd28c68464"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/worker_journal_ingress_snapshot_v2.h": {
+      "bytes": 3009,
+      "sha256": "37ce46187b416f7838338d693da1ad0c58cdcab9edd5d3ebce5ab552bd149947"
+    },
+    "hia/tests/test_worker_journal_ingress_snapshot_v2.py": {
+      "bytes": 17046,
+      "sha256": "24faa4dc2dd0e5c89c644e25a032419693032c5e9f4cccaea409d4d576ef04e5"
+    },
+    "hia/tests/test_worker_journal_ingress_snapshot_v2_rust.py": {
+      "bytes": 758,
+      "sha256": "81d72b26dee1c68ad2ea0128175f35e925611b3160e45ea734b6416cabeebc58"
+    }
+  }
+}
