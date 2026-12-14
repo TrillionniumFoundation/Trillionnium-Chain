@@ -132,7 +132,7 @@ def registry_sources(native):
     return result
 
 
-def ownership_controls(commands, output, rustc):
+def ownership_controls(commands, output, rustc, library):
     folder = output / "ownership"
     folder.mkdir()
     prefix = '#[path=' + json.dumps(str(HERE / "rust_boundary.rs")) + ']\npub mod rust_boundary;\n'
@@ -162,6 +162,39 @@ def ownership_controls(commands, output, rustc):
                          "Ownership control failed for an unrelated reason: " + name)
         result.append({"name": name, "expected_error": code, "source": build.identity(source),
                        "native_operation_executed": False, "refused": True})
+    # Independent safe-wrapper inclusion must not create a second private gate
+    # for the one native image. These are ordinary compiler/linker controls;
+    # neither duplicate-owner program is executed.
+    symbol = b"trnm_worker_journal_ingress_snapshot_rust_gate_v2"
+    duplicate = folder / "duplicate_modules.rs"
+    duplicate.write_text(prefix.replace("rust_boundary;", "first;")
+                         + prefix.replace("rust_boundary;", "second;")
+                         + 'pub fn call(path:&std::path::Path){let _=first::read(path);let _=second::read(path);}\n')
+    target = folder / "duplicate_modules.o"
+    _, stderr = commands.run("duplicate-modules", [rustc, "--edition=2021", "--crate-type=lib",
+                                  "--emit=obj", duplicate, "-o", target], success=False)
+    contract.require(symbol in stderr and b"already defined" in stderr and not target.exists(),
+                     "Independent module owners were not refused by their strong identity")
+    result.append({"name": "duplicate_modules", "expected_symbol": symbol.decode(),
+                   "source": build.identity(duplicate), "native_operation_executed": False, "refused": True})
+    crates = []
+    for name in ("owner_first", "owner_second"):
+        source = folder / (name + ".rs")
+        source.write_text(prefix)
+        crate = folder / ("lib" + name + ".rlib")
+        commands.run(name + "-compile", [rustc, "--edition=2021", "--crate-type=rlib",
+                     "--crate-name", name, source, "-o", crate])
+        crates += ["--extern", name + "=" + str(crate)]
+    duplicate = folder / "duplicate_crates.rs"
+    duplicate.write_text('fn main(){let path=std::path::Path::new("unused");'
+        'let _=owner_first::rust_boundary::read(path);let _=owner_second::rust_boundary::read(path);}\n')
+    target = folder / "duplicate-crates"
+    _, stderr = commands.run("duplicate-crates-link", [rustc, "--edition=2021", *crates,
+                              duplicate, "-C", "link-arg=" + str(library), "-o", target], success=False)
+    contract.require(symbol in stderr and (b"duplicate symbol" in stderr or b"multiple definition" in stderr)
+                     and not target.exists(), "Independent crate owners were not refused at the actual final link")
+    result.append({"name": "duplicate_crates", "expected_symbol": symbol.decode(),
+                   "source": build.identity(duplicate), "native_operation_executed": False, "refused": True})
     return result
 
 
@@ -257,7 +290,7 @@ def qualify(output, native_evidence=None):
                      "-Dclippy::all", "-o", output / "consumer.rmeta"])
         commands.run("rustfmt", [compiler.parent / "rustfmt", "--edition=2021", "--check",
                      "--config", "skip_children=true", *RUST])
-        controls = ownership_controls(commands, output, compiler)
+        controls = ownership_controls(commands, output, compiler, library)
         pairs = json.loads((observations / "pairs/observations.json").read_bytes())
         lifetime = json.loads((observations / "lifetime/observations.json").read_bytes())
         contract.require(pairs["pairs"] + pairs["successes"] == corpus_proof["cases"]
@@ -280,6 +313,7 @@ def qualify(output, native_evidence=None):
                       lifetime_histories=5, safe_parallel_reads=64, ownership_compile_refusals=controls,
                       genuine_owned_serde_error_factory_qualified=True, strict_changed_rust_clippy=True,
                       fixed_native_error_inline_size_lint_exception=True,
+                      duplicate_module_and_crate_owners_refused=True, dynamic_multiple_rust_owners_qualified=False,
                       copied_original_module_clippy_suppressed=True, actual_native_error_bytes_unchanged=True,
                       source_file_removed_before_factory=True, actual_diagnostic_allocation_released=True,
                       owned_errors_survive_native_release=True, runtime_original_journal_redecode=False)

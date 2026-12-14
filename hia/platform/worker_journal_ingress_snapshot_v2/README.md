@@ -83,8 +83,11 @@ live owner. Callers cannot build the loan from a byte buffer or address, clone
 it, move it to another thread, or release its owner while using borrowed bytes.
 The embedded native reader has one shared statx cache, so a real Rust mutex
 serializes safe reads through this module. Foreign callers remain responsible
-for the native component's exclusive-call contract; returned owners remain
-thread-affine. No user path is retained after the synchronous read.
+for the native component's exclusive-call contract. The gate has one strong
+exported identity, and ordinary compilation/linking rejects independent module
+or crate copies of this Rust owner in a single artifact. Separate dynamic Rust
+owners loaded into the same process are outside this qualification. Returned
+owners remain thread-affine. No user path is retained after the synchronous read.
 
 [serde_error.rs](serde_error.rs) accepts only this sealed loan. It validates
 the owned envelope, same-invocation error header, physical context, decoder
@@ -169,7 +172,10 @@ the source before calling the factory and reuse the native image afterward.
 Separate tests cover immutable successful snapshot loans, explicit unmapped
 raw-reader failures and parallel safe reads. Compile-only ownership controls
 verify that ordinary invalid lifetime, move, clone and construction patterns
-are rejected without executing a native operation. All observations, including
+are rejected without executing a native operation. Independent duplicate-module
+and duplicate-crate owners must also fail ordinary compilation/final linking
+because of the unique gate identity; the single-owner consumer still executes
+all normal concurrency cases. All observations, including
 failed compiler or runtime attempts, are retained independently.
 
 ## Boundaries still open

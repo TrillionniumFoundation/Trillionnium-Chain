@@ -22,7 +22,11 @@ const MAX_VIEW: u64 = 160 + MAX_RAW + MAX_RECORDS * (40 + 2048 + 7);
 
 // The embedded reader has one actual statx cache. Serialize all safe reads
 // through this module; thread affinity of returned owners alone is not enough.
-// Foreign callers must obey the native component's exclusive-call contract.
+// The strong exported identity rejects independently included Rust owners in
+// one linked artifact. It is deliberately not a caller-accessible Rust value.
+// Foreign callers must obey the native component's exclusive-call contract;
+// separately loaded dynamic Rust owners are outside this qualified boundary.
+#[unsafe(export_name = "trnm_worker_journal_ingress_snapshot_rust_gate_v2")]
 static READ_GATE: Mutex<()> = Mutex::new(());
 
 unsafe extern "C" {
