@@ -69,3 +69,5 @@ HIA 可用于有界参数更新、签名／承诺、数值 kernel、路由和状
 | Foundation model 迁移 | 需要关闭老师后的跨任务、跨模态、长程及保留能力测量 |
 
 仓库已有 [系统会计与采用条件研究](../../formal/system-accounting-research-v1/README_ZH.md)、[新鲜评价推导](../../formal/system-accounting-research-v1/fresh_evaluation_adoption_model_v1/DERIVATION_ZH.md)及 [V2 混合证据](CLUSTERED_NET_USEFULNESS_V2.md)。新工作应补真实连接与判别实验，不重复把已有数学组件当成缺失功能。本文不下调任何顶层 OPEN 义务，不把整理与发布文档写成完成部署。
+
+2026-12-14 的后继证据见 [R17 原生数值接入与统计边界复核](CELL_R17_NUMERICAL_CIRCUIT_REVIEW_20261214_ZH.md)。该增量保留本文原始审阅范围、失败观察和各来源身份。

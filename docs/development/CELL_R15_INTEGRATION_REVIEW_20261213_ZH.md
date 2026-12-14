@@ -29,3 +29,5 @@ Chain 已有 [V2 条件性混合证据账本](../../scripts/dev_clustered_useful
 [Hepta admission 边界](../../trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs)保留现有 owner 的模型、generation、撤回、评价计划、导出许可与 payload 承诺。新实验应由原 Hepta owner 产生回执，Chain 消费有界承诺；不能另建训练 owner，也不能让链重组撤销本地撤回或重放真实效果。
 
 后继若对固定特征的线性求解增加残差和决策裕量证书，所能证明的是：在声明的算术、正则化和输入界内，近似权重是否保持该参考解的离散决定。它不证明参考解正确、不产生新样本，也不认证模型效用。只有独立冻结的终局评价、完整成本、授权来源和原使用 owner 同时满足原条件，才可讨论采纳；数值证书本身没有支付、FinalUse 或 chainwork 权限。
+
+[R17 后继复核](CELL_R17_NUMERICAL_CIRCUIT_REVIEW_20261214_ZH.md)记录实际原生分块、严格岭联合证书及新增统计边界；原 R15 数据、运行和失败仍按本文的原始身份保留。
