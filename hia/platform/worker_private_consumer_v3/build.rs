@@ -177,6 +177,14 @@ pub fn configure() {
     println!("cargo::rustc-check-cfg=cfg(worker_private_submission_v6_hia)");
     println!("cargo::rerun-if-env-changed={PROFILE}");
     println!("cargo::rerun-if-changed=private_submission_v6_build.rs");
+    for artifact in [
+        "private_submission_v6_source.json",
+        "private_submission_v6_selfhost.hex",
+        "private_submission_v6_sections.ld",
+        "private_submission_v6_binding.rs",
+    ] {
+        println!("cargo::rerun-if-changed=../trnm-worker-task-state-boundary/native/{artifact}");
+    }
     let Some(mode) = env::var_os(PROFILE) else {
         return;
     };
