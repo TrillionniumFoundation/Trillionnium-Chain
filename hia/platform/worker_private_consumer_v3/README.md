@@ -43,6 +43,15 @@ retained automatic replay, a journal shared by all three APIs, argument refusal
 before parent creation, a genuine Serde error with its decoded unexpected
 string, and successful calls after an ordinary filesystem error.
 
+The library explicitly excludes a Cargo-injected `cfg(test)` harness as well
+as declaring `test = false`: `clippy --all-targets` otherwise compiles the old
+component observer modules against a different producer version. Strict Clippy
+still checks the complete normal production library and every original Worker
+binary test. No existing component test or ordinary Worker test is changed.
+The final Worker link roots all 43 exact native global definitions so Rust's
+section garbage collection cannot silently reduce the required nineteen-object
+image. All eleven genuine HIA texts remain subject to exact ELF readback.
+
 Run source controls from the original checkout:
 
 ```sh

@@ -269,6 +269,26 @@ pub fn configure() {
     bind_sources(root);
     println!("cargo::rustc-link-search=native={}", out.display());
     println!("cargo::rustc-link-lib=static:+whole-archive={library}");
+    // Rust's section garbage collection can otherwise discard unused legacy
+    // clock entries from the required complete nineteen-object image. Pin all
+    // exact source-bound global definitions, including every genuine HIA text.
+    assert!(
+        binding::NATIVE_GLOBALS.len() == 43
+            && binding::NATIVE_GLOBALS
+                .windows(2)
+                .all(|pair| pair[0] < pair[1]),
+        "private v6 complete native global roster differs"
+    );
+    for symbol in binding::NATIVE_GLOBALS {
+        assert!(
+            !symbol.is_empty()
+                && symbol
+                    .bytes()
+                    .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_'),
+            "private v6 native global name is invalid"
+        );
+        println!("cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,--undefined={symbol}");
+    }
     println!(
         "cargo::rustc-link-arg-bin=trnm-worker-agent=-Wl,-T,{}",
         script_path.display()

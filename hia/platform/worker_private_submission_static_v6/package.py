@@ -52,8 +52,10 @@ def binding(manifest, raw):
         'pub const ARCHIVE_SHA256: &str = "' + manifest["archive"]["sha256"] + '";',
         "pub const SCRIPT_BYTES: usize = " + str(manifest["linker_script"]["bytes"]) + ";",
         'pub const SCRIPT_SHA256: &str = "' + manifest["linker_script"]["sha256"] + '";',
-        "pub const SOURCES: &[(&str, usize, &str)] = &[",
+        "pub const NATIVE_GLOBALS: &[&str] = &[",
     ]
+    rows += ["    " + json.dumps(name) + "," for name in manifest["static_owner"]["defined_globals"]]
+    rows += ["];", "pub const SOURCES: &[(&str, usize, &str)] = &["]
     rows += ["    (" + json.dumps(name) + ", " + str(value["bytes"]) + ", "
              + json.dumps(value["sha256"]) + ")," for name, value in manifest["sources"].items()]
     rows.append("];")

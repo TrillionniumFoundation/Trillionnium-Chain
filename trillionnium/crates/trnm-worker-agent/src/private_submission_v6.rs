@@ -1,5 +1,5 @@
 //! Explicit complete private-submission v6 library for the ordinary Worker.
-#![cfg(worker_private_submission_v6_hia)]
+#![cfg(all(worker_private_submission_v6_hia, not(test)))]
 #![deny(unsafe_op_in_unsafe_fn)]
 extern crate self as trnm_worker_task_state_boundary;
 #[path = "../../../../hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs"]
