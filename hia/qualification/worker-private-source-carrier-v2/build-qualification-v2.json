@@ -1,0 +1,336 @@
+{
+  "acceptance": {
+    "new_composed_private_ingress_candidate_qualified": false,
+    "production_activation": false,
+    "rust_packages_retired": 0,
+    "selected_source_pack_build": true,
+    "source_round_trip": true,
+    "whole_chain_native": false,
+    "whole_worker_native": false,
+    "worker_runtime_accepted": false,
+    "worker_runtime_executed": false
+  },
+  "archive": {
+    "bytes": 20821595,
+    "sha256": "5f349966acc8599b19266e21f6eba9eb830dc824e2bdf754f99ab61d76e945a8"
+  },
+  "bounded_task_id_diagnostic": {
+    "binaries_unchanged": true,
+    "complete_worker_rerun": false,
+    "executions": 8,
+    "fresh_copies_of_exact_retained_binaries": true,
+    "order": "reference/candidate then candidate/reference, alternating",
+    "pairs": 4,
+    "passing_executions": 8,
+    "prior_failed_result_unchanged": true,
+    "retries": 0,
+    "scheduling_or_storage_root_cause_proven": false,
+    "source_unchanged": true,
+    "status": "OBSERVATIONS_COMPLETE",
+    "test_seconds": {
+      "maximum": 0.17,
+      "minimum": 0.11
+    },
+    "whole_worker_accepted": false,
+    "worker_runtime_acceptance": false
+  },
+  "build_commands": [
+    {
+      "exit_code": 0,
+      "name": "rust-toolchain",
+      "seconds": 0.015734230168163776,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "exit_code": 0,
+      "name": "rust-toolchain",
+      "seconds": 0.02107610320672393,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 65,
+        "sha256": "1487047a34753d4eafa78aa97693d98ab5ea8d9e428839bfbf10dc9f40926223"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "exit_code": 0,
+      "name": "rust-toolchain",
+      "seconds": 0.008620415814220905,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10
+    },
+    {
+      "exit_code": 0,
+      "name": "fresh-original-nineteen-object-owner",
+      "seconds": 47.71154890535399,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 233,
+        "sha256": "8bccfe30234644a70824415b88995472fe170b001a4f74ca42ce5472e35b29e3"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240
+    },
+    {
+      "exit_code": 0,
+      "name": "selected-pack-locked-metadata",
+      "seconds": 0.40902629075571895,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 937526,
+        "sha256": "46a51a68053fa20535de30e858b7e3e55da5c8662deeb9048bb1a2ed8016d4e2"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "exit_code": 0,
+      "name": "selected-worker-from-carrier",
+      "seconds": 29.618196562863886,
+      "stderr": {
+        "bytes": 2233,
+        "sha256": "0e291ba9e0dc59c70bf933ecdc9a706a33234414bfe5903984bd8ae1fac57eae"
+      },
+      "stdout": {
+        "bytes": 82863,
+        "sha256": "95132ce70974432fe948e48bd323656e621c3ebf56abe58e2ed5484ab6634587"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240
+    },
+    {
+      "exit_code": 0,
+      "name": "selected-pack-workspace-fmt",
+      "seconds": 23.978517810814083,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "exit_code": 0,
+      "name": "selected-pack-strict-clippy",
+      "seconds": 16.03705190680921,
+      "stderr": {
+        "bytes": 1945,
+        "sha256": "3b458fda19c69cbb7293eef6b9ea46209efb01929a4c3bec64f59ab61793adcd"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240
+    }
+  ],
+  "evidence_files": {
+    "evidence/v1-build-failure.txt": {
+      "bytes": 856,
+      "encoding": "utf-8",
+      "sha256": "012495aae9d1baa74af6146152987d4cac96889ae3b8d282e1500f08907f613a"
+    },
+    "evidence/v1-workspace-fmt.stderr": {
+      "bytes": 880,
+      "encoding": "utf-8",
+      "sha256": "d9f179f82c9e7c24b0b8ccebf84f8e65c77d72e4992a665f0770d3bc1ceab14f"
+    },
+    "evidence/v2-build-result.json.gz": {
+      "compressed": {
+        "bytes": 5546,
+        "sha256": "cb85b296dd868c5318c5573b01a774ecda59f130e1ad4bc34b35fe09ed5bd2d6"
+      },
+      "encoding": "gzip",
+      "uncompressed": {
+        "bytes": 35508,
+        "sha256": "a610fd55e506a1cd5a14ef4ad92d4b2614ece2dc040e2515f9d406aee4189011"
+      }
+    },
+    "evidence/v2-fixed-task-id-observation.json.gz": {
+      "compressed": {
+        "bytes": 2236,
+        "sha256": "ef5697d8caaaa4d20c7e63e05e2475773560ac80552f765b5c6d551d33e4cea1"
+      },
+      "encoding": "gzip",
+      "uncompressed": {
+        "bytes": 22100,
+        "sha256": "068a743113224e888d1428c6663fb245ccbd5e32d2155de92aa8215ec779e8c1"
+      }
+    },
+    "evidence/v2-source-carrier-result.json.gz": {
+      "compressed": {
+        "bytes": 3726,
+        "sha256": "996c7b96ea374bab58f955f13bd10632266961a420107e35140456f1c208d6e8"
+      },
+      "encoding": "gzip",
+      "uncompressed": {
+        "bytes": 19535,
+        "sha256": "9c20f5559d798816bd05dd78151c44fdb1113bb036df5684ce84685e4e64c0c1"
+      }
+    },
+    "evidence/v2-validation-result.json.gz": {
+      "compressed": {
+        "bytes": 2815,
+        "sha256": "d05073a70b9a25cd925a6e63d786867ff219d676410953aadf5051c333dd2ad0"
+      },
+      "encoding": "gzip",
+      "uncompressed": {
+        "bytes": 10605,
+        "sha256": "d92dcef04d81f1d8139ff0b0f2740574a77565a617fda6dd5641c91d6cd02bc1"
+      }
+    }
+  },
+  "execution_record": {
+    "automatic_retry": false,
+    "exit_code": 0,
+    "host": "desktop",
+    "idempotency_key": "chain-gap-carrier-support-qualification-20261214-01",
+    "job_id": "1a272e4843a-10ced-16537",
+    "observed_terminal_utc": "2026-12-14T05:00:06.221000+00:00",
+    "output_complete": true,
+    "output_durable": true,
+    "retained_root": "/tmp/trnm-private-worker-r4-3b21bf8fc6f8/carrier-support-closure-b95-v2-validation",
+    "timed_out": false
+  },
+  "final_worker": {
+    "artifact": {
+      "bytes": 6916672,
+      "sha256": "44eb23c381c11f8cb05b4eb3f9873abaf766d939bd023f28ad3916b54aa42f80"
+    },
+    "bind_now": true,
+    "complete_native_globals": 43,
+    "exactly_one_private_context_and_cache": true,
+    "executable_stack": false,
+    "genuine_hia_texts": 11,
+    "native_private_dso_loaded": false,
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "private_file_image": {
+      "bytes": 12288,
+      "sha256": "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6"
+    },
+    "public_native_entries": 23,
+    "relro": true,
+    "runpaths": [],
+    "rwx": false,
+    "whole_executable_static": false
+  },
+  "focused_tests": 12,
+  "four_modified_five_added": true,
+  "legacy_admission_counts": {
+    "ack_append_inputs": 142,
+    "ingress_flush_update_inputs": 18,
+    "log_append_inputs": 171,
+    "private_owner_bridge_inputs": 375,
+    "private_submission_v6_inputs": 439,
+    "task_lock_inputs": 113
+  },
+  "manifest": {
+    "bytes": 20168305,
+    "sha256": "788725fc8d4c85323210ab2c9cecb4f9f30c6f57b10f9b987c68e4a31cf9dff2"
+  },
+  "observation_scope": "Recorded source round-trip and extracted-Worker build for the exact genuine source pair below.",
+  "original_admission_union": 466,
+  "payload_files": {
+    "original_inventory": 2196,
+    "reference": 2200,
+    "selected": 2205
+  },
+  "preserved_failures": {
+    "prior_runtime": {
+      "candidate_head": "e46e1f46dda2c6089bc8113bdd40363aad90af95",
+      "candidate_unit_tests": {
+        "failed": 1,
+        "passed": 397,
+        "total": 398
+      },
+      "complete_result_reclassified": false,
+      "error": "worker journal lock deadline",
+      "failed_test": "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+      "original_lock_deadline_ms": 500,
+      "reference_head": "5100914df8a8cee1ac5396688b4f77b5f2d2b322",
+      "result": {
+        "bytes": 879253,
+        "sha256": "069e3e1ad58e4922eb631dbebed18d1574ef1f62391e87f89d9cb8482f815dfd"
+      },
+      "status": "FAIL"
+    },
+    "prior_v1_delivered_build": {
+      "complete_result_reclassified": false,
+      "failed_gate": "selected-pack-workspace-fmt",
+      "first_missing_path": "hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs",
+      "status": "FAIL",
+      "stderr": "evidence/v1-workspace-fmt.stderr",
+      "traceback": "evidence/v1-build-failure.txt"
+    }
+  },
+  "qualification_identity_reassigned_to_integration_commits": false,
+  "reference_parent": "5100914df8a8cee1ac5396688b4f77b5f2d2b322",
+  "repair": {
+    "added_delivery_support": [
+      "hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs",
+      "hia/platform/worker_private_pending_error_bridge/adapter_tests.rs"
+    ],
+    "carrier_schema": "trnm.worker-private-consumer-selected-source-pack.v2",
+    "cause": "The original carrier omitted two relative Rust test modules traversed by workspace rustfmt.",
+    "legacy_native_source_pins_changed": false,
+    "original_support_bytes_changed": false,
+    "previous_v1_manifest_accepted": false
+  },
+  "schema": "trnm.worker-private-consumer-selected-source-pack.v2.recorded-build-qualification",
+  "source_pair": {
+    "candidate": {
+      "clean_worktree": true,
+      "head": "67fd77f02e19b469ff1e6402b37de37a56c34fe5",
+      "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+      "tree": "5d886e66f691f5301ebef72ad4ea1a794b15f712"
+    },
+    "reference": {
+      "clean_worktree": true,
+      "head": "e98b6d3de3ecbe318ebe4a67e6117dda5de3d172",
+      "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+      "tree": "92523617fd7687bcee4f48f45bb7eceeac138c14"
+    }
+  },
+  "status": "PASS",
+  "unchanged": {
+    "actual_source_domains": true,
+    "producer_and_prior_runtime_result": true,
+    "registry_sources": true
+  }
+}

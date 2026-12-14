@@ -1,0 +1,96 @@
+{
+  "actual_candidate": {
+    "clean_worktree": true,
+    "head": "cb3df368e0af9cf09b2522e5e96d27b2b0400883",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v1/candidate-checkout",
+    "tree": "f4b731b744b7d396da309b7192351d3931a8b643"
+  },
+  "actual_reference": {
+    "clean_worktree": true,
+    "head": "8a8ec149e279a1012152f0e4eeaf6794dc1aa8dc",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v1/reference-checkout",
+    "tree": "ae459678eb3c5581284f66ae9a51fb2690d6e431"
+  },
+  "all_actual_source_domains_unchanged": true,
+  "comparison": {
+    "equal_failures_are_acceptance": false,
+    "full_worker_accepted": true,
+    "retained_private_gate_modified": false,
+    "suites": {
+      "flush_bounded_runtime": {
+        "added_tests": [],
+        "added_tests_passed": true,
+        "both_complete_suites_passed": true,
+        "candidate_count": 5,
+        "candidate_failed_names": [],
+        "complete_rosters_executed": true,
+        "original_count": 5,
+        "original_failed_names": [],
+        "original_outcomes_equal": true
+      },
+      "private_submit_stdio": {
+        "added_tests": [],
+        "added_tests_passed": true,
+        "both_complete_suites_passed": true,
+        "candidate_count": 5,
+        "candidate_failed_names": [],
+        "complete_rosters_executed": true,
+        "original_count": 5,
+        "original_failed_names": [],
+        "original_outcomes_equal": true
+      },
+      "trnm-worker-agent": {
+        "added_tests": [
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_keeps_raw_digest_missing_history_and_unix_path",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_owns_values_after_source_change_and_native_release",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_parallel_calls_keep_each_original_snapshot",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_preserves_all_fields_and_optional_values",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_preserves_existing_snapshot_save_and_stale_cas",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_preserves_original_errors_and_failure_precedence",
+          "private_submission_consumer_tests::private_consumer_automatic_dispatch_retains_the_original_owned_salt_and_bytes",
+          "private_submission_consumer_tests::private_consumer_automatic_keeps_the_real_serde_error_and_decoded_string",
+          "private_submission_consumer_tests::private_consumer_automatic_rejects_arguments_before_creating_a_parent",
+          "private_submission_consumer_tests::private_consumer_raw_rejects_line_breaks_before_creating_a_parent",
+          "private_submission_consumer_tests::private_consumer_raw_typed_and_automatic_share_one_complete_journal",
+          "private_submission_consumer_tests::private_consumer_success_remains_available_after_a_genuine_operation_error",
+          "private_submission_consumer_tests::private_consumer_three_entry_calls_retain_one_actual_custodian_identity",
+          "private_submission_consumer_tests::private_consumer_typed_dispatch_preserves_complete_record_and_original_clock"
+        ],
+        "added_tests_passed": true,
+        "both_complete_suites_passed": true,
+        "candidate_count": 404,
+        "candidate_failed_names": [],
+        "complete_rosters_executed": true,
+        "original_count": 390,
+        "original_failed_names": [],
+        "original_outcomes_equal": true
+      }
+    }
+  },
+  "compressed_result": {
+    "bytes": 63012,
+    "path": "hia/qualification/worker-private-ingress-v1-result.json.xz",
+    "sha256": "ba668c2cacfbb55937a9736e88f438168bf75abd5979636897a28298a7a66e5f"
+  },
+  "native_globals": 60,
+  "native_object_count": 25,
+  "old_failed_observations_relabelled": false,
+  "ordinary_worker_composition_accepted": true,
+  "production_activation": false,
+  "result": {
+    "bytes": 804562,
+    "sha256": "01223117d7dde9f1005ee9c1d19ac95563ad7d608c4f626cbd102ec49872fa86"
+  },
+  "rust_packages_retired": 0,
+  "schema": "trnm.worker-private-ingress-v1-qualified-source-pair.v1",
+  "scope": "actual ordinary Worker private submission plus ingress snapshot read",
+  "status": "PASS",
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

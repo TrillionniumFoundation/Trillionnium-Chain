@@ -155,3 +155,28 @@ controls are included in ordinary Python discovery:
 ```sh
 python -B -m unittest hia.tests.test_worker_private_consumer_source_pack_v1 -v
 ```
+
+## Recorded v2 delivery qualification
+
+The repository [qualification record](../../qualification/worker-private-source-carrier-v2/build-qualification-v2.json)
+and its small compressed JSON evidence preserve the executed reference
+`e98b6d3de3ecbe318ebe4a67e6117dda5de3d172` and genuine selected child
+`67fd77f02e19b469ff1e6402b37de37a56c34fe5`. Acceptance belongs to that exact
+pair; cherry-picked integration commits require their own source intervals.
+
+The 12 focused controls and the full source round-trip passed. The extracted
+Worker passed fresh 19-object owner reproduction, locked Cargo metadata,
+noncached compilation, complete workspace formatting, strict all-target Clippy,
+and final ELF inspection of 43 native globals, 23 public entries and 11 genuine
+HIA instruction bodies. Both omitted bridge test modules are now explicit
+support entries. The receipt records manifest, archive, ELF and command-stream
+identities. The [evidence archive](../../qualification/worker-private-source-carrier-v2/evidence/)
+contains compressed original result JSON and the retained v1 formatting failure.
+
+The earlier `5100914d` / `e46e1f46` full runtime result remains **FAIL** at the
+original 500 ms task-ID journal lock deadline (397/398 selected unit tests).
+Eight fixed, alternating single-test diagnostic executions passed with source,
+retained binary and prior-result identities unchanged. They do not prove a
+scheduling/storage root cause or grant runtime acceptance. This receipt leaves
+complete Worker runtime, the newer composed private/ingress selection, package
+retirement and global chain acceptance outside its scope.
