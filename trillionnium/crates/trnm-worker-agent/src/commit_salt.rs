@@ -4,21 +4,32 @@
 //! commit/reveal hash and historical records are unchanged. The full private
 //! record must be synced before any adapter can consume it. All decisions are
 //! local to the original worker owner and never grant chain or model authority.
+#[cfg(not(worker_private_submission_v6_hia))]
 use crate::{commitment, now_ms, SubmissionRecord};
+#[cfg(not(worker_private_submission_v6_hia))]
 use anyhow::{ensure, Context, Result};
+#[cfg(not(worker_private_submission_v6_hia))]
 use rustix::fs::{flock, openat, FlockOperation, Mode, OFlags, CWD};
+#[cfg(not(worker_private_submission_v6_hia))]
 use std::fs::{self, File};
+#[cfg(not(worker_private_submission_v6_hia))]
 use std::io::{Read, Seek, SeekFrom, Write};
+#[cfg(not(worker_private_submission_v6_hia))]
 use std::os::unix::fs::MetadataExt;
+#[cfg(not(worker_private_submission_v6_hia))]
 use std::path::Path;
+#[cfg(not(worker_private_submission_v6_hia))]
 use std::sync::{Mutex, OnceLock};
 
+#[cfg(not(worker_private_submission_v6_hia))]
 const MAX_LOG_BYTES: u64 = 64 * 1024 * 1024;
 
 // One process-local owner for BOTH manual and automatic submissions. The
 // inode flock separately coordinates independent processes using this path.
+#[cfg(not(worker_private_submission_v6_hia))]
 static LOCAL_OWNER: OnceLock<Mutex<()>> = OnceLock::new();
 
+#[cfg(not(worker_private_submission_v6_hia))]
 pub(crate) fn append_private_manual_submission(path: &Path, line: &str) -> Result<()> {
     ensure!(
         !line.contains('\n') && !line.contains('\r'),
@@ -79,6 +90,7 @@ pub(crate) fn append_private_manual_submission(path: &Path, line: &str) -> Resul
     Ok(())
 }
 
+#[cfg(not(worker_private_submission_v6_hia))]
 pub(crate) fn journal_automatic_submission(
     path: &Path,
     task_id: u64,
@@ -227,3 +239,8 @@ pub(crate) fn journal_automatic_submission(
     }
     Ok(proposed_salt.to_string())
 }
+
+#[cfg(worker_private_submission_v6_hia)]
+pub(crate) use crate::private_submission_dispatch::{
+    append_private_manual_submission, journal_automatic_submission,
+};
