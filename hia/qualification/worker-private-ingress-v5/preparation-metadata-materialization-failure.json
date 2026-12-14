@@ -1,0 +1,67 @@
+{
+  "checked_source_controls_before_failure": {
+    "actual-preview": {
+      "exit_code": 0,
+      "identity": {
+        "bytes": 1134,
+        "sha256": "7a3cabd96c7312257b500ca39a06166533cf30e39d10b7ed4eadb0f5dabc232c"
+      },
+      "path": "/tmp/trnm-chain-hia-b95d52bd/composed-v5-preparation/commands/009-actual-preview/command.json"
+    },
+    "distributed-inventory": {
+      "exit_code": 0,
+      "identity": {
+        "bytes": 859,
+        "sha256": "224b1e6460c233ba5cef9b66a2e87e0da228be073cef6668b37f9c5537d8d9bf"
+      },
+      "path": "/tmp/trnm-chain-hia-b95d52bd/composed-v5-preparation/commands/013-distributed-inventory/command.json"
+    },
+    "full-migration-inventory": {
+      "exit_code": 0,
+      "identity": {
+        "bytes": 832,
+        "sha256": "31ce45ca1b21db3d02ff17e5d683555f221f88cbd772b6c60b0c773810885c10"
+      },
+      "path": "/tmp/trnm-chain-hia-b95d52bd/composed-v5-preparation/commands/011-full-migration-inventory/command.json"
+    },
+    "migration-controls": {
+      "exit_code": 0,
+      "identity": {
+        "bytes": 857,
+        "sha256": "74473912381fd1b395c0f2df2b3656471a412d67a0cda7fb1cbc987ba71467ec"
+      },
+      "path": "/tmp/trnm-chain-hia-b95d52bd/composed-v5-preparation/commands/012-migration-controls/command.json"
+    },
+    "pinned-source-format": {
+      "exit_code": 0,
+      "identity": {
+        "bytes": 1176,
+        "sha256": "ccc4a10c3384da6f2e3c5e698235e3958ee198d4b312570db4193011783fdcd3"
+      },
+      "path": "/tmp/trnm-chain-hia-b95d52bd/composed-v5-preparation/commands/010-pinned-source-format/command.json"
+    },
+    "thirteen-source-controls": {
+      "exit_code": 0,
+      "identity": {
+        "bytes": 875,
+        "sha256": "6394f62edaa876091377a7cbe9f61446219b17ba50893324b2b066254d8f4d63"
+      },
+      "path": "/tmp/trnm-chain-hia-b95d52bd/composed-v5-preparation/commands/008-thirteen-source-controls/command.json"
+    }
+  },
+  "correction": "Create the two historical qualification directories in the minimal checkout before writing new source-pair-scoped receipts. No native source or test is changed.",
+  "failed_attempt": {
+    "exit_code": 1,
+    "job_id": "1a273b107bc-10ced-177f8",
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 123, in <module>\n  File \"/usr/lib/python3.12/pathlib.py\", line 1038, in write_bytes\n    with self.open(mode='wb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/trnm-chain-hia-b95d52bd/composed-v5-producer/hia/qualification/worker-private-ingress-v3/runtime-result.json.xz'\n",
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n",
+    "timed_out": false
+  },
+  "historical_failure_relabelled": false,
+  "runtime_started_by_failed_attempt": false,
+  "schema": "trnm.worker-ack-v2-preparation-metadata-failure.v1",
+  "source_payload_unchanged": true
+}
