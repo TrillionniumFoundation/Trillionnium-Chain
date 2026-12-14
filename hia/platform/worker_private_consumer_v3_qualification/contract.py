@@ -70,6 +70,12 @@ require, identity, read_source, save = (
 )
 
 
+def qualification_environment(base=None):
+    env = snapshot.environment() if base is None else dict(base)
+    env.update(LC_ALL="C", LANG="C", LANGUAGE="C")
+    return env
+
+
 def active(name):
     original.canonical(name)
     return ("/" not in name or name.startswith(PREFIXES)) and (

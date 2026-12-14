@@ -115,7 +115,8 @@ def qualify(output, target):
         reference_commands = Commands(output / "native-commands", reference_root, reference["sources"])
         reference_commands.run("fresh-nineteen-object-owner",
             [sys.executable, "-B", "-m", "hia.platform.worker_private_submission_static_v6.build",
-             "--output", native], cwd=reference_root, timeout=240)
+             "--output", native], cwd=reference_root, timeout=240,
+             env=c.qualification_environment())
         built = c.original.unique_json((native / "static-owner.json").read_bytes())
         portable = package.static_binding(native, built)
         c.require(portable == c.manifest(reference_root)["static_owner"]
@@ -135,7 +136,8 @@ def qualify(output, target):
             process = commands.run(role + "-complete-worker-phase", [sys.executable, "-B", "-m",
                 "hia.platform.worker_private_consumer_v3_qualification.worker",
                 "--output", phase_output, "--target-dir", target, "--role", role, "--native", native],
-                cwd=root, timeout=3600, succeeds=False, keep_timeout=True)
+                cwd=root, env=c.qualification_environment(), timeout=3600,
+                succeeds=False, keep_timeout=True)
             receipt = phase_output / "result.json"
             if receipt.is_file():
                 phase = c.original.unique_json(receipt.read_bytes())

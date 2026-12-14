@@ -35,6 +35,10 @@ shared only between the two phases of this one run; each ordinary Worker/test
 artifact must be freshly produced for its actual checkout. The gate preserves
 the previous pinned toolchain policy, including its ordinary debug/profile
 settings, and rejects ambient Cargo wrappers or flag overrides.
+Native reproduction, Worker build and runtime subprocesses explicitly use
+`LC_ALL=C`, `LANG=C` and `LANGUAGE=C`. The existing ELF inspectors parse GNU
+tool diagnostics in that locale; the frozen sources and checks are unchanged.
+The build environment and runtime locale are retained in the phase evidence.
 
 The full unittest wrapper is:
 

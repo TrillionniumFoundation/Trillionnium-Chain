@@ -110,6 +110,7 @@ def qualify(output, target, role, native):
         if role == "reference":
             result["complete_original_worker_binding"] = c.bind_original_worker(c.ROOT)
         cargo, env, runtime = retained.fixed_toolchain(commands)
+        env, runtime = c.qualification_environment(env), c.qualification_environment(runtime)
         env = {key: value for key, value in env.items()
                if not (key.startswith("TRNM_") and key.endswith("_PROFILE"))}
         env.update(RUSTDOC=str(cargo.parent / "rustdoc"), CARGO_NET_OFFLINE="true",
@@ -125,8 +126,9 @@ def qualify(output, target, role, native):
         runtime["TMPDIR"] = str(temporary)
         environment_keys = ("PATH", "CARGO_HOME", "CARGO_NET_OFFLINE", "CARGO_BUILD_JOBS",
                             "CARGO_INCREMENTAL", "CARGO_PROFILE_DEV_DEBUG", "CARGO_TARGET_DIR",
-                            "RUSTC", "RUSTDOC", "LD_LIBRARY_PATH", c.PROFILE)
+                            "RUSTC", "RUSTDOC", "LD_LIBRARY_PATH", "LC_ALL", "LANG", "LANGUAGE", c.PROFILE)
         c.save(output / "build-environment.json", {key: env[key] for key in environment_keys if key in env})
+        c.save(output / "runtime-locale.json", {key: runtime[key] for key in ("LC_ALL", "LANG", "LANGUAGE")})
         lock = c.read_source(c.ROOT, "trillionnium/Cargo.lock")
         metadata_argv = [cargo, "metadata", "--locked", "--offline", "--format-version=1",
                          "--manifest-path", WORKSPACE / "Cargo.toml"]
