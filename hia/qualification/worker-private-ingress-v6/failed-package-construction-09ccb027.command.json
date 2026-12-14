@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-m",
+    "hia.platform.worker_ingress_consumer_v6.package",
+    "--output",
+    "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v6/package"
+  ],
+  "cwd": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+  "directory": "007-fresh-seven-owner-package",
+  "exit_code": null,
+  "name": "fresh-seven-owner-package",
+  "seconds": 300.1090563889593,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": true,
+  "timeout_seconds": 300,
+  "tool_after": {
+    "bytes": 8025024,
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "tool_before": {
+    "bytes": 8025024,
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  }
+}

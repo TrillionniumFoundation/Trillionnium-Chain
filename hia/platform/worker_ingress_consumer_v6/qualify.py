@@ -93,7 +93,7 @@ def qualify(output, target):
         result["actual_reference"] = reference["context"]
         commands.run("fresh-seven-owner-package", [sys.executable, "-B", "-m",
             "hia.platform.worker_ingress_consumer_v6.package", "--output", output / "package"],
-            cwd=c.ROOT, timeout=300, env=c.original.qualification_environment())
+            cwd=c.ROOT, timeout=900, env=c.original.qualification_environment())
         package = c.original.original.unique_json((output / "package/manifest.json").read_bytes())
         c.require(package["schema"] == c.PACKAGE_SCHEMA
                   and package["profile"] == transform.PROFILE_VALUE

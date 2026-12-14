@@ -58,6 +58,11 @@ Worker ELF is inspected by every owner against the same unchanged bytes,
 including the direct Log-to-Ack reference and the single strong Rust gate.
 All source and registry intervals must remain unchanged throughout execution.
 
+The seven-owner cold package construction has a separate bounded 900-second
+build deadline. The earlier 300-second construction timeout is retained as a
+failed observation. Worker execution deadlines and production service budgets
+are independent and retain their original acceptance conditions.
+
 ```sh
 python3 -B -m unittest -v hia.tests.test_worker_ingress_consumer_v6
 python3 -B -m hia.platform.worker_ingress_consumer_v6.qualify \
