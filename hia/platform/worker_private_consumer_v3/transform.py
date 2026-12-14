@@ -149,7 +149,7 @@ def preview(root=ROOT):
     result[WORKER + "private_submission_v6_build.rs"] = read(root, "hia/platform/worker_private_consumer_v3/build.rs")
     library_path = WORKER + "src/private_submission_v6.rs"
     library = (b"//! Explicit complete private-submission v6 library for the ordinary Worker.\n"
-               b"#![cfg(worker_private_submission_v6_hia)]\n"
+               b"#![cfg(all(worker_private_submission_v6_hia, not(test)))]\n"
                b"#![deny(unsafe_op_in_unsafe_fn)]\n"
                b"extern crate self as trnm_worker_task_state_boundary;\n")
     custody_path = WORKER + "src/private_native_v6/custody.rs"

@@ -8,6 +8,11 @@ use anyhow::Result;
 use std::path::Path;
 use trnm_worker_private_submission_v6::{private_owner, private_submission_facade as native};
 
+// The complete typed HIA entry enters its own raw continuation directly. Keep
+// the independently callable historical raw dispatch contract checked even in
+// the ordinary binary, where that entry currently has no direct CLI caller.
+const _: fn(&Path, &str) -> Result<()> = crate::commit_salt::append_private_manual_submission;
+
 fn complete<T>(outcome: native::EntryResult<T>) -> Result<T> {
     match outcome {
         Ok(original) => original,
