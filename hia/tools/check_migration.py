@@ -9,6 +9,60 @@ import lzma
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def migration_inventory(root=ROOT):
+    """Compose additive ownership while preserving the frozen v1 source bytes."""
+    base_path = "config/hia-migration-v1.json"
+    raw = (root / base_path).read_bytes()
+    expected = {"path": base_path, "bytes": 613313,
+                "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"}
+    actual = {"path": base_path, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    if actual != expected:
+        raise ValueError("Frozen migration v1 identity differs")
+
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("Duplicate migration extension field")
+        return result
+
+    inventory = json.loads(raw)
+    extra = json.loads((root / "config/hia-migration-additions-v2.json").read_bytes(),
+                       object_pairs_hook=unique)
+    fields = {"schema", "base", "caller_extensions", "native_foundations",
+              "whole_chain_native", "production_activation"}
+    if (not isinstance(extra, dict) or set(extra) != fields
+            or extra["schema"] != "trnm.hia.migration.additions.v2"
+            or extra["base"] != expected
+            or extra["whole_chain_native"] is not False
+            or extra["production_activation"] is not False):
+        raise ValueError("Invalid additive migration contract")
+    records = inventory["components"] + inventory["native_foundations"]
+    by_id = {row["id"]: row for row in records}
+    callers = extra["caller_extensions"]
+    if not isinstance(callers, dict):
+        raise ValueError("Invalid migration caller extensions")
+    for name, paths in callers.items():
+        if (name not in by_id or not isinstance(paths, list) or not paths
+                or any(not isinstance(path, str) for path in paths)
+                or len(paths) != len(set(paths))
+                or set(paths) & set(by_id[name]["tests"])):
+            raise ValueError("Invalid or replacing migration caller extension")
+        by_id[name]["tests"].extend(paths)
+    additions = extra["native_foundations"]
+    if not isinstance(additions, list):
+        raise ValueError("Invalid additional migration foundations")
+    known = set(by_id)
+    for row in additions:
+        if (not isinstance(row, dict) or not isinstance(row.get("id"), str)
+                or row["id"] in known
+                or row.get("node_integration_complete") is not False
+                or row.get("retirement_accepted") is not False):
+            raise ValueError("Replacing or prematurely accepted migration foundation")
+        known.add(row["id"])
+        inventory["native_foundations"].append(row)
+    return inventory
+
+
 def source_inventory(inventory, root=ROOT):
     """Account for kernels, runtime owners and their native qualification callers."""
     components = inventory["components"]
@@ -100,7 +154,7 @@ def compiler_qualification(revision):
 
 
 def check(require_retirement=False):
-    inventory = json.loads((ROOT / "config/hia-migration-v1.json").read_text())
+    inventory = migration_inventory()
     portable = json.loads((ROOT / "config/portability-inventory-v1.json").read_text())
     lock = json.loads((ROOT / "hia/toolchain.lock.json").read_text())
     if inventory["schema"] != "trnm.hia.migration.v1" or inventory["baseline_toolchain"] != lock["revision"]:

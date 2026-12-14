@@ -1,0 +1,54 @@
+{
+  "schema": "trnm.hia.migration.additions.v2",
+  "base": {
+    "path": "config/hia-migration-v1.json",
+    "bytes": 613313,
+    "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
+  },
+  "caller_extensions": {
+    "platform/worker-private-automatic-diagnostics-v2": [
+      "hia/platform/worker_private_submission_static_v6/build.py",
+      "hia/platform/worker_private_submission_static_v6/derive.py",
+      "hia/platform/worker_private_submission_static_v6/package.py",
+      "hia/platform/worker_private_submission_static_v6/qualify.py",
+      "hia/platform/worker_private_consumer_v3/build.rs",
+      "hia/platform/worker_private_consumer_v3/consumer_tests.rs",
+      "hia/platform/worker_private_consumer_v3/dispatch.rs",
+      "hia/platform/worker_private_consumer_v3/transform.py",
+      "hia/tests/test_worker_private_submission_static_v6.py",
+      "hia/tests/test_worker_private_consumer_v3.py"
+    ]
+  },
+  "native_foundations": [
+    {
+      "id": "platform/worker-journal-ingress-snapshot-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Versioned snapshot retains the same failing decoder header and optional decoded string in a read-only owner before scratch cleanup. Success and typed failure have disjoint ownership. Sealed Rust loans construct genuine owned Serde errors compared with actual originals, including post-release use. Original UTF-8 raw ownership, full 64 MiB diagnostic qualification, arbitrary allocation/unwind/cleanup equivalence, ordinary Worker selection and retirement remain OPEN.",
+      "sources": [
+        "hia/platform/worker_journal_ingress_snapshot_v2/capture.hepta",
+        "hia/platform/worker_journal_ingress_snapshot_v2/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_ingress_snapshot_v2/adapter_linux_x64.S",
+        "hia/platform/worker_journal_ingress_snapshot_v2/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_ingress_snapshot_v2/build.py",
+        "hia/platform/worker_journal_ingress_snapshot_v2/caller.c",
+        "hia/platform/worker_journal_ingress_snapshot_v2/compose_adapter.py",
+        "hia/platform/worker_journal_ingress_snapshot_v2/contract.py",
+        "hia/platform/worker_journal_ingress_snapshot_v2/generate_capture.py",
+        "hia/platform/worker_journal_ingress_snapshot_v2/observe.py",
+        "hia/platform/worker_journal_ingress_snapshot_v2/owned.map",
+        "hia/platform/worker_journal_ingress_snapshot_v2/qualify_rust.py",
+        "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary_tests.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v2/serde_error.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v2/worker_journal_ingress_snapshot_v2.h",
+        "hia/tests/test_worker_journal_ingress_snapshot_v2.py",
+        "hia/tests/test_worker_journal_ingress_snapshot_v2_rust.py"
+      ]
+    }
+  ],
+  "whole_chain_native": false,
+  "production_activation": false
+}

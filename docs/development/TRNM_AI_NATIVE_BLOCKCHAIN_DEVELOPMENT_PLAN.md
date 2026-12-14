@@ -1,3 +1,65 @@
+## 2026-12-13 — 十九对象静态提交、实际三入口 Worker 候选与同次解码诊断
+
+从远端 `d0b9e9954893150f142757b56b3cba202a57e09c` 继续；原始 Rust、TaskLock、
+Ack、Log 及旧 private owner 的冻结来源保持原字节。本增量实现三个具体缺口，
+不把已有组件数量或局部门通过等同于整链重写完成。
+
+[完整静态提交 v6](../../hia/platform/worker_private_submission_static_v6/README.md)
+包含十九个对象、二十三个公开符号和十一段真正 HIA 业务文本，覆盖 raw、typed、
+automatic 的完整续体。逐成员抽取、实际重定位、确定性归档、最终 Rust ELF 和
+冻结 Ack 部分链接均实际检查。归档为 1,405,708 字节，SHA256
+`1ae3857c117013f3a3dfd2ba31494cd3060dfb497140d7d3df7d41882c589e2e`。
+独立静态门完成 68 个历史、77 对完整原函数、136 个新进程、三个真实调用者编译拒绝；
+两个 Rust observer 均未加载 private owner 动态库。真实 poisoned guard 在三种入口的
+72 字节 Anyhow 错误分配时仍被持有。428 输入的原始结果和后续包装来源变化分别保存；
+最终源码的资格结果须独立记录，不把前一来源区间的 PASS 迁移到新源码。
+
+[可逆三入口 consumer v3](../../hia/platform/worker_private_consumer_v3/README.md)
+显式同时选择三个实际 Worker 调用点、原 `now_ms` 和同一 custodian。四个既有文件的
+变换可逆，另外五个生成文件独立计入候选域；二十八个 workspace 包及 Cargo.lock 不变。
+新包绑定 435 个原始输入和九个候选输入；四个归档相关文件均在 Cargo warm-build
+依赖中登记。原有 owner/profile 没有被静默替换。独立真实候选提交
+`5b0aba4a7cfd7e911d8ecf31cf453027078984ea` 的八项实际接入测试已通过；完整原测试、
+strict Clippy、格式与锁定图结果另列，候选不冒充普通默认 Worker 或生产已启用。
+
+[同次解码诊断 snapshot v2](../../hia/platform/worker_journal_ingress_snapshot_v2/README.md)
+从真正失败的 HIA 解码调用捕获诊断头、原始行位置和可选的 unexpected string，
+区分 `Some("")` 与无字符串。失败诊断具有独立只读映射及释放接口，原文件被移除
+之后仍可借用；成功路径只返回 snapshot，失败路径只返回诊断，不重新读文件或解码。
+初次完整门覆盖 87 对原始 Rust／native 输入、六项释放／路径生命周期、59 项 capture
+容量和四个 C11／C++17 consumer。捕获对象 8,000 字节，平台对象 60,000 字节；
+共享映像 SHA256 `dd39097fe0a85b4852b621c629113e09ba5311bc4e19f8ee49bb8c6cdb79dd17`。
+独立审查发现的子测试失败汇总问题已修复，并在当前来源重新执行原生三项门。
+随后真实 Rust 所有权与错误工厂完成 3,133 对错误、318 对成功、28 个可达诊断码、
+五项释放后生命周期、64 次并发安全入口读取和八项所有权编译拒绝；174 个输入前后相同，
+完整 wrapper 64.634 秒，strict Clippy／rustfmt 通过。原错误内联保存的 320 字节枚举
+有明确的尺寸 lint 例外，避免增加 Box 分配，不覆盖原复制模块的 lint。
+最大已测捕获长度为 1,048,579 字节，不宣称完整 64 MiB 已验收。
+
+本轮原始 Worker 在当前环境完整执行 390 项单测，350 通过、40 失败；两个原始
+集成二进制分别为 4/5、5/5。失败原始流、名字、时限和 procfs 观察保留，未删测、
+过滤或放宽期限，不能写作整门 PASS。最终候选须与该完整失败集合分别比较，
+相同环境失败不等于合格。此前被拒绝的 inode 观察不改权限、不换机器重试。
+
+实际 r3 最终 ELF 曾正确拒绝被 Rust section GC 裁去的 clock 符号，strict Clippy
+也暴露新 library 的重复测试 harness 问题。已显式保留全部 43 个真实 native globals，
+仅为新增的无测试 library 拒绝额外 `cfg(test)` harness，原独立 component 和 Worker
+测试均保留。重新生成的 r4 manifest 为
+`e00b1bf8c6568e828bffe1d0b3ee4ac03f39e2f3d7e9f248367efabac28d7204`，归档不变。
+实际 r4 候选 `73515e91f678af2e34844b356b373f1a37999f41` 的八项接入、strict Clippy、
+完整 workspace fmt、锁定 28 成员／185 resolved packages 图和两个最终 ELF 均 PASS。
+候选 398 单测为 358 PASS／40 FAIL；全部 400 个原始单测及集成用例的逐项状态与
+原始域相同，无 ignored／filtered，完整门仍为 FAIL。444 个输入／工件前后一致。
+
+旧 private bridge 仍绑定 613,313 字节的 `hia-migration-v1.json`，SHA256
+`143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34`。
+新增 owner 和 caller 采用独立 `hia-migration-additions-v2.json`，检查器先认证原字节，
+再拒绝替换 owner、重复字段／调用者及未经验收的退休／集成声明。旧 371 个来源全部相同。
+实际库存为 558 kernels、189 foundations、996 个 HIA 文件；二十项库存与 consumer
+源码拒绝控制通过。26 个原 Rust 包保留、0 个退役、九项全局门仍 OPEN。
+任意分配／unwind／cleanup、完整持久节点、跨目标、模型闭环、原始服务预算及研究
+安全门仍须原验收；本增量没有 production、whole-chain-native 或 retirement 声明。
+
 ## 2026-12-13：automatic v5／完整三入口 façade v6 的独立资格与待整合边界
 
 **当前结论：已发布基线 `00ad9febdbdc614aac174415b843f939c59c3370` 的精确全局、原生及双域完整 Worker 门已通过；automatic v5、真实 poison factory、完整三入口 façade v6 已取得各自作者来源绑定的资格结果。根整合提交尚须单独记录最终 HEAD/tree、完整来源映射及实际门禁结果，不能把作者 PASS 提前归到该未来提交。** 本批证据目录为 [worker-complete-entries-v6-20261213](../../hia/qualification/worker-complete-entries-v6-20261213/README.md)。

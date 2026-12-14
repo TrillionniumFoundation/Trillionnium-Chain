@@ -1882,6 +1882,9 @@ jobs:
           HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V5_EVIDENCE: ${{ runner.temp }}/hia-observations/private-automatic-continuation-v5
           HIA_AUTOMATIC_V5_POISON_ERROR_EVIDENCE: ${{ runner.temp }}/hia-observations/automatic-v5-poison-error
           HIA_WORKER_PRIVATE_SUBMISSION_FACADE_V6_EVIDENCE: ${{ runner.temp }}/hia-observations/private-submission-facade-v6
+          HIA_WORKER_PRIVATE_SUBMISSION_STATIC_V6_EVIDENCE: ${{ runner.temp }}/hia-observations/psv6
+          TRNM_INGRESS_SNAPSHOT_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/isv2
+          TRNM_INGRESS_SNAPSHOT_V2_RUST_EVIDENCE: ${{ runner.temp }}/hia-observations/isv2-rust
           TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update
           HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
         run: |
@@ -4576,8 +4579,6 @@ jobs:
                   regular_tree(stream, physical / 'build', 'native/physical/build')
                   for name in ('syscalls.log', 'stdout.raw', 'stderr.raw'):
                       add_file(stream, physical / 'trace' / name, 'native/physical/trace/' + name)
-                  # Only the direct receipt names are read. Test namespaces can
-                  # contain unreadable directories, FIFOs, sockets and symlinks.
                   for group in ('semantic', 'controls'):
                       cases = physical / group
                       if not cases.exists():
@@ -8468,7 +8469,6 @@ jobs:
           set -euo pipefail
           python3 -B - <<'PY'
           import os, tempfile
-          # Peer case sockets must stay within the original sockaddr_un extent.
           root = tempfile.mkdtemp(prefix='hio-', dir='/tmp')
           with open(os.environ['GITHUB_ENV'], 'a') as stream:
               stream.write('OWNER_ROOT=' + root + '\n')

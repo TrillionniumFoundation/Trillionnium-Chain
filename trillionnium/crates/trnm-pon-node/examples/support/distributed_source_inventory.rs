@@ -36,6 +36,13 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "config/hia-migration-additions-v2.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../config/hia-migration-additions-v2.json"
+        )),
+    ),
+    (
         "config/hia-migration-v1.json",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1611,6 +1618,167 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/platform/worker_private_automatic_continuation_v3/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/abi_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/abi_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/compose.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/compose.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/control_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/control_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/derive.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/derive.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/fault_fixture.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/fault_fixture.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/generate.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/generate.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/qualification.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/qualification.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/rust_boundary.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/rust_boundary.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v3/worker_private_automatic_continuation_v3.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v3/worker_private_automatic_continuation_v3.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v5/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v5/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v5/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v5/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v5/compose.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v5/compose.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v5/derive.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v5/derive.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v5/poison_observation.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v5/poison_observation.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v5/qualification.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v5/qualification.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v5/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v5/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_continuation_v5/rust_boundary.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_continuation_v5/rust_boundary.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs"
+        )),
+    ),
+    (
         "hia/platform/worker_private_automatic_submission/README.md",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -1912,6 +2080,41 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/platform/worker_private_consumer_v3/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_consumer_v3/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_consumer_v3/build.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_consumer_v3/build.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_consumer_v3/consumer_tests.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_consumer_v3/consumer_tests.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_consumer_v3/dispatch.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_consumer_v3/dispatch.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_consumer_v3/transform.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_consumer_v3/transform.py"
+        )),
+    ),
+    (
         "hia/platform/worker_private_manual_append/INTERNAL_ABI.md",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -2070,6 +2273,111 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/platform/worker_private_manual_append/worker_private_manual_append.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/abi_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/abi_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/compose.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/compose.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/control_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/control_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/derive.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/derive.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/generate.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/generate.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/poison_observation.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/poison_observation.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/qualification.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/qualification.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/rust_boundary.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/rust_boundary.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_continuation_v4/worker_private_manual_continuation_v4.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_continuation_v4/worker_private_manual_continuation_v4.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_manual_pending_error_bridge/adapter.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_manual_pending_error_bridge/adapter.rs"
         )),
     ),
     (
@@ -2252,6 +2560,174 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/platform/worker_private_owner_bridge/package.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_pending_error_bridge/adapter.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_pending_error_bridge/adapter.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/abi_client.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/abi_client.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/adapter_linux_x64.S",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/adapter_linux_x64.S"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/emitter.hepta",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/emitter.hepta"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/generate.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/generate.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/qualification.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/qualification.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/release_consumption.c",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/release_consumption.c"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/rust_boundary.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/rust_boundary.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_resource_custody_v3/worker_private_resource_custody_v3.h",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_resource_custody_v3/worker_private_resource_custody_v3.h"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_facade_v6/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_facade_v6/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_facade_v6/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_facade_v6/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_facade_v6/compose.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_facade_v6/compose.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_facade_v6/entry.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_facade_v6/entry.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_facade_v6/poison_observation.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_facade_v6/poison_observation.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_facade_v6/qualification.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_facade_v6/qualification.rs"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_facade_v6/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_facade_v6/qualify.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_static_v6/README.md",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_static_v6/README.md"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_static_v6/build.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_static_v6/build.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_static_v6/derive.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_static_v6/derive.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_static_v6/package.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_static_v6/package.py"
+        )),
+    ),
+    (
+        "hia/platform/worker_private_submission_static_v6/qualify.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/platform/worker_private_submission_static_v6/qualify.py"
         )),
     ),
     (
@@ -2738,6 +3214,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/tests/test_worker_private_automatic_continuation_v3.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_automatic_continuation_v3.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_private_automatic_continuation_v5.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_automatic_continuation_v5.py"
+        )),
+    ),
+    (
         "hia/tests/test_worker_private_automatic_diagnostics_v2.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -2759,10 +3249,24 @@ pub const FILES: &[(&str, &[u8])] = &[
         )),
     ),
     (
+        "hia/tests/test_worker_private_consumer_v3.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_consumer_v3.py"
+        )),
+    ),
+    (
         "hia/tests/test_worker_private_manual_append.py",
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/tests/test_worker_private_manual_append.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_private_manual_continuation_v4.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_manual_continuation_v4.py"
         )),
     ),
     (
@@ -2777,6 +3281,20 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../hia/tests/test_worker_private_owner_bridge.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_private_submission_facade_v6.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_submission_facade_v6.py"
+        )),
+    ),
+    (
+        "hia/tests/test_worker_private_submission_static_v6.py",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../hia/tests/test_worker_private_submission_static_v6.py"
         )),
     ),
     (
@@ -14726,6 +15244,34 @@ pub const FILES: &[(&str, &[u8])] = &[
         include_bytes!(concat!(
             env!("CARGO_MANIFEST_DIR"),
             "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_source.json"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/private_submission_v6_binding.rs",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/private_submission_v6_binding.rs"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/private_submission_v6_sections.ld",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/private_submission_v6_sections.ld"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/private_submission_v6_selfhost.hex",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/private_submission_v6_selfhost.hex"
+        )),
+    ),
+    (
+        "trillionnium/crates/trnm-worker-task-state-boundary/native/private_submission_v6_source.json",
+        include_bytes!(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../../trillionnium/crates/trnm-worker-task-state-boundary/native/private_submission_v6_source.json"
         )),
     ),
     (
