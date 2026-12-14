@@ -1,0 +1,393 @@
+{
+  "command": {
+    "argv": [
+      "/usr/bin/git",
+      "write-tree"
+    ],
+    "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+    "directory": "011-write-staged-tree",
+    "exit_code": 128,
+    "name": "write-staged-tree",
+    "seconds": 0.32398477476090193,
+    "stderr": {
+      "bytes": 180,
+      "sha256": "c22053f475aca1fac951bb6b2f9cd7450db293222946530aecec5f6795ec9adc"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 4066232,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+    },
+    "tool_before": {
+      "bytes": 4066232,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+    }
+  },
+  "expected_source_identities": {
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 41985,
+      "sha256": "17e91e08d245873ce34a9d50c2d94146fd63fbbc13fc9bf1bdd5af7b87f478b3"
+    },
+    "hia/platform/worker_ingress_consumer_v7/README.md": {
+      "bytes": 5131,
+      "sha256": "b37e641de5f37a4170bbd3f1e06fee1333562dddd036a63fc335ce98fbb4095c"
+    },
+    "hia/platform/worker_ingress_consumer_v7/build.rs": {
+      "bytes": 29166,
+      "sha256": "38fc8b767119988dc67326279ace2fac7f80722b9bc79ea811ed3734ba7a082c"
+    },
+    "hia/platform/worker_ingress_consumer_v7/contract.py": {
+      "bytes": 14355,
+      "sha256": "552b3abe106da3eced9375336c86fe40409c79621983812845015d67a8e4ace2"
+    },
+    "hia/platform/worker_ingress_consumer_v7/native.py": {
+      "bytes": 19134,
+      "sha256": "85a73110871ed5f58f7fc6eabdcd65982b45f0490db185b78633164f51fd351b"
+    },
+    "hia/platform/worker_ingress_consumer_v7/package.py": {
+      "bytes": 21441,
+      "sha256": "68fc405b5d5a4a13bae767a619a1fa679337e4014cd9595c73ce41b0b0b48118"
+    },
+    "hia/platform/worker_ingress_consumer_v7/qualify.py": {
+      "bytes": 11855,
+      "sha256": "22bd070deb16c6ffbb53c2d11d1c86db958b5fcac486e87400a52a6ef2698095"
+    },
+    "hia/platform/worker_ingress_consumer_v7/transform.py": {
+      "bytes": 10293,
+      "sha256": "d3821b8ffa70faf8f4ee4bafcb0315d838a73e75869c6687548ee8be58caec75"
+    },
+    "hia/platform/worker_ingress_consumer_v7/worker.py": {
+      "bytes": 14178,
+      "sha256": "12cab4036fa03664fbbbf3fd651fa117e425ce1a5d9c8eba4b4b87e93f022d40"
+    },
+    "hia/platform/worker_journal_ack_lookup_static_v2/README.md": {
+      "bytes": 3063,
+      "sha256": "80cd62122d29b9cb2ee91b6eb76ac9a2efa420fdb2784a24baa55ce900880edf"
+    },
+    "hia/platform/worker_journal_ack_lookup_static_v2/__init__.py": {
+      "bytes": 53,
+      "sha256": "10c63a065d354dfb89220eb1f8ad66693ddc191fa3ea72b42d83bd76ea5a93d8"
+    },
+    "hia/platform/worker_journal_ack_lookup_static_v2/build.py": {
+      "bytes": 16050,
+      "sha256": "a01d8ee83375d979f565bad2e20a02178ee256890b5635e28f97cb79f6cbdc1a"
+    },
+    "hia/platform/worker_journal_ack_lookup_static_v2/peers.py": {
+      "bytes": 4339,
+      "sha256": "896a1ff66c01ce3415a48d46fa8057890c2834e27a1fc4d29605716c5dd83a81"
+    },
+    "hia/platform/worker_journal_ack_lookup_static_v2/qualify.py": {
+      "bytes": 10396,
+      "sha256": "bc7ecebd84c1feda7263292965cc2597aa697ddb23ebddd3f1ab6a47dc1bfb35"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/README.md": {
+      "bytes": 3829,
+      "sha256": "3437a02a15160ff7d65746a663f4db58261cae6f2e068ef6a646ae9c22afe978"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/__init__.py": {
+      "bytes": 70,
+      "sha256": "6b7c10f0b2bd7e4f89a4af5c086c0500c31578d5f4288b59127704b36bcca639"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/adapter_linux_x64.S": {
+      "bytes": 6516,
+      "sha256": "06e039e7db4fca4c86b0499bcb44e4b942429a24e9199ed1d7a3cbd07e980e7c"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/__init__.py": {
+      "bytes": 80,
+      "sha256": "1d31e1230442f2cc77bcfa38e16ca11ef39b0ffd8a20703774a7b13aa25e84b9"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/derive_caller.py": {
+      "bytes": 1391,
+      "sha256": "92535ff4a0872b7ab33ea4b658e3815575d40aad78b5260f41adfac45d24cc7c"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_emitter.py": {
+      "bytes": 4225,
+      "sha256": "fc8f1a52045ba4f6e5d4c3aefb564069e8d5de65b2a54ec31be9a103ad77ca28"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_typed.py": {
+      "bytes": 6622,
+      "sha256": "cec9ebae4050dabacd9bbfbd945e02cbd2c85cce5fff418926ab91442d12dd65"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/build.py": {
+      "bytes": 14675,
+      "sha256": "67c186ed568a708c580971211bfa0fdca2ce4428ccd4c70f2d32d96c8b09e761"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/compose_adapter.py": {
+      "bytes": 1905,
+      "sha256": "8a04362277a79ace2f51c1449e7bf6337d5218b432bdff78f36f96fb4d6a612c"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/compose_typed.py": {
+      "bytes": 7813,
+      "sha256": "8a0a9987e58cf7fd66fa5db25658c2ca80eb0cb04135f94f5e551c82a132ae57"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/contract.py": {
+      "bytes": 3638,
+      "sha256": "500c06655bab0ec1dc35134ea799d12215f32128490dad926b4df28af916d5a9"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/emitter.hepta": {
+      "bytes": 86085,
+      "sha256": "74f185df7e3bea757487a68c062af7a098e46d59214ca24c34718379bbc390f4"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/frozen_v1.json": {
+      "bytes": 27396,
+      "sha256": "0653e697f95deb9c82be663e0489061204a58eb220c7bd863b07c12ba7776057"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/inspection.py": {
+      "bytes": 7616,
+      "sha256": "049f7c1e977caf06c73e1e1444b7479ad2a502a6274e16d355115f1567305d25"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/observe.py": {
+      "bytes": 11068,
+      "sha256": "9844650a6ff7c8c17f0cf2c9443784ac439ed9c2e535eccd2b2f640e65d43c7c"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/original.py": {
+      "bytes": 4814,
+      "sha256": "b9b523698aaa21108e3d730fad0d97475e6ded63fcc51c3a63ec5bdace165aa4"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/original_caller.c": {
+      "bytes": 1300,
+      "sha256": "4e75d982c0a4b74eaeca5460b9e1a1792862417804afc3b38c7a419dd8bb3b90"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/owned.map": {
+      "bytes": 398,
+      "sha256": "bcd89664c668dc5a0e47acb1678efc5bb2386fe88992cbb6f42b1838c5d597d0"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/owner_sections.ld": {
+      "bytes": 389,
+      "sha256": "51816ec5244431b0a5a0923b7a7e1f17e17c66ebb7eeb84741705bb7578c7ba2"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/ownership_consumer.c": {
+      "bytes": 9312,
+      "sha256": "7f2511201f3324d34b80748616716bef4aae196ac4b7b6675d93a63f178b92eb"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/qualify.py": {
+      "bytes": 16041,
+      "sha256": "120cfdb5b603992155cd0a73007e0e79e67dd5d7a0aeb405a9837014503a925a"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/rust_boundary.rs": {
+      "bytes": 20866,
+      "sha256": "6ffe6c8fd8dfff37d516f5528147c37a3cb6287e0ab385dc8904ca2e05a330a4"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/typed_adapter_linux_x64.S": {
+      "bytes": 16659,
+      "sha256": "a12e1545d3bdcf975fbceac8023d0b000491ed45f9a37deb2eec72df5393b75d"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/typed_emitter.hepta": {
+      "bytes": 153920,
+      "sha256": "1493afe730d4eab8b7363940929d1dec190093c13d9dd849beed791ab827f82e"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/worker_adapter.rs": {
+      "bytes": 20328,
+      "sha256": "4f1599748d96807a7ceec6dd6056b53d611887dd59409e2c5a7cbaffe31ba8e8"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/worker_journal_ack_lookup_v2.h": {
+      "bytes": 3889,
+      "sha256": "e35cfd9090d5b3142bcc93bfb60641a76c1c45768f377720cdbc10309b392c76"
+    },
+    "hia/qualification/worker-private-ingress-v6/publication-receipt.json": {
+      "bytes": 1246,
+      "sha256": "c6dfc550a6796e5055cfc5874a4ade1b20313a009d21ce80c992eb5ffed6493d"
+    },
+    "hia/qualification/worker-private-ingress-v6/runtime-result.json.xz": {
+      "bytes": 83752,
+      "sha256": "905cfb820a64595605a3b73d453b8c4b67fcd2a68da6c5254f2302314d954c3e"
+    },
+    "hia/qualification/worker-private-ingress-v6/runtime-scope.json": {
+      "bytes": 2082,
+      "sha256": "53aaa86cd04762ece689f345fe591ce40ef084b80e558e06a603d79125a7eafa"
+    },
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-final-native-build.json.xz": {
+      "bytes": 16800,
+      "sha256": "0d2c57904cac743d6bf74bce44a74c42f630b9ff7eff251bc63dfd90f1288ff5"
+    },
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-final-static-composition.json.xz": {
+      "bytes": 17840,
+      "sha256": "d86a304e6c3228516963d1f9435db6d2997dd303851fdcf82b46ac4bdc08c43c"
+    },
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-final-static-owner.json.xz": {
+      "bytes": 13680,
+      "sha256": "7113998b2c6821949298cb00852d6cc7a4317584da8989e1722aebad588d10b3"
+    },
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-observed-native-build.json.xz": {
+      "bytes": 16700,
+      "sha256": "fcfc5aa2cb3a8c2a43fcac0cfc0781c25413aef7069963d28fca2b8b8f58c456"
+    },
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-original-build.json.xz": {
+      "bytes": 11636,
+      "sha256": "26bb02c6b7d004e8ec65be3d9713b413c4cc5c35b8b3f610153cb5da6fc812db"
+    },
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-rust-peer-review-scope.json": {
+      "bytes": 1020,
+      "sha256": "d7ed22e4c35296c0d484f4943c61f1e75d4fd244878897d004de14e3de9fc13e"
+    },
+    "hia/qualification/worker-private-ingress-v7/complete-ack-lookup-original-comparison.json.xz": {
+      "bytes": 562768,
+      "sha256": "a8f696e4b2baa002da19699bf35f7270d04a76abda4c1723161539dfca3dda11"
+    },
+    "hia/qualification/worker-private-ingress-v7/component-and-peer-review-scope.json": {
+      "bytes": 3816,
+      "sha256": "80ea9bccd9fe411fa68d8419b2c94adc24fcbc1c70ed176cc4f1f35e44c8932e"
+    },
+    "hia/qualification/worker-private-ingress-v7/failed-format-setup.json": {
+      "bytes": 638,
+      "sha256": "fc91241363fe043c26b7a7113f2e74dc2d00a897532f2453f96a9dac201eb3a3"
+    },
+    "hia/qualification/worker-private-ingress-v7/failed-format-setup.txt": {
+      "bytes": 616,
+      "sha256": "1218dde9ae6c11ccd1ffe999cbc872a2a442c2b3f8a5c2235cf1e531350bfa80"
+    },
+    "hia/qualification/worker-private-ingress-v7/failed-inventory-serialization.json": {
+      "bytes": 1756,
+      "sha256": "35973d1dd86ea4ede7f670dcb7825e2728ddbc59213780e344c808ad3d5891bd"
+    },
+    "hia/qualification/worker-private-ingress-v7/generated-rust-format-scope.json": {
+      "bytes": 8046,
+      "sha256": "539e1ea4657d436e61aebc35e2bab84a2127e42cc8ae1b578040eac4df2f04a7"
+    },
+    "hia/qualification/worker-private-ingress-v7/initial-ack-lookup-rust-draft.json": {
+      "bytes": 759,
+      "sha256": "2a19ffecf43ee2521b0df27d934fe6d48818fcb15d330417f7e1ef431d0c512e"
+    },
+    "hia/qualification/worker-private-ingress-v7/migration-extension-proof.json": {
+      "bytes": 17215,
+      "sha256": "de70338934d124a709e938970d920755fd3665f09c369f71dd995ef18f600e1c"
+    },
+    "hia/qualification/worker-private-ingress-v7/native-component-capsule.json": {
+      "bytes": 24420,
+      "sha256": "38d3c86b2925dad38d1f9f74456fa407153db315f20fcc1cf0dd89af1f3896ed"
+    },
+    "hia/qualification/worker-private-ingress-v7/native-source-roster.json": {
+      "bytes": 5652,
+      "sha256": "62d2161032ff628a1e97606483b0249cbec6d3d2d18dc6a2e7e5da9bd0b45363"
+    },
+    "hia/qualification/worker-private-ingress-v7/source-controls-scope.json": {
+      "bytes": 2045,
+      "sha256": "7eb166b0ab5828d566500257da4bfc5444a1e2e320ec2d624cd918b6069bf83d"
+    },
+    "hia/tests/test_worker_ingress_consumer_v7.py": {
+      "bytes": 24576,
+      "sha256": "df7f89c145938b2ee1bde795595c069386bbc72a2edbe2f92897177deb2d1c3a"
+    },
+    "hia/tests/test_worker_journal_ack_lookup_static_v2.py": {
+      "bytes": 964,
+      "sha256": "7592d5b9613dedfb3f19e21474d3bf08443ef0dcbcc6cdc8dbf28613fc4e20b8"
+    },
+    "hia/tests/test_worker_journal_ack_lookup_v2.py": {
+      "bytes": 758,
+      "sha256": "e19bda40592598da1208ffdef0dc673eac4da5492b4153db81bb9590ee233360"
+    }
+  },
+  "expected_staged_paths": [
+    "config/hia-migration-additions-v2.json",
+    "hia/platform/worker_ingress_consumer_v7/README.md",
+    "hia/platform/worker_ingress_consumer_v7/build.rs",
+    "hia/platform/worker_ingress_consumer_v7/contract.py",
+    "hia/platform/worker_ingress_consumer_v7/native.py",
+    "hia/platform/worker_ingress_consumer_v7/package.py",
+    "hia/platform/worker_ingress_consumer_v7/qualify.py",
+    "hia/platform/worker_ingress_consumer_v7/transform.py",
+    "hia/platform/worker_ingress_consumer_v7/worker.py",
+    "hia/platform/worker_journal_ack_lookup_static_v2/README.md",
+    "hia/platform/worker_journal_ack_lookup_static_v2/__init__.py",
+    "hia/platform/worker_journal_ack_lookup_static_v2/build.py",
+    "hia/platform/worker_journal_ack_lookup_static_v2/peers.py",
+    "hia/platform/worker_journal_ack_lookup_static_v2/qualify.py",
+    "hia/platform/worker_journal_ack_lookup_v2/README.md",
+    "hia/platform/worker_journal_ack_lookup_v2/__init__.py",
+    "hia/platform/worker_journal_ack_lookup_v2/adapter_linux_x64.S",
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/__init__.py",
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/derive_caller.py",
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_emitter.py",
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_typed.py",
+    "hia/platform/worker_journal_ack_lookup_v2/build.py",
+    "hia/platform/worker_journal_ack_lookup_v2/compose_adapter.py",
+    "hia/platform/worker_journal_ack_lookup_v2/compose_typed.py",
+    "hia/platform/worker_journal_ack_lookup_v2/contract.py",
+    "hia/platform/worker_journal_ack_lookup_v2/emitter.hepta",
+    "hia/platform/worker_journal_ack_lookup_v2/frozen_v1.json",
+    "hia/platform/worker_journal_ack_lookup_v2/inspection.py",
+    "hia/platform/worker_journal_ack_lookup_v2/observe.py",
+    "hia/platform/worker_journal_ack_lookup_v2/original.py",
+    "hia/platform/worker_journal_ack_lookup_v2/original_caller.c",
+    "hia/platform/worker_journal_ack_lookup_v2/owned.map",
+    "hia/platform/worker_journal_ack_lookup_v2/owner_sections.ld",
+    "hia/platform/worker_journal_ack_lookup_v2/ownership_consumer.c",
+    "hia/platform/worker_journal_ack_lookup_v2/qualify.py",
+    "hia/platform/worker_journal_ack_lookup_v2/rust_boundary.rs",
+    "hia/platform/worker_journal_ack_lookup_v2/typed_adapter_linux_x64.S",
+    "hia/platform/worker_journal_ack_lookup_v2/typed_emitter.hepta",
+    "hia/platform/worker_journal_ack_lookup_v2/worker_adapter.rs",
+    "hia/platform/worker_journal_ack_lookup_v2/worker_journal_ack_lookup_v2.h",
+    "hia/qualification/worker-private-ingress-v6/publication-receipt.json",
+    "hia/qualification/worker-private-ingress-v6/runtime-result.json.xz",
+    "hia/qualification/worker-private-ingress-v6/runtime-scope.json",
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-final-native-build.json.xz",
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-final-static-composition.json.xz",
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-final-static-owner.json.xz",
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-observed-native-build.json.xz",
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-original-build.json.xz",
+    "hia/qualification/worker-private-ingress-v7/ack-lookup-rust-peer-review-scope.json",
+    "hia/qualification/worker-private-ingress-v7/complete-ack-lookup-original-comparison.json.xz",
+    "hia/qualification/worker-private-ingress-v7/component-and-peer-review-scope.json",
+    "hia/qualification/worker-private-ingress-v7/failed-format-setup.json",
+    "hia/qualification/worker-private-ingress-v7/failed-format-setup.txt",
+    "hia/qualification/worker-private-ingress-v7/failed-inventory-serialization.json",
+    "hia/qualification/worker-private-ingress-v7/generated-rust-format-scope.json",
+    "hia/qualification/worker-private-ingress-v7/initial-ack-lookup-rust-draft.json",
+    "hia/qualification/worker-private-ingress-v7/migration-extension-proof.json",
+    "hia/qualification/worker-private-ingress-v7/native-component-capsule.json",
+    "hia/qualification/worker-private-ingress-v7/native-source-roster.json",
+    "hia/qualification/worker-private-ingress-v7/source-controls-scope.json",
+    "hia/tests/test_worker_ingress_consumer_v7.py",
+    "hia/tests/test_worker_journal_ack_lookup_static_v2.py",
+    "hia/tests/test_worker_journal_ack_lookup_v2.py"
+  ],
+  "head": "84b94f71e1efc0bfe65db8ebd42af0461e2eee73",
+  "original_failure_relabelled": false,
+  "schema": "trnm.worker-v7-normal-index-write-failure.v1",
+  "status": "FAIL",
+  "stderr": "error: invalid object 100644 4b27a58bf44bfc76c70522e8e41300dbaf3c1fab for 'hia/qualification/application-mempool-ci-development.tar.xz'\nfatal: git-write-tree: error building trees\n",
+  "terminal": {
+    "at_unix_ms": 1797245169865,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a2742891dc-10ced-184dc",
+    "launch_nonce": "c207c2c0cd0a6a94f250d1645ba27ed9",
+    "log_bytes": {
+      "stderr": {
+        "seen": 191,
+        "stored": 191
+      },
+      "stdout": {
+        "seen": 155,
+        "stored": 155
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "worker_runtime_started": false
+}

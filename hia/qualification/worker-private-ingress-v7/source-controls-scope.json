@@ -1,0 +1,56 @@
+{
+  "artifacts": 18,
+  "candidate_unit_tests": 443,
+  "changed_paths": 39,
+  "effective_sources": 21,
+  "extra_test_names": 53,
+  "inverse_originals": 7,
+  "materialized_current_tree_sources": 0,
+  "native_globals": 114,
+  "native_objects": 47,
+  "runtime_acceptance_claimed": false,
+  "source_controls": 17,
+  "source_copies": 31,
+  "source_head": "1a98882002c512c90ed289b6d934f41cca8d07a7",
+  "source_index_unchanged": true,
+  "sources": {
+    "hia/platform/worker_ingress_consumer_v7/README.md": {
+      "bytes": 5131,
+      "sha256": "b37e641de5f37a4170bbd3f1e06fee1333562dddd036a63fc335ce98fbb4095c"
+    },
+    "hia/platform/worker_ingress_consumer_v7/build.rs": {
+      "bytes": 28968,
+      "sha256": "f897f74f138fc8b90ede24692031b99d78c59afd4a97e746bb659e5fba6e66a6"
+    },
+    "hia/platform/worker_ingress_consumer_v7/contract.py": {
+      "bytes": 14355,
+      "sha256": "552b3abe106da3eced9375336c86fe40409c79621983812845015d67a8e4ace2"
+    },
+    "hia/platform/worker_ingress_consumer_v7/native.py": {
+      "bytes": 19134,
+      "sha256": "85a73110871ed5f58f7fc6eabdcd65982b45f0490db185b78633164f51fd351b"
+    },
+    "hia/platform/worker_ingress_consumer_v7/package.py": {
+      "bytes": 21441,
+      "sha256": "68fc405b5d5a4a13bae767a619a1fa679337e4014cd9595c73ce41b0b0b48118"
+    },
+    "hia/platform/worker_ingress_consumer_v7/qualify.py": {
+      "bytes": 11855,
+      "sha256": "22bd070deb16c6ffbb53c2d11d1c86db958b5fcac486e87400a52a6ef2698095"
+    },
+    "hia/platform/worker_ingress_consumer_v7/transform.py": {
+      "bytes": 10293,
+      "sha256": "d3821b8ffa70faf8f4ee4bafcb0315d838a73e75869c6687548ee8be58caec75"
+    },
+    "hia/platform/worker_ingress_consumer_v7/worker.py": {
+      "bytes": 14178,
+      "sha256": "12cab4036fa03664fbbbf3fd651fa117e425ce1a5d9c8eba4b4b87e93f022d40"
+    },
+    "hia/tests/test_worker_ingress_consumer_v7.py": {
+      "bytes": 24576,
+      "sha256": "df7f89c145938b2ee1bde795595c069386bbc72a2edbe2f92897177deb2d1c3a"
+    }
+  },
+  "status": "PASS",
+  "whole_worker_gate_executed": false
+}

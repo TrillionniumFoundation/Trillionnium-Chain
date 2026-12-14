@@ -1,0 +1,191 @@
+{
+  "artifacts": 18,
+  "build_source": {
+    "bytes": 29166,
+    "sha256": "38fc8b767119988dc67326279ace2fac7f80722b9bc79ea811ed3734ba7a082c"
+  },
+  "candidate_unit_tests": 443,
+  "changed_paths": 39,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+      "exit_code": 0,
+      "name": "001-preflight",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 155,
+        "sha256": "860e4723e3ac470524ba2dd66a5b77d98167bc01a398499315e6a35bc9bfefad"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+      "exit_code": 0,
+      "name": "002-rust-toolchain",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+      "exit_code": 0,
+      "name": "003-rust-toolchain",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 65,
+        "sha256": "1487047a34753d4eafa78aa97693d98ab5ea8d9e428839bfbf10dc9f40926223"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+      "exit_code": 0,
+      "name": "004-rust-toolchain",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--version"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+      "exit_code": 0,
+      "name": "005-rustfmt-version",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 45,
+        "sha256": "21e923568a260155c34a6f780f9513d3962c088aa3bbe8c91ab5385f470547d1"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source/hia/platform/worker_ingress_consumer_v7/build.rs"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+      "exit_code": 0,
+      "name": "006-format-new-build",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "--check",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/build.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/composed_native_v7_build.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/private_submission_v6_build.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/ack_append_composed_v2.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/ack_lookup_original_v7.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/commit_salt.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/flush_submission.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/ingress_replace_consumer_v2.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/ingress_snapshot_consumer_v1.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/main.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/native_ack_append_v2.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/native_ack_lookup_v2.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/native_ingress_flush_update.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/native_log_append_v2.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/native_task_lock.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/private_native_v6/custody.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/private_submission_consumer_tests.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/private_submission_dispatch.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/private_submission_v6.rs",
+        "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/draft-v7-format-v2/generated/trillionnium/crates/trnm-worker-agent/src/worker_journal_cas_v2.rs"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+      "exit_code": 0,
+      "name": "007-check-all-effective-rust",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_ingress_consumer_v7"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+      "exit_code": 0,
+      "name": "008-controls-after-format",
+      "stderr": {
+        "bytes": 3352,
+        "sha256": "c5c54d0a987333e9a5b5016292153f560380c5727126dffcc530c66fe606a9ef"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "effective_sources": 21,
+  "extra_test_names": 53,
+  "generated_rust_files": 20,
+  "inverse_originals": 7,
+  "native_source_files": 33,
+  "runtime_acceptance_claimed": false,
+  "rustfmt_version": "rustfmt 1.9.0-stable (59807616e1 2026-04-14)",
+  "source_controls": 17,
+  "source_head": "1a98882002c512c90ed289b6d934f41cca8d07a7",
+  "status": "PASS",
+  "whole_worker_gate_executed": false
+}

@@ -1,0 +1,31 @@
+{
+  "all_historical_objects_claimed_local": false,
+  "copied_sources": {
+    "bytes": 1216549,
+    "sha256": "e39a67fc8cf8d416832a100f5af6740713db575a57d405014a5906bfa776c5d5"
+  },
+  "historical_failures_relabelled": false,
+  "initial_git_tree_recovery_failed": true,
+  "missing_object_flags_used": false,
+  "normal_clone_from_original_github_remote": true,
+  "normal_remote_promisor_configuration": true,
+  "old_direct_blob_read_stderr": "read tcp 10.96.0.35:46314->140.82.112.5:443: read: connection reset by peer\n",
+  "original_archive_connector_import": {
+    "archive": {
+      "bytes": 4650756,
+      "sha256": "253aba5346bb32fb11b3ed52274baf13cec906caa16bd176e3f409124d81a64a"
+    },
+    "normal_git_import_verified": true,
+    "normal_write_tree_exit": 128,
+    "ordinary_worker_accepted": false,
+    "original_blob": "4b27a58bf44bfc76c70522e8e41300dbaf3c1fab",
+    "source": "GitHub connector fetch_file at exact84b94f71 path; nine lossless base64 transfer chunks",
+    "status": "PASS",
+    "write_tree_stderr": "error: invalid object 100644 be4a9b4f5e463e5f4fb134358cb6f65de2dd8c5a for 'hia/qualification/audit-event-development.json'\nfatal: git-write-tree: error building trees\n"
+  },
+  "original_metadata_head": "84b94f71e1efc0bfe65db8ebd42af0461e2eee73",
+  "preserved_old_producer": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+  "schema": "trnm.worker-v7-normal-partial-clone-restoration.v1",
+  "source_paths_copied": 7275,
+  "worker_runtime_accepted_by_preparation": false
+}

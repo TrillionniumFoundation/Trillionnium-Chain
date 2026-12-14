@@ -1,0 +1,27 @@
+{
+  "actual_worker_adapter_test_count": 8,
+  "after": {
+    "rust_boundary.rs": {
+      "bytes": 20866,
+      "sha256": "6ffe6c8fd8dfff37d516f5528147c37a3cb6287e0ab385dc8904ca2e05a330a4"
+    },
+    "worker_adapter.rs": {
+      "bytes": 20328,
+      "sha256": "4f1599748d96807a7ceec6dd6056b53d611887dd59409e2c5a7cbaffe31ba8e8"
+    }
+  },
+  "before": {
+    "rust_boundary.rs": {
+      "bytes": 18481,
+      "sha256": "c52466e917b9d915554b2cc1cf8f2fe081b7b1989cd683ee6d3ab6574c21c3ee"
+    },
+    "worker_adapter.rs": {
+      "bytes": 18600,
+      "sha256": "7e681bbda5e30bedf78e023dc843e2461879dea588a6b9ce690e4bc3ef07a9a3"
+    }
+  },
+  "drafts_only": true,
+  "native_link_or_runtime_executed": false,
+  "repository_source_modified": false,
+  "status": "PASS"
+}

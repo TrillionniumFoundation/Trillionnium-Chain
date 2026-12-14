@@ -1,0 +1,57 @@
+{
+  "old_source": {
+    "bytes": 33390,
+    "sha256": "e21137c501ccec7eed78eca6d67111ad34c182bbf9307aaf3e5f0d9def146bf9"
+  },
+  "original_failure_relabelled": false,
+  "reason": "The attempted inverse sorted JSON keys although the retained v6 inventory uses its original insertion order. The inverse correctly refused different bytes before writing the new inventory or changing repository sources.",
+  "repaired_original_order_inverse": {
+    "bytes": 33390,
+    "sha256": "e21137c501ccec7eed78eca6d67111ad34c182bbf9307aaf3e5f0d9def146bf9"
+  },
+  "repository_source_changed_by_failed_preparation": false,
+  "schema": "trnm.worker-eight-owner-inventory-preparation-failure.v1",
+  "sorted_inverse": {
+    "bytes": 33390,
+    "sha256": "20e9318e09b97e41755237a069743678f2f108c3b23497ab5f89b77ccc087be4"
+  },
+  "status": "FAIL",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 71, in <module>\nAssertionError\n",
+  "terminal": {
+    "at_unix_ms": 1797243635382,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a274117f01-10ced-181de",
+    "launch_nonce": "2d79b1ac1f67006700721cc71053abcd",
+    "log_bytes": {
+      "stderr": {
+        "seen": 90,
+        "stored": 90
+      },
+      "stdout": {
+        "seen": 226,
+        "stored": 226
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

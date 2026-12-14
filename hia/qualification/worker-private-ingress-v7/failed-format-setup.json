@@ -1,0 +1,25 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source",
+      "exit_code": 0,
+      "name": "001-preflight",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 155,
+        "sha256": "860e4723e3ac470524ba2dd66a5b77d98167bc01a398499315e6a35bc9bfefad"
+      }
+    }
+  ],
+  "failure": "KeyError('TRNM_HIA_RUSTC')",
+  "runtime_acceptance_claimed": false,
+  "status": "FAIL",
+  "whole_worker_gate_executed": false
+}
