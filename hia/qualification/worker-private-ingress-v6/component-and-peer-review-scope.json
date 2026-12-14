@@ -1,0 +1,43 @@
+{
+  "component_records": {
+    "complete-log-original-comparison": {
+      "compressed_identity": {
+        "bytes": 22496,
+        "sha256": "47f7a7c4f52a5b213eb96b543af6a38e6ccd1d00f6ace5eb53c6d31723c792fa"
+      },
+      "identity": {
+        "bytes": 194763,
+        "sha256": "51d04a60793aa8a2ecf76c184e56bc98ec264db656c6e6498fbdc7d0045ba5ce"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/log-v2-qualification-v2/qualification/qualification.json",
+      "scope": "Exact recorded component interval; actual current Worker source-pair acceptance remains separate."
+    },
+    "log-v2-final-static-composition": {
+      "compressed_identity": {
+        "bytes": 14464,
+        "sha256": "3f65bf3353130cf5dc7096e6c7f5dedeba808a8101e702b7371fac4787675f67"
+      },
+      "identity": {
+        "bytes": 329549,
+        "sha256": "9a1d0e0554e81fb78e02273a99a77be0a828a4ed048854ce458e5b73bff1d146"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/log-v2-static-qualification-v2/qualification/result.json",
+      "scope": "Exact recorded component interval; actual current Worker source-pair acceptance remains separate."
+    }
+  },
+  "expected_candidate_worker_tests": 435,
+  "expected_original_worker_tests": 390,
+  "fixed_build_rosters": "Overlap derives from ORIGINALS.len(); archives and scripts derive from ROLES.len(). Earlier actual six-owner failed and cancelled runs remain retained under v5 evidence.",
+  "native_capsule_files": 23,
+  "native_globals": 95,
+  "native_objects": 40,
+  "new_actual_worker_log_test_cases": 4,
+  "old_log_consumer_test_bodies_preserved_byte_for_byte": 7,
+  "old_log_tests_already_in_original_390_baseline": true,
+  "ordinary_worker_runtime_accepted_by_preparation": false,
+  "production_activation": false,
+  "rust_packages_retired": 0,
+  "same_read_rust_peer_review": "The sealed Log child owns its diagnostic before decoding, shares the exact parent Ack gate, preserves original concrete errors from live failed-read bytes, and introduces no parent Ack source mutation.",
+  "schema": "trnm.worker-log-v2-component-preparation.v6",
+  "whole_chain_native": false
+}

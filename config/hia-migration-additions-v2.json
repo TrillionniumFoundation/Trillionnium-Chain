@@ -62,7 +62,15 @@
       "hia/platform/worker_ingress_consumer_v5/qualify.py",
       "hia/platform/worker_ingress_consumer_v5/transform.py",
       "hia/platform/worker_ingress_consumer_v5/worker.py",
-      "hia/tests/test_worker_ingress_consumer_v5.py"
+      "hia/tests/test_worker_ingress_consumer_v5.py",
+      "hia/platform/worker_ingress_consumer_v6/build.rs",
+      "hia/platform/worker_ingress_consumer_v6/contract.py",
+      "hia/platform/worker_ingress_consumer_v6/native.py",
+      "hia/platform/worker_ingress_consumer_v6/package.py",
+      "hia/platform/worker_ingress_consumer_v6/qualify.py",
+      "hia/platform/worker_ingress_consumer_v6/transform.py",
+      "hia/platform/worker_ingress_consumer_v6/worker.py",
+      "hia/tests/test_worker_ingress_consumer_v6.py"
     ],
     "platform/worker-journal-replace": [
       "hia/platform/worker_journal_replace_v2/build.py",
@@ -99,7 +107,15 @@
       "hia/platform/worker_ingress_consumer_v5/qualify.py",
       "hia/platform/worker_ingress_consumer_v5/transform.py",
       "hia/platform/worker_ingress_consumer_v5/worker.py",
-      "hia/tests/test_worker_ingress_consumer_v5.py"
+      "hia/tests/test_worker_ingress_consumer_v5.py",
+      "hia/platform/worker_ingress_consumer_v6/build.rs",
+      "hia/platform/worker_ingress_consumer_v6/contract.py",
+      "hia/platform/worker_ingress_consumer_v6/native.py",
+      "hia/platform/worker_ingress_consumer_v6/package.py",
+      "hia/platform/worker_ingress_consumer_v6/qualify.py",
+      "hia/platform/worker_ingress_consumer_v6/transform.py",
+      "hia/platform/worker_ingress_consumer_v6/worker.py",
+      "hia/tests/test_worker_ingress_consumer_v6.py"
     ],
     "platform/worker-task-lock": [
       "hia/platform/worker_task_lock_static_v2/build.py",
@@ -121,7 +137,15 @@
       "hia/platform/worker_ingress_consumer_v5/qualify.py",
       "hia/platform/worker_ingress_consumer_v5/transform.py",
       "hia/platform/worker_ingress_consumer_v5/worker.py",
-      "hia/tests/test_worker_ingress_consumer_v5.py"
+      "hia/tests/test_worker_ingress_consumer_v5.py",
+      "hia/platform/worker_ingress_consumer_v6/build.rs",
+      "hia/platform/worker_ingress_consumer_v6/contract.py",
+      "hia/platform/worker_ingress_consumer_v6/native.py",
+      "hia/platform/worker_ingress_consumer_v6/package.py",
+      "hia/platform/worker_ingress_consumer_v6/qualify.py",
+      "hia/platform/worker_ingress_consumer_v6/transform.py",
+      "hia/platform/worker_ingress_consumer_v6/worker.py",
+      "hia/tests/test_worker_ingress_consumer_v6.py"
     ],
     "platform/worker-journal-append": [
       "hia/platform/worker_journal_append_v2/authoring/generate_emitter.py",
@@ -137,6 +161,14 @@
       "hia/platform/worker_journal_ack_append_v2/qualify.py",
       "hia/platform/worker_journal_ack_append_static_v2/build.py",
       "hia/platform/worker_journal_ack_append_static_v2/qualify.py"
+    ],
+    "platform/worker-journal-log-append": [
+      "hia/platform/worker_journal_log_append_v2/authoring/generate_emitter.py",
+      "hia/platform/worker_journal_log_append_v2/build.py",
+      "hia/platform/worker_journal_log_append_v2/compose_adapter.py",
+      "hia/platform/worker_journal_log_append_v2/qualify.py",
+      "hia/platform/worker_journal_log_append_static_v2/build.py",
+      "hia/platform/worker_journal_log_append_static_v2/qualify.py"
     ]
   },
   "native_foundations": [
@@ -250,7 +282,15 @@
         "hia/platform/worker_journal_append_v2/authoring/generate_emitter.py",
         "hia/platform/worker_journal_append_v2/build.py",
         "hia/platform/worker_journal_append_v2/compose_adapter.py",
-        "hia/platform/worker_journal_append_v2/contract.py"
+        "hia/platform/worker_journal_append_v2/contract.py",
+        "hia/platform/worker_ingress_consumer_v6/build.rs",
+        "hia/platform/worker_ingress_consumer_v6/contract.py",
+        "hia/platform/worker_ingress_consumer_v6/native.py",
+        "hia/platform/worker_ingress_consumer_v6/package.py",
+        "hia/platform/worker_ingress_consumer_v6/qualify.py",
+        "hia/platform/worker_ingress_consumer_v6/transform.py",
+        "hia/platform/worker_ingress_consumer_v6/worker.py",
+        "hia/tests/test_worker_ingress_consumer_v6.py"
       ]
     },
     {
@@ -314,7 +354,15 @@
         "hia/platform/worker_ingress_consumer_v5/qualify.py",
         "hia/platform/worker_ingress_consumer_v5/transform.py",
         "hia/platform/worker_ingress_consumer_v5/worker.py",
-        "hia/tests/test_worker_ingress_consumer_v5.py"
+        "hia/tests/test_worker_ingress_consumer_v5.py",
+        "hia/platform/worker_ingress_consumer_v6/build.rs",
+        "hia/platform/worker_ingress_consumer_v6/contract.py",
+        "hia/platform/worker_ingress_consumer_v6/native.py",
+        "hia/platform/worker_ingress_consumer_v6/package.py",
+        "hia/platform/worker_ingress_consumer_v6/qualify.py",
+        "hia/platform/worker_ingress_consumer_v6/transform.py",
+        "hia/platform/worker_ingress_consumer_v6/worker.py",
+        "hia/tests/test_worker_ingress_consumer_v6.py"
       ]
     },
     {
@@ -350,7 +398,20 @@
         "hia/platform/worker_ingress_consumer_v5/qualify.py",
         "hia/platform/worker_ingress_consumer_v5/transform.py",
         "hia/platform/worker_ingress_consumer_v5/worker.py",
-        "hia/tests/test_worker_ingress_consumer_v5.py"
+        "hia/tests/test_worker_ingress_consumer_v5.py",
+        "hia/platform/worker_ingress_consumer_v6/build.rs",
+        "hia/platform/worker_ingress_consumer_v6/contract.py",
+        "hia/platform/worker_ingress_consumer_v6/native.py",
+        "hia/platform/worker_ingress_consumer_v6/package.py",
+        "hia/platform/worker_ingress_consumer_v6/qualify.py",
+        "hia/platform/worker_ingress_consumer_v6/transform.py",
+        "hia/platform/worker_ingress_consumer_v6/worker.py",
+        "hia/tests/test_worker_ingress_consumer_v6.py",
+        "hia/platform/worker_journal_log_append_v2/build.py",
+        "hia/platform/worker_journal_log_append_v2/compose_adapter.py",
+        "hia/platform/worker_journal_log_append_v2/contract.py",
+        "hia/platform/worker_journal_log_append_v2/qualify.py",
+        "hia/platform/worker_journal_log_append_v2/worker_journal_log_append_v2.h"
       ]
     },
     {
@@ -388,7 +449,58 @@
         "hia/platform/worker_ingress_consumer_v5/qualify.py",
         "hia/platform/worker_ingress_consumer_v5/transform.py",
         "hia/platform/worker_ingress_consumer_v5/worker.py",
-        "hia/tests/test_worker_ingress_consumer_v5.py"
+        "hia/tests/test_worker_ingress_consumer_v5.py",
+        "hia/platform/worker_ingress_consumer_v6/build.rs",
+        "hia/platform/worker_ingress_consumer_v6/contract.py",
+        "hia/platform/worker_ingress_consumer_v6/native.py",
+        "hia/platform/worker_ingress_consumer_v6/package.py",
+        "hia/platform/worker_ingress_consumer_v6/qualify.py",
+        "hia/platform/worker_ingress_consumer_v6/transform.py",
+        "hia/platform/worker_ingress_consumer_v6/worker.py",
+        "hia/tests/test_worker_ingress_consumer_v6.py",
+        "hia/platform/worker_journal_log_append_v2/build.py",
+        "hia/platform/worker_journal_log_append_v2/qualify.py",
+        "hia/platform/worker_journal_log_append_v2/rust_boundary.rs",
+        "hia/platform/worker_journal_log_append_v2/worker_adapter.rs",
+        "hia/platform/worker_journal_log_append_v2/ownership_consumer.c",
+        "hia/platform/worker_journal_log_append_static_v2/build.py",
+        "hia/platform/worker_journal_log_append_static_v2/qualify.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-log-append-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Versioned thin Linux x86-64 Event/Progress extension preserves the frozen serializer and serialize-before-I/O order, caller-supplied full u128 timestamps and signed return codes. Its two actual objects add no clock, reader image, File cache or second append implementation: the sole native append-v2 dependency resolves through the exact shared Ack-v2 archive. Safe Ack/Log calls share one gate; independent sealed failure loans retain actual failed-read UTF-8 bytes or untrimmed JSON lines for genuine owned errors. Complete ordinary native comparisons and static caller inspection are separately qualified; ordinary Worker selection requires the actual seven-owner gate with its original deadlines. Object-emitter literals are an explicit platform ISA constructor, not additional rewritten business HIA. Allocator/unwind/backtrace equivalence, owner-construction/protection/release failures, cross-target, full-node integration, production activation and retirement remain unaccepted.",
+      "sources": [
+        "hia/platform/worker_journal_log_append_v2/emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_log_append_static_v2/build.py",
+        "hia/platform/worker_journal_log_append_static_v2/owner_sections.ld",
+        "hia/platform/worker_journal_log_append_static_v2/qualify.py",
+        "hia/platform/worker_journal_log_append_v2/adapter_linux_x64.S",
+        "hia/platform/worker_journal_log_append_v2/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_log_append_v2/build.py",
+        "hia/platform/worker_journal_log_append_v2/compose_adapter.py",
+        "hia/platform/worker_journal_log_append_v2/contract.py",
+        "hia/platform/worker_journal_log_append_v2/frozen_v1.json",
+        "hia/platform/worker_journal_log_append_v2/observer.c",
+        "hia/platform/worker_journal_log_append_v2/ownership_consumer.c",
+        "hia/platform/worker_journal_log_append_v2/qualify.py",
+        "hia/platform/worker_journal_log_append_v2/rust_boundary.rs",
+        "hia/platform/worker_journal_log_append_v2/worker_adapter.rs",
+        "hia/platform/worker_journal_log_append_v2/worker_journal_log_append_v2.h",
+        "hia/tests/test_worker_journal_log_append_static_v2.py",
+        "hia/tests/test_worker_journal_log_append_v2.py",
+        "hia/platform/worker_ingress_consumer_v6/build.rs",
+        "hia/platform/worker_ingress_consumer_v6/contract.py",
+        "hia/platform/worker_ingress_consumer_v6/native.py",
+        "hia/platform/worker_ingress_consumer_v6/package.py",
+        "hia/platform/worker_ingress_consumer_v6/qualify.py",
+        "hia/platform/worker_ingress_consumer_v6/transform.py",
+        "hia/platform/worker_ingress_consumer_v6/worker.py",
+        "hia/tests/test_worker_ingress_consumer_v6.py"
       ]
     }
   ],
