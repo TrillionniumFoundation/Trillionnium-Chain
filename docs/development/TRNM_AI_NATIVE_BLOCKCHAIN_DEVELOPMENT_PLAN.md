@@ -1,3 +1,34 @@
+## 当前验收检查点 — 七模块 Worker 与五角色源码载体
+
+本段记录在 source `1a98882002c512c90ed289b6d934f41cca8d07a7` 上复核的实际结果，优先于后附历史检查点中的旧状态。每项运行只归属下表真实 reference/candidate；本次计划和来源 pin 更新不取得新的 runtime 资格。原计划 1,571,810 字节完整保留为逐字不变的后缀，历史“完整新验收器尚须运行”继续作为当时的观察保留。
+
+| 已完成的实际 Worker 门 | Reference | Candidate | 原主测试 → 候选主测试 |
+| --- | --- | --- | --- |
+| v3，四角色 | `08b341421cbec84a97d08fef63ff46f592149793` | `b526c4a926495b57e513af9b50ad9e9ceef87f60` | 390 → 418 |
+| v4，五角色 | `a4050df0354ad5465d10a43be632be5b7803ea9d` | `f32d47f808f633f4986e593a943273accab45bbf` | 390 → 423 |
+| v5，六角色 | `d9cff48de6245f95ccaa989b6d8b74ee2b2b3921` | `c311b6f8a6b2c984f83c8100c24f50d257670b89` | 390 → 431 |
+| v6，七角色 | `1a98882002c512c90ed289b6d934f41cca8d07a7` | `885d8fd75f5ba0f57a71e464ed05eeec1f2f27b4` | 390 → 435 |
+
+每一行双方另各通过 `flush_bounded_runtime` 与 `private_submit_stdio` 两组 5/5，双方原格式、strict Clippy 和全部已绑定 source/native 区间均通过。v6 另保持 registry 区间不变，真实最终 ELF 组合为 40 objects / 95 globals，来源绑定含 749 项 original inputs 和 693 项 native inputs。v3 为 30 objects / 75 globals，v4 为 32 / 79，v5 为 38 / 91。可核对 [v3 runtime scope](../../hia/qualification/worker-private-ingress-v3/runtime-scope.json)、[v4 runtime scope](../../hia/qualification/worker-private-ingress-v4/runtime-scope.json) 与 [v5 runtime scope](../../hia/qualification/worker-private-ingress-v5/runtime-scope.json)。
+
+v5 原始结果为 1,008,062 字节，SHA256 `582fda11ee3408c13484e76bdf25544890886c1efb19e6f7ef26bcf01653ccc0`，已保存在 [v5 压缩原始结果](../../hia/qualification/worker-private-ingress-v5/runtime-result.json.xz)，并有 [正常发布回执](../../hia/qualification/worker-private-ingress-v5/publication-receipt.json)。v6 的真实完整结果来自 `composed-qualification-v6-r2/result.json`：1,077,378 字节，SHA256 `de4af5de9041ad024302f3b4feb591131fc5137240a88b7d12aba9805d7f4071`；其实际 candidate manifest 为 387,664 字节，SHA256 `8e759366eb1ec23d094060224f0dc1aedf899f2857cc96894dc9528c00bfa29c`。本检查点以这些真实原始身份和 [v6 source commit](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/1a98882002c512c90ed289b6d934f41cca8d07a7) 为准，不把后续证据提交归为另一次执行。
+
+v6 首轮 source `09ccb027ee87796bbfc6048369a13a5beaf7db0c` 在 native package 的原 300 秒冷构建上限超时，尚未进入 Worker；该失败和历史材料未物化的准备失败保留在 [v6 资格目录](../../hia/qualification/worker-private-ingress-v6/)。修订只把 package 冷构建上限设为 900 秒，实际 package 用时 422.185602 秒；Worker 和 service 的原运行预算未改。该修订后的完整通过只属于表内 `1a988820 → 885d8fd7`，不重标首轮失败。
+
+五角色 selected source carrier v4 保持独立三域：R=`a4050df0354ad5465d10a43be632be5b7803ea9d`，C=`f32d47f808f633f4986e593a943273accab45bbf`，K=`c52665054667cec41fa4b6cad0f865ca8b945c52`。K 的 34 项控制、真实提取／写包／解包／读回相等、无 Git/HIA 编译器的 portable reader，以及从提取树执行 locked/offline Cargo build、workspace fmt、strict all-target Clippy 和同一最终 ELF 的五组件检查均已实际通过。最终 ELF 为 8,519,792 字节，SHA256 `a94a2edcf4b8153b920a3ec264a97867480f1d41ee7d285f11c45ea694a889a0`；28 workspace / 157 registry 的来源区间保持不变。此次 delivery 没有重新执行 Worker runtime，不给 K 新运行时归属；v5/v6 的通过也不扩大该 v4 载体原来的五角色范围。
+
+K 与紧凑证据 child `5f0d6e4278769dd89ddae4057ecb586ecf11a407` 已由 ProfHepta 正常推送至 `feature/chain-private-ingress-carrier-v4-qualified`，API 与 Git 远端均精确读回；见 [固定 carrier README](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5f0d6e4278769dd89ddae4057ecb586ecf11a407/hia/qualification/worker-composed-source-carrier-v4/README.md)。首次 EOF 格式失败、早期非 fresh-build 探针、冻结 v1 来源与 pin 均保留；此独立发布不要求改写 R/C。
+
+原 service-budget 仍 OPEN，保持 0.25 CPU、2 GiB、zero swap、256 PIDs、四秒业务窗口和原 16-worker 条件。它验收 `trnm-pon-node` 的真实业务确认，Worker 普通测试、ELF 或载体构建不能替代。三个原 CI workflow 均 active，并已有真实 runner／原 Host 准入记录；本地 Desktop 缺原固定 parent，原只读 Host 校验仍为 BLOCKED，未做本地 provisioning。
+
+[原 A405 W1 CI artifact](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49241798450/artifacts/16734499140) 已完整读回并核验 6,791,954 字节／SHA256 `06e1d2a50f7d8037e4797a139fb1560b7dd7268f51337d79fee649b7d3734d6e`：Host 与来源区间通过，但原 confirmation reader 拒绝 `CONFIRMATION_TARGET`，fresh 测试实际失败；两者无压力基线约 1.79 秒确认一笔，原压力相均未在四秒内确认。原／fresh 的最后独立 history replay 分别在 index 3／1 记录 `PUBLIC_REQUEST_DEADLINE`。原 native 退出 0 仅表示它所测的不变量通过，不能覆盖原业务结果读取器的失败。
+
+[原 005 cross-arch CI run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49233783166) 的既有 artifact 另保留同源不同平台结果：x64 的五项 named tests 均退出 0，但原 confirmation reader 仍失败；arm64 的原五项与原读取器实际通过，压力相在 2.811 秒确认一笔。该 arm64 结果仅属于 `005bd4e0a95346eada867971e2f99befa71c3b0b` 的原运行，不把 x64 或新 HIA Node 的 service gate 标记通过。当前工作仅分析这些既有证据及诚实 history/replay 路径；没有重跑攻击、放宽 deadline、跳过 Host 检查或替换 oracle。
+
+[原 migration 清单](../../config/hia-migration-v1.json) 中九个全项目门 system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 继续保持 OPEN。26 个原 Rust 包全部保留、0 个退役；组件和局部 Worker 候选的通过不直接关闭整链门。整仓 Markdown 的精确历史目标恢复仍单独跟踪，不能因本段链接检查而记为全仓 PASS；本批未修改 main、未激活生产。
+
+本次仅在唯一总计划前增加本段，并同步 PQ corpus 中这一个 plan Git blob pin。原后缀、其他 2,612 个 pin、研究 HOLD 和全部 acceptance flags 保持原值。
+
 ## 2026-12-13 — 同次读取 UTF-8 所有权与完整实际 Worker 验收器
 
 首批十九对象／三入口增量已正常推送至 `feature/chain-hia-native`，远端精确读回
