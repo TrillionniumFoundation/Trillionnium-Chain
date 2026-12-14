@@ -18,6 +18,20 @@ LIBRARY = read_consumer.LIBRARY
 DISPATCH = WORKER + "src/ingress_replace_consumer_v2.rs"
 BUILDER = WORKER + "composed_native_v2_build.rs"
 BOUNDARY = "hia/platform/worker_journal_replace_v2/rust_boundary.rs"
+JOURNAL_ORIGINAL = WORKER + "src/worker_journal.rs"
+JOURNAL_SELECTED = WORKER + "src/worker_journal_cas_v2.rs"
+JOURNAL_IDENTITY = {"bytes": 11258,
+                    "sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"}
+JOURNAL_MODULE = b"mod worker_journal;\n"
+JOURNAL_SELECTION = (b"#[cfg(not(worker_ingress_replace_v2_hia))]\nmod worker_journal;\n"
+                     b"#[cfg(worker_ingress_replace_v2_hia)]\n"
+                     b"#[path = \"worker_journal_cas_v2.rs\"]\nmod worker_journal;\n")
+JOURNAL_REFERENCE_CFG = b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
+JOURNAL_IMPORT = b"use serde::{de::DeserializeOwned, Serialize};\n"
+JOURNAL_SELECTED_IMPORT = (b"use serde::de::DeserializeOwned;\n" + JOURNAL_REFERENCE_CFG
+                           + b"use serde::Serialize;\n")
+JOURNAL_FUNCTIONS = (b"fn encode<T: Serialize>(records: &[T]) -> Result<Vec<u8>> {\n",
+                     b"pub(crate) fn replace<T: Serialize>(\n")
 MODULE = b"#[cfg(worker_ingress_replace_v2_hia)]\nmod ingress_replace_consumer_v2;\n"
 MARKER = b"pub(crate) fn save_ingress_snapshot(path: &Path, snapshot: &IngressSnapshot) -> Result<()> {\n"
 SELECTION = (b"#[cfg(worker_ingress_replace_v2_hia)]\n"
@@ -36,6 +50,23 @@ def library_suffix():
     return b"\n" + private._relative_module(LIBRARY, BOUNDARY, "replace_boundary")
 
 
+def journal_source(original):
+    require(identity(original) == JOURNAL_IDENTITY, "The actual original journal source changed")
+    result = once(original, JOURNAL_IMPORT, JOURNAL_SELECTED_IMPORT)
+    for marker in JOURNAL_FUNCTIONS:
+        result = once(result, marker, JOURNAL_REFERENCE_CFG + marker)
+    return result
+
+
+def journal_inverse(selected):
+    original = once(selected, JOURNAL_SELECTED_IMPORT, JOURNAL_IMPORT)
+    for marker in JOURNAL_FUNCTIONS:
+        original = once(original, JOURNAL_REFERENCE_CFG + marker, marker)
+    require(identity(original) == JOURNAL_IDENTITY and journal_source(original) == selected,
+            "The derived journal does not recover its exact original body and test visibility")
+    return original
+
+
 def dispatch_source():
     raw = (b"//! Explicit ordinary Worker raw-journal CAS selection.\n"
            b"use trnm_worker_private_submission_v6::replace_boundary;\n")
@@ -52,6 +83,7 @@ def preview(root=ROOT):
     result = read_consumer.preview(root)
     main = once(result[WORKER + "src/main.rs"], read_consumer.MODULE,
                 MODULE + read_consumer.MODULE)
+    main = once(main, JOURNAL_MODULE, JOURNAL_SELECTION)
     result[WORKER + "src/main.rs"] = once(main, MARKER, SELECTION + MARKER)
     build = once(result[WORKER + "build.rs"], read_consumer.BUILD_PREFIX, BUILD_PREFIX)
     result[WORKER + "build.rs"] = once(build, read_consumer.BUILD_CALL, BUILD_CALL)
@@ -61,7 +93,8 @@ def preview(root=ROOT):
     del result[read_consumer.BUILDER]
     result[BUILDER] = read(root, OWN + "build.rs")
     result[DISPATCH] = dispatch_source()
-    require(len(result) == 12 and inverse(result) == original,
+    result[JOURNAL_SELECTED] = journal_source(read(root, JOURNAL_ORIGINAL))
+    require(len(result) == 13 and inverse(result) == original,
             "CAS transform did not retain the complete four-file original inverse")
     return dict(sorted(result.items()))
 
@@ -70,6 +103,7 @@ def inverse(candidate):
     restored = dict(candidate)
     main = once(restored[WORKER + "src/main.rs"], MODULE + read_consumer.MODULE,
                 read_consumer.MODULE)
+    main = once(main, JOURNAL_SELECTION, JOURNAL_MODULE)
     restored[WORKER + "src/main.rs"] = once(main, SELECTION + MARKER, MARKER)
     build = once(restored[WORKER + "build.rs"], BUILD_PREFIX, read_consumer.BUILD_PREFIX)
     restored[WORKER + "build.rs"] = once(build, BUILD_CALL, read_consumer.BUILD_CALL)
@@ -81,12 +115,13 @@ def inverse(candidate):
     require(restored[DISPATCH] == dispatch_source(), "CAS binary dispatch changed")
     restored[read_consumer.BUILDER] = restored.pop(BUILDER)
     del restored[DISPATCH]
+    journal_inverse(restored.pop(JOURNAL_SELECTED))
     return read_consumer.inverse(restored)
 
 
 def source_names(root=ROOT):
     root = Path(root)
-    names = set(read_consumer.source_names(root)) | {BOUNDARY}
+    names = set(read_consumer.source_names(root)) | {BOUNDARY, JOURNAL_ORIGINAL}
     for component in (OWN, "hia/platform/worker_journal_replace_v2/",
                       "hia/platform/worker_journal_replace_static_v2/"):
         names.update(path.relative_to(root).as_posix()

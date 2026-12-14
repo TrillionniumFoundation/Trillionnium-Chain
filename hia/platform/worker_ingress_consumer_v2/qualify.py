@@ -28,8 +28,8 @@ def materialize(commands, reference, output, package_directory):
                    branch="feature/chain-private-ingress-replace-v2-qualified")
     proof = transform.materialize(reference_root, root, package_directory)
     paths = sorted(set(proof["candidate_sources"]) | set(proof["artifacts"]))
-    c.require(len(proof["candidate_sources"]) == 12 and len(proof["artifacts"]) == 8
-              and len(paths) == 20, "Unexpected composed Worker change roster")
+    c.require(len(proof["candidate_sources"]) == 13 and len(proof["artifacts"]) == 8
+              and len(paths) == 21, "Unexpected composed Worker change roster")
     c.save(Path(output) / "materialization.json", proof)
     commands.run("candidate-stage-exact-sources", ["git", "add", "--", *paths], cwd=root)
     commands.run("candidate-staged-preflight", ["bash", "scripts/project-preflight.sh", "--staged"],

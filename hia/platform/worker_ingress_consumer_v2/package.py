@@ -57,7 +57,7 @@ def source_domains(frozen):
                     "Actual composed producer source differs: " + name)
             original[name] = expected
     effective_raw = transform.preview(ROOT)
-    require(len(effective_raw) == 12 and len(original) >= 435,
+    require(len(effective_raw) == 13 and len(original) >= 435,
             "Incomplete composed source domains")
     effective = {_name(name): _identity(identity(raw))
                  for name, raw in sorted(effective_raw.items())}

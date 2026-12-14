@@ -27,12 +27,19 @@ TRNM_WORKER_COMPOSED_NATIVE_PROFILE=private-v6-ingress-v3-replace-v2 \
   --features worker-composed-native-v2-candidate
 ```
 
-The transform binds 12 effective source files and eight generated artifacts:
+The transform binds 13 effective source files and eight generated artifacts:
 the manifest, binding, three archive hex files and three linker scripts. Its
 complete inverse recovers the exact four original files. The real candidate
-commit therefore has exactly 20 changed paths: four modified originals and
-16 additions. Original and effective identities remain separate; the generated
+commit therefore has exactly 21 changed paths: four modified originals and
+17 additions. Original and effective identities remain separate; the generated
 binding is covered by the final Git/source qualification without a self-hash.
+
+The selected Worker uses an exact derived journal module. The replaced Rust
+`encode` and `replace` functions and their `Serialize` import remain enabled for
+tests and unselected builds. The original journal file stays byte-identical.
+This closes selected non-test unused-code diagnostics without a lint suppression.
+The complete inverse checks the derived module against its pinned original,
+and all original runtime tests still execute.
 
 The fresh component manifests supply the complete member and global rosters.
 The current native composition has 19 private, six ingress and four replacement

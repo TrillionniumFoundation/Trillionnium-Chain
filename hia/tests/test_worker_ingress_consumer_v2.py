@@ -11,7 +11,7 @@ class JointSourceTests(unittest.TestCase):
     def test_complete_original_inverse_and_separate_native_selection(self):
         original = transform.private._admit_originals(transform.ROOT)
         effective = transform.preview()
-        self.assertEqual(len(effective), 12)
+        self.assertEqual(len(effective), 13)
         self.assertEqual(transform.inverse(effective), original)
         self.assertEqual({name: transform.read(transform.ROOT, name) for name in original}, original)
         main = effective[transform.WORKER + "src/main.rs"]
@@ -47,6 +47,32 @@ class JointSourceTests(unittest.TestCase):
         self.assertEqual(len(added), 22)
         self.assertEqual(sum(name.startswith("ingress_snapshot_consumer_v1::") for name in added), 6)
         self.assertEqual(sum(name.startswith("ingress_replace_consumer_v2::") for name in added), 8)
+
+    def test_derived_journal_retains_reference_functions_for_tests(self):
+        original = transform.read(transform.ROOT, transform.JOURNAL_ORIGINAL)
+        selected = transform.preview()[transform.JOURNAL_SELECTED]
+        self.assertEqual(transform.identity(original), transform.JOURNAL_IDENTITY)
+        self.assertEqual(transform.journal_inverse(selected), original)
+        self.assertEqual(selected.count(transform.JOURNAL_REFERENCE_CFG), 3)
+        self.assertIn(transform.JOURNAL_SELECTED_IMPORT, selected)
+        for marker in transform.JOURNAL_FUNCTIONS:
+            self.assertIn(transform.JOURNAL_REFERENCE_CFG + marker, selected)
+        self.assertNotIn(b"allow(dead_code)", selected)
+        self.assertNotIn(b"expect(dead_code)", selected)
+        self.assertIn(transform.JOURNAL_SELECTION,
+                      transform.preview()[transform.WORKER + "src/main.rs"])
+
+    def test_changed_journal_body_or_test_visibility_is_refused(self):
+        effective = transform.preview()
+        for old, new in ((transform.JOURNAL_REFERENCE_CFG,
+                          b"#[cfg(not(worker_ingress_replace_v2_hia))]\n"),
+                         (b"let bytes = encode(records)?;", b"let bytes = Vec::new();"),
+                         (b"use serde::Serialize;\n", b"use serde::Serialize as Lost;\n")):
+            altered = dict(effective)
+            altered[transform.JOURNAL_SELECTED] = altered[transform.JOURNAL_SELECTED].replace(old, new, 1)
+            self.assertNotEqual(altered, effective)
+            with self.assertRaises(ValueError):
+                transform.inverse(altered)
 
 
 def phases():

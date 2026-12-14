@@ -47,7 +47,7 @@ def effective_admission(root, role):
     data = original.original.unique_json(read(root, transform.ARTIFACT_ROOT + "manifest.json"))
     require(data["schema"] == PACKAGE_SCHEMA and data["profile"] == transform.PROFILE_VALUE,
             "Unexpected private/read/CAS native package")
-    require(len(data["candidate_sources"]) == 12
+    require(len(data["candidate_sources"]) == 13
             and set(data["archives"]) == set(data["scripts"]) == {"private", "ingress", "replace"},
             "CAS source or artifact role roster changed")
     effective = {**data["sources"], **data["candidate_sources"]}

@@ -167,7 +167,7 @@ fn bound_file(root: &Path, name: &str, bytes: usize, digest: &str) -> Vec<u8> {
 fn bind_sources(root: &Path) {
     let candidate = binding::CANDIDATE_SOURCES;
     assert!(
-        candidate.len() == 12 && candidate.windows(2).all(|pair| pair[0].0 < pair[1].0),
+        candidate.len() == 13 && candidate.windows(2).all(|pair| pair[0].0 < pair[1].0),
         "composed candidate source roster differs"
     );
     for required in [
@@ -178,6 +178,7 @@ fn bind_sources(root: &Path) {
         "trillionnium/crates/trnm-worker-agent/src/commit_salt.rs",
         "trillionnium/crates/trnm-worker-agent/src/ingress_replace_consumer_v2.rs",
         "trillionnium/crates/trnm-worker-agent/src/ingress_snapshot_consumer_v1.rs",
+        "trillionnium/crates/trnm-worker-agent/src/worker_journal_cas_v2.rs",
         "trillionnium/crates/trnm-worker-agent/src/main.rs",
         "trillionnium/crates/trnm-worker-agent/src/private_native_v6/custody.rs",
         "trillionnium/crates/trnm-worker-agent/src/private_submission_consumer_tests.rs",
@@ -228,6 +229,7 @@ fn bind_sources(root: &Path) {
         "hia/platform/worker_journal_ingress_snapshot_v2/serde_error.rs",
         "hia/platform/worker_private_consumer_v3/transform.py",
         "hia/platform/worker_private_submission_facade_v6/entry.rs",
+        "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
         "trillionnium/Cargo.lock",
     ] {
         assert!(
