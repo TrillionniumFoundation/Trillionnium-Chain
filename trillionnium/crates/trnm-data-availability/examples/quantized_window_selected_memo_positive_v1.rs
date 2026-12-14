@@ -16,8 +16,8 @@ use std::{
 
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use trnm_data_availability::cell::*;
 use trnm_data_availability::cell::quantized_window_selected_memo_v1::*;
+use trnm_data_availability::cell::*;
 
 type FixtureResult<T> = Result<T, Box<dyn Error>>;
 const Q4_GROUPS: usize = 832;
@@ -35,14 +35,19 @@ const REQUESTS: [(u16, u64, u32, u64, u64); 5] = [
 ];
 // Expected successful Store calls/bytes and memo hits at logical reservation
 // boundaries. These are acceptance targets, not pre-recorded measurements.
-const EXPECTED_BACKEND: [(u64,u64,u64);5] = [
-    (3,16_640,0), (1,144,0), (0,0,3), (0,0,2), (0,0,1),
-];
+const EXPECTED_BACKEND: [(u64, u64, u64); 5] =
+    [(3, 16_640, 0), (1, 144, 0), (0, 0, 3), (0, 0, 2), (0, 0, 1)];
 
 fn ensure(value: bool, label: &'static str) -> CellResultV1<()> {
-    if value { Ok(()) } else { Err(CellErrorV1::Invalid(label)) }
+    if value {
+        Ok(())
+    } else {
+        Err(CellErrorV1::Invalid(label))
+    }
 }
-fn digest(bytes: &[u8]) -> [u8; 32] { Sha256::digest(bytes).into() }
+fn digest(bytes: &[u8]) -> [u8; 32] {
+    Sha256::digest(bytes).into()
+}
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect::<String>()
 }
@@ -51,7 +56,11 @@ fn directory(path: &Path) -> FixtureResult<()> {
     Ok(())
 }
 fn write_new(path: &Path, bytes: &[u8]) -> FixtureResult<Value> {
-    let mut file = OpenOptions::new().write(true).create_new(true).mode(0o600).open(path)?;
+    let mut file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(path)?;
     file.write_all(bytes)?;
     file.sync_all()?;
     Ok(json!({"path":path,"bytes":bytes.len(),"sha256":hex(&digest(bytes))}))
@@ -64,8 +73,12 @@ fn write_json(path: &Path, value: &Value) -> FixtureResult<Value> {
 fn f32_bytes(values: &[f32]) -> Vec<u8> {
     values.iter().flat_map(|v| v.to_le_bytes()).collect()
 }
-fn q4_scale(group: usize) -> f32 { [0.25, 0.5, 1.0, 2.0][group % 4] }
-fn q8_scale(group: usize) -> f32 { [0.125, 0.25, 0.5, 1.0][group % 4] }
+fn q4_scale(group: usize) -> f32 {
+    [0.25, 0.5, 1.0, 2.0][group % 4]
+}
+fn q8_scale(group: usize) -> f32 {
+    [0.125, 0.25, 0.5, 1.0][group % 4]
+}
 fn q4_code(group: usize, element: usize) -> i32 {
     ((3 * group + 5 * element) % 16) as i32 - 8
 }
@@ -82,8 +95,10 @@ fn quantize_q4() -> CellResultV1<(Vec<u8>, Vec<f32>)> {
         for element in 0..32 {
             let value = scale * q4_code(group, element) as f32;
             let quantized = (value / scale).round() as i32;
-            ensure((-8..=7).contains(&quantized)
-                && quantized == q4_code(group, element), "fixture normal Q4 quantization")?;
+            ensure(
+                (-8..=7).contains(&quantized) && quantized == q4_code(group, element),
+                "fixture normal Q4 quantization",
+            )?;
             packed[element / 2] |= ((quantized & 15) as u8) << ((element % 2) * 4);
             original.push(value);
         }
@@ -100,8 +115,10 @@ fn quantize_q8() -> CellResultV1<(Vec<u8>, Vec<f32>)> {
         for element in 0..32 {
             let value = scale * q8_code(group, element) as f32;
             let quantized = (value / scale).round() as i32;
-            ensure((-128..=127).contains(&quantized)
-                && quantized == q8_code(group, element), "fixture normal Q8 quantization")?;
+            ensure(
+                (-128..=127).contains(&quantized) && quantized == q8_code(group, element),
+                "fixture normal Q8 quantization",
+            )?;
             encoded.push(quantized as i8 as u8);
             original.push(value);
         }
@@ -111,23 +128,33 @@ fn quantize_q8() -> CellResultV1<(Vec<u8>, Vec<f32>)> {
 fn roster() -> Vec<QuantizedTensorResearchV1> {
     vec![
         QuantizedTensorResearchV1 {
-            name: "a_q4_weight".to_owned(), shape: vec![Q4_GROUPS as u64, 32],
+            name: "a_q4_weight".to_owned(),
+            shape: vec![Q4_GROUPS as u64, 32],
             encoding: QuantizedEncodingResearchV1::Q4SymmetricGroup32ScaleF32Le,
             parts: vec![
                 QuantizedTensorPartResearchV1 {
-                    file_index: 0, first_group: 0, group_count: Q4_LEFT as u64, byte_offset: 0,
+                    file_index: 0,
+                    first_group: 0,
+                    group_count: Q4_LEFT as u64,
+                    byte_offset: 0,
                 },
                 QuantizedTensorPartResearchV1 {
-                    file_index: 1, first_group: Q4_LEFT as u64,
-                    group_count: (Q4_GROUPS - Q4_LEFT) as u64, byte_offset: 0,
+                    file_index: 1,
+                    first_group: Q4_LEFT as u64,
+                    group_count: (Q4_GROUPS - Q4_LEFT) as u64,
+                    byte_offset: 0,
                 },
             ],
         },
         QuantizedTensorResearchV1 {
-            name: "b_q8_weight".to_owned(), shape: vec![Q8_GROUPS as u64, 32],
+            name: "b_q8_weight".to_owned(),
+            shape: vec![Q8_GROUPS as u64, 32],
             encoding: QuantizedEncodingResearchV1::Q8SymmetricGroup32ScaleF32Le,
             parts: vec![QuantizedTensorPartResearchV1 {
-                file_index: 2, first_group: 0, group_count: Q8_GROUPS as u64, byte_offset: 0,
+                file_index: 2,
+                first_group: 0,
+                group_count: Q8_GROUPS as u64,
+                byte_offset: 0,
             }],
         },
     ]
@@ -138,27 +165,39 @@ fn context(layout: [u8; 32], runtime: [u8; 32]) -> CellContextV1 {
         base: digest(b"QW fixture base"),
         parent: digest(b"QW fixture origin"),
         tokenizer: digest(b"QW fixture no tokenizer execution"),
-        layout, runtime,
+        layout,
+        runtime,
     }
 }
 fn entry(name: &str, role: CellFileRoleV1, manifest: &CellManifestV1) -> CellClosureFileV1 {
     CellClosureFileV1 {
-        path: name.to_owned(), role, manifest: manifest.id(),
-        payload_sha256: manifest.payload_sha256(), payload_bytes: manifest.size(),
+        path: name.to_owned(),
+        role,
+        manifest: manifest.id(),
+        payload_sha256: manifest.payload_sha256(),
+        payload_bytes: manifest.size(),
         dependencies: Vec::new(),
     }
 }
 fn loader(closure: &CellReleaseClosureV1, manifests: &[CellManifestV1]) -> CellLoaderContextV1 {
     CellLoaderContextV1 {
-        closure_id: closure.id(), context: closure.release().context().clone(),
+        closure_id: closure.id(),
+        context: closure.release().context().clone(),
         selected_generation: closure.selected_generation(),
         loader_profile: closure.loader_profile(),
-        required_roles: closure.files().iter().map(|f| f.role)
-            .collect::<BTreeSet<_>>().into_iter().collect(),
+        required_roles: closure
+            .files()
+            .iter()
+            .map(|f| f.role)
+            .collect::<BTreeSet<_>>()
+            .into_iter()
+            .collect(),
         max_payload_bytes: closure.files().iter().map(|f| f.payload_bytes).sum(),
-        max_chunks: manifests.iter()
+        max_chunks: manifests
+            .iter()
             .filter(|m| closure.release().cells().binary_search(&m.id()).is_ok())
-            .map(|m| m.chunks().len() as u64).sum(),
+            .map(|m| m.chunks().len() as u64)
+            .sum(),
     }
 }
 fn execution() -> CellExecutionBoundaryV1 {
@@ -184,7 +223,10 @@ fn run(out: &Path) -> FixtureResult<Value> {
     let (q8, original_q8) = quantize_q8()?;
     let q4a = &q4[..Q4_LEFT * 20];
     let q4b = &q4[Q4_LEFT * 20..];
-    ensure((q4a.len(), q4b.len(), q8.len()) == (16_400, 240, 144), "fixture model sizes")?;
+    ensure(
+        (q4a.len(), q4b.len(), q8.len()) == (16_400, 240, 144),
+        "fixture model sizes",
+    )?;
     let files = [
         ("model-q4-a.bin", q4a),
         ("model-q4-b.bin", q4b),
@@ -197,16 +239,30 @@ fn run(out: &Path) -> FixtureResult<Value> {
     }
     write_new(&inputs.join("reference-q4.f32le"), &f32_bytes(&original_q4))?;
     write_new(&inputs.join("reference-q8.f32le"), &f32_bytes(&original_q8))?;
-    let store = CellStoreV1::open(&out.join("cache.sqlite"), CellCacheConfigV4 {
-        max_database_bytes: 8 * 1024 * 1024, max_logical_bytes: 1024 * 1024,
-        max_chunk_rows: 16, max_manifest_rows: 8,
-    })?;
-    let env_context = context(digest(b"synthetic environment layout"),
-        digest(b"not a runtime attestation"));
+    let store = CellStoreV1::open(
+        &out.join("cache.sqlite"),
+        CellCacheConfigV4 {
+            max_database_bytes: 8 * 1024 * 1024,
+            max_logical_bytes: 1024 * 1024,
+            max_chunk_rows: 16,
+            max_manifest_rows: 8,
+        },
+    )?;
+    let env_context = context(
+        digest(b"synthetic environment layout"),
+        digest(b"not a runtime attestation"),
+    );
     let env_manifest = store.pack_file(&inputs.join(files[3].0), env_context.clone(), CHUNK)?;
     let environment = CellReleaseClosureV1::new(
-        env_context, 1, digest(b"synthetic Configuration data loader"), vec![0],
-        vec![entry("configuration.bin", CellFileRoleV1::Configuration, &env_manifest)],
+        env_context,
+        1,
+        digest(b"synthetic Configuration data loader"),
+        vec![0],
+        vec![entry(
+            "configuration.bin",
+            CellFileRoleV1::Configuration,
+            &env_manifest,
+        )],
     )?;
     let tensors = roster();
     let layout = QuantizedWindowPlanResearchV1::layout_id(&tensors)?;
@@ -216,7 +272,10 @@ fn run(out: &Path) -> FixtureResult<Value> {
         model_manifests.push(store.pack_file(&inputs.join(name), model_context.clone(), CHUNK)?);
     }
     let model_closure = CellReleaseClosureV1::new(
-        model_context, 1, quantized_window_abi_research_v1(), vec![0, 1, 2],
+        model_context,
+        1,
+        quantized_window_abi_research_v1(),
+        vec![0, 1, 2],
         vec![
             entry("a-q4.bin", CellFileRoleV1::Base, &model_manifests[0]),
             entry("b-q4.bin", CellFileRoleV1::Base, &model_manifests[1]),
@@ -231,37 +290,63 @@ fn run(out: &Path) -> FixtureResult<Value> {
     let model_expected = loader(version.model().closure(), version.manifests());
     let env_expected = loader(version.environment(), version.manifests());
     let current = CellVersionLoaderContextV1 {
-        commitment: version.commitment(), model: &model_expected, environment: &env_expected,
+        commitment: version.commitment(),
+        model: &model_expected,
+        environment: &env_expected,
     };
     let plan = QuantizedWindowPlanResearchV1::new(&version, &current, tensors)?;
     let plan_pin = plan.commitment()?;
     let wire = plan.encode()?;
-    ensure(QuantizedWindowPlanResearchV1::decode(&wire, &version, &current)? == plan,
-        "fixture canonical plan roundtrip")?;
+    ensure(
+        QuantizedWindowPlanResearchV1::decode(&wire, &version, &current)? == plan,
+        "fixture canonical plan roundtrip",
+    )?;
     write_new(&inputs.join("plan.tqw"), &wire)?;
     write_new(&inputs.join("version.tcv"), &version.encode())?;
     for (index, manifest) in version.manifests().iter().enumerate() {
-        write_new(&inputs.join(format!("manifest-{index:02}.tcm")), &manifest.encode())?;
+        write_new(
+            &inputs.join(format!("manifest-{index:02}.tcm")),
+            &manifest.encode(),
+        )?;
     }
     let execution = execution();
     let boundary = CellModelUpdateBoundaryV1::new(
-        &version, vec![CellFileRoleV1::Base, CellFileRoleV1::Adapter],
-        execution.clone(), 16_784, 4,
+        &version,
+        vec![CellFileRoleV1::Base, CellFileRoleV1::Adapter],
+        execution.clone(),
+        16_784,
+        4,
     )?;
     let policy = CellAdoptionPolicyV1::new(
-        digest(b"fixture local node"), digest(b"fixture local policy"),
-        digest(b"fixture local scope"), boundary,
-    )?.with_limits(2, 4)?;
+        digest(b"fixture local node"),
+        digest(b"fixture local policy"),
+        digest(b"fixture local scope"),
+        boundary,
+    )?
+    .with_limits(2, 4)?;
     let owner_path = out.join("owner.sqlite");
     let mut owner = CellAdoptionOwnerV1::create(&owner_path, &policy)?;
-    let observation = owner.observe_candidate(&version, None, CellCandidateEvidenceV1::default())?;
+    let observation =
+        owner.observe_candidate(&version, None, CellCandidateEvidenceV1::default())?;
     let before = owner.snapshot()?;
-    ensure(before.revision() == 0 && before.selected().is_none(), "fixture initial owner")?;
-    let receipt = owner.decide(digest(b"fixture single normal adoption"), &before,
-        CellAdoptionActionV1::Adopt, observation.candidate, plan_pin)?;
+    ensure(
+        before.revision() == 0 && before.selected().is_none(),
+        "fixture initial owner",
+    )?;
+    let receipt = owner.decide(
+        digest(b"fixture single normal adoption"),
+        &before,
+        CellAdoptionActionV1::Adopt,
+        observation.candidate,
+        plan_pin,
+    )?;
     let floor = owner.snapshot()?;
-    ensure(floor.revision() == 1 && floor.selected() == Some(version.commitment())
-        && receipt.after() == &floor, "fixture committed owner selection")?;
+    ensure(
+        floor.revision() == 1
+            && floor.selected() == Some(version.commitment())
+            && receipt.after() == &floor,
+        "fixture committed owner selection",
+    )?;
     write_new(&inputs.join("selected-floor.tas"), &floor.encode())?;
     drop(owner);
     drop(store);
@@ -272,10 +357,13 @@ fn run(out: &Path) -> FixtureResult<Value> {
     let reopened_version = CellVersionManifestV1::decode(&fs::read(inputs.join("version.tcv"))?)?;
     ensure(reopened_version == version, "fixture cold version metadata")?;
     let reopened_plan = QuantizedWindowPlanResearchV1::decode(
-        &fs::read(inputs.join("plan.tqw"))?, &reopened_version, &current,
+        &fs::read(inputs.join("plan.tqw"))?,
+        &reopened_version,
+        &current,
     )?;
     ensure(reopened_plan == plan, "fixture cold quantized plan")?;
-    let recovered_floor = CellAdoptionSnapshotV1::decode(&fs::read(inputs.join("selected-floor.tas"))?)?;
+    let recovered_floor =
+        CellAdoptionSnapshotV1::decode(&fs::read(inputs.join("selected-floor.tas"))?)?;
     ensure(recovered_floor == floor, "fixture cold exact floor")?;
     let store = CellStoreV1::open_read_only(&out.join("cache.sqlite"))?;
     let mut owner = CellAdoptionOwnerV1::open(&owner_path, &policy, &recovered_floor)?;
@@ -283,47 +371,75 @@ fn run(out: &Path) -> FixtureResult<Value> {
     ensure(selected == floor, "fixture cold selected snapshot")?;
     let cancel = AtomicBool::new(false);
     let mut session = QuantizedWindowSessionResearchV1::new(
-        digest(b"fixture quantized selected task"), &reopened_plan, plan_pin,
+        digest(b"fixture quantized selected task"),
+        &reopened_plan,
+        plan_pin,
         QuantizedWindowLimitsResearchV1 {
             deadline: Instant::now() + Duration::from_secs(30),
-            max_window_elements: 32_768, max_attempts: 8,
-            max_chunk_reads: 16, max_chunk_bytes: 65_536,
-        }, &cancel,
+            max_window_elements: 32_768,
+            max_attempts: 8,
+            max_chunk_reads: 16,
+            max_chunk_bytes: 65_536,
+        },
+        &cancel,
     )?;
     let selected_started = Instant::now();
     let buffered = session.with_selected(
-        &store, &current,
-        CellAdoptionUseV1 { owner: &mut owner, snapshot: &selected, execution: &execution },
+        &store,
+        &current,
+        CellAdoptionUseV1 {
+            owner: &mut owner,
+            snapshot: &selected,
+            execution: &execution,
+        },
         |scope| {
             let mut pending = Vec::new();
-            for (index, &(tensor_index, first_group, group_count, expected_reads, expected_bytes))
-                in REQUESTS.iter().enumerate() {
+            for (
+                index,
+                &(tensor_index, first_group, group_count, expected_reads, expected_bytes),
+            ) in REQUESTS.iter().enumerate()
+            {
                 let request = QuantizedWindowRequestResearchV1 {
-                    tensor_index, first_group, group_count,
+                    tensor_index,
+                    first_group,
+                    group_count,
                 };
-                let reference = if tensor_index == 0 { &original_q4 } else { &original_q8 };
+                let reference = if tensor_index == 0 {
+                    &original_q4
+                } else {
+                    &original_q8
+                };
                 let first = first_group as usize * 32;
                 let last = first + group_count as usize * 32;
                 let (copied, readback) = scope.with_window(request, |values| {
-                    ensure(values.len() == last - first
-                        && values.iter().zip(&reference[first..last])
-                            .all(|(actual, expected)| actual.to_bits() == expected.to_bits()),
-                        "fixture exact normal quantization roundtrip")?;
+                    ensure(
+                        values.len() == last - first
+                            && values
+                                .iter()
+                                .zip(&reference[first..last])
+                                .all(|(actual, expected)| actual.to_bits() == expected.to_bits()),
+                        "fixture exact normal quantization roundtrip",
+                    )?;
                     Ok(values.to_vec())
                 })?;
-                ensure(readback.charged_chunk_reads() == expected_reads
-                    && readback.charged_chunk_bytes() == expected_bytes
-                    && readback.returned_elements() == group_count * 32
-                    && readback.scope() == QuantizedWindowScopeResearchV1::DeclaredChunkWindowOnly,
-                    "fixture unchanged logical window accounting")?;
+                ensure(
+                    readback.charged_chunk_reads() == expected_reads
+                        && readback.charged_chunk_bytes() == expected_bytes
+                        && readback.returned_elements() == group_count * 32
+                        && readback.scope()
+                            == QuantizedWindowScopeResearchV1::DeclaredChunkWindowOnly,
+                    "fixture unchanged logical window accounting",
+                )?;
                 let (backend_reads, backend_bytes, memo_hits) = EXPECTED_BACKEND[index];
-                ensure(readback.backend_reads() == backend_reads
-                    && readback.backend_requested_bytes() == backend_bytes
-                    && readback.backend_verified_reads() == backend_reads
-                    && readback.backend_verified_bytes() == backend_bytes
-                    && readback.memo_hits() == memo_hits
-                    && readback.memo_misses() == backend_reads,
-                    "fixture actual bounded memo/backend accounting")?;
+                ensure(
+                    readback.backend_reads() == backend_reads
+                        && readback.backend_requested_bytes() == backend_bytes
+                        && readback.backend_verified_reads() == backend_reads
+                        && readback.backend_verified_bytes() == backend_bytes
+                        && readback.memo_hits() == memo_hits
+                        && readback.memo_misses() == backend_reads,
+                    "fixture actual bounded memo/backend accounting",
+                )?;
                 pending.push((copied, readback));
             }
             Ok(pending)
@@ -331,24 +447,42 @@ fn run(out: &Path) -> FixtureResult<Value> {
     )?;
     let selected_wall = selected_started.elapsed().as_secs_f64();
     let usage = session.usage();
-    ensure(usage.selection_scopes_attempted == 1 && usage.attempts == 5
-        && usage.reserved_chunk_reads == 10 && usage.reserved_chunk_bytes == 50_064
-        && usage.reserved_output_elements == 27_296 && usage.callback_entries == 5
-        && usage.selected_guard_returns == 1, "fixture total unchanged logical reservations")?;
-    ensure(usage.backend_reads == 4 && usage.backend_requested_bytes == 16_784
-        && usage.backend_verified_reads == 4 && usage.backend_verified_bytes == 16_784
-        && usage.memo_hits == 6 && usage.memo_misses == 4
-        && usage.memo_peak_payload_bytes == 16_784 && usage.memo_peak_entries == 4
-        && usage.memo_peak_capacity_bytes >= usage.memo_peak_payload_bytes
-        && usage.memo_peak_capacity_bytes <= MAX_SELECTED_MEMO_CAPACITY_BYTES_RESEARCH_V1,
-        "fixture actual backend reads and bounded memo")?;
-    ensure(owner.snapshot()? == floor, "fixture post-consumption selected snapshot")?;
+    ensure(
+        usage.selection_scopes_attempted == 1
+            && usage.attempts == 5
+            && usage.reserved_chunk_reads == 10
+            && usage.reserved_chunk_bytes == 50_064
+            && usage.reserved_output_elements == 27_296
+            && usage.callback_entries == 5
+            && usage.selected_guard_returns == 1,
+        "fixture total unchanged logical reservations",
+    )?;
+    ensure(
+        usage.backend_reads == 4
+            && usage.backend_requested_bytes == 16_784
+            && usage.backend_verified_reads == 4
+            && usage.backend_verified_bytes == 16_784
+            && usage.memo_hits == 6
+            && usage.memo_misses == 4
+            && usage.memo_peak_payload_bytes == 16_784
+            && usage.memo_peak_entries == 4
+            && usage.memo_peak_capacity_bytes >= usage.memo_peak_payload_bytes
+            && usage.memo_peak_capacity_bytes <= MAX_SELECTED_MEMO_CAPACITY_BYTES_RESEARCH_V1,
+        "fixture actual backend reads and bounded memo",
+    )?;
+    ensure(
+        owner.snapshot()? == floor,
+        "fixture post-consumption selected snapshot",
+    )?;
 
     // Only publish the buffered observations after the entire existing guard,
     // including its final commit, returned Ok. Outputs remain historical data.
     let mut windows = Vec::new();
     for (index, (values, readback)) in buffered.iter().enumerate() {
-        let file = write_new(&outputs.join(format!("window-{index:02}.f32le")), &f32_bytes(values))?;
+        let file = write_new(
+            &outputs.join(format!("window-{index:02}.f32le")),
+            &f32_bytes(values),
+        )?;
         let request = readback.request();
         windows.push(json!({
             "index":index,"tensor_index":request.tensor_index,"first_group":request.first_group,
@@ -421,15 +555,20 @@ fn main() {
     }
     let out = PathBuf::from(&args[1]);
     match run(&out) {
-        Ok(_) => println!("{{\"schema\":\"TRNM-QW-SELECTED-MEMO-POSITIVE-FIXTURE1\",\"success\":true}}"),
+        Ok(_) => {
+            println!("{{\"schema\":\"TRNM-QW-SELECTED-MEMO-POSITIVE-FIXTURE1\",\"success\":true}}")
+        }
         Err(error) => {
             eprintln!("positive fixture failed: {error}");
             if out.is_dir() {
-                let _ = write_json(&out.join("FAILURE.json"), &json!({
-                    "schema":"TRNM-QW-SELECTED-MEMO-POSITIVE-FAILURE1","success":false,
-                    "error":error.to_string(),"partial_outputs_retained":true,
-                    "automatic_retry":false,"qualification":false,
-                }));
+                let _ = write_json(
+                    &out.join("FAILURE.json"),
+                    &json!({
+                        "schema":"TRNM-QW-SELECTED-MEMO-POSITIVE-FAILURE1","success":false,
+                        "error":error.to_string(),"partial_outputs_retained":true,
+                        "automatic_retry":false,"qualification":false,
+                    }),
+                );
             }
             std::process::exit(1);
         }

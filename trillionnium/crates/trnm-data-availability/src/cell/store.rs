@@ -730,7 +730,10 @@ impl CellStoreV1 {
         const CHUNK: u32 = 16_384;
         const BATCH: usize = 8;
         context.validate()?;
-        require(BATCH <= MAX_CHUNK_COMMIT_BATCH, "original chunk batch bound")?;
+        require(
+            BATCH <= MAX_CHUNK_COMMIT_BATCH,
+            "original chunk batch bound",
+        )?;
         require(
             deadline.saturating_duration_since(Instant::now())
                 <= std::time::Duration::from_secs(60),
@@ -743,7 +746,10 @@ impl CellStoreV1 {
             metadata.is_file() && (1..=MAX_CELL_BYTES).contains(&metadata.len()),
             "input file size/type",
         )?;
-        require(metadata.len().div_ceil(u64::from(CHUNK)) <= 16_384, "chunk count")?;
+        require(
+            metadata.len().div_ceil(u64::from(CHUNK)) <= 16_384,
+            "chunk count",
+        )?;
         let mut total = 0_u64;
         let mut full = Sha256::new();
         let mut chunks = Vec::new();
@@ -767,10 +773,15 @@ impl CellStoreV1 {
                 check_data_deadline(Some(deadline))?;
                 let sha256 = Sha256::digest(&*data).into();
                 check_data_deadline(Some(deadline))?;
-                expected.push(CellChunkV1 { size: count as u32, sha256 });
+                expected.push(CellChunkV1 {
+                    size: count as u32,
+                    sha256,
+                });
                 spans.push((offset, count));
             }
-            let references = expected.iter().zip(&spans)
+            let references = expected
+                .iter()
+                .zip(&spans)
                 .map(|(chunk, (offset, count))| (chunk, &staging[*offset..*offset + *count]))
                 .collect::<Vec<_>>();
             // The ORIGINAL helper rechecks every member before its ORIGINAL
