@@ -1,0 +1,258 @@
+{
+  "actual_rust_include_bytes_extraction": true,
+  "all_three_actual_source_intervals_unchanged": true,
+  "archive": {
+    "bytes": 29246168,
+    "path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/created/composed-source-pack-v4.tar.gz",
+    "sha256": "13113cea8caa16d704a54d2a5469e62efd69b052893d4da2f30f12d5524b79d3"
+  },
+  "candidate_head": "f32d47f808f633f4986e593a943273accab45bbf",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-b95d52bd/composed-carrier-v4-producer",
+      "exit_code": 0,
+      "name": "source-preflight",
+      "seconds": 0.12216890696436167,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 161,
+        "sha256": "bd686826c5323fbc398f7c8c69a799acb24f827ab1896ea9c536beca93cd6183"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 1446024,
+        "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1"
+      },
+      "tool_before": {
+        "bytes": 1446024,
+        "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-s",
+        "-m",
+        "hia.platform.worker_composed_consumer_source_pack_v4.pack",
+        "create",
+        "--reference",
+        "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v4/reference-checkout",
+        "--candidate",
+        "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v4/candidate-checkout",
+        "--native-directory",
+        "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v4/package/native",
+        "--output",
+        "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/created",
+        "--reference-head",
+        "a4050df0354ad5465d10a43be632be5b7803ea9d",
+        "--candidate-head",
+        "f32d47f808f633f4986e593a943273accab45bbf",
+        "--constructor-head",
+        "c52665054667cec41fa4b6cad0f865ca8b945c52"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-b95d52bd/composed-carrier-v4-producer",
+      "exit_code": 0,
+      "name": "actual-create-and-roundtrip",
+      "seconds": 214.30115148471668,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 488,
+        "sha256": "a0124ce97e001a6a41089c1fb08f1ac3e9f22706a7eecb35bab7528f2c0d016c"
+      },
+      "timed_out": false,
+      "timeout_seconds": 900,
+      "tool_after": {
+        "bytes": 8025024,
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      },
+      "tool_before": {
+        "bytes": 8025024,
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-s",
+        "-m",
+        "hia.platform.worker_composed_consumer_source_pack_v4.pack",
+        "verify",
+        "--directory",
+        "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/created/round-trip",
+        "--reference-head",
+        "a4050df0354ad5465d10a43be632be5b7803ea9d",
+        "--candidate-head",
+        "f32d47f808f633f4986e593a943273accab45bbf",
+        "--constructor-head",
+        "c52665054667cec41fa4b6cad0f865ca8b945c52",
+        "--manifest-sha256",
+        "e7cdef930376e8af53280a9b8df823e72c7b33da0190bcdbc4292b72da8ef2fd"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/created/round-trip/tools",
+      "exit_code": 0,
+      "name": "portable-directory-without-git-or-hia",
+      "seconds": 8.65760505758226,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 332,
+        "sha256": "76aec9b9d79af4af8934dd4adc0616eded0fc2f56954768f7e7f52d7ad49e0c1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180,
+      "tool_after": {
+        "bytes": 8025024,
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      },
+      "tool_before": {
+        "bytes": 8025024,
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-s",
+        "-m",
+        "hia.platform.worker_composed_consumer_source_pack_v4.pack",
+        "unpack",
+        "--archive",
+        "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/created/composed-source-pack-v4.tar.gz",
+        "--destination",
+        "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback",
+        "--reference-head",
+        "a4050df0354ad5465d10a43be632be5b7803ea9d",
+        "--candidate-head",
+        "f32d47f808f633f4986e593a943273accab45bbf",
+        "--constructor-head",
+        "c52665054667cec41fa4b6cad0f865ca8b945c52",
+        "--manifest-sha256",
+        "e7cdef930376e8af53280a9b8df823e72c7b33da0190bcdbc4292b72da8ef2fd"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/created/round-trip/tools",
+      "exit_code": 0,
+      "name": "portable-unpack-without-git-or-hia",
+      "seconds": 17.317673806101084,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 332,
+        "sha256": "76aec9b9d79af4af8934dd4adc0616eded0fc2f56954768f7e7f52d7ad49e0c1"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "tool_after": {
+        "bytes": 8025024,
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      },
+      "tool_before": {
+        "bytes": 8025024,
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-s",
+        "-m",
+        "hia.platform.worker_composed_consumer_source_pack_v4.qualify",
+        "--carrier",
+        "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback",
+        "--output",
+        "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/delivered-build",
+        "--target-dir",
+        "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/cargo-target",
+        "--rustc",
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--cargo-home",
+        "/tmp/trnm-private-worker-r4-3b21bf8fc6f8/cargo-home",
+        "--reference-head",
+        "a4050df0354ad5465d10a43be632be5b7803ea9d",
+        "--candidate-head",
+        "f32d47f808f633f4986e593a943273accab45bbf",
+        "--constructor-head",
+        "c52665054667cec41fa4b6cad0f865ca8b945c52",
+        "--manifest-sha256",
+        "e7cdef930376e8af53280a9b8df823e72c7b33da0190bcdbc4292b72da8ef2fd"
+      ],
+      "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/tools",
+      "exit_code": 0,
+      "name": "delivered-locked-build-format-clippy-and-elf",
+      "seconds": 273.2215020088479,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 138,
+        "sha256": "c2aeb12c40298b7fe37a4ba7fcc167e84c7f17de20d106a88a3317636392aafe"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1200,
+      "tool_after": {
+        "bytes": 8025024,
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      },
+      "tool_before": {
+        "bytes": 8025024,
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      }
+    }
+  ],
+  "constructor_head": "c52665054667cec41fa4b6cad0f865ca8b945c52",
+  "constructor_runtime_accepted": false,
+  "final_worker": {
+    "bytes": 8519792,
+    "sha256": "a94a2edcf4b8153b920a3ec264a97867480f1d41ee7d285f11c45ea694a889a0"
+  },
+  "locked_registry_packages": 157,
+  "locked_workspace_packages": 28,
+  "manifest": {
+    "bytes": 30005817,
+    "sha256": "e7cdef930376e8af53280a9b8df823e72c7b33da0190bcdbc4292b72da8ef2fd"
+  },
+  "native_globals": 79,
+  "native_objects": 32,
+  "parameters": {
+    "candidate_head": "f32d47f808f633f4986e593a943273accab45bbf",
+    "constructor_head": "c52665054667cec41fa4b6cad0f865ca8b945c52",
+    "manifest_sha256": "e7cdef930376e8af53280a9b8df823e72c7b33da0190bcdbc4292b72da8ef2fd",
+    "reference_head": "a4050df0354ad5465d10a43be632be5b7803ea9d"
+  },
+  "portable_directory_verification_without_git_or_hia": true,
+  "portable_unpack_without_git_or_hia": true,
+  "production_activation": false,
+  "reference_head": "a4050df0354ad5465d10a43be632be5b7803ea9d",
+  "registry_sources_unchanged": true,
+  "scope": "actual-v4-source-carrier-and-delivered-build",
+  "selected_source_pack_build_accepted": true,
+  "selected_worker_built": true,
+  "source": "/tmp/trnm-chain-hia-b95d52bd/composed-carrier-v4-producer",
+  "source_controls": {
+    "bytes": 7915,
+    "path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-source-controls-v2/result.json",
+    "sha256": "64f6692c42a005b0384c6fc69ae775475d555097ed592c97281925fb5770c662"
+  },
+  "source_pack_round_trip_verified": true,
+  "status": "PASS",
+  "worker_runtime_accepted": false
+}

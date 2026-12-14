@@ -1,0 +1,51 @@
+{
+  "parameters": {
+    "candidate_head": "f32d47f808f633f4986e593a943273accab45bbf",
+    "constructor_head": "c52665054667cec41fa4b6cad0f865ca8b945c52",
+    "manifest_sha256": "e7cdef930376e8af53280a9b8df823e72c7b33da0190bcdbc4292b72da8ef2fd",
+    "reference_head": "a4050df0354ad5465d10a43be632be5b7803ea9d"
+  },
+  "schema": "trnm.worker-composed-source-carrier-actual-intervals.v4",
+  "snapshots": {
+    "candidate": {
+      "after": {
+        "bytes": 2328995,
+        "sha256": "d1d1e47e72ed2cb94c699e7d44fe5cdee54c536f9e469b78df54f5e77c150060"
+      },
+      "after_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/candidate-after.json",
+      "before": {
+        "bytes": 2328995,
+        "sha256": "d1d1e47e72ed2cb94c699e7d44fe5cdee54c536f9e469b78df54f5e77c150060"
+      },
+      "before_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/candidate-before.json",
+      "raw_snapshots_equal": true
+    },
+    "constructor": {
+      "after": {
+        "bytes": 2323918,
+        "sha256": "82a994fc11e6446f7ff64aefdab39496ae6a8e1bb4b45d586af7631b8d98054f"
+      },
+      "after_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/constructor-after.json",
+      "before": {
+        "bytes": 2323918,
+        "sha256": "82a994fc11e6446f7ff64aefdab39496ae6a8e1bb4b45d586af7631b8d98054f"
+      },
+      "before_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/constructor-before.json",
+      "raw_snapshots_equal": true
+    },
+    "reference": {
+      "after": {
+        "bytes": 2321500,
+        "sha256": "2aa2f4a1c0af7633285a3c65c3fda1eded33764c1c140fabe963601e0a49d5dd"
+      },
+      "after_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/reference-after.json",
+      "before": {
+        "bytes": 2321500,
+        "sha256": "2aa2f4a1c0af7633285a3c65c3fda1eded33764c1c140fabe963601e0a49d5dd"
+      },
+      "before_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/reference-before.json",
+      "raw_snapshots_equal": true
+    }
+  },
+  "status": "PASS"
+}

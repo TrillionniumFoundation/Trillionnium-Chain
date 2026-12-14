@@ -1,0 +1,248 @@
+{
+  "bundle": {
+    "bytes": 83526,
+    "path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-source-controls-v2/five-owner-carrier-constructor.bundle",
+    "sha256": "57323e58bf9ededffbd9d98250d126c32c9257b34fcd33081b87276bc84c76ec"
+  },
+  "candidate_head": "f32d47f808f633f4986e593a943273accab45bbf",
+  "changed_paths": [
+    "hia/platform/worker_composed_consumer_source_pack_v4/README.md",
+    "hia/platform/worker_composed_consumer_source_pack_v4/contract.py",
+    "hia/platform/worker_composed_consumer_source_pack_v4/codec.py",
+    "hia/platform/worker_composed_consumer_source_pack_v4/pack.py",
+    "hia/platform/worker_composed_consumer_source_pack_v4/qualify.py",
+    "hia/platform/worker_composed_consumer_source_pack_v4/construction_inputs_v4.json",
+    "hia/tests/test_worker_composed_consumer_source_pack_v4.py"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "name": "preflight",
+      "seconds": 0.11060489993542433,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 161,
+        "sha256": "bd686826c5323fbc398f7c8c69a799acb24f827ab1896ea9c536beca93cd6183"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "hia/platform/worker_composed_consumer_source_pack_v4/README.md",
+        "hia/platform/worker_composed_consumer_source_pack_v4/contract.py",
+        "hia/platform/worker_composed_consumer_source_pack_v4/codec.py",
+        "hia/platform/worker_composed_consumer_source_pack_v4/pack.py",
+        "hia/platform/worker_composed_consumer_source_pack_v4/qualify.py",
+        "hia/platform/worker_composed_consumer_source_pack_v4/construction_inputs_v4.json",
+        "hia/tests/test_worker_composed_consumer_source_pack_v4.py"
+      ],
+      "exit_code": 0,
+      "name": "stage-new-carrier",
+      "seconds": 0.1137985186651349,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-status",
+        "--no-renames"
+      ],
+      "exit_code": 0,
+      "name": "staged-paths",
+      "seconds": 0.025115981698036194,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 468,
+        "sha256": "a7c715db32f80fd2202c38fcd759dc14ee7495441fe447ee7710b9d334c8c9c4"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 0,
+      "name": "staged-whitespace",
+      "seconds": 0.030687126331031322,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--staged"
+      ],
+      "exit_code": 0,
+      "name": "staged-preflight",
+      "seconds": 1.032333729788661,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 164,
+        "sha256": "cf35d49e6e355b5191ab0a14898367a558a8bc1c6243acab74de9e676231b22c"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Codex",
+        "-c",
+        "user.email=codex@openai.com",
+        "-c",
+        "gc.auto=0",
+        "commit",
+        "-m",
+        "Add exact five-owner source carrier with independent constructor proof"
+      ],
+      "exit_code": 0,
+      "name": "commit",
+      "seconds": 0.15103702107444406,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 745,
+        "sha256": "52efa36de932444e79c0ab8816ee0f6d6e5843ea899b3f4966cd8b760149c7a5"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_worker_composed_consumer_source_pack_v4"
+      ],
+      "exit_code": 0,
+      "name": "complete-source-and-transport-controls",
+      "seconds": 21.813022911082953,
+      "stderr": {
+        "bytes": 134,
+        "sha256": "4104d08991f0f37b3667c4063b5286696de51232a895a735dff011d2a3ede937"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "gc.auto=0",
+        "bundle",
+        "create",
+        "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-source-controls-v2/five-owner-carrier-constructor.bundle",
+        "HEAD",
+        "^a4050df0354ad5465d10a43be632be5b7803ea9d"
+      ],
+      "exit_code": 0,
+      "name": "bundle",
+      "seconds": 0.05822477908805013,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-source-controls-v2/five-owner-carrier-constructor.bundle"
+      ],
+      "exit_code": 0,
+      "name": "verify-bundle",
+      "seconds": 0.07825309690088034,
+      "stderr": {
+        "bytes": 105,
+        "sha256": "a4338d4d7cd6101f526464d22ab7f8132692027f4bdc9c38b67193b835daad8e"
+      },
+      "stdout": {
+        "bytes": 190,
+        "sha256": "22030a57670dd85ac6139bda55b7c547e3ecd3d5d8d4a919b7fc819314c5f8c3"
+      }
+    }
+  ],
+  "constructor_head": "c52665054667cec41fa4b6cad0f865ca8b945c52",
+  "constructor_runtime_accepted": false,
+  "files": {
+    "hia/platform/worker_composed_consumer_source_pack_v4/README.md": {
+      "bytes": 9971,
+      "sha256": "d67f056dc5187e1867d22d6a2cdcc206c0ef2582e36483ee255dc565c682c6dd"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v4/codec.py": {
+      "bytes": 7823,
+      "sha256": "2d119a37660e96b5ea901b5689fac9a2c6bbd2303c54211bf16a397063d12389"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v4/construction_inputs_v4.json": {
+      "bytes": 192619,
+      "sha256": "ad2dd0e2cac0394e50056a73223ecfa3b3378fd839850915d1908e3d5a8a1691"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v4/contract.py": {
+      "bytes": 27152,
+      "sha256": "65422ae8d6c4fc8c71dd760e78069941ad2f0c5a22ea489e9bc0ecfb4efbf57e"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v4/pack.py": {
+      "bytes": 27014,
+      "sha256": "39c8af60af6b9216dcca2240b1c5f414cf85a87c9aed771e4e861418f79d52d0"
+    },
+    "hia/platform/worker_composed_consumer_source_pack_v4/qualify.py": {
+      "bytes": 19474,
+      "sha256": "e3bdc1bb0c83414103cd058ab90d814706d86edd230926e9bbd34a8ce379dc36"
+    },
+    "hia/tests/test_worker_composed_consumer_source_pack_v4.py": {
+      "bytes": 30376,
+      "sha256": "456a80116c3533e152bd609117321dbed125ab180104678096cfe047616373e8"
+    }
+  },
+  "pin": {
+    "bytes": 192619,
+    "sha256": "ad2dd0e2cac0394e50056a73223ecfa3b3378fd839850915d1908e3d5a8a1691"
+  },
+  "reference_head": "a4050df0354ad5465d10a43be632be5b7803ea9d",
+  "source": "/tmp/trnm-chain-hia-b95d52bd/composed-carrier-v4-producer",
+  "source_clean": true,
+  "source_controls": 34,
+  "source_interval_unchanged": true,
+  "status": "PASS",
+  "worker_runtime_accepted": false
+}

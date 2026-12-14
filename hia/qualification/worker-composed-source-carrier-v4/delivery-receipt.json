@@ -1,0 +1,543 @@
+{
+  "actual_parameters": {
+    "candidate_head": "f32d47f808f633f4986e593a943273accab45bbf",
+    "constructor_head": "c52665054667cec41fa4b6cad0f865ca8b945c52",
+    "manifest_sha256": "e7cdef930376e8af53280a9b8df823e72c7b33da0190bcdbc4292b72da8ef2fd",
+    "reference_head": "a4050df0354ad5465d10a43be632be5b7803ea9d"
+  },
+  "actual_source_intervals": {
+    "candidate": {
+      "after": {
+        "bytes": 2328995,
+        "sha256": "d1d1e47e72ed2cb94c699e7d44fe5cdee54c536f9e469b78df54f5e77c150060"
+      },
+      "after_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/candidate-after.json",
+      "before": {
+        "bytes": 2328995,
+        "sha256": "d1d1e47e72ed2cb94c699e7d44fe5cdee54c536f9e469b78df54f5e77c150060"
+      },
+      "before_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/candidate-before.json",
+      "raw_snapshots_equal": true
+    },
+    "constructor": {
+      "after": {
+        "bytes": 2323918,
+        "sha256": "82a994fc11e6446f7ff64aefdab39496ae6a8e1bb4b45d586af7631b8d98054f"
+      },
+      "after_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/constructor-after.json",
+      "before": {
+        "bytes": 2323918,
+        "sha256": "82a994fc11e6446f7ff64aefdab39496ae6a8e1bb4b45d586af7631b8d98054f"
+      },
+      "before_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/constructor-before.json",
+      "raw_snapshots_equal": true
+    },
+    "reference": {
+      "after": {
+        "bytes": 2321500,
+        "sha256": "2aa2f4a1c0af7633285a3c65c3fda1eded33764c1c140fabe963601e0a49d5dd"
+      },
+      "after_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/reference-after.json",
+      "before": {
+        "bytes": 2321500,
+        "sha256": "2aa2f4a1c0af7633285a3c65c3fda1eded33764c1c140fabe963601e0a49d5dd"
+      },
+      "before_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/reference-before.json",
+      "raw_snapshots_equal": true
+    }
+  },
+  "candidate_head": "f32d47f808f633f4986e593a943273accab45bbf",
+  "candidate_is_single_parent_child_of_reference": true,
+  "construction": {
+    "actual_rust_include_bytes_extraction": true,
+    "archive": {
+      "bytes": 29246168,
+      "path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/created/composed-source-pack-v4.tar.gz",
+      "sha256": "13113cea8caa16d704a54d2a5469e62efd69b052893d4da2f30f12d5524b79d3"
+    },
+    "constructor_tool_files": 677,
+    "generated_native_inspection_files": 70,
+    "manifest": {
+      "bytes": 30005817,
+      "sha256": "e7cdef930376e8af53280a9b8df823e72c7b33da0190bcdbc4292b72da8ef2fd"
+    },
+    "original_extraction": {
+      "actual_include_bytes_extraction": true,
+      "bytes": 46688989,
+      "extractor": {
+        "bytes": 51411144,
+        "sha256": "225bc0aa2a040c36937fd63d9744d4e7ec2bee2153491d49bd273d96f1ff8792"
+      },
+      "files": 2196,
+      "git_metadata_present": false,
+      "original_inventory_unchanged": true,
+      "rust_source": {
+        "bytes": 1086,
+        "sha256": "e6ff708d0b74b7e744b994f746f5157d844d800b31381b0d15f2c86e37ef51f5"
+      },
+      "source_modes_restored_from_genuine_git_entries": true
+    },
+    "original_manifest_paths_rewritten": false,
+    "portable_directory_verification_without_git_or_hia": true,
+    "portable_unpack_without_git_or_hia": true,
+    "reference_files": 2415,
+    "selected_extraction": {
+      "actual_include_bytes_extraction": true,
+      "bytes": 55720833,
+      "extractor": {
+        "bytes": 57596200,
+        "sha256": "5d6d5dc66240ed645975642b3673dadd2514b423677a36a5211b58251364cb06"
+      },
+      "files": 2436,
+      "git_metadata_present": false,
+      "original_inventory_unchanged": true,
+      "rust_source": {
+        "bytes": 1324,
+        "sha256": "3ab3c62df4d5cc6121755b261643b018ac8c95344f3921e07add74b00ed69d68"
+      },
+      "source_modes_restored_from_genuine_git_entries": true
+    },
+    "selected_files": 2436,
+    "source_pack_round_trip_verified": true
+  },
+  "constructor_head": "c52665054667cec41fa4b6cad0f865ca8b945c52",
+  "constructor_is_separate_provenance_domain": true,
+  "delivered_build": {
+    "commands": [
+      {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "-Vv"
+        ],
+        "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium",
+        "exit_code": 0,
+        "name": "pinned-rust-version",
+        "seconds": 0.01529286103323102,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 196,
+          "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+        },
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "--print",
+          "sysroot"
+        ],
+        "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium",
+        "exit_code": 0,
+        "name": "pinned-rust-sysroot",
+        "seconds": 0.017737912014126778,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 65,
+          "sha256": "1487047a34753d4eafa78aa97693d98ab5ea8d9e428839bfbf10dc9f40926223"
+        },
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "--version"
+        ],
+        "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium",
+        "exit_code": 0,
+        "name": "paired-cargo-version",
+        "seconds": 0.00826569413766265,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 36,
+          "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+        },
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--format-version=1",
+          "--manifest-path",
+          "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium/Cargo.toml",
+          "--features",
+          "trnm-worker-agent/worker-composed-native-v4-candidate"
+        ],
+        "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium",
+        "exit_code": 0,
+        "name": "selected-locked-metadata",
+        "seconds": 0.19994766218587756,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 916731,
+          "sha256": "99b39b177c49fa4a99feda2d3ed88b9e14bff5a8102757033558189f6dc3fb74"
+        },
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium/Cargo.toml",
+          "--target-dir",
+          "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/cargo-target",
+          "-p",
+          "trnm-worker-agent",
+          "--bin",
+          "trnm-worker-agent",
+          "--features",
+          "worker-composed-native-v4-candidate",
+          "--message-format=json"
+        ],
+        "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium",
+        "exit_code": 0,
+        "name": "selected-worker-from-carrier",
+        "seconds": 33.14407134568319,
+        "stderr": {
+          "bytes": 2173,
+          "sha256": "cd4492be4341306c9a7fffa41b72efa52f8179b22fd9bbf82e10c341f1e699df"
+        },
+        "stdout": {
+          "bytes": 79190,
+          "sha256": "b5b43e35ea028eadfa60dd28ede192960fbabb126dc6b8bc7b09d5654d1b163c"
+        },
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "fmt",
+          "--manifest-path",
+          "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium",
+        "exit_code": 0,
+        "name": "selected-workspace-fmt",
+        "seconds": 25.213244795799255,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium/Cargo.toml",
+          "--target-dir",
+          "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/cargo-target",
+          "-p",
+          "trnm-worker-agent",
+          "--features",
+          "worker-composed-native-v4-candidate",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/portable-readback/selected/trillionnium",
+        "exit_code": 0,
+        "name": "selected-strict-clippy",
+        "seconds": 36.161426200997084,
+        "stderr": {
+          "bytes": 1885,
+          "sha256": "545786117eb3246cea9171a02ee134974ca5a89fb1815201f036471307a0b0ad"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false
+      }
+    ],
+    "components": [
+      "private",
+      "ingress",
+      "replace",
+      "flush",
+      "task_lock"
+    ],
+    "final_worker": {
+      "bytes": 8519792,
+      "sha256": "a94a2edcf4b8153b920a3ec264a97867480f1d41ee7d285f11c45ea694a889a0"
+    },
+    "fmt": "PASS",
+    "git_metadata_present_in_payload": false,
+    "hia_compile_environment_absent": true,
+    "hia_compiler_invoked": false,
+    "locked_registry_packages": 157,
+    "locked_workspace_packages": 28,
+    "native_globals": 79,
+    "native_objects": 32,
+    "native_public_symbols": 43,
+    "registry_sources_unchanged": true,
+    "same_final_executable_inspected": true,
+    "selected_source_pack_build_accepted": true,
+    "selected_worker_built": true,
+    "strict_all_target_clippy": "PASS"
+  },
+  "evidence_files": {
+    "actual-source-intervals.json": {
+      "compression": null,
+      "raw": {
+        "bytes": 2033,
+        "sha256": "51f8f2a7ec154e12a44fc8c1cb59ab39115e45baecea48b4c457d287a4cbafc2"
+      },
+      "stored": {
+        "bytes": 2033,
+        "sha256": "51f8f2a7ec154e12a44fc8c1cb59ab39115e45baecea48b4c457d287a4cbafc2"
+      }
+    },
+    "build-environment.json": {
+      "compression": null,
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/delivered-build/build-environment.json",
+      "raw": {
+        "bytes": 870,
+        "sha256": "6914893fcce5e9227a87d3e3f9ac4e6b5f1bd04921766e4171d5188f81e9e15a"
+      },
+      "stored": {
+        "bytes": 870,
+        "sha256": "6914893fcce5e9227a87d3e3f9ac4e6b5f1bd04921766e4171d5188f81e9e15a"
+      }
+    },
+    "build-tools.json": {
+      "compression": null,
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/delivered-build/build-tools.json",
+      "raw": {
+        "bytes": 2594,
+        "sha256": "00ffb5e1e7d1cfc572289424501be677bf2374c2248db22e885067e698e4afef"
+      },
+      "stored": {
+        "bytes": 2594,
+        "sha256": "00ffb5e1e7d1cfc572289424501be677bf2374c2248db22e885067e698e4afef"
+      }
+    },
+    "creation-result.json.xz": {
+      "compression": "xz",
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/created/result.json",
+      "raw": {
+        "bytes": 31613,
+        "sha256": "b556bcbef3710930fb33863ba969fff2b309b640480f7744247ef4452b1a6220"
+      },
+      "stored": {
+        "bytes": 5536,
+        "sha256": "40690e4d44336aacc4a3b27e1b6809758148c313458018eecdeeadf26b27dcb6"
+      }
+    },
+    "delivered-build-result.json.xz": {
+      "compression": "xz",
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/delivered-build/result.json",
+      "raw": {
+        "bytes": 79544,
+        "sha256": "42cf3a0800e7ced76eb377a913d676ba30923a043a11ac8d5973fea9e92c11ca"
+      },
+      "stored": {
+        "bytes": 9844,
+        "sha256": "8db60002d7c54915623348680e54a1195778505470af3e6ea1710d4022a675d8"
+      }
+    },
+    "delivery-job-status.json": {
+      "compression": null,
+      "raw": {
+        "bytes": 734,
+        "sha256": "c71be9678a437ae4a54fc835802e995aeff1c32e74ef7aed7568280dff89fb28"
+      },
+      "stored": {
+        "bytes": 734,
+        "sha256": "c71be9678a437ae4a54fc835802e995aeff1c32e74ef7aed7568280dff89fb28"
+      }
+    },
+    "initial-whitespace-failure.json": {
+      "compression": null,
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-source-controls-v1/result.json",
+      "raw": {
+        "bytes": 2555,
+        "sha256": "7c33ad855f6d7bcb36bc5002f4d4b427bb133293d006554a6e50e9c8715d54ba"
+      },
+      "stored": {
+        "bytes": 2555,
+        "sha256": "7c33ad855f6d7bcb36bc5002f4d4b427bb133293d006554a6e50e9c8715d54ba"
+      }
+    },
+    "initial-whitespace-failure.stdout.raw": {
+      "compression": null,
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-source-controls-v1/staged-whitespace/stdout.raw",
+      "raw": {
+        "bytes": 175,
+        "sha256": "26ef45abb117b2082001a85f53ee94edc1b0392aba05ac5d4c6e91bfbc7e1b79"
+      },
+      "stored": {
+        "bytes": 175,
+        "sha256": "26ef45abb117b2082001a85f53ee94edc1b0392aba05ac5d4c6e91bfbc7e1b79"
+      }
+    },
+    "pipeline-result.json": {
+      "compression": null,
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-validation-v1/result.json",
+      "raw": {
+        "bytes": 9390,
+        "sha256": "ff99b2682d27b1f10eedf4cd725b5429f42005aeeb83e0ca10d6d788e86fdff3"
+      },
+      "stored": {
+        "bytes": 9390,
+        "sha256": "ff99b2682d27b1f10eedf4cd725b5429f42005aeeb83e0ca10d6d788e86fdff3"
+      }
+    },
+    "precommit-review-closure.json": {
+      "compression": null,
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-native-private-interval-fix-v1/result.json",
+      "raw": {
+        "bytes": 2797,
+        "sha256": "6852bdfdbbbbeb6699463d5072f4838544f8099c7def63467ea3a43263626d74"
+      },
+      "stored": {
+        "bytes": 2797,
+        "sha256": "6852bdfdbbbbeb6699463d5072f4838544f8099c7def63467ea3a43263626d74"
+      }
+    },
+    "source-controls-job-status.json": {
+      "compression": null,
+      "raw": {
+        "bytes": 732,
+        "sha256": "0463b1bff2d23e4a79a24377af3134de17748960204c4ff980190ba34c06db01"
+      },
+      "stored": {
+        "bytes": 732,
+        "sha256": "0463b1bff2d23e4a79a24377af3134de17748960204c4ff980190ba34c06db01"
+      }
+    },
+    "source-controls-result.json": {
+      "compression": null,
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-source-controls-v2/result.json",
+      "raw": {
+        "bytes": 7915,
+        "sha256": "64f6692c42a005b0384c6fc69ae775475d555097ed592c97281925fb5770c662"
+      },
+      "stored": {
+        "bytes": 7915,
+        "sha256": "64f6692c42a005b0384c6fc69ae775475d555097ed592c97281925fb5770c662"
+      }
+    },
+    "source-controls.stderr.raw": {
+      "compression": null,
+      "original_path": "/tmp/trnm-chain-hia-b95d52bd/v4-carrier-source-controls-v2/complete-source-and-transport-controls/stderr.raw",
+      "raw": {
+        "bytes": 134,
+        "sha256": "4104d08991f0f37b3667c4063b5286696de51232a895a735dff011d2a3ede937"
+      },
+      "stored": {
+        "bytes": 134,
+        "sha256": "4104d08991f0f37b3667c4063b5286696de51232a895a735dff011d2a3ede937"
+      }
+    }
+  },
+  "preserved_observations": {
+    "earlier_results_or_failures_relabelled": false,
+    "initial_whitespace_gate": "FAIL before commit and before the 34-control run",
+    "only_fix": "removed one additional EOF blank line from pack.py and the new test module",
+    "precommit_review_fresh_worker_build_accepted": false,
+    "precommit_review_scope": "precommit-codec-and-original-inspector-closure",
+    "private_frozen_manifest_unchanged": true,
+    "private_source_snapshot_count": 428,
+    "transport_limits_include_expansion_before_tar_metadata_parsing": true
+  },
+  "prior_runtime": {
+    "attributed_only_to_reference_candidate": true,
+    "evidence_commit": "1f47a2d927dfecb032ffe678369b21a5a8eaa36a",
+    "evidence_commit_is_not_runtime_candidate": true,
+    "executed_by_this_delivery": false,
+    "raw_qualification": {
+      "bytes": 942610,
+      "sha256": "ca6c8f9ce679ed64e0d4b97cb0891e818a23ce99ec4e1b4eb0a2d24f6063d5f6"
+    },
+    "repository_files": {
+      "publication-receipt.json": {
+        "identity": {
+          "bytes": 1237,
+          "sha256": "3ec6fe298e5ff786310d9e302b58824f821b173ef6c27483169dd8a26c8d3a64"
+        },
+        "path": "hia/qualification/worker-private-ingress-v4/publication-receipt.json",
+        "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/1f47a2d927dfecb032ffe678369b21a5a8eaa36a/hia/qualification/worker-private-ingress-v4/publication-receipt.json"
+      },
+      "runtime-result.json.xz": {
+        "identity": {
+          "bytes": 74416,
+          "sha256": "dd982c2807dd4f65e1c1de3257faadd7b037bd9ccc8def36394fad0cae3fb806"
+        },
+        "path": "hia/qualification/worker-private-ingress-v4/runtime-result.json.xz",
+        "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/1f47a2d927dfecb032ffe678369b21a5a8eaa36a/hia/qualification/worker-private-ingress-v4/runtime-result.json.xz"
+      },
+      "runtime-scope.json": {
+        "identity": {
+          "bytes": 2172,
+          "sha256": "4a79a03d842961d9bacd5385d2f3cc93df7ba356a615496d32c79776f107f71e"
+        },
+        "path": "hia/qualification/worker-private-ingress-v4/runtime-scope.json",
+        "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/1f47a2d927dfecb032ffe678369b21a5a8eaa36a/hia/qualification/worker-private-ingress-v4/runtime-scope.json"
+      }
+    },
+    "suites": {
+      "candidate": {
+        "flush_bounded_runtime": 5,
+        "private_submit_stdio": 5,
+        "trnm-worker-agent": 423
+      },
+      "reference": {
+        "flush_bounded_runtime": 5,
+        "private_submit_stdio": 5,
+        "trnm-worker-agent": 390
+      }
+    }
+  },
+  "reference_head": "a4050df0354ad5465d10a43be632be5b7803ea9d",
+  "schema": "trnm.worker-composed-source-carrier-delivery-receipt.v4",
+  "scope": "actual five-owner selected source-carrier construction, round-trip, portable readback and delivered build",
+  "scope_limits": {
+    "all_retained_worker_tests_executed": false,
+    "constructor_runtime_accepted": false,
+    "evidence_commit_is_additional_runtime_candidate": false,
+    "production_activation": false,
+    "repository_wide_markdown_gate": "OPEN: exact historical target materialization remains separate.",
+    "rust_packages_retired_by_this_delivery": 0,
+    "whole_chain_native": false,
+    "whole_worker_native": false,
+    "worker_runtime_accepted": false,
+    "worker_runtime_executed": false
+  },
+  "source_controls": {
+    "archive_controls": 15,
+    "count": 34,
+    "source_and_identity_controls": 19,
+    "source_clean": true,
+    "source_interval_unchanged": true
+  },
+  "status": "PASS"
+}

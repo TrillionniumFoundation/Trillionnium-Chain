@@ -1,0 +1,82 @@
+{
+  "ar": {
+    "bytes": 55792,
+    "path": "/usr/bin/x86_64-linux-gnu-ar",
+    "sha256": "b915d4505160f07a77be56ae2a8d50b9df4a4a8b2875c81fc00ec79470054eac"
+  },
+  "as": {
+    "bytes": 745768,
+    "path": "/usr/bin/x86_64-linux-gnu-as",
+    "sha256": "bdf8b7e09a08c8923151a2faacb93c489f712bad4d523978b357342f2bfb193c"
+  },
+  "bash": {
+    "bytes": 1446024,
+    "path": "/usr/bin/bash",
+    "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1"
+  },
+  "c++": {
+    "bytes": 1027128,
+    "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+    "sha256": "ad9c7cecc1abde5f9da20189dad25b53bf0ff1c6abd7cfed5545455bbd7b1fc7"
+  },
+  "cc": {
+    "bytes": 1023032,
+    "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+    "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+  },
+  "g++": {
+    "bytes": 1027128,
+    "path": "/usr/bin/x86_64-linux-gnu-g++-13",
+    "sha256": "ad9c7cecc1abde5f9da20189dad25b53bf0ff1c6abd7cfed5545455bbd7b1fc7"
+  },
+  "gcc": {
+    "bytes": 1023032,
+    "path": "/usr/bin/x86_64-linux-gnu-gcc-13",
+    "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+  },
+  "ld": {
+    "bytes": 1359128,
+    "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+    "sha256": "53573e462af34c7f18048f8f497cc1c8ce586ce398148f40e222d33b58459abb"
+  },
+  "nm": {
+    "bytes": 44544,
+    "path": "/usr/bin/x86_64-linux-gnu-nm",
+    "sha256": "2d9ac0fb1f41351fcb82b6b50ed16fd1ff96cc75fca505f89691eafec3548784"
+  },
+  "objcopy": {
+    "bytes": 166536,
+    "path": "/usr/bin/x86_64-linux-gnu-objcopy",
+    "sha256": "c9d5437aeae8c033355015e87797dd81bbe8c9eef3fd332d4a1fd61af04adba2"
+  },
+  "pkg-config": {
+    "bytes": 45168,
+    "path": "/usr/bin/pkgconf",
+    "sha256": "7e8152db1b0c7e49d47b4b82a70dc9997b557951c5d4d938b0e7f208ce9eb10b"
+  },
+  "ranlib": {
+    "bytes": 55792,
+    "path": "/usr/bin/x86_64-linux-gnu-ranlib",
+    "sha256": "0593498945113466892cff38f6a2b5b63357579202cc1ddcc3d230f5872200a8"
+  },
+  "readelf": {
+    "bytes": 789280,
+    "path": "/usr/bin/x86_64-linux-gnu-readelf",
+    "sha256": "b48f244581a13e9dc20f2a4760a3e4236e9752e251553b6b33e566809fd469c9"
+  },
+  "sh": {
+    "bytes": 129784,
+    "path": "/usr/bin/dash",
+    "sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+  },
+  "strip": {
+    "bytes": 166568,
+    "path": "/usr/bin/x86_64-linux-gnu-strip",
+    "sha256": "aca52b90d6de6a8798cb1a1e5bca9b09d0f49746400597d5936dca4bb5aa7e84"
+  },
+  "uname": {
+    "bytes": 35336,
+    "path": "/usr/bin/uname",
+    "sha256": "c6e023b172383fae5318c600e6f2f3a153513df62bf06ad6c9269296d2a78e89"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "codec_controls": 15,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "name": "preflight",
+      "seconds": 0.11402982380241156,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 161,
+        "sha256": "bd686826c5323fbc398f7c8c69a799acb24f827ab1896ea9c536beca93cd6183"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_worker_composed_consumer_source_pack_v4.ArchiveCodecControls"
+      ],
+      "exit_code": 0,
+      "name": "archive-codec-controls",
+      "seconds": 0.2691481150686741,
+      "stderr": {
+        "bytes": 114,
+        "sha256": "4f46f56bd7ffafd80559d18675e7376e6ef1426caf0f1b104463f68e61170d26"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport json\nfrom hia.platform.worker_composed_consumer_source_pack_v4 import contract as c,qualify\nvalue=qualify.inspect_delivered(Path('/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v4/candidate-worker/artifacts/worker-dev'),Path('/tmp/trnm-chain-hia-b95d52bd/v4-carrier-native-private-interval-fix-v1/inspection-carrier'))\nc.save(Path('/tmp/trnm-chain-hia-b95d52bd/v4-carrier-native-private-interval-fix-v1/component-inspection.json'),value)\nprint(json.dumps({'status':value['status'],'native_objects':value['native_object_count'],'globals':len(value['defined_globals']),'worker_runtime_accepted':False,'fresh_worker_built':False}))\n"
+      ],
+      "exit_code": 0,
+      "name": "original-component-inspector-closure",
+      "seconds": 2.1182074951939285,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 119,
+        "sha256": "8a80898a824c6778cf037973d2c103e9a22e7ac1c49d6d32aae780af7074416d"
+      }
+    }
+  ],
+  "contract": {
+    "bytes": 27152,
+    "sha256": "65422ae8d6c4fc8c71dd760e78069941ad2f0c5a22ea489e9bc0ecfb4efbf57e"
+  },
+  "fresh_worker_build_accepted": false,
+  "native_inspection_files": 70,
+  "original_component_inspectors_accept_relocated_exact_inputs": true,
+  "pin": {
+    "bytes": 192619,
+    "sha256": "ad2dd0e2cac0394e50056a73223ecfa3b3378fd839850915d1908e3d5a8a1691"
+  },
+  "private_frozen_manifest_unchanged": true,
+  "private_source_snapshot_count": 428,
+  "scope": "precommit-codec-and-original-inspector-closure",
+  "status": "PASS",
+  "worker_runtime_accepted": false
+}

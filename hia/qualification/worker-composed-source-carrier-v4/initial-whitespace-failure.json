@@ -1,0 +1,89 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "name": "preflight",
+      "seconds": 0.1093847737647593,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 161,
+        "sha256": "bd686826c5323fbc398f7c8c69a799acb24f827ab1896ea9c536beca93cd6183"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "hia/platform/worker_composed_consumer_source_pack_v4/README.md",
+        "hia/platform/worker_composed_consumer_source_pack_v4/contract.py",
+        "hia/platform/worker_composed_consumer_source_pack_v4/codec.py",
+        "hia/platform/worker_composed_consumer_source_pack_v4/pack.py",
+        "hia/platform/worker_composed_consumer_source_pack_v4/qualify.py",
+        "hia/platform/worker_composed_consumer_source_pack_v4/construction_inputs_v4.json",
+        "hia/tests/test_worker_composed_consumer_source_pack_v4.py"
+      ],
+      "exit_code": 0,
+      "name": "stage-new-carrier",
+      "seconds": 1.0784823368303478,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-status",
+        "--no-renames"
+      ],
+      "exit_code": 0,
+      "name": "staged-paths",
+      "seconds": 0.025496837217360735,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 468,
+        "sha256": "a7c715db32f80fd2202c38fcd759dc14ee7495441fe447ee7710b9d334c8c9c4"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 2,
+      "name": "staged-whitespace",
+      "seconds": 0.024186999071389437,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 175,
+        "sha256": "26ef45abb117b2082001a85f53ee94edc1b0392aba05ac5d4c6e91bfbc7e1b79"
+      }
+    }
+  ],
+  "constructor_runtime_accepted": false,
+  "failure": "AssertionError(('staged-whitespace', 2, ''))",
+  "status": "FAIL",
+  "worker_runtime_accepted": false
+}
