@@ -1,4 +1,8 @@
+mod composed_native_v4_build;
+mod private_submission_v6_build;
 fn main() {
+    composed_native_v4_build::configure();
+    private_submission_v6_build::configure();
     const PRIVATE_BRIDGE_PROFILE: &str = "TRNM_WORKER_PRIVATE_OWNER_BRIDGE_PROFILE";
     println!("cargo::rerun-if-env-changed={PRIVATE_BRIDGE_PROFILE}");
     assert!(

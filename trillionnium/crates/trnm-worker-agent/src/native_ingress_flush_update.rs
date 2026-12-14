@@ -3,7 +3,9 @@
 //! their original owners. State policy and every replacement come from HIA.
 use crate::{IngressSnapshot, LlmProvenanceRecord, MessageIngressRecord};
 use anyhow::{anyhow, Result};
-use trnm_worker_task_state_boundary::ingress_flush_update::{self, UpdateError};
+use trnm_worker_private_submission_v6::flush_boundary::{
+    self as ingress_flush_update, UpdateError,
+};
 
 fn invalid() -> anyhow::Error {
     anyhow!("invalid native Worker ingress update output")
