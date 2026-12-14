@@ -14,7 +14,7 @@ from . import contract as c
 
 TOOLS = (*c.OWN, "hia/platform/worker_private_consumer_source_v2/contract.py",
          "hia/platform/worker_private_consumer_source_v2/snapshot.py")
-DERIVED = ("reference-extractor.rs", "selected-extractor.rs", "selected_source_inventory_v1.rs")
+DERIVED = ("reference-extractor.rs", "selected-extractor.rs", "selected_source_inventory_v2.rs")
 SCOPE = {
     "source_pack_only": True, "original_only_pack_accepted_as_selected": False,
     "candidate_tree_unmodified_by_packaging": True, "complete_worktree_bytes_qualified": False,
@@ -109,7 +109,7 @@ def verify_directory(root, *, manifest_sha256, reference_head, candidate_head):
               and c.read(root / "selected", c.INVENTORY) == c.read(root / "reference", c.INVENTORY),
               "Frozen original inventory bytes or roster changed")
     derived = c.selected_inventory(sorted(value["selected_sources"]), reference_head, candidate_head)
-    c.require(c.read(root / "derived", "selected_source_inventory_v1.rs") == derived,
+    c.require(c.read(root / "derived", "selected_source_inventory_v2.rs") == derived,
               "Selected inventory does not bind this exact real source pair")
     pair = c.source_pair(root / "reference", root / "selected")
     c.require(pair == value["source_pair"], "Carrier source-domain admission differs")
@@ -216,7 +216,7 @@ fn main() -> io::Result<()> {
     Ok(())
 }
 '''.replace("@INVENTORY@", json.dumps(str(inventory))).replace("@CHECK@", check)
-            .replace("@ROWS@", "SELECTED_FILES_V1" if selected else "FILES")).encode()
+            .replace("@ROWS@", "SELECTED_FILES_V2" if selected else "FILES")).encode()
 
 
 def extract_sources(commands, carrier, source, source_proof, env, runtime, *,
@@ -351,7 +351,7 @@ def create(output, candidate_root):
         carrier = output / "carrier"
         (carrier / "derived").mkdir(parents=True)
         (carrier / "tools").mkdir()
-        selected_inventory = carrier / "derived/selected_source_inventory_v1.rs"
+        selected_inventory = carrier / "derived/selected_source_inventory_v2.rs"
         selected_inventory.write_bytes(c.selected_inventory(
             selected_names, reference["context"]["head"], candidate["context"]["head"]))
         reference_sources, reference_extraction = extract_sources(
@@ -382,7 +382,7 @@ def create(output, candidate_root):
         parameters = {"manifest_sha256": c.identity(raw)["sha256"],
                       "reference_head": reference["context"]["head"], "candidate_head": candidate["context"]["head"]}
         initial = verify_directory(carrier, **parameters)
-        archive = output / "selected-source-pack-v1.tar.gz"
+        archive = output / "selected-source-pack-v2.tar.gz"
         archive_identity = write_archive(carrier, archive)
         readback = unpack_archive(archive, output / "round-trip", **parameters)
         c.require(initial == readback, "Selected source carrier changed during archive readback")

@@ -10,7 +10,7 @@ import unittest
 from hia.platform.worker_private_consumer_source_pack_v1 import contract as c, pack
 
 
-class SelectedPrivateSourcePackV1(unittest.TestCase):
+class SelectedPrivateSourcePackV2(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.admitted = c.reference_admission(c.ROOT, check_render=True)
@@ -97,7 +97,8 @@ class SelectedPrivateSourcePackV1(unittest.TestCase):
         self.assertFalse(set(c.DELIVERY_SUPPORT) & set(names))
         selected_names = sorted(set(names) | set(c.GENERATED) | set(c.DELIVERY_SUPPORT))
         derived = c.selected_inventory(selected_names, "1" * 40, "2" * 40)
-        self.assertIn(b"pub const SELECTED_FILES_V1", derived)
+        self.assertIn(b"pub const SELECTED_FILES_V2", derived)
+        self.assertNotIn(b"SELECTED_FILES_V1", derived)
         self.assertIn(b"pub const REFERENCE_HEAD", derived)
         self.assertIn(b"pub const CANDIDATE_HEAD", derived)
         for name in c.GENERATED:
@@ -113,20 +114,74 @@ class SelectedPrivateSourcePackV1(unittest.TestCase):
             c.inventory_names(original + b"// unreviewed replacement\n")
 
     def test_workspace_formatting_support_is_explicit_and_preserved(self):
-        name = "tests/fuzz/fuzz_targets/support/work_certificate.rs"
-        self.assertEqual(set(c.DELIVERY_SUPPORT), {c.GENERATOR, name})
-        self.assertNotIn(name, self.admitted["manifest"]["sources"])
-        self.assertNotIn(name, c.inventory_names(c.read(c.ROOT, c.INVENTORY)))
+        modules = {
+            "tests/fuzz/fuzz_targets/support/work_certificate.rs",
+            "hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs",
+            "hia/platform/worker_private_pending_error_bridge/adapter_tests.rs",
+        }
+        self.assertEqual(set(c.DELIVERY_SUPPORT), {c.GENERATOR} | modules)
         proof = c.source_pair(self.reference, self.selected)
-        self.assertEqual(proof["delivery_support_sources"][name], c.identity(c.read(c.ROOT, name)))
-        path = self.selected / name
-        raw = path.read_bytes()
-        try:
-            path.write_bytes(raw + b"\n")
-            with self.assertRaisesRegex(ValueError, "delivery support differs"):
-                c.source_pair(self.reference, self.selected)
-        finally:
-            path.write_bytes(raw)
+        for name in sorted(modules):
+            with self.subTest(name=name):
+                self.assertNotIn(name, self.admitted["manifest"]["sources"])
+                self.assertNotIn(name, c.inventory_names(c.read(c.ROOT, c.INVENTORY)))
+                self.assertEqual(proof["delivery_support_sources"][name],
+                                 c.identity(c.read(c.ROOT, name)))
+                for root in (self.reference, self.selected):
+                    path = root / name
+                    raw = path.read_bytes()
+                    try:
+                        path.unlink()
+                        with self.assertRaises(FileNotFoundError):
+                            c.source_pair(self.reference, self.selected)
+                    finally:
+                        path.write_bytes(raw)
+                path = self.selected / name
+                raw = path.read_bytes()
+                try:
+                    path.write_bytes(raw + b"\n")
+                    with self.assertRaisesRegex(ValueError, "delivery support differs"):
+                        c.source_pair(self.reference, self.selected)
+                finally:
+                    path.write_bytes(raw)
+
+    def test_bridge_path_modules_are_in_the_selected_include_bytes_inventory(self):
+        names = sorted(set(c.inventory_names(c.read(c.ROOT, c.INVENTORY)))
+                       | set(c.GENERATED) | set(c.DELIVERY_SUPPORT))
+        derived = c.selected_inventory(names, "1" * 40, "2" * 40)
+        for bridge in ("worker_private_manual_pending_error_bridge",
+                       "worker_private_pending_error_bridge"):
+            with self.subTest(bridge=bridge):
+                adapter = "hia/platform/" + bridge + "/adapter.rs"
+                module = "hia/platform/" + bridge + "/adapter_tests.rs"
+                self.assertIn(b'#[path = "adapter_tests.rs"]', c.read(c.ROOT, adapter))
+                self.assertIn(adapter, names)
+                self.assertIn(('        "' + module + '",').encode(), derived)
+                with self.assertRaisesRegex(ValueError, "explicit delivery support"):
+                    c.selected_inventory(sorted(set(names) - {module}), "1" * 40, "2" * 40)
+
+    def test_previous_carrier_schema_is_refused_before_provenance_or_extraction(self):
+        self.assertEqual(c.SCHEMA, "trnm.worker-private-consumer-selected-source-pack.v2")
+        legacy = dict.fromkeys((
+            "reference", "candidate", "original_inventory_names", "reference_sources",
+            "selected_sources", "tools", "derived", "source_pair",
+        ))
+        legacy.update(schema="trnm.worker-private-consumer-selected-source-pack.v1",
+                      scope=copy.deepcopy(pack.SCOPE), delivery_support=dict(c.DELIVERY_SUPPORT))
+        with self.assertRaisesRegex(ValueError, "schema or scope"):
+            pack.verify_manifest(legacy, reference_head="1" * 40, candidate_head="2" * 40)
+        with tempfile.TemporaryDirectory(prefix="trnm-previous-carrier-control-", dir="/tmp") as temp:
+            root = Path(temp)
+            raw = pack.serialized(legacy)
+            archive = root / "previous.tar.gz"
+            with tarfile.open(archive, "w:gz") as stream:
+                info = tarfile.TarInfo("manifest.json")
+                info.mode, info.size = 0o644, len(raw)
+                stream.addfile(info, io.BytesIO(raw))
+            with self.assertRaisesRegex(ValueError, "schema or scope"):
+                pack.unpack_archive(archive, root / "readback", manifest_sha256=c.identity(raw)["sha256"],
+                                    reference_head="1" * 40, candidate_head="2" * 40)
+            self.assertEqual(list((root / "readback").iterdir()), [])
 
     def test_real_commit_and_complete_tree_recompute_without_fabricated_git_metadata(self):
         context = {"role": "reference",

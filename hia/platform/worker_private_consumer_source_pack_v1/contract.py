@@ -10,7 +10,7 @@ from hia.platform.worker_private_consumer_source_v2 import contract as common, s
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-SCHEMA = "trnm.worker-private-consumer-selected-source-pack.v1"
+SCHEMA = "trnm.worker-private-consumer-selected-source-pack.v2"
 GENERATOR = "scripts/refresh_distributed_source_inventory.py"
 GENERATOR_IDENTITY = {
     "bytes": 30800,
@@ -19,6 +19,10 @@ GENERATOR_IDENTITY = {
 DELIVERY_SUPPORT = {
     GENERATOR: "unchanged native-source admission program",
     "tests/fuzz/fuzz_targets/support/work_certificate.rs": "ordinary Node path module required by workspace formatting",
+    "hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs":
+        "unchanged manual-pending bridge test module required by workspace formatting",
+    "hia/platform/worker_private_pending_error_bridge/adapter_tests.rs":
+        "unchanged pending bridge test module required by workspace formatting",
 }
 INVENTORY = "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
 TRANSFORM = "hia/platform/worker_private_consumer_v3/transform.py"
@@ -235,11 +239,11 @@ def selected_inventory(names, reference_head, candidate_head):
     require(reference_head != candidate_head
             and all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (reference_head, candidate_head)),
             "Selected inventory requires real commit identities")
-    rows = ["// Derived selected source inventory v1; the original inventory remains unchanged.",
+    rows = ["// Derived selected source inventory v2; the original inventory remains unchanged.",
             'pub const SCHEMA: &str = "' + SCHEMA + '";',
             'pub const REFERENCE_HEAD: &str = "' + reference_head + '";',
             'pub const CANDIDATE_HEAD: &str = "' + candidate_head + '";',
-            "pub const SELECTED_FILES_V1: &[(&str, &[u8])] = &["]
+            "pub const SELECTED_FILES_V2: &[(&str, &[u8])] = &["]
     for name in names:
         rows.extend(("    (", '        "' + name + '",', "        include_bytes!(concat!(",
                      '            env!("CARGO_MANIFEST_DIR"),', '            "/../../../' + name + '"',

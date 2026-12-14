@@ -1,9 +1,14 @@
-# Selected private Worker source carrier v1
+# Selected private Worker source carrier v2
 
 This version delivers the actual private consumer v3 as two separate source
 payloads: the retained original and the selected candidate. It preserves the
 original embedded inventory and its 439-input v6 admission, the frozen 435
 original / 9 effective r4 binding, and every older native admission.
+
+The Python entry path remains `worker_private_consumer_source_pack_v1`, while
+the manifest schema, derived selected inventory, and archive use v2 namespaces.
+The v2 reader rejects v1 manifests before extracting payload bytes. Prior v1
+carriers and their failed qualification records remain historical evidence.
 
 ## Explicit source membership
 
@@ -14,11 +19,19 @@ payload adds exactly these versioned delivery-support files:
 | --- | --- |
 | `scripts/refresh_distributed_source_inventory.py` | Run the unchanged, identity-pinned native admission program against actual original bytes. |
 | `tests/fuzz/fuzz_targets/support/work_certificate.rs` | Resolve the ordinary Node test module referenced through `#[path]` during `cargo fmt --all`. |
+| `hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs` | Resolve the unchanged manual-pending adapter's test module during workspace formatting. |
+| `hia/platform/worker_private_pending_error_bridge/adapter_tests.rs` | Resolve the unchanged pending adapter's test module during workspace formatting. |
 
-These two paths remain outside the frozen original inventory and the 435/9
+These four paths remain outside the frozen original inventory and the 435/9
 binding. They are copied from the real reference commit, separately declared in
 the carrier, and must be identical in the selected commit. The support module's
 formal-vector macros do not make this a full Node build qualification.
+
+Both adapter modules use `#[cfg(test)]` with a relative `#[path]`; rustfmt
+resolves those files even when a regular Worker build does not compile them.
+The first delivered v1 build reached workspace formatting, which failed on a
+missing manual-pending test module. V2 supplies both missing bridge modules;
+it retains the complete workspace formatting and strict Clippy gates.
 
 The selected payload contains four exact modifications to Worker `Cargo.toml`,
 `build.rs`, `src/commit_salt.rs`, and `src/main.rs`, plus five generated files:
@@ -29,7 +42,7 @@ The selected payload contains four exact modifications to Worker `Cargo.toml`,
 - `trillionnium/crates/trnm-worker-agent/src/private_submission_dispatch.rs`
 - `trillionnium/crates/trnm-worker-agent/src/private_submission_v6.rs`
 
-The present reference and selected payload counts are 2,198 and 2,203. The
+The present reference and selected payload counts are 2,200 and 2,205. The
 constructor derives those counts from the unchanged inventory and the exact
 versioned additions, and checks every byte and executable mode against the
 corresponding real Git tree.
@@ -56,9 +69,9 @@ manifest SHA-256 through an independently trusted publication. Values copied
 only from an untrusted archive are not external authentication.
 
 The original Rust extractor uses the unchanged `FILES` include-bytes inventory.
-The selected extractor uses a distinct derived `SELECTED_FILES_V1` inventory
-that binds both actual commit identities and all five additions. Its two
-delivery-support files are explicit entries. The original extractor's two
+The selected extractor uses a distinct derived `SELECTED_FILES_V2` inventory
+that binds both actual commit identities and all five additions. Its four
+delivery-support files are explicit entries. The original extractor's four
 support files are copied separately and verified against the same real tree.
 The selected inventory never replaces a tracked source in either checkout.
 
@@ -98,7 +111,7 @@ python -B -m hia.platform.worker_private_consumer_source_pack_v1.pack verify \
   --manifest-sha256 "$MANIFEST_SHA256" \
   --reference-head "$REFERENCE_HEAD" --candidate-head "$CANDIDATE_HEAD"
 python -B -m hia.platform.worker_private_consumer_source_pack_v1.pack unpack \
-  --archive /tmp/private-pack-created/selected-source-pack-v1.tar.gz \
+  --archive /tmp/private-pack-created/selected-source-pack-v2.tar.gz \
   --destination /tmp/private-pack-independent \
   --manifest-sha256 "$MANIFEST_SHA256" \
   --reference-head "$REFERENCE_HEAD" --candidate-head "$CANDIDATE_HEAD"
