@@ -60,6 +60,19 @@ strict Clippy、格式与锁定图结果另列，候选不冒充普通默认 Wor
 任意分配／unwind／cleanup、完整持久节点、跨目标、模型闭环、原始服务预算及研究
 安全门仍须原验收；本增量没有 production、whole-chain-native 或 retirement 声明。
 
+随后审查补上唯一 Rust owner 的强符号约束：重复 include 和两个独立 rlib 不能各自
+创建一把锁去访问同一个 native cache。独立 Rust 范围的十项所有权／重复链接拒绝
+及原五项运行时方法通过；它不验收多个动态加载的 Rust owner。完整组合门两次超过
+原 60 秒 native 子进程期限，均保持 FAIL；单独 native 三项门的 91.662 秒 PASS 和
+单独 Rust 的 17.280 秒 PASS 不关闭该组合时限。
+
+本轮最终静态复验在保留输出时遭遇 ENOSPC，后续执行环境重启清空了临时文件系统。
+Git 工作区、原始／r3／r4 Worker 回执及已经校验上传的 Git 包保留；丢失的临时 raw
+和测试二进制没有被重新描述为可用或重建成旧结果。[当前证据索引](../../hia/qualification/worker-native-v6-20261213/README.md)
+包含原始失败、四百项逐项比较、最终 ELF 观察以及明确的可用性／范围记录。
+完整 Worker 与最终静态门继续要求独立实际复验。选中 private candidate 的分布式
+源码包路线尚未实现；原始域的完整 439 路径清单不冒充该选中路线的验收。
+
 ## 2026-12-13：automatic v5／完整三入口 façade v6 的独立资格与待整合边界
 
 **当前结论：已发布基线 `00ad9febdbdc614aac174415b843f939c59c3370` 的精确全局、原生及双域完整 Worker 门已通过；automatic v5、真实 poison factory、完整三入口 façade v6 已取得各自作者来源绑定的资格结果。根整合提交尚须单独记录最终 HEAD/tree、完整来源映射及实际门禁结果，不能把作者 PASS 提前归到该未来提交。** 本批证据目录为 [worker-complete-entries-v6-20261213](../../hia/qualification/worker-complete-entries-v6-20261213/README.md)。

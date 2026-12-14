@@ -1,0 +1,49 @@
+{
+  "cloud_r4_worker_receipts": "retained in cloud-worker-r4-observations.tar.gz",
+  "core_bundle_durably_transferred_before_reset": {
+    "bytes": 613053,
+    "sha256": "81679a9575a7687e67ed2e5340c40b979b87eb51dc32658a13aa6c1501a46875"
+  },
+  "date_local": "2026-12-13",
+  "retirement_accepted": false,
+  "schema": "trnm.execution-environment-loss-observation.v1",
+  "static_final_source_trial": {
+    "complete_native_gate_accepted": false,
+    "process_exit_code": 1,
+    "raw_payload_available": false,
+    "reason": "ENOSPC while retaining observations, then /tmp reset",
+    "record_basis": "preserved tool output; not a reconstructed raw process log",
+    "source_commit": "d465b6268f0d37063d86bdd972ea6b005ecee0c6",
+    "status": "FAIL",
+    "three_source_derivation_controls_observed": "PASS"
+  },
+  "tmp_reset_observed": true,
+  "unavailable_tmp_archives": [
+    "completed-prior-native-runs.tar.gz"
+  ],
+  "unique_rust_owner_trials": {
+    "aggregate_timing_accepted": false,
+    "author_commit": "fcc7436b7103f9b0cf71199787084c4392c7d4c3",
+    "combined_native_60_second_trials": [
+      "FAIL",
+      "FAIL"
+    ],
+    "raw_tmp_payload_available": false,
+    "record_basis": "author observation delivered before reset; original raw /tmp files are unavailable",
+    "separate_native_scope": {
+      "methods": 3,
+      "seconds": 91.662,
+      "status": "PASS"
+    },
+    "separate_rust_scope": {
+      "ownership_and_duplicate_link_controls": 10,
+      "runtime_methods": 5,
+      "seconds": 17.28,
+      "serde_error_pairs": 3133,
+      "status": "PASS",
+      "success_pairs": 318
+    }
+  },
+  "whole_chain_native": false,
+  "workspace_git_survived": true
+}
