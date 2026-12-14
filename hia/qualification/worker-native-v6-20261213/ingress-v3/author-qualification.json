@@ -1,0 +1,1739 @@
+{
+  "actual_64mib_utf8_history_qualified": true,
+  "actual_file_closed_before_failure_publication": true,
+  "actual_original_serde_pairs": 3133,
+  "actual_original_utf8_pairs": 816,
+  "actual_raw_mapping_read_only": true,
+  "actual_raw_mapping_released": true,
+  "allocator_failure_equivalent": false,
+  "backtrace_source_positions_equal": false,
+  "c_consumers": [
+    {
+      "compiler": {
+        "bytes": 1162264,
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+      },
+      "executable": {
+        "bytes": 16344,
+        "sha256": "d321b3eb69d8de04c85b31ae17a07990b4da063441b2c85c0897339628894475"
+      },
+      "language": "c11",
+      "optimization": "O0"
+    },
+    {
+      "compiler": {
+        "bytes": 1162264,
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+      },
+      "executable": {
+        "bytes": 16296,
+        "sha256": "0edeef2d08b5270e87cab64ee300ce087645e59754a7d461d93d4c418e535db3"
+      },
+      "language": "c11",
+      "optimization": "O2"
+    },
+    {
+      "compiler": {
+        "bytes": 1166360,
+        "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d"
+      },
+      "executable": {
+        "bytes": 16344,
+        "sha256": "4c4e60dac64e82a20b0c845425ad458c550f78a753ce01ad0a5c739725b4cc23"
+      },
+      "language": "c++17",
+      "optimization": "O0"
+    },
+    {
+      "compiler": {
+        "bytes": 1166360,
+        "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d"
+      },
+      "executable": {
+        "bytes": 16296,
+        "sha256": "0edeef2d08b5270e87cab64ee300ce087645e59754a7d461d93d4c418e535db3"
+      },
+      "language": "c++17",
+      "optimization": "O2"
+    }
+  ],
+  "cleanup_failure_equivalent": false,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "label": "preflight",
+      "seconds": 0.09026323900070565,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 171,
+        "sha256": "57b64bea49b102d0add48b95a59a685e6982b60b12213cd8f08e48cada3c8f96"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_journal_ingress_snapshot_v3.build",
+        "--output",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/native"
+      ],
+      "exit_code": 0,
+      "label": "fresh-v3-native-build",
+      "seconds": 30.212519999000506,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 218,
+        "sha256": "61a5f853ac938e6ff0fe048103dd3b860ce2e28d92b1bd14c10ad72db7f348e5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "rustc-version",
+      "seconds": 0.0333260400002473,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "-Dwarnings",
+        "--check-cfg=cfg(worker_task_state_hia)",
+        "--check-cfg=cfg(test)",
+        "-L",
+        "dependency=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps",
+        "--extern",
+        "anyhow=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libanyhow-ccb9393a3e3665fe.rlib",
+        "--extern",
+        "serde=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libserde-db32861da94ebb3d.rlib",
+        "--extern",
+        "serde_json=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libserde_json-467078e690314fee.rlib",
+        "--extern",
+        "rustix=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/librustix-e4e126f953b625d5.rlib",
+        "--extern",
+        "sha2=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libsha2-ddfc8f5477a1e390.rlib",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/consumer.rs",
+        "-Copt-level=1",
+        "-Cdebuginfo=0",
+        "-C",
+        "link-arg=/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/native/owner.so",
+        "-C",
+        "link-arg=-Wl,-z,relro,-z,now,-z,noexecstack",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/consumer-tests"
+      ],
+      "exit_code": 0,
+      "label": "rust-consumer-build",
+      "seconds": 2.5316337660005956,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/consumer-tests",
+        "--list",
+        "--format=terse"
+      ],
+      "exit_code": 0,
+      "label": "rust-consumer-list",
+      "seconds": 0.0019220460008000373,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 563,
+        "sha256": "fb4db596f0804008ce5737b58a7abdf2ec0f11b9cf76f5e8615c3e7cc320f7ab"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/consumer-tests",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "label": "rust-consumer-execute",
+      "seconds": 6.7669286119999015,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 718,
+        "sha256": "9aaec7192075241fea0d979d942b248c5f4277bf13ad2cb2aceab529262627b7"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/clippy-driver",
+        "--edition=2021",
+        "--test",
+        "-Dwarnings",
+        "--check-cfg=cfg(worker_task_state_hia)",
+        "--check-cfg=cfg(test)",
+        "-L",
+        "dependency=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps",
+        "--extern",
+        "anyhow=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libanyhow-ccb9393a3e3665fe.rlib",
+        "--extern",
+        "serde=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libserde-db32861da94ebb3d.rlib",
+        "--extern",
+        "serde_json=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libserde_json-467078e690314fee.rlib",
+        "--extern",
+        "rustix=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/librustix-e4e126f953b625d5.rlib",
+        "--extern",
+        "sha2=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libsha2-ddfc8f5477a1e390.rlib",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/consumer.rs",
+        "--emit=metadata",
+        "-Dclippy::all",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/consumer.rmeta"
+      ],
+      "exit_code": 0,
+      "label": "strict-clippy",
+      "seconds": 0.8141339309995601,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustfmt",
+        "--edition=2021",
+        "--check",
+        "--config",
+        "skip_children=true",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v3/utf8_error.rs",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v3/rust_regression_tests.rs",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v3/rust_utf8_tests.rs"
+      ],
+      "exit_code": 0,
+      "label": "rustfmt",
+      "seconds": 0.03503534099945682,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_drop.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_drop.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_drop",
+      "seconds": 0.11460876199998893,
+      "stderr": {
+        "bytes": 2535,
+        "sha256": "2843a67684dc9d1d6c2d799e222451310804c5f287b890d1b1e881ccdaeaf0b2"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_release.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_release.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_release",
+      "seconds": 0.16031151600054727,
+      "stderr": {
+        "bytes": 723,
+        "sha256": "826c9e7b7c1dc45f474a912c484773d9c44fea6cb5d19f38142b615ced01680e"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_send.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_send.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_send",
+      "seconds": 0.10332698299953336,
+      "stderr": {
+        "bytes": 3722,
+        "sha256": "56e08457027d4905d76428b50b50c3ee7686d1034f80688e142c592ae63e08d9"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_clone.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_clone.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_clone",
+      "seconds": 0.15852512400033447,
+      "stderr": {
+        "bytes": 961,
+        "sha256": "7d077c5f2e6d8f15fdbc0efbc2555b478a85492809833612f717a840eea3050f"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_forge.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/diagnostic_forge.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_forge",
+      "seconds": 0.09546613099973911,
+      "stderr": {
+        "bytes": 991,
+        "sha256": "dd830882ec765c2fa406407a402ebab57a32cd0c930fa4cf2a078b3360a9f9d6"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_drop.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_drop.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "utf8_drop",
+      "seconds": 0.08268673000020499,
+      "stderr": {
+        "bytes": 2527,
+        "sha256": "7e69cb875bc38a6c50d7019c0acc6f24bbdd6f2eeb18cae40051595e2978db15"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_release.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_release.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "utf8_release",
+      "seconds": 0.10666275499988842,
+      "stderr": {
+        "bytes": 671,
+        "sha256": "e936dd33c215fddb020f7068c9bf74b353d773d50cb1e6aba4bb74b116020849"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_send.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_send.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "utf8_send",
+      "seconds": 0.0773754869996992,
+      "stderr": {
+        "bytes": 3644,
+        "sha256": "d14efb4e330f56f14f0c1f5fd7d17e38365790e33a46a0ca1eaeca3d61c35568"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_clone.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_clone.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "utf8_clone",
+      "seconds": 0.08609833500031527,
+      "stderr": {
+        "bytes": 957,
+        "sha256": "c4e9f6506ee06462b830065a8ac5e814f06eb2ce94813165e4dd44ec3c46322a"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_forge.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_forge.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "utf8_forge",
+      "seconds": 0.0921311109996168,
+      "stderr": {
+        "bytes": 974,
+        "sha256": "21b8021972c0d06de8dd14899349b191972dba1307991059eae5d2b9c212f057"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_bytes_release.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/utf8_bytes_release.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "utf8_bytes_release",
+      "seconds": 0.10180761899937352,
+      "stderr": {
+        "bytes": 709,
+        "sha256": "bd200b7aa02aff60f7131b073e99bb4f371b34f976a8e7bb3902f4c2ab7e3f70"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/snapshot_release.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/snapshot_release.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "snapshot_release",
+      "seconds": 0.0715931750000891,
+      "stderr": {
+        "bytes": 702,
+        "sha256": "ba84f5bd103e40da31696e92318cfc78ecbdb2f6a91070b19d6d7cfb32ebc831"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/snapshot_sync.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/snapshot_sync.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "snapshot_sync",
+      "seconds": 0.10042340600011812,
+      "stderr": {
+        "bytes": 2710,
+        "sha256": "22487bf0381fe4bfa55a6e1feb90c888bcee4aeff7f3daa64f5d4eaad37fd3a8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/snapshot_forge.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/snapshot_forge.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "snapshot_forge",
+      "seconds": 0.08877904800010583,
+      "stderr": {
+        "bytes": 643,
+        "sha256": "d04350ae5c359023cb153fa3f2068153eae578a672e510e11f9af0c731f6a4f8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=obj",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/duplicate_modules.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/duplicate_modules.o"
+      ],
+      "exit_code": 1,
+      "label": "duplicate-modules",
+      "seconds": 0.19690446799995698,
+      "stderr": {
+        "bytes": 344,
+        "sha256": "1ca028263fda87c1d96066d5f1b90156980281cd86fc683e571fa1d9f094a379"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=rlib",
+        "--crate-name",
+        "owner_first",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/owner_first.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/libowner_first.rlib"
+      ],
+      "exit_code": 0,
+      "label": "owner_first-compile",
+      "seconds": 0.18017200600024807,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=rlib",
+        "--crate-name",
+        "owner_second",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/owner_second.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/libowner_second.rlib"
+      ],
+      "exit_code": 0,
+      "label": "owner_second-compile",
+      "seconds": 0.1862517019999359,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--extern",
+        "owner_first=/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/libowner_first.rlib",
+        "--extern",
+        "owner_second=/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/libowner_second.rlib",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/duplicate_crates.rs",
+        "-C",
+        "link-arg=/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/native/owner.so",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/ownership/duplicate-crates"
+      ],
+      "exit_code": 1,
+      "label": "duplicate-crates-link",
+      "seconds": 0.05927236100069422,
+      "stderr": {
+        "bytes": 2168,
+        "sha256": "f4f383c92daf0ad4701f10588d9c3e7f4271b640b457644f7c866efb9c631a1c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "-x",
+        "c",
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v3/caller.c",
+        "-x",
+        "none",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/native/owner.so",
+        "-Wl,-z,relro,-z,now,-z,noexecstack",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/c-O0"
+      ],
+      "exit_code": 0,
+      "label": "c-O0-compile",
+      "seconds": 0.07317204399987531,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/c-O0",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/c-O0.jsonl"
+      ],
+      "exit_code": 0,
+      "label": "c-O0-execute",
+      "seconds": 0.0017789349994927761,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 42,
+        "sha256": "0840286c3780ec833ee3d297f193b05e1edac9881a18e473e4d4ebf2007b3057"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/cc",
+        "-x",
+        "c",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v3/caller.c",
+        "-x",
+        "none",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/native/owner.so",
+        "-Wl,-z,relro,-z,now,-z,noexecstack",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/c-O2"
+      ],
+      "exit_code": 0,
+      "label": "c-O2-compile",
+      "seconds": 0.06766313599928253,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/c-O2",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/c-O2.jsonl"
+      ],
+      "exit_code": 0,
+      "label": "c-O2-execute",
+      "seconds": 0.0010923219997494016,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 42,
+        "sha256": "0840286c3780ec833ee3d297f193b05e1edac9881a18e473e4d4ebf2007b3057"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-x",
+        "c++",
+        "-std=c++17",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v3/caller.c",
+        "-x",
+        "none",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/native/owner.so",
+        "-Wl,-z,relro,-z,now,-z,noexecstack",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/cxx-O0"
+      ],
+      "exit_code": 0,
+      "label": "cxx-O0-compile",
+      "seconds": 0.10288191600011487,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/cxx-O0",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/cxx-O0.jsonl"
+      ],
+      "exit_code": 0,
+      "label": "cxx-O0-execute",
+      "seconds": 0.0011378780000086408,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 42,
+        "sha256": "0840286c3780ec833ee3d297f193b05e1edac9881a18e473e4d4ebf2007b3057"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/usr/bin/c++",
+        "-x",
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v3/caller.c",
+        "-x",
+        "none",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/native/owner.so",
+        "-Wl,-z,relro,-z,now,-z,noexecstack",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/cxx-O2"
+      ],
+      "exit_code": 0,
+      "label": "cxx-O2-compile",
+      "seconds": 0.07167915199988784,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/cxx-O2",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v3-qualification-r1/c-consumers/cxx-O2.jsonl"
+      ],
+      "exit_code": 0,
+      "label": "cxx-O2-execute",
+      "seconds": 0.0015123080002013012,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 42,
+        "sha256": "0840286c3780ec833ee3d297f193b05e1edac9881a18e473e4d4ebf2007b3057"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    }
+  ],
+  "copied_original_module_clippy_suppressed": true,
+  "corpus": {
+    "artifact": {
+      "bytes": 2132613,
+      "sha256": "b59d4388eb2ddce9778fd14ac18dc11400d7e7a1abc46318596090688fa0f73a"
+    },
+    "cases": 3451,
+    "excluded": [
+      {
+        "name": "basic-0",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "basic-1",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "basic-2",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "field-type-0-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-0-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-1-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-1-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-2-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-2-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-3-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-3-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-4-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-4-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-5-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-5-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-6-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-6-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-7-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-7-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-8-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-8-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-9-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-9-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-10-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-10-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-11-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-11-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-12-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-12-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-13-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-13-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-14-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-14-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-15-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-15-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-16-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-16-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-17-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-17-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-18-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-18-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-19-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-19-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-20-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-20-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-21-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-21-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-0-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-0-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-1-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-1-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-2-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-2-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-3-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-3-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-4-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-4-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "ignored-main-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "ignored-nested-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "ignored-main-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "ignored-nested-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "trailing-2",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "trailing-9",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "full-truncated-0",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "bad-main-key-0",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "bad-nested-key-0",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "bad-main-key-1",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "bad-nested-key-1",
+        "reason": "raw UTF-8 owner remains separate"
+      }
+    ],
+    "full_64mib_payload_run": false,
+    "scope": "unchanged JSON diagnostics only; UTF8 cases are independently executed",
+    "valid_order_option_depth_products_not_repeated": true
+  },
+  "cross_target_qualified": false,
+  "diagnostic_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "duplicate_module_and_crate_owners_refused": true,
+  "dynamic_multiple_rust_owners_qualified": false,
+  "error_factory_validates_utf8_again": true,
+  "executable": {
+    "bytes": 7495888,
+    "sha256": "f63ae053e9a1898bb13bd689ee7197324d8e9134fe367959a54d1ba99f5e9593"
+  },
+  "fixed_native_error_inline_size_lint_exception": true,
+  "frozen_v2_inputs": {
+    "hia/platform/worker_journal_ingress_snapshot_v2/README.md": {
+      "bytes": 10951,
+      "sha256": "8b2b2f3dc078d014afbad7b4acc3d18b7dfd58b8aac6a951a334163d0efa86f0"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/adapter_linux_x64.S": {
+      "bytes": 15656,
+      "sha256": "4768fbb8d3ecabeb2e952068c753aa3bc938dbc0e316f0a6b1178ec4a3dfb27d"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/authoring/generate_emitter.py": {
+      "bytes": 6858,
+      "sha256": "fcf119bf2600d7f1f357710c44d050012bbafcde34128f3d59a9fbf0159c640c"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/build.py": {
+      "bytes": 13076,
+      "sha256": "d7595184ff3444fe36337bcb7bae4f71df37e7584866c09723aa853e97fe85da"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/caller.c": {
+      "bytes": 1800,
+      "sha256": "aa075767bc8ee739b7608031d59ef7ba17af57d99d923372324c742be6ef7aa0"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/capture.hepta": {
+      "bytes": 8711,
+      "sha256": "eb6fb01a9d60ef3695fb13421b1e08df6981f6d631a96fd51497f6362f0f1edc"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/compose_adapter.py": {
+      "bytes": 5583,
+      "sha256": "740538146dd26ba233c60b4075979374e8863938aa288b9a4d2db9a69cdea34b"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/contract.py": {
+      "bytes": 2093,
+      "sha256": "37830ad8d4aa32b6c19675b966bd45299795683d9009c80b28abc5ed3bb98fc4"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/emitter.hepta": {
+      "bytes": 134039,
+      "sha256": "a83921a47f4425ee29222a6cd125c298200993698581533e79a91da36071b248"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/generate_capture.py": {
+      "bytes": 4391,
+      "sha256": "00e7c97fb3693ba6ba2eaa35acba6516a98f622766864f5c723e86bb0fe84f36"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/observe.py": {
+      "bytes": 8140,
+      "sha256": "e1e3cd3823dab922a37da8ed63e3f0bb4ee5728e0dfbff54fb06d1b044841158"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/owned.map": {
+      "bytes": 527,
+      "sha256": "6ab57d838e0767ef6cf38fdf23b06daaf93d0a39f52723ee63e593ca55c2812a"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/qualify_rust.py": {
+      "bytes": 22092,
+      "sha256": "733569242bcdeb6bc1486824ebaf610c89b9aafb75096b22490d901e2fef74df"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary.rs": {
+      "bytes": 16840,
+      "sha256": "7f91444c598b5b9287dd35c4ab63c0662c290f07ee85d32535209c2e1ce395aa"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary_tests.rs": {
+      "bytes": 15058,
+      "sha256": "776b2c54e0a3d5df5a4002eeeb9bc377a24dbbedbdae6bfdf7700aeb3d6873d3"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/serde_error.rs": {
+      "bytes": 16106,
+      "sha256": "02445ece48788bdf48cb5941c051fac1864f9bceb89ccbf370a271dd28c68464"
+    },
+    "hia/platform/worker_journal_ingress_snapshot_v2/worker_journal_ingress_snapshot_v2.h": {
+      "bytes": 3009,
+      "sha256": "37ce46187b416f7838338d693da1ad0c58cdcab9edd5d3ebce5ab552bd149947"
+    },
+    "hia/tests/test_worker_journal_ingress_snapshot_v2.py": {
+      "bytes": 17046,
+      "sha256": "24faa4dc2dd0e5c89c644e25a032419693032c5e9f4cccaea409d4d576ef04e5"
+    },
+    "hia/tests/test_worker_journal_ingress_snapshot_v2_rust.py": {
+      "bytes": 758,
+      "sha256": "81d72b26dee1c68ad2ea0128175f35e925611b3160e45ea734b6416cabeebc58"
+    }
+  },
+  "full_original_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+  "genuine_owned_serde_error_factory_qualified": true,
+  "genuine_owned_utf8_error_factory_qualified": true,
+  "json_lifetime_histories": 5,
+  "native_artifact": {
+    "bytes": 840056,
+    "sha256": "2759d68403c83b2c5ba863016d850664d8c76d0cb8fb27f3ed0799b5a2608201"
+  },
+  "native_build": {
+    "bytes": 249339,
+    "sha256": "f5bc0c3aac0a4e3425c1eeb59024d2f1b86a4bec907282fc3058575dfb3e93fe"
+  },
+  "native_reader_validation_repeated": false,
+  "ordinary_worker_selected": false,
+  "original_declarations_sha256": "1ff66c5e40ee992b2fb57647b55a266d176aac80314879058da1972e318619bf",
+  "original_dependency_build_reused": true,
+  "original_error_path_timing_equal": false,
+  "original_evidence": "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification",
+  "original_failure_precedence_refusals": 3,
+  "original_locked_features": {
+    "anyhow": [
+      "default",
+      "std"
+    ],
+    "bitflags": [
+      "std"
+    ],
+    "block-buffer": [],
+    "cc": [],
+    "cfg-if": [],
+    "cpufeatures": [],
+    "crypto-common": [
+      "std"
+    ],
+    "digest": [
+      "alloc",
+      "block-buffer",
+      "core-api",
+      "default",
+      "std"
+    ],
+    "equivalent": [],
+    "errno": [
+      "std"
+    ],
+    "find-msvc-tools": [],
+    "foldhash": [],
+    "generic-array": [
+      "more_lengths"
+    ],
+    "getrandom": [
+      "sys_rng"
+    ],
+    "hashbrown": [],
+    "heck": [],
+    "hex": [
+      "alloc",
+      "default",
+      "std"
+    ],
+    "id-arena": [
+      "default",
+      "std"
+    ],
+    "indexmap": [
+      "default",
+      "serde",
+      "std"
+    ],
+    "itoa": [],
+    "leb128fmt": [],
+    "libc": [
+      "std"
+    ],
+    "linux-raw-sys": [
+      "auxvec",
+      "elf",
+      "errno",
+      "general",
+      "if_ether",
+      "ioctl",
+      "net",
+      "netlink",
+      "no_std",
+      "prctl",
+      "xdp"
+    ],
+    "log": [],
+    "memchr": [
+      "alloc",
+      "std"
+    ],
+    "prettyplease": [],
+    "proc-macro2": [
+      "default",
+      "proc-macro"
+    ],
+    "quote": [
+      "default",
+      "proc-macro"
+    ],
+    "r-efi": [],
+    "rand_core": [],
+    "rustix": [
+      "alloc",
+      "default",
+      "event",
+      "fs",
+      "net",
+      "process",
+      "rand",
+      "std",
+      "time"
+    ],
+    "semver": [],
+    "serde": [
+      "alloc",
+      "default",
+      "derive",
+      "serde_derive",
+      "std"
+    ],
+    "serde_core": [
+      "alloc",
+      "result",
+      "std"
+    ],
+    "serde_derive": [
+      "default"
+    ],
+    "serde_json": [
+      "default",
+      "std"
+    ],
+    "sha2": [
+      "asm",
+      "default",
+      "sha2-asm",
+      "std"
+    ],
+    "sha2-asm": [],
+    "shlex": [
+      "default",
+      "std"
+    ],
+    "syn": [
+      "clone-impls",
+      "derive",
+      "parsing",
+      "printing",
+      "proc-macro"
+    ],
+    "trnm-worker-journal-ingress-snapshot-original": [],
+    "typenum": [],
+    "unicode-ident": [],
+    "unicode-xid": [
+      "default"
+    ],
+    "version_check": [],
+    "wasip2": [],
+    "wasip3": [],
+    "wasm-encoder": [
+      "component-model",
+      "std",
+      "wasmparser"
+    ],
+    "wasm-metadata": [],
+    "wasmparser": [
+      "component-model",
+      "features",
+      "hash-collections",
+      "simd",
+      "std",
+      "validate"
+    ],
+    "windows-link": [],
+    "windows-sys": [
+      "Win32",
+      "Win32_Foundation",
+      "Win32_Networking",
+      "Win32_Networking_WinSock",
+      "Win32_System",
+      "Win32_System_Diagnostics",
+      "Win32_System_Diagnostics_Debug",
+      "default"
+    ],
+    "windows-targets": [],
+    "windows_aarch64_gnullvm": [],
+    "windows_aarch64_msvc": [],
+    "windows_i686_gnu": [],
+    "windows_i686_gnullvm": [],
+    "windows_i686_msvc": [],
+    "windows_x86_64_gnu": [],
+    "windows_x86_64_gnullvm": [],
+    "windows_x86_64_msvc": [],
+    "wit-bindgen": [
+      "async",
+      "std"
+    ],
+    "wit-bindgen-core": [],
+    "wit-bindgen-rust": [],
+    "wit-bindgen-rust-macro": [
+      "async"
+    ],
+    "wit-component": [],
+    "wit-parser": [
+      "decoding",
+      "default",
+      "serde",
+      "serde_json"
+    ],
+    "zmij": []
+  },
+  "original_path_removed_before_utf8_factory": true,
+  "original_success_pairs": 318,
+  "owned_errors_survive_native_release_and_reuse": true,
+  "ownership_compile_refusals": [
+    {
+      "expected_error": "E0505",
+      "name": "diagnostic_drop",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 396,
+        "sha256": "6ac97bc9397d90738febbf84cc3dc2842d101f47a0b1778ba258fbf8770f78b9"
+      }
+    },
+    {
+      "expected_error": "E0502",
+      "name": "diagnostic_release",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 410,
+        "sha256": "817be6817ed11348f69d6e48f03f1f169e95b9fee3d28a72cd77f2d49984b956"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "diagnostic_send",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 423,
+        "sha256": "d8814f1353484b281e885e28ac7be7bd7f34f9614697078dbf0f0c5b37016b24"
+      }
+    },
+    {
+      "expected_error": "E0599",
+      "name": "diagnostic_clone",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 382,
+        "sha256": "8d8d048d888c928febe28f5e6ef833709dd71cc9b32f1aae4d3031814e3615c1"
+      }
+    },
+    {
+      "expected_error": "E0451",
+      "name": "diagnostic_forge",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 411,
+        "sha256": "1de3a1255f78cdd3be7f5f267ab32e293d59605aa468f976c9c21db41fe1c974"
+      }
+    },
+    {
+      "expected_error": "E0505",
+      "name": "utf8_drop",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 398,
+        "sha256": "6318baa594fef9874d8716c88d37205074413103615044fbce7bc1ca495db086"
+      }
+    },
+    {
+      "expected_error": "E0502",
+      "name": "utf8_release",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 412,
+        "sha256": "cf6f3d1a7c480b2df3377b8b5136c280593b1d006d603e2ae46cb1430b4544d6"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "utf8_send",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 425,
+        "sha256": "3c45c4f173de5052ab87051dbdf1b7867d121252c5d07fa37c44e9687c67e04c"
+      }
+    },
+    {
+      "expected_error": "E0599",
+      "name": "utf8_clone",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 384,
+        "sha256": "f3b9118f5450dea031c216cde7bf6854f26f514b91de7efa0d4a02f2a277af97"
+      }
+    },
+    {
+      "expected_error": "E0451",
+      "name": "utf8_forge",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 414,
+        "sha256": "49972fc072fce0a825c26efd0c0339a5600ac39984e9b570c7dad135ee2bc5fd"
+      }
+    },
+    {
+      "expected_error": "E0502",
+      "name": "utf8_bytes_release",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 429,
+        "sha256": "e2ea5e8dea8083c2e9facc7b8f2774941fddb65121045731b32e12235559e834"
+      }
+    },
+    {
+      "expected_error": "E0502",
+      "name": "snapshot_release",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 405,
+        "sha256": "2db43b00dbc8e26e434a7156fc9eb432bf86e8be6d19c734909f0f2e65b05346"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "snapshot_sync",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 374,
+        "sha256": "d2f53ab03dd9340732e816bf97f8326daec371a6c6fb1727400be224672f9b54"
+      }
+    },
+    {
+      "expected_error": "E0451",
+      "name": "snapshot_forge",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 255,
+        "sha256": "ecd0b31e6ffcdaa02f7593facce71696c0fd515378e88356c7e40cfb3f771ad2"
+      }
+    },
+    {
+      "expected_symbol": "trnm_worker_journal_ingress_snapshot_rust_gate_v3",
+      "name": "duplicate_modules",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 371,
+        "sha256": "826e0512c817a97ff5fac07ac7e4cb8d87ee7021169e7525d27f222edfc56141"
+      }
+    },
+    {
+      "expected_symbol": "trnm_worker_journal_ingress_snapshot_rust_gate_v3",
+      "name": "duplicate_crates",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 143,
+        "sha256": "94d599fbe4988bada07b42382fc4b1c1abe4fb8366dc7010c42d5fd7958354e3"
+      }
+    }
+  ],
+  "per_syscall_read_buffer_equivalent": false,
+  "raw_bytes_copied_at_publication": false,
+  "real_utf8_error_uses_actual_retained_bytes": true,
+  "regression_source": {
+    "qualified_v2_source_changed": false,
+    "removed_declaration_sha256": "b6038da2e6699ef18c9b41be58cbf5a613ff07a6269f83ebaf143436be8f4649",
+    "removed_v2_only_test": "raw_utf8_and_reader_refusals_remain_explicitly_unmapped",
+    "source": "hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary_tests.rs",
+    "source_sha256": "776b2c54e0a3d5df5a4002eeeb9bc377a24dbbedbdae6bfdf7700aeb3d6873d3",
+    "unchanged_applicable_test_methods": 4
+  },
+  "retirement_accepted": false,
+  "runtime_original_journal_redecode": false,
+  "runtime_original_path_reread": false,
+  "rust_test_roster": [
+    "regression::complete_original_serde_errors_from_live_native_failures",
+    "regression::genuine_errors_survive_source_removal_native_release_and_reuse",
+    "regression::safe_parallel_reads_share_the_native_cache_gate",
+    "regression::snapshot_borrows_and_copied_metadata_digest_survive_source_change",
+    "tests::actual_utf8_owner_survives_source_unlink_and_errors_survive_release_reuse",
+    "tests::admitted_maximum_raw_history_and_original_failure_precedence_remain_intact",
+    "tests::original_utf8_widths_offsets_and_chunk_boundaries_match_owned_errors"
+  ],
+  "safe_parallel_reads": 64,
+  "same_failed_native_read_allocation_retained": true,
+  "schema": "trnm.ingress-snapshot-v3-utf8-boundary.v1",
+  "seconds": 48.91022147100011,
+  "source_unchanged": true,
+  "status": "PASS",
+  "strict_changed_rust_clippy": true,
+  "unchanged_v2_combined_deadline_closed": false,
+  "utf8_error_lengths": [
+    1,
+    2,
+    3
+  ],
+  "utf8_lifetime_histories": 3,
+  "utf8_precedes_record_capacity_qualified": true
+}

@@ -1,3 +1,43 @@
+## 2026-12-13 — 同次读取 UTF-8 所有权与完整实际 Worker 验收器
+
+首批十九对象／三入口增量已正常推送至 `feature/chain-hia-native`，远端精确读回
+`3754e84d37902afc5af1a9e6544ddd6264c74ca6`。独立实际 Worker 候选分支
+`feature/chain-private-v6-worker-candidate` 也已正常推送并读回
+`73515e91f678af2e34844b356b373f1a37999f41`；这两项是发布事实，不把其中保留的失败
+或部分验收改写成完整 Worker／整链 PASS。
+
+新增[同次读取 snapshot v3](../../hia/platform/worker_journal_ingress_snapshot_v3/README.md)
+保留实际失败读取的 mmap 和同一次真正 HIA UTF-8 验证产生的诊断。映射变为只读，
+实际 File 在发布前释放；新 sealed loan 绑定该所有者并构造真正 `Utf8Error`／Anyhow。
+构造标准错误需要对保留字节额外执行标准 UTF-8 校验，这项成本明确计入，不声称
+原路径时间、allocator、unwind、保护／释放失败或回溯位置等价。全部十九个 v2
+来源保持原字节，新两个 HIA 文件仅为平台构造器，不计作新增业务内核。
+
+作者来源门 49.544 秒 PASS；整合 CI 证据保留路径之后，根来源重新执行完整门
+44.705 秒 PASS，197 个输入前后不变。实际 816 对 UTF-8 输入、完整 64 MiB history、
+三项 unlink／release／reuse 历史、3,133 个真实 Serde 错误、318 个成功、五项 JSON
+生命周期、64 次安全并发读取、十六项所有权编译／链接拒绝和四个 C／C++ consumer
+均通过。native artifact 为 840,056 字节，SHA256
+`2759d68403c83b2c5ba863016d850664d8c76d0cb8fb27f3ed0799b5a2608201`。
+v2 原组合 60 秒时限失败仍单独 OPEN，新 v3 结果不追溯关闭它。
+
+新增[完整 consumer v3 验收器](../../hia/platform/worker_private_consumer_v3_qualification/README.md)
+要求干净、真实 producer，创建真正 reference checkout 和恰有四修改／五新增的 child
+commit。435 原始输入、440 候选有效输入、四项 bridge 工件、完整 Git tree 及验收器
+自身分别绑定。两域实际执行 390／398 个单测和各两套五项集成测试；单测失败后仍运行
+两套集成，任意非零、超时、不完整 roster 或来源漂移均使整门 FAIL。最终 ELF、锁定图、
+strict Clippy 和全 workspace fmt 保持原约束。独立审查修正了 root tests/ 物化范围，
+使 ordinary node 的真实 fuzz support 路径参与 fmt；原代码和 Cargo 图不变。
+十二项验收器控制及十四项迁移控制通过，独立 sparse checkout 的实际 fmt 也通过。
+完整新验收器尚须在该干净提交上运行；此前 d465／735 Worker 观察不冒充这个运行。
+
+CI 继续动态发现全部新 wrapper，保留三十七外层组及二十分钟期限；新证据继承既有
+always-upload 目录，不增加未实测预算声明。原始／作者／根来源和原始流范围详见
+[本批证据](../../hia/qualification/worker-native-v6-20261213/ingress-v3/README.md)。
+库存实际为 558 kernels、190 foundations、998 HIA 文件；26 原 Rust 包、0 退役和
+九项全局 OPEN 不变。ordinary ingress／flush 选择、selected 分布式源码包、完整
+持久节点、模型闭环、跨目标及生产退役仍各按其实际验收推进。
+
 ## 2026-12-13 — 十九对象静态提交、实际三入口 Worker 候选与同次解码诊断
 
 从远端 `d0b9e9954893150f142757b56b3cba202a57e09c` 继续；原始 Rust、TaskLock、

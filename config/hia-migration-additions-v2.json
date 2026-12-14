@@ -16,7 +16,13 @@
       "hia/platform/worker_private_consumer_v3/dispatch.rs",
       "hia/platform/worker_private_consumer_v3/transform.py",
       "hia/tests/test_worker_private_submission_static_v6.py",
-      "hia/tests/test_worker_private_consumer_v3.py"
+      "hia/tests/test_worker_private_consumer_v3.py",
+      "hia/platform/worker_private_consumer_v3_qualification/contract.py",
+      "hia/platform/worker_private_consumer_v3_qualification/checkout.py",
+      "hia/platform/worker_private_consumer_v3_qualification/worker.py",
+      "hia/platform/worker_private_consumer_v3_qualification/qualify.py",
+      "hia/tests/test_worker_private_consumer_v3_qualification.py",
+      "hia/tests/test_worker_private_consumer_v3_qualification_contract.py"
     ]
   },
   "native_foundations": [
@@ -46,6 +52,38 @@
         "hia/platform/worker_journal_ingress_snapshot_v2/worker_journal_ingress_snapshot_v2.h",
         "hia/tests/test_worker_journal_ingress_snapshot_v2.py",
         "hia/tests/test_worker_journal_ingress_snapshot_v2_rust.py"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-ingress-snapshot-v3",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Versioned platform constructors retain the same failed UTF-8 read mmap and same native validator diagnostic, make it read-only and close the actual File before publication. Sealed Rust loans construct a genuine Utf8Error from those immutable bytes with an explicit additional standard UTF-8 validation cost. Actual 64 MiB and 816 original pairs are qualified on a separately bound source interval. All 19 v2 inputs are frozen; v2 combined deadline, ordinary Worker selection, flush integration, arbitrary allocator/unwind/protection/release failures, dynamic multiple Rust owners, cross-target and retirement remain OPEN.",
+      "sources": [
+        "hia/platform/worker_journal_ingress_snapshot_v3/emitter.hepta",
+        "hia/platform/worker_journal_ingress_snapshot_v3/reader_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_ingress_snapshot_v3/adapter_linux_x64.S",
+        "hia/platform/worker_journal_ingress_snapshot_v3/authoring/generate_emitter.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/authoring/generate_reader.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/build.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/caller.c",
+        "hia/platform/worker_journal_ingress_snapshot_v3/compose_adapter.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/compose_reader.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/contract.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/derive_rust.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/frozen_v2.json",
+        "hia/platform/worker_journal_ingress_snapshot_v3/owned.map",
+        "hia/platform/worker_journal_ingress_snapshot_v3/qualify.py",
+        "hia/platform/worker_journal_ingress_snapshot_v3/reader_adapter_linux_x64.S",
+        "hia/platform/worker_journal_ingress_snapshot_v3/regression-source.json",
+        "hia/platform/worker_journal_ingress_snapshot_v3/rust_boundary.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v3/rust_regression_tests.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v3/rust_utf8_tests.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v3/utf8_error.rs",
+        "hia/platform/worker_journal_ingress_snapshot_v3/worker_journal_ingress_snapshot_v3.h",
+        "hia/tests/test_worker_journal_ingress_snapshot_v3.py"
       ]
     }
   ],
