@@ -20,6 +20,13 @@ mod commit_salt;
 mod dispatch;
 mod flush;
 mod flush_submission;
+#[cfg(worker_ingress_snapshot_v1_hia)]
+mod ingress_snapshot_consumer_v1;
+#[cfg(all(test, unix))]
+#[path = "private_submission_consumer_tests.rs"]
+mod private_submission_consumer_tests;
+#[cfg(worker_private_submission_v6_hia)]
+mod private_submission_dispatch;
 mod proof_adapter;
 mod worker_journal;
 mod workflow;
@@ -257,6 +264,10 @@ fn append_json_line(path: &Path, line: &str) -> Result<()> {
     worker_journal::append(path, line)
 }
 
+#[cfg(worker_private_submission_v6_hia)]
+pub(crate) use private_submission_dispatch::append_submission;
+
+#[cfg(not(worker_private_submission_v6_hia))]
 pub(crate) fn append_submission(
     submit_log: &Path,
     task_id: u64,
@@ -357,6 +368,10 @@ impl std::ops::DerefMut for IngressSnapshot {
     }
 }
 
+#[cfg(worker_ingress_snapshot_v1_hia)]
+pub(crate) use ingress_snapshot_consumer_v1::load as load_ingress_snapshot;
+
+#[cfg(not(worker_ingress_snapshot_v1_hia))]
 pub(crate) fn load_ingress_snapshot(path: &Path) -> Result<IngressSnapshot> {
     let bytes = worker_journal::read_raw(path)?;
     Ok(IngressSnapshot {
