@@ -1139,6 +1139,9 @@ class ComponentPartitions(unittest.TestCase):
             '          HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V5_EVIDENCE: ${{ runner.temp }}/hia-observations/private-automatic-continuation-v5\n'
             '          HIA_AUTOMATIC_V5_POISON_ERROR_EVIDENCE: ${{ runner.temp }}/hia-observations/automatic-v5-poison-error\n'
             '          HIA_WORKER_PRIVATE_SUBMISSION_FACADE_V6_EVIDENCE: ${{ runner.temp }}/hia-observations/private-submission-facade-v6\n'
+            '          HIA_WORKER_PRIVATE_SUBMISSION_STATIC_V6_EVIDENCE: ${{ runner.temp }}/hia-observations/psv6\n'
+            '          TRNM_INGRESS_SNAPSHOT_V2_EVIDENCE: ${{ runner.temp }}/hia-observations/isv2\n'
+            '          TRNM_INGRESS_SNAPSHOT_V2_RUST_EVIDENCE: ${{ runner.temp }}/hia-observations/isv2-rust\n'
             '          TRNM_INGRESS_FLUSH_UPDATE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-ingress-flush-update\n'
             '          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes\n'
         )
