@@ -209,10 +209,12 @@ class IngressSnapshotV2(unittest.TestCase):
                                   data=json.dumps(request).encode()))
         self.assertEqual([row["name"] for row in observed["cases"]], [row[0] for row in roster])
         for (name, phase, payload), native in zip(original_rows, observed["cases"], strict=True):
-            with self.subTest(case=name):
-                compare_case(directory / "native" / name, phase, payload, raw_by_name[name], native)
-                if not next(row[2] for row in roster if row[0] == name) and name != "missing":
-                    self.assertEqual((directory / (name + ".jsonl")).read_bytes(), raw_by_name[name])
+            # A mandatory pair must abort this method on failure. subTest
+            # catches its assertion, which could otherwise let the completed
+            # method below be recorded after a failed pair.
+            compare_case(directory / "native" / name, phase, payload, raw_by_name[name], native)
+            if not next(row[2] for row in roster if row[0] == name) and name != "missing":
+                self.assertEqual((directory / (name + ".jsonl")).read_bytes(), raw_by_name[name], name)
         STATE["methods"].append({"name": self._testMethodName, "original_native_pairs": len(roster),
                                  "lifetime_histories": sum(row[2] for row in roster),
                                  "maximum_decoded_string_bytes": (1 << 20) + 3})

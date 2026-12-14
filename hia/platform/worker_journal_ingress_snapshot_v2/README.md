@@ -70,6 +70,45 @@ The ordinary 320-byte error output retains its field layout with new magic
 `WJISER2\0`. Its typed diagnostic is byte-identical to the header in the owned
 view. No stored or signed schema changes.
 
+## Safe Rust owner and genuine Serde error
+
+[rust_boundary.rs](rust_boundary.rs) offers `read(&Path)` with separate owned
+`Snapshot` and `Rejected` outcomes. Native tokens remain private. A successful
+snapshot provides borrowed whole-view and record bytes, copied metadata and
+the original digest. A rejected read preserves its actual native status and
+copied 320-byte error. Only an actual typed failure has a diagnostic loan.
+
+`Rejected::diagnostic()` returns a sealed `BorrowedDiagnostic` tied to that
+live owner. Callers cannot build the loan from a byte buffer or address, clone
+it, move it to another thread, or release its owner while using borrowed bytes.
+The embedded native reader has one shared statx cache, so a real Rust mutex
+serializes safe reads through this module. Foreign callers remain responsible
+for the native component's exclusive-call contract; returned owners remain
+thread-affine. No user path is retained after the synchronous read.
+
+[serde_error.rs](serde_error.rs) accepts only this sealed loan. It validates
+the owned envelope, same-invocation error header, physical context, decoder
+category, byte column, token span, and decoded-string presence and length.
+Main and nested field names, original missing/default rules, numeric bits,
+sequence record kind and all reachable error branches remain distinct.
+
+`original_ingress_error` returns a concrete owned `serde_json::Error`.
+`original_journal_error` applies the original `Result::context` operation with
+`invalid worker journal record`; the concrete error remains downcastable.
+Data errors use the same public Serde error methods as the unchanged derives.
+Fixed synthetic diagnostic fragments and whitespace let the genuine JSON
+deserializer attach the original line and byte column. The factory receives no
+raw original row, source path, file descriptor or JSON business value. It does
+not reopen the source, decode a record again, or manufacture a private Serde
+error layout. Its position work is O(column), which differs from original
+execution cost and is recorded explicitly.
+
+Both owners have an explicit `try_release(&mut self)` operation. Success clears
+the token; native refusal preserves it for retry. Ordinary Drop attempts native
+release once; an OS refusal leaves the mapping leaked and is not a successful
+cleanup claim. After successful release, copied metadata and constructed owned
+errors remain valid, while live native views are no longer accessible.
+
 ## Qualification
 
 Use the pinned Linux x86-64 HIA compiler and Rust 1.95 toolchains:
@@ -100,11 +139,44 @@ Source-before/source-after, exact objects and original raw process streams are
 retained. The qualification record reports only actually completed methods;
 incomplete or failed methods cannot produce an aggregate PASS.
 
+The separate Rust gate runs that complete native gate on the current source,
+then freshly compiles an ordinary Rust consumer against its frozen native
+image and exact original locked libraries:
+
+```sh
+bash scripts/project-preflight.sh
+python3 -B -m unittest -v hia.tests.test_worker_journal_ingress_snapshot_v2_rust
+```
+
+`TRNM_INGRESS_SNAPSHOT_V2_RUST_EVIDENCE` selects a new retained result directory.
+`TRNM_INGRESS_SNAPSHOT_V2_NATIVE_EVIDENCE` may select an existing complete native
+gate only when its source map exactly matches the current source; reuse is
+reported as reuse, with native image and dependency identities checked before
+and after. The new Rust suite executes original journal bodies and both exact
+original derived declarations from their locked registry graph. Every cached
+registry source is compared with its lockfile-bound package archive. The
+copied original module is outside the changed-source Clippy claim; the new
+boundary, factory and tests receive strict Clippy and formatting checks.
+The fixed 320-byte native error deliberately stays inline in the outcome enum;
+one documented enum-size lint exception avoids introducing a Box allocation
+just to transport a completed native failure.
+
+Actual comparisons cover all reachable diagnostic codes, all main/nested
+fields, sequence/default behavior, physical row coordinates, full Display and
+Debug, Anyhow chain entries, concrete Serde downcasts, category/line/column,
+and error sources before and after native release. Lifetime histories remove
+the source before calling the factory and reuse the native image afterward.
+Separate tests cover immutable successful snapshot loans, explicit unmapped
+raw-reader failures and parallel safe reads. Compile-only ownership controls
+verify that ordinary invalid lifetime, move, clone and construction patterns
+are rejected without executing a native operation. All observations, including
+failed compiler or runtime attempts, are retained independently.
+
 ## Boundaries still open
 
-This component preserves same-invocation typed diagnostic data. It does not
-yet reconstruct a genuine Rust error through a sealed borrowed factory or
-select the native snapshot/replace owners in ordinary Worker flush. Original
+This component preserves same-invocation typed diagnostic data and provides
+the separately qualified sealed Rust factory. It does not select the native
+snapshot/replace owners in ordinary Worker flush. Original
 raw-reader UTF-8 failures still return classified offsets without retaining
 their rejected raw allocation; that separate lifetime boundary is not changed.
 

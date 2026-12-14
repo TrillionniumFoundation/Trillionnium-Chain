@@ -35,7 +35,7 @@ def sources():
                   HERE.parent / "worker_journal_ingress_snapshot/native.py",
                   HIA_ROOT / "tools/generate_worker_automatic_submission_replay.py",
                   HIA_ROOT / "tools/generate_worker_commitment_hash.py"))
-    for name in ("test_worker_journal_ingress_snapshot_v2.py",):
+    for name in ("test_worker_journal_ingress_snapshot_v2.py", "test_worker_journal_ingress_snapshot_v2_rust.py"):
         path = HIA_ROOT / "tests" / name
         if path.exists():
             paths.add(path)
