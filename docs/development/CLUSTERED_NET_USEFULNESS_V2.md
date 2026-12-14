@@ -140,10 +140,14 @@ prevents an ordinary concurrent writer from making a reader combine two
 different committed states. It is not protection from whole-host rollback or a
 malicious same-UID operator.
 
-The existing native retained-panel bridge continues to select V1. Connecting it
-to V2 requires an explicit new frozen experiment and exclusive risk share; this
-change does not relabel already exposed panels or grant an Evaluation purpose.
-All authenticity, adoption, useful-work and settlement flags remain false.
+The native retained-panel bridge now provides an explicitly selected V2 profile,
+`trnm-local-native-panel-cluster-join-v2`, in
+[dev_retained_panel_ledger.py](../../scripts/dev_retained_panel_ledger.py).
+It binds a separately declared allocation to a create-only risk namespace and
+uses the persistent V2 ledger. V1 remains a separate profile; existing exposed
+panels are not relabeled. The allocation and namespace do not authenticate a
+global exclusive risk share, sampling or complete costs. They grant no Evaluation
+purpose; authenticity, adoption, useful-work and settlement flags remain false.
 
 ## Executed power comparison
 
