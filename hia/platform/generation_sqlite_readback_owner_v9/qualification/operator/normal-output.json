@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a279529eaa-10ced-1d280\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6d6d616e64223a205b222f7573722f62696e2f707974686f6e33222c20222d42222c20222d6d222c20226869612e706c6174666f726d2e67656e65726174696f6e5f73716c6974655f726561646261636b5f6f776e65725f76392e7175616c696679222c20222d2d6f7574707574222c20222f7661722f746d702f74726e6d2d6869612d3831363361632e376f7271617432332f6275696c64732f76392d6e6f726d616c3031225d2c20226661696c757265223a206e756c6c2c20226e61746976655f696e766f636174696f6e73223a2037362c20226e6f726d616c5f736861323536223a202263383062653737353363336137363265316537353337323934393561383233666433623764343461333239383731393931356536643035303130356331613132222c20226f7574707574223a20222f7661722f746d702f74726e6d2d6869612d3831363361632e376f7271617432332f6275696c64732f76392d6e6f726d616c3031222c202272657475726e636f6465223a20302c2022737461747573223a20224e4f524d414c5f504859534943414c5f524541444241434b5f50415353227d0a\",\n    \"eof\": true,\n    \"next_offset\": 428,\n    \"offset\": 0,\n    \"size\": 428,\n    \"text\": \"{\\\"command\\\": [\\\"/usr/bin/python3\\\", \\\"-B\\\", \\\"-m\\\", \\\"hia.platform.generation_sqlite_readback_owner_v9.qualify\\\", \\\"--output\\\", \\\"/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01\\\"], \\\"failure\\\": null, \\\"native_invocations\\\": 76, \\\"normal_sha256\\\": \\\"c80be7753c3a762e1e753729495a823fd3b7d44a3298719915e6d050105c1a12\\\", \\\"output\\\": \\\"/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01\\\", \\\"returncode\\\": 0, \\\"status\\\": \\\"NORMAL_PHYSICAL_READBACK_PASS\\\"}\\n\"\n  }\n}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

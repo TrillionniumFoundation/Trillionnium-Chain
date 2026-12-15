@@ -1,0 +1,533 @@
+{
+  "ci_evidence_entrypoint_delta": {
+    "change": "Only evidence directory selection and v9 removal of temporary-directory cleanup; assertions, algorithms, frozen core and runtime budgets unchanged",
+    "entrypoints": {
+      "hia/tests/test_settlement_generation_sqlite_readback_owner_v9.py": {
+        "after": {
+          "bytes": 1636,
+          "sha256": "a9a65431b74d8b7711a60ccc9c68fbed45960064d5f6e802046713bcb0629cfe"
+        },
+        "before": {
+          "bytes": 1122,
+          "sha256": "230678b20e63e69042539e3743485a3b0ca4784e6fcbfbc97300225d20215102"
+        },
+        "purpose": "CI evidence retention directory selection only"
+      },
+      "hia/tests/test_settlement_generation_sqlite_readback_v8.py": {
+        "after": {
+          "bytes": 1869,
+          "sha256": "9dce893de93a8f38b3f870db2c573c35a41916b3bfb07e203f0e72da340d6254"
+        },
+        "before": {
+          "bytes": 1689,
+          "sha256": "f3a9cb5866ee3a405c2144a97a47fc42f007b6e666fb9c776f3ecae70b9690d1"
+        },
+        "purpose": "CI evidence retention directory selection only"
+      }
+    },
+    "original_binding": {
+      "bytes": 16549,
+      "sha256": "9d5cd731090fb13b309eff932ac541f0e5cc63e09f69f82a51060c6e02f356ba"
+    },
+    "schema": "trnm.v8-v9-ci-evidence-entrypoint-change.v1"
+  },
+  "currentness_or_recovery_authority": false,
+  "frozen_originals": {
+    "hia/platform/generation_sqlite_observation_v2/observation.hepta": {
+      "bytes": 60725,
+      "sha256": "85adb9ec600f58824ad9ba5659ea3694a4c7c9b1dfe44c8bbcd4486d5cb836d8"
+    },
+    "hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta": {
+      "bytes": 4585,
+      "sha256": "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63"
+    },
+    "hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+      "bytes": 7921,
+      "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+    },
+    "hia/platform/generation_sqlite_owner_v2/owner.hepta": {
+      "bytes": 34550,
+      "sha256": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42"
+    },
+    "hia/platform/generation_sqlite_owner_v3/observer.c": {
+      "bytes": 1881,
+      "sha256": "7998e44f1f8944a6fdcbf7ef9f003e35bc0295540e0ee536cfaa4ee26cccb944"
+    },
+    "hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta": {
+      "bytes": 5027,
+      "sha256": "0c526a804cb00631c717799fff10441862013c6e28876a5e20aec6c0938619f0"
+    },
+    "hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta": {
+      "bytes": 4018,
+      "sha256": "ada6b4981d0cec45f6f6dd0f618011952662eea7952ec82c67196b44a3a71690"
+    },
+    "hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta": {
+      "bytes": 8297,
+      "sha256": "63d377f8a17ea498a81459ab03eaff8b691f6be19a4a25bcf22104fd18372d43"
+    },
+    "hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta": {
+      "bytes": 7182,
+      "sha256": "3575ceea8811b3a8234fa6bb5f5bcdf22218cc12339dcc0c688bdb98cc45199a"
+    },
+    "hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta": {
+      "bytes": 50202,
+      "sha256": "6ca6ea5a1972cc9e4427d6710ad2b9ef3c6f661dde1b147940420a97663f6f49"
+    },
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "bytes": 12447,
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
+    "hia/platform/state_import_sqlite/qualification_host.py": {
+      "bytes": 16143,
+      "sha256": "94510bd8d04c827cc1988c266694b459e1576c6df46549e9a0cbdcacbf3ec662"
+    },
+    "hia/platform/task_kernel/build_provider.py": {
+      "bytes": 26026,
+      "sha256": "3ddc4e39bf8d3f3c2195597329767f9c34d3217d751b7c9d8a089ca09bed8790"
+    },
+    "hia/platform/task_kernel/readback_provider.py": {
+      "bytes": 50387,
+      "sha256": "9158d74b99752f9445ef0029945f252a1b18a37229a54fbaa4cd6dd1d62f300d"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/service_settlement/generation_event_codec_v2.hepta": {
+      "bytes": 12105,
+      "sha256": "8720dcc42a5146070357ee5c47d79043ae8872963994d65b29c22cd2b9bb6ce0"
+    },
+    "hia/src/service_settlement/generation_journal_row_v2.hepta": {
+      "bytes": 5547,
+      "sha256": "b37ba88e57bc5df8eecd050f2347dd3c7ba955eda3a6490feed8c98e8c6cf6c8"
+    },
+    "hia/src/service_settlement/generation_replay_dispatch_v2.hepta": {
+      "bytes": 24466,
+      "sha256": "8dcae3871978259511e6fb823accabc5a2207f42220e1efff5f23e5a2ca2d82e"
+    },
+    "hia/src/service_settlement/generation_replay_intent_v2.hepta": {
+      "bytes": 8510,
+      "sha256": "b9294d8044b0202bfa9713da820e0b95dfc75f8b4883ec2db037d783450955cf"
+    },
+    "hia/src/service_settlement/generation_replay_local_v2.hepta": {
+      "bytes": 11210,
+      "sha256": "4518a88d88f46033d2b44289ab7a124f52e8f07f4e60aab0e69e795ecc9e1b3a"
+    },
+    "hia/src/service_settlement/generation_replay_payment_v2.hepta": {
+      "bytes": 6681,
+      "sha256": "bb1f0c7f7ee787a62634c872020f4d9ae6a5ccd2736640c7083022bddda3c44e"
+    },
+    "hia/src/service_settlement/generation_replay_prepare_v2.hepta": {
+      "bytes": 11040,
+      "sha256": "2855151e45e82186fc9cba6af6a82b26a7f37fc3c742636d1b69fe5577ccf01e"
+    },
+    "hia/src/service_settlement/generation_replay_settlement_v2.hepta": {
+      "bytes": 8938,
+      "sha256": "ddb7053bdf4b113960f801c05e967b29696e0a7f75be257ac35915a99216d97f"
+    },
+    "hia/src/service_settlement/generation_replay_verified_v2.hepta": {
+      "bytes": 11199,
+      "sha256": "4e0fd61eba845004ff8305f34a0d62d6c4f1c9fb1cd65127dc72fc3eb3830aad"
+    },
+    "hia/src/state_import/export_row_validate.hepta": {
+      "bytes": 8151,
+      "sha256": "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8"
+    },
+    "hia/src/verification/closed_round.hepta": {
+      "bytes": 19992,
+      "sha256": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2"
+    },
+    "hia/tests/locked_cargo_target.py": {
+      "bytes": 5526,
+      "sha256": "0600e92ae6729fe1b5ece5357fbf1b8e585ce768c20ad4b9bed5ba08341dd092"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/rust_generation_event_root_v2_reference.rs": {
+      "bytes": 6522,
+      "sha256": "ad33c68acad85923e95ad622c032adc6b5c53778af712d2f76d423a9fdb9007b"
+    },
+    "hia/tests/test_settlement_generation_event_root_v2.py": {
+      "bytes": 8399,
+      "sha256": "6daaf64235d71ee48e850a4ba2bd882693890fa2166ac19a02e9e7a59aee66a4"
+    },
+    "hia/tests/test_settlement_generation_recovery_checkpoint_v3.py": {
+      "bytes": 5838,
+      "sha256": "a078169bb82e53b465a55a272b3a94f0a3b49aee3c0fbfa7b3efe90ec5715093"
+    },
+    "hia/tests/test_settlement_generation_replay_dispatch_v2.py": {
+      "bytes": 15029,
+      "sha256": "bf98647f71d9c2d8a06cc7b2ab046242ef1dc6e66ef5f900495686c84489fee6"
+    },
+    "hia/tests/test_settlement_generation_sqlite_observation_v2.py": {
+      "bytes": 7074,
+      "sha256": "26051ac7544602a17892ae16f97a5b2d6186360ccc0768878261d644158a6eb1"
+    },
+    "hia/tests/test_settlement_generation_sqlite_owner_v2.py": {
+      "bytes": 24186,
+      "sha256": "9a6327a7e0488b77670cf5b7ab7510e863cdb05fa369b9d7a014111245bead8f"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2280,
+      "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": {
+      "bytes": 71463,
+      "sha256": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+      "bytes": 44734,
+      "sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/recovery_checkpoint_v3.rs": {
+      "bytes": 3651,
+      "sha256": "af4d32879a2509f2cd9877b19b69b233ca3fe609949eed04dba7942a00340618"
+    }
+  },
+  "frozen_readonly_includes": {
+    "platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta": [
+      {
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "gso_open",
+          "gso_prepare_trusted",
+          "gso_trusted_prep",
+          "gso_trusted_step",
+          "gso_trusted_end",
+          "gso_prepare_begin",
+          "gso_begin_prep",
+          "gso_begin_step",
+          "gso_query_step",
+          "gso_journal",
+          "gso_configuration",
+          "gso_count",
+          "gso_query_end",
+          "gso_prepare_commit",
+          "gso_commit_prep",
+          "gso_commit_step",
+          "gso_commit_end",
+          "gso_close",
+          "gso_status",
+          "gso_value",
+          "gso_same",
+          "gso_column",
+          "gso_handle",
+          "gso_issue"
+        ],
+        "source": "platform/generation_sqlite_observation_v2/observation.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "gss_response",
+          "gss_begin_end",
+          "gss_query_prep",
+          "gss_head",
+          "gss_sequence",
+          "gss_root",
+          "gss_payload",
+          "gss_next",
+          "gss_row_step",
+          "gss_compare"
+        ],
+        "source": "platform/generation_sqlite_snapshot_v2/snapshot.hepta"
+      },
+      {
+        "functions": [
+          "gsc_payload",
+          "gsc_copy32",
+          "gsc_matches"
+        ],
+        "source": "platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta"
+      },
+      {
+        "functions": [
+          "gev2_validate",
+          "gev2_span",
+          "gev2_read_u32"
+        ],
+        "source": "src/service_settlement/generation_event_codec_v2.hepta"
+      },
+      {
+        "functions": [
+          "utf8"
+        ],
+        "source": "src/verification/closed_round.hepta"
+      },
+      {
+        "functions": [
+          "gsa_payload"
+        ],
+        "source": "platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta"
+      },
+      {
+        "functions": [
+          "gsp_issue"
+        ],
+        "source": "platform/generation_sqlite_path_preflight_v2/preflight.hepta"
+      }
+    ]
+  },
+  "historical_only": true,
+  "owner_includes": {
+    "platform/generation_sqlite_readback_owner_v9/owner.hepta": [
+      {
+        "functions": [
+          "gr8_readback",
+          "gr8_shape",
+          "gr8_run",
+          "gr8_execute",
+          "gr8_history_fold",
+          "gr8_check_row",
+          "gr8_find",
+          "gr8_project",
+          "gr8_spans",
+          "gr8_validate_spans",
+          "gr8_field_size",
+          "gr8_charge",
+          "gr8_packet"
+        ],
+        "source": "platform/generation_sqlite_readback_v8/core.hepta"
+      },
+      {
+        "functions": [
+          "gr8_row"
+        ],
+        "source": "platform/generation_sqlite_readback_v8/row_binding.hepta"
+      },
+      {
+        "functions": [
+          "gpo_replay",
+          "gpo_replay_error",
+          "gpo_select",
+          "gpo_project",
+          "gpo_retain",
+          "gpo_equal",
+          "gpo_put32"
+        ],
+        "source": "platform/generation_sqlite_owner_v2/owner.hepta"
+      },
+      {
+        "functions": [
+          "gpo_dispatch"
+        ],
+        "source": "platform/generation_sqlite_owner_v2/dispatch_binding.hepta"
+      },
+      {
+        "functions": [
+          "grd_shape",
+          "grd_payment_identity",
+          "grd_result_size",
+          "grd_projection_size",
+          "grd_apply",
+          "grd_project",
+          "grd_project_prepare",
+          "grd_project_intent",
+          "grd_project_local",
+          "grd_project_rich",
+          "grd_project_payment",
+          "grd_publish"
+        ],
+        "source": "src/service_settlement/generation_replay_dispatch_v2.hepta"
+      },
+      {
+        "functions": [
+          "grp_prepare",
+          "grp_nonzero",
+          "grp_id_equal"
+        ],
+        "source": "src/service_settlement/generation_replay_prepare_v2.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "gev2_read_u32",
+          "gev2_prepare_id",
+          "gev2_span",
+          "gev2_validate"
+        ],
+        "source": "src/service_settlement/generation_event_codec_v2.hepta"
+      },
+      {
+        "functions": [
+          "grl_apply",
+          "grl_record",
+          "grl_equal",
+          "grl_no_controls",
+          "grl_read32",
+          "grl_put32"
+        ],
+        "source": "src/service_settlement/generation_replay_local_v2.hepta"
+      },
+      {
+        "functions": [
+          "gri_intent",
+          "gri_equal",
+          "gri_copy"
+        ],
+        "source": "src/service_settlement/generation_replay_intent_v2.hepta"
+      },
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "grv_verified"
+        ],
+        "source": "src/service_settlement/generation_replay_verified_v2.hepta"
+      },
+      {
+        "functions": [
+          "utf8"
+        ],
+        "source": "src/verification/closed_round.hepta"
+      },
+      {
+        "functions": [
+          "grs_settlement"
+        ],
+        "source": "src/service_settlement/generation_replay_settlement_v2.hepta"
+      },
+      {
+        "functions": [
+          "grpay_payment"
+        ],
+        "source": "src/service_settlement/generation_replay_payment_v2.hepta"
+      },
+      {
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy",
+          "cp_wout"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "r_digest_match"
+        ],
+        "source": "src/state_import/export_row_validate.hepta"
+      }
+    ]
+  },
+  "private_buffer_bytes": 1134404,
+  "schema": "trnm.physical-historical-readback-bindings.v9",
+  "sealed_v7_observer_reader": {
+    "hia/platform/generation_sqlite_owner_v7/observer_readback.py": {
+      "bytes": 9746,
+      "sha256": "05cfdb2ed9023b7ca5321e50ec7603aeee54359f58ef1639cc8b1f961f2794ed"
+    }
+  },
+  "sealed_v8_sources": {
+    "hia/platform/generation_sqlite_readback_v8/README.md": {
+      "bytes": 6951,
+      "sha256": "deabcb75a59940d64083de0e6708f5617dc8ed0eec737b75289ae8c30a8b511c"
+    },
+    "hia/platform/generation_sqlite_readback_v8/component-fragment.json": {
+      "bytes": 3903,
+      "sha256": "071bf0afccf113d75cb8ac77d9dc6c43da04709f5efee389d60a0a36d12da967"
+    },
+    "hia/platform/generation_sqlite_readback_v8/core.hepta": {
+      "bytes": 50665,
+      "sha256": "3331d2d60e601077d8d57074ab7bb9f21d6ffd54df6fadaced21d9c1af36598b"
+    },
+    "hia/platform/generation_sqlite_readback_v8/frozen-inputs.json": {
+      "bytes": 6371,
+      "sha256": "7eb2540ffdc0d613d4a3486eb2768651db03873ee359829d6c43faf07139ca29"
+    },
+    "hia/platform/generation_sqlite_readback_v8/qualify.py": {
+      "bytes": 20403,
+      "sha256": "57a9b747d3669cb6f065ec2c330d56635e77a81712496447124b6b264b48d5f6"
+    },
+    "hia/platform/generation_sqlite_readback_v8/row_binding.hepta": {
+      "bytes": 5568,
+      "sha256": "5a84bf353a4b21423a7e8870faaf0f201508a768a760e49964d955f0262c8392"
+    },
+    "hia/platform/generation_sqlite_readback_v8/wire.py": {
+      "bytes": 4964,
+      "sha256": "860bdc488017e109a6648c788cfbe58289f2b7ed0e22a3736a24ce9012df45be"
+    },
+    "hia/tests/rust_generation_sqlite_readback_v8_reference.rs": {
+      "bytes": 6511,
+      "sha256": "34f5160e57087b10c080e9052453ddd56aa2a5239a5051e69b9654991c23d813"
+    },
+    "hia/tests/test_settlement_generation_sqlite_readback_v8.py": {
+      "bytes": 1869,
+      "sha256": "9dce893de93a8f38b3f870db2c573c35a41916b3bfb07e203f0e72da340d6254"
+    }
+  },
+  "snapshot_invocation_limit": 196640,
+  "source_commit": "889c57071fff1c1a124d4aa51583f34b6496cf4d"
+}

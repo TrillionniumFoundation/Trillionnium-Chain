@@ -833,6 +833,53 @@
         "hia/platform/generation_sqlite_owner_v7/qualify.py",
         "hia/tests/test_settlement_generation_sqlite_owner_v7.py"
       ]
+    },
+    {
+      "id": "platform/generation-sqlite-readback-v8",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive bounded historical readback value core written in HIA. Fourteen core functions and an exact renamed original journal-row binding capture a raw snapshot, validate original row framing, sequence/hash and full Borsh semantic history without proposing an event, retain the six optional payload spans from the same captured history, and publish all nine original public fields. Resource priority preserves measured zero and uncapped overrun, unknown reservations and cancellation costs; historical payment retains its own anchor. The original replay/hash functions and Rust sources remain frozen. Actual pinned Selfhost and Direct execute eighteen normal histories, thirty-six native calls, against fresh original public NativeGenerationStoreV2 readback, eighteen idempotent public replay checks and one public payment reobservation; native outputs are obtained before original field bodies. The complete private GRQ8/GRB8 byte protocol is not the Rust public struct ABI. Physical SQLite snapshot ownership is qualified separately by the v9 composition. Live recovery authority, full API/Node integration, complete capacity and failure semantics, budgets, other targets, production activation and Rust retirement remain open.",
+      "sources": [
+        "hia/platform/generation_sqlite_readback_v8/core.hepta",
+        "hia/platform/generation_sqlite_readback_v8/row_binding.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_readback_v8/component-fragment.json",
+        "hia/platform/generation_sqlite_readback_v8/frozen-inputs.json",
+        "hia/platform/generation_sqlite_readback_v8/wire.py",
+        "hia/platform/generation_sqlite_readback_v8/qualify.py",
+        "hia/tests/rust_generation_sqlite_readback_v8_reference.rs",
+        "hia/tests/test_settlement_generation_sqlite_readback_v8.py"
+      ]
+    },
+    {
+      "id": "platform/generation-sqlite-readback-owner-v9",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive Linux x86-64 physical historical-readback owner composes the unchanged read-only fenced SQLite snapshot with the sealed v8 full-history HIA core. A real HIA coordinator captures journal/configuration/query/path pins, obtains the actual closed snapshot, constructs the GRQ8 allocation internally, validates the returned journal/count/root/query packet, erases its added allocations and retains the result privately. The hand-authored SysV carrier is emitted by actual Direct or pinned Selfhost HIA execution and is byte-equal to an independent assembler object; complete linked text and every direct private/libc relocation are read back. The exact 1,134,404-byte allocation, 196,640-call readonly continuation budget, original opcode/width contracts, full-width ABI checks, actual provider reset/free, failure/unknown no-publication behavior and full private wipe are retained. Caller output is published only after actual CLOSE and successful provider reset followed by free. Four fresh normal configurations with a fresh original provider pass 76 native calls: 18 normal histories per profile plus a complete valid history with an absent ID. All nine original Rust public readback fields, Unicode/opaque payloads, original public replay and reobservation, measured/unknown resource priority, historical payment anchors, actual final CLOSE, absence of fixture descriptors after return and identical Direct/Selfhost provider streams are observed. Unknown 108 follows the same complete physical-history response stream and leaves all external output unchanged; the original public API actually reports GENERATION_UNKNOWN. This closes a bounded physical historical-readback composition through a private GRP9/GRB8 byte ABI. It does not replace the Rust public GenerationReadbackV2 ABI or implement readback_current, recovery authority, public make/Replay closure, external callbacks, full capacities, allocation/panic equivalence, failure/interruption/power-loss qualification, service budgets, other targets, Node integration, production activation or Rust retirement. SQLite, libc, the frozen provider and the test-only observer remain dependencies; handwritten carrier ISA semantics are not claimed as a general high-level HIA FFI.",
+      "sources": [
+        "hia/platform/generation_sqlite_readback_owner_v9/owner.hepta",
+        "hia/platform/generation_sqlite_readback_owner_v9/carrier_emitter.hepta",
+        "hia/platform/generation_sqlite_readback_owner_v9/carrier_observed_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_readback_owner_v9/api.h",
+        "hia/platform/generation_sqlite_readback_owner_v9/wire.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/carrier_linux_x64.S",
+        "hia/platform/generation_sqlite_readback_owner_v9/authoring/generate_owner.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/authoring/generate_carrier.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/binding.json",
+        "hia/platform/generation_sqlite_readback_owner_v9/binding.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/build.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/emission.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/emit_host.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/link_readback.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/fixture_host.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/qualify.py",
+        "hia/platform/generation_sqlite_readback_owner_v9/layout.json",
+        "hia/platform/generation_sqlite_readback_owner_v9/component-fragment.json",
+        "hia/tests/test_settlement_generation_sqlite_readback_owner_v9.py"
+      ]
     }
   ],
   "whole_chain_native": false,

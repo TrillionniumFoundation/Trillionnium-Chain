@@ -1,0 +1,36 @@
+{
+  "changed_evidence_files": [],
+  "ci_entrypoint_source_delta": {
+    "actual_result": {
+      "bytes": 116001,
+      "sha256": "cf34ca2be2d5b669788cef82b0fec8f6fb0028e3fc7f1755c32ab2d1d932f8b5"
+    },
+    "core_hia_changed": false,
+    "default_runner_evidence_path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8",
+    "files": {
+      "hia/tests/test_settlement_generation_sqlite_readback_v8.py": {
+        "after": {
+          "bytes": 1869,
+          "sha256": "9dce893de93a8f38b3f870db2c573c35a41916b3bfb07e203f0e72da340d6254"
+        },
+        "before": {
+          "bytes": 1689,
+          "sha256": "f3a9cb5866ee3a405c2144a97a47fc42f007b6e666fb9c776f3ecae70b9690d1"
+        },
+        "purpose": "CI evidence retention directory selection only"
+      }
+    },
+    "original_comparator_or_budget_changed": false,
+    "original_sealed_archives_unchanged": true,
+    "role": "v8",
+    "schema": "trnm.ci-default-retention-source-delta.v1",
+    "source_interval_verified": true,
+    "special_evidence_env_set": false
+  },
+  "evidence_bytes_changed": false,
+  "native_gate_rerun_for_packaging": false,
+  "original_v9_archive_unchanged": null,
+  "role": "v8",
+  "runtime_source_changed_by_packaging": false,
+  "schema": "trnm.ci-default-retention-git-ready-repack.v1"
+}

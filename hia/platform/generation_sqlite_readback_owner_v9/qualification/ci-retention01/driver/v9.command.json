@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_settlement_generation_sqlite_readback_owner_v9"
+  ],
+  "evidence": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-owner-v9",
+  "native_calls": 76,
+  "receipt": {
+    "bytes": 455298,
+    "sha256": "cf18d444a2b9f8f25f37fd64a32571a5a33b3b96a25a2b4ccda6c21d1c732e32"
+  },
+  "returncode": 0,
+  "role": "v9",
+  "special_evidence_env_set": false,
+  "status": "NORMAL_PHYSICAL_READBACK_PASS"
+}

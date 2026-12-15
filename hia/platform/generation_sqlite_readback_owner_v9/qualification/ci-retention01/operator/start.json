@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-\"\n    ],\n    \"created_unix_ms\": 1797332617686,\n    \"cwd\": \"/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7\",\n    \"env_keys\": [\n      \"CARGO_BUILD_JOBS\",\n      \"CARGO_HOME\",\n      \"CARGO_NET_OFFLINE\",\n      \"HIA_NATIVE_COMPILER\",\n      \"HIA_NATIVE_COMPILER_SHA256\",\n      \"HIA_TOOLCHAIN_ROOT\",\n      \"LC_ALL\",\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\",\n      \"TMPDIR\",\n      \"TRNM_HIA_CARGO\",\n      \"TRNM_HIA_RUSTC\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"ai395\",\n    \"id\": \"1a2795f49d6-10ced-1d301\",\n    \"idempotency_key\": \"trnm-8163ac-v8-v9-ci-default-retention-001\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2795f49d6-10ced-1d301\",\n    \"request_digest\": \"19ee00bf08fc735aa5b1cf911b76a5b13ab5a475c8d5d1294441471455555ad9\",\n    \"request_fingerprint\": 1868431715894850394,\n    \"ssh_target\": \"ai395-lan\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2795f49d6-10ced-1d301\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2795f49d6-10ced-1d301\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

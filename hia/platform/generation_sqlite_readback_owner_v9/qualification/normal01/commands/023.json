@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01/m12-readback-owner-v9-data/original-public-readback",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01/m12-readback-owner-v9-data/cases/unknown-full-reservation.sqlite",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01/m12-readback-owner-v9-data/configuration.borsh",
+    "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.0015210630372166634,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "commands/023.stderr.raw",
+  "stdout": {
+    "bytes": 758,
+    "sha256": "01616280502da42ea64c04d974db7e066bf2637ff337a3328e1b15c57fa270b2"
+  },
+  "stdout_path": "commands/023.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

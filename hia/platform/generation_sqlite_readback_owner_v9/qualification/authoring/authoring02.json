@@ -1,0 +1,57 @@
+{
+  "authoring": {
+    "authoring_inputs": {
+      "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/owner.hepta": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42",
+      "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e",
+      "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/control_plane/core.hepta": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8",
+      "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+      "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_event_codec_v2.hepta": "8720dcc42a5146070357ee5c47d79043ae8872963994d65b29c22cd2b9bb6ce0"
+    },
+    "functions": 9,
+    "mode": "write",
+    "owner_sha256": "9d2c83073847d40791aef81f204db1643ef87dd3b6bef34c62dff645ceb52cb3"
+  },
+  "earlier_authoring_failure_retained": true,
+  "files": {
+    "hia/platform/generation_sqlite_readback_owner_v9/README.md": {
+      "bytes": 2731,
+      "sha256": "b4cdcdebeba4c9f6f8d79aebe2802014c2f7cb2b5f5121085860f9b7e75467f9"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/api.h": {
+      "bytes": 887,
+      "sha256": "715f5e78340a01312b2b71626a6f46d746c68454c6b8a3b8e2673ed02aafda2c"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/authoring/generate_owner.py": {
+      "bytes": 8599,
+      "sha256": "8c3bf06d9f606866667320cd9b21c2f2e0c59ef7d59c2cdec6fb10b2209b331c"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/carrier_linux_x64.S": {
+      "bytes": 7306,
+      "sha256": "720435abc3d006d710d34d315fbb03ce518a30ac3173b7ead3e0cdd03336953f"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/component-fragment.json": {
+      "bytes": 3703,
+      "sha256": "69717b5427570173fad62b9983758227cdfa7c8a5d49914eccdcf46b798e6c93"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/exports.map": {
+      "bytes": 65,
+      "sha256": "6d90686466d724bb597f80c87e441679fa1089a1efd835ac158724140610debe"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/layout.json": {
+      "bytes": 971,
+      "sha256": "e8fe1ab5657e5adc722a540e67680fbef9adcc0844ef47131eda64142ef4d452"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/owner.hepta": {
+      "bytes": 24731,
+      "sha256": "9d2c83073847d40791aef81f204db1643ef87dd3b6bef34c62dff645ceb52cb3"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/wire.py": {
+      "bytes": 957,
+      "sha256": "25fd779d6016767c04c66912a5714cdf33031112354352a05e56eeef5366a875"
+    }
+  },
+  "frozen_source_unchanged": true,
+  "output": "/var/tmp/trnm-hia-8163ac.7orqat23/v9-source/hia/platform/generation_sqlite_readback_owner_v9",
+  "preflight": 0,
+  "state": "AUTHORING_GENERATED_NOT_NATIVE_VERIFIED"
+}

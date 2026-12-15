@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-owner-v9/m12-readback-owner-v9-data/original-public-readback",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-owner-v9/m12-readback-owner-v9-data/cases/original-public-journal-2.sqlite",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-owner-v9/m12-readback-owner-v9-data/configuration.borsh",
+    "d67de05b5574af77597df547cd470ccb54e41284379afc30d1ea6c41eaae3f4e",
+    "--repeat-public"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.0027707768604159355,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "commands/010.stderr.raw",
+  "stdout": {
+    "bytes": 959,
+    "sha256": "da31f4e6e8e50f8c7e55584ef755d568d80994bb0f691f3b5c92261e899228c5"
+  },
+  "stdout_path": "commands/010.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

@@ -1,8 +1,8 @@
 {
   "files": {
     "README.md": {
-      "bytes": 12513,
-      "sha256": "5839ef6a40c2ee4c6c6d3d216658fc747c50bc19c463f961a350b51387ab1be7"
+      "bytes": 14886,
+      "sha256": "e3f307bc424468a136c01a3a491bfbcfd8cf4c8278845757378480703094ee74"
     },
     "formatting-attempt.json": {
       "bytes": 1102,
@@ -23,6 +23,10 @@
     "integration-721950c9.tar.xz": {
       "bytes": 15420,
       "sha256": "6a4a7cf857b14ad86aa0dfcc0bdf2b003e4e4c0483c8a8b569857fe722339007"
+    },
+    "integration-844531f9.tar.xz": {
+      "bytes": 8916,
+      "sha256": "c7e1f3369661060c8cab952cae35c00c8412f6595b0a78d9dad7fe1ab2afc729"
     },
     "integration-90d7679.tar.xz": {
       "bytes": 16284,
@@ -76,6 +80,14 @@
       "bytes": 9526,
       "sha256": "f7d913c658024ce4e07853dd1e773bf235670eabccd0fd3a7a558139a9221e4c"
     },
+    "publication-844531f9-push.stderr.xz": {
+      "bytes": 248,
+      "sha256": "a347863f1e094d386d7ea8a7eb43f7118c4692dfab36480766a9faa9f3815001"
+    },
+    "publication-844531f9.json": {
+      "bytes": 12964,
+      "sha256": "b72f618a83532523dcd73cb8c3c3a46bc8af2a13c60946b1e499586c0e75c4c0"
+    },
     "publication-889c570-push.stderr.xz": {
       "bytes": 248,
       "sha256": "a347863f1e094d386d7ea8a7eb43f7118c4692dfab36480766a9faa9f3815001"
@@ -104,6 +116,10 @@
       "bytes": 232092,
       "sha256": "eac4e5d3956ac07b0ee422a0c8e9b7acd01c1daa919ceb1d7c0c6bcaefd61212"
     },
+    "source-controls-844531f9.tar.xz": {
+      "bytes": 234720,
+      "sha256": "01b7a01e59b4a9f9335962eb3483ee98b37e0954d540f02afa6bfd2095d6930f"
+    },
     "source-controls-889c570.tar.xz": {
       "bytes": 231740,
       "sha256": "8a5b1e6b65e5e37fdc69a33d5cd5671feb454c3e437d5eea9c49e8426de3fbb4"
@@ -127,6 +143,38 @@
     "sqlite-v7-source-transfer.json": {
       "bytes": 130526,
       "sha256": "89eef5d048b2706b4a7f203e756ba9e9a4e0b9eda1515f27d977572385f78305"
+    },
+    "sqlite-v8-ci-repack-index.json": {
+      "bytes": 1347,
+      "sha256": "3132806f537602c57690e89e4695a8a849461e90605d67fc445c0128058de287"
+    },
+    "sqlite-v8-ci-roster.json": {
+      "bytes": 52046,
+      "sha256": "77f03d0fca1e107282146bf62241caabe1b7f635f96a202e6f9d942b2fa1b784"
+    },
+    "sqlite-v8-ci-source-delta.json": {
+      "bytes": 982,
+      "sha256": "f926152d473ce2605d39b87e04b462946c60181b4c483dcbe23c2efff8f0cc19"
+    },
+    "sqlite-v8-v9-source-transfer.json": {
+      "bytes": 3523,
+      "sha256": "9ce184b8cf5acaa4d43fdc13f10fadb40fbe33b85b7b3ae96231a03bf7a26fb6"
+    },
+    "sqlite-v9-ci-repack-index.json": {
+      "bytes": 50711,
+      "sha256": "8e8f7cb720741d1ef973a80f02e263b5d12358b3f738fae8d77cc44b2db819dd"
+    },
+    "sqlite-v9-ci-roster.json": {
+      "bytes": 343181,
+      "sha256": "44aa6a23989b316d2b8de0e23c76422eb87abf99366b5e31e65390acafc47337"
+    },
+    "sqlite-v9-ci-source-delta.json": {
+      "bytes": 2014,
+      "sha256": "64519eeaa6df29941e9de7424461d5e003e0e50b55bf3ca4cbae388dd04c9de7"
+    },
+    "transport-844531f9.json": {
+      "bytes": 20597,
+      "sha256": "d21eceee4c7343f14342dd0cb40c0c5f27ef025d83aea509f6b5a0b29634cffe"
     },
     "transport-90d7679.json": {
       "bytes": 25930,

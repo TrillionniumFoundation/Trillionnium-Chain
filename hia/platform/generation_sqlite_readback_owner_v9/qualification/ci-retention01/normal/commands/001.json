@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "HEAD",
+    "HEAD^{tree}"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.0028178924694657326,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "commands/001.stderr.raw",
+  "stdout": {
+    "bytes": 82,
+    "sha256": "e7a6d3e087f8ca1b3226634c2e1e62b681612fe757f0d98508e18c0275e1ed9c"
+  },
+  "stdout_path": "commands/001.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 60
+}

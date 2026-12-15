@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01/m12-readback-owner-v9-data/original-public-readback",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01/m12-readback-owner-v9-data/cases/historical-payment-keeps-event-anchor.sqlite",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01/m12-readback-owner-v9-data/configuration.borsh",
+    "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 1,
+  "seconds": 0.0018335208296775818,
+  "stderr": {
+    "bytes": 89,
+    "sha256": "158bc41d37874fb432d86e332076c310991ce9be5fecae9309039c11221d59c0"
+  },
+  "stderr_path": "original-public-unknown.stderr.raw",
+  "stdin": null,
+  "stdin_path": null,
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout_path": "original-public-unknown.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 30
+}
