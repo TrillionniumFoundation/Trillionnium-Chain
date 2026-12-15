@@ -1,0 +1,32 @@
+[
+  {
+    "attempt": 1,
+    "source_sha256": "9f32e0c3594c8eec135c3f4575e802fa44f6042bb208548bb42e821be9171e2b",
+    "status": "FAILED",
+    "error_type": "CalledProcessError",
+    "error": "Command '['/proc/self/fd/3']' returned non-zero exit status 2.",
+    "stderr": "",
+    "wall_seconds": 0.21091792500010342
+  },
+  {
+    "attempt": 2,
+    "source_sha256": "396db997536ab629f1def8faa6f788df72bcf55c0146180f6bb28e0e6a4e28f1",
+    "change": "explicit mutbuf read helper, no implicit mutbuf-to-readbuf call",
+    "status": "PASS",
+    "build": {
+      "backend": "pinned-native-selfhost",
+      "compiler_wire_sha256": "13e68526c76a9d1a60aa2680ff3a1a3432cc05b6df77064648cae7cf6c7afc53",
+      "core_sha256": "7e181ff757f8e8499fb245ee59f1c98f462b912b8e7a7c4fb628326104a53220",
+      "object_sha256": "badffb6aa6fbfdacf063aa9aa4e133f1770cd489d03358d6d0157a06dd8c2ee7",
+      "artifact_sha256": "8e56334c91bfc7d5ae16d144c2186611d19cd841b11c9b3c93dea993a10d5763",
+      "artifact_bytes": 29544,
+      "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "python_emitter_used": false,
+      "fallback_used": false
+    },
+    "library": "/tmp/chain-5f90-qrr1/expanded-build-2/residual.so",
+    "whole_kernel_executed": false,
+    "wall_seconds": 0.4457478530002845
+  }
+]
