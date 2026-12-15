@@ -1,3 +1,33 @@
+# 2026-12-15 — HIA current-readback v11 integration and exact-H unsigned qualification
+
+## Implemented in this checkpoint
+
+The additive `generation_sqlite_readback_current_v11` owner moves the current-readback coordinator into two HIA sources (26 functions). The native owner reads and closes a complete physical SQLite snapshot, folds the original full journal, derives the original SHA-512 recovery context/checkpoint, compares the authenticated Witness Current checkpoint, obtains and closes a second independent complete snapshot, checks its checkpoint, and projects all nine original Borsh fields. The owner retains its private quarantine state across calls. Its emitted Linux x86-64 carrier manages the concrete provider and callback lifetimes; the authenticated client, ML-DSA implementation, witness service, authority provisioning and original V3 construction remain explicit Rust boundaries.
+
+The source package contains 21 new files. The component graph receives one include entry; all 689 earlier entries retain their original values and layout. One foundation is appended. The inventory becomes 558 source units, 208 foundations and 1,035 HIA files, with 26 Rust packages, zero retired packages and all nine retirement gates still open. The original partition and both workflow files remain byte-identical.
+
+## Actual v11 source qualification, and the next exact-commit gate
+
+Durable job `1a27994e5bd-10ced-1d56f` completed the original unittest with one test, no skips, in 85.884 seconds. Selfhost and Direct each executed seven calls. The combined execution records 14 native current reads, 56 HIA coordinator stages, 900 actual readonly leaf calls, four owner constructors, 28 separately closed snapshots, 14 real Witness Current callbacks and seven independent original public current-readback comparisons. All nine Borsh fields matched. Prepared, repeat, append, cancel, cold, valid unknown and known-after-unknown were exercised; valid unknown did not quarantine the owner.
+
+The candidates completed before the independent original oracle. Each backend produced 16 actual signed service exchanges and the original oracle produced another 16, using real ML-DSA-65, UnixStream and DurableWitness. Both HIA backends emitted the same carrier object SHA-256 `cd1abd9ab6968597a027fbc684cf20714493934a9e1cbe00e760287b88991532`. All 1,908 observed source inputs remained unchanged. The full 22,027,740-byte archive is retained in the repository, including executable images, source intervals, SQL fixtures, states, signed frames and command receipts.
+
+That original execution used F (`29062d0a67869a9d524c595e898cb8d4748604a2`) plus the staged v11 sources. The integration revalidates every non-graph observation and proves that the only independent graph extension is the two previously published v10 entries. It does not relabel F's execution as a run of the new commit. After committing this integration, run the original 88 source controls and the original v11 unittest on the exact clean new commit, followed by original pre-push admission before publication.
+
+## Completed exact-H unsigned gate
+
+H (`c7e2f81f332cc40c4294729cb1529bc71ab85b97`) was normally pushed at 2026-12-15T12:00:32.393789Z and independently reread from GitHub with tree `a92e63a3ec611f72bd8cb32bf350de73129db7f7`. Its original 88 source controls and original pre-push admission passed.
+
+The separate exact-H unsigned v2 job `1a2798ebae3-10ced-1d515` completed successfully in 123.123 seconds. It executed all 55 unfiltered original crate unit tests, the original zero-test doctest invocation, and all 12 normal differential cases. Selfhost covered all 12; Direct covered the five cases within the original buffer budget, with seven explicitly outside that original Direct capacity. All 13 stages and nine final interval checks passed. The genuine H producer, pinned HIA donor and original Rust source domain remained separately checked throughout. The historical G01 test-list failure and the one-argument list-format fix remain preserved.
+
+The 7,875,426-byte H audit archive is included here with the complete 2,983-file path/size/hash index. The 148,146,146-byte full output archive remains at the recorded ai395 path with SHA-256 `cfd2fa606d1c715a876bea1f44dd972133d37d63c5b10017c7e6555ca08e98d4`. This is an actual local exact-H qualification, not a claim that a queued hosted workflow has passed.
+
+## Continuing implementation
+
+Complete the native v12 Prepare/Replay SQLite transaction owner and the Worker qualification that preserves the historical donor while admitting an extended producer graph. Constructor replacement, the remaining retained owners, broad error equivalence, production activation and the nine repository retirement gates require their own implementation and evidence. Original source intervals and prior checkpoints below remain intact.
+
+---
+
 ## 2026-12-15 — Prepare/Replay 精确提交实测与 unsigned 完整资格入口修复
 
 本检查点保持 HIA 全量重写目标。已正常发布的第七批是

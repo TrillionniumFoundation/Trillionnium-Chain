@@ -102,3 +102,31 @@ the same binary preserves all 55 names and includes the count. The correction
 changes only that format argument. It does not turn either listing or the
 reference build into an executed unit suite. The next exact committed full
 qualification must run the entire original suite and normal differential.
+
+## Current-readback v11 and the completed H unsigned gate
+
+`current-v11-source-draft04.zip` is the exact 21-file source package.
+`current-v11-normal01-complete.zip` retains the full normal execution:
+14 native current reads, 56 coordinator stages, 900 real readonly leaf calls,
+28 separately closed snapshots and seven independent original public API
+comparisons, with all nine original fields checked. Both backends used actual
+authenticated Current calls through ML-DSA-65, UnixStream and DurableWitness.
+The original unittest passed in 85.884 seconds without skips. The archive
+contains every actual image as well as the original result and source interval.
+
+`current-v11-source-transfer.json` binds those source observations to this
+integration while explicitly recording the two independent v10 graph additions.
+The prior execution remains attributed to F plus staged v11 sources. A fresh
+exact-commit run is required before publishing this integration. The original
+V3 constructor, authenticated client, witness service and other retained Rust
+boundaries are not retired by this checkpoint.
+
+`publication-c7e2f81f.json`, its transport record and the source-control archive
+retain the eighth normal push and independent GitHub readback. The exact-H
+unsigned job passed all 55 original unfiltered unit tests, the original doctest
+invocation and all 12 normal differential cases in 123.123 seconds; Direct
+executed the five cases within its unchanged budget. All nine final source,
+tool, registry, image and environment checks passed. The H audit ZIP retains
+210 selected raw files and the complete 2,983-file identity index; its JSON
+records the full 148,146,146-byte remote archive. The original G01 failure is
+still retained. These local exact-H results do not assert a hosted CI pass.
