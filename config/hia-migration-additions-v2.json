@@ -698,6 +698,22 @@
         "hia/platform/pq_release_bundle_v1/run_reference.py",
         "hia/platform/pq_release_bundle_v1/compare_normal.py"
       ]
+    },
+    {
+      "id": "crypto/ml-dsa65-prepared-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Private ML-DSA-65 HIA key preparation retains tr, A_hat and t1_2d_hat in one immutable 36992-byte cache; the 32768-byte signature workspace consumes the cache without repeating the original key expansion. Sources preserve the locked original ML-DSA contract and existing root capacity. Actual Selfhost and Direct normal executions each prepared 12 root-scoped slots once and compared 28 cached signature calls with 28 unchanged native verifier calls across two reuse passes, retaining every input, guard and cache observation. A separate data-only comparison binds 48 cached release calls across both backends to seven captured complete original Rust API messages and their 12 signature inputs. Original rotation message bytes were not captured. This primitive runner did not execute original Rust or integrate a release owner. Owner lifecycle and rotation prepared-work equivalence, complete invalid-value-domain and allocation/unwind parity, service budgets, cross-target execution, whole-node integration and retirement remain unaccepted.",
+      "sources": [
+        "hia/src/crypto/ml_dsa65_prepared_key_v1.hepta",
+        "hia/src/crypto/ml_dsa65_cached_verify_v1.hepta"
+      ],
+      "tests": [
+        "hia/tools/generate_ml_dsa65_prepared_v1.py",
+        "hia/platform/pq_release_bundle_prepared_v1/cache-source-binding.json",
+        "hia/platform/pq_release_bundle_prepared_v1/build_cache.py",
+        "hia/platform/pq_release_bundle_prepared_v1/observe_cache_normal.py"
+      ]
     }
   ],
   "whole_chain_native": false,
