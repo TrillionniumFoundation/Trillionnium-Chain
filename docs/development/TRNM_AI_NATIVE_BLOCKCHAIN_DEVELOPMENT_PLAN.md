@@ -1,3 +1,28 @@
+**Observable-trajectory learning and exact Cell-head updates, 2026-12-14 America/New_York — research components:**
+
+Audit main at `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88` separately from the
+HIA candidate `f11f84e83efb62e46dd8e1b23fc58fb041af00ec`. The
+[trajectory-learning qualification](../../qualification/trajectory-useful-learning/README.md)
+adds a paired independent-group statistical reference with candidate reservation
+before challenge disclosure, persistent-owner transition requirements, adaptive
+trial budgets, complete resource caps, NoUpdate and distinct aborted executions.
+Its 16 semantic tests use synthetic observations; it is not connected to native
+admission, rewards or fork choice. Existing owners retain persistence and adoption.
+
+The [repository audit](../../qualification/trajectory-useful-learning/REPOSITORY_AUDIT.md)
+records all 26 retained package boundaries and distinguishes integer work
+verification from independently useful learning. The
+[executed HIA bridge](../../qualification/trajectory-useful-learning/HIA_BRIDGE.md)
+compiles the original pinned QRR1 source through the native selfhost compiler and
+checks 14 controls against the actual Rust ridge-head fitter from Hepta research
+commit `7dee9418224912a24ff58d72a4db208eedad9b9c`. All eight fitted Q72 coordinate
+residuals agree exactly. A truthful large nonzero residual passes arithmetic
+verification, while a false zero declaration rejects; small residual and heldout
+utility require their own criteria. This first bridge covers three features plus
+bias, not the general 64-feature statistics contract. Complete candidate identity,
+independent fresh evaluation, lifetime budgets across plans, authorization,
+nonduplicated contribution, production learner/owner assembly and actual release
+remain separate system requirements. No production or public-payment flag changes.
 
 **PoN and learning-outcome composition, 2026-11-11 America/New_York — HOLD:**
 
