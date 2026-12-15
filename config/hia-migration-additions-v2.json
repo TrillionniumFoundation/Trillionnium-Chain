@@ -961,6 +961,34 @@
         "hia/tests/rust_generation_sqlite_prepare_owner_v12_reference.rs",
         "hia/tests/test_settlement_generation_sqlite_prepare_owner_v12.py"
       ]
+    },
+    {
+      "id": "service-settlement/generation-witness-current-v13",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive persistent native HIA owner for original WitnessClient::current with original=None and no CAS: original exact request/reply domains and framing, actual entropy/sign+selfverify/UnixStream/verify effects, unchanged real 250 ms deadline, full checkpoint validation and monotonic last_verified, post-transport unavailable latch, and retirement before publication. Real canonical binding/SPKI admission, independently pinned authority, crypto, transport and DurableWitness remain Rust. Normal independent original public Current and complete durable-state comparison only. Advance, inherited deadlines, CAS matching-late receipts, v11 callback composition, original constructor replacement, all errors, rollback qualification, independent deployment administration and production activation remain open.",
+      "sources": [
+        "hia/platform/generation_witness_current_v13/owner.hepta",
+        "hia/platform/generation_witness_current_v13/carrier_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_witness_current_v13/qualify.py",
+        "hia/platform/generation_witness_current_v13/binding.py",
+        "hia/platform/generation_witness_current_v13/frozen-inputs.json",
+        "hia/platform/generation_witness_current_v13/build.py",
+        "hia/platform/generation_witness_current_v13/emission.py",
+        "hia/platform/generation_witness_current_v13/emit_host.py",
+        "hia/platform/generation_witness_current_v13/link_readback.py",
+        "hia/platform/generation_witness_current_v13/api.h",
+        "hia/platform/generation_witness_current_v13/carrier_linux_x64.S",
+        "hia/platform/generation_witness_current_v13/exports.map",
+        "hia/platform/generation_witness_current_v13/component-fragment.json",
+        "hia/platform/generation_witness_current_v13/authoring/current.dsl.py",
+        "hia/platform/generation_witness_current_v13/authoring/generate_owner.py",
+        "hia/platform/generation_witness_current_v13/authoring/generate_carrier.py",
+        "hia/tests/rust_generation_witness_current_v13_reference.rs",
+        "hia/tests/test_settlement_generation_witness_current_v13.py"
+      ]
     }
   ],
   "whole_chain_native": false,
