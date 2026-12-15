@@ -1,0 +1,86 @@
+{
+  "cold_historical_cas_retry_accepted": false,
+  "count_only_correspondence_used": false,
+  "full_constructor_errors": false,
+  "historical_results_relabelled": false,
+  "inherited_deadline": false,
+  "late_receipt": false,
+  "mapped_scope": "complete original seven-case readback corpus and fourteen backend-specific V14 normal observations",
+  "matching_retry_cases": [
+    "append",
+    "cancel",
+    "prestop"
+  ],
+  "new_current_image_execution_required": true,
+  "new_durable_successor": false,
+  "original_mutation_or_creation_retired": false,
+  "original_v11_cases": [
+    "prepared",
+    "repeat",
+    "append",
+    "cancel",
+    "cold",
+    "unknown",
+    "known_after_unknown"
+  ],
+  "original_v14_cases": [
+    {
+      "backend": "selfhost",
+      "case": "prepared"
+    },
+    {
+      "backend": "selfhost",
+      "case": "repeat"
+    },
+    {
+      "backend": "selfhost",
+      "case": "append"
+    },
+    {
+      "backend": "selfhost",
+      "case": "cancel"
+    },
+    {
+      "backend": "selfhost",
+      "case": "cold"
+    },
+    {
+      "backend": "selfhost",
+      "case": "unknown"
+    },
+    {
+      "backend": "selfhost",
+      "case": "known_after_unknown"
+    },
+    {
+      "backend": "direct",
+      "case": "prepared"
+    },
+    {
+      "backend": "direct",
+      "case": "repeat"
+    },
+    {
+      "backend": "direct",
+      "case": "append"
+    },
+    {
+      "backend": "direct",
+      "case": "cancel"
+    },
+    {
+      "backend": "direct",
+      "case": "cold"
+    },
+    {
+      "backend": "direct",
+      "case": "unknown"
+    },
+    {
+      "backend": "direct",
+      "case": "known_after_unknown"
+    }
+  ],
+  "production_activation": false,
+  "schema": "trnm.generation-owned-witness-predecessor-normal-case-map.v18"
+}

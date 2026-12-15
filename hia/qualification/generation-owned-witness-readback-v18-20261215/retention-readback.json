@@ -1,0 +1,77 @@
+{
+  "actual_census": {
+    "actual_cold_witness_reopens": 3,
+    "actual_native_advance_calls": 6,
+    "actual_native_clock_calls": 98,
+    "actual_native_crypto_effects": 52,
+    "actual_native_current_calls": 20,
+    "actual_native_owner_context_closes": 4,
+    "actual_native_physical_callback_calls": 150,
+    "actual_native_readback_calls": 14,
+    "actual_native_readback_hia_calls": 56,
+    "actual_native_witness_hia_calls": 228,
+    "actual_original_advance_comparison_calls": 6,
+    "actual_original_current_comparison_calls": 12,
+    "actual_original_public_readback_calls": 7,
+    "actual_service_exchanges": 78
+  },
+  "actual_images": {
+    "direct": {
+      "bytes": 3804632,
+      "sha256": "d92bc81ab0698a9868d29b2742a2a5ddb71a145989387f9bd5b8a7a978f234f6"
+    },
+    "selfhost": {
+      "bytes": 3763576,
+      "sha256": "6bcf74e1982ab106a677814040bfd763d1152bf2784c398fa7b0598254a748a3"
+    }
+  },
+  "all_three_attempts_retained": true,
+  "archive": {
+    "bytes": 29624808,
+    "mode": 384,
+    "path": "/home/qq/work/trnm-hia-c010-v18-retention-01/retained-runs.tar.xz",
+    "sha256": "e5d26e2c3ffeab57365457b6c316a486f43c679712ea0ae2745306861a3b3a22"
+  },
+  "complete_archive_readback": true,
+  "complete_source_interval_unchanged": true,
+  "failed_attempts": {
+    "attempt01": {
+      "error": "CalledProcessError(1, ['/var/tmp/c010-v18-remote03-attempt01/qualification/original-reference/qualified-original-node-reference', '--native', '/var/tmp/c010-v18-remote03-attempt01/qualification/native-selfhost/generation-owned-witness-v18.so', '6bcf74e1982ab106a677814040bfd763d1152bf2784c398fa7b0598254a748a3', '/var/tmp/c010-v18-remote03-attempt01/qualification/normal-inputs', '/var/tmp/c010-v18-remote03-attempt01/qualification/selfhost-normal'], b'', b'Error: Custom { kind: Other, error: \"actual native normal result/input\" }\\n')",
+      "result": {
+        "bytes": 5149242,
+        "sha256": "7edaa3d5a2726dd31fff29235606f7b0c1a4131e7465033d12be5ecc1f87828d"
+      },
+      "status": "FAIL"
+    },
+    "attempt02": {
+      "error": "ValueError('Complete native GRB8 publication differs')",
+      "result": {
+        "bytes": 5148825,
+        "sha256": "47e934a8f0c8d7c2d9cafbd31e562539bcf61730fe8f7535b47995d9f48b68cd"
+      },
+      "status": "FAIL"
+    }
+  },
+  "file_count": 9814,
+  "fresh_native_calls": 0,
+  "manifest": {
+    "bytes": 2213440,
+    "sha256": "8a80504ada9a0bd34410d9630d946c47ba7713847f0bc001e6ea17a91f60ef1d"
+  },
+  "publication_parent_is_a_separate_later_commit": true,
+  "qualified_git": [
+    "44741f8fbd3315f1a2abdc567d715149cbdac898",
+    "a09c067f232d65725f62540f9a27dfdb67ad3504",
+    "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+  ],
+  "qualified_source_commit_matches_entire_worktree": false,
+  "qualified_source_count": 23,
+  "schema": "trnm.v18.complete-retention-readback.v1",
+  "seconds": 23.45694096572697,
+  "source_bytes": 768304137,
+  "status": "RETENTION_VERIFIED",
+  "successful_runtime_result": {
+    "bytes": 6521525,
+    "sha256": "f12cb48942bb335ced6cd89d731e6cd5cf5cb569ad247a855e112179461274e9"
+  }
+}

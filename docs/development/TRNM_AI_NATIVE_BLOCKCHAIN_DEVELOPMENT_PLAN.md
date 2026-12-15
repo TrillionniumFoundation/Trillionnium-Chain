@@ -1,3 +1,15 @@
+## 2026-12-15 — V18 owned Witness 与 SQLite readback 真实普通路径通过
+
+V18 attempt03 完整验证通过：两个新原生镜像实际完成14次readback、20次Current、6次有效服务生命周期内的matching CAS retry、52次同镜像原生加密操作，共78次真实服务交换。V11七个原始场景和V14十四个backend/case身份均逐项保留；四个owner真实析构回调的read、request、两个getter与close重入均返回busy107，保护区不变。证据位于 `hia/qualification/generation-owned-witness-readback-v18-20261215/`。
+
+运行producer为genuine447加显式V17/V18覆盖层，原始参考为独立clean447。发布集成以已发布e352为父，保留revision05全部23个源码文件并核对2,055个实际运行输入；不将这次运行重新标为e352精确提交的执行。原有88项源码控制保持原命令、原数量与原预算，独立检查发布输入。
+
+两次失败完整保留。attempt01的新observer错误要求冷重开后历史CAS retry成功；原始协议清除retry_from并拒绝该请求，因此只把第三个有效重试移到仍存活的warm owner，并在断言前保留公开返回值。attempt02的新checker混淆GRB8与WitnessPoint；修正使用未变更的原始publication解码器校验真实SQLite快照，Witness连续性仍独立检查。attempt03随后重新构建并执行全部镜像，没有把离线保留结果检查计作新调用。
+
+仍未闭合：完整构造失败资源回收、继承／迟到回执与错误路径等价、新durable successor原生创建、V12 owned SQLite prepare/mutation、原始Node写入与数据库创建退休、当前默认Node激活、独立生产权限管理及全链退休。历史冷重开CAS retry应按原协议拒绝，不将成功接受作为后续目标。原始实现、时限、场景清单、生产开关均未放宽。
+
+补充已核实的前驱公开CI：V17普通构造路径在精确提交0635dd3a的GitHub run49627515472/job152839287784成功，日志报告owned_constructor_normal_qualified=true。该事实不代表正在扩展的完整错误／时限路径已通过。
+
 ## 2026-12-15 — unsigned release V3 current/original source qualification
 
 The unsigned release qualification now preserves the complete original reference and adds a separately built current Rust crate. This closes the source-admission problem that would otherwise prevent qualifying a current producer after unrelated Rust integration changes. The V2 generator, builder, checker and original-source requirements remain byte-for-byte intact; the new V3 contract binds the actual current tree independently from the genuine original and HIA donor.
