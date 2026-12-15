@@ -1,3 +1,15 @@
+## 当前验收检查点 — 正常回归执行与历史分片兼容性修复（2026-12-15）
+
+第五批候选 `43e89841128c0a1f4db93e508c40a1c4ca0aa663` 的新 PQ 回归入口已实际执行 Selfhost／Direct，四项 unittest 全通过、0 skipped，用时 48.71 秒。未设置专用证据目录变量时，入口实际选择已有 `RUNNER_TEMP/hia-observations/pq-prepared-owner-v2`，原 uploader 可收集完整记录。两个 native image 的 SHA256 分别仍为 `ee3c685efd5d527871a3b83685221390aeeec104911d6a6f22e906e5aace2ec4` 与 `0cd4794f7cc00feb157868e425ad4f4bf1112941ee1f26ff0813ad13f6b337c5`。见 [实际正常执行与原始记录](../../hia/qualification/owner-carriers-20261215/README.md)。
+
+该候选的原 88 项检查中 86 项通过、2 项失败：把新模块加入全局 PQ 映射，使历史固定的 78 项方法并集增加四项。两个失败完整保留，候选当时未推送。本次恢复原 `component_partition.py` 完整字节，保留所有历史计划和固定名单；新模块通过原有 discovery 与默认规则进入现存 `general-b`，其四项方法仍须全部执行。工作流保持原 489,946 字节、原 490,000 字节上限和 20 分钟 job 限额。原测试、源码检查和原 Rust prerequisites 均保持原样。调整后重新执行原 88 项检查，实际结果独立登记。
+
+本次保留前一个候选作为本地父提交，使失败及修复均可追溯；发布动作以修复后通过检查的 head 为准。实际正常执行属于 `43e89841` 的完整来源区间；本次逐项重新核对其运行源码、构建输入与全部产物，文档和分片修复没有重编译或冒充新一次原生执行。下面的 1,602,603 字节历史计划完整保留。
+
+第一批 A 的两项完整托管资格失败也已 [读取原始 artifact 并核对](../../hia/qualification/owner-continuation-20261215/hosted-a-49502734411-failure-audit/README.md)：Worker 在冻结 source-family admission 处拒绝当前 `hia/components.json`；unsigned-release 在冻结 generator-check 处拒绝同一组件图。两个完整业务 suite 当次均未执行。原 checks、pin 和预算继续保留；新的完整资格必须在独立版本化来源合同及真实执行后才能登记。该记录不以已通过的局部正常域或其他历史 CI 结果代替失败。
+
+库存仍为 **558 kernels、204 native foundations、1026 HIA source files**；26 个 Rust 包保留，0 退役，九个项目门继续 OPEN。SQLite 历史 readback 核心、物理只读 owner 与真实 Node Prepare／Replay 的开发和验证分别继续推进。
+
 ## 当前验收检查点 — PQ 原生准备 owner 的双后端持续回归（2026-12-15）
 
 第四批提交 `90d7679ef03b09b810e04f5b1e547e1fe48c65ce` 已由 HeptaRuntime／ProfHepta 正常推送到 `feature/chain-hia-native`，独立 GitHub 回读确认 tree `ec00a9d102a522bf450a1e3d2b746f57c0e96a28` 及父提交。该精确提交的原 88 项检查通过，5,673 项源码来源前后相同；[发布及原始检查证据](../../hia/qualification/owner-carriers-20261215/README.md) 包含完整 source-controls、实际 pre-push、原 stderr、传输与不确定启动的核对记录。下面的 1,599,511 字节历史计划完整保留。

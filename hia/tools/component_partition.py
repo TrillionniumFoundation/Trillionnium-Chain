@@ -130,8 +130,7 @@ PQ_ROOT_GROUPS = (*SQLITE_COLD_NODE_GROUPS, *PQ_ROOT_RECEIVERS)
 PQ_ROOT_SCHEMA = "trnm.hia.component-test-partition.v23"
 PQ_ROOT_MODULES = {
     "pq-tuf": frozenset(("test_pq_content_checked", "test_pq_tuf", "test_pq_tuf_owner")),
-    "pq-release": frozenset(("test_pq_release_owner", "test_pq_release_transition",
-                             "test_pq_release_prepared_owner_v2")),
+    "pq-release": frozenset(("test_pq_release_owner", "test_pq_release_transition")),
     "root-v3": frozenset(("test_root_v3_owner", "test_root_v3_stream_readback",
                            "test_root_v3_revoke", "test_root_v3_policy")),
 }

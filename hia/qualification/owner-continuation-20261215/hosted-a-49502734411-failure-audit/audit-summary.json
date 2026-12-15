@@ -1,0 +1,397 @@
+{
+  "artifacts": [
+    {
+      "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/16861264551/zip",
+      "created_at": "2026-12-15T09:17:37Z",
+      "digest": "sha256:af226eb47559d0c96dfc76b53020a16d4b6d63f8b99394493bdef1847b3b5e20",
+      "expired": false,
+      "expires_at": "2026-12-29T09:17:36Z",
+      "id": 16861264551,
+      "name": "release-unsigned-full-v1-19e2d770576b0cd4fe9d9060b4a6493c88f92667-49502734411-1",
+      "size_in_bytes": 52444046,
+      "updated_at": "2026-12-15T09:17:37Z",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/16861264551",
+      "workflow_run": {
+        "head_branch": "feature/chain-hia-native",
+        "head_repository_id": 1323087357,
+        "head_sha": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+        "id": 49502734411,
+        "repository_id": 1323087357
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/16860374351/zip",
+      "created_at": "2026-12-15T09:15:38Z",
+      "digest": "sha256:ca712c992c532f180482e1cf0714a0b2dd5fc9b0e281807887ae798b82820420",
+      "expired": false,
+      "expires_at": "2026-12-29T09:15:36Z",
+      "id": 16860374351,
+      "name": "worker-persisted-v9-19e2d770576b0cd4fe9d9060b4a6493c88f92667-49502734411-1",
+      "size_in_bytes": 54968229,
+      "updated_at": "2026-12-15T09:15:38Z",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/16860374351",
+      "workflow_run": {
+        "head_branch": "feature/chain-hia-native",
+        "head_repository_id": 1323087357,
+        "head_sha": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+        "id": 49502734411,
+        "repository_id": 1323087357
+      }
+    }
+  ],
+  "audit_status": "READ_ONLY_AUDIT_COMPLETE_HOSTED_GATES_FAIL",
+  "component_graph": {
+    "includes_added": [
+      "platform/generation_sqlite_owner_v5/initialize.hepta",
+      "platform/generation_sqlite_owner_v5/initialize_binding.hepta",
+      "platform/generation_sqlite_owner_v5/owner.hepta",
+      "platform/generation_sqlite_owner_v5/snapshot.hepta"
+    ],
+    "includes_changed": [],
+    "includes_removed": [],
+    "new": {
+      "bytes": 1024662,
+      "sha256": "a55cb804210dcfbf75120497cdc57960148f6e7223ffdabdfadfd95eb5c040c9"
+    },
+    "old": {
+      "bytes": 1016868,
+      "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+    },
+    "unsigned_entry_includes_equal": true
+  },
+  "input_preparation": {
+    "both_jobs_reported_status": "PASS",
+    "locked_archive_count": 162,
+    "qualified_scope": "Prepared exact inputs and ordinary compiler only; does not imply complete Worker or release gate acceptance"
+  },
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "retained_archives": {
+    "artifacts": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/hosted-a-49502734411-audit/github-artifacts.json",
+      "sha256": "ab823d63e1aed0d4dd2d8ed217d5249385a8baea43fd6c2572457a02153ef79f",
+      "size": 1766
+    },
+    "jobs": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/hosted-a-49502734411-audit/jobs.json",
+      "sha256": "a7335ccb1b2a5cccf469b027fa66011b7d57d0933813a9218a262fb738cd6745",
+      "size": 4441
+    },
+    "unsigned_artifact": {
+      "artifact_id": 16861264551,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/hosted-a-49502734411-audit/unsigned.zip",
+      "sha256": "af226eb47559d0c96dfc76b53020a16d4b6d63f8b99394493bdef1847b3b5e20",
+      "size": 52444046,
+      "tar": {
+        "name": "release-unsigned-full-v1-49502734411-1.tar.gz",
+        "sha256": "5ba252f73cf663bceaac492dca73217324dca5ba43e45a4e7b8ea489df10e7b4",
+        "size": 52443534
+      },
+      "zip_members": [
+        {
+          "crc": 4281401200,
+          "name": "release-unsigned-full-v1-49502734411-1.tar.gz",
+          "size": 52443534
+        },
+        {
+          "crc": 4255282338,
+          "name": "release-unsigned-full-v1-49502734411-1.tar.gz.sha256",
+          "size": 112
+        }
+      ]
+    },
+    "unsigned_inventory": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/hosted-a-49502734411-audit/unsigned-tar-inventory.json",
+      "sha256": "d1a499008eb7556ae799228081ab80c886a312fb3d879b4806be517ff29ba157",
+      "size": 39343
+    },
+    "unsigned_job_log": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/hosted-a-49502734411-audit/unsigned-job.log",
+      "sha256": "1fae56c7f487f6837817dd8094cc3510131daaae40aed89c70cd6a78f3ab858d",
+      "size": 79275
+    },
+    "worker_artifact": {
+      "artifact_id": 16860374351,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/hosted-a-49502734411-audit/worker.zip",
+      "sha256": "ca712c992c532f180482e1cf0714a0b2dd5fc9b0e281807887ae798b82820420",
+      "size": 54968229,
+      "tar": {
+        "name": "worker-persisted-v9-49502734411-1.tar.gz",
+        "sha256": "68ac2e1110570ebb09a4929c8779bdf239cc4b650d45e642c04bdaa571506b26",
+        "size": 54967742
+      },
+      "zip_members": [
+        {
+          "crc": 1152078431,
+          "name": "worker-persisted-v9-49502734411-1.tar.gz",
+          "size": 54967742
+        },
+        {
+          "crc": 1393923937,
+          "name": "worker-persisted-v9-49502734411-1.tar.gz.sha256",
+          "size": 107
+        }
+      ]
+    },
+    "worker_inventory": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/hosted-a-49502734411-audit/worker-tar-inventory.json",
+      "sha256": "dd01d9a43e35c21a6de642b053eba90539d98df3a2275105815d3361149c5f28",
+      "size": 38171
+    },
+    "worker_job_log": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/hosted-a-49502734411-audit/worker-job.log",
+      "sha256": "3ec2e3067e4d6ca5e3ff752feb42a376de016ab9c0437964f8f50af1aeba2ed6",
+      "size": 79755
+    }
+  },
+  "retrieved_at_utc": "2026-12-15T10:43:53.601659+00:00",
+  "schema": "trnm.hosted-original-gates-readonly-failure-audit.v1",
+  "scope": {
+    "artifact_code_executed": false,
+    "full_unsigned_pass": false,
+    "full_worker_pass": false,
+    "gate_rerun": false,
+    "new_owner_modules_covered": false,
+    "old_independent_pass_relabelled": false,
+    "source_modified": false,
+    "tests_or_budgets_modified": false,
+    "workflow_triggered": false
+  },
+  "selected_raw_receipts": {
+    "bytes": 2515635,
+    "file": "complete-selected-receipts.zip",
+    "members": 40,
+    "sha256": "2dcd298cd45f26bf3d115d5b94ce0cb884fd218b4dd2feeb768e2afd99248f8d"
+  },
+  "unqualified": {
+    "native_interval": "Input tool and early producer identity observations do not establish full gate native/source intervals",
+    "unsigned_differential": "No native/Rust differential executed",
+    "unsigned_original_reference": "No complete original reference build; only separate-source-domains completed",
+    "worker_native_candidate": "No native_package in original result; no candidate accepted",
+    "worker_suite_counts": "No suites executed: original qualifier commands=[] before frozen admission succeeded"
+  },
+  "unsigned": {
+    "complete_original_crate_reference_built": false,
+    "completed_stages": [
+      "separate-source-domains"
+    ],
+    "current_component_identity": {
+      "bytes": 1024662,
+      "sha256": "a55cb804210dcfbf75120497cdc57960148f6e7223ffdabdfadfd95eb5c040c9"
+    },
+    "generator_command": {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tools/generate_release_unsigned_full_v1.py",
+        "--hia-root",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia",
+        "--output",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain",
+        "--check"
+      ],
+      "cwd": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain",
+      "exit_code": 1,
+      "seconds": 0.16781649200000004,
+      "stderr": {
+        "bytes": 919,
+        "sha256": "e00ae8fe5474e24f34085b523637382d1cdb7bed9ff99caece28eb525359074c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 8020928,
+        "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+      },
+      "tool_before": {
+        "bytes": 8020928,
+        "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+      }
+    },
+    "generator_frozen_components_sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd",
+    "generator_stderr": {
+      "bytes": 919,
+      "sha256": "e00ae8fe5474e24f34085b523637382d1cdb7bed9ff99caece28eb525359074c"
+    },
+    "inputs_after": {
+      "bytes": 119247,
+      "sha256": "e7387c8303f5a7458c2233af252403fe0f92752bd59d13101b0b557c3512c20c"
+    },
+    "inputs_before": {
+      "bytes": 119247,
+      "sha256": "e7387c8303f5a7458c2233af252403fe0f92752bd59d13101b0b557c3512c20c"
+    },
+    "inputs_equal": true,
+    "job_id": 152397055946,
+    "job_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49502734411/job/152397055946",
+    "original_result": {
+      "accept_bundle_owner_qualified": false,
+      "artifact_policy": "Retain this entire output and the common input evidence on every outcome",
+      "complete_original_crate_reference_built": false,
+      "completed_stages": [
+        "separate-source-domains"
+      ],
+      "crate_test_suite_executed": false,
+      "direct_full_domain_qualified": false,
+      "driver": {
+        "bytes": 20977,
+        "sha256": "9f20ed571ac3424bc4218da3dafe430464e572e32ad4f8961e2dc3e294db2c4f"
+      },
+      "expected_head": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+      "failure": "ValueError('Retained command failed: /home/runner/work/_temp/release-unsigned-full-v1-49502734411-1/release/commands/generator-check')",
+      "final_checks": {
+        "inputs": {
+          "observation": {
+            "current_source_and_tools_rechecked": true,
+            "inputs_report": {
+              "bytes": 119247,
+              "sha256": "e7387c8303f5a7458c2233af252403fe0f92752bd59d13101b0b557c3512c20c"
+            }
+          },
+          "status": "PASS"
+        }
+      },
+      "old_pass_relabelled": false,
+      "old_qualification_modified": false,
+      "original_reference_commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+      "original_rust_normal_differential_passed": false,
+      "prepared_inputs": "/home/runner/work/_temp/release-unsigned-full-v1-49502734411-1/inputs/inputs.json",
+      "production_activation": false,
+      "retirement_accepted": false,
+      "same_call_signature_authority_qualified": false,
+      "schema": "trnm.release-unsigned-full-ci.v1",
+      "seconds": 5.334078773999998,
+      "service_budget_qualified": false,
+      "source": {
+        "bytes": 205890,
+        "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+      },
+      "source_dependency_interval_verified": false,
+      "source_domains": {
+        "candidate": {
+          "commit": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+          "config_pon_tree": "101693602d438befab7a10c7b5b784955c2fd5ec",
+          "trillionnium_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+        },
+        "complete_rust_tree_identical": true,
+        "current_config_relabelled_as_original": false,
+        "reference": {
+          "commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+          "config_pon_tree": "00f3fa4911d2e27aa759361dc87c4533efd0963e",
+          "trillionnium_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+        }
+      },
+      "source_root": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain",
+      "stage": "generator-check",
+      "status": "FAIL",
+      "whole_chain_complete": false,
+      "whole_crate_qualified": false,
+      "whole_workspace_tested": false
+    },
+    "original_rust_normal_differential_passed": false,
+    "result": {
+      "bytes": 2484,
+      "sha256": "f1775bae460990961e2907ef37fded60fe45e3f47948df7ab8fb4d724f8fa4a5"
+    },
+    "source_dependency_interval_verified": false,
+    "source_domains": {
+      "candidate": {
+        "commit": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+        "config_pon_tree": "101693602d438befab7a10c7b5b784955c2fd5ec",
+        "trillionnium_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+      },
+      "complete_rust_tree_identical": true,
+      "current_config_relabelled_as_original": false,
+      "reference": {
+        "commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+        "config_pon_tree": "00f3fa4911d2e27aa759361dc87c4533efd0963e",
+        "trillionnium_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+      }
+    },
+    "stage": "generator-check",
+    "status": "FAIL"
+  },
+  "worker": {
+    "actual_native_candidate_recorded": false,
+    "all_actual_source_domains_unchanged": false,
+    "captured_components": [
+      {
+        "key_path": "git_bindings/hia/components.json",
+        "value": {
+          "blob": "6e2c6646ed7ea4d9b960c352c44f54a5b83a1bfe",
+          "mode": "100644"
+        }
+      },
+      {
+        "key_path": "sources/hia/components.json",
+        "value": {
+          "bytes": 1024662,
+          "sha256": "a55cb804210dcfbf75120497cdc57960148f6e7223ffdabdfadfd95eb5c040c9"
+        }
+      }
+    ],
+    "commands_count": 0,
+    "current_component_identity": {
+      "bytes": 1024662,
+      "sha256": "a55cb804210dcfbf75120497cdc57960148f6e7223ffdabdfadfd95eb5c040c9"
+    },
+    "failure": "ValueError('private submission v6 source identity differs: hia/components.json')",
+    "failure_receipt": {
+      "bytes": 949,
+      "sha256": "900304b220e3f3a04549c31f725ff7a41cbe2ef3e3f8925452028b845233aafe"
+    },
+    "frozen_component_identity": {
+      "bytes": 1016868,
+      "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+    },
+    "frozen_manifest": {
+      "bytes": 196265,
+      "sha256": "e00b1bf8c6568e828bffe1d0b3ee4ac03f39e2f3d7e9f248367efabac28d7204"
+    },
+    "full_worker_accepted": false,
+    "job_id": 152397055603,
+    "job_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49502734411/job/152397055603",
+    "producer_after": {
+      "bytes": 2409924,
+      "sha256": "053b021635c5d7064483fc0beb0037c265abd70fb60ec8e5d61a4b6f01a3bad2"
+    },
+    "producer_before": {
+      "bytes": 2409924,
+      "sha256": "053b021635c5d7064483fc0beb0037c265abd70fb60ec8e5d61a4b6f01a3bad2"
+    },
+    "producer_snapshots_equal": true,
+    "result": {
+      "bytes": 58136,
+      "sha256": "eb19b82211388d00f7c04cd52359b93e54ed307e53e3b32f56bd8fcf51a6389d"
+    },
+    "status": "FAIL",
+    "wrapper_result": {
+      "expected_head": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+      "failure": "ValueError('The unchanged complete Worker source-pair gate did not pass')",
+      "full_worker_accepted": false,
+      "gate_exit_code": 1,
+      "old_results_reused": false,
+      "production_activation": false,
+      "qualification_receipt": {
+        "bytes": 58136,
+        "sha256": "eb19b82211388d00f7c04cd52359b93e54ed307e53e3b32f56bd8fcf51a6389d"
+      },
+      "schema": "trnm.worker-persisted-v9-public-ci.v1",
+      "status": "FAIL"
+    }
+  },
+  "workflow": {
+    "attempt": 1,
+    "conclusion": "failure",
+    "event": "push",
+    "head_sha": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+    "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49502734411",
+    "parent": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+    "path": ".github/workflows/worker-persisted-v9-qualification.yml",
+    "run_id": 49502734411,
+    "tree": "440f9dbfd7adb6d48543ff84595f88cc25841f86"
+  }
+}

@@ -36,6 +36,7 @@
     "status": "ORIGINAL_STAGED_CHECK_REJECTED",
     "workflow_bytes": 490056
   },
+  "integration_candidate": "43e89841128c0a1f4db93e508c40a1c4ca0aa663",
   "integration_patch": {
     "hia/platform/pq_release_prepared_owner_v2/REGRESSION.md": {
       "after": {
@@ -99,6 +100,7 @@
     }
   },
   "new_runtime_execution_performed_by_transfer": false,
+  "original_candidate_source_controls": "FAIL_86_OF_88",
   "original_standalone_gate": {
     "errors": 0,
     "exit_code": 0,
@@ -115,6 +117,7 @@
   "retirement_accepted": false,
   "runtime_sources_modified": false,
   "schema": "trnm.pq-prepared-owner-ci-transfer.v1",
+  "subsequent_routing_correction": "pq-default-routing.json",
   "test_evidence_selection": {
     "default_ci_child": "hia-observations/pq-prepared-owner-v2",
     "existing_runner_environment": "RUNNER_TEMP",

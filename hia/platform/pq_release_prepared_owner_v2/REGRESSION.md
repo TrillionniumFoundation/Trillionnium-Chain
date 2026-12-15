@@ -53,10 +53,15 @@ complete source/artifact interval checks finish.
 
 ## Existing CI wiring
 
-Unittest discovery matches the new `test_*.py` module, and the existing
-`PQ_ROOT_MODULES['pq-release']` set includes
-`test_pq_release_prepared_owner_v2`. The test selects a fresh child under
-`RUNNER_TEMP/hia-observations/` automatically; the existing uploader retains it.
+Unittest discovery selects all four methods in the new module. The unchanged
+partitioner assigns `test_pq_release_prepared_owner_v2` to `general-b` by its
+existing default rule. The existing general-b job supplies the real pinned
+compiler, complete archive history and the same retained observations directory.
+All historical plans and their fixed method rosters remain unchanged.
+
+The test selects a fresh child under `RUNNER_TEMP/hia-observations/`
+automatically, and the existing uploader retains it. Its complete actual native
+execution is recorded separately from a full hosted shard result.
 
 The original 489,946-byte workflow remains byte-for-byte unchanged. Adding an
 environment line initially exceeded its unchanged 490,000-byte source limit by
@@ -66,7 +71,7 @@ inside this new test needs no additional workflow bytes.
 
 Do not reuse the old initial owner's evidence root, whose gate independently
 requires a fresh directory. The current full-history checkout supplies the
-frozen source and archive objects. The full PQ partition and its original
+frozen source and archive objects. The full general-b partition and its original
 20-minute job budget require their own actual execution result.
 
 ## Evidence scope

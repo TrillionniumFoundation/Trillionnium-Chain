@@ -1,0 +1,34 @@
+{
+  "schema": "trnm.pq-normal-default-partition.v1",
+  "failed_candidate": "43e89841128c0a1f4db93e508c40a1c4ca0aa663",
+  "original_source_tests": 88,
+  "original_source_passes": 86,
+  "original_source_failures": 2,
+  "restored_partition_from": "90d7679ef03b09b810e04f5b1e547e1fe48c65ce",
+  "partition_before": {
+    "bytes": 35820,
+    "sha256": "04e79e711a49f800b27b473ecd2beae6a71be0deb65bf65029d6e202bb83e687"
+  },
+  "partition_after": {
+    "bytes": 35754,
+    "sha256": "1334559abe9f4504c2d6ddfae3cdb4452b5e236fa6f95ab494f3391b36f8689c"
+  },
+  "unchanged_workflow": {
+    "bytes": 489946,
+    "sha256": "48351c6d2f2cbc767a7773bb15a28f7cdd597d4be90bf87c2129b664a9cece42"
+  },
+  "unchanged_historical_plans": true,
+  "new_test_routing": {
+    "hia.tests.test_pq_release_prepared_owner_v2.PqReleasePreparedOwnerV2Tests.test_both_native_backends_execute_the_normal_signed_history": "general-b",
+    "hia.tests.test_pq_release_prepared_owner_v2.PqReleasePreparedOwnerV2Tests.test_real_emission_and_the_complete_source_interval": "general-b",
+    "hia.tests.test_pq_release_prepared_owner_v2.PqReleasePreparedOwnerV2Tests.test_actual_caches_rotation_recovery_and_shared_references": "general-b",
+    "hia.tests.test_pq_release_prepared_owner_v2.PqReleasePreparedOwnerV2Tests.test_retained_original_comparison_has_no_fresh_or_whole_gate_claim": "general-b"
+  },
+  "existing_job": "native-components-general-b",
+  "complete_job_environment_retained": true,
+  "native_execution_commit": "43e89841128c0a1f4db93e508c40a1c4ca0aa663",
+  "native_test_methods": 4,
+  "native_source_entries_revalidated": 75,
+  "native_artifacts_revalidated": 166,
+  "full_hosted_shard_qualified": false
+}

@@ -10,10 +10,11 @@
   "runtime_core_changed": false,
   "central_partition": {
     "scheme": "split-state-import-snapshot-margin-v1",
-    "partition": "pq-release",
-    "add_module": "test_pq_release_prepared_owner_v2"
+    "partition": "general-b",
+    "module": "test_pq_release_prepared_owner_v2",
+    "uses_existing_default_mapping": true
   },
-  "existing_job": "native-components-pq-release",
+  "existing_job": "native-components-general-b",
   "test_environment": {},
   "artifact_upload_change_required": false,
   "workflow_guard_change_required": false,
@@ -23,5 +24,6 @@
   "optional_evidence_override": "HIA_PQ_RELEASE_PREPARED_OWNER_V2_EVIDENCE",
   "existing_runner_environment": "RUNNER_TEMP",
   "default_ci_evidence_child": "hia-observations/pq-prepared-owner-v2",
-  "workflow_modified": false
+  "workflow_modified": false,
+  "partition_source_modified": false
 }
