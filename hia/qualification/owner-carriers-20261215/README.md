@@ -21,3 +21,11 @@ The preceding ready01 attempt remains FAIL: 74 successful cases and 14 fixture-w
 Official Rust 1.95.0 components and executable identities were restored. Hepta remained at `f33d8da316de8fdf27b504371f1a5310997ff548`. The original unchanged self-compilation script again reached B1–B3 and E1–E3 fixed points with unchanged source. Its actual 673,903-byte E3 ELF had SHA-256 `87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54`. This is recorded recovery, not a new complete cold-toolchain qualification.
 
 The 88-test result belongs to the first published owner commit. The new [SQLite v6 runtime observations](../../platform/generation_sqlite_owner_v6/observations/README.md) are separately source-bound. Full chain qualification, original service budgets, cross-target execution, Node activation and Rust retirement remain open.
+
+## Confirmed second publication and its exact source controls
+
+Commit `889c57071fff1c1a124d4aa51583f34b6496cf4d`, tree `e31a648c2927c4e340f62f37680ba40d2c104de5`, is the direct child of the first owner commit. HeptaRuntime main / ProfHepta completed a normal Git push at `2026-12-15T09:25:34.875563Z`. Independent GitHub ref and commit reads matched its exact head, parent and tree. See the [second actual publication receipt](publication-889c570.json) and [unaltered push stderr](publication-889c570-push.stderr.xz).
+
+The unchanged original migration-inventory and component-partition suites passed all 88 tests on that exact second commit, with 292.108 seconds reported by unittest. The 5,566-entry source snapshots were identical, SHA-256 `b89cade71c768e4a904075a759c3b62b42842b5bd523d2bf88a2e0f47aa43a02`, and supplemental inputs were unchanged. The [complete nine-record source-control archive](source-controls-889c570.tar.xz) is 231,740 bytes, SHA-256 `8a5b1e6b65e5e37fdc69a33d5cd5671feb454c3e437d5eea9c49e8426de3fbb4`. That run restored fixed Hepta sources and the existing compiler artifact; it neither recompiled the compiler nor executed all component runtimes.
+
+The new [prepared owner v2 source transfer](pq-v2-source-transfer.json) checks the added source bytes against each actual backend build and normal-observation interval. It records source identity and retained historical executions; it is not a new runtime execution or a claim that future CI has passed.

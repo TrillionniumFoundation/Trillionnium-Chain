@@ -1,3 +1,15 @@
+## 当前验收检查点 — PQ 缓存所有者移除 C 运行桥（2026-12-15）
+
+第二批提交 `889c57071fff1c1a124d4aa51583f34b6496cf4d` 已经由 HeptaRuntime 的 ProfHepta 账号正常推送，独立 GitHub ref、commit、parent 和 tree 回读一致，tree 为 `e31a648c2927c4e340f62f37680ba40d2c104de5`。该精确提交的原 88 项源码控制全通过，5,566 项来源前后不变；实际推送与源码记录见 [持续交付证据](../../hia/qualification/owner-carriers-20261215/README.md)。本段之后的 1,592,511 字节旧计划完整保留。
+
+- **Prepared PQ owner v2 的两处运行时 C 桥已被替换。** [实现与重现说明](../../hia/platform/pq_release_prepared_owner_v2/README.md) 中的手写 Linux x86-64 SysV ISA 由两个实际执行的 HIA 发射器生成对象，逐字节等于独立 GNU as 输出。真实 cache allocation、map/verifier/slot/generation 绑定、签名回调、typed bundle continuation 与清理继续使用原数学和状态语义。21 个新 HIA 函数、20 个实际 HIA 单元、六个对象发射器与 112 个最终导出已读回。两处旧 C 行为参考未编译或链接；这一目标相关 ISA 载体与可移植高层 HIA 所有权实现分别登记。
+- **两后端正常签名对照均实际完成。** Selfhost 与 ai395 上的 Direct 各自执行五次同次 bundle 接受、两次普通接受、一次根轮换及八事件恢复；十个公开状态、七个返回投影和 root 返回等于保留的原 Rust 公共 API 观察。实际共享 map 引用数为 3→2→1，最终公开句柄为零；PASS 在实际清理完成后产生。原 Rust 观察是既有独立运行的保留记录，本次未新跑原签名 Rust，也未取得完整原 crate 资格。
+- **原始结果与执行区间保留。** Selfhost normal SHA256 为 `e29ba3a8769d9cd090b8d37f41db3911947ae7864e88ae9a52b1f6a46f9585ba`；ai395 Direct normal 为 `e1e0ef59bece2764402657bd5745379432971b03f82603e052b01d9fe67842a6`。Direct 实际 image 为 2,031,112 字节，SHA256 `0cd4794f7cc00feb157868e425ad4f4bf1112941ee1f26ff0813ad13f6b337c5`。两后端新增对象、公开返回和 cache snapshot 身份相同。此前 authoring／路径错误保留为失败；云端 Direct 被环境重启中断的那次保持 UNKNOWN，由新的 ai395 运行单独取得正常域 PASS。
+
+本批新增一项 foundation 和两个 standalone HIA 源，中央 components、冻结 migration v1 和原 Rust 代码保持原样。登记目标为 **558 kernels、203 native foundations、1024 HIA source files**，须由原库存检查确认；26 原 Rust 包保留，0 退役。新模块接入既有 PQ CI 分片的正常验证入口作为独立增量继续实现，不把当前的历史运行记录记作未来 CI 已通过。
+
+system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。完整错误与资源失败语义、并发和最终所有者生命周期、全接受容量服务预算、常数时间资格、其他目标、Node 实际接入与 Rust 退役仍需各自的实现及验收。SQLite 现有 journal 的运行 carrier 和完整历史 public readback 正在独立推进。此检查点只更新唯一 plan blob pin，其余 corpus pins 与历史计划字节保持不变。
+
 ## 当前验收检查点 — SQLite 首事件系统 ABI 载体移除 C 编译依赖（2026-12-15）
 
 首批 owner 提交 `19e2d770576b0cd4fe9d9060b4a6493c88f92667` 已经由 HeptaRuntime 的 ProfHepta 账号正常推送，并由独立 GitHub ref／commit／tree 回读确认；tree 为 `440f9dbfd7adb6d48543ff84595f88cc25841f86`。本次在其上登记 [generation SQLite owner v6](../../hia/platform/generation_sqlite_owner_v6/README.md)，后附 1,588,900 字节旧计划完整保留。

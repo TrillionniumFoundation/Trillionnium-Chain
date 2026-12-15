@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/retain_normal_inputs.py",
+    "--output",
+    "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/retained-inputs"
+  ],
+  "cwd": "/tmp/chain-hia-8163ac/Trillionnium-Chain",
+  "driver": {
+    "bytes": 6163,
+    "sha256": "0fd68dedcdd8e169b1c482e841dc6f52d1b82b1c0419850b85bda9701dabf11b"
+  },
+  "exit_code": 0,
+  "phase": "retain-inputs",
+  "seconds": 9.57200243799889,
+  "status": "COMPLETED"
+}

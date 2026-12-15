@@ -1,0 +1,5083 @@
+{
+  "accept_bundle_qualified": false,
+  "all_error_equivalence_qualified": false,
+  "anchor": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "artifacts": {
+    "auth/bound.o": {
+      "bytes": 464400,
+      "sha256": "c1619c1e87a73bf2e4809ddbb30084584debee306fe68fa2bac79946b6e6237d"
+    },
+    "auth/original.o": {
+      "bytes": 464384,
+      "sha256": "7a7c8a6eee467e43872b31eabbfb44c98e641d7db40f6b6f8d4994335de1ad46"
+    },
+    "auth/private.o": {
+      "bytes": 464400,
+      "sha256": "bcf1ac37561564e508642eda0d571bb9dc04c283da1cb082fb954ddd3f666bc4"
+    },
+    "auth/source.hepta": {
+      "bytes": 435999,
+      "sha256": "1864c90c1872a3d96cf565ae23bda2a6e5f34e30c5d88c6565bcb6f0eed2ab17"
+    },
+    "bundle_bridge-owner.o": {
+      "bytes": 6744,
+      "sha256": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad"
+    },
+    "bundle_bridge-reference.o": {
+      "bytes": 6744,
+      "sha256": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad"
+    },
+    "bundle_bridge_emitter.so": {
+      "bytes": 111432,
+      "sha256": "a93814568e7d09827be117fb45b06dac7c7dd1abefeb178d9ebd12753667c283"
+    },
+    "bundle_bridge_emitter/original.o": {
+      "bytes": 99104,
+      "sha256": "0318834e3e553621d7901a60a913aa890c52e5d7812ed6cef16c7340f5f4d21c"
+    },
+    "bundle_bridge_emitter/private.o": {
+      "bytes": 99136,
+      "sha256": "26aea4223690da004ff8163a4e27cc78e1a37fb404437afdf6f67f45dfd2124a"
+    },
+    "bundle_bridge_emitter/source.hepta": {
+      "bytes": 107887,
+      "sha256": "e20f3f9ddf5643655f65da5d3d6a71436aeb4bc0c66755ee38c95552e4570421"
+    },
+    "cache_prepare/original.o": {
+      "bytes": 150296,
+      "sha256": "c40fcb3c446a2c73955619531c6fec2e1568c0ee45d637c5db40ba91bc8c43d4"
+    },
+    "cache_prepare/private.o": {
+      "bytes": 150320,
+      "sha256": "9b2f2025fe432213eb04b6368384d102e8bc030cd89033093d0617a21d6e4a91"
+    },
+    "cache_prepare/source.hepta": {
+      "bytes": 193335,
+      "sha256": "163577cacf7ad13bb21092b051fd09fef2e0faad6b524f49577191fc5fd51a48"
+    },
+    "cached_verify/original.o": {
+      "bytes": 109944,
+      "sha256": "af5fe8bba592e61f308e883fcc745fc95beae8b773200a7024bafb15137c637b"
+    },
+    "cached_verify/private.o": {
+      "bytes": 109968,
+      "sha256": "85bdc6b21a087014f5531d43725d5acf6f1c8a19490f5ba1694566a24fcc5c37"
+    },
+    "cached_verify/source.hepta": {
+      "bytes": 99624,
+      "sha256": "b874f5862f8e71f64c57fdf46d5c97b4dd172f85759437e9d0d66cc2d667a6a5"
+    },
+    "guard/original.o": {
+      "bytes": 10168,
+      "sha256": "ad949b88337a0352f00c349ff69f751368aafeff5bb54da0513f4c96e674c435"
+    },
+    "guard/private.o": {
+      "bytes": 10184,
+      "sha256": "68dd6e6f257a5884b7ae52c8361d7b562d8cd0b91554fbe8e7c39c615e33c956"
+    },
+    "guard/source.hepta": {
+      "bytes": 13358,
+      "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+    },
+    "identity/original.o": {
+      "bytes": 78304,
+      "sha256": "768e233e6da9538a173112e8143c202ac171e302d945cfb4e5b8ee12839a6e9a"
+    },
+    "identity/private.o": {
+      "bytes": 78328,
+      "sha256": "4b1ad7206f7b46eee9d1647355b1932cf27f3b027ec7a00ec7147d093bb243ad"
+    },
+    "identity/source.hepta": {
+      "bytes": 113118,
+      "sha256": "40139196315e7e64a214a00ba4ff1270d88fd996ea644915e0160dcf31bc6641"
+    },
+    "initial-owner.o": {
+      "bytes": 14184,
+      "sha256": "57cc31829d885a0bf063f56f64857200946699571cb88fbaf0dbc646331f28e4"
+    },
+    "initial-reference.o": {
+      "bytes": 14184,
+      "sha256": "57cc31829d885a0bf063f56f64857200946699571cb88fbaf0dbc646331f28e4"
+    },
+    "initial_emitter.so": {
+      "bytes": 209728,
+      "sha256": "92b1ce2c7a72e450c213849cf2b66788b4c2b9af99d88acd7acc559e76dbc693"
+    },
+    "initial_emitter/original.o": {
+      "bytes": 198832,
+      "sha256": "4cbd5bc7c8111800c5822065f547af6852b26332261cd58367e9743ac40a62fb"
+    },
+    "initial_emitter/private.o": {
+      "bytes": 198864,
+      "sha256": "eb29fbe91a51c336ba3dfdf4e5db4d75d08a6fe8e4b106cc4db67c6957d6a1fb"
+    },
+    "initial_emitter/source.hepta": {
+      "bytes": 218096,
+      "sha256": "6fdeb7501b117f35836d53b7a8ab60337b6e4ebaf339a43ac167ac923e670803"
+    },
+    "lifetime-owner.o": {
+      "bytes": 5480,
+      "sha256": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e"
+    },
+    "lifetime-reference.o": {
+      "bytes": 5480,
+      "sha256": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e"
+    },
+    "lifetime_emitter.so": {
+      "bytes": 90944,
+      "sha256": "08651bb990f740a1245b8e812ec43ba5506f62e15a37de51df5913e2c2f80f39"
+    },
+    "lifetime_emitter/original.o": {
+      "bytes": 79992,
+      "sha256": "8129ca7836c0177540a85d40592435322d414ba6f8b19fb2238caf64594ec20d"
+    },
+    "lifetime_emitter/private.o": {
+      "bytes": 80024,
+      "sha256": "599da6dd420c4bb77e583f40ec92e4dcd26e60a3fed41c7c659707ad7cdd5b2e"
+    },
+    "lifetime_emitter/source.hepta": {
+      "bytes": 86226,
+      "sha256": "913fc709d06fd8157a798cc600311d18997786a257cc1f9ca04f2baa6d879cbe"
+    },
+    "locator/original.o": {
+      "bytes": 88296,
+      "sha256": "6497d3fc722176d6f50174070b19eb4853ff51e322cf222323a65989b8e898e1"
+    },
+    "locator/private.o": {
+      "bytes": 88320,
+      "sha256": "ee7a8a2af93716bebcf3f8de291bc873f6de4fda21daf0cfaa9625cabd55f5ed"
+    },
+    "locator/source.hepta": {
+      "bytes": 121984,
+      "sha256": "21963d73e3c0134a5b3b2072e8a4c6d51ea5712bfa6d03ec63fc628c6f3567f2"
+    },
+    "message/original.o": {
+      "bytes": 8600,
+      "sha256": "36aeb107b28f8c53d49ea8eb13a6bd9e2cbb14868463fc69397f6415ad95db04"
+    },
+    "message/private.o": {
+      "bytes": 8624,
+      "sha256": "869f5f6b38736c1f571ac11e8aab8ddff4575209110b357bdee416e189f93aeb"
+    },
+    "message/source.hepta": {
+      "bytes": 9620,
+      "sha256": "3cb5dc26e111770a2b94b4fa350064389d2dadb0587a4bfa1dc49b1998f58d60"
+    },
+    "pq-owner.o": {
+      "bytes": 24296,
+      "sha256": "f2ce7390aa8bdefaac79f57b9a232235d1f17975847fccd1154d4fc3d37a3f5e"
+    },
+    "pq-prepared-owner-v2.so": {
+      "bytes": 1930408,
+      "sha256": "ee3c685efd5d527871a3b83685221390aeeec104911d6a6f22e906e5aace2ec4"
+    },
+    "pq_emitter.so": {
+      "bytes": 373568,
+      "sha256": "fefe62653489214991c641a6b6cab4ec36f889dd9a73ff203a42c8bb8e104464"
+    },
+    "pq_emitter/original.o": {
+      "bytes": 362600,
+      "sha256": "e3674cef8d3d95c738a716e547f5db51078bdb99c0077f524232ab6a2cf7ff73"
+    },
+    "pq_emitter/private.o": {
+      "bytes": 362624,
+      "sha256": "8a6743adcf5bc5b8f619e0dbb483b76687137c1d22875b7320f53e2de2af59ca"
+    },
+    "pq_emitter/source.hepta": {
+      "bytes": 372983,
+      "sha256": "010490633124b499d356c4ea50edc387a0ee3486bc65eb8d5e97e026f3b06960"
+    },
+    "profile/bound.o": {
+      "bytes": 369112,
+      "sha256": "156cef6b7edbcb4b32197a8a3e8b98e2dbe712fd923b70309b83dacdec13d032"
+    },
+    "profile/original.o": {
+      "bytes": 369088,
+      "sha256": "4fd40275d5e47c6c99f93ec7fdef3e424e2100640afba0cb928d9acbdc9d5f4f"
+    },
+    "profile/private.o": {
+      "bytes": 369112,
+      "sha256": "047772c32d10a9f1e45c25a01ea4aa21c8f0860a77f5d2c852272897d05b0fb3"
+    },
+    "profile/source.hepta": {
+      "bytes": 361125,
+      "sha256": "320d05c8f78935d1839624071727ac0619d48f4f1fec5daaf2ea2b268a674b71"
+    },
+    "rotation-owner.o": {
+      "bytes": 17136,
+      "sha256": "3f4b515fc882e1796410da0a33459aeca61727e33cb5e6b4cda2bdd2f41ef2d7"
+    },
+    "rotation-reference.o": {
+      "bytes": 17136,
+      "sha256": "3f4b515fc882e1796410da0a33459aeca61727e33cb5e6b4cda2bdd2f41ef2d7"
+    },
+    "rotation_emitter.so": {
+      "bytes": 246592,
+      "sha256": "3e3b9557c7a0f296c4eccdce7c2b2f9f6080221d94b4b6613e62afe88336acc7"
+    },
+    "rotation_emitter/original.o": {
+      "bytes": 236464,
+      "sha256": "4a882086a024619dba8412b4c0304a7959bb999f0da26b16f649d63941eb0ede"
+    },
+    "rotation_emitter/private.o": {
+      "bytes": 236496,
+      "sha256": "43f32f1801450336ac61ab9aa6b37ac47a7b4e58e7103c72699dbf76b27429e6"
+    },
+    "rotation_emitter/source.hepta": {
+      "bytes": 259977,
+      "sha256": "78f788ad2de6616e5c2fbaceddd39a77d10eab6cd51959b7071a1709a4f83680"
+    },
+    "selection/original.o": {
+      "bytes": 107288,
+      "sha256": "38d9bf3de289175b5ba0a786f8753b6ac2c0ece8439e724edf953d87d36d1ba9"
+    },
+    "selection/private.o": {
+      "bytes": 107312,
+      "sha256": "fbace1130abcefdf98a88d0a592f95d40de9da35784fc23788b2c5c77f00dd3c"
+    },
+    "selection/source.hepta": {
+      "bytes": 142137,
+      "sha256": "e7a62451b994c517282524de56d7ecae526d82c4d0b0e367abb97f991c493ec0"
+    },
+    "sha256/bound.o": {
+      "bytes": 29552,
+      "sha256": "03703afd96ea499282d2e0965700575014053d1f3f5bfd797fbd01eb7a048c73"
+    },
+    "sha256/original.o": {
+      "bytes": 29520,
+      "sha256": "9ec2ca0fe5f91b4409fc77aba3775a42a9cbf76d7a6639827c58a599e53fcabe"
+    },
+    "sha256/private.o": {
+      "bytes": 29536,
+      "sha256": "77eaa4d1fb29b8ac6f7f11253e4cd4dc3bbbf700a050c2c2591e8ed0369a413a"
+    },
+    "sha256/source.hepta": {
+      "bytes": 24447,
+      "sha256": "ca2e746e5e8ce4592cfbc2b593200617c4ec4fd6db82fc23ca2bfde847dbd6ff"
+    },
+    "sha512/bound.o": {
+      "bytes": 43800,
+      "sha256": "edb505b8356a1fcdc0cb31bb4a4cde23ccf1468cc694f888038bec1f10d4bd48"
+    },
+    "sha512/original.o": {
+      "bytes": 43768,
+      "sha256": "d49616c1581a85f8ec3e7045a561cfa2136cfa585cf8630b0fe01e7657736004"
+    },
+    "sha512/private.o": {
+      "bytes": 43784,
+      "sha256": "ab24157fce261f3b376bd355add981a485352fb1f6e66440ac0b216b23c2b654"
+    },
+    "sha512/source.hepta": {
+      "bytes": 43543,
+      "sha256": "20839b894c7e65f52f84ea761ee370d90c57f5a01050dc72e0ba549919d34da3"
+    },
+    "state/original.o": {
+      "bytes": 99016,
+      "sha256": "b5ce5d7f17e4465f6dcbd5101ee1d63dea9a0c055290de2b9997f610050dfc16"
+    },
+    "state/private.o": {
+      "bytes": 99032,
+      "sha256": "ce84491c1ad1e9e429c8e4e691ac6718ce2ca75551e1c42cf5e3a5e6e226f12d"
+    },
+    "state/source.hepta": {
+      "bytes": 136465,
+      "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+    },
+    "transition-owner.o": {
+      "bytes": 12544,
+      "sha256": "abfb0d6a039a680faaac7ffa82a14056124e2b2c2cb41786af5f238e99d332de"
+    },
+    "transition-reference.o": {
+      "bytes": 12544,
+      "sha256": "abfb0d6a039a680faaac7ffa82a14056124e2b2c2cb41786af5f238e99d332de"
+    },
+    "transition_emitter.so": {
+      "bytes": 185160,
+      "sha256": "cd8cc61475ba453f86c4b75e1700c5bda34961d5d9d604e9af103c92d289d47d"
+    },
+    "transition_emitter/original.o": {
+      "bytes": 173168,
+      "sha256": "b00b5860e3853a5c88002867daf11fd1af88d105c969d8c0bd907726651b63ad"
+    },
+    "transition_emitter/private.o": {
+      "bytes": 173200,
+      "sha256": "0b5c368ede4dd504f08ba9a0c208579095f741d77013e62fbe6d55d533ea8a59"
+    },
+    "transition_emitter/source.hepta": {
+      "bytes": 189419,
+      "sha256": "f869f2eb479e73c2b681382f0464c10c91ae7eb6dcb02b55e8c88d4b34bd1122"
+    },
+    "unsigned/original.o": {
+      "bytes": 169216,
+      "sha256": "ae68df9d9e5b7a103b6b5374717191e4f8fb427a8ef1d2adf42da2717b9c78d5"
+    },
+    "unsigned/private.o": {
+      "bytes": 169240,
+      "sha256": "73e9027e8f50031532856dc52e40ab975c81dfe0483182f319cc7f49cee6ed14"
+    },
+    "unsigned/source.hepta": {
+      "bytes": 205890,
+      "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+    },
+    "verify/bound.o": {
+      "bytes": 124928,
+      "sha256": "7961cbd1c8ac146848c94fc929163ff065e7e529b30f3d20f618b7f55731c9d8"
+    },
+    "verify/original.o": {
+      "bytes": 124904,
+      "sha256": "f6694853a160c32a04369256c20834c89a2d5afe38c0d5c11ebae653899bc814"
+    },
+    "verify/private.o": {
+      "bytes": 124920,
+      "sha256": "6d7195418e32d5b7df1029b47881bb240879b9deaf5c159e6eb03a84e4e5faf1"
+    },
+    "verify/source.hepta": {
+      "bytes": 105696,
+      "sha256": "5aff51740fa8739165df72fc1bf09e2d45d5fb7d23fe1665436b9e2361df9de9"
+    }
+  },
+  "authored_isa_emitted_by_hia": true,
+  "backend": "selfhost",
+  "c_runtime_bridges_linked": false,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "directory": "command-01-preflight",
+      "exit_code": 0,
+      "label": "preflight",
+      "seconds": 0.10747081299996353,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 155,
+        "sha256": "860e4723e3ac470524ba2dd66a5b77d98167bc01a398499315e6a35bc9bfefad"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-02-auth-compile",
+      "exit_code": 0,
+      "label": "auth-compile",
+      "seconds": 0.6119198129999859,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 435989,
+        "sha256": "660a4e48d8298c19b3ac388f0687ebdc8ae65eae672e70c20597225760eca2ba"
+      },
+      "stdout": {
+        "bytes": 464384,
+        "sha256": "7a7c8a6eee467e43872b31eabbfb44c98e641d7db40f6b6f8d4994335de1ad46"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_auth",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/private.o"
+      ],
+      "directory": "command-03-auth-bind",
+      "exit_code": 0,
+      "label": "auth-bind",
+      "seconds": 0.006513758999062702,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/original.text"
+      ],
+      "directory": "command-04-auth-text",
+      "exit_code": 0,
+      "label": "auth-text",
+      "seconds": 0.0031601109985786024,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/private.text"
+      ],
+      "directory": "command-05-auth-text",
+      "exit_code": 0,
+      "label": "auth-text",
+      "seconds": 0.005738980002206517,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "trnm_bundle_v1_auth=trnm_pq_auth_private",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/bound.o"
+      ],
+      "directory": "command-06-auth-symbol",
+      "exit_code": 0,
+      "label": "auth-symbol",
+      "seconds": 0.002828772998327622,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/bound.text"
+      ],
+      "directory": "command-07-auth-bound-text",
+      "exit_code": 0,
+      "label": "auth-bound-text",
+      "seconds": 0.005165251001017168,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-08-verify-compile",
+      "exit_code": 0,
+      "label": "verify-compile",
+      "seconds": 0.23834308399818838,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 105679,
+        "sha256": "c311837ab7070a2dfc84d5d72efcb8eda9ddb2586b6b00983b85b6c682ec3c60"
+      },
+      "stdout": {
+        "bytes": 124904,
+        "sha256": "f6694853a160c32a04369256c20834c89a2d5afe38c0d5c11ebae653899bc814"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_verify",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/private.o"
+      ],
+      "directory": "command-09-verify-bind",
+      "exit_code": 0,
+      "label": "verify-bind",
+      "seconds": 0.003720028998941416,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/original.text"
+      ],
+      "directory": "command-10-verify-text",
+      "exit_code": 0,
+      "label": "verify-text",
+      "seconds": 0.0034706620026554447,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/private.text"
+      ],
+      "directory": "command-11-verify-text",
+      "exit_code": 0,
+      "label": "verify-text",
+      "seconds": 0.0021963660001347307,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "trnm_bundle_v1_verify=trnm_pq_verify_private",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/bound.o"
+      ],
+      "directory": "command-12-verify-symbol",
+      "exit_code": 0,
+      "label": "verify-symbol",
+      "seconds": 0.002815543000906473,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/bound.text"
+      ],
+      "directory": "command-13-verify-bound-text",
+      "exit_code": 0,
+      "label": "verify-bound-text",
+      "seconds": 0.0029079419982736,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-14-profile-compile",
+      "exit_code": 0,
+      "label": "profile-compile",
+      "seconds": 0.7091969100001734,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 361110,
+        "sha256": "96e11a22630f54d6a9a9b169e1e5664a8f76de8e24ff3890ccdb0d959a96d2fc"
+      },
+      "stdout": {
+        "bytes": 369088,
+        "sha256": "4fd40275d5e47c6c99f93ec7fdef3e424e2100640afba0cb928d9acbdc9d5f4f"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_profile",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/private.o"
+      ],
+      "directory": "command-15-profile-bind",
+      "exit_code": 0,
+      "label": "profile-bind",
+      "seconds": 0.002767576999758603,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/original.text"
+      ],
+      "directory": "command-16-profile-text",
+      "exit_code": 0,
+      "label": "profile-text",
+      "seconds": 0.0027247290017839987,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/private.text"
+      ],
+      "directory": "command-17-profile-text",
+      "exit_code": 0,
+      "label": "profile-text",
+      "seconds": 0.0019210529972042423,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "trnm_bundle_v1_profile=trnm_pq_profile_private",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/bound.o"
+      ],
+      "directory": "command-18-profile-symbol",
+      "exit_code": 0,
+      "label": "profile-symbol",
+      "seconds": 0.0033479379999334924,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/bound.text"
+      ],
+      "directory": "command-19-profile-bound-text",
+      "exit_code": 0,
+      "label": "profile-bound-text",
+      "seconds": 0.0027404619977460243,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-20-sha256-compile",
+      "exit_code": 0,
+      "label": "sha256-compile",
+      "seconds": 0.0523988040004042,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 24448,
+        "sha256": "7f81c575741ba66645a42a75df126cd7f7665f31cb83ac3458ab427d80b36662"
+      },
+      "stdout": {
+        "bytes": 29520,
+        "sha256": "9ec2ca0fe5f91b4409fc77aba3775a42a9cbf76d7a6639827c58a599e53fcabe"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_sha256",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/private.o"
+      ],
+      "directory": "command-21-sha256-bind",
+      "exit_code": 0,
+      "label": "sha256-bind",
+      "seconds": 0.0022427519979828503,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/original.text"
+      ],
+      "directory": "command-22-sha256-text",
+      "exit_code": 0,
+      "label": "sha256-text",
+      "seconds": 0.003998544001660775,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/private.text"
+      ],
+      "directory": "command-23-sha256-text",
+      "exit_code": 0,
+      "label": "sha256-text",
+      "seconds": 0.0026269099980709143,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "trnm_bundle_v1_sha256=trnm_pq_release_sha256_private",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/bound.o"
+      ],
+      "directory": "command-24-sha256-symbol",
+      "exit_code": 0,
+      "label": "sha256-symbol",
+      "seconds": 0.002188914000726072,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/bound.text"
+      ],
+      "directory": "command-25-sha256-bound-text",
+      "exit_code": 0,
+      "label": "sha256-bound-text",
+      "seconds": 0.0022022909979568794,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-26-sha512-compile",
+      "exit_code": 0,
+      "label": "sha512-compile",
+      "seconds": 0.053101843001059024,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 43537,
+        "sha256": "a30ba47631bc27a3a1d13a66a32d72b7dbe1d73a385e0dc4fe751d141aad570a"
+      },
+      "stdout": {
+        "bytes": 43768,
+        "sha256": "d49616c1581a85f8ec3e7045a561cfa2136cfa585cf8630b0fe01e7657736004"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_sha512",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/private.o"
+      ],
+      "directory": "command-27-sha512-bind",
+      "exit_code": 0,
+      "label": "sha512-bind",
+      "seconds": 0.0018770419992506504,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/original.text"
+      ],
+      "directory": "command-28-sha512-text",
+      "exit_code": 0,
+      "label": "sha512-text",
+      "seconds": 0.001827181000408018,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/private.text"
+      ],
+      "directory": "command-29-sha512-text",
+      "exit_code": 0,
+      "label": "sha512-text",
+      "seconds": 0.0024545609994675033,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "trnm_bundle_v1_sha512=trnm_pq_release_sha512_private",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/bound.o"
+      ],
+      "directory": "command-30-sha512-symbol",
+      "exit_code": 0,
+      "label": "sha512-symbol",
+      "seconds": 0.001892460000817664,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/bound.text"
+      ],
+      "directory": "command-31-sha512-bound-text",
+      "exit_code": 0,
+      "label": "sha512-bound-text",
+      "seconds": 0.0017421049997210503,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-32-unsigned-compile",
+      "exit_code": 0,
+      "label": "unsigned-compile",
+      "seconds": 0.3710399799965671,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 205795,
+        "sha256": "98ca93060381e2d60b04494064490652a6f42c03926fa7e07fc36bd35e2bd32a"
+      },
+      "stdout": {
+        "bytes": 169216,
+        "sha256": "ae68df9d9e5b7a103b6b5374717191e4f8fb427a8ef1d2adf42da2717b9c78d5"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_unsigned",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/unsigned/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/unsigned/private.o"
+      ],
+      "directory": "command-33-unsigned-bind",
+      "exit_code": 0,
+      "label": "unsigned-bind",
+      "seconds": 0.005574725000769831,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/unsigned/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/unsigned/original.text"
+      ],
+      "directory": "command-34-unsigned-text",
+      "exit_code": 0,
+      "label": "unsigned-text",
+      "seconds": 0.002593441000499297,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/unsigned/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/unsigned/private.text"
+      ],
+      "directory": "command-35-unsigned-text",
+      "exit_code": 0,
+      "label": "unsigned-text",
+      "seconds": 0.0024624110010336153,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-36-identity-compile",
+      "exit_code": 0,
+      "label": "identity-compile",
+      "seconds": 0.13251959300032468,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 113098,
+        "sha256": "71fddcc79227b126c6109969cbdb9be212d809e29b356a0b107ef200cb2431ef"
+      },
+      "stdout": {
+        "bytes": 78304,
+        "sha256": "768e233e6da9538a173112e8143c202ac171e302d945cfb4e5b8ee12839a6e9a"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_identity",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/identity/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/identity/private.o"
+      ],
+      "directory": "command-37-identity-bind",
+      "exit_code": 0,
+      "label": "identity-bind",
+      "seconds": 0.001987480001844233,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/identity/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/identity/original.text"
+      ],
+      "directory": "command-38-identity-text",
+      "exit_code": 0,
+      "label": "identity-text",
+      "seconds": 0.0019763640011660755,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/identity/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/identity/private.text"
+      ],
+      "directory": "command-39-identity-text",
+      "exit_code": 0,
+      "label": "identity-text",
+      "seconds": 0.002750526000454556,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-40-locator-compile",
+      "exit_code": 0,
+      "label": "locator-compile",
+      "seconds": 0.12934499400216737,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 121957,
+        "sha256": "dd56eb9659d3aec5a70ec27b3833c39aca653611aee9898e473a1a33023cabf5"
+      },
+      "stdout": {
+        "bytes": 88296,
+        "sha256": "6497d3fc722176d6f50174070b19eb4853ff51e322cf222323a65989b8e898e1"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_locator",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/locator/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/locator/private.o"
+      ],
+      "directory": "command-41-locator-bind",
+      "exit_code": 0,
+      "label": "locator-bind",
+      "seconds": 0.0022730180025973823,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/locator/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/locator/original.text"
+      ],
+      "directory": "command-42-locator-text",
+      "exit_code": 0,
+      "label": "locator-text",
+      "seconds": 0.001972870999452425,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/locator/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/locator/private.text"
+      ],
+      "directory": "command-43-locator-text",
+      "exit_code": 0,
+      "label": "locator-text",
+      "seconds": 0.0020713969970529433,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-44-message-compile",
+      "exit_code": 0,
+      "label": "message-compile",
+      "seconds": 0.012235694997798419,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 9597,
+        "sha256": "6b50cb5233ed50c7a6b510b87952c51c02444efdbbdc9b43fca2a246de75a2f1"
+      },
+      "stdout": {
+        "bytes": 8600,
+        "sha256": "36aeb107b28f8c53d49ea8eb13a6bd9e2cbb14868463fc69397f6415ad95db04"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_message",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/message/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/message/private.o"
+      ],
+      "directory": "command-45-message-bind",
+      "exit_code": 0,
+      "label": "message-bind",
+      "seconds": 0.002392182999756187,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/message/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/message/original.text"
+      ],
+      "directory": "command-46-message-text",
+      "exit_code": 0,
+      "label": "message-text",
+      "seconds": 0.001675382001849357,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/message/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/message/private.text"
+      ],
+      "directory": "command-47-message-text",
+      "exit_code": 0,
+      "label": "message-text",
+      "seconds": 0.0016946579999057576,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-48-state-compile",
+      "exit_code": 0,
+      "label": "state-compile",
+      "seconds": 0.16355194000061601,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 136418,
+        "sha256": "c7fbc9abfa5cbf1dca5c493ef60181e5d4d947738a027bb127035b5a8a3ed246"
+      },
+      "stdout": {
+        "bytes": 99016,
+        "sha256": "b5ce5d7f17e4465f6dcbd5101ee1d63dea9a0c055290de2b9997f610050dfc16"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_state",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/state/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/state/private.o"
+      ],
+      "directory": "command-49-state-bind",
+      "exit_code": 0,
+      "label": "state-bind",
+      "seconds": 0.0025397220015292987,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/state/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/state/original.text"
+      ],
+      "directory": "command-50-state-text",
+      "exit_code": 0,
+      "label": "state-text",
+      "seconds": 0.002229640998848481,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/state/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/state/private.text"
+      ],
+      "directory": "command-51-state-text",
+      "exit_code": 0,
+      "label": "state-text",
+      "seconds": 0.0021194019973336253,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-52-guard-compile",
+      "exit_code": 0,
+      "label": "guard-compile",
+      "seconds": 0.015389329997560708,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 13340,
+        "sha256": "a609caff7c4709f00937d8252f1e9b060a33a0ae0f5c91478495a9c8d7ffe011"
+      },
+      "stdout": {
+        "bytes": 10168,
+        "sha256": "ad949b88337a0352f00c349ff69f751368aafeff5bb54da0513f4c96e674c435"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_guard",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/guard/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/guard/private.o"
+      ],
+      "directory": "command-53-guard-bind",
+      "exit_code": 0,
+      "label": "guard-bind",
+      "seconds": 0.0022046379999665078,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/guard/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/guard/original.text"
+      ],
+      "directory": "command-54-guard-text",
+      "exit_code": 0,
+      "label": "guard-text",
+      "seconds": 0.0017698509982437827,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/guard/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/guard/private.text"
+      ],
+      "directory": "command-55-guard-text",
+      "exit_code": 0,
+      "label": "guard-text",
+      "seconds": 0.00183820799793466,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-56-cache_prepare-compile",
+      "exit_code": 0,
+      "label": "cache_prepare-compile",
+      "seconds": 0.2366886189993238,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 193271,
+        "sha256": "0a472f170eb3952074d9fa5be4ec551e88afdda5ff8490fcc21165435ba22dad"
+      },
+      "stdout": {
+        "bytes": 150296,
+        "sha256": "c40fcb3c446a2c73955619531c6fec2e1568c0ee45d637c5db40ba91bc8c43d4"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_cache_prepare",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cache_prepare/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cache_prepare/private.o"
+      ],
+      "directory": "command-57-cache_prepare-bind",
+      "exit_code": 0,
+      "label": "cache_prepare-bind",
+      "seconds": 0.002130071003193734,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cache_prepare/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cache_prepare/original.text"
+      ],
+      "directory": "command-58-cache_prepare-text",
+      "exit_code": 0,
+      "label": "cache_prepare-text",
+      "seconds": 0.0019403920014156029,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cache_prepare/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cache_prepare/private.text"
+      ],
+      "directory": "command-59-cache_prepare-text",
+      "exit_code": 0,
+      "label": "cache_prepare-text",
+      "seconds": 0.0019689630025823135,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-60-cached_verify-compile",
+      "exit_code": 0,
+      "label": "cached_verify-compile",
+      "seconds": 0.183503781001491,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 99566,
+        "sha256": "90e63676cecb11f903c9440fb9dad4a20e5e52173e31309de6f280c4d2720f29"
+      },
+      "stdout": {
+        "bytes": 109944,
+        "sha256": "af5fe8bba592e61f308e883fcc745fc95beae8b773200a7024bafb15137c637b"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_cached_verify",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cached_verify/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cached_verify/private.o"
+      ],
+      "directory": "command-61-cached_verify-bind",
+      "exit_code": 0,
+      "label": "cached_verify-bind",
+      "seconds": 0.030674436999106547,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cached_verify/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cached_verify/original.text"
+      ],
+      "directory": "command-62-cached_verify-text",
+      "exit_code": 0,
+      "label": "cached_verify-text",
+      "seconds": 0.003115248000540305,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cached_verify/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cached_verify/private.text"
+      ],
+      "directory": "command-63-cached_verify-text",
+      "exit_code": 0,
+      "label": "cached_verify-text",
+      "seconds": 0.0028665019999607466,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-64-selection-compile",
+      "exit_code": 0,
+      "label": "selection-compile",
+      "seconds": 0.17339785600051982,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 142086,
+        "sha256": "7cc20da0b392c63087261a361008de7a7eec692e70de020303db86ddbdfaca89"
+      },
+      "stdout": {
+        "bytes": 107288,
+        "sha256": "38d9bf3de289175b5ba0a786f8753b6ac2c0ece8439e724edf953d87d36d1ba9"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_selection",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/selection/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/selection/private.o"
+      ],
+      "directory": "command-65-selection-bind",
+      "exit_code": 0,
+      "label": "selection-bind",
+      "seconds": 0.0025694770010886714,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/selection/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/selection/original.text"
+      ],
+      "directory": "command-66-selection-text",
+      "exit_code": 0,
+      "label": "selection-text",
+      "seconds": 0.007692237002629554,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/selection/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/selection/private.text"
+      ],
+      "directory": "command-67-selection-text",
+      "exit_code": 0,
+      "label": "selection-text",
+      "seconds": 0.0022734980011591688,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-68-pq_emitter-compile",
+      "exit_code": 0,
+      "label": "pq_emitter-compile",
+      "seconds": 1.3331232759992417,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 372964,
+        "sha256": "3439f0f8fd454eca2abe35554d17133a653512b6bce02d385f105e6ea8e71d58"
+      },
+      "stdout": {
+        "bytes": 362600,
+        "sha256": "e3674cef8d3d95c738a716e547f5db51078bdb99c0077f524232ab6a2cf7ff73"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_pq_emitter",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq_emitter/private.o"
+      ],
+      "directory": "command-69-pq_emitter-bind",
+      "exit_code": 0,
+      "label": "pq_emitter-bind",
+      "seconds": 0.006116374999692198,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq_emitter/original.text"
+      ],
+      "directory": "command-70-pq_emitter-text",
+      "exit_code": 0,
+      "label": "pq_emitter-text",
+      "seconds": 0.003849284999887459,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq_emitter/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq_emitter/private.text"
+      ],
+      "directory": "command-71-pq_emitter-text",
+      "exit_code": 0,
+      "label": "pq_emitter-text",
+      "seconds": 0.003003418998559937,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-z",
+        "defs",
+        "-z",
+        "noexecstack",
+        "--build-id=none",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq_emitter/private.o",
+        "-lc",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq_emitter.so"
+      ],
+      "directory": "command-72-pq_emitter-link",
+      "exit_code": 0,
+      "label": "pq_emitter-link",
+      "seconds": 0.023396049000439234,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/chain-hia-8163ac-pq-v2-source/emit.py"
+      ],
+      "directory": "command-73-pq_emitter-execute",
+      "exit_code": 0,
+      "label": "pq_emitter-execute",
+      "seconds": 0.07911033699929249,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 294,
+        "sha256": "035e91935baea9eb7fd9e912251edf59404f3fd799df2c49a36a7e64f2bfdaed"
+      },
+      "stdout": {
+        "bytes": 152,
+        "sha256": "9555323a09048176ee4a794f44e4eb189dc08cccdcbb9759ee06477090bcb313"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-74-initial_emitter-compile",
+      "exit_code": 0,
+      "label": "initial_emitter-compile",
+      "seconds": 0.3619849989991053,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 218076,
+        "sha256": "001bc1d09bc0799d2399d361410e272df319b5042b0ccdb69080cf8b77f5e304"
+      },
+      "stdout": {
+        "bytes": 198832,
+        "sha256": "4cbd5bc7c8111800c5822065f547af6852b26332261cd58367e9743ac40a62fb"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_initial_emitter",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial_emitter/private.o"
+      ],
+      "directory": "command-75-initial_emitter-bind",
+      "exit_code": 0,
+      "label": "initial_emitter-bind",
+      "seconds": 0.0031678499981353525,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial_emitter/original.text"
+      ],
+      "directory": "command-76-initial_emitter-text",
+      "exit_code": 0,
+      "label": "initial_emitter-text",
+      "seconds": 0.0019988219974038657,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial_emitter/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial_emitter/private.text"
+      ],
+      "directory": "command-77-initial_emitter-text",
+      "exit_code": 0,
+      "label": "initial_emitter-text",
+      "seconds": 0.002397685999312671,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-z",
+        "defs",
+        "-z",
+        "noexecstack",
+        "--build-id=none",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial_emitter/private.o",
+        "-lc",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial_emitter.so"
+      ],
+      "directory": "command-78-initial_emitter-link",
+      "exit_code": 0,
+      "label": "initial_emitter-link",
+      "seconds": 0.012057143001584336,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/chain-hia-8163ac-pq-v2-source/emit.py"
+      ],
+      "directory": "command-79-initial_emitter-execute",
+      "exit_code": 0,
+      "label": "initial_emitter-execute",
+      "seconds": 0.04183890799686196,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 309,
+        "sha256": "fab3c9aeaea404a39f96f14e77d48d8557d4f3ceeeb0a2c7e9388dbaa504fdcc"
+      },
+      "stdout": {
+        "bytes": 152,
+        "sha256": "970f6c8d8a6d730931b0494d22d996c66a7e6ffcfb00cba888ba27cd48544c46"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-as",
+        "--64",
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/initial_owner.S",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial-reference.o"
+      ],
+      "directory": "command-80-initial-reference",
+      "exit_code": 0,
+      "label": "initial-reference",
+      "seconds": 0.004687412001658231,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-81-transition_emitter-compile",
+      "exit_code": 0,
+      "label": "transition_emitter-compile",
+      "seconds": 0.3647434129998146,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 189396,
+        "sha256": "fbcbdd2d37816a5518b06e32df5099d0af80bcae0fe9df1cc87b74655ac6eaff"
+      },
+      "stdout": {
+        "bytes": 173168,
+        "sha256": "b00b5860e3853a5c88002867daf11fd1af88d105c969d8c0bd907726651b63ad"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_transition_emitter",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition_emitter/private.o"
+      ],
+      "directory": "command-82-transition_emitter-bind",
+      "exit_code": 0,
+      "label": "transition_emitter-bind",
+      "seconds": 0.0037335720007831696,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition_emitter/original.text"
+      ],
+      "directory": "command-83-transition_emitter-text",
+      "exit_code": 0,
+      "label": "transition_emitter-text",
+      "seconds": 0.0027852909988723695,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition_emitter/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition_emitter/private.text"
+      ],
+      "directory": "command-84-transition_emitter-text",
+      "exit_code": 0,
+      "label": "transition_emitter-text",
+      "seconds": 0.0021502839990716893,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-z",
+        "defs",
+        "-z",
+        "noexecstack",
+        "--build-id=none",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition_emitter/private.o",
+        "-lc",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition_emitter.so"
+      ],
+      "directory": "command-85-transition_emitter-link",
+      "exit_code": 0,
+      "label": "transition_emitter-link",
+      "seconds": 0.01977752399761812,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/chain-hia-8163ac-pq-v2-source/emit.py"
+      ],
+      "directory": "command-86-transition_emitter-execute",
+      "exit_code": 0,
+      "label": "transition_emitter-execute",
+      "seconds": 0.05391817000054289,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 318,
+        "sha256": "6fba1c4a4f381ead77e8f2da41a62d33846bf0cdeb284fa5a50dd9d1cbd2fb59"
+      },
+      "stdout": {
+        "bytes": 152,
+        "sha256": "24d63b802b58e860969460cf7058d5e491681f23789f747439494de9ac974956"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-as",
+        "--64",
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/transition_owner.S",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition-reference.o"
+      ],
+      "directory": "command-87-transition-reference",
+      "exit_code": 0,
+      "label": "transition-reference",
+      "seconds": 0.004548435998003697,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-88-rotation_emitter-compile",
+      "exit_code": 0,
+      "label": "rotation_emitter-compile",
+      "seconds": 0.2902516829999513,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 259956,
+        "sha256": "afcea41406eab5d20d182dc7d103afdad905874aa2e15477cb53d38548963a52"
+      },
+      "stdout": {
+        "bytes": 236464,
+        "sha256": "4a882086a024619dba8412b4c0304a7959bb999f0da26b16f649d63941eb0ede"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_rotation_emitter",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation_emitter/private.o"
+      ],
+      "directory": "command-89-rotation_emitter-bind",
+      "exit_code": 0,
+      "label": "rotation_emitter-bind",
+      "seconds": 0.003615468998759752,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation_emitter/original.text"
+      ],
+      "directory": "command-90-rotation_emitter-text",
+      "exit_code": 0,
+      "label": "rotation_emitter-text",
+      "seconds": 0.0019783480020123534,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation_emitter/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation_emitter/private.text"
+      ],
+      "directory": "command-91-rotation_emitter-text",
+      "exit_code": 0,
+      "label": "rotation_emitter-text",
+      "seconds": 0.002503943000192521,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-z",
+        "defs",
+        "-z",
+        "noexecstack",
+        "--build-id=none",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation_emitter/private.o",
+        "-lc",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation_emitter.so"
+      ],
+      "directory": "command-92-rotation_emitter-link",
+      "exit_code": 0,
+      "label": "rotation_emitter-link",
+      "seconds": 0.011378655002772575,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/chain-hia-8163ac-pq-v2-source/emit.py"
+      ],
+      "directory": "command-93-rotation_emitter-execute",
+      "exit_code": 0,
+      "label": "rotation_emitter-execute",
+      "seconds": 0.03891580999697908,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 312,
+        "sha256": "a41dc30e295983cbd271627b4f230ab357b35578b7b6071259dae3c4c5e9e86a"
+      },
+      "stdout": {
+        "bytes": 152,
+        "sha256": "f66fca469397280cf82d2b14b107cec94ef4c6a32d152e0a6fa846cb135275a3"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-as",
+        "--64",
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/rotation_owner.S",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation-reference.o"
+      ],
+      "directory": "command-94-rotation-reference",
+      "exit_code": 0,
+      "label": "rotation-reference",
+      "seconds": 0.016714416997274384,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-95-lifetime_emitter-compile",
+      "exit_code": 0,
+      "label": "lifetime_emitter-compile",
+      "seconds": 0.1631814669999585,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 86205,
+        "sha256": "7342dbba2039f5d9bc7608e25f1ddce54c515e05757bbeb1933dd5bfaed3e880"
+      },
+      "stdout": {
+        "bytes": 79992,
+        "sha256": "8129ca7836c0177540a85d40592435322d414ba6f8b19fb2238caf64594ec20d"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_lifetime_emitter",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime_emitter/private.o"
+      ],
+      "directory": "command-96-lifetime_emitter-bind",
+      "exit_code": 0,
+      "label": "lifetime_emitter-bind",
+      "seconds": 0.004532643997663399,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime_emitter/original.text"
+      ],
+      "directory": "command-97-lifetime_emitter-text",
+      "exit_code": 0,
+      "label": "lifetime_emitter-text",
+      "seconds": 0.0029810079977323767,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime_emitter/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime_emitter/private.text"
+      ],
+      "directory": "command-98-lifetime_emitter-text",
+      "exit_code": 0,
+      "label": "lifetime_emitter-text",
+      "seconds": 0.001994952999666566,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-z",
+        "defs",
+        "-z",
+        "noexecstack",
+        "--build-id=none",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime_emitter/private.o",
+        "-lc",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime_emitter.so"
+      ],
+      "directory": "command-99-lifetime_emitter-link",
+      "exit_code": 0,
+      "label": "lifetime_emitter-link",
+      "seconds": 0.01724709699919913,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/chain-hia-8163ac-pq-v2-source/emit.py"
+      ],
+      "directory": "command-100-lifetime_emitter-execute",
+      "exit_code": 0,
+      "label": "lifetime_emitter-execute",
+      "seconds": 0.04132832100003725,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 312,
+        "sha256": "62cee4737e300d4be1b89092de327b1f7ceb48395202d98fc26ec29cd5e157f2"
+      },
+      "stdout": {
+        "bytes": 151,
+        "sha256": "51ae91832377a4d22cfad6e98ad5ac6c233541f88bed569fa8d4b4a3c9bb4823"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-as",
+        "--64",
+        "/tmp/chain-hia-8163ac-pq-v2-source/lifetime_linux_x64.S",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime-reference.o"
+      ],
+      "directory": "command-101-lifetime-reference",
+      "exit_code": 0,
+      "label": "lifetime-reference",
+      "seconds": 0.003508550002152333,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/proc/self/fd/3"
+      ],
+      "directory": "command-102-bundle_bridge_emitter-compile",
+      "exit_code": 0,
+      "label": "bundle_bridge_emitter-compile",
+      "seconds": 0.11454722200141987,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 107861,
+        "sha256": "976f21e62424d153e1c0e15c69c4eba1797dd0b97d19af25e550f3fb3121ced0"
+      },
+      "stdout": {
+        "bytes": 99104,
+        "sha256": "0318834e3e553621d7901a60a913aa890c52e5d7812ed6cef16c7340f5f4d21c"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "--redefine-sym",
+        "f0=trnm_bundle_v1_bundle_bridge_emitter",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge_emitter/private.o"
+      ],
+      "directory": "command-103-bundle_bridge_emitter-bind",
+      "exit_code": 0,
+      "label": "bundle_bridge_emitter-bind",
+      "seconds": 0.0020384029994602315,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge_emitter/original.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge_emitter/original.text"
+      ],
+      "directory": "command-104-bundle_bridge_emitter-text",
+      "exit_code": 0,
+      "label": "bundle_bridge_emitter-text",
+      "seconds": 0.001877168000646634,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge_emitter/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge_emitter/private.text"
+      ],
+      "directory": "command-105-bundle_bridge_emitter-text",
+      "exit_code": 0,
+      "label": "bundle_bridge_emitter-text",
+      "seconds": 0.002562634999776492,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-z",
+        "defs",
+        "-z",
+        "noexecstack",
+        "--build-id=none",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge_emitter/private.o",
+        "-lc",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge_emitter.so"
+      ],
+      "directory": "command-106-bundle_bridge_emitter-link",
+      "exit_code": 0,
+      "label": "bundle_bridge_emitter-link",
+      "seconds": 0.017730106999806594,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/chain-hia-8163ac-pq-v2-source/emit.py"
+      ],
+      "directory": "command-107-bundle_bridge_emitter-execute",
+      "exit_code": 0,
+      "label": "bundle_bridge_emitter-execute",
+      "seconds": 0.035750823000853416,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 327,
+        "sha256": "0cb115fde267d72a9fca554f280de9b2553686faebdbcd87606d61011f0439c0"
+      },
+      "stdout": {
+        "bytes": 151,
+        "sha256": "f019fca5e333dbfec0c1f67caa631026bc8ec34324722bbb205722fd09ff3526"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-as",
+        "--64",
+        "/tmp/chain-hia-8163ac-pq-v2-source/bundle_bridge_linux_x64.S",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge-reference.o"
+      ],
+      "directory": "command-108-bundle_bridge-reference",
+      "exit_code": 0,
+      "label": "bundle_bridge-reference",
+      "seconds": 0.006536001001222758,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "-m",
+        "elf_x86_64",
+        "-shared",
+        "-z",
+        "defs",
+        "-z",
+        "noexecstack",
+        "-z",
+        "relro",
+        "-z",
+        "now",
+        "--build-id=none",
+        "--hash-style=both",
+        "-Bsymbolic-functions",
+        "--version-script=/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/owner.map",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/auth/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/verify/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/profile/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha256/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/sha512/bound.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/unsigned/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/identity/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/locator/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/message/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/state/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/guard/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cache_prepare/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/cached_verify/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/selection/private.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq-owner.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/initial-owner.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/transition-owner.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/rotation-owner.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/lifetime-owner.o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/bundle_bridge-owner.o",
+        "-lc",
+        "-o",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq-prepared-owner-v2.so"
+      ],
+      "directory": "command-109-owner-link",
+      "exit_code": 0,
+      "label": "owner-link",
+      "seconds": 0.02020419299878995,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-readelf",
+        "--dyn-syms",
+        "--wide",
+        "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq-prepared-owner-v2.so"
+      ],
+      "directory": "command-110-owner-exports",
+      "exit_code": 0,
+      "label": "owner-exports",
+      "seconds": 0.002494651998858899,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": null,
+      "stdout": {
+        "bytes": 10522,
+        "sha256": "cdbc5ea6d6b2a7d13b96d44903ec3550dc7932a88afd9145003d6d9c90a3e875"
+      }
+    }
+  ],
+  "component_declarations": {
+    "src/crypto/keccak_stream.hepta": [],
+    "src/crypto/ml_dsa.hepta": [
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_update",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      }
+    ],
+    "src/crypto/ml_dsa65_cached_verify_v1.hepta": [],
+    "src/crypto/ml_dsa65_prepared_key_v1.hepta": [],
+    "src/crypto/ml_dsa_keygen.hepta": [
+      {
+        "functions": [
+          "md_reply",
+          "md_read64",
+          "md_copy",
+          "md_absorb_work",
+          "md_xof_byte",
+          "md_squeeze_work",
+          "md_div"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      }
+    ],
+    "src/crypto/ml_dsa_owner.hepta": [
+      {
+        "functions": [
+          "ms_bits",
+          "ms_decode_secret",
+          "ms_mu",
+          "ms_sample_mask",
+          "ms_sample_challenge",
+          "ms_product",
+          "ms_norm",
+          "ms_attempt",
+          "ms_encode",
+          "ms_sign_loaded"
+        ],
+        "source": "src/crypto/ml_dsa_sign.hepta"
+      },
+      {
+        "functions": [
+          "mk_copy_between",
+          "mk_copy_work",
+          "mk_pack_bits",
+          "mk_sample_secret",
+          "mk_sample_a",
+          "mk_matrix_row",
+          "mk_encode_secret",
+          "mk_keygen_loaded"
+        ],
+        "source": "src/crypto/ml_dsa_keygen.hepta"
+      },
+      {
+        "functions": [
+          "md_read64",
+          "md_bits",
+          "md_copy",
+          "md_absorb_work",
+          "md_xof_byte",
+          "md_squeeze_work",
+          "md_hint_decode",
+          "md_z_decode",
+          "md_challenge",
+          "md_sample_a",
+          "md_matrix_row",
+          "md_t1_row",
+          "md_high_bits",
+          "md_hint_high",
+          "md_reconstruct_row",
+          "md_div"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_update",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      }
+    ],
+    "src/crypto/ml_dsa_poly.hepta": [],
+    "src/crypto/ml_dsa_sign.hepta": [
+      {
+        "functions": [
+          "mk_copy_between",
+          "mk_copy_work",
+          "mk_pack_bits",
+          "mk_sample_a",
+          "mk_matrix_row"
+        ],
+        "source": "src/crypto/ml_dsa_keygen.hepta"
+      },
+      {
+        "functions": [
+          "md_reply",
+          "md_read64",
+          "md_copy",
+          "md_absorb_work",
+          "md_xof_byte",
+          "md_squeeze_work",
+          "md_high_bits",
+          "md_div"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_update",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      }
+    ],
+    "src/crypto/pq_auth_owner.hepta": [
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_update",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "md_read64",
+          "md_bits",
+          "md_copy",
+          "md_absorb_work",
+          "md_xof_byte",
+          "md_squeeze_work",
+          "md_hint_decode",
+          "md_z_decode",
+          "md_challenge",
+          "md_sample_a",
+          "md_matrix_row",
+          "md_t1_row",
+          "md_high_bits",
+          "md_hint_high",
+          "md_reconstruct_row",
+          "md_div"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "mk_copy_between",
+          "mk_copy_work",
+          "mk_pack_bits",
+          "mk_sample_secret",
+          "mk_sample_a",
+          "mk_matrix_row",
+          "mk_encode_secret",
+          "mk_keygen_loaded"
+        ],
+        "source": "src/crypto/ml_dsa_keygen.hepta"
+      },
+      {
+        "functions": [
+          "mo_header",
+          "mo_valid",
+          "mo_reply",
+          "mo_mu",
+          "mo_verify_parts",
+          "mo_external_verify",
+          "mo_self_verify"
+        ],
+        "source": "src/crypto/ml_dsa_owner.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      },
+      {
+        "functions": [
+          "ms_bits",
+          "ms_decode_secret",
+          "ms_mu",
+          "ms_sample_mask",
+          "ms_sample_challenge",
+          "ms_product",
+          "ms_norm",
+          "ms_attempt",
+          "ms_encode",
+          "ms_sign_loaded"
+        ],
+        "source": "src/crypto/ml_dsa_sign.hepta"
+      },
+      {
+        "functions": [
+          "pf_key_id",
+          "pf_be64",
+          "pf_header",
+          "pf_sha384_init",
+          "pf_spki_byte",
+          "pf_literal"
+        ],
+        "source": "src/crypto/pq_frame.hepta"
+      },
+      {
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_update_limit",
+          "tr_sha_update_full",
+          "tr_sha_update_work_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_feed_limit",
+          "tr_sha_final_limit",
+          "tr_sha_final_full",
+          "tr_sha_rotr",
+          "tr_sha_compress",
+          "tr_get",
+          "tr_put"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "sha512_rotr64",
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "functions": [
+          "s512_init",
+          "s512_valid",
+          "s512_prepare",
+          "s512_update",
+          "s512_update_work",
+          "s512_feed",
+          "s512_block",
+          "s512_final"
+        ],
+        "source": "src/crypto/sha512_stream.hepta"
+      }
+    ],
+    "src/crypto/pq_auth_verify.hepta": [
+      {
+        "functions": [
+          "md_reply",
+          "md_read64",
+          "md_bits",
+          "md_copy",
+          "md_absorb_work",
+          "md_xof_byte",
+          "md_squeeze_work",
+          "md_mu",
+          "md_hint_decode",
+          "md_z_decode",
+          "md_challenge",
+          "md_sample_a",
+          "md_matrix_row",
+          "md_t1_row",
+          "md_high_bits",
+          "md_hint_high",
+          "md_reconstruct_row",
+          "md_verify",
+          "md_div"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      },
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_update",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      }
+    ],
+    "src/crypto/pq_frame.hepta": [
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "md_reply",
+          "md_read64",
+          "md_copy"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "mk_copy_between"
+        ],
+        "source": "src/crypto/ml_dsa_keygen.hepta"
+      },
+      {
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_update_limit",
+          "tr_sha_update_full",
+          "tr_sha_update_work_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_feed_limit",
+          "tr_sha_final_limit",
+          "tr_sha_final_full",
+          "tr_sha_rotr",
+          "tr_sha_compress",
+          "tr_get",
+          "tr_put"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "sha512_rotr64",
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "functions": [
+          "s512_init",
+          "s512_valid",
+          "s512_prepare",
+          "s512_update",
+          "s512_update_work",
+          "s512_feed",
+          "s512_block",
+          "s512_final"
+        ],
+        "source": "src/crypto/sha512_stream.hepta"
+      }
+    ],
+    "src/crypto/pq_profile_auth.hepta": [
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_update",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "md_read64",
+          "md_bits",
+          "md_copy",
+          "md_absorb_work",
+          "md_xof_byte",
+          "md_squeeze_work",
+          "md_hint_decode",
+          "md_z_decode",
+          "md_challenge",
+          "md_sample_a",
+          "md_matrix_row",
+          "md_t1_row",
+          "md_high_bits",
+          "md_hint_high",
+          "md_reconstruct_row",
+          "md_div"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "mk_copy_between",
+          "mk_copy_work"
+        ],
+        "source": "src/crypto/ml_dsa_keygen.hepta"
+      },
+      {
+        "functions": [
+          "mo_reply",
+          "mo_mu",
+          "mo_verify_parts",
+          "mo_decimal",
+          "mo_error_text",
+          "mo_literal"
+        ],
+        "source": "src/crypto/ml_dsa_owner.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      },
+      {
+        "functions": [
+          "sha512_rotr64",
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "functions": [
+          "s512_init",
+          "s512_valid",
+          "s512_prepare",
+          "s512_update",
+          "s512_feed",
+          "s512_block",
+          "s512_final"
+        ],
+        "source": "src/crypto/sha512_stream.hepta"
+      }
+    ],
+    "src/crypto/sha256.hepta": [],
+    "src/crypto/sha256_stream.hepta": [],
+    "src/crypto/sha512_arena.hepta": [],
+    "src/crypto/sha512_stream.hepta": [
+      {
+        "functions": [
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64",
+          "sha512_rotr64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      }
+    ],
+    "src/release_bundle/artifact_header.hepta": [],
+    "src/release_bundle/bundle_binding.hepta": [
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "es_copy_field",
+          "es_hash_at",
+          "es_hash_prefix",
+          "es_nonzero",
+          "es_validate_at",
+          "es_validate_prefix"
+        ],
+        "source": "src/release_bundle/exact_source.hepta"
+      }
+    ],
+    "src/release_bundle/exact_source.hepta": [
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      }
+    ],
+    "src/release_bundle/pq_bundle_guard_v1.hepta": [],
+    "src/release_bundle/pq_bundle_owned_state_v1.hepta": [],
+    "src/release_bundle/pq_role_identity.hepta": [
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "sb_copy_digest"
+        ],
+        "source": "src/release_bundle/sbom_digest.hepta"
+      }
+    ],
+    "src/release_bundle/pq_signature_set.hepta": [
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "rb_le16"
+        ],
+        "source": "src/release_bundle/bundle_binding.hepta"
+      },
+      {
+        "functions": [
+          "sb_compare",
+          "sb_copy_digest"
+        ],
+        "source": "src/release_bundle/sbom_digest.hepta"
+      }
+    ],
+    "src/release_bundle/pq_signing_message.hepta": [
+      {
+        "functions": [
+          "tr_put"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "rac_copy",
+          "rac_nonzero_digest",
+          "rac_read_le",
+          "rac_write_be"
+        ],
+        "source": "src/release_bundle/artifact_header.hepta"
+      }
+    ],
+    "src/release_bundle/release_unsigned_full_v1.hepta": [],
+    "src/release_bundle/sbom_digest.hepta": [
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "es_copy_field"
+        ],
+        "source": "src/release_bundle/exact_source.hepta"
+      },
+      {
+        "functions": [
+          "rb_le16",
+          "rb_part",
+          "rb_text"
+        ],
+        "source": "src/release_bundle/bundle_binding.hepta"
+      }
+    ]
+  },
+  "constant_time_qualified": false,
+  "emitted_owners": {
+    "bundle_bridge": {
+      "bytes": 6744,
+      "host_compiler_modules_loaded": [],
+      "sha256": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad",
+      "status": "EMITTED"
+    },
+    "initial": {
+      "bytes": 14184,
+      "host_compiler_modules_loaded": [],
+      "sha256": "57cc31829d885a0bf063f56f64857200946699571cb88fbaf0dbc646331f28e4",
+      "status": "EMITTED"
+    },
+    "lifetime": {
+      "bytes": 5480,
+      "host_compiler_modules_loaded": [],
+      "sha256": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e",
+      "status": "EMITTED"
+    },
+    "pq": {
+      "bytes": 24296,
+      "host_compiler_modules_loaded": [],
+      "sha256": "f2ce7390aa8bdefaac79f57b9a232235d1f17975847fccd1154d4fc3d37a3f5e",
+      "status": "EMITTED"
+    },
+    "rotation": {
+      "bytes": 17136,
+      "host_compiler_modules_loaded": [],
+      "sha256": "3f4b515fc882e1796410da0a33459aeca61727e33cb5e6b4cda2bdd2f41ef2d7",
+      "status": "EMITTED"
+    },
+    "transition": {
+      "bytes": 12544,
+      "host_compiler_modules_loaded": [],
+      "sha256": "abfb0d6a039a680faaac7ffa82a14056124e2b2c2cb41786af5f238e99d332de",
+      "status": "EMITTED"
+    }
+  },
+  "exports": {
+    "trnm_pq_bound_binding": 35,
+    "trnm_pq_bound_configuration_bytes": 35,
+    "trnm_pq_bound_kind": 84,
+    "trnm_pq_bound_profile_id": 35,
+    "trnm_pq_bound_work_digest": 35,
+    "trnm_pq_budget_attempts": 84,
+    "trnm_pq_budget_exhausted": 85,
+    "trnm_pq_budget_new": 527,
+    "trnm_pq_budget_reserve": 551,
+    "trnm_pq_budget_snapshot": 535,
+    "trnm_pq_budget_total_bytes": 84,
+    "trnm_pq_bundle_accept_v1": 2777,
+    "trnm_pq_candidate_crypto_profile_id": 35,
+    "trnm_pq_candidate_message": 35,
+    "trnm_pq_candidate_signer_count": 84,
+    "trnm_pq_drop": 5,
+    "trnm_pq_error_display": 861,
+    "trnm_pq_frame_authenticated_statement": 35,
+    "trnm_pq_frame_signer_key_id": 35,
+    "trnm_pq_frame_statement": 35,
+    "trnm_pq_identity_key_id": 35,
+    "trnm_pq_identity_spki": 35,
+    "trnm_pq_key_public_key_id": 152,
+    "trnm_pq_key_public_spki": 152,
+    "trnm_pq_kind": 53,
+    "trnm_pq_message_authenticated_message": 35,
+    "trnm_pq_message_signer_key_id": 35,
+    "trnm_pq_native_error_display": 611,
+    "trnm_pq_prepared_map_snapshot_v1": 530,
+    "trnm_pq_prepared_material_references_v2": 199,
+    "trnm_pq_profile_active_at": 543,
+    "trnm_pq_profile_candidate_message": 551,
+    "trnm_pq_profile_commitment": 559,
+    "trnm_pq_profile_error_display": 575,
+    "trnm_pq_profile_from_pinned_keys": 577,
+    "trnm_pq_profile_pinned_key_at": 15,
+    "trnm_pq_profile_pinned_keys": 535,
+    "trnm_pq_profile_require_claim": 561,
+    "trnm_pq_profile_signer_id_at": 15,
+    "trnm_pq_profile_signer_ids": 535,
+    "trnm_pq_profile_snapshot": 535,
+    "trnm_pq_profile_verify": 575,
+    "trnm_pq_public_spki_from_seed": 619,
+    "trnm_pq_release_authority_checkpoint": 0,
+    "trnm_pq_release_authority_current_content": 0,
+    "trnm_pq_release_authority_role_version": 0,
+    "trnm_pq_release_authority_root_digest": 0,
+    "trnm_pq_release_authority_root_generation": 0,
+    "trnm_pq_release_bootstrap_pinned": 0,
+    "trnm_pq_release_bootstrap_pinned_with_material": 0,
+    "trnm_pq_release_digest_bytes": 0,
+    "trnm_pq_release_drop": 0,
+    "trnm_pq_release_error_code": 0,
+    "trnm_pq_release_error_display": 0,
+    "trnm_pq_release_initial_matches_root": 0,
+    "trnm_pq_release_initial_prepare_pinned": 0,
+    "trnm_pq_release_kind": 0,
+    "trnm_pq_release_message_bytes": 0,
+    "trnm_pq_release_root_digest": 0,
+    "trnm_pq_release_root_from_rlr1": 0,
+    "trnm_pq_release_root_rlr1": 0,
+    "trnm_pq_release_root_signing_message": 0,
+    "trnm_pq_release_text_bytes": 0,
+    "trnm_pq_rotation_accept": 0,
+    "trnm_pq_rotation_authority_checkpoint": 0,
+    "trnm_pq_rotation_authority_current_content": 0,
+    "trnm_pq_rotation_authority_role_version": 0,
+    "trnm_pq_rotation_authority_root_digest": 0,
+    "trnm_pq_rotation_authority_root_generation": 0,
+    "trnm_pq_rotation_bootstrap_pinned": 0,
+    "trnm_pq_rotation_bytes": 0,
+    "trnm_pq_rotation_check_current": 0,
+    "trnm_pq_rotation_drop": 0,
+    "trnm_pq_rotation_error_code": 0,
+    "trnm_pq_rotation_error_display": 0,
+    "trnm_pq_rotation_kind": 0,
+    "trnm_pq_rotation_recover_pinned": 0,
+    "trnm_pq_rotation_rotate_root": 0,
+    "trnm_pq_seed_copy": 152,
+    "trnm_pq_sign_exact_message": 551,
+    "trnm_pq_sign_statement": 601,
+    "trnm_pq_signature_bytes": 35,
+    "trnm_pq_signed_frame_bytes": 35,
+    "trnm_pq_signing_from_owned_seed": 595,
+    "trnm_pq_transition_accept": 0,
+    "trnm_pq_transition_authority_checkpoint": 0,
+    "trnm_pq_transition_authority_current_content": 0,
+    "trnm_pq_transition_authority_role_version": 0,
+    "trnm_pq_transition_authority_root_digest": 0,
+    "trnm_pq_transition_authority_root_generation": 0,
+    "trnm_pq_transition_bootstrap_pinned": 0,
+    "trnm_pq_transition_bytes": 0,
+    "trnm_pq_transition_check_current": 0,
+    "trnm_pq_transition_drop": 0,
+    "trnm_pq_transition_error_code": 0,
+    "trnm_pq_transition_error_display": 0,
+    "trnm_pq_transition_kind": 0,
+    "trnm_pq_transition_metadata_from_rlm1": 0,
+    "trnm_pq_transition_metadata_signing_message": 0,
+    "trnm_pq_transition_verified_checkpoint": 0,
+    "trnm_pq_transition_verified_content": 0,
+    "trnm_pq_transition_verified_role": 0,
+    "trnm_pq_transition_verified_version": 0,
+    "trnm_pq_value_bytes": 5,
+    "trnm_pq_value_code": 113,
+    "trnm_pq_value_detail_a": 113,
+    "trnm_pq_value_detail_b": 113,
+    "trnm_pq_verifier_from_pinned_spki": 569,
+    "trnm_pq_verify_exact_message": 567,
+    "trnm_pq_verify_frame": 601,
+    "trnm_pq_verify_ml_dsa_65": 607,
+    "trnm_pq_verify_tpq1": 617
+  },
+  "fallback_used": false,
+  "frozen_inputs": {
+    "hia/platform/pq_auth/owned_emitter.hepta": {
+      "bytes": 372983,
+      "sha256": "010490633124b499d356c4ea50edc387a0ee3486bc65eb8d5e97e026f3b06960"
+    },
+    "hia/platform/pq_auth/pq_auth.h": {
+      "bytes": 5759,
+      "sha256": "d0451235920598027d16079721edc8b2b2678c10ae57a163a22419458b9f94d3"
+    },
+    "hia/platform/pq_release_bundle_v1/build.py": {
+      "bytes": 20377,
+      "sha256": "6c66463e73592c7fc064fa5afd5e89643957e23f6b30a4527708163a58850282"
+    },
+    "hia/platform/pq_release_bundle_v1/owner_bridge.c": {
+      "bytes": 15170,
+      "sha256": "46b7ad70748dcbb82d382e67df74155cc5f9d039f484fa55a81b48bbdba83bea"
+    },
+    "hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h": {
+      "bytes": 2019,
+      "sha256": "9b944efb95c1cba277ebae589183f5df8d772271f8e375761a082d219aa0f99b"
+    },
+    "hia/platform/pq_release_owner/owner_linux_x64.S": {
+      "bytes": 24341,
+      "sha256": "2f9bf8cff7bfd50e35bae3957a653dcf20cc6c653a9d67235729f1567f677d79"
+    },
+    "hia/platform/pq_release_owner/pq_release_owner.h": {
+      "bytes": 3341,
+      "sha256": "1148985794351ecbd85da43e5e33e5262bdd1933e2140d855af887e934c6d4d0"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/bundle_bridge.c": {
+      "bytes": 15350,
+      "sha256": "c5429c523fa02f5b9d037da0282f8e89eecb129f190e2ff7ce1efab89b420d2a"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/bundle_selection.hepta": {
+      "bytes": 142137,
+      "sha256": "e7a62451b994c517282524de56d7ecae526d82c4d0b0e367abb97f991c493ec0"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/initial_emitter.hepta": {
+      "bytes": 218096,
+      "sha256": "6fdeb7501b117f35836d53b7a8ab60337b6e4ebaf339a43ac167ac923e670803"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/initial_owner.S": {
+      "bytes": 24806,
+      "sha256": "debbdc6b7013c713f7d9b27aad3bc51ad1aada8495b7ba88561e99e973706ec5"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/rotation_emitter.hepta": {
+      "bytes": 259977,
+      "sha256": "78f788ad2de6616e5c2fbaceddd39a77d10eab6cd51959b7071a1709a4f83680"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/rotation_owner.S": {
+      "bytes": 27675,
+      "sha256": "a9fe23fd1c7344799b0e8ed37fa8d797b420095eadef232bc475ff1a5b1ebf56"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/source-binding.json": {
+      "bytes": 15538,
+      "sha256": "4c46e6e001f4d0b3ced561c664fab0f4b8ca08efbdeeb3cf6a3395acd021d3b4"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/transition_emitter.hepta": {
+      "bytes": 189419,
+      "sha256": "f869f2eb479e73c2b681382f0464c10c91ae7eb6dcb02b55e8c88d4b34bd1122"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/transition_owner.S": {
+      "bytes": 20249,
+      "sha256": "b06f7792a3cb7efa23e89e2e950bf0421733ca8871477dca0b147d4c40af084a"
+    },
+    "hia/platform/pq_release_rotation/owned_exports.json": {
+      "bytes": 4075,
+      "sha256": "5c9bed2cc4e3d2591dfe80ffe76959792349f2a77e05fc3dbe3e156d9e8e9fa1"
+    },
+    "hia/platform/pq_release_rotation/owner_linux_x64.S": {
+      "bytes": 27382,
+      "sha256": "f5e5ded3b70344973eef5db15a62095e784adb2ac24086db93081ee25b0f6ea3"
+    },
+    "hia/platform/pq_release_rotation/pq_release_rotation.h": {
+      "bytes": 3677,
+      "sha256": "cd3c00a572c91656f65ecb5d907a8c68c39b29986c4a0af96447a2fe9cd37366"
+    },
+    "hia/platform/pq_release_transition/owner_linux_x64.S": {
+      "bytes": 20366,
+      "sha256": "910ddd89122bc85c8c0b566291359044ad9ec36beafe53c1c48e8b27599191b8"
+    },
+    "hia/platform/pq_release_transition/pq_release_transition.h": {
+      "bytes": 3268,
+      "sha256": "8a04a0206e8385e707f510e43bafad74404bea93b1894614eee1619f9df1d051"
+    },
+    "hia/src/crypto/keccak_stream.hepta": {
+      "bytes": 58424,
+      "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+    },
+    "hia/src/crypto/ml_dsa.hepta": {
+      "bytes": 61970,
+      "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+    },
+    "hia/src/crypto/ml_dsa65_cached_verify_v1.hepta": {
+      "bytes": 99624,
+      "sha256": "b874f5862f8e71f64c57fdf46d5c97b4dd172f85759437e9d0d66cc2d667a6a5"
+    },
+    "hia/src/crypto/ml_dsa65_prepared_key_v1.hepta": {
+      "bytes": 193335,
+      "sha256": "163577cacf7ad13bb21092b051fd09fef2e0faad6b524f49577191fc5fd51a48"
+    },
+    "hia/src/crypto/ml_dsa_keygen.hepta": {
+      "bytes": 31245,
+      "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+    },
+    "hia/src/crypto/ml_dsa_owner.hepta": {
+      "bytes": 66246,
+      "sha256": "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05"
+    },
+    "hia/src/crypto/ml_dsa_poly.hepta": {
+      "bytes": 23302,
+      "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+    },
+    "hia/src/crypto/ml_dsa_sign.hepta": {
+      "bytes": 57491,
+      "sha256": "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93"
+    },
+    "hia/src/crypto/pq_auth_owner.hepta": {
+      "bytes": 96026,
+      "sha256": "f32a87be2c8f6aee783cdde4975b1b1e15e39525dd0d791a4d10507dbdb6f32c"
+    },
+    "hia/src/crypto/pq_auth_verify.hepta": {
+      "bytes": 9021,
+      "sha256": "999a20145a5aa4eef275283f4456395d37b0aebac3e6fb0191b092e7975f7f54"
+    },
+    "hia/src/crypto/pq_frame.hepta": {
+      "bytes": 52081,
+      "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+    },
+    "hia/src/crypto/pq_profile_auth.hepta": {
+      "bytes": 212929,
+      "sha256": "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff"
+    },
+    "hia/src/crypto/sha256.hepta": {
+      "bytes": 24447,
+      "sha256": "ca2e746e5e8ce4592cfbc2b593200617c4ec4fd6db82fc23ca2bfde847dbd6ff"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/crypto/sha512_arena.hepta": {
+      "bytes": 33204,
+      "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+    },
+    "hia/src/crypto/sha512_stream.hepta": {
+      "bytes": 19160,
+      "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+    },
+    "hia/src/release_bundle/artifact_header.hepta": {
+      "bytes": 9770,
+      "sha256": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9"
+    },
+    "hia/src/release_bundle/bundle_binding.hepta": {
+      "bytes": 11472,
+      "sha256": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f"
+    },
+    "hia/src/release_bundle/exact_source.hepta": {
+      "bytes": 8982,
+      "sha256": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340"
+    },
+    "hia/src/release_bundle/pq_bundle_callback_quorum.hepta": {
+      "bytes": 354,
+      "sha256": "6ae91a29da91d12c2d0b7b4b7246e6a9e05f0034ea0aacb01bf4359c108b5b25"
+    },
+    "hia/src/release_bundle/pq_bundle_guard_v1.hepta": {
+      "bytes": 13358,
+      "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+    },
+    "hia/src/release_bundle/pq_bundle_owned_state_v1.hepta": {
+      "bytes": 136465,
+      "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+    },
+    "hia/src/release_bundle/pq_quorum.hepta": {
+      "bytes": 17305,
+      "sha256": "8c3f530062e0bca5a0294edefff49606574282ade41e1b53c4921213a17f77b6"
+    },
+    "hia/src/release_bundle/pq_role_identity.hepta": {
+      "bytes": 3262,
+      "sha256": "548daf91cf9ff84282e697e104f87d46dab94d910bdb10569e7c364d544e3926"
+    },
+    "hia/src/release_bundle/pq_signature_set.hepta": {
+      "bytes": 10008,
+      "sha256": "d3c9ccedf81fedf92fdd3eff2182861e1fa1962fcae1f1b007cbbdefa5e2973c"
+    },
+    "hia/src/release_bundle/pq_signing_message.hepta": {
+      "bytes": 3862,
+      "sha256": "cb5553b301169686e64755977869d49984251d038270fb9bcb3db8845d4ddd30"
+    },
+    "hia/src/release_bundle/release_unsigned_full_v1.hepta": {
+      "bytes": 205890,
+      "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+    },
+    "hia/src/release_bundle/sbom_digest.hepta": {
+      "bytes": 18482,
+      "sha256": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d"
+    }
+  },
+  "image": {
+    "bytes": 1930408,
+    "sha256": "ee3c685efd5d527871a3b83685221390aeeec104911d6a6f22e906e5aace2ec4"
+  },
+  "imports": [
+    "calloc",
+    "free",
+    "malloc",
+    "memcmp",
+    "memcpy"
+  ],
+  "inputs": {
+    "/dev/shm/chain-hia-8163ac-compiler/E3.elf": {
+      "bytes": 673903,
+      "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+    },
+    "/tmp/chain-hia-8163ac-pq-v2-source/build.py": {
+      "bytes": 15789,
+      "sha256": "dbc6ae06abd0b7d8039217cb388187462850b4b13fb31d0a4a3d350c52fe42a2"
+    },
+    "/tmp/chain-hia-8163ac-pq-v2-source/bundle_bridge_emitter.hepta": {
+      "bytes": 107887,
+      "sha256": "e20f3f9ddf5643655f65da5d3d6a71436aeb4bc0c66755ee38c95552e4570421"
+    },
+    "/tmp/chain-hia-8163ac-pq-v2-source/bundle_bridge_linux_x64.S": {
+      "bytes": 15937,
+      "sha256": "50515f082b9e6fa7a10d6fd7cea249647baf022eb5c9fa74d1bf238eb1d4bc9e"
+    },
+    "/tmp/chain-hia-8163ac-pq-v2-source/derive.py": {
+      "bytes": 5567,
+      "sha256": "4d596843724dd789f34472ffccb10f185524ab667d0d8a2c67c9d87ea1020e1d"
+    },
+    "/tmp/chain-hia-8163ac-pq-v2-source/emit.py": {
+      "bytes": 1691,
+      "sha256": "0da3628ccc9609eb5c1b154977271edd21736e9eb3f971174f6a7016cf42178b"
+    },
+    "/tmp/chain-hia-8163ac-pq-v2-source/lifetime_emitter.hepta": {
+      "bytes": 86226,
+      "sha256": "913fc709d06fd8157a798cc600311d18997786a257cc1f9ca04f2baa6d879cbe"
+    },
+    "/tmp/chain-hia-8163ac-pq-v2-source/lifetime_linux_x64.S": {
+      "bytes": 14339,
+      "sha256": "8e9700d86b2d4b4189303ad40b3d65da93e5a1a739663b04db2c2404a336b8f3"
+    },
+    "/tmp/chain-hia-8163ac-pq-v2-source/prepared_owner.h": {
+      "bytes": 1731,
+      "sha256": "3ed507d36f650f9bd5eec099c35c6fed9429e15850b1053ac36724bf48370fcf"
+    },
+    "/tmp/chain-hia-8163ac-pq-v2-source/source-binding.json": {
+      "bytes": 3971,
+      "sha256": "7866b5f55706f452ff541187dcbd5b127aac22a2e8cf5703d85bdfb08fce805f"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "bytes": 12447,
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_auth/owned_emitter.hepta": {
+      "bytes": 372983,
+      "sha256": "010490633124b499d356c4ea50edc387a0ee3486bc65eb8d5e97e026f3b06960"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_auth/pq_auth.h": {
+      "bytes": 5759,
+      "sha256": "d0451235920598027d16079721edc8b2b2678c10ae57a163a22419458b9f94d3"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_bundle_v1/build.py": {
+      "bytes": 20377,
+      "sha256": "6c66463e73592c7fc064fa5afd5e89643957e23f6b30a4527708163a58850282"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_bundle_v1/owner_bridge.c": {
+      "bytes": 15170,
+      "sha256": "46b7ad70748dcbb82d382e67df74155cc5f9d039f484fa55a81b48bbdba83bea"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h": {
+      "bytes": 2019,
+      "sha256": "9b944efb95c1cba277ebae589183f5df8d772271f8e375761a082d219aa0f99b"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_owner/owner_linux_x64.S": {
+      "bytes": 24341,
+      "sha256": "2f9bf8cff7bfd50e35bae3957a653dcf20cc6c653a9d67235729f1567f677d79"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_owner/pq_release_owner.h": {
+      "bytes": 3341,
+      "sha256": "1148985794351ecbd85da43e5e33e5262bdd1933e2140d855af887e934c6d4d0"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/bundle_bridge.c": {
+      "bytes": 15350,
+      "sha256": "c5429c523fa02f5b9d037da0282f8e89eecb129f190e2ff7ce1efab89b420d2a"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/bundle_selection.hepta": {
+      "bytes": 142137,
+      "sha256": "e7a62451b994c517282524de56d7ecae526d82c4d0b0e367abb97f991c493ec0"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/derive.py": {
+      "bytes": 14083,
+      "sha256": "abd177f6d3959fe47eee89e889c8ca6990d440a656aa1bb972ad25fb5fac1f07"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/initial_emitter.hepta": {
+      "bytes": 218096,
+      "sha256": "6fdeb7501b117f35836d53b7a8ab60337b6e4ebaf339a43ac167ac923e670803"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/initial_owner.S": {
+      "bytes": 24806,
+      "sha256": "debbdc6b7013c713f7d9b27aad3bc51ad1aada8495b7ba88561e99e973706ec5"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/lifetime.c": {
+      "bytes": 10537,
+      "sha256": "4f96d74aa4a886a725f499eb0a70d0080e7bdb9ddbcbc587c0e626c7aab4cd27"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/prepared_owner.h": {
+      "bytes": 1269,
+      "sha256": "e559deeea7cf1489efbd4060f86cef1020eb9f6f5d73f4df83d5d9947512e576"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/rotation_emitter.hepta": {
+      "bytes": 259977,
+      "sha256": "78f788ad2de6616e5c2fbaceddd39a77d10eab6cd51959b7071a1709a4f83680"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/rotation_owner.S": {
+      "bytes": 27675,
+      "sha256": "a9fe23fd1c7344799b0e8ed37fa8d797b420095eadef232bc475ff1a5b1ebf56"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/source-binding.json": {
+      "bytes": 15538,
+      "sha256": "4c46e6e001f4d0b3ced561c664fab0f4b8ca08efbdeeb3cf6a3395acd021d3b4"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/transition_emitter.hepta": {
+      "bytes": 189419,
+      "sha256": "f869f2eb479e73c2b681382f0464c10c91ae7eb6dcb02b55e8c88d4b34bd1122"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/transition_owner.S": {
+      "bytes": 20249,
+      "sha256": "b06f7792a3cb7efa23e89e2e950bf0421733ca8871477dca0b147d4c40af084a"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_rotation/owned_exports.json": {
+      "bytes": 4075,
+      "sha256": "5c9bed2cc4e3d2591dfe80ffe76959792349f2a77e05fc3dbe3e156d9e8e9fa1"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_rotation/owner_linux_x64.S": {
+      "bytes": 27382,
+      "sha256": "f5e5ded3b70344973eef5db15a62095e784adb2ac24086db93081ee25b0f6ea3"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_rotation/pq_release_rotation.h": {
+      "bytes": 3677,
+      "sha256": "cd3c00a572c91656f65ecb5d907a8c68c39b29986c4a0af96447a2fe9cd37366"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_transition/owner_linux_x64.S": {
+      "bytes": 20366,
+      "sha256": "910ddd89122bc85c8c0b566291359044ad9ec36beafe53c1c48e8b27599191b8"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_transition/pq_release_transition.h": {
+      "bytes": 3268,
+      "sha256": "8a04a0206e8385e707f510e43bafad74404bea93b1894614eee1619f9df1d051"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/keccak_stream.hepta": {
+      "bytes": 58424,
+      "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa.hepta": {
+      "bytes": 61970,
+      "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa65_cached_verify_v1.hepta": {
+      "bytes": 99624,
+      "sha256": "b874f5862f8e71f64c57fdf46d5c97b4dd172f85759437e9d0d66cc2d667a6a5"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa65_prepared_key_v1.hepta": {
+      "bytes": 193335,
+      "sha256": "163577cacf7ad13bb21092b051fd09fef2e0faad6b524f49577191fc5fd51a48"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa_keygen.hepta": {
+      "bytes": 31245,
+      "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa_owner.hepta": {
+      "bytes": 66246,
+      "sha256": "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa_poly.hepta": {
+      "bytes": 23302,
+      "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa_sign.hepta": {
+      "bytes": 57491,
+      "sha256": "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/pq_auth_owner.hepta": {
+      "bytes": 96026,
+      "sha256": "f32a87be2c8f6aee783cdde4975b1b1e15e39525dd0d791a4d10507dbdb6f32c"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/pq_auth_verify.hepta": {
+      "bytes": 9021,
+      "sha256": "999a20145a5aa4eef275283f4456395d37b0aebac3e6fb0191b092e7975f7f54"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/pq_frame.hepta": {
+      "bytes": 52081,
+      "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/pq_profile_auth.hepta": {
+      "bytes": 212929,
+      "sha256": "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/sha256.hepta": {
+      "bytes": 24447,
+      "sha256": "ca2e746e5e8ce4592cfbc2b593200617c4ec4fd6db82fc23ca2bfde847dbd6ff"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/sha512_arena.hepta": {
+      "bytes": 33204,
+      "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/sha512_stream.hepta": {
+      "bytes": 19160,
+      "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/artifact_header.hepta": {
+      "bytes": 9770,
+      "sha256": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/bundle_binding.hepta": {
+      "bytes": 11472,
+      "sha256": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/exact_source.hepta": {
+      "bytes": 8982,
+      "sha256": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_bundle_callback_quorum.hepta": {
+      "bytes": 354,
+      "sha256": "6ae91a29da91d12c2d0b7b4b7246e6a9e05f0034ea0aacb01bf4359c108b5b25"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_bundle_guard_v1.hepta": {
+      "bytes": 13358,
+      "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_bundle_owned_state_v1.hepta": {
+      "bytes": 136465,
+      "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_quorum.hepta": {
+      "bytes": 17305,
+      "sha256": "8c3f530062e0bca5a0294edefff49606574282ade41e1b53c4921213a17f77b6"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_role_identity.hepta": {
+      "bytes": 3262,
+      "sha256": "548daf91cf9ff84282e697e104f87d46dab94d910bdb10569e7c364d544e3926"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_signature_set.hepta": {
+      "bytes": 10008,
+      "sha256": "d3c9ccedf81fedf92fdd3eff2182861e1fa1962fcae1f1b007cbbdefa5e2973c"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_signing_message.hepta": {
+      "bytes": 3862,
+      "sha256": "cb5553b301169686e64755977869d49984251d038270fb9bcb3db8845d4ddd30"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/release_unsigned_full_v1.hepta": {
+      "bytes": 205890,
+      "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+    },
+    "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/sbom_digest.hepta": {
+      "bytes": 18482,
+      "sha256": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d"
+    },
+    "/usr/bin/x86_64-linux-gnu-as": {
+      "bytes": 795184,
+      "sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9"
+    },
+    "/usr/bin/x86_64-linux-gnu-ld.bfd": {
+      "bytes": 1861256,
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b"
+    },
+    "/usr/bin/x86_64-linux-gnu-objcopy": {
+      "bytes": 159568,
+      "sha256": "403f90bbd5d26c8ab9a2ad51f56255b812e8858a83aa8740ee71791071ddb580"
+    },
+    "/usr/bin/x86_64-linux-gnu-readelf": {
+      "bytes": 777864,
+      "sha256": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"
+    }
+  },
+  "native_bridge_objects": {
+    "bundle_bridge": {
+      "bytes": 6744,
+      "core_sha256": "1c8eedf0754c2d7c6c7b50b1d0a5ad5950aa84f2728c6ff68fb41d72525abbca",
+      "defined": [
+        "trnm_pq_bundle_accept_v1"
+      ],
+      "functions": 11,
+      "sha256": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad",
+      "tag": "P65BND02",
+      "undefined": [
+        "calloc",
+        "free",
+        "trnm_bundle_v1_guard",
+        "trnm_bundle_v1_identity",
+        "trnm_bundle_v1_locator",
+        "trnm_bundle_v1_message",
+        "trnm_bundle_v1_state",
+        "trnm_bundle_v1_unsigned",
+        "trnm_pq_rotation_kind",
+        "trnm_pq_transition_kind",
+        "trnm_prepared_callback_verify"
+      ]
+    },
+    "lifetime": {
+      "bytes": 5480,
+      "core_sha256": "af18530ed909d95b0ae818e155adfd99162a4c1763f4b8883803fff36bbd7e8a",
+      "defined": [
+        "trnm_pq_prepared_map_snapshot_v1",
+        "trnm_pq_prepared_material_references_v2",
+        "trnm_prepared_cache_drop",
+        "trnm_prepared_cache_new",
+        "trnm_prepared_callback_verify",
+        "trnm_prepared_map_verify"
+      ],
+      "functions": 10,
+      "sha256": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e",
+      "tag": "P65LIF02",
+      "undefined": [
+        "calloc",
+        "free",
+        "memcmp",
+        "memcpy",
+        "trnm_bundle_v1_cache_prepare",
+        "trnm_bundle_v1_cached_verify",
+        "trnm_bundle_v1_selection",
+        "trnm_pq_key_public_key_id",
+        "trnm_pq_key_public_spki",
+        "trnm_pq_kind",
+        "trnm_pq_release_kind",
+        "trnm_pq_rotation_kind"
+      ]
+    }
+  },
+  "native_compiled": true,
+  "native_lifetime_bridge_language": "HIA-emitted-Linux-x86-64-SysV-ISA",
+  "node_integration_complete": false,
+  "ordinary_normal_domain_qualified": false,
+  "ordinary_object_symbol_binding": true,
+  "original_rust_differential": false,
+  "owner_sidecar_integrated": true,
+  "phases": {
+    "auth": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "bound_object": {
+        "bytes": 464400,
+        "sha256": "c1619c1e87a73bf2e4809ddbb30084584debee306fe68fa2bac79946b6e6237d"
+      },
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 435989,
+        "sha256": "660a4e48d8298c19b3ac388f0687ebdc8ae65eae672e70c20597225760eca2ba"
+      },
+      "core_sha256": "d34eceb7177e9231613d1d48c73bd44b229f2f755775bbdf7765fc113b05e1e5",
+      "fallback_used": false,
+      "function_count": 125,
+      "imports": [],
+      "linked_symbol": "trnm_pq_auth_private",
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 464384,
+        "sha256": "7a7c8a6eee467e43872b31eabbfb44c98e641d7db40f6b6f8d4994335de1ad46"
+      },
+      "private_object": {
+        "bytes": 464400,
+        "sha256": "bcf1ac37561564e508642eda0d571bb9dc04c283da1cb082fb954ddd3f666bc4"
+      },
+      "source": {
+        "bytes": 435999,
+        "sha256": "1864c90c1872a3d96cf565ae23bda2a6e5f34e30c5d88c6565bcb6f0eed2ab17"
+      },
+      "symbol": "trnm_bundle_v1_auth",
+      "text": {
+        "bytes": 463801,
+        "sha256": "8840b20cfa01f8e1c3d01cbdc4b4836f75831b11d70195f5444affb126053c21"
+      }
+    },
+    "bundle_bridge_emitter": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 107861,
+        "sha256": "976f21e62424d153e1c0e15c69c4eba1797dd0b97d19af25e550f3fb3121ced0"
+      },
+      "core_sha256": "1c8eedf0754c2d7c6c7b50b1d0a5ad5950aa84f2728c6ff68fb41d72525abbca",
+      "fallback_used": false,
+      "function_count": 11,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 99104,
+        "sha256": "0318834e3e553621d7901a60a913aa890c52e5d7812ed6cef16c7340f5f4d21c"
+      },
+      "private_object": {
+        "bytes": 99136,
+        "sha256": "26aea4223690da004ff8163a4e27cc78e1a37fb404437afdf6f67f45dfd2124a"
+      },
+      "source": {
+        "bytes": 107887,
+        "sha256": "e20f3f9ddf5643655f65da5d3d6a71436aeb4bc0c66755ee38c95552e4570421"
+      },
+      "symbol": "trnm_bundle_v1_bundle_bridge_emitter",
+      "text": {
+        "bytes": 98527,
+        "sha256": "0eb5cf91276a551140d3a97256044a2f3a11e8282e131a9e779235a3f55d29b5"
+      }
+    },
+    "cache_prepare": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 193271,
+        "sha256": "0a472f170eb3952074d9fa5be4ec551e88afdda5ff8490fcc21165435ba22dad"
+      },
+      "core_sha256": "69a1762dab758efd1c5f05cd397f4524d4bcb0b699ddccc1b8c37c0abe66d528",
+      "fallback_used": false,
+      "function_count": 48,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 150296,
+        "sha256": "c40fcb3c446a2c73955619531c6fec2e1568c0ee45d637c5db40ba91bc8c43d4"
+      },
+      "private_object": {
+        "bytes": 150320,
+        "sha256": "9b2f2025fe432213eb04b6368384d102e8bc030cd89033093d0617a21d6e4a91"
+      },
+      "source": {
+        "bytes": 193335,
+        "sha256": "163577cacf7ad13bb21092b051fd09fef2e0faad6b524f49577191fc5fd51a48"
+      },
+      "symbol": "trnm_bundle_v1_cache_prepare",
+      "text": {
+        "bytes": 149717,
+        "sha256": "828ed019917d15c85803edc6800427748836e4ad07d4ef1eb83688cd965dfc7a"
+      }
+    },
+    "cached_verify": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 99566,
+        "sha256": "90e63676cecb11f903c9440fb9dad4a20e5e52173e31309de6f280c4d2720f29"
+      },
+      "core_sha256": "1795afc81e39bfdbfd63589eb8e276fd863ac5f5d7b8becd4898f3cff155d83d",
+      "fallback_used": false,
+      "function_count": 41,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 109944,
+        "sha256": "af5fe8bba592e61f308e883fcc745fc95beae8b773200a7024bafb15137c637b"
+      },
+      "private_object": {
+        "bytes": 109968,
+        "sha256": "85bdc6b21a087014f5531d43725d5acf6f1c8a19490f5ba1694566a24fcc5c37"
+      },
+      "source": {
+        "bytes": 99624,
+        "sha256": "b874f5862f8e71f64c57fdf46d5c97b4dd172f85759437e9d0d66cc2d667a6a5"
+      },
+      "symbol": "trnm_bundle_v1_cached_verify",
+      "text": {
+        "bytes": 109361,
+        "sha256": "e54e112765fd481e60e8f999b4a64f0b01c7d22b4818a45b567138ffa80d33cc"
+      }
+    },
+    "guard": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 13340,
+        "sha256": "a609caff7c4709f00937d8252f1e9b060a33a0ae0f5c91478495a9c8d7ffe011"
+      },
+      "core_sha256": "48174a67e46a7fa34772d7b74658e7c1a31def45e8a467f0ccb1176a9932c122",
+      "fallback_used": false,
+      "function_count": 8,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 10168,
+        "sha256": "ad949b88337a0352f00c349ff69f751368aafeff5bb54da0513f4c96e674c435"
+      },
+      "private_object": {
+        "bytes": 10184,
+        "sha256": "68dd6e6f257a5884b7ae52c8361d7b562d8cd0b91554fbe8e7c39c615e33c956"
+      },
+      "source": {
+        "bytes": 13358,
+        "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+      },
+      "symbol": "trnm_bundle_v1_guard",
+      "text": {
+        "bytes": 9585,
+        "sha256": "a81a2cfe68494c5ebac437aec225fed16d3a7bb389df7b022c8f156abaf401cf"
+      }
+    },
+    "identity": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 113098,
+        "sha256": "71fddcc79227b126c6109969cbdb9be212d809e29b356a0b107ef200cb2431ef"
+      },
+      "core_sha256": "b3c53b6b61587259836ab1d7b9b81fbb167a2cd7e9927d631cf8a57c2a2cd32c",
+      "fallback_used": false,
+      "function_count": 14,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 78304,
+        "sha256": "768e233e6da9538a173112e8143c202ac171e302d945cfb4e5b8ee12839a6e9a"
+      },
+      "private_object": {
+        "bytes": 78328,
+        "sha256": "4b1ad7206f7b46eee9d1647355b1932cf27f3b027ec7a00ec7147d093bb243ad"
+      },
+      "source": {
+        "bytes": 113118,
+        "sha256": "40139196315e7e64a214a00ba4ff1270d88fd996ea644915e0160dcf31bc6641"
+      },
+      "symbol": "trnm_bundle_v1_identity",
+      "text": {
+        "bytes": 77728,
+        "sha256": "f62054473b0a745c7a6d73cf00b779179d1a9f10cf7c18216c5705f483b00650"
+      }
+    },
+    "initial_emitter": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 218076,
+        "sha256": "001bc1d09bc0799d2399d361410e272df319b5042b0ccdb69080cf8b77f5e304"
+      },
+      "core_sha256": "9ee681255b37a74415603f09389d897899a08b2a22649dcd50582ccca5ed336d",
+      "fallback_used": false,
+      "function_count": 20,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 198832,
+        "sha256": "4cbd5bc7c8111800c5822065f547af6852b26332261cd58367e9743ac40a62fb"
+      },
+      "private_object": {
+        "bytes": 198864,
+        "sha256": "eb29fbe91a51c336ba3dfdf4e5db4d75d08a6fe8e4b106cc4db67c6957d6a1fb"
+      },
+      "source": {
+        "bytes": 218096,
+        "sha256": "6fdeb7501b117f35836d53b7a8ab60337b6e4ebaf339a43ac167ac923e670803"
+      },
+      "symbol": "trnm_bundle_v1_initial_emitter",
+      "text": {
+        "bytes": 198251,
+        "sha256": "239394a77b2c93ee6bd4038fb82312c0e8da8508ed72135f0bcdef519d6fa74c"
+      }
+    },
+    "lifetime_emitter": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 86205,
+        "sha256": "7342dbba2039f5d9bc7608e25f1ddce54c515e05757bbeb1933dd5bfaed3e880"
+      },
+      "core_sha256": "af18530ed909d95b0ae818e155adfd99162a4c1763f4b8883803fff36bbd7e8a",
+      "fallback_used": false,
+      "function_count": 10,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 79992,
+        "sha256": "8129ca7836c0177540a85d40592435322d414ba6f8b19fb2238caf64594ec20d"
+      },
+      "private_object": {
+        "bytes": 80024,
+        "sha256": "599da6dd420c4bb77e583f40ec92e4dcd26e60a3fed41c7c659707ad7cdd5b2e"
+      },
+      "source": {
+        "bytes": 86226,
+        "sha256": "913fc709d06fd8157a798cc600311d18997786a257cc1f9ca04f2baa6d879cbe"
+      },
+      "symbol": "trnm_bundle_v1_lifetime_emitter",
+      "text": {
+        "bytes": 79412,
+        "sha256": "af17092173beed44b2b7facf44fc7b8b49df1dfd41936f031b899a3374197706"
+      }
+    },
+    "locator": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 121957,
+        "sha256": "dd56eb9659d3aec5a70ec27b3833c39aca653611aee9898e473a1a33023cabf5"
+      },
+      "core_sha256": "58137a968b9f7d76aa71662196de790319333277af83067f280881065ee86be8",
+      "fallback_used": false,
+      "function_count": 23,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 88296,
+        "sha256": "6497d3fc722176d6f50174070b19eb4853ff51e322cf222323a65989b8e898e1"
+      },
+      "private_object": {
+        "bytes": 88320,
+        "sha256": "ee7a8a2af93716bebcf3f8de291bc873f6de4fda21daf0cfaa9625cabd55f5ed"
+      },
+      "source": {
+        "bytes": 121984,
+        "sha256": "21963d73e3c0134a5b3b2072e8a4c6d51ea5712bfa6d03ec63fc628c6f3567f2"
+      },
+      "symbol": "trnm_bundle_v1_locator",
+      "text": {
+        "bytes": 87719,
+        "sha256": "3eafb3e790ca2d86281298d7c7a83cc912bdfc543ea36c1122abe7ce3d1c06ff"
+      }
+    },
+    "message": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 9597,
+        "sha256": "6b50cb5233ed50c7a6b510b87952c51c02444efdbbdc9b43fca2a246de75a2f1"
+      },
+      "core_sha256": "1a730bc4b7c105c586a071e8c405901447436afbe57688f63dd46ff3877e83a8",
+      "fallback_used": false,
+      "function_count": 7,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 8600,
+        "sha256": "36aeb107b28f8c53d49ea8eb13a6bd9e2cbb14868463fc69397f6415ad95db04"
+      },
+      "private_object": {
+        "bytes": 8624,
+        "sha256": "869f5f6b38736c1f571ac11e8aab8ddff4575209110b357bdee416e189f93aeb"
+      },
+      "source": {
+        "bytes": 9620,
+        "sha256": "3cb5dc26e111770a2b94b4fa350064389d2dadb0587a4bfa1dc49b1998f58d60"
+      },
+      "symbol": "trnm_bundle_v1_message",
+      "text": {
+        "bytes": 8022,
+        "sha256": "044814e75f0b679b6ae8a754d42f5d6a3692fe403d165e87ddc91f519c27e116"
+      }
+    },
+    "pq_emitter": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 372964,
+        "sha256": "3439f0f8fd454eca2abe35554d17133a653512b6bce02d385f105e6ea8e71d58"
+      },
+      "core_sha256": "974a9d11756c8a79c9ebd55f106dc95146121e0a8bd302af70a54cfcdee5cf00",
+      "fallback_used": false,
+      "function_count": 15,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 362600,
+        "sha256": "e3674cef8d3d95c738a716e547f5db51078bdb99c0077f524232ab6a2cf7ff73"
+      },
+      "private_object": {
+        "bytes": 362624,
+        "sha256": "8a6743adcf5bc5b8f619e0dbb483b76687137c1d22875b7320f53e2de2af59ca"
+      },
+      "source": {
+        "bytes": 372983,
+        "sha256": "010490633124b499d356c4ea50edc387a0ee3486bc65eb8d5e97e026f3b06960"
+      },
+      "symbol": "trnm_bundle_v1_pq_emitter",
+      "text": {
+        "bytes": 362019,
+        "sha256": "b33be1fcbd21a3d17d4e55ca7050ce02eb4d0d25bd6e126c472b0dff1c12064f"
+      }
+    },
+    "profile": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "bound_object": {
+        "bytes": 369112,
+        "sha256": "156cef6b7edbcb4b32197a8a3e8b98e2dbe712fd923b70309b83dacdec13d032"
+      },
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 361110,
+        "sha256": "96e11a22630f54d6a9a9b169e1e5664a8f76de8e24ff3890ccdb0d959a96d2fc"
+      },
+      "core_sha256": "55ad0ef46c957c2b9863ad6369c1556936e1f6219c52681ac6fc2058baf272b4",
+      "fallback_used": false,
+      "function_count": 89,
+      "imports": [],
+      "linked_symbol": "trnm_pq_profile_private",
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 369088,
+        "sha256": "4fd40275d5e47c6c99f93ec7fdef3e424e2100640afba0cb928d9acbdc9d5f4f"
+      },
+      "private_object": {
+        "bytes": 369112,
+        "sha256": "047772c32d10a9f1e45c25a01ea4aa21c8f0860a77f5d2c852272897d05b0fb3"
+      },
+      "source": {
+        "bytes": 361125,
+        "sha256": "320d05c8f78935d1839624071727ac0619d48f4f1fec5daaf2ea2b268a674b71"
+      },
+      "symbol": "trnm_bundle_v1_profile",
+      "text": {
+        "bytes": 368507,
+        "sha256": "6d1cdca90020d276820b0735046ff51b1faa1535bc03e11291734100efc5e423"
+      }
+    },
+    "rotation_emitter": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 259956,
+        "sha256": "afcea41406eab5d20d182dc7d103afdad905874aa2e15477cb53d38548963a52"
+      },
+      "core_sha256": "a910daee84fabd4722165dc492829e7c75d30fcacb05a089a09bc119243a0210",
+      "fallback_used": false,
+      "function_count": 23,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 236464,
+        "sha256": "4a882086a024619dba8412b4c0304a7959bb999f0da26b16f649d63941eb0ede"
+      },
+      "private_object": {
+        "bytes": 236496,
+        "sha256": "43f32f1801450336ac61ab9aa6b37ac47a7b4e58e7103c72699dbf76b27429e6"
+      },
+      "source": {
+        "bytes": 259977,
+        "sha256": "78f788ad2de6616e5c2fbaceddd39a77d10eab6cd51959b7071a1709a4f83680"
+      },
+      "symbol": "trnm_bundle_v1_rotation_emitter",
+      "text": {
+        "bytes": 235883,
+        "sha256": "65a08d2c840ba58c920d7a96951636f3a9703cfe1a50673bea518de6cbf26e74"
+      }
+    },
+    "selection": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 142086,
+        "sha256": "7cc20da0b392c63087261a361008de7a7eec692e70de020303db86ddbdfaca89"
+      },
+      "core_sha256": "18b8e67ecb4bd22150b177f413d3d0b5d517eb301693afe5706ab7d39de80836",
+      "fallback_used": false,
+      "function_count": 32,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 107288,
+        "sha256": "38d9bf3de289175b5ba0a786f8753b6ac2c0ece8439e724edf953d87d36d1ba9"
+      },
+      "private_object": {
+        "bytes": 107312,
+        "sha256": "fbace1130abcefdf98a88d0a592f95d40de9da35784fc23788b2c5c77f00dd3c"
+      },
+      "source": {
+        "bytes": 142137,
+        "sha256": "e7a62451b994c517282524de56d7ecae526d82c4d0b0e367abb97f991c493ec0"
+      },
+      "symbol": "trnm_bundle_v1_selection",
+      "text": {
+        "bytes": 106706,
+        "sha256": "fc90a72932fd53347f83a9a389ede9f974ea5d75ce97f68560bdee3ca96016a7"
+      }
+    },
+    "sha256": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "bound_object": {
+        "bytes": 29552,
+        "sha256": "03703afd96ea499282d2e0965700575014053d1f3f5bfd797fbd01eb7a048c73"
+      },
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 24448,
+        "sha256": "7f81c575741ba66645a42a75df126cd7f7665f31cb83ac3458ab427d80b36662"
+      },
+      "core_sha256": "4764b551e271fb5983876c0a95f95533054928269b43a9ae1f63b763717374fc",
+      "fallback_used": false,
+      "function_count": 5,
+      "imports": [],
+      "linked_symbol": "trnm_pq_release_sha256_private",
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 29520,
+        "sha256": "9ec2ca0fe5f91b4409fc77aba3775a42a9cbf76d7a6639827c58a599e53fcabe"
+      },
+      "private_object": {
+        "bytes": 29536,
+        "sha256": "77eaa4d1fb29b8ac6f7f11253e4cd4dc3bbbf700a050c2c2591e8ed0369a413a"
+      },
+      "source": {
+        "bytes": 24447,
+        "sha256": "ca2e746e5e8ce4592cfbc2b593200617c4ec4fd6db82fc23ca2bfde847dbd6ff"
+      },
+      "symbol": "trnm_bundle_v1_sha256",
+      "text": {
+        "bytes": 28938,
+        "sha256": "86d78e246d331f5a0729bebd9d62376bb219171ec05ce5f3c7c2f3f27cdbf7c5"
+      }
+    },
+    "sha512": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "bound_object": {
+        "bytes": 43800,
+        "sha256": "edb505b8356a1fcdc0cb31bb4a4cde23ccf1468cc694f888038bec1f10d4bd48"
+      },
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 43537,
+        "sha256": "a30ba47631bc27a3a1d13a66a32d72b7dbe1d73a385e0dc4fe751d141aad570a"
+      },
+      "core_sha256": "174d8b4c56ed0f3ff319df784dd1bcaeeccee6ba53df9e2cb9dd3ff9a49d7e88",
+      "fallback_used": false,
+      "function_count": 15,
+      "imports": [],
+      "linked_symbol": "trnm_pq_release_sha512_private",
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 43768,
+        "sha256": "d49616c1581a85f8ec3e7045a561cfa2136cfa585cf8630b0fe01e7657736004"
+      },
+      "private_object": {
+        "bytes": 43784,
+        "sha256": "ab24157fce261f3b376bd355add981a485352fb1f6e66440ac0b216b23c2b654"
+      },
+      "source": {
+        "bytes": 43543,
+        "sha256": "20839b894c7e65f52f84ea761ee370d90c57f5a01050dc72e0ba549919d34da3"
+      },
+      "symbol": "trnm_bundle_v1_sha512",
+      "text": {
+        "bytes": 43190,
+        "sha256": "4e7eb2be6797865417ac4510262b604e3d2c8e2f9f0d54844bda767598d948e6"
+      }
+    },
+    "state": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 136418,
+        "sha256": "c7fbc9abfa5cbf1dca5c493ef60181e5d4d947738a027bb127035b5a8a3ed246"
+      },
+      "core_sha256": "c9846ebe70a691f002cd736fa01803bb7d7041e17faa8f4354d6ec4571a8eab6",
+      "fallback_used": false,
+      "function_count": 31,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 99016,
+        "sha256": "b5ce5d7f17e4465f6dcbd5101ee1d63dea9a0c055290de2b9997f610050dfc16"
+      },
+      "private_object": {
+        "bytes": 99032,
+        "sha256": "ce84491c1ad1e9e429c8e4e691ac6718ce2ca75551e1c42cf5e3a5e6e226f12d"
+      },
+      "source": {
+        "bytes": 136465,
+        "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+      },
+      "symbol": "trnm_bundle_v1_state",
+      "text": {
+        "bytes": 98437,
+        "sha256": "1639b1bfafa5bceabea822d1bca68da6d3a902baf70b8a0a87cc8ed10801d64b"
+      }
+    },
+    "transition_emitter": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 189396,
+        "sha256": "fbcbdd2d37816a5518b06e32df5099d0af80bcae0fe9df1cc87b74655ac6eaff"
+      },
+      "core_sha256": "690e86508bab8f46be64c58d571f126cff08fff7ae52147cb1772c1b954969c5",
+      "fallback_used": false,
+      "function_count": 18,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 173168,
+        "sha256": "b00b5860e3853a5c88002867daf11fd1af88d105c969d8c0bd907726651b63ad"
+      },
+      "private_object": {
+        "bytes": 173200,
+        "sha256": "0b5c368ede4dd504f08ba9a0c208579095f741d77013e62fbe6d55d533ea8a59"
+      },
+      "source": {
+        "bytes": 189419,
+        "sha256": "f869f2eb479e73c2b681382f0464c10c91ae7eb6dcb02b55e8c88d4b34bd1122"
+      },
+      "symbol": "trnm_bundle_v1_transition_emitter",
+      "text": {
+        "bytes": 172589,
+        "sha256": "33b493e2a20a71fb9f3c1dba0e3e90342effbc077775bf76ae246f0aea36d5eb"
+      }
+    },
+    "unsigned": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 205795,
+        "sha256": "98ca93060381e2d60b04494064490652a6f42c03926fa7e07fc36bd35e2bd32a"
+      },
+      "core_sha256": "fae80165faf0593c1de98eb7f0e3889c2f2b0ce4d24ed22389b15d5edce33aa5",
+      "fallback_used": false,
+      "function_count": 79,
+      "imports": [],
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 169216,
+        "sha256": "ae68df9d9e5b7a103b6b5374717191e4f8fb427a8ef1d2adf42da2717b9c78d5"
+      },
+      "private_object": {
+        "bytes": 169240,
+        "sha256": "73e9027e8f50031532856dc52e40ab975c81dfe0483182f319cc7f49cee6ed14"
+      },
+      "source": {
+        "bytes": 205890,
+        "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+      },
+      "symbol": "trnm_bundle_v1_unsigned",
+      "text": {
+        "bytes": 168639,
+        "sha256": "1104c55cb0849185b745c30677a86d6f75c8c6b204895cb97ec996643165ec96"
+      }
+    },
+    "verify": {
+      "backend": "selfhost",
+      "borrowed_buffer_extent_limit": null,
+      "bound_object": {
+        "bytes": 124928,
+        "sha256": "7961cbd1c8ac146848c94fc929163ff065e7e529b30f3d20f618b7f55731c9d8"
+      },
+      "compiler": {
+        "bytes": 673903,
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "compiler_input": {
+        "bytes": 105679,
+        "sha256": "c311837ab7070a2dfc84d5d72efcb8eda9ddb2586b6b00983b85b6c682ec3c60"
+      },
+      "core_sha256": "9e3b395e57e38ba6ff7160ef78e62b5a4bad7a718c9817d41be4194ee583c936",
+      "fallback_used": false,
+      "function_count": 40,
+      "imports": [],
+      "linked_symbol": "trnm_pq_verify_private",
+      "localized_scalar_symbols": [],
+      "ordinary_execution_qualified": false,
+      "original_object": {
+        "bytes": 124904,
+        "sha256": "f6694853a160c32a04369256c20834c89a2d5afe38c0d5c11ebae653899bc814"
+      },
+      "private_object": {
+        "bytes": 124920,
+        "sha256": "6d7195418e32d5b7df1029b47881bb240879b9deaf5c159e6eb03a84e4e5faf1"
+      },
+      "source": {
+        "bytes": 105696,
+        "sha256": "5aff51740fa8739165df72fc1bf09e2d45d5fb7d23fe1665436b9e2361df9de9"
+      },
+      "symbol": "trnm_bundle_v1_verify",
+      "text": {
+        "bytes": 124321,
+        "sha256": "9cc945f945e59cea7c6250a8a2b1e8bf3fc9ab96d43c56aee364e8cddbe3086c"
+      }
+    }
+  },
+  "platform_tools": {
+    "as": {
+      "bytes": 795184,
+      "path": "/usr/bin/x86_64-linux-gnu-as",
+      "sha256": "07dd8551ea0aa065975e4dddb8e1bb7dc308d12d54eca22c3858db79467c7cb9"
+    },
+    "ld": {
+      "bytes": 1861256,
+      "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b"
+    },
+    "objcopy": {
+      "bytes": 159568,
+      "path": "/usr/bin/x86_64-linux-gnu-objcopy",
+      "sha256": "403f90bbd5d26c8ab9a2ad51f56255b812e8858a83aa8740ee71791071ddb580"
+    },
+    "readelf": {
+      "bytes": 777864,
+      "path": "/usr/bin/x86_64-linux-gnu-readelf",
+      "sha256": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"
+    }
+  },
+  "prepared_anchor": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+  "prepared_cache_lifecycle_qualified": false,
+  "production_activation": false,
+  "pure_hia_owner": false,
+  "retained_direct_hia_trap_import": false,
+  "retirement_accepted": false,
+  "runtime_image_mutation": false,
+  "same_call_quorum_executed": false,
+  "schema": "trnm.pq-prepared-owner-build.v2",
+  "seconds": 25.596380273997056,
+  "signature_execution": false,
+  "source_binding": {
+    "bytes": 3971,
+    "sha256": "7866b5f55706f452ff541187dcbd5b127aac22a2e8cf5703d85bdfb08fce805f"
+  },
+  "source_unchanged": true,
+  "status": "LINKED_NOT_EXECUTED",
+  "toolchain": {
+    "assembly_schema": "hia-asm.v1",
+    "language_schema": "hepta.hia.program.v8",
+    "repository": "TrillionniumFoundation/Hepta",
+    "revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "target": "x86_64-linux-gnu"
+  },
+  "toolchain_root": "/tmp/chain-hia-8163ac/Hepta-toolchain",
+  "whole_original_crate_qualified": false,
+  "whole_owner_gate": false
+}
