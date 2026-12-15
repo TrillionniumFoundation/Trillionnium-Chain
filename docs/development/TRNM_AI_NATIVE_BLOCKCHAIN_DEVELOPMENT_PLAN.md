@@ -1,3 +1,15 @@
+## 当前验收检查点 — PQ 原生准备 owner 的双后端持续回归（2026-12-15）
+
+第四批提交 `90d7679ef03b09b810e04f5b1e547e1fe48c65ce` 已由 HeptaRuntime／ProfHepta 正常推送到 `feature/chain-hia-native`，独立 GitHub 回读确认 tree `ec00a9d102a522bf450a1e3d2b746f57c0e96a28` 及父提交。该精确提交的原 88 项检查通过，5,673 项源码来源前后相同；[发布及原始检查证据](../../hia/qualification/owner-carriers-20261215/README.md) 包含完整 source-controls、实际 pre-push、原 stderr、传输与不确定启动的核对记录。下面的 1,599,511 字节历史计划完整保留。
+
+[Prepared release owner v2 的持续回归入口](../../hia/platform/pq_release_prepared_owner_v2/REGRESSION.md) 每次实际构建并执行 Selfhost／Direct 两个后端。输入从两个固定 Git 历史档案恢复，只读取三个精确 JSON 数据；原 Rust 观察作为保留对照，运行代码来自当前源码。每个后端执行五次同调用 bundle accept、两次普通 accept、一次 root rotation 和八事件 recovery，比较十个公开状态与七个返回投影，并观察真实 map 引用 3→2→1 和最终零个公开 handle。两个新平台桥的真实 HIA 发射对象分别与独立 GNU as 对象逐字节比较，完整区间内重新检查构建输入、观察程序、产物与固定编译器。
+
+独立先行验证实际通过四个 unittest，0 skipped，用时 49.589 秒；两后端构建及正常执行均发生在该次真实进程内。[完整原始证据](../../hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/README.md) 保存 972 个记录，包括实际 native images、原始命令输出、输入和所有报告，以及先前未确定启动的记录。它验证正常域持续回归；全量原 Rust 重跑、完整 PQ 分片、跨容量、并发、常数时间、全资源失败与完整清理验收仍分别需要真实结果。
+
+本次将新测试模块加入现有 `pq-release` 映射。测试入口优先接受显式证据目录；在已有 GitHub `RUNNER_TEMP` 环境下自动保存到 `hia-observations/pq-prepared-owner-v2`，由原 uploader 收集。原工作流 489,946 字节保持原样，490,000 字节上限和 20 分钟 job 限额保留。最初增加环境行使文件超过原上限 56 字节的 staged 拒绝完整留存；随后只调整新测试的目录选择并执行新的真实验证。原有测试、compiler bootstrap、完整原 Rust prerequisites、来源前后检查和分片计划保持不变。已有 v2 foundation 增列两个真实测试入口；运行桥源码、中央 components、冻结 migration v1 均保持不变。
+
+库存维持 **558 kernels、204 native foundations、1026 HIA source files**；26 个 Rust 包保留，0 退役。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个项目门继续 OPEN。GitHub 自动工作流是否完成、单个模块的正常域结果以及全链验收分别按实际证据记载。
+
 ## 当前验收检查点 — SQLite 既有日志写入的 HIA 原生载体（2026-12-15）
 
 第三批提交 `721950c904be822655c597293fcdc355a6e0c75c` 已由 HeptaRuntime／ProfHepta 正常推送到 `feature/chain-hia-native`，独立 GitHub 回读确认 tree `a3683e08c21924e370e61f5813481a3fb849e2a9` 及父提交。该精确提交的原 88 项检查全通过，5,599 项源码来源前后不变；[发布与检查证据](../../hia/qualification/owner-carriers-20261215/README.md) 保留最初稀疏 checkout 缺文件的失败、从同一 Git 对象补齐 18 个必需 formal 输入和随后真实通过记录。下列更新之后的 1,595,842 字节历史计划完整保留。

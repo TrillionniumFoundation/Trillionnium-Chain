@@ -1,0 +1,27 @@
+{
+  "schema": "trnm.pq-prepared-owner-normal-regression-fragment.v2",
+  "component_id": "platform/pq-release-prepared-owner-v2",
+  "additional_tests": [
+    "hia/platform/pq_release_prepared_owner_v2/qualify.py",
+    "hia/tests/test_pq_release_prepared_owner_v2.py"
+  ],
+  "new_hia_sources": [],
+  "new_hia_functions": 0,
+  "runtime_core_changed": false,
+  "central_partition": {
+    "scheme": "split-state-import-snapshot-margin-v1",
+    "partition": "pq-release",
+    "add_module": "test_pq_release_prepared_owner_v2"
+  },
+  "existing_job": "native-components-pq-release",
+  "test_environment": {},
+  "artifact_upload_change_required": false,
+  "workflow_guard_change_required": false,
+  "requires_fresh_native_build_and_execution_for_both_backends": true,
+  "fresh_original_rust_execution": false,
+  "full_pq_partition_requalified": false,
+  "optional_evidence_override": "HIA_PQ_RELEASE_PREPARED_OWNER_V2_EVIDENCE",
+  "existing_runner_environment": "RUNNER_TEMP",
+  "default_ci_evidence_child": "hia-observations/pq-prepared-owner-v2",
+  "workflow_modified": false
+}

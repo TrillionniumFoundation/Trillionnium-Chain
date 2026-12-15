@@ -1,8 +1,8 @@
 {
   "files": {
     "README.md": {
-      "bytes": 7266,
-      "sha256": "9fea68ecad8befe7d53b4b0d9ff9803fcdfabce148812d4e65c27824ce0ffbc9"
+      "bytes": 10599,
+      "sha256": "cc840fa2ba1c84e3ce36bad590b9482e5a48f8312bba00ab96744d450c10e4f1"
     },
     "formatting-attempt.json": {
       "bytes": 1102,
@@ -16,9 +16,33 @@
       "bytes": 692,
       "sha256": "001a3cdb6e628c667325434a63e03902239a6ed8f8fbe4fcaa491cd13250e7b5"
     },
+    "frozen-v0-materialization.json": {
+      "bytes": 6657,
+      "sha256": "a97475b0256f5d7adfafd1945b5ef44cff28c3f2ee7d95a6ad0a415386a9c19d"
+    },
     "integration-721950c9.tar.xz": {
       "bytes": 15420,
       "sha256": "6a4a7cf857b14ad86aa0dfcc0bdf2b003e4e4c0483c8a8b569857fe722339007"
+    },
+    "integration-90d7679.tar.xz": {
+      "bytes": 16284,
+      "sha256": "98e0805ad81248a694651ae611154fa04530dbe848aa93c19135db823e1a3834"
+    },
+    "pq-ci-frozen-source-controls.tar.xz": {
+      "bytes": 53080,
+      "sha256": "1f9d7a04562a604881210f4a6469607f4a9cf0fd9a789a4d00a411609edd552d"
+    },
+    "pq-ci-integration-attempts.tar.xz": {
+      "bytes": 36784,
+      "sha256": "02005b9fc7066a7990739d417c2c48c65145cb857f777816a4187f8bf178727e"
+    },
+    "pq-ci-wiring-attempt01.tar.xz": {
+      "bytes": 33276,
+      "sha256": "4556c2888d38840c5e13038e6d7cf784a0e58487d556a43dac59b626d40a5c62"
+    },
+    "pq-v2-ci-source-transfer.json": {
+      "bytes": 4465,
+      "sha256": "d7756bec50112112a8b27afe6e1db9e9ea2fe96d00ca91e0663e2f101a72eac2"
     },
     "pq-v2-source-transfer.json": {
       "bytes": 50610,
@@ -48,6 +72,14 @@
       "bytes": 9103,
       "sha256": "84a2e4a5f644b1780fe71f87fc271d92c64bfbc9c588b0b6fe0cb6c4f7b8908c"
     },
+    "publication-90d7679-push.stderr.xz": {
+      "bytes": 248,
+      "sha256": "a347863f1e094d386d7ea8a7eb43f7118c4692dfab36480766a9faa9f3815001"
+    },
+    "publication-90d7679.json": {
+      "bytes": 9917,
+      "sha256": "9b3f2c54afb72f345d429563a5a157e68c0787b021f75ba16e254b0484779108"
+    },
     "source-controls-721950c9-preparation-failure.tar.xz": {
       "bytes": 3016,
       "sha256": "901596b07eb3358581cc42f4b86c061a525a8c9f2dda7dd20d39c3f1393ba934"
@@ -59,6 +91,10 @@
     "source-controls-889c570.tar.xz": {
       "bytes": 231740,
       "sha256": "8a5b1e6b65e5e37fdc69a33d5cd5671feb454c3e437d5eea9c49e8426de3fbb4"
+    },
+    "source-controls-90d7679.tar.xz": {
+      "bytes": 234524,
+      "sha256": "a03bcc15a92fa6a63522da389ef3a27fb764badae4c3e7ab47d00398dbdb0d65"
     },
     "source-controls-ready01-failure.tar.xz": {
       "bytes": 232452,
@@ -75,6 +111,10 @@
     "sqlite-v7-source-transfer.json": {
       "bytes": 130526,
       "sha256": "89eef5d048b2706b4a7f203e756ba9e9a4e0b9eda1515f27d977572385f78305"
+    },
+    "transport-90d7679.json": {
+      "bytes": 25930,
+      "sha256": "c57a903631a8d966d380631fe91c4b78b8f422f33ce0bf0c6198e5ef578c8b62"
     },
     "vm-restart3-toolchain-recovery.tar.xz": {
       "bytes": 166240,

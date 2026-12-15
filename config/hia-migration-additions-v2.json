@@ -804,7 +804,9 @@
         "hia/platform/pq_release_prepared_owner_v2/lifetime_linux_x64.S",
         "hia/platform/pq_release_prepared_owner_v2/bundle_bridge_linux_x64.S",
         "hia/platform/pq_release_prepared_owner_v2/prepared_owner.h",
-        "hia/platform/pq_release_prepared_owner_v2/observe_normal.py"
+        "hia/platform/pq_release_prepared_owner_v2/observe_normal.py",
+        "hia/platform/pq_release_prepared_owner_v2/qualify.py",
+        "hia/tests/test_pq_release_prepared_owner_v2.py"
       ]
     },
     {
