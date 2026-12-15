@@ -637,6 +637,23 @@
         "hia/platform/worker_journal_ack_records_v1/worker_adapter.rs",
         "hia/tests/test_worker_ingress_consumer_v8.py"
       ]
+    },
+    {
+      "id": "worker-agent/persisted-ack-values-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "M10 trnm-worker-agent standalone genuine HIA persisted Ack value normalization, complete typed-view workspace measurement and reverse task selection. Three self-contained programs preserve original receipt priority, Unicode handling, complete opaque spans, independent commit/reveal selection and original unsigned task IDs without the historical bounded string caps. The actual differential01 source interval passed comparisons of normalization and selection against seven unchanged original Rust functions on Direct and exact pinned Selfhost; measurement drove the selection allocations, including the 100000-record and 64 MiB Selfhost observations. Independent measurement observations also passed on both backends; there is no original Rust measurement function being claimed as an oracle. Typed fixtures substitute the preceding journal read, so these results do not requalify filesystem admission or the whole reader. Ordinary Worker v9 integration still requires its complete fresh source-pair, build, formatting, Clippy, native-image and full-test gates. Historical bounded components remain declared and unchanged. Allocation/panic/unwind equivalence, service budgets, full-node integration, whole-chain ownership, package retirement and production activation remain unaccepted.",
+      "sources": [
+        "hia/src/worker_agent/persisted_ack_normalize_v2.hepta",
+        "hia/src/worker_agent/persisted_ack_select_v2.hepta",
+        "hia/src/worker_agent/persisted_ack_measure_v2.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_persisted_ack_values_v2/build.py",
+        "hia/platform/worker_persisted_ack_values_v2/reference.rs",
+        "hia/tests/test_worker_persisted_ack_values_v2.py",
+        "hia/tools/generate_worker_persisted_ack_values_v2.py"
+      ]
     }
   ],
   "whole_chain_native": false,
