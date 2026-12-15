@@ -197,3 +197,10 @@ native QRR1 residual kernel against a real Rust ridge-head fit. Its 14 numerical
 controls and exact objective-gap calculation are recorded separately from these
 statistical fixtures. Neither set of observations grants a learning, reward,
 publication or production-use permission.
+
+The subsequent [HRV1 full-head verification](HIA_FULL_HEAD.md) extends the bounded
+action residual calculation to 1–64 features plus bias and 1–16 actions in a
+separate HIA namespace. Its actual native run covers 82 cases and 21,735 accepted
+coordinates, including all 39 coordinates of the saved 12-feature Rust example.
+It retains the original QRR1 evidence and explicitly states the borrowed-buffer,
+matrix-origin and PSD assumptions. It remains an arithmetic research component.

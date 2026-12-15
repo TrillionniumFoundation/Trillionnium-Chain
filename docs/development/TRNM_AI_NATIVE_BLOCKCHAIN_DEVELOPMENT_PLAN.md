@@ -24,6 +24,16 @@ independent fresh evaluation, lifetime budgets across plans, authorization,
 nonduplicated contribution, production learner/owner assembly and actual release
 remain separate system requirements. No production or public-payment flag changes.
 
+The [HRV1 continuation](../../qualification/trajectory-useful-learning/HIA_FULL_HEAD.md)
+subsequently implements the complete bounded action-head residual in a new HIA
+namespace: 1–64 features plus bias, 1–16 actions, signed-i128 Q48 moments and Q72
+residuals. Its pinned native execution passes 82 finite controls with 21,735
+accepted coordinates and the saved Rust example's 39 coordinates. The records
+retain the initial native-profile compile refusal and its explicit type-correct
+repair. Pairwise disjoint live buffers are an ABI premise; matrix origin, PSD,
+small residual and independent learning utility remain separate requirements.
+No original QRR1 source, signed production schema or existing authority changes.
+
 **PoN and learning-outcome composition, 2026-11-11 America/New_York — HOLD:**
 
 Continue the fixed #907 source `58f225e973054f69661bf06aeda936f9126ea8e1`
