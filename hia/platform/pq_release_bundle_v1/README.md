@@ -100,10 +100,18 @@ wires, root-rotation material and event ordering. Expected/actual output fields
 remain in a separate result report, so a later original Rust observer need not
 receive candidate answers as its input.
 
-Actual signed same-call comparison against the complete original crate, full
-owner integration, prepared-verifier work equivalence, allocation/panic parity,
-durability, Node integration, service budgets, other targets, production and
-retirement remain pending. This callback currently uses existing HIA quorum
-mathematics over the same current public keys; it does not yet reuse the original
-owner's prepared-verifier representation. Successful acceptance grants no
-persistence or installation capability.
+A fresh build of the complete original `pq-root-v3` crate has now replayed this
+input-only corpus through its public APIs. The independent comparison matches
+all five actual 248-byte bundle returns and all ten public states, including
+rotation and the eight-event recovery. The two ordinary calls contribute public
+state comparisons; their native return bytes were not captured. Exact source,
+execution and comparison records are in the
+[original API evidence](../../qualification/pq-release-bundle-v1/original-api-acc7/README.md).
+
+The complete original crate test suite, full owner integration,
+prepared-verifier work equivalence, allocation/panic parity, durability, Node
+integration, service budgets, other targets, production and retirement remain
+pending. This callback currently uses existing HIA quorum mathematics over the
+same current public keys. The separate prepared-key implementation must complete
+its own runtime and owner integration before it can supply this callback.
+Successful acceptance grants no persistence or installation capability.

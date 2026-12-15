@@ -171,3 +171,41 @@ unwind equivalence, crash persistence, all original crate tests, whole runtime
 retirement, and production activation remain outside this ordinary reference
 scope. No historical HOLD, malformed-payload experiment, panic reproduction,
 or executable mutation is part of either command.
+
+## Compare the retained actual observations
+
+`compare_normal.py` compares the input-only original API run with the separately
+retained native normal run. It binds the original build, executable, artifact
+graph, registry intervals, input transport and observer sources. For the native
+side it binds the actual shared image, all seven complete compiled HIA sources,
+the component graph and every captured source input. Included HIA functions are
+checked through those complete compiled units and their input closure.
+
+```sh
+python3 -B hia/platform/pq_release_bundle_v1/compare_normal.py \
+  --producer /absolute/producer \
+  --original /absolute/evidence/pq-original-normal \
+  --original-build /absolute/evidence/pq-original-build \
+  --native /absolute/restored-native-normal \
+  --output /absolute/evidence/pq-normal-comparison
+```
+
+The native evidence root contains `observations/result.json` and
+`native/selfhost/build.json`, the shared library and each phase's `source.hepta`.
+The retained normal archive supplies this layout. A checkpoint copy of the
+original build and normal output may also be used if its admitted file contents
+match the original execution receipts.
+
+The comparison covers the five actual 248-byte bundle return values and ten
+public states: initialization followed by the nine corpus events. Rotation and
+the eight-event recovery are included. The original native runner did not retain
+the two ordinary accept return projections, so those two calls contribute only
+their actual public states. The independently computed expected fields in the
+native report are not treated as captured return bytes.
+
+The [retained original API observation](../../qualification/pq-release-bundle-v1/original-api-acc7/README.md)
+records the completed build, actual calls and comparison, including the first
+comparison's source-path mapping failure. The comparison runs no verifier and
+does not rewrite either execution report. A normal-corpus match does not close
+the complete original test suite, prepared work, owner lifetime, service or
+retirement gates.
