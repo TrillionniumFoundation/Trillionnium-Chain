@@ -732,3 +732,8 @@ fn verify_storage_handshake(
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(unix)]
+pub(in crate::cell) use parallel::{
+    fetch_storage_members_scheduled, MemberScheduleLimits, ScheduledMemberInput,
+};

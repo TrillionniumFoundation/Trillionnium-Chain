@@ -359,3 +359,10 @@ mod delta_network_tests;
 
 #[cfg(test)]
 mod tensor_tests;
+
+#[cfg(unix)]
+pub use bep52_peer::{
+    CellBep52ReleaseMemberScheduleV1, CellBep52ReleaseScheduleReportV1,
+    CellBep52ReleaseScheduledMemberReportV1, CellBep52ReleaseScheduledMemberV1,
+    CELL_BEP52_RELEASE_MEMBER_SCHEDULE_PROFILE_V1,
+};

@@ -1098,3 +1098,10 @@ impl PeerState {
         }
     }
 }
+
+#[cfg(unix)]
+pub use release::{
+    CellBep52ReleaseMemberScheduleV1, CellBep52ReleaseScheduleReportV1,
+    CellBep52ReleaseScheduledMemberReportV1, CellBep52ReleaseScheduledMemberV1,
+    CELL_BEP52_RELEASE_MEMBER_SCHEDULE_PROFILE_V1,
+};

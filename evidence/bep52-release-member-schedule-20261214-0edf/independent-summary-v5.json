@@ -1,0 +1,2192 @@
+{
+  "schema": "trnm-member-schedule-ab-independent-summary-v1",
+  "native_sha256": "14227ea640817ca05f82a9b8ac7e8d2cd5edddccf63997d7a3543e99a19f5e10",
+  "expected_trials": 12,
+  "expected_pairs": 6,
+  "trial_results_received": 12,
+  "pairs": [
+    {
+      "pair": 1,
+      "order": "AB",
+      "a_trial": 1,
+      "b_trial": 2,
+      "status": "PASS_COMPONENT_CORRECTNESS_ONLY",
+      "cold_pipeline_ratio": 0.8150412191012272,
+      "warm_pipeline_ratio": 0.9972044287189875,
+      "a_cold_fetch_ns": 2378083449,
+      "b_cold_fetch_ns": 1809284915,
+      "a_cold_readback_ns": 378987419,
+      "b_cold_readback_ns": 379993206,
+      "a_cold_pipeline_ns": 3134420600,
+      "b_cold_pipeline_ns": 2554681987,
+      "a_warm_fetch_ns": 670819108,
+      "b_warm_fetch_ns": 668957618,
+      "a_warm_readback_ns": 377104388,
+      "b_warm_readback_ns": 375827359,
+      "a_warm_pipeline_ns": 1415642315,
+      "b_warm_pipeline_ns": 1411684786,
+      "cold_fetch_ratio": 0.7608164111149323,
+      "cold_regression_fraction": -0.18495878089877282,
+      "warm_regression_fraction": -0.0027955712810124878
+    },
+    {
+      "pair": 2,
+      "order": "BA",
+      "a_trial": 4,
+      "b_trial": 3,
+      "status": "PASS_COMPONENT_CORRECTNESS_ONLY",
+      "cold_pipeline_ratio": 0.7742786989711473,
+      "warm_pipeline_ratio": 1.0582738018739999,
+      "a_cold_fetch_ns": 2298505631,
+      "b_cold_fetch_ns": 1624712617,
+      "a_cold_readback_ns": 433884026,
+      "b_cold_readback_ns": 414254490,
+      "a_cold_pipeline_ns": 3133819355,
+      "b_cold_pipeline_ns": 2426449573,
+      "a_warm_fetch_ns": 693590664,
+      "b_warm_fetch_ns": 758015884,
+      "a_warm_readback_ns": 399888261,
+      "b_warm_readback_ns": 429002412,
+      "a_warm_pipeline_ns": 1482981172,
+      "b_warm_pipeline_ns": 1569400123,
+      "cold_fetch_ratio": 0.70685605250971,
+      "cold_regression_fraction": -0.22572130102885268,
+      "warm_regression_fraction": 0.058273801873999886
+    },
+    {
+      "pair": 3,
+      "order": "AB",
+      "a_trial": 5,
+      "b_trial": 6,
+      "status": "PASS_COMPONENT_CORRECTNESS_ONLY",
+      "cold_pipeline_ratio": 0.7899149632574158,
+      "warm_pipeline_ratio": 0.9506521514957114,
+      "a_cold_fetch_ns": 2602680658,
+      "b_cold_fetch_ns": 1828104107,
+      "a_cold_readback_ns": 379858135,
+      "b_cold_readback_ns": 439709701,
+      "a_cold_pipeline_ns": 3348471747,
+      "b_cold_pipeline_ns": 2645007937,
+      "a_warm_fetch_ns": 731901340,
+      "b_warm_fetch_ns": 662978262,
+      "a_warm_readback_ns": 375528978,
+      "b_warm_readback_ns": 372711687,
+      "a_warm_pipeline_ns": 1472482554,
+      "b_warm_pipeline_ns": 1399818708,
+      "cold_fetch_ratio": 0.7023927816041733,
+      "cold_regression_fraction": -0.21008503674258416,
+      "warm_regression_fraction": -0.04934784850428864
+    },
+    {
+      "pair": 4,
+      "order": "BA",
+      "a_trial": 8,
+      "b_trial": 7,
+      "status": "PASS_COMPONENT_CORRECTNESS_ONLY",
+      "cold_pipeline_ratio": 0.8090545571057092,
+      "warm_pipeline_ratio": 1.0413372871198099,
+      "a_cold_fetch_ns": 2472839357,
+      "b_cold_fetch_ns": 1837000026,
+      "a_cold_readback_ns": 428717333,
+      "b_cold_readback_ns": 443988269,
+      "a_cold_pipeline_ns": 3272806130,
+      "b_cold_pipeline_ns": 2647878714,
+      "a_warm_fetch_ns": 674031567,
+      "b_warm_fetch_ns": 722783913,
+      "a_warm_readback_ns": 376002182,
+      "b_warm_readback_ns": 380169283,
+      "a_warm_pipeline_ns": 1422447410,
+      "b_warm_pipeline_ns": 1481247527,
+      "cold_fetch_ratio": 0.7428707492866065,
+      "cold_regression_fraction": -0.19094544289429083,
+      "warm_regression_fraction": 0.041337287119809885
+    },
+    {
+      "pair": 5,
+      "order": "AB",
+      "a_trial": 9,
+      "b_trial": 10,
+      "status": "PASS_COMPONENT_CORRECTNESS_ONLY",
+      "cold_pipeline_ratio": 0.892352982346628,
+      "warm_pipeline_ratio": 1.019019850378357,
+      "a_cold_fetch_ns": 2483982644,
+      "b_cold_fetch_ns": 1958520121,
+      "a_cold_readback_ns": 382671639,
+      "b_cold_readback_ns": 499910894,
+      "a_cold_pipeline_ns": 3239610986,
+      "b_cold_pipeline_ns": 2890876525,
+      "a_warm_fetch_ns": 672807481,
+      "b_warm_fetch_ns": 720530901,
+      "a_warm_readback_ns": 393722902,
+      "b_warm_readback_ns": 378081875,
+      "a_warm_pipeline_ns": 1452211161,
+      "b_warm_pipeline_ns": 1479832000,
+      "cold_fetch_ratio": 0.7884596640523065,
+      "cold_regression_fraction": -0.10764701765337203,
+      "warm_regression_fraction": 0.01901985037835696
+    },
+    {
+      "pair": 6,
+      "order": "BA",
+      "a_trial": 12,
+      "b_trial": 11,
+      "status": "PASS_COMPONENT_CORRECTNESS_ONLY",
+      "cold_pipeline_ratio": 0.7740950350318054,
+      "warm_pipeline_ratio": 0.9485560824205506,
+      "a_cold_fetch_ns": 2458662268,
+      "b_cold_fetch_ns": 1729112769,
+      "a_cold_readback_ns": 409169566,
+      "b_cold_readback_ns": 445984109,
+      "a_cold_pipeline_ns": 3294002370,
+      "b_cold_pipeline_ns": 2549870880,
+      "a_warm_fetch_ns": 812416864,
+      "b_warm_fetch_ns": 693297842,
+      "a_warm_readback_ns": 415378458,
+      "b_warm_readback_ns": 399648720,
+      "a_warm_pipeline_ns": 1609351346,
+      "b_warm_pipeline_ns": 1526560008,
+      "cold_fetch_ratio": 0.7032738052333425,
+      "cold_regression_fraction": -0.22590496496819457,
+      "warm_regression_fraction": -0.05144391757944944
+    }
+  ],
+  "checks": [
+    {
+      "check": "native_exit_zero",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "twelve_trial_starts",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "twelve_trial_results",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "six_emitted_pairs",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "terminal_summary",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_1.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_2.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_1.identical_identity_counts_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_1.predeclared_modes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_1.bounded_observed_overlap",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_1.same_source_work",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_4.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_3.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_2.identical_identity_counts_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_2.predeclared_modes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_2.bounded_observed_overlap",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_2.same_source_work",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_5.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_6.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_3.identical_identity_counts_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_3.predeclared_modes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_3.bounded_observed_overlap",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_3.same_source_work",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_8.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_7.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_4.identical_identity_counts_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_4.predeclared_modes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_4.bounded_observed_overlap",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_4.same_source_work",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_9.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_10.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_5.identical_identity_counts_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_5.predeclared_modes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_5.bounded_observed_overlap",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_5.same_source_work",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_12.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.status",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.commit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.geometry",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.oracle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.provenance",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.cold_destination",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.source_assignment",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.source_inventories",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.complete_fixture_removed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.final_inventory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.original_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.same_owner",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.readback_usage",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.sources_terminal",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.wire_match",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.receiver_accounting",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.source_0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.source_1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.cold.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.cold.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.cold.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.cold.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.cold.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.cold.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.warm.phase",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.warm.payload",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.warm.wire",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.warm.readback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.warm.typed_full_consumer",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.warm.positive_wall_times",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "trial_11.scope",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_6.identical_identity_counts_limits",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_6.predeclared_modes",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_6.bounded_observed_overlap",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "pair_6.same_source_work",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "normal_cases_all_three",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "normal_processes_exit_zero",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "no_json_parse_errors",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "checks_passed": 404,
+  "checks_total": 404,
+  "correctness_all_pass": true,
+  "complete_six_pair_metrics": true,
+  "cold_improved_pairs": 6,
+  "cold_ratio_median": 0.7994847601815624,
+  "warm_ratio_median": 1.0081121395486723,
+  "fetch_ratio_median": 0.7248634008981583,
+  "predeclared_performance_target_met": true,
+  "status": "PASS_FINITE_PERFORMANCE_TARGET",
+  "claims": {
+    "wan": false,
+    "production": false,
+    "final_use": false,
+    "real_llm": false,
+    "statistical_significance": false
+  }
+}

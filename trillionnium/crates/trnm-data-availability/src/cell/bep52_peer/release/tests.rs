@@ -608,3 +608,8 @@ fn release_cached_continuations_do_not_renew_the_original_deadline() {
         &CellBep52ReleaseReadUsageV2::default()
     );
 }
+
+#[cfg(target_os = "linux")]
+mod member_schedule_positive;
+#[cfg(target_os = "linux")]
+mod tensor_member_ab;

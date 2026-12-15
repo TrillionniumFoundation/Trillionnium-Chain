@@ -323,3 +323,11 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
 
 #[cfg(test)]
 mod timing_tests;
+
+#[cfg(unix)]
+mod members;
+
+#[cfg(unix)]
+pub(in crate::cell) use members::{
+    fetch_storage_members_scheduled, MemberScheduleLimits, ScheduledMemberInput,
+};

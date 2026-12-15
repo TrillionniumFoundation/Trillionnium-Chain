@@ -17853,3 +17853,64 @@ consumer throughput. Keep the finite cold/warm release-owner performance and
 persistence experiment as a separate follow-up. Full system, model efficacy,
 independent operators, PoN/PQ and production qualification remain HOLD under their
 original acceptance conditions.
+
+
+## 2026-12-14: schedule independent release members under one original owner
+
+Continue the fixed c7 BEP52 candidate with an explicit Unix-only
+`fetch_members_scheduled` adapter. Bound active members, reserved peer slots and
+the aggregate private unverified chunk payload under the same release transport
+owner. Shared endpoints and chunk digests serialize in caller order, so ordinary
+sequential sources and later verified-CAS reuse retain their original behavior.
+Reuse the original setup/data cursors, request/choke deadlines, cancellation,
+refusals, byte/message/connection charges, per-member full payload checks and
+complete-version readback. The experimental two-member/two-peer schedule retains
+four MiB total private staging; it does not receive four MiB per member.
+See the [member scheduling contract](specs/pon/CELL_BEP52_MEMBER_SCHEDULE_V1.md).
+
+The [finite source observation](../../evidence/bep52-release-member-schedule-20261214-0edf/README.md)
+retains both the initial dependency-compiler `/tmp` quota failure, in which no
+new native test ran, and the successful same-budget task-directory correction.
+Rust 1.95 release compilation, the exact 183-package/26-workspace graph, three
+normal boundary methods, strict DA all-target Clippy and package formatting
+pass on the actual frozen source. The executable lists 991 tests; each normal
+method reports one pass and 990 filtered, not 991 executed passes. The cases
+cover cached/empty completion, one shared endpoint with idle polling and one
+shared chunk across distinct endpoints. Retain format-before/after bytes and
+the implementation-label change separately from the historical 32,063-byte
+baseline helper. Peak-counter correction is part of the reviewed v2 source;
+it does not enlarge admission limits.
+
+The fixed six alternating AB/BA pairs have now completed on the authorized
+local-desktop fallback: twelve trials and twenty-four phases, no missing trial,
+all complete typed outputs identical, and the frozen independent reader's
+404/404 checks reproduced byte for byte locally. All six cold pairs improved.
+The median of the six paired cold B/A ratios is 0.7994847602; the paired warm
+median is 1.0081121395. These meet the original 0.90/five-pair/1.10 thresholds.
+Keep all six rows, including warm regressions, in the linked observation; no
+post-hoc significance claim or extra AB repetition is added. This result only
+covers the frozen eleven-file implementation and one normal loopback tensor
+consumer. B observed two active members/peers and two MiB of staging under the
+unchanged four-MiB policy. It also checks the immutable context at batch entry
+and exit, so the total difference does not isolate network overlap alone.
+
+Retain all earlier zero-trial preparation failures: checkout timeout, reconciled
+missing-runner admission, online Cargo-index timeout and absent promisor objects
+in a local-clone attempt. The final correction used a separate genuine worktree
+with the same verified 2,518 original source inputs, task-only temporary paths
+and a verified public offline Cargo cache. It did not materialize the complete
+repository archive or change any native budget. CPU load and OS cache remained
+uncontrolled; no WAN or real-model performance qualification follows.
+
+The original Colab request was planned but rejected before dispatch because its
+runtime was not task-owned. The Kaggle evaluation returned no ready account.
+No external runtime was adopted and no cloud-native trial was executed; the
+actual result is clearly labelled local-desktop. All refusals remain evidence.
+
+Before integration, refresh only reviewed current correspondence and generated
+inventory additions required by the four new Rust paths, and bind final plan,
+documentation and evidence bytes to the exact candidate. Preserve original
+checker bodies, frozen source inputs, negative observations, acceptance
+conditions and HOLD flags. Full native lanes, source-integrity/link gates,
+independent WAN/model behavior, ordinary Hepta loading, PoN/PQ and production
+qualification remain separate requirements.

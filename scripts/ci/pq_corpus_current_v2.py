@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "6a57025ca1549236556780047944eec72092581b23937e1ba52e0fd72fb4efc9"
-EXPECTED_CURRENT_BLOBS_SHA256 = "c4df66a0c4c8a222b6184f6ae419331f639ac1b7e3e107c7a45993af37258e36"
+EXPECTED_MAP_SHA256 = "9de81a06f69ca527c634b8b9e89e42ed0c92f66bb5dbd49ec36d1c32a3f71dc4"
+EXPECTED_CURRENT_BLOBS_SHA256 = "aca2f3c06cc9d3947d5520bbb29df11bc19a2afe0d8e0aeb4b3c8eb371ac5554"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -140,11 +140,15 @@ EXPECTED_ADDED_PATHS = frozenset((
     "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/adoption/tests/selected_manifest.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/nonblocking.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/members.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/member_schedule_positive.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/parallel.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/source.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/tensor_member_ab.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/members.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/setup.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/staging.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel/timing_tests.rs",

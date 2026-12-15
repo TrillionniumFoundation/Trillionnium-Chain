@@ -742,3 +742,8 @@ fn mapping_digest(bytes: &[u8]) -> CellDigestV1 {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(unix)]
+pub(in crate::cell) use peer::{
+    fetch_storage_members_scheduled, MemberScheduleLimits, ScheduledMemberInput,
+};

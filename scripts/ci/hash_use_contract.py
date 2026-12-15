@@ -45,7 +45,10 @@ REVIEWED_SEMANTICS_SHA256 = "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa6
 # This literal binds the same 31-path map; inspect never regenerates it.
 # New exported APIs remain outside these declared uses and do not acquire
 # whole-callgraph coverage. The selected upstream profile remains withdrawn.
-REVIEWED_SOURCE_MAP_SHA256 = "b65fc730f5a5a97302815a3939f015598ec5b5b269066f75874147167bea33bf"
+# The 2026-12-14 scheduler proposal appends only the reviewed 242-byte
+# Unix re-export block in cell.rs. Its prior bytes are unchanged; the
+# new adapter is outside these declared uses and gains no qualification.
+REVIEWED_SOURCE_MAP_SHA256 = "0893bea0511bdf9bdcfd05e8e265159b24628654913d0712372acd3812ebcb16"
 
 USES = {
     "model-legacy-root": "model",
