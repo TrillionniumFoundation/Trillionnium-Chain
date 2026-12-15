@@ -1,12 +1,24 @@
 {
   "files": {
     "README.md": {
-      "bytes": 4883,
-      "sha256": "0b3c8a2c326aca69d089fb3f5cde9f8315bc2a4fd1bf716a7388b5923f6d28cf"
+      "bytes": 7266,
+      "sha256": "9fea68ecad8befe7d53b4b0d9ff9803fcdfabce148812d4e65c27824ce0ffbc9"
     },
     "formatting-attempt.json": {
       "bytes": 1102,
       "sha256": "9a0d21f714145fb5e7c865cf2e792d2244e16a8d5f35024c8acdf95d9c1a0c59"
+    },
+    "formatting-v7-attempt.json": {
+      "bytes": 20720,
+      "sha256": "3dbc1f030c678384b3d738e8ec0ff41d871c9d55e934f2400743758c4c267c0c"
+    },
+    "formatting-v7-diff-check.stdout.xz": {
+      "bytes": 692,
+      "sha256": "001a3cdb6e628c667325434a63e03902239a6ed8f8fbe4fcaa491cd13250e7b5"
+    },
+    "integration-721950c9.tar.xz": {
+      "bytes": 15420,
+      "sha256": "6a4a7cf857b14ad86aa0dfcc0bdf2b003e4e4c0483c8a8b569857fe722339007"
     },
     "pq-v2-source-transfer.json": {
       "bytes": 50610,
@@ -20,6 +32,14 @@
       "bytes": 6276,
       "sha256": "a41b666a4b2f5aab3a51726d4a0330451d4f830b1af1dceaa255779dcd2f19e1"
     },
+    "publication-721950c9-push.stderr.xz": {
+      "bytes": 248,
+      "sha256": "a347863f1e094d386d7ea8a7eb43f7118c4692dfab36480766a9faa9f3815001"
+    },
+    "publication-721950c9.json": {
+      "bytes": 9526,
+      "sha256": "f7d913c658024ce4e07853dd1e773bf235670eabccd0fd3a7a558139a9221e4c"
+    },
     "publication-889c570-push.stderr.xz": {
       "bytes": 248,
       "sha256": "a347863f1e094d386d7ea8a7eb43f7118c4692dfab36480766a9faa9f3815001"
@@ -27,6 +47,14 @@
     "publication-889c570.json": {
       "bytes": 9103,
       "sha256": "84a2e4a5f644b1780fe71f87fc271d92c64bfbc9c588b0b6fe0cb6c4f7b8908c"
+    },
+    "source-controls-721950c9-preparation-failure.tar.xz": {
+      "bytes": 3016,
+      "sha256": "901596b07eb3358581cc42f4b86c061a525a8c9f2dda7dd20d39c3f1393ba934"
+    },
+    "source-controls-721950c9.tar.xz": {
+      "bytes": 232092,
+      "sha256": "eac4e5d3956ac07b0ee422a0c8e9b7acd01c1daa919ceb1d7c0c6bcaefd61212"
     },
     "source-controls-889c570.tar.xz": {
       "bytes": 231740,
@@ -39,6 +67,14 @@
     "source-controls-ready02-pass.tar.xz": {
       "bytes": 230956,
       "sha256": "dffa484443e1687fff2445caef40e56a5b876ab9332d9bd9ede29537d5186a7d"
+    },
+    "source-input-materialization-721950c9.json": {
+      "bytes": 5148,
+      "sha256": "20fd12f33e6942964f79b639fd18c68c5bfebe049426242851695d4f7500b59d"
+    },
+    "sqlite-v7-source-transfer.json": {
+      "bytes": 130526,
+      "sha256": "89eef5d048b2706b4a7f203e756ba9e9a4e0b9eda1515f27d977572385f78305"
     },
     "vm-restart3-toolchain-recovery.tar.xz": {
       "bytes": 166240,

@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-"
+    ],
+    "created_unix_ms": 1797327117451,
+    "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23",
+    "env_keys": [
+      "PATH",
+      "TMPDIR"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a2790b5c8b-10ced-1ced8",
+    "idempotency_key": "trnm-8163ac-v7-source-setup-001",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2790b5c8b-10ced-1ced8",
+    "request_digest": "126a6a3bca5cd1ee12d2d0e304df260d3ac1dd94ddc4ce0971a152ed2ecca074",
+    "request_fingerprint": 1326989845244727790,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2790b5c8b-10ced-1ced8"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2790b5c8b-10ced-1ced8"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

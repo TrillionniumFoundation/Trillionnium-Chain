@@ -1,3 +1,15 @@
+## 当前验收检查点 — SQLite 既有日志写入的 HIA 原生载体（2026-12-15）
+
+第三批提交 `721950c904be822655c597293fcdc355a6e0c75c` 已由 HeptaRuntime／ProfHepta 正常推送到 `feature/chain-hia-native`，独立 GitHub 回读确认 tree `a3683e08c21924e370e61f5813481a3fb849e2a9` 及父提交。该精确提交的原 88 项检查全通过，5,599 项源码来源前后不变；[发布与检查证据](../../hia/qualification/owner-carriers-20261215/README.md) 保留最初稀疏 checkout 缺文件的失败、从同一 Git 对象补齐 18 个必需 formal 输入和随后真实通过记录。下列更新之后的 1,595,842 字节历史计划完整保留。
+
+[Generation SQLite owner v7](../../hia/platform/generation_sqlite_owner_v7/README.md) 补齐已有数据库后续 raw Event 操作的运行载体。两个真正编译并执行的 HIA 发射器生成独立 GNU as 逐字节相同的 SysV 对象；13 个新 HIA 函数替代冻结 v4 C17 carrier 的实际分配、七步协调、196,736 步 leaf 上限、真实 provider／连接传递、phase／action 不确定性边界、reset／free、2,280,116 字节私有擦除和清理后的 40 字节输出。原三套 HIA 重放、快照和 append 状态机保持源绑定与改名后的机器字节一致。这个平台 ISA 载体的生命周期没有冒充直接用可移植 HIA SSA 表达；SQLite、libc 和 provider 依赖继续保留。
+
+- **四配置完成 52 次真实正常操作。** Direct／Selfhost 各 plain／observed 使用 fresh provider；支付、失败 Event、取消三条正常历史覆盖原八种 Event。每步原 Rust cold reopen 检查 checkpoint 和 record flags，原 public bind_job／cancel 的完整事件前缀及 root 与 native 相同。此处“失败 Event”是业务历史分支，不是注入资源或网络故障。
+- **原始观察与真实来源已封存。** 最终 normal SHA256 为 `7b0def21b135c4430d4955f6c98468833410fd965b38e527ae1b6e14c29a0d9f`，53 项源输入前后相同，两后端的 13 对 observed provider stream 相同，见 [原始结果](../../hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/normal.json) 和 [结果索引](../../hia/platform/generation_sqlite_owner_v7/qualification/validation-summary.json)。plain／observed 的复用 HIA 文本在各后端内部相同；没有把未取得的旧 v4 二进制当作比较依据。
+- **新平台栈保护保持启用。** 首轮 Direct/plain 的 13 次操作通过，随后 observed 构建被原导入检查拒绝，该次失败及原始源码保留。新 v7 reader 只接受原 import roster 或完整固定的 GCC15 guarded profile：607 字节 observer 文本、两处 FS:0x28 canary 序列、跳转、真实 `__stack_chk_fail` 目标及六个只读选项字符串全部读回检查。冻结 observer 源和旧 checker 未改；fresh02 才取得四配置正常域 PASS。
+
+本次只增加 v7 foundation、两个 standalone HIA 源和真实正常测试入口，不改中央 components 与冻结 migration v1。库存增加至 **558 kernels、204 native foundations、1026 HIA source files**；26 原 Rust 包保留，0 退役。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。v6 首次初始化与 v7 后续写入均已有独立正常验收，完整 public make／Replay、九字段历史 readback、外部 owner callbacks、recovery authority、全部容量和资源失败语义、服务预算、其他目标及 Node 接入继续各自推进。新 PQ CI 入口和 readback 纯 HIA 核心的后续实际验证不计入本检查点。
+
 ## 当前验收检查点 — PQ 缓存所有者移除 C 运行桥（2026-12-15）
 
 第二批提交 `889c57071fff1c1a124d4aa51583f34b6496cf4d` 已经由 HeptaRuntime 的 ProfHepta 账号正常推送，独立 GitHub ref、commit、parent 和 tree 回读一致，tree 为 `e31a648c2927c4e340f62f37680ba40d2c104de5`。该精确提交的原 88 项源码控制全通过，5,566 项来源前后不变；实际推送与源码记录见 [持续交付证据](../../hia/qualification/owner-carriers-20261215/README.md)。本段之后的 1,592,511 字节旧计划完整保留。

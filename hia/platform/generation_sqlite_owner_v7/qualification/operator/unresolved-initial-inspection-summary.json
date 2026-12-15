@@ -1,0 +1,14 @@
+{
+  "kind": "derived control-plane observation summary; not a fabricated raw receipt",
+  "job_id": "1a279080434-10ced-1cebc",
+  "idempotency_key": "trnm-8163ac-v7-source-inspect-001",
+  "launch": "unknown",
+  "later_status": "job directory unavailable",
+  "exact_key_retry": {
+    "reused": true,
+    "retried_launch": false
+  },
+  "read_only_request": true,
+  "terminal_success_claimed": false,
+  "raw_process_output_reconstructed": false
+}
