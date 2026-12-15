@@ -1,0 +1,337 @@
+{
+  "full_original_constructor_retired": false,
+  "layout_changes": [
+    "Use actual repository hia.tools.toolchain and registered predecessor source bindings.",
+    "Freshly build actual PQ ownership and V16 request dependencies inside each new composition.",
+    "Use the repository structured_ssa helper instead of a copied authoring driver.",
+    "Keep qualified HIA semantic code, ISA carrier, public ABI, and service observer byte-identical.",
+    "Record each new image identity and its comparison with the qualified draft image; no previous image or result substitutes for the fresh gate.",
+    "Bind current native inputs separately; compile and recheck the unchanged original Node helper in its actual genuine source root through a fresh isolated process."
+  ],
+  "native_pq_dependency_backend": "selfhost",
+  "original_reference_helpers": {
+    "v13": {
+      "bytes": 25302,
+      "sha256": "7ef32fbe7682b7cc4e467a4465325d63383acfa75eee02c044a084dfa54e086c"
+    }
+  },
+  "original_rust_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c",
+  "original_sources": {
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "bytes": 12447,
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
+    "hia/src/crypto/keccak_stream.hepta": {
+      "bytes": 58424,
+      "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+    },
+    "hia/src/crypto/ml_dsa.hepta": {
+      "bytes": 61970,
+      "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+    },
+    "hia/src/crypto/ml_dsa_keygen.hepta": {
+      "bytes": 31245,
+      "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+    },
+    "hia/src/crypto/ml_dsa_poly.hepta": {
+      "bytes": 23302,
+      "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+    },
+    "hia/src/crypto/pq_frame.hepta": {
+      "bytes": 52081,
+      "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/crypto/sha512_arena.hepta": {
+      "bytes": 33204,
+      "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+    },
+    "hia/src/crypto/sha512_stream.hepta": {
+      "bytes": 19160,
+      "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": {
+      "bytes": 12902,
+      "sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": {
+      "bytes": 40278,
+      "sha256": "18684092d5a701e4a11587361b0181d2ce80e8ec194e3092b7e6276b9a81a561"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_frame.rs": {
+      "bytes": 13891,
+      "sha256": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429"
+    }
+  },
+  "production_activation": false,
+  "public_ci_original_commit": "8ea9306294c7afead9f3e34ea0ead65d10cb2ea6",
+  "qualified_draft_constructor_receipts": {
+    "direct": {
+      "bytes": 51015,
+      "sha256": "f392893085d1e41de2536a9552a26d0513bf85d80151aab84c66361c4ad1e7ce"
+    },
+    "selfhost": {
+      "bytes": 51025,
+      "sha256": "74f521881a0adc6166ea9e5e5e27bcacaa9bc71ee22b13a195f589d45d1e9a88"
+    }
+  },
+  "qualified_draft_cores": {
+    "direct": {
+      "admission": "2774f5fe3da4bba442cec85a7a2cb45bca9514ff01003949b3bbb2b8e5f8817d",
+      "binding": "699351ac21e5c4e1276b75aebc11b27a248ba8ee3ccd4336326c2a0eb0213ece",
+      "carrier": "0767007c45501c22dcb670238e0a46e5f650c77f0bb20b6ef8fa4ca3d79c5f7a"
+    },
+    "selfhost": {
+      "admission": "2774f5fe3da4bba442cec85a7a2cb45bca9514ff01003949b3bbb2b8e5f8817d",
+      "binding": "699351ac21e5c4e1276b75aebc11b27a248ba8ee3ccd4336326c2a0eb0213ece",
+      "carrier": "0767007c45501c22dcb670238e0a46e5f650c77f0bb20b6ef8fa4ca3d79c5f7a"
+    }
+  },
+  "qualified_draft_dependency_objects": {
+    "direct": {
+      "admission-private.o": {
+        "bytes": 15544,
+        "sha256": "5b52f7429aaddb137001be62505027f5afa535bb3ab776ab5e846874c7b29ba0"
+      },
+      "binding-private.o": {
+        "bytes": 186832,
+        "sha256": "f3e8b89948978bc8e90e79d4942c399051a5a3d08a95be5997a2a8f010da9ed6"
+      },
+      "carrier.o": {
+        "bytes": 5248,
+        "sha256": "96c3e638383300d800e037751cf5e3593ddcd978b3440632a8839ac4a9fd0688"
+      },
+      "pq-auth-private.o": {
+        "bytes": 464400,
+        "sha256": "c1619c1e87a73bf2e4809ddbb30084584debee306fe68fa2bac79946b6e6237d"
+      },
+      "pq-owned.o": {
+        "bytes": 24296,
+        "sha256": "f2ce7390aa8bdefaac79f57b9a232235d1f17975847fccd1154d4fc3d37a3f5e"
+      },
+      "pq-profile-private.o": {
+        "bytes": 369112,
+        "sha256": "156cef6b7edbcb4b32197a8a3e8b98e2dbe712fd923b70309b83dacdec13d032"
+      },
+      "pq-verify-private.o": {
+        "bytes": 124928,
+        "sha256": "7961cbd1c8ac146848c94fc929163ff065e7e529b30f3d20f618b7f55731c9d8"
+      },
+      "v16-carrier.o": {
+        "bytes": 3256,
+        "sha256": "751198b32b03b7c98abcd1036cf4478263b3ebf879cc0c071fd8972d4700718b"
+      },
+      "v16-step-private.o": {
+        "bytes": 114256,
+        "sha256": "ed715f8b008f62270990ae182ee42e5473966715b4f060db980655e1a1b84799"
+      }
+    },
+    "selfhost": {
+      "admission-private.o": {
+        "bytes": 13992,
+        "sha256": "6b2d544fbfc450b662b73af55bf84856860bc52fd690e5632c432781f64eb09f"
+      },
+      "binding-private.o": {
+        "bytes": 168160,
+        "sha256": "74d4a640417b3a2c3a72bd93c6e9727e758e3ba77cc19598b57e415475e045bf"
+      },
+      "carrier.o": {
+        "bytes": 5248,
+        "sha256": "96c3e638383300d800e037751cf5e3593ddcd978b3440632a8839ac4a9fd0688"
+      },
+      "pq-auth-private.o": {
+        "bytes": 464400,
+        "sha256": "c1619c1e87a73bf2e4809ddbb30084584debee306fe68fa2bac79946b6e6237d"
+      },
+      "pq-owned.o": {
+        "bytes": 24296,
+        "sha256": "f2ce7390aa8bdefaac79f57b9a232235d1f17975847fccd1154d4fc3d37a3f5e"
+      },
+      "pq-profile-private.o": {
+        "bytes": 369112,
+        "sha256": "156cef6b7edbcb4b32197a8a3e8b98e2dbe712fd923b70309b83dacdec13d032"
+      },
+      "pq-verify-private.o": {
+        "bytes": 124928,
+        "sha256": "7961cbd1c8ac146848c94fc929163ff065e7e529b30f3d20f618b7f55731c9d8"
+      },
+      "v16-carrier.o": {
+        "bytes": 3256,
+        "sha256": "751198b32b03b7c98abcd1036cf4478263b3ebf879cc0c071fd8972d4700718b"
+      },
+      "v16-step-private.o": {
+        "bytes": 106032,
+        "sha256": "cc53e6356c529003f3f7ca880c4e88c34e88610f457d476433742459380e443d"
+      }
+    }
+  },
+  "qualified_draft_images": {
+    "direct": {
+      "bytes": 1304000,
+      "sha256": "c0d979133731310297e593af2c80f856bcc39c261917642d604b65b02673f155"
+    },
+    "selfhost": {
+      "bytes": 1289104,
+      "sha256": "16f9d7e93fe1701e11539c1842f81d3bfc44f660ad6f7c7df2f05d67584cc785"
+    }
+  },
+  "qualified_draft_service_evidence": {
+    "actual_service_exchanges": 33,
+    "archive_bytes": 673416,
+    "archive_sha256": "d68328a59119da725f9135d8f1bf52d93f67f9be17d12ff922caad92e4eaf0d8",
+    "job": "1a27aaceecd-10ced-1e0c6",
+    "native_advance_calls": 6,
+    "native_crypto_effects": 40,
+    "native_current_calls": 14,
+    "status": "NORMAL_DOMAIN_PASS"
+  },
+  "qualified_draft_service_reference": {
+    "bytes": 34548,
+    "sha256": "8a3abcb1acd0f0799362ef5f485ed8eb2051fc562448a6f1f8630e348c5cb327"
+  },
+  "qualified_draft_sources": {
+    "hia/platform/generation_witness_constructor_v17/admission.hepta": {
+      "bytes": 10224,
+      "sha256": "498715123822de98f92772c0d3a2b6b63c2aae050255f9bd1499c4e9f8c62502"
+    },
+    "hia/platform/generation_witness_constructor_v17/api.h": {
+      "bytes": 3227,
+      "sha256": "c8ba6f83488d730fbd6594b09da685b7fc99260ab8bcbacc787837736a465de2"
+    },
+    "hia/platform/generation_witness_constructor_v17/authoring/admission.dsl.py": {
+      "bytes": 1501,
+      "sha256": "c6ab2100114b1f6e4748e5d3c238911e5d827a3ef200f2884853123577f2a927"
+    },
+    "hia/platform/generation_witness_constructor_v17/carrier_emitter.hepta": {
+      "bytes": 86392,
+      "sha256": "60c3cae782d7923ff8789a7a1f02ffe29111b73c55ee857fabfb5899b4c151ed"
+    },
+    "hia/platform/generation_witness_constructor_v17/carrier_linux_x64.S": {
+      "bytes": 11245,
+      "sha256": "264e645a70241122672e8ddc9be16a66132fe3c562b2419114f122bd97b52237"
+    },
+    "hia/platform/generation_witness_constructor_v17/emit_host.py": {
+      "bytes": 2979,
+      "sha256": "639faa267c9758e468e228643e2c0f5c825feb37c954c64c8e1a338e4478e465"
+    },
+    "hia/platform/generation_witness_constructor_v17/exports.json": {
+      "bytes": 2129,
+      "sha256": "16305e45a5e80326720699868765ca867ecb7e480d0c4b43cf815167b2a9fd10"
+    },
+    "hia/platform/generation_witness_constructor_v17/exports.map": {
+      "bytes": 1987,
+      "sha256": "93babb7ccea3f600be1c87ab26ec1f3c2e9fd735ea0871d8f898f83024ad0e00"
+    },
+    "hia/platform/generation_witness_constructor_v17/link_readback.py": {
+      "bytes": 4150,
+      "sha256": "197b297878de535041bf6bb0fc131d7b1309973e39fe1afc802a8a4331effef7"
+    }
+  },
+  "qualified_native_dependency_sources": {
+    "hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+      "bytes": 7921,
+      "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+    },
+    "hia/platform/generation_witness_binding_v15/owner.hepta": {
+      "bytes": 40321,
+      "sha256": "c0a0f42035b789884407d5c35633e9b2af6e1ae450e47402a7453d913d958257"
+    },
+    "hia/platform/generation_witness_request_v16/carrier_emitter.hepta": {
+      "bytes": 51102,
+      "sha256": "9a580e14b2a1965a335b8dc242dbb70df97583d3607049d32dd861b1cb0fde45"
+    },
+    "hia/platform/generation_witness_request_v16/carrier_linux_x64.S": {
+      "bytes": 8048,
+      "sha256": "bf4c951fae71a307346849a0d2ef4feeeaf51738d2668a535c122aae6357a825"
+    },
+    "hia/platform/generation_witness_request_v16/owner.hepta": {
+      "bytes": 75727,
+      "sha256": "fc01db009267dd15ee52f6fe9acdb21194fa485f5d774b066f94ef54c2002ca0"
+    },
+    "hia/platform/pq_auth/build_owned.py": {
+      "bytes": 12274,
+      "sha256": "bbf94e6ec966ba98469d3a8a07780d957084c623f26625f9ff291cfdaea3cdf5"
+    },
+    "hia/platform/pq_auth/emit_owned.py": {
+      "bytes": 1741,
+      "sha256": "a48dce253143872f6cfca8a1b8cd638251cb0c678e70535573b5d5cb8f3fbf1b"
+    },
+    "hia/platform/pq_auth/owned_emitter.hepta": {
+      "bytes": 372983,
+      "sha256": "010490633124b499d356c4ea50edc387a0ee3486bc65eb8d5e97e026f3b06960"
+    },
+    "hia/platform/pq_auth/qualification/contract.py": {
+      "bytes": 10488,
+      "sha256": "290e909f6cf453aeed94d8e9f5d56a6d51762ea8fcd51f513a86dace233fde4f"
+    },
+    "hia/platform/task_kernel/readback_provider.py": {
+      "bytes": 50387,
+      "sha256": "9158d74b99752f9445ef0029945f252a1b18a37229a54fbaa4cd6dd1d62f300d"
+    },
+    "hia/src/crypto/keccak_stream.hepta": {
+      "bytes": 58424,
+      "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+    },
+    "hia/src/crypto/ml_dsa.hepta": {
+      "bytes": 61970,
+      "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+    },
+    "hia/src/crypto/ml_dsa_keygen.hepta": {
+      "bytes": 31245,
+      "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+    },
+    "hia/src/crypto/ml_dsa_owner.hepta": {
+      "bytes": 66246,
+      "sha256": "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05"
+    },
+    "hia/src/crypto/ml_dsa_poly.hepta": {
+      "bytes": 23302,
+      "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+    },
+    "hia/src/crypto/ml_dsa_sign.hepta": {
+      "bytes": 57491,
+      "sha256": "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93"
+    },
+    "hia/src/crypto/pq_auth_owner.hepta": {
+      "bytes": 96026,
+      "sha256": "f32a87be2c8f6aee783cdde4975b1b1e15e39525dd0d791a4d10507dbdb6f32c"
+    },
+    "hia/src/crypto/pq_auth_verify.hepta": {
+      "bytes": 9021,
+      "sha256": "999a20145a5aa4eef275283f4456395d37b0aebac3e6fb0191b092e7975f7f54"
+    },
+    "hia/src/crypto/pq_frame.hepta": {
+      "bytes": 52081,
+      "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+    },
+    "hia/src/crypto/pq_profile_auth.hepta": {
+      "bytes": 212929,
+      "sha256": "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/crypto/sha512_arena.hepta": {
+      "bytes": 33204,
+      "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+    },
+    "hia/src/crypto/sha512_stream.hepta": {
+      "bytes": 19160,
+      "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+    }
+  },
+  "schema": "trnm.generation-witness-constructor-frozen-inputs.v17",
+  "whole_chain_native": false
+}

@@ -1,0 +1,79 @@
+{
+  "actual_images": {
+    "direct": {
+      "bytes": 1304008,
+      "sha256": "1182fb8e083f37737cdf7c9e6f36d35f9a81a455ac9f0721399464a8394e2efd"
+    },
+    "selfhost": {
+      "bytes": 1289112,
+      "sha256": "bae0f4ff6f8a0e7d497c6b92944de0f3909575595dd1ea2a5f9889cc46e13b1b"
+    }
+  },
+  "actual_job": "1a27aeaca6b-10ced-1e372",
+  "all_constructor_error_paths_qualified": false,
+  "all_nine_objects_equal_to_qualified_drafts": true,
+  "counts": {
+    "actual_cold_witness_reopens": 3,
+    "actual_native_advance_calls": 6,
+    "actual_native_crypto_effects": 40,
+    "actual_native_current_calls": 14,
+    "actual_native_hia_calls": 174,
+    "actual_native_owner_context_closes": 6,
+    "actual_native_physical_callback_calls": 114,
+    "actual_original_public_advance_calls": 3,
+    "actual_original_public_current_calls": 7,
+    "actual_service_exchanges": 33
+  },
+  "current_overlay_committed_during_gate": false,
+  "current_source_inputs": 1910,
+  "current_source_interval_unchanged": true,
+  "draft_object_identity_differences": {
+    "direct": {},
+    "selfhost": {}
+  },
+  "full_original_constructor_retired": false,
+  "gate_receipt": {
+    "bytes": 5612403,
+    "sha256": "f0ca9106f148ad44f81d482612fb99759af97ace0c95b0ffdd5d471e75bddbb1"
+  },
+  "inherited_or_late_profile_through_owned_constructor_qualified": false,
+  "native_pq_dependency_backend": "selfhost",
+  "original_git_blob_inputs": 1754,
+  "original_source_interval_unchanged": true,
+  "previous_constructor_receipts_applied_to_final_images": false,
+  "production_activation": false,
+  "retained_build_directories": {},
+  "retained_original_elf_bodies": {
+    "/var/tmp/c010-v17-integrated-01/original-reference/original-witness-current-reference": {
+      "bytes": 11737048,
+      "sha256": "367ad0c64cddc7f288452d1b6dd41b2e39693318ca48f9872fe7da01b8478075"
+    },
+    "/var/tmp/c010-v17-integrated-01/original-reference/qualified-original-node-reference": {
+      "bytes": 11793576,
+      "sha256": "37aedec103e4964ffc8f91a580382cd06c18f928f6964e6422d988c97f6664e9"
+    }
+  },
+  "schema": "trnm.v17-integrated-execution-capsule.v1",
+  "source_pair": {
+    "actual_original_git": [
+      "8ea9306294c7afead9f3e34ea0ead65d10cb2ea6",
+      "daeb69bfe85ef207755c62d0b7eb4ec7a2233633",
+      "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+    ],
+    "actual_original_root": "/home/qq/work/trnm-hia-c010-v17-original-8ea-01",
+    "current_native_git": [
+      "44741f8fbd3315f1a2abdc567d715149cbdac898",
+      "a09c067f232d65725f62540f9a27dfdb67ad3504",
+      "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+    ],
+    "current_native_root": "/home/qq/work/trnm-hia-c010-v17-current-447-01",
+    "original_guard_loaded_from_its_actual_root": true,
+    "original_root_globals_overridden": false,
+    "separately_bound_current_observer": {
+      "bytes": 34548,
+      "sha256": "8a3abcb1acd0f0799362ef5f485ed8eb2051fc562448a6f1f8630e348c5cb327"
+    }
+  },
+  "status": "NORMAL_DOMAIN_PASS",
+  "whole_chain_native": false
+}

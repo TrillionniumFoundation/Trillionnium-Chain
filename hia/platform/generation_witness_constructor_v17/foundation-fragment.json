@@ -1,0 +1,30 @@
+{
+  "id": "service-settlement/generation-witness-constructor-v17",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Owned generation Witness construction composes the unchanged native V15 canonical binding, independent binding/witness/writer authority pins, actual PQ signing and two verifier owners, and the private V16 request owner. A HIA-emitted carrier owns cleanup and invokes native sign+selfverify and reply verification inside the same image; only clock, entropy and transport reach the external physical provider. The ordinary gate freshly builds both generation backends (PQ dependency is selfhost), executes 7 Current and 3 matching advance calls per backend against real UnixStream and DurableWitness, checks all owned context releases, then compares complete checkpoints and durable state with the independent original public methods. Current native inputs and the genuine original Node checkout are bound separately; the unchanged original whole-tree guard and real Git blob/mode identities are rechecked through the complete execution interval. Full constructor/error-domain retirement, inherited/late-receipt composition, independent administration, node activation and whole-chain retirement remain unqualified.",
+  "sources": [
+    "hia/platform/generation_witness_constructor_v17/admission.hepta",
+    "hia/platform/generation_witness_constructor_v17/carrier_emitter.hepta"
+  ],
+  "tests": [
+    "hia/platform/generation_witness_constructor_v17/api.h",
+    "hia/platform/generation_witness_constructor_v17/authoring/admission.dsl.py",
+    "hia/platform/generation_witness_constructor_v17/authoring/generate_admission.py",
+    "hia/platform/generation_witness_constructor_v17/authoring/generate_carrier.py",
+    "hia/platform/generation_witness_constructor_v17/binding.py",
+    "hia/platform/generation_witness_constructor_v17/build.py",
+    "hia/platform/generation_witness_constructor_v17/carrier_linux_x64.S",
+    "hia/platform/generation_witness_constructor_v17/component-fragment.json",
+    "hia/platform/generation_witness_constructor_v17/emit_host.py",
+    "hia/platform/generation_witness_constructor_v17/exports.json",
+    "hia/platform/generation_witness_constructor_v17/exports.map",
+    "hia/platform/generation_witness_constructor_v17/frozen-inputs.json",
+    "hia/platform/generation_witness_constructor_v17/link_readback.py",
+    "hia/platform/generation_witness_constructor_v17/observation.py",
+    "hia/platform/generation_witness_constructor_v17/qualify.py",
+    "hia/tests/rust_generation_witness_constructor_v17_reference.rs",
+    "hia/tests/test_settlement_generation_witness_constructor_v17.py",
+    "hia/tools/generation_original_reference.py"
+  ]
+}

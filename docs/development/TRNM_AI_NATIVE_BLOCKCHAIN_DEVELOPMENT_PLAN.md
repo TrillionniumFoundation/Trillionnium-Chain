@@ -1,3 +1,54 @@
+## 2026-12-15 — Owned Witness construction and same-image native crypto v17
+
+The published predecessor is 44741f8fbd3315f1a2abdc567d715149cbdac898.
+The additive v17 owner composes the original canonical generation binding,
+independent binding/witness/writer authority pins, actual owned native PQ keys
+and private persistent v16 Current/advance request state. Signing, signing
+self-verification and reply verification execute inside the same native image.
+Its external provider performs clock, entropy and transport effects. Private
+inner owners are absent from the public dynamic exports.
+
+The fresh integrated gate passed under ai395 Runtime job
+1a27aeaca6b-10ced-1e372. It rebuilt actual current 44741f8f plus its explicit
+additive source/manifest overlay and separately built unchanged original Node
+libraries in a clean genuine 8ea9306 checkout. The original helper ran in that
+actual separate root, retaining its original whole-tree guard and implementation.
+No ROOT override or oracle-result substitution was used.
+
+Both backends completed 14 Current calls, six matching advance calls, 174 HIA
+steps, 40 native crypto effects and 114 physical callback calls. Three independent
+scenarios completed 33 real UnixStream/DurableWitness exchanges and three cold
+reopens. Full 72-byte checkpoints and complete durable SQLite rows matched the
+independent public Rust methods. Current/original source and compiler intervals
+closed unchanged.
+
+The actual new Selfhost image is 1,289,112 bytes, SHA256
+bae0f4ff6f8a0e7d497c6b92944de0f3909575595dd1ea2a5f9889cc46e13b1b.
+The actual new Direct generation image is 1,304,008 bytes, SHA256
+1182fb8e083f37737cdf7c9e6f36d35f9a81a455ac9f0721399464a8394e2efd.
+Both use the actual Selfhost PQ dependency. Their nine dependency objects
+remain byte-identical to the draft rosters, while both final linked images
+differ from their drafts. Earlier 29-constructor draft runs retain their own
+image identities; the final gate proves the freshly executed ordinary service
+composition and does not relabel those earlier constructor observations.
+
+The integrated archive retains 2,617 indexed files, both new native images,
+source capsules and original command/audit observations. Independent readback
+checked 1,910 current inputs, 1,839 original inputs, 1,754 genuine original Git
+blob/mode bindings, 18 native dependency objects, 50 command-stream pairs and
+676 native audit captures. Original Rust ELF bodies and Cargo targets remain
+explicitly retained on ai395. See
+[the v17 evidence](../../hia/qualification/generation-constructor-v17-20261215/README.md).
+
+The new CI driver requires a fresh exact-current native run and a separate
+genuine original checkout. Full inherited-deadline and error equivalence through
+the owned constructor, independent administration, Node activation and package
+retirement remain active work. All nine whole-chain gates remain open, all
+26 original Rust packages remain, and no production activation is claimed.
+The previous plan remains byte-for-byte below.
+
+---
+
 ## 2026-12-15 — Native Witness Current/advance v16 and final v15 public execution
 
 The published predecessor is `8ea9306294c7afead9f3e34ea0ead65d10cb2ea6`.
