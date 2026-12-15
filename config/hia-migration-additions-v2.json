@@ -671,6 +671,27 @@
         "hia/platform/release_unsigned_full_v1/observe.py",
         "hia/tools/generate_release_unsigned_full_v1.py"
       ]
+    },
+    {
+      "id": "release-bundle/pq-same-call-bundle-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "M15 additive same-call unsigned bundle and signed release continuation over the same live native rotation authority. Private HIA units perform unsigned validation, role identity, signature-set digest, canonical message, actual ML-DSA-65 verification, state/checkpoint admission and private observation consumption; C17 transports typed borrows, actual-size storage and atomic in-memory publication. Five genuine signed bundle acceptances, two ordinary acceptances, one root rotation and recovery of eight events passed on the retained exact Selfhost image, with complete 248-byte projections and zero remaining handles. This is a mixed HIA/native-glue boundary. Complete original Rust differential, full owner integration, prepared-verifier expansion work equivalence, allocator/panic/unwind equivalence, durability, service budgets, cross-target execution, whole-node integration and retirement remain unaccepted.",
+      "sources": [
+        "hia/src/release_bundle/pq_bundle_guard_v1.hepta",
+        "hia/src/release_bundle/pq_bundle_owned_state_v1.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_release_bundle_v1/build.py",
+        "hia/platform/pq_release_bundle_v1/guard-source-binding.json",
+        "hia/platform/pq_release_bundle_v1/layout-pins.json",
+        "hia/platform/pq_release_bundle_v1/observe_normal.py",
+        "hia/platform/pq_release_bundle_v1/owner_bridge.c",
+        "hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h",
+        "hia/platform/pq_release_bundle_v1/state-source-binding.json",
+        "hia/tools/generate_pq_bundle_guard_v1.py",
+        "hia/tools/generate_pq_bundle_owned_state_v1.py"
+      ]
     }
   ],
   "whole_chain_native": false,
