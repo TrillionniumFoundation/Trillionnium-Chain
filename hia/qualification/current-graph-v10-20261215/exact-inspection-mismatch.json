@@ -1,0 +1,21 @@
+{
+  "artifact_id": 16896990764,
+  "candidate_elf_retained_by_original_run": false,
+  "candidate_head": "259951048ed7118246296939996bde615510ee0d",
+  "changed": {
+    "hia/components.json": {
+      "actual_candidate": {
+        "bytes": 1053843,
+        "sha256": "f2613c8c18d15c78f118ad1907b2fc6f8d19e617f7627deeb52972adf4536751"
+      },
+      "native_donor": {
+        "bytes": 1016868,
+        "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+      }
+    }
+  },
+  "missing": [],
+  "original_failure_preserved": true,
+  "persisted_source_paths": 28,
+  "workflow_run_id": 49569043437
+}

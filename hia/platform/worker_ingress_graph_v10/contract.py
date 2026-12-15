@@ -26,7 +26,28 @@ SHARED = "hia/platform/release_unsigned_full_v2/contract.py"
 PHASE_SHA256 = "acddaf591875af648806c10f933e9a9d96e6c2ee3ffa492bbf84e2717f147be4"
 PHASE_EDITS = (
     ("from . import contract as c, transform\nfrom . import native as composed\n",
-     "from . import contract as c\nfrom hia.platform.worker_ingress_consumer_v9 import transform, native as composed\n"),
+     "from . import contract as c\nfrom hia.platform.worker_ingress_consumer_v9 import transform\n"),
+    ("def inspect(binary, native, data, *, selected):",
+     "def inspect(binary, native, data, *, selected, donor, commands):"),
+    ("        result = composed.inspect_consumer(binary, native,\n"
+     "            expected_needed=c.RUST_NEEDED, expected_runpaths=())",
+     "        result = c.inspect_donor_consumer(binary, native, donor, commands)"),
+    ('        result["worker_dev"] = inspect(worker, native, data, selected=role == "candidate")\n'
+     '        shutil.copyfile(worker, artifacts / "worker-dev")',
+     '        shutil.copyfile(worker, artifacts / "worker-dev")\n'
+     '        result["worker_dev"] = inspect(worker, native, data, selected=role == "candidate",\n'
+     '                                       donor=donor, commands=commands)'),
+    ('        result["worker_test_profile"] = inspect(worker, native, data, selected=role == "candidate")\n'
+     '        shutil.copyfile(worker, artifacts / "worker-test-profile")',
+     '        shutil.copyfile(worker, artifacts / "worker-test-profile")\n'
+     '        result["worker_test_profile"] = inspect(worker, native, data, selected=role == "candidate",\n'
+     '                                                donor=donor, commands=commands)'),
+    ('            inspected = (inspect(binary, native, data, selected=role == "candidate")',
+     '            shutil.copyfile(binary, artifacts / name)\n'
+     '            inspected = (inspect(binary, native, data, selected=role == "candidate",\n'
+     '                                 donor=donor, commands=commands)'),
+    ('            shutil.copyfile(binary, artifacts / name)\n'
+     '            suites[name] =', '            suites[name] ='),
     ("def qualify(output, target, role, native):",
      "def qualify(output, target, role, native, donor):"),
     ('result["source_admission"] = c.effective_admission(c.ROOT, role)',
@@ -75,6 +96,74 @@ def donor_snapshot(donor):
     require(snapshot["context"]["head"] == DONOR,
             "Use the genuine fixed HIA donor checkout")
     return snapshot
+
+
+DONOR_INSPECTION_PROGRAM = """from pathlib import Path
+import json
+import sys
+from hia.platform.worker_ingress_consumer_v9 import native
+root = Path.cwd().resolve(strict=True)
+if (native.ROOT != root
+        or Path(native.__file__).resolve() != root / "hia/platform/worker_ingress_consumer_v9/native.py"):
+    raise ValueError("Original native inspector has another actual module root")
+binary, directory = (Path(value).resolve(strict=True) for value in sys.argv[1:3])
+parameters = json.loads(sys.argv[3])
+result = native.inspect_consumer(binary, directory,
+    expected_needed=tuple(parameters["needed"]), expected_runpaths=tuple(parameters["runpaths"]))
+print(json.dumps({"schema": "trnm.worker-retained-native-inspection.v10",
+    "root": str(root), "native_module": str(Path(native.__file__).resolve()),
+    "binary": str(binary), "native_directory": str(directory), "parameters": parameters,
+    "inspection": result}, sort_keys=True, separators=(",", ":"), allow_nan=False))
+"""
+
+
+def inspect_donor_consumer(binary, directory, donor, commands):
+    """Inspect the actual candidate ELF with the unchanged donor-bound inspector."""
+    import json
+    import sys
+    binary, directory, donor = (Path(value).resolve(strict=True)
+                                for value in (binary, directory, donor))
+    before = donor_snapshot(donor)
+    manifest_path = directory / "composition.json"
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = graph.read(manifest_path)
+    require(manifest["source_inputs"] and all(before["sources"].get(name) == wanted
+                for name, wanted in manifest["source_inputs"].items()),
+            "Native construction belongs to another actual donor source domain")
+    artifact = identity(binary.read_bytes())
+    parameters = {"needed": list(RUST_NEEDED), "runpaths": []}
+    argv = [str(Path(sys.executable).resolve(strict=True)), "-B", "-c", DONOR_INSPECTION_PROGRAM,
+            str(binary), str(directory), json.dumps(parameters, sort_keys=True)]
+    process = commands.run("genuine-donor-native-inspection", argv, cwd=donor,
+                           env=original.qualification_environment(), timeout=60,
+                           succeeds=False, keep_timeout=True)
+    command = commands.records[-1]
+    evidence = commands.output / command["directory"]
+    save(evidence / "donor-before.json", before)
+    after = donor_snapshot(donor)
+    save(evidence / "donor-after.json", after)
+    require(before == after and manifest_path.read_bytes() == manifest_bytes
+            and identity(binary.read_bytes()) == artifact,
+            "Actual donor, native manifest or candidate ELF changed during inspection")
+    require(process.returncode == 0 and not command["timed_out"] and process.stderr == b"",
+            "Original donor native inspection failed: " + str(evidence))
+    data = original.original.unique_json(process.stdout)
+    require(set(data) == {"schema", "root", "native_module", "binary", "native_directory",
+                          "parameters", "inspection"}
+            and data["schema"] == "trnm.worker-retained-native-inspection.v10"
+            and data["root"] == str(donor) and data["native_module"] == str(donor / V9 / "native.py")
+            and data["binary"] == str(binary) and data["native_directory"] == str(directory)
+            and data["parameters"] == parameters and data["inspection"]["artifact"] == artifact,
+            "Original native inspection came from another donor, ELF or parameter domain")
+    result = data["inspection"]
+    result["donor_inspection"] = {
+        "context": before["context"], "native_module": data["native_module"],
+        "command_directory": command["directory"], "source_unchanged": True,
+        "native_manifest": identity(manifest_bytes), "artifact": artifact,
+        "original_inspector_rewritten": False, "source_root_overridden": False,
+        "current_graph_relabelled_as_donor": False,
+    }
+    return result
 
 
 def graph_relation(root, donor, current, historical):

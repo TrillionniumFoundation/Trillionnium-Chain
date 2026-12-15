@@ -1,0 +1,30 @@
+{
+  "id": "service-settlement/generation-sqlite-readback-native-current-v14",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Additive private composition of unchanged native v11 current-readback and native v13 Witness Current owners. The HIA packet adapter carries the actual full status and point; a HIA-emitted SysV wrapper owns both private handles. The normal gate requires actual original crypto/Unix transport, two real closed SQLite snapshots, complete original public readback comparison, same-epoch 250 ms deadline and private native state continuity. Canonical binding construction and independent authority pinning remain real retained APIs; all errors, inherited deadlines, CAS, full Node integration, retirement and production activation are not qualified by source.",
+  "sources": [
+    "hia/platform/generation_sqlite_readback_native_current_v14/callback.hepta",
+    "hia/platform/generation_sqlite_readback_native_current_v14/carrier_emitter.hepta"
+  ],
+  "tests": [
+    "hia/platform/generation_sqlite_readback_native_current_v14/api.h",
+    "hia/platform/generation_sqlite_readback_native_current_v14/authoring/callback.dsl.py",
+    "hia/platform/generation_sqlite_readback_native_current_v14/authoring/generate_callback.py",
+    "hia/platform/generation_sqlite_readback_native_current_v14/authoring/generate_carrier.py",
+    "hia/platform/generation_sqlite_readback_native_current_v14/authoring/generate_reference.py",
+    "hia/platform/generation_sqlite_readback_native_current_v14/authoring/reference-edits.json",
+    "hia/platform/generation_sqlite_readback_native_current_v14/binding.py",
+    "hia/platform/generation_sqlite_readback_native_current_v14/build.py",
+    "hia/platform/generation_sqlite_readback_native_current_v14/carrier_linux_x64.S",
+    "hia/platform/generation_sqlite_readback_native_current_v14/component-fragment.json",
+    "hia/platform/generation_sqlite_readback_native_current_v14/emission.py",
+    "hia/platform/generation_sqlite_readback_native_current_v14/emit_host.py",
+    "hia/platform/generation_sqlite_readback_native_current_v14/exports.map",
+    "hia/platform/generation_sqlite_readback_native_current_v14/frozen-inputs.json",
+    "hia/platform/generation_sqlite_readback_native_current_v14/link_readback.py",
+    "hia/platform/generation_sqlite_readback_native_current_v14/qualify.py",
+    "hia/tests/rust_generation_sqlite_readback_native_current_v14_reference.rs",
+    "hia/tests/test_settlement_generation_sqlite_readback_native_current_v14.py"
+  ]
+}

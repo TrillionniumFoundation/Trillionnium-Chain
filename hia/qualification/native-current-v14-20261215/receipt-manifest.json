@@ -1,0 +1,43 @@
+{
+  "archive": {
+    "bytes": 130648,
+    "path": "/home/qq/work/trnm-hia-c010-v14-results/v14-normal-original-receipts.tar.xz",
+    "sha256": "c32873443254f528cdc21effb906ab77a6e9dafe8fd43d11c7b744b0ac1882f2"
+  },
+  "archive_scope": "seven original retained JSON receipts; complete2051file evidence remains at original_evidence; native images and raw audit spans are not included in this compact receipt transport",
+  "files": {
+    "direct-normal/result.json": {
+      "bytes": 134074,
+      "sha256": "b67c9cb832e580fb4bbdb3119e341afb326c5b22af55cf9e9953c74fb48a3625"
+    },
+    "native-direct/build.json": {
+      "bytes": 64170,
+      "sha256": "242d437a111d516bf034ef34393fcb432b7b66dddce8446bb13e997141a32726"
+    },
+    "native-selfhost/build.json": {
+      "bytes": 55674,
+      "sha256": "aefd81bf750dee6551933bff6e749d2c998d2d389d469c28fa86d130b8cea488"
+    },
+    "original-normal/result.json": {
+      "bytes": 19322,
+      "sha256": "66454ff72fd3883c9e48891e434f22322689759d7ce45396b4edbe93b501dc07"
+    },
+    "qualification-summary.json": {
+      "bytes": 13526,
+      "sha256": "e83e590091214d4fac19fd96fb5c8fd8e56c129b94e403b4c1f45517fc58e4c2"
+    },
+    "result.json": {
+      "bytes": 1125067,
+      "sha256": "464f3737c7aa72dfd1637409a2e7558c2a44826fa16592e1406d9b28da0e1ca2"
+    },
+    "selfhost-normal/result.json": {
+      "bytes": 134159,
+      "sha256": "90050922b7e020364a102616be279e91bbc95837c2fb0db6e7f3b99d29b0f11a"
+    }
+  },
+  "original_evidence": "/var/tmp/c010-v14-01",
+  "runtime_job": "1a27a4c3439-10ced-1dc19",
+  "schema": "trnm.hia.native-current-v14-original-receipts.v1",
+  "source_label": "b328 + published ca487 Worker workflow + staged v14 implementation/CI",
+  "status": "NORMAL_DOMAIN_PASS"
+}

@@ -16,7 +16,7 @@ from hia.tests import check_worker_task_lock_consumer as retained
 from hia.tests.test_worker_commitment_hash import registry_inputs
 from hia.platform.worker_private_main_split_v2.commands import Commands
 from . import contract as c
-from hia.platform.worker_ingress_consumer_v9 import transform, native as composed
+from hia.platform.worker_ingress_consumer_v9 import transform
 
 WORKSPACE = c.ROOT / "trillionnium"
 AGENT = WORKSPACE / "crates/trnm-worker-agent"
@@ -63,13 +63,12 @@ def built_artifacts(commands, cargo, target, env, role, *, tests=False):
     return outputs
 
 
-def inspect(binary, native, data, *, selected):
+def inspect(binary, native, data, *, selected, donor, commands):
     del data
     manifest = json.loads((native / "composition.json").read_bytes())
     roster = c.native_roster(manifest)
     if selected:
-        result = composed.inspect_consumer(binary, native,
-            expected_needed=c.RUST_NEEDED, expected_runpaths=())
+        result = c.inspect_donor_consumer(binary, native, donor, commands)
         c.require(set(c.ROLES) <= set(result)
                   and result["native_object_count"] == roster["native_objects"]
                   and result["defined_globals"] == manifest["defined_globals"]
@@ -156,17 +155,21 @@ def qualify(output, target, role, native, donor):
         artifacts = output / "artifacts"
         artifacts.mkdir()
         worker = built_artifacts(commands, cargo, target, env, role)["trnm-worker-agent"]
-        result["worker_dev"] = inspect(worker, native, data, selected=role == "candidate")
         shutil.copyfile(worker, artifacts / "worker-dev")
+        result["worker_dev"] = inspect(worker, native, data, selected=role == "candidate",
+                                       donor=donor, commands=commands)
         tests = built_artifacts(commands, cargo, target, env, role, tests=True)
-        result["worker_test_profile"] = inspect(worker, native, data, selected=role == "candidate")
         shutil.copyfile(worker, artifacts / "worker-test-profile")
+        result["worker_test_profile"] = inspect(worker, native, data, selected=role == "candidate",
+                                                donor=donor, commands=commands)
         worker_before = c.identity(worker.read_bytes())
         suites = {}
         for name in c.SUITES:
             binary = tests[name]
             binary_before = c.identity(binary.read_bytes())
-            inspected = (inspect(binary, native, data, selected=role == "candidate")
+            shutil.copyfile(binary, artifacts / name)
+            inspected = (inspect(binary, native, data, selected=role == "candidate",
+                                 donor=donor, commands=commands)
                          if name == "trnm-worker-agent" else {
                              "artifact": binary_before,
                              "role": "ordinary integration harness spawning the actual Worker",
@@ -181,7 +184,6 @@ def qualify(output, target, role, native, donor):
             c.require(c.identity(binary.read_bytes()) == binary_before
                       and c.identity(worker.read_bytes()) == worker_before,
                       "Actual executed Worker/test binary changed during the complete suite")
-            shutil.copyfile(binary, artifacts / name)
             suites[name] = {"roster": roster, "execution": execution, "inspection": inspected,
                             "timeout_seconds": c.DEADLINES[name], "filtered": False}
             c.save(output / "suites.json", suites)

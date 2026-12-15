@@ -1,3 +1,88 @@
+## 2026-12-15 — Native readback/Current composition v14 and exact Worker inspection domain
+
+The published predecessor is `ca487b195366da2b2aa3fb4f399dd6466783ee2a`.
+Its complete unsigned-release v2 public CI passed on run `49569043437`:
+55 unfiltered original crate tests, the actual zero-test doctest invocation,
+and twelve normal independent comparisons. Selfhost executed all twelve;
+Direct executed five, with the other seven explicitly outside its unchanged
+1 MiB input-extent guard. Original producer/donor/Rust identities, the exact
+compiler and ten before/after source/dependency pairs remained bound.
+Whole-crate, full Direct-domain, service-budget and retirement flags remain false.
+
+### Implemented native composition and actual normal execution
+
+The private v14 owner composes the unchanged native v11 SQLite readback and
+v13 Witness Current owners. A genuine HIA packet adapter forwards the actual
+full status and authenticated point. Its HIA-emitted SysV carrier owns both
+handles, preserves their close order and retains state across repeated reads.
+The readback caller no longer supplies an authenticated Current policy callback.
+Canonical authority construction and actual crypto/Unix transport remain explicit
+providers. Constructor inputs must derive from the same independently pinned
+generation context.
+
+The actual normal regression passed in 91.996 seconds under ai395 job
+`1a27a4c3439-10ced-1dc19`. Both native backends ran before the unchanged,
+separately compiled original public oracle. Actual totals are fourteen native
+Current/readback calls, twenty-eight complete closed SQLite snapshots, 56
+readback and 126 Current HIA stages, 112 physical effects, 56 clock reads,
+and fourteen real sign/selfverify, reply-verification and transport operations.
+Seven independent original comparisons cover all nine fields. All 1,950 source
+records remained unchanged, with the original 250 ms Current limit intact.
+
+That execution used genuine b328 plus the published ca487 workflow and staged
+v14 sources/CI. All twenty-two owned v14 files match the actual executed source
+map. The seven original JSON receipts and all three source-control outputs are
+retained in [the v14 qualification record](../../hia/qualification/native-current-v14-20261215/README.md).
+The complete original execution directory remains on ai395. The new public
+workflow prepares exact inputs and executes this normal gate on its own
+triggering commit, retaining complete success and failure output.
+
+The unchanged migration and component-partition suites passed all 88 tests in
+191.001 seconds after exact missing original inputs and the fixed compiler
+source environment were restored. Both earlier preparation failures remain
+recorded. No test, partition, original oracle or native predecessor was weakened.
+
+### Full Worker source-pair execution and inspection correction
+
+The same public CI run completed the original Worker reference: all 390 unit,
+five flush and five stdio tests passed, with workspace formatting and strict
+Worker all-target Clippy. Fourteen original command streams and fourteen
+source intervals were independently checked. Native package construction passed.
+The selected candidate then stopped at the original persisted native inspector;
+its complete candidate test suites had not executed.
+
+The exact persisted source roster contains 28 paths. Twenty-seven match, and
+the sole difference is the intentionally extended `hia/components.json`:
+the immutable native package belongs to the genuine d762 donor, while the old
+inspection call resolved its expected source roster in the current candidate.
+The additive v10 correction executes the unchanged complete inspector in a
+fresh process rooted at the actual verified donor, binding the full native
+source map, candidate ELF, manifest, inspection parameters and before/after
+source observations. It also retains real Worker/test executables before
+inspection, so a future refusal preserves the binary that reached the check.
+The original inspector, manifest, native object roster, test suites and budgets
+remain unchanged. Fresh selected-candidate and complete source-pair results are
+separate required observations; the failed ca487 run remains FAIL.
+
+The focused correction was then exercised on a real fresh candidate rebuilt
+from the retained genuine CI bundle, using exact Rust and the unchanged offline
+two-job build. The 10,011,632-byte ELF first reproduced the original refusal,
+then passed the corrected helper's unchanged donor inspector: all nine roles,
+49 native objects, 116 globals, and complete section/relocation/cache checks.
+The donor's full before/after snapshots and the native manifest/ELF identities
+were unchanged. [The original regression receipts](../../hia/qualification/current-graph-v10-20261215/regression.json)
+retain both observations. This focused run did not execute the complete
+selected-candidate suites; the fresh public source-pair gate remains required.
+
+The inventory now has 558 registered kernels, 211 native foundations and 695
+component include mappings. All 26 original Rust packages remain, alongside
+the two migration auxiliary packages. Zero packages are retired. System I/O,
+persistent Node, cryptography, Node integration, service budget, cross-target
+behavior, model loop, consensus research and retirement remain open. Existing
+plan bytes are preserved below.
+
+---
+
 ## HIA checkpoint — Witness Current v13 native owner and confirmed K publication — 2026-12-15
 
 Implemented an additive persistent HIA owner for the original public WitnessClient::current path with original=None and no CAS. HIA owns the original request/reply framing and domains, challenge/context checks, full 72-byte checkpoint, monotonic last_verified state, final deadline admission and post-transport unavailable latch. Two HIA sources add 21 functions: 14 owner functions and 7 object-emitter functions. The readable Linux x86-64 carrier is emitted by HIA and verified against the independent assembler object; it remains a platform-specific carrier.
