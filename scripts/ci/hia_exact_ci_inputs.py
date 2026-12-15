@@ -187,11 +187,15 @@ def prepare(root, hepta, expected_head, output, inputs):
                 == "738781c06b435f19267409b39bbda6eefcc90ca3", "Original Rust tree differs")
         result["original_017_trees"] = {name: git(root, "rev-parse", ANCHORS[2] + ":" + name).decode().strip()
                                         for name in ("trillionnium", "config/pon")}
-        # Hydrate the genuine older config blobs before the original offline
-        # reference builder requests its unchanged 017 archive. Current config
-        # remains bound to the triggering head and is not relabelled as 017.
-        run(output, "hydrate-original-017", ["git", "--no-replace-objects", "archive", "--format=tar",
-            ANCHORS[2], "--", "trillionnium", "config/pon"], cwd=root, env=env, timeout=180)
+        # Hydrate only the two genuine original source trees. A whole-commit
+        # archive can request unrelated history in a partial clone. The offline
+        # reference builder still checks the complete original blob/mode roster.
+        # Current config remains bound to the triggering head, separately.
+        for prefix in ("trillionnium", "config/pon"):
+            run(output, "hydrate-original-017-" + prefix.replace("/", "-"),
+                ["git", "--no-replace-objects", "archive", "--format=tar",
+                 "--prefix=" + prefix + "/", ANCHORS[2] + ":" + prefix],
+                cwd=root, env=env, timeout=180)
         require(identity(root / "trillionnium/Cargo.lock")["sha256"] == LOCK, "Original locked graph differs")
         save(output / "hepta-before.json", hepta_snapshot(hepta))
         for name in ("cc", "ld", "ar", "objcopy", "readelf", "nm"):

@@ -96,36 +96,40 @@ def export_source(producer, commit, root, expected):
     root.mkdir()
     env = {**os.environ, "GIT_OPTIONAL_LOCKS": "0", "GIT_NO_LAZY_FETCH": "1",
            "GIT_NO_REPLACE_OBJECTS": "1"}
-    process = subprocess.Popen(["git", "--no-replace-objects", "archive", "--format=tar",
-        commit, *ROOTS], cwd=producer, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    try:
-        with tarfile.open(fileobj=process.stdout, mode="r|") as archive:
-            for member in archive:
-                if member.isdir():
-                    continue
-                require(member.isfile() and not member.linkname and member.name in expected,
-                        "Original Git export contains an unexpected member")
-                stream = archive.extractfile(member)
-                require(stream is not None, "Original export member has no bytes")
-                raw = stream.read()
-                wanted = expected[member.name]
-                oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw,
-                                   usedforsecurity=False).hexdigest()
-                require(oid == wanted["blob"], "Original exported Git object differs")
-                target = root / member.name
-                target.parent.mkdir(parents=True, exist_ok=True)
-                with target.open("xb") as output:
-                    output.write(raw)
-                target.chmod(0o755 if wanted["mode"] == "100755" else 0o644)
-        process.stdout.read()
-        stderr = process.stderr.read()
-        require(process.wait(timeout=30) == 0 and not stderr, "Original Git export failed")
-    finally:
-        if process.poll() is None:
-            process.kill()
-            process.wait(timeout=10)
-        process.stdout.close()
-        process.stderr.close()
+    # Archive each exact tree so a partial clone need not read unrelated history.
+    # The unchanged inventory and blob/mode checks still require every source file.
+    for prefix in ROOTS:
+        process = subprocess.Popen(["git", "--no-replace-objects", "archive", "--format=tar",
+            "--prefix=" + prefix + "/", commit + ":" + prefix], cwd=producer, env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            with tarfile.open(fileobj=process.stdout, mode="r|") as archive:
+                for member in archive:
+                    if member.isdir():
+                        continue
+                    require(member.isfile() and not member.linkname and member.name in expected,
+                            "Original Git export contains an unexpected member")
+                    stream = archive.extractfile(member)
+                    require(stream is not None, "Original export member has no bytes")
+                    raw = stream.read()
+                    wanted = expected[member.name]
+                    oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw,
+                                       usedforsecurity=False).hexdigest()
+                    require(oid == wanted["blob"], "Original exported Git object differs")
+                    target = root / member.name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    with target.open("xb") as output:
+                        output.write(raw)
+                    target.chmod(0o755 if wanted["mode"] == "100755" else 0o644)
+            process.stdout.read()
+            stderr = process.stderr.read()
+            require(process.wait(timeout=30) == 0 and not stderr, "Original Git export failed")
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait(timeout=10)
+            process.stdout.close()
+            process.stderr.close()
     verify_source(root, expected)
 
 

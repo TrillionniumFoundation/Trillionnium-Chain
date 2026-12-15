@@ -30,11 +30,17 @@ jobs:
         working-directory: chain
     env:
       EXPECTED_HEAD: ${{ github.sha }}
-      EVIDENCE: ${{ runner.temp }}/worker-persisted-v9-${{ github.run_id }}-${{ github.run_attempt }}
-      INPUT_RUNTIME: ${{ runner.temp }}/worker-persisted-v9-inputs-${{ github.run_id }}-${{ github.run_attempt }}
-      CARGO_TARGET: ${{ runner.temp }}/worker-persisted-v9-target-${{ github.run_id }}-${{ github.run_attempt }}
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=%s/worker-persisted-v9-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/worker-persisted-v9-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'CARGO_TARGET=%s/worker-persisted-v9-target-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
       - name: Checkout exact producer and complete original gate source scope
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -110,10 +116,16 @@ jobs:
         working-directory: chain
     env:
       EXPECTED_HEAD: ${{ github.sha }}
-      EVIDENCE: ${{ runner.temp }}/release-unsigned-full-v1-${{ github.run_id }}-${{ github.run_attempt }}
-      INPUT_RUNTIME: ${{ runner.temp }}/release-unsigned-full-v1-inputs-${{ github.run_id }}-${{ github.run_attempt }}
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=%s/release-unsigned-full-v1-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/release-unsigned-full-v1-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
       - name: Checkout exact producer and complete original gate source scope
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
