@@ -155,3 +155,9 @@ of the new full source-pair qualification on a real committed producer.
 native images and original raw streams. `publication-f26884ed.json`, its
 transport record and source-control archive retain I's confirmed normal push,
 all 88 source controls and original pre-push admission.
+
+## Exact prepare-owner J and the Worker executable-path correction
+
+Commit `417660b3e8cba897b5dcf23a3bd0a2463404c6c3` was pushed normally at 2026-12-15T12:43:56.476777Z and independently read back from GitHub. The publication receipt retains the first pre-push network timeout and successful retry separately. Its unchanged 88 source controls passed, and its original v12 normal unittest passed in 110.210 seconds with 64 native ABI calls, 32 original public prepare calls and 56 real Node callbacks. The complete exact-J archive is `prepare-owner-v12-exact-417660b3.tar.xz`; the adjacent manifest binds all 1,392 original members.
+
+The first complete Worker attempt on J failed during candidate admission before the Worker suites. The retained source catalogue was identical; only the actual interpreter alias in command argv differed between two original execution paths. The source correction resolves the Python executable before launching and recording the donor getter, retaining the complete metadata equality check. Its source transfer record and original failure observations remain separate from any future successful run. A fresh exact-commit complete Worker gate is required. Neither the original public CI input preparation nor the public CI driver was executed by this local direct attempt. CI workflows are unchanged here.

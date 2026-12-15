@@ -152,7 +152,7 @@ def donor_catalogue(donor, historical):
     import subprocess
     import sys
     donor = Path(donor).resolve(strict=True)
-    argv = [sys.executable, "-B", "-c", DONOR_CATALOGUE_PROGRAM]
+    argv = [str(Path(sys.executable).resolve(strict=True)), "-B", "-c", DONOR_CATALOGUE_PROGRAM]
     process = subprocess.run(argv, cwd=donor, env=original.qualification_environment(),
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
     require(process.returncode == 0 and process.stderr == b"",

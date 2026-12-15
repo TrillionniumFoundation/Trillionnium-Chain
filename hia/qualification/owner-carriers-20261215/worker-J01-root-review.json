@@ -1,0 +1,44 @@
+{
+  "schema": "trnm.worker-canonical-python-root-review.v1",
+  "status": "SOURCE_REVIEW_PASS",
+  "source_fix_is_one_executable_path_normalization": true,
+  "complete_original_metadata_comparison_retained": true,
+  "all_four_catalogues_equal_after_only_original_alias_resolution": true,
+  "original_failed_gate": {
+    "bytes": 253256,
+    "sha256": "c6b1b328eb5b26adce0cbeff129d92a8ca43831921050c158aeb8551c6e5fee2"
+  },
+  "full_worker_accepted": false,
+  "fresh_complete_worker_gate_required": true,
+  "source_changed_in_integration": false,
+  "files": {
+    "catalogue-alias-original.json": {
+      "bytes": 187362,
+      "sha256": "7222cab4960589fb8c336f6bbbf553be5921505f5f491acddeb4d48e08fd02be"
+    },
+    "catalogue-package-original.json": {
+      "bytes": 187365,
+      "sha256": "e8472ddd85b20f6a8b5c4cc938db9db9b6e49f10ea6c1572ed1eca9005e3d948"
+    },
+    "catalogue-alias-fixed.json": {
+      "bytes": 187365,
+      "sha256": "e8472ddd85b20f6a8b5c4cc938db9db9b6e49f10ea6c1572ed1eca9005e3d948"
+    },
+    "catalogue-canonical-fixed.json": {
+      "bytes": 187365,
+      "sha256": "e8472ddd85b20f6a8b5c4cc938db9db9b6e49f10ea6c1572ed1eca9005e3d948"
+    },
+    "contract-before.py": {
+      "bytes": 21934,
+      "sha256": "1d814f3dc5c600883762ee31aafc64f95db324eebe11d3aa3a86e7e05d277bd4"
+    },
+    "contract-after.py": {
+      "bytes": 21966,
+      "sha256": "74c4d5945b34ba3087e5a43ea3d2590122206029328a0744195702c1f1dcfbc2"
+    },
+    "contract-launcher.patch": {
+      "bytes": 624,
+      "sha256": "bc33712f94e30b3d414987942aa3c138ad7b613cfab35e8daea7245a1a080883"
+    }
+  }
+}
