@@ -1,0 +1,65 @@
+{
+  "schema": "trnm.release-unsigned-full-abi.v1",
+  "target": "x86_64-linux-gnu",
+  "entry": "f0",
+  "borrowed_signature": [
+    "const uint8_t *input", "uint64_t input_bytes",
+    "uint8_t *output", "uint64_t output_bytes",
+    "uint8_t *workspace", "uint64_t workspace_bytes"
+  ],
+  "ownership": "Distinct caller-owned live spans held immutably/exclusively through one synchronous call; no retained pointers or authority",
+  "normal_result": "low u32 unsigned status; status 0 reaches the original signature boundary only",
+  "direct_borrowed_buffer_extent_limit": 1048576,
+  "selfhost_large_value_qualification_separate": true,
+  "input_magic": {"offset": 1067, "ascii": "RBFULL01"},
+  "header_bytes": 1107,
+  "legacy_header_bytes": 1067,
+  "legacy_count_bytes_ignored": [4, 10],
+  "counts": {
+    "encoding": "little-endian u64",
+    "artifacts_offset": 1075,
+    "packages_offset": 1083,
+    "required_packages_offset": 1091,
+    "build_inputs_offset": 1099
+  },
+  "original_valid_domain": {
+    "artifacts": [1, 4096],
+    "packages": [1, 100000],
+    "build_inputs": [1, 100000],
+    "required_packages_independent_count_limit": null,
+    "required_keys": "Every key matching a valid original SBOM name/version, including repeated keys"
+  },
+  "rows_in_order": [
+    {"kind": "artifact", "bytes": 877},
+    {"kind": "package", "bytes": 1351},
+    {"kind": "required-package", "bytes": 772},
+    {"kind": "fixed-provenance-and-bundle", "bytes": 320, "count": 1},
+    {"kind": "build-input", "bytes": 578}
+  ],
+  "workspace": {
+    "N": "max(artifacts, packages, build_inputs)",
+    "bytes": "3232 + 48*N",
+    "private_layout_words": [2720, 2728, 2736, 2744, 2752],
+    "transcript_start": 2800,
+    "index_bank_a": "3072 + 32*N",
+    "index_bank_b": "3072 + 40*N",
+    "retained_digests": "3072 + 48*N"
+  },
+  "output": {
+    "bytes": 168,
+    "digest_order": ["bundle", "exact-source", "artifact-set", "sbom", "provenance"],
+    "artifact_count": {"offset": 160, "encoding": "little-endian u32"},
+    "package_count": {"offset": 164, "encoding": "little-endian u32"},
+    "publication": "only after complete unsigned checks"
+  },
+  "open": [
+    "actual same-call PQ callback and private quorum consumption",
+    "accept_bundle authority continuation",
+    "whole invalid-value-domain parity",
+    "panic and allocator equivalence",
+    "durable authority and Node integration",
+    "original service resource acceptance",
+    "cross-target support",
+    "whole package retirement and production activation"
+  ]
+}

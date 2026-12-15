@@ -1,3 +1,19 @@
+## 当前验收检查点 — 完整 Ack 值路径与发布包原数量域（2026-12-14）
+
+本段以已经正常发布并精确读回的 `0365b9e62bb1dc3e692ed4405abf8a6fc7473949` 为 Worker 源码检查点，并记录随后新增发布包 unsigned 源码的实际有限验收。后附历史原文逐字保留；每次运行的真实 reference、candidate 和 source identity 各自保留，不把后续文档或证据提交视为新的运行。
+
+- **v7 完整 Worker 已实际通过。** 原始 reference 为 `017149cc83a910426d39eda5f1e63e515c7e8e2f`，实际 candidate 为 `13efbd384f83d02e62e9be275eda8fac37bedc2c`；主测试 390 → 443、双方两组各 5/5 的集成测试、原格式与 strict Clippy、八角色 47 objects / 114 globals 的最终 ELF，以及全部原始／候选／native 来源区间均通过。完整 187 成员原始报告在 [v7 实际证据](../../hia/qualification/worker-private-ingress-v7/runtime-acc7/README.md)，该证据已随 `f11f84e83efb62e46dd8e1b23fc58fb041af00ec` 发布。
+- **v8 尚未通过完整 Worker 门。** 新 typed Ack 记录接口已去除该选择路径上的 host JSON 重解析。run03 在 native 构建写入 `/tmp` 时触发真实配额失败；run04 native package 已通过并进入完整候选测试，但候选主测试实际为 410 通过／41 失败，失败保留原 `QuotaExceeded` 记录。双方 source/native 区间未变，候选两组集成各 5/5 不覆盖这 41 项失败。没有修改原 fixture 的 `/tmp` 规则、减少 roster 或把该运行改记 PASS。
+- **v9 已实现完整持久化 Ack 值的 HIA 测量、规范化及选择。** 同一不可变 typed RecordsView 贯穿 measure → 实际大小分配 → select；Rust 负责所有权与有边界的结果物化。九角色、49 objects / 116 globals 的完整实际 Worker 仍待运行。10 项源码控制、33 组普通边界／165 次查询及精确原 Rust 函数差分已有真实证据，包括完整 UTF-8／opaque 值、100000 记录和 64 MiB 合法输入范围；见 [v9 源与差分证据](../../hia/qualification/worker-persisted-ack-values-v2/runtime-acc7/README.md)。这些结果不冒充完整 Worker、服务预算或包退役。
+- **发布包 unsigned 新路径覆盖原数量域。** [release_unsigned_full_v1](../../hia/platform/release_unsigned_full_v1/README.md) 以真实 HIA 实现 4096 artifacts、100000 SBOM packages、100000 build inputs 和无独立数量上限的 required-key 列表，使用 u64 数量与实际大小的排序／transcript 工作区。精确 native03 source 为 `69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2`。Selfhost 的 12 个合法规格和 Direct 原 1 MiB 域内的 5 个规格已执行，17 次完整 168 字节结果均等于独立 Python 规范预期，输入及所有 guard、source/library identity 不变。最大真实输入为 196495935 字节／workspace 4803232 字节；完整 [正常容量证据](../../hia/qualification/release-unsigned-full-v1/runtime-acc7/README.md) 保留全部产物和逐成员校验。
+
+unsigned 的这 17 次运行**不是完整原 Rust crate 差分**，也没有取得签名授权。完整原 crate 参考编译／差分与同一次实际 PQ authority 的验签、状态／checkpoint 原子续体分别推进；新 owner 不得接受外部“已验证”布尔值或可重用 quorum token。旧 rotation/recovery 路径和 frozen sources 保持原值。Direct 未执行的 7 个大规格不算通过，组件耗时也不关闭原服务预算。
+
+本批实际 migration 检查为 558 native source units、197 native foundations、1008 HIA source files，26 原 Rust 包全部保留、0 退役。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。下一步必须取得同一真实来源的完整 Worker v9 和原 crate 发布包差分，再分别推进持久节点、全链调用与原部署预算；不能据组件数量删除旧整套。
+
+本次仅在唯一总计划前增加此检查点，并更新当前 PQ corpus 中这一 plan Git blob pin。后附历史字节、其他 corpus pins、原研究限制与全部 production/retirement flags 保留。
+
+
 ## 当前验收检查点 — 七模块 Worker 与五角色源码载体
 
 本段记录在 source `1a98882002c512c90ed289b6d934f41cca8d07a7` 上复核的实际结果，优先于后附历史检查点中的旧状态。每项运行只归属下表真实 reference/candidate；本次计划和来源 pin 更新不取得新的 runtime 资格。原计划 1,571,810 字节完整保留为逐字不变的后缀，历史“完整新验收器尚须运行”继续作为当时的观察保留。
