@@ -1,0 +1,88 @@
+{
+  "base_commit": "c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685",
+  "status": "frozen-formatted-candidate-native-pending",
+  "files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+      "c7_git_blob": "7f95132045c415b909b6bcd141f011eea5d781b6",
+      "candidate_sha256": "7b15b52db6eeecc68e78146b36cfd74b1d944b9bb3a4b1343a4d5b26fc6875ef",
+      "bytes": 15875
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+      "c7_git_blob": "237451ed1452a696c7403228fa9c2fc117f801fe",
+      "candidate_sha256": "81cfd2a81fcee07d52f94fe4015029d090b2cf26a922590a23b40061fb2be9d9",
+      "bytes": 40065
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+      "c7_git_blob": "1ebdf58f9f25eb700c6ba4f4d6411a322ea6219b",
+      "candidate_sha256": "7bc4198abdc6060ce449c2392c5305a52fe7e53b885a9406fffff1262ca1e082",
+      "bytes": 13748
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source.rs",
+      "c7_git_blob": "d3c5cfce3ecb994b0e15bdd31213a82148f67aa6",
+      "candidate_sha256": "8be6889de9adc9224829d31019596aa82b7e1beba93cff59ac84a811a2b45813",
+      "bytes": 4160
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+      "c7_git_blob": "4b50d22fc7a509e0fb256cd3ce239f816ee08492",
+      "candidate_sha256": "158d2a1066224bbab6ac469d86a3c9568d6c406d70a136b4b179ea3831c67c0c",
+      "bytes": 27048
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+      "c7_git_blob": "c7443f5be6206d8d28bc9ee272d512ce69ed4d0a",
+      "candidate_sha256": "9f263072032e8062ed451abd21a27fb3982d57439a59317db5ecf0ba2a0a8f2b",
+      "bytes": 30392
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial.rs",
+      "c7_git_blob": "new",
+      "candidate_sha256": "2ccdf2ea4df7ed40d496aac9dc9865d1cf400c046b13630f2b225ad7be5c3c32",
+      "bytes": 3183
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/partial/tests.rs",
+      "c7_git_blob": "new",
+      "candidate_sha256": "a2cdc934e1e79526962b4bb9b415e59edd9b92b31f2789204df1b4edb9182a3d",
+      "bytes": 6896
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/source/partial.rs",
+      "c7_git_blob": "new",
+      "candidate_sha256": "3a72718a85af97c6812441a6bf16d9186d98741e0d843303968797b638d224cd",
+      "bytes": 4720
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/partial_release_observer.rs",
+      "c7_git_blob": "new",
+      "candidate_sha256": "e0193018f3db7c2af875d6f7b4197b36b907c7819c6fe1410b55a433fe83f031",
+      "bytes": 18195
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/partial_release_observer/sources.rs",
+      "c7_git_blob": "new",
+      "candidate_sha256": "728513d2b10672825a7242aaa32a59f03e14f0465dbdf7d3122e5e8ce6f1b81c",
+      "bytes": 14740
+    }
+  ],
+  "existing_test_file_edits": [],
+  "new_test_module_registration": "new src/cell/bep52_storage/peer/partial.rs: cfg(all(test,target_os=\"linux\")) mod tests",
+  "new_tests": [
+    "cell::bep52_storage::peer::partial::tests::partial_source_checks_selected_complete_pieces_without_loading_absent_neighbors",
+    "cell::bep52_storage::peer::partial::tests::partial_source_serves_pinned_piece_layer_but_refuses_unheld_leaf_hashes",
+    "example partial_release_observer::complementary_partial_sources_complete_release_and_all_typed_outputs"
+  ],
+  "candidate_revision": "partial-source-v2-rustfmt-1.95.0-frozen-before-native",
+  "changes_since_first_manifest": [
+    "sources fully joined before warm consumer phase",
+    "CTS1 snapshot fixed before transfer; complete admit_local_release_snapshot and with_local around all tensor computation",
+    "piece-layer and leaf/ancestor hash replies compared byte-for-byte to pinned expected roots",
+    "source wrapper operation/deadline/cancellation/usage preservation and cumulative cross-member charges asserted"
+  ],
+  "unformatted_manifest_sha256": "1b7e0e024d464fcfa4ec4e085bbbd826d7abe3c8d0b3a1573089abfbfb4ed9ff",
+  "format_manifest_sha256": "edfda962244b54742c5c68408a0791a1fc617385b910b5dbda6948d80042d839"
+}

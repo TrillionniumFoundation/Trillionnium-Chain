@@ -72,6 +72,10 @@ pub use bep52_peer::{
     MAX_CELL_BEP52_PEER_FRAME_BYTES_V1,
 };
 pub use bep52_peer::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
+    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
+};
+pub use bep52_peer::{
     CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2, CellBep52ReleaseReadUsageV2,
     CellBep52ReleaseSessionV2, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,

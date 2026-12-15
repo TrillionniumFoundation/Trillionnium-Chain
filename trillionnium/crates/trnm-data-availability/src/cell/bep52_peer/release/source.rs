@@ -7,6 +7,12 @@ use crate::cell::bep52_storage::{
 
 pub const CELL_BEP52_RELEASE_SOURCE_PROFILE_V1: &str = "cell-bep52-release-source-work-budget-v1";
 
+mod partial;
+pub use partial::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
+    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
+};
+
 /// Owns one release transport reservation and one source-work reservation.
 /// Neither member changes, rejected sockets, nor retries recreate either owner.
 /// The actual thread-CPU profile is currently Linux-only and fails closed on

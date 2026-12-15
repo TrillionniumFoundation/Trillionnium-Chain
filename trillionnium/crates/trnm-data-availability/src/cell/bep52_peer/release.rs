@@ -20,6 +20,10 @@ mod parallel;
 pub use parallel::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
 
 mod source;
+pub use source::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
+    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
+};
 pub use source::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
 
 /// The actual complete TCV1 union plus every storage-to-BEP52 mapping.

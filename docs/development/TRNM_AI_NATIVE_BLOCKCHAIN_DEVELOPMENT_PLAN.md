@@ -17853,3 +17853,103 @@ consumer throughput. Keep the finite cold/warm release-owner performance and
 persistence experiment as a separate follow-up. Full system, model efficacy,
 independent operators, PoN/PQ and production qualification remain HOLD under their
 original acceptance conditions.
+
+## 2026-12-14: preserve bounded ownership while serving complementary BEP52 pieces
+
+Continue the composed V2 stack at
+`c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685`. Its public full-source constructor
+requires a complete member even though the consumer can accept partial
+bitfields. Add an explicit `CellBep52ReleasePartialSourceSessionV1` and local
+`CellBep52PartialMemberV1` selection without representing partial custody as a
+FullSeed. The wrapper consumes the original complete-release/source-work owner,
+retaining its independently pinned plan/context, operation, absolute deadline,
+cancellation, counters and spent allowances. Before advertisement, charge the
+accepted connection and read back every selected complete original chunk under
+that same owner. Check both TCM1 SHA-256 and its BEP52 subtree; advertise only
+those pieces. Keep missing-payload and unavailable-leaf responses explicit,
+while serving independently pinned piece-layer/ancestor hashes without claiming
+their payload is held. Each newly served piece is read and verified again.
+
+The [partial-source specification](specs/pon/CELL_BEP52_PARTIAL_SOURCE_V1.md)
+keeps source/read/hash/thread-CPU boundaries explicit. A finite observation of
+local bytes is not a storage lease, immutable external database snapshot,
+CURRENT/FinalUse decision, durable data availability or independent-provider
+proof. The original complete-source path, wire/stored schemas, numeric bounds,
+complete consumer readback and typed admission remain in place. No qualification
+flag is enabled.
+
+Freeze six modified and five new Rust files in the source manifest with SHA-256
+`ef1b792fd050a37d176dfe0e6c61b0ea6d02a4d037b8b5086cbe7612b89c7af5`;
+its pre-execution pending status remains historical bytes. The
+[retained observation](../../evidence/cell-bep52-partial-source-20261214-9e03/README.md)
+keeps the source and execution records together. The candidate patch
+has SHA-256
+`dc68a04c4dae2e4d00c76c9bc7c50add7207bf8508d60df53602ff23a3466697`.
+Retain the earlier unformatted files and the separately returned Rust 1.95.0
+formatting manifest. Do not replace a failed input or transfer qualification from
+another source revision.
+
+HeptaRuntime checks found the three inspected Kaggle accounts AUTH_INVALID and
+three Colab accounts BUSY. The parent-owned fallback used an isolated directory
+on the existing ROG host with Rust 1.95.0. Preserve the first attempt: workspace
+formatting could not resolve an unmaterialized fixed-HEAD support file, and
+sha2-asm/GCC failed with Disk quota exceeded in `/tmp` before candidate compilation.
+The same frozen Rust files were then checked after materializing only that exact
+support file and selecting a task-owned compiler temporary directory. Env2
+reported PASS_NORMAL_COMPONENT_ONLY: workspace formatting, locked metadata,
+strict release DA Clippy with all targets and warnings denied, two exact new
+unit methods, one exact new example method, and the separately executed fixed
+six-case/twelve-phase observer passed. No unrelated old test or attack experiment
+was executed in that lane. Its retained raw result has SHA-256
+`3ed88b6a1a52d5e7da3bcf6ef4a93858078bcefbe070621575db56589f67b5b6`.
+The complete validation workflow took 164.640 seconds; that includes building
+and does not describe transfer time. Before/after hashes of the same 2,626
+materialized tracked files match; 43,454 unmaterialized paths do not acquire
+execution evidence.
+
+The observer fixes three cohorts, tensor members of 8 MiB + 252 bytes and
+16 MiB + 252 bytes, two complementary SQLite suppliers, request window 16,
+original 120-second case deadline, ten-second request timeout and finite
+network/readback/source-work allowances. Delete the producer's full CAS and raw
+payload files before serving. The actual parallel consumer obtains the same
+member from both suppliers, completes all four release members, verifies the
+complete release, then enters the pre-pinned CTS1 snapshot through admission and
+`with_local`. Check composition/environment bytes, every F32 input element and
+every affine output against an integer reference. Join all sources and close
+listeners before warm use of the same consumer owner; warm requires zero new
+connections and wire bytes with a fresh resident pool. All six cases and twelve
+phases passed. An external Python integer-to-F32 oracle independently matches
+all twelve input/output/reference digests and element counts. Post-execution
+JSON/source readback is not an additional native test denominator.
+
+The complete cold/warm phase medians are 0.189084111/0.092956437 seconds for the
+smaller tensor and 0.333868948/0.180818735 seconds for the larger, each with n=3.
+These include acquisition, complete readback, admission and computation, while
+fixture/partition/source startup and between-phase source joins are outside the
+phase. Source pages have already been touched during preparation. Acquisition
+includes member readback; the readback and admission timing pairs are cumulative
+milestones and must not be added. Warm verified-byte goodput measures local
+revalidation/computation with zero downloaded bytes. Do not compare this ROG
+observation with earlier Kaggle timing as a speedup, or infer WAN capacity,
+chain TPS, real-model learning, independently operated nodes or public-swarm
+qualification from it.
+
+The same frozen source and native binary subsequently pass two separately
+selected existing normal full-source methods:
+`native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows`
+and
+`native_tcp_duplicate_chunk_references_download_once_and_verify_the_whole_ordered_payload`.
+Both names retain the full
+`cell::bep52_storage::peer::tests::` selector prefix in the raw receipt. Its
+SHA-256 is `f622ff16e61febb4212cf84aa192bebb08fef8c82805023c1539cf3cc30cbd02`;
+the separate workflow takes 0.880505 seconds with two selected and two executed
+controls, unchanged before/after source hashes and no widened original denominator.
+The partial-source obligation closed here is the finite ordinary path from
+complementary local pieces through complete release and typed all-element use.
+Public discovery/dialing, NAT traversal, third-party partial-source
+interoperability, persistent repair/retention funding, service-wide admission,
+large-model/quantized profiles, model quality and the Hepta CURRENT/FinalUse and
+reward join remain separate gates. Current source correspondence and generated
+inventory are refreshed only for the reviewed changes; frozen inputs and all
+HOLD/false/null qualification fields remain. This plan/spec/evidence are recorded
+after the native run, so final committed-source CI remains a separate obligation.

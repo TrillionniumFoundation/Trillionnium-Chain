@@ -1,0 +1,423 @@
+{
+  "schema": "trnm-partial-source-normal-observation-public-summary-v1",
+  "status": "PASS_NORMAL_COMPONENT_ONLY",
+  "execution_identity": {
+    "base_commit": "c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685",
+    "base_tree": "98412fe2cce1250f7606652b0bd1b2ebe49b62d4",
+    "frozen_overlay_manifest_sha256": "ef1b792fd050a37d176dfe0e6c61b0ea6d02a4d037b8b5086cbe7612b89c7af5",
+    "rust_files": 11,
+    "lock_sha256": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da",
+    "note": "Observed execution is the fixed base plus frozen formatted 11-file overlay, not certification of the entire later publication commit."
+  },
+  "rust_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+  "cargo_graph": {
+    "output_sha256": "e538d5d5186c8c17a0a3c77abbf66c8e2c43966d14e5b8951b7b69192e40e17c",
+    "packages": 183,
+    "workspace_members": 26
+  },
+  "normal_component_gates": {
+    "fixed_six_case_matrix": true,
+    "new_example_exact": true,
+    "strict_clippy": true,
+    "two_new_units": [
+      true,
+      true
+    ],
+    "workspace_format": true
+  },
+  "fixed_matrix": {
+    "checked_passed": true,
+    "normal_binary_exit_ok": true,
+    "observed_cases": 6,
+    "observed_phases": 12
+  },
+  "interval_unchanged": true,
+  "wall_seconds": 164.64009207801428,
+  "observer_binary": {
+    "bytes": 4152488,
+    "sha256": "6028376a8a4af39d67481017baf4744baedb0a2bbc275a9f10d0dae1a11e7921"
+  },
+  "test_binaries": {
+    "partial_release_observer": {
+      "bytes": 4682832,
+      "sha256": "859c0de0fc723ab7a94d52a4bcfe20c9117441c73bbc600c858ef1a397a46c0e",
+      "listed_tests": 1
+    },
+    "trnm_data_availability": {
+      "bytes": 20575304,
+      "sha256": "955b704ec2936125c951f35fb2eaf203b2e88adc2ebc66742544e244f32c4c7a",
+      "listed_tests": 988
+    }
+  },
+  "scope": {
+    "cloud_compute": false,
+    "final_use": false,
+    "independent_operators": false,
+    "loopback_only": true,
+    "model_quality": false,
+    "normal_path_only": true,
+    "production": false,
+    "unrelated_old_tests_executed": false,
+    "wan": false,
+    "whole_repository_qualified": false
+  },
+  "commands": [
+    {
+      "label": "materialize-format-support",
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "add",
+        "/tests/fuzz/fuzz_targets/support/"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.872523147962056,
+      "timed_out": false
+    },
+    {
+      "label": "support-original-blob",
+      "argv": [
+        "git",
+        "rev-parse",
+        "c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685:tests/fuzz/fuzz_targets/support/work_certificate.rs"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.00391016888897866,
+      "timed_out": false
+    },
+    {
+      "label": "git-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0014053569175302982,
+      "timed_out": false
+    },
+    {
+      "label": "validation-preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.031599774956703186,
+      "timed_out": false
+    },
+    {
+      "label": "validation-inputs-git-paths",
+      "argv": [
+        "git",
+        "ls-files",
+        "-z"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.015556407975964248,
+      "timed_out": false
+    },
+    {
+      "label": "rust-version",
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.11515826999675483,
+      "timed_out": false
+    },
+    {
+      "label": "cargo-version",
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.03256831597536802,
+      "timed_out": false
+    },
+    {
+      "label": "locked-metadata",
+      "argv": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--format-version",
+        "1",
+        "--manifest-path",
+        "trillionnium/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.16402124403975904,
+      "timed_out": false
+    },
+    {
+      "label": "locked-dependency-fetch",
+      "argv": [
+        "cargo",
+        "fetch",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.06429805408697575,
+      "timed_out": false
+    },
+    {
+      "label": "workspace-format-check",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.8277798659401014,
+      "timed_out": false
+    },
+    {
+      "label": "strict-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 44.742003027000464,
+      "timed_out": false
+    },
+    {
+      "label": "build-normal-test-binaries",
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "--example",
+        "partial_release_observer",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 100.51221603597514,
+      "timed_out": false
+    },
+    {
+      "label": "list-partial_release_observer",
+      "argv": [
+        "<isolated-task>/target/release/examples/partial_release_observer-7e5fa67ba117864f",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.002169514074921608,
+      "timed_out": false
+    },
+    {
+      "label": "list-trnm_data_availability",
+      "argv": [
+        "<isolated-task>/target/release/deps/trnm_data_availability-e590fde68d6294ff",
+        "--list",
+        "--format",
+        "terse"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.004022997920401394,
+      "timed_out": false
+    },
+    {
+      "label": "normal-unit-1",
+      "argv": [
+        "<isolated-task>/target/release/deps/trnm_data_availability-e590fde68d6294ff",
+        "cell::bep52_storage::peer::partial::tests::partial_source_checks_selected_complete_pieces_without_loading_absent_neighbors",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.032069970038719475,
+      "timed_out": false
+    },
+    {
+      "label": "normal-unit-2",
+      "argv": [
+        "<isolated-task>/target/release/deps/trnm_data_availability-e590fde68d6294ff",
+        "cell::bep52_storage::peer::partial::tests::partial_source_serves_pinned_piece_layer_but_refuses_unheld_leaf_hashes",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.031831984990276396,
+      "timed_out": false
+    },
+    {
+      "label": "normal-example-exact",
+      "argv": [
+        "<isolated-task>/target/release/examples/partial_release_observer-7e5fa67ba117864f",
+        "complementary_partial_sources_complete_release_and_all_typed_outputs",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.5648074999917299,
+      "timed_out": false
+    },
+    {
+      "label": "build-normal-observer",
+      "argv": [
+        "cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-data-availability",
+        "--example",
+        "partial_release_observer",
+        "--message-format=json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.5694995019584894,
+      "timed_out": false
+    },
+    {
+      "label": "normal-fixed-six-case-matrix",
+      "argv": [
+        "<isolated-task>/target/release/examples/partial_release_observer"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.322152091073804,
+      "timed_out": false
+    },
+    {
+      "label": "final-inputs-git-paths",
+      "argv": [
+        "git",
+        "ls-files",
+        "-z"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0326132639311254,
+      "timed_out": false
+    }
+  ],
+  "retained_normal_controls": {
+    "status": "PASS_RETAINED_NORMAL_CONTROLS_ONLY",
+    "gates": {
+      "executed": 2,
+      "retained_normal_controls": [
+        true,
+        true
+      ],
+      "selected": 2
+    },
+    "selectors": [
+      "cell::bep52_storage::peer::tests::native_tcp_4mib_pieces_use_16k_requests_and_preserve_two_original_cache_rows",
+      "cell::bep52_storage::peer::tests::native_tcp_duplicate_chunk_references_download_once_and_verify_the_whole_ordered_payload"
+    ],
+    "wall_seconds": 0.8805045449407771,
+    "interval_unchanged": true,
+    "separate_denominator": true
+  },
+  "independent_record_readback": {
+    "passed": true,
+    "checks": 97,
+    "medians": [
+      {
+        "payload_bytes": 8388860,
+        "phase": "empty_consumer_cas",
+        "n": 3,
+        "median_seconds": 0.189084111
+      },
+      {
+        "payload_bytes": 8388860,
+        "phase": "warm_consumer_cas",
+        "n": 3,
+        "median_seconds": 0.092956437
+      },
+      {
+        "payload_bytes": 16777468,
+        "phase": "empty_consumer_cas",
+        "n": 3,
+        "median_seconds": 0.333868948
+      },
+      {
+        "payload_bytes": 16777468,
+        "phase": "warm_consumer_cas",
+        "n": 3,
+        "median_seconds": 0.180818735
+      }
+    ],
+    "native_tests_added": 0
+  },
+  "raw_receipt_sha256": {
+    "normal_component_result": "3ed88b6a1a52d5e7da3bcf6ef4a93858078bcefbe070621575db56589f67b5b6",
+    "retained_controls_result": "f622ff16e61febb4212cf84aa192bebb08fef8c82805023c1539cf3cc30cbd02",
+    "native_matrix_stdout": "46577d8548e554b234fb30710ed0d0acf0731212a36c02c493b0a399d4e3cfaa"
+  },
+  "previous_attempt": {
+    "status": "ENVIRONMENT_FAILURE_RETAINED",
+    "compiler_error": "Disk quota exceeded while writing a compiler temporary file in /tmp",
+    "format_issue": "An unchanged fixed-base format support source was absent in sparse checkout",
+    "correction": "Use isolated compiler TMPDIR and materialize exact fixed-base support source; no frozen candidate source changed"
+  },
+  "archive_digests": [
+    {
+      "filename": "prepare-v1-artifacts.tar.gz",
+      "bytes": 1223129,
+      "sha256": "427e1580539e4de31761399cb3abc1794a3f9f3e7ecc69d5b7f2d34120e3185c",
+      "collection_status": "REMOTE_IDENTITY_RECORDED_NOT_FULLY_COLLECTED"
+    },
+    {
+      "filename": "verify-v1-failed-artifacts.tar.gz",
+      "bytes": 671940,
+      "sha256": "d7e8f0a972a9e20547bbe38c87ce4cf6c5528ff85b3fcc80045cb55bccbaf367",
+      "collection_status": "LOCAL_COMPLETE_HASH_VERIFIED"
+    },
+    {
+      "filename": "verify-env2-artifacts.tar.gz",
+      "bytes": 1309476,
+      "sha256": "2a7c926946121716f57f31dd51cc030828f39a30b2cbc5fb549c19cbfc39c51b",
+      "collection_status": "REMOTE_IDENTITY_RECORDED_NOT_FULLY_COLLECTED"
+    },
+    {
+      "filename": "retained-normal-controls-artifacts.tar.gz",
+      "bytes": 1199348,
+      "sha256": "d6806f861603ab2e5846531c57d324d72e76c4c518b04b2fa15881e2b4f969fa",
+      "collection_status": "REMOTE_IDENTITY_RECORDED_NOT_FULLY_COLLECTED"
+    }
+  ],
+  "evidence_collection": {
+    "native_result_receipts": "LOCAL_COMPLETE_HASH_VERIFIED",
+    "matrix_stdout": "LOCAL_COMPLETE_HASH_VERIFIED",
+    "initial_failure_archive": "LOCAL_COMPLETE_HASH_VERIFIED",
+    "remaining_full_command_archives": "Remote source became unreachable during collection; fixed identities retained, no computational rerun or missing-log substitution."
+  }
+}
