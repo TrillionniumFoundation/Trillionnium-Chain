@@ -31,11 +31,11 @@ LOAD_ACK_RECORDS = previous.LOAD_ACK_RECORDS
 REFERENCE_CFG = previous.REFERENCE_CFG
 ORIGINAL_MODULE = REFERENCE_CFG + b"mod ack_lookup_original_v8;\n"
 ORIGINAL_EXPORTS = (
-    REFERENCE_CFG + b"pub(crate) use ack_lookup_original_v8::{\n"
-    b"    is_task_acked as is_task_acked_original, load_ack_records_original,\n"
-    b"    load_acked as load_acked_original,\n};\n"
     b"#[cfg(test)]\npub(crate) use ack_lookup_original_v8::"
     b"persisted_ack_hashes_for_task as persisted_ack_hashes_for_task_original;\n"
+    + REFERENCE_CFG + b"pub(crate) use ack_lookup_original_v8::{\n"
+    b"    is_task_acked as is_task_acked_original, load_ack_records_original,\n"
+    b"    load_acked as load_acked_original,\n};\n"
 )
 LOAD_WRAPPER = (
     b"fn load_ack_records(ack_log: &Path) -> Result<Vec<AckRecord>> {\n"
@@ -77,8 +77,8 @@ def records_adapter(root):
 
 def reference_source():
     return (b"//! Exact original complete Ack read, projection and recovery oracle.\n"
-            b"use super::{worker_journal, AckRecord, HashSet, Path, Result};\n"
-            b"#[cfg(test)]\nuse super::{normalize_persisted_tx_hash, PersistedAckHashes};\n\n"
+            b"#[cfg(test)]\nuse super::{normalize_persisted_tx_hash, PersistedAckHashes};\n"
+            b"use super::{worker_journal, AckRecord, HashSet, Path, Result};\n\n"
             + LOAD_ACK_RECORDS + b"\n"
             + b"pub(crate) fn load_ack_records_original(ack_log: &Path) -> Result<Vec<AckRecord>> {\n"
               b"    load_ack_records(ack_log)\n}\n\n"

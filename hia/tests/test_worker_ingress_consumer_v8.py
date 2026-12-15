@@ -10,15 +10,21 @@ from hia.tests.test_worker_ingress_consumer_v7 import native_metadata_fixture
 
 
 class CompleteAckSourceTests(unittest.TestCase):
-    def test_package_admits_actual_original_and_effective_source_domains(self):
-        original, effective, native = package.source_domains(package.c.manifest(transform.ROOT))
-        self.assertEqual(set(effective), set(transform.preview()))
+    def test_actual_package_source_domains_preserve_all_seven_original_identities(self):
+        frozen = package.c.manifest(transform.ROOT)
+        original, effective, native = package.source_domains(frozen)
+        preview = transform.preview()
+        restored = transform.inverse(preview)
         self.assertEqual(len(effective), 22)
         self.assertEqual(set(original) & set(effective), set(transform.ORIGINALS))
-        self.assertTrue(set(native) <= set(original))
-        restored = transform.inverse(transform.preview())
-        self.assertEqual({name: package.identity(raw) for name, raw in restored.items()},
+        self.assertEqual(effective, {name: transform.identity(raw)
+                                     for name, raw in preview.items()})
+        self.assertEqual(set(restored), set(transform.ORIGINALS))
+        self.assertEqual({name: transform.identity(raw) for name, raw in restored.items()},
                          {name: original[name] for name in transform.ORIGINALS})
+        self.assertTrue(set(native) <= set(original))
+        self.assertEqual(transform.identity(restored[package.retained_transform.ADAPTER]),
+                         package.retained_transform.ADAPTER_IDENTITY)
 
     def test_all_seven_originals_and_forty_changed_paths_are_reversible(self):
         original = transform.originals(transform.ROOT)

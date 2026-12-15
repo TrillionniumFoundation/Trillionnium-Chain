@@ -14,8 +14,8 @@ import json
 import traceback
 
 from hia.platform.worker_private_consumer_v3_qualification import contract as c
-from hia.platform.worker_ingress_consumer_v6 import transform as retained_transform
 from hia.platform.worker_private_submission_static_v6 import package as frozen_package
+from hia.platform.worker_ingress_consumer_v6 import transform as retained_transform
 from . import native, transform
 
 ROOT = Path(__file__).resolve().parents[3]
