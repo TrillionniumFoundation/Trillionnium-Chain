@@ -1,3 +1,21 @@
+## 当前验收检查点 — PQ 缓存所有权、SQLite 首次持久化与完整 Worker v9（2026-12-15）
+
+本次从固定 producer `d7624f818394c5d365f5d610dbd125396aa3cf7d` 增加两个实际 native owner，补全原 crate unsigned 正常差分，并独立读回既有 CI 的完整 Worker v9。各次运行分别绑定真实源码与产物；新发布提交不替历史运行取得新源码资格。后附 1,582,897 字节原计划完整保留。
+
+- **Prepared PQ 缓存进入真实 verifier-map 所有权。** 新 [prepared owner v1](../../hia/platform/pq_release_prepared_owner_v1/README.md) 在每个实际 slot 持有 36,992 字节 HIA 派生公钥缓存，绑定 verifier、map 与 root generation。构造、共享引用、最终释放、双 quorum rotation 和事件恢复使用同一规则；普通 accept 与同次 bundle callback 执行真正 cached HIA 验签后才进入原状态／checkpoint 续体。两个后端各运行五次 bundle、两次普通 accept、一次 rotation 与八事件恢复，完整状态及缓存读回相等；十个公开状态、七个返回投影和 root 返回等于保留的独立完整原 Rust API 观察，本轮未重跑原签名 Rust 参考。四个新 HIA 源共 93 函数，18 个实际 HIA 单元、四个 native emitter、111 个最终公开导出通过构建；C17 allocation/lifetime 与 typed transport 仍保留。
+- **SQLite 初始化与首事件贯通同一连接。** 新 [generation SQLite owner v5](../../hia/platform/generation_sqlite_owner_v5/README.md) 接收原 configuration、raw Event 与 path；HIA 保留实际生成的 journal ID 和初始化连接，进入未改动的 v3 held owner。schema、randomblob identity、WAL、完整前后 replay、COMMIT 与清理后 72 字节输出均实际执行。最终源码 fresh provider 在 Direct／Selfhost 的 plain／observed 四组合通过；四个原 Rust cold reopen、四个原 public Prepare replay→Begin→Bind 续写通过，保持同一 identity 并到达三事件。两份 observed trace 各 128 行，恰好一次 OPEN 与最终一次 CLOSE。首轮收据在 VM 重启中丢失，幸存 tool summary 明确标注；最终 fresh 原始收据已重新实际产生。初始化 COMMIT 后失败仍保留持久状态不确定边界，不承诺自动删除或自行重试。
+- **Unsigned 发布包取得完整原 crate 正常差分。** 从真实原始 commit `017149cc83a910426d39eda5f1e63e515c7e8e2f` 构建完整 `trnm-release-bundle` library，调用原公共 API；1,830 个源码输入、157 个锁定 registry 包及产物有前后绑定。Selfhost 12 个原数量域规格、Direct 原 1 MiB 域内五规格共 17 次完整 168 字节输出均等于原 crate，最大输入 196,495,935 字节。Direct 另七项保持 NOT_RUN；完整 crate suite、签名授权和外层 CI preparation 不在本地正常差分内。原 CI module 的实际 snapshot/differential 检查通过，见 [unsigned 原始证据](../../hia/qualification/owner-continuation-20261215/unsigned-normal-differential.json)。
+- **完整 Worker v9 已有独立 CI PASS。** 既有 [run 49479886270](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49479886270) 的 producer/reference 为 `d7624f8`，实际 candidate 为 `b187b440e81c5815ece099797f1d88fc13f04ceb`，tree 为 `3e959636c261de9e7a80807ea9f573ce6115c4b0`。reference 390/5/5、candidate 458/5/5 全通过，六套完整且不筛选，双方 fmt／strict Clippy 通过，原 qualifier 和固定 wrapper 均 `full_worker_accepted: true`。实际九角色、49 objects／116 globals 与四域来源 SHA 区间均未变；7,296 个 active source 原 byte/Git binding 相同，候选仅有准入的 43 项差异。838 项 package sources、756 项 composition inputs、9,110 项 native interval 已精确读回。此既有运行不覆盖本轮新增 owner，`whole_worker_native` 与整链退役仍未取得资格。
+
+同一 producer 的本地完整 Worker 仍为 **FAIL**：真实 candidate `0b9f17b9c7dd4a24216421809cc459c218342339` 主测试 414 通过／44 失败，reference 为 350／40；双方 flush suite 各 4／1，private-submit 各 5／0。全部 roster 实际执行，双方 fmt／Clippy 和 source/native 区间通过，但不能覆盖 runtime 失败。日志保留 descendant reaping timeout；恢复环境只读观测确认 stable task 的 stat 前后存在而 children 为 ENOENT，不能据此声称所有失败均已归因。未修改 deadline、减少测试或改写 gate；既有 CI PASS 与本地 FAIL 分别登记。
+
+[本批证据](../../hia/qualification/owner-continuation-20261215/README.md) 保留正常收据、初始构建／source preparation 失败、独立 CI readback 与本地 Worker 原始记录。原始归档 432 成员、6,045,336 压缩字节，SHA256 `73c05aac3c062d5dc99fd30ca47485d6bbea09c0ee0de5a344f354bf55973b87`，VM 重启后压缩身份相同。最终 SQLite fresh 原始结果 SHA256 为 `941fd9781ed24cb84db38eb7b3c8a30805ec4626ea8d67f199018072d373a08f`。
+
+本次在 additions-v2 登记两项基础模块与八个新 HIA 文件，冻结 v1 原字节不变。原 migration checker 实际 PASS：**558 kernels、201 native foundations、1020 HIA source files**。固定 producer 实际已有 199 foundations／1012 HIA files；下方旧检查点的 197／1008 早于后续注册。26 原 Rust 包全部保留、0 退役，system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。
+
+后续推进真实 durable Node 调用链、SQLite public make／Replay 与 owner callbacks、完整 accepted-capacity 和资源失败域、原服务预算及跨目标验收。PQ 的 C17 lifetime／typed bridge 和 SQLite 的机械 C17 carrier 仍是迁移对象。现有通过允许继续实现，不允许删除尚无替代资格的旧整套。本段仅更新 PQ corpus 中唯一 plan blob pin，其余 pins、历史原文和 production/retirement flags 保持原值。
+
+
 ## 当前验收检查点 — 完整 Ack 值路径与发布包原数量域（2026-12-14）
 
 本段以已经正常发布并精确读回的 `0365b9e62bb1dc3e692ed4405abf8a6fc7473949` 为 Worker 源码检查点，并记录随后新增发布包 unsigned 源码的实际有限验收。后附历史原文逐字保留；每次运行的真实 reference、candidate 和 source identity 各自保留，不把后续文档或证据提交视为新的运行。

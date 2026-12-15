@@ -1,0 +1,74 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_held_initialization_binding_v5
+fn gvi_initialize(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  cap:usize = buffer.len(s)
+  expected:usize = const() {"value":8192}
+  fit:bool = compare.eq(cap,expected)
+  branch fit route(r,s) bad()
+block route(rr:readbuf,rs:mutbuf)
+  zero:u64 = const() {"value":0}
+  phase:u64 = call(rs,zero) {"function":"cp_get"}
+  first:bool = compare.eq(phase,zero)
+  branch first init(rr,rs) reply(rr,rs,phase)
+block init(ir:readbuf,is:mutbuf)
+  n:usize = buffer.len(ir)
+  low:usize = const() {"value":101}
+  high:usize = const() {"value":612}
+  a:bool = compare.ge(n,low)
+  b:bool = compare.le(n,high)
+  good:bool = bool.and(a,b)
+  branch good config(ir,is,n) bad()
+block config(cr:readbuf,cs:mutbuf,cn:usize)
+  offset:u64 = const() {"value":92}
+  raw:u64 = call(cr,offset) {"function":"tr_read"}
+  bits:u64 = const() {"value":32}
+  bound:u64 = int.shr.checked(raw,bits)
+  min:u64 = const() {"value":1}
+  max:u64 = const() {"value":4096}
+  low_c:bool = compare.ge(bound,min)
+  high_c:bool = compare.le(bound,max)
+  valid:bool = bool.and(low_c,high_c)
+  path:usize = const() {"value":100}
+  branch valid scan(cr,cs,cn,path) bad()
+block scan(xr:readbuf,xs:mutbuf,xn:usize,xi:usize)
+  v:u8 = buffer.load(xr,xi)
+  nul:u8 = const() {"value":0}
+  clean:bool = compare.ne(v,nul)
+  branch clean advance(xr,xs,xn,xi) bad()
+block advance(ar:readbuf,as0:mutbuf,an:usize,ai:usize)
+  stride:usize = const() {"value":1}
+  next:usize = int.add.wrap(ai,stride)
+  done:bool = compare.eq(next,an)
+  branch done pins(ar,as0,an) scan(ar,as0,an,next)
+block pins(pr:readbuf,ps:mutbuf,pn:usize)
+  zero_p:u64 = const() {"value":0}
+  src:u64 = const() {"value":100}
+  config_at:u64 = const() {"value":2048}
+  _copy:u64 = call(pr,zero_p,ps,config_at,src) {"function":"cp_copy"}
+  full:u64 = int.cast(pn) {"mode":"wrap"}
+  width:u64 = int.sub.wrap(full,src)
+  n_at:u64 = const() {"value":32}
+  _n:u64 = call(ps,n_at,width) {"function":"cp_put"}
+  mode:u64 = const() {"value":256}
+  reserved:u64 = const() {"value":264}
+  raw_at:u64 = const() {"value":280}
+  _mode:u64 = call(ps,mode,zero_p) {"function":"cp_put"}
+  _reserved:u64 = call(ps,reserved,zero_p) {"function":"cp_put"}
+  _path:u64 = call(pr,src,ps,raw_at,width) {"function":"cp_copy"}
+  first_stat:u64 = const() {"value":40}
+  pending:u32 = call(ps,first_stat,width) {"function":"gsp_issue"}
+  ret(pending)
+block reply(rr0:readbuf,rs0:mutbuf,rp:u64)
+  start:u64 = const() {"value":40}
+  fs:bool = compare.ge(rp,start)
+  branch fs inspect(rr0,rs0,rp) sqlite(rr0,rs0,rp)
+block inspect(jr:readbuf,js:mutbuf,jp:u64)
+  filesystem:u32 = call(jr,js,jp) {"function":"gji_stat"}
+  ret(filesystem)
+block sqlite(sr:readbuf,ss:mutbuf,sp:u64)
+  action:u32 = call(sr,ss,sp) {"function":"gji_response"}
+  ret(action)
+block bad()
+  refusal:u32 = const() {"value":100}
+  ret(refusal)
+end

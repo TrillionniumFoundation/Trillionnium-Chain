@@ -1,0 +1,35 @@
+{
+  "author": {
+    "date": "2026-12-15T06:30:20Z",
+    "email": "102159240+ProfHepta@users.noreply.github.com",
+    "name": "Qian QI"
+  },
+  "committer": {
+    "date": "2026-12-15T06:30:20Z",
+    "email": "102159240+ProfHepta@users.noreply.github.com",
+    "name": "Qian QI"
+  },
+  "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "message": "feat(hia): implement reusable ML-DSA-65 prepared primitives\n\nPrepare immutable key expansions in HIA and reuse them in actual signature verification. Retain complete Selfhost and Direct normal executions, original-message input comparison, and exact archive readback. Owner lifecycle, whole-node integration and retirement remain open.\n\nSigned-off-by: Codex <codex@openai.com>",
+  "node_id": "C_kwDOTty1_doAKGQ3NjI0ZjgxODM5NGM1ZDM2NWY1ZDYxMGRiZDEyNTM5NmFhM2NmN2Q",
+  "parents": [
+    {
+      "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/c195fd5a79d5afaf8cc1633d504a17c00c46a39a",
+      "sha": "c195fd5a79d5afaf8cc1633d504a17c00c46a39a",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/c195fd5a79d5afaf8cc1633d504a17c00c46a39a"
+    }
+  ],
+  "sha": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "tree": {
+    "sha": "b21a7b4984c743c12e86e3e56e97cae988480f73",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/b21a7b4984c743c12e86e3e56e97cae988480f73"
+  },
+  "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "verification": {
+    "payload": null,
+    "reason": "unsigned",
+    "signature": null,
+    "verified": false,
+    "verified_at": null
+  }
+}

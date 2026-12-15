@@ -1,0 +1,291 @@
+{
+  "actual_reference": {
+    "clean_worktree": true,
+    "head": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/tmp/cv9-run01/reference-checkout",
+    "tree": "b21a7b4984c743c12e86e3e56e97cae988480f73"
+  },
+  "actual_candidate": {
+    "clean_worktree": true,
+    "head": "0b9f17b9c7dd4a24216421809cc459c218342339",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/tmp/cv9-run01/candidate-checkout",
+    "tree": "6ec7527cff73b825a61667ee6bf665208c53fd85"
+  },
+  "status": "FAIL",
+  "full_worker_accepted": false,
+  "all_actual_source_domains_unchanged": true,
+  "original_qualifiers_modified": false,
+  "old_failures_relabelled": false,
+  "whole_worker_native": false,
+  "whole_chain_native": false,
+  "production_activation": false,
+  "rust_packages_retired": 0,
+  "schema": "trnm.worker-v9.local-observation-summary.20261215",
+  "summary_only": true,
+  "raw_receipts": "original-observations.tar.xz",
+  "roles": {
+    "reference": {
+      "result": {
+        "bytes": 205960,
+        "sha256": "e815da644103377a3baaa666eaea64bb52dd24ffbfb763daa4c80eb26ee634e1"
+      },
+      "status": "FAIL",
+      "all_rosters_executed": true,
+      "fmt": {
+        "command_directory": "012-workspace-rustfmt",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "strict_clippy": {
+        "command_directory": "013-strict-worker-clippy",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "suites": {
+        "flush_bounded_runtime": {
+          "filtered": false,
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 1,
+          "failed_names": [
+            "real_reveal_timeout_stops_without_retry_or_acknowledgement"
+          ],
+          "passed": 4,
+          "status": "FAIL",
+          "summary": [
+            [
+              "FAILED",
+              "4",
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "timed_out": false
+        },
+        "private_submit_stdio": {
+          "filtered": false,
+          "complete_roster_executed": true,
+          "exit_code": 0,
+          "failed": 0,
+          "failed_names": [],
+          "passed": 5,
+          "status": "PASS",
+          "summary": [
+            [
+              "ok",
+              "5",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "timed_out": false
+        },
+        "trnm-worker-agent": {
+          "filtered": false,
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 40,
+          "failed_names": [
+            "command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity",
+            "command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes",
+            "command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity",
+            "command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved",
+            "command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child",
+            "command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations",
+            "flush_submission::native_log_append::consumer_tests::flush_event_failure_keeps_ack_and_ingress_before_final_progress",
+            "flush_submission::native_log_append::consumer_tests::flush_final_progress_failure_keeps_ack_ingress_event_and_three_calls",
+            "flush_submission::native_log_append::consumer_tests::flush_ingress_failure_keeps_ack_and_prevents_event_and_final_progress",
+            "flush_submission::native_log_append::consumer_tests::flush_terminal_states_write_event_final_progress_and_three_original_timestamps",
+            "tests::llm_adapter_accepts_last_json_line_when_stdout_has_noise",
+            "tests::llm_adapter_non_timeout_path_is_ok",
+            "tests::llm_adapter_prompt_shell_chars_are_treated_as_plain_text",
+            "tests::llm_adapter_rejects_stdout_without_any_json_line",
+            "tests::llm_adapter_tee_receipt_path_uses_adapter_parse_response_validation",
+            "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_duplicate_hash_is_malformed",
+            "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_slo_violation_hash_is_malformed",
+            "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_success_hash_is_malformed",
+            "tests::run_adapter_with_retry_ignores_malformed_duplicate_receipt_hash_and_keeps_last_seen_hash",
+            "tests::run_adapter_with_retry_ignores_malformed_nonce_rejected_receipt_hash_and_keeps_last_seen_hash",
+            "tests::run_adapter_with_retry_keeps_last_seen_tx_hash_after_retriable_exhaustion",
+            "tests::run_adapter_with_retry_prefers_latest_success_receipt_hash_over_prior_retry_hash",
+            "tests::run_adapter_with_retry_prefers_newest_tx_hash_from_duplicate_terminal_receipt",
+            "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_duplicate_terminal_receipt",
+            "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_nonce_rejected_terminal_receipt",
+            "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_slo_violation_terminal_receipt",
+            "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_successful_retry",
+            "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_after_successful_retry",
+            "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_before_duplicate_terminal_stop",
+            "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_before_slo_violation_terminal_stop",
+            "tests::run_adapter_with_retry_stops_after_duplicate_terminal_receipt",
+            "tests::run_adapter_with_retry_stops_after_nonce_rejected_terminal_receipt",
+            "tests::run_adapter_with_retry_stops_after_slo_violation_terminal_receipt",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_nonce_rejected_hash_is_malformed",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_ignores_malformed_nonce_rejected_receipt_hash_and_keeps_last_seen_hash",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_latest_nonce_rejected_receipt_hash_and_stops",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_latest_slo_violation_receipt_hash_and_stops",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_nonce_rejected_terminal_receipt",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_slo_violation_terminal_receipt",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_zero_backoff_retries_successfully"
+          ],
+          "passed": 350,
+          "status": "FAIL",
+          "summary": [
+            [
+              "FAILED",
+              "350",
+              "40",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "timed_out": false
+        }
+      }
+    },
+    "candidate": {
+      "result": {
+        "bytes": 547492,
+        "sha256": "9f5405ac6b42bf74e52c26762dde0e9ae7848cf04a411d17363afdb9dc058ff4"
+      },
+      "status": "FAIL",
+      "all_rosters_executed": true,
+      "fmt": {
+        "command_directory": "012-workspace-rustfmt",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "strict_clippy": {
+        "command_directory": "013-strict-worker-clippy",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "suites": {
+        "flush_bounded_runtime": {
+          "filtered": false,
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 1,
+          "failed_names": [
+            "real_reveal_timeout_stops_without_retry_or_acknowledgement"
+          ],
+          "passed": 4,
+          "status": "FAIL",
+          "summary": [
+            [
+              "FAILED",
+              "4",
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "timed_out": false
+        },
+        "private_submit_stdio": {
+          "filtered": false,
+          "complete_roster_executed": true,
+          "exit_code": 0,
+          "failed": 0,
+          "failed_names": [],
+          "passed": 5,
+          "status": "PASS",
+          "summary": [
+            [
+              "ok",
+              "5",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "timed_out": false
+        },
+        "trnm-worker-agent": {
+          "filtered": false,
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 44,
+          "failed_names": [
+            "command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity",
+            "command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes",
+            "command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity",
+            "command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved",
+            "command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child",
+            "command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations",
+            "flush_submission::native_ack_append::consumer_tests::actual_flush_ack_deadline_preserves_history_and_releases_outer_lock",
+            "flush_submission::native_ack_append::consumer_tests::actual_flush_followup_failure_retains_the_completed_native_ack",
+            "flush_submission::native_ack_append::consumer_tests::actual_flush_writes_complete_native_ack_before_followup_effects",
+            "flush_submission::native_ingress_flush_update::tests::native_ingress_flush_keeps_durable_ack_before_state_failure",
+            "flush_submission::native_log_append::consumer_tests::flush_event_failure_keeps_ack_and_ingress_before_final_progress",
+            "flush_submission::native_log_append::consumer_tests::flush_final_progress_failure_keeps_ack_ingress_event_and_three_calls",
+            "flush_submission::native_log_append::consumer_tests::flush_ingress_failure_keeps_ack_and_prevents_event_and_final_progress",
+            "flush_submission::native_log_append::consumer_tests::flush_terminal_states_write_event_final_progress_and_three_original_timestamps",
+            "tests::llm_adapter_accepts_last_json_line_when_stdout_has_noise",
+            "tests::llm_adapter_non_timeout_path_is_ok",
+            "tests::llm_adapter_prompt_shell_chars_are_treated_as_plain_text",
+            "tests::llm_adapter_rejects_stdout_without_any_json_line",
+            "tests::llm_adapter_tee_receipt_path_uses_adapter_parse_response_validation",
+            "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_duplicate_hash_is_malformed",
+            "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_slo_violation_hash_is_malformed",
+            "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_success_hash_is_malformed",
+            "tests::run_adapter_with_retry_ignores_malformed_duplicate_receipt_hash_and_keeps_last_seen_hash",
+            "tests::run_adapter_with_retry_ignores_malformed_nonce_rejected_receipt_hash_and_keeps_last_seen_hash",
+            "tests::run_adapter_with_retry_keeps_last_seen_tx_hash_after_retriable_exhaustion",
+            "tests::run_adapter_with_retry_prefers_latest_success_receipt_hash_over_prior_retry_hash",
+            "tests::run_adapter_with_retry_prefers_newest_tx_hash_from_duplicate_terminal_receipt",
+            "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_duplicate_terminal_receipt",
+            "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_nonce_rejected_terminal_receipt",
+            "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_slo_violation_terminal_receipt",
+            "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_successful_retry",
+            "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_after_successful_retry",
+            "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_before_duplicate_terminal_stop",
+            "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_before_slo_violation_terminal_stop",
+            "tests::run_adapter_with_retry_stops_after_duplicate_terminal_receipt",
+            "tests::run_adapter_with_retry_stops_after_nonce_rejected_terminal_receipt",
+            "tests::run_adapter_with_retry_stops_after_slo_violation_terminal_receipt",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_nonce_rejected_hash_is_malformed",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_ignores_malformed_nonce_rejected_receipt_hash_and_keeps_last_seen_hash",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_latest_nonce_rejected_receipt_hash_and_stops",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_latest_slo_violation_receipt_hash_and_stops",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_nonce_rejected_terminal_receipt",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_slo_violation_terminal_receipt",
+            "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_zero_backoff_retries_successfully"
+          ],
+          "passed": 414,
+          "status": "FAIL",
+          "summary": [
+            [
+              "FAILED",
+              "414",
+              "44",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "timed_out": false
+        }
+      }
+    }
+  },
+  "proc_capability_observation": "proc-after-recovery.json",
+  "proc_observation_is_worker_rerun": false,
+  "failure_attribution": "Both roles retain descendant-reaping failures. The stable-task proc children entry is unavailable in this container. This is a concrete environment incompatibility, not a complete attribution of every failing assertion; the original gate remains FAIL."
+}

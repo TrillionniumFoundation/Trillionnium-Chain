@@ -1,0 +1,42 @@
+{
+  "base_git_commit": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "changes": {
+    "README.md": {
+      "after_bytes": 9506,
+      "after_sha256": "836a88815a0a2a5f171c0a396f85e0c711d71117f4f8089ce6406fb3095045bd",
+      "before_bytes": 9507,
+      "before_sha256": "7e3f9adbc5203a487df0fff60109ae16c6c8ef80376e99fc67c8e9cbb69b98d3",
+      "change": "remove trailing empty lines only",
+      "removed_bytes": 1
+    },
+    "qualify.py": {
+      "after_bytes": 13781,
+      "after_sha256": "4ad5e8453ae91e311926aa61a478d8d8845c51791190e54d15424a6b65a9c0fb",
+      "before_bytes": 13782,
+      "before_sha256": "0a0ed0ea385d1faf5d8600df2e983ed1edcb8875b5c88de4427ff13d4cef6124",
+      "change": "remove trailing empty lines only",
+      "removed_bytes": 1
+    }
+  },
+  "fresh_raw_receipt_required": true,
+  "historical_normal_receipt_sha256": "dd97952a9e6fbb799841b865946a4fed34e40e8142b2bb9383ccaf8d81571349",
+  "historical_observation": "normal-both-5",
+  "historical_raw_receipts_available": false,
+  "historical_source_matches_before_cleanup": {
+    "api.h": true,
+    "binding.json": true,
+    "binding.py": true,
+    "carrier.c": true,
+    "component-fragment.json": true,
+    "exports.map": true,
+    "fixture_host.py": true,
+    "initialize.hepta": true,
+    "initialize_binding.hepta": true,
+    "owner.hepta": true,
+    "qualify.py": true,
+    "snapshot.hepta": true
+  },
+  "historical_summary_is_raw_receipt": false,
+  "native_c_hia_unchanged": true,
+  "schema": "trnm.hia.generation-owner-source-restoration.v5"
+}

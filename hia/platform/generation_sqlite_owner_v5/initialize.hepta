@@ -1,0 +1,66 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_held_initialize_v5
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  status:u32 = call(r,s,w) {"function":"gvi_initialize"}
+  pending:u32 = const() {"value":198}
+  active:bool = compare.eq(status,pending)
+  branch active intercept(s,status) done(status)
+block intercept(is:mutbuf,ic:u32)
+  phase_at:u64 = const() {"value":0}
+  phase:u64 = call(is,phase_at) {"function":"cp_get"}
+  closing:u64 = const() {"value":10}
+  stop:bool = compare.eq(phase,closing)
+  branch stop verify(is) done(ic)
+block verify(vs:mutbuf)
+  opcode_at:u64 = const() {"value":8}
+  width_at:u64 = const() {"value":16}
+  public_at:u64 = const() {"value":24}
+  db_at:u64 = const() {"value":32}
+  request_at:u64 = const() {"value":256}
+  commit_at:u64 = const() {"value":3072}
+  query_at:u64 = const() {"value":3080}
+  opcode:u64 = call(vs,opcode_at) {"function":"cp_get"}
+  width:u64 = call(vs,width_at) {"function":"cp_get"}
+  published:u64 = call(vs,public_at) {"function":"cp_get"}
+  db:u64 = call(vs,db_at) {"function":"cp_get"}
+  request:u64 = call(vs,request_at) {"function":"cp_get"}
+  committed:u64 = call(vs,commit_at) {"function":"cp_get"}
+  query:u64 = call(vs,query_at) {"function":"cp_get"}
+  close_op:u64 = const() {"value":3}
+  eight:u64 = const() {"value":8}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  final:u64 = const() {"value":14}
+  close:bool = compare.eq(opcode,close_op)
+  sized:bool = compare.eq(width,eight)
+  hidden:bool = compare.eq(published,zero)
+  live:bool = compare.gt(db,zero)
+  same:bool = compare.eq(db,request)
+  after_commit:bool = compare.eq(committed,one)
+  complete:bool = compare.eq(query,final)
+  a:bool = bool.and(close,sized)
+  b:bool = bool.and(hidden,live)
+  c:bool = bool.and(same,after_commit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,complete)
+  valid:bool = bool.and(ab,cd)
+  branch valid hold(vs) uncertain()
+block hold(hs:mutbuf)
+  phase_at_hold:u64 = const() {"value":0}
+  opcode_at_hold:u64 = const() {"value":8}
+  width_at_hold:u64 = const() {"value":16}
+  statement_at:u64 = const() {"value":40}
+  held:u64 = const() {"value":25}
+  zero_hold:u64 = const() {"value":0}
+  _phase:u64 = call(hs,phase_at_hold,held) {"function":"cp_put"}
+  _opcode:u64 = call(hs,opcode_at_hold,zero_hold) {"function":"cp_put"}
+  _width:u64 = call(hs,width_at_hold,zero_hold) {"function":"cp_put"}
+  _statement:u64 = call(hs,statement_at,zero_hold) {"function":"cp_put"}
+  accepted:u32 = const() {"value":0}
+  ret(accepted)
+block done(dc:u32)
+  ret(dc)
+block uncertain()
+  refused:u32 = const() {"value":106}
+  ret(refused)
+end
