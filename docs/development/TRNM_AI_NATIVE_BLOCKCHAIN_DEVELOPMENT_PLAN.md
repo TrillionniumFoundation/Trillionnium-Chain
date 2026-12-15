@@ -19175,3 +19175,19 @@ The current PQ corpus explicitly rebinds only the reviewed changed document
 and checker/config/test file identities needed by this publication. Its
 required path roster, unchanged source pins, historical evidence and all
 qualification flags are retained; no accept-current-tree bypass is added.
+
+## R2 条件评价、存储容量与PQ传输来源补充（2026-12-15，独立研究证据）
+
+本追加只登记数学、有限控制和固定公共来源审阅；唯一开发计划不变。PoN成本/分叉安全、生产数据owner、长期数据可用性、HIA数值实现及最终执行授权仍分别验收，不更改任何production、release、work-profile或FinalUse资格。
+
+完整来源、预登记、原结果和局限见[研究证据入口](../../evidence/chain-methodology-r2-20261215-0edf/README.md)与[冻结证据ZIP](../../evidence/chain-methodology-r2-20261215-0edf/evidence-v1.zip)。ZIP为112,281B、49成员，SHA256为5610701649dc89d77dfd4b4da904ab03c465358ca79c7c5b17d2e12f3cf7ccb1。其47个内容文件逐字读回一致；索引只证明所声明字节完整性，不是生产签名或数学前提证明。
+
+**评价数值合同。** 原预登记定点研究真实完成16个完整历史控制、32行有限模拟，约16.365秒；输入为同一20,000×256 PCG64数组，所有精度/概率行保留。向下舍入保留条件误接受上界，但低精度有检出损失；32位8行截尾停止时刻一致不是全路径定理。后续独立100步算术控制已否定32位普遍等价。floor/ceil区间只有下界达到阈值才接受；不确定时可在同一评分顺序、候选、下注和风险预算上提升算术精度。不能注资、重启统计试验或利用上界接受。
+
+区间后续研究以独立BigInt代码检查16行、34,816完整历史、409,600前缀。短历史未覆盖不确定分支，因此另行登记4条已固定算术历史补充覆盖；这些4例增加16位后在精确首次接受时刻得到证书，不证明任意历史都足够。Node重放实际exit0，原Monte Carlo未重跑或修改。上述研究没有真实模型收益、HIA或生产运行声明。
+
+**存储与更新。** 固定成员、正确MDS及故障上界下的托管阈值推导必须同时绑定读完成所需保留窗口；有限租约与无界最终送达不能自动保证读取。TCX1逻辑新增chunk覆盖的超几何推导完成84个控制行、13,152子集比较、18个大模型示例；new_bytes不等于去重后的wire bytes下界。TCV1现有完整编码上限8MiB；140GB唯一Cell payload示例在64KiB分块下仅条目就至少76,904,316B，512KiB仍至少9,613,044B。1MiB/4MiB未被这项必要条件排除，但不因此成为已验证大模型加载配置。
+
+**PQ源码范围。** 在固定017149cc83a910426d39eda5f1e63e515c7e8e2f重新核对transport全部5文件与node11个选定文件，共192,776B。确有显式可选的TLS1.3、X25519MLKEM768、ML-DSA-65、完整SPKI和固定端点开发profile。默认feature、provider部署、实际协商观测、长期密钥托管和完整授权调用图必须另验；本轮没有新增握手或全系统抗量子资格。
+
+公开证据包不含Hepta私有源码、运行凭据、私有传输链接或原始安全通告复现正文。独立集成树、私有消费者与文件sink的测试仍绑定各自原件，不能把本文研究结论拼接为其他源码树的native PASS。
