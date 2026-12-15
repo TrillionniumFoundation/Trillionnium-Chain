@@ -1,0 +1,17 @@
+{
+  "schema": "trnm.source-formatting-correction.v1",
+  "path": "hia/platform/generation_witness_request_v16/qualify.py",
+  "before": {
+    "bytes": 19348,
+    "sha256": "6560dbb51304fe37955f886d43a81be7c9543d541948a9359905ad0cc3fd1f05"
+  },
+  "after": {
+    "bytes": 19344,
+    "sha256": "4b0682fa57c72a191193fd0f2453133ab959241d4ce3958b61c65c2967a8c844"
+  },
+  "python_ast_unchanged": true,
+  "only_line_trailing_whitespace_removed": true,
+  "original_source_guard_unchanged": true,
+  "all_hia_core_carrier_and_observer_bytes_unchanged": true,
+  "old_runtime_result_relabelled": false
+}

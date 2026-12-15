@@ -1,3 +1,55 @@
+## 2026-12-15 — Native Witness Current/advance v16 and final v15 public execution
+
+The published predecessor is `8ea9306294c7afead9f3e34ea0ead65d10cb2ea6`.
+The additive v16 persistent HIA owner implements both Current and advance/CAS,
+exact previous/next/sequence/local-head validation order, inherited absolute
+`min(first actual clock + 250 ms, inherited)` deadlines, the unavailable latch,
+and retention of an authenticated matching CAS receipt after its deadline.
+A zero inherited instant is expired. Matching CAS success skips the final clock;
+Current retains it. A native-emitted private SysV carrier owns the state and
+copies the 168-byte request before physical effects. Original v13 and all
+original Rust implementations remain unchanged.
+
+Actual attempt06 passed under ai395 Runtime job `1a27aa3cc26-10ced-1e059` in
+458.373 seconds. Three independently executed profiles each completed 26 cases:
+52 native calls, 48 real UnixStream/DurableWitness exchanges and six delayed
+complete receipts. Both full checkpoints and six-column durable rows matched.
+The original safe Node oracle was freshly compiled in a private checkout with
+one explicitly recorded test-module declaration appended to tests.rs; its
+implementation and forbid(unsafe_code) stayed unchanged. The separate native
+FFI observer never weakens the original crate. Both images were freshly built.
+
+Root independently verified all 5,383 original evidence files, 35 final command
+stream pairs and 13 subsequent provenance-guard command pairs. The genuine
+f26884ed anchor and original Rust/formal-vector lineage passed after exact
+historical object recovery. Attempts01–03's compiler/setup failures and
+attempt05's missing-formal-include failure remain preserved; attempt04's older
+25-case result remains distinct. After attempt06 only the new README and
+qualifier gained stronger formal Git checks. The final source guard is separate
+from runtime evidence. The component manifest matches the actual-run bytes
+and retains the original key ordering.
+The new public workflow rebuilds and reruns the exact committed source. Details
+and original receipts are in [the v16 evidence](../../hia/qualification/generation-request-v16-20261215/README.md).
+
+The predecessor's final corrected v15 source now passed public run 49598354932,
+job 152734454673. The fresh gate took 79.003 seconds, with 27 original cases,
+54 native calls, 8 original persisted canonical rows and 4 original owned-client
+constructors. Root verified 468 indexed artifact files, 10,070 actual producer
+files against genuine Git blobs, 1,933 native-source records, 1,040 compiler
+interval records and 54 complete output comparisons. Public v14 run 49598354799
+also succeeded on exact 8ea9306. These are fresh exact-head observations, separate
+from the earlier overlays and metadata corrections.
+
+The actual source inventory is 558 kernels, 213 foundations, 1,047 HIA sources
+and 697 include mappings; all preceding records remain intact. Authenticated
+constructor custody, native crypto composition, Node integration, complete error
+domains and whole-chain retirement continue as active work. All nine whole-chain
+completion gates remain open, all 26 original Rust packages remain, and no
+production activation or package retirement is claimed. The prior plan remains
+byte-for-byte below.
+
+---
+
 ## 2026-12-15 — Native generation binding v15 and complete exact-source CI results
 
 The published predecessor is `39952e27fe0e78d58ce1016eff0feb172a2d35c5`.

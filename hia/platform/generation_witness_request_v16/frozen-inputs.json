@@ -1,0 +1,63 @@
+{
+  "anchor": "f26884ed65c3cc80163e36230ae949d92dedd395",
+  "files": {
+    "formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json": {
+      "bytes": 31741,
+      "sha256": "e1146d6a055790c89a8b66f96bc5a9c36bc1b0bf1102d6bf3b4063cc308ab737"
+    },
+    "formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json": {
+      "bytes": 34557,
+      "sha256": "2ebfa83522e95b9ce259b18f16905a7fb6b62bd8cf7a71c3419d1c0343e87836"
+    },
+    "hia/platform/generation_witness_current_v13/api.h": {
+      "bytes": 1665,
+      "sha256": "2d8d4a701f6ca6d8ea7c1b2d628a2b62d4c5f073c29a0eea00771bc2091d5e82"
+    },
+    "hia/platform/generation_witness_current_v13/carrier_linux_x64.S": {
+      "bytes": 7791,
+      "sha256": "70d63811d2d83afb8110b442cf2ef517d45c5b6babece708e58a88463c6a0371"
+    },
+    "hia/platform/generation_witness_current_v13/owner.hepta": {
+      "bytes": 54352,
+      "sha256": "24564110e30b098570c6566bd3e98a1cdc6fd1ac68715fc360702c5969143c96"
+    },
+    "hia/platform/generation_witness_current_v13/qualify.py": {
+      "bytes": 25302,
+      "sha256": "7ef32fbe7682b7cc4e467a4465325d63383acfa75eee02c044a084dfa54e086c"
+    },
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "bytes": 12447,
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/tests/rust_generation_sqlite_readback_current_v11_reference.rs": {
+      "bytes": 32167,
+      "sha256": "239ac2a6b9c8573e99902326c1cfa6dc37d4c2dbfaabc4cdf761a24f28b76e42"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": {
+      "bytes": 12902,
+      "sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b"
+    },
+    "trillionnium/crates/trnm-pon-node/src/lib.rs": {
+      "bytes": 37947,
+      "sha256": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": {
+      "bytes": 40278,
+      "sha256": "18684092d5a701e4a11587361b0181d2ce80e8ec194e3092b7e6276b9a81a561"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness/tests.rs": {
+      "bytes": 31629,
+      "sha256": "f99f8f41e51354e3ca59d67b01ae1f3ea3714b216a7dbfdeb70de074e430451a"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_frame.rs": {
+      "bytes": 13891,
+      "sha256": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429"
+    }
+  },
+  "rust_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c",
+  "schema": "trnm.generation-witness-request-frozen-inputs.v16"
+}

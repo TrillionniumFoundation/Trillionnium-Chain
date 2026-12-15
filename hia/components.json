@@ -44044,6 +44044,21 @@
           "sha512_rotr64"
         ]
       }
+    ],
+    "platform/generation_witness_request_v16/owner.hepta": [
+      {
+        "source": "src/control_plane/core.hepta",
+        "functions": [
+          "cp_read",
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy",
+          "cp_equal",
+          "cp_equal_read",
+          "cp_compare"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"
