@@ -130,3 +130,28 @@ tool, registry, image and environment checks passed. The H audit ZIP retains
 210 selected raw files and the complete 2,983-file identity index; its JSON
 records the full 148,146,146-byte remote archive. The original G01 failure is
 still retained. These local exact-H results do not assert a hosted CI pass.
+
+## Native Prepare/Replay owner v12 and Worker qualification source
+
+`prepare-owner-v12-source-draft03.zip` contains the exact 26-file source.
+The complete v12 archive retains all four normal profiles and actual executable
+images. The original test passed in 112.290 seconds: 32 physical-owner calls,
+32 independent native readbacks, 32 original public prepare comparisons,
+56 actual Node calls, 16 provider traces and 28 held-writer callback prefixes.
+All nine fields and all 1,924 before/after source observations matched.
+
+`prepare-owner-v12-source-transfer.json` records the original G execution and
+the independently added v11 include. It requires a fresh exact-commit run before
+publication. The physical SQLite transaction carrier is native in this bounded
+private ABI; the external Node owner, independent claim store and remaining
+public API integration are still explicit retained boundaries.
+
+`worker-graph-v10-source-only.zip` preserves six new source files and every
+metadata probe, including failed attempts. It does not establish a complete
+Worker runtime pass. Existing workflow jobs remain unchanged pending execution
+of the new full source-pair qualification on a real committed producer.
+
+`current-v11-exact-f26884ed.tar.xz` is the full exact-I v11 execution with
+native images and original raw streams. `publication-f26884ed.json`, its
+transport record and source-control archive retain I's confirmed normal push,
+all 88 source controls and original pre-push admission.

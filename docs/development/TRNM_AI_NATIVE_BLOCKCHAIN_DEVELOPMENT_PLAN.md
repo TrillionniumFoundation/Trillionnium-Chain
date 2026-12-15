@@ -1,3 +1,33 @@
+# 2026-12-15 — Native Prepare/Replay SQLite owner v12 and current-graph Worker source
+
+## Implemented owner
+
+The new `generation_sqlite_prepare_owner_v12` uses five HIA sources and an actually HIA-emitted Linux x86-64 carrier. One real BEGIN IMMEDIATE holds the same SQLite connection through complete history capture and actual external Node clock, funding and durable-claim calls. Prepare hands that existing snapshot into the original HIA append/write-owner sequence, including changed-row checks, old-head CAS, transaction-local replay, COMMIT and postcommit full-history readback. Replay validates the same writer snapshot, performs a real COMMIT prepare/step/finalize continuation, and closes through the original snapshot path without append/CAS.
+
+The successful ABI returns 72 bytes after actual CLOSE and provider reset/free; the private 4,702,880-byte arena is then wiped and freed. The sequence/root identify this invocation. The real Node owner and its separate durable claim store remain external authority, so this private ABI does not create a transaction spanning two independent stores. Original SQLite/libc/provider boundaries remain explicit.
+
+## Actual qualification and exact-commit publication sequence
+
+The original v12 unittest completed normally in 112.290 seconds, with no skips, under durable job `1a279a41d13-10ced-1d61e`. Selfhost/Direct and plain/observed profiles each executed eight normal cases: reserved Prepare, prepared Replay, receipt Prepare, wide-field Prepare, Replay after other records, cancelled-record Replay, closed-source Replay and cold-owner receipt Replay. The actual totals are 32 native physical-owner calls, 32 independent native readback calls, 32 independent original public prepare calls and 56 real Node callbacks. All nine original fields matched. The observed profiles retain 16 provider traces and 28 callback prefixes inside the original writer transaction. These 64 native ABI calls are not a count of internal HIA steps.
+
+All 1,924 source observations remained unchanged. The first execution used fixed G plus staged v12 sources. Integration revalidates all 1,923 non-graph observations and preserves the one independently published v11 graph entry. The complete native archive and all executable images are retained. A fresh original v12 unittest on the clean new commit, original 88 source controls and exact pre-push admission are required before publication.
+
+The graph appends three include entries while preserving all 690 existing entries. One foundation is appended. The inventory becomes 558 source units, 209 foundations and 1,040 HIA files. All 26 Rust packages remain, zero packages are retired and all nine repository retirement gates remain open.
+
+## Worker current-graph source, with runtime qualification pending
+
+Six new files provide `worker_ingress_graph_v10` and its public CI entry. They retain the original phase through seven exact adaptations checked against its fixed SHA-256. The genuine donor satisfies the unchanged whole-graph pin. Actual current bytes are separately bound, all old include mappings remain unchanged and every added closure is admitted by the original parser. The donor's actual source getter is executed in its own Python source domain. The original 23-source transform, seven recovered originals, 43 candidate Git changes, 49 native objects, 116 native globals, complete reference 390+5+5 and candidate 458+5+5 suites, formatting, strict Clippy and original budgets remain required.
+
+Only source admission has been exercised for these six files. The source package preserves both failed metadata attempts and the successful catalogue comparison. It does not report native construction or complete Worker tests as passed. The original helper's reference/candidate worktrees share a verified immutable Git object-store closure; the outer producer and donor use separate canonical clones. Both existing workflow files remain unchanged here. After the real new commit exists, execute the complete new Worker qualification with that exact producer and the genuine donor, then wire CI only after its actual result.
+
+## Confirmed previous publication
+
+I (`f26884ed65c3cc80163e36230ae949d92dedd395`) was normally pushed at 2026-12-15T12:19:16.157061Z. GitHub independently returned tree `856efb49fd2778e326b72db25d59197dda7840f1` and unique parent H. Its 88 source controls passed over 6,134 unchanged inputs. The exact-I v11 original unittest passed in 87.512 seconds with all 1,908 source observations unchanged; both final native images matched the earlier qualified images byte-for-byte. Its complete 13,426,088-byte native archive and publication/source-control/transport records are included here. An initial followup-archive caller-schema error is preserved separately from these already completed runtime and publication results.
+
+Continue replacing the remaining Witness Current protocol state, constructor and Node authority boundaries, and complete the Worker runtime qualification. Previous checkpoints below remain byte-for-byte intact.
+
+---
+
 # 2026-12-15 — HIA current-readback v11 integration and exact-H unsigned qualification
 
 ## Implemented in this checkpoint

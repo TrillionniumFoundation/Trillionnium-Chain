@@ -1,0 +1,175 @@
+{
+  "capture_manifest": {
+    "bytes": 681838,
+    "sha256": "a00ac2686986414774afbcb15e36b335ee60ee0575c4d2f735be8f03bef828eb"
+  },
+  "complete_archive": {
+    "bytes": 14624040,
+    "members": 1528,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v12-normal01-complete.tar.xz",
+    "sha256": "2a87b8fe342ef62468b4e28b5c9c2c220204fc2776668c6db7dd6054d85e9b13"
+  },
+  "files": {
+    "hia/platform/generation_sqlite_prepare_owner_v12/README.md": {
+      "bytes": 6770,
+      "sha256": "805c1e0bbb4116b4e0b580d2e420f7ed7b1308c80b1f77ccd4d26ddb41bc897a"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/api.h": {
+      "bytes": 1099,
+      "sha256": "f74fce7e2556960331ed89ee355db4014ea913d65f0a7b90f165604d13a3c97e"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/generate_carrier.py": {
+      "bytes": 4749,
+      "sha256": "78589747f1368fea2e43b4a7a3e4b7fd96dd4626357d09cb0a70afa155e98119"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/generate_owner.py": {
+      "bytes": 6321,
+      "sha256": "bf7a6d0af813f299b310fafd23925b9c3ef583aac69284c7b703025984dfe3a3"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/owner.dsl.py": {
+      "bytes": 10811,
+      "sha256": "633bdeee6b86ef97520056ed9a82e003613a11298cea036324ee7d10778256a5"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/ownership.hepta.inc": {
+      "bytes": 3536,
+      "sha256": "50303f837e5d876229f5c17443d9d020d700c712a8e722b5859441c33e09e1d1"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/replay_commit.dsl.py": {
+      "bytes": 2987,
+      "sha256": "4b6ced6f660537b04893a378cc337efa240f94b81d4b10ab1855273d6fcccf1f"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/binding.json": {
+      "bytes": 5047,
+      "sha256": "5569886b982fd38fea6066da181716558080a5b7821a21da66a4d399e6cc6cc0"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/binding.py": {
+      "bytes": 7838,
+      "sha256": "68e2242368d8f21657832f00bfb4cb56d49401f3f9f5db356bf725d7d3a52340"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/build.py": {
+      "bytes": 12650,
+      "sha256": "db2786397475c29f1a3ee07b59fc2b086168680717fd25ade843fa2cd3c818ed"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/carrier_emitter.hepta": {
+      "bytes": 62279,
+      "sha256": "54f84956c2242a1b5dd3f08d2f0fe5757327d91e0488108f633ac30e8fe9be0a"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/carrier_linux_x64.S": {
+      "bytes": 14647,
+      "sha256": "1dcc40e4094bfe7a7b193c78d572a4169272e7eabc244d06e4b408f7735a42a4"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/carrier_observed_emitter.hepta": {
+      "bytes": 64898,
+      "sha256": "f7b84e4bc4f42b9ef3b239f13bd49983fd6baf1f0f4ae39e18d8159c0705ded2"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/component-fragment.json": {
+      "bytes": 10233,
+      "sha256": "4f9d9b747e62d8ec9ff9607158b3368115d4aaeae39deaa673be6534ddcf382f"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/emission.py": {
+      "bytes": 4965,
+      "sha256": "2766939928ce5b2803d5f4cf9048648a8a1b45f1420751d5db6ac77ce7c835a1"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/emit_host.py": {
+      "bytes": 2545,
+      "sha256": "c0080b6663c30db275d36ec1c18c40fc1b01acba5b7d00b7caca484af9d65061"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/exports.map": {
+      "bytes": 69,
+      "sha256": "aff11ac89f0f525f52eec218d5d45994523c1d322f6d98dfacae701485f5e543"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/foundation-fragment.json": {
+      "bytes": 4088,
+      "sha256": "b7b6e25cd20f9d1162bd2fb2bfd012fba446d52bb1be9510791eb4edc2750186"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/layout.json": {
+      "bytes": 1613,
+      "sha256": "c5dcb9c57d3099f20ba5eefa4935711dbbbbbd3dc7a157ecbb3f79060588f49e"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/link_readback.py": {
+      "bytes": 4851,
+      "sha256": "1d5f2375766e23aa9748486ccaf8d7c24b0ca7d383568516aa3eab9300e2f37a"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/make_binding.hepta": {
+      "bytes": 2590,
+      "sha256": "b30869ee6db7ac4ed3890af59ff7c11a47202cf836ee8ca1f9cc0bc29a68e8e9"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/owner.hepta": {
+      "bytes": 76694,
+      "sha256": "9cdac68319280c4b26517d66c359f4152fe9c9dec1e808f75175206701f94a4f"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/qualification/README.md": {
+      "bytes": 2709,
+      "sha256": "d9931d5019b7dc9785660b71f2768b782d9dadd0989ca046b8e995083f4dcf32"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/qualification/capture-manifest.json": {
+      "bytes": 681838,
+      "sha256": "a00ac2686986414774afbcb15e36b335ee60ee0575c4d2f735be8f03bef828eb"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/qualification/components-observed.json.xz": {
+      "bytes": 32380,
+      "sha256": "a9fce50f97e04639c893fa3a50f62cdd2bcbc2952e63602d64ad8bbf6d891959"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/qualification/normal01-receipts.tar.xz": {
+      "bytes": 304228,
+      "sha256": "29d8ec6d256984b650f5d34d0901bc7bbc3b0303b35f0ecab8351faf73125da8"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/qualification/normal01-summary.json": {
+      "bytes": 2932,
+      "sha256": "0f49c8722d6e7b4b1f73eadc4b9e27d71dea838c2b02a5fa4ee4a5cc9117b8e8"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/qualify.py": {
+      "bytes": 28704,
+      "sha256": "4689163fe530e6758ac3dc4f491ee38bc63f3c8d67a7a3d244820e0f9134b2bb"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/replay_commit.hepta": {
+      "bytes": 26506,
+      "sha256": "79a42efc948ffffcf6b19bb64ff5882bd72c36be16f10f3aef0243d310e0cf7a"
+    },
+    "hia/tests/rust_generation_sqlite_prepare_owner_v12_reference.rs": {
+      "bytes": 43085,
+      "sha256": "c9fcc49fa6ada4980c6cfcba17b64a30718ae9f0fa2320a2ede3815952dd9ff4"
+    },
+    "hia/tests/test_settlement_generation_sqlite_prepare_owner_v12.py": {
+      "bytes": 2514,
+      "sha256": "eee4bf32bf554eecde41d070415bce1b71af157571ad21b2a7c579ffd6c89a1c"
+    }
+  },
+  "normal_call_counts": {
+    "actual_node_callbacks": 56,
+    "callback_trace_prefixes": 28,
+    "native_history_validation": 32,
+    "native_owner": 32,
+    "native_total": 64,
+    "original_public_prepare": 32,
+    "physical_traces": 16
+  },
+  "normal_raw_original_files": 1385,
+  "normal_receipts": {
+    "bytes": 304228,
+    "sha256": "29d8ec6d256984b650f5d34d0901bc7bbc3b0303b35f0ecab8351faf73125da8"
+  },
+  "publish_zip": {
+    "bytes": 583634,
+    "files": 31,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v12-git-ready.zip",
+    "sha256": "d1a99595da6d974b1b03994cf29c7841695dba47d6342ee531886a2f055cab87"
+  },
+  "raw_bytes_rewritten": false,
+  "raw_result": {
+    "bytes": 818009,
+    "sha256": "e88dfe6837d526e995185fbba2f9759281fb3d610d36beda1fc34fb2539a7b57"
+  },
+  "schema": "trnm.v12-final-handoff.v1",
+  "source_inputs": 1924,
+  "source_zip": {
+    "bytes": 100499,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/v12-source-draft03.zip",
+    "sha256": "e733320802c5c743c3808456b7ce3e11ab10572c2ca1af488de979d01a9d3ffc"
+  },
+  "unittest_stderr": {
+    "bytes": 271,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v12-normal01-control/unittest.stderr.raw",
+    "sha256": "762f21f0299615f2dc1294cfe3f6b8c85779dce7d37841a1b2da681fba30eb5d"
+  }
+}
