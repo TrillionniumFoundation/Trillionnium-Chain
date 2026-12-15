@@ -690,7 +690,12 @@
         "hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h",
         "hia/platform/pq_release_bundle_v1/state-source-binding.json",
         "hia/tools/generate_pq_bundle_guard_v1.py",
-        "hia/tools/generate_pq_bundle_owned_state_v1.py"
+        "hia/tools/generate_pq_bundle_owned_state_v1.py",
+        "hia/platform/pq_release_bundle_v1/compose_reference.py",
+        "hia/platform/pq_release_bundle_v1/corpus.py",
+        "hia/platform/pq_release_bundle_v1/reference-source-binding.json",
+        "hia/platform/pq_release_bundle_v1/reference.rs",
+        "hia/platform/pq_release_bundle_v1/run_reference.py"
       ]
     }
   ],
