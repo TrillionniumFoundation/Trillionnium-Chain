@@ -19202,3 +19202,13 @@ qualification flags are retained; no accept-current-tree bypass is added.
 这不是生产资格升级：真实 Hepta 全盒交互界、条件统计有效性、真实数据/根、C1、持久 writer fence、分布式长期可用性与 FinalUse 仍未由这些材料证明。RKT1 未部署，effects_mask 全零；ForeignRef 32/64 字节支持不扩展该版本 32 字节 CellBinding。有限正常元数据门禁不代替 native、全 CI、模型或网络实证。
 
 整合边界为独立工作树上的普通研究 topic 延续，保留所有 Rust / HIA / lock 与既有 schema；PQ corpus 仅刷新本计划 pin 并加入三份新证据 pin，required roster 2517 与其余历史/false 字段保持不变。无 main 合并、force push、激活或外部运行任务替代。后续只有在具体系统假设与新的真实源树得到独立验证后，才能另行更新相应资格。
+
+### 2026-12-15 R2 fixed-cohort conditional evaluation and batch coordination
+
+The additive [finite-cohort research evidence](../../evidence/chain-methodology-r2-20261215-0edf/v3/README.md) gives a concrete conditional-evaluation template for lifetime risk accounting. It freezes the complete candidate, baseline, context and finite cohort, and requires fixed bounded scores, a predictable bet and conditionally uniform sampling over all remaining indices. The target is this fixed cohort mean; future-distribution generalization and actual data authenticity remain separate obligations.
+
+The original single-record exact study executed once: 8,188 distinct ordered binary sequences, 9,932 conditional-factor checks, 704 parameter rows and 376 null-probability/stopped-expectation rows. The separately frozen batch followup executed once: 4,096 distinct sequences, 65,536 policy/threshold/batch path configurations, 208 rows, 112 null checks and 96 positive completion checks. Both retained zero violations within their declared finite scopes. These counts overlap and are not added into a production completion score.
+
+Uniform complete batches preserve the conditional-supermartingale argument at batch boundaries. The fixed N=12 study quantifies the tradeoff between more evaluated records and fewer sequential coordination rounds; it is not a GPU or WAN benchmark. Exact finite-population positive and NoUpdate certificates depend on genuine fixed values and bounds. All source, preregistration, stdout/stderr, results and descriptive cost derivations are retained without rerunning the studies for publication.
+
+Remaining implementation obligations include a real conditional-uniform sampler, fixed scoring semantics, full prefix/capital retention, non-reclaimable lifetime budgets, independent durable checkpoints, complete model composition and actual authority wiring. Rational remaining-mean division requires its own sound arithmetic; prior dyadic arithmetic is not automatically sufficient. Native source, lockfiles, prior evidence, required roster and all production qualification flags remain unchanged.
