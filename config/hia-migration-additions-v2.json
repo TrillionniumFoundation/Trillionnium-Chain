@@ -586,7 +586,7 @@
       "id": "platform/worker-journal-ack-lookup-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Versioned Linux x86-64 accepted-set and fresh membership owner executes the retained HIA raw/typed read, accepted filtering, unsigned sorting, deduplication and membership kernels. Every original AckRecord is decoded before projection; later rejection never revokes an earlier accepted occurrence, and a late malformed record still fails the whole read. Success preserves WJTRD01/WJACKR01/WJACKS01. Separate sealed owners preserve actual same-read UTF-8 bytes and original untrimmed typed JSON rows after File cleanup, with checked release and a unique lookup-image call gate. The two new object-emitter programs are explicit platform ISA constructors, not additional business HIA kernels. Full original comparisons and eight-owner static consumers are separately qualified. Actual Worker selection requires the fresh eight-owner source-pair gate and preserves lock-after fresh reads; persisted Ack hash lookup remains a separate Rust path. Allocation/unwind/backtrace, arbitrary owner-construction/protection/release failures, service budget, cross-target, full-node integration, production activation and retirement are unaccepted.",
+      "scope": "Versioned Linux x86-64 accepted-set and fresh membership owner executes the retained HIA raw/typed read, accepted filtering, unsigned sorting, deduplication and membership kernels. Every original AckRecord is decoded before projection; later rejection never revokes an earlier accepted occurrence, and a late malformed record still fails the whole read. Success preserves WJTRD01/WJACKR01/WJACKS01. Separate sealed owners preserve actual same-read UTF-8 bytes and original untrimmed typed JSON rows after File cleanup, with checked release and a unique lookup-image call gate. The two new object-emitter programs are explicit platform ISA constructors, not additional business HIA kernels. Full original comparisons and eight-owner static consumers are separately qualified. Actual Worker selection requires the fresh eight-owner source-pair gate and preserves lock-after fresh reads; persisted Ack hash lookup remains a separate Rust path. Allocation/unwind/backtrace, arbitrary owner-construction/protection/release failures, service budget, cross-target, full-node integration, production activation and retirement are unaccepted. The additive v8 caller consumes the existing complete typed Ack vector in ordinary load_ack_records, preserving original record order, all seven fields, same-read failure ownership and the existing lookup gate. Its independent original read/projection/persisted resolver is lexically isolated from selected native callers. No native object or business kernel is added; whole source-pair runtime acceptance remains a fresh separate gate, and persisted reverse resolution/normalization remains original Rust.",
       "sources": [
         "hia/platform/worker_journal_ack_lookup_v2/emitter.hepta",
         "hia/platform/worker_journal_ack_lookup_v2/typed_emitter.hepta"
@@ -625,7 +625,17 @@
         "hia/platform/worker_ingress_consumer_v7/qualify.py",
         "hia/platform/worker_ingress_consumer_v7/transform.py",
         "hia/platform/worker_ingress_consumer_v7/worker.py",
-        "hia/tests/test_worker_ingress_consumer_v7.py"
+        "hia/tests/test_worker_ingress_consumer_v7.py",
+        "hia/platform/worker_ingress_consumer_v8/build.rs",
+        "hia/platform/worker_ingress_consumer_v8/contract.py",
+        "hia/platform/worker_ingress_consumer_v8/native.py",
+        "hia/platform/worker_ingress_consumer_v8/package.py",
+        "hia/platform/worker_ingress_consumer_v8/qualify.py",
+        "hia/platform/worker_ingress_consumer_v8/transform.py",
+        "hia/platform/worker_ingress_consumer_v8/worker.py",
+        "hia/platform/worker_journal_ack_records_v1/rust_boundary.rs",
+        "hia/platform/worker_journal_ack_records_v1/worker_adapter.rs",
+        "hia/tests/test_worker_ingress_consumer_v8.py"
       ]
     }
   ],
