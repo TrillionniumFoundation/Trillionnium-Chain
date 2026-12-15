@@ -14,6 +14,7 @@ import json
 import traceback
 
 from hia.platform.worker_private_consumer_v3_qualification import contract as c
+from hia.platform.worker_ingress_consumer_v6 import transform as retained_transform
 from hia.platform.worker_private_submission_static_v6 import package as frozen_package
 from . import native, transform
 
@@ -69,7 +70,7 @@ def source_domains(frozen):
             and all(identity(raw) == original[name] for name, raw in restored.items())
             and all(original[name] == frozen["sources"][name]
                     for name in transform.private.ORIGINALS)
-            and identity(restored[transform.previous.ADAPTER]) == transform.previous.ADAPTER_IDENTITY,
+            and identity(restored[retained_transform.ADAPTER]) == retained_transform.ADAPTER_IDENTITY,
             "Composed inverse did not recover all seven genuine original identities")
     require(not set(transform.ARTIFACT_NAMES) & (set(original) | set(effective)),
             "Generated artifacts cannot enter their own source identity domain")

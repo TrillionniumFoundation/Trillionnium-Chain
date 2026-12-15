@@ -5,11 +5,21 @@ import copy
 import unittest
 from unittest import mock
 
-from hia.platform.worker_ingress_consumer_v8 import contract as c, transform
+from hia.platform.worker_ingress_consumer_v8 import contract as c, package, transform
 from hia.tests.test_worker_ingress_consumer_v7 import native_metadata_fixture
 
 
 class CompleteAckSourceTests(unittest.TestCase):
+    def test_package_admits_actual_original_and_effective_source_domains(self):
+        original, effective, native = package.source_domains(package.c.manifest(transform.ROOT))
+        self.assertEqual(set(effective), set(transform.preview()))
+        self.assertEqual(len(effective), 22)
+        self.assertEqual(set(original) & set(effective), set(transform.ORIGINALS))
+        self.assertTrue(set(native) <= set(original))
+        restored = transform.inverse(transform.preview())
+        self.assertEqual({name: package.identity(raw) for name, raw in restored.items()},
+                         {name: original[name] for name in transform.ORIGINALS})
+
     def test_all_seven_originals_and_forty_changed_paths_are_reversible(self):
         original = transform.originals(transform.ROOT)
         before = transform.previous.preview()
