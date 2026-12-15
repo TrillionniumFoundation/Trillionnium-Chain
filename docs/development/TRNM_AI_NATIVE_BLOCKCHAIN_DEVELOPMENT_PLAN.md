@@ -1,3 +1,16 @@
+## 当前验收检查点 — SQLite 首事件系统 ABI 载体移除 C 编译依赖（2026-12-15）
+
+首批 owner 提交 `19e2d770576b0cd4fe9d9060b4a6493c88f92667` 已经由 HeptaRuntime 的 ProfHepta 账号正常推送，并由独立 GitHub ref／commit／tree 回读确认；tree 为 `440f9dbfd7adb6d48543ff84595f88cc25841f86`。本次在其上登记 [generation SQLite owner v6](../../hia/platform/generation_sqlite_owner_v6/README.md)，后附 1,588,900 字节旧计划完整保留。
+
+- **已关闭限定首 Event operation 的 C17 carrier 运行依赖。** v6 以审阅的 Linux x86-64 SysV ISA 和两个真实执行的 HIA emitter，替代 v5 carrier 的分配、擦除、完整 64 位 ABI 检查、initializer／owner／leaf 调度、真实连接与句柄传递、COMMIT-attempt 后不确定状态、provider reset／free 和最终 72 字节发布。五个已有 HIA journal 状态机完整复用。这里是手写 ISA 经源绑定 HIA 发射器生成原生对象；没有把常量对象发射器称为纯可移植 HIA 所有权实现，也没有给上游 HIA 增加通用 FFI 或跨目标承诺。SQLite 与 libc 仍是实际依赖，observed profile 的 observer 仅用于测试。
+- **四个真实正常实例已经通过。** Direct／Selfhost 各 plain／observed，均使用 fresh provider，真实 WAL、journal identity、Event／root、guard 和清理行为通过；原 Rust 四次 cold reopen 及四次 public Prepare replay→Begin→Bind 续写通过。原 Rust 继续操作证明互操作性，不能记成公共 make／Replay 已被原生替代。两份 observed stream 各有 128 次调用，与 v5 的固定轨迹逐字节相等。
+- **发射、链接和来源已逐项读回。** 两个新 HIA emitter 各九个函数，实际发射 4,656／4,888 字节对象，与独立 GNU as 对象相同；最终 carrier 完整指令字节及 20／22 个重定位目标已检查，五个复用状态机的机器字节等于 v5。59 对实际 source-before／source-after 相同，四份 build receipts、21 份原收据和 60 成员 native-emission 原包保留。正常结果 SHA256 为 `fabf6228a3b61b798f0b4484b4898c802b675777fad6ae4a3955828fe8d42c45`，见 [原始观察](../../hia/platform/generation_sqlite_owner_v6/observations/README.md)。
+
+[本批发布与源码控制记录](../../hia/qualification/owner-carriers-20261215/README.md) 同时保留首批提交的实际推送，以及该精确 `19e2d770` 上原 88 项 source controls 全通过、5,539 项来源前后不变的记录。此前 ready01 的 14 项空间配额错误仍为 FAIL，未改原 roster／检查；通过只改变测试临时目录。第三次环境恢复仍实际生成同 SHA 的 673,903 字节 E3；恢复不冒充完整冷工具链资格，也不把旧 source-control 运行归到后续提交。
+
+本次只追加一个 foundation、两个 standalone HIA 源，不改中央 components 和冻结 v1。实际库存为 **558 kernels、202 native foundations、1022 HIA source files**；26 原 Rust 包全部保留、0 退役。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。现有 journal 继续写入的 C carrier、完整 public readback／make／Replay、外部 owner callbacks／claims、recovery authority、全容量／资源失败域、原服务预算、跨目标和 Node 接入仍须逐项完成。当前 PQ 缓存 C 桥移除继续单独取得两个后端的完整原始记录后再登记。此段只更新唯一 plan blob pin，其余 corpus pins 与历史字节保持不变。
+
+
 ## 当前验收检查点 — PQ 缓存所有权、SQLite 首次持久化与完整 Worker v9（2026-12-15）
 
 本次从固定 producer `d7624f818394c5d365f5d610dbd125396aa3cf7d` 增加两个实际 native owner，补全原 crate unsigned 正常差分，并独立读回既有 CI 的完整 Worker v9。各次运行分别绑定真实源码与产物；新发布提交不替历史运行取得新源码资格。后附 1,582,897 字节原计划完整保留。

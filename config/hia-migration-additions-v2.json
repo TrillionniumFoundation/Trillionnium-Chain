@@ -762,6 +762,30 @@
         "hia/platform/generation_sqlite_owner_v5/qualify.py",
         "hia/tests/test_settlement_generation_sqlite_owner_v5.py"
       ]
+    },
+    {
+      "id": "platform/generation-sqlite-owner-v6",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive system-ABI owner replaces all runtime responsibilities of the frozen v5 C17 carrier with an actual HIA-emitted native object. Reviewable authored x86-64 ISA preserves exact private allocation/erase, full-width ABI checks, bounded initializer/owner/leaf continuations, actual held-handle transport, the initializer COMMIT-attempt uncertainty boundary, provider reset/free, and publication ordering. Independent assembler objects equal actual Direct and pinned Selfhost HIA emission. Final carrier text and every private/libc relocation target are read back; all five unchanged journal state-machine instruction hashes equal the exact retained v5 baseline, and the unchanged strict provider reader verifies final SQLite targets. Four fresh normal invocations with a freshly built provider pass actual WAL/identity/head checks, unchanged original Rust cold reopen and public Prepare replay/Begin/Bind continuation; both actual observed 128-call streams equal the retained v5 traces. This closes the runtime C17 carrier dependency for this bounded operation, while SQLite/libc remain required. Public make/Replay migration, external owner callbacks, recovery authority, full capacities, allocation/panic equivalence, full failure/interruption and power-loss qualification, service budgets, cross-target execution, Node integration, production activation and Rust retirement remain open.",
+      "sources": [
+        "hia/platform/generation_sqlite_owner_v6/carrier_emitter.hepta",
+        "hia/platform/generation_sqlite_owner_v6/carrier_observed_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_owner_v6/api.h",
+        "hia/platform/generation_sqlite_owner_v6/carrier_linux_x64.S",
+        "hia/platform/generation_sqlite_owner_v6/authoring/generate_carrier.py",
+        "hia/platform/generation_sqlite_owner_v6/binding.json",
+        "hia/platform/generation_sqlite_owner_v6/binding.py",
+        "hia/platform/generation_sqlite_owner_v6/build.py",
+        "hia/platform/generation_sqlite_owner_v6/emission.py",
+        "hia/platform/generation_sqlite_owner_v6/emit_host.py",
+        "hia/platform/generation_sqlite_owner_v6/link_readback.py",
+        "hia/platform/generation_sqlite_owner_v6/fixture_host.py",
+        "hia/platform/generation_sqlite_owner_v6/qualify.py",
+        "hia/tests/test_settlement_generation_sqlite_owner_v6.py"
+      ]
     }
   ],
   "whole_chain_native": false,

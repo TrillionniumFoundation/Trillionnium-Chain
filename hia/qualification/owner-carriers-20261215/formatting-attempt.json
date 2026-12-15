@@ -1,0 +1,13 @@
+{
+  "schema": "trnm.source-preparation-attempt.v1",
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exit_code": 2,
+  "stdout": "hia/qualification/owner-carriers-20261215/README.md:24: new blank line at EOF.\nhia/qualification/owner-carriers-20261215/publication-19e2d770-push.stderr:1: trailing whitespace.\n+remote: \nhia/qualification/owner-carriers-20261215/publication-19e2d770-push.stderr:2: trailing whitespace.\n+remote: GitHub found 48 vulnerabilities on TrillionniumFoundation/Trillionnium-Chain's default branch (4 high, 11 moderate, 33 low). To find out more, visit:        \nhia/qualification/owner-carriers-20261215/publication-19e2d770-push.stderr:3: trailing whitespace.\n+remote:      https://github.com/TrillionniumFoundation/Trillionnium-Chain/security/dependabot        \nhia/qualification/owner-carriers-20261215/publication-19e2d770-push.stderr:4: trailing whitespace.\n+remote: \n",
+  "stderr": "",
+  "resolution": "Remove excess authored README EOF blank line; archive transport stderr byte-for-byte as xz rather than edit its original whitespace."
+}
