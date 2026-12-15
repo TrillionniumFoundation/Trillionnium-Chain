@@ -1,0 +1,36 @@
+{
+  "schema": "trnm.generation-witness-binding-foundation-roster-correction.v15",
+  "status": "INVENTORY_PASS",
+  "source_root": "/tmp/c010-v15-integrated-source",
+  "only_changed_files": {
+    "config/hia-migration-additions-v2.json": {
+      "before": {
+        "bytes": 84691,
+        "sha256": "a757b4a4193efa23f9edd30642f30138492230bbea62492391d01aa1af74ca6d"
+      },
+      "after": {
+        "bytes": 84631,
+        "sha256": "8257f1f70faa6bc8edbe5069b959640e231fe347425f3d07f5d422909413eda0"
+      }
+    },
+    "hia/platform/generation_witness_binding_v15/foundation-fragment.json": {
+      "before": {
+        "bytes": 1668,
+        "sha256": "aa2dcfb3774855a94c53a15b57982e97269f88afe16584412b581b10b7cc24c2"
+      },
+      "after": {
+        "bytes": 1612,
+        "sha256": "15ba04ec88e691a3923724fa9e54fffe74c46170341628b753c77876823c7c26"
+      }
+    }
+  },
+  "actual_unchanged_original_source_inventory": [
+    558,
+    212,
+    1045
+  ],
+  "ci_driver_still_explicitly_bound": true,
+  "native_hia_and_original_oracle_unchanged": true,
+  "prior_native_run_preserved_as_pre_correction_metadata": true,
+  "fresh_final_exact_head_ci_required": true
+}

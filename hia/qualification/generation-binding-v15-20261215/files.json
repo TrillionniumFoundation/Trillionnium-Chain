@@ -1,0 +1,42 @@
+{
+  "schema": "trnm.generation-binding-evidence.v15",
+  "files": {
+    "README.md": {
+      "bytes": 4883,
+      "sha256": "a164dd5d6c3fcd4424b0979cb3021bed4dc6d37575d0e72d408e243cd0d1dc86"
+    },
+    "foundation-roster-correction.json": {
+      "bytes": 1162,
+      "sha256": "e8e5cc72e3577d150bb2c67bdba52f2b8b7186740fb3402b5f980f04e07eac39"
+    },
+    "source-controls-final.json.xz": {
+      "bytes": 250904,
+      "sha256": "c388fa0df0980a105547089aa7310d8802951dae0b0f3f3188ff0cf7791dc6f3"
+    },
+    "source-controls-final.log": {
+      "bytes": 17127,
+      "sha256": "6acaebe2ed305c084f2e0d301e85c8b10db45ecf05d819004b4bf9cac9cf6cc3"
+    },
+    "source-controls-preroster.json.xz": {
+      "bytes": 250768,
+      "sha256": "472c3a1574f8c22326221f1d4888b6661ff406da50c8757b8931564e2e49a550"
+    },
+    "source-controls-preroster.log": {
+      "bytes": 17127,
+      "sha256": "dd420cbfe7e850a17c18b77d513cc8184550484684c6e592bf9ca11decfff9ab"
+    },
+    "v15-draft-receipts.tar.xz": {
+      "bytes": 372620,
+      "sha256": "e4fbb25b512a21add1851fede963a5d23485cde8ce42e6a13ad950e40eea70c4"
+    },
+    "v15-integrated-receipts.tar.xz": {
+      "bytes": 857192,
+      "sha256": "fb6e66ae2d9af50b484e559efc2f8e0e821e85503fd92844739596fdcc05ccfa"
+    }
+  },
+  "native_run_uses_precorrection_metadata": true,
+  "final_source_controls": "PASS",
+  "final_exact_head_native_ci_required": true,
+  "whole_chain_native": false,
+  "production_activation": false
+}

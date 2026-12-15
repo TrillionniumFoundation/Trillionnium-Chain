@@ -1,3 +1,69 @@
+## 2026-12-15 — Native generation binding v15 and complete exact-source CI results
+
+The published predecessor is `39952e27fe0e78d58ce1016eff0feb172a2d35c5`.
+The additive v15 primitive constructs the original 4,071-byte generation binding,
+computes its full SHA-512 identity and two domain-separated SHA-256 key IDs in
+actual HIA, preserves strict ML-DSA-65 SPKI admission and original validation
+order, and compares the writer pin with the actual signing-owner public key ID.
+Its one new HIA source uses existing native hash primitives and repository
+build tooling; original Rust implementations and v11/v13/v14 owners stay intact.
+
+The integrated standalone regression passed under ai395 Runtime job
+`1a27a9abe9a-10ced-1dfd4` in 62.908 seconds. It used genuine 7cc6ca99 plus the
+seventeen production files and additive manifests. Both native images and the
+actual original Node/oracle were freshly built. Twenty-seven original cases
+were compared with 54 actual native calls, including 46 binding calls and eight
+writer-pin calls. Eight original admitted bindings were registered with real
+DurableWitness, and canonical bytes came from those SQLite rows. Four original
+writer-pin cases used actual owned WitnessClient constructors. Native results
+preceded original acceptance observations; complete output bytes and guards
+were compared. The earlier draft result remains provenance, not an input to
+acceptance. The new public workflow binds a fresh gate to its triggering commit.
+
+Full constructor ownership and authentication, independent authority pins,
+crypto custody and transport remain explicit boundaries. This semantic primitive
+is not itself an authenticated opaque client. No old domain or schema changes.
+The initial integrated setup failure occurred before building because a genuine
+thin Git bundle needed one absent historical blob; that exact cloud Git object
+was restored through a new read-only alternate. Original bundles, failure and
+success are retained separately in the v15 qualification evidence.
+
+Three complete public CI observations are now independently verified in
+[the original CI evidence](../../hia/qualification/full-ci-20261215/README.md).
+On exact 7cc6ca99, run 49585018312 passed the full Worker source pair: 400
+reference and 468 native-selected candidate tests, with all original formatting,
+strict all-target Clippy, three complete native ELF inspections and 31 source
+intervals. The candidate is the real generated child 2358ef4c; acceptance of
+that composition does not install it as the published whole Worker. The same
+run passed the full unsigned profile: 55 original tests, actual zero-doctest
+invocation and twelve normal comparisons (Selfhost twelve; Direct five, with
+seven outside its retained 1 MiB guard).
+
+On exact 39952e27, run 49586880189 passed native readback/Current composition:
+14 native calls, 28 closed snapshots, 56 readback and 126 Current HIA stages,
+112 physical effects and 56 clocks. The original seven cases and nine fields
+matched, with unchanged 250 ms deadline. Independent audit checked every
+indexed artifact member, all 10,053 actual producer files against Git identities,
+1,950 normal source records and 686 raw/state pairs. The earlier 7cc native CI
+failed the original detached-branch preflight; its failure remains separate.
+The 39952e27 workflow fix preserves the exact commit/tree and clean source
+while selecting the required local branch. No original guard was weakened.
+
+The inventory is now 558 kernels, 212 native foundations and 696 include
+mappings. All old 695 include mappings and 211 foundation records are preserved.
+All 26 original Rust packages remain, with two migration auxiliaries and zero
+retirements. System I/O, persistent Node, cryptography, Node integration, service
+budget, cross-target behavior, model loop, consensus research and retirement
+remain open. After the native pass, original inventory admission found one new
+foundation test path outside its retained `hia/` boundary. Only that roster path
+and its matching additions entry were removed; the CI driver remains explicitly
+bound and executed. All other 1,931 native-run inputs are unchanged. The native
+receipt keeps its pre-correction metadata identity, and final exact-head CI is
+required. The actual full inventory now admits 558 kernels, 212 foundations and
+1,045 HIA sources. The prior plan is preserved below.
+
+---
+
 ## 2026-12-15 — Native readback/Current composition v14 and exact Worker inspection domain
 
 The published predecessor is `ca487b195366da2b2aa3fb4f399dd6466783ee2a`.

@@ -122,8 +122,16 @@ a separate central integration step.
 
 ## Scope
 
-This profile is a source-only implementation until a clean exact producer is
-committed and the complete gate actually runs. A source review or successful
-syntax check is not native qualification. It does not claim that the whole
-Worker or whole chain has moved to HIA, retire Rust packages, activate a
-production profile, expand service budgets or qualify a new runtime ABI.
+The complete original two-phase gate passed on exact producer
+`7cc6ca99a3a15c457722d7d09e6ad77621267e02` in public CI run `49585018312`:
+400 reference tests and 468 selected-candidate tests, both unfiltered,
+with formatting, strict all-target Clippy and all three native ELF inspections.
+The unchanged inspector ran in the genuine donor; the candidate retained its
+actual current graph and source bytes. The
+[original results and independent readback](../../qualification/full-ci-20261215/README.md)
+record the generated child, complete source intervals and raw logs.
+
+That acceptance belongs to the exact producer and its generated candidate.
+Later changes require their own fresh gate. This source-pair profile does not
+move the whole Worker or chain to HIA, retire Rust packages, activate production,
+expand service budgets or qualify a new runtime ABI.

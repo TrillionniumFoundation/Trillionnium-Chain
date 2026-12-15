@@ -1019,6 +1019,29 @@
         "hia/tests/rust_generation_sqlite_readback_native_current_v14_reference.rs",
         "hia/tests/test_settlement_generation_sqlite_readback_native_current_v14.py"
       ]
+    },
+    {
+      "id": "service-settlement/generation-witness-binding-v15",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Canonical generation_v3 binding and writer-pin equality in actual HIA. The normal gate freshly emits both backends, executes 27 cases per backend before the actual original Rust constructor oracle, compares complete 8192-byte outputs and reads canonical bytes from real DurableWitness SQLite registration. The original verifier expansion, signing-key custody, independent authority pins and transport owners remain retained boundaries. This component does not qualify an opaque constructor, production integration, all input domains or whole-chain retirement.",
+      "sources": [
+        "hia/platform/generation_witness_binding_v15/owner.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_witness_binding_v15/api.h",
+        "hia/platform/generation_witness_binding_v15/authoring/binding.dsl.py",
+        "hia/platform/generation_witness_binding_v15/authoring/generate_owner.py",
+        "hia/platform/generation_witness_binding_v15/binding.py",
+        "hia/platform/generation_witness_binding_v15/build.py",
+        "hia/platform/generation_witness_binding_v15/component-fragment.json",
+        "hia/platform/generation_witness_binding_v15/contract.json",
+        "hia/platform/generation_witness_binding_v15/frozen-inputs.json",
+        "hia/platform/generation_witness_binding_v15/native_host.py",
+        "hia/platform/generation_witness_binding_v15/qualify.py",
+        "hia/tests/rust_generation_witness_binding_v15_reference.rs",
+        "hia/tests/test_settlement_generation_witness_binding_v15.py"
+      ]
     }
   ],
   "whole_chain_native": false,

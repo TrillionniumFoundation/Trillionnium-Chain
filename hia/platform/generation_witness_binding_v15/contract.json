@@ -1,0 +1,49 @@
+{
+  "binding_request": {
+    "context_64": 24,
+    "generation_be64": 16,
+    "opcode": 0,
+    "spki_bytes": 104,
+    "witness_length_le64": 88,
+    "writer_length_le64": 96
+  },
+  "canonical_bytes": 4071,
+  "independent_authority_pin_retained": true,
+  "native_constructor_authentication_retired": false,
+  "original_domain_bytes": 51,
+  "original_domain_hex": "54524e4d2f4d31322f66756c6c2d67656e65726174696f6e2d6566666563742d7769746e6573732f62696e64696e672f763300",
+  "output_bytes": 8192,
+  "production_activation": false,
+  "request_magic_hex": "4757423135563100",
+  "response": {
+    "binding_sha512_64": 24,
+    "canonical": 152,
+    "canonical_length_le64": 16,
+    "opcode_le64": 8,
+    "witness_id_32": 88,
+    "writer_id_32": 120
+  },
+  "response_magic_hex": "4757423135523100",
+  "schema": "trnm.generation-witness-binding-semantic-core.v15",
+  "scratch_bytes": 131328,
+  "source": "platform/generation_witness_binding_v15/owner.hepta",
+  "status": {
+    "abi_capacity": 109,
+    "context_or_generation": 101,
+    "identity_separation": 104,
+    "primitive": 106,
+    "success": 0,
+    "wire": 100,
+    "witness_der": 102,
+    "writer_der": 103,
+    "writer_pin": 105
+  },
+  "verifier_expansion_and_custody_retained": true,
+  "whole_chain_native": false,
+  "writer_pin_request": {
+    "bound_writer_id_32": 16,
+    "bytes": 80,
+    "custody_writer_id_32": 48,
+    "opcode": 1
+  }
+}
