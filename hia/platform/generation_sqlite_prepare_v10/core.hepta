@@ -1,0 +1,1497 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_prepare_make_v10
+fn f0(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf)
+  entry__sn:usize = buffer.len(entry__s)
+  entry__want:usize = const() {"value":327680}
+  entry__sok:bool = compare.eq(entry__sn,entry__want)
+  entry__wn:usize = buffer.len(entry__w)
+  entry__need:usize = const() {"value":4096}
+  entry__wok:bool = compare.ge(entry__wn,entry__need)
+  entry__good:bool = bool.and(entry__sok,entry__wok)
+  branch entry__good span(entry__r,entry__s,entry__w) short()
+block span(span__r:readbuf,span__s:mutbuf,span__w:mutbuf)
+  span__n:usize = buffer.len(span__r)
+  span__lo:usize = const() {"value":8}
+  span__hi:usize = const() {"value":1045240}
+  span__a:bool = compare.ge(span__n,span__lo)
+  span__b:bool = compare.le(span__n,span__hi)
+  span__valid:bool = bool.and(span__a,span__b)
+  branch span__valid capture(span__r,span__s,span__w,span__n) malformed(span__s)
+block capture(capture__r:readbuf,capture__s:mutbuf,capture__w:mutbuf,capture__n:usize)
+  capture__held:buffer,capture__made:bool = buffer.try_new(capture__n)
+  branch capture__made copy(capture__r,capture__s,capture__w,capture__n,capture__held) oom(capture__held,capture__s)
+block copy(copy__r:readbuf,copy__s:mutbuf,copy__w:mutbuf,copy__n:usize,copy__h:buffer)
+  copy__dst:mutbuf = borrow.mut(copy__h)
+  copy__z:usize = const() {"value":0}
+  _ = buffer.copy_range(copy__dst,copy__r,copy__z,copy__z,copy__n)
+  _ = loan.end(copy__dst)
+  copy__src:readbuf = borrow.read(copy__h)
+  copy__code:u32 = call(copy__src,copy__s,copy__w) {"function":"gp10_dispatch"}
+  _ = loan.end(copy__src)
+  _ = owner.drop(copy__h)
+  copy__zero:u32 = const() {"value":0}
+  copy__waiting:u32 = const() {"value":198}
+  copy__done:bool = compare.eq(copy__code,copy__zero)
+  copy__pending:bool = compare.eq(copy__code,copy__waiting)
+  copy__allowed:bool = bool.or(copy__done,copy__pending)
+  branch copy__allowed result(copy__code) seal(copy__s,copy__code)
+block seal(seal__s:mutbuf,seal__c:u32)
+  seal__status:u32 = call(seal__s,seal__c) {"function":"gp10_refuse"}
+  ret(seal__status)
+block oom(oom__h:buffer,oom__s:mutbuf)
+  _ = owner.drop(oom__h)
+  oom__code:u32 = const() {"value":104}
+  jump seal(oom__s,oom__code)
+block malformed(malformed__s:mutbuf)
+  malformed__code:u32 = const() {"value":100}
+  jump seal(malformed__s,malformed__code)
+block short()
+  short__code:u32 = const() {"value":102}
+  ret(short__code)
+block result(result__c:u32)
+  ret(result__c)
+end
+
+fn gp10_dispatch(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf)
+  entry__z:u64 = const() {"value":0}
+  entry__ph:u64 = call(entry__s,entry__z) {"function":"cp_get"}
+  entry__fresh:bool = compare.eq(entry__ph,entry__z)
+  branch entry__fresh begin(entry__r,entry__s,entry__w) clock_phase(entry__r,entry__s,entry__w,entry__ph)
+block begin(begin__r:readbuf,begin__s:mutbuf,begin__w:mutbuf)
+  begin__code:u32 = call(begin__r,begin__s,begin__w) {"function":"gp10_begin"}
+  ret(begin__code)
+block clock_phase(clock_phase__r:readbuf,clock_phase__s:mutbuf,clock_phase__w:mutbuf,clock_phase__p:u64)
+  clock_phase__one:u64 = const() {"value":1}
+  clock_phase__matches:bool = compare.eq(clock_phase__p,clock_phase__one)
+  branch clock_phase__matches clock_response(clock_phase__r,clock_phase__s) funding_phase(clock_phase__r,clock_phase__s,clock_phase__w,clock_phase__p)
+block clock_response(clock_response__r:readbuf,clock_response__s:mutbuf)
+  clock_response__code:u32 = call(clock_response__r,clock_response__s) {"function":"gp10_clock"}
+  ret(clock_response__code)
+block funding_phase(funding_phase__r:readbuf,funding_phase__s:mutbuf,funding_phase__w:mutbuf,funding_phase__p:u64)
+  funding_phase__two:u64 = const() {"value":2}
+  funding_phase__matches:bool = compare.eq(funding_phase__p,funding_phase__two)
+  branch funding_phase__matches funding_response(funding_phase__r,funding_phase__s,funding_phase__w) claim_phase(funding_phase__r,funding_phase__s,funding_phase__w,funding_phase__p)
+block funding_response(funding_response__r:readbuf,funding_response__s:mutbuf,funding_response__w:mutbuf)
+  funding_response__code:u32 = call(funding_response__r,funding_response__s,funding_response__w) {"function":"gp10_funding"}
+  ret(funding_response__code)
+block claim_phase(claim_phase__r:readbuf,claim_phase__s:mutbuf,claim_phase__w:mutbuf,claim_phase__p:u64)
+  claim_phase__three:u64 = const() {"value":3}
+  claim_phase__matches:bool = compare.eq(claim_phase__p,claim_phase__three)
+  branch claim_phase__matches claim_response(claim_phase__r,claim_phase__s,claim_phase__w) bad()
+block claim_response(claim_response__r:readbuf,claim_response__s:mutbuf,claim_response__w:mutbuf)
+  claim_response__code:u32 = call(claim_response__r,claim_response__s,claim_response__w) {"function":"gp10_claimed"}
+  ret(claim_response__code)
+block bad()
+  bad__code:u32 = const() {"value":100}
+  ret(bad__code)
+end
+
+fn gp10_begin(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf)
+  entry__code:u32,entry__snap:u64,entry__limit:u64 = call(entry__r) {"function":"gp10_shape"}
+  entry__z:u32 = const() {"value":0}
+  entry__good:bool = compare.eq(entry__code,entry__z)
+  branch entry__good statement(entry__r,entry__s,entry__w,entry__snap,entry__limit) result(entry__code)
+block statement(statement__r:readbuf,statement__s:mutbuf,statement__w:mutbuf,statement__n:u64,statement__l:u64)
+  statement__code:u32 = call(statement__r,statement__s) {"function":"gp10_statement"}
+  statement__z:u32 = const() {"value":0}
+  statement__good:bool = compare.eq(statement__code,statement__z)
+  branch statement__good identity(statement__r,statement__s,statement__w,statement__n,statement__l) result(statement__code)
+block identity(identity__r:readbuf,identity__s:mutbuf,identity__w:mutbuf,identity__n:u64,identity__l:u64)
+  identity__code:u32 = call(identity__s,identity__w) {"function":"gp10_identity"}
+  identity__z:u32 = const() {"value":0}
+  identity__good:bool = compare.eq(identity__code,identity__z)
+  branch identity__good history(identity__r,identity__s,identity__w,identity__n,identity__l) result(identity__code)
+block history(history__r:readbuf,history__s:mutbuf,history__w:mutbuf,history__n:u64,history__l:u64)
+  history__code:u32 = call(history__r,history__s,history__w,history__n,history__l) {"function":"gp10_history"}
+  ret(history__code)
+block result(result__c:u32)
+  ret(result__c)
+end
+
+fn gp10_shape(entry__r:readbuf) -> (u32,u64,u64) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf)
+  entry__n:usize = buffer.len(entry__r)
+  entry__lower:usize = const() {"value":932}
+  entry__enough:bool = compare.ge(entry__n,entry__lower)
+  branch entry__enough header(entry__r,entry__n) bad()
+block header(header__r:readbuf,header__n:usize)
+  header__at0:usize = const() {"value":0}
+  header__magic:u64 = call(header__r,header__at0) {"function":"gev2_read_u32"}
+  header__wanted:u64 = const() {"value":808538183}
+  header__good_magic:bool = compare.eq(header__magic,header__wanted)
+  header__at4:usize = const() {"value":4}
+  header__version:u64 = call(header__r,header__at4) {"function":"gev2_read_u32"}
+  header__one:u64 = const() {"value":1}
+  header__good_version:bool = compare.eq(header__version,header__one)
+  header__at140:usize = const() {"value":140}
+  header__reserved:u64 = call(header__r,header__at140) {"function":"gev2_read_u32"}
+  header__z:u64 = const() {"value":0}
+  header__clear:bool = compare.eq(header__reserved,header__z)
+  header__pair:bool = bool.and(header__good_magic,header__good_version)
+  header__all:bool = bool.and(header__pair,header__clear)
+  branch header__all bounds(header__r,header__n) bad()
+block bounds(bounds__r:readbuf,bounds__n:usize)
+  bounds__lat:usize = const() {"value":136}
+  bounds__limit:u64 = call(bounds__r,bounds__lat) {"function":"gev2_read_u32"}
+  bounds__one:u64 = const() {"value":1}
+  bounds__maximum:u64 = const() {"value":4096}
+  bounds__low:bool = compare.ge(bounds__limit,bounds__one)
+  bounds__high:bool = compare.le(bounds__limit,bounds__maximum)
+  bounds__bounded:bool = bool.and(bounds__low,bounds__high)
+  bounds__nat:u64 = const() {"value":752}
+  bounds__snap:u64 = call(bounds__r,bounds__nat) {"function":"tr_read"}
+  bounds__min_snap:u64 = const() {"value":172}
+  bounds__max_snap:u64 = const() {"value":1044480}
+  bounds__a:bool = compare.ge(bounds__snap,bounds__min_snap)
+  bounds__b:bool = compare.le(bounds__snap,bounds__max_snap)
+  bounds__shape:bool = bool.and(bounds__a,bounds__b)
+  bounds__base:u64 = const() {"value":760}
+  bounds__total:u64 = int.add.wrap(bounds__base,bounds__snap)
+  bounds__actual:u64 = int.cast(bounds__n) {"mode":"wrap"}
+  bounds__exact:bool = compare.eq(bounds__total,bounds__actual)
+  bounds__pair:bool = bool.and(bounds__bounded,bounds__shape)
+  bounds__all:bool = bool.and(bounds__pair,bounds__exact)
+  branch bounds__all good(bounds__snap,bounds__limit) bad()
+block good(good__n:u64,good__l:u64)
+  good__z:u32 = const() {"value":0}
+  ret(good__z,good__n,good__l)
+block bad()
+  bad__c:u32 = const() {"value":100}
+  bad__z:u64 = const() {"value":0}
+  ret(bad__c,bad__z,bad__z)
+end
+
+fn gp10_statement(entry__r:readbuf,entry__s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf)
+  entry__lane_at:u64 = const() {"value":144}
+  entry__lane:u64 = call(entry__r,entry__lane_at) {"function":"tr_read"}
+  entry__z:u64 = const() {"value":0}
+  entry__full:bool = compare.eq(entry__lane,entry__z)
+  branch entry__full copy(entry__r,entry__s) bad()
+block copy(copy__r:readbuf,copy__s:mutbuf)
+  copy__journal_src:u64 = const() {"value":8}
+  copy__journal_dst:u64 = const() {"value":112}
+  copy__hash_n:u64 = const() {"value":32}
+  copy___a:u64 = call(copy__r,copy__journal_src,copy__s,copy__journal_dst,copy__hash_n) {"function":"cp_copy"}
+  copy__cfg_src:u64 = const() {"value":40}
+  copy__cfg_dst:u64 = const() {"value":144}
+  copy__cfg_n:u64 = const() {"value":100}
+  copy___b:u64 = call(copy__r,copy__cfg_src,copy__s,copy__cfg_dst,copy__cfg_n) {"function":"cp_copy"}
+  copy__lane_dst:usize = const() {"value":256}
+  copy__zero:u8 = const() {"value":0}
+  _ = buffer.store(copy__s,copy__lane_dst,copy__zero)
+  copy__hash_src:u64 = const() {"value":152}
+  copy__hash_dst:u64 = const() {"value":257}
+  copy__hashes:u64 = const() {"value":256}
+  copy___c:u64 = call(copy__r,copy__hash_src,copy__s,copy__hash_dst,copy__hashes) {"function":"cp_copy"}
+  copy__i:u64 = const() {"value":0}
+  jump images(copy__r,copy__s,copy__i)
+block images(images__r:readbuf,images__s:mutbuf,images__i:u64)
+  images__count:u64 = const() {"value":8}
+  images__done:bool = compare.eq(images__i,images__count)
+  branch images__done tail(images__r,images__s) image_word(images__r,images__s,images__i)
+block image_word(image_word__r:readbuf,image_word__s:mutbuf,image_word__i:u64)
+  image_word__width:u64 = const() {"value":8}
+  image_word__from_base:u64 = const() {"value":408}
+  image_word__offset:u64 = int.mul.wrap(image_word__i,image_word__width)
+  image_word__from:u64 = int.add.wrap(image_word__from_base,image_word__offset)
+  image_word__value:u64 = call(image_word__r,image_word__from) {"function":"tr_read"}
+  image_word__max:u64 = const() {"value":4294967295}
+  image_word__bounded:bool = compare.le(image_word__value,image_word__max)
+  branch image_word__bounded image_write(image_word__r,image_word__s,image_word__i,image_word__value) bad()
+block image_write(image_write__r:readbuf,image_write__s:mutbuf,image_write__i:u64,image_write__v:u64)
+  image_write__width:u64 = const() {"value":4}
+  image_write__base:u64 = const() {"value":513}
+  image_write__offset:u64 = int.mul.wrap(image_write__i,image_write__width)
+  image_write__into:u64 = int.add.wrap(image_write__base,image_write__offset)
+  _ = call(image_write__s,image_write__into,image_write__v) {"function":"gpo_put32"}
+  image_write__one:u64 = const() {"value":1}
+  image_write__ahead:u64 = int.add.wrap(image_write__i,image_write__one)
+  jump images(image_write__r,image_write__s,image_write__ahead)
+block tail(tail__r:readbuf,tail__s:mutbuf)
+  tail__from:u64 = const() {"value":472}
+  tail__into:u64 = const() {"value":545}
+  tail__width:u64 = const() {"value":280}
+  tail___tail:u64 = call(tail__r,tail__from,tail__s,tail__into,tail__width) {"function":"cp_copy"}
+  tail__winner_at:u64 = const() {"value":673}
+  tail__winner:u64 = call(tail__s,tail__winner_at) {"function":"cp_get"}
+  tail__deadline_at:u64 = const() {"value":681}
+  tail__deadline:u64 = call(tail__s,tail__deadline_at) {"function":"cp_get"}
+  tail__chain_at:u64 = const() {"value":689}
+  tail__chain:u64 = call(tail__s,tail__chain_at) {"function":"cp_get"}
+  tail__z:u64 = const() {"value":0}
+  tail__ordered:bool = compare.lt(tail__winner,tail__deadline)
+  tail__chain_set:bool = compare.gt(tail__chain,tail__z)
+  tail__clock_at:u64 = const() {"value":641}
+  tail__clock_set:bool = call(tail__s,tail__clock_at) {"function":"gp10_nonzero"}
+  tail__source_at:u64 = const() {"value":609}
+  tail__source_set:bool = call(tail__s,tail__source_at) {"function":"gp10_nonzero"}
+  tail__op_at:u64 = const() {"value":729}
+  tail__op_set:bool = call(tail__s,tail__op_at) {"function":"gp10_nonzero"}
+  tail__req_at:u64 = const() {"value":761}
+  tail__req_set:bool = call(tail__s,tail__req_at) {"function":"gp10_nonzero"}
+  tail__resources_at:u64 = const() {"value":793}
+  tail__resources_set:bool = call(tail__s,tail__resources_at) {"function":"gp10_nonzero"}
+  tail__a:bool = bool.and(tail__ordered,tail__chain_set)
+  tail__b:bool = bool.and(tail__clock_set,tail__source_set)
+  tail__c:bool = bool.and(tail__op_set,tail__req_set)
+  tail__d:bool = bool.and(tail__a,tail__b)
+  tail__e:bool = bool.and(tail__c,tail__resources_set)
+  tail__all:bool = bool.and(tail__d,tail__e)
+  branch tail__all good() bad()
+block good()
+  good__c:u32 = const() {"value":0}
+  ret(good__c)
+block bad()
+  bad__c:u32 = const() {"value":111}
+  ret(bad__c)
+end
+
+fn gp10_nonzero(entry__s:mutbuf,entry__at:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(entry__s:mutbuf,entry__at:u64)
+  entry__z:u64 = const() {"value":0}
+  jump words(entry__s,entry__at,entry__z,entry__z)
+block words(words__s:mutbuf,words__a:u64,words__i:u64,words__total:u64)
+  words__limit:u64 = const() {"value":32}
+  words__done:bool = compare.eq(words__i,words__limit)
+  branch words__done finish(words__total) word(words__s,words__a,words__i,words__total)
+block word(word__s:mutbuf,word__a:u64,word__i:u64,word__total:u64)
+  word__from:u64 = int.add.wrap(word__a,word__i)
+  word__v:u64 = call(word__s,word__from) {"function":"cp_get"}
+  word__next_total:u64 = bit.or(word__total,word__v)
+  word__step:u64 = const() {"value":8}
+  word__next_i:u64 = int.add.wrap(word__i,word__step)
+  jump words(word__s,word__a,word__next_i,word__next_total)
+block finish(finish__total:u64)
+  finish__z:u64 = const() {"value":0}
+  finish__set:bool = compare.ne(finish__total,finish__z)
+  ret(finish__set)
+end
+
+fn gp10_identity(entry__s:mutbuf,entry__w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__s:mutbuf,entry__w:mutbuf)
+  entry__size:usize = const() {"value":866}
+  entry__held:buffer,entry__made:bool = buffer.try_new(entry__size)
+  branch entry__made hash(entry__s,entry__w,entry__held) oom(entry__held)
+block hash(hash__s:mutbuf,hash__w:mutbuf,hash__h:buffer)
+  hash__event:mutbuf = borrow.mut(hash__h)
+  hash__from:u64 = const() {"value":256}
+  hash__into:u64 = const() {"value":217}
+  hash__n:u64 = const() {"value":569}
+  hash___copy:u64 = call(hash__s,hash__from,hash__event,hash__into,hash__n) {"function":"cp_wout"}
+  _ = loan.end(hash__event)
+  hash__input:readbuf = borrow.read(hash__h)
+  hash__correct:bool = call(hash__input,hash__w) {"function":"gev2_prepare_id"}
+  _ = loan.end(hash__input)
+  _ = owner.drop(hash__h)
+  branch hash__correct retain(hash__s,hash__w) bad()
+block retain(retain__s:mutbuf,retain__w:mutbuf)
+  retain__from:u64 = const() {"value":1168}
+  retain__into:u64 = const() {"value":32}
+  retain__n:u64 = const() {"value":32}
+  retain___id:u64 = call(retain__w,retain__from,retain__s,retain__into,retain__n) {"function":"cp_wout"}
+  retain__z:u32 = const() {"value":0}
+  ret(retain__z)
+block bad()
+  bad__c:u32 = const() {"value":103}
+  ret(bad__c)
+block oom(oom__h:buffer)
+  _ = owner.drop(oom__h)
+  oom__c:u32 = const() {"value":104}
+  ret(oom__c)
+end
+
+fn gp10_refuse(entry__s:mutbuf,entry__c:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__s:mutbuf,entry__c:u32)
+  entry__phase_at:u64 = const() {"value":0}
+  entry__sealed:u64 = const() {"value":15}
+  entry__action_at:u64 = const() {"value":8}
+  entry__request_at:u64 = const() {"value":16}
+  entry__public_at:u64 = const() {"value":24}
+  entry__z:u64 = const() {"value":0}
+  entry___a:u64 = call(entry__s,entry__phase_at,entry__sealed) {"function":"cp_put"}
+  entry___b:u64 = call(entry__s,entry__action_at,entry__z) {"function":"cp_put"}
+  entry___d:u64 = call(entry__s,entry__request_at,entry__z) {"function":"cp_put"}
+  entry___e:u64 = call(entry__s,entry__public_at,entry__z) {"function":"cp_put"}
+  ret(entry__c)
+end
+
+fn gp10_issue(entry__s:mutbuf,entry__p:u64,entry__a:u64,entry__n:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__s:mutbuf,entry__p:u64,entry__a:u64,entry__n:u64)
+  entry__phase_at:u64 = const() {"value":0}
+  entry__action_at:u64 = const() {"value":8}
+  entry__size_at:u64 = const() {"value":16}
+  entry__pub_at:u64 = const() {"value":24}
+  entry__z:u64 = const() {"value":0}
+  entry___p:u64 = call(entry__s,entry__phase_at,entry__p) {"function":"cp_put"}
+  entry___a:u64 = call(entry__s,entry__action_at,entry__a) {"function":"cp_put"}
+  entry___n:u64 = call(entry__s,entry__size_at,entry__n) {"function":"cp_put"}
+  entry___o:u64 = call(entry__s,entry__pub_at,entry__z) {"function":"cp_put"}
+  entry__pending:u32 = const() {"value":198}
+  ret(entry__pending)
+end
+
+fn gp10_history(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf,entry__n:u64,entry__l:u64) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf,entry__n:u64,entry__l:u64)
+  entry__header:u64 = const() {"value":172}
+  entry__total:u64 = int.add.wrap(entry__header,entry__n)
+  entry__size:usize = int.cast(entry__total) {"mode":"wrap"}
+  entry__grq:buffer,entry__made:bool = buffer.try_new(entry__size)
+  branch entry__made state(entry__r,entry__s,entry__w,entry__n,entry__l,entry__grq) request_oom(entry__grq)
+block state(state__r:readbuf,state__s:mutbuf,state__w:mutbuf,state__n:u64,state__l:u64,state__q:buffer)
+  state__size:usize = const() {"value":65536}
+  state__held:buffer,state__made:bool = buffer.try_new(state__size)
+  branch state__made maps(state__r,state__s,state__w,state__n,state__l,state__q,state__held) state_oom(state__q,state__held)
+block maps(maps__r:readbuf,maps__s:mutbuf,maps__w:mutbuf,maps__n:u64,maps__l:u64,maps__q:buffer,maps__h:buffer)
+  maps__first:u64 = const() {"value":256}
+  maps__stride:u64 = const() {"value":648}
+  maps__operation_size:u64 = const() {"value":131072}
+  maps__records:u64 = int.mul.wrap(maps__l,maps__stride)
+  maps__ops:u64 = int.add.wrap(maps__first,maps__records)
+  maps__total:u64 = int.add.wrap(maps__ops,maps__operation_size)
+  maps__size:usize = int.cast(maps__total) {"mode":"wrap"}
+  maps__map:buffer,maps__made:bool = buffer.try_new(maps__size)
+  branch maps__made frame(maps__r,maps__s,maps__w,maps__n,maps__l,maps__ops,maps__q,maps__h,maps__map) maps_oom(maps__q,maps__h,maps__map)
+block frame(frame__r:readbuf,frame__s:mutbuf,frame__w:mutbuf,frame__n:u64,frame__l:u64,frame__ops:u64,frame__q:buffer,frame__h:buffer,frame__m:buffer)
+  frame__out:mutbuf = borrow.mut(frame__q)
+  frame__z:u64 = const() {"value":0}
+  frame__magic:u64 = const() {"value":944853575}
+  _ = call(frame__out,frame__z,frame__magic) {"function":"gpo_put32"}
+  frame__from:u64 = const() {"value":8}
+  frame__into:u64 = const() {"value":4}
+  frame__width:u64 = const() {"value":132}
+  frame___pins:u64 = call(frame__r,frame__from,frame__out,frame__into,frame__width) {"function":"cp_copy"}
+  frame__id_from:u64 = const() {"value":32}
+  frame__id_into:u64 = const() {"value":136}
+  frame__hash_n:u64 = const() {"value":32}
+  frame___id:u64 = call(frame__s,frame__id_from,frame__out,frame__id_into,frame__hash_n) {"function":"cp_wout"}
+  frame__len_at:u64 = const() {"value":168}
+  _ = call(frame__out,frame__len_at,frame__n) {"function":"gpo_put32"}
+  frame__snap_from:u64 = const() {"value":760}
+  frame__snap_into:u64 = const() {"value":172}
+  frame___snap:u64 = call(frame__r,frame__snap_from,frame__out,frame__snap_into,frame__n) {"function":"cp_copy"}
+  _ = loan.end(frame__out)
+  frame__input:readbuf = borrow.read(frame__q)
+  frame__state_view:mutbuf = borrow.mut(frame__h)
+  frame__map_view:mutbuf = borrow.mut(frame__m)
+  frame__code:u32 = call(frame__input,frame__s,frame__w,frame__state_view,frame__map_view,frame__l,frame__ops) {"function":"gp10_fold"}
+  _ = loan.end(frame__map_view)
+  _ = loan.end(frame__state_view)
+  _ = loan.end(frame__input)
+  _ = owner.drop(frame__m)
+  _ = owner.drop(frame__h)
+  _ = owner.drop(frame__q)
+  ret(frame__code)
+block maps_oom(maps_oom__q:buffer,maps_oom__h:buffer,maps_oom__m:buffer)
+  _ = owner.drop(maps_oom__m)
+  _ = owner.drop(maps_oom__h)
+  _ = owner.drop(maps_oom__q)
+  maps_oom__code:u32 = const() {"value":104}
+  ret(maps_oom__code)
+block state_oom(state_oom__q:buffer,state_oom__h:buffer)
+  _ = owner.drop(state_oom__h)
+  _ = owner.drop(state_oom__q)
+  state_oom__code:u32 = const() {"value":104}
+  ret(state_oom__code)
+block request_oom(request_oom__q:buffer)
+  _ = owner.drop(request_oom__q)
+  request_oom__code:u32 = const() {"value":104}
+  ret(request_oom__code)
+end
+
+fn gp10_fold(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf,entry__h:mutbuf,entry__m:mutbuf,entry__l:u64,entry__ops:u64) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf,entry__h:mutbuf,entry__m:mutbuf,entry__l:u64,entry__ops:u64)
+  entry__code:u32,entry__limit:u64,entry__count:u64 = call(entry__r) {"function":"gr8_shape"}
+  entry__z:u32 = const() {"value":0}
+  entry__valid:bool = compare.eq(entry__code,entry__z)
+  entry__same_limit:bool = compare.eq(entry__l,entry__limit)
+  entry__all:bool = bool.and(entry__valid,entry__same_limit)
+  branch entry__all bind(entry__r,entry__s,entry__w,entry__h,entry__m,entry__l,entry__ops,entry__count) malformed()
+block bind(bind__r:readbuf,bind__s:mutbuf,bind__w:mutbuf,bind__h:mutbuf,bind__m:mutbuf,bind__l:u64,bind__ops:u64,bind__c:u64)
+  bind__from:u64 = const() {"value":4}
+  bind__into:u64 = const() {"value":516}
+  bind__n:u64 = const() {"value":132}
+  bind___pins:u64 = call(bind__r,bind__from,bind__h,bind__into,bind__n) {"function":"cp_copy"}
+  bind__limit_at:u64 = const() {"value":48}
+  bind___limit:u64 = call(bind__h,bind__limit_at,bind__l) {"function":"cp_put"}
+  bind__metadata:u64 = const() {"value":172}
+  bind__equal:bool = call(bind__r,bind__metadata,bind__h,bind__into,bind__n) {"function":"gpo_equal"}
+  branch bind__equal replay(bind__r,bind__s,bind__w,bind__h,bind__m,bind__ops,bind__c) malformed()
+block replay(replay__r:readbuf,replay__s:mutbuf,replay__w:mutbuf,replay__h:mutbuf,replay__m:mutbuf,replay__ops:u64,replay__c:u64)
+  replay__code:u32 = call(replay__r,replay__h,replay__m,replay__w,replay__c,replay__ops) {"function":"gr8_history_fold"}
+  replay__z:u32 = const() {"value":0}
+  replay__valid:bool = compare.eq(replay__code,replay__z)
+  branch replay__valid retained(replay__r,replay__s,replay__m) refused(replay__code)
+block retained(retained__r:readbuf,retained__s:mutbuf,retained__m:mutbuf)
+  retained__code:u32 = call(retained__r,retained__s,retained__m) {"function":"gp10_retained"}
+  ret(retained__code)
+block malformed()
+  malformed__code:u32 = const() {"value":100}
+  ret(malformed__code)
+block refused(refused__c:u32)
+  ret(refused__c)
+end
+
+fn gp10_retained(entry__r:readbuf,entry__s:mutbuf,entry__m:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__m:mutbuf)
+  entry__seq_src:u64 = const() {"value":304}
+  entry__seq_dst:u64 = const() {"value":72}
+  entry__word:u64 = const() {"value":8}
+  entry___seq:u64 = call(entry__r,entry__seq_src,entry__s,entry__seq_dst,entry__word) {"function":"cp_copy"}
+  entry__root_src:u64 = const() {"value":312}
+  entry__root_dst:u64 = const() {"value":80}
+  entry__hash_n:u64 = const() {"value":32}
+  entry___root:u64 = call(entry__r,entry__root_src,entry__s,entry__root_dst,entry__hash_n) {"function":"cp_copy"}
+  entry__count_src:u64 = const() {"value":0}
+  entry__count:u64 = call(entry__m,entry__count_src) {"function":"cp_get"}
+  entry__count_dst:u64 = const() {"value":1320}
+  entry___count:u64 = call(entry__s,entry__count_dst,entry__count) {"function":"cp_put"}
+  entry__prior_src:u64 = const() {"value":16}
+  entry__prior_dst:u64 = const() {"value":1136}
+  entry__one:u64 = const() {"value":1}
+  entry___prior:u64 = call(entry__m,entry__prior_src,entry__s,entry__prior_dst,entry__one) {"function":"cp_wout"}
+  entry__anchor_src:u64 = const() {"value":24}
+  entry__anchor_dst:u64 = const() {"value":1144}
+  entry__anchor_n:u64 = const() {"value":176}
+  entry___anchor:u64 = call(entry__m,entry__anchor_src,entry__s,entry__anchor_dst,entry__anchor_n) {"function":"cp_wout"}
+  entry__index:u64 = call(entry__r,entry__m) {"function":"gr8_find"}
+  entry__exists:bool = compare.lt(entry__index,entry__count)
+  branch entry__exists replay(entry__s,entry__m,entry__index) roster(entry__s,entry__m,entry__count,entry__count_src)
+block replay(replay__s:mutbuf,replay__m:mutbuf,replay__i:u64)
+  replay__stride:u64 = const() {"value":648}
+  replay__first_statement:u64 = const() {"value":288}
+  replay__offset:u64 = int.mul.wrap(replay__i,replay__stride)
+  replay__old:u64 = int.add.wrap(replay__first_statement,replay__offset)
+  replay__fresh:u64 = const() {"value":256}
+  replay__width:u64 = const() {"value":569}
+  replay__equal:bool = call(replay__s,replay__fresh,replay__m,replay__old,replay__width) {"function":"gp10_same"}
+  branch replay__equal replay_claim(replay__s) statement_replay()
+block replay_claim(replay_claim__s:mutbuf)
+  replay_claim__decision_at:u64 = const() {"value":64}
+  replay_claim__replay_value:u64 = const() {"value":0}
+  replay_claim___d:u64 = call(replay_claim__s,replay_claim__decision_at,replay_claim__replay_value) {"function":"cp_put"}
+  replay_claim__code:u32 = call(replay_claim__s) {"function":"gp10_claim_request"}
+  ret(replay_claim__code)
+block roster(roster__s:mutbuf,roster__m:mutbuf,roster__n:u64,roster__i:u64)
+  roster__done:bool = compare.eq(roster__i,roster__n)
+  branch roster__done clock_request(roster__s) roster_row(roster__s,roster__m,roster__n,roster__i)
+block roster_row(roster_row__s:mutbuf,roster_row__m:mutbuf,roster_row__n:u64,roster_row__i:u64)
+  roster_row__first:u64 = const() {"value":256}
+  roster_row__stride:u64 = const() {"value":648}
+  roster_row__source_offset:u64 = int.mul.wrap(roster_row__i,roster_row__stride)
+  roster_row__source:u64 = int.add.wrap(roster_row__first,roster_row__source_offset)
+  roster_row__dst_first:u64 = const() {"value":1536}
+  roster_row__row:u64 = const() {"value":64}
+  roster_row__dst_offset:u64 = int.mul.wrap(roster_row__i,roster_row__row)
+  roster_row__dst:u64 = int.add.wrap(roster_row__dst_first,roster_row__dst_offset)
+  roster_row__hash_n:u64 = const() {"value":32}
+  roster_row___id:u64 = call(roster_row__m,roster_row__source,roster_row__s,roster_row__dst,roster_row__hash_n) {"function":"cp_wout"}
+  roster_row__task_offset:u64 = const() {"value":33}
+  roster_row__task_from:u64 = int.add.wrap(roster_row__source,roster_row__task_offset)
+  roster_row__task_into:u64 = int.add.wrap(roster_row__dst,roster_row__hash_n)
+  roster_row___task:u64 = call(roster_row__m,roster_row__task_from,roster_row__s,roster_row__task_into,roster_row__hash_n) {"function":"cp_wout"}
+  roster_row__step:u64 = const() {"value":1}
+  roster_row__next_i:u64 = int.add.wrap(roster_row__i,roster_row__step)
+  jump roster(roster_row__s,roster_row__m,roster_row__n,roster_row__next_i)
+block clock_request(clock_request__s:mutbuf)
+  clock_request__decision_at:u64 = const() {"value":64}
+  clock_request__prepare:u64 = const() {"value":1}
+  clock_request___d:u64 = call(clock_request__s,clock_request__decision_at,clock_request__prepare) {"function":"cp_put"}
+  clock_request__empty:u64 = const() {"value":0}
+  clock_request__code:u32 = call(clock_request__s,clock_request__prepare,clock_request__prepare,clock_request__empty) {"function":"gp10_issue"}
+  ret(clock_request__code)
+block statement_replay()
+  statement_replay__code:u32 = const() {"value":114}
+  ret(statement_replay__code)
+end
+
+fn gp10_same(entry__a:mutbuf,entry__aa:u64,entry__b:mutbuf,entry__ba:u64,entry__n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(entry__a:mutbuf,entry__aa:u64,entry__b:mutbuf,entry__ba:u64,entry__n:u64)
+  entry__i:u64 = const() {"value":0}
+  jump scan(entry__a,entry__aa,entry__b,entry__ba,entry__n,entry__i)
+block scan(scan__a:mutbuf,scan__aa:u64,scan__b:mutbuf,scan__ba:u64,scan__n:u64,scan__i:u64)
+  scan__done:bool = compare.eq(scan__i,scan__n)
+  branch scan__done yes() pair(scan__a,scan__aa,scan__b,scan__ba,scan__n,scan__i)
+block pair(pair__a:mutbuf,pair__aa:u64,pair__b:mutbuf,pair__ba:u64,pair__n:u64,pair__i:u64)
+  pair__ax:u64 = int.add.wrap(pair__aa,pair__i)
+  pair__bx:u64 = int.add.wrap(pair__ba,pair__i)
+  pair__ap:usize = int.cast(pair__ax) {"mode":"wrap"}
+  pair__bp:usize = int.cast(pair__bx) {"mode":"wrap"}
+  pair__av:u8 = buffer.load(pair__a,pair__ap)
+  pair__bv:u8 = buffer.load(pair__b,pair__bp)
+  pair__equal:bool = compare.eq(pair__av,pair__bv)
+  pair__step:u64 = const() {"value":1}
+  pair__next_i:u64 = int.add.wrap(pair__i,pair__step)
+  branch pair__equal scan(pair__a,pair__aa,pair__b,pair__ba,pair__n,pair__next_i) no()
+block yes()
+  yes__v:bool = const() {"value":true}
+  ret(yes__v)
+block no()
+  no__v:bool = const() {"value":false}
+  ret(no__v)
+end
+
+fn gp10_claim_request(entry__s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__s:mutbuf)
+  entry__from:u64 = const() {"value":256}
+  entry__into:u64 = const() {"value":270336}
+  entry__statement_n:u64 = const() {"value":569}
+  entry___s:u64 = call(entry__s,entry__from,entry__into,entry__statement_n) {"function":"cp_wcopy"}
+  entry__journal_src:u64 = const() {"value":112}
+  entry__journal_dst:u64 = const() {"value":270905}
+  entry__hash_n:u64 = const() {"value":32}
+  entry___j:u64 = call(entry__s,entry__journal_src,entry__journal_dst,entry__hash_n) {"function":"cp_wcopy"}
+  entry__phase:u64 = const() {"value":3}
+  entry__width:u64 = const() {"value":601}
+  entry__code:u32 = call(entry__s,entry__phase,entry__phase,entry__width) {"function":"gp10_issue"}
+  ret(entry__code)
+end
+
+fn gp10_clock(entry__r:readbuf,entry__s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf)
+  entry__z:u64 = const() {"value":0}
+  entry__code:u64 = call(entry__r,entry__z) {"function":"tr_read"}
+  entry__accepted:bool = compare.eq(entry__code,entry__z)
+  branch entry__accepted shape(entry__r,entry__s) owner_error()
+block shape(shape__r:readbuf,shape__s:mutbuf)
+  shape__n:usize = buffer.len(shape__r)
+  shape__exact:usize = const() {"value":48}
+  shape__valid:bool = compare.eq(shape__n,shape__exact)
+  branch shape__valid domain(shape__r,shape__s) malformed()
+block domain(domain__r:readbuf,domain__s:mutbuf)
+  domain__from:u64 = const() {"value":8}
+  domain__into:u64 = const() {"value":641}
+  domain__n:u64 = const() {"value":32}
+  domain__equal:bool = call(domain__r,domain__from,domain__s,domain__into,domain__n) {"function":"gpo_equal"}
+  branch domain__equal time(domain__r,domain__s) clock_error()
+block time(time__r:readbuf,time__s:mutbuf)
+  time__now_at:u64 = const() {"value":40}
+  time__now:u64 = call(time__r,time__now_at) {"function":"tr_read"}
+  time__winner_at:u64 = const() {"value":673}
+  time__end_at:u64 = const() {"value":681}
+  time__winner:u64 = call(time__s,time__winner_at) {"function":"cp_get"}
+  time__deadline:u64 = call(time__s,time__end_at) {"function":"cp_get"}
+  time__after:bool = compare.ge(time__now,time__winner)
+  time__before:bool = compare.lt(time__now,time__deadline)
+  time__valid:bool = bool.and(time__after,time__before)
+  branch time__valid retain(time__r,time__s) clock_error()
+block retain(retain__r:readbuf,retain__s:mutbuf)
+  retain__from:u64 = const() {"value":8}
+  retain__into:u64 = const() {"value":840}
+  retain__n:u64 = const() {"value":40}
+  retain___clock:u64 = call(retain__r,retain__from,retain__s,retain__into,retain__n) {"function":"cp_copy"}
+  retain__tag_at:usize = const() {"value":270336}
+  retain__task:u8 = const() {"value":2}
+  _ = buffer.store(retain__s,retain__tag_at,retain__task)
+  retain__task_from:u64 = const() {"value":257}
+  retain__task_into:u64 = const() {"value":270337}
+  retain__hash_n:u64 = const() {"value":32}
+  retain___task:u64 = call(retain__s,retain__task_from,retain__task_into,retain__hash_n) {"function":"cp_wcopy"}
+  retain__phase:u64 = const() {"value":2}
+  retain__width:u64 = const() {"value":33}
+  retain__code:u32 = call(retain__s,retain__phase,retain__phase,retain__width) {"function":"gp10_issue"}
+  ret(retain__code)
+block owner_error()
+  owner_error__c:u32 = const() {"value":110}
+  ret(owner_error__c)
+block clock_error()
+  clock_error__c:u32 = const() {"value":112}
+  ret(clock_error__c)
+block malformed()
+  malformed__c:u32 = const() {"value":100}
+  ret(malformed__c)
+end
+
+fn gp10_funding(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf)
+  entry__z:u64 = const() {"value":0}
+  entry__status:u64 = call(entry__r,entry__z) {"function":"tr_read"}
+  entry__ok:bool = compare.eq(entry__status,entry__z)
+  branch entry__ok shape(entry__r,entry__s,entry__w) owner_error()
+block shape(shape__r:readbuf,shape__s:mutbuf,shape__w:mutbuf)
+  shape__n:usize = buffer.len(shape__r)
+  shape__lower:usize = const() {"value":227}
+  shape__upper:usize = const() {"value":16606}
+  shape__enough:bool = compare.ge(shape__n,shape__lower)
+  shape__bounded:bool = compare.le(shape__n,shape__upper)
+  shape__good:bool = bool.and(shape__enough,shape__bounded)
+  branch shape__good source(shape__r,shape__s,shape__w,shape__n) malformed()
+block source(source__r:readbuf,source__s:mutbuf,source__w:mutbuf,source__n:usize)
+  source__source_at:usize = const() {"value":184}
+  source__tag:u8 = buffer.load(source__r,source__source_at)
+  source__task_tag:u8 = const() {"value":2}
+  source__is_task:bool = compare.eq(source__tag,source__task_tag)
+  source__present_at:usize = const() {"value":217}
+  source__present:u8 = buffer.load(source__r,source__present_at)
+  source__one:u8 = const() {"value":1}
+  source__has_row:bool = compare.eq(source__present,source__one)
+  source__from:u64 = const() {"value":185}
+  source__into:u64 = const() {"value":257}
+  source__width:u64 = const() {"value":32}
+  source__same:bool = call(source__r,source__from,source__s,source__into,source__width) {"function":"gpo_equal"}
+  source__pair:bool = bool.and(source__is_task,source__has_row)
+  source__good:bool = bool.and(source__pair,source__same)
+  branch source__good extent(source__r,source__s,source__w,source__n) funding_error()
+block extent(extent__r:readbuf,extent__s:mutbuf,extent__w:mutbuf,extent__n:usize)
+  extent__len_at:usize = const() {"value":218}
+  extent__width:u64 = call(extent__r,extent__len_at) {"function":"gev2_read_u32"}
+  extent__base:u64 = const() {"value":222}
+  extent__last:u64 = int.add.wrap(extent__base,extent__width)
+  extent__actual:u64 = int.cast(extent__n) {"mode":"wrap"}
+  extent__exact:bool = compare.eq(extent__last,extent__actual)
+  extent__minimum:u64 = const() {"value":5}
+  extent__complete:bool = compare.ge(extent__width,extent__minimum)
+  extent__good:bool = bool.and(extent__exact,extent__complete)
+  branch extent__good fields(extent__r,extent__s,extent__w,extent__base,extent__last) malformed()
+block fields(fields__r:readbuf,fields__s:mutbuf,fields__w:mutbuf,fields__a:u64,fields__e:u64)
+  fields__code:u32 = call(fields__r,fields__s,fields__a,fields__e) {"function":"gp10_fields"}
+  fields__z:u32 = const() {"value":0}
+  fields__good:bool = compare.eq(fields__code,fields__z)
+  branch fields__good retain(fields__r,fields__s,fields__w) result(fields__code)
+block retain(retain__r:readbuf,retain__s:mutbuf,retain__w:mutbuf)
+  retain__from:u64 = const() {"value":8}
+  retain__into:u64 = const() {"value":880}
+  retain__n:u64 = const() {"value":176}
+  retain___anchor:u64 = call(retain__r,retain__from,retain__s,retain__into,retain__n) {"function":"cp_copy"}
+  retain__code:u32 = call(retain__s,retain__w) {"function":"gp10_validate_funding"}
+  ret(retain__code)
+block owner_error()
+  owner_error__c:u32 = const() {"value":110}
+  ret(owner_error__c)
+block funding_error()
+  funding_error__c:u32 = const() {"value":113}
+  ret(funding_error__c)
+block malformed()
+  malformed__c:u32 = const() {"value":100}
+  ret(malformed__c)
+block result(result__c:u32)
+  ret(result__c)
+end
+
+fn gp10_fields(entry__r:readbuf,entry__s:mutbuf,entry__a:u64,entry__e:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__a:u64,entry__e:u64)
+  entry__pos:usize = int.cast(entry__a) {"mode":"wrap"}
+  entry__root_tag:u8 = buffer.load(entry__r,entry__pos)
+  entry__object:u8 = const() {"value":5}
+  entry__expected:bool = compare.eq(entry__root_tag,entry__object)
+  branch entry__expected count(entry__r,entry__s,entry__a,entry__e) bad()
+block count(count__r:readbuf,count__s:mutbuf,count__a:u64,count__e:u64)
+  count__one:u64 = const() {"value":1}
+  count__cp:u64 = int.add.wrap(count__a,count__one)
+  count__ci:usize = int.cast(count__cp) {"mode":"wrap"}
+  count__n:u64 = call(count__r,count__ci) {"function":"gev2_read_u32"}
+  count__maximum:u64 = const() {"value":256}
+  count__bounded:bool = compare.le(count__n,count__maximum)
+  count__first_delta:u64 = const() {"value":5}
+  count__first:u64 = int.add.wrap(count__a,count__first_delta)
+  count__seen_at:u64 = const() {"value":1328}
+  count__z:u64 = const() {"value":0}
+  count___seen:u64 = call(count__s,count__seen_at,count__z) {"function":"cp_put"}
+  branch count__bounded loop(count__r,count__s,count__first,count__e,count__n) bad()
+block loop(loop__r:readbuf,loop__s:mutbuf,loop__p:u64,loop__e:u64,loop__n:u64)
+  loop__z:u64 = const() {"value":0}
+  loop__done:bool = compare.eq(loop__n,loop__z)
+  branch loop__done finish(loop__s,loop__p,loop__e) key_length(loop__r,loop__s,loop__p,loop__e,loop__n)
+block key_length(key_length__r:readbuf,key_length__s:mutbuf,key_length__p:u64,key_length__e:u64,key_length__n:u64)
+  key_length__word:u64 = const() {"value":4}
+  key_length__begin:u64 = int.add.wrap(key_length__p,key_length__word)
+  key_length__fits:bool = compare.le(key_length__begin,key_length__e)
+  branch key_length__fits key_extent(key_length__r,key_length__s,key_length__p,key_length__e,key_length__n,key_length__begin) bad()
+block key_extent(key_extent__r:readbuf,key_extent__s:mutbuf,key_extent__p:u64,key_extent__e:u64,key_extent__n:u64,key_extent__a:u64)
+  key_extent__pi:usize = int.cast(key_extent__p) {"mode":"wrap"}
+  key_extent__width:u64 = call(key_extent__r,key_extent__pi) {"function":"gev2_read_u32"}
+  key_extent__value_header:u64 = int.add.wrap(key_extent__a,key_extent__width)
+  key_extent__five:u64 = const() {"value":5}
+  key_extent__value_begin:u64 = int.add.wrap(key_extent__value_header,key_extent__five)
+  key_extent__fits:bool = compare.le(key_extent__value_begin,key_extent__e)
+  branch key_extent__fits value_extent(key_extent__r,key_extent__s,key_extent__e,key_extent__n,key_extent__a,key_extent__width,key_extent__value_header,key_extent__value_begin) bad()
+block value_extent(value_extent__r:readbuf,value_extent__s:mutbuf,value_extent__e:u64,value_extent__n:u64,value_extent__ka:u64,value_extent__kn:u64,value_extent__h:u64,value_extent__a:u64)
+  value_extent__hi:usize = int.cast(value_extent__h) {"mode":"wrap"}
+  value_extent__t8:u8 = buffer.load(value_extent__r,value_extent__hi)
+  value_extent__tag:u64 = int.cast(value_extent__t8) {"mode":"wrap"}
+  value_extent__maximum:u64 = const() {"value":5}
+  value_extent__known:bool = compare.le(value_extent__tag,value_extent__maximum)
+  value_extent__one:u64 = const() {"value":1}
+  value_extent__lp:u64 = int.add.wrap(value_extent__h,value_extent__one)
+  value_extent__li:usize = int.cast(value_extent__lp) {"mode":"wrap"}
+  value_extent__width:u64 = call(value_extent__r,value_extent__li) {"function":"gev2_read_u32"}
+  value_extent__end_value:u64 = int.add.wrap(value_extent__a,value_extent__width)
+  value_extent__fits:bool = compare.le(value_extent__end_value,value_extent__e)
+  value_extent__good:bool = bool.and(value_extent__known,value_extent__fits)
+  branch value_extent__good types(value_extent__r,value_extent__s,value_extent__e,value_extent__n,value_extent__ka,value_extent__kn,value_extent__tag,value_extent__a,value_extent__width,value_extent__end_value) bad()
+block types(types__r:readbuf,types__s:mutbuf,types__e:u64,types__n:u64,types__ka:u64,types__kn:u64,types__t:u64,types__a:u64,types__width:u64,types__next:u64)
+  types__key_utf8:u64 = call(types__r,types__ka,types__kn) {"function":"value_utf8"}
+  types__one:u64 = const() {"value":1}
+  types__key_ok:bool = compare.eq(types__key_utf8,types__one)
+  types__value_ok:bool = call(types__r,types__t,types__a,types__width) {"function":"gp10_generic_value"}
+  types__good:bool = bool.and(types__key_ok,types__value_ok)
+  branch types__good key(types__r,types__s,types__e,types__n,types__ka,types__kn,types__t,types__a,types__width,types__next) bad()
+block key(key__r:readbuf,key__s:mutbuf,key__e:u64,key__n:u64,key__ka:u64,key__kn:u64,key__t:u64,key__a:u64,key__width:u64,key__next:u64)
+  key__kind:u64 = call(key__r,key__ka,key__kn) {"function":"gp10_key"}
+  key__z:u64 = const() {"value":0}
+  key__ignored:bool = compare.eq(key__kind,key__z)
+  branch key__ignored advance(key__r,key__s,key__e,key__n,key__next) unique(key__r,key__s,key__e,key__n,key__t,key__a,key__width,key__next,key__kind)
+block unique(unique__r:readbuf,unique__s:mutbuf,unique__e:u64,unique__n:u64,unique__t:u64,unique__a:u64,unique__width:u64,unique__next:u64,unique__k:u64)
+  unique__one:u64 = const() {"value":1}
+  unique__shift:u64 = int.sub.wrap(unique__k,unique__one)
+  unique__flag:u64 = int.shl.checked(unique__one,unique__shift)
+  unique__seen_at:u64 = const() {"value":1328}
+  unique__seen:u64 = call(unique__s,unique__seen_at) {"function":"cp_get"}
+  unique__prior:u64 = bit.and(unique__seen,unique__flag)
+  unique__z:u64 = const() {"value":0}
+  unique__new_field:bool = compare.eq(unique__prior,unique__z)
+  branch unique__new_field decode(unique__r,unique__s,unique__e,unique__n,unique__t,unique__a,unique__width,unique__next,unique__k,unique__flag,unique__seen) bad()
+block decode(decode__r:readbuf,decode__s:mutbuf,decode__e:u64,decode__n:u64,decode__t:u64,decode__a:u64,decode__width:u64,decode__next:u64,decode__k:u64,decode__f:u64,decode__seen:u64)
+  decode__code:u32 = call(decode__r,decode__s,decode__k,decode__t,decode__a,decode__width) {"function":"gp10_field"}
+  decode__z:u32 = const() {"value":0}
+  decode__good:bool = compare.eq(decode__code,decode__z)
+  branch decode__good mark(decode__r,decode__s,decode__e,decode__n,decode__next,decode__f,decode__seen) result(decode__code)
+block mark(mark__r:readbuf,mark__s:mutbuf,mark__e:u64,mark__n:u64,mark__next:u64,mark__f:u64,mark__seen:u64)
+  mark__all_seen:u64 = bit.or(mark__seen,mark__f)
+  mark__seen_at:u64 = const() {"value":1328}
+  mark___seen:u64 = call(mark__s,mark__seen_at,mark__all_seen) {"function":"cp_put"}
+  jump advance(mark__r,mark__s,mark__e,mark__n,mark__next)
+block advance(advance__r:readbuf,advance__s:mutbuf,advance__e:u64,advance__n:u64,advance__p:u64)
+  advance__one:u64 = const() {"value":1}
+  advance__rest:u64 = int.sub.wrap(advance__n,advance__one)
+  jump loop(advance__r,advance__s,advance__p,advance__e,advance__rest)
+block finish(finish__s:mutbuf,finish__p:u64,finish__e:u64)
+  finish__exact:bool = compare.eq(finish__p,finish__e)
+  finish__seen_at:u64 = const() {"value":1328}
+  finish__seen:u64 = call(finish__s,finish__seen_at) {"function":"cp_get"}
+  finish__all_fields:u64 = const() {"value":63}
+  finish__complete:bool = compare.eq(finish__seen,finish__all_fields)
+  finish__good:bool = bool.and(finish__exact,finish__complete)
+  branch finish__good success() bad()
+block success()
+  success__c:u32 = const() {"value":0}
+  ret(success__c)
+block bad()
+  bad__c:u32 = const() {"value":113}
+  ret(bad__c)
+block result(result__c:u32)
+  ret(result__c)
+end
+
+fn gp10_generic_value(entry__r:readbuf,entry__t:u64,entry__a:u64,entry__n:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__t:u64,entry__a:u64,entry__n:u64)
+  entry__zero:u64 = const() {"value":0}
+  entry__null:bool = compare.eq(entry__t,entry__zero)
+  branch entry__null nil(entry__n) bool_check(entry__r,entry__t,entry__a,entry__n)
+block nil(nil__n:u64)
+  nil__zero:u64 = const() {"value":0}
+  nil__good:bool = compare.eq(nil__n,nil__zero)
+  ret(nil__good)
+block bool_check(bool_check__r:readbuf,bool_check__t:u64,bool_check__a:u64,bool_check__n:u64)
+  bool_check__one:u64 = const() {"value":1}
+  bool_check__boolean:bool = compare.eq(bool_check__t,bool_check__one)
+  branch bool_check__boolean bool_size(bool_check__r,bool_check__a,bool_check__n) utf8_value(bool_check__r,bool_check__a,bool_check__n)
+block bool_size(bool_size__r:readbuf,bool_size__a:u64,bool_size__n:u64)
+  bool_size__one:u64 = const() {"value":1}
+  bool_size__exact:bool = compare.eq(bool_size__n,bool_size__one)
+  branch bool_size__exact bool_byte(bool_size__r,bool_size__a) no()
+block bool_byte(bool_byte__r:readbuf,bool_byte__a:u64)
+  bool_byte__at:usize = int.cast(bool_byte__a) {"mode":"wrap"}
+  bool_byte__b:u8 = buffer.load(bool_byte__r,bool_byte__at)
+  bool_byte__one:u8 = const() {"value":1}
+  bool_byte__good:bool = compare.le(bool_byte__b,bool_byte__one)
+  ret(bool_byte__good)
+block utf8_value(utf8_value__r:readbuf,utf8_value__a:u64,utf8_value__n:u64)
+  utf8_value__code:u64 = call(utf8_value__r,utf8_value__a,utf8_value__n) {"function":"value_utf8"}
+  utf8_value__one:u64 = const() {"value":1}
+  utf8_value__good:bool = compare.eq(utf8_value__code,utf8_value__one)
+  ret(utf8_value__good)
+block no()
+  no__v:bool = const() {"value":false}
+  ret(no__v)
+end
+
+fn gp10_word(entry__r:readbuf,entry__a:u64,entry__n:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(entry__r:readbuf,entry__a:u64,entry__n:u64)
+  entry__z:u64 = const() {"value":0}
+  jump loop(entry__r,entry__a,entry__n,entry__z,entry__z)
+block loop(loop__r:readbuf,loop__a:u64,loop__n:u64,loop__i:u64,loop__total:u64)
+  loop__done:bool = compare.eq(loop__i,loop__n)
+  branch loop__done result(loop__total) byte(loop__r,loop__a,loop__n,loop__i,loop__total)
+block byte(byte__r:readbuf,byte__a:u64,byte__n:u64,byte__i:u64,byte__total:u64)
+  byte__pos:u64 = int.add.wrap(byte__a,byte__i)
+  byte__at:usize = int.cast(byte__pos) {"mode":"wrap"}
+  byte__b:u8 = buffer.load(byte__r,byte__at)
+  byte__value:u64 = int.cast(byte__b) {"mode":"wrap"}
+  byte__eight:u64 = const() {"value":8}
+  byte__shift:u64 = int.mul.wrap(byte__i,byte__eight)
+  byte__part:u64 = int.shl.checked(byte__value,byte__shift)
+  byte__joined:u64 = bit.or(byte__total,byte__part)
+  byte__one:u64 = const() {"value":1}
+  byte__next_i:u64 = int.add.wrap(byte__i,byte__one)
+  jump loop(byte__r,byte__a,byte__n,byte__next_i,byte__joined)
+block result(result__v:u64)
+  ret(result__v)
+end
+
+fn gp10_key(entry__r:readbuf,entry__a:u64,entry__n:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(entry__r:readbuf,entry__a:u64,entry__n:u64)
+  entry__five:u64 = const() {"value":5}
+  entry__six:u64 = const() {"value":6}
+  entry__eight:u64 = const() {"value":8}
+  entry__nine:u64 = const() {"value":9}
+  entry__n5:bool = compare.eq(entry__n,entry__five)
+  entry__n6:bool = compare.eq(entry__n,entry__six)
+  entry__n8:bool = compare.eq(entry__n,entry__eight)
+  entry__n9:bool = compare.eq(entry__n,entry__nine)
+  entry__pair_a:bool = bool.or(entry__n5,entry__n6)
+  entry__pair_b:bool = bool.or(entry__n8,entry__n9)
+  entry__known:bool = bool.or(entry__pair_a,entry__pair_b)
+  entry__width:u64 = select(entry__n9,entry__eight,entry__n)
+  branch entry__known read_word(entry__r,entry__a,entry__n,entry__width) missing()
+block read_word(read_word__r:readbuf,read_word__a:u64,read_word__n:u64,read_word__width:u64)
+  read_word__value:u64 = call(read_word__r,read_word__a,read_word__width) {"function":"gp10_word"}
+  read_word__five:u64 = const() {"value":5}
+  read_word__n5:bool = compare.eq(read_word__n,read_word__five)
+  branch read_word__n5 owner_name(read_word__value) six_check(read_word__r,read_word__a,read_word__n,read_word__value)
+block owner_name(owner_name__v:u64)
+  owner_name__expected:u64 = const() {"value":491328010095}
+  owner_name__match:bool = compare.eq(owner_name__v,owner_name__expected)
+  owner_name__id:u64 = const() {"value":3}
+  owner_name__z:u64 = const() {"value":0}
+  owner_name__value:u64 = select(owner_name__match,owner_name__id,owner_name__z)
+  ret(owner_name__value)
+block six_check(six_check__r:readbuf,six_check__a:u64,six_check__n:u64,six_check__v:u64)
+  six_check__six:u64 = const() {"value":6}
+  six_check__matches:bool = compare.eq(six_check__n,six_check__six)
+  branch six_check__matches six_name(six_check__v) eight_check(six_check__r,six_check__a,six_check__n,six_check__v)
+block six_name(six_name__v:u64)
+  six_name__status:u64 = const() {"value":126948300911731}
+  six_name__output:u64 = const() {"value":128047746676079}
+  six_name__is_status:bool = compare.eq(six_name__v,six_name__status)
+  six_name__is_output:bool = compare.eq(six_name__v,six_name__output)
+  six_name__id1:u64 = const() {"value":1}
+  six_name__id2:u64 = const() {"value":2}
+  six_name__z:u64 = const() {"value":0}
+  six_name__second:u64 = select(six_name__is_output,six_name__id2,six_name__z)
+  six_name__value:u64 = select(six_name__is_status,six_name__id1,six_name__second)
+  ret(six_name__value)
+block eight_check(eight_check__r:readbuf,eight_check__a:u64,eight_check__n:u64,eight_check__v:u64)
+  eight_check__eight:u64 = const() {"value":8}
+  eight_check__matches:bool = compare.eq(eight_check__n,eight_check__eight)
+  branch eight_check__matches eight_name(eight_check__v) nine_name(eight_check__r,eight_check__a,eight_check__v)
+block eight_name(eight_name__v:u64)
+  eight_name__provider:u64 = const() {"value":8243105097092919920}
+  eight_name__deadline:u64 = const() {"value":7308895159530382692}
+  eight_name__is_provider:bool = compare.eq(eight_name__v,eight_name__provider)
+  eight_name__is_deadline:bool = compare.eq(eight_name__v,eight_name__deadline)
+  eight_name__id4:u64 = const() {"value":4}
+  eight_name__id6:u64 = const() {"value":6}
+  eight_name__z:u64 = const() {"value":0}
+  eight_name__second:u64 = select(eight_name__is_deadline,eight_name__id6,eight_name__z)
+  eight_name__value:u64 = select(eight_name__is_provider,eight_name__id4,eight_name__second)
+  ret(eight_name__value)
+block nine_name(nine_name__r:readbuf,nine_name__a:u64,nine_name__v:u64)
+  nine_name__expected:u64 = const() {"value":7956011615611872626}
+  nine_name__prefix:bool = compare.eq(nine_name__v,nine_name__expected)
+  nine_name__eight:u64 = const() {"value":8}
+  nine_name__pos:u64 = int.add.wrap(nine_name__a,nine_name__eight)
+  nine_name__at:usize = int.cast(nine_name__pos) {"mode":"wrap"}
+  nine_name__last:u8 = buffer.load(nine_name__r,nine_name__at)
+  nine_name__g:u8 = const() {"value":103}
+  nine_name__suffix:bool = compare.eq(nine_name__last,nine_name__g)
+  nine_name__matches:bool = bool.and(nine_name__prefix,nine_name__suffix)
+  nine_name__id:u64 = const() {"value":5}
+  nine_name__z:u64 = const() {"value":0}
+  nine_name__value:u64 = select(nine_name__matches,nine_name__id,nine_name__z)
+  ret(nine_name__value)
+block missing()
+  missing__z:u64 = const() {"value":0}
+  ret(missing__z)
+end
+
+fn gp10_field(entry__r:readbuf,entry__s:mutbuf,entry__k:u64,entry__t:u64,entry__a:u64,entry__n:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__k:u64,entry__t:u64,entry__a:u64,entry__n:u64)
+  entry__first:u64 = const() {"value":1}
+  entry__is_status:bool = compare.eq(entry__k,entry__first)
+  branch entry__is_status status_value(entry__r,entry__s,entry__t,entry__a,entry__n) output_check(entry__r,entry__s,entry__k,entry__t,entry__a,entry__n)
+block status_value(status_value__r:readbuf,status_value__s:mutbuf,status_value__t:u64,status_value__a:u64,status_value__n:u64)
+  status_value__code:u32 = call(status_value__r,status_value__s,status_value__t,status_value__a,status_value__n) {"function":"gp10_status_value"}
+  ret(status_value__code)
+block output_check(output_check__r:readbuf,output_check__s:mutbuf,output_check__k:u64,output_check__t:u64,output_check__a:u64,output_check__n:u64)
+  output_check__second:u64 = const() {"value":2}
+  output_check__is_output:bool = compare.eq(output_check__k,output_check__second)
+  branch output_check__is_output output_value(output_check__r,output_check__s,output_check__t,output_check__a,output_check__n) actor_check(output_check__r,output_check__s,output_check__k,output_check__t,output_check__a,output_check__n)
+block output_value(output_value__r:readbuf,output_value__s:mutbuf,output_value__t:u64,output_value__a:u64,output_value__n:u64)
+  output_value__code:u32 = call(output_value__r,output_value__s,output_value__t,output_value__a,output_value__n) {"function":"gp10_output_value"}
+  ret(output_value__code)
+block actor_check(actor_check__r:readbuf,actor_check__s:mutbuf,actor_check__k:u64,actor_check__t:u64,actor_check__a:u64,actor_check__n:u64)
+  actor_check__maximum:u64 = const() {"value":4}
+  actor_check__actor:bool = compare.le(actor_check__k,actor_check__maximum)
+  branch actor_check__actor actor_shape(actor_check__r,actor_check__s,actor_check__k,actor_check__t,actor_check__a,actor_check__n) number_shape(actor_check__r,actor_check__s,actor_check__k,actor_check__t,actor_check__a,actor_check__n)
+block actor_shape(actor_shape__r:readbuf,actor_shape__s:mutbuf,actor_shape__k:u64,actor_shape__t:u64,actor_shape__a:u64,actor_shape__n:u64)
+  actor_shape__string:u64 = const() {"value":3}
+  actor_shape__width:u64 = const() {"value":64}
+  actor_shape__typed:bool = compare.eq(actor_shape__t,actor_shape__string)
+  actor_shape__sized:bool = compare.eq(actor_shape__n,actor_shape__width)
+  actor_shape__valid:bool = bool.and(actor_shape__typed,actor_shape__sized)
+  branch actor_shape__valid actor_decode(actor_shape__r,actor_shape__s,actor_shape__k,actor_shape__a) bad()
+block actor_decode(actor_decode__r:readbuf,actor_decode__s:mutbuf,actor_decode__k:u64,actor_decode__a:u64)
+  actor_decode__owner_key:u64 = const() {"value":3}
+  actor_decode__owner:bool = compare.eq(actor_decode__k,actor_decode__owner_key)
+  actor_decode__owner_dst:u64 = const() {"value":1056}
+  actor_decode__provider_dst:u64 = const() {"value":1088}
+  actor_decode__dst:u64 = select(actor_decode__owner,actor_decode__owner_dst,actor_decode__provider_dst)
+  actor_decode__valid:bool = call(actor_decode__r,actor_decode__a,actor_decode__s,actor_decode__dst) {"function":"gp10_hex"}
+  branch actor_decode__valid good() bad()
+block number_shape(number_shape__r:readbuf,number_shape__s:mutbuf,number_shape__k:u64,number_shape__t:u64,number_shape__a:u64,number_shape__n:u64)
+  number_shape__number:u64 = const() {"value":2}
+  number_shape__typed:bool = compare.eq(number_shape__t,number_shape__number)
+  number_shape__one:u64 = const() {"value":1}
+  number_shape__twenty:u64 = const() {"value":20}
+  number_shape__enough:bool = compare.ge(number_shape__n,number_shape__one)
+  number_shape__bounded:bool = compare.le(number_shape__n,number_shape__twenty)
+  number_shape__shape:bool = bool.and(number_shape__enough,number_shape__bounded)
+  number_shape__valid:bool = bool.and(number_shape__typed,number_shape__shape)
+  branch number_shape__valid number_decode(number_shape__r,number_shape__s,number_shape__k,number_shape__a,number_shape__n) bad()
+block number_decode(number_decode__r:readbuf,number_decode__s:mutbuf,number_decode__k:u64,number_decode__a:u64,number_decode__n:u64)
+  number_decode__valid:bool,number_decode__value:u64 = call(number_decode__r,number_decode__a,number_decode__n) {"function":"gp10_u64_ascii"}
+  branch number_decode__valid number_store(number_decode__s,number_decode__k,number_decode__value) bad()
+block number_store(number_store__s:mutbuf,number_store__k:u64,number_store__v:u64)
+  number_store__remaining_key:u64 = const() {"value":5}
+  number_store__remaining:bool = compare.eq(number_store__k,number_store__remaining_key)
+  number_store__amount_at:u64 = const() {"value":1120}
+  number_store__deadline_at:u64 = const() {"value":1128}
+  number_store__dst:u64 = select(number_store__remaining,number_store__amount_at,number_store__deadline_at)
+  number_store___v:u64 = call(number_store__s,number_store__dst,number_store__v) {"function":"cp_put"}
+  jump good()
+block good()
+  good__c:u32 = const() {"value":0}
+  ret(good__c)
+block bad()
+  bad__c:u32 = const() {"value":113}
+  ret(bad__c)
+end
+
+fn gp10_status_value(entry__r:readbuf,entry__s:mutbuf,entry__t:u64,entry__a:u64,entry__n:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__t:u64,entry__a:u64,entry__n:u64)
+  entry__string:u64 = const() {"value":3}
+  entry__typed:bool = compare.eq(entry__t,entry__string)
+  entry__seven:u64 = const() {"value":7}
+  entry__eight:u64 = const() {"value":8}
+  entry__n7:bool = compare.eq(entry__n,entry__seven)
+  entry__n8:bool = compare.eq(entry__n,entry__eight)
+  entry__shape:bool = bool.or(entry__n7,entry__n8)
+  entry__good:bool = bool.and(entry__typed,entry__shape)
+  branch entry__good read_word(entry__r,entry__s,entry__a,entry__n,entry__n8) bad()
+block read_word(read_word__r:readbuf,read_word__s:mutbuf,read_word__a:u64,read_word__n:u64,read_word__reserved_size:bool)
+  read_word__v:u64 = call(read_word__r,read_word__a,read_word__n) {"function":"gp10_word"}
+  read_word__reserved:u64 = const() {"value":7234318610140980594}
+  read_word__receipt:u64 = const() {"value":32774695273325938}
+  read_word__wanted:u64 = select(read_word__reserved_size,read_word__reserved,read_word__receipt)
+  read_word__equal:bool = compare.eq(read_word__v,read_word__wanted)
+  read_word__z:u64 = const() {"value":0}
+  read_word__one:u64 = const() {"value":1}
+  read_word__status:u64 = select(read_word__reserved_size,read_word__z,read_word__one)
+  branch read_word__equal retain(read_word__s,read_word__status) bad()
+block retain(retain__s:mutbuf,retain__v:u64)
+  retain__slot:u64 = const() {"value":1336}
+  retain___v:u64 = call(retain__s,retain__slot,retain__v) {"function":"cp_put"}
+  retain__c:u32 = const() {"value":0}
+  ret(retain__c)
+block bad()
+  bad__c:u32 = const() {"value":113}
+  ret(bad__c)
+end
+
+fn gp10_output_value(entry__r:readbuf,entry__s:mutbuf,entry__t:u64,entry__a:u64,entry__n:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__t:u64,entry__a:u64,entry__n:u64)
+  entry__z:u64 = const() {"value":0}
+  entry__null:bool = compare.eq(entry__t,entry__z)
+  branch entry__null none(entry__s,entry__n) some_shape(entry__r,entry__s,entry__t,entry__a,entry__n)
+block none(none__s:mutbuf,none__n:u64)
+  none__z:u64 = const() {"value":0}
+  none__empty:bool = compare.eq(none__n,none__z)
+  branch none__empty retain(none__s,none__z) bad()
+block some_shape(some_shape__r:readbuf,some_shape__s:mutbuf,some_shape__t:u64,some_shape__a:u64,some_shape__n:u64)
+  some_shape__string:u64 = const() {"value":3}
+  some_shape__width:u64 = const() {"value":64}
+  some_shape__typed:bool = compare.eq(some_shape__t,some_shape__string)
+  some_shape__sized:bool = compare.eq(some_shape__n,some_shape__width)
+  some_shape__valid:bool = bool.and(some_shape__typed,some_shape__sized)
+  branch some_shape__valid decode(some_shape__r,some_shape__s,some_shape__a) bad()
+block decode(decode__r:readbuf,decode__s:mutbuf,decode__a:u64)
+  decode__dst:u64 = const() {"value":1352}
+  decode__valid:bool = call(decode__r,decode__a,decode__s,decode__dst) {"function":"gp10_hex"}
+  decode__one:u64 = const() {"value":1}
+  branch decode__valid retain(decode__s,decode__one) bad()
+block retain(retain__s:mutbuf,retain__v:u64)
+  retain__slot:u64 = const() {"value":1344}
+  retain___v:u64 = call(retain__s,retain__slot,retain__v) {"function":"cp_put"}
+  retain__c:u32 = const() {"value":0}
+  ret(retain__c)
+block bad()
+  bad__c:u32 = const() {"value":113}
+  ret(bad__c)
+end
+
+fn gp10_hex(entry__r:readbuf,entry__a:u64,entry__s:mutbuf,entry__d:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__a:u64,entry__s:mutbuf,entry__d:u64)
+  entry__z:u64 = const() {"value":0}
+  jump loop(entry__r,entry__a,entry__s,entry__d,entry__z)
+block loop(loop__r:readbuf,loop__a:u64,loop__s:mutbuf,loop__d:u64,loop__i:u64)
+  loop__width:u64 = const() {"value":32}
+  loop__done:bool = compare.eq(loop__i,loop__width)
+  branch loop__done yes() pair(loop__r,loop__a,loop__s,loop__d,loop__i)
+block pair(pair__r:readbuf,pair__a:u64,pair__s:mutbuf,pair__d:u64,pair__i:u64)
+  pair__two:u64 = const() {"value":2}
+  pair__offset:u64 = int.mul.wrap(pair__i,pair__two)
+  pair__first:u64 = int.add.wrap(pair__a,pair__offset)
+  pair__one:u64 = const() {"value":1}
+  pair__second:u64 = int.add.wrap(pair__first,pair__one)
+  pair__p0:usize = int.cast(pair__first) {"mode":"wrap"}
+  pair__p1:usize = int.cast(pair__second) {"mode":"wrap"}
+  pair__c0:u8 = buffer.load(pair__r,pair__p0)
+  pair__c1:u8 = buffer.load(pair__r,pair__p1)
+  pair__ok0:bool,pair__v0:u64 = call(pair__c0) {"function":"gp10_nibble"}
+  pair__ok1:bool,pair__v1:u64 = call(pair__c1) {"function":"gp10_nibble"}
+  pair__good:bool = bool.and(pair__ok0,pair__ok1)
+  branch pair__good write(pair__r,pair__a,pair__s,pair__d,pair__i,pair__v0,pair__v1) no()
+block write(write__r:readbuf,write__a:u64,write__s:mutbuf,write__d:u64,write__i:u64,write__hi:u64,write__lo:u64)
+  write__four:u64 = const() {"value":4}
+  write__upper:u64 = int.shl.checked(write__hi,write__four)
+  write__byte:u64 = bit.or(write__upper,write__lo)
+  write__value:u8 = int.cast(write__byte) {"mode":"wrap"}
+  write__position:u64 = int.add.wrap(write__d,write__i)
+  write__at:usize = int.cast(write__position) {"mode":"wrap"}
+  _ = buffer.store(write__s,write__at,write__value)
+  write__one:u64 = const() {"value":1}
+  write__next_i:u64 = int.add.wrap(write__i,write__one)
+  jump loop(write__r,write__a,write__s,write__d,write__next_i)
+block yes()
+  yes__v:bool = const() {"value":true}
+  ret(yes__v)
+block no()
+  no__v:bool = const() {"value":false}
+  ret(no__v)
+end
+
+fn gp10_nibble(entry__b:u8) -> (bool,u64) effects() entry(entry)
+block entry(entry__b:u8)
+  entry__value:u64 = int.cast(entry__b) {"mode":"wrap"}
+  entry__zero_char:u64 = const() {"value":48}
+  entry__nine_char:u64 = const() {"value":57}
+  entry__low:bool = compare.ge(entry__value,entry__zero_char)
+  entry__high:bool = compare.le(entry__value,entry__nine_char)
+  entry__digit:bool = bool.and(entry__low,entry__high)
+  branch entry__digit decimal(entry__value) letter(entry__value)
+block decimal(decimal__v:u64)
+  decimal__offset:u64 = const() {"value":48}
+  decimal__number:u64 = int.sub.wrap(decimal__v,decimal__offset)
+  decimal__yes:bool = const() {"value":true}
+  ret(decimal__yes,decimal__number)
+block letter(letter__v:u64)
+  letter__a:u64 = const() {"value":97}
+  letter__f:u64 = const() {"value":102}
+  letter__low:bool = compare.ge(letter__v,letter__a)
+  letter__high:bool = compare.le(letter__v,letter__f)
+  letter__valid:bool = bool.and(letter__low,letter__high)
+  branch letter__valid hexadecimal(letter__v) bad()
+block hexadecimal(hexadecimal__v:u64)
+  hexadecimal__offset:u64 = const() {"value":87}
+  hexadecimal__number:u64 = int.sub.wrap(hexadecimal__v,hexadecimal__offset)
+  hexadecimal__yes:bool = const() {"value":true}
+  ret(hexadecimal__yes,hexadecimal__number)
+block bad()
+  bad__no:bool = const() {"value":false}
+  bad__z:u64 = const() {"value":0}
+  ret(bad__no,bad__z)
+end
+
+fn gp10_u64_ascii(entry__r:readbuf,entry__a:u64,entry__n:u64) -> (bool,u64) effects(read,trap) entry(entry)
+block entry(entry__r:readbuf,entry__a:u64,entry__n:u64)
+  entry__at:usize = int.cast(entry__a) {"mode":"wrap"}
+  entry__first:u8 = buffer.load(entry__r,entry__at)
+  entry__zero_char:u8 = const() {"value":48}
+  entry__leading_zero:bool = compare.eq(entry__first,entry__zero_char)
+  entry__one:u64 = const() {"value":1}
+  entry__multiple:bool = compare.gt(entry__n,entry__one)
+  entry__noncanonical:bool = bool.and(entry__leading_zero,entry__multiple)
+  entry__z:u64 = const() {"value":0}
+  branch entry__noncanonical bad() loop(entry__r,entry__a,entry__n,entry__z,entry__z)
+block loop(loop__r:readbuf,loop__a:u64,loop__n:u64,loop__i:u64,loop__total:u64)
+  loop__done:bool = compare.eq(loop__i,loop__n)
+  branch loop__done good(loop__total) digit(loop__r,loop__a,loop__n,loop__i,loop__total)
+block digit(digit__r:readbuf,digit__a:u64,digit__n:u64,digit__i:u64,digit__total:u64)
+  digit__pos:u64 = int.add.wrap(digit__a,digit__i)
+  digit__at:usize = int.cast(digit__pos) {"mode":"wrap"}
+  digit__byte:u8 = buffer.load(digit__r,digit__at)
+  digit__value:u64 = int.cast(digit__byte) {"mode":"wrap"}
+  digit__lo:u64 = const() {"value":48}
+  digit__hi:u64 = const() {"value":57}
+  digit__low:bool = compare.ge(digit__value,digit__lo)
+  digit__high:bool = compare.le(digit__value,digit__hi)
+  digit__decimal:bool = bool.and(digit__low,digit__high)
+  digit__number:u64 = int.sub.wrap(digit__value,digit__lo)
+  branch digit__decimal bound(digit__r,digit__a,digit__n,digit__i,digit__total,digit__number) bad()
+block bound(bound__r:readbuf,bound__a:u64,bound__n:u64,bound__i:u64,bound__total:u64,bound__d:u64)
+  bound__max_div:u64 = const() {"value":1844674407370955161}
+  bound__max_rem:u64 = const() {"value":5}
+  bound__below:bool = compare.lt(bound__total,bound__max_div)
+  bound__equal:bool = compare.eq(bound__total,bound__max_div)
+  bound__small:bool = compare.le(bound__d,bound__max_rem)
+  bound__at_limit:bool = bool.and(bound__equal,bound__small)
+  bound__fits:bool = bool.or(bound__below,bound__at_limit)
+  branch bound__fits advance(bound__r,bound__a,bound__n,bound__i,bound__total,bound__d) bad()
+block advance(advance__r:readbuf,advance__a:u64,advance__n:u64,advance__i:u64,advance__total:u64,advance__d:u64)
+  advance__ten:u64 = const() {"value":10}
+  advance__shifted:u64 = int.mul.wrap(advance__total,advance__ten)
+  advance__joined:u64 = int.add.wrap(advance__shifted,advance__d)
+  advance__one:u64 = const() {"value":1}
+  advance__next_i:u64 = int.add.wrap(advance__i,advance__one)
+  jump loop(advance__r,advance__a,advance__n,advance__next_i,advance__joined)
+block good(good__v:u64)
+  good__yes:bool = const() {"value":true}
+  ret(good__yes,good__v)
+block bad()
+  bad__no:bool = const() {"value":false}
+  bad__z:u64 = const() {"value":0}
+  ret(bad__no,bad__z)
+end
+
+fn gp10_validate_funding(entry__s:mutbuf,entry__w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__s:mutbuf,entry__w:mutbuf)
+  entry__status_at:u64 = const() {"value":1336}
+  entry__output_at:u64 = const() {"value":1344}
+  entry__status:u64 = call(entry__s,entry__status_at) {"function":"cp_get"}
+  entry__output:u64 = call(entry__s,entry__output_at) {"function":"cp_get"}
+  entry__same_kind:bool = compare.eq(entry__status,entry__output)
+  entry__z:u64 = const() {"value":0}
+  entry__reserved:bool = compare.eq(entry__status,entry__z)
+  branch entry__same_kind output_check(entry__s,entry__w,entry__reserved) bad()
+block output_check(output_check__s:mutbuf,output_check__w:mutbuf,output_check__reserved:bool)
+  branch output_check__reserved pin(output_check__s,output_check__w) receipt(output_check__s,output_check__w)
+block receipt(receipt__s:mutbuf,receipt__w:mutbuf)
+  receipt__observed:u64 = const() {"value":1352}
+  receipt__expected:u64 = const() {"value":32}
+  receipt__n:u64 = const() {"value":32}
+  receipt__same:bool = call(receipt__s,receipt__observed,receipt__expected,receipt__n) {"function":"gp10_self_equal"}
+  branch receipt__same pin(receipt__s,receipt__w) bad()
+block pin(pin__s:mutbuf,pin__w:mutbuf)
+  pin__expected:u64 = const() {"value":289}
+  pin__observed:u64 = const() {"value":1056}
+  pin__actors_n:u64 = const() {"value":64}
+  pin__actors:bool = call(pin__s,pin__expected,pin__observed,pin__actors_n) {"function":"gp10_self_equal"}
+  pin__amount_at:u64 = const() {"value":1120}
+  pin__amount:u64 = call(pin__s,pin__amount_at) {"function":"cp_get"}
+  pin__deadline_at:u64 = const() {"value":1128}
+  pin__deadline:u64 = call(pin__s,pin__deadline_at) {"function":"cp_get"}
+  pin__chain_at:u64 = const() {"value":689}
+  pin__chain:u64 = call(pin__s,pin__chain_at) {"function":"cp_get"}
+  pin__height_at:u64 = const() {"value":1040}
+  pin__height:u64 = call(pin__s,pin__height_at) {"function":"cp_get"}
+  pin__z:u64 = const() {"value":0}
+  pin__positive:bool = compare.gt(pin__amount,pin__z)
+  pin__same_deadline:bool = compare.eq(pin__deadline,pin__chain)
+  pin__live:bool = compare.lt(pin__height,pin__deadline)
+  pin__a:bool = bool.and(pin__actors,pin__positive)
+  pin__b:bool = bool.and(pin__same_deadline,pin__live)
+  pin__good:bool = bool.and(pin__a,pin__b)
+  branch pin__good event(pin__s,pin__w) bad()
+block event(event__s:mutbuf,event__w:mutbuf)
+  event__tag_at:usize = const() {"value":266240}
+  event__zero:u8 = const() {"value":0}
+  _ = buffer.store(event__s,event__tag_at,event__zero)
+  event__a_src:u64 = const() {"value":880}
+  event__a_dst:u64 = const() {"value":266241}
+  event__a_n:u64 = const() {"value":176}
+  event___a:u64 = call(event__s,event__a_src,event__a_dst,event__a_n) {"function":"cp_wcopy"}
+  event__c_src:u64 = const() {"value":840}
+  event__c_dst:u64 = const() {"value":266417}
+  event__c_n:u64 = const() {"value":40}
+  event___c:u64 = call(event__s,event__c_src,event__c_dst,event__c_n) {"function":"cp_wcopy"}
+  event__s_src:u64 = const() {"value":256}
+  event__s_dst:u64 = const() {"value":266457}
+  event__s_n:u64 = const() {"value":569}
+  event___s:u64 = call(event__s,event__s_src,event__s_dst,event__s_n) {"function":"cp_wcopy"}
+  event__f_src:u64 = const() {"value":1056}
+  event__f_dst:u64 = const() {"value":267026}
+  event__f_n:u64 = const() {"value":80}
+  event___f:u64 = call(event__s,event__f_src,event__f_dst,event__f_n) {"function":"cp_wcopy"}
+  event__code:u32 = call(event__s,event__w) {"function":"gp10_check_prepare"}
+  ret(event__code)
+block bad()
+  bad__c:u32 = const() {"value":113}
+  ret(bad__c)
+end
+
+fn gp10_check_prepare(entry__s:mutbuf,entry__w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__s:mutbuf,entry__w:mutbuf)
+  entry__count_at:u64 = const() {"value":1320}
+  entry__count:u64 = call(entry__s,entry__count_at) {"function":"cp_get"}
+  entry__stride:u64 = const() {"value":64}
+  entry__roster:u64 = int.mul.wrap(entry__count,entry__stride)
+  entry__header:u64 = const() {"value":1147}
+  entry__total:u64 = int.add.wrap(entry__header,entry__roster)
+  entry__size:usize = int.cast(entry__total) {"mode":"wrap"}
+  entry__projection:buffer,entry__made:bool = buffer.try_new(entry__size)
+  branch entry__made output(entry__s,entry__w,entry__count,entry__roster,entry__projection) projection_oom(entry__projection)
+block output(output__s:mutbuf,output__w:mutbuf,output__c:u64,output__n:u64,output__p:buffer)
+  output__size:usize = const() {"value":240}
+  output__result_owner:buffer,output__made:bool = buffer.try_new(output__size)
+  branch output__made frame(output__s,output__w,output__c,output__n,output__p,output__result_owner) output_oom(output__p,output__result_owner)
+block frame(frame__s:mutbuf,frame__w:mutbuf,frame__c:u64,frame__n:u64,frame__p:buffer,frame__o:buffer)
+  frame__dst:mutbuf = borrow.mut(frame__p)
+  frame__event_src:u64 = const() {"value":266240}
+  frame__event_dst:u64 = const() {"value":0}
+  frame__event_n:u64 = const() {"value":866}
+  frame___event:u64 = call(frame__s,frame__event_src,frame__dst,frame__event_dst,frame__event_n) {"function":"cp_wout"}
+  frame__config_src:u64 = const() {"value":144}
+  frame__config_dst:u64 = const() {"value":866}
+  frame__config_n:u64 = const() {"value":100}
+  frame___cfg:u64 = call(frame__s,frame__config_src,frame__dst,frame__config_dst,frame__config_n) {"function":"cp_wout"}
+  frame__prior_src:u64 = const() {"value":1136}
+  frame__prior_dst:u64 = const() {"value":966}
+  frame__one:u64 = const() {"value":1}
+  frame___prior:u64 = call(frame__s,frame__prior_src,frame__dst,frame__prior_dst,frame__one) {"function":"cp_wout"}
+  frame__anchor_src:u64 = const() {"value":1144}
+  frame__anchor_dst:u64 = const() {"value":967}
+  frame__anchor_n:u64 = const() {"value":176}
+  frame___anchor:u64 = call(frame__s,frame__anchor_src,frame__dst,frame__anchor_dst,frame__anchor_n) {"function":"cp_wout"}
+  frame__count_dst:u64 = const() {"value":1143}
+  _ = call(frame__dst,frame__count_dst,frame__c) {"function":"gpo_put32"}
+  frame__roster_src:u64 = const() {"value":1536}
+  frame__roster_dst:u64 = const() {"value":1147}
+  frame___roster:u64 = call(frame__s,frame__roster_src,frame__dst,frame__roster_dst,frame__n) {"function":"cp_wout"}
+  _ = loan.end(frame__dst)
+  frame__input:readbuf = borrow.read(frame__p)
+  frame__out:mutbuf = borrow.mut(frame__o)
+  frame__code:u32 = call(frame__input,frame__out,frame__w) {"function":"grp_prepare"}
+  frame__id_a:u64 = const() {"value":0}
+  frame__id_b:u64 = const() {"value":32}
+  frame__hash_n:u64 = const() {"value":32}
+  frame__same:bool = call(frame__out,frame__id_a,frame__s,frame__id_b,frame__hash_n) {"function":"gp10_same"}
+  _ = loan.end(frame__out)
+  _ = loan.end(frame__input)
+  _ = owner.drop(frame__o)
+  _ = owner.drop(frame__p)
+  frame__z:u32 = const() {"value":0}
+  frame__accepted:bool = compare.eq(frame__code,frame__z)
+  branch frame__accepted identity_checked(frame__s,frame__same) semantic_error(frame__s,frame__code)
+block identity_checked(identity_checked__s:mutbuf,identity_checked__same:bool)
+  branch identity_checked__same claim(identity_checked__s) internal()
+block claim(claim__s:mutbuf)
+  claim__code:u32 = call(claim__s) {"function":"gp10_claim_request"}
+  ret(claim__code)
+block semantic_error(semantic_error__s:mutbuf,semantic_error__c:u32)
+  semantic_error__slot:u64 = const() {"value":1392}
+  semantic_error__extended:u64 = int.cast(semantic_error__c) {"mode":"wrap"}
+  semantic_error___diagnostic:u64 = call(semantic_error__s,semantic_error__slot,semantic_error__extended) {"function":"cp_put"}
+  semantic_error__code:u32 = const() {"value":115}
+  ret(semantic_error__code)
+block internal()
+  internal__code:u32 = const() {"value":107}
+  ret(internal__code)
+block output_oom(output_oom__p:buffer,output_oom__o:buffer)
+  _ = owner.drop(output_oom__o)
+  _ = owner.drop(output_oom__p)
+  output_oom__code:u32 = const() {"value":104}
+  ret(output_oom__code)
+block projection_oom(projection_oom__p:buffer)
+  _ = owner.drop(projection_oom__p)
+  projection_oom__code:u32 = const() {"value":104}
+  ret(projection_oom__code)
+end
+
+fn gp10_claimed(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf)
+  entry__n:usize = buffer.len(entry__r)
+  entry__expected:usize = const() {"value":8}
+  entry__exact:bool = compare.eq(entry__n,entry__expected)
+  branch entry__exact status(entry__r,entry__s,entry__w) malformed()
+block status(status__r:readbuf,status__s:mutbuf,status__w:mutbuf)
+  status__z:u64 = const() {"value":0}
+  status__value:u64 = call(status__r,status__z) {"function":"tr_read"}
+  status__accepted:bool = compare.eq(status__value,status__z)
+  branch status__accepted decision(status__s,status__w) owner_error()
+block decision(decision__s:mutbuf,decision__w:mutbuf)
+  decision__at:u64 = const() {"value":64}
+  decision__mode:u64 = call(decision__s,decision__at) {"function":"cp_get"}
+  decision__z:u64 = const() {"value":0}
+  decision__replay:bool = compare.eq(decision__mode,decision__z)
+  branch decision__replay same_head(decision__s) prepare_check(decision__s,decision__w,decision__mode)
+block same_head(same_head__s:mutbuf)
+  same_head__old_at:u64 = const() {"value":72}
+  same_head__new_at:u64 = const() {"value":1400}
+  same_head__seq:u64 = call(same_head__s,same_head__old_at) {"function":"cp_get"}
+  same_head___seq:u64 = call(same_head__s,same_head__new_at,same_head__seq) {"function":"cp_put"}
+  same_head__old_root:u64 = const() {"value":80}
+  same_head__new_root:u64 = const() {"value":1408}
+  same_head__hash_n:u64 = const() {"value":32}
+  same_head___root:u64 = call(same_head__s,same_head__old_root,same_head__new_root,same_head__hash_n) {"function":"cp_wcopy"}
+  same_head__event_n:u64 = const() {"value":0}
+  same_head__code:u32 = call(same_head__s,same_head__event_n) {"function":"gp10_publish"}
+  ret(same_head__code)
+block prepare_check(prepare_check__s:mutbuf,prepare_check__w:mutbuf,prepare_check__mode:u64)
+  prepare_check__one:u64 = const() {"value":1}
+  prepare_check__append:bool = compare.eq(prepare_check__mode,prepare_check__one)
+  branch prepare_check__append limit(prepare_check__s,prepare_check__w) internal()
+block limit(limit__s:mutbuf,limit__w:mutbuf)
+  limit__count_at:u64 = const() {"value":72}
+  limit__count:u64 = call(limit__s,limit__count_at) {"function":"cp_get"}
+  limit__config_at:u64 = const() {"value":240}
+  limit__config_word:u64 = call(limit__s,limit__config_at) {"function":"cp_get"}
+  limit__mask:u64 = const() {"value":4294967295}
+  limit__maximum:u64 = bit.and(limit__config_word,limit__mask)
+  limit__twelve:u64 = const() {"value":12}
+  limit__ceiling:u64 = int.mul.wrap(limit__maximum,limit__twelve)
+  limit__room:bool = compare.lt(limit__count,limit__ceiling)
+  limit__one:u64 = const() {"value":1}
+  limit__next_count:u64 = int.add.wrap(limit__count,limit__one)
+  branch limit__room hash(limit__s,limit__w,limit__next_count) full()
+block hash(hash__s:mutbuf,hash__w:mutbuf,hash__n:u64)
+  hash__next_at:u64 = const() {"value":1400}
+  hash___next:u64 = call(hash__s,hash__next_at,hash__n) {"function":"cp_put"}
+  hash__code:u32 = call(hash__s,hash__w,hash__n) {"function":"gp10_hash_append"}
+  hash__z:u32 = const() {"value":0}
+  hash__valid:bool = compare.eq(hash__code,hash__z)
+  branch hash__valid publish(hash__s) result(hash__code)
+block publish(publish__s:mutbuf)
+  publish__event_n:u64 = const() {"value":866}
+  publish__code:u32 = call(publish__s,publish__event_n) {"function":"gp10_publish"}
+  ret(publish__code)
+block full()
+  full__code:u32 = const() {"value":116}
+  ret(full__code)
+block owner_error()
+  owner_error__code:u32 = const() {"value":110}
+  ret(owner_error__code)
+block malformed()
+  malformed__code:u32 = const() {"value":100}
+  ret(malformed__code)
+block internal()
+  internal__code:u32 = const() {"value":107}
+  ret(internal__code)
+block result(result__c:u32)
+  ret(result__c)
+end
+
+fn gp10_hash_append(entry__s:mutbuf,entry__w:mutbuf,entry__n:u64) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__s:mutbuf,entry__w:mutbuf,entry__n:u64)
+  entry__input_n:usize = const() {"value":938}
+  entry__frame_owner:buffer,entry__made:bool = buffer.try_new(entry__input_n)
+  branch entry__made output(entry__s,entry__w,entry__n,entry__frame_owner) frame_oom(entry__frame_owner)
+block output(output__s:mutbuf,output__w:mutbuf,output__n:u64,output__p:buffer)
+  output__size:usize = const() {"value":32}
+  output__hash_owner:buffer,output__made:bool = buffer.try_new(output__size)
+  branch output__made frame(output__s,output__w,output__n,output__p,output__hash_owner) hash_oom(output__p,output__hash_owner)
+block frame(frame__s:mutbuf,frame__w:mutbuf,frame__n:u64,frame__p:buffer,frame__h:buffer)
+  frame__dst:mutbuf = borrow.mut(frame__p)
+  frame__journal_from:u64 = const() {"value":112}
+  frame__journal_into:u64 = const() {"value":0}
+  frame__hash_n:u64 = const() {"value":32}
+  frame___journal:u64 = call(frame__s,frame__journal_from,frame__dst,frame__journal_into,frame__hash_n) {"function":"cp_wout"}
+  frame__prior_from:u64 = const() {"value":80}
+  frame__prior_into:u64 = const() {"value":32}
+  frame___prior:u64 = call(frame__s,frame__prior_from,frame__dst,frame__prior_into,frame__hash_n) {"function":"cp_wout"}
+  frame__sequence_into:u64 = const() {"value":64}
+  frame___sequence:u64 = call(frame__dst,frame__sequence_into,frame__n) {"function":"cp_put"}
+  frame__event_from:u64 = const() {"value":266240}
+  frame__event_into:u64 = const() {"value":72}
+  frame__event_n:u64 = const() {"value":866}
+  frame___event:u64 = call(frame__s,frame__event_from,frame__dst,frame__event_into,frame__event_n) {"function":"cp_wout"}
+  _ = loan.end(frame__dst)
+  frame__input:readbuf = borrow.read(frame__p)
+  frame__hash_out:mutbuf = borrow.mut(frame__h)
+  frame__code:u32 = call(frame__input,frame__hash_out,frame__w) {"function":"gp10_event_hash"}
+  frame__source_at:u64 = const() {"value":0}
+  frame__target_at:u64 = const() {"value":1408}
+  frame___retained:u64 = call(frame__hash_out,frame__source_at,frame__s,frame__target_at,frame__hash_n) {"function":"cp_wout"}
+  _ = loan.end(frame__hash_out)
+  _ = loan.end(frame__input)
+  _ = owner.drop(frame__h)
+  _ = owner.drop(frame__p)
+  ret(frame__code)
+block hash_oom(hash_oom__p:buffer,hash_oom__h:buffer)
+  _ = owner.drop(hash_oom__h)
+  _ = owner.drop(hash_oom__p)
+  hash_oom__code:u32 = const() {"value":104}
+  ret(hash_oom__code)
+block frame_oom(frame_oom__p:buffer)
+  _ = owner.drop(frame_oom__p)
+  frame_oom__code:u32 = const() {"value":104}
+  ret(frame_oom__code)
+end
+
+fn gp10_publish(entry__s:mutbuf,entry__n:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry__s:mutbuf,entry__n:u64)
+  entry__base:u64 = const() {"value":274432}
+  entry__magic:u64 = const() {"value":810373191}
+  _ = call(entry__s,entry__base,entry__magic) {"function":"gpo_put32"}
+  entry__mode_at:u64 = const() {"value":64}
+  entry__mode:u64 = call(entry__s,entry__mode_at) {"function":"cp_get"}
+  entry__mode_into:u64 = const() {"value":274436}
+  _ = call(entry__s,entry__mode_into,entry__mode) {"function":"gpo_put32"}
+  entry__id_from:u64 = const() {"value":32}
+  entry__id_into:u64 = const() {"value":274440}
+  entry__hash_n:u64 = const() {"value":32}
+  entry___id:u64 = call(entry__s,entry__id_from,entry__id_into,entry__hash_n) {"function":"cp_wcopy"}
+  entry__journal_from:u64 = const() {"value":112}
+  entry__journal_into:u64 = const() {"value":274472}
+  entry___journal:u64 = call(entry__s,entry__journal_from,entry__journal_into,entry__hash_n) {"function":"cp_wcopy"}
+  entry__old_seq_from:u64 = const() {"value":72}
+  entry__old_seq_into:u64 = const() {"value":274504}
+  entry__word_n:u64 = const() {"value":8}
+  entry___old_seq:u64 = call(entry__s,entry__old_seq_from,entry__old_seq_into,entry__word_n) {"function":"cp_wcopy"}
+  entry__old_root_from:u64 = const() {"value":80}
+  entry__old_root_into:u64 = const() {"value":274512}
+  entry___old_root:u64 = call(entry__s,entry__old_root_from,entry__old_root_into,entry__hash_n) {"function":"cp_wcopy"}
+  entry__new_seq_from:u64 = const() {"value":1400}
+  entry__new_seq_into:u64 = const() {"value":274544}
+  entry___new_seq:u64 = call(entry__s,entry__new_seq_from,entry__new_seq_into,entry__word_n) {"function":"cp_wcopy"}
+  entry__new_root_from:u64 = const() {"value":1408}
+  entry__new_root_into:u64 = const() {"value":274552}
+  entry___new_root:u64 = call(entry__s,entry__new_root_from,entry__new_root_into,entry__hash_n) {"function":"cp_wcopy"}
+  entry__len_into:u64 = const() {"value":274584}
+  _ = call(entry__s,entry__len_into,entry__n) {"function":"gpo_put32"}
+  entry__event_from:u64 = const() {"value":266240}
+  entry__event_into:u64 = const() {"value":274588}
+  entry___event:u64 = call(entry__s,entry__event_from,entry__event_into,entry__n) {"function":"cp_wcopy"}
+  entry__header:u64 = const() {"value":156}
+  entry__extent:u64 = int.add.wrap(entry__header,entry__n)
+  entry__phase_at:u64 = const() {"value":0}
+  entry__phase:u64 = const() {"value":4}
+  entry__action_at:u64 = const() {"value":8}
+  entry__request_at:u64 = const() {"value":16}
+  entry__public_at:u64 = const() {"value":24}
+  entry__z:u64 = const() {"value":0}
+  entry___phase:u64 = call(entry__s,entry__phase_at,entry__phase) {"function":"cp_put"}
+  entry___action:u64 = call(entry__s,entry__action_at,entry__z) {"function":"cp_put"}
+  entry___request:u64 = call(entry__s,entry__request_at,entry__z) {"function":"cp_put"}
+  entry___public:u64 = call(entry__s,entry__public_at,entry__extent) {"function":"cp_put"}
+  entry__code:u32 = const() {"value":0}
+  ret(entry__code)
+end
+
+fn gp10_self_equal(entry__s:mutbuf,entry__a:u64,entry__b:u64,entry__n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(entry__s:mutbuf,entry__a:u64,entry__b:u64,entry__n:u64)
+  entry__i:u64 = const() {"value":0}
+  jump scan(entry__s,entry__a,entry__b,entry__n,entry__i)
+block scan(scan__s:mutbuf,scan__a:u64,scan__b:u64,scan__n:u64,scan__i:u64)
+  scan__done:bool = compare.eq(scan__i,scan__n)
+  branch scan__done yes() pair(scan__s,scan__a,scan__b,scan__n,scan__i)
+block pair(pair__s:mutbuf,pair__a:u64,pair__b:u64,pair__n:u64,pair__i:u64)
+  pair__ax:u64 = int.add.wrap(pair__a,pair__i)
+  pair__bx:u64 = int.add.wrap(pair__b,pair__i)
+  pair__ap:usize = int.cast(pair__ax) {"mode":"wrap"}
+  pair__bp:usize = int.cast(pair__bx) {"mode":"wrap"}
+  pair__av:u8 = buffer.load(pair__s,pair__ap)
+  pair__bv:u8 = buffer.load(pair__s,pair__bp)
+  pair__equal:bool = compare.eq(pair__av,pair__bv)
+  pair__step:u64 = const() {"value":1}
+  pair__next_i:u64 = int.add.wrap(pair__i,pair__step)
+  branch pair__equal scan(pair__s,pair__a,pair__b,pair__n,pair__next_i) no()
+block yes()
+  yes__v:bool = const() {"value":true}
+  ret(yes__v)
+block no()
+  no__v:bool = const() {"value":false}
+  ret(no__v)
+end

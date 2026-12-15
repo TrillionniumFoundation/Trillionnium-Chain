@@ -1,8 +1,8 @@
 {
   "files": {
     "README.md": {
-      "bytes": 14886,
-      "sha256": "e3f307bc424468a136c01a3a491bfbcfd8cf4c8278845757378480703094ee74"
+      "bytes": 17592,
+      "sha256": "389a2998ec6aa4e590938b78fde274f343fd669e5d98a741fb4769771adfd130"
     },
     "formatting-attempt.json": {
       "bytes": 1102,
@@ -19,6 +19,10 @@
     "frozen-v0-materialization.json": {
       "bytes": 6657,
       "sha256": "a97475b0256f5d7adfafd1945b5ef44cff28c3f2ee7d95a6ad0a415386a9c19d"
+    },
+    "integration-29062d0a.tar.xz": {
+      "bytes": 23076,
+      "sha256": "580c7804c60b405f08ce436bd9cff2b98a2e8f83b67a8c5868eb7c1d07911185"
     },
     "integration-721950c9.tar.xz": {
       "bytes": 15420,
@@ -64,6 +68,38 @@
       "bytes": 50610,
       "sha256": "d96f559e4c1106dcca4335a9cd58db6ff4df6c6e504b29b72a182704670b26d6"
     },
+    "prepare-v10-component-registration.json": {
+      "bytes": 822,
+      "sha256": "0a1f402fe848b995afa1d651d341b46da485640d0b28d9cd64c4e841bd68860b"
+    },
+    "prepare-v10-formatting-check-failure.stdout": {
+      "bytes": 432,
+      "sha256": "e820cbdb7b5a1c51be93908de0cc0fc363aa334548281bcd8a29fa0a37dbe79b"
+    },
+    "prepare-v10-formatting-delta.json": {
+      "bytes": 2228,
+      "sha256": "b16f3e04216253c4b0d4fe4bfa0a3d1bb5c9e244e0f612da4a1a76eb5d98a957"
+    },
+    "prepare-v10-foundation.json": {
+      "bytes": 2202,
+      "sha256": "07249f36c269afb49ca67d3e0d110cf97482466d6dc17bbfb32b7085b0adddbe"
+    },
+    "prepare-v10-handoff.json": {
+      "bytes": 8039,
+      "sha256": "e9741ca02ce0f5abf44747cd829269171a5bf73c98b9c669c57f6c31f233b50a"
+    },
+    "prepare-v10-integration-failed01.tar.xz": {
+      "bytes": 5884,
+      "sha256": "0d395bff28bfb7dc68852cfba6ace04cf0b3f03d5aa990b7037704f9dd3d250e"
+    },
+    "prepare-v10-normal02-raw.tar.xz": {
+      "bytes": 595060,
+      "sha256": "2c4c7744321b82d186c40dd815274792c9796f19ca0715f4896703f1b6b16f2f"
+    },
+    "prepare-v10-source-transfer.json": {
+      "bytes": 6814,
+      "sha256": "648603807f0a2a1635e71787c2fb0f4ad59fea561e0b1c2f0b21b4e0efa7cef2"
+    },
     "publication-19e2d770-push.stderr.xz": {
       "bytes": 248,
       "sha256": "a347863f1e094d386d7ea8a7eb43f7118c4692dfab36480766a9faa9f3815001"
@@ -71,6 +107,14 @@
     "publication-19e2d770.json": {
       "bytes": 6276,
       "sha256": "a41b666a4b2f5aab3a51726d4a0330451d4f830b1af1dceaa255779dcd2f19e1"
+    },
+    "publication-29062d0a-push.stderr.xz": {
+      "bytes": 248,
+      "sha256": "a347863f1e094d386d7ea8a7eb43f7118c4692dfab36480766a9faa9f3815001"
+    },
+    "publication-29062d0a.json": {
+      "bytes": 12137,
+      "sha256": "c766d2ee276a068e4b9418cc3f9edc3b7395c5aeb7414bae385d0ff82312da80"
     },
     "publication-721950c9-push.stderr.xz": {
       "bytes": 248,
@@ -103,6 +147,10 @@
     "publication-90d7679.json": {
       "bytes": 9917,
       "sha256": "9b3f2c54afb72f345d429563a5a157e68c0787b021f75ba16e254b0484779108"
+    },
+    "source-controls-29062d0a.tar.xz": {
+      "bytes": 250224,
+      "sha256": "a9bc22da8736fedd99202611fe9e39836502bb9fad468320dffea2b29c07e582"
     },
     "source-controls-43e89841-failed.tar.xz": {
       "bytes": 235188,
@@ -172,6 +220,10 @@
       "bytes": 2014,
       "sha256": "64519eeaa6df29941e9de7424461d5e003e0e50b55bf3ca4cbae388dd04c9de7"
     },
+    "transport-29062d0a.json": {
+      "bytes": 43574,
+      "sha256": "aa5fa18d54a72ea74c362e27a4644ebcc7fac47b1db26116b2489051086c3a67"
+    },
     "transport-844531f9.json": {
       "bytes": 20597,
       "sha256": "d21eceee4c7343f14342dd0cb40c0c5f27ef025d83aea509f6b5a0b29634cffe"
@@ -179,6 +231,14 @@
     "transport-90d7679.json": {
       "bytes": 25930,
       "sha256": "c57a903631a8d966d380631fe91c4b78b8f422f33ce0bf0c6198e5ef578c8b62"
+    },
+    "unsigned-v2-source-authoring.json": {
+      "bytes": 23190,
+      "sha256": "9be8a36425bb76520ece672ad8262cea65ef8f4035922e642bd44f9a55b12994"
+    },
+    "unsigned-v2-source-reviewed.json": {
+      "bytes": 2926,
+      "sha256": "eb3545e2c447d772f67bb52728da85d1ad9d4ff001c6974e7d0e0e2d3a4a4c1b"
     },
     "vm-restart3-toolchain-recovery.tar.xz": {
       "bytes": 166240,
