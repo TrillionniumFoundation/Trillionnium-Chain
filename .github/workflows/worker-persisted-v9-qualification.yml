@@ -1,0 +1,180 @@
+name: Complete Worker v9 and unsigned release qualification
+on:
+  push:
+    branches: [feature/chain-hia-native]
+    paths:
+      - .github/workflows/worker-persisted-v9-qualification.yml
+      - scripts/ci/hia_exact_ci_*.py
+      - scripts/ci/run_worker_persisted_v9.py
+      - scripts/ci/hia_release_unsigned_full_v1.py
+      - scripts/ci/README-release-unsigned-full-v1.md
+      - hia/**
+      - scripts/refresh_distributed_source_inventory.py
+      - scripts/project-preflight.sh
+      - trillionnium/**
+      - config/**
+      - rust-toolchain.toml
+permissions:
+  contents: read
+concurrency:
+  group: worker-persisted-v9-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  complete-worker-v9:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      EVIDENCE: ${{ runner.temp }}/worker-persisted-v9-${{ github.run_id }}-${{ github.run_attempt }}
+      INPUT_RUNTIME: ${{ runner.temp }}/worker-persisted-v9-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+      CARGO_TARGET: ${{ runner.temp }}/worker-persisted-v9-target-${{ github.run_id }}-${{ github.run_attempt }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout exact producer and complete original gate source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Checkout genuine public pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Prepare exact Rust, original registry and ordinary compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Execute unchanged complete original and selected Worker gates
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_worker_persisted_v9.py \
+            --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
+            --output "$EVIDENCE/worker" --target-dir "$CARGO_TARGET"
+      - name: Package every retained success and failure observation
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs.py archive --output "$EVIDENCE"
+      - name: Retain complete exact-source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: worker-persisted-v9-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  complete-release-unsigned-v1:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      EVIDENCE: ${{ runner.temp }}/release-unsigned-full-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      INPUT_RUNTIME: ${{ runner.temp }}/release-unsigned-full-v1-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout exact producer and complete original gate source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Checkout genuine public pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Prepare exact Rust, original registry and ordinary compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Compare complete original release crate with both actual HIA backends
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_release_unsigned_full_v1.py \
+            --root "$PWD" --expected-head "$EXPECTED_HEAD" \
+            --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
+      - name: Package every retained success and failure observation
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs.py archive --output "$EVIDENCE"
+      - name: Retain complete exact-source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-unsigned-full-v1-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
