@@ -3,8 +3,9 @@
 **HOLD. Curated source consistency only; incomplete authority coverage.**
 
 The [register](../../config/pon/pq-authority-effects-v1.json) binds seven reviewed
-routes to the current listed source checkpoint
-`5c04c60e463462d9df8884786e0d5bb32af08a64`. The
+routes to a fixed current file map. It retains
+`5c04c60e463462d9df8884786e0d5bb32af08a64` as the historical review anchor,
+not as a claim that every current file equals that historical Git tree. The
 [checker](../../scripts/ci/pq_authority_effect_register.py) enforces their exact
 effect scopes and source sets, and compares 44 actual regular files with a fixed
 reviewed SHA-256 lock. Successful checking reports `source_consistency: PASS`
@@ -18,7 +19,49 @@ a signature, context comparison, downloaded artifact or certificate observation
 must not be recorded as a different downstream permission. That original source
 inventory did not itself establish a classical bypass of a PQ owner.
 
-## Selected source correspondence after ordering review, 2026-11-14
+## Current ingress source correspondence, 2026-12-14
+
+All 44 listed source files were freshly retrieved at exact Git checkpoint
+`017149cc83a910426d39eda5f1e63e515c7e8e2f` and each full byte string was independently
+verified against its returned Git blob SHA. Forty-three retained SHA-256 pins
+match the previous map. Only `trillionnium/crates/trnm-pon-node/src/ingress.rs`
+changed:
+
+- retained pin: `b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f`;
+- reviewed current pin: `e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964`;
+- current Git blob: `54c9187ccaef2582a924f3e862a98a9586f5235d`;
+- current size: 228,234 bytes;
+- active canonical map lock: `2588ab4ddaf2840869b38d90c6751c751ba9129517297c41a3785f33494ec472`.
+
+The old ingress bytes were separately retrieved at the retained historical
+anchor and match the old SHA-256 pin exactly. The complete old/current diff
+adds explicit `hia-classical-auth-native` selection, a Linux x86-64 target
+check, the separately named native authenticator path and unsupported-target
+controls. The default Rust authenticator stays selected without that feature.
+The caller still requires the classical network profile and retains its
+durable replay, dispatch and response owners. This review does not promote a
+classical verifier to a PQ verifier or alter any native account permission.
+
+The newly referenced `ingress/hia_classical_auth.rs`, its embedded native image
+and feature-dependent dependencies are **outside this 44-path register**.
+Reviewing the caller does not add those files, prove the native verifier's
+behavior or establish a transitive dependency closure. Their independent
+source and runtime gates remain necessary. The same seven routes, effect
+scopes, source sets, fixed historical anchor and all false qualification
+fields remain unchanged.
+
+The unchanged previous reader was run on the 44 exact current files and
+returned exit 2 with an ingress source-lock mismatch. That failed observation
+is retained. The update changes one explicit source pin and its fixed map
+constant in the checker and independent positive assertion; it does not add
+an accept-current-tree mode or make manifest-supplied hashes authoritative.
+An explicit old-ingress-pin refusal joins the retained source-change controls.
+Any subsequent PASS is only source consistency on the tested current inputs:
+it supplies no Rust execution, production binary identity, complete call
+graph, whole-chain PQ qualification or activation, and does not erase failures
+of the complete required CI run.
+
+## Historical source correspondence after ordering review, 2026-11-14
 
 The active 44-path correspondence selects
 `5c04c60e463462d9df8884786e0d5bb32af08a64` and lock

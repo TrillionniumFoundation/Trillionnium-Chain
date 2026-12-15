@@ -19106,3 +19106,72 @@ all prior failures are recorded in
 The exact original Rust subtree and Cargo.lock remain unchanged. This increment
 does not retire any Rust package, admit the full native node, activate consensus,
 or assert that the hosted workflow or all project gates have passed.
+
+
+### 2026-12-14 exact inclusive-target credit component
+
+At reviewed Chain HIA source 017149cc83a910426d39eda5f1e63e515c7e8e2f,
+the [calibration proof](../protocol/pon-nakamoto-v1/details/CREDIT_CALIBRATION_DISTORTION_V1.md#51-exact-credit-loss-on-the-installed-arithmetic-domain)
+now isolates the integer rounding and conditional-moment subproblem. With
+Q=2^256 and the installed arithmetic target range 1 through Q/2-1, the exact
+minimum expected nominal credit per stipulated fresh attempt is
+2/3+4/(3Q), not one. This is an arithmetic-domain statement; lawful native DAA
+reachability and real W1 resource cost remain separate obligations.
+
+The new [bounded component](../../formal/pon-nakamoto-v1/native_target_credit_moments_v1.py)
+and [independent finite controls](../../formal/pon-nakamoto-v1/test_native_target_credit_moments_v1.py)
+use exact rational arithmetic for predictable targets, bounded stopping and a
+fixed-tilt exponential normalizer. On the isolated proposal, all 15 controls
+passed: 4,079 small-domain targets and 11,176,592 explicit ticket comparisons,
+native arithmetic boundary/reference checks, literal-population moments and
+complete finite history trees. The standalone report checked the three pinned
+source files and retained CONDITIONAL_MATHEMATICS_ONLY, HOLD_NO_GO and all
+false qualification fields. The execution used Python 3.12.16; original stdout,
+stderr, command/timeout records and unchanged-through-run file hashes were
+retained. This is not a native build, a whole-repository preflight result, a
+hosted head/prospective result or a consensus security qualification.
+
+The [economics status](../protocol/pon-nakamoto-v1/ECONOMICS.md) now distinguishes
+the retained historical V4 decomposition result from the already implemented,
+explicitly selected V6 known-source aggregation rule. This documentation repair
+changes no allocation, source identity, training or reward implementation and
+adds no public-economics qualification.
+
+Continue the existing joint qualification obligations: the fresh-ticket premise
+and every-algorithm W1 cost lower bound, retained quantum/carryover state, honest
+physical-time pacer and service guarantees, legal native history mapping and the
+complete native reduction. The conditional alpha is not a six-confirmation risk.
+No unknown input, native work rule, target, confirmation threshold, signed domain,
+stored schema, earlier failure or production flag is changed. This file remains
+the sole development plan; source-consistent mathematics does not authorize
+production activation or bypass the ordinary repository integration gates.
+
+
+### 2026-12-14 authority-effect current-source correspondence repair
+
+The [partial authority-effect register](../security/PQ_AUTHORITY_EFFECT_REGISTER_V1.md#current-ingress-source-correspondence-2026-12-14)
+now binds its reviewed 44-path current file map to the actual selected
+017149cc83a910426d39eda5f1e63e515c7e8e2f source. Independent Git-blob readback
+and SHA-256 checks found 43 unchanged source pins and one stale ingress pin.
+The original reader's exit-2 mismatch remains a failed observation. The repair
+updates that one explicit pin, the independently fixed aggregate lock and the
+existing test constant, with an additional old-ingress-pin refusal control.
+The reader's parsing and qualification logic, seven routes, 44-path roster,
+effect/profile fields and historical 5c04c60e review anchor stay unchanged.
+
+On the isolated exact-source projection, the updated real reader returned
+source_consistency=PASS with status=HOLD, and all 18 original metadata test
+cases passed with the additional assertion included. The original raw failure,
+new stdout/stderr, commands, source hashes and independent static review were
+retained. These are source-consistency and metadata-control observations;
+they are not whole-workspace, hosted CI, Rust or native execution results.
+The current HIA authenticator child, embedded ELF and their transitive build
+and runtime dependencies remain outside the 44-path register. Coverage, call
+graph, runtime reachability, native tests, whole-chain PQ and production
+activation qualifications remain false. The source-only correction supplies
+no new consensus authority, network permission or production activation.
+
+The current PQ corpus explicitly rebinds only the reviewed changed document
+and checker/config/test file identities needed by this publication. Its
+required path roster, unchanged source pins, historical evidence and all
+qualification flags are retained; no accept-current-tree bypass is added.
