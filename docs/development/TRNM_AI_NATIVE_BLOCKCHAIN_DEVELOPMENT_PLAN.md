@@ -1,3 +1,15 @@
+## 2026-12-15 — unsigned release V3 current/original source qualification
+
+The unsigned release qualification now preserves the complete original reference and adds a separately built current Rust crate. This closes the source-admission problem that would otherwise prevent qualifying a current producer after unrelated Rust integration changes. The V2 generator, builder, checker and original-source requirements remain byte-for-byte intact; the new V3 contract binds the actual current tree independently from the genuine original and HIA donor.
+
+Actual execution used current source `641bfa435ce98cb0a859f8724180205d7e4fe274`, original source `017149cc83a910426d39eda5f1e63e515c7e8e2f`, and HIA donor `d7624f818394c5d365f5d610dbd125396aa3cf7d`. Fresh attempt `/var/tmp/c010-release-v3-gate-03` completed in 184.293490 seconds with status PASS (durable job `1a27b1e7feb-10ced-1e547`). Its retained result is 62,230 bytes, SHA-256 `e41314a329161b5273997461a0a79b424d7e6def6439e0624268a380c3f5552a`.
+
+Both the original and actual current release crates passed all 55 original unit tests with identical test rosters. Both real doctest invocations completed with zero doctests. All 12 current Rust normal-case outputs matched the complete original 168-byte observations and the Selfhost observations; the five supported Direct cases also matched. Seven Direct cases remain outside the unchanged backend extent. The gate verifies the 29 original/native raw command pairs before and after the added current phase, as well as the actual source, tool and locked-registry intervals. It verified 162 locked and 157 resolved registry packages. It used the exact existing compiler and Rust toolchain and freshly built the tested native compositions and Rust programs.
+
+The five V3 source files are integrated on published `0635dd3a0c755860a90eb17e05ac5e222aade51f` without changing their tested bytes or modes. The new workflow runs the full source-pair gate on its triggering current commit. The local evidence remains attributed to its actual tested 641bfa source; a later public CI result is recorded against the commit it actually executes.
+
+Attempt 01 had an unobserved launch and was fenced; its historical execution remains unknown. The first observed full execution (attempt 02) failed while exporting a missing genuine historical corpus blob. Its failure, exact-object recovery and subsequent actual execution remain separate retained observations. No old PASS is relabeled. Signed same-call authority, complete ownership/accept-bundle semantics, service budgets, full Direct coverage, optional features, whole-workspace acceptance and Rust retirement remain outside this unsigned normal-case qualification. All 26 original packages remain, zero packages are retired, and all nine whole-chain completion gates remain open.
+
 ## 2026-12-15 — Owned Witness construction and same-image native crypto v17
 
 The published predecessor is 44741f8fbd3315f1a2abdc567d715149cbdac898.

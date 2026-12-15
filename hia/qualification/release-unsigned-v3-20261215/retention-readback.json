@@ -1,0 +1,37 @@
+{
+  "active_current_sources_verified": 10120,
+  "actual_current": {
+    "head": "641bfa435ce98cb0a859f8724180205d7e4fe274",
+    "status": "",
+    "tree": "cba50ab107b848bdc25205468f243b5b1b77ce7a"
+  },
+  "actual_gate_result": {
+    "bytes": 62230,
+    "sha256": "e41314a329161b5273997461a0a79b424d7e6def6439e0624268a380c3f5552a"
+  },
+  "archive": "/home/qq/work/trnm-hia-c010-release-v3-root-publication-01/retention-01/retained-run.tar.xz",
+  "archive_identity": {
+    "bytes": 20608024,
+    "sha256": "679fe1a1520901e857406bced0bba561ce9b0bc30eb54da0dc4dbb4bc5556f9a"
+  },
+  "archive_index": {
+    "bytes": 521767,
+    "sha256": "6f27f0b838230197f24e82411fcbed26003e6071ca53be103d33567ed06a8020"
+  },
+  "archive_readback_verified": true,
+  "indexed_files": 2248,
+  "public_parent": {
+    "head": "0635dd3a0c755860a90eb17e05ac5e222aade51f",
+    "status": "",
+    "tree": "7dbc78c3fe17645e49eb0784beacaec1ba6d4ad1"
+  },
+  "raw_indexed_bytes": 111742737,
+  "retained_current_delta_files": 60,
+  "retained_host_only_bytes": 391139387,
+  "retained_host_only_files": 1569,
+  "reused_public_source_files": 10060,
+  "schema": "trnm.release-v3-compact-retention.v1",
+  "source_unchanged": true,
+  "status": "PASS",
+  "test_rerun_performed": false
+}

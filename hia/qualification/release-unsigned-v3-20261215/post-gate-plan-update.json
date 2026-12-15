@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "reason": "Preserve distinction between fenced unobserved launch and actual failed execution",
+  "before_plan": {
+    "bytes": 1652020,
+    "sha256": "09e34f88247d064547550fe1b94180ff3b40b182e166d916bb1abc1e3623ddbb"
+  },
+  "after_plan": {
+    "bytes": 1652138,
+    "sha256": "de57ccb8c738206e1af0815cf9f36c77d3c7942e91864e9f437cf91ac8a7258f"
+  },
+  "new_plan_git_blob": "5bf289612f9cf5faba6e6257fa3cba9563e3564f",
+  "before_corpus": {
+    "bytes": 525351,
+    "sha256": "41cf664136def21afd59c30da61b2c13a493850524917fe773bdff77330303ad"
+  },
+  "after_corpus": {
+    "bytes": 525351,
+    "sha256": "1a460361cf04f3f1f04014c16a4d96f8630b7de3514b4ec504302e96d2db7d65"
+  },
+  "all_published_parent_plan_bytes_preserved": true,
+  "only_current_plan_pin_changed": true,
+  "implementation_changed": false
+}

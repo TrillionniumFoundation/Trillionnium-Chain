@@ -1,0 +1,66 @@
+{
+  "schema": "trnm.release-v3-0635-integration-preparation.v1",
+  "status": "SOURCE_READY",
+  "base": "/home/qq/work/trnm-hia-c010-v17-current-447-01",
+  "target": "/home/qq/work/trnm-hia-c010-release-v3-publish-base-0635-01",
+  "tested_source": "/home/qq/work/trnm-hia-c010-release-v3-current-01",
+  "before": {
+    "head": "0635dd3a0c755860a90eb17e05ac5e222aade51f",
+    "tree": "7dbc78c3fe17645e49eb0784beacaec1ba6d4ad1",
+    "status": ""
+  },
+  "after": {
+    "head": "0635dd3a0c755860a90eb17e05ac5e222aade51f",
+    "tree": "7dbc78c3fe17645e49eb0784beacaec1ba6d4ad1",
+    "status": ""
+  },
+  "base_unchanged": true,
+  "base_files": 10148,
+  "base_bytes": 189317343,
+  "qualified_files": {
+    "hia/platform/release_unsigned_full_v3/contract.py": {
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274",
+      "git_blob": "b10abca58107a2c98d4fd261f8feb4f4bba1dfaf",
+      "git_mode": "100644",
+      "physical_mode": 420,
+      "bytes": 5166,
+      "sha256": "530aba7902112d1d2ce8e541246de761008895580dff19b3411985a3df27f1d0"
+    },
+    "hia/platform/release_unsigned_full_v3/current.py": {
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274",
+      "git_blob": "b511d31c18e13a4db9489f47db0fb2427604afc7",
+      "git_mode": "100644",
+      "physical_mode": 420,
+      "bytes": 18778,
+      "sha256": "0d866cef2171d7021ec0e6f80e3b49c5b6b1ec14d416e80a816716f12007621d"
+    },
+    "hia/platform/release_unsigned_full_v3/README.md": {
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274",
+      "git_blob": "8c400b108bcfe71495f00531dff01e75043a7c68",
+      "git_mode": "100644",
+      "physical_mode": 420,
+      "bytes": 5252,
+      "sha256": "6f91db1403bb13d039cbdefdfd45405e63101a9e92ead3ef70b1303167494b08"
+    },
+    "scripts/ci/hia_release_unsigned_full_v3.py": {
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274",
+      "git_blob": "8cd9ad7de9d7dc0fa64cc300ac5104b7145eb45e",
+      "git_mode": "100755",
+      "physical_mode": 493,
+      "bytes": 20982,
+      "sha256": "ff855f8a9039e85364228e63bb4ba7888e508143df9aac03070caa5047c20f62"
+    },
+    ".github/workflows/release-unsigned-source-pair-v3.yml": {
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274",
+      "git_blob": "137f51b0b3553e778e7177f0ed4f8f6f70dfa0d0",
+      "git_mode": "100644",
+      "physical_mode": 420,
+      "bytes": 5282,
+      "sha256": "b69034c4759160d7561491690e1a7eb10c61ce0904033000da75dccb0d5fe3f4"
+    }
+  },
+  "new_source_files": 5,
+  "test_rerun_performed": false,
+  "public_exact_head_ci_required": true,
+  "native_activation": false
+}
