@@ -1,0 +1,42 @@
+{
+  "schema": "trnm.trajectory-useful-learning.local-validation.v1",
+  "main_baseline": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "date": "2026-12-14",
+  "date_timezone": "America/New_York",
+  "python": "3.12.16",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "qualification/trajectory-useful-learning",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "observed_wall_seconds": 0.4861153820002073,
+  "statistical_test_count": 16,
+  "test_count_source": "unittest runner summary in statistical-tests.log",
+  "hia_native_bridge_status": "PASS",
+  "hia_native_bridge_case_count": 14,
+  "source_sha256": {
+    "HIA_BRIDGE.md": "49711bb86ddd83a0f022fcab4e033debf9be568731e55aaf802ee4c4560ff1ba",
+    "README.md": "e668f10d66d8c7101428f5d6e3d8015d4d18b6472d681accdb224c160adfa79e",
+    "REPOSITORY_AUDIT.md": "73c28803c79a26e3927cb74e425a92336433ba8c9637f5822b8dae343662ce51",
+    "hia_residual_probe.py": "000d1d9a6a5fccbd6d52677bc4f57b0cc8fdaec4822b303e8e4a970409c5ce27",
+    "test_useful_learning_gate.py": "c294e132893505df17b624821889eeccd2f4b7e73e03ec08bfb795ce8df5356a",
+    "useful_learning_gate.py": "d6b6d0e3a6a27af083582433dc469d447747a8a2f4997acb8ecd03b9b7a661e4"
+  },
+  "claims": {
+    "statistical_fixtures_synthetic": true,
+    "hia_inputs_synthetic": true,
+    "full_rust_suite_executed_here": false,
+    "all_hia_tests_executed_here": false,
+    "live_owner_cas_tested": false,
+    "real_model_gain_measured_here": false,
+    "consensus_or_reward_rules_changed": false,
+    "production_activated": false
+  }
+}
