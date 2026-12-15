@@ -83,3 +83,22 @@ The unchanged formatting check rejected one extra terminal blank line in five ne
 ## Independent unsigned-release v2 qualifier source
 
 The [new contract and entrypoint](../../platform/release_unsigned_full_v2/README.md) preserve the original frozen generator, builder, checker and source binding while separating the real current producer, historical HIA donor and original Rust export. The [reviewed source package record](unsigned-v2-source-reviewed.json) and [static authoring observations](unsigned-v2-source-authoring.json) record source review only. No runtime PASS or central-workflow connection is claimed here. Qualification must execute from the actual new commit, run the original complete default crate suite and native differential, and pass all final source, tool, dependency, executable and receipt checks. The original A hosted failure remains unchanged.
+
+## Exact Prepare/Replay G interval and unsigned list-format correction
+
+Commit `02242d87035de1b0bdb971821e99dad3074e55b6` passed all original 88
+source controls and its fresh actual Prepare/Replay normal gate. The latter
+executed 76 HIA calls, 16 original public prepares and 28 actual Node callbacks
+with 1,847 unchanged source identities. The complete exact-commit native
+archive includes the genuine Rust executable and both backends' images.
+`publication-02242d87.json` records the successful ordinary push and independent
+GitHub identity readback, together with the first identity-request network
+timeout. The source-control, preflight and transport records remain distinct.
+
+The unsigned G01 raw archive preserves its FAIL. Both native builds and the
+original Rust reference build completed; the new driver's unit-list guard then
+rejected terse output without a trailing count. The actual pretty listing of
+the same binary preserves all 55 names and includes the count. The correction
+changes only that format argument. It does not turn either listing or the
+reference build into an executed unit suite. The next exact committed full
+qualification must run the entire original suite and normal differential.

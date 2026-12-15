@@ -97,7 +97,7 @@ def original_suite(root, output, reference, env, stage, contract):
         c.save(directory / "cargo-test-artifact.json", artifact)
 
         listing = stage("original-crate-tests-list",
-                        [executable, "--list", "--format=terse"], 30, cwd=workspace)
+                        [executable, "--list", "--format=pretty"], 30, cwd=workspace)
         text = listing.stdout.decode("utf-8")
         names = [line[:-6] for line in text.splitlines() if line.endswith(": test")]
         tail = re.findall(r"(?m)^([0-9]+) tests?, ([0-9]+) benchmarks?$", text)

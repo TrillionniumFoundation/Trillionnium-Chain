@@ -1,3 +1,48 @@
+## 2026-12-15 — Prepare/Replay 精确提交实测与 unsigned 完整资格入口修复
+
+本检查点保持 HIA 全量重写目标。已正常发布的第七批是
+`02242d87035de1b0bdb971821e99dad3074e55b6`，父提交
+`29062d0a67869a9d524c595e898cb8d4748604a2`，文件树
+`15b3b688e52874f2d60317eabfd953360758269d`。ProfHepta 普通推送于
+2026-12-15T11:47:18.433718Z 完成，独立 GitHub 回读确认以上身份。首次推送在
+身份核验网络超时处退出；失败记录与第二次成功记录一并保存。
+
+### 已执行的精确 G 提交验证
+
+- 原有迁移清单和分区检查 88/88 PASS；6,113 项来源前后不变。
+- 原 Prepare/Replay 正常场景测试在同一干净 G 提交实际 PASS：
+  76 次 HIA 调用、16 次原公开 prepare 调用、28 次真实 Node owner 回调；
+  1,847 项运行来源前后不变。
+- Direct 与 Selfhost 的 make/history 四个镜像均与先前成功区间逐字一致。
+  全部原始记录、真实 Rust 可执行文件和原生镜像在
+  `hia/qualification/owner-carriers-20261215/prepare-v10-exact-02242d87.tar.xz`
+  保留。正常场景调用覆盖不扩张为全错误域、完整 Node owner 或全链资格。
+
+### unsigned v2 首次执行发现并修复的入口问题
+
+实际 G01 执行使用干净 G producer、独立真实 d762 HIA donor 和固定 017 原 Rust
+导出。三域来源、原始依赖、全部新 include closure、Direct/Selfhost 构建以及完整
+原 Rust reference 构建均已执行。新驱动随后因 `--list --format=terse` 没有尾部
+汇总而拒绝测试名单；结果保留 FAIL，原单元测试及正常差分尚未执行。
+
+使用同一真实 Cargo 测试可执行文件的 `--list --format=pretty` 实测输出
+`55 tests, 0 benchmarks`，55 个名称与原 terse 输出逐项相同，可执行文件前后身份
+不变。本次只将新 v2 驱动该格式实参改成 pretty，保持名单及执行汇总检查、原测试、
+原业务代码、旧 source pins 和时间预算。列出测试不作为执行测试。
+
+现有独立 Worker/unsigned workflow 接入 v2 驱动，并单独检出固定真实 d762 donor，
+保留相同有效来源范围及原始准备、证据归档流程。Worker job 内容逐字不变，两项任务
+仍各有原有 240 分钟预算；原 v1 驱动、原生成器、原检查器及 native-migration
+workflow 均不变。该接线须随本候选精确提交完成原 88 项检查和完整 v2 执行后发布；
+写入本检查点时后者尚未执行，不提前记录 PASS。
+
+当前统计仍为 558 个 native source units、207 个 native foundations、1,033 个 HIA
+来源，26 个 Rust package、0 个退休包，9 项全链门槛保持 OPEN。下一实现批继续推进
+真实 witness 当前读取和 SQLite Prepare 写事务 owner；完整资格与 Rust 退休以实际
+运行结果为准。
+
+---
+
 ## 2026-12-15 UTC — Native Prepare/Replay semantic core with actual Node owner comparison
 
 The new generation_sqlite_prepare_v10 module moves statement encoding, original record identity, complete retained journal folding, deterministic local admission, Prepare/Replay selection and next-event/root construction into HIA. It adds two HIA sources with 33 functions and one additive migration foundation. Actual Node funding and durable task claims, together with the same-write-lock Rust SQLite transaction carrier, remain explicit dependencies.

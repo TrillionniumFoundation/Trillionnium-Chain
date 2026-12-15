@@ -7,6 +7,7 @@ on:
       - scripts/ci/hia_exact_ci_*.py
       - scripts/ci/run_worker_persisted_v9.py
       - scripts/ci/hia_release_unsigned_full_v1.py
+      - scripts/ci/hia_release_unsigned_full_v2.py
       - scripts/ci/README-release-unsigned-full-v1.md
       - hia/**
       - scripts/refresh_distributed_source_inventory.py
@@ -106,7 +107,7 @@ jobs:
           compression-level: 0
           retention-days: 14
 
-  complete-release-unsigned-v1:
+  complete-release-unsigned-v2:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -123,8 +124,8 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf 'EVIDENCE=%s/release-unsigned-full-v1-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-            printf 'INPUT_RUNTIME=%s/release-unsigned-full-v1-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'EVIDENCE=%s/release-unsigned-full-v2-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/release-unsigned-full-v2-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           } >> "$GITHUB_ENV"
       - name: Checkout exact producer and complete original gate source scope
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -132,6 +133,29 @@ jobs:
           ref: ${{ env.EXPECTED_HEAD }}
           path: chain
           fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Checkout genuine frozen HIA donor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: d7624f818394c5d365f5d610dbd125396aa3cf7d
+          path: unsigned-hia-donor
+          fetch-depth: 1
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -171,8 +195,9 @@ jobs:
       - name: Compare complete original release crate with both actual HIA backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_release_unsigned_full_v1.py \
+          python3 -B scripts/ci/hia_release_unsigned_full_v2.py \
             --root "$PWD" --expected-head "$EXPECTED_HEAD" \
+            --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
             --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
       - name: Package every retained success and failure observation
         if: always()
@@ -183,7 +208,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: release-unsigned-full-v1-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: release-unsigned-full-v2-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
