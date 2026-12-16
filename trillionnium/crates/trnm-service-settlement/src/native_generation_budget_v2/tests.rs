@@ -811,3 +811,6 @@ fn payment_readback_rejects_same_generation_append_from_second_connection() {
 fn payment_readback_rejects_new_generation_append_and_retains_unknown_after_reopen() {
     payment_readback_during_append(true);
 }
+
+#[cfg(feature = "hia-generation-prepare-native")]
+mod native_prepare_v32;

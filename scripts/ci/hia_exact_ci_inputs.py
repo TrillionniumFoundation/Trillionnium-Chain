@@ -19,6 +19,7 @@ import tempfile
 import time
 import tomllib
 import traceback
+import types
 
 HEPTA = "f33d8da316de8fdf27b504371f1a5310997ff548"
 COMPILER = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
@@ -28,6 +29,56 @@ ANCHORS = ("d465b6268f0d37063d86bdd972ea6b005ecee0c6",
            "906e6320803fc3218f0f3b87de4d1c714873b2c4",
            "017149cc83a910426d39eda5f1e63e515c7e8e2f")
 SCHEMA = "trnm.hia-public-exact-ci-inputs.v1"
+SCHEMA_V32 = "trnm.hia-public-exact-ci-inputs.v2"
+
+
+def producer_graph(root, expected_head=None):
+    """Preserve original v1, or admit exactly the separately versioned V32 graph.
+
+    There is no arbitrary package-count/lock override. A new producer cannot
+    consume an old input receipt; the schema and full graph observation differ.
+    """
+    root = Path(root).resolve(strict=True)
+    if identity(root / "trillionnium/Cargo.lock")["sha256"] == LOCK:
+        members = tomllib.loads((root / "trillionnium/Cargo.toml").read_text())["workspace"]["members"]
+        require(len(members) == len(set(members)) == 28
+                and "crates/trnm-generation-prepare-boundary" not in members,
+                "Original v1 lock cannot label another workspace roster")
+        return None, None
+    require(isinstance(expected_head, str) and re.fullmatch(r"[0-9a-f]{40}", expected_head)
+            and git(root, "rev-parse", "HEAD").decode().strip() == expected_head,
+            "V32 graph admission requires the triggering immutable source head")
+    script = root / "scripts/ci/hia_exact_ci_inputs.py"
+    require(Path(__file__).absolute() == script, "Input reader came from another checkout")
+
+    def tracked_source(path):
+        info = path.lstat()
+        require(path.resolve(strict=True) == path and stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
+                "Linked or nonregular input admission source")
+        name = path.relative_to(root).as_posix()
+        row = git(root, "ls-tree", "-z", expected_head, "--", name)
+        entries = [entry for entry in row.split(b"\0") if entry]
+        require(len(entries) == 1, "Missing tracked input admission source")
+        header, filename = entries[0].split(b"\t", 1)
+        mode, kind, oid = header.decode().split()
+        raw = path.read_bytes()
+        observed = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw,
+                                usedforsecurity=False).hexdigest()
+        require(filename.decode() == name and kind == "blob" and mode in ("100644", "100755")
+                and observed == oid and bool(info.st_mode & 0o111) == (mode == "100755"),
+                "Input admission source bytes/mode differ from the triggering Git object")
+        return raw
+
+    tracked_source(script)
+    path = root / "scripts/ci/hia_exact_ci_graph_v32.py"
+    raw = tracked_source(path)
+    # Compile the verified source directly: neither import-cache module objects
+    # nor timestamp-valid bytecode may substitute different admission code.
+    module = types.ModuleType("trnm_exact_v32_graph_admission")
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), "exec", dont_inherit=True), module.__dict__)
+    require(module.__file__ == str(path), "Foreign producer graph admission")
+    return module.admit(root), module
 
 
 def require(condition, message):
@@ -196,7 +247,9 @@ def prepare(root, hepta, expected_head, output, inputs):
                 ["git", "--no-replace-objects", "archive", "--format=tar",
                  "--prefix=" + prefix + "/", ANCHORS[2] + ":" + prefix],
                 cwd=root, env=env, timeout=180)
-        require(identity(root / "trillionnium/Cargo.lock")["sha256"] == LOCK, "Original locked graph differs")
+        graph, graph_module = producer_graph(root, expected_head)
+        if graph is not None:
+            result.update(schema=SCHEMA_V32, producer_graph=graph)
         save(output / "hepta-before.json", hepta_snapshot(hepta))
         for name in ("cc", "ld", "ar", "objcopy", "readelf", "nm"):
             run(output, "tool-" + name, [name, "--version"], cwd=root, env=env, timeout=15)
@@ -235,8 +288,11 @@ def prepare(root, hepta, expected_head, output, inputs):
         metadata = json.loads(run(output, "locked-offline-metadata", [cargo, "metadata", "--locked", "--offline",
             "--format-version=1", "--manifest-path", root / "trillionnium/Cargo.toml"],
             cwd=root / "trillionnium", env=compile_env, timeout=60).stdout)
-        require(metadata["workspace_root"] == str(root / "trillionnium")
-                and len(metadata["workspace_members"]) == 28, "Actual original workspace graph differs")
+        if graph is None:
+            require(metadata["workspace_root"] == str(root / "trillionnium")
+                    and len(metadata["workspace_members"]) == 28, "Actual original workspace graph differs")
+        else:
+            result["producer_metadata"] = graph_module.validate_metadata(root, graph, metadata, cargo_home)
         archives = {}
         retained = output / "locked-crates"
         retained.mkdir()
@@ -278,7 +334,8 @@ def prepare(root, hepta, expected_head, output, inputs):
         selected_env.update(HIA_TOOLCHAIN_ROOT=str(hepta), HIA_NATIVE_COMPILER=compiler["executable"],
                             HIA_NATIVE_COMPILER_SHA256=COMPILER, CARGO_NET_OFFLINE="true", PYTHONDONTWRITEBYTECODE="1")
         result.update(status="PASS", env=selected_env, rust_commit=RUST, tools=tools, compiler=compiler,
-            locked_archive_count=len(archives), workspace_members=28, registry_sources_checked_by_qualification=False)
+            locked_archive_count=len(archives), workspace_members=(28 if graph is None else graph["workspace_members"]),
+            registry_sources_checked_by_qualification=False)
     except Exception as error:
         result.update(status="FAIL", failure=repr(error))
         (output / "failure.txt").write_text(traceback.format_exc())
@@ -300,7 +357,11 @@ def prepare(root, hepta, expected_head, output, inputs):
 def load_inputs(path, root, expected_head):
     path, root = Path(path).resolve(strict=True), Path(root).resolve(strict=True)
     report = json.loads(path.read_text())
-    require(report["schema"] == SCHEMA and report["status"] == "PASS" and report["expected_head"] == expected_head
+    graph, graph_module = producer_graph(root, expected_head)
+    schema = SCHEMA if graph is None else SCHEMA_V32
+    require(report["schema"] == schema and report.get("producer_graph") == graph
+            and report["workspace_members"] == (28 if graph is None else graph["workspace_members"])
+            and report["status"] == "PASS" and report["expected_head"] == expected_head
             and report["root"] == str(root) and report["source_unchanged"] is True and report["rust_commit"] == RUST,
             "Exact input receipt belongs to another source or incomplete preparation")
     require(source_snapshot(root, expected_head) == json.loads((path.parent / "source-before.json").read_text()),
@@ -311,6 +372,24 @@ def load_inputs(path, root, expected_head):
         require(identity(entry["path"]) == {key: entry[key] for key in ("bytes", "sha256")}, "Pinned Rust tool changed")
     require(identity(report["env"]["HIA_NATIVE_COMPILER"]) == {"bytes": 673903, "sha256": COMPILER},
             "Actual exact compiler changed after preparation")
+    if graph is not None:
+        folder = "commands/locked-offline-metadata/"
+        stdout = graph_module.read_regular(path.parent, folder + "stdout.raw")
+        stderr = graph_module.read_regular(path.parent, folder + "stderr.raw")
+        command = json.loads(graph_module.read_regular(path.parent, folder + "command.json"))
+        cargo = report["tools"]["cargo"]
+        expected_tool = {key: cargo[key] for key in ("bytes", "sha256")}
+        expected_argv = [str(Path(cargo["path"]).resolve(strict=True)), "metadata", "--locked", "--offline",
+                         "--format-version=1", "--manifest-path", str(root / "trillionnium/Cargo.toml")]
+        require(command["argv"] == expected_argv and command["cwd"] == str(root / "trillionnium")
+                and command["exit_code"] == 0 and command["timed_out"] is False
+                and command["tool_before"] == command["tool_after"] == expected_tool
+                and command["stdout"] == graph_module.identity(stdout)
+                and command["stderr"] == graph_module.identity(stderr),
+                "Retained actual Cargo metadata command/output differs")
+        observed = graph_module.validate_metadata(root, graph, json.loads(stdout), report["env"]["CARGO_HOME"])
+        require(report.get("producer_metadata") == observed,
+                "V32 metadata receipt differs from its complete actual graph readback")
     locked = {package["name"] + "-" + package["version"] + ".crate": package["checksum"]
               for package in tomllib.loads((root / "trillionnium/Cargo.lock").read_text())["package"]
               if "source" in package}

@@ -14,6 +14,8 @@ consensus_authority = false
 
 [features]
 default = []
+# Compile-time ordinary M12 prepare consumer; preserves the existing V3 owner.
+hia-generation-prepare-native = ["trnm-service-settlement/hia-generation-prepare-native"]
 # Explicit development HIA verifier bridge; no production activation.
 hia-classical-auth-native = []
 pq-root-v3 = ["pq-native-openssl", "trnm-release-bundle/pq-root-v3"]

@@ -1,0 +1,358 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_streaming_prepare_error_leaf_v32
+fn g32_dispatch_error(r:readbuf,c:u32) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,c:u32)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":936}
+  enough:bool = compare.ge(n,min)
+  branch enough header(r,c,n) unmapped()
+block header(b2_r:readbuf,b2_c:u32,b2_n:usize)
+  b2_m_at:usize = const() {"value":0}
+  b2_e_at:usize = const() {"value":4}
+  b2_r_at:usize = const() {"value":8}
+  b2_o_at:usize = const() {"value":12}
+  b2_magic:u64 = call(b2_r,b2_m_at) {"function":"g32_error_u32"}
+  b2_events:u64 = call(b2_r,b2_e_at) {"function":"g32_error_u32"}
+  b2_records:u64 = call(b2_r,b2_r_at) {"function":"g32_error_u32"}
+  b2_operations:u64 = call(b2_r,b2_o_at) {"function":"g32_error_u32"}
+  b2_wanted:u64 = const() {"value":843338311}
+  b2_zero:u64 = const() {"value":0}
+  b2_max_event:u64 = const() {"value":16384}
+  b2_max_record:u64 = const() {"value":4096}
+  b2_max_operation:u64 = const() {"value":8192}
+  b2_a:bool = compare.eq(b2_magic,b2_wanted)
+  b2_b:bool = compare.gt(b2_events,b2_zero)
+  b2_d:bool = compare.le(b2_events,b2_max_event)
+  b2_e:bool = compare.le(b2_records,b2_max_record)
+  b2_f:bool = compare.le(b2_operations,b2_max_operation)
+  b2_ab:bool = bool.and(b2_a,b2_b)
+  b2_de:bool = bool.and(b2_d,b2_e)
+  b2_pair:bool = bool.and(b2_ab,b2_de)
+  b2_valid:bool = bool.and(b2_pair,b2_f)
+  branch b2_valid extent(b2_r,b2_c,b2_n,b2_events,b2_records,b2_operations) unmapped()
+block extent(b3_r:readbuf,b3_c:u32,b3_n:usize,b3_event:u64,b3_records:u64,b3_operations:u64)
+  b3_header:u64 = const() {"value":935}
+  b3_row:u64 = const() {"value":64}
+  b3_key:u64 = const() {"value":32}
+  b3_record_n:u64 = int.mul.wrap(b3_records,b3_row)
+  b3_operation_n:u64 = int.mul.wrap(b3_operations,b3_key)
+  b3_first:u64 = int.add.wrap(b3_header,b3_event)
+  b3_second:u64 = int.add.wrap(b3_first,b3_record_n)
+  b3_expected:u64 = int.add.wrap(b3_second,b3_operation_n)
+  b3_actual:u64 = int.cast(b3_n) {"mode":"wrap"}
+  b3_same:bool = compare.eq(b3_actual,b3_expected)
+  branch b3_same metadata(b3_r,b3_c) unmapped()
+block metadata(b4_r:readbuf,b4_c:u32)
+  b4_prior_at:usize = const() {"value":116}
+  b4_lane_at:usize = const() {"value":326}
+  b4_tag_at:usize = const() {"value":935}
+  b4_prior:u8 = buffer.load(b4_r,b4_prior_at)
+  b4_lane:u8 = buffer.load(b4_r,b4_lane_at)
+  b4_tag:u8 = buffer.load(b4_r,b4_tag_at)
+  b4_one:u8 = const() {"value":1}
+  b4_zero:u8 = const() {"value":0}
+  b4_last:u8 = const() {"value":7}
+  b4_a:bool = compare.le(b4_prior,b4_one)
+  b4_b:bool = compare.eq(b4_lane,b4_zero)
+  b4_d:bool = compare.le(b4_tag,b4_last)
+  b4_ab:bool = bool.and(b4_a,b4_b)
+  b4_valid:bool = bool.and(b4_ab,b4_d)
+  branch b4_valid status(b4_tag,b4_c) unmapped()
+block status(b5_tag:u8,b5_c:u32)
+  b5_zero:u32 = const() {"value":0}
+  b5_success:bool = compare.eq(b5_c,b5_zero)
+  branch b5_success good() tag_0(b5_tag,b5_c)
+block tag_0(b6_tag:u8,b6_c:u32)
+  b6_wanted:u8 = const() {"value":0}
+  b6_same:bool = compare.eq(b6_tag,b6_wanted)
+  branch b6_same case_0(b6_c) tag_1(b6_tag,b6_c)
+block case_0(b7_c:u32)
+  b7_reason:u64 = call(b7_c) {"function":"g32_error_tag_0"}
+  ret(b7_reason)
+block tag_1(b8_tag:u8,b8_c:u32)
+  b8_wanted:u8 = const() {"value":1}
+  b8_same:bool = compare.eq(b8_tag,b8_wanted)
+  branch b8_same case_1(b8_c) tag_2(b8_tag,b8_c)
+block case_1(b9_c:u32)
+  b9_reason:u64 = call(b9_c) {"function":"g32_error_tag_1"}
+  ret(b9_reason)
+block tag_2(b10_tag:u8,b10_c:u32)
+  b10_wanted:u8 = const() {"value":2}
+  b10_same:bool = compare.eq(b10_tag,b10_wanted)
+  branch b10_same case_2(b10_c) tag_3(b10_tag,b10_c)
+block case_2(b11_c:u32)
+  b11_reason:u64 = call(b11_c) {"function":"g32_error_tag_2"}
+  ret(b11_reason)
+block tag_3(b12_tag:u8,b12_c:u32)
+  b12_wanted:u8 = const() {"value":3}
+  b12_same:bool = compare.eq(b12_tag,b12_wanted)
+  branch b12_same case_3(b12_c) tag_4(b12_tag,b12_c)
+block case_3(b13_c:u32)
+  b13_reason:u64 = call(b13_c) {"function":"g32_error_tag_3"}
+  ret(b13_reason)
+block tag_4(b14_tag:u8,b14_c:u32)
+  b14_wanted:u8 = const() {"value":4}
+  b14_same:bool = compare.eq(b14_tag,b14_wanted)
+  branch b14_same case_4(b14_c) tag_5(b14_tag,b14_c)
+block case_4(b15_c:u32)
+  b15_reason:u64 = call(b15_c) {"function":"g32_error_tag_4"}
+  ret(b15_reason)
+block tag_5(b16_tag:u8,b16_c:u32)
+  b16_wanted:u8 = const() {"value":5}
+  b16_same:bool = compare.eq(b16_tag,b16_wanted)
+  branch b16_same case_5(b16_c) tag_6(b16_tag,b16_c)
+block case_5(b17_c:u32)
+  b17_reason:u64 = call(b17_c) {"function":"g32_error_tag_5"}
+  ret(b17_reason)
+block tag_6(b18_tag:u8,b18_c:u32)
+  b18_wanted:u8 = const() {"value":6}
+  b18_same:bool = compare.eq(b18_tag,b18_wanted)
+  branch b18_same case_6(b18_c) tag_7(b18_tag,b18_c)
+block case_6(b19_c:u32)
+  b19_reason:u64 = call(b19_c) {"function":"g32_error_tag_6"}
+  ret(b19_reason)
+block tag_7(b20_tag:u8,b20_c:u32)
+  b20_wanted:u8 = const() {"value":7}
+  b20_same:bool = compare.eq(b20_tag,b20_wanted)
+  branch b20_same case_7(b20_c) unmapped()
+block case_7(b21_c:u32)
+  b21_reason:u64 = call(b21_c) {"function":"g32_error_tag_7"}
+  ret(b21_reason)
+block good()
+  b22_zero:u64 = const() {"value":0}
+  ret(b22_zero)
+block unmapped()
+  b23_code:u64 = const() {"value":18446744073709551615}
+  ret(b23_code)
+end
+
+fn g32_error_u32(r:readbuf,at:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  one:usize = const() {"value":1}
+  two:usize = const() {"value":2}
+  three:usize = const() {"value":3}
+  p1:usize = int.add.wrap(at,one)
+  p2:usize = int.add.wrap(at,two)
+  p3:usize = int.add.wrap(at,three)
+  a:u8 = buffer.load(r,at)
+  b:u8 = buffer.load(r,p1)
+  c:u8 = buffer.load(r,p2)
+  d:u8 = buffer.load(r,p3)
+  aw:u64 = int.cast(a) {"mode":"wrap"}
+  bw:u64 = int.cast(b) {"mode":"wrap"}
+  cw:u64 = int.cast(c) {"mode":"wrap"}
+  dw:u64 = int.cast(d) {"mode":"wrap"}
+  s8:u64 = const() {"value":8}
+  s16:u64 = const() {"value":16}
+  s24:u64 = const() {"value":24}
+  bb:u64 = int.shl.checked(bw,s8)
+  cb:u64 = int.shl.checked(cw,s16)
+  db:u64 = int.shl.checked(dw,s24)
+  ab:u64 = bit.or(aw,bb)
+  cd:u64 = bit.or(cb,db)
+  all:u64 = bit.or(ab,cd)
+  ret(all)
+end
+
+fn g32_error_tag_0(c:u32) -> (u64) effects() entry(entry)
+block entry(c:u32)
+  unknown:u64 = const() {"value":18446744073709551615}
+  code_1:u32 = const() {"value":1}
+  reason_1:u64 = const() {"value":22}
+  match_1:bool = compare.eq(c,code_1)
+  selected_1:u64 = select(match_1,reason_1,unknown)
+  code_2:u32 = const() {"value":2}
+  reason_2:u64 = const() {"value":43}
+  match_2:bool = compare.eq(c,code_2)
+  selected_2:u64 = select(match_2,reason_2,selected_1)
+  code_3:u32 = const() {"value":3}
+  reason_3:u64 = const() {"value":44}
+  match_3:bool = compare.eq(c,code_3)
+  selected_3:u64 = select(match_3,reason_3,selected_2)
+  code_4:u32 = const() {"value":4}
+  reason_4:u64 = const() {"value":4}
+  match_4:bool = compare.eq(c,code_4)
+  selected_4:u64 = select(match_4,reason_4,selected_3)
+  code_5:u32 = const() {"value":5}
+  reason_5:u64 = const() {"value":30}
+  match_5:bool = compare.eq(c,code_5)
+  selected_5:u64 = select(match_5,reason_5,selected_4)
+  code_6:u32 = const() {"value":6}
+  reason_6:u64 = const() {"value":49}
+  match_6:bool = compare.eq(c,code_6)
+  selected_6:u64 = select(match_6,reason_6,selected_5)
+  code_7:u32 = const() {"value":7}
+  reason_7:u64 = const() {"value":24}
+  match_7:bool = compare.eq(c,code_7)
+  selected_7:u64 = select(match_7,reason_7,selected_6)
+  ret(selected_7)
+end
+
+fn g32_error_tag_1(c:u32) -> (u64) effects() entry(entry)
+block entry(c:u32)
+  unknown:u64 = const() {"value":18446744073709551615}
+  code_1:u32 = const() {"value":1}
+  reason_1:u64 = const() {"value":22}
+  match_1:bool = compare.eq(c,code_1)
+  selected_1:u64 = select(match_1,reason_1,unknown)
+  code_2:u32 = const() {"value":2}
+  reason_2:u64 = const() {"value":43}
+  match_2:bool = compare.eq(c,code_2)
+  selected_2:u64 = select(match_2,reason_2,selected_1)
+  code_3:u32 = const() {"value":3}
+  reason_3:u64 = const() {"value":51}
+  match_3:bool = compare.eq(c,code_3)
+  selected_3:u64 = select(match_3,reason_3,selected_2)
+  code_4:u32 = const() {"value":4}
+  reason_4:u64 = const() {"value":4}
+  match_4:bool = compare.eq(c,code_4)
+  selected_4:u64 = select(match_4,reason_4,selected_3)
+  code_5:u32 = const() {"value":5}
+  reason_5:u64 = const() {"value":30}
+  match_5:bool = compare.eq(c,code_5)
+  selected_5:u64 = select(match_5,reason_5,selected_4)
+  code_6:u32 = const() {"value":6}
+  reason_6:u64 = const() {"value":6}
+  match_6:bool = compare.eq(c,code_6)
+  selected_6:u64 = select(match_6,reason_6,selected_5)
+  ret(selected_6)
+end
+
+fn g32_error_tag_2(c:u32) -> (u64) effects() entry(entry)
+block entry(c:u32)
+  unknown:u64 = const() {"value":18446744073709551615}
+  code_1:u32 = const() {"value":1}
+  reason_1:u64 = const() {"value":51}
+  match_1:bool = compare.eq(c,code_1)
+  selected_1:u64 = select(match_1,reason_1,unknown)
+  code_2:u32 = const() {"value":2}
+  reason_2:u64 = const() {"value":35}
+  match_2:bool = compare.eq(c,code_2)
+  selected_2:u64 = select(match_2,reason_2,selected_1)
+  code_3:u32 = const() {"value":3}
+  reason_3:u64 = const() {"value":12}
+  match_3:bool = compare.eq(c,code_3)
+  selected_3:u64 = select(match_3,reason_3,selected_2)
+  ret(selected_3)
+end
+
+fn g32_error_tag_3(c:u32) -> (u64) effects() entry(entry)
+block entry(c:u32)
+  unknown:u64 = const() {"value":18446744073709551615}
+  code_1:u32 = const() {"value":1}
+  reason_1:u64 = const() {"value":22}
+  match_1:bool = compare.eq(c,code_1)
+  selected_1:u64 = select(match_1,reason_1,unknown)
+  code_2:u32 = const() {"value":2}
+  reason_2:u64 = const() {"value":43}
+  match_2:bool = compare.eq(c,code_2)
+  selected_2:u64 = select(match_2,reason_2,selected_1)
+  code_3:u32 = const() {"value":3}
+  reason_3:u64 = const() {"value":51}
+  match_3:bool = compare.eq(c,code_3)
+  selected_3:u64 = select(match_3,reason_3,selected_2)
+  code_4:u32 = const() {"value":4}
+  reason_4:u64 = const() {"value":4}
+  match_4:bool = compare.eq(c,code_4)
+  selected_4:u64 = select(match_4,reason_4,selected_3)
+  code_5:u32 = const() {"value":5}
+  reason_5:u64 = const() {"value":30}
+  match_5:bool = compare.eq(c,code_5)
+  selected_5:u64 = select(match_5,reason_5,selected_4)
+  code_6:u32 = const() {"value":6}
+  reason_6:u64 = const() {"value":54}
+  match_6:bool = compare.eq(c,code_6)
+  selected_6:u64 = select(match_6,reason_6,selected_5)
+  code_7:u32 = const() {"value":7}
+  reason_7:u64 = const() {"value":11}
+  match_7:bool = compare.eq(c,code_7)
+  selected_7:u64 = select(match_7,reason_7,selected_6)
+  ret(selected_7)
+end
+
+fn g32_error_tag_4(c:u32) -> (u64) effects() entry(entry)
+block entry(c:u32)
+  unknown:u64 = const() {"value":18446744073709551615}
+  code_1:u32 = const() {"value":1}
+  reason_1:u64 = const() {"value":51}
+  match_1:bool = compare.eq(c,code_1)
+  selected_1:u64 = select(match_1,reason_1,unknown)
+  code_4:u32 = const() {"value":4}
+  reason_4:u64 = const() {"value":50}
+  match_4:bool = compare.eq(c,code_4)
+  selected_4:u64 = select(match_4,reason_4,selected_1)
+  code_5:u32 = const() {"value":5}
+  reason_5:u64 = const() {"value":52}
+  match_5:bool = compare.eq(c,code_5)
+  selected_5:u64 = select(match_5,reason_5,selected_4)
+  ret(selected_5)
+end
+
+fn g32_error_tag_5(c:u32) -> (u64) effects() entry(entry)
+block entry(c:u32)
+  unknown:u64 = const() {"value":18446744073709551615}
+  code_1:u32 = const() {"value":1}
+  reason_1:u64 = const() {"value":51}
+  match_1:bool = compare.eq(c,code_1)
+  selected_1:u64 = select(match_1,reason_1,unknown)
+  code_6:u32 = const() {"value":6}
+  reason_6:u64 = const() {"value":2}
+  match_6:bool = compare.eq(c,code_6)
+  selected_6:u64 = select(match_6,reason_6,selected_1)
+  ret(selected_6)
+end
+
+fn g32_error_tag_6(c:u32) -> (u64) effects() entry(entry)
+block entry(c:u32)
+  unknown:u64 = const() {"value":18446744073709551615}
+  code_1:u32 = const() {"value":1}
+  reason_1:u64 = const() {"value":22}
+  match_1:bool = compare.eq(c,code_1)
+  selected_1:u64 = select(match_1,reason_1,unknown)
+  code_2:u32 = const() {"value":2}
+  reason_2:u64 = const() {"value":43}
+  match_2:bool = compare.eq(c,code_2)
+  selected_2:u64 = select(match_2,reason_2,selected_1)
+  code_3:u32 = const() {"value":3}
+  reason_3:u64 = const() {"value":51}
+  match_3:bool = compare.eq(c,code_3)
+  selected_3:u64 = select(match_3,reason_3,selected_2)
+  code_4:u32 = const() {"value":4}
+  reason_4:u64 = const() {"value":4}
+  match_4:bool = compare.eq(c,code_4)
+  selected_4:u64 = select(match_4,reason_4,selected_3)
+  code_5:u32 = const() {"value":5}
+  reason_5:u64 = const() {"value":30}
+  match_5:bool = compare.eq(c,code_5)
+  selected_5:u64 = select(match_5,reason_5,selected_4)
+  code_6:u32 = const() {"value":6}
+  reason_6:u64 = const() {"value":39}
+  match_6:bool = compare.eq(c,code_6)
+  selected_6:u64 = select(match_6,reason_6,selected_5)
+  ret(selected_6)
+end
+
+fn g32_error_tag_7(c:u32) -> (u64) effects() entry(entry)
+block entry(c:u32)
+  unknown:u64 = const() {"value":18446744073709551615}
+  code_1:u32 = const() {"value":1}
+  reason_1:u64 = const() {"value":22}
+  match_1:bool = compare.eq(c,code_1)
+  selected_1:u64 = select(match_1,reason_1,unknown)
+  code_2:u32 = const() {"value":2}
+  reason_2:u64 = const() {"value":43}
+  match_2:bool = compare.eq(c,code_2)
+  selected_2:u64 = select(match_2,reason_2,selected_1)
+  code_3:u32 = const() {"value":3}
+  reason_3:u64 = const() {"value":51}
+  match_3:bool = compare.eq(c,code_3)
+  selected_3:u64 = select(match_3,reason_3,selected_2)
+  code_4:u32 = const() {"value":4}
+  reason_4:u64 = const() {"value":31}
+  match_4:bool = compare.eq(c,code_4)
+  selected_4:u64 = select(match_4,reason_4,selected_3)
+  code_5:u32 = const() {"value":5}
+  reason_5:u64 = const() {"value":3}
+  match_5:bool = compare.eq(c,code_5)
+  selected_5:u64 = select(match_5,reason_5,selected_4)
+  ret(selected_5)
+end

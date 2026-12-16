@@ -1443,6 +1443,53 @@
         "hia/tests/test_generation_optimized_native_mutation_v31.py",
         "hia/tests/test_generation_optimized_native_mutation_v31_exports.py"
       ]
+    },
+    {
+      "id": "platform/generation-streaming-prepare-v32",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit compile-time M12 and Node prepare consumer: streaming original 4096-record/8192-operation journal domain, exact Borsh errors, complete state equality at the invocation prefix, same borrowed SQLite connection, actual typed original errors, original rollback attempts and post-COMMIT recovery observation. Eight additive HIA units statically link through one auxiliary boundary package. Exact-source independent original and dual-backend Node qualification, default activation, remaining entry points, complete fault/race/crash/target/performance gates and original Rust retirement remain separate requirements.",
+      "sources": [
+        "hia/platform/generation_streaming_prepare_v32/codec.hepta",
+        "hia/platform/generation_streaming_prepare_v32/dispatch.hepta",
+        "hia/platform/generation_streaming_prepare_v32/error_leaf.hepta",
+        "hia/platform/generation_streaming_prepare_v32/fold.hepta",
+        "hia/platform/generation_streaming_prepare_v32/intent.hepta",
+        "hia/platform/generation_streaming_prepare_v32/prepare.hepta",
+        "hia/platform/generation_streaming_prepare_v32/root_hash.hepta",
+        "hia/platform/generation_streaming_prepare_v32/settlement.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_streaming_prepare_v32/README.md",
+        "hia/platform/generation_streaming_prepare_v32/authoring/codec.dsl.py",
+        "hia/platform/generation_streaming_prepare_v32/authoring/fold.dsl.py",
+        "hia/platform/generation_streaming_prepare_v32/authoring/fold_owned.hepta.inc",
+        "hia/platform/generation_streaming_prepare_v32/authoring/generate_codec.py",
+        "hia/platform/generation_streaming_prepare_v32/authoring/generate_fold.py",
+        "hia/platform/generation_streaming_prepare_v32/authoring/generate_prepare.py",
+        "hia/platform/generation_streaming_prepare_v32/authoring/prepare.dsl.py",
+        "hia/platform/generation_streaming_prepare_v32/authoring/prepare_owned.hepta.inc",
+        "hia/platform/generation_streaming_prepare_v32/authoring/sql.dsl.py",
+        "hia/platform/generation_streaming_prepare_v32/authoring/state_equal.dsl.py",
+        "hia/platform/generation_streaming_prepare_v32/authoring/transaction.dsl.py",
+        "hia/platform/generation_streaming_prepare_v32/authoring/unique_ssa.py",
+        "hia/platform/generation_streaming_prepare_v32/build_static.py",
+        "hia/platform/generation_streaming_prepare_v32/codec-contract.json",
+        "hia/platform/generation_streaming_prepare_v32/codec_fixtures.py",
+        "hia/platform/generation_streaming_prepare_v32/codec_original_observer.rs",
+        "hia/platform/generation_streaming_prepare_v32/component-fragment.json",
+        "hia/platform/generation_streaming_prepare_v32/dispatch-errors.json",
+        "hia/platform/generation_streaming_prepare_v32/error-abi.json",
+        "hia/platform/generation_streaming_prepare_v32/error_abi.py",
+        "hia/platform/generation_streaming_prepare_v32/fold_fixtures.py",
+        "hia/platform/generation_streaming_prepare_v32/layout.json",
+        "hia/platform/generation_streaming_prepare_v32/prepare-component-fragment.json",
+        "hia/platform/generation_streaming_prepare_v32/qualify_codec.py",
+        "hia/platform/generation_streaming_prepare_v32/qualify_fold.py",
+        "hia/platform/generation_streaming_prepare_v32/qualify_prepare.py",
+        "hia/platform/generation_streaming_prepare_v32/qualify_state.py",
+        "hia/tests/test_generation_streaming_prepare_v32_errors.py"
+      ]
     }
   ],
   "whole_chain_native": false,

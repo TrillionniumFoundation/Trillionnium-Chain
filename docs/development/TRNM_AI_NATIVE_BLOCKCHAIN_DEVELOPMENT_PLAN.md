@@ -1,3 +1,106 @@
+## HIA streaming prepare V32 — original consumer migration
+
+V32 moves `NativeGenerationStoreV2::prepare` into statically linked HIA through
+the explicit M12 `hia-generation-prepare-native` feature, forwarded by Node.
+The Rust boundary borrows the original `rusqlite::Connection` and trusted owner;
+HIA owns journal replay, event decoding, prepare decisions, SQL order, transaction
+decisions and complete state comparison. The default Rust path and all 26 original
+packages remain present. This section supersedes the pending V31 runtime status
+below; it does not close whole-chain retirement or production gates.
+
+### Independently completed V31 public run
+
+Commit [`a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c`](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c)
+passed [official run 49911503258, attempt 1](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49911503258).
+The downloaded artifact was independently read after completion: ZIP 323,505,971
+bytes, SHA-256 `2abd0886df593b70c61d737e991ae6497db751b1746148b9a0e2799c9225a8fd`;
+inner tar 323,505,379 bytes, SHA-256
+`cf04ca6ef1d7ad41190b01ad86723e084c17ee79242757bdbf28d609a19aa5b1`.
+Its actual `native-mutation/result.json` is 11,034 bytes with SHA-256
+`e35d012fb958c1c6aa20ecabd3f04c06254fe658da7ac0b05c86f6926046cbf1`.
+Both fresh backends passed native mutation, optimized signing/Linux I/O, factory
+ownership and the selected original error differentials. All 50 altered-receipt
+controls were refused. The original 250,000,000 ns Witness budget is unchanged.
+The report explicitly leaves complete error/concurrency/crash/performance,
+default Node ownership and whole-chain gates open.
+
+### V32 source and state domain
+
+Eight new HIA source units implement the separately named V32 profile. The fold
+retains the original 4,096-record, 8,192-operation, twelve-events-per-record and
+16,384-byte event domains. It streams the journal through two sets of up to 23
+record banks allocated on demand. Each 5,800-byte slot preserves all semantic
+record fields; omitted repeated fields are reconstructed only after their
+original equality checks. At the invocation's expected sequence, HIA compares
+the complete state by record ID, optional anchor and maps, then validates a
+concurrent legal suffix. The invocation's successful COMMIT observation remains
+separate from a later read failure or later writer's checkpoint.
+
+The boundary retains actual callback/SQLite/I/O objects exactly once. HIA selects
+original Borsh and UTF-8 failures in field order. Statement allocations remain
+stable until their cursors drop. Cleanup preserves the original first error and
+ROLLBACK attempt count; it cannot turn an abandoned invocation into success.
+Typed JSON fields preserve original type-error precedence without imposing a
+new total String, column-value or raw path limit.
+
+The 29-package producer has a separately versioned `inputs.v2` contract. It adds
+one auxiliary boundary, the M12 optional dependency, Node feature forwarding and
+the M12 test hook dependency. All 162 original registry packages, versions,
+checksums and locked dependency edges remain unchanged. Complete default Cargo
+metadata is checked against genuine a78 observations, including 157 active
+registry packages, their targets, source paths, dependencies, features and
+resolve nodes. Neither the original 28-package v1 receipt nor an arbitrary new
+graph can be relabelled as this producer.
+
+### Validation and remaining work
+
+The [V32 profile](../../hia/platform/generation_streaming_prepare_v32/README.md)
+documents reproducible development checks: 77,617 actual native codec cases and
+a separate 12,081-case comparison through the unchanged original public Rust
+loader. Full-capacity replay has 20,480 events and 8,761,344 payload bytes
+(9,744,384 including row transport, plus a separate 188-byte initialization).
+Thirty-one state refusal controls alter expected fields while retaining count
+and root; equivalent record order and a second writer's legal suffix are also
+exercised. These driver timings are not service performance measurements.
+
+Development failures remain retained. The first complete Direct M12 run passed
+36 of 37 tests and exposed string-valued `deadline` being mistaken for a private
+ABI failure. The numeric type check now precedes the fixed-width check for both
+`deadline` and `remaining`; the original error comparison covers 35 input cases.
+Strict Clippy also identified a test tuple's type complexity, resolved with named
+types and no lint suppression. These repairs require fresh executions rather
+than relabelling either failed observation.
+
+The repaired Direct M12 consumer passed all 37 registered tests, including the
+full original capacity. The first Node execution retained two failures: two new
+fixtures reused a provider operation for a different task and were correctly
+refused by the original owner before reaching their intended CAS paths. The
+fixtures now use independent operation/request values; the lost-ack test also
+requires proof that its intended fault cut was consumed. The subsequent actual
+Node execution passed all 38 active tests, and the provider passed all 21 tests.
+Production state transitions and CAS/quarantine assertions were unchanged by
+that fixture repair.
+
+Four original funded W1 tests remain ignored with their exact original names,
+reasons and source body. They are reported separately as unqualified; they are
+not part of the 38 executed Node tests. Their closure needs the original fresh
+proof/cancellation/deadline resources and retained attempt, not a changed ignore
+attribute or a substituted fixture. The source admission also checked all 162
+registry archives and their actual extracted files, including the five packages
+activated by the native PQ feature; all fifteen registry-source admission tests
+passed.
+
+The [public V32 workflow](../../.github/workflows/generation-streaming-prepare-v32.yml)
+builds an independent genuine a78 reference and fresh current-default, Direct
+and Selfhost contexts. It retains the original M12/Node test registries, checks
+the selected native additions, strict Clippy and formatting, and verifies actual
+compiler inputs, static archives and final ELF entries. Exact published-source
+qualification is a separate result; no prior report supplies its outcome.
+Default activation, the remaining generation methods and Node entry points,
+complete fault/race/crash/target/performance gates, and original Rust package
+retirement remain open. V33 work on `bind_job`, `fail` and `cancel` proceeds in a
+separate source namespace and does not inherit V32 execution results.
+
 ## 2026-12-16 — V31 优化签名接入原生持久 mutation
 
 V31 新增独立的持久 mutation 组合，将 V30 的 V28 优化签名接入真实 Current／Advance、持锁 Prepare、写后 checkpoint 和最终 checkpoint 读取。构建先分别生成完整 V29 与 V30 依赖，再在最终镜像中用十三个 V30 对象替换十三个 V27 对象；其余 mutation、SQLite fence、checkpoint 与 provider 对象保留原指令和原语义。新组合仍采用六十二个既有公开接口，最终三十三个原生对象和三个 provider 对象必须逐项通过完整链接机器码与重定位检查。

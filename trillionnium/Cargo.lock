@@ -1191,6 +1191,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "trnm-generation-prepare-boundary"
+version = "0.1.0"
+dependencies = [
+ "fallible-streaming-iterator",
+ "rusqlite",
+ "serde_json",
+]
+
+[[package]]
 name = "trnm-governance-guard"
 version = "0.1.0"
 dependencies = [
@@ -1317,6 +1326,7 @@ dependencies = [
  "serde_json",
  "sha2 0.10.9",
  "tempfile",
+ "trnm-generation-prepare-boundary",
  "trnm-task-kernel",
 ]
 

@@ -17,6 +17,10 @@ pub type Hash = [u8; 32];
 pub type Result<T> = std::result::Result<T, NativeBudgetErrorV1>;
 pub const NAMESPACE: &str = "pon-native-owner-w1-generation-budget-v2";
 pub const PROFILE: &str = "trnm-w1-risc0-3.0.6-poseidon2-join-v2";
+#[cfg(feature = "hia-generation-prepare-native")]
+mod native_error_v32;
+#[cfg(feature = "hia-generation-prepare-native")]
+mod native_prepare_v32;
 mod recovery_checkpoint_v3;
 pub use recovery_checkpoint_v3::GenerationRecoveryCheckpointV3;
 const APP: i64 = 0x504e_4732;
@@ -895,34 +899,41 @@ impl NativeGenerationStoreV2 {
         owner: &mut impl NativeGenerationOwnerV2,
         s: GenerationStatementV2,
     ) -> Result<Hash> {
-        s.check()?;
-        let id = s.id()?;
-        let journal = self.journal_identity;
-        let configuration = self.configuration.clone();
-        self.update(|state| {
-            if let Some(r) = state.records.get(&id) {
-                require(r.statement == s, "GENERATION_STATEMENT_REPLAY")?;
+        #[cfg(feature = "hia-generation-prepare-native")]
+        {
+            self.prepare_native_v32(owner, s)
+        }
+        #[cfg(not(feature = "hia-generation-prepare-native"))]
+        {
+            s.check()?;
+            let id = s.id()?;
+            let journal = self.journal_identity;
+            let configuration = self.configuration.clone();
+            self.update(|state| {
+                if let Some(r) = state.records.get(&id) {
+                    require(r.statement == s, "GENERATION_STATEMENT_REPLAY")?;
+                    owner.claim_generation_task(&s, journal)?;
+                    return Ok(Update::Replay(id));
+                }
+                let (anchor, clock, funding) = observe_task(owner, &s, false)?;
+                // Validate under this same journal write lock before the durable
+                // owner claim. A deterministic local refusal must not strand a
+                // fresh task in a journal that cannot admit its prepare event.
+                state.check_prepare(anchor, &clock, &s, &funding, &configuration)?;
+                // The owner fence still precedes the journal write. If storage
+                // fails after this point, only this same retained journal may retry.
                 owner.claim_generation_task(&s, journal)?;
-                return Ok(Update::Replay(id));
-            }
-            let (anchor, clock, funding) = observe_task(owner, &s, false)?;
-            // Validate under this same journal write lock before the durable
-            // owner claim. A deterministic local refusal must not strand a
-            // fresh task in a journal that cannot admit its prepare event.
-            state.check_prepare(anchor, &clock, &s, &funding, &configuration)?;
-            // The owner fence still precedes the journal write. If storage
-            // fails after this point, only this same retained journal may retry.
-            owner.claim_generation_task(&s, journal)?;
-            Ok(Update::append(
-                Event::Prepare {
-                    anchor,
-                    clock,
-                    statement: Box::new(s),
-                    funding,
-                },
-                id,
-            ))
-        })
+                Ok(Update::append(
+                    Event::Prepare {
+                        anchor,
+                        clock,
+                        statement: Box::new(s),
+                        funding,
+                    },
+                    id,
+                ))
+            })
+        }
     }
     pub fn begin(
         &mut self,

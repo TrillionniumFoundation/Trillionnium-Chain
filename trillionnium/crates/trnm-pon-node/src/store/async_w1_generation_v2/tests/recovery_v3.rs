@@ -619,3 +619,6 @@ fn reorg_unknown_and_cancel_preserve_operation_cap_and_do_not_dispatch_or_pay() 
     drop(owner);
     assert_eq!(runtime.terminal_calls, 1);
 }
+
+#[cfg(feature = "hia-generation-prepare-native")]
+mod native_prepare_v32;

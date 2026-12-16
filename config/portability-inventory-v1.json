@@ -120,6 +120,15 @@
       "production_activation": false
     },
     {
+      "package": "trnm-generation-prepare-boundary",
+      "module": "M12",
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary",
+      "role": "Optional synchronous ABI carrier for statically linked HIA streaming prepare; borrows the original Connection and owner, retains actual errors and invocation COMMIT observations, and performs mechanical SQLite I/O only.",
+      "migration_auxiliary": true,
+      "consensus_authority": false,
+      "production_activation": false
+    },
+    {
       "package": "trnm-control-plane",
       "module": "M16",
       "path": "trillionnium/crates/trnm-control-plane",

@@ -1,0 +1,16 @@
+//! Safe synchronous carrier for the statically linked V32 HIA prepare program.
+//!
+//! This crate selects no generation event, deadline, funding rule, SQL or
+//! transaction order. Those commands come from the verified native program.
+//! It borrows the caller's existing Connection and trusted owner for one call.
+#![deny(unsafe_op_in_unsafe_fn)]
+
+pub mod errors;
+pub mod io;
+
+#[cfg(feature = "native")]
+mod native;
+#[cfg(feature = "native")]
+pub use native::{
+    execute, Committed, Execution, Failure, Fence, Funding, InvocationHead, Owner, Request,
+};

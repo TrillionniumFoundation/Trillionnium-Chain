@@ -1,0 +1,297 @@
+{
+  "schema": "trnm.generation-streaming-prepare-dispatch-errors.v32",
+  "unmapped": "18446744073709551615",
+  "success": 0,
+  "source_scope": "Only preserved 1..7 semantic leaf results after complete GRD2 and original event decoding. Neither codec errors nor transport/internal/shape errors are original Invalid reasons.",
+  "projection": {
+    "magic": "GRD2",
+    "header_bytes": 935,
+    "event_tag_offset": 935,
+    "event_length_offset": 4,
+    "records_offset": 8,
+    "operations_offset": 12,
+    "max_event_bytes": 16384,
+    "max_records": 4096,
+    "max_operations": 8192
+  },
+  "events": [
+    {
+      "tag": 0,
+      "name": "Prepare",
+      "errors": [
+        {
+          "original_code": 1,
+          "invalid_code": 22,
+          "reason": "GENERATION_NATIVE_CONTEXT"
+        },
+        {
+          "original_code": 2,
+          "invalid_code": 43,
+          "reason": "GENERATION_STALE_OWNER_SNAPSHOT"
+        },
+        {
+          "original_code": 3,
+          "invalid_code": 44,
+          "reason": "GENERATION_STATEMENT"
+        },
+        {
+          "original_code": 4,
+          "invalid_code": 4,
+          "reason": "GENERATION_CLOCK_CONTINUITY_UNKNOWN"
+        },
+        {
+          "original_code": 5,
+          "invalid_code": 30,
+          "reason": "GENERATION_ORIGINAL_DEADLINE"
+        },
+        {
+          "original_code": 6,
+          "invalid_code": 49,
+          "reason": "GENERATION_TASK_REPLAY"
+        },
+        {
+          "original_code": 7,
+          "invalid_code": 24,
+          "reason": "GENERATION_NATIVE_PIN"
+        }
+      ]
+    },
+    {
+      "tag": 1,
+      "name": "Intent",
+      "errors": [
+        {
+          "original_code": 1,
+          "invalid_code": 22,
+          "reason": "GENERATION_NATIVE_CONTEXT"
+        },
+        {
+          "original_code": 2,
+          "invalid_code": 43,
+          "reason": "GENERATION_STALE_OWNER_SNAPSHOT"
+        },
+        {
+          "original_code": 3,
+          "invalid_code": 51,
+          "reason": "GENERATION_UNKNOWN"
+        },
+        {
+          "original_code": 4,
+          "invalid_code": 4,
+          "reason": "GENERATION_CLOCK_CONTINUITY_UNKNOWN"
+        },
+        {
+          "original_code": 5,
+          "invalid_code": 30,
+          "reason": "GENERATION_ORIGINAL_DEADLINE"
+        },
+        {
+          "original_code": 6,
+          "invalid_code": 6,
+          "reason": "GENERATION_DISPATCH_FENCE"
+        }
+      ]
+    },
+    {
+      "tag": 2,
+      "name": "BindJob",
+      "errors": [
+        {
+          "original_code": 1,
+          "invalid_code": 51,
+          "reason": "GENERATION_UNKNOWN"
+        },
+        {
+          "original_code": 2,
+          "invalid_code": 35,
+          "reason": "GENERATION_PROVIDER_IDENTITY"
+        },
+        {
+          "original_code": 3,
+          "invalid_code": 12,
+          "reason": "GENERATION_JOB_REPLAY"
+        }
+      ]
+    },
+    {
+      "tag": 3,
+      "name": "Verified",
+      "errors": [
+        {
+          "original_code": 1,
+          "invalid_code": 22,
+          "reason": "GENERATION_NATIVE_CONTEXT"
+        },
+        {
+          "original_code": 2,
+          "invalid_code": 43,
+          "reason": "GENERATION_STALE_OWNER_SNAPSHOT"
+        },
+        {
+          "original_code": 3,
+          "invalid_code": 51,
+          "reason": "GENERATION_UNKNOWN"
+        },
+        {
+          "original_code": 4,
+          "invalid_code": 4,
+          "reason": "GENERATION_CLOCK_CONTINUITY_UNKNOWN"
+        },
+        {
+          "original_code": 5,
+          "invalid_code": 30,
+          "reason": "GENERATION_ORIGINAL_DEADLINE"
+        },
+        {
+          "original_code": 6,
+          "invalid_code": 54,
+          "reason": "GENERATION_VERIFICATION_FENCE"
+        },
+        {
+          "original_code": 7,
+          "invalid_code": 11,
+          "reason": "GENERATION_FULL_VERDICT_BINDING"
+        }
+      ]
+    },
+    {
+      "tag": 4,
+      "name": "Failure",
+      "errors": [
+        {
+          "original_code": 1,
+          "invalid_code": 51,
+          "reason": "GENERATION_UNKNOWN"
+        },
+        {
+          "original_code": 4,
+          "invalid_code": 50,
+          "reason": "GENERATION_TERMINAL_REPLAY"
+        },
+        {
+          "original_code": 5,
+          "invalid_code": 52,
+          "reason": "GENERATION_UNKNOWN_FULL_RESERVATION"
+        }
+      ]
+    },
+    {
+      "tag": 5,
+      "name": "Cancel",
+      "errors": [
+        {
+          "original_code": 1,
+          "invalid_code": 51,
+          "reason": "GENERATION_UNKNOWN"
+        },
+        {
+          "original_code": 6,
+          "invalid_code": 2,
+          "reason": "GENERATION_CANCEL_TOO_LATE"
+        }
+      ]
+    },
+    {
+      "tag": 6,
+      "name": "Settlement",
+      "errors": [
+        {
+          "original_code": 1,
+          "invalid_code": 22,
+          "reason": "GENERATION_NATIVE_CONTEXT"
+        },
+        {
+          "original_code": 2,
+          "invalid_code": 43,
+          "reason": "GENERATION_STALE_OWNER_SNAPSHOT"
+        },
+        {
+          "original_code": 3,
+          "invalid_code": 51,
+          "reason": "GENERATION_UNKNOWN"
+        },
+        {
+          "original_code": 4,
+          "invalid_code": 4,
+          "reason": "GENERATION_CLOCK_CONTINUITY_UNKNOWN"
+        },
+        {
+          "original_code": 5,
+          "invalid_code": 30,
+          "reason": "GENERATION_ORIGINAL_DEADLINE"
+        },
+        {
+          "original_code": 6,
+          "invalid_code": 39,
+          "reason": "GENERATION_SETTLEMENT_FENCE"
+        }
+      ]
+    },
+    {
+      "tag": 7,
+      "name": "Payment",
+      "errors": [
+        {
+          "original_code": 1,
+          "invalid_code": 22,
+          "reason": "GENERATION_NATIVE_CONTEXT"
+        },
+        {
+          "original_code": 2,
+          "invalid_code": 43,
+          "reason": "GENERATION_STALE_OWNER_SNAPSHOT"
+        },
+        {
+          "original_code": 3,
+          "invalid_code": 51,
+          "reason": "GENERATION_UNKNOWN"
+        },
+        {
+          "original_code": 4,
+          "invalid_code": 31,
+          "reason": "GENERATION_PAYMENT_FENCE"
+        },
+        {
+          "original_code": 5,
+          "invalid_code": 3,
+          "reason": "GENERATION_CANONICAL_PAYMENT_BINDING"
+        }
+      ]
+    }
+  ],
+  "unclassified_native_codes": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "unclassified_handling": "Return unmapped; preserve the actual original Borsh/SQLite/Io diagnosis or fail the native qualification. Never label all history rejection GENERATION_JOURNAL_ENCODING.",
+  "original_leaves": [
+    {
+      "path": "hia/src/service_settlement/generation_replay_prepare_v2.hepta",
+      "git_blob": "855c7475bd297326b0e6549df6bbd56fa8a3926f"
+    },
+    {
+      "path": "hia/src/service_settlement/generation_replay_intent_v2.hepta",
+      "git_blob": "daf20ac98c0443f4279a9afdc6b717973ed90f7c"
+    },
+    {
+      "path": "hia/src/service_settlement/generation_replay_local_v2.hepta",
+      "git_blob": "d59c26471af4c6b40df049b4058e1de3cc031c7d"
+    },
+    {
+      "path": "hia/src/service_settlement/generation_replay_verified_v2.hepta",
+      "git_blob": "63ac605c7b700728bc90c8d3aca62d25887994d6"
+    },
+    {
+      "path": "hia/src/service_settlement/generation_replay_settlement_v2.hepta",
+      "git_blob": "12bde4711b9c348dc76701f1843cf3ddf5573ab4"
+    },
+    {
+      "path": "hia/src/service_settlement/generation_replay_payment_v2.hepta",
+      "git_blob": "3d372d0582c42e0100e3fe5c75e24b25c301a580"
+    }
+  ],
+  "native_execution_qualified": false
+}
