@@ -1,0 +1,28 @@
+{
+  "fixtures": {
+    "checkpoint-cancelled.raw": {
+      "bytes": 3027,
+      "original_fixture_observation": "original-05/after.raw",
+      "sha256": "94c8ea57d57b62dec43400b5b3607d886d9e4dceba565ef51b20a03dbbbbf0f3"
+    },
+    "checkpoint-empty.raw": {
+      "bytes": 172,
+      "original_fixture_observation": "original-00/before.raw",
+      "sha256": "9b7910c0da6d76391c2612fedfa4a811c4fa7af643323472397cef9829922a9e"
+    },
+    "checkpoint-prepared.raw": {
+      "bytes": 1086,
+      "original_fixture_observation": "original-00/after.raw",
+      "sha256": "33f92c2caa293e41b8cd1dbe9c4571b89378e1740fb42d98af18c714e0843946"
+    },
+    "checkpoint-two_records.raw": {
+      "bytes": 2000,
+      "original_fixture_observation": "original-02/after.raw",
+      "sha256": "815d666cbbe587ccd76b8ba6b06811f043464bff9903a3600b8e9b97fae19f59"
+    }
+  },
+  "original_rust_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c",
+  "purpose": "Immutable original event-history inputs only; no recovery checkpoint answer is stored or supplied to native",
+  "schema": "trnm.generation-checkpoint-fixtures.v22",
+  "source_qualification": "generation_sqlite_fenced_prepare_v21 original public prepare/cancel normal corpus"
+}

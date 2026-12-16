@@ -1193,6 +1193,39 @@
         "hia/tests/test_settlement_generation_sqlite_fenced_prepare_v21.py",
         "hia/tests/test_settlement_generation_fenced_prepare_v21_units.py"
       ]
+    },
+    {
+      "id": "platform/generation-checkpoint-reader-v22",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Actual read-only SQLite generation checkpoint reader for the independent before/after/final physical observations required by owned mutation. The unchanged V11 native continuation performs real physical snapshot and full journal replay; the new HIA publication gate returns sequenceBE8 plus root64 at the authenticated-Current boundary without supplying a synthetic Witness response. Both backends emit and link the real HIA carrier, verify complete machine text and relocations, and compare 12 native reads with six independent original Rust calls after every native observation. Fixture history writes are test-only; durable mutation, Witness CAS, all error domains, full Node integration and retirement remain separate qualifications.",
+      "sources": [
+        "hia/platform/generation_owned_mutation_v22/checkpoint.hepta",
+        "hia/platform/generation_owned_mutation_v22/checkpoint_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_owned_mutation_v22/CHECKPOINT.md",
+        "hia/platform/generation_owned_mutation_v22/authoring/checkpoint.dsl.py",
+        "hia/platform/generation_owned_mutation_v22/authoring/generate_carrier.py",
+        "hia/platform/generation_owned_mutation_v22/authoring/generate_checkpoint.py",
+        "hia/platform/generation_owned_mutation_v22/checkpoint-component-fragment.json",
+        "hia/platform/generation_owned_mutation_v22/checkpoint-exports.map",
+        "hia/platform/generation_owned_mutation_v22/checkpoint-source-inputs.json",
+        "hia/platform/generation_owned_mutation_v22/checkpoint.h",
+        "hia/platform/generation_owned_mutation_v22/checkpoint_build.py",
+        "hia/platform/generation_owned_mutation_v22/checkpoint_fixtures.py",
+        "hia/platform/generation_owned_mutation_v22/checkpoint_linux_x64.S",
+        "hia/platform/generation_owned_mutation_v22/checkpoint_probe.py",
+        "hia/platform/generation_owned_mutation_v22/checkpoint_qualify.py",
+        "hia/platform/generation_owned_mutation_v22/emit_host.py",
+        "hia/platform/generation_owned_mutation_v22/fixtures/checkpoint-cancelled.raw",
+        "hia/platform/generation_owned_mutation_v22/fixtures/checkpoint-empty.raw",
+        "hia/platform/generation_owned_mutation_v22/fixtures/checkpoint-inputs.json",
+        "hia/platform/generation_owned_mutation_v22/fixtures/checkpoint-prepared.raw",
+        "hia/platform/generation_owned_mutation_v22/fixtures/checkpoint-two_records.raw",
+        "hia/tests/rust_generation_checkpoint_v22_reference.rs",
+        "hia/tests/test_generation_checkpoint_v22.py"
+      ]
     }
   ],
   "whole_chain_native": false,

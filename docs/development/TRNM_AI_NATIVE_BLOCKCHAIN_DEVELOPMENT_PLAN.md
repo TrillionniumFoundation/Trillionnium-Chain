@@ -1,3 +1,13 @@
+## 2026-12-15 — V22 真实 journal checkpoint 读取完成双后端独立对照
+
+V22 独立读取器已实际完成两轮 fresh 构建和执行。发布工作树在 `b2f1a3cbc9fa10c843239175f0d11c17fd96bcf5` 加明确的 checkpoint 源与 inventory 覆盖层上，重新构建 Selfhost/Direct 原生镜像，完成12次真实 SQLite 读取：8个完整72字节 checkpoint、4个不一致历史拒绝。同一路径连续切换4种历史，两个后端共观察到6次 checkpoint 变化。所有原生调用先于6次独立原始 Rust oracle 调用；全部有效checkpoint逐字节一致，拒绝时整个调用方输出保持不变。
+
+新读取器复用未修改的 V11 原生快照与完整journal replay，在请求 authenticated Current 的边界停止；新 HIA gate 检查实际continuation状态后发布checkpoint，不输入伪造Current。HIA实际发射的carrier与独立汇编参考对象一致；4个原生对象、3个物理provider对象的完整机器码和重定位均检查。它是完整mutation前、后和CAS后再次物理读取的基础，fixture写入仍仅用于测试。
+
+发布时187项实际producer源全部保持原字节；独立 clean44741f8 原始 checkout 的1754项源保持不变。Selfhost实际镜像SHA-256 `6d663060eb85453b90491488fa42ad25ee1e790d4feb6b234c1ca2ef7551a69c`，Direct为 `f808b5b220f2edc66c1d96ae2ac83656de613fb00ae8ad73688458205ba8f3de`，与先前独立执行的镜像一致。保留证据位于 `hia/qualification/generation-checkpoint-reader-v22-20261215/`。独立CI会从触发提交重新构建与执行，不把覆盖层执行改标为后续提交证据。
+
+当前公开CI事实分别保留：V20在精确80aa0e0和b2f1a3c均成功；V21的首次b2f1a3c公开CI失败，原始artifact正在分析，不能以本地完整通过覆盖该失败。V17/V18也保留最新公开失败；已经确认一条V17实际回执约259.4ms，超过原250ms限额后按协议拒绝。服务预算、完整错误域、新durable successor的owned mutation/CAS组合、Node默认接入、跨平台及26个原包退休继续推进。9个全链完成门槛保持开放。
+
 ## 2026-12-15 — V21 Prepare 在实际 SQLite 写锁内验证完整恢复 checkpoint
 
 V21 新增独立 HIA frame/fence 单元，保留已达到128函数上限的 V12 协调器及其余四个原生单元。GP21捕获期望72字节checkpoint和完整journal/configuration；在首次真实 `BEGIN IMMEDIATE` 快照仍持锁时，重新计算原始SHA-512恢复context与checkpoint，逐字节比较后才进入原make、clock、funding、claim和写入步骤。失配返回121，调用方输出不变，旧provider reset/free释放持锁事务。
