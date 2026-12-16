@@ -1,3 +1,13 @@
+## 2026-12-15 — V20 构造失败后的原生清理句柄可达并完成双后端验证
+
+V20 保持 V18 原有构造检查及错误优先级，在 readback 构造失败且内部 Witness close 暂时保留借用时，返回 `119 + cleanup-only handle`。调用方可查询原始构造错误并继续 close；普通 read/request/getter 在该状态返回119且不触碰调用方缓冲区。close107保留，close0/118消费。HIA cleanup 分类单元和实际 HIA 发射的 carrier 都链接入生产映像。
+
+两次独立完整运行均通过。集成后运行在基线 `85bc7c84ff688a777914300505b36be9b3e63163` 加明确 V20 源与清单覆盖层上，重新构建 selfhost/direct 两个实际镜像，完成12个普通构造／拒绝场景和8个单独的关闭注入场景。6个暂时保留的句柄经真实 V17 close 完成回收，20个物理上下文各释放一次；析构期间六个公共接口重入均返回107。生产链接不含注入包装器。源码区间前后一致。
+
+实际镜像 SHA-256：selfhost `32498cbd5501f1e06153cb2cc0407c39d8d3923fb239143ca2165f3448cbdc86`，direct `14956e0a40cc2393b5ffaf07675ba276d1e23886647b4776725e4f36c10c12e7`。本次源、构建和逐场景原始结果保存在 `hia/qualification/generation-recoverable-owner-v20-20261215/`。独立 workflow 在触发提交上重新执行，不把覆盖层运行改标成尚未运行的公开提交证据。
+
+此项关闭“失败返回空句柄、遗失仍存活 callback allocation”的缺口。完整 allocation/error 域、实际 service readback/request 域、新 durable successor 原生创建、V12 mutation 接入、默认 Node 激活和26个原包退休仍需分别完成。全链9个完成门槛继续保持开放。
+
 ## 2026-12-15 — V18 owned Witness 与 SQLite readback 真实普通路径通过
 
 V18 attempt03 完整验证通过：两个新原生镜像实际完成14次readback、20次Current、6次有效服务生命周期内的matching CAS retry、52次同镜像原生加密操作，共78次真实服务交换。V11七个原始场景和V14十四个backend/case身份均逐项保留；四个owner真实析构回调的read、request、两个getter与close重入均返回busy107，保护区不变。证据位于 `hia/qualification/generation-owned-witness-readback-v18-20261215/`。

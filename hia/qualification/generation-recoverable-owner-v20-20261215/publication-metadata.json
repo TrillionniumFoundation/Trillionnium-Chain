@@ -1,0 +1,10 @@
+{
+  "actual_tested_bytes": 1056250,
+  "actual_tested_sha256": "82a61debd3fc1e0b873fdb2c0b061cb89ee12cf9624f9140d260798adf8a6e04",
+  "parsed_json_identical": true,
+  "path": "hia/components.json",
+  "publication_bytes": 1056250,
+  "publication_sha256": "1e1bbe5fd050900c6f56464599387254fc524dbacac3dafc646e946baaebd650",
+  "reason": "Preserve pre-existing include entry order and avoid unrelated manifest reformatting. All source and include values are identical to the actual integrated execution.",
+  "schema": "trnm.generation-recoverable-owner-publication-metadata.v20"
+}

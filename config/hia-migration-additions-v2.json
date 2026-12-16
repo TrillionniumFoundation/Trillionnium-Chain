@@ -1130,6 +1130,34 @@
         "hia/tests/rust_generation_sqlite_readback_owned_witness_v18_reference.rs",
         "hia/tests/test_settlement_generation_sqlite_readback_owned_witness_v18.py"
       ]
+    },
+    {
+      "id": "service-settlement/generation-sqlite-readback-recoverable-owner-v20",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Preserves the original V18 constructor check order and returns status119 with a reachable cleanup-only handle when a nested close retains its live callback borrow. Actual HIA classifies consumed0/118 against retained outcomes. Read/request/getters reject cleanup-only handles without touching caller buffers; close107 retains and close0/118 consumes. Fresh native ordinary constructors and separate injected-close images exercise lifetime and error-priority cases. Full allocation/error domains, complete service behavior, Node integration and whole-chain retirement remain unqualified.",
+      "sources": [
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/cleanup.hepta",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/carrier_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/api.h",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/authoring/cleanup.dsl.py",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/authoring/generate_carrier.py",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/authoring/generate_cleanup.py",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/binding.py",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/build.py",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/carrier_linux_x64.S",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/component-fragment.json",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/emit_host.py",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/exports.json",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/exports.map",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/probe.py",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/qualify.py",
+        "hia/platform/generation_sqlite_readback_recoverable_owner_v20/source-inputs.json",
+        "hia/tests/c_generation_recoverable_owner_v20_fault.c",
+        "hia/tests/test_settlement_generation_sqlite_readback_recoverable_owner_v20.py"
+      ]
     }
   ],
   "whole_chain_native": false,
