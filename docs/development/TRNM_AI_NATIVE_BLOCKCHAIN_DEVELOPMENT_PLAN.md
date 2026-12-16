@@ -19854,3 +19854,23 @@ Independent mathematical/source review corrected the initial single-chain space 
 本次关闭固定真实权重在该普通环境中的加载与单次前向兼容性缺口。该结果不替代正式 runtime snapshot、原 `-I -S -B` 冷准入、sealed 输入、模型 owner 或采用资格；4 个普通 tokenizer 样本不证明完整行为等价，既有字节/索引根不证明跨版本浮点行为或模型收益。1 CPU、4 GiB、swap 0 下 cgroup 峰值 2,900,434,944 字节、无 OOM；总观察 14.471604264923371 秒包含检查、加载、前向及结果保存，既不是 token 吞吐量，也不是版本性能对照。原 4.57.3 资格、依赖锁、运行时和守卫均未修改；G1–G5、13 项联合共识义务、18 项未知参数、9 个整体门、HOLD_NO_GO 和生产开关保持原状态。后续新版本资格必须单独绑定自身源码、环境及真实完整模型回路，不继承本次普通路径的有限 PASS。
 
 复核入口：[SMOLLM2_135M_TRANSFORMERS_5271_ACTUAL_RESULT_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-c2ade365a7ec819184e8952baef0c84d_8da960a3c0b48191a74898256d846263&account_id=personal)。
+
+## 2026-12-16 固定模型数值对照与 6d1 Worker CI 原件复核
+
+### 同一真实 SmolLM2 的固定四 token 对照
+
+复用前节同一固定 revision 的真实权重，在既有 Transformers 4.57.3、31 项依赖加 pip 的独立普通环境中，作业 `1a28071444e-10ced-222da` 实际 durable exit 0。固定 `[1,3,4,2]`、相同布尔 mask/position ids 和 CPU F32 eager 路径得到 196,608 个有限 logits，与已冻结的 5.27.1 输出逐位相同；完整 786,796 字节前向文件也逐字节相同。新增旧版 forward 一次、新版零次，训练、tokenizer、生成和模型下载均为零。这是一条四 token 序列的观察，不是四个独立质量样本。
+
+16 项输入、942,391 字节及完整 21 项环境变量被绑定；272 个实际参数张量对应 134,515,008 个唯一参数，完整 F32 索引与新版原件相同。旧环境 19,398 项完整映射在运行前后重新生成，并与旧历史原件逐字节一致。两套独立标准库 reader 均实际 exit 0，完整读取旧/新归档的 43/34 个成员，手工解析全部实际输入与 logits，独立核对完整参数索引根及环境映射。归档不含完整权重或 venv，本地读回没有声称重新哈希这些远端完整载荷。
+
+实际隔离为 1 CPU、4 GiB、swap 0、128 tasks；活动单元的原始 systemctl 读回确认 RuntimeMaxUSec=10min、TimeoutStopUSec=10s、KillMode=control-group、SendSIGKILL=yes。两套依赖同时有 5 项版本变化和 19 项新增，这个固定输入结果不作单包因果归因或性能比较，也不授予普遍数值/tokenizer 等价、训练质量、正式冷 runtime、sealed 输入或 owner 资格。完整原件、两份独立读回及失败历史见 [SMOLLM2_135M_FIXED_INPUT_4573_VS_5271_RESULT_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-add0fe88b45481919b2f43495d53ed10_8da960a3c0b48191a74898256d846263&account_id=personal)。
+
+### 固定 6d1 的真实 Worker 候选集成证据
+
+既有 [run 49864455304 / job 153657752313](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49864455304/job/153657752313) 的 reference 为 `6d1e4af43e6dab395050659dc863102d8f4d7641`，实际临时 candidate 为 `91c375b29fe425777de63737318bc7352fd82312`。独立读取六套完整原始测试名单和 stdout，核对 reference 400、candidate 468，合计 868 个顶层测试通过，0 failed/ignored/filtered out/timeout；双方 workspace fmt 和严格 Worker Clippy 也通过。本轮复核没有重跑 CI、测试或归档中的程序。
+
+完整 ZIP reader 实际读取 31,048 个普通文件、1,395,181,380 字节，并核对真实 checkout、Git index、loose commit/tree、9 个 native ar、49 个对象和 10 个 ELF。由完整 index 独立重建的 reference/candidate 根 tree 分别为 `c1c02358dce34df29abb865c9147c5d8f89a90e5`、`8d6d0cdded3f400fa05a644ab3f1befd239dcf2f`；实际 candidate loose commit 的唯一 parent 为上述 6d1。差异恰为 7 modified、36 added、0 removed，20,892 项 materialized source payload 逐项绑定实际字节。每个 checkout 的 41,391 个未 materialize 路径仅核对 Git 对象身份；bundle 完整字节/header 已读，不声称独立解码整个 pack 的 delta 语义。另一独立 reader 完整读取紧凑原件包的 850 个成员及六份测试流，其范围不冒充完整 ZIP 的 checkout/ELF 读取。
+
+三个 candidate Worker ELF 均保留 116 项原生定义，其中 87 项为 global binding、29 项为 local binding；不是 116 项最终 ELF 全局导出。三个对应 reference Worker ELF 和双方四个 integration harness 本体不含该 composition roster。原始 `full_worker_accepted=true` 只表示这一真实临时候选的完整既有 Worker 测试门槛通过；`whole_worker_native=false`、`whole_chain_native=false`、`production_activation=false`、`rust_packages_retired=0` 同时保留。测试数量和历史 CI 耗时不构成吞吐、训练有效性、一般程序等价或整链安全证据。完整原件范围、两层独立复核与失败历史见 [WORKER_CI_6D1_INDEPENDENT_REVIEW_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-35d939049c788191a2c19b7c3aa9a67b_8da960a3c0b48191a74898256d846263&account_id=personal)。
+
+本次仅追加上述已完成观察及其边界，并更新本唯一计划对应的 active 文档 pin。原计划前缀、其他 pins、旧依赖锁/profile/架构守卫和原 qualifier 均保持；没有采用临时候选或生产激活。G1–G5、13 项联合共识义务、18 项未知参数、9 个整体门、HOLD_NO_GO、真实模型 owner、完整模型 DA、有效进化和系统级抗量子组合安全仍需各自证据。
