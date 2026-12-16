@@ -1311,6 +1311,38 @@
         "hia/platform/pq_sign_matrix_cache_v24/requests.jsonl",
         "hia/tests/test_pq_sign_matrix_cache_v24.py"
       ]
+    },
+    {
+      "id": "service-settlement/generation-witness-owned-transport-v25",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive owned HIA typed Witness transport connects the independent V23 physical-result decision to the unchanged V16 authenticated request state and frozen V17 same-image native PQ owners. Actual syscall descriptors retain original absolute 250 ms deadlines, terminal errno and partial progress; only complete replies proceed to native authentication, and entered failed CAS requests retain reconciliation state. Fresh qualification builds both native generation backends and a separate genuine original Node tree, compares seven Current and three matching Advance calls per backend and fourteen real Unix error cases per implementation. Independent readers recheck complete native stages, raw durable bytes, local validation before unavailable, monotonic CAS reconciliation, close reentrancy, transient erasure and unchanged descriptor flags. The physical syscall callback remains a test observer provider. Full error/inherited/late-receipt domains, write-zero physical coverage, performance closure, production syscall-provider retirement, V24 cache integration, Node activation and whole-chain retirement remain open.",
+      "sources": [
+        "hia/platform/generation_witness_owned_transport_v25/terminal.hepta",
+        "hia/platform/generation_witness_owned_transport_v25/carrier_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_witness_owned_transport_v25/README.md",
+        "hia/platform/generation_witness_owned_transport_v25/api.h",
+        "hia/platform/generation_witness_owned_transport_v25/authoring/generate_carrier.py",
+        "hia/platform/generation_witness_owned_transport_v25/authoring/generate_terminal.py",
+        "hia/platform/generation_witness_owned_transport_v25/authoring/terminal.dsl.py",
+        "hia/platform/generation_witness_owned_transport_v25/binding.py",
+        "hia/platform/generation_witness_owned_transport_v25/build.py",
+        "hia/platform/generation_witness_owned_transport_v25/carrier_linux_x64.S",
+        "hia/platform/generation_witness_owned_transport_v25/component-fragment.json",
+        "hia/platform/generation_witness_owned_transport_v25/emit_host.py",
+        "hia/platform/generation_witness_owned_transport_v25/exports.json",
+        "hia/platform/generation_witness_owned_transport_v25/exports.map",
+        "hia/platform/generation_witness_owned_transport_v25/source-inputs.json",
+        "hia/platform/generation_witness_owned_transport_v25/original_build.py",
+        "hia/platform/generation_witness_owned_transport_v25/observations.py",
+        "hia/platform/generation_witness_owned_transport_v25/qualify.py",
+        "hia/tests/rust_generation_witness_owned_transport_v25_reference.rs",
+        "hia/tests/test_settlement_generation_witness_owned_transport_v25_units.py",
+        "hia/platform/generation_witness_owned_transport_v25/error_observations.py",
+        "hia/platform/generation_witness_owned_transport_v25/readback.py"
+      ]
     }
   ],
   "whole_chain_native": false,

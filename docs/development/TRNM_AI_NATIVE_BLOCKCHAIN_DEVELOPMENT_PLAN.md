@@ -1,3 +1,19 @@
+## 2026-12-16 — V25 owned typed Unix 传输与十四个真实错误场景
+
+V25 将独立 V23 physical-result 决策接入冻结 V16 authenticated Current／Advance 状态和 V17 同镜像原生 PQ owner。新增 HIA terminal 和原生 emitter 保留实际 errno、EOF、收发进度及原始绝对 250 ms 预算；完整回执仍须经过原生认证，进入传输后失败的 Advance 保留 CAS reconciliation。原始 Rust、冻结 V16／V17 和生产策略均未修改。物理 syscall callback 在本项中仍由真实 Unix 测试观察器提供。
+
+保留的 ai395 r3 开发资格重新构建两个 native generation backend 和独立 genuine original Node。普通域实际完成 14 次 native Current、6 次 native Advance、174 次 V16 调用、20 次 V23 和 20 次 terminal 调用、40 次原生加密作用、114 次物理 callback；独立 original 完成 7 次 Current 和 3 次 Advance。三次冷重开、30 次真实服务交换及 20 次完整 checkpoint／CAS 输出比较全部通过。
+
+错误域对 Current 和 Advance 各执行 EOF、partial EOF、EPIPE、deadline、partial deadline、context rejection、signature rejection，共每实现十四个固定场景。两个 native backend 合计 28 次 primary、28 次 invalid-checkpoint followup、28 次 unavailable followup，记录 256 次 V16、28 次 V23、84 次 terminal、140 次物理 callback 和 32 次原生加密作用。独立 original 完成十四次 primary 和各十四次 followup；共 42 次真实 Unix peer exchange、28 次完整 original 错误比较。28 次 owner close、28 次 physical release 和 140 次析构重入拒绝均通过。实际原始字节、errno、单调时钟、fd flags、SQLite 前后字节和行、输出保护区、transient 清理及失败后不发布 checkpoint 均由独立 reader 校验。
+
+r3 状态为 `OWNED_TYPED_UNIX_ORDINARY_AND_ERRORS_PASS`。两份实际镜像各包含十二个对象和 63 个公开接口；独立 readback 重新检查全部 24 个对象及完整链接机器码，并拒绝十四种范围、源码、映像、原始 fresh 构建、命令顺序、checkpoint、错误计数、errno、followup CAS、时钟和关闭计数篡改。readback 未新增 native 调用。精确 original 输入共 1,842 项，HEAD 为 `44741f8fbd3315f1a2abdc567d715149cbdac898`，Rust 子树为 `590c080d68b458b7cfc574ed368bb7bfc271a63c`；两侧实际源区间均保持不变。
+
+该开发结果归属于 genuine `9b17377f28ed62c2ba2c285c28bbd5c755d152fb` 加明确 V25 源覆盖层。原始资格和独立 readback 分别保留在 ai395 的 `/home/qq/trnm-hia-229737/v25-qualification-ai395-r3` 与 `/home/qq/trnm-hia-229737/v25-independent-readback-ai395-r3-attempt2`。最终 25 源文件包 SHA-256 为 `a02d30c346d415899eaea8751b739c8692d5287f7ebf1a78cbc7bdb133f0f1fb`。本次在公开 `38d70ae2c253fcc42db52f05d316fb16ab99b3b6` 上整合相同源字节，发布提交上的新资格仍须独立重新构建和执行，不能将覆盖层结果改标为该提交执行。
+
+r1 因 sparse checkout 未物化真实 compiler qualification 输入而失败，恢复原 Git blob 后保留失败并重跑。r2 的真实普通与十四错误执行均已完成，但独立 reader 错误要求 V16 historical transport-entered latch 清零，资格仍为 FAIL。冻结 V16 的 invalid／unavailable 早返回保留该 latch 的 1；修复只更正这一历史字段的预期，外层 terminal 当前 entered 仍必须为 0，且后续调用无物理 I/O、CAS latch 保持单调。完整 r3 随后重新构建与执行，原失败记录保持不变。
+
+完整错误域、真实 write-zero、继承 deadline 和迟到回执、250 ms 服务性能闭合、生产 syscall provider 退休、完整 original constructor 退休及独立权限管理继续开放。V24 签名缓存与 V26 原生物理 provider 的同镜像组合由下一项实际验收完成；持久 mutation／CAS、默认 Node 接线、跨平台、模型闭环、共识研究和原始二十六个 Rust 包退休仍须分别推进。全链九个完成门槛保持开放，未授予生产激活。
+
 ## 2026-12-16 — V24 私有签名矩阵缓存与原生 owner 生命周期
 
 V24 在独立 HIA 程序中缓存一次私有签名调用内可复用的公开矩阵多项式，保留原始采样、拒绝顺序、签名字节编码和自验证。实际 owner emitter 使用扩展后的完整工作区并在开始、失败和退出边界清理；原有冻结实现仍作为独立对照输入。四个新增 HIA 单元纳入迁移清单，真实输出继续经过完整对象和链接机器码检查。
