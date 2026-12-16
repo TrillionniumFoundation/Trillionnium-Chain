@@ -30,6 +30,10 @@
     "hia/platform/generation_sqlite_fenced_prepare_v21/qualify.py",
     "hia/tests/rust_generation_sqlite_fenced_prepare_v21_reference.rs",
     "hia/tests/test_settlement_generation_sqlite_fenced_prepare_v21.py",
-    "hia/tests/test_settlement_generation_fenced_prepare_v21_units.py"
+    "hia/tests/test_settlement_generation_fenced_prepare_v21_units.py",
+    "hia/platform/generation_sqlite_fenced_prepare_v21/observer_readback.py",
+    "hia/platform/generation_sqlite_fenced_prepare_v21/observer-review.md",
+    "hia/tests/test_generation_fenced_prepare_v21_observer_readback.py",
+    "hia/tests/fixtures/generation_fenced_prepare_v21/gcc13_observer.elf.hex"
   ]
 }

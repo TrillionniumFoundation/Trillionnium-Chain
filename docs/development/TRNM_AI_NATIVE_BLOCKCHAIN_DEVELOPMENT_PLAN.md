@@ -1,3 +1,11 @@
+## 2026-12-15 — V21 公开 GCC13 观察器拒绝已完成指令审核与实际重链接验证
+
+精确 `b2f1a3c` 的公开 run49707619594 在 selfhost plain 普通域通过后，因旧 V7 检查器尚未审核 GCC13 的597字节 observer 机器码而失败。失败 artifact16957423895 及完整ZIP/tar摘要继续保留。新增仅属 V21 的 reader 接受该精确机器码，独立检查两处 FS:0x28 栈保护、21处重定位、全部实际PLT/GOT调用与只读选项；冻结V7、原observer C、原生业务源和编译器保护选项均不变。
+
+四项focused测试拒绝611种机器码／常量／重定位变更。实际公开CI observer对象与先前合格的两个backend对象重新链接后，真实执行每backend八个正常场景、七个拒绝和八次完整历史读取，共46次native调用及28次实际Node回调。发布者另行重读全部调用原始证据和链接观察器，结果一致。完整585个原始文件、两个实际映像与逐文件摘要保存在 `hia/qualification/generation-fenced-prepare-v21-gcc13-20261215/`。本次明确为保留对象重新链接后的实际执行；新版公开CI将按其触发提交重新构建236次核心调用与92次物理门槛，未把既有本地结果改标为该CI成功。
+
+V22真实checkpoint读取器 `dc56c2d` 已推远端。完整V22开发执行已达到实际新successor：selfhost首次完整Current／持锁prepare／actual-after／Advance／final-read通过，下一次热Replay在签名阶段触发250ms超时；direct新successor和一次Replay通过，第二次新提交后的Advance超时并隔离。独立原始实现六例通过。失败未隐藏，性能原因继续用V24独立原生优化与逐段实测解决；所有9个全链门槛保持开放。
+
 ## 2026-12-15 — V22 真实 journal checkpoint 读取完成双后端独立对照
 
 V22 独立读取器已实际完成两轮 fresh 构建和执行。发布工作树在 `b2f1a3cbc9fa10c843239175f0d11c17fd96bcf5` 加明确的 checkpoint 源与 inventory 覆盖层上，重新构建 Selfhost/Direct 原生镜像，完成12次真实 SQLite 读取：8个完整72字节 checkpoint、4个不一致历史拒绝。同一路径连续切换4种历史，两个后端共观察到6次 checkpoint 变化。所有原生调用先于6次独立原始 Rust oracle 调用；全部有效checkpoint逐字节一致，拒绝时整个调用方输出保持不变。

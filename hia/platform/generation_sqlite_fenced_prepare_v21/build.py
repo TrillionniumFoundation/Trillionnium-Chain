@@ -13,7 +13,7 @@ from hia.platform.generation_sqlite_owner_v2.link_readback import check_linked_p
 from hia.platform.generation_sqlite_fenced_prepare_v21.binding import bind_sources
 from hia.platform.generation_sqlite_fenced_prepare_v21.emission import build_carrier
 from hia.platform.generation_sqlite_fenced_prepare_v21.link_readback import check_carrier
-from hia.platform.generation_sqlite_owner_v7.observer_readback import check_observer_object, check_observer
+from hia.platform.generation_sqlite_fenced_prepare_v21.observer_readback import check_observer_object, check_observer
 from hia.tools.toolchain import HIA_ROOT, build_native, pinned_toolchain
 
 HERE = Path(__file__).resolve().parent

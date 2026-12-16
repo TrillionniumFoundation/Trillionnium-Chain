@@ -1,0 +1,41 @@
+{
+  "status": "REVIEW_AND_ACTUAL_RELINK_PASS",
+  "changed_files": {
+    "hia/platform/generation_sqlite_fenced_prepare_v21/observer_readback.py": {
+      "bytes": 5034,
+      "sha256": "346fcd71e1b0b626fcdae967ae5a930520736de2c357f1649757333b33f28bbc"
+    },
+    "hia/platform/generation_sqlite_fenced_prepare_v21/observer-review.md": {
+      "bytes": 4984,
+      "sha256": "cd9787f1e5dd44a5e7ec6230030588a94fb6e0ab7267b044ab518fa6247132ac"
+    },
+    "hia/tests/test_generation_fenced_prepare_v21_observer_readback.py": {
+      "bytes": 4830,
+      "sha256": "70e1e2e6db23c57a8c348ba6b39513a16d0441a35068ed324e9312ddabbf6cf4"
+    },
+    "hia/tests/fixtures/generation_fenced_prepare_v21/gcc13_observer.elf.hex": {
+      "bytes": 6257,
+      "sha256": "c93cf12879df180429c3ec0a8b2b319f5a75c7540a0c6e1cdf81efc439bd5bf1"
+    },
+    "hia/platform/generation_sqlite_fenced_prepare_v21/build.py": {
+      "bytes": 13198,
+      "sha256": "749349ef588cee6872bf4c85e4b170b2e93c1ee7c02cc4d0c856542e8ec6101a"
+    },
+    "hia/platform/generation_sqlite_fenced_prepare_v21/foundation-fragment.json": {
+      "bytes": 2951,
+      "sha256": "8b9f5440d75f2e012844133601a8a7c12b79def5e7ac377e59629fb82ed86d8c"
+    },
+    "scripts/ci/run_generation_sqlite_fenced_prepare_v21.py": {
+      "bytes": 25980,
+      "sha256": "0117f23c3e1a998fd998e30c2e68c1985b49ac213cbff536f360f150850fefa9"
+    }
+  },
+  "actual_public_ci_failure_preserved": true,
+  "frozen_v7_and_original_observer_unchanged": true,
+  "actual_relinked_native_calls": 46,
+  "actual_relinked_node_callbacks": 28,
+  "focused_test_methods": 4,
+  "negative_mutations_rejected": 611,
+  "fresh_full_ci_execution_claimed": false,
+  "native_runtime_sources_changed": false
+}

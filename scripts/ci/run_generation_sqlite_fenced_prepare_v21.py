@@ -150,7 +150,7 @@ def check_original(gate, observed, root):
 def check_build(gate, name, row, root):
     from hia.platform.generation_sqlite_fenced_prepare_v21.link_readback import check_carrier
     from hia.platform.generation_sqlite_owner_v2.link_readback import check_linked_provider
-    from hia.platform.generation_sqlite_owner_v7.observer_readback import check_observer
+    from hia.platform.generation_sqlite_fenced_prepare_v21.observer_readback import check_observer
 
     directory = gate / name
     exact(row['build_path'], name + '/build.json', 'Build receipt path differs')
@@ -314,6 +314,18 @@ def qualify(input_receipt, expected_head, output):
         result['ci_sources'] = {name: before['sources'][name] for name in CI_FILES}
         lineage_before = original_lineage.lineage_snapshot()
         inputs.save(output / 'original-lineage-before.json', lineage_before)
+        observer_tests = inputs.run(output, 'reviewed-observer-machine-profiles',
+            [sys.executable, '-B', '-m', 'unittest',
+             'hia.tests.test_generation_fenced_prepare_v21_observer_readback', '-v'],
+            cwd=ROOT, env=env, timeout=60, check=False)
+        inputs.require(observer_tests.returncode == 0 and b'Ran 4 tests in ' in observer_tests.stderr
+                       and observer_tests.stderr.endswith(b'\nOK\n') and b'skipped' not in observer_tests.stderr,
+                       'Reviewed observer object/linked machine profile checks failed')
+        result['observer_machine_profile_review'] = {'focused_test_methods': 4,
+            'actual_public_gcc13_fixture': True, 'complete_text_bytes_bound': 597,
+            'machine_byte_mutations_rejected': 597, 'option_mutations_rejected': 6,
+            'guard_retargets_rejected': 2, 'linked_mutations_rejected': 6,
+            'frozen_v7_reader_unchanged': True, 'stack_protector_disabled': False}
         core = inputs.run(output, 'native-frame-and-complete-checkpoint-units',
             [sys.executable, '-B', '-m', 'unittest',
              'hia.tests.test_settlement_generation_fenced_prepare_v21_units', '-v'],

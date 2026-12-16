@@ -1,0 +1,9 @@
+# V21 GCC 13 observer review and real relink execution
+
+The original exact-source public failure at `b2f1a3c` remains retained and is described by `review.json`. It stopped because the frozen V7 machine reader had not reviewed Ubuntu GCC 13's 597-byte hardened observer image. The V21 adapter checks that complete text, the two real stack canaries, 21 exact relocations, every linked call target and all six readonly option strings. Frozen V7 and the original observer C remain unchanged.
+
+The seven delivery source files are identified by `delivery.json`. Four focused tests include 611 refused changes. The actual CI observer object was then relinked with previously qualified native objects, and both resulting images actually executed eight ordinary cases, seven refusals and eight complete-history reads each: 46 native calls and 28 real Node callbacks. These are new actual executions of relinked images, not fresh complete builds. `root-independent-readback.json` independently rechecks the resulting raw physical observations and complete linked observer bytes; it adds zero native calls to the census.
+
+`actual-relink.tar.xz` retains all 585 actual files, including both complete executable images, the exact CI object, commands, stdout/stderr, call inputs and outputs, SQLite observations, guard bytes, provider traces and Node callback prefixes. `retained-file-identities.json` binds every extracted file. `linked-readback.json` records the real link commands and image identities. The ordinary V21 CI now first runs the focused reader tests, then freshly compiles and executes its unchanged 236 native core calls and 92-call four-profile physical gate on the triggering source. No such future full CI result is claimed here.
+
+This closes the reviewed-compiler admission defect only. Full owned mutation, protocol error domains, 250ms service budget, original Node retirement and all nine whole-chain gates remain open.
