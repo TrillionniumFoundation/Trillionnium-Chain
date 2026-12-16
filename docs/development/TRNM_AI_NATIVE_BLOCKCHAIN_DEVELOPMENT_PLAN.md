@@ -1,3 +1,11 @@
+## 2026-12-16 — V31 优化签名接入原生持久 mutation
+
+V31 新增独立的持久 mutation 组合，将 V30 的 V28 优化签名接入真实 Current／Advance、持锁 Prepare、写后 checkpoint 和最终 checkpoint 读取。构建先分别生成完整 V29 与 V30 依赖，再在最终镜像中用十三个 V30 对象替换十三个 V27 对象；其余 mutation、SQLite fence、checkpoint 与 provider 对象保留原指令和原语义。新组合仍采用六十二个既有公开接口，最终三十三个原生对象和三个 provider 对象必须逐项通过完整链接机器码与重定位检查。
+
+该 profile 使用新的 V31 构建和资格身份。冻结 V29 观察器继续对最终 V31 镜像执行两次新 successor、热 Replay、冷重开 Replay、六种错误及四种构造所有权场景；两后端均须与独立 genuine original Node 比较。原有 250 ms Witness 时限保持不变，任何实际超时或资格失败均保留。V31 重用现有 HIA 程序，不增加原生内核或 foundation 数量；迁移清单登记新的调用与验证路径。
+
+实现、源边界和实际执行分别记录。完整 Node 默认入口、生产 transaction owner、完整错误／竞态／崩溃域、跨平台、服务性能与二十六个原始 Rust 包退休继续按独立门槛推进。九个全链完成门槛保持开放。
+
 ## 2026-12-16 — V25 owned typed Unix 传输与十四个真实错误场景
 
 V25 将独立 V23 physical-result 决策接入冻结 V16 authenticated Current／Advance 状态和 V17 同镜像原生 PQ owner。新增 HIA terminal 和原生 emitter 保留实际 errno、EOF、收发进度及原始绝对 250 ms 预算；完整回执仍须经过原生认证，进入传输后失败的 Advance 保留 CAS reconciliation。原始 Rust、冻结 V16／V17 和生产策略均未修改。物理 syscall callback 在本项中仍由真实 Unix 测试观察器提供。

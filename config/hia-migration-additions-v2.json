@@ -1432,7 +1432,16 @@
         "hia/platform/generation_native_mutation_v29/readback.py",
         "hia/platform/generation_native_mutation_v29/reused-source.json",
         "hia/tests/rust_generation_native_mutation_v29_reference.rs",
-        "hia/tests/test_generation_native_mutation_v29.py"
+        "hia/tests/test_generation_native_mutation_v29.py",
+        "hia/platform/generation_optimized_native_mutation_v31/README.md",
+        "hia/platform/generation_optimized_native_mutation_v31/binding.py",
+        "hia/platform/generation_optimized_native_mutation_v31/build.py",
+        "hia/platform/generation_optimized_native_mutation_v31/contract.py",
+        "hia/platform/generation_optimized_native_mutation_v31/elf_exports.py",
+        "hia/platform/generation_optimized_native_mutation_v31/qualify.py",
+        "hia/platform/generation_optimized_native_mutation_v31/readback.py",
+        "hia/tests/test_generation_optimized_native_mutation_v31.py",
+        "hia/tests/test_generation_optimized_native_mutation_v31_exports.py"
       ]
     }
   ],
