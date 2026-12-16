@@ -17953,3 +17953,58 @@ reward join remain separate gates. Current source correspondence and generated
 inventory are refreshed only for the reviewed changes; frozen inputs and all
 HOLD/false/null qualification fields remain. This plan/spec/evidence are recorded
 after the native run, so final committed-source CI remains a separate obligation.
+
+## 2026-12-15: account conditional version repair against shared declared resources
+
+Continue the M09 custody implementation at
+`fedbf05fb4ac8744cd685a213c149aa441ca383b`. Add the read-only
+[repair resource envelope](specs/pon/CELL_CUSTODY_REPAIR_RESOURCE_ENVELOPE_V1.md)
+to an actual `CellVersionCustodyContinuationV1`. Pin the resource-owner policy
+to the original version, model/environment policies, observed height and every
+replica's store, operation, contract and repair owner. The fresh
+`trnm.cell-custody-repair-resources.v1` NUL-terminated domain has explicit
+fixed-width little-endian encoding and a 17,746-byte maximum hash input.
+
+Account only the original `ReconcileThenRestore` conditional full-copy work.
+Sum each shared resource once across all paired components; retain checked
+demand, headroom and deficit, the original continuation, every renewal duty and
+the original last-new-repair height. The ordinary two-replica fixture exposes
+3,046 declared units against one 3,000-unit shared pool while each separate
+store fits. Zero recovery counts can still retain four sponsor-unconfirmed
+renewals. This declaration does not authenticate physical costs, reserve
+capacity across calls or versions, dispatch repairs or fund renewal.
+
+Actual Rust 1.95.0 validation pins the four-file staged tree
+`79a7090bd65f70fa99ffdd6cfde15398b3c09ca1`: seven selected ordinary native
+methods pass, six arithmetic observations match independent integer results,
+the 692-byte commitment matches an independent encoder, strict DA all-targets
+Clippy passes, and workspace formatting passes. The original lockfile is
+unchanged; locked metadata reports 26 workspace and 183 resolved packages.
+This is component evidence, not execution of every workspace test. Preserve
+the earlier failed patch input and original source-integrity attempt stopped
+at the 1 GiB disk floor, including its terminated process and cleanup record.
+Later successful gates retain their own source and execution identity.
+
+Refresh the embedded source inventory for the two new Rust files and five
+inherited omissions. A fresh run of the original inventory generator found
+that the already published partial-release observer, its sources helper,
+partial-source wrapper, partial-consumer wrapper and its test module were
+absent from the embedded runner inventory. All five files exist at the fixed
+fed base and already have unchanged current-corpus addition rows. Repairing
+these inherited omissions changes the embedded roster from 1,814 to 1,821
+paths; only two of these seven entries are new native modules in this change.
+Retain the initial refresh refusal and the five original source identities.
+Update only
+the reviewed current export-file correspondence and its dependent constants,
+add the changed existing custody test root to current replacements, and add
+the two new modules to current additions. Frozen 2,613 inputs remain unchanged;
+the minimal current map has 78 replacements, 66 additions and 2,679 union
+paths. Preserve the existing 31-path/19-use hash semantics, 21-path lifetime
+scope, checker function bodies, original acceptance conditions and every
+HOLD/false/null qualification field. The new policy domain remains outside
+those finite PQ semantic inventories. This spec, plan and correspondence are
+added after the native component run; exact committed-source verification
+and required CI remain separate gates. Sustained funded custody, cross-version
+capacity ownership, public discovery, Hepta CURRENT/FinalUse, whole-chain PQ,
+PoN work security, model efficacy and production acceptance remain open under
+their original contracts.

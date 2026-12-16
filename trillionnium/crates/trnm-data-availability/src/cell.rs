@@ -17,6 +17,7 @@ mod closure;
 mod content_graph_v3;
 mod content_v2;
 mod custody;
+mod custody_resources;
 mod delta;
 pub mod discovery;
 mod erasure;
@@ -124,6 +125,14 @@ pub use custody::{
     CellCustodySponsorStateV1, CellReleaseCustodyPolicyV1, CellReleaseCustodyReportV1,
     CellVersionCustodyContinuationV1, CellVersionCustodyReplicaContinuationV1,
     CellVersionCustodyReportV1, MAX_CELL_CUSTODY_REPLICAS_V1,
+};
+pub use custody_resources::{
+    assess_version_custody_repair_resources, CellCustodyRepairChargeV1,
+    CellCustodyRepairComponentProfileV1, CellCustodyRepairComponentV1,
+    CellCustodyRepairResourceDemandV1, CellCustodyRepairResourceLimitV1,
+    CellCustodyRepairResourcePolicyV1, CellVersionCustodyRepairEnvelopeV1,
+    MAX_CELL_CUSTODY_REPAIR_CHARGES_V1, MAX_CELL_CUSTODY_REPAIR_MULTIPLIER_V1,
+    MAX_CELL_CUSTODY_REPAIR_RESOURCES_V1,
 };
 pub use delta::{fetch_delta_to_file, CellChunkDeltaV1, CellDeltaPlanV1, MAX_CELL_DELTA_BYTES_V1};
 pub use erasure::{

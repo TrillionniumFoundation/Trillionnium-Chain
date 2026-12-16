@@ -26,8 +26,8 @@ MAX_SOURCE_BYTES = 4 * 1024 * 1024
 MAX_MAP_BYTES = 64 * 1024
 MAX_REPORT_BYTES = 64 * 1024
 EXPECTED_FROZEN_PIN_COUNT = 2613
-EXPECTED_MAP_SHA256 = "10c71c1940816a52045c754c1c311412ef7b45d8a2eadf0b30302ff35fba568b"
-EXPECTED_CURRENT_BLOBS_SHA256 = "10f2d27af9660fdd4635826e0a6de9dd12ecbbbe8b137ace00b04f795f80bed4"
+EXPECTED_MAP_SHA256 = "e69caded76cdbcbf057034504b8a52ca55778a5e054f40d66b678be995bd0206"
+EXPECTED_CURRENT_BLOBS_SHA256 = "bf873fe79104ea7473cb2d5b5175bee8e8374bc5655f1bf7184ef4284c0330f2"
 FROZEN_INPUTS_SHA256 = {
     "config/pon/pq-cross-branch-corpus-v1.json": "ceb3f8d7adb519e4d2cfa5644f7686d61bd3c4976245e069e0a9d7a04068f176",
     "scripts/ci/check_pq_research_integration.py": "912314a9c13ce8d882ec88ee52926de9aa02613b5f8225b3aa09f5b59885221f",
@@ -91,6 +91,7 @@ EXPECTED_REPLACEMENT_PATHS = frozenset((
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_tests.rs",
     "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
     "trillionnium/crates/trnm-pon-node/src/host_kernel_parent_resource_tests.rs",
@@ -161,6 +162,8 @@ EXPECTED_ADDED_PATHS = frozenset((
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_controls.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/parallel_setup_controls.rs",
     "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_resources.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/custody_resources_tests.rs",
     "trillionnium/crates/trnm-pon-node/examples/pft_historical_selected_readout.rs",
     "trillionnium/crates/trnm-pon-node/src/ingress/history_import/kernel_cpu_observation.rs",
     "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/response_signing_tests.rs",

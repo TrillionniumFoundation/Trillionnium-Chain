@@ -1358,3 +1358,6 @@ fn version_continuation_preserves_environment_probe_refusal_and_actual_reservati
     }
     assert_eq!(budget.usage(), report.usage_after());
 }
+
+#[path = "custody_resources_tests.rs"]
+mod custody_resources_tests;
