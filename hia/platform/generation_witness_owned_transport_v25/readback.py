@@ -17,6 +17,17 @@ LINK_FLAGS = '-Wl,-z,defs,-z,relro,-z,now,-z,noexecstack,--build-id=none,--no-re
 exact = observations.exact
 
 
+def python_command_interpreter(argv):
+    """Bind the recorded Python path to this reader without changing its argv."""
+    need(type(argv) is list and bool(argv) and type(argv[0]) is str,
+         'A recorded Python command is required')
+    interpreter = Path(argv[0])
+    need(interpreter.is_absolute()
+         and interpreter.resolve(strict=True) == Path(sys.executable).resolve(strict=True),
+         'The recorded command used another Python interpreter')
+    return argv[0]
+
+
 def ordinary(path):
     path = Path(path)
     info = path.lstat()
@@ -245,14 +256,12 @@ def validate(gate, observed, original_root):
     for backend in ('selfhost', 'direct'):
         matches = [row for row in build_rows if row['argv'][-3] == backend]
         need(len(matches) == 1, 'An actual native build is missing or repeated')
-        interpreter = matches[0]['argv'][0]
-        need(Path(interpreter).resolve(strict=True) == Path(sys.executable).resolve(strict=True),
-             'The actual native build used another Python interpreter')
+        interpreter = python_command_interpreter(matches[0]['argv'])
         exact(matches[0]['argv'], [interpreter, '-B', '-m', 'hia.platform.generation_witness_owned_transport_v25.build',
             '--backend', backend, '--output', str(gate / (backend + '-build'))],
             'The actual native backend build command differs')
     common = gate / 'inputs'
-    wanted = [[sys.executable, '-B', '-m', 'unittest', '-v', qualify.UNIT_TEST],
+    wanted = [[python_command_interpreter(commands[7]['argv']), '-B', '-m', 'unittest', '-v', qualify.UNIT_TEST],
               [str(observer), '--inputs', str(common)]]
     for backend in ('selfhost', 'direct'):
         for mode, suffix in (('--native', ''), ('--faults-native', '-errors')):
