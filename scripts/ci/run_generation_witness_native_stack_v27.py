@@ -10,6 +10,11 @@ from pathlib import Path
 import sys
 import traceback
 
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from hia_exact_ci_python import reexec_canonical_python
+    reexec_canonical_python()
+
 import hia_exact_ci_inputs as inputs
 import run_generation_witness_request_v16 as original_lineage
 
@@ -17,7 +22,9 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 CI_FILES = ('scripts/ci/run_generation_witness_native_stack_v27.py',
-            '.github/workflows/generation-witness-native-stack-v27.yml')
+            '.github/workflows/generation-witness-native-stack-v27.yml',
+            'scripts/ci/hia_exact_ci_python.py',
+            'scripts/ci/test_hia_exact_ci_python.py')
 
 
 def exact(actual, expected, reason):

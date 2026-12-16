@@ -7,6 +7,7 @@ on:
       - scripts/ci/run_generation_witness_native_stack_v27.py
       - scripts/ci/run_generation_witness_request_v16.py
       - scripts/ci/hia_exact_ci_*.py
+      - scripts/ci/test_hia_exact_ci_python.py
       - scripts/project-preflight.sh
       - hia/**
       - trillionnium/**
@@ -126,6 +127,8 @@ jobs:
             tools
             examples/hia_bootstrap
             docs
+      - name: Verify canonical Python CLI identity and original argument preservation
+        run: python3 -B scripts/ci/test_hia_exact_ci_python.py -v
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
