@@ -60,35 +60,59 @@ struct ActivePeer {
     choke_deadline: Option<Instant>,
 }
 
-impl ActivePeer {
-    fn assign(
-        &mut self,
-        binding: &CellBep52StorageBindingV2,
-        missing: &BTreeSet<CellDigestV1>,
-        assigned: &mut BTreeSet<CellDigestV1>,
-        session: &mut CellBep52PeerSessionV1,
-    ) -> CellResultV1<bool> {
-        if self.chunk.is_some() || self.state.choked {
-            return Ok(false);
-        }
+// Availability is only a scheduling hint. Unknown bitfields remain possible
+// suppliers, and each selected chunk still passes the original pinned checks.
+// Count admitted peers only: never delay a usable peer for pending admission.
+fn assign_rarest_chunk(
+    active: &mut [ActivePeer],
+    position: usize,
+    binding: &CellBep52StorageBindingV2,
+    missing: &BTreeSet<CellDigestV1>,
+    assigned: &mut BTreeSet<CellDigestV1>,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<bool> {
+    if active[position].chunk.is_some() || active[position].state.choked {
+        Ok(false)
+    } else {
+        let mut selected = None;
+        let mut rarest = usize::MAX;
         for (index, chunk) in binding.manifest().chunks().iter().enumerate() {
+            if index % 256 == 0 {
+                session.check(session.deadline())?;
+            }
             if missing.contains(&chunk.sha256)
                 && !assigned.contains(&chunk.sha256)
-                && !self.state.known_absent(index)
+                && !active[position].state.known_absent(index)
             {
-                self.chunk = Some(ChunkStaging::new(
-                    index as u32,
-                    chunk.sha256,
-                    chunk.size,
-                    session,
-                )?);
-                assigned.insert(chunk.sha256);
-                return Ok(true);
+                let suppliers = active
+                    .iter()
+                    .filter(|peer| !peer.state.known_absent(index))
+                    .count();
+                // Strict improvement preserves manifest order for equal rarity.
+                if suppliers < rarest {
+                    selected = Some((index, chunk));
+                    rarest = suppliers;
+                    if suppliers == 1 {
+                        break;
+                    }
+                }
             }
         }
-        Ok(false)
+        let Some((index, chunk)) = selected else {
+            return Ok(false);
+        };
+        active[position].chunk = Some(ChunkStaging::new(
+            index as u32,
+            chunk.sha256,
+            chunk.size,
+            session,
+        )?);
+        assigned.insert(chunk.sha256);
+        Ok(true)
     }
+}
 
+impl ActivePeer {
     fn step(
         &mut self,
         window: CellBep52StorageRequestWindowV1,
@@ -230,17 +254,25 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
                 .filter_map(|peer| peer.chunk.as_ref())
                 .map(|chunk| chunk.bytes.len())
                 .sum();
-            let peer = &mut active[position];
             let result = (|| {
-                if peer.assign(binding, &missing, &mut assigned, session)? {
+                if assign_rarest_chunk(
+                    &mut active,
+                    position,
+                    binding,
+                    &missing,
+                    &mut assigned,
+                    session,
+                )? {
                     progress = true;
-                    let staged = already_staged + peer.chunk.as_ref().unwrap().bytes.len();
+                    let staged =
+                        already_staged + active[position].chunk.as_ref().unwrap().bytes.len();
                     require(
                         staged <= policy.maximum_staged_payload_bytes(),
                         "BEP52 parallel staging reservation",
                     )?;
                     peak_staged_payload_bytes = peak_staged_payload_bytes.max(staged);
                 }
+                let peer = &mut active[position];
                 progress |= peer.step(policy.window, session)?;
                 if peer.chunk.as_ref().is_some_and(ChunkStaging::complete) {
                     let chunk = peer.chunk.as_ref().unwrap();
@@ -266,6 +298,7 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
                 Ok(())
             })();
             if let Err(error) = result {
+                let peer = &mut active[position];
                 session.record_peer_refusal(peer.address, &error);
                 if let Some(chunk) = &peer.chunk {
                     assigned.remove(&chunk.digest);

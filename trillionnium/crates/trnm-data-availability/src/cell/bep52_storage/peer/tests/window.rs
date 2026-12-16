@@ -5,6 +5,7 @@ mod composition_positive;
 mod parallel_controls;
 #[cfg(unix)]
 mod parallel_setup_controls;
+mod rarity_positive;
 
 fn window(maximum: usize) -> CellBep52StorageRequestWindowV1 {
     CellBep52StorageRequestWindowV1::new(maximum).unwrap()

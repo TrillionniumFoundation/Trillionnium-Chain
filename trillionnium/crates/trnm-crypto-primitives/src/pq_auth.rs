@@ -233,6 +233,16 @@ impl PqNativeSigningKey {
         &self,
         message: &[u8],
     ) -> Result<[u8; ML_DSA_65_SIGNATURE_BYTES], PqNativeError> {
+        let result = self.sign_message_for_verification(message)?;
+        self.verifier.verify_exact_message(message, &result)?;
+        Ok(result)
+    }
+    // Private signing step. Each public caller must perform its complete
+    // canonical verification in this same call before returning any signature.
+    fn sign_message_for_verification(
+        &self,
+        message: &[u8],
+    ) -> Result<[u8; ML_DSA_65_SIGNATURE_BYTES], PqNativeError> {
         if message.len() > PQ_MAX_MESSAGE_BYTES {
             return Err(PqNativeError::SignatureRejected);
         }
@@ -254,7 +264,6 @@ impl PqNativeSigningKey {
                 }
             }
         }
-        self.verifier.verify_exact_message(message, &result)?;
         Ok(result)
     }
     pub fn sign_statement(
@@ -270,7 +279,8 @@ impl PqNativeSigningKey {
         frame[TPQ1_UNSIGNED_BYTES..TPQ1_UNSIGNED_BYTES + 2]
             .copy_from_slice(&(ML_DSA_65_SIGNATURE_BYTES as u16).to_be_bytes());
         preflight_unverified_with_spki(&frame, expected, &self.verifier.spki)?;
-        frame[TPQ1_UNSIGNED_BYTES + 2..].copy_from_slice(&self.sign_exact_message(statement)?);
+        frame[TPQ1_UNSIGNED_BYTES + 2..]
+            .copy_from_slice(&self.sign_message_for_verification(statement)?);
         self.verifier.verify(&frame, expected)?;
         Ok(frame)
     }
