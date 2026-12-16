@@ -1249,6 +1249,29 @@
         "hia/platform/generation_witness_physical_result_v23/source-inputs.json",
         "hia/tests/test_settlement_generation_witness_physical_result_v23.py"
       ]
+    },
+    {
+      "id": "platform/generation-witness-linux-io-v26",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive Linux x86-64 physical provider: actual HIA-emitted ISA object for owned Unix-stream duplication, monotonic epoch, kernel entropy and typed physical exchange. Complete emitted object and linked text are checked against an independent assembly reference. Ordinary real socket observations cover bulk/fragmented blocking/nonblocking exchange, partial EOF and already-expired deadline. This ISA adapter does not establish higher-level HIA source completeness, owned authentication integration, the service deadline budget, all error domains, Node retirement or production activation.",
+      "sources": [
+        "hia/platform/generation_witness_linux_io_v26/io_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_witness_linux_io_v26/README.md",
+        "hia/platform/generation_witness_linux_io_v26/api.h",
+        "hia/platform/generation_witness_linux_io_v26/authoring/generate.py",
+        "hia/platform/generation_witness_linux_io_v26/build.py",
+        "hia/platform/generation_witness_linux_io_v26/component-fragment.json",
+        "hia/platform/generation_witness_linux_io_v26/emit_host.py",
+        "hia/platform/generation_witness_linux_io_v26/exports.map",
+        "hia/platform/generation_witness_linux_io_v26/qualify.py",
+        "hia/platform/generation_witness_linux_io_v26/readback.py",
+        "hia/platform/generation_witness_linux_io_v26/reader_negative_controls.py",
+        "hia/platform/generation_witness_linux_io_v26/unix_linux_x64.S",
+        "hia/platform/generation_witness_linux_io_v26/worker.py"
+      ]
     }
   ],
   "whole_chain_native": false,

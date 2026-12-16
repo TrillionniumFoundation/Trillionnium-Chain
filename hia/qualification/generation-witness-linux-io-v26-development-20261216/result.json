@@ -1,0 +1,245 @@
+{
+  "actual_kernel_io": true,
+  "actual_native_exchanges": 12,
+  "actual_socket_outcomes_qualified": true,
+  "all_error_domains_qualified": false,
+  "cases_per_backend": 6,
+  "deadline_performance_closed": false,
+  "evidence": {
+    "direct/build.json": {
+      "bytes": 18494,
+      "sha256": "39b62703c1b56697102ded66563e4ada26d521eb265c3f383dc926cd9e3a8236"
+    },
+    "direct/witness-linux-io-v26.so": {
+      "bytes": 13440,
+      "sha256": "a1c0a9d8d561afd9f7de40444a422a7232ec61fbc4d7922448c5b0e8b1f15b10"
+    },
+    "independent-readback.json": {
+      "bytes": 549,
+      "sha256": "d337d46246e30b3201d32bf9ddca8c8497f078206cb83a3167a30a0d5f3bdf5f"
+    },
+    "process/formal.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "process/formal.stdout.raw": {
+      "bytes": 481,
+      "sha256": "9f7a89014b82d066eed185f787be187084fca2ba46788f53ed458bb8752ee12c"
+    },
+    "qualification.json": {
+      "bytes": 35559,
+      "sha256": "2103774938e47687a5dedef999bdaa1b0ce7581f3788606eb883d5af80ff7b50"
+    },
+    "selfhost/build.json": {
+      "bytes": 13986,
+      "sha256": "a0b73ac4894142600c6ba15dd9280c1cb746cdb385ba60e70450b1826060d721"
+    },
+    "selfhost/witness-linux-io-v26.so": {
+      "bytes": 13440,
+      "sha256": "a1c0a9d8d561afd9f7de40444a422a7232ec61fbc4d7922448c5b0e8b1f15b10"
+    },
+    "source-after.json": {
+      "bytes": 3755,
+      "sha256": "a979fecd29c0a17eed7c668d50296ef7b1f5d32d56cc70a65c78b4f9b2610ef7"
+    },
+    "source-before.json": {
+      "bytes": 3755,
+      "sha256": "a979fecd29c0a17eed7c668d50296ef7b1f5d32d56cc70a65c78b4f9b2610ef7"
+    }
+  },
+  "fresh_native_builds": true,
+  "full_linked_text_checked": true,
+  "full_original_constructor_retired": false,
+  "host_physical_callback": false,
+  "native_images": {
+    "direct": {
+      "bytes": 13440,
+      "sha256": "a1c0a9d8d561afd9f7de40444a422a7232ec61fbc4d7922448c5b0e8b1f15b10"
+    },
+    "selfhost": {
+      "bytes": 13440,
+      "sha256": "a1c0a9d8d561afd9f7de40444a422a7232ec61fbc4d7922448c5b0e8b1f15b10"
+    }
+  },
+  "original_rust_differential_executed": false,
+  "owned_adapter_integrated": false,
+  "owned_authentication_qualified": false,
+  "previous_images_or_results_reused": false,
+  "production_activation": false,
+  "runtime_c_carrier": false,
+  "scenarios": [
+    {
+      "backend": "selfhost",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 0,
+        "observed_ns": 312701,
+        "phase": 3,
+        "received_bytes": 3481,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 59861,
+      "returncode": 0,
+      "scenario": "bulk-blocking"
+    },
+    {
+      "backend": "selfhost",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 0,
+        "observed_ns": 306590,
+        "phase": 3,
+        "received_bytes": 3481,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 56081,
+      "returncode": 0,
+      "scenario": "bulk-nonblocking"
+    },
+    {
+      "backend": "selfhost",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 0,
+        "observed_ns": 8323178,
+        "phase": 3,
+        "received_bytes": 3481,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 7845445,
+      "returncode": 0,
+      "scenario": "fragmented-blocking"
+    },
+    {
+      "backend": "selfhost",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 0,
+        "observed_ns": 8011417,
+        "phase": 3,
+        "received_bytes": 3481,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 7748466,
+      "returncode": 0,
+      "scenario": "fragmented-nonblocking"
+    },
+    {
+      "backend": "selfhost",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 2,
+        "observed_ns": 281236,
+        "phase": 2,
+        "received_bytes": 143,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 64243,
+      "returncode": 0,
+      "scenario": "partial-eof"
+    },
+    {
+      "backend": "selfhost",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 1,
+        "observed_ns": 247189,
+        "phase": 1,
+        "received_bytes": 0,
+        "sent_bytes": 0
+      },
+      "elapsed_ns": 1670,
+      "returncode": 0,
+      "scenario": "expired-before-write"
+    },
+    {
+      "backend": "direct",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 0,
+        "observed_ns": 401168,
+        "phase": 3,
+        "received_bytes": 3481,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 102100,
+      "returncode": 0,
+      "scenario": "bulk-blocking"
+    },
+    {
+      "backend": "direct",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 0,
+        "observed_ns": 308881,
+        "phase": 3,
+        "received_bytes": 3481,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 55411,
+      "returncode": 0,
+      "scenario": "bulk-nonblocking"
+    },
+    {
+      "backend": "direct",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 0,
+        "observed_ns": 7905898,
+        "phase": 3,
+        "received_bytes": 3481,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 7598369,
+      "returncode": 0,
+      "scenario": "fragmented-blocking"
+    },
+    {
+      "backend": "direct",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 0,
+        "observed_ns": 7871792,
+        "phase": 3,
+        "received_bytes": 3481,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 7574283,
+      "returncode": 0,
+      "scenario": "fragmented-nonblocking"
+    },
+    {
+      "backend": "direct",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 2,
+        "observed_ns": 304929,
+        "phase": 2,
+        "received_bytes": 143,
+        "sent_bytes": 3554
+      },
+      "elapsed_ns": 53020,
+      "returncode": 0,
+      "scenario": "partial-eof"
+    },
+    {
+      "backend": "direct",
+      "descriptor": {
+        "errno_value": 0,
+        "kind": 1,
+        "observed_ns": 260782,
+        "phase": 1,
+        "received_bytes": 0,
+        "sent_bytes": 0
+      },
+      "elapsed_ns": 1751,
+      "returncode": 0,
+      "scenario": "expired-before-write"
+    }
+  ],
+  "schema": "trnm.witness-linux-io-development.v26",
+  "scope": "fresh selfhost and direct HIA-emitted Linux syscall provider, ordinary Unix stream I/O",
+  "source_unchanged": true,
+  "status": "PHYSICAL_ORDINARY_DOMAIN_PASS",
+  "whole_chain_native": false
+}

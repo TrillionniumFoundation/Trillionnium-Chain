@@ -1,0 +1,47 @@
+{
+  "actual_producer_base": "9b17377f28ed62c2ba2c285c28bbd5c755d152fb",
+  "all_error_domains_qualified": false,
+  "formal_job_id": "1a27dafde11-10ced-20088",
+  "full_repository_object_completeness_claimed": false,
+  "git_integrity_checks_disabled": false,
+  "host": "ai395",
+  "missing_critical_source_paths": 0,
+  "missing_objects_fabricated": false,
+  "native_compiler_bytes": 673903,
+  "native_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "overlay_source_files": 22,
+  "owned_authentication_qualified": false,
+  "partial_git_object_store": true,
+  "prequalification_missing_head_path_count": 32705,
+  "prequalification_missing_head_path_inventory": "source-state/missing-head-paths-complete.json",
+  "prequalification_missing_head_path_roots": {
+    "evidence/": 29271,
+    "hia/qualification/": 3220,
+    "qualification/": 214
+  },
+  "producer_overlay": "22 exact source files retained as source-state/source-overlay.tar.gz and expanded under source/",
+  "producer_overlay_identity": {
+    "bytes": 502230,
+    "sha256": "1b9e2d192360205fbeeb58c9ba3b698746d9f3bac3037f3fdb7dc0cc55098718"
+  },
+  "production_activation": false,
+  "qualified_output": "/home/qq/trnm-hia-229737/v26-qualification-ai395-r1",
+  "qualified_source_after_origin": "qualification asserted the same map after all native workers; sealing independently rehashed that map",
+  "qualified_source_before_origin": "qualification.json sources captured before the two fresh builds",
+  "qualified_source_interval_files": 23,
+  "recovered_v26_delivery_identity": {
+    "bytes": 21296,
+    "sha256": "5e9a119f06f7b5c6b73f82571714eb0903478e4267d8db9716bb08cca0f3986b"
+  },
+  "retained_source_files": 29,
+  "schema": "trnm.witness-linux-io-source-scope.v26",
+  "source_interval_unchanged": true,
+  "sparse_excluded_roots": [
+    "evidence/",
+    "qualification/",
+    "hia/qualification/"
+  ],
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "toolchain_root": "/home/qq/chain-hia-d0bb-full-source/toolchain-f33d8da",
+  "whole_chain_native": false
+}

@@ -1,3 +1,13 @@
+## 2026-12-16 — V26 原生 Linux Witness I/O 与精确源码验收
+
+V26 新增独立 HIA 发射单元，产生 Linux x86-64 物理 provider 的完整机器码对象。五个公开接口承担独立 CLOEXEC socket 句柄、不可变单调时钟 epoch、内核熵、保留 errno／EOF／实际收发进度的 typed exchange，以及关闭和清理。调用方原始 fd 和状态标志保持原义；完整迟到回执交给后续认证判断，物理层不以长度代替认证。HIA 发射对象和最终链接文本逐字节对照独立汇编参考，最终 provider 无外部导入。
+
+已保存的实际开发验收在 genuine 9b17377 加明确源码覆盖层上执行。Selfhost 和 Direct 各完成六个真实 Unix socket 场景：blocking／nonblocking bulk、blocking／nonblocking fragmented、partial EOF 和进入前已超时，共十二次物理交换。两份实际最终镜像均为 13,440 字节，SHA-256 为 `a1c0a9d8d561afd9f7de40444a422a7232ec61fbc4d7922448c5b0e8b1f15b10`。原始命令流、输入、输出、对象、映像、源码副本及失败记录说明保存在 `hia/qualification/generation-witness-linux-io-v26-development-20261216/`；这组结果仍归属于其实际输入，后续发布提交须重新验收。
+
+新增独立 CI 绑定触发提交、完整生产输入、固定 Hepta 源和真实自编译固定点编译器。独立 reader 校验实际 emitter、核心输入、wire、原始对象、完整链接文本、命令流与场景输出；十七种 reader 负控分别检验伪造或缺失证据的拒绝。CI 从初始化起保留失败状态及原始日志，只有新的实际执行和源区间校验成功后才发布普通物理域通过结果。
+
+本项范围是原生 ISA adapter 和普通物理 I/O。V24 缓存签名、V25 typed owned 传输及随后同镜像组合仍须各自完成真实验收；完整错误域、250 ms 服务预算、实际持久 mutation／CAS、默认 Node 接线、跨平台、模型闭环、共识研究及原始包退休继续按独立门槛推进。全链九个完成门槛保持开放，原始二十六个 Rust 包尚未退休。
+
 ## 2026-12-15 — V23 typed physical-result 独立 HIA 单元完成真实双后端验证
 
 新的 V23 descriptor 决策单元保留实际 errno、EOF、write-zero、已写／已读进度和原始超时优先级；进入传输后失败要求 unavailable，Advance额外要求CAS reconciliation；完整迟到回执只进入后续原生认证，绝不凭长度直接声明成功。冻结 V16/V17 callback 与owner均未更改。正式owned接线由V25独立推进。

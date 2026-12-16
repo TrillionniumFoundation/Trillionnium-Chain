@@ -1,0 +1,28 @@
+{
+  "actual_native_exchanges": 12,
+  "actual_producer_base": "9b17377f28ed62c2ba2c285c28bbd5c755d152fb",
+  "archive": {
+    "bytes": 957392,
+    "files": 139,
+    "path": "actual-unit-evidence.tar.xz",
+    "sha256": "81b9b446a540421f22ead638598c95b06e309e59da196e70b4fb159ead66803b"
+  },
+  "cases_per_backend": 6,
+  "ci_sources": {
+    "scripts/ci/run_generation_witness_linux_io_v26.py": {
+      "bytes": 777,
+      "sha256": "5a9120687ab55da08e729f24dcc9d760fbd2ee46dc8278b2b2a33c6b224a9ca2"
+    }
+  },
+  "full_repository_object_completeness_claimed": false,
+  "owned_authentication_qualified": false,
+  "partial_git_object_store": true,
+  "prior_local_failure_raw_import_pending": true,
+  "producer_overlay": "22 exact source files; qualified and supplemental source identities retained",
+  "production_activation": false,
+  "qualified_source_interval_files": 23,
+  "retained_source_files": 29,
+  "schema": "trnm.witness-linux-io-publication.v26",
+  "status": "SEALED_FOR_PARENT_INTEGRATION_NOT_COMMITTED",
+  "whole_chain_native": false
+}
