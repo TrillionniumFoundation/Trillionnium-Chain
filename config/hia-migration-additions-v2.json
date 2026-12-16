@@ -1272,6 +1272,45 @@
         "hia/platform/generation_witness_linux_io_v26/unix_linux_x64.S",
         "hia/platform/generation_witness_linux_io_v26/worker.py"
       ]
+    },
+    {
+      "id": "crypto/pq-sign-matrix-cache-v24",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive native ML-DSA-65 signing authority caches the 30 public A-hat polynomials only within one private signing call, reusing them across the original rejection attempts. The original sampling, arithmetic, rejection order, encoding and signature self-verifier stay unchanged. A separately emitted HIA owned carrier allocates and wipes the complete 162056-byte auth workspace. Independent original Rust methods and a fixed public-owner signing corpus provide a bounded comparison gate; resource observation covers real allocation refusals, seed consumption, streaming sign/verify and complete work cleanup on both compiler backends. Full PQ authentication domain qualification, cross-request key caching, Witness service deadline closure, default Node integration and whole-chain retirement remain open. The two separately registered diagnostic probe sources are never linked into that production owner.",
+      "sources": [
+        "hia/platform/pq_sign_matrix_cache_v24/auth.hepta",
+        "hia/platform/pq_sign_matrix_cache_v24/cached-probe.hepta",
+        "hia/platform/pq_sign_matrix_cache_v24/diagnostic-probe.hepta",
+        "hia/platform/pq_sign_matrix_cache_v24/owned_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_sign_matrix_cache_v24/auth_worker.py",
+        "hia/platform/pq_sign_matrix_cache_v24/authoring/cache.dsl.py",
+        "hia/platform/pq_sign_matrix_cache_v24/authoring/derive_cache.py",
+        "hia/platform/pq_sign_matrix_cache_v24/authoring/derive_cached_probe.py",
+        "hia/platform/pq_sign_matrix_cache_v24/authoring/derive_owned.py",
+        "hia/platform/pq_sign_matrix_cache_v24/authoring/derive_probe.py",
+        "hia/platform/pq_sign_matrix_cache_v24/authoring/probe.dsl.py",
+        "hia/platform/pq_sign_matrix_cache_v24/cache-source-inputs.json",
+        "hia/platform/pq_sign_matrix_cache_v24/cached-probe-inputs.json",
+        "hia/platform/pq_sign_matrix_cache_v24/cached_profile_worker.py",
+        "hia/platform/pq_sign_matrix_cache_v24/component-fragment.json",
+        "hia/platform/pq_sign_matrix_cache_v24/contract.py",
+        "hia/platform/pq_sign_matrix_cache_v24/diagnostic-probe-inputs.json",
+        "hia/platform/pq_sign_matrix_cache_v24/original_reference.rs",
+        "hia/platform/pq_sign_matrix_cache_v24/owned-source-inputs.json",
+        "hia/platform/pq_sign_matrix_cache_v24/owned_build.py",
+        "hia/platform/pq_sign_matrix_cache_v24/owned_corpus.py",
+        "hia/platform/pq_sign_matrix_cache_v24/owned_extent_observer.c",
+        "hia/platform/pq_sign_matrix_cache_v24/owned_lifecycle.py",
+        "hia/platform/pq_sign_matrix_cache_v24/owned_qualify.py",
+        "hia/platform/pq_sign_matrix_cache_v24/profile_worker.py",
+        "hia/platform/pq_sign_matrix_cache_v24/qualify.py",
+        "hia/platform/pq_sign_matrix_cache_v24/readback.py",
+        "hia/platform/pq_sign_matrix_cache_v24/requests.jsonl",
+        "hia/tests/test_pq_sign_matrix_cache_v24.py"
+      ]
     }
   ],
   "whole_chain_native": false,
