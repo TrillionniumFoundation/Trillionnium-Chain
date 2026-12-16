@@ -1400,6 +1400,39 @@
         "hia/platform/pq_sign_optimized_v28/README.md",
         "hia/tests/test_pq_sign_optimized_v28.py"
       ]
+    },
+    {
+      "id": "platform/generation-native-mutation-v29",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Actual HIA persistent prepare and hot/cold Replay with unchanged SQLite coordinator semantics, same-image cached signing, typed native Linux transport, complete original Node differential, and four separately observed constructor ownership cases. Other fault, race, crash, cross-target, deadline-performance and production retirement gates remain open.",
+      "sources": [
+        "hia/platform/generation_native_mutation_v29/coordinator.hepta",
+        "hia/platform/generation_native_mutation_v29/mutation_emitter.hepta",
+        "hia/platform/generation_native_mutation_v29/factory_emitter.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_native_mutation_v29/README.md",
+        "hia/platform/generation_native_mutation_v29/api.h",
+        "hia/platform/generation_native_mutation_v29/authoring/coordinator.dsl.py",
+        "hia/platform/generation_native_mutation_v29/authoring/generate_carrier.py",
+        "hia/platform/generation_native_mutation_v29/authoring/generate_coordinator.py",
+        "hia/platform/generation_native_mutation_v29/binding.py",
+        "hia/platform/generation_native_mutation_v29/build.py",
+        "hia/platform/generation_native_mutation_v29/component-fragment.json",
+        "hia/platform/generation_native_mutation_v29/emit_host.py",
+        "hia/platform/generation_native_mutation_v29/exports.json",
+        "hia/platform/generation_native_mutation_v29/exports.map",
+        "hia/platform/generation_native_mutation_v29/factory_linux_x64.S",
+        "hia/platform/generation_native_mutation_v29/mutation_linux_x64.S",
+        "hia/platform/generation_native_mutation_v29/observations.py",
+        "hia/platform/generation_native_mutation_v29/original_build.py",
+        "hia/platform/generation_native_mutation_v29/qualify.py",
+        "hia/platform/generation_native_mutation_v29/readback.py",
+        "hia/platform/generation_native_mutation_v29/reused-source.json",
+        "hia/tests/rust_generation_native_mutation_v29_reference.rs",
+        "hia/tests/test_generation_native_mutation_v29.py"
+      ]
     }
   ],
   "whole_chain_native": false,
