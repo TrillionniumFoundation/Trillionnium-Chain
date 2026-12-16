@@ -19724,3 +19724,10 @@ all prior failures are recorded in
 The exact original Rust subtree and Cargo.lock remain unchanged. This increment
 does not retire any Rust package, admit the full native node, activate consensus,
 or assert that the hosted workflow or all project gates have passed.
+
+
+## 2026-12-16 V24 public CI original-vector checkout repair
+
+The exact 38d70ae2c253fcc42db52f05d316fb16ab99b3b6 public run [49759572527](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49759572527) failed during original-source admission, before any original or native execution (commands=[], backends={}). The retained traceback identifies the missing formal/pon-nakamoto-v1/vectors/accepted-block directory. The qualifier captures the complete original vectors directory; the original sparse checkout admitted only two leaf inputs and omitted 46 required files.
+
+The original checkout now selects /formal/pon-nakamoto-v1/vectors/. All 48 actual vector files were checked against the genuine original Git blobs, preserving the existing 1,807-input original qualification contract. The workflow change leaves the qualification commands and acceptance limits intact. The original public failure remains retained; acceptance of this checkout repair requires a fresh public run at its new source commit.
