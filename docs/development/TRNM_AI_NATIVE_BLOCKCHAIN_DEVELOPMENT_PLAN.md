@@ -19874,3 +19874,15 @@ Independent mathematical/source review corrected the initial single-chain space 
 三个 candidate Worker ELF 均保留 116 项原生定义，其中 87 项为 global binding、29 项为 local binding；不是 116 项最终 ELF 全局导出。三个对应 reference Worker ELF 和双方四个 integration harness 本体不含该 composition roster。原始 `full_worker_accepted=true` 只表示这一真实临时候选的完整既有 Worker 测试门槛通过；`whole_worker_native=false`、`whole_chain_native=false`、`production_activation=false`、`rust_packages_retired=0` 同时保留。测试数量和历史 CI 耗时不构成吞吐、训练有效性、一般程序等价或整链安全证据。完整原件范围、两层独立复核与失败历史见 [WORKER_CI_6D1_INDEPENDENT_REVIEW_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-35d939049c788191a2c19b7c3aa9a67b_8da960a3c0b48191a74898256d846263&account_id=personal)。
 
 本次仅追加上述已完成观察及其边界，并更新本唯一计划对应的 active 文档 pin。原计划前缀、其他 pins、旧依赖锁/profile/架构守卫和原 qualifier 均保持；没有采用临时候选或生产激活。G1–G5、13 项联合共识义务、18 项未知参数、9 个整体门、HOLD_NO_GO、真实模型 owner、完整模型 DA、有效进化和系统级抗量子组合安全仍需各自证据。
+
+## 2026-12-16 并行 Cell 的条件 NDU 组合下界与精确整数核验
+
+新增从属条件规格 [CELL_COMPOSITION_CONDITIONAL_NDU_V1.md](specs/pon/CELL_COMPOSITION_CONDITIONAL_NDU_V1.md)，对有限候选集合，固定完整base、依赖闭包、canonical composition及评价总体并要求期望有限后，若所有背景的pair混合差分至少为−b_ij，则完整组合真实期望收益至少为单项gain之和减每个无序pair的损害界。两层telescoping给出证明，负pair二次函数取等号；a+b+c−4abc说明空base的全部pair检查仍可能漏掉组合负收益。固定路径条件更弱，但若直接评价的末端差分含F(A)，不能循环宣称省去整版评价。
+
+连续线性分块的充分界为L_ij||δ_i||||δ_j||，需要实际积分区域的有效mixed-Hessian界；非线性组合还需二阶链式项，reset/router不能默认满足光滑条件。同时有效的gain下界、interaction上界以及跨时风险预算必须覆盖数据依赖选择，相关失败风险不能直接相乘。给定有效界后的mg−bm(m−1)/2及稀疏最大度界仅是可认证批量约束，尚非实测吞吐或真实Hepta收益。
+
+原固定三标签、函数值域{−1,0,1}的纯整数运行实际exit 0：6,561函数、52,488子集比较，全背景下界0违规、36,066等号；仅空base的界338次违规，其中196次给出正界而真实收益非正。全宇宙统一pair常数复用于八个子集，有600个函数存在真实正子集但无严格正证书；该保守拒绝数不代表所有证书的最优拒绝率。另写Möbius方法独立核对全部13项汇总和例子，保留6,561行原始数据；主审完整读取这些数据、核对逆变换并转为原framing，重得同一规范全行SHA256 `23fddb507a5b9fe773267144f6bdd70e48bfde458f416e6cf4351e9c04de8e3d`。
+
+仓库保留原字节6,381 B数学参考 `scripts/pon_cell_composition_reference.py`，SHA256 `4ea76732462cbf1f969088b051dd17fc327ce976a211b5aa80638a04e35e914b`，以及只含稳定数学预期和源码身份的 `config/pon/fixtures/cell-composition-reference-v1.json`。实际Linux时间、RSS和环境在Library原件中保留，不作portable或性能fixture；本发布准备没有重跑数学参考、模型、项目测试或安全qualification。
+
+完整[报告](https://chatgpt.com/library?file_id=libfile_fde3_f-9b74ddf92b0c8191bfade83d4c85e0dd_8da960a3c0b48191a74898256d846263&account_id=personal)及[证据包](https://chatgpt.com/library?file_id=libfile_fde3_f-1c5147739c7c8191b565d5cd4073e858_8da960a3c0b48191a74898256d846263&account_id=personal)已保存，旧审阅快照和全部原件保留。本次仅增加条件数学证据，不关闭真实模型交互界、评价owner、独立前瞻收益、状态迁移或完整进化回路。原计划前缀、其他pins、旧profile/守卫和生产开关保持；G1–G5、13项联合共识义务、18项未知参数、9个整体门与HOLD_NO_GO不变。
