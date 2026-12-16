@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import stat
-import sys
 
 from hia.platform.generation_native_mutation_v29.binding import ROOT, HERE, bind_sources, need
 from hia.platform.generation_owned_mutation_v22.checkpoint_build import identity
@@ -18,6 +17,7 @@ from hia.platform.generation_witness_native_stack_v27.readback import (
     native_receipt, typed_dependency, cached_owner, physical_dependency,
     build_commands as witness_build_commands)
 from hia.platform.generation_witness_native_stack_v27 import observations as witness_observations
+from hia.platform.generation_witness_owned_transport_v25.readback import python_command_interpreter
 from hia.tools import toolchain
 
 PROFILE = Path('hia/platform/generation_native_mutation_v29')
@@ -295,9 +295,7 @@ def validate(gate, observed, original_root, *, producer_root=ROOT):
     for backend in ('selfhost', 'direct'):
         rows = [row for row in build_rows if row['argv'][-3] == backend]
         need(len(rows) == 1, 'Actual native backend command is missing or repeated')
-        interpreter = rows[0]['argv'][0]
-        need(Path(interpreter).resolve(strict=True) == Path(sys.executable).resolve(strict=True),
-                       'Actual native build used another interpreter')
+        interpreter = python_command_interpreter(rows[0]['argv'])
         exact(rows[0]['argv'], [interpreter, '-B', '-m', 'hia.platform.generation_native_mutation_v29.build',
               '--backend', backend, '--output', str(gate / (backend + '-build'))], 'Actual native backend command differs')
     common = gate / 'inputs'
@@ -393,7 +391,7 @@ def v27_dependency(directory, backend, expected):
           'trnm_pq_seed_copy', 'Cached owner link anchor differs')
     expected_commands = [
         ['bash', str(ROOT / 'scripts/project-preflight.sh')],
-        [sys.executable, '-I', '-S', '-B',
+        [python_command_interpreter(built['commands'][1]['argv']), '-I', '-S', '-B',
          str(ROOT / 'hia/platform/pq_sign_matrix_cache_v24/authoring/derive_cache.py'), '--check']]
     exact(sorted(built['cache_units']), ['auth', 'profile', 'verify'], 'Cached core roster differs')
     for role, source, anchor in (
@@ -659,7 +657,7 @@ def check_sources_and_dependencies(directory, backend, built, root):
              'The actual mutation unit entry differs')
         symbols = inspect_object_symbols(raw.read_bytes(), 'ELF64', 62)
         expected_commands += [
-            [sys.executable, '-I', '-S', '-B',
+            [python_command_interpreter(built['commands'][len(expected_commands)]['argv']), '-I', '-S', '-B',
              str(source_root / 'authoring' / ('generate_' + role + '.py')), '--check'],
             ['/usr/bin/objcopy', '--redefine-sym', 'f0=' + anchor,
              *['--localize-symbol=' + name for name in sorted(symbols['defined'] - {'f0'})],
@@ -700,9 +698,11 @@ def check_sources_and_dependencies(directory, backend, built, root):
         exact(file_identity(carrier), row['linked_object'], 'The actually linked carrier changed')
         exact(row['symbol_renames'], renames, 'The reviewed private carrier bindings differ')
         expected_commands += [
-            [sys.executable, '-I', '-S', '-B', str(source_root / 'authoring/generate_carrier.py'),
+            [python_command_interpreter(built['commands'][len(expected_commands)]['argv']), '-I', '-S', '-B',
+             str(source_root / 'authoring/generate_carrier.py'),
              '--unit', role, '--check', '--receipt', str(authoring_path)],
-            [sys.executable, '-I', '-S', '-B', str(root / PROFILE / 'emit_host.py')],
+            [python_command_interpreter(built['commands'][len(expected_commands) + 1]['argv']), '-I', '-S', '-B',
+             str(root / PROFILE / 'emit_host.py')],
             ['/usr/bin/as', '--64', str(source_root / (role + '_linux_x64.S')),
              '-o', str(directory / (role + '-reference.o'))]]
         emission_inputs[len(expected_commands) - 2] = {

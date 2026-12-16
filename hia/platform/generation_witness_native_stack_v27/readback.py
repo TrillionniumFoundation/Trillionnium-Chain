@@ -5,14 +5,14 @@ import os
 from pathlib import Path
 import re
 import stat
-import sys
 
 from hia.platform.generation_witness_native_stack_v27.binding import ROOT, identity, need
 from hia.platform.generation_witness_native_stack_v27 import observations, original_build, qualify, error_observations
 from hia.platform.generation_witness_native_stack_v27.build import (
     COMPILER_SHA, KEPT_TYPED, REMOVED_PQ, NATIVE_OBJECTS, text_bytes)
 from hia.platform.generation_witness_owned_transport_v25.readback import (
-    PROFILE as TYPED_PROFILE, V17_OBJECTS as TYPED_V17_OBJECTS, NATIVE_OBJECTS as TYPED_OBJECTS)
+    PROFILE as TYPED_PROFILE, V17_OBJECTS as TYPED_V17_OBJECTS, NATIVE_OBJECTS as TYPED_OBJECTS,
+    python_command_interpreter)
 from hia.platform.generation_witness_linux_io_v26 import readback as physical_reader
 from hia.tools import toolchain
 
@@ -275,9 +275,11 @@ def cached_owner(directory, backend, expected):
     exact(built['imports'], imports, 'Cached owner recorded imports differ')
     commands = built['commands']
     build_commands(directory, commands)
+    exact(len(commands), 3, 'Actual cached owner command count differs')
     exact([row['argv'] for row in commands], [
         ['bash', str(ROOT / 'scripts/project-preflight.sh')],
-        [sys.executable, '-I', '-S', '-B', str(ROOT / 'hia/platform/pq_auth/emit_owned.py')],
+        [python_command_interpreter(commands[1]['argv']), '-I', '-S', '-B',
+         str(ROOT / 'hia/platform/pq_auth/emit_owned.py')],
         ['/usr/bin/objdump', '-dr', str(obj)]], 'Actual cached owner command roster differs')
     for index, row in enumerate(commands):
         raw = (directory / f'command-{index:03}.stdin.raw').read_bytes()
@@ -344,7 +346,7 @@ def physical_dependency(directory, backend, expected):
         streams.append((bound(directory, command['stdout']), bound(directory, command['stderr'])))
         if index != 2:
             exact(relative_file(directory, stem + '.stdin.raw'), b'', 'Unexpected build command stdin')
-    exact(commands[2]['argv'], [sys.executable, '-I', '-S', '-B', str(HERE / 'emit_host.py')],
+    exact(commands[2]['argv'], [python_command_interpreter(commands[2]['argv']), '-I', '-S', '-B', str(HERE / 'emit_host.py')],
           'Actual native emitter command differs')
     emission_input = load_json(relative_file(directory, 'command-002.stdin.raw'))
     exact(emission_input, {
@@ -375,9 +377,9 @@ def physical_dependency(directory, backend, expected):
 
     exact([command['argv'] for command in commands], [
         ['bash', str(ROOT / 'scripts/project-preflight.sh'), '--dev'],
-        [sys.executable, '-I', '-S', '-B', str(HERE / 'authoring/generate.py'),
+        [python_command_interpreter(commands[1]['argv']), '-I', '-S', '-B', str(HERE / 'authoring/generate.py'),
          '--check', '--receipt', str(directory / 'authoring.json')],
-        [sys.executable, '-I', '-S', '-B', str(HERE / 'emit_host.py')],
+        [python_command_interpreter(commands[2]['argv']), '-I', '-S', '-B', str(HERE / 'emit_host.py')],
         ['/usr/bin/as', '--64', str(HERE / 'unix_linux_x64.S'), '-o', str(directory / 'io-assembler-reference.o')],
         ['/usr/bin/ld', '-shared', '--build-id=none', '-z', 'defs', '-z', 'relro', '-z', 'now',
          '-z', 'noexecstack', '--no-relax', '--version-script=' + str(HERE / 'exports.map'),
@@ -453,7 +455,7 @@ def native_build(gate, backend, expected):
           'trnm_pq_seed_copy', 'Cached owner link anchor differs')
     expected_commands = [
         ['bash', str(ROOT / 'scripts/project-preflight.sh')],
-        [sys.executable, '-I', '-S', '-B',
+        [python_command_interpreter(built['commands'][1]['argv']), '-I', '-S', '-B',
          str(ROOT / 'hia/platform/pq_sign_matrix_cache_v24/authoring/derive_cache.py'), '--check']]
     exact(sorted(built['cache_units']), ['auth', 'profile', 'verify'], 'Cached core roster differs')
     for role, source, anchor in (
@@ -609,14 +611,12 @@ def validate(gate, observed, original_root):
     for backend in ('selfhost', 'direct'):
         matches = [row for row in build_rows if row['argv'][-3] == backend]
         need(len(matches) == 1, 'An actual native build is missing or repeated')
-        interpreter = matches[0]['argv'][0]
-        need(Path(interpreter).resolve(strict=True) == Path(sys.executable).resolve(strict=True),
-             'The actual native build used another Python interpreter')
+        interpreter = python_command_interpreter(matches[0]['argv'])
         exact(matches[0]['argv'], [interpreter, '-B', '-m', 'hia.platform.generation_witness_native_stack_v27.build',
             '--backend', backend, '--output', str(gate / (backend + '-build'))],
             'The actual native backend build command differs')
     common = gate / 'inputs'
-    wanted = [[sys.executable, '-B', '-m', 'unittest', '-v', qualify.UNIT_TEST],
+    wanted = [[python_command_interpreter(commands[7]['argv']), '-B', '-m', 'unittest', '-v', qualify.UNIT_TEST],
               [str(observer), '--inputs', str(common)]]
     wanted += [[str(observer), '--native', str(gate / (backend + '-build/witness-native-stack-v27.so')),
                 observed['builds'][backend]['image']['sha256'],
