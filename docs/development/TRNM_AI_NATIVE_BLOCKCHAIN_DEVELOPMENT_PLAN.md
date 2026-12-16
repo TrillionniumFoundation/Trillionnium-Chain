@@ -19830,3 +19830,15 @@ The subordinate [confirmation-index specification](specs/pon/CONFIRMATION_INDEX_
 Under those premises, induction establishes height, required-work and non-genesis maximum-timestamp summaries together with binary-lifting ancestry. A q-request query needs O(q log(H+1)) logical index accesses plus the retained body verification; independent Merkle authentication can add a log M factor. Fork retention requires O(N log(Hmax+1)) logical index space. The original successful walk calls its progress callback H+1 times, so retaining that complete callback contract keeps an Omega(H) cost. The original 250 ms deadline, body checks, recovery and currentness semantics are not weakened.
 
 Independent mathematical/source review corrected the initial single-chain space shorthand and callback count before accepting the conditional statement. No new Node path, indexed-query performance, crash/recovery result or protocol security qualification is claimed. All thirteen joint-consensus obligations, eighteen null parameters, existing runtime gates and production switches remain unchanged. This specification and the source reference extend the sole development plan; neither is a replacement research plan or an acceptance record for a running service.
+
+## 2026-12-16 有界效用观察的条件风险与可识别性
+
+在26995f2固定开发基线上，新增从属于本唯一计划的 `docs/development/specs/pon/ROBUST_EVALUATION_OBSERVATION_V1.md`，以及纯标准库 `scripts/pon_robust_evaluation_reference.py` 和绑定其程序摘要的48项有理数fixture。此项为评价层条件研究，不修改PoN选链、任何运行时owner、成员/采用权限或生产状态。
+
+完整历史下，若Y_t∈[−1,1]对F_t可测、可信分支条件均值≤0，且污染概率有可预测有效上界epsilon_t，则Z_t=(Y_t−epsilon_t)/(1+epsilon_t)的条件均值≤0。对可预测lambda_t∈[0,1]，M_t=∏(1+lambda_t Z_t)非负、适应且每个有限t可积，任意时越过1/alpha的概率≤alpha。联合好事件失败预算只有在原空间比较过程建立后才能另加；不能事后条件化、重启或回滚来重置风险。
+
+进一步给出同一确切epsilon的两个二值观察世界：null可信均值0而污染正值概率r=(1−epsilon)delta/(2epsilon)；alternative可信均值delta而污染恒负。当delta≤2epsilon/(1−epsilon)时r有效，两世界完整分数序列同分布，因而纯分数顺序采用规则在null的≤alpha也限制该alternative的采用概率。epsilon≥1/3覆盖delta=1只属于这个有界隐藏来源信息模型，不是BFT或PoN阈值。签名/密钥数不提供实际epsilon。
+
+有限参考实际输出48项（修正/未修正各24项），所有24项修正风险≤1/20；10项未修正例超过该值。这是所选模型的算术计数，不是真实网络失败率。独立实现未import或执行原DP，直接枚举horizon=8的12项×256完整序列=3,072路径，精确首次越界、各深度期望和有界停止期望一致，真实exit0/0.427823875秒。其余36项较长horizon未在独立枚举中重算。程序SHA256为 `21cf5fcc229c6dd3250457a9ffb1331a77c3c1025c9244fa36efceb75a8872b2`，完整fixture SHA256为 `fe9729298ca689283a39fd5920c8ad62f00dbafee5ffcdeb5f39c2e24a64b154`。
+
+原始研究、独立复核和后续合并规格保留各自身份。真实outcome owner、污染界校准、模型收益、G1–G5、13项联合义务、18项null、lifetime bound空值、HOLD_NO_GO、完整模型DA及所有生产门保持未闭合；这组文件不调用项目、模型、网络或错误输入。本次仅追加本节并更新本文件对应active文档pin，原计划前缀和其他pins不变。
