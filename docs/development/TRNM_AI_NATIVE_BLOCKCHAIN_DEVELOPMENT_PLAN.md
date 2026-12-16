@@ -19894,3 +19894,15 @@ Independent mathematical/source review corrected the initial single-chain space 
 仓库保留原字节6,381 B数学参考 `scripts/pon_cell_composition_reference.py`，SHA256 `4ea76732462cbf1f969088b051dd17fc327ce976a211b5aa80638a04e35e914b`，以及只含稳定数学预期和源码身份的 `config/pon/fixtures/cell-composition-reference-v1.json`。实际Linux时间、RSS和环境在Library原件中保留，不作portable或性能fixture；本发布准备没有重跑数学参考、模型、项目测试或安全qualification。
 
 完整[报告](https://chatgpt.com/library?file_id=libfile_fde3_f-9b74ddf92b0c8191bfade83d4c85e0dd_8da960a3c0b48191a74898256d846263&account_id=personal)及[证据包](https://chatgpt.com/library?file_id=libfile_fde3_f-1c5147739c7c8191b565d5cd4073e858_8da960a3c0b48191a74898256d846263&account_id=personal)已保存，旧审阅快照和全部原件保留。本次仅增加条件数学证据，不关闭真实模型交互界、评价owner、独立前瞻收益、状态迁移或完整进化回路。原计划前缀、其他pins、旧profile/守卫和生产开关保持；G1–G5、13项联合共识义务、18项未知参数、9个整体门与HOLD_NO_GO不变。
+
+## 2026-12-16 Cell 批量保守收益与完整成本的条件整数选择
+
+新增从属条件规格 [CELL_BATCH_CONDITIONAL_EFFICIENCY_V1.md](specs/pon/CELL_BATCH_CONDITIONAL_EFFICIENCY_V1.md)，接续已发布的Cell组合下界。固定有限候选池、完整base、合法子集与组合、评价总体及有限期望，在已知统一单项增益下界g>0、覆盖全部所需背景的损害界b≥0时，批量m的保守增益为L(m)=mg−bm(m−1)/2。给定有限且同单位的K(m)=c0+c1m+c2m²、c0>0、c1/c2≥0，在各规模确有合法批次、同一选择规则被界覆盖的前提下，可以精确选择使L/K最大的正收益整数；b>0时严格正收益上限为min(M,ceil(2g/b))，平局取较小批量。相邻差分分子单调，已知有理系数后只需O(log M)次比较；界的取得和有理数位成本不含在该复杂度中。
+
+这一比值只在同一完整政策的真实期望收益≥L>0、0<E[C_m]≤K(m)时给出期望收益/平均成本下界。不能把成功采用条件下的gain与包含失败、NoUpdate的分母直接混合，也不能升级为E[gain/cost]、逐轨迹收益或长期吞吐。真实成本须包括候选取得、训练/编辑、证明、全部评价、通信、整版数据准备、失败、持久采用及后继使用。数据估计必须对可选候选、背景、批量和停止规则同时有效，连续演化另需跨批风险预算。稀疏相互作用图的最大度条件可给线性收益下界，但网络拓扑无边不证明效用无耦合。
+
+原纯有理数运行实际核验2,592个固定假设系数配置、35,451个正收益整数批量及32,859个相邻恒等式，三类不一致均为0；1,075个配置的最优批量小于合法上限，65个相邻平局均取较小值，原单配置搜索比较最多8次。独立整数平方根方法读取全部2,592行，重核完整最优集合、各行L/K/R与2,125个最优邻项恒等式；它未重跑原32,859对枚举或原计数器。主审再被动读取全部规范数据及原执行回执。完整规范行185,224 B，SHA-256为86b9b829c64a668a9f60890bad0b4660b20c055d4d9d1b6b4b5757400276b000。
+
+仓库保留原字节6,577 B参考 scripts/pon_cell_batch_reference.py，SHA-256为48830263e2dfc89dec73a9a4e99e8bfbd0a2ac43fe601de17114d268e9211a05，及只含稳定数学预期与源码身份的 config/pon/fixtures/cell-batch-reference-v1.json。实际Linux运行时间、RSS和环境只在Library原件中保留，不作portable或性能fixture；本次准备没有重跑数学、模型、项目或安全qualification。
+
+完整[条件报告](https://chatgpt.com/library?file_id=libfile_fde3_f-1397fe9d18b081919193b86336e34a86_8da960a3c0b48191a74898256d846263&account_id=personal)、[独立审阅](https://chatgpt.com/library?file_id=libfile_fde3_f-5a9e041be15c81919da6a95e224c6445_8da960a3c0b48191a74898256d846263&account_id=personal)及[证据包](https://chatgpt.com/library?file_id=libfile_fde3_f-6b7af1adeb248191a23421310420dfc4_8da960a3c0b48191a74898256d846263&account_id=personal)已保存。该结果只关闭给定条件模型的批量选择问题；真实Hepta参数、完整政策收益/成本、普通owner、数据可用、Adopt/NoUpdate→NextUse和生产接受仍须独立证据。保留a78并发V31更新及全部原计划正文、其余pins、旧profile/守卫/requirements和生产开关；G1–G5、13项联合共识义务、18项未知参数、9个整体门与HOLD_NO_GO不变。
