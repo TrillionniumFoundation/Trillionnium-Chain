@@ -8,7 +8,7 @@ import stat
 import sys
 
 from hia.platform.generation_witness_native_stack_v27.binding import ROOT, identity, need
-from hia.platform.generation_witness_native_stack_v27 import observations, original_build, qualify
+from hia.platform.generation_witness_native_stack_v27 import observations, original_build, qualify, error_observations
 from hia.platform.generation_witness_native_stack_v27.build import (
     COMPILER_SHA, KEPT_TYPED, REMOVED_PQ, NATIVE_OBJECTS, text_bytes)
 from hia.platform.generation_witness_owned_transport_v25.readback import (
@@ -502,7 +502,7 @@ def native_build(gate, backend, expected):
 
 
 def gate_commands(gate, commands):
-    need(type(commands) is list and len(commands) == 12, 'The actual complete command census differs')
+    need(type(commands) is list and len(commands) == 15, 'The actual complete command census differs')
     for index, row in enumerate(commands):
         exact({key: row[key] for key in ('cwd', 'returncode', 'timed_out')},
               {'cwd': str(ROOT), 'returncode': 0, 'timed_out': False},
@@ -581,11 +581,12 @@ def validate(gate, observed, original_root):
     gate, original_root = Path(gate), Path(original_root)
     expected_keys = {'schema', 'status', 'source_root', 'scope', 'native', 'builds', 'original_build',
         'unit_tests', 'sources', 'original_source', 'original', 'census', 'common_input_identity',
+        'errors', 'error_census',
         'commands', *qualify.TRUE_FLAGS, *qualify.FALSE_FLAGS}
     exact(sorted(observed), sorted(expected_keys), 'The complete typed transport qualification fields differ')
-    exact(observed['schema'], 'trnm.generation-witness-native-stack-qualification.v27', 'Wrong qualification schema')
-    exact(observed['status'], 'NATIVE_LINUX_CACHED_UNIX_NORMAL_PASS', 'The complete ordinary typed transport domain did not pass')
-    exact(observed['scope'], 'ordinary-native-linux-cached-current-and-matching-cas', 'The qualified scope changed')
+    exact(observed['schema'], 'trnm.generation-witness-native-stack-qualification.v27.2', 'Wrong qualification schema')
+    exact(observed['status'], 'NATIVE_LINUX_CACHED_UNIX_NORMAL_AND_ERRORS_PASS', 'The complete ordinary typed transport domain did not pass')
+    exact(observed['scope'], 'ordinary-and-fixed-errors-native-linux-cached-current-and-cas', 'The qualified scope changed')
     exact(observed['source_root'], str(ROOT), 'The actual source root differs')
     for flag in qualify.TRUE_FLAGS:
         need(observed[flag] is True, 'A required actual observation is missing: ' + flag)
@@ -622,7 +623,13 @@ def validate(gate, observed, original_root):
                 str(gate / (backend + '-build/witness-native-stack-v27.so')),
                 observed['builds'][backend]['image']['sha256'], str(common), str(gate / backend)]
                for backend in ('selfhost', 'direct')]
-    wanted += [[str(observer), '--original', str(common), str(gate / 'original')]]
+    wanted += [[str(observer), '--faults-native', str(gate / (backend + '-build/witness-native-stack-v27.so')),
+                observed['builds'][backend]['image']['sha256'],
+                str(gate / (backend + '-build/witness-native-stack-v27.so')),
+                observed['builds'][backend]['image']['sha256'], str(common), str(gate / (backend + '-errors'))]
+               for backend in ('selfhost', 'direct')]
+    wanted += [[str(observer), '--original', str(common), str(gate / 'original')],
+               [str(observer), '--faults-original', str(common), str(gate / 'original-errors')]]
     exact([row['argv'] for row in commands[7:]], wanted,
           'Actual native/original process order or no-feedback command inputs differ')
     unit_log = (gate / commands[7]['stderr']['path']).read_text()
@@ -635,7 +642,11 @@ def validate(gate, observed, original_root):
                *[{'status': observed['native'][backend]['status'], 'mode': 'native',
                   'native_physical_provider': True, 'cached_native_signing': True}
                  for backend in ('selfhost', 'direct')],
-               {'status': observed['original']['status'], 'mode': 'original'}]
+               *[{'status': observed['errors'][backend]['status'], 'mode': 'native-errors',
+                  'native_physical_provider': True, 'cached_native_signing': True}
+                 for backend in ('selfhost', 'direct')],
+               {'status': observed['original']['status'], 'mode': 'original'},
+               {'status': observed['errors']['original']['status'], 'mode': 'original-errors'}]
     for row, expected in zip(commands[8:], outputs):
         raw_stdout = (gate / row['stdout']['path']).read_bytes()
         actual_stdout = raw_stdout if type(expected) is bytes else json.loads(raw_stdout)
@@ -644,5 +655,8 @@ def validate(gate, observed, original_root):
     exact(qualify.directory_identity(common), observed['common_input_identity'], 'The common input bytes changed')
     exact(observations.validate_observations(gate, observed), observed['census'],
           'The actual complete native/original result census differs')
-    return {'builds': builds, 'census': observed['census'], 'all_actual_native_objects_rechecked': 26,
+    exact(error_observations.validate_errors(gate, observed), observed['error_census'],
+          'The complete actual native Unix error and release census differs')
+    return {'builds': builds, 'census': observed['census'], 'error_census': observed['error_census'],
+            'all_actual_native_objects_rechecked': 26,
             'actual_native_and_original_process_order_verified': True, 'new_native_calls_in_readback': 0}

@@ -14,7 +14,11 @@ use std::{
         unix::{fs::PermissionsExt, net::UnixStream},
     },
     path::{Path, PathBuf},
-    sync::{Arc, Mutex, mpsc},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicUsize, Ordering},
+        mpsc,
+    },
     thread::{self, JoinHandle},
     time::{Duration, Instant},
 };
@@ -567,6 +571,119 @@ impl Library {
         })
     }
 }
+
+struct DescriptorLifecycle {
+    path: PathBuf,
+    socket_device: u64,
+    socket_inode: u64,
+    caller_fd: i32,
+    stages: Vec<Value>,
+}
+impl DescriptorLifecycle {
+    fn new(stream: &UnixStream, close_path: &Path) -> AnyResult<Self> {
+        let caller_fd = stream.as_raw_fd();
+        let mut stat = std::mem::MaybeUninit::<libc::stat>::uninit();
+        if unsafe { libc::fstat(caller_fd, stat.as_mut_ptr()) } != 0 {
+            return Err(io::Error::last_os_error().into());
+        }
+        let stat = unsafe { stat.assume_init() };
+        require(
+            stat.st_mode & libc::S_IFMT == libc::S_IFSOCK,
+            "descriptor census requires an actual socket",
+        )?;
+        let mut census = Self {
+            path: close_path.with_file_name("owner-failure.descriptors.json"),
+            socket_device: stat.st_dev,
+            socket_inode: stat.st_ino,
+            caller_fd,
+            stages: Vec::new(),
+        };
+        census.capture("before_constructor")?;
+        Ok(census)
+    }
+    fn capture(&mut self, phase: &str) -> AnyResult<()> {
+        // Close the read-only procfs directory before taking any fstat snapshots.
+        // No descriptor is duplicated by this observer and no request is running.
+        let candidates: Vec<i32> = fs::read_dir("/proc/self/fd")?
+            .map(|entry| {
+                let entry = entry?;
+                Ok(entry
+                    .file_name()
+                    .to_str()
+                    .and_then(|name| name.parse().ok()))
+            })
+            .collect::<io::Result<Vec<Option<i32>>>>()?
+            .into_iter()
+            .flatten()
+            .collect();
+        let mut fds = Vec::new();
+        for fd in candidates {
+            let mut stat = std::mem::MaybeUninit::<libc::stat>::uninit();
+            if unsafe { libc::fstat(fd, stat.as_mut_ptr()) } != 0 {
+                let error = io::Error::last_os_error();
+                if error.raw_os_error() == Some(libc::EBADF) {
+                    continue;
+                }
+                return Err(error.into());
+            }
+            let stat = unsafe { stat.assume_init() };
+            if stat.st_mode & libc::S_IFMT == libc::S_IFSOCK
+                && stat.st_dev == self.socket_device
+                && stat.st_ino == self.socket_inode
+            {
+                fds.push(fd);
+            }
+        }
+        fds.sort_unstable();
+        let stage = json!({"phase":phase,"fds":fds,"count":fds.len()});
+        save_json(
+            &self
+                .path
+                .with_file_name(format!("owner-failure.descriptors.{phase}.json")),
+            &stage,
+        )?;
+        self.stages.push(stage);
+        Ok(())
+    }
+    fn finish(&self) -> AnyResult<()> {
+        let phases = [
+            "before_constructor",
+            "after_constructor",
+            "after_native_close",
+            "after_caller_drop",
+        ];
+        let counts = [1, 2, 1, 0];
+        let passed = self.stages.len() == 4
+            && self.stages.iter().enumerate().all(|(index, stage)| {
+                stage["phase"] == phases[index]
+                    && stage["count"] == counts[index]
+                    && stage["fds"].as_array().is_some_and(|fds| {
+                        fds.len() == counts[index] as usize
+                            && fds
+                                .windows(2)
+                                .all(|pair| pair[0].as_i64() < pair[1].as_i64())
+                            && (if index == 3 {
+                                fds.is_empty()
+                            } else {
+                                fds.contains(&json!(self.caller_fd))
+                            })
+                    })
+            });
+        let result = json!({
+            "schema":"trnm.witness-native-linux-descriptor-lifecycle.v27.2",
+            "status":if passed { "PASS" } else { "FAIL" },
+            "socket_device":self.socket_device,"socket_inode":self.socket_inode,
+            "caller_fd":self.caller_fd,"readonly_procfs_fstat":true,
+            "inside_request_timing":false,"stages":self.stages
+        });
+        save_json(&self.path, &result)?;
+        require(
+            passed,
+            "actual native duplicate descriptor release lifecycle",
+        )
+    }
+}
+
 struct NativeCurrent<'a> {
     library: &'a Library,
     owner: *mut libc::c_void,
@@ -577,10 +694,40 @@ struct NativeCurrent<'a> {
     transcript: Arc<Mutex<Vec<Value>>>,
     label: String,
     physical_calls: usize,
+    descriptor_lifecycle: Option<DescriptorLifecycle>,
 }
 impl<'a> NativeCurrent<'a> {
     fn new(library: &'a Library, external: &mut External, label: &str) -> AnyResult<Self> {
         let caller_stream = external.native_transport(label)?;
+        Self::construct(library, external, label, caller_stream, false)
+    }
+    fn with_stream(
+        library: &'a Library,
+        external: &mut External,
+        label: &str,
+        caller_stream: UnixStream,
+    ) -> AnyResult<Self> {
+        Self::construct(library, external, label, caller_stream, true)
+    }
+    fn construct(
+        library: &'a Library,
+        external: &mut External,
+        label: &str,
+        caller_stream: UnixStream,
+        retain_descriptors: bool,
+    ) -> AnyResult<Self> {
+        let close_path = external
+            .path
+            .parent()
+            .unwrap()
+            .parent()
+            .unwrap()
+            .join(format!("owner-{label}.close.json"));
+        let descriptor_lifecycle = if retain_descriptors {
+            Some(DescriptorLifecycle::new(&caller_stream, &close_path)?)
+        } else {
+            None
+        };
         let caller_flags = unsafe { libc::fcntl(caller_stream.as_raw_fd(), libc::F_GETFL) };
         require(caller_flags >= 0, "actual retained caller descriptor")?;
         let witness = key(73);
@@ -661,7 +808,7 @@ impl<'a> NativeCurrent<'a> {
             answer.status == 0 && !answer.value.is_null(),
             "actual native composite owner",
         )?;
-        let owner = Self {
+        let mut owner = Self {
             library,
             owner: answer.value,
             caller_stream: Some(caller_stream),
@@ -670,14 +817,12 @@ impl<'a> NativeCurrent<'a> {
             transcript: external.transcript.clone(),
             label: label.into(),
             physical_calls: 0,
-            close_path: external
-                .path
-                .parent()
-                .unwrap()
-                .parent()
-                .unwrap()
-                .join(format!("owner-{label}.close.json")),
+            close_path,
+            descriptor_lifecycle,
         };
+        if let Some(census) = owner.descriptor_lifecycle.as_mut() {
+            census.capture("after_constructor")?;
+        }
         require(
             input == captured
                 && owner.audit.captures.is_empty()
@@ -746,11 +891,18 @@ impl<'a> NativeCurrent<'a> {
                     "physical_calls":self.physical_calls, "actual_native_key_and_verifier_owners":true
                 }),
             )?;
+            if let Some(census) = self.descriptor_lifecycle.as_mut() {
+                census.capture("after_native_close")?;
+            }
             require(
                 code == 0 && before == self.caller_flags && after == before,
                 "actual native close or retained caller status flags",
             )?;
             drop(self.caller_stream.take());
+            if let Some(census) = self.descriptor_lifecycle.as_mut() {
+                census.capture("after_caller_drop")?;
+                census.finish()?;
+            }
         }
         Ok(())
     }
@@ -801,6 +953,83 @@ impl<'a> NativeCurrent<'a> {
         }
         require(pending.is_none(), "incomplete native effect audit")?;
         Ok(effects)
+    }
+
+    fn observed_failure_effects(&self) -> AnyResult<Vec<Value>> {
+        let mut effects = Vec::new();
+        let mut pending = None;
+        for cap in &self.audit.captures {
+            if cap.event == 20 {
+                require(pending.is_none(), "nested audit effect")?;
+                pending = Some((le64(&cap.state, 8), cap.raw.clone()));
+            } else if cap.event == 21 {
+                let (action, request) = pending
+                    .take()
+                    .ok_or_else(|| io::Error::other("unpaired effect return"))?;
+                require(
+                    le64(&cap.state, 8) == action,
+                    "effect state changed outside native step",
+                )?;
+                if action == 3 || action == 5 {
+                    continue;
+                }
+                require(
+                    [1, 2, 4].contains(&action),
+                    "unexpected native physical action",
+                )?;
+                let mut row = json!({"action":action,"request":hex::encode(request),
+                    "response":hex::encode(&cap.raw),"provider":"native-linux-v26",
+                    "read_only_audit":true,"host_callback":false});
+                if action == 4 {
+                    let typed: Vec<_> = self
+                        .audit
+                        .captures
+                        .iter()
+                        .filter(|v| v.event == 230)
+                        .collect();
+                    let returned: Vec<_> = self
+                        .audit
+                        .captures
+                        .iter()
+                        .filter(|v| v.event == 231)
+                        .collect();
+                    require(
+                        typed.len() == 1 && returned.len() == 1,
+                        "actual native physical descriptor audit pair",
+                    )?;
+                    let raw = &typed[0].raw;
+                    require(
+                        (96..=3577).contains(&raw.len()),
+                        "actual native typed raw extent",
+                    )?;
+                    require(
+                        raw.len() == 96 + le64(raw, 88) as usize
+                            && le64(raw, 88) == le64(raw, 80)
+                            && returned[0].raw == *raw,
+                        "actual native typed received prefix extent",
+                    )?;
+                    let kind = le64(raw, 48);
+                    // V25 only forwards a complete successful V23 reply into V16.
+                    // A partial physical prefix remains in the read-only typed audit.
+                    row["response"] = json!(hex::encode(&raw[96..]));
+                    row["v16_effect_response"] = json!(hex::encode(&cap.raw));
+                    row["typed"] = json!({"kind":kind,"phase":le64(raw,56),
+                        "errno":le64(raw,64),"sent_bytes":le64(raw,72),
+                        "received_bytes":le64(raw,80),"observed_ns":le64(raw,40)});
+                    row["typed_callback"] = json!(true);
+                }
+                effects.push(row);
+            }
+        }
+        require(pending.is_none(), "incomplete native effect audit")?;
+        Ok(effects)
+    }
+    fn audited_physical_count(&self) -> usize {
+        self.audit
+            .captures
+            .iter()
+            .filter(|capture| capture.event == 20 && [1, 2, 4].contains(&le64(&capture.state, 8)))
+            .count()
     }
     fn perform(
         &mut self,
@@ -989,6 +1218,168 @@ impl<'a> NativeCurrent<'a> {
     }
     fn current(&mut self, directory: &Path) -> AnyResult<(Checkpoint, Value)> {
         self.perform(1, None, None, directory)
+    }
+
+    fn failure(
+        &mut self,
+        operation: u32,
+        previous: Checkpoint,
+        next: Checkpoint,
+        directory: &Path,
+    ) -> AnyResult<Value> {
+        new_directory(directory)?;
+        self.audit.captures.clear();
+        self.audit.problem = None;
+        let flags_before = self.current_flags()?;
+        let mut request = b"WRQ1".to_vec();
+        request.extend(operation.to_le_bytes());
+        request.extend([0u8; 16]);
+        request.extend(if operation == 2 {
+            point_wire(previous)
+        } else {
+            vec![0; 72]
+        });
+        request.extend(if operation == 2 {
+            point_wire(next)
+        } else {
+            vec![0; 72]
+        });
+        let original = request.clone();
+        let mut output = [0xa5u8; 104];
+        let began = Instant::now();
+        let code = unsafe {
+            (self.library.request)(
+                self.owner,
+                request.as_ptr(),
+                request.len(),
+                output.as_mut_ptr(),
+                72,
+            )
+        };
+        let elapsed = began.elapsed();
+        let unavailable = unsafe { (self.library.unavailable)(self.owner) };
+        let cas = unsafe { (self.library.cas)(self.owner) };
+        let mut diagnostic = [0xa5u8; 144];
+        let diagnostic_code =
+            unsafe { (self.library.last)(self.owner, diagnostic.as_mut_ptr(), 112) };
+        fs::write(directory.join("input.bin"), &request)?;
+        fs::write(directory.join("output.bin"), output)?;
+        fs::write(directory.join("diagnostic.bin"), diagnostic)?;
+        save_json(
+            &directory.join("raw-return.json"),
+            &json!({
+                "code":code,"unavailable":unavailable,"requires_cas_reconciliation":cas,
+                "diagnostic_code":diagnostic_code,"elapsed_ns":elapsed.as_nanos(),
+                "output":identity(&output),"diagnostic":identity(&diagnostic),"audit_problem":self.audit.problem
+            }),
+        )?;
+        let transient =
+            unsafe { std::slice::from_raw_parts(self.owner.cast::<u8>().add(320), 16384 - 320) }
+                .to_vec();
+        let transient_erased = transient.iter().all(|byte| *byte == 0);
+        fs::write(directory.join("transient.bin"), &transient)?;
+        self.physical_calls += self.audited_physical_count();
+        let audit = self.audit.retain(directory)?;
+        save_json(&directory.join("audit.json"), &json!(audit))?;
+        let effects = self.observed_failure_effects()?;
+        save_json(&directory.join("effects.json"), &json!(effects))?;
+        let flags_after = self.current_flags()?;
+        let physical: Vec<_> = effects
+            .iter()
+            .filter(|value| value["action"] == 4)
+            .cloned()
+            .collect();
+        for effect in &physical {
+            let wire = hex::decode(
+                effect["request"]
+                    .as_str()
+                    .ok_or_else(|| io::Error::other("native request hex"))?,
+            )?;
+            let request = wire
+                .get(8..)
+                .ok_or_else(|| io::Error::other("native request deadline prefix"))?;
+            let mut transcript = json!({
+                "client":self.label,"request":hex::encode(request),"reply":effect["response"],
+                "typed":effect["typed"],"seconds":elapsed.as_secs_f64(),
+                "elapsed_scope":"complete_native_request","actual_unix_stream":true,
+                "fcntl_before":flags_before,"fcntl_after":flags_after,
+                "read_only_native_audit":true,"host_physical_callback":false
+            });
+            if effect["typed"]["kind"] != 0 {
+                transcript["error"] = effect["typed"].clone();
+            }
+            self.transcript.lock().unwrap().push(transcript);
+        }
+        // Followups are separate native requests. Count only observed physical
+        // audit entries; neither malformed input nor unavailable may call V26.
+        self.audit.captures.clear();
+        let effect_count = self.physical_calls;
+        let followup_directory = directory.join("followups");
+        new_directory(&followup_directory)?;
+        let mut invalid = [0u8; 168];
+        invalid[..4].copy_from_slice(b"WRQ1");
+        invalid[4] = 2;
+        invalid[96..].copy_from_slice(&point_wire(next));
+        let mut guard = [0xa5u8; 104];
+        let local_code = unsafe {
+            (self.library.request)(self.owner, invalid.as_ptr(), 168, guard.as_mut_ptr(), 72)
+        };
+        let local_cas = unsafe { (self.library.cas)(self.owner) };
+        let local_effect_count = effect_count + self.audited_physical_count();
+        let local_guard_unchanged = guard == [0xa5; 104];
+        fs::write(followup_directory.join("invalid-input.bin"), invalid)?;
+        fs::write(followup_directory.join("local-output.bin"), guard)?;
+        let mut current = [0u8; 168];
+        current[..4].copy_from_slice(b"WRQ1");
+        current[4] = 1;
+        let unavailable_code = if unavailable == 1 {
+            unsafe {
+                (self.library.request)(self.owner, current.as_ptr(), 168, guard.as_mut_ptr(), 72)
+            }
+        } else {
+            u64::MAX
+        };
+        let after_cas = unsafe { (self.library.cas)(self.owner) };
+        let final_effect_count = effect_count + self.audited_physical_count();
+        self.physical_calls = final_effect_count;
+        fs::write(followup_directory.join("current-input.bin"), current)?;
+        fs::write(followup_directory.join("unavailable-output.bin"), guard)?;
+        fs::write(followup_directory.join("transient.bin"), unsafe {
+            std::slice::from_raw_parts(self.owner.cast::<u8>().add(320), 16384 - 320)
+        })?;
+        save_json(
+            &followup_directory.join("raw-return.json"),
+            &json!({
+                "local_code":local_code,"unavailable_code":unavailable_code,
+                "cas_before":cas,"cas_after_local":local_cas,"cas_after_unavailable":after_cas,
+                "physical_before":effect_count,"physical_after_local":local_effect_count,
+                "physical_after_unavailable":final_effect_count
+            }),
+        )?;
+        let followup_audit = self.audit.retain(&followup_directory)?;
+        save_json(
+            &followup_directory.join("audit.json"),
+            &json!(followup_audit),
+        )?;
+        let row = json!({"candidate":true,"operation":operation,"code":code,"unavailable":unavailable,
+            "requires_cas_reconciliation":cas,"underlying_code":le64(&diagnostic,24),
+            "typed_decision_code":le64(&diagnostic,32),"typed_next_action":le64(&diagnostic,56),
+            "typed_kind":le64(&diagnostic,64),"typed_errno":le64(&diagnostic,72),
+            "typed_phase":le64(&diagnostic,80),"sent_bytes":le64(&diagnostic,88),
+            "received_bytes":le64(&diagnostic,96),"diagnostic_code":diagnostic_code,
+            "diagnostic_guard_unchanged":diagnostic[112..]==[0xa5;32],
+            "whole_output_unchanged":output==[0xa5;104],"input_unchanged":request==original,
+            "transient_erased":transient_erased,"elapsed_ns":elapsed.as_nanos(),
+            "physical_calls":effects.len(),"typed_calls":physical.len(),"physical":physical,
+            "local_followup_code":local_code,"unavailable_followup_code":unavailable_code,
+            "unavailable_followup_skipped":unavailable!=1,
+            "followup_outputs_unchanged":local_guard_unchanged && guard==[0xa5;104],
+            "followups_no_physical":final_effect_count==effect_count,
+            "followup_cas_flag":after_cas,"host_signing_or_verification_callbacks":0,
+            "host_physical_callbacks":0,"native_physical_provider":"v26","cached_signing_profile":"v24",
+            "caller_flags_unchanged":flags_before==flags_after && flags_before==self.caller_flags});
+        save_json(&directory.join("result.json"), &row)?;
+        Ok(row)
     }
     fn advance(
         &mut self,
@@ -1363,6 +1754,271 @@ fn run_scenario(library: Option<&Library>, inputs: &Path, output: &Path) -> AnyR
     Ok(result)
 }
 
+struct CountedTransport {
+    inner: ConnectedWitnessTransport,
+    entered: Arc<AtomicUsize>,
+    label: String,
+    transcript: Arc<Mutex<Vec<Value>>>,
+}
+impl WitnessTransport for CountedTransport {
+    fn exchange(&mut self, request: &[u8], until: Instant) -> trnm_pon_node::Result<Vec<u8>> {
+        self.entered.fetch_add(1, Ordering::SeqCst);
+        let began = Instant::now();
+        let answer = self.inner.exchange(request, until);
+        let mut row = json!({"client":self.label,"request":hex::encode(request),
+            "seconds":began.elapsed().as_secs_f64(),"actual_unix_stream":true});
+        match &answer {
+            Ok(reply) => row["reply"] = json!(hex::encode(reply)),
+            Err(error) => row["error"] = error_value(error),
+        }
+        self.transcript.lock().unwrap().push(row);
+        answer
+    }
+}
+fn fault_socket(mode: &str, point: Checkpoint) -> AnyResult<(UnixStream, JoinHandle<Value>)> {
+    let (client, mut server) = UnixStream::pair()?;
+    if mode == "epipe" {
+        client.shutdown(std::net::Shutdown::Write)?;
+    }
+    server.set_read_timeout(Some(Duration::from_secs(3)))?;
+    let mode = mode.to_owned();
+    let worker = thread::spawn(move || {
+        let mut request = vec![0u8; 3554];
+        let mut received = 0;
+        let mut problem = None;
+        while received < request.len() {
+            match server.read(&mut request[received..]) {
+                Ok(0) => break,
+                Ok(n) => received += n,
+                Err(error) => {
+                    problem = Some(error.to_string());
+                    break;
+                }
+            }
+        }
+        let mut reply = Vec::new();
+        if received == 3554 {
+            match mode.as_str() {
+                "partial_eof" | "partial_deadline" => reply = vec![0x51; 7],
+                "context" => reply = vec![0; 3481],
+                "signature" => {
+                    reply.extend(b"PWS1");
+                    reply.extend(&request[5..69]);
+                    reply.extend(point_wire(point));
+                    reply.extend(&request[213..245]);
+                    reply.extend([0u8; 3309]);
+                }
+                _ => {}
+            }
+            if !reply.is_empty() {
+                if let Err(error) = server.write_all(&reply) {
+                    problem = Some(error.to_string());
+                }
+            }
+            if mode == "deadline" || mode == "partial_deadline" {
+                thread::sleep(Duration::from_millis(300));
+            }
+        }
+        json!({"mode":mode,"received":received,"request":hex::encode(&request[..received]),
+            "reply":hex::encode(reply),"error":problem,"actual_unix_peer":true,
+            "trusted_witness_service":false})
+    });
+    Ok((client, worker))
+}
+fn error_value(error: &trnm_pon_node::Error) -> Value {
+    let errno = std::error::Error::source(error)
+        .and_then(|e| e.downcast_ref::<io::Error>())
+        .and_then(io::Error::raw_os_error);
+    json!({"display":error.to_string(),"code":error.code().map(|c|c.as_str()),
+        "kind":format!("{:?}",error.kind()),"os_errno":errno})
+}
+fn run_faults(library: Option<&Library>, inputs: &Path, output: &Path) -> AnyResult<Value> {
+    new_directory(output)?;
+    if let Some(library) = library {
+        save_json(
+            &output.join("native-images.json"),
+            &json!({
+                "owner":library._image.captured_identity,
+                "provider":library.provider._image.captured_identity,
+                "owner_sealed_memfd":true,"provider_sealed_memfd":true,
+                "direct_native_local_transport_release":true,"host_physical_callback_functions":0
+            }),
+        )?;
+    }
+    let (context, points) = read_inputs(inputs)?;
+    let mut cases = Vec::new();
+    for operation in [1u32, 2] {
+        for (mode, expected_code, expected_kind, expected_received) in [
+            ("eof", 2301u64, 2u64, 0u64),
+            ("partial_eof", 2301, 2, 7),
+            ("epipe", 2303, 4, 0),
+            ("deadline", 119, 1, 0),
+            ("partial_deadline", 119, 1, 7),
+            ("context", 115, 0, 3481),
+            ("signature", 116, 0, 3481),
+        ] {
+            let label = format!("{operation}-{mode}");
+            let directory = output.join(&label);
+            new_directory(&directory)?;
+            let wd = directory.join("witness");
+            new_directory(&wd)?;
+            let mut external = External::new(&wd.join("authority.sqlite"), context, points[0])?;
+            let before = durable_state(&external.path)?;
+            let db_before = fs::read(&external.path)?;
+            fs::write(directory.join("database-before.bin"), &db_before)?;
+            save_json(
+                &directory.join("authority.json"),
+                &json!({
+                "context":hex::encode(external.context),"pin":hex::encode(external.pin),
+                "public_fixture_key_material":true,"independent_key_custody":false}),
+            )?;
+            let (stream, peer) = fault_socket(mode, points[0])?;
+            let mut row = if let Some(lib) = library {
+                let mut client = NativeCurrent::with_stream(lib, &mut external, "failure", stream)?;
+                client.label = label.clone();
+                let mut row =
+                    client.failure(operation, points[0], points[1], &directory.join("call"))?;
+                client.close()?;
+                row["close"] = serde_json::from_slice(&fs::read(&client.close_path)?)?;
+                drop(client);
+                row
+            } else {
+                let entered = Arc::new(AtomicUsize::new(0));
+                let fd = stream.as_raw_fd();
+                let flags_before = unsafe { libc::fcntl(fd, libc::F_GETFL) };
+                let transport = CountedTransport {
+                    inner: ConnectedWitnessTransport::new(stream),
+                    entered: entered.clone(),
+                    label: label.clone(),
+                    transcript: external.transcript.clone(),
+                };
+                let mut client =
+                    WitnessClient::new(external.binding()?, key(74), Box::new(transport))?;
+                let began = Instant::now();
+                let result = if operation == 1 {
+                    client.current().map(|_| ())
+                } else {
+                    client.advance(points[0], points[1])
+                };
+                let elapsed = began.elapsed();
+                let first_entered = entered.load(Ordering::SeqCst);
+                let failure = result.err().map(|e| error_value(&e));
+                let malformed = client
+                    .advance(
+                        Checkpoint {
+                            sequence: 0,
+                            root: [0; 64],
+                        },
+                        points[1],
+                    )
+                    .err()
+                    .map(|e| error_value(&e));
+                let unavailable = if first_entered == 1 {
+                    client.current().err().map(|e| error_value(&e))
+                } else {
+                    None
+                };
+                let flags_after = unsafe { libc::fcntl(fd, libc::F_GETFL) };
+                let followup_entered = entered.load(Ordering::SeqCst);
+                drop(client);
+                json!({"candidate":false,"operation":operation,"error":failure,
+                    "transport_entered":first_entered,"local_followup":malformed,
+                    "unavailable_followup":unavailable,"followups_no_transport":followup_entered==first_entered,
+                    "fcntl_before":flags_before,"fcntl_after":flags_after,"elapsed_ns":elapsed.as_nanos()})
+            };
+            let observed_peer = peer
+                .join()
+                .map_err(|_| io::Error::other("actual Unix fault peer panicked"))?;
+            let after = durable_state(&external.path)?;
+            let db_after = fs::read(&external.path)?;
+            fs::write(directory.join("database-after.bin"), &db_after)?;
+            save_json(
+                &directory.join("actual-witness-transcript.json"),
+                &json!(*external.transcript.lock().unwrap()),
+            )?;
+            let db_unchanged = before == after && db_before == db_after;
+            let original_matches = if mode == "epipe" {
+                row["error"]["os_errno"] == libc::EPIPE
+            } else if mode == "signature" {
+                row["error"]["display"]
+                    .as_str()
+                    .is_some_and(|s| s.starts_with("PQ_WITNESS_CRYPTO:"))
+            } else {
+                row["error"]["display"]
+                    == match mode {
+                        "eof" | "partial_eof" => "PQ_WITNESS_EOF",
+                        "deadline" | "partial_deadline" => "PQ_WITNESS_DEADLINE",
+                        _ => "PQ_WITNESS_REPLY_CONTEXT",
+                    }
+            };
+            let matched = if library.is_some() {
+                row["code"] == expected_code
+                    && row["unavailable"] == 1
+                    && row["requires_cas_reconciliation"] == u64::from(operation == 2)
+                    && row["followup_cas_flag"] == u64::from(operation == 2)
+                    && row["typed_calls"] == 1
+                    && row["typed_kind"] == expected_kind
+                    && row["received_bytes"] == expected_received
+                    && row["local_followup_code"] == 117
+                    && row["unavailable_followup_code"] == 109
+                    && row["diagnostic_code"] == 0
+                    && row["close"]["close_status"] == 0
+                    && row["close"]["physical_calls"] == 5
+                    && row["close"]["direct_native_local_transport_release"] == true
+                    && row["close"]["rust_physical_callback_functions"] == 0
+                    && row["close"]["actual_native_key_and_verifier_owners"] == true
+                    && row["caller_flags_unchanged"] == true
+                    && serde_json::from_slice::<Value>(&fs::read(
+                        directory.join("owner-failure.descriptors.json"),
+                    )?)?["status"]
+                        == "PASS"
+                    && [
+                        "whole_output_unchanged",
+                        "input_unchanged",
+                        "diagnostic_guard_unchanged",
+                        "transient_erased",
+                        "followup_outputs_unchanged",
+                        "followups_no_physical",
+                    ]
+                    .iter()
+                    .all(|k| row[k] == true)
+                    && (mode != "epipe" || row["typed_errno"] == libc::EPIPE)
+                    && (expected_kind == 0 || row["underlying_code"] == 114)
+            } else {
+                original_matches
+                    && row["transport_entered"] == 1
+                    && row["followups_no_transport"] == true
+                    && row["local_followup"]["display"] == "PQ_WITNESS_CHECKPOINT"
+                    && row["unavailable_followup"]["display"] == "PQ_WITNESS_UNAVAILABLE"
+                    && row["fcntl_before"] == row["fcntl_after"]
+            };
+            row["mode"] = json!(mode);
+            row["expected_native_code"] = json!(expected_code);
+            row["durable_before"] = before;
+            row["durable_after"] = after;
+            row["durable_unchanged"] = json!(db_unchanged);
+            row["peer"] = observed_peer;
+            row["case_matches"] = json!(matched && db_unchanged);
+            save_json(&directory.join("result.json"), &row)?;
+            cases.push(row);
+        }
+    }
+    let passed = cases.len() == 14 && cases.iter().all(|r| r["case_matches"] == true);
+    let result = json!({"schema":"trnm.witness-native-linux-typed-unix-errors.v27.2",
+        "status":if passed{"UNIX_TYPED_ERRORS_PASS"}else{"FAIL"},"candidate":library.is_some(),
+        "cases":cases,"fixed_cases":14,"no_adaptive_retries":true,"fake_clocks":false,
+        "real_clock":if library.is_some(){"CLOCK_MONOTONIC with immutable native epoch"}else{"std::time::Instant with immutable epoch"},
+        "native_physical_provider":library.is_some(),"cached_native_signing":library.is_some(),
+        "read_only_native_audit":library.is_some(),"host_physical_callback_functions":0,
+        "original_max_exchange_ns":250_000_000u64,
+        "current_and_advance_original_none_only":true,"inherited_deadline_migrated":false,
+        "late_receipt_timing_experiment":false,
+        "actual_write_zero_qualified":false,"all_error_domains_qualified":false,
+        "production_syscall_provider_retired":false,"whole_chain_native":false});
+    save_json(&output.join("result.json"), &result)?;
+    Ok(result)
+}
+
 fn main() -> AnyResult<()> {
     let arguments: Vec<_> = env::args_os().collect();
     match arguments.get(1).and_then(|v| v.to_str()) {
@@ -1371,6 +2027,22 @@ fn main() -> AnyResult<()> {
             let result = run_scenario(None, Path::new(&arguments[2]), Path::new(&arguments[3]))?;
             println!("{}", json!({"status":result["status"],"mode":"original"}));
             Ok(())
+        }
+        Some("--faults-original") if arguments.len() == 4 => {
+            let result = run_faults(None, Path::new(&arguments[2]), Path::new(&arguments[3]))?;
+            println!("{}", json!({"status":result["status"],"mode":"original-errors"}));
+            require(result["status"] == "UNIX_TYPED_ERRORS_PASS", "actual fixed original Unix error corpus failed")
+        }
+        Some("--faults-native") if arguments.len() == 8 => {
+            let image = Path::new(&arguments[2]);
+            let expected = arguments[3].to_str().ok_or_else(|| io::Error::other("owner image hash"))?;
+            let provider_image = Path::new(&arguments[4]);
+            let provider_hash = arguments[5].to_str().ok_or_else(|| io::Error::other("provider hash"))?;
+            let library = Library::new(image, expected, provider_image, provider_hash)?;
+            let result = run_faults(Some(&library), Path::new(&arguments[6]), Path::new(&arguments[7]))?;
+            println!("{}", json!({"status":result["status"],"mode":"native-errors",
+                "native_physical_provider":true,"cached_native_signing":true}));
+            require(result["status"] == "UNIX_TYPED_ERRORS_PASS", "actual fixed native Unix error corpus failed")
         }
         Some("--native") if arguments.len() == 8 => {
             let image = Path::new(&arguments[2]);
@@ -1384,6 +2056,6 @@ fn main() -> AnyResult<()> {
                 "native_physical_provider":true,"cached_native_signing":true}));
             Ok(())
         }
-        _ => Err(io::Error::other("expected --inputs DIR, --original INPUTS OUT, or --native OWNER SHA PROVIDER SHA INPUTS OUT").into()),
+        _ => Err(io::Error::other("expected --inputs DIR, --original/--faults-original INPUTS OUT, or --native/--faults-native OWNER SHA PROVIDER SHA INPUTS OUT").into()),
     }
 }

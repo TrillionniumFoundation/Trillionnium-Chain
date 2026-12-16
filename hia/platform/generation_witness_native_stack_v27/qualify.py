@@ -15,13 +15,15 @@ from hia.platform.generation_witness_native_stack_v27.binding import HERE, ROOT,
 from hia.platform.generation_witness_native_stack_v27.original_build import (
     REFERENCE, original_reference, original_snapshot)
 from hia.platform.generation_witness_native_stack_v27.observations import validate_observations
+from hia.platform.generation_witness_native_stack_v27.error_observations import validate_errors
 
 BACKENDS = ('selfhost', 'direct')
 UNIT_TEST = 'hia.tests.test_settlement_generation_witness_owned_transport_v25_units'
 TRUE_FLAGS = ('source_interval_unchanged', 'original_source_interval_unchanged',
     'all_native_calls_before_original', 'fresh_native_builds', 'fresh_original_build',
     'ordinary_owned_unix_transport_qualified', 'ordinary_original_differential_qualified',
-    'v24_signing_cache_integrated', 'direct_linux_physical_integrated')
+    'v24_signing_cache_integrated', 'direct_linux_physical_integrated',
+    'fixed_native_unix_error_paths_qualified')
 FALSE_FLAGS = ('oracle_result_supplied_to_native', 'old_native_images_reused', 'old_original_libraries_reused',
     'runtime_c_carrier', 'host_business_decision_proxy', 'host_crypto_callback_used',
     'all_error_domains_qualified', 'inherited_deadline_profile_qualified',
@@ -77,6 +79,8 @@ def qualification_sources():
     sources = bind_sources()
     paths = [REFERENCE, ROOT / 'hia/components.json', ROOT / 'hia/toolchain.lock.json',
              ROOT / 'config/hia-migration-additions-v2.json',
+             ROOT / 'hia/platform/generation_witness_owned_transport_v25/error_observations.py',
+             ROOT / 'hia/platform/generation_witness_owned_transport_v25/observations.py',
              ROOT / 'scripts/ci/run_generation_witness_native_stack_v27.py',
              ROOT / '.github/workflows/generation-witness-native-stack-v27.yml']
     paths += [path for path in HERE.rglob('*') if path.is_file() and '__pycache__' not in path.parts]
@@ -125,9 +129,9 @@ def qualify(original_root, output):
          'A fresh external typed transport evidence directory is required')
     need(not sys.flags.optimize and not os.environ.get('PYTHONOPTIMIZE'), 'Ordinary Python semantics are required')
     output.mkdir(parents=True, mode=0o700)
-    result = {'schema': 'trnm.generation-witness-native-stack-qualification.v27',
-              'status': 'FAIL', 'source_root': str(ROOT), 'scope': 'ordinary-native-linux-cached-current-and-matching-cas',
-              'native': {}, 'builds': {}, **{flag: False for flag in (*TRUE_FLAGS, *FALSE_FLAGS)}}
+    result = {'schema': 'trnm.generation-witness-native-stack-qualification.v27.2',
+              'status': 'FAIL', 'source_root': str(ROOT), 'scope': 'ordinary-and-fixed-errors-native-linux-cached-current-and-cas',
+              'native': {}, 'builds': {}, 'errors': {}, **{flag: False for flag in (*TRUE_FLAGS, *FALSE_FLAGS)}}
     execute = Commands(output)
     before = original_before = None
     try:
@@ -174,6 +178,20 @@ def qualify(original_root, output):
             result['builds'][backend] = {'receipt': identity(output / (backend + '-build/build.json')),
                 'image': build_receipt['image_identity'], 'native_object_count': 13}
             need(identity(image) == build_receipt['image_identity'], 'An executed native image changed')
+        for backend in BACKENDS:
+            image, build_receipt = builds[backend]
+            directory = output / (backend + '-errors')
+            completed = execute([observer, '--faults-native', image, build_receipt['image_identity']['sha256'],
+                                 image, build_receipt['image_identity']['sha256'], inputs, directory],
+                                timeout=180, check=False)
+            terminal = json.loads((directory / 'result.json').read_bytes()) if (directory / 'result.json').is_file() else None
+            if completed.returncode != 0 or terminal is None or terminal.get('status') != 'UNIX_TYPED_ERRORS_PASS':
+                failures.append(backend + ': actual native fixed Unix error process failed')
+                result['errors'][backend] = {'status': 'FAILED_PROCESS', 'returncode': completed.returncode,
+                                              'terminal_result': terminal}
+            else:
+                result['errors'][backend] = terminal
+            need(identity(image) == build_receipt['image_identity'], 'An actual error-domain native image changed')
         # The original process has no candidate image, candidate result or
         # candidate database argument. It generates its own authority history.
         result['all_native_calls_before_original'] = True
@@ -185,17 +203,27 @@ def qualify(original_root, output):
                                   'terminal_result': terminal}
         else:
             result['original'] = terminal
+        completed = execute([observer, '--faults-original', inputs, output / 'original-errors'], timeout=180, check=False)
+        terminal = json.loads((output / 'original-errors/result.json').read_bytes()) if (output / 'original-errors/result.json').is_file() else None
+        if completed.returncode != 0 or terminal is None or terminal.get('status') != 'UNIX_TYPED_ERRORS_PASS':
+            failures.append('original: actual fixed Unix error process failed')
+            result['errors']['original'] = {'status': 'FAILED_PROCESS', 'returncode': completed.returncode,
+                                            'terminal_result': terminal}
+        else:
+            result['errors']['original'] = terminal
         need(directory_identity(inputs) == input_identity, 'The common input bytes changed')
         need(identity(observer) == reference['observer'], 'The independently built observer changed')
         result['common_input_identity'] = input_identity
         need(not failures, 'Fresh ordinary typed transport remains blocked: ' + '; '.join(failures))
         result['census'] = validate_observations(output, result)
+        result['error_census'] = validate_errors(output, result)
         need(qualification_sources() == before and original_snapshot(original_root) == original_before,
              'The actual native or independent original source interval changed')
-        result.update(status='NATIVE_LINUX_CACHED_UNIX_NORMAL_PASS',
+        result.update(status='NATIVE_LINUX_CACHED_UNIX_NORMAL_AND_ERRORS_PASS',
             source_interval_unchanged=True, original_source_interval_unchanged=True,
             ordinary_owned_unix_transport_qualified=True, ordinary_original_differential_qualified=True,
-            v24_signing_cache_integrated=True, direct_linux_physical_integrated=True)
+            v24_signing_cache_integrated=True, direct_linux_physical_integrated=True,
+            fixed_native_unix_error_paths_qualified=True)
     except BaseException as error:
         result['error'] = repr(error)
         (output / 'failure.txt').write_text(traceback.format_exc())
@@ -213,6 +241,7 @@ def qualify(original_root, output):
                 result['status'] = 'FAIL'
                 result['ordinary_owned_unix_transport_qualified'] = False
                 result['ordinary_original_differential_qualified'] = False
+                result['fixed_native_unix_error_paths_qualified'] = False
         (output / 'result.json').write_text(json.dumps(result, sort_keys=True, indent=2) + '\n')
     return result
 
@@ -223,5 +252,5 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     arguments = parser.parse_args()
     receipt = qualify(arguments.original_root, arguments.output)
-    print(json.dumps({key: receipt[key] for key in ('status', 'scope', 'census')}, sort_keys=True))
-    raise SystemExit(0 if receipt['status'] == 'NATIVE_LINUX_CACHED_UNIX_NORMAL_PASS' else 1)
+    print(json.dumps({key: receipt[key] for key in ('status', 'scope', 'census', 'error_census')}, sort_keys=True))
+    raise SystemExit(0 if receipt['status'] == 'NATIVE_LINUX_CACHED_UNIX_NORMAL_AND_ERRORS_PASS' else 1)

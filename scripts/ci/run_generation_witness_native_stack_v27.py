@@ -43,6 +43,13 @@ def validate_receipt_rejections(gate, observed, original_root):
         ('missing_linux_io', lambda x: x.update(direct_linux_physical_integrated=False)),
         ('object_census', lambda x: x['builds']['direct'].update(native_object_count=12)),
         ('original_observer', lambda x: x['original_build']['observer'].update(sha256='00' * 32)),
+        ('missing_error_case', lambda x: x['errors']['selfhost']['cases'].pop()),
+        ('changed_errno', lambda x: x['errors']['selfhost']['cases'][2].update(typed_errno=0)),
+        ('cleared_followup_cas', lambda x: x['errors']['direct']['cases'][7].update(followup_cas_flag=0)),
+        ('fake_native_clock', lambda x: x['errors']['selfhost'].update(real_clock='fake')),
+        ('error_close_census', lambda x: x['error_census'].update(actual_native_owner_closes=27)),
+        ('host_error_proxy', lambda x: x['errors']['selfhost'].update(host_physical_callback_functions=1)),
+        ('partial_prefix_promoted', lambda x: x['errors']['selfhost']['cases'][1]['physical'][0].update(v16_effect_response='51' * 7)),
     )
     rejected = []
     for name, mutate in mutations:
@@ -90,9 +97,9 @@ def qualify(input_receipt, expected_head, output, original_root):
                    and not output.is_relative_to(original_root), 'Fresh external CI evidence is required')
     output.mkdir(parents=True)
     module = importlib.import_module('hia.platform.generation_witness_native_stack_v27.qualify')
-    result = {'schema': 'trnm.generation-witness-native-stack-public-ci.v27', 'status': 'FAIL',
+    result = {'schema': 'trnm.generation-witness-native-stack-public-ci.v27.2', 'status': 'FAIL',
               'expected_head': expected_head, 'ordinary_owned_transport_qualified': False,
-              'native_signing_and_linux_io_qualified': False,
+              'native_signing_and_linux_io_qualified': False, 'fixed_native_unix_error_paths_qualified': False,
               'old_results_reused': False, 'source_unchanged': False,
               **{flag: False for flag in module.FALSE_FLAGS}}
     before = lineage_before = original_before = None
@@ -138,7 +145,7 @@ def qualify(input_receipt, expected_head, output, original_root):
                 exact(expected, source_map[path.relative_to(ROOT).as_posix()],
                       'A native input differs from the exact triggering commit')
                 exact(inputs.identity(path), expected, 'A native input changed after actual execution')
-        result['validated_evidence'] = {'census': evidence['census'],
+        result['validated_evidence'] = {'census': evidence['census'], 'error_census': evidence['error_census'],
             'all_actual_native_objects_rechecked': evidence['all_actual_native_objects_rechecked'],
             'actual_native_and_original_process_order_verified': True,
             'new_native_calls_in_readback': 0}
@@ -146,6 +153,7 @@ def qualify(input_receipt, expected_head, output, original_root):
         exact(observed['original_source'], original_before, 'The actual original source domain differs')
         inputs.load_inputs(input_receipt, ROOT, expected_head)
         result.update(status='PENDING_SOURCE_INTERVAL', actual_counts=observed['census'],
+                      actual_error_counts=observed['error_census'],
                       native_images={name: value['image'] for name, value in observed['builds'].items()})
     except Exception as error:
         result.update(status='FAIL', failure=repr(error))
@@ -166,7 +174,8 @@ def qualify(input_receipt, expected_head, output, original_root):
                 result.update(status='FAIL', source_interval_failure=repr(error))
                 (output / 'source-interval-failure.txt').write_text(traceback.format_exc())
         if result['status'] == 'PENDING_SOURCE_INTERVAL' and result['source_unchanged']:
-            result.update(status='PASS', ordinary_owned_transport_qualified=True, native_signing_and_linux_io_qualified=True)
+            result.update(status='PASS', ordinary_owned_transport_qualified=True, native_signing_and_linux_io_qualified=True,
+                          fixed_native_unix_error_paths_qualified=True)
         inputs.save(output / 'result.json', result)
     return result
 
@@ -180,7 +189,7 @@ def main():
     args = parser.parse_args()
     result = qualify(args.inputs, args.expected_head, args.output, args.original_root)
     summary = {key: result[key] for key in ('status', 'expected_head', 'ordinary_owned_transport_qualified',
-                                         'native_signing_and_linux_io_qualified')}
+                                         'native_signing_and_linux_io_qualified', 'fixed_native_unix_error_paths_qualified')}
     if result['status'] != 'PASS':
         summary['failure'] = result.get('failure', result.get('source_interval_failure'))
     print(json.dumps(summary))
