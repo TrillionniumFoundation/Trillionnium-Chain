@@ -19755,3 +19755,12 @@ The reader binds each physical partial prefix to the complete V23 audit while se
 The independent isolated reader rechecked all 26 actual objects and rejected all 30 altered receipts, sources, compiler records and error observations without making new native calls. The fresh execution took 74.629 seconds and the independent readback took 114.730 seconds. The final source package has 13 files and 240,624 source bytes; its 48,764-byte archive has SHA-256 3142a86f043640c2f4785965789a3789986e2f7ba041a7b96808a18261a7ebf8. This is a development-source result; exact committed-source qualification and public CI remain separate records for the resulting commit.
 
 The fixed failure roster does not retire the remaining all-domain, inherited-deadline, write-zero, late-receipt, service-performance, original constructor, Node integration, persistent mutation ownership or whole-chain gates. No new HIA unit or duplicate foundation registration is added.
+
+
+### V28 additive signing optimization integration (2026-12-16)
+
+The three additive pq_sign_scalar_inline_v28, pq_sign_twiddle_v28, and pq_sign_optimized_v28 modules compose checked scalar leaf expansion and original-Core-derived public twiddle tables. The immutable V24 authority and published V27 sources remain byte-identical. The six include entries and three native foundation rows are appended from their reviewed fragments; existing registry entries are preserved.
+
+Development qualification used genuine 38d70ae2c253fcc42db52f05d316fb16ab99b3b6 plus an explicitly recorded source overlay. Its retained source archive SHA-256 is 04b42a1a34c026eb21a66919394025298e3ae32de1be3951c2e1d48153fc6a48. The actual fresh gate passed 231 original Rust tests, 2350 owned calls, 200 signatures, 32 lifecycle cases, 50 original differential cases, independent readback, and an unchanged 10460-file source interval. Those development results do not qualify a later commit: this integration requires a fresh clean-commit gate, both backends, 30 controls, the real loader counterexample, and independent readback before publication.
+
+This is a bounded cryptographic signing implementation. Complete Witness deadlines, default Node integration, cross-target qualification, all nine whole-chain gates, and retirement of the 26 original packages remain open. Production activation, whole-chain-native acceptance, and old-stack removal remain false.

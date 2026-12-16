@@ -1343,6 +1343,63 @@
         "hia/platform/generation_witness_owned_transport_v25/error_observations.py",
         "hia/platform/generation_witness_owned_transport_v25/readback.py"
       ]
+    },
+    {
+      "id": "crypto/pq-sign-scalar-inline-v28",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive candidate derived from the immutable V24 ML-DSA-65 authority expands 37 calls to five single-block scalar leaf functions using verified Core data and fresh caller-local names. Every original arithmetic operation, checked trap, control-flow terminator, rejection order, public matrix cache extent and private workspace cleanup remains unchanged. The diagnostic probe is separately registered and never substitutes for the owned API. Original Rust differential signing, full owned lifecycle, whole Witness deadline qualification, default Node integration and whole-chain retirement remain separate requirements.",
+      "sources": [
+        "hia/platform/pq_sign_scalar_inline_v28/auth.hepta",
+        "hia/platform/pq_sign_scalar_inline_v28/cached-probe.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_sign_scalar_inline_v28/authoring/derive.py",
+        "hia/platform/pq_sign_scalar_inline_v28/source-derivation.json",
+        "hia/platform/pq_sign_scalar_inline_v28/component-fragment.json",
+        "hia/tests/test_pq_sign_scalar_inline_v28.py",
+        "hia/platform/pq_sign_scalar_inline_v28/paired_probe.py",
+        "hia/platform/pq_sign_scalar_inline_v28/diagnostics/pc_observer.c",
+        "hia/platform/pq_sign_scalar_inline_v28/diagnostics/sampled_probe.py",
+        "hia/platform/pq_sign_scalar_inline_v28/diagnostics/loader_controls.py"
+      ]
+    },
+    {
+      "id": "crypto/pq-sign-twiddle-v28",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive performance candidate changes only the public-index mp_twiddle body of the immutable V24 ML-DSA-65 authority. Two 16-entry decision trees derived by original Core execution replace repeated modular exponentiation. Every low byte and representative high usize values are compared against original Core. Original message and private state operations, rejection order, matrix cache extent, native budgets and cleanup remain unchanged. The diagnostic closure never substitutes for fresh original Rust differential signing, the owned API lifecycle, whole Witness deadline qualification, default Node integration or whole-chain retirement.",
+      "sources": [
+        "hia/platform/pq_sign_twiddle_v28/auth.hepta",
+        "hia/platform/pq_sign_twiddle_v28/cached-probe.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_sign_twiddle_v28/authoring/derive.py",
+        "hia/platform/pq_sign_twiddle_v28/source-derivation.json",
+        "hia/platform/pq_sign_twiddle_v28/component-fragment.json",
+        "hia/tests/test_pq_sign_twiddle_v28.py",
+        "hia/platform/pq_sign_twiddle_v28/README.md"
+      ]
+    },
+    {
+      "id": "crypto/pq-sign-optimized-v28",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit additive optimized ML-DSA-65 signing authority composes original-Core-derived public twiddle nibble trees with alpha-renamed checked scalar leaf expansion. Frozen V24 and V27 sources are unchanged. Native compiler limits, random algorithm, rejection ordering, public matrix cache and full private wipe remain fixed. Separate real four-object production/observer builds, fresh original Rust corpus and retained independent readback qualify only their bounded domain; complete Witness deadlines, default Node integration and whole-chain retirement remain open.",
+      "sources": [
+        "hia/platform/pq_sign_optimized_v28/auth.hepta",
+        "hia/platform/pq_sign_optimized_v28/cached-probe.hepta"
+      ],
+      "tests": [
+        "hia/platform/pq_sign_optimized_v28/authoring/derive.py",
+        "hia/platform/pq_sign_optimized_v28/source-derivation.json",
+        "hia/platform/pq_sign_optimized_v28/component-fragment.json",
+        "hia/platform/pq_sign_optimized_v28/owned_qualify.py",
+        "hia/platform/pq_sign_optimized_v28/qualify.py",
+        "hia/platform/pq_sign_optimized_v28/readback.py",
+        "hia/platform/pq_sign_optimized_v28/README.md",
+        "hia/tests/test_pq_sign_optimized_v28.py"
+      ]
     }
   ],
   "whole_chain_native": false,

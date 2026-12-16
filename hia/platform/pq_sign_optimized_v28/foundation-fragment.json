@@ -1,0 +1,20 @@
+{
+  "id": "crypto/pq-sign-optimized-v28",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Explicit additive optimized ML-DSA-65 signing authority composes original-Core-derived public twiddle nibble trees with alpha-renamed checked scalar leaf expansion. Frozen V24 and V27 sources are unchanged. Native compiler limits, random algorithm, rejection ordering, public matrix cache and full private wipe remain fixed. Separate real four-object production/observer builds, fresh original Rust corpus and retained independent readback qualify only their bounded domain; complete Witness deadlines, default Node integration and whole-chain retirement remain open.",
+  "sources": [
+    "hia/platform/pq_sign_optimized_v28/auth.hepta",
+    "hia/platform/pq_sign_optimized_v28/cached-probe.hepta"
+  ],
+  "tests": [
+    "hia/platform/pq_sign_optimized_v28/authoring/derive.py",
+    "hia/platform/pq_sign_optimized_v28/source-derivation.json",
+    "hia/platform/pq_sign_optimized_v28/component-fragment.json",
+    "hia/platform/pq_sign_optimized_v28/owned_qualify.py",
+    "hia/platform/pq_sign_optimized_v28/qualify.py",
+    "hia/platform/pq_sign_optimized_v28/readback.py",
+    "hia/platform/pq_sign_optimized_v28/README.md",
+    "hia/tests/test_pq_sign_optimized_v28.py"
+  ]
+}

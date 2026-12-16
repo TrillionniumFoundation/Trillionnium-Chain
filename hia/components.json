@@ -44104,7 +44104,13 @@
     "platform/pq_sign_matrix_cache_v24/diagnostic-probe.hepta": [],
     "platform/pq_sign_matrix_cache_v24/owned_emitter.hepta": [],
     "platform/generation_witness_owned_transport_v25/terminal.hepta": [],
-    "platform/generation_witness_owned_transport_v25/carrier_emitter.hepta": []
+    "platform/generation_witness_owned_transport_v25/carrier_emitter.hepta": [],
+    "platform/pq_sign_scalar_inline_v28/auth.hepta": [],
+    "platform/pq_sign_scalar_inline_v28/cached-probe.hepta": [],
+    "platform/pq_sign_twiddle_v28/auth.hepta": [],
+    "platform/pq_sign_twiddle_v28/cached-probe.hepta": [],
+    "platform/pq_sign_optimized_v28/auth.hepta": [],
+    "platform/pq_sign_optimized_v28/cached-probe.hepta": []
   },
   "schema": "trnm.hia.component-includes.v1"
 }
