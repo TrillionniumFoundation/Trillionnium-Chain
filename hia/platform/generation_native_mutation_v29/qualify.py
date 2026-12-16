@@ -126,23 +126,34 @@ def native_build(backend, output, execute):
     return image, receipt
 
 
+def read_terminal_result(directory, failure=None):
+    """Preserve terminal-read diagnostics without replacing a process failure."""
+    observed = None
+    try:
+        observed = json.loads((directory / 'result.json').read_bytes())
+        need(type(observed) is dict and type(observed.get('schema')) is str
+             and type(observed.get('status')) is str,
+             'Terminal result is not a complete schema/status object')
+        if failure is None:
+            return observed
+    except Exception as terminal_error:
+        return {'status': 'FAILED_PROCESS',
+                'error': repr(terminal_error if failure is None else failure),
+                'terminal_result': observed, 'terminal_read_error': repr(terminal_error)}
+    return {'status': 'FAILED_PROCESS', 'error': repr(failure), 'terminal_result': observed}
+
+
 def observe_errors(execute, argv, directory, expected_status, failures, label):
     """Retain a failed process and continue to its independent physical inspection."""
     try:
         completed = execute(argv, timeout=180, check=False)
         need(completed.returncode == 0, label + ' exited ' + str(completed.returncode))
-        observed = json.loads((directory / 'result.json').read_bytes())
+        observed = read_terminal_result(directory)
         need(observed['status'] == expected_status, label + ' did not complete its observed matrix')
         return observed
     except Exception as error:
         failures.append(label + ': ' + repr(error))
-        retained = {'status': 'FAILED_PROCESS', 'error': repr(error), 'terminal_result': None}
-        try:
-            if (directory / 'result.json').is_file():
-                retained['terminal_result'] = json.loads((directory / 'result.json').read_bytes())
-        except Exception as terminal_error:
-            retained['terminal_read_error'] = repr(terminal_error)
-        return retained
+        return read_terminal_result(directory, failure=error)
 
 
 def qualify(original_root, output):
@@ -193,14 +204,12 @@ def qualify(original_root, output):
                 completed = execute([observer, '--native', image, build_receipt['image_identity']['sha256'],
                                      inputs, directory], timeout=180, check=False)
                 need(completed.returncode == 0, backend + ' native exited ' + str(completed.returncode))
-                result['native'][backend] = json.loads((directory / 'result.json').read_bytes())
+                result['native'][backend] = read_terminal_result(directory)
                 need(result['native'][backend]['status'] == 'NATIVE_NORMAL_PASS',
                      backend + ' did not complete the normal matrix')
             except Exception as error:
                 failures.append(backend + ': ' + repr(error))
-                result['native'][backend] = {'status': 'FAILED_PROCESS', 'error': repr(error),
-                    'terminal_result': json.loads((directory / 'result.json').read_bytes())
-                                       if (directory / 'result.json').is_file() else None}
+                result['native'][backend] = read_terminal_result(directory, failure=error)
             result['builds'][backend] = {
                 'receipt': identity(output / (backend + '-build/build.json')),
                 'image': build_receipt['image_identity'], 'native_object_count': 33, 'provider_object_count': 3,
@@ -224,15 +233,12 @@ def qualify(original_root, output):
                                     timeout=180, check=False)
                 need(completed.returncode == 0,
                      backend + ' factory ownership exited ' + str(completed.returncode))
-                result['factory_ownership'][backend] = json.loads((directory / 'result.json').read_bytes())
+                result['factory_ownership'][backend] = read_terminal_result(directory)
                 need(result['factory_ownership'][backend]['status'] == 'FACTORY_OWNERSHIP_PASS',
                      backend + ' did not complete actual factory ownership observations')
             except Exception as error:
                 failures.append(backend + ' factory ownership: ' + repr(error))
-                result['factory_ownership'][backend] = {
-                    'status': 'FAILED_PROCESS', 'error': repr(error),
-                    'terminal_result': json.loads((directory / 'result.json').read_bytes())
-                                       if (directory / 'result.json').is_file() else None}
+                result['factory_ownership'][backend] = read_terminal_result(directory, failure=error)
             need(identity(image) == build_receipt['image_identity'],
                  'The native image changed during actual factory ownership observations')
         # Complete every native normal/error/ownership process before original APIs.
@@ -240,11 +246,11 @@ def qualify(original_root, output):
         try:
             original_call = execute([observer, '--original', inputs, output / 'original'], timeout=180, check=False)
             need(original_call.returncode == 0, 'Original V3 process exited ' + str(original_call.returncode))
-            result['original'] = json.loads((output / 'original/result.json').read_bytes())
+            result['original'] = read_terminal_result(output / 'original')
             need(result['original']['status'] == 'ORIGINAL_NORMAL_PASS', 'Original V3 normal matrix failed')
         except Exception as error:
             failures.append('original: ' + repr(error))
-            result['original'] = {'status': 'FAILED_PROCESS', 'error': repr(error)}
+            result['original'] = read_terminal_result(output / 'original', failure=error)
         directory = output / 'original-errors'
         result['errors']['original'] = observe_errors(execute,
             [observer, '--faults-original', inputs, directory], directory,
@@ -256,17 +262,14 @@ def qualify(original_root, output):
                                   timeout=180, check=False)
                 result.setdefault('failure_inspections', {})[backend] = {
                     'returncode': checked.returncode,
-                    'result': json.loads((inspection / 'result.json').read_bytes())
-                              if (inspection / 'result.json').is_file() else None}
+                    'result': read_terminal_result(inspection)}
                 continue
             inspection = output / (backend + '-inspection')
             checked = execute([observer, '--inspect-candidate', inputs, output / backend, inspection],
                               timeout=180, check=False)
             if checked.returncode:
                 failures.append(backend + ' normal inspection exited ' + str(checked.returncode))
-            result['candidate_inspections'][backend] = (
-                json.loads((inspection / 'result.json').read_bytes())
-                if (inspection / 'result.json').is_file() else {'status': 'FAILED_PROCESS'})
+            result['candidate_inspections'][backend] = read_terminal_result(inspection)
         for backend in BACKENDS:
             inspection = output / (backend + '-error-inspection')
             result['error_inspections'][backend] = observe_errors(execute,

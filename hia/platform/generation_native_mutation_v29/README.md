@@ -84,9 +84,13 @@ record fields, native audit pairs, Node calls and descriptor lifecycles.
 
 Both Advance failures preserve the uncertain-CAS observation. The qualified
 cases retain the original 250 ms budget and no host physical callbacks. A failed
-error process still receives a separate physical inspection. Missing or partial
-root results produce a retained-failure record with zero native calls and no
-qualification claim; they cannot satisfy the positive inspection status.
+error process retains its process and terminal-read failures before allowed
+independent inspections are attempted. The Rust partial-history inspection is
+available when the root result is absent; it records existing retained pairs
+with zero native calls and no qualification claim. A present root result that
+cannot be parsed or does not meet the complete inspection contract remains a
+failure and does not enter that missing-result branch. These retained failures
+cannot satisfy the positive inspection status.
 
 The [independent reader](readback.py) checks actual compiler input and object
 identities, complete linked text and relocation targets, source capsules,
