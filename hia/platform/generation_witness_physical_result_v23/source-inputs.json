@@ -1,0 +1,11 @@
+{
+  "schema": "trnm.generation-witness-physical-result.v23.inputs.v1",
+  "original_commit": "44741f8fbd3315f1a2abdc567d715149cbdac898",
+  "original_rust_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c",
+  "sources": {
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": "18684092d5a701e4a11587361b0181d2ce80e8ec194e3092b7e6276b9a81a561",
+    "trillionnium/crates/trnm-pon-node/src/error.rs": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc",
+    "hia/platform/generation_witness_request_v16/authoring/request.dsl.py": "4330e970e6d445e8efe1542b2058b77d74e1b2deb7dc423b5b77c7a7785938b3",
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+  }
+}

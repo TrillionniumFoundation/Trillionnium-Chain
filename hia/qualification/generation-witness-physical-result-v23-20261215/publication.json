@@ -1,0 +1,29 @@
+{
+  "schema": "trnm.typed-physical-result-publication.v23",
+  "actual_producer_base": "73f76fa661bcfb6ff75e93836edc1b2b895cb687",
+  "producer_overlay": "ten exact delivered V23 sources plus additive component and foundation entries",
+  "actual_native_calls": 664,
+  "cases_per_backend": 332,
+  "retained_source_files": 18,
+  "owned_adapter_integrated": false,
+  "actual_socket_outcomes_qualified": false,
+  "original_rust_differential_executed": false,
+  "whole_chain_native": false,
+  "production_activation": false,
+  "archive": {
+    "path": "actual-unit-evidence.tar.xz",
+    "bytes": 125504,
+    "sha256": "eb45fa87d053ec8e37ac793eb811ed200abb5a50edcd0167d098355c23739e69",
+    "files": 28
+  },
+  "ci_sources": {
+    "scripts/ci/run_generation_physical_result_v23.py": {
+      "bytes": 12506,
+      "sha256": "6e4d9510b0825876d1a7616730b4816715f474cff63aa31725721da0f325c110"
+    },
+    ".github/workflows/generation-physical-result-v23.yml": {
+      "bytes": 4746,
+      "sha256": "4f701ee239ea4fdd7a3eb3ceb3d4cadb8b8790fcf72ad787ce044483a0e8336d"
+    }
+  }
+}

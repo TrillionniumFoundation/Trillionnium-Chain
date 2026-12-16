@@ -1,3 +1,11 @@
+## 2026-12-15 — V23 typed physical-result 独立 HIA 单元完成真实双后端验证
+
+新的 V23 descriptor 决策单元保留实际 errno、EOF、write-zero、已写／已读进度和原始超时优先级；进入传输后失败要求 unavailable，Advance额外要求CAS reconciliation；完整迟到回执只进入后续原生认证，绝不凭长度直接声明成功。冻结 V16/V17 callback 与owner均未更改。正式owned接线由V25独立推进。
+
+在 `73f76fa661bcfb6ff75e93836edc1b2b895cb687` 加明确V23覆盖层的发布工作树，fresh selfhost/direct各执行332个案例，共664次实际机器码调用；六个测试族零失败／错误／跳过。18项输入源运行区间未变。Selfhost实际镜像SHA-256 `8705c6b41a08a665be39af0be13b9a139c75271ac64f44fe0706526fa0499376`，Direct `6384734b86c15698fb2edf77ace610f1fdbaa3dcd34c45028c9eb678bedd5e6f`，均与此前独立agent执行一致。完整实际输入／输出、映像及源副本保存于 `hia/qualification/generation-witness-physical-result-v23-20261215/`。
+
+独立CI绑定其触发提交、pinned编译器、每一源字节和完整确定性结果集，重新构建并执行全部664次调用；CI reader另已拒绝八种范围、计数、复用、socket声明、corpus、原始输出、映像和源码篡改。这是descriptor unit资格，actual socket、owned adapter、完整original差分、服务预算、全链门槛和26包退休均继续开放。
+
 ## 2026-12-15 — V21 公开 GCC13 观察器拒绝已完成指令审核与实际重链接验证
 
 精确 `b2f1a3c` 的公开 run49707619594 在 selfhost plain 普通域通过后，因旧 V7 检查器尚未审核 GCC13 的597字节 observer 机器码而失败。失败 artifact16957423895 及完整ZIP/tar摘要继续保留。新增仅属 V21 的 reader 接受该精确机器码，独立检查两处 FS:0x28 栈保护、21处重定位、全部实际PLT/GOT调用与只读选项；冻结V7、原observer C、原生业务源和编译器保护选项均不变。

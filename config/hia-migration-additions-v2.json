@@ -1230,6 +1230,25 @@
         "hia/tests/rust_generation_checkpoint_v22_reference.rs",
         "hia/tests/test_generation_checkpoint_v22.py"
       ]
+    },
+    {
+      "id": "platform/generation-witness-physical-result-v23",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Independent additive HIA typed physical-result decision and fresh callback ABI declaration. Native decisions retain real EOF, write-zero, exact terminal Linux errno, write/read progress and deadline priority, require unavailable and ambiguous-CAS latches after entered failures, and pass complete late receipts only to pending native authentication. Existing V17/V16 callback and owner are unchanged. Actual owned adapter/syscall integration, original differential equivalence, deadline performance closure, custom error domains, Node retirement and production activation remain unqualified.",
+      "sources": [
+        "hia/platform/generation_witness_physical_result_v23/decision.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_witness_physical_result_v23/README.md",
+        "hia/platform/generation_witness_physical_result_v23/api.h",
+        "hia/platform/generation_witness_physical_result_v23/authoring/decision.dsl.py",
+        "hia/platform/generation_witness_physical_result_v23/authoring/generate.py",
+        "hia/platform/generation_witness_physical_result_v23/component-fragment.json",
+        "hia/platform/generation_witness_physical_result_v23/qualify.py",
+        "hia/platform/generation_witness_physical_result_v23/source-inputs.json",
+        "hia/tests/test_settlement_generation_witness_physical_result_v23.py"
+      ]
     }
   ],
   "whole_chain_native": false,
