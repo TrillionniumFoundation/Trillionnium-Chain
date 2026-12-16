@@ -1,3 +1,13 @@
+## 2026-12-15 — V21 Prepare 在实际 SQLite 写锁内验证完整恢复 checkpoint
+
+V21 新增独立 HIA frame/fence 单元，保留已达到128函数上限的 V12 协调器及其余四个原生单元。GP21捕获期望72字节checkpoint和完整journal/configuration；在首次真实 `BEGIN IMMEDIATE` 快照仍持锁时，重新计算原始SHA-512恢复context与checkpoint，逐字节比较后才进入原make、clock、funding、claim和写入步骤。失配返回121，调用方输出不变，旧provider reset/free释放持锁事务。
+
+实际基线 `85bc7c84ff688a777914300505b36be9b3e63163` 加V21明确源覆盖层上，fresh原始Rust Node库和四个新原生配置 selfhost/direct × plain/observed 全部通过。每配置8个Prepare/Replay普通场景与7个真实数据库拒绝场景，共32次正常owner、28次拒绝、32次完整历史原生读回，合计92次native调用；另有56次实际Node owner回调。普通输出九个完整字段与原始 `with_recovery_fence_v3` 路径一致；拒绝场景零Node回调、完整日志不变、输出保护区不变，并用busy_timeout=0重新取得writer确认锁已释放。观察型映像拒绝轨迹止于持锁快照；不会进入append或Node callback。源码区间不变。原生frame/fence单元另完成双后端236次检查，发布工作树又实际重跑两项原生单元测试通过。
+
+证据在 `hia/qualification/generation-fenced-prepare-v21-20261215/`。发布保留1952项实际运行/原始参考源码字节；唯一源清单差异是同时保留已发布V20的include entries，所有测试过的V21映射完全一致。独立CI在触发提交上重新构建并执行完整核心与四配置门槛，不复用本地成功结果，也不改标其基线。
+
+已闭合的是物理持锁事务中的期望checkpoint比较。调用方传入的expected仍不是认证；owned Witness与写后真实DB比较、CAS以及最终再读由V22继续组合。跨数据库原子性、完整错误域、Node默认接入、服务预算、跨平台及26个原包退休继续保留为开放项。
+
 ## 2026-12-15 — V20 构造失败后的原生清理句柄可达并完成双后端验证
 
 V20 保持 V18 原有构造检查及错误优先级，在 readback 构造失败且内部 Witness close 暂时保留借用时，返回 `119 + cleanup-only handle`。调用方可查询原始构造错误并继续 close；普通 read/request/getter 在该状态返回119且不触碰调用方缓冲区。close107保留，close0/118消费。HIA cleanup 分类单元和实际 HIA 发射的 carrier 都链接入生产映像。

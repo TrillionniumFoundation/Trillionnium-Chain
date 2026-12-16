@@ -1,0 +1,376 @@
+{
+  "actual_node_owner_calls": 14,
+  "actual_original_owner_calls": 14,
+  "actual_original_public_prepare_calls": 8,
+  "actual_rust_node_owner_retained": true,
+  "caller_expected_is_authentication": false,
+  "cases": [
+    {
+      "actual_node_owner": true,
+      "actual_owner_actions": [
+        1,
+        2,
+        3
+      ],
+      "actual_public_prepare": true,
+      "all_nine_fields_equal": true,
+      "case": "prepare_reserved",
+      "event_clock_comparison": "each raw event binds its own actual CLOCK_MONOTONIC observation",
+      "id": "30f2932b57e467117035d2f97f01ff16c2647c54d843f39405db407c2ec43331",
+      "mode_from_actual_candidate_journal_delta": 1,
+      "mode_from_original_public_journal_delta": 1,
+      "native_owner_calls": 1,
+      "node_owner_migrated": false,
+      "physical_carrier_migrated": true,
+      "statement_borsh": {
+        "bytes": 569,
+        "sha256": "dab7d26cd9b0441c8451908b8e64214f1c833b0a233ee91db9d51b0f0bf19347"
+      },
+      "whole_public_body": {
+        "bytes": 608,
+        "sha256": "3d9c3a59902e0280044e447625d4da1f99b7ee9c989489d63bdcb62684d0e540"
+      }
+    },
+    {
+      "actual_node_owner": true,
+      "actual_owner_actions": [
+        3
+      ],
+      "actual_public_prepare": true,
+      "all_nine_fields_equal": true,
+      "case": "replay_prepared",
+      "event_clock_comparison": "each raw event binds its own actual CLOCK_MONOTONIC observation",
+      "id": "30f2932b57e467117035d2f97f01ff16c2647c54d843f39405db407c2ec43331",
+      "mode_from_actual_candidate_journal_delta": 0,
+      "mode_from_original_public_journal_delta": 0,
+      "native_owner_calls": 1,
+      "node_owner_migrated": false,
+      "physical_carrier_migrated": true,
+      "statement_borsh": {
+        "bytes": 569,
+        "sha256": "dab7d26cd9b0441c8451908b8e64214f1c833b0a233ee91db9d51b0f0bf19347"
+      },
+      "whole_public_body": {
+        "bytes": 608,
+        "sha256": "3d9c3a59902e0280044e447625d4da1f99b7ee9c989489d63bdcb62684d0e540"
+      }
+    },
+    {
+      "actual_node_owner": true,
+      "actual_owner_actions": [
+        1,
+        2,
+        3
+      ],
+      "actual_public_prepare": true,
+      "all_nine_fields_equal": true,
+      "case": "prepare_receipt",
+      "event_clock_comparison": "each raw event binds its own actual CLOCK_MONOTONIC observation",
+      "id": "b3778dc244cfc97eb650292b314560b0319669a523bc86da45195f49e5e2178f",
+      "mode_from_actual_candidate_journal_delta": 1,
+      "mode_from_original_public_journal_delta": 1,
+      "native_owner_calls": 1,
+      "node_owner_migrated": false,
+      "physical_carrier_migrated": true,
+      "statement_borsh": {
+        "bytes": 569,
+        "sha256": "ef1a74f1a331e3674ac0dda264d9eae06e9f4e3a39e815e5708deedf09526b09"
+      },
+      "whole_public_body": {
+        "bytes": 608,
+        "sha256": "7c9aeba14949f7e6ec8531f1fccc532e3051e691c98192a544ec60ab6846e5d3"
+      }
+    },
+    {
+      "actual_node_owner": true,
+      "actual_owner_actions": [
+        1,
+        2,
+        3
+      ],
+      "actual_public_prepare": true,
+      "all_nine_fields_equal": true,
+      "case": "prepare_wide_fields",
+      "event_clock_comparison": "each raw event binds its own actual CLOCK_MONOTONIC observation",
+      "id": "807e7a97279f5e65d774a383cacec7a5059de087715e8b58a5aa868699c911ff",
+      "mode_from_actual_candidate_journal_delta": 1,
+      "mode_from_original_public_journal_delta": 1,
+      "native_owner_calls": 1,
+      "node_owner_migrated": false,
+      "physical_carrier_migrated": true,
+      "statement_borsh": {
+        "bytes": 569,
+        "sha256": "4436335e5f5a09ed95ae1df0b8c2f964ddfc742d0530bfac375bf6077bd639cf"
+      },
+      "whole_public_body": {
+        "bytes": 608,
+        "sha256": "f072e2a60b7069334a475b61575d9d0740c17bf10f833ded7fdfffa9c18e7477"
+      }
+    },
+    {
+      "actual_node_owner": true,
+      "actual_owner_actions": [
+        3
+      ],
+      "actual_public_prepare": true,
+      "all_nine_fields_equal": true,
+      "case": "replay_after_other_records",
+      "event_clock_comparison": "each raw event binds its own actual CLOCK_MONOTONIC observation",
+      "id": "30f2932b57e467117035d2f97f01ff16c2647c54d843f39405db407c2ec43331",
+      "mode_from_actual_candidate_journal_delta": 0,
+      "mode_from_original_public_journal_delta": 0,
+      "native_owner_calls": 1,
+      "node_owner_migrated": false,
+      "physical_carrier_migrated": true,
+      "statement_borsh": {
+        "bytes": 569,
+        "sha256": "dab7d26cd9b0441c8451908b8e64214f1c833b0a233ee91db9d51b0f0bf19347"
+      },
+      "whole_public_body": {
+        "bytes": 608,
+        "sha256": "3d9c3a59902e0280044e447625d4da1f99b7ee9c989489d63bdcb62684d0e540"
+      }
+    },
+    {
+      "actual_node_owner": true,
+      "actual_owner_actions": [
+        3
+      ],
+      "actual_public_prepare": true,
+      "all_nine_fields_equal": true,
+      "case": "replay_cancelled_record",
+      "event_clock_comparison": "each raw event binds its own actual CLOCK_MONOTONIC observation",
+      "id": "30f2932b57e467117035d2f97f01ff16c2647c54d843f39405db407c2ec43331",
+      "mode_from_actual_candidate_journal_delta": 0,
+      "mode_from_original_public_journal_delta": 0,
+      "native_owner_calls": 1,
+      "node_owner_migrated": false,
+      "physical_carrier_migrated": true,
+      "statement_borsh": {
+        "bytes": 569,
+        "sha256": "dab7d26cd9b0441c8451908b8e64214f1c833b0a233ee91db9d51b0f0bf19347"
+      },
+      "whole_public_body": {
+        "bytes": 640,
+        "sha256": "432a56c64e5b0506e728594712d639655822c5085ec305f051fe86611f6f5e90"
+      }
+    },
+    {
+      "actual_node_owner": true,
+      "actual_owner_actions": [
+        3
+      ],
+      "actual_public_prepare": true,
+      "all_nine_fields_equal": true,
+      "case": "replay_closed_native_source",
+      "event_clock_comparison": "each raw event binds its own actual CLOCK_MONOTONIC observation",
+      "id": "807e7a97279f5e65d774a383cacec7a5059de087715e8b58a5aa868699c911ff",
+      "mode_from_actual_candidate_journal_delta": 0,
+      "mode_from_original_public_journal_delta": 0,
+      "native_owner_calls": 1,
+      "node_owner_migrated": false,
+      "physical_carrier_migrated": true,
+      "statement_borsh": {
+        "bytes": 569,
+        "sha256": "4436335e5f5a09ed95ae1df0b8c2f964ddfc742d0530bfac375bf6077bd639cf"
+      },
+      "whole_public_body": {
+        "bytes": 608,
+        "sha256": "f072e2a60b7069334a475b61575d9d0740c17bf10f833ded7fdfffa9c18e7477"
+      }
+    },
+    {
+      "actual_node_owner": true,
+      "actual_owner_actions": [
+        3
+      ],
+      "actual_public_prepare": true,
+      "all_nine_fields_equal": true,
+      "case": "replay_receipt_cold_owner",
+      "event_clock_comparison": "each raw event binds its own actual CLOCK_MONOTONIC observation",
+      "id": "b3778dc244cfc97eb650292b314560b0319669a523bc86da45195f49e5e2178f",
+      "mode_from_actual_candidate_journal_delta": 0,
+      "mode_from_original_public_journal_delta": 0,
+      "native_owner_calls": 1,
+      "node_owner_migrated": false,
+      "physical_carrier_migrated": true,
+      "statement_borsh": {
+        "bytes": 569,
+        "sha256": "ef1a74f1a331e3674ac0dda264d9eae06e9f4e3a39e815e5708deedf09526b09"
+      },
+      "whole_public_body": {
+        "bytes": 608,
+        "sha256": "7c9aeba14949f7e6ec8531f1fccc532e3051e691c98192a544ec60ab6846e5d3"
+      }
+    }
+  ],
+  "clock_domain": "f1421f561ef0d34dec5d4ccd5c987d5d019bd6dc90d9902cc6eeec36dceabcef",
+  "clock_source": "Linux CLOCK_MONOTONIC",
+  "core_uses_true_same_write_lock_in_this_normal_transport": true,
+  "durable_witness_cas_integrated": false,
+  "hia_prepare_make_core": true,
+  "live_v3_recovery_fence_qualified": false,
+  "native_complete_history_validation_calls": 8,
+  "native_owner_calls": 8,
+  "normal_candidate_calls_completed_before_original_prepare": true,
+  "observed": false,
+  "original_with_recovery_fence_v3": true,
+  "physical_held_transaction_fence_qualified": true,
+  "physical_sqlite_owner_migrated": true,
+  "production_activation": false,
+  "proof_callbacks_executed": 0,
+  "refusal_cases": [
+    {
+      "actual_current_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "actual_current_sequence": 5,
+      "actual_node_calls": 0,
+      "admission_before_provider": false,
+      "case": "stale_checkpoint",
+      "expected_root": "6164025f8f771af8ab052dbd3960dc4336029d2c58eb2a679a0aafedc710c1256940f76cf8b266c678e035e9b53e049714a6f4f4ee0c42580d248f53afbf4b4f",
+      "expected_sequence": 1,
+      "full_input_unchanged": true,
+      "full_output_unchanged": true,
+      "generation_database_unchanged": true,
+      "native_owner_calls": 1,
+      "original_actual_node_calls": 0,
+      "original_database_unchanged": true,
+      "original_error": "Invalid(\"GENERATION_RECOVERY_TRANSACTION_HEAD\")",
+      "original_refused": true,
+      "original_with_recovery_fence_v3": true,
+      "original_writer_released": true,
+      "status": 121,
+      "writer_reacquired_with_zero_busy_timeout": true
+    },
+    {
+      "actual_current_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "actual_current_sequence": 5,
+      "actual_node_calls": 0,
+      "admission_before_provider": false,
+      "case": "wrong_head_sequence",
+      "expected_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "expected_sequence": 6,
+      "full_input_unchanged": true,
+      "full_output_unchanged": true,
+      "generation_database_unchanged": true,
+      "native_owner_calls": 1,
+      "original_actual_node_calls": 0,
+      "original_database_unchanged": true,
+      "original_error": "Invalid(\"GENERATION_RECOVERY_TRANSACTION_HEAD\")",
+      "original_refused": true,
+      "original_with_recovery_fence_v3": true,
+      "original_writer_released": true,
+      "status": 121,
+      "writer_reacquired_with_zero_busy_timeout": true
+    },
+    {
+      "actual_current_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "actual_current_sequence": 5,
+      "actual_node_calls": 0,
+      "admission_before_provider": false,
+      "case": "wrong_checkpoint_root",
+      "expected_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fa",
+      "expected_sequence": 5,
+      "full_input_unchanged": true,
+      "full_output_unchanged": true,
+      "generation_database_unchanged": true,
+      "native_owner_calls": 1,
+      "original_actual_node_calls": 0,
+      "original_database_unchanged": true,
+      "original_error": "Invalid(\"GENERATION_RECOVERY_TRANSACTION_HEAD\")",
+      "original_refused": true,
+      "original_with_recovery_fence_v3": true,
+      "original_writer_released": true,
+      "status": 121,
+      "writer_reacquired_with_zero_busy_timeout": true
+    },
+    {
+      "actual_current_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "actual_current_sequence": 5,
+      "actual_node_calls": 0,
+      "admission_before_provider": false,
+      "case": "wrong_configuration",
+      "expected_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "expected_sequence": 5,
+      "full_input_unchanged": true,
+      "full_output_unchanged": true,
+      "generation_database_unchanged": true,
+      "native_owner_calls": 1,
+      "original_actual_node_calls": 0,
+      "original_database_unchanged": true,
+      "original_error": "Invalid(\"GENERATION_STORE_CONFIGURATION\")",
+      "original_refused": true,
+      "original_with_recovery_fence_v3": false,
+      "original_writer_released": true,
+      "status": 121,
+      "writer_reacquired_with_zero_busy_timeout": true
+    },
+    {
+      "actual_current_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "actual_current_sequence": 5,
+      "actual_node_calls": 0,
+      "admission_before_provider": true,
+      "case": "zero_sequence",
+      "expected_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "expected_sequence": 0,
+      "full_input_unchanged": true,
+      "full_output_unchanged": true,
+      "generation_database_unchanged": true,
+      "native_owner_calls": 1,
+      "original_actual_node_calls": 0,
+      "original_database_unchanged": true,
+      "original_error": "Invalid(\"GENERATION_RECOVERY_FENCE_ACTIVE\")",
+      "original_refused": true,
+      "original_with_recovery_fence_v3": true,
+      "original_writer_released": true,
+      "status": 100,
+      "writer_reacquired_with_zero_busy_timeout": true
+    },
+    {
+      "actual_current_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "actual_current_sequence": 5,
+      "actual_node_calls": 0,
+      "admission_before_provider": true,
+      "case": "overflow_sequence",
+      "expected_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "expected_sequence": 9223372036854775808,
+      "full_input_unchanged": true,
+      "full_output_unchanged": true,
+      "generation_database_unchanged": true,
+      "native_owner_calls": 1,
+      "original_actual_node_calls": 0,
+      "original_database_unchanged": true,
+      "original_error": "Invalid(\"GENERATION_RECOVERY_TRANSACTION_HEAD\")",
+      "original_refused": true,
+      "original_with_recovery_fence_v3": true,
+      "original_writer_released": true,
+      "status": 100,
+      "writer_reacquired_with_zero_busy_timeout": true
+    },
+    {
+      "actual_current_root": "ce24c361f4d824b8fcba207418f0554e9c6a1622ed39465801fa21e648c40f75c98837d230121edba765c375ea5a85fd56b7169938161f3bc1f4509f65aad3fb",
+      "actual_current_sequence": 5,
+      "actual_node_calls": 0,
+      "admission_before_provider": true,
+      "case": "zero_root",
+      "expected_root": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected_sequence": 5,
+      "full_input_unchanged": true,
+      "full_output_unchanged": true,
+      "generation_database_unchanged": true,
+      "native_owner_calls": 1,
+      "original_actual_node_calls": 0,
+      "original_database_unchanged": true,
+      "original_error": "Invalid(\"GENERATION_RECOVERY_FENCE_ACTIVE\")",
+      "original_refused": true,
+      "original_with_recovery_fence_v3": true,
+      "original_writer_released": true,
+      "status": 100,
+      "writer_reacquired_with_zero_busy_timeout": true
+    }
+  ],
+  "refusal_native_owner_calls": 7,
+  "result": "FENCED_PREPARE_PASS",
+  "rust_candidate_sqlite_transaction_loop": false,
+  "schema": "trnm.generation-fenced-prepare-normal.v21",
+  "source_closed_replay_uses_real_native_task_cancel": true
+}

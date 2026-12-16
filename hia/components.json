@@ -44065,7 +44065,36 @@
     "platform/generation_sqlite_readback_owned_witness_v18/frame.hepta": [],
     "platform/generation_sqlite_readback_owned_witness_v18/carrier_emitter.hepta": [],
     "platform/generation_sqlite_readback_recoverable_owner_v20/cleanup.hepta": [],
-    "platform/generation_sqlite_readback_recoverable_owner_v20/carrier_emitter.hepta": []
+    "platform/generation_sqlite_readback_recoverable_owner_v20/carrier_emitter.hepta": [],
+    "platform/generation_sqlite_fenced_prepare_v21/frame.hepta": [],
+    "platform/generation_sqlite_fenced_prepare_v21/fence.hepta": [
+      {
+        "source": "src/crypto/sha512_arena.hepta",
+        "functions": [
+          "sha512_arena",
+          "sha512_padding_byte",
+          "sha512_rotr64",
+          "sha512_work_load64",
+          "sha512_work_store64",
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_recovery_checkpoint_v3.hepta",
+        "functions": [
+          "generation_recovery_checkpoint_prefix"
+        ]
+      },
+      {
+        "source": "src/service_settlement/generation_recovery_context_v3.hepta",
+        "functions": [
+          "generation_recovery_hash_context"
+        ]
+      }
+    ]
   },
   "schema": "trnm.hia.component-includes.v1"
 }
