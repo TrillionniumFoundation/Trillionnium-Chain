@@ -1,0 +1,721 @@
+{
+  "abstract_constants_are_protocol_parameters": false,
+  "budget_checks": [
+    {
+      "allocated_fraction_of_alpha": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "count": 1,
+      "unallocated_fraction_of_alpha": {
+        "denominator": 2,
+        "numerator": 1
+      }
+    },
+    {
+      "allocated_fraction_of_alpha": {
+        "denominator": 3,
+        "numerator": 2
+      },
+      "count": 2,
+      "unallocated_fraction_of_alpha": {
+        "denominator": 3,
+        "numerator": 1
+      }
+    },
+    {
+      "allocated_fraction_of_alpha": {
+        "denominator": 9,
+        "numerator": 8
+      },
+      "count": 8,
+      "unallocated_fraction_of_alpha": {
+        "denominator": 9,
+        "numerator": 1
+      }
+    },
+    {
+      "allocated_fraction_of_alpha": {
+        "denominator": 65,
+        "numerator": 64
+      },
+      "count": 64,
+      "unallocated_fraction_of_alpha": {
+        "denominator": 65,
+        "numerator": 1
+      }
+    },
+    {
+      "allocated_fraction_of_alpha": {
+        "denominator": 513,
+        "numerator": 512
+      },
+      "count": 512,
+      "unallocated_fraction_of_alpha": {
+        "denominator": 513,
+        "numerator": 1
+      }
+    }
+  ],
+  "case_count": 36,
+  "cases": [
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 32768,
+        "numerator": 3365
+      },
+      "horizon": 8,
+      "policy": "constant_quarter",
+      "stopped_wealth_expectation": {
+        "denominator": 16777216,
+        "numerator": 8900401
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 16384,
+        "numerator": 481
+      },
+      "horizon": 8,
+      "policy": "constant_quarter",
+      "stopped_wealth_expectation": {
+        "denominator": 16777216,
+        "numerator": 7258625
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 32768,
+        "numerator": 17
+      },
+      "horizon": 8,
+      "policy": "constant_quarter",
+      "stopped_wealth_expectation": {
+        "denominator": 16777216,
+        "numerator": 5826241
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 70368744177664,
+        "numerator": 7799266476313
+      },
+      "horizon": 24,
+      "policy": "constant_quarter",
+      "stopped_wealth_expectation": {
+        "denominator": 4722366482869645213696,
+        "numerator": 2120529051881141669041
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 35184372088832,
+        "numerator": 1293723189197
+      },
+      "horizon": 24,
+      "policy": "constant_quarter",
+      "stopped_wealth_expectation": {
+        "denominator": 4722366482869645213696,
+        "numerator": 1435158661830874619777
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 70368744177664,
+        "numerator": 92674017133
+      },
+      "horizon": 24,
+      "policy": "constant_quarter",
+      "stopped_wealth_expectation": {
+        "denominator": 4722366482869645213696,
+        "numerator": 500114712006258984001
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 170141183460469231731687303715884105728,
+        "numerator": 18904532042587954495887653318641591913
+      },
+      "horizon": 64,
+      "policy": "constant_quarter",
+      "stopped_wealth_expectation": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 2789864736066127416705379044963515302900797730110250562161
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 85070591730234615865843651857942052864,
+        "numerator": 3150741022751911241832218350078150225
+      },
+      "horizon": 64,
+      "policy": "constant_quarter",
+      "stopped_wealth_expectation": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 1859952739201712079376872157227633634943339940893634621761
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 170141183460469231731687303715884105728,
+        "numerator": 233378120983558769707068320206463489
+      },
+      "horizon": 64,
+      "policy": "constant_quarter",
+      "stopped_wealth_expectation": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 551267553653828451075642033299543336607349930289157957121
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 6561,
+        "numerator": 1345
+      },
+      "horizon": 8,
+      "policy": "boundary_third",
+      "stopped_wealth_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 243,
+        "numerator": 19
+      },
+      "horizon": 8,
+      "policy": "boundary_third",
+      "stopped_wealth_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 2187,
+        "numerator": 7
+      },
+      "horizon": 8,
+      "policy": "boundary_third",
+      "stopped_wealth_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 282429536481,
+        "numerator": 68750686433
+      },
+      "horizon": 24,
+      "policy": "boundary_third",
+      "stopped_wealth_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 31381059609,
+        "numerator": 3697727513
+      },
+      "horizon": 24,
+      "policy": "boundary_third",
+      "stopped_wealth_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 282429536481,
+        "numerator": 3535541473
+      },
+      "horizon": 24,
+      "policy": "boundary_third",
+      "stopped_wealth_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 1144561273430837494885949696427,
+        "numerator": 285906136582075909048406174123
+      },
+      "horizon": 64,
+      "policy": "boundary_third",
+      "stopped_wealth_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 1144561273430837494885949696427,
+        "numerator": 142810198051307914979450349995
+      },
+      "horizon": 64,
+      "policy": "boundary_third",
+      "stopped_wealth_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 127173474825648610542883299603,
+        "numerator": 1971209759474819213539270931
+      },
+      "horizon": 64,
+      "policy": "boundary_third",
+      "stopped_wealth_expectation": {
+        "denominator": 1,
+        "numerator": 1
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 1679616,
+        "numerator": 84131
+      },
+      "horizon": 8,
+      "policy": "state_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 139968,
+        "numerator": 55837
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 139968,
+        "numerator": 1223
+      },
+      "horizon": 8,
+      "policy": "state_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 93312,
+        "numerator": 29111
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 1679616,
+        "numerator": 71
+      },
+      "horizon": 8,
+      "policy": "state_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 186624,
+        "numerator": 50321
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 4738381338321616896,
+        "numerator": 286289251376510371
+      },
+      "horizon": 24,
+      "policy": "state_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 394865111526801408,
+        "numerator": 108575860150291037
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 24679069470425088,
+        "numerator": 299015799587543
+      },
+      "horizon": 24,
+      "policy": "state_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 5484237660094464,
+        "numerator": 756402170197037
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 4738381338321616896,
+        "numerator": 448377492749021
+      },
+      "horizon": 24,
+      "policy": "state_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 131621703842267136,
+        "numerator": 6702967262915359
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 63340286662973277706162286946811886609896461828096,
+        "numerator": 3954178504251281406932871219804379504239091243171
+      },
+      "horizon": 64,
+      "policy": "state_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 5278357221914439808846857245567657217491371819008,
+        "numerator": 1324178717663158401913986025763277713252280575837
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 322165357782863757864188064304666578216026112,
+        "numerator": 4097156453935221032862741901507385752469167
+      },
+      "horizon": 64,
+      "policy": "state_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 644330715565727515728376128609333156432052224,
+        "numerator": 66491500682815512751525151257198467432406397
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 63340286662973277706162286946811886609896461828096,
+        "numerator": 6470449981369647798391678578236803860878752871
+      },
+      "horizon": 64,
+      "policy": "state_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 21113428887657759235387428982270628869965487276032,
+        "numerator": 171557265683164736444832677611144797456864016003
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 15552,
+        "numerator": 1255
+      },
+      "horizon": 8,
+      "policy": "time_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 331776,
+        "numerator": 151051
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 41472,
+        "numerator": 971
+      },
+      "horizon": 8,
+      "policy": "time_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 110592,
+        "numerator": 44177
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 62208,
+        "numerator": 23
+      },
+      "horizon": 8,
+      "policy": "time_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 331776,
+        "numerator": 109091
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 45137758519296,
+        "numerator": 4053798053443
+      },
+      "horizon": 24,
+      "policy": "time_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 6847565144260608,
+        "numerator": 2517407881788763
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 835884417024,
+        "numerator": 27032848543
+      },
+      "horizon": 24,
+      "policy": "time_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 20542695432781824,
+        "numerator": 5599329152769929
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 45137758519296,
+        "numerator": 49362792593
+      },
+      "horizon": 24,
+      "policy": "time_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 6847565144260608,
+        "numerator": 677777155655923
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 2,
+      "bound": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 41064943223327951056400934840041472,
+        "numerator": 3702728053715338486586455694154493
+      },
+      "horizon": 64,
+      "policy": "time_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 11287845642002583940475562662515527265516781568,
+        "numerator": 4071343422281286764591458230448537471774736963
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 3,
+      "bound": {
+        "denominator": 8,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 985558637359870825353622436160995328,
+        "numerator": 32208307307301839962304636055257015
+      },
+      "horizon": 64,
+      "policy": "time_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 33863536926007751821426687987546581796550344704,
+        "numerator": 8854091727260916805786768178758911162866268289
+      }
+    },
+    {
+      "all_finite_prefix_masses_and_wealth_bounds_verified": true,
+      "barrier": 6,
+      "bound": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "hit_probability": {
+        "denominator": 31537876395515866411315917957151850496,
+        "numerator": 36472260633148575405712116890913287
+      },
+      "horizon": 64,
+      "policy": "time_adaptive",
+      "stopped_wealth_expectation": {
+        "denominator": 11287845642002583940475562662515527265516781568,
+        "numerator": 836085928602347924825721603526451694661148443
+      }
+    }
+  ],
+  "common_prefix_or_lifetime_security_proven": false,
+  "native_or_qualifier_execution": false,
+  "network_or_repository_runtime_execution": false,
+  "pon_resource_model_calibrated": false,
+  "production_activation": false,
+  "schema": "trnm-time-uniform-credit-bound-v1",
+  "scope": "Exact finite examples for stated conditional mathematical assumptions only",
+  "security_qualification": "HOLD_NO_GO",
+  "source_sha256": "b78139fc58103390ca88cc2a0dee081b3b306ccad35a9b1ff87f6e0044efdee8",
+  "status": "FINITE_ABSTRACT_CREDIT_ARITHMETIC_PASS"
+}
