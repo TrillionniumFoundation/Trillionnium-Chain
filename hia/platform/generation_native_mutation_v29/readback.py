@@ -184,7 +184,7 @@ def check_build(gate, backend, expected, root):
 
 
 def gate_commands(gate, rows, root):
-    need(type(rows) is list and len(rows) == 15, 'Actual isolated mutation command census differs')
+    need(type(rows) is list and len(rows) == 20, 'Actual isolated mutation command census differs')
     for index, row in enumerate(rows):
         exact({key: row[key] for key in ('cwd', 'returncode', 'timed_out')},
               {'cwd': str(root), 'returncode': 0, 'timed_out': False}, 'Actual mutation command did not finish normally')
@@ -267,13 +267,15 @@ def validate(gate, observed, original_root, *, producer_root=ROOT):
     root, gate, original_root = Path(producer_root), Path(gate), Path(original_root)
     module = importlib.import_module('hia.platform.generation_native_mutation_v29.qualify')
     reader = importlib.import_module('hia.platform.generation_native_mutation_v29.observations')
+    error_reader = importlib.import_module('hia.platform.generation_native_mutation_v29.error_observations')
     expected_keys = {'schema', 'status', 'source_root', 'native', 'candidate_inspections', 'original',
                      'builds', 'original_build', 'common_input_identity', 'census', 'sources',
                      'original_source', 'commands', 'factory_ownership',
-                     'factory_ownership_census', *TRUE_FLAGS, *FALSE_FLAGS}
+                     'factory_ownership_census', 'errors', 'error_inspections', 'error_census',
+                     *TRUE_FLAGS, *FALSE_FLAGS}
     exact(sorted(observed), sorted(expected_keys), 'Complete mutation qualification schema keys differ')
     exact(observed['schema'], 'trnm.generation-native-mutation-qualification.v29', 'Wrong mutation gate schema')
-    exact(observed['status'], 'NATIVE_MUTATION_DOMAIN_PASS', 'Fresh normal owned mutation did not pass')
+    exact(observed['status'], 'NATIVE_MUTATION_DOMAIN_PASS', 'Fresh owned mutation matrix did not pass')
     exact(observed['source_root'], str(root), 'Actual qualified producer root differs')
     for flag in TRUE_FLAGS:
         need(observed[flag] is True, 'Missing actual complete mutation observation: ' + flag)
@@ -301,10 +303,14 @@ def validate(gate, observed, original_root, *, producer_root=ROOT):
         exact(rows[0]['argv'], [interpreter, '-B', '-m', 'hia.platform.generation_native_mutation_v29.build',
               '--backend', backend, '--output', str(gate / (backend + '-build'))], 'Actual native backend command differs')
     common = gate / 'inputs'
-    actual = [commands[index]['argv'] for index in range(7, 15)]
+    actual = [commands[index]['argv'] for index in range(7, 20)]
     wanted = [[str(observer), '--inputs', str(common)]]
     wanted += [[str(observer), '--native', str(gate / (backend + '-build/generation-native-mutation-v29.so')),
                 builds[backend]['image_identity']['sha256'], str(common), str(gate / backend)]
+               for backend in ('selfhost', 'direct')]
+    wanted += [[str(observer), '--faults-native',
+                str(gate / (backend + '-build/generation-native-mutation-v29.so')),
+                builds[backend]['image_identity']['sha256'], str(common), str(gate / (backend + '-errors'))]
                for backend in ('selfhost', 'direct')]
     wanted += [[str(observer), '--factory-ownership',
                 str(gate / (backend + '-build/generation-native-mutation-v29.so')),
@@ -312,15 +318,21 @@ def validate(gate, observed, original_root, *, producer_root=ROOT):
                 str(gate / (backend + '-factory-ownership'))]
                for backend in ('selfhost', 'direct')]
     wanted += [[str(observer), '--original', str(common), str(gate / 'original')]]
+    wanted += [[str(observer), '--faults-original', str(common), str(gate / 'original-errors')]]
     wanted += [[str(observer), '--inspect-candidate', str(common), str(gate / backend),
                 str(gate / (backend + '-inspection'))] for backend in ('selfhost', 'direct')]
+    wanted += [[str(observer), '--inspect-errors', str(common), str(gate / (backend + '-errors')),
+                str(gate / (backend + '-error-inspection'))] for backend in ('selfhost', 'direct')]
     exact(actual, wanted, 'Actual native/original/inspection order or no-feedback inputs differ')
     outputs = [json.loads((common / 'inputs.json').read_bytes()), observed['native']['selfhost'],
-               observed['native']['direct'], observed['factory_ownership']['selfhost'],
+               observed['native']['direct'], observed['errors']['selfhost'], observed['errors']['direct'],
+               observed['factory_ownership']['selfhost'],
                observed['factory_ownership']['direct'], observed['original'],
+               observed['errors']['original'],
                observed['candidate_inspections']['selfhost'],
-               observed['candidate_inspections']['direct']]
-    for row, expected in zip(commands[7:15], outputs):
+               observed['candidate_inspections']['direct'],
+               observed['error_inspections']['selfhost'], observed['error_inspections']['direct']]
+    for row, expected in zip(commands[7:20], outputs):
         exact(json.loads((gate / row['stdout']['path']).read_bytes()), expected,
               'Actual isolated observer output differs from retained qualification result')
     exact(module.directory_identity(common), observed['common_input_identity'], 'Common initial inputs changed')
@@ -328,8 +340,11 @@ def validate(gate, observed, original_root, *, producer_root=ROOT):
           'Retained actual native/public/original census or complete comparison differs')
     exact(reader.validate_factory_ownership(gate, observed), observed['factory_ownership_census'],
           'The actual four factory ownership controls or complete FD lifecycle differ')
+    exact(error_reader.validate_error_observations(gate, observed), observed['error_census'],
+          'The actual six mutation errors or complete physical/public comparison differs')
     return {'builds': builds, 'census': observed['census'],
             'factory_ownership_census': observed['factory_ownership_census'],
+            'error_census': observed['error_census'],
             'all_actual_native_objects_rechecked': 66,
             'all_actual_provider_objects_rechecked': 6,
             'actual_native_and_original_process_order_verified': True,

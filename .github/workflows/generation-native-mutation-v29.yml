@@ -8,6 +8,7 @@ on:
       - scripts/ci/run_generation_native_mutation_v29.py
       - scripts/ci/run_generation_witness_request_v16.py
       - scripts/ci/hia_exact_ci_*.py
+      - scripts/ci/test_hia_exact_ci_python.py
       - scripts/project-preflight.sh
       - hia/**
       - trillionnium/**
@@ -133,6 +134,10 @@ jobs:
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
+      - name: Verify canonical Python CLI identity and original argument preservation
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/test_hia_exact_ci_python.py -v > "$EVIDENCE/canonical-python-controls.stdout.raw" 2> "$EVIDENCE/canonical-python-controls.stderr.raw"
       - name: Execute both fresh native mutations, ownership controls and separate original V3
         run: |
           set -euo pipefail

@@ -105,6 +105,8 @@ struct ClockRuntime {
     domain: Hash,
     unexpected_proof_calls: usize,
     clocks: Arc<Mutex<Vec<ClockCheckpointV2>>>,
+    fail_next_clock: Arc<std::sync::atomic::AtomicBool>,
+    failed_clocks: Arc<std::sync::atomic::AtomicUsize>,
 }
 impl ClockRuntime {
     fn new() -> AnyResult<Self> {
@@ -119,11 +121,23 @@ impl ClockRuntime {
             domain: sha256(&framed),
             unexpected_proof_calls: 0,
             clocks: Arc::new(Mutex::new(Vec::new())),
+            fail_next_clock: Arc::new(std::sync::atomic::AtomicBool::new(false)),
+            failed_clocks: Arc::new(std::sync::atomic::AtomicUsize::new(0)),
         })
     }
 }
 impl OwnedGenerationRuntimeV2 for ClockRuntime {
     fn clock_checkpoint(&mut self) -> OwnerResult<ClockCheckpointV2> {
+        if self
+            .fail_next_clock
+            .swap(false, std::sync::atomic::Ordering::SeqCst)
+        {
+            self.failed_clocks
+                .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            return Err(NativeBudgetErrorV1::Owner(
+                "EXPLICIT_MUTATION_CLOCK_FAILURE".into(),
+            ));
+        }
         let observed = ClockCheckpointV2 {
             clock_domain: self.domain,
             now_ns: clock_now()?,
@@ -604,6 +618,7 @@ struct External {
     transcript: Arc<Mutex<Vec<Value>>>,
     completed_service_exchanges: usize,
     provider_closes: Arc<Mutex<Vec<Value>>>,
+    mutation_script: Option<Arc<Mutex<MutationScript>>>,
 }
 impl External {
     fn binding(&self) -> AnyResult<WitnessBinding> {
@@ -637,10 +652,19 @@ impl External {
             transcript: Arc::new(Mutex::new(Vec::new())),
             completed_service_exchanges: 0,
             provider_closes: Arc::new(Mutex::new(Vec::new())),
+            mutation_script: None,
         })
     }
 
     fn transport(&mut self, label: &str) -> AnyResult<Box<dyn WitnessTransport>> {
+        if self.mutation_script.is_some() {
+            let stream = self.scripted_stream(label)?;
+            return Ok(Box::new(MutationLoggedTransport {
+                inner: ConnectedWitnessTransport::new(stream),
+                label: label.into(),
+                transcript: self.transcript.clone(),
+            }));
+        }
         let (client, mut server) = UnixStream::pair()?;
         let (send, receive) = mpsc::channel::<Instant>();
         let service = self.service.as_ref().unwrap().clone();
@@ -665,6 +689,9 @@ impl External {
         Ok(Box::new(transport))
     }
     fn native_transport(&mut self, label: &str) -> AnyResult<UnixStream> {
+        if self.mutation_script.is_some() {
+            return self.scripted_stream(label);
+        }
         let expected = match label {
             "native-hot" => 7,
             "native-cold" => 3,
@@ -1578,6 +1605,23 @@ impl<'a> NativeOwner<'a> {
         if answer.status != 0 || answer.value.is_null() {
             if !owner.owner.is_null() {
                 owner.close()?;
+            } else {
+                // The adopted constructor has already released its duplicate.
+                // Observe only the actual return-time stages; no mid-call count
+                // or destructor event is inferred from the factory status.
+                owner.caller_stream.take();
+                owner.descriptor_lifecycle.capture("after_caller_drop")?;
+                let lifecycle = &owner.descriptor_lifecycle;
+                save_json(
+                    &lifecycle.path,
+                    &json!({
+                        "schema":"trnm.generation-native-mutation-rejected-descriptors.v29.2",
+                        "socket_device":lifecycle.socket_device,"socket_inode":lifecycle.socket_inode,
+                        "caller_fd":lifecycle.caller_fd,"readonly_procfs_fstat":true,
+                        "inside_request_timing":false,"factory_status":answer.status,
+                        "stages":lifecycle.stages,"intermediate_duplicate_count_observed":false
+                    }),
+                )?;
             }
             return Err(io::Error::other(format!(
                 "actual native V29 constructor status {}",
@@ -3050,6 +3094,12 @@ fn main() -> AnyResult<()> {
     let args: Vec<_> = env::args_os().collect();
     let mode = args.get(1).and_then(|v| v.to_str());
     let result = match (mode,args.len()) {
+        (Some("--faults-native"),6) => run_mutation_faults_native(&PathBuf::from(&args[2]),
+            args[3].to_str().ok_or_else(||io::Error::other("native SHA256"))?,
+            &PathBuf::from(&args[4]),&PathBuf::from(&args[5]))?,
+        (Some("--faults-original"),4) => run_mutation_faults_original(&PathBuf::from(&args[2]),&PathBuf::from(&args[3]))?,
+        (Some("--inspect-errors"),5) => inspect_mutation_errors(&PathBuf::from(&args[2]),
+            &PathBuf::from(&args[3]),&PathBuf::from(&args[4]))?,
         (Some("--inputs"),3) => make_inputs(&PathBuf::from(&args[2]))?,
         (Some("--native"),6) => run_native(&PathBuf::from(&args[2]),
             args[3].to_str().ok_or_else(||io::Error::other("native SHA256"))?,
@@ -3063,7 +3113,7 @@ fn main() -> AnyResult<()> {
             &PathBuf::from(&args[3]),&PathBuf::from(&args[4]))?,
         (Some("--inspect-failure"),5) => inspect_failure(&PathBuf::from(&args[2]),
             &PathBuf::from(&args[3]),&PathBuf::from(&args[4]))?,
-        _ => return Err(io::Error::other("usage: DRIVER --inputs FRESH | --native IMAGE SHA INPUTS FRESH | --factory-ownership IMAGE SHA INPUTS FRESH | --original INPUTS FRESH | --inspect-candidate INPUTS CANDIDATE FRESH | --inspect-failure INPUTS FAILED_CANDIDATE FRESH").into()),
+        _ => return Err(io::Error::other("usage: DRIVER --faults-native IMAGE SHA INPUTS FRESH | --faults-original INPUTS FRESH | --inspect-errors INPUTS CANDIDATE FRESH | --inputs FRESH | --native IMAGE SHA INPUTS FRESH | --factory-ownership IMAGE SHA INPUTS FRESH | --original INPUTS FRESH | --inspect-candidate INPUTS CANDIDATE FRESH | --inspect-failure INPUTS FAILED_CANDIDATE FRESH").into()),
     };
     println!("{}", serde_json::to_string(&result)?);
     Ok(())
@@ -3138,4 +3188,1150 @@ fn inspect_failure(inputs_path: &Path, candidate: &Path, output: &Path) -> AnyRe
     inputs.verify()?;
     save_json(&output.join("result.json"), &answer)?;
     Ok(answer)
+}
+
+// Six real failure cases. The peer controls only its own socket and authority.
+// A public original cancel is used solely as a labelled external conflict actor.
+const MUTATION_ERROR_CASES: [&str; 6] = [
+    "constructor_checkpoint_mismatch",
+    "current_eof",
+    "clock_failure_retry",
+    "transaction_head_change",
+    "advance_before_commit",
+    "advance_after_commit",
+];
+struct MutationScript {
+    directory: PathBuf,
+    database: PathBuf,
+    configuration: ConfigurationV2,
+    cancel_id: Hash,
+    case: String,
+    armed: bool,
+    received: usize,
+    events: Vec<Value>,
+}
+struct MutationLoggedTransport {
+    inner: ConnectedWitnessTransport,
+    label: String,
+    transcript: Arc<Mutex<Vec<Value>>>,
+}
+impl WitnessTransport for MutationLoggedTransport {
+    fn exchange(&mut self, request: &[u8], until: Instant) -> trnm_pon_node::Result<Vec<u8>> {
+        let began = Instant::now();
+        let answer = self.inner.exchange(request, until);
+        let mut row = json!({"client":self.label,"request":hex::encode(request),
+            "seconds":began.elapsed().as_secs_f64(),"actual_unix_stream":true,
+            "native_physical_provider":false});
+        match &answer {
+            Ok(reply) => row["reply"] = json!(hex::encode(reply)),
+            Err(error) => row["error"] = json!(error.to_string()),
+        }
+        self.transcript.lock().unwrap().push(row);
+        answer
+    }
+}
+impl External {
+    fn install_mutation_script(
+        &mut self,
+        directory: &Path,
+        database: &Path,
+        inputs: &Inputs,
+        case: &str,
+    ) -> AnyResult<Arc<Mutex<MutationScript>>> {
+        let script = Arc::new(Mutex::new(MutationScript {
+            directory: directory.to_path_buf(),
+            database: database.to_path_buf(),
+            configuration: inputs.configuration.clone(),
+            cancel_id: inputs.statements[0].id()?,
+            case: case.into(),
+            armed: false,
+            received: 0,
+            events: Vec::new(),
+        }));
+        self.mutation_script = Some(script.clone());
+        Ok(script)
+    }
+    fn scripted_stream(&mut self, label: &str) -> AnyResult<UnixStream> {
+        let (client, mut server) = UnixStream::pair()?;
+        let script = self.mutation_script.as_ref().unwrap().clone();
+        let service = self.service.as_ref().unwrap().clone();
+        let witness_path = self.path.clone();
+        let closes = self.provider_closes.clone();
+        let label = label.to_owned();
+        self.workers.push(thread::spawn(move || -> Result<usize, String> {
+            let mut work = || -> AnyResult<usize> {
+                // Peer supervision only; unchanged immutable client 250 ms budget.
+                server.set_read_timeout(Some(Duration::from_secs(5)))?;
+                server.set_write_timeout(Some(Duration::from_secs(5)))?;
+                let mut received = 0;
+                loop {
+                    let mut first = [0u8; 1];
+                    let n = server.read(&mut first)?;
+                    if n == 0 {
+                        closes.lock().unwrap().push(json!({"client":label,
+                            "peer_eof_after_owner_and_caller_close":true,
+                            "actual_requests_received":received,"peer_closed_for_fault":false}));
+                        return Ok(received);
+                    }
+                    let (sequence, directory) = {
+                        let mut s = script.lock().unwrap();
+                        let sequence = s.received; s.received += 1;
+                        (sequence, s.directory.join(format!("peer-{sequence:03}")))
+                    };
+                    new_directory(&directory)?;
+                    let mut request = vec![0u8; 3554]; request[0] = first[0];
+                    let mut at = 1;
+                    while at < request.len() {
+                        match server.read(&mut request[at..]) {
+                            Ok(0) => break,
+                            Ok(n) => at += n,
+                            Err(error) => {
+                                fs::write(directory.join("request.raw"), &request[..at])?;
+                                save_json(&directory.join("read-error.json"), &json!({
+                                    "error":error.to_string(),"bytes":at}))?;
+                                return Err(error.into());
+                            }
+                        }
+                    }
+                    fs::write(directory.join("request.raw"), &request[..at])?;
+                    require(at == 3554, "script peer received incomplete signed request")?;
+                    let operation = request[4];
+                    let (fault, database, configuration, cancel_id) = {
+                        let mut s = script.lock().unwrap();
+                        let trigger = s.armed && match s.case.as_str() {
+                            "current_eof" | "transaction_head_change" => operation == 1,
+                            "advance_before_commit" | "advance_after_commit" => operation == 2,
+                            _ => false,
+                        };
+                        let fault = if trigger { s.case.clone() } else { String::new() };
+                        if trigger { s.armed = false; }
+                        (fault, s.database.clone(), s.configuration.clone(), s.cancel_id)
+                    };
+                    let before = durable_state(&witness_path)?;
+                    save_json(&directory.join("witness-before.json"), &before)?;
+                    let skipped = fault == "current_eof" || fault == "advance_before_commit";
+                    let reply = if skipped { None } else {
+                        let answer = service.lock().unwrap().handle(&request,
+                            Instant::now() + Duration::from_secs(5));
+                        match answer {
+                            Ok(reply) => { fs::write(directory.join("signed-reply.raw"), &reply)?; Some(reply) }
+                            Err(error) => {
+                                save_json(&directory.join("handle-error.json"),
+                                    &json!({"error":error.to_string()}))?;
+                                return Err(error.into());
+                            }
+                        }
+                    };
+                    let mut external_cancel = Value::Null;
+                    if fault == "transaction_head_change" {
+                        let history_before = snapshot(&Connection::open(&database)?)?;
+                        fs::write(directory.join("external-before.raw"), history_before.raw())?;
+                        let mut writer = NativeGenerationStoreV2::open(&database, configuration)?;
+                        let outcome = writer.cancel(cancel_id, [61u8; 32]); drop(writer);
+                        let history_after = snapshot(&Connection::open(&database)?)?;
+                        fs::write(directory.join("external-after.raw"), history_after.raw())?;
+                        external_cancel = json!({"public_original_cancel_as_conflict_actor":true,
+                            "target_id":hex::encode(cancel_id),"reason":hex::encode([61u8;32]),
+                            "error":outcome.as_ref().err().map(ToString::to_string),
+                            "before_count":history_before.sequence,"after_count":history_after.sequence,
+                            "after_authenticated_current_before_reply":true});
+                        save_json(&directory.join("external-writer.json"), &external_cancel)?;
+                        outcome?;
+                    }
+                    let after = durable_state(&witness_path)?;
+                    save_json(&directory.join("witness-after.json"), &after)?;
+                    let drop_reply = skipped || fault == "advance_after_commit";
+                    let mut row = json!({"index":sequence,"client":label,"operation":operation,
+                        "request":hex::encode(&request),"request_identity":identity(&request),
+                        "fault":if fault.is_empty() {Value::Null} else {json!(fault)},
+                        "durable_service_called":!skipped,"reply_sent":!drop_reply,
+                        "reply":reply.as_ref().map(hex::encode),"witness_before":before,
+                        "witness_after":after,"external_cancel":external_cancel,
+                        "actual_unix_stream":true,"client_budget_ns":250000000u64,
+                        "peer_supervision_seconds":5,"host_physical_callback_functions":0});
+                    if let Some(bytes) = &reply { row["reply_identity"] = identity(bytes); }
+                    save_json(&directory.join("outcome-before-send.json"), &row)?;
+                    received += 1;
+                    if !drop_reply {
+                        let outcome = server.write_all(reply.as_ref().unwrap());
+                        save_json(&directory.join("send.json"), &json!({
+                            "error":outcome.as_ref().err().map(ToString::to_string),
+                            "bytes":reply.as_ref().unwrap().len()}))?;
+                        outcome?;
+                    }
+                    script.lock().unwrap().events.push(row);
+                    if drop_reply {
+                        closes.lock().unwrap().push(json!({"client":label,
+                            "peer_eof_after_owner_and_caller_close":false,
+                            "actual_requests_received":received,"peer_closed_for_fault":true,
+                            "fault":fault,"durable_service_called":!skipped}));
+                        return Ok(received);
+                    }
+                }
+            };
+            work().map_err(|error| error.to_string())
+        }));
+        Ok(client)
+    }
+}
+fn mutation_raw_result(directory: &Path) -> AnyResult<Value> {
+    Ok(serde_json::from_slice(&fs::read(
+        directory.join("raw-return.json"),
+    )?)?)
+}
+fn mutation_constructor_rejection(
+    error: Option<String>,
+    directory: &Path,
+    expected_status: u64,
+) -> AnyResult<Value> {
+    let raw = mutation_raw_result(directory)?;
+    let descriptors: Value =
+        serde_json::from_slice(&fs::read(directory.join("descriptors.json"))?)?;
+    let row = json!({"error":error,"raw":raw,"descriptors":descriptors});
+    save_json(&directory.join("rejection.json"), &row)?;
+    require(
+        row["error"].is_string() && raw["status"] == expected_status && raw["has_owner"] == false,
+        "actual constructor failure status/ownership differs",
+    )?;
+    require(
+        descriptors["stages"].as_array().is_some_and(|s| {
+            s.len() == 3
+                && s[0]["phase"] == "before_constructor"
+                && s[0]["count"] == 1
+                && s[1]["phase"] == "after_constructor"
+                && s[1]["count"] == 1
+                && s[2]["phase"] == "after_caller_drop"
+                && s[2]["count"] == 0
+        }),
+        "rejected actual factory retained a duplicate",
+    )?;
+    Ok(row)
+}
+
+fn run_mutation_faults_native(
+    image: &Path,
+    expected_sha: &str,
+    inputs_path: &Path,
+    output: &Path,
+) -> AnyResult<Value> {
+    new_directory(output)?;
+    let inputs = Inputs::load(inputs_path)?;
+    let library = Library::new(image, expected_sha)?;
+    save_json(
+        &output.join("native-image.json"),
+        &json!({"image":library.captured_identity,
+        "sealed_memfd":true,"direct_native_physical_factory":true,"host_physical_callback_functions":0}),
+    )?;
+    let mut cases = Vec::new();
+    for (index, name) in MUTATION_ERROR_CASES.iter().enumerate() {
+        let directory = output.join(format!("case-{index:02}"));
+        new_directory(&directory)?;
+        let (database, node_path) = inputs.clone_databases(&directory)?;
+        let initial = snapshot(&Connection::open(&database)?)?;
+        fs::write(directory.join("generation-initial.raw"), initial.raw())?;
+        let initial_point = if index == 0 {
+            let mut root = inputs.initial.root;
+            root[0] ^= 1;
+            Checkpoint::new(inputs.initial.sequence, root)?
+        } else {
+            inputs.initial
+        };
+        let mut external = External::new(
+            &directory.join("witness.sqlite"),
+            inputs.context,
+            initial_point,
+        )?;
+        let script = external.install_mutation_script(&directory, &database, &inputs, name)?;
+        let mut runtime = ClockRuntime::new()?;
+        require(
+            hex::encode(runtime.domain) == inputs.manifest["clock_domain"],
+            "failure fixture immutable real boot clock domain differs",
+        )?;
+        let mut node = Node::open(&node_path, settings(), 1)?;
+        let constructor = directory.join("constructor-hot");
+        let opened = NativeOwner::new(
+            &library,
+            &mut external,
+            &database,
+            &inputs.configuration,
+            inputs.journal,
+            &constructor,
+            "native-hot",
+        );
+        let mut calls = Vec::new();
+        let mut cold_constructor = Value::Null;
+        let constructor_observation;
+        if index == 0 {
+            let error = match opened {
+                Ok(mut unexpected) => {
+                    unexpected.close()?;
+                    None
+                }
+                Err(error) => Some(error.to_string()),
+            };
+            constructor_observation = mutation_constructor_rejection(error, &constructor, 111)?;
+        } else {
+            let mut owner = opened?;
+            constructor_observation = mutation_raw_result(&constructor)?;
+            if index == 3 {
+                let setup = owner.mutation_error_prepare(
+                    &external,
+                    &mut node,
+                    &mut runtime,
+                    &inputs.configuration,
+                    inputs.journal,
+                    &inputs.statements[0],
+                    "setup",
+                    &directory.join("setup"),
+                )?;
+                require(
+                    setup["status"] == 0 && setup["after_count"] == 1,
+                    "transaction conflict requires an actual committed prepared record",
+                )?;
+                calls.push(json!({"directory":"setup","observation":setup}));
+            }
+            if index == 2 {
+                runtime
+                    .fail_next_clock
+                    .store(true, std::sync::atomic::Ordering::SeqCst);
+            } else {
+                script.lock().unwrap().armed = true;
+            }
+            let statement_index = usize::from(index == 3);
+            let primary = owner.mutation_error_prepare(
+                &external,
+                &mut node,
+                &mut runtime,
+                &inputs.configuration,
+                inputs.journal,
+                &inputs.statements[statement_index],
+                "primary",
+                &directory.join("primary"),
+            )?;
+            calls.push(json!({"directory":"primary","observation":primary}));
+            require(
+                primary["status"].as_u64().is_some_and(|v| v != 0)
+                    && primary["whole_output_unchanged"] == true,
+                "expected mutation fault did not fail without success publication",
+            )?;
+            let received_before = script.lock().unwrap().received;
+            if index == 2 {
+                require(
+                    primary["fenced"] == 0
+                        && primary["history_unchanged"] == true
+                        && primary["witness_unchanged"] == true
+                        && primary["actual_node_actions"] == json!([1]),
+                    "uncommitted Node clock error must remain retryable",
+                )?;
+                let retry = owner.mutation_error_prepare(
+                    &external,
+                    &mut node,
+                    &mut runtime,
+                    &inputs.configuration,
+                    inputs.journal,
+                    &inputs.statements[0],
+                    "retry",
+                    &directory.join("retry"),
+                )?;
+                calls.push(json!({"directory":"retry","observation":retry}));
+                require(
+                    retry["status"] == 0
+                        && retry["fenced"] == 0
+                        && retry["before_count"] == 0
+                        && retry["after_count"] == 1,
+                    "same-identity prepare must succeed after one actual callback error",
+                )?;
+            } else {
+                require(
+                    primary["fenced"] == 1,
+                    "uncertain mutation must quarantine its owner",
+                )?;
+                let followup = owner.mutation_error_prepare(
+                    &external,
+                    &mut node,
+                    &mut runtime,
+                    &inputs.configuration,
+                    inputs.journal,
+                    &inputs.statements[statement_index],
+                    "followup",
+                    &directory.join("followup"),
+                )?;
+                let received_after = script.lock().unwrap().received;
+                save_json(
+                    &directory.join("followup-peer-census.json"),
+                    &json!({"before":received_before,"after":received_after}),
+                )?;
+                calls.push(json!({"directory":"followup","observation":followup}));
+                require(
+                    followup["status"] == 109
+                        && followup["fenced"] == 1
+                        && followup["actual_node_calls"] == 0
+                        && followup["physical_actions"] == json!([])
+                        && followup["history_unchanged"] == true
+                        && followup["witness_unchanged"] == true
+                        && received_after == received_before,
+                    "quarantined followup must perform no Node mutation or physical exchange",
+                )?;
+            }
+            owner.close()?;
+            drop(owner);
+            if index == 4 || index == 5 {
+                let cold_path = directory.join("constructor-cold");
+                let opened = NativeOwner::new(
+                    &library,
+                    &mut external,
+                    &database,
+                    &inputs.configuration,
+                    inputs.journal,
+                    &cold_path,
+                    "native-cold",
+                );
+                if index == 4 {
+                    let error = match opened {
+                        Ok(mut unexpected) => {
+                            unexpected.close()?;
+                            None
+                        }
+                        Err(error) => Some(error.to_string()),
+                    };
+                    cold_constructor = mutation_constructor_rejection(error, &cold_path, 111)?;
+                } else {
+                    let mut cold = opened?;
+                    cold_constructor = mutation_raw_result(&cold_path)?;
+                    let retry = cold.mutation_error_prepare(
+                        &external,
+                        &mut node,
+                        &mut runtime,
+                        &inputs.configuration,
+                        inputs.journal,
+                        &inputs.statements[0],
+                        "cold-replay",
+                        &directory.join("cold-replay"),
+                    )?;
+                    calls.push(json!({"directory":"cold-replay","observation":retry}));
+                    require(
+                        retry["status"] == 0
+                            && retry["before_count"] == 1
+                            && retry["after_count"] == 1
+                            && retry["history_unchanged"] == true
+                            && retry["witness_unchanged"] == true
+                            && retry["actual_node_actions"] == json!([3]),
+                        "cold owner must authenticate committed Advance and Replay without another append",
+                    )?;
+                    cold.close()?;
+                }
+            }
+        }
+        drop(node);
+        mutation_save_final(&database, &directory)?;
+        let peer = mutation_finish_peer(&mut external, &script, &directory)?;
+        let final_history = snapshot(&Connection::open(&database)?)?;
+        let row = json!({"case":name,"candidate":true,"constructor":constructor_observation,
+            "calls":calls,"cold_constructor":cold_constructor,"peer":peer,
+            "final_count":final_history.sequence,"final_witness":durable_state(&external.path)?,
+            "actual_runtime_clock_calls":runtime.clocks.lock().unwrap().len(),
+            "actual_runtime_clock_failures":runtime.failed_clocks.load(std::sync::atomic::Ordering::SeqCst),
+            "unexpected_proof_calls":runtime.unexpected_proof_calls,
+            "native_physical_provider":true,"read_only_native_audit":true,
+            "host_physical_callback_functions":0,"original_oracle_executed":false,
+            "external_public_cancel_actor":index == 3,"cold_owner_reopened":index == 4 || index == 5,
+            "cold_service_reopened":false,"all_raw_retained_before_assertion":true});
+        save_json(&directory.join("result.json"), &row)?;
+        require(
+            runtime.unexpected_proof_calls == 0,
+            "prepare failure invoked proof execution",
+        )?;
+        cases.push(row);
+    }
+    inputs.verify()?;
+    let result = json!({"schema":"trnm.generation-native-mutation-errors.v29.2",
+        "status":"NATIVE_MUTATION_ERRORS_PASS","candidate":true,"cases":cases,
+        "case_roster":MUTATION_ERROR_CASES,"constructor_calls":8,"prepare_calls":12,
+        "public_checkpoint_calls":12,"actual_witness_requests":20,
+        "fixed_client_budget_ns":250000000u64,"all_initial_inputs_unchanged":true,
+        "native_physical_provider":true,"host_physical_callback_functions":0,
+        "original_oracle_executed":false,"oracle_result_supplied_to_native":false,
+        "external_public_cancel_actor_cases":1,"all_error_domains_qualified":false,
+        "production_activation":false,"whole_chain_native":false});
+    save_json(&output.join("result.json"), &result)?;
+    Ok(result)
+}
+fn mutation_save_final(database: &Path, directory: &Path) -> AnyResult<()> {
+    let observed = snapshot(&Connection::open(database)?)?;
+    fs::write(directory.join("generation-final.raw"), observed.raw())?;
+    clone_generation(database, &directory.join("generation-final.sqlite"))?;
+    writer_released(database)?;
+    require(
+        fixture_descriptors(database)?.is_empty(),
+        "failure batch left SQLite descriptors",
+    )
+}
+fn mutation_finish_peer(
+    external: &mut External,
+    script: &Arc<Mutex<MutationScript>>,
+    directory: &Path,
+) -> AnyResult<Value> {
+    let joined = external.finish_workers();
+    let s = script.lock().unwrap();
+    save_json(&directory.join("peer-transcript.json"), &json!(s.events))?;
+    save_json(
+        &directory.join("witness-transcript.json"),
+        &json!(external.transcript.lock().unwrap().clone()),
+    )?;
+    save_json(
+        &directory.join("peer-closes.json"),
+        &json!(external.provider_closes.lock().unwrap().clone()),
+    )?;
+    let outcome = json!({"received":s.received,"recorded":s.events.len(),
+        "worker_requests":external.completed_service_exchanges,"fault_still_armed":s.armed,
+        "join_error":joined.as_ref().err().map(ToString::to_string)});
+    save_json(&directory.join("peer-result.json"), &outcome)?;
+    joined?;
+    require(
+        s.received == s.events.len() && s.received == external.completed_service_exchanges,
+        "actual failure peer transcript is incomplete",
+    )?;
+    Ok(outcome)
+}
+
+fn mutation_snapshot_readback(
+    saved: &Path,
+    raw_path: &Path,
+    directory: &Path,
+    inputs: &Inputs,
+) -> AnyResult<Value> {
+    new_directory(directory)?;
+    let saved_identity = identity(&fs::read(saved)?);
+    let raw = fs::read(raw_path)?;
+    let copy = directory.join("generation.sqlite");
+    clone_generation(saved, &copy)?;
+    let observed = snapshot(&Connection::open(&copy)?)?;
+    fs::write(directory.join("generation.raw"), observed.raw())?;
+    let store = NativeGenerationStoreV2::open(&copy, inputs.configuration.clone())?;
+    let point = store.recovery_checkpoint_v3()?;
+    let point = Checkpoint::new(point.sequence, point.root)?;
+    let mut records = Vec::new();
+    for (index, statement) in inputs.statements.iter().enumerate() {
+        let id = statement.id()?;
+        let outcome = store.readback(id);
+        let mut row = json!({"statement_index":index,"id":hex::encode(id),
+            "error":outcome.as_ref().err().map(ToString::to_string)});
+        if let Ok(readback) = outcome {
+            let body = public_body(&readback);
+            let name = format!("record-{index}.body.raw");
+            fs::write(directory.join(&name), &body)?;
+            row["fields"] = public_fields(&readback);
+            row["body"] = json!(hex::encode(&body));
+            row["body_file"] = json!(name);
+            row["body_identity"] = identity(&body);
+        }
+        records.push(row);
+    }
+    drop(store);
+    let answer = json!({"checkpoint":hex::encode(point_wire(point)),"records":records,
+        "source_sqlite":saved_identity,"source_raw":identity(&raw),
+        "complete_original_history_accepted":true,"native_calls":0,
+        "source_unchanged":identity(&fs::read(saved)?) == saved_identity,
+        "copy_history_unchanged":snapshot(&Connection::open(&copy)?)?.raw() == raw,
+        "original_public_readback":true});
+    save_json(&directory.join("result.json"), &answer)?;
+    require(
+        observed.raw() == raw
+            && answer["source_unchanged"] == true
+            && answer["copy_history_unchanged"] == true,
+        "read-only original history/readback changed or rejected the retained journal",
+    )?;
+    Ok(answer)
+}
+
+fn mutation_original_prepare(
+    owner: &mut NodeGenerationOwnerV3<'_, ClockRuntime>,
+    clocks: &Arc<Mutex<Vec<ClockCheckpointV2>>>,
+    external: &External,
+    inputs: &Inputs,
+    database: &Path,
+    statement_index: usize,
+    label: &str,
+    directory: &Path,
+) -> AnyResult<Value> {
+    new_directory(directory)?;
+    let before = snapshot(&Connection::open(database)?)?;
+    let witness_before = durable_state(&external.path)?;
+    let clock_start = clocks.lock().unwrap().len();
+    let transport_start = external.transcript.lock().unwrap().len();
+    let statement = &inputs.statements[statement_index];
+    let retained = put(statement);
+    let began = Instant::now();
+    let outcome = owner.prepare(statement.clone());
+    let elapsed = began.elapsed();
+    let quarantined = owner.is_quarantined();
+    let raw = json!({"success":outcome.is_ok(),"error":outcome.as_ref().err().map(ToString::to_string),
+        "id":outcome.as_ref().ok().map(hex::encode),"quarantined":quarantined,
+        "elapsed_ns":elapsed.as_nanos(),"statement_index":statement_index});
+    fs::write(directory.join("input-before.raw"), &retained)?;
+    fs::write(directory.join("input-after.raw"), put(statement))?;
+    save_json(&directory.join("raw-return.json"), &raw)?;
+    fs::write(directory.join("generation-before.raw"), before.raw())?;
+    let after = snapshot(&Connection::open(database)?)?;
+    let witness_after = durable_state(&external.path)?;
+    fs::write(directory.join("generation-after.raw"), after.raw())?;
+    save_json(&directory.join("witness-before.json"), &witness_before)?;
+    save_json(&directory.join("witness-after.json"), &witness_after)?;
+    clone_generation(database, &directory.join("generation-after.sqlite"))?;
+    let readback = mutation_snapshot_readback(
+        &directory.join("generation-after.sqlite"),
+        &directory.join("generation-after.raw"),
+        &directory.join("readback"),
+        inputs,
+    )?;
+    let observed_clocks = clocks.lock().unwrap()[clock_start..].to_vec();
+    let answer = json!({"case":label,"candidate":false,"raw":raw,
+        "success":outcome.is_ok(),"error":outcome.as_ref().err().map(ToString::to_string),
+        "quarantined":quarantined,"elapsed_ns":elapsed.as_nanos(),
+        "before_count":before.sequence,"after_count":after.sequence,
+        "history_unchanged":before.raw() == after.raw(),"witness_unchanged":witness_before == witness_after,
+        "witness_before":witness_before,"witness_after":witness_after,
+        "actual_witness_requests":external.transcript.lock().unwrap().len() - transport_start,
+        "actual_runtime_clocks":observed_clocks.iter().map(|p|hex::encode(put(p))).collect::<Vec<_>>(),
+        "readback":readback,"original_public_prepare":true,"original_with_recovery_fence_v3":true,
+        "original_node_funding_claim_callbacks_instrumented":false});
+    save_json(&directory.join("result.json"), &answer)?;
+    writer_released(database)?;
+    Ok(answer)
+}
+
+fn run_mutation_faults_original(inputs_path: &Path, output: &Path) -> AnyResult<Value> {
+    new_directory(output)?;
+    let inputs = Inputs::load(inputs_path)?;
+    let mut cases = Vec::new();
+    for (index, name) in MUTATION_ERROR_CASES.iter().enumerate() {
+        let directory = output.join(format!("case-{index:02}"));
+        new_directory(&directory)?;
+        let (database, node_path) = inputs.clone_databases(&directory)?;
+        fs::write(
+            directory.join("generation-initial.raw"),
+            snapshot(&Connection::open(&database)?)?.raw(),
+        )?;
+        let initial_point = if index == 0 {
+            let mut root = inputs.initial.root;
+            root[0] ^= 1;
+            Checkpoint::new(inputs.initial.sequence, root)?
+        } else {
+            inputs.initial
+        };
+        let mut external = External::new(
+            &directory.join("witness.sqlite"),
+            inputs.context,
+            initial_point,
+        )?;
+        let script = external.install_mutation_script(&directory, &database, &inputs, name)?;
+        let mut runtime = ClockRuntime::new()?;
+        require(
+            hex::encode(runtime.domain) == inputs.manifest["clock_domain"],
+            "original failure immutable real boot clock differs",
+        )?;
+        let clocks = runtime.clocks.clone();
+        let clock_arm = runtime.fail_next_clock.clone();
+        let clock_failures = runtime.failed_clocks.clone();
+        let mut node = Node::open(&node_path, settings(), 1)?;
+        let constructor = directory.join("constructor-hot");
+        new_directory(&constructor)?;
+        let store = NativeGenerationStoreV2::open(&database, inputs.configuration.clone())?;
+        let client = external.client("original-hot")?;
+        let began = Instant::now();
+        let opened =
+            NodeGenerationOwnerV3::open(&mut node, &mut runtime, store, client, 1, external.pin);
+        let constructor_observation = json!({"success":opened.is_ok(),
+            "error":opened.as_ref().err().map(ToString::to_string),"elapsed_ns":began.elapsed().as_nanos(),
+            "original_public_owner_open":true});
+        save_json(
+            &constructor.join("raw-return.json"),
+            &constructor_observation,
+        )?;
+        let mut calls = Vec::new();
+        let mut cold_constructor = Value::Null;
+        if index == 0 {
+            require(
+                opened.is_err(),
+                "original constructor must reject checkpoint mismatch",
+            )?;
+            drop(opened);
+        } else {
+            let mut owner = opened?;
+            if index == 3 {
+                let setup = mutation_original_prepare(
+                    &mut owner,
+                    &clocks,
+                    &external,
+                    &inputs,
+                    &database,
+                    0,
+                    "setup",
+                    &directory.join("setup"),
+                )?;
+                require(
+                    setup["success"] == true && setup["after_count"] == 1,
+                    "original conflict requires a real prepared record",
+                )?;
+                calls.push(json!({"directory":"setup","observation":setup}));
+            }
+            if index == 2 {
+                clock_arm.store(true, std::sync::atomic::Ordering::SeqCst);
+            } else {
+                script.lock().unwrap().armed = true;
+            }
+            let statement_index = usize::from(index == 3);
+            let primary = mutation_original_prepare(
+                &mut owner,
+                &clocks,
+                &external,
+                &inputs,
+                &database,
+                statement_index,
+                "primary",
+                &directory.join("primary"),
+            )?;
+            calls.push(json!({"directory":"primary","observation":primary}));
+            require(
+                primary["success"] == false,
+                "actual original fault unexpectedly succeeded",
+            )?;
+            let received_before = script.lock().unwrap().received;
+            if index == 2 {
+                require(
+                    primary["quarantined"] == false
+                        && primary["history_unchanged"] == true
+                        && primary["witness_unchanged"] == true,
+                    "original uncommitted callback error must remain retryable",
+                )?;
+                let retry = mutation_original_prepare(
+                    &mut owner,
+                    &clocks,
+                    &external,
+                    &inputs,
+                    &database,
+                    0,
+                    "retry",
+                    &directory.join("retry"),
+                )?;
+                calls.push(json!({"directory":"retry","observation":retry}));
+                require(
+                    retry["success"] == true
+                        && retry["quarantined"] == false
+                        && retry["before_count"] == 0
+                        && retry["after_count"] == 1,
+                    "original retry must append once",
+                )?;
+            } else {
+                require(
+                    primary["quarantined"] == true,
+                    "original uncertain mutation must quarantine",
+                )?;
+                let followup = mutation_original_prepare(
+                    &mut owner,
+                    &clocks,
+                    &external,
+                    &inputs,
+                    &database,
+                    statement_index,
+                    "followup",
+                    &directory.join("followup"),
+                )?;
+                let received_after = script.lock().unwrap().received;
+                save_json(
+                    &directory.join("followup-peer-census.json"),
+                    &json!({"before":received_before,"after":received_after}),
+                )?;
+                calls.push(json!({"directory":"followup","observation":followup}));
+                require(
+                    followup["success"] == false
+                        && followup["quarantined"] == true
+                        && followup["actual_witness_requests"] == 0
+                        && followup["actual_runtime_clocks"] == json!([])
+                        && followup["history_unchanged"] == true
+                        && followup["witness_unchanged"] == true
+                        && received_after == received_before,
+                    "original quarantined followup must perform no remote or local mutation",
+                )?;
+            }
+            drop(owner);
+            if index == 4 || index == 5 {
+                let cold_path = directory.join("constructor-cold");
+                new_directory(&cold_path)?;
+                let store = NativeGenerationStoreV2::open(&database, inputs.configuration.clone())?;
+                let client = external.client("original-cold")?;
+                let began = Instant::now();
+                let opened = NodeGenerationOwnerV3::open(
+                    &mut node,
+                    &mut runtime,
+                    store,
+                    client,
+                    1,
+                    external.pin,
+                );
+                cold_constructor = json!({"success":opened.is_ok(),
+                    "error":opened.as_ref().err().map(ToString::to_string),"elapsed_ns":began.elapsed().as_nanos(),
+                    "original_public_owner_open":true});
+                save_json(&cold_path.join("raw-return.json"), &cold_constructor)?;
+                if index == 4 {
+                    require(
+                        opened.is_err(),
+                        "original cold owner must reject uncommitted CAS head",
+                    )?;
+                    drop(opened);
+                } else {
+                    let mut cold = opened?;
+                    let retry = mutation_original_prepare(
+                        &mut cold,
+                        &clocks,
+                        &external,
+                        &inputs,
+                        &database,
+                        0,
+                        "cold-replay",
+                        &directory.join("cold-replay"),
+                    )?;
+                    calls.push(json!({"directory":"cold-replay","observation":retry}));
+                    require(
+                        retry["success"] == true
+                            && retry["before_count"] == 1
+                            && retry["after_count"] == 1
+                            && retry["history_unchanged"] == true
+                            && retry["witness_unchanged"] == true
+                            && retry["actual_runtime_clocks"] == json!([]),
+                        "original cold replay must not append or invoke a fresh clock",
+                    )?;
+                    drop(cold);
+                }
+            }
+        }
+        drop(node);
+        mutation_save_final(&database, &directory)?;
+        let peer = mutation_finish_peer(&mut external, &script, &directory)?;
+        let readback = mutation_snapshot_readback(
+            &directory.join("generation-final.sqlite"),
+            &directory.join("generation-final.raw"),
+            &directory.join("final-readback"),
+            &inputs,
+        )?;
+        let row = json!({"case":name,"candidate":false,"constructor":constructor_observation,
+            "calls":calls,"cold_constructor":cold_constructor,"peer":peer,"readback":readback,
+            "final_count":snapshot(&Connection::open(&database)?)?.sequence,
+            "final_witness":durable_state(&external.path)?,"actual_runtime_clock_calls":clocks.lock().unwrap().len(),
+            "actual_runtime_clock_failures":clock_failures.load(std::sync::atomic::Ordering::SeqCst),
+            "unexpected_proof_calls":runtime.unexpected_proof_calls,"external_public_cancel_actor":index == 3,
+            "cold_owner_reopened":index == 4 || index == 5,"cold_service_reopened":false,
+            "candidate_artifact_or_result_supplied":false,"original_public_owner":true});
+        save_json(&directory.join("result.json"), &row)?;
+        require(
+            runtime.unexpected_proof_calls == 0,
+            "original failure invoked proof execution",
+        )?;
+        cases.push(row);
+    }
+    inputs.verify()?;
+    let result = json!({"schema":"trnm.generation-original-mutation-errors.v29.2",
+        "status":"ORIGINAL_MUTATION_ERRORS_PASS","candidate":false,"cases":cases,
+        "case_roster":MUTATION_ERROR_CASES,"constructor_calls":8,"prepare_calls":12,
+        "actual_witness_requests":20,"fixed_client_budget_ns":250000000u64,
+        "all_initial_inputs_unchanged":true,"candidate_artifact_or_result_supplied":false,
+        "original_implementation_modified":false,"all_error_domains_qualified":false,
+        "production_activation":false,"whole_chain_native":false});
+    save_json(&output.join("result.json"), &result)?;
+    Ok(result)
+}
+
+fn inspect_mutation_errors(
+    inputs_path: &Path,
+    candidate: &Path,
+    output: &Path,
+) -> AnyResult<Value> {
+    new_directory(output)?;
+    let inputs = Inputs::load(inputs_path)?;
+    if !candidate.join("result.json").is_file() {
+        return inspect_partial_mutation_errors(&inputs, candidate, output);
+    }
+    let raw = fs::read(candidate.join("result.json"))?;
+    let value: Value = serde_json::from_slice(&raw)?;
+    require(
+        value["schema"] == "trnm.generation-native-mutation-errors.v29.2"
+            && value["status"] == "NATIVE_MUTATION_ERRORS_PASS"
+            && value["original_oracle_executed"] == false,
+        "complete independent native error evidence required before inspection",
+    )?;
+    let mut cases = Vec::new();
+    for (index, name) in MUTATION_ERROR_CASES.iter().enumerate() {
+        let source = candidate.join(format!("case-{index:02}"));
+        let directory = output.join(format!("case-{index:02}"));
+        new_directory(&directory)?;
+        let source_raw = fs::read(source.join("result.json"))?;
+        let case: Value = serde_json::from_slice(&source_raw)?;
+        require(
+            case == value["cases"][index] && case["case"] == *name,
+            "retained native mutation error case identity differs",
+        )?;
+        let final_readback = mutation_snapshot_readback(
+            &source.join("generation-final.sqlite"),
+            &source.join("generation-final.raw"),
+            &directory.join("final-readback"),
+            &inputs,
+        )?;
+        let mut calls = Vec::new();
+        for call in case["calls"].as_array().unwrap() {
+            let label = call["directory"]
+                .as_str()
+                .ok_or_else(|| io::Error::other("call directory"))?;
+            require(
+                ["setup", "primary", "retry", "followup", "cold-replay"].contains(&label),
+                "unbounded error call directory",
+            )?;
+            let retained = source.join(label);
+            let readback = mutation_snapshot_readback(
+                &retained.join("generation-after.sqlite"),
+                &retained.join("generation-after.raw"),
+                &directory.join(label),
+                &inputs,
+            )?;
+            let published = fs::read(retained.join("public-checkpoint/output.raw"))?;
+            require(
+                published.len() == 104 && hex::encode(&published[..72]) == readback["checkpoint"],
+                "actual native complete checkpoint differs from independent original history",
+            )?;
+            calls.push(json!({"directory":label,"readback":readback,
+                "candidate_result":identity(&fs::read(retained.join("result.json"))?)}));
+        }
+        let row = json!({"case":name,"final_readback":final_readback,"calls":calls,
+            "candidate_case":identity(&source_raw),"native_calls":0});
+        save_json(&directory.join("result.json"), &row)?;
+        cases.push(row);
+    }
+    inputs.verify()?;
+    require(
+        fs::read(candidate.join("result.json"))? == raw,
+        "inspection changed native error result",
+    )?;
+    let result = json!({"schema":"trnm.generation-native-mutation-error-inspection.v29.2",
+        "status":"MUTATION_ERROR_INSPECTION_PASS","cases":cases,"native_calls":0,
+        "candidate_result":identity(&raw),"candidate_execution_had_already_completed":true,
+        "candidate_evidence_unchanged":true,"inspection_results_supplied_to_native":false,
+        "original_prepare_called":false,"all_initial_inputs_unchanged":true,
+        "production_activation":false,"whole_chain_native":false});
+    save_json(&output.join("result.json"), &result)?;
+    Ok(result)
+}
+
+// An authoring/runtime failure can stop before its outer result is written.
+// Inspect only retained pairs after that process has exited. Missing bytes and
+// rejected history remain explicit; this status can never qualify the batch.
+fn inspect_partial_mutation_errors(
+    inputs: &Inputs,
+    candidate: &Path,
+    output: &Path,
+) -> AnyResult<Value> {
+    let mut cases = Vec::new();
+    for (index, name) in MUTATION_ERROR_CASES.iter().enumerate() {
+        let source = candidate.join(format!("case-{index:02}"));
+        if !source.is_dir() {
+            continue;
+        }
+        let directory = output.join(format!("case-{index:02}"));
+        new_directory(&directory)?;
+        let mut snapshots = Vec::new();
+        for label in [
+            "final",
+            "setup",
+            "primary",
+            "retry",
+            "followup",
+            "cold-replay",
+        ] {
+            let (saved, raw) = if label == "final" {
+                (
+                    source.join("generation-final.sqlite"),
+                    source.join("generation-final.raw"),
+                )
+            } else {
+                (
+                    source.join(label).join("generation-after.sqlite"),
+                    source.join(label).join("generation-after.raw"),
+                )
+            };
+            if !saved.exists() && !raw.exists() {
+                continue;
+            }
+            let mut row = json!({"directory":label,"sqlite_exists":saved.is_file(),
+                "raw_exists":raw.is_file(),"raw_bytes_invented":false});
+            if saved.is_file() && raw.is_file() {
+                let observed =
+                    mutation_snapshot_readback(&saved, &raw, &directory.join(label), inputs);
+                match observed {
+                    Ok(value) => row["readback"] = value,
+                    Err(error) => row["inspection_error"] = json!(error.to_string()),
+                }
+            }
+            snapshots.push(row);
+        }
+        let row = json!({"case":name,"snapshots":snapshots,
+            "candidate_case_result_exists":source.join("result.json").is_file()});
+        save_json(&directory.join("partial-result.json"), &row)?;
+        cases.push(row);
+    }
+    inputs.verify()?;
+    let result = json!({"schema":"trnm.generation-native-mutation-error-failure-inspection.v29.2",
+        "status":"MUTATION_ERROR_FAILURE_INSPECTION_RETAINED","cases":cases,
+        "native_calls":0,"candidate_qualification_pass":false,"candidate_result_missing":true,
+        "missing_raw_synthesized":false,"inspection_results_supplied_to_native":false,
+        "candidate_execution_had_already_completed":true,"all_initial_inputs_unchanged":true,
+        "production_activation":false,"whole_chain_native":false});
+    save_json(&output.join("result.json"), &result)?;
+    Ok(result)
+}
+
+impl NativeOwner<'_> {
+    fn mutation_error_prepare(
+        &mut self,
+        external: &External,
+        node: &mut Node,
+        runtime: &mut ClockRuntime,
+        cfg: &ConfigurationV2,
+        journal: Hash,
+        statement: &GenerationStatementV2,
+        case: &str,
+        directory: &Path,
+    ) -> AnyResult<Value> {
+        new_directory(directory)?;
+        let before = snapshot(&Connection::open(&self.database)?)?;
+        let durable_before = durable_state(&external.path)?;
+        let packet = make_request(journal, cfg, statement, &self.database)?;
+        let retained = packet.clone();
+        let mut output = [0xa5u8; 104];
+        self.audit.clear();
+        self.flow.lock().unwrap().clear();
+        let flags_before = self.current_flags()?;
+        let mut borrowed = TracedOwner {
+            inner: NodeGenerationOwnerV2::new(node, runtime)?,
+            calls: Vec::new(),
+        };
+        let mut bridge = NodeBridge {
+            owner: &mut borrowed,
+            directory: directory.to_path_buf(),
+            trace: None,
+            observations: Vec::new(),
+            errors: Vec::new(),
+            flow: self.flow.clone(),
+        };
+        let began = Instant::now();
+        let code = unsafe {
+            (self.library.prepare)(
+                self.owner,
+                packet.as_ptr(),
+                packet.len(),
+                output.as_mut_ptr(),
+                72,
+                (&mut bridge as *mut NodeBridge<'_, '_>).cast(),
+                node_callback,
+            )
+        };
+        let elapsed = began.elapsed();
+        let observations = std::mem::take(&mut bridge.observations);
+        let errors = std::mem::take(&mut bridge.errors);
+        drop(bridge);
+        let calls = std::mem::take(&mut borrowed.calls);
+        drop(borrowed);
+        let fenced = unsafe { (self.library.fenced)(self.owner) };
+        let unavailable = unsafe { (self.library.unavailable)(self.owner) };
+        fs::write(directory.join("input-before.raw"), &retained)?;
+        fs::write(directory.join("input-after.raw"), &packet)?;
+        fs::write(directory.join("output.raw"), output)?;
+        fs::write(directory.join("generation-before.raw"), before.raw())?;
+        save_json(
+            &directory.join("raw-return.json"),
+            &json!({"status":code,
+            "fenced":fenced,"unavailable":unavailable,"elapsed_ns":elapsed.as_nanos(),
+            "input_before":identity(&retained),"input_after":identity(&packet),
+            "output":identity(&output),"actual_node_calls":calls.len(),"audit_problem":self.audit.problem}),
+        )?;
+        save_json(
+            &directory.join("node.json"),
+            &json!({"calls":calls,"observations":observations,"errors":errors}),
+        )?;
+        let audit_rows = self.audit.retain(directory)?;
+        let physical = self.observed_physical()?;
+        self.physical_calls += physical.len();
+        let flags_after = self.current_flags()?;
+        self.retain_transcript(&physical, flags_before, flags_after)?;
+        let flow = self.flow.lock().unwrap().clone();
+        save_json(&directory.join("physical.json"), &json!(physical))?;
+        save_json(&directory.join("flow.json"), &json!(flow))?;
+        let after = snapshot(&Connection::open(&self.database)?)?;
+        let durable_after = durable_state(&external.path)?;
+        fs::write(directory.join("generation-after.raw"), after.raw())?;
+        save_json(&directory.join("witness-before.json"), &durable_before)?;
+        save_json(&directory.join("witness-after.json"), &durable_after)?;
+        save_json(
+            &directory.join("call.json"),
+            &json!({"status":code,"abi_high_word":code >> 32,
+            "input_unchanged":packet == retained,"output_suffix_unchanged":output[72..] == [0xa5;32],
+            "fenced":fenced,"unavailable":unavailable,"elapsed_ns":elapsed.as_nanos(),
+            "whole_output_unchanged":output == [0xa5;104],"complete_history_unchanged":before.raw() == after.raw(),
+            "durable_witness_row_unchanged":durable_before == durable_after,"actual_node_calls":calls.len(),
+            "caller_flags_before":flags_before,"caller_flags_after":flags_after,"native_physical_provider":true,
+            "host_physical_callback_functions":0}),
+        )?;
+
+        let saved = directory.join("generation-after.sqlite");
+        clone_generation(&self.database, &saved)?;
+        let final_v16 = self
+            .audit
+            .captures
+            .iter()
+            .rev()
+            .find(|cap| cap.event == 1011 && le64(&cap.state, 0) == 0);
+        let observed_cache = final_v16.and_then(|cap| {
+            if le64(&cap.state, 56) == 1 {
+                Some(cap.state[256..328].to_vec())
+            } else {
+                None
+            }
+        });
+        if let Some(raw) = &observed_cache {
+            self.last_authenticated = Some(point_from_wire(raw)?);
+        }
+        let checkpoint = self.checkpoint_observation(&directory.join("public-checkpoint"))?;
+        writer_released(&self.database)?;
+        let sqlite_descriptors = fixture_descriptors(&self.database)?;
+        let node_actions: Vec<_> = calls.iter().map(|row| row["action"].clone()).collect();
+        let answer = json!({"case":case,"candidate":true,"status":code,"abi_high_word":code >> 32,
+            "fenced":fenced,"unavailable":unavailable,"elapsed_ns":elapsed.as_nanos(),
+            "before_count":before.sequence,"after_count":after.sequence,
+            "input_unchanged":packet == retained,"output_guard_unchanged":output[72..] == [0xa5;32],
+            "whole_output_unchanged":output == [0xa5;104],"history_unchanged":before.raw() == after.raw(),
+            "witness_unchanged":durable_before == durable_after,"actual_node_actions":node_actions,
+            "actual_node_calls":calls.len(),"actual_node_errors":errors,
+            "witness_before":durable_before,"witness_after":durable_after,
+            "checkpoint":hex::encode(point_wire(checkpoint)),"physical_actions":physical.iter().map(|r|r["action"].clone()).collect::<Vec<_>>(),
+            "read_only_native_audit":true,"native_physical_provider":true,"host_physical_callback_functions":0,
+            "audit_events":audit_rows.iter().map(|r|r["event"].clone()).collect::<Vec<_>>(),
+            "authenticated_checkpoint_observed_in_this_call":observed_cache.is_some(),
+            "last_observed_authenticated_checkpoint":self.last_authenticated.map(|p|hex::encode(point_wire(p))),
+            "caller_flags_before":flags_before,"caller_flags_after":flags_after,
+            "writer_reacquired_with_zero_busy_timeout":true,"sqlite_descriptors_after":sqlite_descriptors,
+            "original_oracle_executed":false,"oracle_result_supplied_to_native":false});
+        save_json(&directory.join("result.json"), &answer)?;
+        require(
+            packet == retained
+                && output[72..] == [0xa5; 32]
+                && sqlite_descriptors.is_empty()
+                && flags_before == self.caller_flags
+                && flags_after == self.caller_flags,
+            "failure observation native input/guard/descriptor invariant",
+        )?;
+        if code != 0 {
+            require(
+                output == [0xa5; 104],
+                "failed prepare published a success result",
+            )?;
+        }
+        Ok(answer)
+    }
 }

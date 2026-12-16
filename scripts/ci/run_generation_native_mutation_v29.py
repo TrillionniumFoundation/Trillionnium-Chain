@@ -16,6 +16,12 @@ for entry in (ROOT, CI_ROOT):
     if str(entry) not in sys.path:
         sys.path.insert(0, str(entry))
 
+if __name__ == '__main__':
+    import hia_exact_ci_python as python_entry
+    if Path(python_entry.__file__).resolve(strict=True) != CI_ROOT / 'hia_exact_ci_python.py':
+        raise RuntimeError('The canonical Python entry came from another producer')
+    python_entry.reexec_canonical_python()
+
 import hia_exact_ci_inputs as inputs
 import run_generation_witness_request_v16 as original_lineage
 
@@ -24,7 +30,9 @@ inputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / 'hia_exac
                CI_ROOT / 'run_generation_witness_request_v16.py',
                'The actual CI admission modules came from another producer')
 CI_FILES = ('scripts/ci/run_generation_native_mutation_v29.py',
-            '.github/workflows/generation-native-mutation-v29.yml')
+            '.github/workflows/generation-native-mutation-v29.yml',
+            'scripts/ci/hia_exact_ci_python.py',
+            'scripts/ci/test_hia_exact_ci_python.py')
 
 
 def exact(actual, expected, reason):
@@ -83,6 +91,12 @@ def validate_receipt_rejections(gate, observed, original_root):
         ('factory_census', lambda x: x['factory_ownership_census'].update(unobserved_extra_call=1)),
         ('original_modified', lambda x: x['original_build'].update(original_implementation_modified=True)),
         ('inspection', lambda x: x['candidate_inspections']['direct'].update(status='FAKE_PASS')),
+        ('error_result', lambda x: x['errors']['selfhost'].update(status='FAKE_PASS')),
+        ('original_error_result', lambda x: x['errors']['original'].update(status='FAKE_PASS')),
+        ('error_inspection', lambda x: x['error_inspections']['direct'].update(status='FAKE_PASS')),
+        ('error_census', lambda x: x['error_census'].update(unobserved_extra_call=1)),
+        ('missing_native_errors', lambda x: x.update(native_mutation_error_cases_qualified=False)),
+        ('missing_original_error_differential', lambda x: x.update(original_error_differential_qualified=False)),
     )
     rejected = []
     for name, mutate in mutations:
@@ -137,6 +151,7 @@ def qualify(input_receipt, expected_head, output, original_root):
     result = {'schema': 'trnm.generation-native-mutation-public-ci.v29', 'status': 'FAIL',
               'expected_head': expected_head, 'native_mutation_domain_qualified': False,
               'native_signing_and_linux_io_qualified': False, 'factory_ownership_qualified': False,
+              'native_mutation_error_cases_qualified': False, 'original_error_differential_qualified': False,
               'old_results_reused': False, 'source_unchanged': False,
               **{flag: False for flag in module.FALSE_FLAGS}}
     before = lineage_before = original_before = None
@@ -186,6 +201,7 @@ def qualify(input_receipt, expected_head, output, original_root):
                       'A native input differs from the exact triggering commit')
                 exact(inputs.identity(path), expected, 'A native input changed after actual execution')
         result['validated_evidence'] = {'census': evidence['census'], 'factory_ownership_census': evidence['factory_ownership_census'],
+            'error_census': evidence['error_census'],
             'all_actual_native_objects_rechecked': evidence['all_actual_native_objects_rechecked'],
             'all_actual_provider_objects_rechecked': evidence['all_actual_provider_objects_rechecked'],
             'actual_native_and_original_process_order_verified': True,
@@ -194,6 +210,7 @@ def qualify(input_receipt, expected_head, output, original_root):
         inputs.load_inputs(input_receipt, ROOT, expected_head)
         result.update(status='PENDING_SOURCE_INTERVAL', actual_counts=observed['census'],
                       actual_factory_ownership_counts=observed['factory_ownership_census'],
+                      actual_error_counts=observed['error_census'],
                       native_images={name: value['image'] for name, value in observed['builds'].items()})
     except Exception as error:
         result.update(status='FAIL', failure=repr(error))
@@ -215,7 +232,8 @@ def qualify(input_receipt, expected_head, output, original_root):
                 (output / 'source-interval-failure.txt').write_text(traceback.format_exc())
         if result['status'] == 'PENDING_SOURCE_INTERVAL' and result['source_unchanged']:
             result.update(status='PASS', native_mutation_domain_qualified=True, native_signing_and_linux_io_qualified=True,
-                          factory_ownership_qualified=True)
+                          factory_ownership_qualified=True, native_mutation_error_cases_qualified=True,
+                          original_error_differential_qualified=True)
         inputs.save(output / 'result.json', result)
     return result
 
@@ -229,7 +247,9 @@ def main():
     args = parser.parse_args()
     result = qualify(args.inputs, args.expected_head, args.output, args.original_root)
     summary = {key: result[key] for key in ('status', 'expected_head', 'native_mutation_domain_qualified',
-                                         'native_signing_and_linux_io_qualified', 'factory_ownership_qualified')}
+                                         'native_signing_and_linux_io_qualified', 'factory_ownership_qualified',
+                                         'native_mutation_error_cases_qualified',
+                                         'original_error_differential_qualified')}
     if result['status'] != 'PASS':
         summary['failure'] = result.get('failure', result.get('source_interval_failure'))
     print(json.dumps(summary))

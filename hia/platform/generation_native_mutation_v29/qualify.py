@@ -21,6 +21,7 @@ TRUE_FLAGS = ('source_interval_unchanged', 'original_source_interval_unchanged',
     'all_native_calls_before_original', 'fresh_native_builds', 'fresh_original_build',
     'native_constructor_execution_qualified', 'native_mutation_execution_qualified',
     'original_node_mutation_differential_qualified', 'factory_ownership_qualified',
+    'native_mutation_error_cases_qualified', 'original_error_differential_qualified',
     'v24_signing_cache_integrated', 'direct_linux_physical_integrated')
 FALSE_FLAGS = ('oracle_result_supplied_to_native', 'old_native_images_reused',
     'old_original_libraries_reused', 'runtime_c_carrier', 'host_business_decision_proxy',
@@ -125,9 +126,29 @@ def native_build(backend, output, execute):
     return image, receipt
 
 
+def observe_errors(execute, argv, directory, expected_status, failures, label):
+    """Retain a failed process and continue to its independent physical inspection."""
+    try:
+        completed = execute(argv, timeout=180, check=False)
+        need(completed.returncode == 0, label + ' exited ' + str(completed.returncode))
+        observed = json.loads((directory / 'result.json').read_bytes())
+        need(observed['status'] == expected_status, label + ' did not complete its observed matrix')
+        return observed
+    except Exception as error:
+        failures.append(label + ': ' + repr(error))
+        retained = {'status': 'FAILED_PROCESS', 'error': repr(error), 'terminal_result': None}
+        try:
+            if (directory / 'result.json').is_file():
+                retained['terminal_result'] = json.loads((directory / 'result.json').read_bytes())
+        except Exception as terminal_error:
+            retained['terminal_read_error'] = repr(terminal_error)
+        return retained
+
+
 def qualify(original_root, output):
     from hia.platform.generation_native_mutation_v29.observations import (
         validate_observations, validate_factory_ownership)
+    from hia.platform.generation_native_mutation_v29.error_observations import validate_error_observations
     original_root, output = Path(original_root).resolve(strict=True), Path(output)
     need(output.is_absolute() and output.resolve() == output and not output.exists()
          and not output.is_relative_to(ROOT) and not output.is_relative_to(original_root),
@@ -138,6 +159,7 @@ def qualify(original_root, output):
     result = {'schema': 'trnm.generation-native-mutation-qualification.v29',
               'status': 'FAIL', 'source_root': str(ROOT), 'native': {},
               'candidate_inspections': {}, 'builds': {}, 'factory_ownership': {},
+              'errors': {}, 'error_inspections': {},
               **{flag: False for flag in (*TRUE_FLAGS, *FALSE_FLAGS)}}
     execute = Commands(output)
     before = original_before = None
@@ -186,6 +208,15 @@ def qualify(original_root, output):
             need(identity(image) == build_receipt['image_identity'], 'Executed candidate image changed')
         for backend in BACKENDS:
             image, build_receipt = builds[backend]
+            directory = output / (backend + '-errors')
+            result['errors'][backend] = observe_errors(execute,
+                [observer, '--faults-native', image, build_receipt['image_identity']['sha256'],
+                 inputs, directory], directory, 'NATIVE_MUTATION_ERRORS_PASS', failures,
+                backend + ' mutation errors')
+            need(identity(image) == build_receipt['image_identity'],
+                 'The native image changed during actual mutation error observations')
+        for backend in BACKENDS:
+            image, build_receipt = builds[backend]
             directory = output / (backend + '-factory-ownership')
             try:
                 completed = execute([observer, '--factory-ownership', image,
@@ -204,7 +235,7 @@ def qualify(original_root, output):
                                        if (directory / 'result.json').is_file() else None}
             need(identity(image) == build_receipt['image_identity'],
                  'The native image changed during actual factory ownership observations')
-        # Complete all candidates before either original API observation mode.
+        # Complete every native normal/error/ownership process before original APIs.
         result['all_native_calls_before_original'] = True
         try:
             original_call = execute([observer, '--original', inputs, output / 'original'], timeout=180, check=False)
@@ -214,6 +245,10 @@ def qualify(original_root, output):
         except Exception as error:
             failures.append('original: ' + repr(error))
             result['original'] = {'status': 'FAILED_PROCESS', 'error': repr(error)}
+        directory = output / 'original-errors'
+        result['errors']['original'] = observe_errors(execute,
+            [observer, '--faults-original', inputs, directory], directory,
+            'ORIGINAL_MUTATION_ERRORS_PASS', failures, 'original mutation errors')
         for backend in BACKENDS:
             if result['native'][backend]['status'] != 'NATIVE_NORMAL_PASS':
                 inspection = output / (backend + '-failure-inspection')
@@ -225,13 +260,25 @@ def qualify(original_root, output):
                               if (inspection / 'result.json').is_file() else None}
                 continue
             inspection = output / (backend + '-inspection')
-            execute([observer, '--inspect-candidate', inputs, output / backend, inspection], timeout=180)
-            result['candidate_inspections'][backend] = json.loads((inspection / 'result.json').read_bytes())
+            checked = execute([observer, '--inspect-candidate', inputs, output / backend, inspection],
+                              timeout=180, check=False)
+            if checked.returncode:
+                failures.append(backend + ' normal inspection exited ' + str(checked.returncode))
+            result['candidate_inspections'][backend] = (
+                json.loads((inspection / 'result.json').read_bytes())
+                if (inspection / 'result.json').is_file() else {'status': 'FAILED_PROCESS'})
+        for backend in BACKENDS:
+            inspection = output / (backend + '-error-inspection')
+            result['error_inspections'][backend] = observe_errors(execute,
+                [observer, '--inspect-errors', inputs, output / (backend + '-errors'), inspection],
+                inspection, 'MUTATION_ERROR_INSPECTION_PASS', failures,
+                backend + ' mutation error inspection')
         need(directory_identity(inputs) == input_identity, 'Common original/candidate inputs changed')
         result['common_input_identity'] = input_identity
         need(not failures, 'Fresh native mutation remains blocked: ' + '; '.join(failures))
         census = validate_observations(output, result)
         factory_census = validate_factory_ownership(output, result)
+        error_census = validate_error_observations(output, result)
         need(directory_identity(inputs) == input_identity, 'Common original/candidate inputs changed')
         need(identity(observer) == original_build['observer'], 'Actual original observer executable changed')
         need(qualification_sources() == before and original_snapshot(original_root) == original_before,
@@ -242,8 +289,10 @@ def qualify(original_root, output):
             native_constructor_execution_qualified=True, native_mutation_execution_qualified=True,
             original_node_mutation_differential_qualified=True,
             factory_ownership_qualified=True,
+            native_mutation_error_cases_qualified=True, original_error_differential_qualified=True,
             v24_signing_cache_integrated=True, direct_linux_physical_integrated=True,
             factory_ownership_census=factory_census,
+            error_census=error_census,
             census=census, sources={str(path): identity(path) for path in before},
             original_source=original_before)
     except BaseException as error:
@@ -276,4 +325,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     result = qualify(args.original_root, args.output)
     print(json.dumps({'status': result['status'], 'census': result['census'],
-                      'factory_ownership_census': result['factory_ownership_census']}, sort_keys=True))
+                      'factory_ownership_census': result['factory_ownership_census'],
+                      'error_census': result['error_census']}, sort_keys=True))

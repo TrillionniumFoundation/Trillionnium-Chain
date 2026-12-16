@@ -1405,7 +1405,7 @@
       "id": "platform/generation-native-mutation-v29",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Actual HIA persistent prepare and hot/cold Replay with unchanged SQLite coordinator semantics, same-image cached signing, typed native Linux transport, complete original Node differential, and four separately observed constructor ownership cases. Other fault, race, crash, cross-target, deadline-performance and production retirement gates remain open.",
+      "scope": "Actual HIA persistent prepare and hot/cold Replay with unchanged SQLite coordinator semantics, same-image cached signing, typed native Linux transport, complete original Node differential, four constructor ownership cases, and six observed constructor/transport/clock/transaction-head/uncertain-advance error cases. Complete fault, race, crash, cross-target, deadline-performance and production retirement gates remain open.",
       "sources": [
         "hia/platform/generation_native_mutation_v29/coordinator.hepta",
         "hia/platform/generation_native_mutation_v29/mutation_emitter.hepta",
@@ -1421,6 +1421,7 @@
         "hia/platform/generation_native_mutation_v29/build.py",
         "hia/platform/generation_native_mutation_v29/component-fragment.json",
         "hia/platform/generation_native_mutation_v29/emit_host.py",
+        "hia/platform/generation_native_mutation_v29/error_observations.py",
         "hia/platform/generation_native_mutation_v29/exports.json",
         "hia/platform/generation_native_mutation_v29/exports.map",
         "hia/platform/generation_native_mutation_v29/factory_linux_x64.S",

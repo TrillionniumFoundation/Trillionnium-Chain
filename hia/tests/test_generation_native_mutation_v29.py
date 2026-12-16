@@ -9,7 +9,7 @@ from hia.platform.generation_native_mutation_v29.readback import validate
 
 
 class GenerationNativeMutationV29(unittest.TestCase):
-    def test_native_prepare_replay_and_factory_ownership(self):
+    def test_native_prepare_replay_factory_ownership_and_observed_errors(self):
         original = Path(os.environ['TRNM_V29_ORIGINAL_ROOT']).resolve(strict=True)
         with tempfile.TemporaryDirectory(prefix='trnm-v29-native-') as temporary:
             gate = Path(temporary) / 'qualification'
@@ -20,6 +20,9 @@ class GenerationNativeMutationV29(unittest.TestCase):
             self.assertTrue(result['original_source_interval_unchanged'])
             self.assertTrue(result['all_native_calls_before_original'])
             self.assertTrue(result['factory_ownership_qualified'])
+            self.assertTrue(result['native_mutation_error_cases_qualified'])
+            self.assertTrue(result['original_error_differential_qualified'])
+            self.assertEqual(evidence['error_census'], result['error_census'])
             self.assertEqual(evidence['all_actual_native_objects_rechecked'], 66)
             self.assertEqual(evidence['all_actual_provider_objects_rechecked'], 6)
             self.assertEqual(evidence['new_native_calls_in_readback'], 0)
