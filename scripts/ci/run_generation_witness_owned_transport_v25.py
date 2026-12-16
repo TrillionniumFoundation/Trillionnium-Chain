@@ -12,6 +12,8 @@ import hia_exact_ci_inputs as inputs
 import run_generation_witness_request_v16 as original_lineage
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 CI_FILES = ('scripts/ci/run_generation_witness_owned_transport_v25.py',
             '.github/workflows/generation-witness-owned-transport-v25.yml')
 
