@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Qualify the cached native signing, typed transport and Linux I/O composition at the immutable triggering source."""
 import argparse
+from contextlib import contextmanager
 import copy
 import importlib
 import json
+import os
 from pathlib import Path
 import sys
 import traceback
@@ -21,6 +23,30 @@ CI_FILES = ('scripts/ci/run_generation_witness_native_stack_v27.py',
 def exact(actual, expected, reason):
     inputs.require(json.dumps(actual, sort_keys=True, allow_nan=False) ==
                    json.dumps(expected, sort_keys=True, allow_nan=False), reason)
+
+
+@contextmanager
+def reader_environment(prepared, env):
+    names = ('HIA_TOOLCHAIN_ROOT', 'HIA_NATIVE_COMPILER', 'HIA_NATIVE_COMPILER_SHA256')
+    scoped = {name: env[name] for name in names}
+    inputs.require(Path(scoped['HIA_TOOLCHAIN_ROOT']).resolve(strict=True) ==
+                   Path(prepared['hepta']).resolve(strict=True),
+                   'The parent reader toolchain differs from the prepared input')
+    inputs.require(Path(scoped['HIA_NATIVE_COMPILER']).resolve(strict=True) ==
+                   Path(prepared['compiler']['executable']).resolve(strict=True)
+                   and scoped['HIA_NATIVE_COMPILER_SHA256'] == inputs.COMPILER,
+                   'The parent reader compiler differs from the prepared input')
+    previous = {name: os.environ.get(name) for name in names}
+    try:
+        for name, value in scoped.items():
+            os.environ[name] = value
+        yield
+    finally:
+        for name, value in previous.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
 
 
 def validate_observation(gate, observed, original_root):
@@ -133,7 +159,8 @@ def qualify(input_receipt, expected_head, output, original_root):
         inputs.require(process.returncode == 0 and observed is not None,
                        'Fresh cached signing and direct Linux typed transport failed: ' +
                        str(observed.get('error') if observed else 'no terminal qualification receipt'))
-        evidence = validate_observation(gate, observed, original_root)
+        with reader_environment(prepared, env):
+            evidence = validate_observation(gate, observed, original_root)
         source_map = dict(before['sources'])
         source_map.update({name: {key: value[key] for key in ('bytes', 'sha256')}
                            for name, value in lineage_before['formal_inputs'].items()})
@@ -151,7 +178,8 @@ def qualify(input_receipt, expected_head, output, original_root):
             'all_actual_native_objects_rechecked': evidence['all_actual_native_objects_rechecked'],
             'actual_native_and_original_process_order_verified': True,
             'new_native_calls_in_readback': 0}
-        result['reader_rejections'] = validate_receipt_rejections(gate, observed, original_root)
+        with reader_environment(prepared, env):
+            result['reader_rejections'] = validate_receipt_rejections(gate, observed, original_root)
         exact(observed['original_source'], original_before, 'The actual original source domain differs')
         inputs.load_inputs(input_receipt, ROOT, expected_head)
         result.update(status='PENDING_SOURCE_INTERVAL', actual_counts=observed['census'],
