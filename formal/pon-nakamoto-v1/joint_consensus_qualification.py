@@ -24,6 +24,7 @@ from fixed_probability_contract import ContractError, audit_contract
 
 SCHEMA = "trnm-joint-consensus-qualification-v1"
 MANIFEST = "config/pon/joint-consensus-qualification-v1.json"
+CURRENT_MANIFEST = "config/pon/joint-consensus-current-source-v1.json"
 COST_CONTRACT = "formal/pon-nakamoto-v1/fixed_probability_contract_v1.json"
 DEVNET = "config/pon/devnet-v1.json"
 MAX_JSON_BYTES = 262144
@@ -36,6 +37,12 @@ REVIEWED_NATIVE_COMMIT = "2d9baf313e54e49a4507c5057578e89ddbe7a1b6"
 # REVIEWED_NATIVE_COMMIT remains the historical anchor. This independent literal
 # binds the current 23-path map; changing it still requires code review.
 REVIEWED_SOURCE_MAP_SHA256 = "f923c702372be072b3016ed10edbc766b6f0e1969430848767eefff003ab716e"
+# Explicit additive selection. Neither the frozen contract nor its anchor changes.
+# These independent literals require review; no map is generated during inspection.
+CURRENT_BASE_MANIFEST_SHA256 = "abe5c09b3db2ef60ea6b23a7adfc92d492d41a15c83a71eb6c6c13c87567d3f5"
+CURRENT_REVIEWED_SOURCE_MAP_SHA256 = "96a09b2952e2b7a206916dc5e367aa1e678369ff401a89798fcdee64a11dee02"
+# Review context only: the reader does not verify repository ancestry or a build.
+CURRENT_SOURCE_REVIEW_COMMIT = "38d70ae2c253fcc42db52f05d316fb16ab99b3b6"
 
 # Deliberately a named scope, not a claim to cover every dependency or entrypoint.
 # Omission/addition requires code review; no CLI automatically repins a source.
@@ -308,7 +315,7 @@ def check_development_claims(blobs: dict[str, bytes]) -> None:
             "ACTUAL_ACTIVE_IMPLEMENTATION")
 
 
-def inspect(root: Path = ROOT) -> dict:
+def inspect(root: Path = ROOT, *, current_source: bool = False) -> dict:
     """Check the current listed source and return an explicitly unqualified report.
 
     Hashes identify the bytes that were read. They do not authenticate an owner,
@@ -320,7 +327,15 @@ def inspect(root: Path = ROOT) -> dict:
         require(root.resolve(strict=True) == root and root.is_dir(), "ROOT_ALIAS")
     except (OSError, RuntimeError) as error:
         raise QualificationError("ROOT_UNAVAILABLE") from error
-    raw = read_source(root, MANIFEST, MAX_JSON_BYTES)
+    manifest = CURRENT_MANIFEST if current_source else MANIFEST
+    source_map_sha256 = (CURRENT_REVIEWED_SOURCE_MAP_SHA256 if current_source
+                         else REVIEWED_SOURCE_MAP_SHA256)
+    frozen_raw = None
+    if current_source:
+        frozen_raw = read_source(root, MANIFEST, MAX_JSON_BYTES)
+        require(hashlib.sha256(frozen_raw).hexdigest() == CURRENT_BASE_MANIFEST_SHA256,
+                "CURRENT_BASE_CONTRACT")
+    raw = read_source(root, manifest, MAX_JSON_BYTES)
     data = strict_json(raw)
     fields(data, {"schema", "qualification", "reviewed_native_source_commit",
                   "source_binding_scope", "source_sha256", "parameters",
@@ -342,7 +357,7 @@ def inspect(root: Path = ROOT) -> dict:
         require(type(pins[path]) is str and re.fullmatch(r"[0-9a-f]{64}", pins[path]) is not None,
                 "SOURCE_DIGEST_FORMAT:" + path)
     require(hashlib.sha256(canonical(pins).encode("utf-8")).hexdigest()
-            == REVIEWED_SOURCE_MAP_SHA256, "REVIEWED_SOURCE_MAP")
+            == source_map_sha256, "REVIEWED_SOURCE_MAP")
     observed = {}
     blobs = {}
     for path in SOURCE_PATHS:
@@ -381,15 +396,18 @@ def inspect(root: Path = ROOT) -> dict:
     for path in SOURCE_PATHS:
         require(hashlib.sha256(read_source(root, path)).hexdigest() == observed[path],
                 "SOURCE_CHANGED_DURING_INSPECTION:" + path)
-    require(read_source(root, MANIFEST, MAX_JSON_BYTES) == raw, "CONTRACT_CHANGED_DURING_INSPECTION")
+    require(read_source(root, manifest, MAX_JSON_BYTES) == raw, "CONTRACT_CHANGED_DURING_INSPECTION")
+    if current_source:
+        require(read_source(root, MANIFEST, MAX_JSON_BYTES) == frozen_raw,
+                "CURRENT_BASE_CHANGED_DURING_INSPECTION")
 
-    return {
+    report = {
         "schema": "trnm-joint-consensus-qualification-report-v1",
         "contract_validation": "PASS",
         "qualification": "HOLD_NO_GO",
         "contract_sha256": hashlib.sha256(raw).hexdigest(),
         "reviewed_native_source_commit": REVIEWED_NATIVE_COMMIT,
-        "reviewed_source_map_sha256": REVIEWED_SOURCE_MAP_SHA256,
+        "reviewed_source_map_sha256": source_map_sha256,
         "source_binding_scope": data["source_binding_scope"],
         "source_sha256": observed,
         "source_files_checked": len(observed),
@@ -419,17 +437,27 @@ def inspect(root: Path = ROOT) -> dict:
         "finalized": False,
         "execution_authority": False,
     }
+    if current_source:
+        report.update({
+            "source_selection": "explicit-current-source-v1",
+            "selected_manifest": CURRENT_MANIFEST,
+            "frozen_base_contract_sha256": CURRENT_BASE_MANIFEST_SHA256,
+            "current_source_review_commit": CURRENT_SOURCE_REVIEW_COMMIT,
+        })
+    return report
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--current-source", action="store_true",
+                        help="explicitly select the reviewed current source map; qualification remains HOLD")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--check", action="store_true", help="check research contract consistency only")
     action.add_argument("--require-qualified", action="store_true", help="V1 must refuse qualification")
     args = parser.parse_args(argv)
     try:
-        result = inspect(args.root)
+        result = inspect(args.root, current_source=args.current_source)
     except (QualificationError, OSError) as error:
         print(json.dumps({"contract_validation": "FAIL", "qualification": "HOLD_NO_GO",
                           "error": str(error), "production_activation": False}, sort_keys=True))

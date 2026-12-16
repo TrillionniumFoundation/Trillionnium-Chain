@@ -3,12 +3,14 @@
 These controls alter local declarative inputs only. They do not generate
 packets, mine forks, run a network, reproduce an exploit, or estimate risk.
 """
+import argparse
 from contextlib import redirect_stdout
 from copy import deepcopy
 import hashlib
 import io
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
@@ -16,12 +18,22 @@ import joint_consensus_qualification as q
 
 
 class JointQualificationTests(unittest.TestCase):
+    # The test runner must opt in explicitly, just like the production reader.
+    current_source = False
+
+    def inspect(self, root):
+        return q.inspect(root, current_source=self.current_source)
+
+    def cli(self, argv):
+        return q.main((["--current-source"] if self.current_source else []) + argv)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="joint-qualification-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.original = json.loads((q.ROOT / q.MANIFEST).read_text())
-        paths = set(q.SOURCE_PATHS) | {q.MANIFEST}
+        self.manifest = q.CURRENT_MANIFEST if self.current_source else q.MANIFEST
+        self.original = json.loads((q.ROOT / self.manifest).read_text())
+        paths = set(q.SOURCE_PATHS) | {q.MANIFEST, q.CURRENT_MANIFEST}
         paths.update(path for path, _ in q.OBLIGATIONS.values())
         for name in paths:
             target = self.root / name
@@ -29,15 +41,15 @@ class JointQualificationTests(unittest.TestCase):
             target.write_bytes((q.ROOT / name).read_bytes())
 
     def write(self, data):
-        (self.root / q.MANIFEST).write_text(json.dumps(data))
+        (self.root / self.manifest).write_text(json.dumps(data))
 
     def reject(self, data, code):
         self.write(data)
         with self.assertRaisesRegex(q.QualificationError, code):
-            q.inspect(self.root)
+            self.inspect(self.root)
 
     def test_current_contract_keeps_all_actual_probabilities_unknown(self):
-        report = q.inspect(self.root)
+        report = self.inspect(self.root)
         self.assertEqual(report["contract_validation"], "PASS")
         self.assertEqual(report["qualification"], "HOLD_NO_GO")
         self.assertEqual(report["source_files_checked"], 23)
@@ -65,7 +77,7 @@ class JointQualificationTests(unittest.TestCase):
                 self.reject(data, "REVIEWED_SOURCE")
 
     def test_both_owner_implementations_and_work_relation_are_bound(self):
-        pins = q.inspect(self.root)["source_sha256"]
+        pins = self.inspect(self.root)["source_sha256"]
         for path in (
             "trillionnium/crates/trnm-pon-node/src/consensus.rs",
             "trillionnium/crates/trnm-pon-node/src/store.rs",
@@ -126,7 +138,7 @@ class JointQualificationTests(unittest.TestCase):
         self.reject(data, "UNPROVED_PROPERTY")
 
     def test_six_successors_exclude_inclusion_work(self):
-        semantics = q.inspect(self.root)["native_semantics"]
+        semantics = self.inspect(self.root)["native_semantics"]
         self.assertEqual(semantics["confirmation_depth_counts"], "successors-excluding-inclusion-block")
         self.assertEqual(semantics["confirmation_work_counts"], "tip-chainwork-minus-inclusion-chainwork")
         self.assertEqual(semantics["confirmation_work_threshold_basis"], "included-block-required-work")
@@ -196,7 +208,7 @@ class JointQualificationTests(unittest.TestCase):
             original = source.read_bytes()
             source.write_bytes(original + b"\n// changed source\n")
             with self.assertRaisesRegex(q.QualificationError, "SOURCE_DIGEST_MISMATCH"):
-                q.inspect(self.root)
+                self.inspect(self.root)
             source.write_bytes(original)
 
     def test_missing_owner_pin_or_extra_source_pin_is_refused(self):
@@ -214,7 +226,7 @@ class JointQualificationTests(unittest.TestCase):
         self.write(self.original)
         (self.root / q.DEVNET).unlink()
         with self.assertRaises(q.QualificationError):
-            q.inspect(self.root)
+            self.inspect(self.root)
 
     def test_repinning_changed_development_threshold_still_fails(self):
         path = self.root / q.DEVNET
@@ -289,7 +301,7 @@ class JointQualificationTests(unittest.TestCase):
         path = self.root / self.original["obligations"]["dynamic-participation"]["contract"]
         path.unlink()
         with self.assertRaises(q.QualificationError):
-            q.inspect(self.root)
+            self.inspect(self.root)
 
     def test_bound_scope_is_not_full_binary_closure(self):
         data = deepcopy(self.original)
@@ -298,20 +310,93 @@ class JointQualificationTests(unittest.TestCase):
 
     def test_cli_has_distinct_check_and_qualification_exit_codes(self):
         with redirect_stdout(io.StringIO()) as output:
-            code = q.main(["--root", str(self.root), "--check"])
+            code = self.cli(["--root", str(self.root), "--check"])
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(output.getvalue())["qualification"], "HOLD_NO_GO")
         with redirect_stdout(io.StringIO()) as output:
-            code = q.main(["--root", str(self.root), "--require-qualified"])
+            code = self.cli(["--root", str(self.root), "--require-qualified"])
         self.assertEqual(code, 3)
         self.assertEqual(json.loads(output.getvalue())["qualification_request"],
                          "REFUSED_UNPROVED_JOINT_CONSENSUS")
-        (self.root / q.MANIFEST).write_bytes(b'{}')
+        (self.root / self.manifest).write_bytes(b'{}')
         with redirect_stdout(io.StringIO()) as output:
-            code = q.main(["--root", str(self.root), "--check"])
+            code = self.cli(["--root", str(self.root), "--check"])
         self.assertEqual(code, 2)
         self.assertEqual(json.loads(output.getvalue())["contract_validation"], "FAIL")
 
 
+class SourceSelectionTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="joint-source-selection-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        paths = set(q.SOURCE_PATHS) | {q.MANIFEST, q.CURRENT_MANIFEST}
+        paths.update(path for path, _ in q.OBLIGATIONS.values())
+        for path in paths:
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((q.ROOT / path).read_bytes())
+
+    def test_both_maps_keep_independent_reviewed_identities(self):
+        frozen_bytes = (self.root / q.MANIFEST).read_bytes()
+        frozen = json.loads(frozen_bytes)
+        current = json.loads((self.root / q.CURRENT_MANIFEST).read_bytes())
+        self.assertEqual(hashlib.sha256(frozen_bytes).hexdigest(),
+                         "abe5c09b3db2ef60ea6b23a7adfc92d492d41a15c83a71eb6c6c13c87567d3f5")
+        self.assertEqual(q.REVIEWED_SOURCE_MAP_SHA256,
+                         "f923c702372be072b3016ed10edbc766b6f0e1969430848767eefff003ab716e")
+        self.assertEqual(q.CURRENT_REVIEWED_SOURCE_MAP_SHA256,
+                         "96a09b2952e2b7a206916dc5e367aa1e678369ff401a89798fcdee64a11dee02")
+        changes = {path for path in frozen["source_sha256"]
+                   if frozen["source_sha256"][path] != current["source_sha256"][path]}
+        self.assertEqual(changes, {"trillionnium/crates/trnm-pon-node/Cargo.toml"})
+        current["source_sha256"] = frozen["source_sha256"]
+        self.assertEqual(current, frozen)
+
+    def test_default_mode_retains_the_frozen_source_refusal(self):
+        with redirect_stdout(io.StringIO()) as output:
+            code = q.main(["--root", str(self.root), "--check"])
+        self.assertEqual(code, 2)
+        self.assertEqual(json.loads(output.getvalue()), {
+            "contract_validation": "FAIL",
+            "error": "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/Cargo.toml",
+            "production_activation": False,
+            "qualification": "HOLD_NO_GO",
+        })
+
+    def test_current_mode_keeps_explicit_identity_and_qualification_refusal(self):
+        report = q.inspect(self.root, current_source=True)
+        self.assertEqual(report["source_selection"], "explicit-current-source-v1")
+        self.assertEqual(report["selected_manifest"], q.CURRENT_MANIFEST)
+        self.assertEqual(report["reviewed_source_map_sha256"],
+                         "96a09b2952e2b7a206916dc5e367aa1e678369ff401a89798fcdee64a11dee02")
+        self.assertEqual(report["frozen_base_contract_sha256"],
+                         "abe5c09b3db2ef60ea6b23a7adfc92d492d41a15c83a71eb6c6c13c87567d3f5")
+        with redirect_stdout(io.StringIO()) as output:
+            code = q.main(["--root", str(self.root), "--current-source", "--require-qualified"])
+        self.assertEqual(code, 3)
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["qualification_request"], "REFUSED_UNPROVED_JOINT_CONSENSUS")
+        self.assertEqual(result["qualification"], "HOLD_NO_GO")
+        self.assertIs(result["production_activation"], False)
+
+    def test_current_mode_preserves_frozen_manifest_bytes(self):
+        path = self.root / q.MANIFEST
+        path.write_bytes(path.read_bytes() + b"\n")
+        with self.assertRaisesRegex(q.QualificationError, "CURRENT_BASE_CONTRACT"):
+            q.inspect(self.root, current_source=True)
+
+    def test_missing_selected_manifest_has_no_fallback(self):
+        (self.root / q.CURRENT_MANIFEST).unlink()
+        with self.assertRaises(q.QualificationError):
+            q.inspect(self.root, current_source=True)
+        with self.assertRaisesRegex(q.QualificationError, "SOURCE_DIGEST_MISMATCH"):
+            q.inspect(self.root)
+
+
 if __name__ == "__main__":
-    unittest.main()
+    selection = argparse.ArgumentParser(add_help=False)
+    selection.add_argument("--current-source", action="store_true")
+    args, remaining = selection.parse_known_args()
+    JointQualificationTests.current_source = args.current_source
+    unittest.main(argv=[sys.argv[0], *remaining])

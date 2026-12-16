@@ -1098,6 +1098,7 @@ NATIVE_V2_EXPECTED = {
 # Explicit selected-source coverage for the V6 settlement / joint DAA composition.
 # These byte records do not qualify incentives, consensus, resources or production.
 ECONOMICS_INTEGRATION_REQUIRED_PATHS = frozenset((
+    "config/pon/joint-consensus-current-source-v1.json",
     "config/pon/joint-consensus-qualification-v1.json",
     "docs/development/INCENTIVE_LIABILITY_BOUNDARIES_20261112.md",
     "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md",
