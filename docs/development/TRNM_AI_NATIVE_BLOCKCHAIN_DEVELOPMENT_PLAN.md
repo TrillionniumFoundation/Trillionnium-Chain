@@ -19842,3 +19842,15 @@ Independent mathematical/source review corrected the initial single-chain space 
 有限参考实际输出48项（修正/未修正各24项），所有24项修正风险≤1/20；10项未修正例超过该值。这是所选模型的算术计数，不是真实网络失败率。独立实现未import或执行原DP，直接枚举horizon=8的12项×256完整序列=3,072路径，精确首次越界、各深度期望和有界停止期望一致，真实exit0/0.427823875秒。其余36项较长horizon未在独立枚举中重算。程序SHA256为 `21cf5fcc229c6dd3250457a9ffb1331a77c3c1025c9244fa36efceb75a8872b2`，完整fixture SHA256为 `fe9729298ca689283a39fd5920c8ad62f00dbafee5ffcdeb5f39c2e24a64b154`。
 
 原始研究、独立复核和后续合并规格保留各自身份。真实outcome owner、污染界校准、模型收益、G1–G5、13项联合义务、18项null、lifetime bound空值、HOLD_NO_GO、完整模型DA及所有生产门保持未闭合；这组文件不调用项目、模型、网络或错误输入。本次仅追加本节并更新本文件对应active文档pin，原计划前缀和其他pins不变。
+
+## 2026-12-16 固定真实 SmolLM2 的 Transformers 5.27.1 普通兼容性观察
+
+在 `6d1e4af43e6dab395050659dc863102d8f4d7641` 固定项目源码下，以独立研究目录复用已完整核对的 50 项依赖及 pip 25.1.1 环境，完成真实 `HuggingFaceTB/SmolLM2-135M-Instruct` 的一次 CPU F32 eager 前向。公开材料固定 revision 为 `12fd25f77366fa6b3b4b768ec3050bf629380bac`；独立获取作业 `1a2802c7875-10ced-2204a` 读取并检查全部 7 文件、271,177,292 字节，模型文件为 269,060,552 字节，SHA256 `5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c`。已完成材料获取与独立前向作业均有实际 exit 0 和完整持久输出。
+
+前向作业 `1a28036e66f-10ced-220a6` 绑定 12 项输入和完整 21 项环境变量，以 `-I -B`、Torch `2.9.1+cpu`、Transformers `5.27.1`、显式 `use_kernels=False` 运行。272 个 BF16 源参数张量对应 134,515,008 个唯一参数；远端逐张量核对加载后的完整 F32 字节，并在前向后再次比较所有参数。加载信息的 missing、unexpected、mismatched、error 四项均为空，原始 set/list 类型同时保存。完整 F32 索引的既有 family 根仍为 `c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c`。固定输入 `[1,3,4,2]`、显式布尔 mask 和 position ids 得到 `[1,4,49152]` 的 196,608 个有限 logits；实际调用一次 forward、零训练步骤。新版默认 RoPE 表示经独立投影保留既定几何，旧架构守卫保持原样。
+
+完整观察原件 `smollm5271-ordinary-originals-v1.tar.xz` 为 2,109,008 字节，SHA256 `640690ced3d97a6bd8071af434bd13661223c3c23104a0a7076b1bf2fdd76cd4`。33 项原始载荷为 14,134,849 字节；加上 11,482 字节导出 manifest，共 34 个普通文件、14,146,331 字节逻辑内容。两套独立标准库 reader 均实际 exit 0，完整读取每个成员，独立推导 272 项形状、核对完整索引根、手工解析全部 logits/输入以及 21,188 项环境映射。两份读回 SHA256 分别为 `f40fcbeabca75fe9f7aad1e636bfaebbd047450fbbb7c41c35b6c157e70771ae`、`af9be4299120ce97f5bfee150705100c7fb872eb898fc2e655cc324c4516bc73`。归档不含完整权重或完整 venv；本地读回验证的是实际导出的字节、索引和远端读取记录。环境前后映射逐字节一致，且与此前固定 50 依赖环境原件相同。
+
+本次关闭固定真实权重在该普通环境中的加载与单次前向兼容性缺口。该结果不替代正式 runtime snapshot、原 `-I -S -B` 冷准入、sealed 输入、模型 owner 或采用资格；4 个普通 tokenizer 样本不证明完整行为等价，既有字节/索引根不证明跨版本浮点行为或模型收益。1 CPU、4 GiB、swap 0 下 cgroup 峰值 2,900,434,944 字节、无 OOM；总观察 14.471604264923371 秒包含检查、加载、前向及结果保存，既不是 token 吞吐量，也不是版本性能对照。原 4.57.3 资格、依赖锁、运行时和守卫均未修改；G1–G5、13 项联合共识义务、18 项未知参数、9 个整体门、HOLD_NO_GO 和生产开关保持原状态。后续新版本资格必须单独绑定自身源码、环境及真实完整模型回路，不继承本次普通路径的有限 PASS。
+
+复核入口：[SMOLLM2_135M_TRANSFORMERS_5271_ACTUAL_RESULT_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-c2ade365a7ec819184e8952baef0c84d_8da960a3c0b48191a74898256d846263&account_id=personal)。
