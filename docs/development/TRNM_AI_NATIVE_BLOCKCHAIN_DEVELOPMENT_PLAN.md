@@ -18008,3 +18008,28 @@ and required CI remain separate gates. Sustained funded custody, cross-version
 capacity ownership, public discovery, Hepta CURRENT/FinalUse, whole-chain PQ,
 PoN work security, model efficacy and production acceptance remain open under
 their original contracts.
+
+The first exact-commit workspace validation of
+`235535f8f678e980fe32929b078c8e6b901767f6` passed the full tracked-source
+identity read, then strict workspace/all-targets Clippy exited 101. Its three
+`dead_code` diagnostics concern `HeadInputMetadata`, `HeadPairMetadata` and
+`AdmittedHeadPair::metadata` in the shared Hepta head helper as included by
+the private `hepta_cell_head_replay` example module. Both that wrapper and the
+helper are byte-identical to the fed base. The native-phase worker executed
+zero selected native tests and zero source-regression tests; the earlier
+seven-test component observation remains separate. Preserve the original
+commit, command, raw stdout/stderr and failure record in the
+[lossless Clippy observation](../../evidence/cell-custody-repair-resources-20261215-9e03/committed-235-workspace-clippy-failure.json).
+This was a completed source-lint failure, with no resource-stop reason.
+
+Make the replay wrapper's shared module public, matching the existing
+target, owned-target and process example wrappers. This changes no computation,
+input/output encoding or owner permission, adds no unused computation and
+does not suppress warnings. A separate SQLite boundary warning records that
+the original `RUSTC` path resolved through a relocated-toolchain symlink;
+future workers must use the canonical real compiler and rustdoc paths without
+weakening that boundary. A corrected candidate needs a new fixed commit,
+strict example and workspace Clippy, the original source controls and its own
+seven-test normal observation. Changing machines or this documentation does
+not turn the preserved 235 failure into a pass. The finite PQ source rosters,
+acceptance conditions and HOLD/false/null fields retain their original scope.
