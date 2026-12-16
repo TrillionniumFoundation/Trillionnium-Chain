@@ -18033,3 +18033,31 @@ strict example and workspace Clippy, the original source controls and its own
 seven-test normal observation. Changing machines or this documentation does
 not turn the preserved 235 failure into a pass. The finite PQ source rosters,
 acceptance conditions and HOLD/false/null fields retain their original scope.
+
+
+The next exact candidate, `6fbf80d8537449aaa7a4b1d4daa9763455fc2e12`,
+was imported into a complete, independently checked ai395 worktree. Its
+original source phase passed all 58 retained source-integrity tests and
+verified 46,105 tracked files / 4,069,936,397 bytes before and after the run.
+The separate native phase passed the corrected replay-example strict Clippy,
+then workspace/all-targets Clippy completed with exit 101: `replay_pair` is
+unused through the still-private `hepta_head_grade` shared module. That grade
+wrapper and shared helper are unchanged from the fed base. Native tests were
+not started; this does not invalidate the separately recorded source result
+or turn the full workspace gate into a pass. Preserve the exact 6fb commit,
+command, raw streams, complete worker result and durable job observation in
+the [second lossless Clippy observation](../../evidence/cell-custody-repair-resources-20261215-9e03/committed-6fb-workspace-clippy-failure.json).
+
+Make the grade wrapper's shared module public, matching the other four head
+example wrappers. The correction changes no computation, input/output schema,
+owner permission or test assertion and adds no warning suppression. The
+separate SQLite boundary warning now records a missing canonical toolchain
+`lib` loader directory when invoking Cargo directly. A later worker must
+supply that existing real directory in its process environment and let the
+unchanged boundary validate Cargo's actual derived loader set. This is an
+environment correction, not evidence that SQLite I/O is qualified. Preserve
+both failed native-phase observations and all previous source identities.
+A new fixed commit still needs its own original full-source controls, strict
+workspace Clippy and seven ordinary native observations. Frozen source inputs,
+finite PQ rosters, checker bodies, acceptance conditions and all HOLD/false/null
+qualification fields remain unchanged.
