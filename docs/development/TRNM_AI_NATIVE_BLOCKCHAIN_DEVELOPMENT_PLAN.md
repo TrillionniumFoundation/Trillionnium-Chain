@@ -1,3 +1,23 @@
+## 2026-12-16：V39 HIA inventory 路径域的真实修正
+
+独立提交 633148bea64b813070de307facc1ba2b11aee10f 已实际通过
+M12 与 Node 的原生 feature 编译（--lib --no-run），并完成全新的
+inputs.v5、原 Rust 1.95 / 162 registry / E3 固定点与 OpenSSL 3.5.9
+构建和签验 smoke。正式四 contexts 的首轮在进入任何业务测试之前，
+被原 hia.tools.check_migration 拒绝：Escaping migration source/test path。
+完整原失败与源码/原生编译收据保留，不将该轮记作业务资格成功。
+
+原因是 V39 foundation 的 HIA inventory tests 列表误收了 4 个 scripts/ci
+文件和 2 个 trillionnium Rust 测试文件；原 schema 只接受 hia/ 路径。
+本次只将这 6 条非 HIA 引用移出该 inventory 字段，保留全部 15 个 HIA
+支撑/控制输入、42 个 additive foundations 与原 HIA 源集合。6 份真实
+CI/Rust 文件、完整 selectors、CI_FILES、Cargo features 与 source_snapshot
+准入均原字节保留。未改原 checker，也未移除或跳过任何实际测试。
+
+新 immutable head 必须重新准备其 inputs.v5、固定 PQ provider 并执行
+完整四 contexts。原 Rust retirement、重型 funded 操作、全链原生与整个
+Node 原生仍未由本次 metadata 修正宣称闭合。
+
 ## 2026-12-16：V39 实际 Rust 编译的事务钩子接口修正
 
 42fa82ce7ff17af360478dd1969204e17344d323 首次真实编译保留为 FAIL：
