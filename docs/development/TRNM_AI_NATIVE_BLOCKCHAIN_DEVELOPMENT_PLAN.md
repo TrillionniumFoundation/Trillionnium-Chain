@@ -1,3 +1,49 @@
+## 2026-12-16：V33 本地变更进入实际 M12 与 Node 原生调用
+
+V33 将原公开方法 `bind_job`、`fail` 与 `cancel` 的事务阶段、恢复栅栏、
+错误选择和 journal 写入迁入 HIA，通过独立显式 feature
+`hia-generation-local-mutation-native` 接入 M12，并由 Node 转发。同步边界借用调用者
+现有的 SQLite connection；HIA 决定操作顺序，边界执行指定操作并保留实际原错误对象。
+三条方法不调用 clock、funding 或 claim owner；载体拒绝这些 action code。已有 COMMIT
+观察、提交后读回错误及原 rollback 顺序保持独立。
+
+本次实际开发资格分别使用 Direct 与 Selfhost，且分别执行 local-only 和与 V32 prepare
+组合的两种 feature 配置。每个配置均编译并运行自己的 M12 与 Node 测试二进制：
+
+| 原生配置 | 实际 M12 | 实际 Node | 附加检查 |
+| --- | --- | --- | --- |
+| Direct local-only | 37 通过 | 38 通过；原 4 项 funded heavy 保持 ignored | 全 workspace/all-targets strict Clippy、21 项原 PQ provider 测试、实际静态库与最终 ELF 读回均通过 |
+| Direct prepare + local mutation | 45 通过 | 42 通过；原 4 项 funded heavy 保持 ignored | 同上 |
+| Selfhost local-only | 37 通过 | 38 通过；原 4 项 funded heavy 保持 ignored | 同上 |
+| Selfhost prepare + local mutation | 45 通过 | 42 通过；原 4 项 funded heavy 保持 ignored | 同上 |
+
+四个配置的实际 Cargo 静态库均经独立 object normalization、archive member、完整 linked
+text 与 relocation 检查；每个配置均将原 58 个方法案例与实际 native entry 进行
+28,182 次调用比较，完整结果一致。案例包含 24 个成功结果、34 个精确无效结果与
+1,048,577 字节 UTF-8 job identifier。完整源码、独立 reader 与 162 个 registry 包的执行
+前后区间均一致。相关测试覆盖完整 4,096 records / 8,192 operations 域、冷重开、
+held writer、提交后错误、rollback 和 malformed-history 优先级。开发资格属于其冻结源码
+及实际执行 ELF；新发布 commit 和公共六配置工作流使用各自新的源码身份与产物。
+
+本增量保留已经发布的 V34 两个组件及全部 inventory 条目，新增一个 V33 组件后注册数为
+735，additional foundations 为 41。29-member Cargo workspace、主锁与所有依赖版本保持
+不变；只有三个已审查的 feature 声明加入图。旧共享
+`scripts/ci/hia_exact_ci_inputs.py` 保持其原 SHA-256
+`6258dfafe4cb04eff073b6bf374a34d3c66aa69186f56af27c7eb72ce1cdf7bc`。
+V32/V33 当前图通过版本化的 `hia_exact_ci_inputs_v32.py` 分派，独立 a78 原始参考进程仍
+加载旧共享 helper。V32 的其余 23 个函数和原参考快照保持不变。
+
+已发布 SDK 锁修复 `7a2e1e8a1f3ffcd6dcd339a015210e6d6a29b422` 也已在其真实
+10,612 文件源码上重新完成 prover、strict verifier release 构建及主 workspace 检查；
+两个 SDK 的 304 包依赖区间和源码区间均一致。它提供原四项 funded heavy 的真实构建
+前置，四项原测试的 body、ignore reason 和 deadline 均保留，证明执行资格单独验收。
+
+新增 [V33 组件与执行边界](../../hia/platform/generation_streaming_local_mutation_v33/README.md)、
+[原方法比较 reader](../../scripts/ci/hia_local_mutation_original_v33.py) 和
+[六配置公共工作流 runner](../../scripts/ci/run_generation_streaming_local_mutation_v33.py)。
+默认路径保持原实现；全包 Rust retirement、完整 fault/race/crash 与跨目标资格、
+GPU 资源记账和全链 production acceptance 仍按原目标继续推进。
+
 ## 2026-12-16：W1 retained SDK 的独立锁修复及真实构建边界
 
 四项原 funded heavy 测试的前置检查发现一个真实可复现的构建阻断：在精确

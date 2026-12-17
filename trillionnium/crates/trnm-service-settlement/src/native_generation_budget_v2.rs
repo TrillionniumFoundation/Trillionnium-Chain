@@ -17,8 +17,13 @@ pub type Hash = [u8; 32];
 pub type Result<T> = std::result::Result<T, NativeBudgetErrorV1>;
 pub const NAMESPACE: &str = "pon-native-owner-w1-generation-budget-v2";
 pub const PROFILE: &str = "trnm-w1-risc0-3.0.6-poseidon2-join-v2";
-#[cfg(feature = "hia-generation-prepare-native")]
+#[cfg(any(
+    feature = "hia-generation-prepare-native",
+    feature = "hia-generation-local-mutation-native"
+))]
 mod native_error_v32;
+#[cfg(feature = "hia-generation-local-mutation-native")]
+mod native_local_v33;
 #[cfg(feature = "hia-generation-prepare-native")]
 mod native_prepare_v32;
 mod recovery_checkpoint_v3;
@@ -962,13 +967,20 @@ impl NativeGenerationStoreV2 {
         })
     }
     pub fn bind_job(&mut self, id: Hash, job: ProviderJobV2) -> Result<()> {
-        self.update(|state| {
-            if let Some(prior) = &state.record(id)?.job {
-                require(prior == &job, "GENERATION_JOB_REPLAY")?;
-                return Ok(Update::Replay(()));
-            }
-            Ok(Update::append(Event::BindJob { id, job }, ()))
-        })
+        #[cfg(feature = "hia-generation-local-mutation-native")]
+        {
+            self.bind_job_native_v33(id, job)
+        }
+        #[cfg(not(feature = "hia-generation-local-mutation-native"))]
+        {
+            self.update(|state| {
+                if let Some(prior) = &state.record(id)?.job {
+                    require(prior == &job, "GENERATION_JOB_REPLAY")?;
+                    return Ok(Update::Replay(()));
+                }
+                Ok(Update::append(Event::BindJob { id, job }, ()))
+            })
+        }
     }
     pub fn verify(
         &mut self,
@@ -1038,21 +1050,35 @@ impl NativeGenerationStoreV2 {
         })
     }
     pub fn fail(&mut self, id: Hash, failure: FailureV2) -> Result<()> {
-        self.update(|state| {
-            if let Some(prior) = &state.record(id)?.failure {
-                require(prior == &failure, "GENERATION_FAILURE_REPLAY")?;
-                return Ok(Update::Replay(()));
-            }
-            Ok(Update::append(Event::Failure { id, failure }, ()))
-        })
+        #[cfg(feature = "hia-generation-local-mutation-native")]
+        {
+            self.fail_native_v33(id, failure)
+        }
+        #[cfg(not(feature = "hia-generation-local-mutation-native"))]
+        {
+            self.update(|state| {
+                if let Some(prior) = &state.record(id)?.failure {
+                    require(prior == &failure, "GENERATION_FAILURE_REPLAY")?;
+                    return Ok(Update::Replay(()));
+                }
+                Ok(Update::append(Event::Failure { id, failure }, ()))
+            })
+        }
     }
     pub fn cancel(&mut self, id: Hash, reason: Hash) -> Result<()> {
-        self.update(|state| {
-            if state.record(id)?.cancel.is_some() {
-                return Ok(Update::Replay(()));
-            }
-            Ok(Update::append(Event::Cancel { id, reason }, ()))
-        })
+        #[cfg(feature = "hia-generation-local-mutation-native")]
+        {
+            self.cancel_native_v33(id, reason)
+        }
+        #[cfg(not(feature = "hia-generation-local-mutation-native"))]
+        {
+            self.update(|state| {
+                if state.record(id)?.cancel.is_some() {
+                    return Ok(Update::Replay(()));
+                }
+                Ok(Update::append(Event::Cancel { id, reason }, ()))
+            })
+        }
     }
     /// The successful new intent is the SERVICE cancellation linearization point.
     /// It is not canonical inclusion, and it performs no signing/submission.

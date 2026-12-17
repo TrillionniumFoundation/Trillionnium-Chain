@@ -4,6 +4,11 @@ use rusqlite::Connection;
 use serde_json::Value;
 use std::sync::atomic::{compiler_fence, Ordering};
 
+#[cfg(feature = "local-mutation")]
+mod local_v33;
+#[cfg(feature = "local-mutation")]
+pub use local_v33::{execute_local, LocalFailureKind, LocalMutation, LocalRequest};
+
 const ARENA_BYTES: usize = 1 << 20;
 const REQUEST_AT: usize = 8192;
 

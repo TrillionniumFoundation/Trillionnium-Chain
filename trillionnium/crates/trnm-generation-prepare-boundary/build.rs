@@ -1,5 +1,8 @@
 use std::{env, fs, path::PathBuf, process::Command};
 
+#[cfg(feature = "local-mutation")]
+mod build_local_v33;
+
 fn main() {
     if env::var_os("CARGO_FEATURE_NATIVE").is_none() {
         return;
@@ -43,6 +46,8 @@ fn main() {
     );
     println!("cargo:rustc-link-search=native={}", output.display());
     println!("cargo:rustc-link-lib=static=trnm_generation_prepare_v32");
+    #[cfg(feature = "local-mutation")]
+    build_local_v33::build(root, &output);
     println!("cargo:rustc-link-lib=c");
     println!("cargo:rerun-if-changed={}", root.join("hia").display());
     for name in [

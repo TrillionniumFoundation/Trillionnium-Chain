@@ -14,3 +14,6 @@ mod native;
 pub use native::{
     execute, Committed, Execution, Failure, Fence, Funding, InvocationHead, Owner, Request,
 };
+
+#[cfg(feature = "local-mutation")]
+pub use native::{execute_local, LocalFailureKind, LocalMutation, LocalRequest};

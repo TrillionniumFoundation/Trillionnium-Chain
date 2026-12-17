@@ -2,6 +2,9 @@
 //! clock are explicit fixtures. The two directories share one physical host;
 //! these tests establish neither independent custody nor live provider effects.
 use super::*;
+
+#[cfg(feature = "hia-generation-local-mutation-native")]
+mod native_local_v33;
 use crate::ingress::pq_network::canonical_tests::key;
 use crate::pq_rollback_witness::{
     Checkpoint, DurableWitness, WitnessBinding, WitnessClient, WitnessTransport,

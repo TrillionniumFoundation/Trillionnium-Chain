@@ -30,10 +30,22 @@ ANCHORS = ("d465b6268f0d37063d86bdd972ea6b005ecee0c6",
            "017149cc83a910426d39eda5f1e63e515c7e8e2f")
 SCHEMA = "trnm.hia-public-exact-ci-inputs.v1"
 SCHEMA_V32 = "trnm.hia-public-exact-ci-inputs.v2"
+SCHEMA_V33 = "trnm.hia-public-exact-ci-inputs.v3"
+
+
+def producer_schema(graph):
+    if graph is None:
+        return SCHEMA
+    schemas = {
+        "trnm.generation-streaming-prepare-producer-graph.v32": SCHEMA_V32,
+        "trnm.generation-local-mutation-producer-graph.v33": SCHEMA_V33,
+    }
+    require(graph.get("schema") in schemas, "Unadmitted producer graph schema")
+    return schemas[graph["schema"]]
 
 
 def producer_graph(root, expected_head=None):
-    """Preserve original v1, or admit exactly the separately versioned V32 graph.
+    """Admit only the original, V32 or separately versioned V33 producer graph.
 
     There is no arbitrary package-count/lock override. A new producer cannot
     consume an old input receipt; the schema and full graph observation differ.
@@ -47,7 +59,7 @@ def producer_graph(root, expected_head=None):
         return None, None
     require(isinstance(expected_head, str) and re.fullmatch(r"[0-9a-f]{40}", expected_head)
             and git(root, "rev-parse", "HEAD").decode().strip() == expected_head,
-            "V32 graph admission requires the triggering immutable source head")
+            "Producer graph admission requires the triggering immutable source head")
     script = root / "scripts/ci/hia_exact_ci_inputs_v32.py"
     require(Path(__file__).absolute() == script, "Input reader came from another checkout")
 
@@ -70,11 +82,14 @@ def producer_graph(root, expected_head=None):
         return raw
 
     tracked_source(script)
-    path = root / "scripts/ci/hia_exact_ci_graph_v32.py"
+    boundary = root / "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml"
+    features = tomllib.loads(tracked_source(boundary).decode("utf-8"))["features"]
+    version = "v33" if "local-mutation" in features else "v32"
+    path = root / ("scripts/ci/hia_exact_ci_graph_" + version + ".py")
     raw = tracked_source(path)
     # Compile the verified source directly: neither import-cache module objects
     # nor timestamp-valid bytecode may substitute different admission code.
-    module = types.ModuleType("trnm_exact_v32_graph_admission")
+    module = types.ModuleType("trnm_exact_" + version + "_graph_admission")
     module.__file__ = str(path)
     exec(compile(raw, str(path), "exec", dont_inherit=True), module.__dict__)
     require(module.__file__ == str(path), "Foreign producer graph admission")
@@ -249,7 +264,7 @@ def prepare(root, hepta, expected_head, output, inputs):
                 cwd=root, env=env, timeout=180)
         graph, graph_module = producer_graph(root, expected_head)
         if graph is not None:
-            result.update(schema=SCHEMA_V32, producer_graph=graph)
+            result.update(schema=producer_schema(graph), producer_graph=graph)
         save(output / "hepta-before.json", hepta_snapshot(hepta))
         for name in ("cc", "ld", "ar", "objcopy", "readelf", "nm"):
             run(output, "tool-" + name, [name, "--version"], cwd=root, env=env, timeout=15)
@@ -358,7 +373,7 @@ def load_inputs(path, root, expected_head):
     path, root = Path(path).resolve(strict=True), Path(root).resolve(strict=True)
     report = json.loads(path.read_text())
     graph, graph_module = producer_graph(root, expected_head)
-    schema = SCHEMA if graph is None else SCHEMA_V32
+    schema = producer_schema(graph)
     require(report["schema"] == schema and report.get("producer_graph") == graph
             and report["workspace_members"] == (28 if graph is None else graph["workspace_members"])
             and report["status"] == "PASS" and report["expected_head"] == expected_head
@@ -389,7 +404,7 @@ def load_inputs(path, root, expected_head):
                 "Retained actual Cargo metadata command/output differs")
         observed = graph_module.validate_metadata(root, graph, json.loads(stdout), report["env"]["CARGO_HOME"])
         require(report.get("producer_metadata") == observed,
-                "V32 metadata receipt differs from its complete actual graph readback")
+                "Versioned producer metadata receipt differs from its complete actual graph readback")
     locked = {package["name"] + "-" + package["version"] + ".crate": package["checksum"]
               for package in tomllib.loads((root / "trillionnium/Cargo.lock").read_text())["package"]
               if "source" in package}

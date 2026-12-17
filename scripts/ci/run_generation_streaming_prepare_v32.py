@@ -668,9 +668,18 @@ def qualify(input_receipt, expected_head, output, reference, provider):
     env = None
     try:
         prepared, env = inputs.load_inputs(input_receipt, ROOT, expected_head)
-        inputs.require(prepared["schema"] == "trnm.hia-public-exact-ci-inputs.v2"
-                       and prepared["workspace_members"] == 29 and prepared.get("producer_graph"),
-                       "V32 requires the separately admitted 29-member inputs.v2 producer")
+        graph_profiles = {
+            ("trnm.hia-public-exact-ci-inputs.v2",
+             "trnm.generation-streaming-prepare-producer-graph.v32"): "v32",
+            ("trnm.hia-public-exact-ci-inputs.v3",
+             "trnm.generation-local-mutation-producer-graph.v33"): "v33",
+        }
+        graph_key = (prepared["schema"], prepared.get("producer_graph", {}).get("schema"))
+        inputs.require(graph_key in graph_profiles and prepared["workspace_members"] == 29,
+                       "V32 requires the separately admitted exact V32 or V33 producer graph")
+        graph_version = graph_profiles[graph_key]
+        result["producer_input_schema"] = prepared["schema"]
+        result["consumer_feature_domain"] = "hia-generation-prepare-native only"
         scoped = {"RUSTC": prepared["tools"]["rustc"]["path"], "CARGO_PROFILE_DEV_DEBUG": "0"}
         exact({name: env.get(name) for name in scoped}, scoped, "Prepared build-only scope differs")
         # The original SQLite I/O boundary requires the admitted absolute RUSTC.
@@ -688,12 +697,15 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                        or name.startswith(("CARGO_PROFILE_", "CARGO_SOURCE_", "CARGO_REGISTRIES_"))),
                        "Unadmitted Cargo/compiler/provider override")
         inputs.require(not any(value for name, value in env.items()
-                               if name.startswith("TRNM_V32_GRAPH_TEST_")),
+                               if name.startswith(("TRNM_V32_GRAPH_TEST_", "TRNM_V33_GRAPH_TEST_"))),
                        "Public graph controls must use actual Cargo metadata")
         env["OPENSSL_NO_VENDOR"] = "1"
         before = inputs.source_snapshot(ROOT, expected_head)
         inputs.save(output / "producer-before.json", before)
         result["ci_sources"] = {name: before["sources"][name] for name in CI_FILES}
+        for name in ("scripts/ci/hia_exact_ci_graph_" + graph_version + ".py",
+                     "scripts/ci/test_hia_exact_ci_graph_" + graph_version + ".py"):
+            result["ci_sources"][name] = before["sources"][name]
         reference_before = reference_snapshot(reference, output, "before", env)
         extra_before = {"producer": extra_compiled_snapshot(ROOT, expected_head),
                         "reference": extra_compiled_snapshot(reference, REFERENCE)}
@@ -726,7 +738,8 @@ def qualify(input_receipt, expected_head, output, reference, provider):
         inputs.run(output, "source-fmt", [cargo, "fmt", "--all", "--", "--check"],
                    cwd=ROOT / "trillionnium", env=env, timeout=180)
         inputs.run(output, "source-graph-controls", [sys.executable, "-B",
-                   CI_ROOT / "test_hia_exact_ci_graph_v32.py", "-v"], cwd=ROOT, env=env, timeout=180)
+                   CI_ROOT / ("test_hia_exact_ci_graph_" + graph_version + ".py"), "-v"],
+                   cwd=ROOT, env=env, timeout=180)
         inputs.run(output, "source-migration", [sys.executable, "-B", "-m", "hia.tools.check_migration"],
                    cwd=ROOT, env=env, timeout=300)
         registry_module = importlib.import_module("hia_registry_source_snapshot")

@@ -5,6 +5,9 @@ use crate::native_budget::{NativeBudgetConfigV1, NativeBudgetStoreV1, NativeFund
 use serde_json::json;
 use std::path::PathBuf;
 
+#[cfg(feature = "hia-generation-local-mutation-native")]
+mod native_local_v33;
+
 fn hex(v: Hash) -> String {
     v.iter().map(|b| format!("{b:02x}")).collect()
 }

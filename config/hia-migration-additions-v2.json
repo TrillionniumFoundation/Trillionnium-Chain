@@ -1511,6 +1511,28 @@
         "hia/platform/generation_streaming_bulk_fold_v34/qualify_static.py",
         "hia/tests/test_generation_streaming_bulk_fold_v34.py"
       ]
+    },
+    {
+      "id": "platform/generation-streaming-local-mutation-v33",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional M12 and Node bind_job, fail and cancel entry points implemented by streaming HIA with complete original journal-domain replay, exact typed errors, recovery fences and invocation COMMIT observations. Reuses the separately admitted V32 fold and synchronous borrowed SQLite boundary. Original public-method differential, actual local-only and combined native consumers, independent source and final-object admission, full fault/race/crash/target/performance qualification and original Rust retirement remain separately recorded requirements.",
+      "sources": [
+        "hia/platform/generation_streaming_local_mutation_v33/mutate.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_streaming_local_mutation_v33/README.md",
+        "hia/platform/generation_streaming_local_mutation_v33/authoring/generate.py",
+        "hia/platform/generation_streaming_local_mutation_v33/authoring/mutate.dsl.py",
+        "hia/platform/generation_streaming_local_mutation_v33/build_static.py",
+        "hia/platform/generation_streaming_local_mutation_v33/component-fragment.json",
+        "hia/platform/generation_streaming_local_mutation_v33/local-fixtures.jsonl",
+        "hia/platform/generation_streaming_local_mutation_v33/local_original_observer.rs",
+        "hia/platform/generation_streaming_local_mutation_v33/qualify_local.py",
+        "hia/platform/generation_streaming_local_mutation_v33/qualify_original.py",
+        "hia/platform/generation_streaming_local_mutation_v33/run_original.py",
+        "hia/platform/generation_streaming_local_mutation_v33/v32-inputs.json"
+      ]
     }
   ],
   "whole_chain_native": false,

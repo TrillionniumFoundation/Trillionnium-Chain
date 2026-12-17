@@ -16,6 +16,7 @@ consensus_authority = false
 [features]
 default = []
 hia-generation-prepare-native = ["dep:trnm-generation-prepare-boundary"]
+hia-generation-local-mutation-native = ["dep:trnm-generation-prepare-boundary", "trnm-generation-prepare-boundary/local-mutation"]
 
 [dependencies]
 trnm-generation-prepare-boundary = { path = "../trnm-generation-prepare-boundary", version = "=0.1.0", features = ["native"], optional = true }
