@@ -19,7 +19,7 @@ hia-generation-prepare-native = ["trnm-service-settlement/hia-generation-prepare
 # Separately selected ordinary bind_job/fail/cancel consumers; V3 ownership stays in place.
 hia-generation-local-mutation-native = ["trnm-service-settlement/hia-generation-local-mutation-native"]
 # Explicit combined prepare/local profile using the checked-copy HIA fold.
-hia-generation-checked-bulk-fold-native = ["trnm-service-settlement/hia-generation-checked-bulk-fold-native"]
+hia-generation-checked-bulk-fold-native = ["hia-generation-prepare-native", "hia-generation-local-mutation-native", "trnm-service-settlement/hia-generation-checked-bulk-fold-native"]
 # Explicit development HIA verifier bridge; no production activation.
 hia-classical-auth-native = []
 pq-root-v3 = ["pq-native-openssl", "trnm-release-bundle/pq-root-v3"]

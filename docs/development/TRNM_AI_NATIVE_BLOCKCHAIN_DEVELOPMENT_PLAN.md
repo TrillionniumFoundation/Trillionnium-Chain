@@ -1,5 +1,32 @@
 ## 2026-12-16：V37 将 bulk fold 接入实际 generation consumer
 
+## V37：补齐 Node 自身的 checked-fold feature 闭包
+
+提交 e92e6591358fc0aa29dc40ade9c246f19cf4ac0b 的新四上下文资格执行保留为真实 FAIL。
+本轮独立原版 Rust 58 场景及观察器编译输入准入已通过；reference-default 的 M12 18 项、
+Node 34 个实际执行项，以及 current-default 的 M12 18 项、Node 34 个实际执行项和
+provider 21 项均通过。Direct M12 45 项也实际通过。原 Node 四个具名 ignored 测试
+没有执行，不计入这些通过数。本轮最终六类源区间一致，没有超时或 OOM。
+
+新的具体阻断发生在 Direct Node 编译之后、测试执行之前：实际 Cargo artifact 只含
+Node 的 checked-bulk-fold 开关及 PQ 开关，缺少 Node 自身 prepare 和 local-mutation
+开关。M12 的依赖 feature 已启用相应原生方法，但不会反向启用 Node 的两个 cfg 测试
+子模块。因此原来的严格 feature 检查正确拒绝了这个不完整配置；本轮 Direct Node
+尚未执行，Selfhost 上下文尚未开始。原始失败收据和编译输出保留，不重标为通过。
+
+本修复只把 Node 的 checked-bulk-fold feature 显式连接到其自身 prepare、
+local-mutation 两个 feature 以及原 M12 checked-bulk-fold feature，并同步 V37 图准入
+的精确声明。既有 feature 定义、默认 feature、29 个 workspace 包、锁文件和 162 个
+registry 包均保持原样，业务 Rust/HIA、编译器、测试期望和四上下文读取器也没有放宽。
+
+33 项文档与数据控制实际通过，其中新增两个控制分别删除 Node 自身 prepare 或
+local-mutation 的连接，确认都会被拒绝。这些控制不代表修复后的 Cargo 或 Node 已执行。
+新提交仍须从实际提交生成新的 inputs.v4，重新构建并验证固定 OpenSSL 3.5.9，执行
+reference/default/Direct/Selfhost 四个独立上下文、原选择器全部保留测试、全工作区严格
+Clippy、真实对象和最终 ELF 读回，以及完整源/工具链/registry 执行区间。全链 HIA
+重写、整个 Node 原生化与原四个 funded 重型测试的资格不由本修复宣告完成。
+
+
 ## V33/V37：独立原版观察器编译输入准入修复（2026-12-16）
 
 正式 V33 CI 与 V37 当前提交的资格执行均发现同一个读取器问题：

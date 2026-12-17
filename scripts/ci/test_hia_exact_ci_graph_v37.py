@@ -88,10 +88,20 @@ class Documents(unittest.TestCase):
         self.reject_replace(graph.BOUNDARY, b'checked-bulk-fold = ["native"]',
                             b'checked-bulk-fold = []')
 
+    def test_node_prepare_cfg_is_required_by_combined_profile(self):
+        self.reject_replace(graph.NODE,
+            b'hia-generation-checked-bulk-fold-native = ["hia-generation-prepare-native", ',
+            b'hia-generation-checked-bulk-fold-native = [')
+
+    def test_node_local_mutation_cfg_is_required_by_combined_profile(self):
+        self.reject_replace(graph.NODE,
+            b'"hia-generation-local-mutation-native", "trnm-service-settlement/hia-generation-checked-bulk-fold-native"',
+            b'"trnm-service-settlement/hia-generation-checked-bulk-fold-native"')
+
     def test_node_cannot_redirect_the_profile(self):
         self.reject_replace(graph.NODE,
-            b'hia-generation-checked-bulk-fold-native = ["trnm-service-settlement/hia-generation-checked-bulk-fold-native"]',
-            b'hia-generation-checked-bulk-fold-native = ["trnm-service-settlement/hia-generation-prepare-native"]')
+            b'"trnm-service-settlement/hia-generation-checked-bulk-fold-native"',
+            b'"trnm-service-settlement/hia-generation-prepare-native"')
 
     def test_original_local_feature_cannot_be_changed(self):
         self.reject_replace(graph.BOUNDARY, b'local-mutation = ["native"]',

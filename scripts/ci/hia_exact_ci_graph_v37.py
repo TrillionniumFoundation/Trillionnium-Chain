@@ -34,7 +34,9 @@ FEATURE_DELTAS = {
     M12: (FEATURE, ["hia-generation-prepare-native",
                     "hia-generation-local-mutation-native",
                     PACKAGE + "/checked-bulk-fold"]),
-    NODE: (FEATURE, ["trnm-service-settlement/" + FEATURE]),
+    NODE: (FEATURE, ["hia-generation-prepare-native",
+                     "hia-generation-local-mutation-native",
+                     "trnm-service-settlement/" + FEATURE]),
 }
 
 
