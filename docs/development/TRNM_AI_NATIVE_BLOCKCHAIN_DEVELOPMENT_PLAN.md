@@ -1,5 +1,25 @@
 ## 2026-12-16：V37 将 bulk fold 接入实际 generation consumer
 
+## V37：正常合并并发的 V33 观察器与 legacy CI 增量
+
+本次合并保留 ab4c7a6127f8198a057d9451126baaf7200bea9a 与
+e343c402d7a6af5db47e149692526aa3e253ddcd 两条实际提交历史，未 force push、
+未替换已有业务源码或更改 Rust/Cargo/HIA 机器实现。并发分支的 V25 / V30 current
+入口、unsigned Release current-graph V4 入口及其工作流和测试按实际 Git 字节保留。
+这些入口各自的公开运行结果仍独立记录，不由本次合并宣告 native 资格。
+
+V33 两处重叠修改采用显式合并：保留原始观察器唯一 harness 根与外层真实 Git/
+额外输入准入、25 项数据控制以及 inputs.v3/v4 的明确图映射，同时保留并发修复
+新增的冻结 reader 独立 admission、实际 compiled 表逐值相等检查、完整读回收据、
+最终 captured 文件区间及独立临时 Git fixture。没有创建 reference 下的伪 main.rs，
+也没有用文件名搜索多个可能根来接纳相对 dep-info。
+
+ab4 的四上下文构建、测试和完整区间收据仍只绑定 ab4；本次合并不会把这些收据
+改名为新 HEAD。合并提交须完成其自身 source/graph/格式/严格 Clippy、变更 reader
+控制和真实旧观察器产物读回，并由新公开运行生成新 HEAD 的完整 fresh 资格。
+原 e92/1dc 失败、原四个具名 ignored funded 测试及未完成的全链迁移边界继续保留。
+
+
 ## V37：补齐 Node 自身的 checked-fold feature 闭包
 
 提交 e92e6591358fc0aa29dc40ade9c246f19cf4ac0b 的新四上下文资格执行保留为真实 FAIL。

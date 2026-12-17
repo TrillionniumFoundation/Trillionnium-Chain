@@ -44,6 +44,7 @@ LOCAL = "hia-generation-local-mutation-native"
 CI_FILES = (*shared.CI_FILES,
     "scripts/ci/run_generation_streaming_local_mutation_v33.py",
     "scripts/ci/hia_local_mutation_original_v33.py",
+    "scripts/ci/test_hia_local_mutation_original_v33.py",
     "scripts/ci/hia_original_observer_inputs_v33.py",
     "scripts/ci/test_hia_original_observer_inputs_v33.py",
     ".github/workflows/generation-streaming-local-mutation-v33.yml",
@@ -382,6 +383,21 @@ def run_original_observer(output, reference, env, reference_source, extra, regis
     compiled = observer_inputs.admit_compiled_inputs(
         reference, original, reference_source, extra, observer_env)
     inputs.save(original / "actual-original-compiled-inputs.json", compiled)
+    # Preserve the independent admission and final captured-file interval
+    # from the concurrent V33 fix, alongside the stricter outer Git adapter.
+    reader = importlib.import_module("hia_local_mutation_original_v33")
+    inputs.require(Path(reader.__file__).resolve(strict=True) ==
+                   CI_ROOT / "hia_local_mutation_original_v33.py",
+                   "Original observer source reader belongs to another producer")
+    reader_modules, reader_sources = reader.imported()
+    admitted, _, _, captured = reader.admit_original(original, reader_modules, observer_env)
+    exact(admitted["reference_root"], str(reference), "Original observer reference root differs")
+    exact(admitted["reference_head"], REFERENCE, "Original observer reference head differs")
+    exact(admitted["compiled"], compiled["original_admission"]["compiled"],
+          "Independent original observer admissions disagree")
+    inputs.save(original / "actual-original-observer-readback.json", {
+        "schema": "trnm.v33.original-observer-source-readback.v1",
+        "original": admitted, "reader_sources": reader_sources})
     exact(extra_compiled_snapshot(reference, REFERENCE), extra,
           "Original compiled inputs changed during the standalone observer")
     exact(reference_snapshot(reference, output, "after-local-observer", env), reference_source,
@@ -389,9 +405,11 @@ def run_original_observer(output, reference, env, reference_source, extra, regis
     registry_end = registry_module.snapshot(ROOT, Path(env["CARGO_HOME"]), registry_metadata)
     exact(registry_end, registry_start, "Registry sources changed during the original observer")
     inputs.save(output / "original-local-registry-after.json", registry_end)
+    reader.unchanged({**reader_sources, **captured})
     return {"directory": str(original), "receipt": ordinary(original / "result.json"),
             "fixture": ordinary(fixture), "cases": record["cases"],
             "actual_source_dependencies": ordinary(original / "actual-original-compiled-inputs.json"),
+            "original_observer_readback": ordinary(original / "actual-original-observer-readback.json"),
             "registry_before": ordinary(output / "original-local-registry-before.json"),
             "registry_after": ordinary(output / "original-local-registry-after.json"),
             "environment": ordinary(output / "original-local-environment.json"),

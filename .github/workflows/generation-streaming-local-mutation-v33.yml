@@ -8,6 +8,7 @@ on:
       - scripts/ci/run_generation_streaming_local_mutation_v33.py
       - scripts/ci/run_generation_streaming_prepare_v32.py
       - scripts/ci/hia_local_mutation_original_v33.py
+      - scripts/ci/test_hia_local_mutation_original_v33.py
       - scripts/ci/hia_original_observer_inputs_v33.py
       - scripts/ci/test_hia_original_observer_inputs_v33.py
       - scripts/ci/prepare_pq_provider.sh
@@ -166,6 +167,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -m unittest discover -s hia/tests -p 'test_generation_streaming_prepare_v32*.py' -v > "$EVIDENCE/v32-source-controls.stdout.raw" 2> "$EVIDENCE/v32-source-controls.stderr.raw"
+          python3 -B scripts/ci/test_hia_local_mutation_original_v33.py -v > "$EVIDENCE/v33-observer-input-controls.stdout.raw" 2> "$EVIDENCE/v33-observer-input-controls.stderr.raw"
       - name: Regenerate and compare the complete V33 HIA source
         run: |
           set -euo pipefail
