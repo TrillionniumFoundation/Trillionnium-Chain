@@ -1,3 +1,37 @@
+## 2026-12-16：W1 retained SDK 的独立锁修复及真实构建边界
+
+四项原 funded heavy 测试的前置检查发现一个真实可复现的构建阻断：在精确
+`8b55c9a1a4e644fddd93df2bb6bf86b7a007913e` 源码上，原 prover SDK 的
+`cargo fetch --locked` 返回 101。其独立 `w1_zkvm/Cargo.lock` 仍锁定
+`ed25519-dalek 2.2.0`，而实际路径依赖 `trnm-crypto-primitives/Cargo.toml`
+已经要求版本 3。原失败、原锁及原源码均保留；没有去掉正式命令的 `--locked`。
+
+本次唯一构建输入修改为
+`formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock`：由真正 Cargo 在独立诊断副本生成，
+SHA-256 为 `a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853`。
+更新四个必需的密码学依赖版本，新增 `block-buffer 0.12.1` 与 `sha2 0.11.1`，
+保留其余 295 个 registry 包的版本、来源和 checksum。原 RISC Zero SDK、guest、
+测试、构建 feature、资源限制和原测试断言均未修改；strict verifier 的独立锁
+完全未变，主 Node workspace 的 Cargo 图和锁也未变。
+
+在独立的完整源码域中，10,598 份实际 8b55 文件仅替换上述一个锁。两个 SDK
+合计 304 个锁定包已通过严格 `--locked` 获取、`--locked --offline` metadata，
+以及每个解包文件相对原 `.crate` 归档的字节和执行位核验。随后执行原 release
+构建入口，使用新的独立 target、Rust/Cargo 1.95.0、2 个 Cargo jobs、4 CPU/
+6 GiB 上限；每次构建前后全源码与 304 个依赖包均保持相同：
+
+| 实际构建 | 结果与证据范围 |
+| --- | --- |
+| `w1-staged-prover-v2 --features retained-v2-guest` | 严格 `--release --locked --offline` 成功，Cargo 82.09 秒；369 份实际 dep-info 覆盖 62 份 checkout 编译输入。原 375,928 字节 guest 的 SHA-256 和 SDK image ID 实际验证通过，没有重新编译 guest。封存 ELF SHA-256：`4a80a62b0d949440c3c902e05d36026eb4a73d46fec8b8cd1895769f276360ef`。 |
+| `w1-verify-v2` | 独立 target 严格 `--release --locked --offline` 成功，Cargo 37.17 秒；183 份实际 dep-info 覆盖 60 份 checkout 编译输入。封存 ELF SHA-256：`fa289f200c840ac30ec8fc328e85c7272f164e3a3d4c6b8d23c0f7db5c801987`。 |
+
+此前原 native-winner 入口已在精确 8b55 源码上完成 release 构建并封存；SDK 两项
+证据属于“精确 8b55 全源码加单一锁修复”的明确候选域，不能冒称修复发布后的新
+Git commit 已重新构建。发布后仍需绑定实际新 commit 的完整源码和最终 owner
+ELF，再创建全新的 owned operation，按原 fresh / cancel / cold / timeout 四个
+测试逐项真实执行。这四项原 ignored heavy 测试仍未取得资格，尚未启动 funded
+proof 或服务，GPU 计账、全链 HIA 和生产激活也仍未取得资格。
+
 ## V34 checked bulk-copy fold and exact static qualification
 
 The additive V34 producer exports `trnm_g34_fold_step` from a one-object
