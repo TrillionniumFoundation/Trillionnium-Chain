@@ -83,12 +83,23 @@ controls retain count/root while altering private expected state; no SHA
 collision is simulated. Equivalent map order and a real second writer's legal
 post-commit append are separate successful controls.
 
-The repaired Direct consumer passed 37 M12 tests, 38 active Node tests and 21
-provider tests in development. Earlier numeric-field error-priority and Node
+The repaired Direct and Selfhost consumers each passed 37 M12 tests, 38 active
+Node tests and 21 provider tests in development. Default and both native
+workspace profiles passed strict Clippy with warnings denied. Earlier
+numeric-field error-priority and Node
 fixture failures remain retained. Four original funded W1 tests stay explicitly
 unqualified with their original names, ignore reasons and exact source body;
 their registration does not count as execution. The public runner rejects any
 additional ignore, missing active test or changed original ignore reason.
+
+The complete workspace also compiles fixture inputs outside the original
+worker source snapshot. Twenty-two such inputs, including the Q4 reference and
+seven cell vectors, are bound separately to each checkout's actual Git blobs,
+bytes and modes. The public gate checks the real Rust compiler dependency files
+after every context and refuses any checkout dependency outside those admitted
+source sets. This also covers the expanded paths of `concat!` and `env!` macros.
+The initial missing-Q4 build failure and the earlier fifteen-input observation
+remain separate retained results.
 
 Final admission requires fresh execution on the exact published producer.
 Default activation, remaining entries, complete fault/race/crash coverage,

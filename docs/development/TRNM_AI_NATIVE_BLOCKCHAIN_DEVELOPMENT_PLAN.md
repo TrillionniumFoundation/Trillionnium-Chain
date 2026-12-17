@@ -71,15 +71,17 @@ Strict Clippy also identified a test tuple's type complexity, resolved with name
 types and no lint suppression. These repairs require fresh executions rather
 than relabelling either failed observation.
 
-The repaired Direct M12 consumer passed all 37 registered tests, including the
-full original capacity. The first Node execution retained two failures: two new
+The repaired Direct and Selfhost M12 consumers each passed all 37 registered
+tests, including the full original capacity. The first Node execution retained two failures: two new
 fixtures reused a provider operation for a different task and were correctly
 refused by the original owner before reaching their intended CAS paths. The
 fixtures now use independent operation/request values; the lost-ack test also
 requires proof that its intended fault cut was consumed. The subsequent actual
-Node execution passed all 38 active tests, and the provider passed all 21 tests.
+Direct and Selfhost Node executions each passed all 38 active tests, and the
+provider passed all 21 tests on both backends.
 Production state transitions and CAS/quarantine assertions were unchanged by
-that fixture repair.
+that fixture repair. Default and both native workspace profiles passed strict
+Clippy with warnings denied.
 
 Four original funded W1 tests remain ignored with their exact original names,
 reasons and source body. They are reported separately as unqualified; they are
@@ -89,6 +91,19 @@ attribute or a substituted fixture. The source admission also checked all 162
 registry archives and their actual extracted files, including the five packages
 activated by the native PQ feature; all fifteen registry-source admission tests
 passed.
+
+Independent validation of commit `420b6cbc2d9e4fad48b775474b37aca9b62e4c58`
+passed source, formatting, migration, actual Cargo graph and registry admission,
+reproducible fold generation, strict workspace Clippy and all 28 registered DA
+window tests. It exposed an omitted Q4 fixture in the original CI sparse scope.
+The follow-up gate explicitly binds 22 additional compiled inputs to genuine
+Git blobs, bytes and modes in both checkouts. Actual Rust dependency files from
+the default, Direct and Selfhost compilations confirmed this external input
+set, including seven cell vectors expanded through `concat!` and `env!`.
+Every future build context also checks its real compiler dependency roster
+against the admitted source sets. The initial missing-input failure and the
+intermediate fifteen-input observation remain retained. Public execution must
+be evaluated against the exact follow-up commit.
 
 The [public V32 workflow](../../.github/workflows/generation-streaming-prepare-v32.yml)
 builds an independent genuine a78 reference and fresh current-default, Direct

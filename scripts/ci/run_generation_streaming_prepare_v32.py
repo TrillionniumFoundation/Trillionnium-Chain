@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import stat
 import struct
@@ -48,6 +49,31 @@ ORIGINAL_NODE_IGNORED = {
 }
 ORIGINAL_NODE_IGNORED_SOURCE = "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/heavy.rs"
 ORIGINAL_NODE_IGNORED_BLOB = "c285cf344adb93f297d65cd9188b9b74236e41ea"
+EXTRA_COMPILED_INPUTS = (
+    "formal/pon-nakamoto-v1/q4_reference_go/q4-reference-development-vector.json",
+    "formal/pon-nakamoto-v1/vectors/accepted-block/expected.json",
+    "formal/pon-nakamoto-v1/vectors/accepted-block/header.bin",
+    "formal/pon-nakamoto-v1/vectors/accepted-block/post-state.json",
+    "formal/pon-nakamoto-v1/vectors/accepted-block/transaction.bin",
+    "formal/pon-nakamoto-v1/vectors/accepted-block/work.bin",
+    "formal/pon-nakamoto-v1/vectors/cell-complete-version-v1.json",
+    "formal/pon-nakamoto-v1/vectors/cell-dependency-closure-v1.json",
+    "formal/pon-nakamoto-v1/vectors/cell-discovery-epoch-v3.json",
+    "formal/pon-nakamoto-v1/vectors/cell-model-root-v1.json",
+    "formal/pon-nakamoto-v1/vectors/cell-storage-owner-vectors-v1.json",
+    "formal/pon-nakamoto-v1/vectors/cell-version-content-v2.json",
+    "formal/pon-nakamoto-v1/vectors/cell-version-retention-v3.json",
+    "formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json",
+    "formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json",
+    "formal/pon-nakamoto-v1/vectors/evaluation-quorum-v2.json",
+    "formal/pon-nakamoto-v1/vectors/header.bin",
+    "formal/pon-nakamoto-v1/vectors/model-evolution-v5.json",
+    "formal/pon-nakamoto-v1/vectors/model-task-windows-v1.json",
+    "formal/pon-nakamoto-v1/vectors/model-task-windows-v1.manifest.json",
+    "formal/pon-nakamoto-v1/vectors/quantum-daa-asert-bchn-v1.json",
+    "formal/pon-nakamoto-v1/vectors/work.bin",
+)
+
 PQ_VERSION = "3.5.9"
 PQ_ARCHIVE = "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a"
 PQ_KEYS = ("OPENSSL_DIR", "OPENSSL_STATIC", "TRNM_PQ_OPENSSL", "TRNM_PQ_OPENSSL_SHA256",
@@ -99,6 +125,82 @@ def retain(path, destination):
     exact(ordinary(destination), before, "Evidence copy differs")
     exact(ordinary(path), before, "Evidence changed while being retained")
     return {"path": str(path), "retained": str(destination), **before}
+
+
+def compiled_blob(raw, mode, blob):
+    inputs.require(mode in ("100644", "100755") and re.fullmatch(r"[0-9a-f]{40}", blob),
+                   "Unexpected compiled input Git binding")
+    observed = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw,
+                            usedforsecurity=False).hexdigest()
+    inputs.require(observed == blob, "Actual compiled input differs from its genuine Git blob")
+    return {"blob": blob, "mode": mode, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def extra_compiled_snapshot(root, head):
+    # These real include_str!/include_bytes! inputs are outside the original
+    # worker source-capture policy. Bind them separately without relaxing that
+    # policy or treating merely present fixture bytes as authoritative.
+    inputs.require(inputs.git(root, "rev-parse", "HEAD").decode().strip() == head,
+                   "Compiled input checkout is not the expected immutable head")
+    rows = inputs.git(root, "ls-tree", "-z", head, "--", *EXTRA_COMPILED_INPUTS)
+    result = {}
+    for row in rows.split(b"\0"):
+        if not row:
+            continue
+        header, encoded = row.split(b"\t", 1)
+        mode, kind, blob = header.decode().split()
+        name = encoded.decode()
+        inputs.require(kind == "blob" and name in EXTRA_COMPILED_INPUTS and name not in result,
+                       "Compiled input Git roster is not exact")
+        path = root / name
+        before = ordinary(path)
+        raw = path.read_bytes()
+        result[name] = compiled_blob(raw, mode, blob)
+        exact({key: result[name][key] for key in ("bytes", "sha256")}, before,
+              "Compiled input changed while its bytes were captured")
+        inputs.require(bool(path.stat().st_mode & 0o111) == (mode == "100755"),
+                       "Actual compiled input mode differs from Git")
+        exact(ordinary(path), before, "Compiled input changed during Git admission")
+    exact(sorted(result), sorted(EXTRA_COMPILED_INPUTS), "A real compiled input is missing")
+    return result
+
+
+def compiled_dependencies(root, target, source, extra):
+    # Rustc's actual dep-info includes expanded concat!/env! input paths. Check
+    # the real compiler roster against the admitted source and extra-input sets,
+    # so another compiled include cannot silently escape the source interval.
+    admitted = {**source["sources"], **extra}
+    observed, records = {}, []
+    for path in sorted(target.rglob("*.d")):
+        before = ordinary(path)
+        raw = path.read_bytes()
+        exact({"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}, before,
+              "Compiler dep-info changed while its bytes were read")
+        names = set()
+        for line in raw.decode().replace("\\\n", " ").splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            for token in shlex.split(line, comments=False, posix=True):
+                token = token.rstrip(":")
+                if not token:
+                    continue
+                dependency = Path(os.path.normpath(token if token.startswith("/") else
+                                                   str(root / "trillionnium" / token)))
+                if not dependency.is_relative_to(root):
+                    continue
+                name = dependency.relative_to(root).as_posix()
+                inputs.require(name in admitted, "Actual compiled input was not admitted: " + name)
+                if name not in observed:
+                    observed[name] = ordinary(dependency)
+                    exact(observed[name], {key: admitted[name][key] for key in ("bytes", "sha256")},
+                          "Actual compiled input differs from the frozen source: " + name)
+                names.add(name)
+        exact(ordinary(path), before, "Compiler dep-info changed during admission")
+        records.append({"path": str(path), **before, "source_inputs": sorted(names)})
+    inputs.require(records and observed, "Actual Cargo compilation has no readable source dep-info")
+    return {"schema": "trnm.v32.actual-compiled-source-inputs.v1", "dep_infos": records,
+            "source_inputs": observed, "extra_inputs": sorted(set(observed).intersection(extra)),
+            "all_actual_checkout_inputs_admitted": True}
 
 
 def reference_snapshot(root, output, phase, env):
@@ -561,7 +663,7 @@ def qualify(input_receipt, expected_head, output, reference, provider):
               "funded_full_w1_ignored_tests_qualified": False,
               "registry_sources_checked_by_qualification": False,
               "production_activation": False, "source_unchanged": False}
-    before = reference_before = provider_before = None
+    before = reference_before = provider_before = extra_before = None
     registry_before = registry_module = registry_metadata = python_before = None
     env = None
     try:
@@ -593,6 +695,10 @@ def qualify(input_receipt, expected_head, output, reference, provider):
         inputs.save(output / "producer-before.json", before)
         result["ci_sources"] = {name: before["sources"][name] for name in CI_FILES}
         reference_before = reference_snapshot(reference, output, "before", env)
+        extra_before = {"producer": extra_compiled_snapshot(ROOT, expected_head),
+                        "reference": extra_compiled_snapshot(reference, REFERENCE)}
+        inputs.save(output / "compiled-inputs-before.json", extra_before)
+        result["extra_compiled_input_count_per_source"] = len(EXTRA_COMPILED_INPUTS)
         exact(before["sources"][ORIGINAL_NODE_IGNORED_SOURCE],
               reference_before["sources"][ORIGINAL_NODE_IGNORED_SOURCE],
               "The original funded heavy-test definitions or ignore attributes changed")
@@ -671,6 +777,11 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                    "fresh_target": True, "provider_environment": {key: runtime[key] for key in PQ_KEYS},
                    "suites": {}}
             result["contexts"][name] = row
+            extra_role = "reference" if name == "reference-default" else "producer"
+            extra_head = REFERENCE if extra_role == "reference" else expected_head
+            extra_start = extra_compiled_snapshot(root, extra_head)
+            exact(extra_start, extra_before[extra_role], "Compiled inputs changed before a context")
+            inputs.save(context / "compiled-inputs-before.json", extra_start)
             registry_start = registry_module.snapshot(ROOT, Path(env["CARGO_HOME"]), registry_metadata)
             exact(registry_start, registry_before, "Actual registry sources changed before a context")
             inputs.save(context / "registry-before.json", registry_start)
@@ -720,6 +831,18 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                 inputs.require(not list(target.glob("debug/build/trnm-generation-prepare-boundary-*/out/*.a")),
                                "A default context unexpectedly built the native backend")
             rust_tools.check_cargo_context(root / "trillionnium", runtime)
+            compiled = compiled_dependencies(root, target,
+                reference_before if extra_role == "reference" else before, extra_start)
+            inputs.save(context / "actual-compiled-inputs.json", compiled)
+            row["actual_compiler_dependencies"] = {
+                "dep_info_count": len(compiled["dep_infos"]),
+                "admitted_input_count": len(compiled["source_inputs"]),
+                "extra_inputs": compiled["extra_inputs"],
+                "receipt": ordinary(context / "actual-compiled-inputs.json")}
+            extra_end = extra_compiled_snapshot(root, extra_head)
+            exact(extra_end, extra_start, "Actual compiled inputs changed during a context")
+            inputs.save(context / "compiled-inputs-after.json", extra_end)
+            row["extra_compiled_inputs_unchanged"] = True
             registry_end = registry_module.snapshot(ROOT, Path(env["CARGO_HOME"]), registry_metadata)
             exact(registry_end, registry_start, "Actual compiled registry sources changed during a context")
             inputs.save(context / "registry-after.json", registry_end)
@@ -739,6 +862,16 @@ def qualify(input_receipt, expected_head, output, reference, provider):
         (output / "failure.txt").write_text(traceback.format_exc())
     finally:
         intervals = []
+        if extra_before is not None:
+            try:
+                extra_after = {"producer": extra_compiled_snapshot(ROOT, expected_head),
+                               "reference": extra_compiled_snapshot(reference, REFERENCE)}
+                inputs.save(output / "compiled-inputs-after.json", extra_after)
+                exact(extra_after, extra_before, "Actual compiled inputs changed across qualification")
+                intervals.append("compiled")
+            except Exception as error:
+                result.update(status="FAIL", compiled_input_interval_failure=repr(error))
+                (output / "compiled-input-interval-failure.txt").write_text(traceback.format_exc())
         if before is not None:
             try:
                 after = inputs.source_snapshot(ROOT, expected_head)
@@ -783,7 +916,7 @@ def qualify(input_receipt, expected_head, output, reference, provider):
             except Exception as error:
                 result.update(status="FAIL", python_interval_failure=repr(error))
                 (output / "python-interval-failure.txt").write_text(traceback.format_exc())
-        result["source_unchanged"] = sorted(intervals) == ["producer", "provider", "python", "reference", "registry"]
+        result["source_unchanged"] = sorted(intervals) == ["compiled", "producer", "provider", "python", "reference", "registry"]
         if result["status"] == "PENDING_SOURCE_INTERVAL" and result["source_unchanged"]:
             result.update(status="PASS", native_prepare_domain_qualified=True,
                           original_m12_registry_preserved=True, original_node_generation_registry_preserved=True,
