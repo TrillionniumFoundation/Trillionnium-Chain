@@ -97,6 +97,7 @@ pub use bep52_storage::{
     MAX_CELL_BEP52_STORAGE_PIECES_V2,
 };
 pub use bep52_storage::{CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1};
+pub use bep52_storage::{CellBep52StorageSourceSessionV1, CELL_BEP52_STORAGE_SOURCE_PROFILE_V1};
 pub use cache_budget::{CellCacheConfigV4, CellCacheUsageV2};
 pub use closure::{
     CellClosureFileV1, CellFileRoleV1, CellLoaderContextV1, CellReleaseClosureV1,
