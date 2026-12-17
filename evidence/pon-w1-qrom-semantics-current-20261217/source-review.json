@@ -1,0 +1,748 @@
+{
+  "bounds_changed": false,
+  "failed_ci_head": "4656e52f9a6cdabf169508ea0ceaea3c5f902346",
+  "failed_ci_runs": [
+    50036260342,
+    50036259930
+  ],
+  "finding": "Current source maps retained earlier host/workspace input pins; the CI correctly refused these byte mismatches. Source checks do not grant proof-use eligibility.",
+  "generator": {
+    "bytes": 35649,
+    "path": "scripts/w1_qrom_semantics_audit.py",
+    "sha256": "91b8bc2bac87d24a84df1c4c7345d5cd6765433da01c4a79f6367e36bc72e9b4"
+  },
+  "generator_execution": {
+    "command": [
+      "python3",
+      "-B",
+      "scripts/w1_qrom_semantics_audit.py",
+      "--out",
+      "<fresh-output>/report.json"
+    ],
+    "command_output_path_normalized_for_public_record": true,
+    "elapsed_s": 3.013128754000718,
+    "exit_code": 0,
+    "generator_sha256": "91b8bc2bac87d24a84df1c4c7345d5cd6765433da01c4a79f6367e36bc72e9b4",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "report_bytes": 76729,
+    "report_sha256": "c545981749188901d0c6d2972e16d2252654b2d6d38158c7daafb044bece2b14",
+    "started_utc": "2026-12-17T11:40:42.021666+00:00"
+  },
+  "host_lock_review": {
+    "new_bytes": 74944,
+    "new_ref": "04d074b70d66b9aa1d350e584f8443c2a1480e97",
+    "new_sha256": "a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853",
+    "old_bytes": 74379,
+    "old_ref": "5c04c60e463462d9df8884786e0d5bb32af08a64",
+    "old_sha256": "ed6ea70f20cbe45bf0bdef7f841adbdaa7c3b2a9838ffdfed64fa88f129b707a",
+    "packages_added": [
+      {
+        "checksum": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa",
+        "dependencies": [
+          "hybrid-array"
+        ],
+        "name": "block-buffer",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.12.1"
+      },
+      {
+        "checksum": "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f",
+        "dependencies": [
+          "cfg-if",
+          "cpufeatures 0.3.1",
+          "curve25519-dalek-derive",
+          "digest 0.11.3",
+          "fiat-crypto",
+          "rustc_version",
+          "subtle",
+          "zeroize"
+        ],
+        "name": "curve25519-dalek",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "5.1.0"
+      },
+      {
+        "checksum": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19",
+        "dependencies": [
+          "cfg-if",
+          "cpufeatures 0.3.1",
+          "digest 0.11.3"
+        ],
+        "name": "sha2",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.11.1"
+      },
+      {
+        "checksum": "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de",
+        "dependencies": [
+          "curve25519-dalek",
+          "ed25519",
+          "sha2 0.11.1",
+          "subtle",
+          "zeroize"
+        ],
+        "name": "ed25519-dalek",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "3.0.0"
+      },
+      {
+        "checksum": "64cd1e32ddd350061ae6edb1b082d7c54915b5c672c389143b9a63403a109f24",
+        "name": "fiat-crypto",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.3.0"
+      },
+      {
+        "checksum": "29fcf32e6c73d1079f83ab4d782de2d81620346a5f38c6237a86a22f8368980a",
+        "dependencies": [
+          "signature 3.0.0"
+        ],
+        "name": "ed25519",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "3.0.0"
+      }
+    ],
+    "packages_changed": [
+      {
+        "identity": [
+          "rzup",
+          "0.5.2",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        "new": {
+          "checksum": "96909a7ea8fdf7e18da727d7facbc43eea8a4f77635e7ec75a69794dede16fb6",
+          "dependencies": [
+            "hex",
+            "rsa",
+            "semver",
+            "serde",
+            "serde_with",
+            "sha2 0.10.9",
+            "strum",
+            "tempfile",
+            "thiserror 2.0.21",
+            "toml",
+            "yaml-rust2"
+          ],
+          "name": "rzup",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.5.2"
+        },
+        "old": {
+          "checksum": "96909a7ea8fdf7e18da727d7facbc43eea8a4f77635e7ec75a69794dede16fb6",
+          "dependencies": [
+            "hex",
+            "rsa",
+            "semver",
+            "serde",
+            "serde_with",
+            "sha2",
+            "strum",
+            "tempfile",
+            "thiserror 2.0.21",
+            "toml",
+            "yaml-rust2"
+          ],
+          "name": "rzup",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.5.2"
+        }
+      },
+      {
+        "identity": [
+          "trnm-w1-zk-host",
+          "0.1.0",
+          null
+        ],
+        "new": {
+          "dependencies": [
+            "anyhow",
+            "bincode",
+            "hex",
+            "risc0-zkvm",
+            "serde",
+            "serde_json",
+            "sha2 0.10.9",
+            "trnm-w1-zk-methods",
+            "trnm-w1-zk-relation"
+          ],
+          "name": "trnm-w1-zk-host",
+          "version": "0.1.0"
+        },
+        "old": {
+          "dependencies": [
+            "anyhow",
+            "bincode",
+            "hex",
+            "risc0-zkvm",
+            "serde",
+            "serde_json",
+            "sha2",
+            "trnm-w1-zk-methods",
+            "trnm-w1-zk-relation"
+          ],
+          "name": "trnm-w1-zk-host",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "identity": [
+          "trnm-crypto-primitives",
+          "0.1.0",
+          null
+        ],
+        "new": {
+          "dependencies": [
+            "anyhow",
+            "ed25519-dalek",
+            "hex",
+            "ml-dsa",
+            "serde_json",
+            "sha2 0.10.9",
+            "trnm-protocol",
+            "zeroize"
+          ],
+          "name": "trnm-crypto-primitives",
+          "version": "0.1.0"
+        },
+        "old": {
+          "dependencies": [
+            "anyhow",
+            "ed25519-dalek",
+            "hex",
+            "ml-dsa",
+            "serde_json",
+            "sha2",
+            "trnm-protocol",
+            "zeroize"
+          ],
+          "name": "trnm-crypto-primitives",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "identity": [
+          "risc0-zkp",
+          "3.0.5",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        "new": {
+          "checksum": "21c0c921e5e2d44197940d387a45e29c6165e318b5a168fdfdbd50f50ba03678",
+          "dependencies": [
+            "anyhow",
+            "blake2",
+            "borsh",
+            "bytemuck",
+            "cfg-if",
+            "digest 0.10.7",
+            "hex",
+            "hex-literal",
+            "metal",
+            "paste",
+            "rand_core 0.9.5",
+            "risc0-core",
+            "risc0-zkvm-platform",
+            "serde",
+            "sha2 0.10.9",
+            "stability",
+            "tracing"
+          ],
+          "name": "risc0-zkp",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "3.0.5"
+        },
+        "old": {
+          "checksum": "21c0c921e5e2d44197940d387a45e29c6165e318b5a168fdfdbd50f50ba03678",
+          "dependencies": [
+            "anyhow",
+            "blake2",
+            "borsh",
+            "bytemuck",
+            "cfg-if",
+            "digest 0.10.7",
+            "hex",
+            "hex-literal",
+            "metal",
+            "paste",
+            "rand_core 0.9.5",
+            "risc0-core",
+            "risc0-zkvm-platform",
+            "serde",
+            "sha2",
+            "stability",
+            "tracing"
+          ],
+          "name": "risc0-zkp",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "3.0.5"
+        }
+      },
+      {
+        "identity": [
+          "digest",
+          "0.11.3",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        "new": {
+          "checksum": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+          "dependencies": [
+            "block-buffer 0.12.1",
+            "crypto-common 0.2.2"
+          ],
+          "name": "digest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.11.3"
+        },
+        "old": {
+          "checksum": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+          "dependencies": [
+            "crypto-common 0.2.2"
+          ],
+          "name": "digest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.11.3"
+        }
+      },
+      {
+        "identity": [
+          "trnm-protocol",
+          "0.1.0",
+          null
+        ],
+        "new": {
+          "dependencies": [
+            "hex",
+            "serde",
+            "sha2 0.10.9",
+            "thiserror 1.0.69"
+          ],
+          "name": "trnm-protocol",
+          "version": "0.1.0"
+        },
+        "old": {
+          "dependencies": [
+            "hex",
+            "serde",
+            "sha2",
+            "thiserror 1.0.69"
+          ],
+          "name": "trnm-protocol",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "identity": [
+          "risc0-zkvm",
+          "3.0.3",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        "new": {
+          "checksum": "3fcce11648a9ff60b8e7af2f0ce7fbf8d25275ab6d414cc91b9da69ee75bc978",
+          "dependencies": [
+            "anyhow",
+            "bincode",
+            "borsh",
+            "bytemuck",
+            "bytes",
+            "derive_more",
+            "hex",
+            "lazy-regex",
+            "prost",
+            "risc0-binfmt",
+            "risc0-build",
+            "risc0-circuit-keccak",
+            "risc0-circuit-recursion",
+            "risc0-circuit-rv32im",
+            "risc0-core",
+            "risc0-groth16",
+            "risc0-zkos-v1compat",
+            "risc0-zkp",
+            "risc0-zkvm-platform",
+            "rrs-lib",
+            "rzup",
+            "semver",
+            "serde",
+            "sha2 0.10.9",
+            "stability",
+            "tempfile",
+            "tracing"
+          ],
+          "name": "risc0-zkvm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "3.0.3"
+        },
+        "old": {
+          "checksum": "3fcce11648a9ff60b8e7af2f0ce7fbf8d25275ab6d414cc91b9da69ee75bc978",
+          "dependencies": [
+            "anyhow",
+            "bincode",
+            "borsh",
+            "bytemuck",
+            "bytes",
+            "derive_more",
+            "hex",
+            "lazy-regex",
+            "prost",
+            "risc0-binfmt",
+            "risc0-build",
+            "risc0-circuit-keccak",
+            "risc0-circuit-recursion",
+            "risc0-circuit-rv32im",
+            "risc0-core",
+            "risc0-groth16",
+            "risc0-zkos-v1compat",
+            "risc0-zkp",
+            "risc0-zkvm-platform",
+            "rrs-lib",
+            "rzup",
+            "semver",
+            "serde",
+            "sha2",
+            "stability",
+            "tempfile",
+            "tracing"
+          ],
+          "name": "risc0-zkvm",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "3.0.3"
+        }
+      },
+      {
+        "identity": [
+          "trnm-w1-zk-methods-v2",
+          "0.1.0",
+          null
+        ],
+        "new": {
+          "dependencies": [
+            "risc0-binfmt",
+            "risc0-build",
+            "sha2 0.10.9"
+          ],
+          "name": "trnm-w1-zk-methods-v2",
+          "version": "0.1.0"
+        },
+        "old": {
+          "dependencies": [
+            "risc0-binfmt",
+            "risc0-build",
+            "sha2"
+          ],
+          "name": "trnm-w1-zk-methods-v2",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "identity": [
+          "digest",
+          "0.10.7",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        "new": {
+          "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+          "dependencies": [
+            "block-buffer 0.10.4",
+            "const-oid 0.9.6",
+            "crypto-common 0.1.7",
+            "subtle"
+          ],
+          "name": "digest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.10.7"
+        },
+        "old": {
+          "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+          "dependencies": [
+            "block-buffer",
+            "const-oid 0.9.6",
+            "crypto-common 0.1.7",
+            "subtle"
+          ],
+          "name": "digest",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.10.7"
+        }
+      },
+      {
+        "identity": [
+          "trnm-w1-zk-host-v2",
+          "0.1.0",
+          null
+        ],
+        "new": {
+          "dependencies": [
+            "anyhow",
+            "bincode",
+            "hex",
+            "risc0-zkvm",
+            "serde",
+            "serde_json",
+            "sha2 0.10.9",
+            "trnm-w1-zk-methods-v2",
+            "trnm-w1-zk-relation"
+          ],
+          "name": "trnm-w1-zk-host-v2",
+          "version": "0.1.0"
+        },
+        "old": {
+          "dependencies": [
+            "anyhow",
+            "bincode",
+            "hex",
+            "risc0-zkvm",
+            "serde",
+            "serde_json",
+            "sha2",
+            "trnm-w1-zk-methods-v2",
+            "trnm-w1-zk-relation"
+          ],
+          "name": "trnm-w1-zk-host-v2",
+          "version": "0.1.0"
+        }
+      },
+      {
+        "identity": [
+          "ark-crypto-primitives",
+          "0.5.0",
+          "registry+https://github.com/rust-lang/crates.io-index"
+        ],
+        "new": {
+          "checksum": "1e0c292754729c8a190e50414fd1a37093c786c709899f29c9f7daccecfa855e",
+          "dependencies": [
+            "ahash",
+            "ark-crypto-primitives-macros",
+            "ark-ec",
+            "ark-ff",
+            "ark-relations",
+            "ark-serialize",
+            "ark-snark",
+            "ark-std",
+            "blake2",
+            "derivative",
+            "digest 0.10.7",
+            "fnv",
+            "merlin",
+            "sha2 0.10.9"
+          ],
+          "name": "ark-crypto-primitives",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.5.0"
+        },
+        "old": {
+          "checksum": "1e0c292754729c8a190e50414fd1a37093c786c709899f29c9f7daccecfa855e",
+          "dependencies": [
+            "ahash",
+            "ark-crypto-primitives-macros",
+            "ark-ec",
+            "ark-ff",
+            "ark-relations",
+            "ark-serialize",
+            "ark-snark",
+            "ark-std",
+            "blake2",
+            "derivative",
+            "digest 0.10.7",
+            "fnv",
+            "merlin",
+            "sha2"
+          ],
+          "name": "ark-crypto-primitives",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.5.0"
+        }
+      }
+    ],
+    "packages_removed": [
+      {
+        "checksum": "115531babc129696a58c64a4fef0a8bf9e9698629fb97e9e40767d235cfbcd53",
+        "dependencies": [
+          "pkcs8 0.10.2",
+          "signature 2.2.0"
+        ],
+        "name": "ed25519",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.2.3"
+      },
+      {
+        "checksum": "70e796c081cee67dc755e1a36a0a172b897fab85fc3f6bc48307991f64e4eca9",
+        "dependencies": [
+          "curve25519-dalek",
+          "ed25519",
+          "serde",
+          "sha2",
+          "subtle",
+          "zeroize"
+        ],
+        "name": "ed25519-dalek",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.2.0"
+      },
+      {
+        "checksum": "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d",
+        "name": "fiat-crypto",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "0.2.9"
+      },
+      {
+        "checksum": "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be",
+        "dependencies": [
+          "cfg-if",
+          "cpufeatures 0.2.17",
+          "curve25519-dalek-derive",
+          "digest 0.10.7",
+          "fiat-crypto",
+          "rustc_version",
+          "subtle",
+          "zeroize"
+        ],
+        "name": "curve25519-dalek",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "4.1.3"
+      }
+    ],
+    "path": "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock"
+  },
+  "input_head": "04d074b70d66b9aa1d350e584f8443c2a1480e97",
+  "only_report_delta_from_20261114": [
+    "/provenance/lock_checks/2/sha256"
+  ],
+  "preserved_reports": [
+    {
+      "bytes": 76729,
+      "path": "evidence/pon-w1-qrom-semantics-20261107/report.json",
+      "sha256": "66e017dfb3d58206c6372e6ba059ea7991ed7606dcd91e52dd63c73007d0f221"
+    },
+    {
+      "bytes": 76729,
+      "path": "evidence/pon-w1-qrom-semantics-current-20261109/report.json",
+      "sha256": "129e7b8bc1b6d34ef55acc25bd12cae273bdc65bdeee9649b1b43e214a4e9ebe"
+    },
+    {
+      "bytes": 76729,
+      "path": "evidence/pon-w1-qrom-semantics-current-20261114/report.json",
+      "sha256": "5101f65f58a7bb067654191126fc385780623fb77ff592035bd776777fb8364f"
+    }
+  ],
+  "production_lockfiles_and_rust_inputs_changed_in_this_repair": false,
+  "qualification_changed": false,
+  "report": {
+    "bytes": 76729,
+    "path": "evidence/pon-w1-qrom-semantics-current-20261217/report.json",
+    "sha256": "c545981749188901d0c6d2972e16d2252654b2d6d38158c7daafb044bece2b14"
+  },
+  "schema": "trnm-w1-qrom-current-source-review-20261217.v1",
+  "scope": {
+    "current_proof_use_approved": false,
+    "guest_source_to_binary_rebuilt": false,
+    "native_cryptographic_verifier_executed": false,
+    "security_bits_quantum": null,
+    "third_party_implementation_equivalence_proved": false,
+    "whole_cargo_graph_verified": false,
+    "whole_chain_post_quantum_qualified": false
+  },
+  "unchanged_selected_risc0_package_identities": [
+    {
+      "checksum": "d836c6ad82f4ced7c61d5feedf905a17780312e393aa681d29cc0bbc5131672b",
+      "name": "risc0-binfmt",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "3.0.5"
+    },
+    {
+      "checksum": "b8b0b598ba7946354b10ca5c56e382de801e6c7fce9fccad0396ec436bc5072b",
+      "name": "risc0-zkos-v1compat",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "2.2.3"
+    },
+    {
+      "checksum": "1bbb512d728e011d03ce0958ca7954624ee13a215bcafd859623b3c63b2a3f60",
+      "name": "risc0-build",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "3.0.3"
+    },
+    {
+      "checksum": "21c0c921e5e2d44197940d387a45e29c6165e318b5a168fdfdbd50f50ba03678",
+      "name": "risc0-zkp",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "3.0.5"
+    },
+    {
+      "checksum": "40dd640122abcc67d4d4e4f055c68cbc3ad2efb8589c65c2b23d354632971b60",
+      "name": "risc0-circuit-recursion",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "4.0.5"
+    },
+    {
+      "checksum": "cb11231aa4b74bcc0c8d16597893fbd7ea6f6a9ebbc35e16bfd06b467c7ee104",
+      "name": "risc0-circuit-rv32im",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "4.0.5"
+    }
+  ],
+  "workspace_input_review": [
+    {
+      "new_bytes": 42586,
+      "new_ref": "04d074b70d66b9aa1d350e584f8443c2a1480e97",
+      "new_sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87",
+      "old_bytes": 42397,
+      "old_ref": "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87",
+      "old_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+      "packages_added": [
+        {
+          "dependencies": [
+            "fallible-streaming-iterator",
+            "rusqlite",
+            "serde_json"
+          ],
+          "name": "trnm-generation-prepare-boundary",
+          "version": "0.1.0"
+        }
+      ],
+      "packages_changed": [
+        {
+          "identity": [
+            "trnm-service-settlement",
+            "0.1.0",
+            null
+          ],
+          "new": {
+            "dependencies": [
+              "borsh",
+              "ed25519-dalek",
+              "rusqlite",
+              "serde_json",
+              "sha2 0.10.9",
+              "tempfile",
+              "trnm-generation-prepare-boundary",
+              "trnm-task-kernel"
+            ],
+            "name": "trnm-service-settlement",
+            "version": "0.1.0"
+          },
+          "old": {
+            "dependencies": [
+              "borsh",
+              "ed25519-dalek",
+              "rusqlite",
+              "serde_json",
+              "sha2 0.10.9",
+              "tempfile",
+              "trnm-task-kernel"
+            ],
+            "name": "trnm-service-settlement",
+            "version": "0.1.0"
+          }
+        }
+      ],
+      "packages_removed": [],
+      "path": "trillionnium/Cargo.lock"
+    },
+    {
+      "new_bytes": 2325,
+      "new_ref": "04d074b70d66b9aa1d350e584f8443c2a1480e97",
+      "new_sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9",
+      "old_bytes": 2280,
+      "old_ref": "1309b9fd38d95090447a0e9c5f0dd7b52b52ac87",
+      "old_sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd",
+      "path": "trillionnium/Cargo.toml"
+    }
+  ]
+}

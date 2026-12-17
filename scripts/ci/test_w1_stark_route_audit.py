@@ -251,6 +251,15 @@ class RouteAuditTests(unittest.TestCase):
         self.reject()
 
     def test_rejects_source_and_json_pin_changed_together(self):
+        # Keep the preceding current source-set identity as a rejected input.
+        previous = copy.deepcopy(self.registry['source_inputs'])
+        pin = next(row for row in previous if row['path'] == audit.QROM_MAPPING)
+        pin.update(bytes=51647,
+                   sha256='cc9b64b8822bac044533a1df4bccbc25db2091fe2a056a61b98170ab005af946')
+        self.assertEqual(audit.sha256(audit.canonical(previous)),
+                         '2ae6953a40f1cdd37278d4c3b7ff71b4e984b468b8b01598521471f15cef056b')
+        with self.assertRaises(audit.RouteAuditError):
+            audit.read_inputs(self.root, previous)
         for relative in (audit.P3 + "/src/tagged_sha3.rs", audit.QROM_MAPPING):
             with self.subTest(relative=relative):
                 self.request = copy.deepcopy(self.registry)

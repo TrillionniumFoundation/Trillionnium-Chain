@@ -319,8 +319,8 @@
       },
       {
         "path": "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock",
-        "bytes": 74379,
-        "sha256": "ed6ea70f20cbe45bf0bdef7f841adbdaa7c3b2a9838ffdfed64fa88f129b707a"
+        "bytes": 74944,
+        "sha256": "a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853"
       },
       {
         "path": "formal/pon-nakamoto-v1/w1_zkvm/Cargo.toml",
@@ -369,13 +369,13 @@
       },
       {
         "path": "trillionnium/Cargo.lock",
-        "bytes": 42397,
-        "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+        "bytes": 42586,
+        "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
       },
       {
         "path": "trillionnium/Cargo.toml",
-        "bytes": 2280,
-        "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+        "bytes": 2325,
+        "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
       },
       {
         "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
@@ -990,6 +990,7 @@
     ]
   },
   "reviewed_changes": {
+    "reviewed_current_input_drift_20261217": "Reviewed input bytes at 04d074b70d66b9aa1d350e584f8443c2a1480e97 change exactly three of the 148 local-closure records. The workspace Cargo.toml and Cargo.lock, relative to their exact 1309b9fd38d95090447a0e9c5f0dd7b52b52ac87 pins, add only trnm-generation-prepare-boundary and its local settlement dependency; registry package identities and checksums are unchanged in that workspace delta. Separately, the w1_zkvm host lock relative to its exact 5c04c60e463462d9df8884786e0d5bb32af08a64 pin upgrades curve25519-dalek 4.1.3 to 5.1.0, ed25519 2.2.3 to 3.0.0, ed25519-dalek 2.2.0 to 3.0.0 and fiat-crypto 0.2.9 to 0.3.0, adds block-buffer 0.12.1 and sha2 0.11.1 and updates their required edges. This is not third-party dependency equivalence or a security approval. The six RISC Zero package identities checked by the semantics reader are unchanged; their existing SHA2 references still resolve to 0.10.9. The 16 selected project inputs, remaining 145 local-closure inputs, seven crate roots, eight literal includes, saved proof and guest artifacts, historical reader/contract, proof parameters and 15 unresolved obligations retain their identities. Exact per-file read lengths and the 2 MiB cap remain enforced. New December17 source observations preserve earlier reports and refusals, execute no verifier or Cargo build, and grant no current-profile, native, post-quantum or consensus qualification.",
     "verifier_native_once": "New explicit native replay command; receipt verification dispatch and existing proof relation retained. Native execution is not performed by this mapping.",
     "funded_service_wire": "Tags 2 and 5 also decode exact FundedServiceReservationV1 and FundedServiceDecisionV1; full local path-crate sources and literal includes are pinned. This is no theorem about all new wire behaviors.",
     "grouped_factored_producer": "Expanded local closure includes the reviewed #824 exact B(Ax) preparation/execution and separate example selector. These two files do not call or change W1; no verifier/protocol/manifest/lock/include changes relative to #827 were observed. This inventory establishes no cost lower bound or consensus credit.",

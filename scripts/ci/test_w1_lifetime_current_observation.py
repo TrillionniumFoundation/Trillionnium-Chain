@@ -83,9 +83,9 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         ])
         self.assertEqual(len(self.sources), 20)
         lock = next(row for row in self.contract['sources'] if row['path'] == 'trillionnium/Cargo.lock')
-        self.assertEqual(lock['bytes'], 42397)
+        self.assertEqual(lock['bytes'], 42586)
         self.assertEqual(lock['historical_sha256'], '05cce83ab22c3085ff18ba8107b28bed70349fa56176784eab033897c282216c')
-        self.assertEqual(lock['current_sha256'], '6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f')
+        self.assertEqual(lock['current_sha256'], '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87')
         self.assertEqual(self.contract['sources'][7]['current_sha256'],
                          '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820')
         self.assertEqual(self.contract['sources'][7]['historical_sha256'],
@@ -108,6 +108,18 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((ROOT / current.CONTRACT).read_bytes()).hexdigest(),
                          current.CONTRACT_SHA256)
         self.assertNotEqual(current.CURRENT, current.HISTORICAL)
+        # Reconstruct the preceding current map exactly. Its old source labels
+        # must not become an accepted substitute for the reviewed current bytes.
+        previous = deepcopy(self.contract)
+        lock = next(row for row in previous['sources'] if row['path'] == 'trillionnium/Cargo.lock')
+        lock.update(bytes=42397,
+                    current_sha256='6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f')
+        previous_raw = (json.dumps(previous, indent=2, sort_keys=True) + '\n').encode()
+        self.assertEqual(hashlib.sha256(previous_raw).hexdigest(),
+                         'b3416e5f447d32b3a3ba6950cd97a354534ac3117a41452d72bd68be70d93571')
+        (self.root / current.CONTRACT).write_bytes(previous_raw)
+        with self.assertRaisesRegex(ValueError, 'unreviewed current source contract'):
+            current.load(self.root)
 
     def test_ledger_arithmetic_and_input_semantics_are_not_rewritten(self):
         raw = self.legacy.template()
