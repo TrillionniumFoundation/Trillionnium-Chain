@@ -1,10 +1,13 @@
-name: Current unsigned release source pair and complete retained tests
+name: Current V33 unsigned release graph and complete retained tests
 on:
   push:
     branches: [feature/chain-hia-native]
     paths:
       - .github/workflows/release-unsigned-source-pair-v3.yml
       - scripts/ci/hia_release_unsigned_full_v*.py
+      - scripts/ci/test_hia_release_unsigned_full_v4.py
+      - scripts/ci/test_hia_exact_ci_graph_v33.py
+      - scripts/ci/test_hia_exact_ci_python.py
       - scripts/ci/hia_exact_ci_*.py
       - scripts/project-preflight.sh
       - hia/**
@@ -18,10 +21,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: release-unsigned-source-pair-v3-${{ github.sha }}
+  group: release-unsigned-current-graph-v4-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  current-release-unsigned-source-pair-v3:
+  current-release-unsigned-current-graph-v4:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -38,8 +41,8 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf 'EVIDENCE=%s/release-unsigned-source-pair-v3-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-            printf 'INPUT_RUNTIME=%s/release-unsigned-source-pair-v3-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'EVIDENCE=%s/release-unsigned-current-graph-v4-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/release-unsigned-current-graph-v4-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           } >> "$GITHUB_ENV"
       - name: Checkout exact producer and complete original gate source scope
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -103,17 +106,30 @@ jobs:
             tools
             examples/hia_bootstrap
             docs
-      - name: Prepare exact Rust, original registry and ordinary compiler fixed point
+      - name: Validate complete current graph documents and retained Release source controls
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs.py prepare \
+          mkdir -p "$EVIDENCE/current-graph-source-controls"
+          python3 -B scripts/ci/test_hia_exact_ci_python.py -v \
+            > "$EVIDENCE/current-graph-source-controls/canonical-python.stdout" \
+            2> "$EVIDENCE/current-graph-source-controls/canonical-python.stderr"
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v33.py V33Documents -v \
+            > "$EVIDENCE/current-graph-source-controls/original-v33-documents.stdout" \
+            2> "$EVIDENCE/current-graph-source-controls/original-v33-documents.stderr"
+          python3 -B scripts/ci/test_hia_release_unsigned_full_v4.py -v \
+            > "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stdout" \
+            2> "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stderr"
+      - name: Prepare exact Rust, complete current registry and ordinary compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v32.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Compare actual current release, complete original release and both current HIA backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_release_unsigned_full_v3.py \
+          python3 -B scripts/ci/hia_release_unsigned_full_v4.py \
             --root "$PWD" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
             --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
@@ -126,7 +142,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: release-unsigned-source-pair-v3-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: release-unsigned-current-graph-v4-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
