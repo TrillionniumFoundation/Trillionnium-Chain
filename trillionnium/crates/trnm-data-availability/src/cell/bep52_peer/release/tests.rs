@@ -1,5 +1,6 @@
 use super::*;
 
+mod dht;
 mod parallel;
 use crate::cell::{
     release_snapshot::tests::{expected as owner_expected, fixture, owners},

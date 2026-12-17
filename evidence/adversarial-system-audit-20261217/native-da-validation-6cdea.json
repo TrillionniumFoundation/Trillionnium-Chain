@@ -1,0 +1,268 @@
+{
+  "schema": "trnm.audit.da-bounded-source-validation.v1",
+  "status": "PASS_SCOPED_NATIVE_DA_GATE",
+  "base_head": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+  "base_tree": "98af5232cf679ef8ffb191c05d8c0950d0cb1a87",
+  "candidate_description": "Exact upstream 6cdea8ee source plus eight DA integration paths and two new bounded-source test paths; this is an overlay qualification, not an assertion that unmodified upstream contains these tests.",
+  "source_identity_file_sha256": "391ccbc84187c83164fad93a2d619def13b4a787a0be3f0197f3e9c9bc431002",
+  "da_source_capsule": {
+    "file": "final_da_payload.json.gz",
+    "bytes": 57869,
+    "sha256": "1fc6e27de6ac652f9cd2148253cb780b640408bc7e8ba42a87bde001cfe1c4a9",
+    "overlay_files": [
+      {
+        "baseline_sha256": "e3e1da65fdc011035abddce8c21358a34befe3d49558ca5700d33acc1415aed8",
+        "bytes": 16077,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+        "sha256": "19b52fd2ef2e08cdfb461276965e3a22d8b1282780625a2cd147898644d2e3e1"
+      },
+      {
+        "baseline_sha256": "81cfd2a81fcee07d52f94fe4015029d090b2cf26a922590a23b40061fb2be9d9",
+        "bytes": 40314,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+        "sha256": "c5bccbae49cd1e56e1d4365ecdabb10a60f7c03230c577a3bdcec0eeadfefc2e"
+      },
+      {
+        "baseline_sha256": "b3c39232d0f8c1a97a95c59a5234e0708b9fabeb887965a3ddaee7e64df10e83",
+        "bytes": 11203,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs",
+        "sha256": "7016344b38fc51bc6ec7c8d271da2a8ca29b135f371c2433b6df63a43b1b8a52"
+      },
+      {
+        "baseline_sha256": "77946a4470b6da9d0b3b666142bb8ac25b89352237296841ea8b303fc95b6709",
+        "bytes": 12549,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs",
+        "sha256": "104ff63ded054e577564d754a1990c126e2aec7157f535bd2d804de46e1c124e"
+      },
+      {
+        "baseline_sha256": null,
+        "bytes": 12606,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
+        "sha256": "3f886446df9d48ce17e62035e1865154d7302956be9adac6862939755790c1f6"
+      },
+      {
+        "baseline_sha256": "7bc4198abdc6060ce449c2392c5305a52fe7e53b885a9406fffff1262ca1e082",
+        "bytes": 15630,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+        "sha256": "46303930c6dbcf03102c2c882abf14cb1b77f90dc25c24ee7c26100c8e2bae43"
+      },
+      {
+        "baseline_sha256": "343554dac8dff500877aa1d22e4e43378050c9d4e47d510e644d06b64fcbea3e",
+        "bytes": 21743,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+        "sha256": "43ef48a31e61a04fc11065f6f6e443fbd871c3128df638c47ee2f0449dd7fbe1"
+      },
+      {
+        "baseline_sha256": null,
+        "bytes": 10849,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/dht.rs",
+        "sha256": "9602d2f3396de7bdd1f53ca27f7d9686febde258fb0101da82959335e08c9867"
+      },
+      {
+        "baseline_sha256": "081b05a9e170bcdd76bb415a108dd0510731d4aae7f2bde14b39a541b4ae976b",
+        "bytes": 17976,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+        "sha256": "19c99bf14fdf7bb4b21f99961ccede1c5cffb8c90f70f3cc3d5b5c50d1238d16"
+      },
+      {
+        "baseline_sha256": null,
+        "bytes": 12404,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/bounded_source.rs",
+        "sha256": "d22d4d5a58c7752a61958c7cc4bbc2cc35547433f72a3099b3a115ea1287a799"
+      }
+    ]
+  },
+  "source_manifest_sha256": "c76fdd78aa1e3e743b84e8b4d57ea33fa813ce5d381cabf296176d92137a85b6",
+  "upstream_bounded_source_sha256": "d49c1b5ad3471624cb8a68ad8545d727812bac453b880034915757d888c7eb12",
+  "source_interval": {
+    "head": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+    "source_identity_file_sha256": "391ccbc84187c83164fad93a2d619def13b4a787a0be3f0197f3e9c9bc431002",
+    "all_ten_overlay_files_unchanged": true,
+    "upstream_bounded_source_unchanged": true,
+    "worktree_status_unchanged": true,
+    "all_commands_passed": true
+  },
+  "full_suite": {
+    "passed": 1001,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered": 0,
+    "exact_summary": "test result: ok. 1001 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 85.34s"
+  },
+  "focused_suite": {
+    "passed": 4,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered": 997,
+    "exact_summary": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 997 filtered out; finished in 0.26s"
+  },
+  "new_test_cases": [
+    "Real TCP fetches and empty destination CAS stores across two members: cumulative source-work exhaustion and rejected retry preserve both work and wire usage.",
+    "Real missing CAS and malformed 68-byte TCP handshake: errors retain previous credits, later exhaustion latches, and retry cannot reset the owner.",
+    "Cancellation after charged malformed TCP work stays latched after the external flag is cleared, preserving the original deadline and previous usage.",
+    "Empty, oversized and duplicate rosters plus invalid index and expected-manifest mismatch are rejected; a correctly selected member reaches the real missing CAS and retains that admission."
+  ],
+  "commands": [
+    {
+      "label": "patched_preflight",
+      "exit_code": 0,
+      "elapsed_ns": 32200342,
+      "stdout_bytes": 161,
+      "stdout_sha256": "9b12a4fc8f51f6e6a177af0a7ad697a982bd40d1aac9d94061b38d4c8ac59a8d",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ]
+    },
+    {
+      "label": "metadata",
+      "exit_code": 0,
+      "elapsed_ns": 100064827,
+      "stdout_bytes": 190554,
+      "stdout_sha256": "da963b9cb016873a68b54a68ac1cfade730bc354c55a0dda738cbf0a9504a5fd",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version",
+        "1",
+        "--no-deps"
+      ]
+    },
+    {
+      "label": "bounded_source_4",
+      "exit_code": 0,
+      "elapsed_ns": 31757922215,
+      "stdout_bytes": 653,
+      "stdout_sha256": "5c417cb31301a1f1337e383995953603965859a85e1c123c49de8de37c84a047",
+      "stderr_bytes": 551,
+      "stderr_sha256": "185660cc28ec6549330347b67ad4591cb4fa5c5ed8c5af17a3a90f720265a35d",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "cell::bep52_storage::peer::tests::bounded_source::",
+        "--",
+        "--test-threads=2"
+      ]
+    },
+    {
+      "label": "da_library",
+      "exit_code": 0,
+      "elapsed_ns": 85516663327,
+      "stdout_bytes": 113382,
+      "stdout_sha256": "40c140a1ebd72bb01c4a73e6e346f5a0f17d5abde647c9f8eefc46a00b5d60bf",
+      "stderr_bytes": 199,
+      "stderr_sha256": "48ebfda8e21c6588b94c292643ffc9b2e783cc6f1bc8d02ea8a60b62ea5a446e",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--lib",
+        "--",
+        "--test-threads=2"
+      ]
+    },
+    {
+      "label": "clippy_default",
+      "exit_code": 0,
+      "elapsed_ns": 12676350271,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 424,
+      "stderr_sha256": "246997ae954472ea5ff68a1e6844c1832d8078c29bce5454ec6d90fc978d70b8",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "label": "clippy_allfeatures",
+      "exit_code": 0,
+      "elapsed_ns": 182278992,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_bytes": 124,
+      "stderr_sha256": "a5aba4b8d4a045bd348b5c66f249a3aa018afba7e3f53ccecbe15c84273937de",
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ]
+    }
+  ],
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2",
+    "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\nrelease: 1.95.0\ncommit-hash: f2d3ce0bd7f24a49f8f72d9000448f8838c4e850\ncommit-date: 2026-03-21\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.2 (sys:0.20.4 vendored)\nlibcurl: 8.15.0-DEV (sys:0.4.83+curl-8.15.0 vendored ssl:OpenSSL/3.5.4)\nssl: OpenSSL 3.5.4 30 Sep 2025\nos: Ubuntu 26.4.0 (resolute) [64-bit]",
+    "build_jobs": 2,
+    "test_threads": 2
+  },
+  "cache_and_feature_boundary": "The same DA lane reused its own incremental target. The focused command includes compilation; its four test bodies took 0.26 s. The full suite bodies took 85.34 s. Default strict Clippy took 12.676350271 s; all-features strict Clippy took 0.182278992 s and reused the same target. This crate declares only default = []; the second flag invocation is not an independent expanded-feature or clean-build qualification.",
+  "source_owner_review": {
+    "one_owner": "One immutable, unique manifest roster and one persistent peer session plus source-work budget are shared across members and errors; ordinary source roster/connection bounds remain at most eight.",
+    "admission": "Member index and expected manifest are checked before connection admission and CAS reads. Chunk loads and reserved read/hash credits are admitted before CAS work, retained on CAS or wire errors, and source-work exhaustion latches.",
+    "cancellation": "Cancellation latches in the underlying peer session, including after the external atomic flag is cleared; the original deadline does not move.",
+    "cpu_and_error_priority": "Every begun source CPU scope receives a final checkpoint. An earlier concrete serve error retains precedence; a final CPU refusal is retained in source usage and need not replace that error text. Metering is cooperative Linux thread CPU, not a hard process CPU/RSS or universal caller-cost bound.",
+    "preadmission_refusals": "Invalid index, expected-manifest mismatch and cancellation before connection admission need not increment network refusal counters. The enclosing begun CPU scope still finalizes. A previously latched source-work refusal can reject before a new scope begins.",
+    "handshake_boundary": "Complete source preparation occurs before the peer handshake. A cheap connection or disconnect can consume the explicitly admitted read/hash credits; bounded accounting does not prove economic fairness, guaranteed useful service, or WAN denial-of-service resistance.",
+    "dht_and_authority": "The source wrapper performs no DHT lookup or announce and does not reset the consumer/release DHT reservation. It grants no current-version, plan, loader, installation, FinalUse, model-quality or consensus authority."
+  },
+  "scope_exclusions": [
+    "WAN throughput or adversarial multi-operator deployment",
+    "model training utility or PoN economic security",
+    "current version/plan/loader/installation/FinalUse authority",
+    "whole-chain production qualification",
+    "non-Linux wrapper CPU accounting"
+  ],
+  "raw_evidence": {
+    "archive": "da_6c_raw_evidence.tar.gz",
+    "bytes": 46057,
+    "sha256": "d49bfb17f27ffd99d32785958b2bbcea3cdb32a0cc19821247b1c291f4fa36e1",
+    "archive_members": 36,
+    "manifest_sha256": "a40501a8fd618bffe71c66490ea5c004f3fb0cb36d271a93e3b5d618825cfeee",
+    "retention": "Full native logs, source identity, source-owner review and previous e343/61e9 outcomes are retained in the separate private audit evidence package for Library delivery."
+  },
+  "whole_chain_qualified": false,
+  "production_activation": false,
+  "consensus_authority": false,
+  "upstream_bounded_source_production_modified": false,
+  "audit_dht_integration_source_modified": true,
+  "new_source_owner_test_paths": 2
+}

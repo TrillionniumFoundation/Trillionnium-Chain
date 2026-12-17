@@ -28,8 +28,9 @@ mod dht;
 mod nonblocking;
 mod release;
 pub use dht::{
-    lookup_cell_bep52_dht_peers, query_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1,
-    CellBep52DhtHintsV1, CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1,
+    lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers, query_cell_bep52_dht_peers,
+    query_cell_bep52_storage_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
+    CellBep52DhtLookupReportV1, CellBep52DhtLookupRequestV1, CellBep52DhtLookupStopV1,
     CellBep52DhtNodeHintV1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
 };
 #[cfg(unix)]
@@ -156,7 +157,9 @@ impl CellBep52PeerSessionV1 {
     pub fn cancellation_handle(&self) -> Arc<AtomicBool> {
         Arc::clone(&self.cancelled)
     }
-    /// At most eight original failure descriptions, each capped at 256 chars.
+    /// Original failure descriptions are bounded by the constructor-admitted
+    /// connection reservation (eight in V1, the declared complete-release
+    /// reservation in V2). Each description is capped at 256 chars.
     /// A refusal includes transport or local-store failure, not a fraud verdict.
     pub fn refusals(&self) -> &[(SocketAddr, String)] {
         &self.refusals

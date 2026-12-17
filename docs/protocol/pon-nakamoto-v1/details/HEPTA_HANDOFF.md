@@ -198,10 +198,10 @@ and withdrawal head. Simply pointing the existing HTTP config at a native TCP
 port, accepting a claimed recovery digest, or replaying a new operation identity
 would not implement this boundary. No such fallback is installed here.
 
-## Current stacked Agentd PoN adapter and branch-state observation
+## Historical stacked Agentd PoN adapter and branch-state observation
 
-The cross-repository development stack has now advanced beyond the earlier prerequisite
-inspection.  Hepta PR1432 installs a concrete `trillionnium-pon-local-v1` adapter in the
+The recorded cross-repository development stack advanced beyond the earlier prerequisite
+inspection.  Hepta PR1432 installed a concrete `trillionnium-pon-local-v1` adapter in the
 compiled `AgentdAutomationEffectHost`.  It keeps the existing TaskFlow attempt owner and
 `FinalUseAuthority`, hash-pins the selected local Chain binary, requires an existing
 canonical Node namespace, passes the already-durable exact effect bytes to `submit`, and
@@ -218,14 +218,43 @@ depth.  The terminal TaskFlow fact is not rewound and local absence still cannot
 blind redispatch.  Chain unavailability removes only the optional current observation, not
 the already durable local receipt.
 
-This closes the ordinary local **submit + lost-ACK reconciliation + current branch
-observation** seam with a Nakamoto-relevant work-distance fact rather than height alone.  The
+At that recorded stack, this implements the local **submit + lost-ACK reconciliation +
+current branch observation** seam with a Nakamoto-relevant work-distance fact. The
 work distance is still only a local current-chain observation: it is not a probabilistic
 confirmation/finality certificate and does not authorize model adoption.  A
 release/selection/final-use owner must independently recheck the current
 artifact/withdrawal/generation authority and an explicit confirmation policy before adopting
 a model.  That remaining owner decision must not be encoded by changing the provider-effect
 receipt or by treating a raw work delta as a final-use capability.
+
+### Current paired-source inspection (2026-12-17)
+
+The current inspection pins Chain
+`e343c402d7a6af5db47e149692526aa3e253ddcd` and Hepta main
+`215ae819345d0211b512edcbfbe59a03176ee4b8`; it does not repin a qualification
+campaign or carry forward acceptance from the historical stack. At these sources,
+`Node::exact_packet_observation` still produces
+`pon-native-exact-packet-observation-v3`, including optional `accepted_task`
+with nested `schema_version: 1`. The schema-4 wording in the PN3 target below
+describes a required future paired contract, not an implemented producer version.
+Its version and field semantics remain unfrozen; v3 must not be renamed or
+accepted by a consumer whose existing contract requires schema 4.
+
+The inspected current Hepta `codex-rs/**/*.rs` contains none of the literal
+`trillionnium-pon-local-v1`, `pon-native-exact-packet-observation`, `HEPLCP04`
+or `LocalDecisionV2` identifiers from the historical adapter/checkpoint work.
+Its current learning-iteration owner exposes seven stages and its actual
+`AgentdConfig::with_shared_terminal_runtime` / `shared-terminal-owner` source
+composition connects bounded terminal learning owners. Those are distinct
+source-level capabilities; they do not establish the historical Chain consumer
+or an executed current paired handoff. The historical HEPLCP04 interoperability
+evidence in
+[the local-decision specification](../../../development/specs/pon/HEPLCP04_LOCAL_DECISION_INTEROP_V1.md)
+retains its own Hepta source pin. Qualifying the present pair requires the actual
+consumer, canonical vectors, rejection behavior and original-owner execution
+receipts at the same frozen sources. See
+[the current receiving-owner map](../../../development/specs/pon/NEXT_HEPTA_OWNER_BINDINGS_V1.md)
+for the remaining boundary.
 
 ## Exact task settlement binding for the ordinary upgrade coordinator
 
@@ -290,7 +319,7 @@ engineering below. I06–I08 or adapter delivery alone cannot close that gate.
 | Priority / existing interface | Accountable delivery owner | Dependency and acceptance |
 | --- | --- | --- |
 | P0 / I06–I07 | Hepta learning/artifact/export/evaluation owners with M10/M11 | Freeze a real pretrained model family, actual installed parent, source permissions, named test data with declared exposure/reuse and versioned evaluation/decision profile. Existing public or previously seen tasks are valid for controlled engineering tests. Actual training/forward receipts and strong equal-budget controls replace fixture scores. |
-| P0 / I08 | M14 with the compiled Hepta TaskFlow adapter/coordinator | Consume the same durable packet/effect identity and schema-4 exact task settlement; reconcile Unknown before further dispatch. Exercise wrong task/provider/output, stale view and reorg with zero unauthorized/repeated external effects. |
+| P0 / I08 | M14 with the compiled Hepta TaskFlow adapter/coordinator | Freeze and implement the required schema-4 paired contract for exact task settlement, then consume it with the same durable packet/effect identity; reconcile Unknown before further dispatch. The current v3 producer does not satisfy this target by declaration. Exercise wrong task/provider/output, stale view and reorg with zero unauthorized/repeated external effects. |
 | P1 / I09–I10 | M09 and M10 release owner with Hepta safe loader, selection/resource/FinalUse owners | After the frozen I06–I08 contract, fetch the complete pinned dependency closure and install only after fresh local authority checks. Three real cycles each end in actual next-task loaded-model readback; a valid no-update retains the actual parent. |
 | P1 / PN4 funding; P2 / PN5 extension of I09 | M09/M12/M14/M17 with independent storage/evaluation operators | Establish funded byte-time/repair duties before storage acknowledgement. After the configured-peer loader loop and PN4 duties, qualify independent replica renewal/repair, bounded public discovery and WAN operation. Extra providers or evaluator keys do not close PN3 efficacy. |
 
@@ -308,8 +337,8 @@ path. PoN orders exact commitments, task acceptance, release policy and settleme
 Real model evaluation uses the existing evaluator/selector owners with an
 explicit trust profile for source custody and independent attestations. A signed
 quality claim is not trustless computation or PoN chainwork. If on-chain adoption
-semantics change, select a fresh M10/M11 context; the schema-4 task observation
-alone only binds settled task facts. Private held-out outcomes cannot silently
+semantics change, select a fresh M10/M11 context; even the required future
+schema-4 task observation would only bind settled task facts. Private held-out outcomes cannot silently
 replace the current all-node deterministic scorer's public replay inputs.
 
 The new evaluation profile must freeze evaluator admission/custody assumptions,
@@ -332,7 +361,7 @@ authority, and consumers still apply their own admitted release policy.
 | 2 / learning.artifacts + export/withdrawal owner | Actual candidate bytes, lineage and current signed head -> scoped authorized export | DENY_ALL publication is insufficient. Withdrawal/generation changes fence later use; publication cannot promise recall of distributed copies. |
 | 3 / learning.eval + independent selector | Frozen parent/candidate/controls, named task bytes/exposure/reuse, scoring and equal budgets -> selected/no-update/invalid/unknown result | Use actual parameter forward/training and report results on those tasks. Previously seen data is allowed for engineering tests; undeclared reuse or unsupported scores cannot become evidence for unseen-task gain. Preserve existing selection authority. |
 | 4 / TaskFlow + compiled adapter | Exact evaluated release/task binding -> durable original effect bytes, submission and read-only reconciliation | Lost ACK queries the same identity. Unknown does not authorize re-signing/re-dispatch. Keep provider SHA256, Chain ids and upgrade-binding domains explicit. |
-| 5 / M14 observation consumer | Exact packet and current schema-4 observation -> checked active acceptance plus explicit confirmation policy | Match task id, owner, provider, output, accept transaction, exact-packet ancestry and observed generation/tip. Legacy schema 3 remains readable but cannot satisfy accepted-task binding. Not-found or reorg removes entitlement, never the local terminal fact. |
+| 5 / M14 observation consumer | Exact packet and the required future schema-4 paired observation -> checked active acceptance plus explicit confirmation policy | Match task id, owner, provider, output, accept transaction, exact-packet ancestry and observed generation/tip. Current v3 has an optional accepted-task object, but it cannot satisfy a schema-4 consumer contract until the paired version is explicitly implemented and qualified. Not-found or reorg removes entitlement, never the local terminal fact. |
 | 6 / release owner + M09 fetch + existing loader | Selected release closure, pinned TCM1 ids and finite resource reservation -> verified compatible complete bytes | Withheld/corrupt dependencies, wrong base/tokenizer/dtype/shape and expired original budget stop installation. Byte retrieval itself grants no use. |
 | 7 / selection/artifact/resource/FinalUse owners | Current signed head/withdrawal, local generation, confirmation and compatible artifact -> fresh CURRENT generation | Recheck immediately before admission; chain generation is not a castable local generation. Code/structural/consensus changes require their own owners. |
 | 8 / neuron runtime + outcome/evaluation owner | Next ordinary task -> actual loaded weights/generation and inference/resource/outcome receipt | Record the model actually used, including cached Encoder features. Recheck feature input/model/preprocessing/scope/generation; no stale-feature reuse after install. |
@@ -342,7 +371,8 @@ alongside the existing artifact, task-output and packet facts; they have distinc
 digest domains. Its versioned target schema must bind both the proposed parent
 and the runtime's actual loaded parent/readback, evaluation decision identity,
 intended release and original owner generation. These semantic fields are not
-new fields already present in TCM1/TCR1 or schema-4 `packet-status`. Publish
+already supplied by TCM1/TCR1 or the current v3 `packet-status`; schema-4 remains
+an unimplemented paired-contract target. Publish
 canonical vectors, missing/unknown-field refusal and paired-version compatibility
 tests before wiring consumers. An unsupported profile returns an explicit refusal;
 it cannot fall back to a tabular scorer, a fixture encoder or raw manifest trust.

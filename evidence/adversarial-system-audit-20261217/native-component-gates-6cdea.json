@@ -1,0 +1,220 @@
+{
+  "base": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+  "build_jobs": 2,
+  "cache": {
+    "cold_build_benchmark": false,
+    "independent_copy": true,
+    "shared_writable_inodes": false
+  },
+  "compilation_scope": "Six frozen CI files and ten final DA source/test files only; independent documentation and PQ mapping repairs are outside this compilation capsule.",
+  "format_check": {
+    "argv": [
+      "cargo",
+      "+1.95.0",
+      "fmt",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "exit_code": 0,
+    "seconds": 7.6263038562610745
+  },
+  "inherited_crypto_runtime": {
+    "executed_this_run": false,
+    "original_base": "61e9e73113653c23fc53e6dba5e8bd68a1a08577",
+    "original_suite_total": 9,
+    "original_summary_sha256": "cbce558b4089eb5960318db29080d2b74c103dce488b0f59f6c6a81fe56a407e",
+    "original_test_binary_sha256": "2bb8ed0045dbdaedbcc933c0ea988b22b71d712add829adc49e5cca0bf0a6cba",
+    "original_tests": [
+      {
+        "failed": 0,
+        "filtered_out": 8,
+        "ignored": 0,
+        "measured": 0,
+        "original_reader_exit": 0,
+        "passed": 1,
+        "selector": "exact_oid_native_generation_and_cross_backend_ml87_verification_work",
+        "wall_seconds": 0.8147808769717813
+      },
+      {
+        "failed": 0,
+        "filtered_out": 8,
+        "ignored": 0,
+        "measured": 0,
+        "original_reader_exit": 0,
+        "passed": 1,
+        "selector": "complete_intent_and_domain_mutations_invalidate_real_current_signatures",
+        "wall_seconds": 0.8650360889732838
+      },
+      {
+        "failed": 0,
+        "filtered_out": 8,
+        "ignored": 0,
+        "measured": 0,
+        "original_reader_exit": 0,
+        "passed": 1,
+        "selector": "each_family_corruption_and_one_family_only_fail_without_or_fallback",
+        "wall_seconds": 1.1648649163544178
+      }
+    ],
+    "protected_source_bytes_unchanged": true
+  },
+  "limits": {
+    "arm_native_hia_qualified": false,
+    "default_node_mvcc_runtime_executed": false,
+    "full_cold_hia_qualification": false,
+    "full_crypto_runtime_suite_executed": false,
+    "github_actions_executed": false,
+    "production_activation": false,
+    "whole_system_completion_proven": false
+  },
+  "prepared_inputs": {
+    "hia_compiler_bytes": 673903,
+    "hia_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "hia_component_manifest_sources": 779,
+    "hia_source_files_checked_against_pinned_git": 1040,
+    "hia_source_unchanged_during_run": true,
+    "hia_toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "openssl_cli_sha256": "5f64329407a159763674061fe46f8240cc8d306f2857bb7bfcf189c1d726e7f0",
+    "openssl_native_backend_identities_unchanged": true,
+    "openssl_source_archive_sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "openssl_version": "3.5.9",
+    "provider_smoke_and_compiler_fixedpoint_reexecuted_this_run": false,
+    "reused_after_actual_identity_checks": true
+  },
+  "previous_source_retained_unchanged": true,
+  "schema": "trnm.integration.current-native-gate-summary.v1",
+  "source_capsule": {
+    "bytes": 107399,
+    "files": [
+      {
+        "bytes": 31762,
+        "mode": 420,
+        "path": ".github/workflows/pon-legacy-reorg-cost-20261104.yml",
+        "sha256": "3aae6512ee6fca1e4e89330074584bc96786a8b0236bd34f7d7ba89bf06df96a"
+      },
+      {
+        "bytes": 31054,
+        "mode": 420,
+        "path": ".github/workflows/pon-original-workspace-large-state-cpu.yml",
+        "sha256": "178a5452edec6bfc942a542a2d0ddb1428c5e475700cfcb705b8504a533ac493"
+      },
+      {
+        "bytes": 11730,
+        "mode": 420,
+        "path": ".github/workflows/pon-throughput-evidence.yml",
+        "sha256": "e6917bb083e1a7d4f778ba8f33218f4332a57b6fef669c90fcbfd8c31bdc9f7b"
+      },
+      {
+        "bytes": 8301,
+        "mode": 420,
+        "path": "scripts/ci/prepare_hia_component_environment.py",
+        "sha256": "f22f2f85b6f7e9aabfe2bf30170d82bc1cb15baa4db2b1b7f40b689d86f6b01e"
+      },
+      {
+        "bytes": 32344,
+        "mode": 420,
+        "path": "scripts/ci/test_authenticated_suite_count.py",
+        "sha256": "860f8326cd44c4fc90e3ff0503c7caf861fa38180760aec017a9103250cad0e2"
+      },
+      {
+        "bytes": 11825,
+        "mode": 420,
+        "path": "scripts/ci/test_prepare_hia_component_environment.py",
+        "sha256": "5cb29da30b5fc4b0e5e7df4bd8e0a513c0ea97f89b0560f82dd18b47f1273b33"
+      },
+      {
+        "bytes": 16077,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+        "sha256": "19b52fd2ef2e08cdfb461276965e3a22d8b1282780625a2cd147898644d2e3e1"
+      },
+      {
+        "bytes": 40314,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+        "sha256": "c5bccbae49cd1e56e1d4365ecdabb10a60f7c03230c577a3bdcec0eeadfefc2e"
+      },
+      {
+        "bytes": 11203,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs",
+        "sha256": "7016344b38fc51bc6ec7c8d271da2a8ca29b135f371c2433b6df63a43b1b8a52"
+      },
+      {
+        "bytes": 12549,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs",
+        "sha256": "104ff63ded054e577564d754a1990c126e2aec7157f535bd2d804de46e1c124e"
+      },
+      {
+        "bytes": 12606,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
+        "sha256": "3f886446df9d48ce17e62035e1865154d7302956be9adac6862939755790c1f6"
+      },
+      {
+        "bytes": 15630,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+        "sha256": "46303930c6dbcf03102c2c882abf14cb1b77f90dc25c24ee7c26100c8e2bae43"
+      },
+      {
+        "bytes": 21743,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+        "sha256": "43ef48a31e61a04fc11065f6f6e443fbd871c3128df638c47ee2f0449dd7fbe1"
+      },
+      {
+        "bytes": 10849,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/dht.rs",
+        "sha256": "9602d2f3396de7bdd1f53ca27f7d9686febde258fb0101da82959335e08c9867"
+      },
+      {
+        "bytes": 17976,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+        "sha256": "19c99bf14fdf7bb4b21f99961ccede1c5cffb8c90f70f3cc3d5b5c50d1238d16"
+      },
+      {
+        "bytes": 12404,
+        "mode": 420,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/bounded_source.rs",
+        "sha256": "d22d4d5a58c7752a61958c7cc4bbc2cc35547433f72a3099b3a115ea1287a799"
+      }
+    ],
+    "sha256": "d35d24f2a12202e274c0fd916e059d63b59a77e0f19c9ca651aaf49e1a7201f0"
+  },
+  "source_interval": {
+    "after_sha256": "d1f298f319d9cd63bb404e48a8d1a24ccea24c6a34815d638cfbd4ec857c27cd",
+    "before_sha256": "d1f298f319d9cd63bb404e48a8d1a24ccea24c6a34815d638cfbd4ec857c27cd",
+    "files": 9173,
+    "unchanged": true
+  },
+  "status": "LATEST_RECONCILED_STRICT_CLIPPY_PASS",
+  "strict_clippy": {
+    "argv": [
+      "cargo",
+      "+1.95.0",
+      "clippy",
+      "--locked",
+      "--release",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-mvcc-fee",
+      "-p",
+      "trnm-pon-node",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "seconds": 41.14185350947082
+  }
+}
