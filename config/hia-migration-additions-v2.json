@@ -1490,6 +1490,27 @@
         "hia/platform/generation_streaming_prepare_v32/qualify_state.py",
         "hia/tests/test_generation_streaming_prepare_v32_errors.py"
       ]
+    },
+    {
+      "id": "platform/generation-streaming-bulk-fold-v34",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Separately named checked-copy streaming HIA fold; original 4096-record/8192-operation domain, original imported reducers, all 46 banks and complete state preserved. Fresh Direct and Selfhost static archives, independent raw-object normalization and archive-member replay, complete relocated native text, caller target and dynamic/static public-entry checks, six original capacity fixtures and all 31 original private-state controls with each fold. Actual Cargo/M12/Node consumer selection, cross-target behavior, service performance and original Rust retirement remain independent open gates.",
+      "sources": [
+        "hia/platform/checked_bulk_copy_v34/copy.hepta",
+        "hia/platform/generation_streaming_bulk_fold_v34/fold.hepta"
+      ],
+      "tests": [
+        "hia/platform/checked_bulk_copy_v34/README.md",
+        "hia/platform/checked_bulk_copy_v34/authoring/generate.py",
+        "hia/platform/generation_streaming_bulk_fold_v34/README.md",
+        "hia/platform/generation_streaming_bulk_fold_v34/authoring/generate.py",
+        "hia/platform/generation_streaming_bulk_fold_v34/build_static.py",
+        "hia/platform/generation_streaming_bulk_fold_v34/component-fragment.json",
+        "hia/platform/generation_streaming_bulk_fold_v34/derivation.json",
+        "hia/platform/generation_streaming_bulk_fold_v34/qualify_static.py",
+        "hia/tests/test_generation_streaming_bulk_fold_v34.py"
+      ]
     }
   ],
   "whole_chain_native": false,

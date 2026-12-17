@@ -1,0 +1,44 @@
+{
+  "schema": "trnm.hia.streaming-bulk-fold-derivation.v34",
+  "original_source": {
+    "path": "hia/platform/generation_streaming_prepare_v32/fold.hepta",
+    "bytes": 72562,
+    "sha256": "171a3d0bb5edaa17f7460f247d4a0e5df2c88ec2ca5da34293e7cba42936cf68"
+  },
+  "original_imports_sha256": "798b547abb59bbbb511b6187ec7ed217daddd2e4be7ea600a07d1203b539382c",
+  "checked_copy_sha256": "84fd757449b1fd36897dda3fdd9932501c38e32ded3f63e2aca12075773d6fba",
+  "owned_function_renames": {
+    "g32_lookup": "g34f_lookup",
+    "g32_read_bank": "g34f_read_bank",
+    "g32_append": "g34f_append",
+    "g32_invalid": "g34f_invalid",
+    "g32_protocol": "g34f_protocol",
+    "g32_equal": "g34f_equal",
+    "g32_put32": "g34f_put32",
+    "g32_initialize": "g34f_initialize",
+    "g32_row": "g34f_row",
+    "g32_borrow_bank": "g34f_borrow_bank",
+    "g32_projection": "g34f_projection",
+    "g32_retain": "g34f_retain",
+    "g32_finish": "g34f_finish",
+    "g32_hash_owned": "g34f_hash_owned",
+    "g32_codec_owned": "g34f_codec_owned",
+    "g32_apply_owned": "g34f_apply_owned"
+  },
+  "owned_copy_replacements": {
+    "cp_copy": {
+      "replacement": "g34_copy",
+      "call_sites": 6
+    },
+    "cp_wout": {
+      "replacement": "g34_wout",
+      "call_sites": 34
+    }
+  },
+  "imported_components_modified": false,
+  "original_sources_modified": false,
+  "same_owner_overlap_qualified": false,
+  "native_execution_qualified": false,
+  "public_node_qualified": false,
+  "production_activation": false
+}

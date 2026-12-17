@@ -1,3 +1,47 @@
+## V34 checked bulk-copy fold and exact static qualification
+
+The additive V34 producer exports `trnm_g34_fold_step` from a one-object
+archive. Its two HIA units retain the original V32 journal and stored state
+domains, all 46 private banks, 4,096 records and 8,192 operations. The exact
+derivation changes only six owned copy calls and 34 owned output calls;
+imported reducers and same-owner copy operations keep their original source.
+The complete composition is
+`6ff351f260fcc97f2ad119718e8b4390500d9b71e05a2bb58b92d60db0860a45`;
+the Core is
+`4791b1aad06eb4e9c7dc495a911e91b50bc07e8edb21002b6c039aba98597b63`.
+
+Fresh development qualification of the final source cut passed separately
+in Direct and Selfhost: 131,036 native calls per backend, all six original
+capacity fixtures, complete 49,283,072-byte state comparisons, and the
+unchanged 31 private-state controls with each fold. Independent object
+normalization and actual archive-member readback accompany full linked-text,
+relocation, caller-target and dynamic/static public-entry verification.
+Each backend rejects 17 altered linked images and three changed normalized
+objects as data; altered images are never executed. Thirteen source-admission
+controls also pass. The final result SHA256 values are
+`79812da7d36e821faf4f81ed1905e5eeaa8e35bee6e4e78d55e9f4ebbd84b07b`
+(Direct) and
+`ea432bfee604edb037897d62f35301d05207a192fe61e6419c4844856d1c7448`
+(Selfhost). At 4,096 records this run observed 79.471 to 13.014 seconds for
+Direct and 80.649 to 13.976 seconds for Selfhost. These are complete fixture
+driver observations. Earlier observations, including the slower 180-record
+Selfhost case, remain retained.
+
+The new public workflow prepares exact current Git inputs and the original
+pinned compiler, then executes both fresh static contexts and retains all
+success and failure evidence. It uses `hia_exact_ci_inputs_v32.py` and
+preserves the historical shared helper and frozen legacy qualifications.
+Public Actions evidence, actual M12/Node integration of this new entry,
+cross-target qualification and service throughput remain open. This
+increment changes no Rust source, Cargo feature, Cargo graph, lockfile or
+default activation. Its inventory retains Node completion and Rust
+retirement as false.
+
+Source and executable scope:
+[fold](../../hia/platform/generation_streaming_bulk_fold_v34/README.md),
+[checked copy](../../hia/platform/checked_bulk_copy_v34/README.md),
+[public runner](../../scripts/ci/run_generation_streaming_bulk_fold_v34.py).
+
 ## HIA streaming prepare V32 — original consumer migration
 
 V32 moves `NativeGenerationStoreV2::prepare` into statically linked HIA through

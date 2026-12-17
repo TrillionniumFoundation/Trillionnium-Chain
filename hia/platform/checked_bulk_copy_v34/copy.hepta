@@ -1,0 +1,129 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_checked_bulk_copy_v34
+fn g34_copy(entry__r:readbuf,entry__so:u64,entry__d:mutbuf,entry__do:u64,entry__n:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__so:u64,entry__d:mutbuf,entry__do:u64,entry__n:u64)
+  entry__zero:u64 = const() {"value":0}
+  entry__empty:bool = compare.eq(entry__n,entry__zero)
+  branch entry__empty done(entry__r,entry__so,entry__d,entry__do,entry__n) source_offset(entry__r,entry__so,entry__d,entry__do,entry__n)
+block source_offset(source_offset__r:readbuf,source_offset__so:u64,source_offset__d:mutbuf,source_offset__do:u64,source_offset__n:u64)
+  source_offset__sl:usize = buffer.len(source_offset__r)
+  source_offset__sl64:u64 = int.cast(source_offset__sl) {"mode":"wrap"}
+  source_offset__good:bool = compare.le(source_offset__so,source_offset__sl64)
+  branch source_offset__good destination_offset(source_offset__r,source_offset__so,source_offset__d,source_offset__do,source_offset__n) legacy(source_offset__r,source_offset__so,source_offset__d,source_offset__do,source_offset__n)
+block destination_offset(destination_offset__r:readbuf,destination_offset__so:u64,destination_offset__d:mutbuf,destination_offset__do:u64,destination_offset__n:u64)
+  destination_offset__dl:usize = buffer.len(destination_offset__d)
+  destination_offset__dl64:u64 = int.cast(destination_offset__dl) {"mode":"wrap"}
+  destination_offset__good:bool = compare.le(destination_offset__do,destination_offset__dl64)
+  branch destination_offset__good source_length(destination_offset__r,destination_offset__so,destination_offset__d,destination_offset__do,destination_offset__n) legacy(destination_offset__r,destination_offset__so,destination_offset__d,destination_offset__do,destination_offset__n)
+block source_length(source_length__r:readbuf,source_length__so:u64,source_length__d:mutbuf,source_length__do:u64,source_length__n:u64)
+  source_length__sl:usize = buffer.len(source_length__r)
+  source_length__sl64:u64 = int.cast(source_length__sl) {"mode":"wrap"}
+  source_length__left:u64 = int.sub.wrap(source_length__sl64,source_length__so)
+  source_length__good:bool = compare.le(source_length__n,source_length__left)
+  branch source_length__good destination_length(source_length__r,source_length__so,source_length__d,source_length__do,source_length__n) legacy(source_length__r,source_length__so,source_length__d,source_length__do,source_length__n)
+block destination_length(destination_length__r:readbuf,destination_length__so:u64,destination_length__d:mutbuf,destination_length__do:u64,destination_length__n:u64)
+  destination_length__dl:usize = buffer.len(destination_length__d)
+  destination_length__dl64:u64 = int.cast(destination_length__dl) {"mode":"wrap"}
+  destination_length__left:u64 = int.sub.wrap(destination_length__dl64,destination_length__do)
+  destination_length__good:bool = compare.le(destination_length__n,destination_length__left)
+  branch destination_length__good copy(destination_length__r,destination_length__so,destination_length__d,destination_length__do,destination_length__n) legacy(destination_length__r,destination_length__so,destination_length__d,destination_length__do,destination_length__n)
+block copy(copy__r:readbuf,copy__so:u64,copy__d:mutbuf,copy__do:u64,copy__n:u64)
+  copy__si:usize = int.cast(copy__so) {"mode":"wrap"}
+  copy__di:usize = int.cast(copy__do) {"mode":"wrap"}
+  copy__ni:usize = int.cast(copy__n) {"mode":"wrap"}
+  _ = buffer.copy_range(copy__d,copy__r,copy__di,copy__si,copy__ni)
+  jump done(copy__r,copy__so,copy__d,copy__do,copy__n)
+block legacy(legacy__r:readbuf,legacy__so:u64,legacy__d:mutbuf,legacy__do:u64,legacy__n:u64)
+  legacy__result:u64 = call(legacy__r,legacy__so,legacy__d,legacy__do,legacy__n) {"function":"g34_scalar_copy"}
+  ret(legacy__result)
+block done(done__r:readbuf,done__so:u64,done__d:mutbuf,done__do:u64,done__n:u64)
+  done__result:u64 = int.add.wrap(done__do,done__n)
+  ret(done__result)
+end
+fn g34_scalar_copy(v0:readbuf,v1:u64,v2:mutbuf,v3:u64,v4:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:readbuf,v1:u64,v2:mutbuf,v3:u64,v4:u64)
+  v5:u64 = const() {"value":0}
+  jump b1(v0,v1,v2,v3,v4,v5)
+block b1(v6:readbuf,v7:u64,v8:mutbuf,v9:u64,v10:u64,v11:u64)
+  v12:bool = compare.lt(v11,v10)
+  branch v12 b2(v6,v7,v8,v9,v10,v11) b3(v6,v8,v9,v10)
+block b2(v13:readbuf,v14:u64,v15:mutbuf,v16:u64,v17:u64,v18:u64)
+  v25:u64 = int.add.wrap(v16,v18)
+  v26:u64 = int.add.wrap(v14,v18)
+  v27:usize = int.cast(v26) {"mode":"wrap"}
+  v28:u8 = buffer.load(v13,v27)
+  v29:u64 = int.cast(v28) {"mode":"wrap"}
+  v30:usize = int.cast(v25) {"mode":"wrap"}
+  v31:u8 = int.cast(v29) {"mode":"wrap"}
+  _ = buffer.store(v15,v30,v31)
+  v32:u64 = const() {"value":1}
+  v33:u64 = int.add.wrap(v18,v32)
+  jump b1(v13,v14,v15,v16,v17,v33)
+block b3(v19:readbuf,v21:mutbuf,v22:u64,v23:u64)
+  v34:u64 = int.add.wrap(v22,v23)
+  ret(v34)
+end
+fn g34_wout(entry__r:mutbuf,entry__so:u64,entry__d:mutbuf,entry__do:u64,entry__n:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(entry__r:mutbuf,entry__so:u64,entry__d:mutbuf,entry__do:u64,entry__n:u64)
+  entry__zero:u64 = const() {"value":0}
+  entry__empty:bool = compare.eq(entry__n,entry__zero)
+  branch entry__empty done(entry__r,entry__so,entry__d,entry__do,entry__n) source_offset(entry__r,entry__so,entry__d,entry__do,entry__n)
+block source_offset(source_offset__r:mutbuf,source_offset__so:u64,source_offset__d:mutbuf,source_offset__do:u64,source_offset__n:u64)
+  source_offset__sl:usize = buffer.len(source_offset__r)
+  source_offset__sl64:u64 = int.cast(source_offset__sl) {"mode":"wrap"}
+  source_offset__good:bool = compare.le(source_offset__so,source_offset__sl64)
+  branch source_offset__good destination_offset(source_offset__r,source_offset__so,source_offset__d,source_offset__do,source_offset__n) legacy(source_offset__r,source_offset__so,source_offset__d,source_offset__do,source_offset__n)
+block destination_offset(destination_offset__r:mutbuf,destination_offset__so:u64,destination_offset__d:mutbuf,destination_offset__do:u64,destination_offset__n:u64)
+  destination_offset__dl:usize = buffer.len(destination_offset__d)
+  destination_offset__dl64:u64 = int.cast(destination_offset__dl) {"mode":"wrap"}
+  destination_offset__good:bool = compare.le(destination_offset__do,destination_offset__dl64)
+  branch destination_offset__good source_length(destination_offset__r,destination_offset__so,destination_offset__d,destination_offset__do,destination_offset__n) legacy(destination_offset__r,destination_offset__so,destination_offset__d,destination_offset__do,destination_offset__n)
+block source_length(source_length__r:mutbuf,source_length__so:u64,source_length__d:mutbuf,source_length__do:u64,source_length__n:u64)
+  source_length__sl:usize = buffer.len(source_length__r)
+  source_length__sl64:u64 = int.cast(source_length__sl) {"mode":"wrap"}
+  source_length__left:u64 = int.sub.wrap(source_length__sl64,source_length__so)
+  source_length__good:bool = compare.le(source_length__n,source_length__left)
+  branch source_length__good destination_length(source_length__r,source_length__so,source_length__d,source_length__do,source_length__n) legacy(source_length__r,source_length__so,source_length__d,source_length__do,source_length__n)
+block destination_length(destination_length__r:mutbuf,destination_length__so:u64,destination_length__d:mutbuf,destination_length__do:u64,destination_length__n:u64)
+  destination_length__dl:usize = buffer.len(destination_length__d)
+  destination_length__dl64:u64 = int.cast(destination_length__dl) {"mode":"wrap"}
+  destination_length__left:u64 = int.sub.wrap(destination_length__dl64,destination_length__do)
+  destination_length__good:bool = compare.le(destination_length__n,destination_length__left)
+  branch destination_length__good copy(destination_length__r,destination_length__so,destination_length__d,destination_length__do,destination_length__n) legacy(destination_length__r,destination_length__so,destination_length__d,destination_length__do,destination_length__n)
+block copy(copy__r:mutbuf,copy__so:u64,copy__d:mutbuf,copy__do:u64,copy__n:u64)
+  copy__si:usize = int.cast(copy__so) {"mode":"wrap"}
+  copy__di:usize = int.cast(copy__do) {"mode":"wrap"}
+  copy__ni:usize = int.cast(copy__n) {"mode":"wrap"}
+  copy__input:readbuf = borrow.read(copy__r)
+  _ = buffer.copy_range(copy__d,copy__input,copy__di,copy__si,copy__ni)
+  _ = loan.end(copy__input)
+  jump done(copy__r,copy__so,copy__d,copy__do,copy__n)
+block legacy(legacy__r:mutbuf,legacy__so:u64,legacy__d:mutbuf,legacy__do:u64,legacy__n:u64)
+  legacy__result:u64 = call(legacy__r,legacy__so,legacy__d,legacy__do,legacy__n) {"function":"g34_scalar_wout"}
+  ret(legacy__result)
+block done(done__r:mutbuf,done__so:u64,done__d:mutbuf,done__do:u64,done__n:u64)
+  done__result:u64 = int.add.wrap(done__do,done__n)
+  ret(done__result)
+end
+fn g34_scalar_wout(v0:mutbuf,v1:u64,v2:mutbuf,v3:u64,v4:u64) -> (u64) effects(read,write,trap) entry(b0)
+block b0(v0:mutbuf,v1:u64,v2:mutbuf,v3:u64,v4:u64)
+  v5:u64 = const() {"value":0}
+  jump b1(v0,v1,v2,v3,v4,v5)
+block b1(v6:mutbuf,v7:u64,v8:mutbuf,v9:u64,v10:u64,v11:u64)
+  v12:bool = compare.lt(v11,v10)
+  branch v12 b2(v6,v7,v8,v9,v10,v11) b3(v6,v8,v9,v10)
+block b2(v13:mutbuf,v14:u64,v15:mutbuf,v16:u64,v17:u64,v18:u64)
+  v25:u64 = int.add.wrap(v16,v18)
+  v26:u64 = int.add.wrap(v14,v18)
+  v27:usize = int.cast(v26) {"mode":"wrap"}
+  v28:u8 = buffer.load(v13,v27)
+  v29:u64 = int.cast(v28) {"mode":"wrap"}
+  v30:usize = int.cast(v25) {"mode":"wrap"}
+  v31:u8 = int.cast(v29) {"mode":"wrap"}
+  _ = buffer.store(v15,v30,v31)
+  v32:u64 = const() {"value":1}
+  v33:u64 = int.add.wrap(v18,v32)
+  jump b1(v13,v14,v15,v16,v17,v33)
+block b3(v19:mutbuf,v21:mutbuf,v22:u64,v23:u64)
+  v34:u64 = int.add.wrap(v22,v23)
+  ret(v34)
+end

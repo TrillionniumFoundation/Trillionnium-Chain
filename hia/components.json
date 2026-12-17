@@ -44523,6 +44523,171 @@
         ],
         "source": "src/protocol/state_root.hepta"
       }
+    ],
+    "platform/checked_bulk_copy_v34/copy.hepta": [],
+    "platform/generation_streaming_bulk_fold_v34/fold.hepta": [
+      {
+        "functions": [
+          "g32_dispatch",
+          "grd_shape",
+          "grd_payment_identity",
+          "grd_result_size",
+          "grd_projection_size",
+          "grd_apply",
+          "grd_project",
+          "grd_project_prepare",
+          "grd_project_intent",
+          "grd_project_local",
+          "grd_project_rich",
+          "grd_project_payment",
+          "grd_publish"
+        ],
+        "source": "platform/generation_streaming_prepare_v32/dispatch.hepta"
+      },
+      {
+        "functions": [
+          "g32_dispatch_error",
+          "g32_error_u32",
+          "g32_error_tag_0",
+          "g32_error_tag_1",
+          "g32_error_tag_2",
+          "g32_error_tag_3",
+          "g32_error_tag_4",
+          "g32_error_tag_5",
+          "g32_error_tag_6",
+          "g32_error_tag_7"
+        ],
+        "source": "platform/generation_streaming_prepare_v32/error_leaf.hepta"
+      },
+      {
+        "functions": [
+          "g32c_put",
+          "g32c_word",
+          "g32c_u32",
+          "g32c_fail",
+          "g32c_skip",
+          "g32c_enum",
+          "g32c_utf8",
+          "g32c_sequence",
+          "g32c_validate"
+        ],
+        "source": "platform/generation_streaming_prepare_v32/codec.hepta"
+      },
+      {
+        "functions": [
+          "gr8_row"
+        ],
+        "source": "platform/generation_sqlite_readback_v8/row_binding.hepta"
+      },
+      {
+        "functions": [
+          "grp_prepare",
+          "grp_nonzero",
+          "grp_id_equal"
+        ],
+        "source": "src/service_settlement/generation_replay_prepare_v2.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "gev2_read_u32",
+          "gev2_prepare_id",
+          "gev2_span",
+          "gev2_validate"
+        ],
+        "source": "src/service_settlement/generation_event_codec_v2.hepta"
+      },
+      {
+        "functions": [
+          "grl_apply",
+          "grl_record",
+          "grl_equal",
+          "grl_no_controls",
+          "grl_read32",
+          "grl_put32"
+        ],
+        "source": "src/service_settlement/generation_replay_local_v2.hepta"
+      },
+      {
+        "functions": [
+          "gri_intent",
+          "gri_equal",
+          "gri_copy"
+        ],
+        "source": "platform/generation_streaming_prepare_v32/intent.hepta"
+      },
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "grv_verified"
+        ],
+        "source": "src/service_settlement/generation_replay_verified_v2.hepta"
+      },
+      {
+        "functions": [
+          "utf8"
+        ],
+        "source": "src/verification/closed_round.hepta"
+      },
+      {
+        "functions": [
+          "grs_settlement"
+        ],
+        "source": "platform/generation_streaming_prepare_v32/settlement.hepta"
+      },
+      {
+        "functions": [
+          "grpay_payment"
+        ],
+        "source": "src/service_settlement/generation_replay_payment_v2.hepta"
+      },
+      {
+        "functions": [
+          "r_digest_match"
+        ],
+        "source": "src/state_import/export_row_validate.hepta"
+      },
+      {
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy",
+          "cp_wout"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "g34_copy",
+          "g34_scalar_copy",
+          "g34_wout",
+          "g34_scalar_wout"
+        ],
+        "source": "platform/checked_bulk_copy_v34/copy.hepta"
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"
