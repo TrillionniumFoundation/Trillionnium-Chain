@@ -23,6 +23,7 @@ PAIRS = {
     "v32": ("trnm.hia-public-exact-ci-inputs.v2", "trnm.generation-streaming-prepare-producer-graph.v32"),
     "v33": ("trnm.hia-public-exact-ci-inputs.v3", "trnm.generation-local-mutation-producer-graph.v33"),
     "v37": ("trnm.hia-public-exact-ci-inputs.v4", "trnm.generation-checked-bulk-fold-producer-graph.v37"),
+    "v39": ("trnm.hia-public-exact-ci-inputs.v5", "trnm.generation-verify-producer-graph.v39"),
 }
 FROZEN_AUTHORITIES = {
     "hia_exact_ci_inputs.py": "6258dfafe4cb04eff073b6bf374a34d3c66aa69186f56af27c7eb72ce1cdf7bc",
@@ -164,9 +165,9 @@ class DispatchCompatibilityControls(unittest.TestCase):
         names = {"v32": "run_generation_streaming_prepare_v32.py",
                  "v33": "run_generation_streaming_local_mutation_v33.py",
                  "v34": "run_generation_streaming_bulk_fold_v34.py"}
-        expected = {"v32": {PAIRS["v32"], PAIRS["v33"], PAIRS["v37"]},
-                    "v33": {PAIRS["v33"], PAIRS["v37"]},
-                    "v34": {PAIRS["v32"], PAIRS["v33"], PAIRS["v37"]}}
+        expected = {"v32": {PAIRS["v32"], PAIRS["v33"], PAIRS["v37"], PAIRS["v39"]},
+                    "v33": {PAIRS["v33"], PAIRS["v37"], PAIRS["v39"]},
+                    "v34": {PAIRS["v32"], PAIRS["v33"], PAIRS["v37"], PAIRS["v39"]}}
         for version, name in names.items():
             tree = ast.parse((self.root / "scripts/ci" / name).read_bytes())
             scope = tree if version == "v34" else next(

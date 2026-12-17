@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact current V33/V37 input and metadata pairs for retained CI consumers.
+"""Exact current V33/V37/V39 input and metadata pairs for retained CI consumers.
 
 This does not admit Cargo by counts or transfer an old receipt to another graph.
 The selected original graph authority still validates all actual documents and
@@ -23,7 +23,18 @@ V37_READER_IDENTITY = {
     "bytes": 27071,
     "sha256": "69512cd118e7ee2908e171e75062aca131ecd66ccc87b6fb33d51d0c40ab24fc",
 }
+V39_READER_IDENTITY = {
+    "bytes": 27240,
+    "sha256": "a305928b0d7f2c780184a541e974ebe2714ddaf91a09cf762c622e7b17eda9f5",
+}
 PROFILES = {
+    "trnm.generation-verify-producer-graph.v39": {
+        "input_schema": "trnm.hia-public-exact-ci-inputs.v5",
+        "metadata_schema": "trnm.generation-verify-default-metadata.v39",
+        "authority": "scripts/ci/hia_exact_ci_graph_v39.py",
+        "document_controls": "scripts/ci/test_hia_exact_ci_graph_v39.py",
+        "document_arguments": ("-v",),
+    },
     "trnm.generation-local-mutation-producer-graph.v33": {
         "input_schema": "trnm.hia-public-exact-ci-inputs.v3",
         "metadata_schema": "trnm.generation-local-mutation-default-metadata.v33",
@@ -52,7 +63,7 @@ def identity(raw):
 
 def profile(graph):
     require(type(graph) is dict and graph.get("schema") in PROFILES,
-            "Only separately admitted current V33 and V37 graphs are supported")
+            "Only separately admitted current V33, V37 and V39 graphs are supported")
     require(type(graph.get("workspace_members")) is int
             and graph["workspace_members"] == 29
             and type(graph.get("registry_packages")) is int
@@ -98,8 +109,8 @@ def require_authority(root, graph, authority):
 
 def verify_reader_bytes(raw):
     observed = identity(raw)
-    require(observed in (V33_READER_IDENTITY, V37_READER_IDENTITY),
-            "Current input reader differs from both reviewed actual authorities")
+    require(observed in (V33_READER_IDENTITY, V37_READER_IDENTITY, V39_READER_IDENTITY),
+            "Current input reader differs from every reviewed actual authority")
     return observed
 
 
@@ -140,7 +151,7 @@ def load_reader(root, expected_head):
     actual_head = git("rev-parse", "HEAD").decode("ascii").strip()
     tree = git("ls-tree", "-z", expected_head, "--", CURRENT_INPUTS)
     verify_tracked_reader(raw, info.st_mode, tree, expected_head, actual_head)
-    module = types.ModuleType("trnm_current_v33_v37_input_reader")
+    module = types.ModuleType("trnm_current_v33_v37_v39_input_reader")
     module.__file__ = str(path)
     module.__package__ = ""
     exec(compile(raw, str(path), "exec", dont_inherit=True), module.__dict__)

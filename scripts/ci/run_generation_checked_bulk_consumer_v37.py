@@ -576,12 +576,16 @@ def qualify(input_receipt, expected_head, output, reference, provider):
     env = None
     try:
         prepared, env = inputs.load_inputs(input_receipt, ROOT, expected_head)
-        inputs.require(prepared["schema"] == "trnm.hia-public-exact-ci-inputs.v4"
-                       and prepared["workspace_members"] == 29
-                       and prepared.get("producer_graph", {}).get("schema") ==
-                       "trnm.generation-checked-bulk-fold-producer-graph.v37",
-                       "V37 requires its separately admitted exact 29-member inputs.v4 graph")
-        graph_version = "v37"
+        graph_profiles = {
+            ("trnm.hia-public-exact-ci-inputs.v4",
+             "trnm.generation-checked-bulk-fold-producer-graph.v37"): "v37",
+            ("trnm.hia-public-exact-ci-inputs.v5",
+             "trnm.generation-verify-producer-graph.v39"): "v39",
+        }
+        graph_key = (prepared["schema"], prepared.get("producer_graph", {}).get("schema"))
+        inputs.require(graph_key in graph_profiles and prepared["workspace_members"] == 29,
+                       "V37 requires its separately admitted exact v4 or v5 producer graph")
+        graph_version = graph_profiles[graph_key]
         result["producer_input_schema"] = prepared["schema"]
         result["consumer_feature_domains"] = ["checked-bulk"]
         scoped = {"RUSTC": prepared["tools"]["rustc"]["path"], "CARGO_PROFILE_DEV_DEBUG": "0"}
@@ -601,7 +605,7 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                        or name.startswith(("CARGO_PROFILE_", "CARGO_SOURCE_", "CARGO_REGISTRIES_"))),
                        "Unadmitted Cargo/compiler/provider override")
         inputs.require(not any(value for name, value in env.items()
-                               if name.startswith(("TRNM_V32_GRAPH_TEST_", "TRNM_V33_GRAPH_TEST_", "TRNM_V37_GRAPH_TEST_"))),
+                               if name.startswith(("TRNM_V32_GRAPH_TEST_", "TRNM_V33_GRAPH_TEST_", "TRNM_V37_GRAPH_TEST_", "TRNM_V39_GRAPH_TEST_"))),
                        "Public graph controls must use actual Cargo metadata")
         env["OPENSSL_NO_VENDOR"] = "1"
         before = inputs.source_snapshot(ROOT, expected_head)

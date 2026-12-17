@@ -12,6 +12,7 @@ default = []
 native = ["dep:serde_json"]
 local-mutation = ["native"]
 checked-bulk-fold = ["native"]
+verify = ["native", "checked-bulk-fold"]
 
 [package.metadata.trnm]
 module = "M12"

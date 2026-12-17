@@ -21,6 +21,7 @@ compat.__file__ = str(helper_path)
 exec(compile(helper_path.read_bytes(), str(helper_path), "exec", dont_inherit=True), compat.__dict__)
 V33 = "trnm.generation-local-mutation-producer-graph.v33"
 V37 = "trnm.generation-checked-bulk-fold-producer-graph.v37"
+V39 = "trnm.generation-verify-producer-graph.v39"
 
 
 def graph(schema):
@@ -51,6 +52,43 @@ def function(path, name, namespace):
 
 
 class PairControls(unittest.TestCase):
+    def test_v39_pair_and_its_exact_document_authority_are_admitted(self):
+        observed = compat.input_profile(prepared(V39))
+        self.assertEqual(observed, {
+            "input_schema": "trnm.hia-public-exact-ci-inputs.v5",
+            "metadata_schema": "trnm.generation-verify-default-metadata.v39",
+            "authority": "scripts/ci/hia_exact_ci_graph_v39.py",
+            "document_controls": "scripts/ci/test_hia_exact_ci_graph_v39.py",
+            "document_arguments": ("-v",),
+        })
+
+    def test_every_cross_version_input_pair_is_rejected(self):
+        for left in (V33, V37, V39):
+            for right in (V33, V37, V39):
+                if left == right:
+                    continue
+                row = prepared(left)
+                row["schema"] = compat.PROFILES[right]["input_schema"]
+                with self.subTest(left=left, right=right), self.assertRaises(ValueError):
+                    compat.input_profile(row)
+
+    def test_every_cross_version_metadata_pair_is_rejected(self):
+        for left in (V33, V37, V39):
+            for right in (V33, V37, V39):
+                if left != right:
+                    with self.subTest(left=left, right=right), self.assertRaises(ValueError):
+                        compat.metadata_profile(graph(left), metadata(right))
+
+    def test_both_older_reader_byte_pins_are_unchanged(self):
+        self.assertEqual(compat.V33_READER_IDENTITY, {
+            "bytes": 26642,
+            "sha256": "5efc111509741359da45d7cac5b1f767e8f55863e49d8f62f8bf157c6957fe97",
+        })
+        self.assertEqual(compat.V37_READER_IDENTITY, {
+            "bytes": 27071,
+            "sha256": "69512cd118e7ee2908e171e75062aca131ecd66ccc87b6fb33d51d0c40ab24fc",
+        })
+
     def test_v33_pair_remains_admitted(self):
         self.assertEqual(compat.input_profile(prepared(V33))["input_schema"],
                          "trnm.hia-public-exact-ci-inputs.v3")
@@ -71,8 +109,8 @@ class PairControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             compat.input_profile(row)
 
-    def test_unknown_v5_and_legacy_domains_are_rejected(self):
-        for schema in ("trnm.generation-verify-producer-graph.v39", "foreign", "", None):
+    def test_unknown_v6_and_legacy_domains_are_rejected(self):
+        for schema in ("trnm.generation-unreviewed-producer-graph.v40", "foreign", "", None):
             with self.subTest(schema=schema), self.assertRaises(ValueError):
                 compat.profile(graph(schema))
 
@@ -109,7 +147,7 @@ class PairControls(unittest.TestCase):
             compat.input_profile(row)
 
     def test_both_metadata_namespaces_are_retained(self):
-        for schema in (V33, V37):
+        for schema in (V33, V37, V39):
             self.assertEqual(compat.metadata_profile(graph(schema), metadata(schema)),
                              compat.PROFILES[schema])
 
@@ -143,7 +181,7 @@ class PairControls(unittest.TestCase):
     def test_actual_current_wrappers_apply_pair_gate(self):
         for path in ("run_generation_witness_owned_transport_current_v1.py",
                      "run_generation_witness_optimized_native_stack_current_v1.py"):
-            for schema in (V33, V37):
+            for schema in (V33, V37, V39):
                 value = prepared(schema)
                 calls = []
                 def actual_load(*args):
@@ -169,7 +207,7 @@ class PairControls(unittest.TestCase):
         path = SOURCE_ROOT / "hia/platform/release_unsigned_current_graph_v4/contract.py"
         namespace = {"compat": compat}
         load = function(path, "load_current_inputs", namespace)
-        for schema in (V33, V37):
+        for schema in (V33, V37, V39):
             value = prepared(schema)
             reader = types.SimpleNamespace(load_inputs=lambda *args: (value, {}))
             self.assertIs(load("fixture", ROOT, "a" * 40, reader, value["producer_graph"])[0], value)
@@ -180,7 +218,7 @@ class PairControls(unittest.TestCase):
     def test_release_readback_requires_actual_metadata_pair(self):
         path = SOURCE_ROOT / "hia/platform/release_unsigned_current_graph_v4/contract.py"
         check = function(path, "validate_current_metadata_report", {"compat": compat})
-        for schema in (V33, V37):
+        for schema in (V33, V37, V39):
             self.assertEqual(check(graph(schema), metadata(schema)), compat.PROFILES[schema])
             other = V33 if schema == V37 else V37
             with self.assertRaises(ValueError):
@@ -254,7 +292,7 @@ def main():
         compat.require(args.reader_root is None and SOURCE_ROOT == ROOT,
                        "Document admission must run from the actual producer without a fixture root")
         compat.require(not any(key.startswith(("TRNM_V32_GRAPH_TEST_", "TRNM_V33_GRAPH_TEST_",
-                                              "TRNM_V37_GRAPH_TEST_")) for key in os.environ),
+                                              "TRNM_V37_GRAPH_TEST_", "TRNM_V39_GRAPH_TEST_")) for key in os.environ),
                        "Production document controls reject ambient graph fixtures")
         head = subprocess.check_output(["/usr/bin/git", "--no-replace-objects", "rev-parse", "HEAD"],
                                         cwd=SOURCE_ROOT, stderr=subprocess.PIPE, timeout=60).decode().strip()

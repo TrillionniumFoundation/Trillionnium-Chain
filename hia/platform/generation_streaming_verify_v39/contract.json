@@ -1,0 +1,134 @@
+{
+  "schema": "trnm.generation-streaming-verify-contract.v39",
+  "status": "AUTHORED_SOURCE_NOT_COMPILED_OR_EXECUTED",
+  "native_execution_qualified": false,
+  "producer_complete": false,
+  "public_node_qualified": false,
+  "production_activation": false,
+  "reference": {
+    "commit": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+    "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+    "sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257",
+    "git_blob": "3ec5b0f4e2a52df5f240ee4b8ef7ab3fb32e348e"
+  },
+  "input": {
+    "bytes": 396,
+    "magic_hex": "4756333901000000",
+    "journal_offset": 8,
+    "configuration_offset": 40,
+    "configuration_bytes": 100,
+    "operation_offset": 140,
+    "operation": 1,
+    "record_offset": 148,
+    "snapshot_fence_offset": 180,
+    "update_fence_offset": 260,
+    "fence_bytes": 80,
+    "header_length_offset": 340,
+    "artifacts_length_offset": 348,
+    "receipt_length_offset": 356,
+    "owned_evidence_offset": 364
+  },
+  "native_entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "planned_public_anchor": "trnm_g39_verify_step",
+  "buffers": {
+    "coordinate_bytes": 1048576,
+    "state_bytes": 1048576,
+    "private_record_banks": 46,
+    "each_bank_bytes": 1048576,
+    "page_bytes": 65536,
+    "initial_record_offset": 600000,
+    "current_record_offset": 606000,
+    "record_bytes": 5800,
+    "verdict_fixed_offset": 650000,
+    "verdict_fixed_bytes": 304,
+    "private_stream_state_offset": 730000,
+    "private_stream_state_bytes": 1208
+  },
+  "actions": {
+    "16": "Original owner.clock_checkpoint",
+    "17": "Original owner.observe_funding",
+    "20": "Original mechanical JSON field projection",
+    "32": "Original source-bound native fold step and its actual private bank requests",
+    "33": "Observe only the acknowledged WRITE transaction COMMIT: countLE8/root32",
+    "34": "Copy actual private native record-bank bytes without host predicates",
+    "35": "Borrow original evidence slice page: selectorLE8/offsetLE8/countLE8; response zero-tokenLE8/actual-totalLE8/countLE8/raw page",
+    "36": "Original verify_full_generation exactly once, outside every transaction. Request statement569 + namespace/operation/request96 + job_lengthLE8 + full validated job bytes; original evidence stays borrowed",
+    "37": "Borrow retained actual callback verdict profile/sdk bytes, only after HIA selects semantic stage and exact needed lengths",
+    "38": "Empty internal continuation, empty acknowledgement; no owner/storage/crypto work",
+    "1-13": "Original mechanical SQLite/error provider without semantic replay"
+  },
+  "action35_selectors": {
+    "header": 0,
+    "expected_artifacts": 1,
+    "receipt": 2
+  },
+  "verdict_fixed_transport": {
+    "receipt_sha256": 0,
+    "header_sha256": 32,
+    "expected_artifacts_sha256": 64,
+    "journal_sha256": 96,
+    "work_id": 128,
+    "image_id_le_u32x8": 160,
+    "profile_length_le_u64": 192,
+    "sdk_length_le_u64": 200,
+    "verifier_binary_sha256": 208,
+    "owned_execution_evidence": 240,
+    "consumed_four_le_u64": 272
+  },
+  "success": {
+    "bytes": 80,
+    "coordinate_offset": 4096,
+    "record_bytes": 32,
+    "event_count_offset": 32,
+    "event_root_offset": 40,
+    "write_commit_observed_offset": 72,
+    "write_commit_observed_values": {
+      "initial_read_only_replay": 0,
+      "write_update_committed": 1
+    }
+  },
+  "failure": {
+    "protocol": "GE32/version1",
+    "coordinate_offset": 4200,
+    "bytes": 64,
+    "primary_first": true,
+    "original_objects_retained": true,
+    "exact_once_normal_rollback": true,
+    "no_success_packet": true,
+    "commit_phase_tracks": "Only write transaction, never either read transaction"
+  },
+  "fences": {
+    "snapshot": "recovery_committed_v3.or(recovery_expected_v3)",
+    "update": "recovery_expected_v3 only"
+  },
+  "event": {
+    "variant": 3,
+    "accepted_event_bytes": 587,
+    "profile": "trnm-w1-risc0-3.0.6-poseidon2-join-v2",
+    "sdk": "3.0.6",
+    "format": "Original private Event::Verified Borsh layout, Box transparent"
+  },
+  "ordering": [
+    "BEGIN DEFERRED, complete original load, snapshot fence, read COMMIT",
+    "lookup, original cancellation/failure fence",
+    "native header SHA, exact artifact size/hash, receipt size and owned evidence",
+    "initial verified replay checks receipt SHA and evidence and returns with no owner/update",
+    "otherwise job presence, initial owner clock and original deadline",
+    "actual original owner verifier outside write transaction",
+    "native receipt digest/actual receipt-byte count/owned evidence binding",
+    "BEGIN IMMEDIATE, complete load, update fence, statement/job repin",
+    "concurrent verified replay compares the whole typed verdict before any second owner call",
+    "otherwise second owner clock/deadline/funding and full original pin equality",
+    "State.apply anchor/context/stale/clock/fence checks precede full verdict checks",
+    "encode Verified event, original journal append/CAS, full State comparison",
+    "write COMMIT, actual independent commit observation, complete postcommit readback and read COMMIT"
+  ],
+  "remaining": [
+    "Run structured SSA derivation, Hepta Core check and both native backends; no such run has occurred",
+    "Bind the mechanical Rust carrier and original M12/Node feature routes without replacing the trusted Node verifier",
+    "Execute original actual Rust differential fixtures including concurrent cancellation and both replay paths",
+    "Retain actual SQLite failure object/rollback/commit uncertainty and complete original state/journal comparison",
+    "Close source/normalized-object/archive/final-ELF readback and negative controls",
+    "Review SHA length semantics: the current imported full streaming primitive accepts up to 2^61-1 bytes; there is no arbitrary per-page total limit, but complete release/debug length-overflow equivalence has not been qualified"
+  ]
+}

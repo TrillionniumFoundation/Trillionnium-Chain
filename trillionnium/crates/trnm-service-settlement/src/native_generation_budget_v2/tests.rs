@@ -817,3 +817,6 @@ fn payment_readback_rejects_new_generation_append_and_retains_unknown_after_reop
 
 #[cfg(feature = "hia-generation-prepare-native")]
 mod native_prepare_v32;
+
+#[cfg(feature = "hia-generation-verify-native")]
+mod native_verify_v39;

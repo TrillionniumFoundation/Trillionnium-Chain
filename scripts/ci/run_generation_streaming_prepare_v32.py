@@ -675,6 +675,8 @@ def qualify(input_receipt, expected_head, output, reference, provider):
              "trnm.generation-local-mutation-producer-graph.v33"): "v33",
             ("trnm.hia-public-exact-ci-inputs.v4",
              "trnm.generation-checked-bulk-fold-producer-graph.v37"): "v37",
+            ("trnm.hia-public-exact-ci-inputs.v5",
+             "trnm.generation-verify-producer-graph.v39"): "v39",
         }
         graph_key = (prepared["schema"], prepared.get("producer_graph", {}).get("schema"))
         inputs.require(graph_key in graph_profiles and prepared["workspace_members"] == 29,
@@ -699,7 +701,7 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                        or name.startswith(("CARGO_PROFILE_", "CARGO_SOURCE_", "CARGO_REGISTRIES_"))),
                        "Unadmitted Cargo/compiler/provider override")
         inputs.require(not any(value for name, value in env.items()
-                               if name.startswith(("TRNM_V32_GRAPH_TEST_", "TRNM_V33_GRAPH_TEST_"))),
+                               if name.startswith(("TRNM_V32_GRAPH_TEST_", "TRNM_V33_GRAPH_TEST_", "TRNM_V37_GRAPH_TEST_", "TRNM_V39_GRAPH_TEST_"))),
                        "Public graph controls must use actual Cargo metadata")
         env["OPENSSL_NO_VENDOR"] = "1"
         before = inputs.source_snapshot(ROOT, expected_head)
@@ -707,8 +709,10 @@ def qualify(input_receipt, expected_head, output, reference, provider):
         result["ci_sources"] = {name: before["sources"][name] for name in CI_FILES}
         graph_sources = ["scripts/ci/hia_exact_ci_graph_" + graph_version + ".py",
                          "scripts/ci/test_hia_exact_ci_graph_" + graph_version + ".py"]
-        if graph_version == "v37":
+        if graph_version in ("v37", "v39"):
             graph_sources.append("scripts/ci/test_hia_exact_ci_inputs_v37.py")
+        if graph_version == "v39":
+            graph_sources.append("scripts/ci/test_hia_exact_ci_inputs_v39.py")
         for name in graph_sources:
             result["ci_sources"][name] = before["sources"][name]
         reference_before = reference_snapshot(reference, output, "before", env)

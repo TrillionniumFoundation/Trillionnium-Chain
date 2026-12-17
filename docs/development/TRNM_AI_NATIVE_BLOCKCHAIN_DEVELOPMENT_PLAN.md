@@ -1,3 +1,31 @@
+## 2026-12-16：V39 原生 verification consumer 的独立候选
+
+本增量在正式 V37 61e9e73113653c23fc53e6dba5e8bd68a1a08577 基线上增加显式、
+非默认的 verification feature。M12 与 Node 仍保留原公开方法和全部旧测试；新
+carrier 借用调用者的 SQLite 连接、完整 statement / artifacts / receipt，并保留
+原 typed error 对象、owner / verifier 调用顺序、snapshot 与 update 两个 fence、
+事务回滚及独立 COMMIT 观察。实际入口为独立 g39 verify 对象，组合使用既有
+g34 fold、g32 prepare、g33 mutation；不以同名 Rust 包装冒充 HIA 业务实现。
+
+固定原 E3 的 128 函数上限曾真实拒绝 145 函数组合，失败保留。当前 HIA 原文已在
+独立开发域收敛到 128 函数，Direct / Selfhost 的真实静态编译和机器读回均完成。
+原 a78 public verify 59 场景已实际执行并与两后端对照；另外的私有桥接场景独立
+标记。完整 4,096-record 场景也有独立两后端证据。这些历史收据保持原源码身份，
+不能转给本提交的 Rust consumer，也不能替代 Node 或 funded 操作资格。
+
+本次发布采用冻结 cut09 的 53 个源文件，并仅为三个新文件清除末尾空行：工作流
+和 mechanical 各去 1 LF，qualify_verify 去 2 LF。Python AST / YAML 结构相同，
+50 个其他文件、全部 11 个 Rust 文件以及 HIA / Core 原文逐字未改；原 cut09 和
+旧空白门失败保留。migration foundations 只追加 1 项，41 到 42；components
+只追加 1 项到 736。inputs.v5 显式绑定 V39 图，旧 v3 / v4 域、原锁和原测试保留。
+
+候选阶段 131 项源码和数据控制通过；新的完整 Git 源码、实际 Cargo 图、格式、
+严格 Clippy、M12 / Node 全部保留测试、四个 fresh context、每份 archive 与
+最终 ELF、原 public 方法通过 Rust carrier 的差分及全部执行区间，仍须在本次
+真实提交上分别完成。当前提交不宣告这些待执行项通过；不激活默认生产路径，
+不退役原 Rust，不宣告全链 HIA、整个 Node、funded / performance 门已闭合。
+
+
 ## 2026-12-16：V37 将 bulk fold 接入实际 generation consumer
 
 ## V37：为并发 current CI 入口绑定明确的 V33 / V37 图

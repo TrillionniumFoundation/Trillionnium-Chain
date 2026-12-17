@@ -17,3 +17,6 @@ pub use native::{
 
 #[cfg(feature = "local-mutation")]
 pub use native::{execute_local, LocalFailureKind, LocalMutation, LocalRequest};
+
+#[cfg(feature = "verify")]
+pub use native::verify_v39;

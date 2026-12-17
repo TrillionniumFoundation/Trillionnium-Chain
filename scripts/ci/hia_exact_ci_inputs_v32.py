@@ -32,6 +32,7 @@ SCHEMA = "trnm.hia-public-exact-ci-inputs.v1"
 SCHEMA_V32 = "trnm.hia-public-exact-ci-inputs.v2"
 SCHEMA_V33 = "trnm.hia-public-exact-ci-inputs.v3"
 SCHEMA_V37 = "trnm.hia-public-exact-ci-inputs.v4"
+SCHEMA_V39 = "trnm.hia-public-exact-ci-inputs.v5"
 
 
 def producer_schema(graph):
@@ -41,6 +42,7 @@ def producer_schema(graph):
         "trnm.generation-streaming-prepare-producer-graph.v32": SCHEMA_V32,
         "trnm.generation-local-mutation-producer-graph.v33": SCHEMA_V33,
         "trnm.generation-checked-bulk-fold-producer-graph.v37": SCHEMA_V37,
+        "trnm.generation-verify-producer-graph.v39": SCHEMA_V39,
     }
     require(graph.get("schema") in schemas, "Unadmitted producer graph schema")
     return schemas[graph["schema"]]
@@ -49,13 +51,15 @@ def producer_schema(graph):
 def producer_graph_version(features):
     """Select a versioned authority; this does not enable any Cargo feature."""
     require(isinstance(features, dict), "Producer feature declarations are absent")
+    if "verify" in features:
+        return "v39"
     if "checked-bulk-fold" in features:
         return "v37"
     return "v33" if "local-mutation" in features else "v32"
 
 
 def producer_graph(root, expected_head=None):
-    """Admit only the original or separately versioned V32/V33/V37 graph.
+    """Admit only the original or separately versioned V32/V33/V37/V39 graph.
 
     There is no arbitrary package-count/lock override. A new producer cannot
     consume an old input receipt; the schema and full graph observation differ.

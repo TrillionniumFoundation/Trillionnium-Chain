@@ -29,6 +29,7 @@ SCHEMAS = {
     ("trnm.hia-public-exact-ci-inputs.v2", "trnm.generation-streaming-prepare-producer-graph.v32"),
     ("trnm.hia-public-exact-ci-inputs.v3", "trnm.generation-local-mutation-producer-graph.v33"),
     ("trnm.hia-public-exact-ci-inputs.v4", "trnm.generation-checked-bulk-fold-producer-graph.v37"),
+    ("trnm.hia-public-exact-ci-inputs.v5", "trnm.generation-verify-producer-graph.v39"),
 }
 
 
@@ -121,7 +122,7 @@ def qualify(receipt, expected_head, output):
     try:
         prepared, env = inputs.load_inputs(receipt, ROOT, expected_head)
         inputs.require((prepared["schema"], prepared.get("producer_graph", {}).get("schema")) in SCHEMAS
-            and prepared["workspace_members"] == 29, "V34 requires an admitted exact V32, V33 or V37 producer")
+            and prepared["workspace_members"] == 29, "V34 requires an admitted exact V32, V33, V37 or V39 producer")
         canonical = Path(sys.executable).resolve(strict=True)
         inputs.require(Path(sys.executable) == canonical, "The native reader interpreter is not canonical")
         python_before = {"path": str(canonical), **inputs.identity(canonical)}
@@ -140,9 +141,13 @@ def qualify(receipt, expected_head, output):
             inputs.require(name in source_before["sources"], "An executed source is outside exact admission: " + name)
         inputs.run(output, "source-controls", [canonical, "-B", "-m", "unittest",
             "hia.tests.test_generation_streaming_bulk_fold_v34", "-v"], cwd=ROOT, env=env, timeout=120)
-        if prepared["schema"] == inputs.SCHEMA_V37:
+        graph_controls = {
+            inputs.SCHEMA_V37: "test_hia_exact_ci_graph_v37.py",
+            inputs.SCHEMA_V39: "test_hia_exact_ci_graph_v39.py",
+        }
+        if prepared["schema"] in graph_controls:
             inputs.run(output, "source-graph-controls", [canonical, "-B",
-                CI / "test_hia_exact_ci_graph_v37.py", "-v"], cwd=ROOT, env=env, timeout=180)
+                CI / graph_controls[prepared["schema"]], "-v"], cwd=ROOT, env=env, timeout=180)
         for name, profile in (("copy", "hia/platform/checked_bulk_copy_v34"), ("fold", PROFILE)):
             inputs.run(output, name + "-derivation", [canonical, "-B", profile + "/authoring/generate.py",
                 "--reference-root", ROOT, "--check"], cwd=ROOT, env=env, timeout=120)

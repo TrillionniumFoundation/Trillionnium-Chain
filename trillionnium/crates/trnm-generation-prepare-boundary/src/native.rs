@@ -9,6 +9,9 @@ mod local_v33;
 #[cfg(feature = "local-mutation")]
 pub use local_v33::{execute_local, LocalFailureKind, LocalMutation, LocalRequest};
 
+#[cfg(feature = "verify")]
+pub mod verify_v39;
+
 const ARENA_BYTES: usize = 1 << 20;
 const REQUEST_AT: usize = 8192;
 

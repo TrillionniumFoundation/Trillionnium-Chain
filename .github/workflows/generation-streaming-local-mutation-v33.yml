@@ -16,6 +16,7 @@ on:
       - scripts/ci/hia_exact_ci_*.py
       - scripts/ci/test_hia_exact_ci_python.py
       - scripts/ci/test_hia_exact_ci_inputs_v37.py
+      - scripts/ci/test_hia_exact_ci_inputs_v39.py
       - scripts/ci/test_hia_exact_ci_graph_v*.py
       - scripts/ci/hia_registry_source_snapshot.py
       - scripts/ci/test_hia_registry_source_snapshot.py

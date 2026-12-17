@@ -7,6 +7,8 @@ use std::{fs, process::Command};
 mod build_bulk_v37;
 #[cfg(feature = "local-mutation")]
 mod build_local_v33;
+#[cfg(feature = "verify")]
+mod build_verify_v39;
 
 fn main() {
     if env::var_os("CARGO_FEATURE_NATIVE").is_none() {
@@ -58,6 +60,8 @@ fn main() {
     }
     #[cfg(feature = "local-mutation")]
     build_local_v33::build(root, &output);
+    #[cfg(feature = "verify")]
+    build_verify_v39::build(root, &output);
     println!("cargo:rustc-link-lib=c");
     println!("cargo:rerun-if-changed={}", root.join("hia").display());
     for name in [

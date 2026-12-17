@@ -625,3 +625,6 @@ fn reorg_unknown_and_cancel_preserve_operation_cap_and_do_not_dispatch_or_pay() 
 
 #[cfg(feature = "hia-generation-prepare-native")]
 mod native_prepare_v32;
+
+#[cfg(feature = "hia-generation-verify-native")]
+mod native_verify_v39;
