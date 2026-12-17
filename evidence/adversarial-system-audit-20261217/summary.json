@@ -292,7 +292,17 @@
     "actual_matrix_pairs_enumerated": 659624,
     "independent_rank_stratified_counts_equal": true,
     "static_counts_independently_reviewed": true,
-    "hardness_qualified": false
+    "hardness_qualified": false,
+    "exact_marginal_extension": {
+      "record": "finite-noise-exact-review.json",
+      "q_ge_3_equality_proved_and_independently_checked": true,
+      "independent_rank_grids": [
+        96,
+        30
+      ],
+      "native_sources_unchanged": true,
+      "joint_or_adaptive_security_error_qualified": false
+    }
   },
   "default16_measurement_attempt": {
     "state": "OPEN_AUTOMATED_REVIEW_BLOCKED",
@@ -315,5 +325,10 @@
     "node_activated": false,
     "all_original_semantic_checks_retained": true,
     "missing_historical_files_restored_from_original_git_blobs": true
+  },
+  "mathematical_followup": {
+    "base": "4656e52f9a6cdabf169508ea0ceaea3c5f902346",
+    "scope": "Pure finite-field probability refinement; previous native observations and original lower-bound evidence retain their identities.",
+    "production_activation": false
   }
 }
