@@ -1,7 +1,8 @@
 # Next Hepta owner bindings v1
 
-Status: source and regression map, frozen for the 2026-11-08 qualification
-candidate. Cross-repository ordinary-task integration remains **HOLD**. This
+Status: source and regression map for the 2026-11-08 qualification candidate,
+with a 2026-12-17 paired-source compatibility clarification. This clarification
+does not repin or requalify that candidate. Cross-repository ordinary-task integration remains **HOLD**. This
 document changes no protocol, signed domain, stored schema, admission rule or
 chainwork. It records executable receiving boundaries and the responsibilities
 that remain with their original Hepta owners.
@@ -52,10 +53,11 @@ rebuilt, executed or paired with the present Chain source.
 
 The inspected `Node::exact_packet_observation` implementation currently emits
 `pon-native-exact-packet-observation-v3`, with optional `accepted_task` whose
-nested `schema_version` is `1`. In contrast, the later M14 table in
-HEPTA_HANDOFF requires a current schema-4 observation and says legacy schema 3
-cannot satisfy accepted-task binding. This is an unresolved document/code and
-cross-repository compatibility boundary.
+nested `schema_version` is `1`. The later M14 table in HEPTA_HANDOFF retains
+schema 4 as a required future paired contract; it does not describe an
+implemented producer. The 2026-12-17 clarification removes the contradictory
+claim that schema 4 is already current. The producer/consumer version and
+semantic compatibility boundary remains unresolved.
 
 This map does not rename v3, declare schema 4 implemented, or permit a consumer
 to accept v3 where its existing contract requires schema 4. Presence of the
@@ -64,6 +66,18 @@ consumer must freeze the exact version and field semantics, missing/unknown
 field behavior, canonical vectors and compatibility tests before ordinary-task
 integration is qualified. Missing task binding cannot be inferred from packet
 presence, height or a positive confirmation flag.
+
+The current inspection pins Chain
+`e343c402d7a6af5db47e149692526aa3e253ddcd` and Hepta main
+`215ae819345d0211b512edcbfbe59a03176ee4b8` solely for this observation.
+The inspected current Hepta Rust tree has no literal
+`trillionnium-pon-local-v1`, `pon-native-exact-packet-observation`, `HEPLCP04`
+or `LocalDecisionV2` identifiers. Its seven-stage learning-iteration owner and
+bounded shared-terminal runtime composition are source-level progress, but do not
+establish the historical adapter or checkpoint consumer at the current source.
+The existing historical HEPLCP04 reader tests remain useful bounded
+interoperability evidence at their original pins. They cannot close current
+paired-source qualification or ordinary-task FinalUse.
 
 ## Cold observation scope
 

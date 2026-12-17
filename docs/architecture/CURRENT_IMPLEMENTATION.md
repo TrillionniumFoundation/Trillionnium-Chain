@@ -7,7 +7,7 @@ Regenerate with `python3 scripts/ci/report_current_implementation.py --write`;
 the repository checker rejects stale output. Historical measurements retain their original source.
 
 Selected target: `pon-nakamoto-v1`. Registered stage: `invariant-driven-native-application-candidate`.
-Actual inventoried workspace: **28 packages**;
+Actual inventoried workspace: **29 packages**;
 registered procedures: **39**.
 
 ## Implementation inventory
@@ -29,7 +29,7 @@ A zero product-entrypoint count does not mean that the native development CLI is
 | M09 | native-development-owner: 2 | `trnm-data-availability` | 0 | false | false |
 | M10 | native-component-with-reference-caller: 2; native-development-owner: 1 | `trnm-research-protocol`, `trnm-task-kernel`, `trnm-worker-agent`, `trnm-worker-task-state-boundary` | 0 | false | false |
 | M11 | native-component-with-reference-caller: 1; native-development-owner: 1 | `trnm-oracle`, `trnm-verification-profiles` | 0 | false | false |
-| M12 | native-component-with-reference-caller: 2 | `trnm-escrow-vault`, `trnm-service-settlement` | 0 | false | false |
+| M12 | native-component-with-reference-caller: 2 | `trnm-escrow-vault`, `trnm-generation-prepare-boundary`, `trnm-service-settlement` | 0 | false | false |
 | M13 | native-development-owner: 2 | `trnm-state-import` | 0 | false | false |
 | M14 | native-development-owner: 1; pure-component: 1 | responsibility owned by composition | 0 | false | false |
 | M15 | controlled-experiment: 1; native-development-owner: 2 | `trnm-pon-node`, `trnm-release-bundle`, `trnm-sqlite-io-boundary` | 0 | false | false |

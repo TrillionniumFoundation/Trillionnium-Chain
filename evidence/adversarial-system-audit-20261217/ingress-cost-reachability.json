@@ -1,0 +1,880 @@
+{
+  "schema": "trnm.pon-remote-cost-reachability-review.v1",
+  "review_date_client": "2026-12-17",
+  "scope": "只读追踪普通 classical public V3 Submit 到默认 FullLimb 拒绝路径；与 legacy/V2/PQ history 入口区分。没有访问任何远端监听器或改动仓库代码。",
+  "source": {
+    "reviewed_head": "61e9e73113653c23fc53e6dba5e8bd68a1a08577",
+    "native_microbenchmark_head": "e343c402d7a6af5db47e149692526aa3e253ddcd",
+    "referenced_sources": {
+      "v3": {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+        "sha256": "9b8abe32fa33e4144b4330e146877518d410941f0c8ba333516245e46a09733a",
+        "git_blob": "00bcc318245ef6548054b3be352f7ee13eefe183",
+        "bytes": 446331,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "legacy": {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "sha256": "e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964",
+        "git_blob": "54c9187ccaef2582a924f3e862a98a9586f5235d",
+        "bytes": 228234,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "v2": {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs",
+        "sha256": "925473c9eef8a32eee6fa29bc5b58a52168f83995578c2ef3ca4384a354295b9",
+        "git_blob": "3a9fbe26283920a77ae4883a46153440abbe7e12",
+        "bytes": 113603,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "store": {
+        "path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+        "sha256": "9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820",
+        "git_blob": "7942a89b4395834183741df95a43872fa4db002c",
+        "bytes": 394623,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "identity": {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/pq_identity.rs",
+        "sha256": "ee7b44de5d90db0931dd22624c9e4e4b1ac89f10395f34a642088f83f13cc3e7",
+        "git_blob": "1c2c7aad3754cd54e3a05182fede5f6357ef9df6",
+        "bytes": 12757,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "intake": {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/intake.rs",
+        "sha256": "407f5fd7304c649389af1cbee7c76f0e709b9595db4c2c439b8f002bc26dc682",
+        "git_blob": "b120b395f44068d5e1fc29324341774b1edfe667",
+        "bytes": 21615,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "cpu": {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs",
+        "sha256": "799cfe0fab3fb8e0b3796eee7748cb63a98c02b74d3083af98b4368c5895e384",
+        "git_blob": "a7fd76834d321f57cc46a6559e2bcc3f046de0c5",
+        "bytes": 82351,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "host": {
+        "path": "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+        "sha256": "6645e5718115e6e31d270f34d4049a3f57b324bf594dbbe7660e9c2220e01836",
+        "git_blob": "c70b9948f48d8349f63420b6c82d70ef9cf2afa6",
+        "bytes": 67363,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "work_rejection": {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/work_rejection.rs",
+        "sha256": "8ee630c87ed4fed442bd434c372f562a93a38846f27e17926e3c923956e5fe12",
+        "git_blob": "ba08da8368ad66301d277e5a9e755b4e50f7e824",
+        "bytes": 5368,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "rejection_cache": {
+        "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work/rejection_cache.rs",
+        "sha256": "2fecf9fc65b9d3557f1cd92e7da3132ddd66e1d014c6d6b6497f35bfc1e06022",
+        "git_blob": "28c8365cf04d36289e09c3a4d64c9483fc483cfd",
+        "bytes": 30988,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "pon_work": {
+        "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+        "sha256": "4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d",
+        "git_blob": "5826a6e9a62154af9746b67ccc1a9dd6de041066",
+        "bytes": 109952,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "wire": {
+        "path": "trillionnium/crates/trnm-protocol/src/pon_wire.rs",
+        "sha256": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b",
+        "git_blob": "a92d02b7e1edd316aba52cb1b2ff8b546e65c03d",
+        "bytes": 32654,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "growth": {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/growth.rs",
+        "sha256": "2799bd30b73fae3b89b894e2c55f2dcb4c3231b670eb40f4f79a6e29d8362dbd",
+        "git_blob": "c3ff122d03708dc472dfa9ce21ce3729014aff08",
+        "bytes": 10762,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "from_zero_source_test": {
+        "path": "trillionnium/crates/trnm-pon-node/tests/public_v3_from_zero.rs",
+        "sha256": "c20a1d34bcb4ad9d0f37a9b65815aac3c9e50b267edb9a65e856b3acd954064f",
+        "git_blob": "dededee2bfae0f6d9ba20b7a68c15d1ad2826933",
+        "bytes": 79324,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "cache_source_test": {
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/work_rejection/tests.rs",
+        "sha256": "8589bd4089918ea2eda384cb78cd50bc7b704db67ed90745c0c43a8d5fd0ea32",
+        "git_blob": "7ca80b87f2c56ac98e30473e88aea1363314b1ef",
+        "bytes": 14825,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "from_zero_component": {
+        "path": "trillionnium/crates/trnm-crypto-primitives/examples/pon_from_zero_filter_cost_v1.rs",
+        "sha256": "78665546a09da49bc100da9357743781eae282379a6eae40f0e286d7cbbc8cde",
+        "git_blob": "14ed245d051be88cf6109d31492240f6d9565529",
+        "bytes": 15343,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      },
+      "from_zero_constructor": {
+        "path": "trillionnium/crates/trnm-pon-node/examples/support/w1_from_zero.rs",
+        "sha256": "65a20cbd8ffdf5e4873b5c97768988dacc01369a0b584abd416c368709246b6a",
+        "git_blob": "940753e4962536de928ce855d67ff2a2d7a84148",
+        "bytes": 1035,
+        "matches_reviewed_head": true,
+        "identical_to_native_experiment_base": true
+      }
+    }
+  },
+  "qualification": {
+    "conditional_source_reachability_established": true,
+    "unauthenticated_unpaid_peer_reaches_w1_on_reviewed_routes": false,
+    "full_from_zero_tcp_test_executed_in_this_followup": false,
+    "wan_exploit_reproduced": false,
+    "sustained_denial_of_service_established": false,
+    "public_network_ready": false,
+    "production_activation": false
+  },
+  "conclusion_zh": [
+    "不能把本机 raw-first / 构造成本的约 12 倍比例直接列为已验证的远程 DoS。该微基准未包含独立 admission PoW、caller 签名、TCP、十六进制 body、限流、拒绝缓存、上下文与 CPU 预算，也未测服务被拒绝。",
+    "普通 public V3 不要求 caller 在节点白名单预登记：自备 Ed25519 key 的外部 peer，在完成当前连接/当前 body 绑定的 admission PoW、caller 签名、spent-cookie、共享 grant/队列/CPU 准入之后，具有 Submit 的协议访问资格。无效签名或未完成 admission 的请求在 W1 之前拒绝。这里的自备 key 是公开接口的身份认证，不是被绕过的 allowlist。",
+    "对没有 owner_policy、continuous_owner 或 mining_owner 的 ordinary Node，源码确实存在 fresh forged trace 的 full replay 路径。初步上下文只要求已知 parent、正确 height/target/time/network/transactions root 与 PNW1 格式/task-hash/ticket；完整 parent State / task eligibility 在 W1 后最终 admission 中重新检查。有上述本地 owner 策略时，会在 W1 前先做完整 task/context/packet authority 检查。",
+    "默认 ordinary V3 安装 256 项、最长 30 秒的 exact negative cache。相同 challenge/task/target/proof 已完整失败并留在缓存中时，可跳过完整回放；不同 trace、TTL 到期、集合替换或非阻塞锁 miss 仍调用原生完整 verifier。缓存不会给伪造 work 任何接受权，也不能使新坏 trace 消失。",
+    "因此：有条件重复消耗受限验证 CPU 的源码可达性成立；未经 admission 的任意 peer 可直接重复 raw-first、不受约束远程耗尽服务、或产生共识安全破坏，均未由本轮证据建立。真实 WAN 配置、链目标、攻击者支付 admission 后的端到端成本和诚实请求受损程度仍开放。"
+  ],
+  "routes": [
+    {
+      "route": "ordinary public-protected-development-v3 / classical / op=1 Submit",
+      "allowlist_required": false,
+      "authentication": "自选 key 对 cookie 和 nonce 作有效签名；不是无签名 anonymous dispatch。",
+      "network_exposure_condition": "non-loopback listener 必须先由管理员置于固定 /sys/fs/cgroup/trnmponpublic.slice；没有该 parent 或限额不合格则启动失败。loopback 可以免此管理员条件。",
+      "w1_reachability": "通过下面完整前置链时有条件可达；非当前部署观察。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            816,
+            840
+          ]
+        },
+        {
+          "source": "identity",
+          "lines": [
+            258,
+            277
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            2448,
+            2498
+          ]
+        },
+        {
+          "source": "host",
+          "lines": [
+            1570,
+            1583
+          ]
+        }
+      ]
+    },
+    {
+      "route": "legacy unauthenticated ingress / public V2",
+      "w1_reachability_from_remote_untrusted_peer": "导出服务入口直接拒绝 non-loopback。",
+      "refs": [
+        {
+          "source": "legacy",
+          "lines": [
+            1791,
+            1821
+          ]
+        },
+        {
+          "source": "v2",
+          "lines": [
+            708,
+            727
+          ]
+        }
+      ]
+    },
+    {
+      "route": "legacy authenticated protected ingress",
+      "allowlist_required": true,
+      "w1_reachability": "1..64 个 pinned peers；必须 canonical request、匹配 generation/session、有效签名，再通过 request-wire 绑定的 admission work；远端还要求同一 fixed host cgroup。相同 terminal signed request/nonce 取 cached response；新 nonce/新内容依旧需要既有身份与准入。",
+      "refs": [
+        {
+          "source": "legacy",
+          "lines": [
+            254,
+            275
+          ]
+        },
+        {
+          "source": "legacy",
+          "lines": [
+            578,
+            608
+          ]
+        },
+        {
+          "source": "legacy",
+          "lines": [
+            832,
+            926
+          ]
+        },
+        {
+          "source": "legacy",
+          "lines": [
+            1791,
+            1821
+          ]
+        },
+        {
+          "source": "legacy",
+          "lines": [
+            2064,
+            2143
+          ]
+        }
+      ]
+    },
+    {
+      "route": "public PQ-history V4",
+      "w1_reachability": "该服务只允许 op 2/3（head/history），不允许 classical Submit op 1；不能把本报告的 Submit 路径移植到 PQ-history profile。",
+      "refs": [
+        {
+          "source": "growth",
+          "lines": [
+            17,
+            31
+          ]
+        },
+        {
+          "source": "identity",
+          "lines": [
+            228,
+            247
+          ]
+        }
+      ]
+    },
+    {
+      "route": "explicit arithmetic-facts / native growth / incoming history clients",
+      "w1_reachability": "独立显式 profile 或接收调用路径；本聚焦审查未建立其整个远程成本/DoS边界，不从 ordinary raw-first 比例外推。",
+      "refs": [
+        {
+          "source": "growth",
+          "lines": [
+            17,
+            63
+          ]
+        },
+        {
+          "source": "work_rejection",
+          "lines": [
+            16,
+            32
+          ]
+        }
+      ]
+    }
+  ],
+  "ordinary_v3_call_chain": [
+    {
+      "step": 1,
+      "call": "serve_public_protected_v3_inner",
+      "condition": "固定 host parent 检查，listener/domain 名额，Node profile 与同一 CPU domain 绑定，安装默认 exact-negative cache。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            2448,
+            2504
+          ]
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "call": "Hello::parse_for -> Stage::WaitChallenge -> ListenerIntake::try_challenge -> server.cookie",
+      "condition": "108-byte hello / op / body 上限；共享 challenge token bucket；cookie 绑定网络参数、genesis、server/epoch、随机 connection nonce、peer socket、caller、body digest/length、expiry。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            816,
+            840
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            951,
+            1018
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            3034,
+            3067
+          ]
+        },
+        {
+          "source": "intake",
+          "lines": [
+            271,
+            296
+          ]
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "call": "Stage::Solution -> winner -> verify_caller -> spent.reserve",
+      "condition": "当前 cookie/context/MAC/expiry；独立 Hashcash admission；caller 签名；单次 cookie spent 记录；任一失败在 body/native work 前退出。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            3126,
+            3170
+          ]
+        },
+        {
+          "source": "identity",
+          "lines": [
+            258,
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "call": "Stage::WaitGrant -> try_authenticated_paid_permits -> body -> proof queue",
+      "condition": "共享 mutating lane、body 容量、每 caller 同时 grant 限额；cookie 原绝对到期时间不因轮询续期；body 持有到原 task 释放。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            1283,
+            1331
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            3181,
+            3240
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            3269,
+            3340
+          ]
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "call": "PaidMutationCpuPermit::acquire_before -> decode_task_body -> public_dispatch",
+      "condition": "同一 CPU account 先 reserve；实际 worker cgroup 复检；已付 body 长度/digest/canonical grammar；原任务deadline/cancellation；测量或预算不可用则拒绝。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            2591,
+            2698
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            1949,
+            1987
+          ]
+        },
+        {
+          "source": "cpu",
+          "lines": [
+            16,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "call": "public_dispatch_submit -> dispatch_shared_submit_with_execution_observation",
+      "condition": "解析 Packet；pending exact activation 或 existing block 可能直接走原 outcome；普通新包走 owner context 和 begin_owner_work。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            1997,
+            2059
+          ]
+        },
+        {
+          "source": "legacy",
+          "lines": [
+            1606,
+            1674
+          ]
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "call": "Node::precheck_public_admission_context_with_progress -> check_admission_header_context",
+      "condition": "owner/continuous/mining 存在则先完整 parent/task；否则 header-only：source profile、network/params、known parent、height、当前 target、time、transactions root、完整 canonical proof width、A/B task-hash、claimed ticket。不会仅凭 precheck 创造 VerifiedWork。",
+      "refs": [
+        {
+          "source": "store",
+          "lines": [
+            4274,
+            4312
+          ]
+        },
+        {
+          "source": "store",
+          "lines": [
+            4314,
+            4409
+          ]
+        },
+        {
+          "source": "store",
+          "lines": [
+            4505,
+            4528
+          ]
+        },
+        {
+          "source": "pon_work",
+          "lines": [
+            66,
+            94
+          ]
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "call": "work_rejection::verify -> WorkCheckedPacket::verify_with_rejection_cache_observed -> RejectionCache::verify_with_observation",
+      "condition": "原 task/CPU checkpoint 仍有效；先重做本次 cheap statement check；key=profile/challenge/task/target/完整 proof。exact negative hit 则拒绝并保留 cancellation；miss 才进入 FullLimb。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            2050,
+            2106
+          ]
+        },
+        {
+          "source": "work_rejection",
+          "lines": [
+            111,
+            129
+          ]
+        },
+        {
+          "source": "store",
+          "lines": [
+            1173,
+            1199
+          ]
+        },
+        {
+          "source": "rejection_cache",
+          "lines": [
+            117,
+            129
+          ]
+        },
+        {
+          "source": "rejection_cache",
+          "lines": [
+            219,
+            262
+          ]
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "call": "verify_native_checked -> verify_checked_with_kernel -> evaluate_transcript_with_tile<true,false,true>",
+      "condition": "fresh statement 执行完整 transcript replay；claimed trace 不一致返回 WorkError::Transcript。行/tile 等进度点依旧检查CPU、原deadline与cancel。",
+      "refs": [
+        {
+          "source": "rejection_cache",
+          "lines": [
+            266,
+            288
+          ]
+        },
+        {
+          "source": "pon_work",
+          "lines": [
+            887,
+            930
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            2075,
+            2087
+          ]
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "call": "native refusal settlement / response",
+      "condition": "失败不进入 admit_shared_checked 或 VerifiedWork 完成优先；结果与 outer/scoped CPU 原账户结算。通过 W1 才能进入最终完整 parent/task/State admission。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            2108,
+            2131
+          ]
+        },
+        {
+          "source": "legacy",
+          "lines": [
+            1673,
+            1695
+          ]
+        },
+        {
+          "source": "store",
+          "lines": [
+            4443,
+            4471
+          ]
+        }
+      ]
+    }
+  ],
+  "repetition_conditions": {
+    "identical_statement": "在 retained TTL 内且 cache lookup 成功时不会重做 full replay；但仍支付当前连接 admission、decode、context、hash/checkpoint 等成本。默认缓存不是永久 spent ledger。",
+    "fresh_statement": "保持可接受 header context 和 canonical A/B task binding，生成不同 trace 并重新满足实际链 target，可造成 cache miss；需要新的 body-bound admission cookie/solution。代码里没有把普通公开 caller 升级为可信训练方。",
+    "target_dependency": "攻击方 claimed-ticket search 仍依实际 target，期望试验数取决于 target；1/4/8-bit 微基准不能外推任意主网 target。admission 8..20-bit（默认16）是另一份工作，不能用微基准 W1 target bits 替代。",
+    "owner_policy_dependency": "从零生成但未获授权的 packet 可被 owner_policy 的 exact packet hash/commands/task lease 或 continuous/mining gate 提前挡住；普通 unowned public Node 才有本文 header-only before W1 顺序。",
+    "cache_limits": {
+      "slots": 256,
+      "max_ttl_seconds": 30,
+      "ways": 4,
+      "retained_software_bytes_ceiling": 32768,
+      "source_refs": [
+        {
+          "source": "rejection_cache",
+          "lines": [
+            18,
+            23
+          ]
+        },
+        {
+          "source": "rejection_cache",
+          "lines": [
+            141,
+            198
+          ]
+        }
+      ]
+    }
+  },
+  "configured_resource_controls": {
+    "admission_bits": {
+      "allowed": [
+        8,
+        20
+      ],
+      "development_default": 16,
+      "max_cookie_lifetime_ms": 2000,
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            460,
+            473
+          ]
+        }
+      ]
+    },
+    "shared_challenge_bucket": {
+      "refill_per_second": 128,
+      "max_burst": 32,
+      "read_reserved_tokens": 8,
+      "identity_rotation_creates_extra_shared_tokens": false,
+      "bound_scope": "同一 live intake domain；32+128*T 是 token issuance 上界形式，非任意滑动1秒最多128，也非服务吞吐量或成功率保证。",
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            134,
+            136
+          ]
+        },
+        {
+          "source": "intake",
+          "lines": [
+            60,
+            74
+          ]
+        },
+        {
+          "source": "intake",
+          "lines": [
+            271,
+            296
+          ]
+        }
+      ]
+    },
+    "shared_mutation_resources": {
+      "connections": 64,
+      "mutation_grants": 8,
+      "per_authenticated_caller_mutation_grants": 2,
+      "cpu_in_flight": 2,
+      "per_listener_proof_queue_capacity": 2,
+      "max_listeners_per_cpu_domain": 4,
+      "paid_body_pool_bytes": 8388608,
+      "max_packet_bytes": 1048576,
+      "max_body_bytes": 2097216,
+      "refs": [
+        {
+          "source": "v3",
+          "lines": [
+            100,
+            136
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            2498,
+            2504
+          ]
+        },
+        {
+          "source": "intake",
+          "lines": [
+            18,
+            36
+          ]
+        },
+        {
+          "source": "cpu",
+          "lines": [
+            16,
+            20
+          ]
+        }
+      ]
+    },
+    "scalar_cpu": {
+      "burst_credit_ns": 2000000000,
+      "refill_ns_per_second": 250000000,
+      "start_reservation_ns": 100000000,
+      "cli_cold_start_credit_ns": 0,
+      "claim": "actual metering/cooperative checkpoints、保留原拒绝、unknown clock fail-closed；是资源上界机制，不证明诚实服务下界，也不把100ms reserve说成每个坏请求实际消耗100ms。",
+      "refs": [
+        {
+          "source": "cpu",
+          "lines": [
+            16,
+            20
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            923,
+            930
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            2012,
+            2018
+          ]
+        },
+        {
+          "source": "v3",
+          "lines": [
+            2075,
+            2087
+          ]
+        }
+      ]
+    },
+    "non_loopback_host_parent": {
+      "path": "/sys/fs/cgroup/trnmponpublic.slice",
+      "cpu_quota_fraction_maximum": 0.25,
+      "cpu_burst": 0,
+      "memory_max_bytes": 2147483648,
+      "pids_max": 256,
+      "swap_max": 0,
+      "claim": "管理员须预配置的整个host parent上限；并非已经观测到的部署或端到端liveness保证。",
+      "refs": [
+        {
+          "source": "host",
+          "lines": [
+            100,
+            129
+          ]
+        },
+        {
+          "source": "host",
+          "lines": [
+            1570,
+            1583
+          ]
+        }
+      ]
+    }
+  },
+  "comparison_with_native_cost_evidence": {
+    "component_evidence": "native-work-cost-e343.json",
+    "raw_archive": "chain-adversarial-native-evidence-20261217-a0d3.tar.gz (retained delivery archive)",
+    "raw_archive_sha256": "2fb47849bb317642d08c2c2dd2540f38ebd89d19a4d732b1299005d773a05357",
+    "grid": "96 arms / 576 checks including 96 prechecks; 48 from-zero constructions and 48 legal constructions; synthetic context, 8 samples per arm/class/target.",
+    "full_rank_bits_1_mean_construct_us": 17.8425,
+    "full_rank_bits_1_mean_raw_first_us": 214.125125,
+    "raw_over_construct": 12.00084769510999,
+    "measurements_exclude": [
+      "public admission ticket work",
+      "caller authentication and signing",
+      "actual Packet/context/parent access",
+      "TCP and queue delay",
+      "hex/JSON and public body transport",
+      "default negative-cache wrapper and full CPU accounting",
+      "receiver total response cost",
+      "honest request latency/loss under pressure"
+    ],
+    "illustrative_rate_product_only": {
+      "arithmetic": "128 * 214.125125 microseconds = 27.408016 milliseconds of W1 CPU per second",
+      "cpu_ms_per_second": 27.408016,
+      "not_measured_service_result": true,
+      "interpretation": "把同机单组件均值与静态challenge上限相乘仅说明12倍比例本身不足以推出耗尽250ms/s共享预算；不能作为真实服务CPU上界，因为其他阶段成本、宿主与profile、排队、burst及调度均未在该微基准计入。"
+    },
+    "refs": [
+      {
+        "source": "from_zero_component",
+        "lines": [
+          1,
+          4
+        ]
+      },
+      {
+        "source": "from_zero_component",
+        "lines": [
+          23,
+          34
+        ]
+      },
+      {
+        "source": "from_zero_component",
+        "lines": [
+          83,
+          92
+        ]
+      }
+    ]
+  },
+  "existing_repository_tests_read_not_executed_here": [
+    {
+      "name": "from_zero_service_shares_cpu_with_honest_work_and_reopened_owner",
+      "evidence_type": "真实 native TCP 测试源码，非本follow-up执行结果",
+      "description": "使用实际 Header.challenge 与 public maintenance A/B，未获取合法proof就搜索假trace；127.0.0.1经正常V3 server/client发送，真实admission bits=8；记录 WORK:Transcript 和共享 CPU。报告明确 finite local TCP、budget_depletion_demonstrated=false、public_network_ready=false。",
+      "refs": [
+        {
+          "source": "from_zero_source_test",
+          "lines": [
+            96,
+            188
+          ]
+        },
+        {
+          "source": "from_zero_source_test",
+          "lines": [
+            270,
+            335
+          ]
+        },
+        {
+          "source": "from_zero_source_test",
+          "lines": [
+            385,
+            418
+          ]
+        },
+        {
+          "source": "from_zero_source_test",
+          "lines": [
+            487,
+            549
+          ]
+        }
+      ]
+    },
+    {
+      "name": "default_paid_tcp_repeated_refusal_is_charged_and_valid_packet_still_replays",
+      "evidence_type": "真实 native TCP 测试源码，非本follow-up执行结果",
+      "description": "bad, same bad, distinct bad, valid 四请求；预期 exact repetition 第2次cache hit，其余完整重放，全部原CPU account计费。该测试bad从合法包改product，不应冒充from-zero证明。",
+      "refs": [
+        {
+          "source": "cache_source_test",
+          "lines": [
+            74,
+            109
+          ]
+        },
+        {
+          "source": "cache_source_test",
+          "lines": [
+            112,
+            220
+          ]
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    "未观测真实non-loopback部署、fixed cgroup配置、有效链target和operator owner policy；不能宣称任意远端节点当前可被攻击。",
+    "未在本轮执行从零构造加default16bit admission的端到端对抗负载；没有攻击者与接收者完整CPU/带宽成本比。",
+    "未证明诚实请求在持续distinct caller/trace压力下的延迟、失败率、工作质量或最低服务份额；全局资源上限不等于Sybil fairness或liveness。",
+    "本报告不是对所有可选growth/arithmetic profile、signed history receive、TLS入口的新增穷尽网络攻击测试。"
+  ],
+  "repository_mutations": [],
+  "output_artifact": "evidence/adversarial-system-audit-20261217/ingress-cost-reachability.json"
+}

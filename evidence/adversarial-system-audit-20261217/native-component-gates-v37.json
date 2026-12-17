@@ -1,0 +1,142 @@
+{
+  "schema": "trnm.integration.public-native-ci-summary.v1",
+  "baseline": "61e9e73113653c23fc53e6dba5e8bd68a1a08577",
+  "candidate_scope": "all final Rust changes (8 DA files) and final 6 HIA CI files; independent docs/PQ mapping repairs not compiled",
+  "compiler": {
+    "compiler_bytes": 673903,
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "executable_fixed_point": true,
+    "flat_fixed_point": true,
+    "source_unchanged": true,
+    "status": "EXACT_COMPILER_RECOVERED",
+    "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548"
+  },
+  "source_capsule_sha256": "0c5192b0da68addf3803efb3641b5910857b850f42e94fb23d9e7f6ae2a9ecfd",
+  "source_interval": {
+    "after_file_sha256": "4f7e615b8a15862680bb3c98b201ec444eaf3e32f6447e65d5bdbc55a4732cf8",
+    "before_file_sha256": "4f7e615b8a15862680bb3c98b201ec444eaf3e32f6447e65d5bdbc55a4732cf8",
+    "files": 9170,
+    "unchanged": true
+  },
+  "status": "STRICT_CLIPPY_AND_SELECTED_NATIVE_SLH_PASS",
+  "scope": {
+    "arm_native_hia_qualified": false,
+    "default_node_mvcc_runtime_tests_executed": false,
+    "full_cold_hia_qualification": false,
+    "full_native_root_test_suite_executed": false,
+    "github_actions_executed": false,
+    "joint_quorum_wrong_message_and_domain_rejection": true,
+    "production_activation": false,
+    "real_ml_dsa_87_and_slh_sha2_256s_sign_verify": true,
+    "slh_signature_corruption_rejection": true,
+    "slh_wrong_message_path_independently_isolated": false
+  },
+  "native_root_suite_total": 9,
+  "strict_clippy": {
+    "argv": [
+      "cargo",
+      "+1.95.0",
+      "clippy",
+      "--locked",
+      "--release",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-mvcc-fee",
+      "-p",
+      "trnm-pon-node",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "label": "18-all-features-clippy",
+    "seconds": 37.16066854912788
+  },
+  "provider": {
+    "version": "3.5.9",
+    "source_archive_sha256_expected": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "cli_sha256": "5f64329407a159763674061fe46f8240cc8d306f2857bb7bfcf189c1d726e7f0",
+    "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
+    "result": "PREPARED_AND_SMOKE_VERIFIED",
+    "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
+    "actual_static_linkage_verified": true,
+    "linked_libs": [
+      "static=ssl",
+      "static=crypto"
+    ],
+    "native_backend_inputs": [
+      {
+        "bytes": 8985944,
+        "sha256": "5f64329407a159763674061fe46f8240cc8d306f2857bb7bfcf189c1d726e7f0",
+        "filename": "openssl"
+      },
+      {
+        "bytes": 3449,
+        "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda",
+        "filename": "opensslv.h"
+      },
+      {
+        "bytes": 4729,
+        "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996",
+        "filename": "configuration.h"
+      },
+      {
+        "bytes": 12442192,
+        "sha256": "c3880d77202b33d220c9f128c8351a451c07871d40e472d33df4efe1c3ac7272",
+        "filename": "libcrypto.a"
+      },
+      {
+        "bytes": 2149026,
+        "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90",
+        "filename": "libssl.a"
+      }
+    ]
+  },
+  "native_root_binary": {
+    "bytes": 8864928,
+    "features": [
+      "default",
+      "pq-native-openssl"
+    ],
+    "sha256": "2bb8ed0045dbdaedbcc933c0ea988b22b71d712add829adc49e5cca0bf0a6cba"
+  },
+  "selected_native_root_tests": [
+    {
+      "failed": 0,
+      "filtered_out": 8,
+      "ignored": 0,
+      "measured": 0,
+      "native_harness_seconds": 0.78,
+      "original_reader_exit": 0,
+      "passed": 1,
+      "selector": "exact_oid_native_generation_and_cross_backend_ml87_verification_work",
+      "wall_seconds": 0.8147808769717813
+    },
+    {
+      "failed": 0,
+      "filtered_out": 8,
+      "ignored": 0,
+      "measured": 0,
+      "native_harness_seconds": 0.86,
+      "original_reader_exit": 0,
+      "passed": 1,
+      "selector": "complete_intent_and_domain_mutations_invalidate_real_current_signatures",
+      "wall_seconds": 0.8650360889732838
+    },
+    {
+      "failed": 0,
+      "filtered_out": 8,
+      "ignored": 0,
+      "measured": 0,
+      "native_harness_seconds": 1.14,
+      "original_reader_exit": 0,
+      "passed": 1,
+      "selector": "each_family_corruption_and_one_family_only_fail_without_or_fallback",
+      "wall_seconds": 1.1648649163544178
+    }
+  ],
+  "raw_evidence_archive_sha256": "f558fb01be0947f3fb779de0580443377dcd1a166c7294939ea9335bdcf7307a"
+}

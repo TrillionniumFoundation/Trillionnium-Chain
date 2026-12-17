@@ -1,0 +1,56 @@
+{
+  "schema": "trnm.pon-finite-noise-math-preregistration.v1",
+  "reference_source_sha256": "1a349f8f0320435bf6ff1a4eb9e52418e940c9885fe2430ef8a2daa552b0cbb8",
+  "production_source": {
+    "repository": "TrillionniumFoundation/Trillionnium-Chain",
+    "commit": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+    "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+    "git_blob": "5826a6e9a62154af9746b67ccc1a9dd6de041066"
+  },
+  "exhaustive_cases": [
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "expected_enumerated_pairs": 659624,
+  "observations": [
+    "enumerate every ordered factor pair for each small field/dimension",
+    "compute actual product distribution",
+    "compare full-rank event probabilities with exact formulas",
+    "check total variation is at least the full-rank-event difference, without assuming equality"
+  ],
+  "assumptions": [
+    "Independent uniform finite-field factors in the ideal fresh random-oracle model, conditional on successful canonical rejection sampling.",
+    "The selected tile and challenge are not chosen adaptively based on noise outcomes; no conditioning on tile rank or a selected winning nonce.",
+    "No production rank-conditioned resampling is introduced.",
+    "Small cases enumerate abstract uniform factor products, not the production SHA-256 rejection sampler.",
+    "A total-variation lower bound is not an upper bound on a proof-reduction error and is not a whole-system security-bit estimate.",
+    "Different tiles share factors; no joint tile independence is asserted."
+  ],
+  "execution_scope": "Local finite mathematics on the separate Mac host, no network requests, no PoN service, no adversarial traffic, no production edits."
+}
