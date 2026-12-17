@@ -1,10 +1,12 @@
-name: Native owned typed Witness ordinary and Unix errors
+name: Native owned typed Witness current graph qualification
 on:
   push:
     branches: [feature/chain-hia-native]
     paths:
       - .github/workflows/generation-witness-owned-transport-v25.yml
       - scripts/ci/run_generation_witness_owned_transport_v25.py
+      - scripts/ci/run_generation_witness_owned_transport_current_v1.py
+      - scripts/ci/test_hia_exact_ci_graph_v33.py
       - scripts/ci/run_generation_witness_request_v16.py
       - scripts/ci/hia_exact_ci_*.py
       - scripts/project-preflight.sh
@@ -19,7 +21,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: generation-witness-owned-transport-v25-${{ github.sha }}
+  group: generation-witness-owned-transport-current-v1-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   owned-typed-witness-v25:
@@ -39,8 +41,8 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf 'EVIDENCE=%s/generation-witness-owned-transport-v25-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-            printf 'INPUT_RUNTIME=%s/generation-witness-owned-transport-v25-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'EVIDENCE=%s/generation-witness-owned-transport-current-v1-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/generation-witness-owned-transport-current-v1-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           } >> "$GITHUB_ENV"
       - name: Checkout exact current native producer source scope
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -77,6 +79,12 @@ jobs:
           test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
           test -z "$(git status --porcelain)"
           bash scripts/project-preflight.sh --dev
+      - name: Verify complete current V33 graph documents before toolchain preparation
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$EVIDENCE"
+          test -z "${TRNM_V33_GRAPH_TEST_BASELINE-}"
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v33.py V33Documents -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
       - name: Checkout separate genuine original Node source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -123,17 +131,17 @@ jobs:
             tools
             examples/hia_bootstrap
             docs
-      - name: Prepare exact Rust, original registry and ordinary compiler fixed point
+      - name: Prepare exact current graph, official registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v32.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute fresh ordinary and fourteen-error Unix owners with independent original Witness
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_generation_witness_owned_transport_v25.py \
+          python3 -B scripts/ci/run_generation_witness_owned_transport_current_v1.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/owned-typed-unix"
@@ -146,7 +154,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: generation-witness-owned-transport-v25-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: generation-witness-owned-transport-current-v1-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
