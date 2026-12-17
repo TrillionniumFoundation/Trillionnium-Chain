@@ -1,3 +1,18 @@
+## 2026-12-16：V39 实际 Rust 编译的事务钩子接口修正
+
+42fa82ce7ff17af360478dd1969204e17344d323 首次真实编译保留为 FAIL：
+固定 Rust 1.95、默认完整 V39 Cargo 图、native PQ 162-package 图及格式门已通过，
+M12 lib test 编译在新故障测试的 TransactionOperation::Commit 处报 E0599。
+实际 rusqlite 0.41.1 没有该枚举项；SQLite COMMIT authorizer 事件映射为 Unknown。
+Node 尚未编译，没有任何测试或业务方法执行，源码、额外 include、Hepta、provider、
+registry 与工具六个区间全部一致；原失败和编译日志保持原提交身份。
+
+本 child 只把新测试钩子的枚举项改为真实 API，并注明先计 read COMMIT、再拒绝
+write COMMIT 的原意。所有断言、期望、生产 Rust / HIA、Core、锁文件和功能图
+均不变。新提交仍须实际格式检查、M12 / Node 编译、完整测试与独立机器读回；
+这个源码修正不宣告 Rust consumer、Node、funded 或全链迁移资格完成。
+
+
 ## 2026-12-16：V39 原生 verification consumer 的独立候选
 
 本增量在正式 V37 61e9e73113653c23fc53e6dba5e8bd68a1a08577 基线上增加显式、

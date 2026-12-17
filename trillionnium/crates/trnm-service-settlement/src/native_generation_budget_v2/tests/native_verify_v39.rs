@@ -457,13 +457,15 @@ fn native_v39_failed_write_commit_does_not_acknowledge_a_recovery_successor() {
     store.recovery_expected_v3 = Some(store.recovery_checkpoint_v3().unwrap());
     let commits = Arc::new(AtomicUsize::new(0));
     let seen = commits.clone();
+    // rusqlite 0.41.1 maps SQLite's COMMIT authorizer event to Unknown.
+    // Count the first read COMMIT, then deny the following write COMMIT.
     store
         .connection
         .authorizer(Some(move |context: AuthContext<'_>| {
             if matches!(
                 context.action,
                 AuthAction::Transaction {
-                    operation: TransactionOperation::Commit
+                    operation: TransactionOperation::Unknown
                 }
             ) && seen.fetch_add(1, Ordering::SeqCst) == 1
             {
