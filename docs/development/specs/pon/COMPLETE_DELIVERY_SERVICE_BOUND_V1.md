@@ -386,6 +386,144 @@ calibrate W1 hardness, provide native throughput, certify WAN data availability,
 or change the 13 open joint obligations. Those are concrete next evidence
 requirements, not values to be filled with the hypothetical example.
 
+## 9. Discrete FIFO refinement under an explicit job-service contract
+
+The rate-latency result above remains the general interface. A sharper bound is
+available when the implementation can establish the following stronger,
+per-job completion contract. This is a conditional specialization, not an
+inference from an arbitrary aggregate service curve or a CPU spending cap.
+
+### 9.1 Contract and exact max-plus envelope
+
+Consider a nonempty sequence with nondecreasing release times `a_j` and the
+same complete job order at every one of `m` FIFO stages. Start from an empty
+system. Let `F_0(j)=a_j`, with empty predecessor terms omitted. For each stage
+choose a strictly positive service-slot bound `c_i` and a nonnegative
+overlappable readiness latency `ell_i`. Require actual completions to satisfy
+
+\[
+F_i(j)\leq\max\{F_i(j-1), F_{i-1}(j)+\ell_i\}+c_i.
+\]
+
+Any wait, shared lock, non-overlappable overhead, background interference or
+processing that occupies the stage's service slot belongs in `c_i`. Only a
+readiness delay that can overlap the preceding job's service belongs in
+`ell_i`. Both values must bound the actual implementation under its declared
+resource and interference assumptions. Successful measurements of a few jobs
+do not establish this contract for all future jobs.
+
+Set `S=sum_i(ell_i+c_i)` and `M=max_i c_i`. Then
+
+\[
+F_m(j)\leq U_j:=\max_{1\leq k\leq j}
+\{a_k+S+(j-k)M\}.
+\]
+
+To prove the bound, first replace the inequalities by equalities using the
+declared maxima; monotonicity makes this recurrence dominate every admitted
+completion. A dependency path from input job `k` to output job `j` makes one
+vertical transition through each stage, contributing `ell_i+c_i`, and
+distributes `j-k` horizontal transitions among the stages, contributing `c_i`
+per transition. The largest possible horizontal contribution is `(j-k)M`.
+A valid path can place all horizontal transitions at a stage attaining `M`.
+Maximizing over `k` gives the expression above, exactly for the maximal
+recurrence and as an upper envelope for the actual one. The same domination
+applies to positive variable service costs bounded by their corresponding
+`c_i`.
+
+### 9.2 Arrival envelope and packetized delay
+
+Assume every consecutive interval of the same job sequence obeys
+
+\[
+j-k+1\leq\sigma+\rho(a_j-a_k),\qquad
+\sigma\geq1,\quad\rho\geq0,\quad\rho M\leq1.
+\]
+
+This is an inclusive, per-job arrival condition. A bound only on elapsed
+totals from an arbitrary time zero is insufficient. Simultaneous releases and
+boundary jobs must be counted consistently. For each term in the maximum,
+
+\[
+a_k+S+(j-k)M-a_j
+\leq S+(\sigma-1)M-(1-\rho M)(a_j-a_k).
+\]
+
+The last term is nonpositive, so
+
+\[
+F_m(j)-a_j\leq S+(\sigma-1)M.
+\]
+
+With integer `sigma` and exactly `sigma` simultaneous jobs using maximal
+service costs, the last job attains this bound. For the stronger contract
+above, the conservative task-count service curves `R_i=1/c_i` and
+`T_i=ell_i+c_i` yield Section 4's generic bound `S+sigma*M`. Retaining the
+discrete job dependency improves this particular bound by one bottleneck slot
+`M`. This does not permit subtracting `M` from arbitrary service-curve bounds,
+nor does it turn a nominal rate `1/M` into a measured or guaranteed node rate.
+
+### 9.3 Mapping back to complete publication
+
+If `a_j` begins at admission rather than honest readiness, separately establish
+that each analyzed ready job reaches admission within `eta_v` at each required
+honest receiver `v`. Include dependencies, validation, durable state, time
+eligibility and the required maximal verified-score chain selection in the
+last completion event. For a fixed receiver set `H`, under all of these
+contracts simultaneously,
+
+\[
+\Delta_{pub}\leq\max_{v\in H}
+\{\eta_v+S_v+(\sigma_v-1)M_v\}.
+\]
+
+If the analyzed cohort starts at offered work, refused, lost, deferred and
+unknown outcomes remain in that original cohort or in an explicitly budgeted
+failure event. A recorded failure or refusal is not a completed publication and
+cannot satisfy the final completion event used to bound `Delta_pub`.
+Do not infer an honest arrival or admission guarantee from the
+completed subset. This bound alone does not define membership, prove honest
+capacity, or establish common prefix, chain growth or chain quality.
+
+An initially nonempty pipeline needs its actual carry-in work and resource
+debt. A conservative burst at a later cut can bound remaining service, but
+does not erase a task's previous age or restart its original absolute deadline.
+Stage-local inventory that cannot be represented by the same input sequence
+requires additional initial-state terms. Reservations shared by different
+stages must still satisfy the joint capacity constraint in Section 3.
+
+### 9.4 Finite arithmetic and independent review
+
+The external reference `finite_fifo_envelope_v1.py` is 7,735 B, SHA-256
+`743304226d82bff9b3cb4a145696392e2282f00c3f13c3bf990f04a1746a40f3`.
+It checks 23,296 positive-cost schedules, 69,984 exact envelope equalities,
+69,984 dominated positive-cost comparisons and 419,904 per-job delay bounds.
+Its retained result is 20,214 B, SHA-256
+`09d25cfcc81d036a8d897009ce2e34ade7ff6aeecbedbf54af2795eab5648eca`.
+
+A separately written path-enumeration reader imports neither that program nor
+repository code. Its first actual run exited zero. It enumerates 55 arrival
+sequences, 1,320 schedules and 39,780 dependency paths, and checks 15,120
+per-job delay bounds. It independently recomputes the original 128 integer
+burst examples. The 1,320-row canonical stream has SHA-256
+`e49c79c17f15b9368c78e14e7ca404e566a501f1c071baf4b322aad1cbf35a23`.
+The independent review is 10,626 B, SHA-256
+`6d099a42b2933484f5c1c07d39eacad67572b9a78d3bbe799da3a1033f0704bf`.
+It derives the original grid counts but does not claim to have rerun all
+original cases or their complete digest. The proof is the dependency-path and
+arrival-envelope argument above; the finite checks exercise that argument on
+their stated universes.
+
+The reviewed external evidence package is 123,188 B, SHA-256
+`dc6e1aa52c9d72eab9882008ecc3b87edd2563557336924cb406cdcb393cc7e1`.
+It includes both mathematical implementations and their actual results.
+These checks are distinct from Section 7's generic service-curve local/Colab
+campaign, and from any native Rust, peer, model or CI execution. All actual
+`sigma`, `rho`, `c_i`, `ell_i`, `eta_v` and `Delta_pub` remain uncalibrated here.
+The existing 13 open joint consensus obligations, 18 unknown environment
+parameters and production gates are unchanged.
+
+
 ## References and fixed sources
 
 - J.-Y. Le Boudec and P. Thiran, *Network Calculus*, Springer LNCS 2050;
