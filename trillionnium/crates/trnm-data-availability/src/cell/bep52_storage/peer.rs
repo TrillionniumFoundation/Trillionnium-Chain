@@ -38,6 +38,8 @@ pub use parallel::{
 
 mod window;
 pub use window::{CellBep52StorageRequestWindowV1, MAX_CELL_BEP52_REQUEST_WINDOW_V1};
+mod bounded_source;
+pub use bounded_source::{CellBep52StorageSourceSessionV1, CELL_BEP52_STORAGE_SOURCE_PROFILE_V1};
 mod source;
 pub(in crate::cell) use source::SourceWorkBudget;
 pub use source::{CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1};
