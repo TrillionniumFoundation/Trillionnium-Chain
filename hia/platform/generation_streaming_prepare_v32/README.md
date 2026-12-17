@@ -54,6 +54,18 @@ and input-receipt v2. The original 28-package graph retains v1. Genuine V31
 commit `a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c` supplies the unchanged reference
 graph; all 162 locked registry packages and checksums remain fixed.
 
+The V32 producer uses its [separate input entry](../../../scripts/ci/hia_exact_ci_inputs_v32.py).
+The [original v1 entry](../../../scripts/ci/hia_exact_ci_inputs.py) retains its
+exact frozen 21,176-byte source for legacy consumers. The V32 runner and graph
+controls select the separate entry; its independent a78 snapshot still imports
+the original entry from the genuine reference checkout. The V32 graph, metadata,
+registry and compiled-input checks retain their existing contracts.
+
+This source separation does not migrate the older 28-member Worker or Release
+contracts to the current 29-member graph. Fresh exact-source input receipts and
+qualification remain required; no earlier receipt or result gains a new source
+identity from this repair.
+
 The [producer graph admission](../../../scripts/ci/hia_exact_ci_graph_v32.py)
 checks the full default Cargo metadata, including 157 active registry packages,
 their source paths, compilation targets, features and resolved dependencies.

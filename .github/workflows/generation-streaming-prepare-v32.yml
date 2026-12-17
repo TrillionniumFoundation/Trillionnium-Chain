@@ -142,7 +142,7 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v32.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -174,8 +174,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v32.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v32.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile

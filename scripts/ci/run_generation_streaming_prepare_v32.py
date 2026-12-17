@@ -26,8 +26,8 @@ if __name__ == "__main__":
     if Path(python_entry.__file__).resolve(strict=True) != CI_ROOT / "hia_exact_ci_python.py":
         raise RuntimeError("Canonical Python entry belongs to another producer")
     python_entry.reexec_canonical_python()
-import hia_exact_ci_inputs as inputs
-inputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / "hia_exact_ci_inputs.py",
+import hia_exact_ci_inputs_v32 as inputs
+inputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / "hia_exact_ci_inputs_v32.py",
                "Input admission belongs to another producer")
 
 REFERENCE = "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c"
@@ -80,7 +80,7 @@ PQ_KEYS = ("OPENSSL_DIR", "OPENSSL_STATIC", "TRNM_PQ_OPENSSL", "TRNM_PQ_OPENSSL_
            "TRNM_PQ_OPENSSL_VERSION", "OPENSSL_CONF", "OPENSSL_MODULES")
 CI_FILES = ("scripts/ci/run_generation_streaming_prepare_v32.py",
             ".github/workflows/generation-streaming-prepare-v32.yml",
-            "scripts/ci/hia_exact_ci_inputs.py", "scripts/ci/hia_exact_ci_graph_v32.py",
+            "scripts/ci/hia_exact_ci_inputs_v32.py", "scripts/ci/hia_exact_ci_graph_v32.py",
             "scripts/ci/hia_exact_ci_python.py", "scripts/ci/test_hia_exact_ci_python.py",
             "scripts/ci/hia_registry_source_snapshot.py", "scripts/ci/test_hia_registry_source_snapshot.py",
             "scripts/ci/prepare_pq_provider.sh")

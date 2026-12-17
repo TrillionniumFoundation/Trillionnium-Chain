@@ -23,7 +23,7 @@ def module(name):
 
 
 graph = module("hia_exact_ci_graph_v32")
-inputs = module("hia_exact_ci_inputs")
+inputs = module("hia_exact_ci_inputs_v32")
 
 
 def baseline_documents():
