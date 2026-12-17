@@ -1,4 +1,4 @@
-name: Current V33 unsigned release graph and complete retained tests
+name: Current V33/V37 unsigned release graph and complete retained tests
 on:
   push:
     branches: [feature/chain-hia-native]
@@ -9,6 +9,10 @@ on:
       - scripts/ci/test_hia_exact_ci_graph_v33.py
       - scripts/ci/test_hia_exact_ci_python.py
       - scripts/ci/hia_exact_ci_*.py
+      - scripts/ci/hia_current_graph_compat_v37.py
+      - scripts/ci/test_hia_current_graph_compat_v37.py
+      - scripts/ci/test_hia_exact_ci_graph_v37.py
+      - scripts/ci/test_hia_exact_ci_inputs_v37.py
       - scripts/project-preflight.sh
       - hia/**
       - trillionnium/**
@@ -113,9 +117,9 @@ jobs:
           python3 -B scripts/ci/test_hia_exact_ci_python.py -v \
             > "$EVIDENCE/current-graph-source-controls/canonical-python.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/canonical-python.stderr"
-          python3 -B scripts/ci/test_hia_exact_ci_graph_v33.py V33Documents -v \
-            > "$EVIDENCE/current-graph-source-controls/original-v33-documents.stdout" \
-            2> "$EVIDENCE/current-graph-source-controls/original-v33-documents.stderr"
+          python3 -B scripts/ci/test_hia_current_graph_compat_v37.py --graph-documents -v \
+            > "$EVIDENCE/current-graph-source-controls/selected-current-documents.stdout" \
+            2> "$EVIDENCE/current-graph-source-controls/selected-current-documents.stderr"
           python3 -B scripts/ci/test_hia_release_unsigned_full_v4.py -v \
             > "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stderr"

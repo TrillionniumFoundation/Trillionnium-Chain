@@ -1,4 +1,4 @@
-name: Current V33 optimized native signing and Linux Witness composition
+name: Current V33/V37 optimized native signing and Linux Witness composition
 on:
   push:
     branches: [feature/chain-hia-native]
@@ -9,6 +9,10 @@ on:
       - scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py
       - scripts/ci/run_generation_witness_request_v16.py
       - scripts/ci/hia_exact_ci_*.py
+      - scripts/ci/hia_current_graph_compat_v37.py
+      - scripts/ci/test_hia_current_graph_compat_v37.py
+      - scripts/ci/test_hia_exact_ci_graph_v37.py
+      - scripts/ci/test_hia_exact_ci_inputs_v37.py
       - scripts/ci/test_hia_exact_ci_python.py
       - scripts/project-preflight.sh
       - hia/**
@@ -137,7 +141,7 @@ jobs:
         run: |
           set -euo pipefail
           test -z "${TRNM_V33_GRAPH_TEST_BASELINE-}"
-          python3 -B scripts/ci/test_hia_exact_ci_graph_v33.py V33Documents -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_graph_compat_v37.py --graph-documents -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
           python3 -B scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py -v > "$EVIDENCE/current-adapter-source.stdout.raw" 2> "$EVIDENCE/current-adapter-source.stderr.raw"
       - name: Prepare exact current graph Rust registry and ordinary compiler fixed point
         run: |

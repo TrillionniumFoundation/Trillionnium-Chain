@@ -1,4 +1,4 @@
-"""Independent current V33 Cargo admission with unchanged unsigned Release source domains.
+"""Independent current V33/V37 Cargo admission with unchanged unsigned Release source domains.
 
 The retained V1/V2/V3 guards remain at their original paths.  This namespace
 admits the current graph explicitly; it never asks an old 28-package guard to
@@ -15,6 +15,7 @@ import tomllib
 import types
 
 from hia.platform.release_unsigned_full_v3 import contract as retained
+from scripts.ci import hia_current_graph_compat_v37 as compat
 
 DONOR, ORIGINAL = retained.DONOR, retained.ORIGINAL
 RUST_TREE, ORIGINAL_CONFIG_TREE = retained.RUST_TREE, retained.ORIGINAL_CONFIG_TREE
@@ -43,6 +44,11 @@ OWN_FILES = (
     CURRENT_INPUTS, "scripts/ci/hia_exact_ci_python.py", "scripts/ci/test_hia_exact_ci_python.py",
     "scripts/ci/hia_exact_ci_graph_v32.py",
     "scripts/ci/hia_exact_ci_graph_v33.py", "scripts/ci/test_hia_exact_ci_graph_v33.py",
+    'scripts/ci/hia_current_graph_compat_v37.py',
+    'scripts/ci/test_hia_current_graph_compat_v37.py',
+    'scripts/ci/hia_exact_ci_graph_v37.py',
+    'scripts/ci/test_hia_exact_ci_graph_v37.py',
+    'scripts/ci/test_hia_exact_ci_inputs_v37.py',
 )
 require, identity, save, read, canonical = (
     retained.require, retained.identity, retained.save, retained.read, retained.canonical)
@@ -90,49 +96,40 @@ def capture_domains(root, donor, expected_head, helper):
     }
 
 
-def current_input_reader(root):
-    """Compile the pinned current input reader from its actual source bytes."""
-    root = Path(root).resolve(strict=True)
-    path = root / CURRENT_INPUTS
-    info = path.lstat()
-    require(path.resolve(strict=True) == path and stat.S_ISREG(info.st_mode) and info.st_nlink == 1,
-            "Current input reader is not an ordinary actual producer file")
-    raw = path.read_bytes()
-    require({"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()} == CURRENT_INPUTS_IDENTITY,
-            "Current V33 input authority changed")
-    module = types.ModuleType("trnm_release_v4_current_inputs")
-    module.__file__ = str(path)
-    module.__package__ = ""
-    exec(compile(raw, str(path), "exec", dont_inherit=True), module.__dict__)
-    require(module.__file__ == str(path), "Current input authority changed its source root")
-    return module
+def current_input_reader(root, expected_head):
+    """Bind either reviewed actual reader to this complete triggering Git checkout."""
+    require(Path(compat.__file__).resolve(strict=True) ==
+            Path(root).resolve(strict=True) / "scripts/ci/hia_current_graph_compat_v37.py",
+            "Current graph pair authority belongs to another producer")
+    require(CURRENT_INPUTS_IDENTITY == compat.V33_READER_IDENTITY,
+            "The retained V33 reader pin was changed")
+    return compat.load_reader(root, expected_head)
 
 
 def producer_graph(root, expected_head, reader):
     require(Path(reader.__file__).resolve(strict=True) == Path(root) / CURRENT_INPUTS,
             "Current input authority belongs to another producer")
     graph, authority = reader.producer_graph(root, expected_head)
-    require(graph is not None and graph["schema"] == GRAPH_SCHEMA
-            and graph["workspace_members"] == 29 and graph["registry_packages"] == 162,
-            "This current namespace requires the complete independently admitted V33 graph")
+    compat.require_authority(root, graph, authority)
     return graph, authority
 
 
 def load_current_inputs(path, root, expected_head, reader, graph):
     prepared, env = reader.load_inputs(path, root, expected_head)
-    require(prepared["schema"] == INPUT_SCHEMA and prepared["producer_graph"] == graph
-            and prepared["workspace_members"] == 29,
-            "Current Release received another input qualification namespace")
+    compat.input_profile(prepared, graph)
     return prepared, env
 
 
 def validate_current_metadata(root, graph, metadata, env, authority):
-    require(graph["schema"] == GRAPH_SCHEMA and graph["workspace_members"] == 29,
-            "Missing the independently admitted current V33 graph")
-    require(Path(authority.__file__).resolve(strict=True) ==
-            Path(root) / "scripts/ci/hia_exact_ci_graph_v33.py",
-            "Current metadata authority belongs to another producer")
-    return authority.validate_metadata(root, graph, metadata, env["CARGO_HOME"])
+    compat.require_authority(root, graph, authority)
+    observed = authority.validate_metadata(root, graph, metadata, env['CARGO_HOME'])
+    validate_current_metadata_report(graph, observed)
+    return observed
+
+
+def validate_current_metadata_report(graph, observation):
+    """Readback keeps the actual metadata schema paired with its actual graph."""
+    return compat.metadata_profile(graph, observation)
 
 
 def metadata_command_snapshot(root, output, cargo, metadata):

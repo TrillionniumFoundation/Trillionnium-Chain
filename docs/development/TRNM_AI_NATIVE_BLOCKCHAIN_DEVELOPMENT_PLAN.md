@@ -1,5 +1,30 @@
 ## 2026-12-16：V37 将 bulk fold 接入实际 generation consumer
 
+## V37：为并发 current CI 入口绑定明确的 V33 / V37 图
+
+ab4c7a6127f8198a057d9451126baaf7200bea9a 的独立 fresh 四上下文已经实际通过：
+reference-default 为 M12 18、Node 34；current-default 为 M12 18、Node 34、provider 21；
+Direct 与 Selfhost 各为 M12 45、Node 42、provider 21。独立读回重新解析 11 个实际
+测试 ELF 的原始注册与执行输出，共 341 次通过的测试函数执行；四个原有具名 ignored
+测试在四个上下文出现 16 次，均未执行且不计入资格。两个后端各重新对照 58 个原版
+Rust 方法场景并执行 31 个完整状态负控，源码、reference、registry、PQ provider、
+编译输入及 Python 六类区间闭合。这些实际收据仍只绑定 ab4，不转给后续提交。
+
+正常合并 e343 并发历史后，三条新 current CI 入口仍只接受 inputs.v3 / V33 图，
+unsigned Release 入口还固定旧 input reader 字节，不能据此接受当前 inputs.v4。
+本修复为 V25、V30 与 unsigned Release 共用精确的输入 schema、图 schema、默认
+metadata schema 和 authority 路径映射：只允许 v3/V33 与 v4/V37 两种已审配对。
+实际 input reader 先与触发 HEAD 的 Git blob、可执行位及两份已审源码身份核对；
+选定的原 graph authority 继续审验完整 Cargo 文档及真实 metadata。工作流按实际图
+选择原文档控制，交叉配对、外来 reader 或 authority 不得通过。
+
+旧 V3/V25/V30 driver、HIA builder、机器读回、原观察器与 250 ms 时限均未改。
+源码逆变换控制保留完整旧 driver 与命令参数，而非只比较测试数量。本次 30 项源码/
+数据控制已在独立候选实际通过；新提交还需完整 Git/source、实际 Cargo 图、格式、
+严格 Clippy、原观察器产物读回和 Markdown 检查。新的公开 fresh qualification
+仍按其真实运行单独报告；不能据本补丁宣告全链、全 Node、funded 重型域已闭合。
+
+
 ## V37：正常合并并发的 V33 观察器与 legacy CI 增量
 
 本次合并保留 ab4c7a6127f8198a057d9451126baaf7200bea9a 与

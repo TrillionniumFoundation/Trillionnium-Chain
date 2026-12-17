@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qualify the retained V30 optimized native profile on independent current V33 inputs.
+"""Qualify the retained V30 optimized native profile on independent current V33/V37 inputs.
 
 The original V25 failure and the V24/V28/V30 source authorities remain separate.
 No runtime authority, original 250 ms deadline or retained scenario is changed.
@@ -25,6 +25,9 @@ if __name__ == '__main__':
     python_entry.reexec_canonical_python()
 
 import hia_exact_ci_inputs_v32 as inputs
+import hia_current_graph_compat_v37 as compat
+if Path(compat.__file__).resolve(strict=True) != CI_ROOT / 'hia_current_graph_compat_v37.py':
+    raise RuntimeError('Current graph pair reader belongs to another producer')
 inputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / 'hia_exact_ci_inputs_v32.py',
                'Current input admission belongs to another producer')
 import run_generation_witness_request_v16 as original_lineage
@@ -51,6 +54,11 @@ CI_FILES = (
     'scripts/ci/test_hia_exact_ci_graph_v33.py',
     'scripts/ci/hia_exact_ci_python.py',
     'scripts/ci/test_hia_exact_ci_python.py',
+    'scripts/ci/hia_current_graph_compat_v37.py',
+    'scripts/ci/test_hia_current_graph_compat_v37.py',
+    'scripts/ci/hia_exact_ci_graph_v37.py',
+    'scripts/ci/test_hia_exact_ci_graph_v37.py',
+    'scripts/ci/test_hia_exact_ci_inputs_v37.py',
 )
 
 
@@ -64,14 +72,11 @@ def retained_driver_identity():
 
 
 def load_current_inputs(path, expected_head):
-    """Invoke the complete official current validator, then bind this consumer namespace."""
+    """Validate the complete official input, then its exact V33/V37 namespace pair."""
     retained_driver_identity()
-    prepared, env = inputs.load_inputs(path, ROOT, expected_head)
-    inputs.require(prepared['schema'] == INPUT_SCHEMA
-                   and prepared['producer_graph']['schema'] == GRAPH_SCHEMA
-                   and prepared['workspace_members'] == prepared['producer_graph']['workspace_members'] == 29
-                   and prepared['producer_graph']['registry_packages'] == 162,
-                   'This independent consumer requires exact current V33 inputs')
+    reader = compat.load_reader(ROOT, expected_head)
+    prepared, env = reader.load_inputs(path, ROOT, expected_head)
+    compat.input_profile(prepared)
     return prepared, env
 
 

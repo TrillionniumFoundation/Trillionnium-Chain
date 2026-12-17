@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fresh unsigned source pair with complete V33 current Cargo admission and retained native suites."""
+"""Fresh unsigned source pair with complete V33/V37 current Cargo admission and retained native suites."""
 from __future__ import annotations
 
 import argparse
@@ -108,7 +108,7 @@ def qualify(args):
         domains = c.capture_domains(root, donor, args.expected_head, helper)
         result["source_domains_before"] = c.save_domains(output, "before", domains)
         c.save(output / "result.json", result)
-        current_reader = c.current_input_reader(root)
+        current_reader = c.current_input_reader(root, args.expected_head)
         graph, graph_authority = c.producer_graph(root, args.expected_head, current_reader)
         result["current_producer_graph"] = graph
         c.save(output / "current-producer-graph-before.json", graph)
@@ -131,7 +131,7 @@ def qualify(args):
                       for path in selected), "Evidence cannot overlap the toolchain or Cargo cache")
         env, runtime, rust_tools, cargo = c.tooling(
             root, hepta, compiler, rustc, cargo_home, output / "tmp", helper)
-        result["input_mode"] = "existing-current-v33-ci-receipt" if inputs_json else "explicit-existing-exact-tools"
+        result["input_mode"] = "existing-current-graph-ci-receipt" if inputs_json else "explicit-existing-exact-tools"
         result["prepared_inputs"] = (
             {"path": str(inputs_json), **prepared_identity} if inputs_json else None)
         result["exact_tools_rebuilt_this_driver"] = False
@@ -252,14 +252,14 @@ def qualify(args):
 
         if graph is not None and current_reader is not None:
             def unchanged_current_graph():
-                reader = c.current_input_reader(root)
+                reader = c.current_input_reader(root, args.expected_head)
                 after, authority = c.producer_graph(root, args.expected_head, reader)
                 c.save(output / "current-producer-graph-after.json", after)
-                c.require(after == graph, "Complete current V33 Cargo source graph changed")
+                c.require(after == graph, "Complete current Cargo source graph changed")
                 if metadata is not None and env is not None:
                     c.validate_current_metadata(root, after, metadata, env, authority)
                 return c.identity(output / "current-producer-graph-after.json")
-            after_graph = check("complete-current-v33-graph", unchanged_current_graph)
+            after_graph = check("complete-current-graph", unchanged_current_graph)
 
         if metadata_command_before is not None:
             def unchanged_current_metadata_command():
@@ -277,9 +277,9 @@ def qualify(args):
                 c.save(output / "prepared-inputs-after.json", after)
                 c.require(c.identity(inputs_json) == prepared_identity
                           and after == prepared and after_env == prepared_env,
-                          "Current V33 CI preparation receipt or its source/tool/cache interval changed")
+                          "Current CI preparation receipt or its source/tool/cache interval changed")
                 return prepared_identity
-            prepared_okay = check("current-v33-prepared-inputs", unchanged_preparation)
+            prepared_okay = check("current-prepared-inputs", unchanged_preparation)
 
         if admission_before is not None:
             def unchanged_admission():

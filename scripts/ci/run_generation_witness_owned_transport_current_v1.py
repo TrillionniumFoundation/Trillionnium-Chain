@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Qualify the retained V25 native domain against the independently admitted current V33 graph."""
+"""Qualify the retained V25 native domain against the independently admitted current V33/V37 graph."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -22,6 +22,9 @@ if __name__ == "__main__":
         raise RuntimeError("Canonical Python entry belongs to another producer")
     python_entry.reexec_canonical_python()
 import hia_exact_ci_inputs_v32 as inputs
+import hia_current_graph_compat_v37 as compat
+if Path(compat.__file__).resolve(strict=True) != CI_ROOT / 'hia_current_graph_compat_v37.py':
+    raise RuntimeError('Current graph pair reader belongs to another producer')
 inputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / "hia_exact_ci_inputs_v32.py",
                "Current input admission belongs to another producer")
 
@@ -42,6 +45,11 @@ CI_FILES = (
     "scripts/ci/test_hia_exact_ci_graph_v33.py",
     "scripts/ci/hia_exact_ci_python.py",
     "scripts/ci/hia_exact_ci_compiler.py",
+    'scripts/ci/hia_current_graph_compat_v37.py',
+    'scripts/ci/test_hia_current_graph_compat_v37.py',
+    'scripts/ci/hia_exact_ci_graph_v37.py',
+    'scripts/ci/test_hia_exact_ci_graph_v37.py',
+    'scripts/ci/test_hia_exact_ci_inputs_v37.py',
 )
 
 
@@ -69,12 +77,10 @@ def retained_driver():
 
 
 def load_current_inputs(path, expected_head):
-    """Keep the existing full graph validator and reject every other input namespace."""
-    prepared, env = inputs.load_inputs(path, ROOT, expected_head)
-    inputs.require(prepared["schema"] == INPUT_SCHEMA
-                   and prepared["producer_graph"]["schema"] == GRAPH_SCHEMA
-                   and prepared["workspace_members"] == prepared["producer_graph"]["workspace_members"] == 29,
-                   "This consumer requires separately qualified current V33 inputs")
+    """Validate the complete official input, then its exact V33/V37 namespace pair."""
+    reader = compat.load_reader(ROOT, expected_head)
+    prepared, env = reader.load_inputs(path, ROOT, expected_head)
+    compat.input_profile(prepared)
     return prepared, env
 
 

@@ -1,6 +1,6 @@
-# Current V33 unsigned Release qualification (V4)
+# Current V33/V37 unsigned Release qualification (V4)
 
-This namespace admits the actual current 29-package V33 Cargo producer while preserving the existing unsigned Release source pair and native observation domain. V1, V2 and V3 remain unchanged at their original paths.
+This namespace admits the actual current 29-package V33 or V37 Cargo producer while preserving the existing unsigned Release source pair and native observation domain. V1, V2 and V3 remain unchanged at their original paths.
 
 ## Distinct source and graph responsibilities
 
@@ -8,7 +8,7 @@ The producer is the actual clean committed checkout identified by `--expected-he
 
 The HIA donor remains genuine d7624f818394c5d365f5d610dbd125396aa3cf7d in an independent checkout. The original Rust reference remains an unchanged complete Git export from 017149cc83a910426d39eda5f1e63e515c7e8e2f. Neither source is synthesized from current source. The original V3 domain admission retains its original 23 legacy source checks, 13 current HIA dependencies, full retained component include mapping/order relation, genuine historical trees and full active source captures. Added include closures still pass through the unchanged original parser.
 
-The old input helper and original Release reader are returned unchanged for original tooling, reference and observations. Current input receipts pass through the separate official V33 reader. A current receipt is never sent to an old 28-package admission.
+The old input helper and original Release reader are returned unchanged for original tooling, reference and observations. Current input receipts pass through the separate official current reader. The V33 graph pairs only with inputs.v3 and V33 metadata; the V37 graph pairs only with inputs.v4 and V37 metadata. Reviewed reader bytes must also match the actual triggering Git blob and mode before execution. A current receipt is never sent to an old 28-package admission.
 
 ## Execution retained
 
@@ -24,12 +24,12 @@ V4 adds complete actual current metadata validation before registry inspection a
 
 The V4 CLI first compiles the unchanged canonical Python entry helper from its pinned actual bytes and proves the invoked and canonical paths against the running Linux `/proc/self/exe` image. If needed, the helper re-executes the original invocation without changing arguments, flags or environment; it does not assign to `sys.executable`. Neither the earlier prepare subprocess nor a resolved pathname in a later tool snapshot supplies this process identity proof.
 
-The workflow first runs the original canonical Python controls, the original `V33Documents` tests and the new source controls. It then uses `hia_exact_ci_inputs_v32.py prepare` and invokes:
+The workflow first runs the original canonical Python controls, the complete document suite selected by the admitted graph (unchanged V33Documents for V33 or the full V37 document/input suite), exact schema-pair rejection controls, and retained source-relation controls. It then uses `hia_exact_ci_inputs_v32.py prepare` and invokes:
 
 ```text
 python3 -B scripts/ci/hia_release_unsigned_full_v4.py \
   --root CURRENT --expected-head HEAD --donor GENUINE_D762 \
-  --inputs-json CURRENT_V33_INPUTS/inputs.json --output FRESH_EVIDENCE
+  --inputs-json CURRENT_GRAPH_INPUTS/inputs.json --output FRESH_EVIDENCE
 ```
 
 The original explicit existing-tool mode is also retained:

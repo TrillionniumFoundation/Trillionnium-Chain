@@ -1,4 +1,4 @@
-"""Build complete V33-admitted current release and retain every V3 unsigned observation."""
+"""Build complete V33/V37-admitted current release and retain every V3 unsigned observation."""
 from __future__ import annotations
 
 import hashlib
@@ -146,10 +146,8 @@ def snapshot(root, output, c):
               and report["original_and_current_full_test_names_equal"] is True
               and report["tests_modified"] is False and report["test_filter_used"] is False
               and report["crate_features"] == [] and report["default_features"] is False
-              and report["current_producer_graph"]["schema"] == c.GRAPH_SCHEMA
-              and report["current_default_metadata_admission"]["schema"] ==
-                  "trnm.generation-local-mutation-default-metadata.v33"
-              and report["current_default_metadata_admission"]["workspace_members"] == 29,
+              and c.validate_current_metadata_report(
+                  report["current_producer_graph"], report["current_default_metadata_admission"]),
               "Complete actual current release suite did not pass")
     for key in ("library", "binary", "test_binary"):
         path = Path(report[key]["path"])

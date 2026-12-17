@@ -19,154 +19,7 @@ import unittest
 
 CANDIDATE = Path(__file__).resolve().parents[2]
 RETAINED = CANDIDATE
-RELATIONS = json.loads(r'''{
-  "hia/platform/release_unsigned_current_graph_v4/current.py": {
-    "original": "hia/platform/release_unsigned_full_v3/current.py",
-    "original_identity": {
-      "bytes": 18778,
-      "sha256": "0d866cef2171d7021ec0e6f80e3b49c5b6b1ec14d416e80a816716f12007621d"
-    },
-    "edits": [
-      {
-        "old": "\"\"\"Build actual current release sources and compare complete unsigned projections.\"\"\"",
-        "new": "\"\"\"Build complete V33-admitted current release and retain every V3 unsigned observation.\"\"\""
-      },
-      {
-        "old": "def build_and_test(root, output, metadata, env, stage, c):",
-        "new": "def build_and_test(root, output, metadata, env, stage, c, graph, authority):"
-      },
-      {
-        "old": "    rows = [r for r in metadata[\"packages\"] if r[\"name\"] == \"trnm-release-bundle\"]\n    c.require(len(rows) == 1 and metadata[\"workspace_root\"] == str(workspace)\n              and len(metadata[\"workspace_members\"]) == 28, \"Actual current release graph differs\")",
-        "new": "    graph_admission = c.validate_current_metadata(root, graph, metadata, env, authority)\n    rows = [r for r in metadata[\"packages\"] if r[\"name\"] == \"trnm-release-bundle\"]\n    c.require(len(rows) == 1 and metadata[\"workspace_root\"] == str(workspace)\n              and len(metadata[\"workspace_members\"]) == graph[\"workspace_members\"] == 29,\n              \"Complete independently admitted current release graph differs\")"
-      },
-      {
-        "old": "        \"commands\": {},\n",
-        "new": "        \"commands\": {},\n        \"current_producer_graph\": graph, \"current_default_metadata_admission\": graph_admission,\n"
-      },
-      {
-        "old": "              and report[\"crate_features\"] == [] and report[\"default_features\"] is False,",
-        "new": "              and report[\"crate_features\"] == [] and report[\"default_features\"] is False\n              and report[\"current_producer_graph\"][\"schema\"] == c.GRAPH_SCHEMA\n              and report[\"current_default_metadata_admission\"][\"schema\"] ==\n                  \"trnm.generation-local-mutation-default-metadata.v33\"\n              and report[\"current_default_metadata_admission\"][\"workspace_members\"] == 29,"
-      },
-      {
-        "old": "trnm.release-unsigned-actual-current-crate.v3",
-        "new": "trnm.release-unsigned-actual-current-crate.v4",
-        "all": true,
-        "count": 2
-      },
-      {
-        "old": "trnm.release-unsigned-actual-current-comparison.v3",
-        "new": "trnm.release-unsigned-actual-current-comparison.v4",
-        "all": true,
-        "count": 2
-      }
-    ]
-  },
-  "scripts/ci/hia_release_unsigned_full_v4.py": {
-    "original": "scripts/ci/hia_release_unsigned_full_v3.py",
-    "original_identity": {
-      "bytes": 20982,
-      "sha256": "ff855f8a9039e85364228e63bb4ba7888e508143df9aac03070caa5047c20f62"
-    },
-    "edits": [
-      {
-        "old": "\"\"\"Fresh unsigned HIA against independently built original and current Rust.\"\"\"",
-        "new": "\"\"\"Fresh unsigned source pair with complete V33 current Cargo admission and retained native suites.\"\"\""
-      },
-      {
-        "old": "import importlib.util",
-        "new": "import hashlib\nimport types"
-      },
-      {
-        "old": "from hia.platform.release_unsigned_full_v3 import current",
-        "new": "from hia.platform.release_unsigned_current_graph_v4 import current"
-      },
-      {
-        "old": "spec = importlib.util.spec_from_file_location(\n    \"release_unsigned_v3_original_suite\", ROOT / \"scripts/ci/hia_release_unsigned_full_v2.py\")\nif spec is None or spec.loader is None:\n    raise ValueError(\"Actual retained V2 suite helper required\")\nv2_driver = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(v2_driver)",
-        "new": "original_suite_path = ROOT / \"scripts/ci/hia_release_unsigned_full_v2.py\"\noriginal_suite_raw = original_suite_path.read_bytes()\nif len(original_suite_raw) != 25810 or hashlib.sha256(original_suite_raw).hexdigest() != (\n        \"9b17a0cc71b9ed2b958e11b9cad6cb649fc6e4d081a47b7ce05edf40e1e5173f\"):\n    raise ValueError(\"Unchanged original V2 suite source required\")\nv2_driver = types.ModuleType(\"release_unsigned_v4_original_suite\")\nv2_driver.__file__ = str(original_suite_path)\nv2_driver.__package__ = \"\"\nexec(compile(original_suite_raw, str(original_suite_path), \"exec\", dont_inherit=True),\n     v2_driver.__dict__)"
-      },
-      {
-        "old": "    c = importlib.import_module(\"hia.platform.release_unsigned_full_v3.contract\")",
-        "new": "    c = importlib.import_module(\"hia.platform.release_unsigned_current_graph_v4.contract\")"
-      },
-      {
-        "old": "              \"V3 contract came from another source\")",
-        "new": "              \"V4 current graph contract came from another source\")"
-      },
-      {
-        "old": "\"schema\": \"trnm.release-unsigned-current-source-pair.v3\"",
-        "new": "\"schema\": \"trnm.release-unsigned-current-graph-source-pair.v4\""
-      },
-      {
-        "old": "    admission_before = None\n",
-        "new": "    admission_before = None\n    current_reader = graph = graph_authority = metadata_command_before = None\n"
-      },
-      {
-        "old": "        c.save(output / \"result.json\", result)\n        inputs_json = Path(args.inputs_json)",
-        "new": "        c.save(output / \"result.json\", result)\n        current_reader = c.current_input_reader(root)\n        graph, graph_authority = c.producer_graph(root, args.expected_head, current_reader)\n        result[\"current_producer_graph\"] = graph\n        c.save(output / \"current-producer-graph-before.json\", graph)\n        inputs_json = Path(args.inputs_json)"
-      },
-      {
-        "old": "            prepared, prepared_env = helper.load_inputs(inputs_json, root, args.expected_head)",
-        "new": "            prepared, prepared_env = c.load_current_inputs(\n                inputs_json, root, args.expected_head, current_reader, graph)"
-      },
-      {
-        "old": "result[\"input_mode\"] = \"existing-original-ci-receipt\" if inputs_json else \"explicit-existing-exact-tools\"",
-        "new": "result[\"input_mode\"] = \"existing-current-v33-ci-receipt\" if inputs_json else \"explicit-existing-exact-tools\""
-      },
-      {
-        "old": "        registry_before = c.registry_snapshot(root, metadata, output / \"registry\", env)",
-        "new": "        metadata_command_before = c.metadata_command_snapshot(root, output, cargo, metadata)\n        c.save(output / \"current-metadata-command-before.json\", metadata_command_before)\n        registry_before = c.registry_snapshot(\n            root, metadata, output / \"registry\", env, graph, graph_authority)"
-      },
-      {
-        "old": "        current_before = current.build_and_test(root, output, metadata, env, stage, c)",
-        "new": "        current_before = current.build_and_test(\n            root, output, metadata, env, stage, c, graph, graph_authority)"
-      },
-      {
-        "old": "        after_admission = None\n",
-        "new": "        after_admission = None\n        after_graph = after_metadata_command = None\n"
-      },
-      {
-        "old": "                          \"Executing v3 qualifier source changed\")",
-        "new": "                          \"Executing V4 qualifier source changed\")"
-      },
-      {
-        "old": "        if prepared is not None and helper is not None:\n",
-        "new": "        if graph is not None and current_reader is not None:\n            def unchanged_current_graph():\n                reader = c.current_input_reader(root)\n                after, authority = c.producer_graph(root, args.expected_head, reader)\n                c.save(output / \"current-producer-graph-after.json\", after)\n                c.require(after == graph, \"Complete current V33 Cargo source graph changed\")\n                if metadata is not None and env is not None:\n                    c.validate_current_metadata(root, after, metadata, env, authority)\n                return c.identity(output / \"current-producer-graph-after.json\")\n            after_graph = check(\"complete-current-v33-graph\", unchanged_current_graph)\n\n        if metadata_command_before is not None:\n            def unchanged_current_metadata_command():\n                after = c.metadata_command_snapshot(root, output, cargo, metadata)\n                c.save(output / \"current-metadata-command-after.json\", after)\n                c.require(after == metadata_command_before,\n                          \"Actual complete current metadata command or raw output changed\")\n                return after\n            after_metadata_command = check(\"complete-current-metadata-command\", unchanged_current_metadata_command)\n\n        if prepared is not None and current_reader is not None:\n"
-      },
-      {
-        "old": "                after, after_env = helper.load_inputs(inputs_json, root, args.expected_head)",
-        "new": "                after, after_env = c.load_current_inputs(\n                    inputs_json, root, args.expected_head, current_reader, graph)"
-      },
-      {
-        "old": "\"Original CI preparation receipt or its source/tool/cache interval changed\"",
-        "new": "\"Current V33 CI preparation receipt or its source/tool/cache interval changed\""
-      },
-      {
-        "old": "prepared_okay = check(\"original-prepared-inputs\", unchanged_preparation)",
-        "new": "prepared_okay = check(\"current-v33-prepared-inputs\", unchanged_preparation)"
-      },
-      {
-        "old": "                after = c.registry_snapshot(root, metadata, output / \"registry\", env)",
-        "new": "                after = c.registry_snapshot(\n                    root, metadata, output / \"registry\", env, graph, graph_authority)"
-      },
-      {
-        "old": "\"Original locked source/archive interval changed\"",
-        "new": "\"Current complete graph or locked source/archive interval changed\""
-      },
-      {
-        "old": "            after_domains is not None and after_admission is not None\n",
-        "new": "            after_domains is not None and after_admission is not None\n            and after_graph is not None and metadata_command_before is not None\n            and after_metadata_command == metadata_command_before\n"
-      },
-      {
-        "old": "    output.mkdir(parents=True, mode=0o700)\n",
-        "new": "    c.require(Path(current.__file__).resolve(strict=True) == root / c.NEW_PLATFORM / \"current.py\",\n              \"V4 current builder came from another actual producer\")\n    output.mkdir(parents=True, mode=0o700)\n"
-      },
-      {
-        "old": "from hia.platform.release_unsigned_current_graph_v4 import current",
-        "new": "if __name__ == \"__main__\":\n    entry_path = ROOT / \"scripts/ci/hia_exact_ci_python.py\"\n    entry_raw = entry_path.read_bytes()\n    if len(entry_raw) != 3364 or hashlib.sha256(entry_raw).hexdigest() != (\n            \"4a2bd4620a56871c65199ff4e283a7b38f644f2ce60bb67011bd20dec7739fee\"):\n        raise ValueError(\"Unchanged canonical Python entry source required\")\n    python_entry = types.ModuleType(\"release_unsigned_v4_canonical_python\")\n    python_entry.__file__ = str(entry_path)\n    python_entry.__package__ = \"\"\n    exec(compile(entry_raw, str(entry_path), \"exec\", dont_inherit=True), python_entry.__dict__)\n    python_entry.reexec_canonical_python()\nfrom hia.platform.release_unsigned_current_graph_v4 import current"
-      }
-    ]
-  }
-}''')
+RELATIONS = json.loads('{"hia/platform/release_unsigned_current_graph_v4/current.py": {"edits": [{"new": "\\"\\"\\"Build complete V33-admitted current release and retain every V3 unsigned observation.\\"\\"\\"", "old": "\\"\\"\\"Build actual current release sources and compare complete unsigned projections.\\"\\"\\""}, {"new": "def build_and_test(root, output, metadata, env, stage, c, graph, authority):", "old": "def build_and_test(root, output, metadata, env, stage, c):"}, {"new": "    graph_admission = c.validate_current_metadata(root, graph, metadata, env, authority)\\n    rows = [r for r in metadata[\\"packages\\"] if r[\\"name\\"] == \\"trnm-release-bundle\\"]\\n    c.require(len(rows) == 1 and metadata[\\"workspace_root\\"] == str(workspace)\\n              and len(metadata[\\"workspace_members\\"]) == graph[\\"workspace_members\\"] == 29,\\n              \\"Complete independently admitted current release graph differs\\")", "old": "    rows = [r for r in metadata[\\"packages\\"] if r[\\"name\\"] == \\"trnm-release-bundle\\"]\\n    c.require(len(rows) == 1 and metadata[\\"workspace_root\\"] == str(workspace)\\n              and len(metadata[\\"workspace_members\\"]) == 28, \\"Actual current release graph differs\\")"}, {"new": "        \\"commands\\": {},\\n        \\"current_producer_graph\\": graph, \\"current_default_metadata_admission\\": graph_admission,\\n", "old": "        \\"commands\\": {},\\n"}, {"new": "              and report[\\"crate_features\\"] == [] and report[\\"default_features\\"] is False\\n              and report[\\"current_producer_graph\\"][\\"schema\\"] == c.GRAPH_SCHEMA\\n              and report[\\"current_default_metadata_admission\\"][\\"schema\\"] ==\\n                  \\"trnm.generation-local-mutation-default-metadata.v33\\"\\n              and report[\\"current_default_metadata_admission\\"][\\"workspace_members\\"] == 29,", "old": "              and report[\\"crate_features\\"] == [] and report[\\"default_features\\"] is False,"}, {"all": true, "count": 2, "new": "trnm.release-unsigned-actual-current-crate.v4", "old": "trnm.release-unsigned-actual-current-crate.v3"}, {"all": true, "count": 2, "new": "trnm.release-unsigned-actual-current-comparison.v4", "old": "trnm.release-unsigned-actual-current-comparison.v3"}, {"all": false, "count": 1, "new": "Build complete V33/V37-admitted current release", "old": "Build complete V33-admitted current release"}, {"all": false, "count": 1, "new": "              and c.validate_current_metadata_report(\\n                  report[\\"current_producer_graph\\"], report[\\"current_default_metadata_admission\\"]),", "old": "              and report[\\"current_producer_graph\\"][\\"schema\\"] == c.GRAPH_SCHEMA\\n              and report[\\"current_default_metadata_admission\\"][\\"schema\\"] ==\\n                  \\"trnm.generation-local-mutation-default-metadata.v33\\"\\n              and report[\\"current_default_metadata_admission\\"][\\"workspace_members\\"] == 29,"}], "original": "hia/platform/release_unsigned_full_v3/current.py", "original_identity": {"bytes": 18778, "sha256": "0d866cef2171d7021ec0e6f80e3b49c5b6b1ec14d416e80a816716f12007621d"}}, "scripts/ci/hia_release_unsigned_full_v4.py": {"edits": [{"new": "\\"\\"\\"Fresh unsigned source pair with complete V33 current Cargo admission and retained native suites.\\"\\"\\"", "old": "\\"\\"\\"Fresh unsigned HIA against independently built original and current Rust.\\"\\"\\""}, {"new": "import hashlib\\nimport types", "old": "import importlib.util"}, {"new": "from hia.platform.release_unsigned_current_graph_v4 import current", "old": "from hia.platform.release_unsigned_full_v3 import current"}, {"new": "original_suite_path = ROOT / \\"scripts/ci/hia_release_unsigned_full_v2.py\\"\\noriginal_suite_raw = original_suite_path.read_bytes()\\nif len(original_suite_raw) != 25810 or hashlib.sha256(original_suite_raw).hexdigest() != (\\n        \\"9b17a0cc71b9ed2b958e11b9cad6cb649fc6e4d081a47b7ce05edf40e1e5173f\\"):\\n    raise ValueError(\\"Unchanged original V2 suite source required\\")\\nv2_driver = types.ModuleType(\\"release_unsigned_v4_original_suite\\")\\nv2_driver.__file__ = str(original_suite_path)\\nv2_driver.__package__ = \\"\\"\\nexec(compile(original_suite_raw, str(original_suite_path), \\"exec\\", dont_inherit=True),\\n     v2_driver.__dict__)", "old": "spec = importlib.util.spec_from_file_location(\\n    \\"release_unsigned_v3_original_suite\\", ROOT / \\"scripts/ci/hia_release_unsigned_full_v2.py\\")\\nif spec is None or spec.loader is None:\\n    raise ValueError(\\"Actual retained V2 suite helper required\\")\\nv2_driver = importlib.util.module_from_spec(spec)\\nspec.loader.exec_module(v2_driver)"}, {"new": "    c = importlib.import_module(\\"hia.platform.release_unsigned_current_graph_v4.contract\\")", "old": "    c = importlib.import_module(\\"hia.platform.release_unsigned_full_v3.contract\\")"}, {"new": "              \\"V4 current graph contract came from another source\\")", "old": "              \\"V3 contract came from another source\\")"}, {"new": "\\"schema\\": \\"trnm.release-unsigned-current-graph-source-pair.v4\\"", "old": "\\"schema\\": \\"trnm.release-unsigned-current-source-pair.v3\\""}, {"new": "    admission_before = None\\n    current_reader = graph = graph_authority = metadata_command_before = None\\n", "old": "    admission_before = None\\n"}, {"new": "        c.save(output / \\"result.json\\", result)\\n        current_reader = c.current_input_reader(root)\\n        graph, graph_authority = c.producer_graph(root, args.expected_head, current_reader)\\n        result[\\"current_producer_graph\\"] = graph\\n        c.save(output / \\"current-producer-graph-before.json\\", graph)\\n        inputs_json = Path(args.inputs_json)", "old": "        c.save(output / \\"result.json\\", result)\\n        inputs_json = Path(args.inputs_json)"}, {"new": "            prepared, prepared_env = c.load_current_inputs(\\n                inputs_json, root, args.expected_head, current_reader, graph)", "old": "            prepared, prepared_env = helper.load_inputs(inputs_json, root, args.expected_head)"}, {"new": "result[\\"input_mode\\"] = \\"existing-current-v33-ci-receipt\\" if inputs_json else \\"explicit-existing-exact-tools\\"", "old": "result[\\"input_mode\\"] = \\"existing-original-ci-receipt\\" if inputs_json else \\"explicit-existing-exact-tools\\""}, {"new": "        metadata_command_before = c.metadata_command_snapshot(root, output, cargo, metadata)\\n        c.save(output / \\"current-metadata-command-before.json\\", metadata_command_before)\\n        registry_before = c.registry_snapshot(\\n            root, metadata, output / \\"registry\\", env, graph, graph_authority)", "old": "        registry_before = c.registry_snapshot(root, metadata, output / \\"registry\\", env)"}, {"new": "        current_before = current.build_and_test(\\n            root, output, metadata, env, stage, c, graph, graph_authority)", "old": "        current_before = current.build_and_test(root, output, metadata, env, stage, c)"}, {"new": "        after_admission = None\\n        after_graph = after_metadata_command = None\\n", "old": "        after_admission = None\\n"}, {"new": "                          \\"Executing V4 qualifier source changed\\")", "old": "                          \\"Executing v3 qualifier source changed\\")"}, {"new": "        if graph is not None and current_reader is not None:\\n            def unchanged_current_graph():\\n                reader = c.current_input_reader(root)\\n                after, authority = c.producer_graph(root, args.expected_head, reader)\\n                c.save(output / \\"current-producer-graph-after.json\\", after)\\n                c.require(after == graph, \\"Complete current V33 Cargo source graph changed\\")\\n                if metadata is not None and env is not None:\\n                    c.validate_current_metadata(root, after, metadata, env, authority)\\n                return c.identity(output / \\"current-producer-graph-after.json\\")\\n            after_graph = check(\\"complete-current-v33-graph\\", unchanged_current_graph)\\n\\n        if metadata_command_before is not None:\\n            def unchanged_current_metadata_command():\\n                after = c.metadata_command_snapshot(root, output, cargo, metadata)\\n                c.save(output / \\"current-metadata-command-after.json\\", after)\\n                c.require(after == metadata_command_before,\\n                          \\"Actual complete current metadata command or raw output changed\\")\\n                return after\\n            after_metadata_command = check(\\"complete-current-metadata-command\\", unchanged_current_metadata_command)\\n\\n        if prepared is not None and current_reader is not None:\\n", "old": "        if prepared is not None and helper is not None:\\n"}, {"new": "                after, after_env = c.load_current_inputs(\\n                    inputs_json, root, args.expected_head, current_reader, graph)", "old": "                after, after_env = helper.load_inputs(inputs_json, root, args.expected_head)"}, {"new": "\\"Current V33 CI preparation receipt or its source/tool/cache interval changed\\"", "old": "\\"Original CI preparation receipt or its source/tool/cache interval changed\\""}, {"new": "prepared_okay = check(\\"current-v33-prepared-inputs\\", unchanged_preparation)", "old": "prepared_okay = check(\\"original-prepared-inputs\\", unchanged_preparation)"}, {"new": "                after = c.registry_snapshot(\\n                    root, metadata, output / \\"registry\\", env, graph, graph_authority)", "old": "                after = c.registry_snapshot(root, metadata, output / \\"registry\\", env)"}, {"new": "\\"Current complete graph or locked source/archive interval changed\\"", "old": "\\"Original locked source/archive interval changed\\""}, {"new": "            after_domains is not None and after_admission is not None\\n            and after_graph is not None and metadata_command_before is not None\\n            and after_metadata_command == metadata_command_before\\n", "old": "            after_domains is not None and after_admission is not None\\n"}, {"new": "    c.require(Path(current.__file__).resolve(strict=True) == root / c.NEW_PLATFORM / \\"current.py\\",\\n              \\"V4 current builder came from another actual producer\\")\\n    output.mkdir(parents=True, mode=0o700)\\n", "old": "    output.mkdir(parents=True, mode=0o700)\\n"}, {"new": "if __name__ == \\"__main__\\":\\n    entry_path = ROOT / \\"scripts/ci/hia_exact_ci_python.py\\"\\n    entry_raw = entry_path.read_bytes()\\n    if len(entry_raw) != 3364 or hashlib.sha256(entry_raw).hexdigest() != (\\n            \\"4a2bd4620a56871c65199ff4e283a7b38f644f2ce60bb67011bd20dec7739fee\\"):\\n        raise ValueError(\\"Unchanged canonical Python entry source required\\")\\n    python_entry = types.ModuleType(\\"release_unsigned_v4_canonical_python\\")\\n    python_entry.__file__ = str(entry_path)\\n    python_entry.__package__ = \\"\\"\\n    exec(compile(entry_raw, str(entry_path), \\"exec\\", dont_inherit=True), python_entry.__dict__)\\n    python_entry.reexec_canonical_python()\\nfrom hia.platform.release_unsigned_current_graph_v4 import current", "old": "from hia.platform.release_unsigned_current_graph_v4 import current"}, {"all": true, "count": 2, "new": "c.current_input_reader(root, args.expected_head)", "old": "c.current_input_reader(root)"}, {"all": false, "count": 1, "new": "complete V33/V37 current Cargo admission", "old": "complete V33 current Cargo admission"}, {"all": false, "count": 1, "new": "existing-current-graph-ci-receipt", "old": "existing-current-v33-ci-receipt"}, {"all": false, "count": 1, "new": "Complete current Cargo source graph changed", "old": "Complete current V33 Cargo source graph changed"}, {"all": false, "count": 1, "new": "Current CI preparation receipt", "old": "Current V33 CI preparation receipt"}, {"all": false, "count": 1, "new": "complete-current-graph", "old": "complete-current-v33-graph"}, {"all": false, "count": 1, "new": "current-prepared-inputs", "old": "current-v33-prepared-inputs"}], "original": "scripts/ci/hia_release_unsigned_full_v3.py", "original_identity": {"bytes": 20982, "sha256": "ff855f8a9039e85364228e63bb4ba7888e508143df9aac03070caa5047c20f62"}}}')
 
 
 def identity(raw):
@@ -224,15 +77,16 @@ class CurrentGraphSourceControls(unittest.TestCase):
         head = subprocess.check_output(
             ["git", "--no-replace-objects", "rev-parse", "HEAD"],
             cwd=RETAINED, stderr=subprocess.PIPE, timeout=30).decode().strip()
-        reader = contract.current_input_reader(RETAINED)
+        reader = contract.current_input_reader(RETAINED, head)
         graph, authority = contract.producer_graph(RETAINED, head, reader)
-        self.assertEqual(graph["schema"], contract.GRAPH_SCHEMA)
+        selected = contract.compat.profile(graph)
         self.assertEqual(graph["workspace_members"], 29)
         self.assertEqual(graph["registry_packages"], 162)
-        self.assertEqual(graph["workspace_packages_added"], [])
+        if selected["input_schema"] == "trnm.hia-public-exact-ci-inputs.v3":
+            self.assertEqual(graph["workspace_packages_added"], [])
         self.assertIs(graph["runtime_equivalence_claimed"], False)
         self.assertEqual(Path(authority.__file__).resolve(),
-                         RETAINED / "scripts/ci/hia_exact_ci_graph_v33.py")
+                         RETAINED / selected["authority"])
 
     def test_ordinary_metadata_command_readback_fixture(self):
         contract = source_contract()
