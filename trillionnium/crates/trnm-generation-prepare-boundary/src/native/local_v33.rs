@@ -1,8 +1,8 @@
 //! Typed, synchronous local-mutation carrier. The HIA program selects every
 //! state check, SQL statement, transaction phase, and append/replay decision.
 use super::{
-    decode_error, invoke, io, need, private_bank, FOLD_STEP, word, Arena, Committed,
-    Connection, ErrorAbiFault, Execution, Failure, Fence, InvocationHead, Provider, ARENA_BYTES,
+    decode_error, invoke, io, need, private_bank, word, Arena, Committed, Connection,
+    ErrorAbiFault, Execution, Failure, Fence, InvocationHead, Provider, ARENA_BYTES, FOLD_STEP,
     REQUEST_AT,
 };
 
@@ -168,12 +168,7 @@ fn execute_local_inner<E>(
         response = match action {
             1..=13 => provider.invoke(action, raw)?,
             32 => {
-                let mut code = invoke(
-                    FOLD_STEP,
-                    raw,
-                    &mut state,
-                    private_bank(&mut banks, 0)?,
-                )?;
+                let mut code = invoke(FOLD_STEP, raw, &mut state, private_bank(&mut banks, 0)?)?;
                 if code == 198 {
                     let index = usize::try_from(word(&state.0, 456)?)
                         .map_err(|_| ErrorAbiFault("V33 private bank index overflows"))?;

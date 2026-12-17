@@ -367,12 +367,7 @@ fn execute_inner<E>(
             }
             20 => field(&observation, raw)?,
             32 => {
-                let mut code = invoke(
-                    FOLD_STEP,
-                    raw,
-                    &mut state,
-                    private_bank(&mut banks, 0)?,
-                )?;
+                let mut code = invoke(FOLD_STEP, raw, &mut state, private_bank(&mut banks, 0)?)?;
                 if code == 198 {
                     let index = usize::try_from(word(&state.0, 456)?)
                         .map_err(|_| ErrorAbiFault("V32 private bank index overflows"))?;

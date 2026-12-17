@@ -3,10 +3,10 @@ use std::{env, path::PathBuf};
 #[cfg(not(feature = "checked-bulk-fold"))]
 use std::{fs, process::Command};
 
-#[cfg(feature = "local-mutation")]
-mod build_local_v33;
 #[cfg(feature = "checked-bulk-fold")]
 mod build_bulk_v37;
+#[cfg(feature = "local-mutation")]
+mod build_local_v33;
 
 fn main() {
     if env::var_os("CARGO_FEATURE_NATIVE").is_none() {
