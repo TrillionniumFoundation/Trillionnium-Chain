@@ -1,3 +1,11 @@
+## 2026-12-17 — Current PQ source correspondence after the preserved merge
+
+The current register now records the complete 46 actual source inputs reviewed at `f4a34f1522368faf2e1f06c2eeb7c351ed0433ac`. The existing Node Cargo manifest already contains the V39 verify feature. This child updates that one source digest and the explicit review base; every production validator function remains unchanged.
+
+All 55 original current and historical refusal tests passed. Historical snapshots retain their original bases and exact digests, and the current validator continues refusing them. The preceding 28e5 pipeline and its last source-suite failure remain failed observations. No original receipt is renamed or promoted.
+
+This child changes the three register sources, this sole plan and their current corpus pins. All Rust, HIA, Cargo manifests and lockfiles remain equal to the actual f4a parent. The new commit still requires the full 301 source/C controls and fresh compilation, 42 DA tests, 11 component environment controls and independent artifact readback before publication. Source correspondence is not a PQ security, production or whole-chain claim.
+
 ## 2026-12-17 — Explicit current verify feature roster
 
 The current Node Cargo feature list already contains `hia-generation-verify-native`. Two workspace workflows and their literal feature test now name that exact existing feature. All previous literal comparisons and rejection assertions remain; the complete 20 source/fixture controls passed.

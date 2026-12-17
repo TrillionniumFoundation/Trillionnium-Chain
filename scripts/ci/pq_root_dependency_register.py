@@ -23,10 +23,10 @@ from pq_source_reader import SourceReadError, read_regular
 SCHEMA = "trnm-pq-root-dependency-register-v3"
 RESULT_SCHEMA = "trnm-pq-root-dependency-register-result-v3"
 DEFAULT_MANIFEST = "config/pon/pq-root-dependency-register-v3.json"
-REVIEW_BASE = '5c04c60e463462d9df8884786e0d5bb32af08a64'
+REVIEW_BASE = 'f4a34f1522368faf2e1f06c2eeb7c351ed0433ac'
 MAX_BYTES = 1024 * 1024
 # Frozen after review of all declared files. No runtime regeneration is allowed.
-REVIEWED_SOURCE_SNAPSHOT_SHA256 = '224558c246c8af9fc820200a0b9565a2592ed66d63a514d2481cb45e48a632c5'
+REVIEWED_SOURCE_SNAPSHOT_SHA256 = 'eabf79a48c7a7a56a6700b121c16df55176d0f2de2de7ce02e672cade213ee85'
 
 PY = "formal/pon-nakamoto-v1/"
 POLICY = PY + "pq_root_recovery_policy_v1.py"

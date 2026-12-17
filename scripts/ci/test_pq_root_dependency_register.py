@@ -106,6 +106,26 @@ PREVIOUS_CURRENT_SOURCE_PINS = {
 }
 
 
+# Exact preceding source review before the ordinary HIA verify feature.
+# Historical canonical identities retain their original review base. The live
+# validator remains pinned to its own current base and cannot accept these maps.
+PRE_NATIVE_VERIFY_REVIEW_BASE = "5c04c60e463462d9df8884786e0d5bb32af08a64"
+PRE_NATIVE_VERIFY_NODE_MANIFEST_SHA256 = (
+    "67f9d436b06ee14a31e63158ceba15c273e4a78d3b4e477fc909d63845f08384"
+)
+PRE_NATIVE_VERIFY_SOURCE_SNAPSHOT_SHA256 = (
+    "224558c246c8af9fc820200a0b9565a2592ed66d63a514d2481cb45e48a632c5"
+)
+
+
+def historical_source_snapshot_digest(files):
+    canonical = json.dumps({
+        "review_base_revision": PRE_NATIVE_VERIFY_REVIEW_BASE,
+        "source_files_sha256": files,
+    }, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(canonical).hexdigest()
+
+
 def manifest():
     return json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
 
@@ -564,9 +584,9 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(report["source_files_sha256"], self.data["source_files_sha256"])
         self.assertIn(NATIVE_CRYPTO, report["source_files_sha256"])
         self.assertEqual(len(report["source_files_sha256"]), 46)
-        self.assertEqual(report["review_base_revision"], "5c04c60e463462d9df8884786e0d5bb32af08a64")
+        self.assertEqual(report["review_base_revision"], "f4a34f1522368faf2e1f06c2eeb7c351ed0433ac")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "224558c246c8af9fc820200a0b9565a2592ed66d63a514d2481cb45e48a632c5")
+                         "eabf79a48c7a7a56a6700b121c16df55176d0f2de2de7ce02e672cade213ee85")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
@@ -587,7 +607,7 @@ class ReviewedSourceTests(ContractCase):
     def test_pre_generation_snapshot_keeps_its_identity_but_is_refused(self):
         previous = deepcopy(self.data)
         previous["source_files_sha256"].update(PRE_GENERATION_SOURCE_PINS)
-        self.assertEqual(register.source_snapshot_digest(previous["source_files_sha256"]),
+        self.assertEqual(historical_source_snapshot_digest(previous["source_files_sha256"]),
                          PRE_GENERATION_SOURCE_SNAPSHOT_SHA256)
         self.data = previous
         self.write()
@@ -598,7 +618,7 @@ class ReviewedSourceTests(ContractCase):
         previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
             PRE_BULK_FOLD_NODE_MANIFEST_SHA256
         )
-        self.assertEqual(register.source_snapshot_digest(previous["source_files_sha256"]),
+        self.assertEqual(historical_source_snapshot_digest(previous["source_files_sha256"]),
                          PRE_BULK_FOLD_SOURCE_SNAPSHOT_SHA256)
         self.data = previous
         self.write()
@@ -634,7 +654,7 @@ class ReviewedSourceTests(ContractCase):
         previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
             PRE_GENERATION_SOURCE_PINS["trillionnium/crates/trnm-pon-node/Cargo.toml"]
         )
-        self.assertEqual(register.source_snapshot_digest(previous["source_files_sha256"]),
+        self.assertEqual(historical_source_snapshot_digest(previous["source_files_sha256"]),
                          "c6366414d2ecc0bc598a2a4143be69ceb5091555a70dd50dfb94a04b35fb69ec")
         self.data = previous
         self.write()
@@ -718,7 +738,21 @@ class ReviewedSourceTests(ContractCase):
 
     def test_each_superseded_source_pin_is_refused_under_the_current_review(self):
         current = deepcopy(self.data)
+        previous = deepcopy(current)
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            PRE_NATIVE_VERIFY_NODE_MANIFEST_SHA256
+        )
+        self.assertEqual(historical_source_snapshot_digest(previous["source_files_sha256"]),
+                         PRE_NATIVE_VERIFY_SOURCE_SNAPSHOT_SHA256)
+        previous["review_base_revision"] = PRE_NATIVE_VERIFY_REVIEW_BASE
+        self.data = previous
+        self.write()
+        self.inspect_refuses("review_base_revision")
         superseded = list(PREVIOUS_SOURCE_PINS.items())
+        superseded.append((
+            "trillionnium/crates/trnm-pon-node/Cargo.toml",
+            PRE_NATIVE_VERIFY_NODE_MANIFEST_SHA256,
+        ))
         superseded.append((
             "trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
             "4dc3fd4c60ee7548adb5b50f8658a8ff9529dcbbeae98bb590f03458a707f0a6",
