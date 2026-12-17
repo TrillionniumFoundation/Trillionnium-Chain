@@ -8,6 +8,8 @@ on:
       - scripts/ci/run_generation_checked_bulk_consumer_v37.py
       - scripts/ci/run_generation_streaming_prepare_v32.py
       - scripts/ci/hia_local_mutation_original_v33.py
+      - scripts/ci/hia_original_observer_inputs_v33.py
+      - scripts/ci/test_hia_original_observer_inputs_v33.py
       - scripts/ci/prepare_pq_provider.sh
       - scripts/ci/test_pq_provider_ci.py
       - scripts/ci/hia_exact_ci_*.py

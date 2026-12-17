@@ -44,6 +44,8 @@ LOCAL = "hia-generation-local-mutation-native"
 CI_FILES = (*shared.CI_FILES,
     "scripts/ci/run_generation_streaming_local_mutation_v33.py",
     "scripts/ci/hia_local_mutation_original_v33.py",
+    "scripts/ci/hia_original_observer_inputs_v33.py",
+    "scripts/ci/test_hia_original_observer_inputs_v33.py",
     ".github/workflows/generation-streaming-local-mutation-v33.yml",
     "scripts/ci/hia_exact_ci_graph_v33.py", "scripts/ci/test_hia_exact_ci_graph_v33.py")
 LOCAL_TESTS = {
@@ -373,7 +375,12 @@ def run_original_observer(output, reference, env, reference_source, extra, regis
                    and record["registry_entries_unchanged"] is True,
                    "The actual original local observer did not execute the complete original domain")
     exact(ordinary(fixture), ordinary(original / "input.jsonl"), "Observer input copy changed")
-    compiled = compiled_dependencies(reference, original / "target", reference_source, extra)
+    observer_inputs = importlib.import_module("hia_original_observer_inputs_v33")
+    inputs.require(Path(observer_inputs.__file__).resolve(strict=True) ==
+                   CI_ROOT / "hia_original_observer_inputs_v33.py",
+                   "Original observer input reader belongs to another producer")
+    compiled = observer_inputs.admit_compiled_inputs(
+        reference, original, reference_source, extra, observer_env)
     inputs.save(original / "actual-original-compiled-inputs.json", compiled)
     exact(extra_compiled_snapshot(reference, REFERENCE), extra,
           "Original compiled inputs changed during the standalone observer")
@@ -520,6 +527,9 @@ def qualify(input_receipt, expected_head, output, reference, provider):
         registry_module = importlib.import_module("hia_registry_source_snapshot")
         inputs.require(Path(registry_module.__file__).resolve(strict=True) ==
                        CI_ROOT / "hia_registry_source_snapshot.py", "Foreign registry source admission")
+        inputs.run(output, "original-observer-input-controls", [sys.executable, "-B",
+                   CI_ROOT / "test_hia_original_observer_inputs_v33.py", "-v"],
+                   cwd=ROOT, env=env, timeout=180)
         inputs.run(output, "registry-source-controls", [sys.executable, "-B",
                    CI_ROOT / "test_hia_registry_source_snapshot.py", "-v"], cwd=ROOT, env=env, timeout=180)
         # Resolve the explicit native/PQ graph before the immutable cache

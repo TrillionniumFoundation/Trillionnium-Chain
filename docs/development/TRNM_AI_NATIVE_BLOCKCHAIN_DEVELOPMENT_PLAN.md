@@ -1,5 +1,29 @@
 ## 2026-12-16：V37 将 bulk fold 接入实际 generation consumer
 
+## V33/V37：独立原版观察器编译输入准入修复（2026-12-16）
+
+正式 V33 CI 与 V37 当前提交的资格执行均发现同一个读取器问题：
+独立原版 Rust 观察器的 dep-info 含相对路径 src/main.rs，而工作区
+读取器以原仓 trillionnium 目录解析该路径，因而在已经完成原版
+58 个场景后拒绝继续。原失败记录保留，不作为通过结果。
+
+新增适配器使用字节固定的原观察器读取器，在它自己的实际 Cargo
+workspace 内核验 manifest、metadata、锁定图、生成的唯一 main、
+真实 dep-info、原 Git 源码与 registry 输入；随后把原 Git 输入
+逐项绑定到外层完整源码快照与显式 include 快照，并核验执行区间。
+V33 与 V37 的公开入口同时接线该适配器。原 V33 读取器、V32
+工作区读取器、原 Rust/HIA、锁文件、期待结果均未改写。
+
+新增 25 项真实数据控制覆盖缺失/影子 main、越界相对路径、软硬
+链接、Git 字节改变、metadata/manifest 域错误、registry/生成文件
+变化和 dep-info 增删。这 25 项控制已在本地与固定 Docker 环境
+实际通过；对既有真实原版 58 场景编译产物的独立接线也实际通过，
+核验 73 份 dep-info、581 个编译输入及 20 个原 Git 输入。
+这些读取器结果不替代新提交的四个 M12/Node × Direct/Selfhost
+上下文；新提交仍须重新生成正式输入、构建 PQ provider 并执行全部
+上下文。全链 HIA 重写九项门仍保持未闭合，不能由本修复宣告完成。
+
+
 新增显式 feature `hia-generation-checked-bulk-fold-native`，将已实现的 V34
 bulk fold 与 V32 prepare 组合成独立静态库，并继续链接独立 V33 mutation 对象。
 M12 的新 feature 同时启用 prepare 与 local mutation，由 Node 转发；原默认路径、
