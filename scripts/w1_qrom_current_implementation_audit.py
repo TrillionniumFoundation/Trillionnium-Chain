@@ -20,7 +20,7 @@ from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = 'config/pon/w1-qrom-implementation-current-v2.json'
-CONTRACT_SHA256 = 'cc9b64b8822bac044533a1df4bccbc25db2091fe2a056a61b98170ab005af946'
+CONTRACT_SHA256 = 'c24315d692332469d604e6c3d4514ca061eb520027d174f0bae7d615dcf207a2'
 SOURCE = '5c04c60e463462d9df8884786e0d5bb32af08a64'
 LEGACY_READER = 'scripts/w1_qrom_implementation_audit.py'
 LEGACY_READER_SHA256 = 'c6fc6c36e4c2ce198c1dad465a7d36495253f844438f46df652715ea6dc8b354'

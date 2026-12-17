@@ -520,7 +520,7 @@ class CurrentSemanticsCorrespondenceTests(unittest.TestCase):
             ('formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock',
              '93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b'),
             ('formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock',
-             'ed6ea70f20cbe45bf0bdef7f841adbdaa7c3b2a9838ffdfed64fa88f129b707a'),
+             'a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853'),
         ])
         self.assertEqual(
             [(row['path'], row['historical_sha256'], row['current_sha256'])
@@ -567,6 +567,12 @@ class CurrentSemanticsCorrespondenceTests(unittest.TestCase):
                 self.reject()
 
     def test_changed_current_lock_bytes_cannot_be_relabelled_in_report(self):
+        # The former current observation is retained, but is not the current
+        # host-lock provenance. Keep this rejection alongside byte mutations.
+        previous = self.repository / 'evidence/pon-w1-qrom-semantics-current-20261114/report.json'
+        self.current.write_bytes(previous.read_bytes())
+        self.reject()
+        self.current.write_bytes(self.actual_bytes)
         for index, name, _, _ in gate.REVIEWED_LOCK_CHANGES:
             with self.subTest(index=index):
                 path = self.root / name

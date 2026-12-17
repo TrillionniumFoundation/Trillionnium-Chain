@@ -83,7 +83,8 @@ the curated authority-effect map had stale `ingress.rs` bytes; the root-dependen
 map had stale workspace/lock/node Cargo bytes. Historical files were obtained and
 reviewed before updating current maps. Reexports and explicit default-off HIA
 routes do not change the retained hash-use semantics. No third-party version or
-checksum changed in the reviewed Cargo differences.
+checksum changed in the workspace Cargo differences reviewed for that initial
+repair. The separate zkVM host-lock review below includes third-party upgrades.
 
 V37 adds one more explicit default-off node feature. The root map now binds that
 actual manifest. Negative controls reconstruct and reject both the earlier
@@ -290,3 +291,85 @@ python3 -B scripts/ci/test_prepare_hia_component_environment.py
 The full-source guards also require their actual retained fixture files. A sparse
 checkout missing those bytes is an environment failure, not permission to fabricate
 fixtures, remove checks, or treat historical outputs as a current execution.
+
+## Follow-up to published 4656 and 04d074
+
+The two published increments retain their original evidence identities. Subsequent
+CI logs expose additional current-observation drift and historical qualification
+gaps; their failures are not erased by the preceding component results.
+
+### Current QROM source correspondence
+
+The failed current lanes correctly reject three stale selected-input identities:
+the zkVM host lock, workspace lock and workspace manifest. The reviewed current
+map now binds their actual bytes, with the same 148 local inputs, seven crate
+roots, eight literal includes, exact per-file bounds and 2 MiB cap. The dependent
+lifetime, profile, upstream and route maps and independent descriptor pins are
+updated together. Old-map and old-descriptor refusal controls remain active.
+
+The [December 17 source observation](../../../../evidence/pon-w1-qrom-semantics-current-20261217/README.md)
+preserves all three November reports. Its only JSON difference from November 14
+is the host-lock provenance digest. That host delta includes real third-party
+Ed25519, Curve25519, Fiat Crypto and SHA2 dependency changes. Only the six selected
+RISC Zero package identities are unchanged; `whole_cargo_graph_verified=false`
+remains explicit. There is no new guest build, receipt verification or dependency
+security qualification, and the affected proof profile remains withdrawn.
+
+The original named implementation and closure commands pass 79 and 110 tests.
+The final profile, upstream, route and hash-use suites pass 39, 14, 28 and 33.
+These commands overlap; their counts are not a sum of unique tests. The initial
+profile result of one failure and one error is retained; its independent descriptor
+expectation was corrected after reconstructing the exact single-field difference.
+See [current source controls](../../../../evidence/adversarial-system-audit-20261217/current-qrom-controls.json).
+The sixteen previously validated native implementation/CI inputs remain unchanged.
+The final combined source gates and later remote CI are separate observations.
+
+### Current Hepta artifact payload execution
+
+At Hepta `215ae819345d0211b512edcbfbe59a03176ee4b8`, the original locked/offline
+`just test` recipe and nextest local profile execute five selected artifact payload
+tests: five pass, none fail or are selected-skipped, and 149 unselected tests are
+filtered. All 10,561 materialized Git files retain their exact bytes and modes.
+The actual command takes 12.087981 seconds including compilation; the selected
+test bodies take 0.030 seconds. Dependency-cache reuse is explicit.
+
+These tests execute real local CAS, signing, file-backed consumption and recovery
+with synthetic payloads/OPE rows. They do not execute a model or close current
+Chain FinalUse. The first missing-just failure and a later JUnit-location reader
+correction remain separate; the tests were not re-run to correct that reader.
+See [the exact command and result](../../../../evidence/adversarial-system-audit-20261217/hepta-artifact-payload-tests.json).
+
+### Historical HIA qualifications versus current execution
+
+The two [read-only HIA CI investigations](../../../../evidence/adversarial-system-audit-20261217/hia-ci-failure-review.json)
+retain their original logs. The ARM64 job passes six static controls, then rejects
+the current `cell.rs` against its historical source identity; its current 553-row
+native comparison does not run. CHB1 executes one original Rust test (1,000
+filtered) and the actual E3 bootstrap, then rejects the current Rust subtree before
+native frame consumption. Both predicates already fail at e343. This locates the
+observed failure, but does not qualify unexecuted current paths. The separate
+x86_64-only target restriction is another ARM obligation.
+
+Historical lock/graph identities must retain their meanings. A versioned current
+qualification must execute the original behavioral and rejection domains on the
+actual current graph; changing an old expected digest or removing a runner is
+not that execution. Actual current execution failures must also be investigated
+separately from these pre-execution source refusals.
+
+### Whole-matrix noise cannot use the small tile distance
+
+The [exact marginal theorem](FINITE_WORK_PROFILE_EXACT_NOISE_V1.md) applies to a
+fixed square tile. For the full current noise matrix, write `E=L R` with
+`L` of shape 64-by-8 and `R` of shape 8-by-64. Every output has rank at most eight.
+There are at most `q^(64*8+8*64)=q^1024` factor pairs and hence at most that many
+possible outputs, while a uniform 64-by-64 matrix has `q^4096` possible values.
+For the event that the output belongs to this support, the product law has
+probability one and the uniform law has probability at most `q^-3072`. Therefore
+their total variation is at least `1-q^-3072`. This conservative support bound
+does not claim to be the exact joint distance.
+
+Thus a tiny single-tile distance cannot justify a uniform independent full-noise
+replacement. It also does not supply a cheap complete-transcript forgery or refute
+a hardness conjecture that explicitly uses low-rank correlated factors. Optimal
+work, adaptive selection and the complete public protocol remain separate open
+questions.

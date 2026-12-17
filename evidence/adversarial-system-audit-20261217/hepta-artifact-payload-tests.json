@@ -1,0 +1,113 @@
+{
+  "schema": "hepta-artifact-payload-native-evidence-v1",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "215ae819345d0211b512edcbfbe59a03176ee4b8",
+    "tree": "b275a3e64af024d5e6b04fad5ef1da8962175aee",
+    "materialized_scope": [
+      "AGENTS.md",
+      "justfile",
+      "scripts/**",
+      "codex-rs/**"
+    ],
+    "verified_git_blobs": 10561,
+    "workspace_archive_sha256": "ccfaea9fae361f83da89681c3c22243f29c921067a001992e73702b8caa02e0d",
+    "source_manifest_sha256": "99e445b6989bd5dde431f0edb80264dac6a4c6ebac2bf0bd2b2367c7fcdf21fc",
+    "tracked_bytes_and_modes_unchanged": true,
+    "generated_files_only": [
+      "codex-rs/target/nextest/local/junit.xml"
+    ]
+  },
+  "command": [
+    "just",
+    "test",
+    "--locked",
+    "--offline",
+    "-p",
+    "codex-hepta-intelligence-eval",
+    "--lib",
+    "artifact_tests::"
+  ],
+  "working_directory": "codex-rs",
+  "tools": {
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "just": "1.59.0",
+    "cargo_nextest": "0.9.151 (6b3f99457 2026-11-02)",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "original_recipe": {
+    "justfile_unchanged": true,
+    "just_shell_wrapper_unchanged": true,
+    "run_nextest_wrapper_unchanged": true,
+    "nextest_profile": "local",
+    "no_fail_fast": true,
+    "rust_min_stack": 8388608,
+    "crate_default_features": [],
+    "trusted_inprocess_eval_enabled": false
+  },
+  "resource_scope": {
+    "new_task_owned_source": true,
+    "new_cargo_target": true,
+    "compile_jobs": 2,
+    "dependency_cache_reused": true,
+    "gpu_used": false,
+    "network_required_for_actual_test_command": false,
+    "prior_chain_sources_targets_untouched": true
+  },
+  "result": {
+    "exit_code": 0,
+    "started_utc": "2026-12-17T11:18:30.366212+00:00",
+    "ended_utc": "2026-12-17T11:18:42.454201+00:00",
+    "command_wall_seconds": 12.08798137307167,
+    "nextest_wall_seconds": 0.03,
+    "selected": 5,
+    "passed": 5,
+    "failed": 0,
+    "errors": 0,
+    "selected_skipped": 0,
+    "filtered_unselected": 149,
+    "original_summary_lines": [
+      "    Starting 5 tests across 1 binary (149 tests skipped)",
+      "     Summary [   0.030s] 5 tests run: 5 passed, 149 skipped"
+    ]
+  },
+  "junit": {
+    "bytes": 1565,
+    "sha256": "a723f4fed0dbcb93c9033f8ac435bbb61ce7b4a97179c412c47a1ef951060968",
+    "test_names": [
+      "product_runner::tests::artifact_tests::artifact_payload_rejects_empty_oversized_and_zero_semantics",
+      "product_runner::tests::artifact_tests::artifact_preflight_rejects_changed_bytes_generation_runtime_adapter_and_order_without_consumption",
+      "product_runner::tests::artifact_tests::artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay",
+      "product_runner::tests::artifact_tests::artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_after_recovery",
+      "product_runner::tests::artifact_tests::artifact_comparison_uses_original_signed_qualification_and_committed_sink"
+    ]
+  },
+  "binary": [
+    {
+      "name": "codex_hepta_intelligence_eval-cbd6e984770468bd",
+      "bytes": 34342208,
+      "sha256": "ad0d9d3358a281dcf83000b3cef4ade27e74cb0a5d440c0c6221afed5e51e10e"
+    }
+  ],
+  "evidence_reader": {
+    "initial_reader_issue_preserved": true,
+    "issue": "The initial reader looked for JUnit below the external Cargo target; the original nextest profile wrote it below the isolated source workspace instead. This sole generated file also made the initial whole-directory equality flag false.",
+    "independent_readback_confirmed_all_tracked_files_unchanged": true,
+    "independent_readback_confirmed_exact_5_junit_cases": true,
+    "tests_reexecuted_for_reader_correction": false
+  },
+  "validated": [
+    "artifact preflight binds bytes, generation, runtime, adapter and role without consuming holdout on rejection",
+    "provider identity mismatch preserves consumed holdout across real file recovery and prevents rebinding",
+    "the original frozen plan commits artifact identity and exact-plan replay remains idempotent",
+    "empty, oversized and zero-semantics payloads are rejected",
+    "the original signed qualification and durable file evidence-sink path execute with no authority grants"
+  ],
+  "limits": [
+    "Payloads and OPE rows are synthetic fixtures; this is not model execution or model quality evidence.",
+    "The 149 unselected tests were not executed.",
+    "This run does not validate current Chain consumer integration, FinalUse, production promotion, distributed training/convergence, or whole-system post-quantum security.",
+    "The earlier missing-just exit 127 and the later archive-download timeout are retained as separate environment/transport failures."
+  ]
+}

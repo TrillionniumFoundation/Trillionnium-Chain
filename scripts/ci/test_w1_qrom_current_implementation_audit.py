@@ -161,6 +161,28 @@ class CurrentImplementationTests(unittest.TestCase):
         self.assertEqual(historical['reader_sha256'], current.LEGACY_READER_SHA256)
         with self.assertRaisesRegex(self.audit.AuditError, 'input exceeds bound'):
             self.audit.build_report(current.ROOT)
+        # The preceding current map is also an exact retained identity. It
+        # cannot silently substitute its outdated host/workspace inputs.
+        self.copy_inputs()
+        previous = json.loads(self.contract_raw)
+        previous['reviewed_changes'].pop('reviewed_current_input_drift_20261217')
+        old_pins = {
+            'formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock':
+                (74379, 'ed6ea70f20cbe45bf0bdef7f841adbdaa7c3b2a9838ffdfed64fa88f129b707a'),
+            'trillionnium/Cargo.lock':
+                (42397, '6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f'),
+            'trillionnium/Cargo.toml':
+                (2280, 'd8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd'),
+        }
+        for row in previous['local_path_closure']['files']:
+            if row['path'] in old_pins:
+                row['bytes'], row['sha256'] = old_pins[row['path']]
+        previous_raw = (json.dumps(previous, indent=2) + '\n').encode()
+        self.assertEqual(current.sha(previous_raw),
+                         'cc9b64b8822bac044533a1df4bccbc25db2091fe2a056a61b98170ab005af946')
+        (self.root / current.CONTRACT).write_bytes(previous_raw)
+        with self.assertRaisesRegex(current.AuditError, 'unreviewed current implementation contract'):
+            current.load_current(self.root)
 
     def test_all_seven_local_crates_and_literal_inputs_are_bound(self):
         result = self.report['local_path_closure']

@@ -1,0 +1,119 @@
+{
+  "schema": "trnm.readonly-hia-ci-failure-review.v1",
+  "source_commit": "4656e52f9a6cdabf169508ea0ceaea3c5f902346",
+  "root_tree": "18513ab0dfe648b8c70cd2fa56c57462d796a3fd",
+  "rust_tree": "00bed0978592ffec9f83f15d5eb3d1fd9f368d46",
+  "evidence_retrieval": {
+    "account": "ProfHepta",
+    "read_only_gets": true,
+    "dispatches": 0,
+    "reruns": 0,
+    "cancellations": 0,
+    "source_edits": 0,
+    "historical_qualification_pin_edits": 0,
+    "api_source_metadata_timeout_retained": true,
+    "source_provenance_fallback": "Published local immutable Git objects, with lazy fetch disabled and replacement objects disabled; commit is independently bound by actual GitHub run metadata."
+  },
+  "conclusion_scope": "These two observed failures reproduce the pre-existing e343 frozen-qualification/current-source mismatch. No new integration failure predicate was found in these two jobs. This does not qualify the current native domains or rule out downstream runtime defects.",
+  "runs": [
+    {
+      "run_id": 50036260086,
+      "job_id": 154246544621,
+      "run_attempt": 1,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50036260086",
+      "workflow": ".github/workflows/hia-arm64-cache-capacity.yml",
+      "job": "cache-capacity-arm64-diagnostic",
+      "conclusion": "failure",
+      "error": "ValueError: exact fixture/oracle source mismatch: trillionnium/crates/trnm-data-availability/src/cell.rs",
+      "failed_step": "Compare actual independently executed native ARM64 outputs",
+      "source_ref": "scripts/ci/hia_arm64_cache_capacity.py:71-78",
+      "observed_static_controls": {
+        "passed": 6
+      },
+      "required_cell_sha256": "e017968bf65b9f47605b9235a17f56b61c3c5c7a7e6a888528b1e9aa58b89d3c",
+      "actual_4656_cell_sha256": "19b52fd2ef2e08cdfb461276965e3a22d8b1282780625a2cd147898644d2e3e1",
+      "e343_cell_sha256": "7b15b52db6eeecc68e78146b36cfd74b1d944b9bb3a4b1343a4d5b26fc6875ef",
+      "current_native_objects_compiled_in_this_step": false,
+      "current_553_row_differential_executed": false,
+      "market_reputation_step_executed": false,
+      "old_job_id": 154108694918,
+      "old_error_identical": true,
+      "raw_log_bytes": 27495,
+      "raw_log_sha256": "69ed0b01f59e47d53cb1626f7c06f0a32f3bbb76616d648da07ff85b42cd1b94"
+    },
+    {
+      "run_id": 50036259867,
+      "job_id": 154246543837,
+      "run_attempt": 1,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50036259867",
+      "workflow": ".github/workflows/cell-chb1-native-receiver-diagnostic.yml",
+      "job": "exact-private-receiver",
+      "conclusion": "failure",
+      "error": "ValueError: Wrong frozen original Rust workspace",
+      "failed_step": "Observe original receiver consume the exact native bytes",
+      "source_ref": "hia/tests/cell_host_research_frame_held_link.py:51-56",
+      "required_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+      "actual_4656_rust_tree": "00bed0978592ffec9f83f15d5eb3d1fd9f368d46",
+      "e343_rust_tree": "ce14fef10b4917714ebbc3a6a00fff02dd0c52bb",
+      "observed_original_rust_selector": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 1000,
+        "seconds": 0.03
+      },
+      "observed_e3_bootstrap": {
+        "status": "PASS",
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "current_native_chb1_frame_receiver_executed": false,
+      "old_job_id": 154108694063,
+      "old_error_identical": true,
+      "raw_log_bytes": 67156,
+      "raw_log_sha256": "97d9b6d584a2d4edfd337b98acd510d2470d1d107cc4ac246297f6b5cd35d609"
+    }
+  ],
+  "workflow_and_qualification_scripts_compared": [
+    {
+      "path": ".github/workflows/cell-chb1-native-receiver-diagnostic.yml",
+      "published_git_blob": "8b0fcf9e4b0b228768d1fe37649266b842c0e314",
+      "sha256": "bd4d450a027eddd07f8317eaf0149cd71115418000aae020493f8398242ca14d",
+      "identical_bytes_at_e343": true
+    },
+    {
+      "path": ".github/workflows/hia-arm64-cache-capacity.yml",
+      "published_git_blob": "08bdc7ba4d359fb0a7f68871e9b37b7ae03347fb",
+      "sha256": "817e097f165c9a1a8afa2c506f50ae09e8fd6a58a9361595f3aac02b1f6215cb",
+      "identical_bytes_at_e343": true
+    },
+    {
+      "path": "hia/tests/cell_host_research_frame_held_link.py",
+      "published_git_blob": "69d645322b5b915a5cacbc4954aca6965500f3d0",
+      "sha256": "c75cd8c8694d4472e1b08119371c19bdc04aea5b8a41f05c62d83058faafb74e",
+      "identical_bytes_at_e343": true
+    },
+    {
+      "path": "hia/tests/test_da_cell_adoption_transition.py",
+      "published_git_blob": "d3ca94b9b06b00f93b3d6046385c35a5e11e5fc8",
+      "sha256": "1bf076bfc16736b118ffc766e8b509c521fee6b5e1421a4ae4fb72e33d1fd8d8",
+      "identical_bytes_at_e343": true
+    },
+    {
+      "path": "scripts/ci/hia_arm64_cache_capacity.py",
+      "published_git_blob": "245f290c654b7be2e1e1a534b5da5022a72f07f3",
+      "sha256": "b7671fa811180a5581c7e94f6333dc705032e81327bb474af4723d6b7141b210",
+      "identical_bytes_at_e343": true
+    }
+  ],
+  "current_qualification_passed": false,
+  "new_failure_predicate_found_in_reviewed_jobs": false,
+  "native_execution_launched_by_this_review": false,
+  "next_step_not_performed": "Keep historical qualifications immutable. A current-source qualification must be versioned separately, bind the exact current source and original oracle domains, and obtain fresh ARM64 scalar outputs / current CHB1 native-frame receiver evidence with original deadlines and rejection gates intact.",
+  "retrieval_archive": {
+    "file": "retrieval-evidence-v2.tar.gz",
+    "bytes": 37705,
+    "members": 40,
+    "sha256": "76f139aad9a7d6556ed617d95647bb4a25f321fedd7c5ffd1a81fd0d6a447307",
+    "manifest_sha256": "cb1ca468d161d987712e38d5fa091bf37ae78d698c826ddf4f8dc9191b535298"
+  }
+}

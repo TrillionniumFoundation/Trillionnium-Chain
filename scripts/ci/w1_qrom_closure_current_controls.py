@@ -198,7 +198,7 @@ REVIEWED_LOCK_CHANGES = (
      '93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b'),
     (2, 'formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock',
      'af7ee60b8f9f95c200d3dddac41b70c037e2bb3395122fe67ab20885140f247f',
-     'ed6ea70f20cbe45bf0bdef7f841adbdaa7c3b2a9838ffdfed64fa88f129b707a'),
+     'a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853'),
 )
 
 
