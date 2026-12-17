@@ -223,7 +223,7 @@ jobs:
           finished = [row for row in rows if row.get("reason") == "build-finished"]
           assert len(finished) == 1 and finished[0]["success"] is True
           expected_features = {
-              "trnm-pon-node": ["default", "hia-classical-auth-native", "hia-generation-checked-bulk-fold-native", "hia-generation-local-mutation-native", "hia-generation-prepare-native", "pq-native-openssl", "pq-root-v3"],
+              "trnm-pon-node": ["default", "hia-classical-auth-native", "hia-generation-checked-bulk-fold-native", "hia-generation-local-mutation-native", "hia-generation-prepare-native", "hia-generation-verify-native", "pq-native-openssl", "pq-root-v3"],
               "trnm-mvcc-fee": ["default", "pq-native-openssl"],
           }
           selected = {}

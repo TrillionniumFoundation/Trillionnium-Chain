@@ -1,3 +1,9 @@
+## 2026-12-17 — Explicit current verify feature roster
+
+The current Node Cargo feature list already contains `hia-generation-verify-native`. Two workspace workflows and their literal feature test now name that exact existing feature. All previous literal comparisons and rejection assertions remain; the complete 20 source/fixture controls passed.
+
+This child changes three CI files plus this plan and its current corpus pins. It leaves all Rust, HIA, Cargo manifests and lockfiles byte-identical to qualified b35. The 373 active V39 suite observations and public-method comparisons remain evidence for 1d3446aa; the fresh strict Clippy, 42 DA tests and 11 environment controls remain evidence for b35. The complete concurrent 587d review and history are preserved by the preceding normal merge. The final publication source and actual compiled-input correspondence are checked separately; this source fix does not claim a new native execution or full-chain retirement.
+
 ## 2026-12-16：V39 HIA inventory 路径域的真实修正
 
 独立提交 633148bea64b813070de307facc1ba2b11aee10f 已实际通过

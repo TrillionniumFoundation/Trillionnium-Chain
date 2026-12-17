@@ -325,13 +325,14 @@ WORKSPACE_FEATURE_WORKFLOWS = (
     (ROOT / '.github/workflows/pon-legacy-reorg-cost-20261104.yml', True),
 )
 WORKSPACE_EXPECTED_FEATURES = {
-    # V32/V33/V37 explicitly added these inactive declarations and their exact
-    # forwarding edges under hia_exact_ci_graph_v32/v33/v37. --all-features
-    # selects all three; retain a literal roster so future additions fail review.
+    # V32/V33/V37/V39 explicitly added these inactive declarations and their exact
+    # forwarding edges under hia_exact_ci_graph_v32/v33/v37/v39. --all-features
+    # selects all four; retain a literal roster so future additions fail review.
     'trnm-pon-node': ['default', 'hia-classical-auth-native',
                       'hia-generation-checked-bulk-fold-native',
                       'hia-generation-local-mutation-native',
-                      'hia-generation-prepare-native', 'pq-native-openssl', 'pq-root-v3'],
+                      'hia-generation-prepare-native', 'hia-generation-verify-native',
+                      'pq-native-openssl', 'pq-root-v3'],
     'trnm-mvcc-fee': ['default', 'pq-native-openssl'],
 }
 
