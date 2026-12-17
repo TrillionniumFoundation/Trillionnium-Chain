@@ -23,6 +23,7 @@ extern "C" {
         state: *mut u8,
         state_bytes: u64,
     ) -> u64;
+    #[cfg(not(feature = "checked-bulk-fold"))]
     fn trnm_g32_fold_step(
         input: *const u8,
         input_bytes: u64,
@@ -31,7 +32,22 @@ extern "C" {
         bank: *mut u8,
         bank_bytes: u64,
     ) -> u64;
+    #[cfg(feature = "checked-bulk-fold")]
+    fn trnm_g34_fold_step(
+        input: *const u8,
+        input_bytes: u64,
+        state: *mut u8,
+        state_bytes: u64,
+        bank: *mut u8,
+        bank_bytes: u64,
+    ) -> u64;
 }
+
+// Select the actual public HIA entry; no symbol alias or fallback archive.
+#[cfg(not(feature = "checked-bulk-fold"))]
+const FOLD_STEP: Step = trnm_g32_fold_step;
+#[cfg(feature = "checked-bulk-fold")]
+const FOLD_STEP: Step = trnm_g34_fold_step;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Fence {
@@ -352,7 +368,7 @@ fn execute_inner<E>(
             20 => field(&observation, raw)?,
             32 => {
                 let mut code = invoke(
-                    trnm_g32_fold_step,
+                    FOLD_STEP,
                     raw,
                     &mut state,
                     private_bank(&mut banks, 0)?,
@@ -361,7 +377,7 @@ fn execute_inner<E>(
                     let index = usize::try_from(word(&state.0, 456)?)
                         .map_err(|_| ErrorAbiFault("V32 private bank index overflows"))?;
                     let bank = private_bank(&mut banks, index)?;
-                    code = invoke(trnm_g32_fold_step, &3u64.to_le_bytes(), &mut state, bank)?;
+                    code = invoke(FOLD_STEP, &3u64.to_le_bytes(), &mut state, bank)?;
                     need(
                         code != 198,
                         "V32 fold requested an unexpected second bank borrow",

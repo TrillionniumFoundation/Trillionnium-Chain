@@ -11,6 +11,7 @@ links = "trnm_generation_prepare_v32"
 default = []
 native = ["dep:serde_json"]
 local-mutation = ["native"]
+checked-bulk-fold = ["native"]
 
 [package.metadata.trnm]
 module = "M12"

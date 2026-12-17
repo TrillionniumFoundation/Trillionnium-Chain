@@ -440,12 +440,16 @@ def qualify(input_receipt, expected_head, output, reference, provider):
     env = None
     try:
         prepared, env = inputs.load_inputs(input_receipt, ROOT, expected_head)
-        inputs.require(prepared["schema"] == "trnm.hia-public-exact-ci-inputs.v3"
-                       and prepared["workspace_members"] == 29
-                       and prepared.get("producer_graph", {}).get("schema") ==
-                       "trnm.generation-local-mutation-producer-graph.v33",
-                       "V33 requires its separately admitted exact 29-member inputs.v3 graph")
-        graph_version = "v33"
+        graph_profiles = {
+            ("trnm.hia-public-exact-ci-inputs.v3",
+             "trnm.generation-local-mutation-producer-graph.v33"): "v33",
+            ("trnm.hia-public-exact-ci-inputs.v4",
+             "trnm.generation-checked-bulk-fold-producer-graph.v37"): "v37",
+        }
+        graph_key = (prepared["schema"], prepared.get("producer_graph", {}).get("schema"))
+        inputs.require(graph_key in graph_profiles and prepared["workspace_members"] == 29,
+                       "V33 requires its separately admitted exact V33 or V37 producer graph")
+        graph_version = graph_profiles[graph_key]
         result["producer_input_schema"] = prepared["schema"]
         result["consumer_feature_domains"] = ["local-only", "combined"]
         scoped = {"RUSTC": prepared["tools"]["rustc"]["path"], "CARGO_PROFILE_DEV_DEBUG": "0"}
@@ -471,8 +475,11 @@ def qualify(input_receipt, expected_head, output, reference, provider):
         before = inputs.source_snapshot(ROOT, expected_head)
         inputs.save(output / "producer-before.json", before)
         result["ci_sources"] = {name: before["sources"][name] for name in CI_FILES}
-        for name in ("scripts/ci/hia_exact_ci_graph_" + graph_version + ".py",
-                     "scripts/ci/test_hia_exact_ci_graph_" + graph_version + ".py"):
+        graph_sources = ["scripts/ci/hia_exact_ci_graph_" + graph_version + ".py",
+                         "scripts/ci/test_hia_exact_ci_graph_" + graph_version + ".py"]
+        if graph_version == "v37":
+            graph_sources.append("scripts/ci/test_hia_exact_ci_inputs_v37.py")
+        for name in graph_sources:
             result["ci_sources"][name] = before["sources"][name]
         reference_before = reference_snapshot(reference, output, "before", env)
         extra_before = {"producer": extra_compiled_snapshot(ROOT, expected_head),

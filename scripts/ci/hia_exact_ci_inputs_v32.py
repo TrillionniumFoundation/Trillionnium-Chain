@@ -31,6 +31,7 @@ ANCHORS = ("d465b6268f0d37063d86bdd972ea6b005ecee0c6",
 SCHEMA = "trnm.hia-public-exact-ci-inputs.v1"
 SCHEMA_V32 = "trnm.hia-public-exact-ci-inputs.v2"
 SCHEMA_V33 = "trnm.hia-public-exact-ci-inputs.v3"
+SCHEMA_V37 = "trnm.hia-public-exact-ci-inputs.v4"
 
 
 def producer_schema(graph):
@@ -39,13 +40,22 @@ def producer_schema(graph):
     schemas = {
         "trnm.generation-streaming-prepare-producer-graph.v32": SCHEMA_V32,
         "trnm.generation-local-mutation-producer-graph.v33": SCHEMA_V33,
+        "trnm.generation-checked-bulk-fold-producer-graph.v37": SCHEMA_V37,
     }
     require(graph.get("schema") in schemas, "Unadmitted producer graph schema")
     return schemas[graph["schema"]]
 
 
+def producer_graph_version(features):
+    """Select a versioned authority; this does not enable any Cargo feature."""
+    require(isinstance(features, dict), "Producer feature declarations are absent")
+    if "checked-bulk-fold" in features:
+        return "v37"
+    return "v33" if "local-mutation" in features else "v32"
+
+
 def producer_graph(root, expected_head=None):
-    """Admit only the original, V32 or separately versioned V33 producer graph.
+    """Admit only the original or separately versioned V32/V33/V37 graph.
 
     There is no arbitrary package-count/lock override. A new producer cannot
     consume an old input receipt; the schema and full graph observation differ.
@@ -84,7 +94,7 @@ def producer_graph(root, expected_head=None):
     tracked_source(script)
     boundary = root / "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml"
     features = tomllib.loads(tracked_source(boundary).decode("utf-8"))["features"]
-    version = "v33" if "local-mutation" in features else "v32"
+    version = producer_graph_version(features)
     path = root / ("scripts/ci/hia_exact_ci_graph_" + version + ".py")
     raw = tracked_source(path)
     # Compile the verified source directly: neither import-cache module objects

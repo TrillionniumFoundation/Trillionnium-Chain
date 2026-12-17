@@ -123,7 +123,7 @@
       "package": "trnm-generation-prepare-boundary",
       "module": "M12",
       "path": "trillionnium/crates/trnm-generation-prepare-boundary",
-      "role": "Optional synchronous ABI carrier for statically linked HIA streaming prepare and local bind_job/fail/cancel; borrows the original Connection and owner, retains actual errors and invocation COMMIT observations, and performs mechanical SQLite I/O only. Both native feature families are explicitly enabled; the original default paths remain active.",
+      "role": "Optional synchronous ABI carrier for statically linked HIA streaming prepare and local bind_job/fail/cancel; borrows the original Connection and owner, retains actual errors and invocation COMMIT observations, and performs mechanical SQLite I/O only. Both native feature families are explicitly enabled; the original default paths remain active. An additional explicit combined profile selects the actual V34 checked-copy fold for both carriers through a separate two-member native archive; existing feature selections retain their original fold.",
       "migration_auxiliary": true,
       "consensus_authority": false,
       "production_activation": false

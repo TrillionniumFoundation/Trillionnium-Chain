@@ -1,3 +1,36 @@
+## 2026-12-16：V37 将 bulk fold 接入实际 generation consumer
+
+新增显式 feature `hia-generation-checked-bulk-fold-native`，将已实现的 V34
+bulk fold 与 V32 prepare 组合成独立静态库，并继续链接独立 V33 mutation 对象。
+M12 的新 feature 同时启用 prepare 与 local mutation，由 Node 转发；原默认路径、
+公开方法与原始测试保留。最终原生入口固定为 `g34_fold`、`g32_prepare`、
+`g33_mutate`，新组合拒绝误链接旧 `g32_fold` 或混入第三个 archive member。
+
+两个开发静态上下文均已真实执行 715,206 次调用，覆盖 0、1、180、181、512、
+4,096 records，完整 49,283,072 字节状态、SQLite fresh/replay 和各 31 项状态控制。
+Direct 与 Selfhost 的原始结果 SHA-256 分别为
+`2b519bf6144b2251fc524b6e5051853716e7791b8044887e92358cd59c3ae5de`、
+`e3001e3bd31772ee42862441a87dfc5565397ea4097944fb55151850dd213f41`。
+独立 reader 检查完整对象、archive 两成员顺序、linked text 和 relocation；
+额外第三成员的拒绝使用了实际构建的错误 archive。其结果仅归属对应冻结开发源码。
+
+新的 graph v37 和 inputs v4 只投影掉已逐项约束的六个非默认 feature 声明，
+完整依赖边、resolve、锁文件、29 个 workspace members 和默认 157 个 registry 包
+继续核对；native/PQ 场景另外核对全部 162 个 registry 包。原 graph v32/v33、
+旧共享 helper、历史冻结输入与结果保持原值。新增入口和 reader 的数据控制通过，
+不以静态调用结果代替当前 M12/Node 或公共工作流执行。
+
+[完整 consumer runner](../../scripts/ci/run_generation_checked_bulk_consumer_v37.py)
+要求 genuine a78 原参考、当前默认、Direct 和 Selfhost 四套独立实际构建，
+保留原 M12/Node 测试名单、四项 ignored funded heavy 的原状态、PQ provider 检查、
+58 组原方法结果对照、最终 ELF 和源码/registry/compiled-input 区间。
+[组件说明](../../hia/platform/generation_bulk_consumer_v37/README.md) 记录新 archive
+与原方法边界。发布前仍须以实际集成 commit 完成新门禁；本计划记录不宣称已执行它们。
+
+本增量基于已正常推送的 `b77f9783e0b8c6dfbfda4770347f9082ff5f9f54`，
+保留全部并发计划正文。只刷新已改现存文件在当前 corpus 中的身份，历史资格不重标，
+生产开关、完整错误/中断域、跨目标、26 原包退役和九个全项目门继续按原目标推进。
+
 ## 2026-12-16：V33 本地变更进入实际 M12 与 Node 原生调用
 
 V33 将原公开方法 `bind_job`、`fail` 与 `cancel` 的事务阶段、恢复栅栏、
