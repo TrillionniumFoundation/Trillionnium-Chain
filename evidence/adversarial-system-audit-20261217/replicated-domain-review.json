@@ -1,0 +1,251 @@
+{
+  "schema": "trnm.cell-replicated-domain-conditional-review.v1",
+  "status": "CONDITIONAL_MATHEMATICAL_REFERENCE_VERIFIED",
+  "review_context_chain_head": "587d00b7a926e843288eb5c8b966b72f3d06a3bc",
+  "scope": "Static shard-domain placement theorems and finite exact reference checks. No P2P availability, retention, time-bounded fetch, model execution or production qualification.",
+  "canonical_spec": {
+    "path": "docs/development/specs/pon/CELL_REPLICATED_DOMAIN_BOUND_V1.md",
+    "bytes": 10108,
+    "sha256": "1b2e47825fe53aba4914155b478f2583acb889f5de43df94a98c457fd47a7c1e"
+  },
+  "repository_reference_inputs": [
+    {
+      "path": "scripts/pon_cell_replicated_domain_reference_v1.py",
+      "bytes": 14500,
+      "sha256": "d7479fd9855104222657ec2bfa7ba655042cbb65ac1b3f9fa9f59580c7856df3"
+    },
+    {
+      "path": "config/pon/fixtures/cell-replicated-domain-preregistration-v1.json",
+      "bytes": 6614,
+      "sha256": "a3ffd4c30633da23b1db1cd254476b20042123d34a9eca13186db765b678bc0d"
+    },
+    {
+      "path": "evidence/adversarial-system-audit-20261217/replicated-domain-results.json",
+      "bytes": 119248,
+      "sha256": "7b1d5a8a3c5e2d2ad6bafcfef895eac114e4aa5d62e89e2c03778d25316a8d74"
+    }
+  ],
+  "publication_identity": {
+    "original_source_filename": "replicated_domain_bounds.py",
+    "published_source_path": "scripts/pon_cell_replicated_domain_reference_v1.py",
+    "original_source_bytes_preserved": true,
+    "original_preregistration_and_results_bytes_preserved": true,
+    "original_preregistration_source_file_and_command_are_historical_metadata": true,
+    "original_frozen_source_was_executed": true,
+    "relocated_repository_copy_separately_executed_for_this_record": false
+  },
+  "model": {
+    "parameter_domain": "D,n>=1;1<=k<=n;0<=f<D. One authenticated k-dimensional MDS(n,k) codeword, arbitrary payload and no extra recovery information.",
+    "serving_assumption": "Every nonfailed domain provides all assigned complete correct shards.",
+    "placement_unit": "m=sum_d|R_d|=sum_i|A_i| counts distinct (codeword,shard index,domain) incidences; not unique deduplicated CAS objects or compressed bytes.",
+    "empty_support_extension": "A_i may be empty in primary results. The all-stored subspace is separately counted; only it implies m>=n.",
+    "failure_independence_required_for_worst_case": false,
+    "multi_dependency_copy_is_not_multiple_alternate_copies": true
+  },
+  "theorems": {
+    "pointwise_identity": "|union_(d notin F)R_d|=n-#{i:A_i subseteq F}",
+    "exact_failure_criterion": "max_(|F|=f)#{i:A_i subseteq F}<=n-k; equivalent to all failures of size at most f.",
+    "exact_label_subset_criterion": "Every n-k+1-label subset T has |union_(i in T)A_i|>=f+1.",
+    "survivor_count_necessary_bound": "m>=ceil(D*k/(D-f))",
+    "dual_count_necessary_bound": "m>=ceil(n*(f+1)/(n-k+1))",
+    "all_stored_combined_necessary_bound": "m>=max(n,ceil(D*k/(D-f)),ceil(n*(f+1)/(n-k+1)))",
+    "uniform_size_f_average_loss": "sum_(i:r_i<=f) C(f,r_i)/C(D,r_i), with r_i=0 term1 and r_i>f term0.",
+    "average_and_total_bounds_sufficient": false,
+    "k_equals_n_optimum": "n*(f+1)",
+    "k_equals_1_optimum": "f+1 allowing empty supports;max(n,f+1) requiring all labels stored.",
+    "joint_worst_case": "Per-stripe all-F guarantees compose exactly if every stripe uses the same global domain model and fault budget.",
+    "joint_probability": "Use sum_F pi(F)*product_s I_s(F); shared-domain stripe recovery events are not generally independent."
+  },
+  "exact_examples": [
+    {
+      "D": 3,
+      "n": 3,
+      "k": 3,
+      "f": 1,
+      "survivor_count_bound": 5,
+      "optimal_m": 6
+    },
+    {
+      "D": 3,
+      "n": 6,
+      "k": 4,
+      "f": 2,
+      "survivor_count_bound": 12,
+      "optimal_m": 12,
+      "cyclic_domain_sets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          0,
+          1
+        ]
+      ],
+      "same_degree_counterexample": "All six shard labels only on domains0 and1: m12 and mean loss2, but worst loss6."
+    },
+    {
+      "D": 4,
+      "n": 4,
+      "k": 3,
+      "f": 2,
+      "survivor_count_bound": 6,
+      "dual_count_bound": 6,
+      "optimal_m": 7,
+      "support_witness": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "D": 4,
+      "n": 2,
+      "k": 1,
+      "f": 2,
+      "survivor_count_bound": 2,
+      "dual_count_bound": 3,
+      "optimal_m": 3
+    }
+  ],
+  "primary_execution": {
+    "pre_registered": true,
+    "one_execution": true,
+    "exit_code": 0,
+    "watchdog_seconds": 60,
+    "watchdog_triggered": false,
+    "wall_seconds": 10.992383502,
+    "grid_pairs": 17,
+    "profiles": 118,
+    "labelled_support_placements": 337098,
+    "all_stored_subspace_placements": 174813,
+    "union_containment_fault_checks": 3254476,
+    "average_loss_identity_checks": 1080798,
+    "label_subset_equivalence_checks": 5875202,
+    "counts_overlap_not_independent_test_total": true,
+    "source_and_preregistration_unchanged": true,
+    "full_bundle_receipt": {
+      "path": "storage_research/replicated_domain_bounds_v1/execution_receipt.json",
+      "bytes": 1473,
+      "sha256": "43a56228d9b778c09c76686435edb129cdc2e0cdd02b753d07f56298e0ea087a"
+    },
+    "raw_stdout": {
+      "path": "storage_research/replicated_domain_bounds_v1/stdout.log",
+      "bytes": 1102,
+      "sha256": "6c1c3946cfa88ecb06091e19b3a126dfc8e6079836c45f76f94377402b3559bb"
+    },
+    "raw_stderr": {
+      "path": "storage_research/replicated_domain_bounds_v1/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "independent_execution_and_review": {
+    "implementation_code_not_read_before_other_lane_fixed_output": true,
+    "separate_pre_registration_and_execution": true,
+    "nonempty_labelled_placements": 174812,
+    "profiles": 114,
+    "shared_profiles_compared": 114,
+    "equal_fields": 456,
+    "mismatches": [],
+    "primary_extra_D1_n4_and_empty_supports_not_mixed_into_common_comparison": true,
+    "full_bundle_references": [
+      {
+        "path": "storage_research/replicated_domain_bounds_independent_v1/preregistration.json",
+        "bytes": 8480,
+        "sha256": "71a2de83c197fa293014099de0854988b3a23eea57587f5b137e84f8a082dbad"
+      },
+      {
+        "path": "storage_research/replicated_domain_bounds_independent_v1/independent_reference.py",
+        "bytes": 14399,
+        "sha256": "9ef5238bc57f7aaaf353e0e1c8a1f8af6ae69649397833f2b8cca8e2329b0f9e"
+      },
+      {
+        "path": "storage_research/replicated_domain_bounds_independent_v1/exact_results.json",
+        "bytes": 64664,
+        "sha256": "38c8169d54b733916d1aa73453dd8be5337eb271bab4afef3a8062a2afd7110b"
+      },
+      {
+        "path": "storage_research/replicated_domain_bounds_independent_v1/execution_receipt.json",
+        "bytes": 1490,
+        "sha256": "e44860714cfad62773d5a338c42947c3fcbff5c6cd284278af6aedc1e23a3619"
+      },
+      {
+        "path": "storage_research/replicated_domain_bounds_independent_v1/cross-lane-review.json",
+        "bytes": 94535,
+        "sha256": "5692a25aa5789103a724bb671ce41919665bd1cf2b40fcfe84f6a6a2d3a4e669"
+      },
+      {
+        "path": "storage_research/replicated_domain_bounds_independent_v1/scope-precision-and-proof-review.json",
+        "bytes": 2837,
+        "sha256": "4535b54f2a46291290bef511af7224b0f240a9eaa2f06d39c02ed4f529cc5210"
+      },
+      {
+        "path": "storage_research/replicated_domain_bounds_independent_v1/peer-dual-addendum-review.json",
+        "bytes": 1078,
+        "sha256": "4ee376faf4d047fd0fdf62bcb54075fbfe9a120658937d1e0e0992799a4f921c"
+      },
+      {
+        "path": "storage_research/replicated_domain_bounds_independent_v1/artifact-manifest-v2.json",
+        "bytes": 2241,
+        "sha256": "4341dc55931fadd3658c0513356628cecd0f74c5bdc8dff8d16ec9bfe8eaae69"
+      }
+    ]
+  },
+  "posthoc_analytic_extension": {
+    "dual_count_bound_derived_after_original_runs": true,
+    "new_placement_enumeration": false,
+    "existing_profiles_read": 118,
+    "readback_is_an_independent_third_experiment": false,
+    "full_bundle_output": {
+      "path": "storage_research/replicated_domain_bounds_v1/dual_bound_readback.json",
+      "bytes": 22960,
+      "sha256": "b534269398adb1b382181a4c1e6438bd059fb899248fa368c2767e70b807a45a"
+    }
+  },
+  "canonical_spec_independent_review": {
+    "path": "audit_evidence/replicated_domain_canonical_spec_independent_review_v1.json",
+    "bytes": 3589,
+    "sha256": "a8ab85ea7aaaeba2fd6f0dcdb37d92c65464c67106d268d3a2e70361a7244279"
+  },
+  "storage_bytes_limit": "12 incidences correspond to12B bytes and a4B payload only with equally sized separately materialized complete shards, ignoring padding/header and excluding dedup/compression; no universal physical-byte lower bound is claimed.",
+  "qualification": {
+    "actual_failure_domains_authenticated": false,
+    "real_domain_independence_verified": false,
+    "long_term_retention_verified": false,
+    "deadline_bounded_fetch_verified": false,
+    "native_rs_codec_executed": false,
+    "model_version_install_or_execution_verified": false,
+    "whole_chain_qualified": false,
+    "production_activation": false
+  },
+  "actions": {
+    "native_workloads": 0,
+    "network_requests": 0,
+    "default16_activity": false,
+    "historical_source_or_lower_bound_evidence_rewritten": false,
+    "qualification_flags_promoted": false
+  }
+}
