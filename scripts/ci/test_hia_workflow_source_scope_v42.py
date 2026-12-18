@@ -50,11 +50,11 @@ class CompleteSourceScope(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = current.reviewed_catalog(ROOT)
 
-    def test_all_26_workflows_and_28_jobs_have_complete_current_coverage(self):
+    def test_all_27_workflows_and_29_jobs_have_complete_current_coverage(self):
         observed = current.validate(ROOT)
         self.assertEqual(tuple(observed[key] for key in (
             "historical_workflows", "original_jobs", "current_native_jobs",
-            "current_native_profiles", "separate_current_consumer_contexts")), (26, 28, 24, 23, 31))
+            "current_native_profiles", "separate_current_consumer_contexts")), (27, 29, 25, 24, 31))
         self.assertIs(observed["actual_historical_git_bytes_checked"], False)
         self.assertEqual([(row["workflow"], row["job"], row["current_profile"])
                           for row in observed["original_job_scopes"]], list(current.OBLIGATIONS))
@@ -62,7 +62,7 @@ class CompleteSourceScope(unittest.TestCase):
     def test_archive_bytes_equal_their_actual_fixed_git_source(self):
         observed = current.validate(ROOT, actual_git=True)
         self.assertIs(observed["actual_historical_git_bytes_checked"], True)
-        self.assertEqual(len(observed["original_job_scopes"]), 28)
+        self.assertEqual(len(observed["original_job_scopes"]), 29)
 
     def test_historical_wrappers_are_manual_and_bind_every_genuine_job(self):
         for row in self.catalog["workflows"]:
@@ -132,14 +132,24 @@ class CompleteSourceScope(unittest.TestCase):
                 spec = self.catalog["profiles"][profile]
                 with self.subTest(workflow=row["path"], job=name):
                     before, after = run_steps(body), run_steps(routed[name])
+                    if profile == current.WITNESS_V3_PROFILE:
+                        before = {step.replace("Verify exact V41 graph", "Verify exact V42 graph"): command
+                                  for step, command in before.items()}
                     for step, command in before.items():
-                        expected = re.sub(r"scripts/ci/hia_exact_ci_inputs(?:_v32)?\.py",
+                        pattern = (r"scripts/ci/hia_exact_ci_inputs_v41\.py"
+                                   if profile == current.WITNESS_V3_PROFILE
+                                   else r"scripts/ci/hia_exact_ci_inputs(?:_v32)?\.py")
+                        expected = re.sub(pattern,
                                           "scripts/ci/hia_exact_ci_inputs_v42.py", command)
                         retained = spec["retained_driver"] if name != "complete-release-unsigned-v2" else "scripts/ci/hia_release_unsigned_full_v2.py"
                         expected = expected.replace(retained, spec["current_driver"])
                         expected = expected.replace("scripts/ci/test_hia_current_graph_compat_v37.py --graph-documents", "scripts/ci/test_hia_exact_ci_graph_v42.py")
                         expected = expected.replace("scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py", "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py")
                         expected = expected.replace("scripts/ci/test_hia_release_unsigned_full_v4.py", "scripts/ci/test_hia_release_unsigned_current_v5.py")
+                        if profile == current.WITNESS_V3_PROFILE:
+                            expected = expected.replace("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py")
+                            expected = expected.replace("scripts/ci/test_generation_witness_owned_transport_current_v2.py", "scripts/ci/test_generation_witness_owned_transport_current_v3.py")
+                            expected = expected.replace("TRNM_V41_GRAPH_TEST_BASELINE", "TRNM_V42_GRAPH_TEST_BASELINE")
                         self.assertEqual(after[step], expected)
                     self.assertEqual(set(after) - set(before), {
                         "Admit explicit current and historical source coverage",

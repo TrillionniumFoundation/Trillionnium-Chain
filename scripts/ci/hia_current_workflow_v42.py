@@ -30,6 +30,7 @@ CONTROL_FILES = (
     "test_hia_workflow_source_scope_v42.py",
     "test_hia_current_profiles_v42.py",
     "test_hia_current_execution_scope_v44.py",
+    "test_generation_witness_owned_transport_current_v3.py",
     "test_hia_worker_current_graph_v42.py",
     "test_hia_release_unsigned_current_v5.py",
     "test_hia_original_observer_inputs_current_v42.py",
@@ -210,6 +211,15 @@ def replace_once(text, old, new, reason):
     return text.replace(old, new, 1)
 
 
+WITNESS_V2_WORKFLOW = ".github/workflows/generation-witness-owned-transport-current-v2.yml"
+WITNESS_V3_PROFILE = "generation-witness-owned-transport-current-v3"
+REVIEWED_SCOPES[WITNESS_V2_WORKFLOW] = [
+    "b84fd5dd5900bd563c07e77cd8cc80a9c752bd04",
+    "9d160bae552a27388fe30b8fb1f27f96b1a58ed8", [WITNESS_V3_PROFILE]]
+OBLIGATIONS = (*OBLIGATIONS,
+    (WITNESS_V2_WORKFLOW, "current-owned-typed-witness-v2", WITNESS_V3_PROFILE))
+
+
 def reviewed_catalog(root=ROOT):
     observed = historical.catalog(root)
     expected_paths = list(REVIEWED_SCOPES)
@@ -271,8 +281,10 @@ def current_job(root, catalog, row, name, body):
                         "A retained native job needs its original host")
     # The inputs.v8 reader validates the actual current source and graph. No old
     # metadata, receipt, source snapshot or reader globals are projected.
+    input_pattern = (r"scripts/ci/hia_exact_ci_inputs_v41\.py" if profile == WITNESS_V3_PROFILE
+                     else r"scripts/ci/hia_exact_ci_inputs(?:_v32)?\.py")
     body, changes = re.subn(
-        r"scripts/ci/hia_exact_ci_inputs(?:_v32)?\.py",
+        input_pattern,
         "scripts/ci/hia_exact_ci_inputs_v42.py", body)
     require(changes >= 2, "The original input preparation and failure archive are required")
     retained = spec["retained_driver"]
@@ -293,6 +305,15 @@ def current_job(root, catalog, row, name, body):
     for old, new in replacements.items():
         if old in body:
             body = replace_once(body, old, new, "An original source-control entry is ambiguous")
+    if profile == WITNESS_V3_PROFILE:
+        for old, new in (
+                ("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py"),
+                ("scripts/ci/test_generation_witness_owned_transport_current_v2.py",
+                 "scripts/ci/test_generation_witness_owned_transport_current_v3.py"),
+                ("TRNM_V41_GRAPH_TEST_BASELINE", "TRNM_V42_GRAPH_TEST_BASELINE"),
+                ("Verify exact V41 graph and unchanged original Witness admission controls",
+                 "Verify exact V42 graph and unchanged original Witness admission controls")):
+            body = replace_once(body, old, new, "The separate Witness current source admission changed")
     # Use a complete current producer checkout. Existing donor/reference
     # checkouts remain byte-for-byte identical, including their immutable refs.
     starts = list(re.finditer(r"(?m)^      - name: .+\n", body))
@@ -381,8 +402,8 @@ def current_workflow(root=ROOT):
             coverage.append((row["path"], name, profile))
             if profile != "current-consumers-v42":
                 bodies.append(current_job(root, catalog, row, name, body))
-    require(tuple(coverage) == OBLIGATIONS and len(bodies) == 24,
-            "Every one of the 28 original jobs must retain its explicit current coverage")
+    require(tuple(coverage) == OBLIGATIONS and len(bodies) == 25,
+            "Every one of the 29 original jobs must retain its explicit current coverage")
     header = (
         "name: Current V42 complete retained native profiles\n"
         "# Historical workflow bytes and execution stay in their fixed source domains.\n"
@@ -408,7 +429,7 @@ def current_consumers(root=ROOT):
             "The original complete V42 consumer workflow source changed")
     text = raw.decode()
     # Run the complete route on every current-branch push, including all of the
-    # paths that formerly triggered the 26 separate workflows.
+    # paths that formerly triggered the 27 separate workflows.
     event = re.search(r"(?ms)^on:\n.*?(?=^[A-Za-z_])", text)
     require(event is not None and "    paths:\n" in event[0],
             "Original current consumer trigger scope changed")
@@ -450,8 +471,8 @@ def validate(root=ROOT, *, actual_git=False):
                             "The V2 source scope does not have its original frozen Rust tree")
             scopes.append({"workflow": row["path"], "job": job, **selected,
                            "current_profile": original_profile(row, job)})
-    return {"historical_workflows": 26, "original_jobs": len(scopes),
-            "current_native_jobs": 24, "current_native_profiles": 23,
+    return {"historical_workflows": 27, "original_jobs": len(scopes),
+            "current_native_jobs": 25, "current_native_profiles": 24,
             "separate_current_consumer_contexts": 31,
             "actual_historical_git_bytes_checked": actual_git,
             "original_job_scopes": scopes}

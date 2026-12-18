@@ -150,7 +150,7 @@ socket bind/connect/accept round trip with the original Rust suffix budget.
 
 ## Historical obligations remain separate
 
-The 26 exact workflow copies under
+The 27 exact workflow copies under
 `.github/workflow-history/exact-source-v1/` preserve reviewed historical bytes.
 Their active paths are explicit manual wrappers that execute genuine fixed
 historical sources. The separate

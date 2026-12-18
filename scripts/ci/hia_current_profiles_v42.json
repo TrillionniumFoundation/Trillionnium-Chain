@@ -246,6 +246,15 @@
       "current_profiles": [
         "current-consumers-v42"
       ]
+    },
+    {
+      "path": ".github/workflows/generation-witness-owned-transport-current-v2.yml",
+      "archive": ".github/workflow-history/exact-source-v1/generation-witness-owned-transport-current-v2.yml",
+      "historical_head": "b84fd5dd5900bd563c07e77cd8cc80a9c752bd04",
+      "historical_blob": "9d160bae552a27388fe30b8fb1f27f96b1a58ed8",
+      "current_profiles": [
+        "generation-witness-owned-transport-current-v3"
+      ]
     }
   ],
   "profiles": {
@@ -462,6 +471,23 @@
         "hia/platform/worker_ingress_current_graph_v42/relations.py",
         "hia/platform/worker_ingress_current_graph_v42/worker.py",
         "scripts/ci/test_hia_worker_current_graph_v42.py"
+      ]
+    },
+    "generation-witness-owned-transport-current-v3": {
+      "retained_driver": "scripts/ci/run_generation_witness_owned_transport_current_v2.py",
+      "current_driver": "scripts/ci/run_generation_witness_owned_transport_current_v3.py",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "current_schema": "trnm.generation-witness-owned-transport-current-public-ci.v3",
+      "require_original_native_profile_and_commands": true,
+      "current_control_scripts": [
+        "scripts/ci/test_generation_witness_owned_transport_current_v3.py"
+      ],
+      "extra_source_files": [
+        "scripts/ci/hia_exact_ci_inputs_v41.py",
+        "scripts/ci/hia_current_graph_compat_v41.py",
+        "scripts/ci/hia_exact_ci_graph_v41.py",
+        "scripts/ci/test_hia_exact_ci_graph_v42.py",
+        "scripts/ci/test_hia_exact_ci_inputs_v42.py"
       ]
     }
   }

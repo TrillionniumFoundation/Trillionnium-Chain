@@ -168,6 +168,17 @@ class CompleteAdapterRelations(unittest.TestCase):
                 # source relation, required census and machine-readback controls.
                 right = base
             for function in left:
+                if name == "generation-witness-owned-transport-current-v3" and function == "require_current_profile":
+                    admitted = copy.deepcopy(left[function])
+                    changed = 0
+                    for node in ast.walk(admitted):
+                        if (isinstance(node, ast.Constant) and node.value ==
+                                "Current Witness V2 requires its exact V7/V41 source authority"):
+                            node.value = "Current Witness V3 requires its exact V8/V42 source authority"
+                            changed += 1
+                    self.assertEqual(changed, 1)
+                    self.assertEqual(dump(admitted), dump(right[function]))
+                    continue
                 if function not in ("qualify", "load_current_inputs", "exact_ci_qualification") and not (
                         name == "release-unsigned-current-v5" and function == "main"):
                     with self.subTest(profile=name, function=function):
