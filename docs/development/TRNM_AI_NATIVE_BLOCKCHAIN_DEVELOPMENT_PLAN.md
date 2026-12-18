@@ -1,3 +1,26 @@
+## 2026-12-18 — Settlement dependency source binding V5
+
+The independently selected V5 source map adds the reviewed settlement feature
+from carrier commit `3e92b5f8e2079175a98300bb68c979d094a8ce2d`. Exactly one of
+the 23 listed source identities changes: the Node Cargo manifest gains the
+opt-in settlement dependency. The lockfile and the other 22 identities remain
+byte-identical. V5 retains the same unproved research parameters, open
+obligations and HOLD_NO_GO result.
+
+All five earlier contract files retain their literal byte identities and
+selectors. The V4 positive regression now reads its actual published Node
+manifest from `9677fd9e5ace9b533ae5e026f7563248e0e71157` in a disposable test
+scope and verifies those bytes against Git. V4 still refuses the current
+settlement manifest. V5 checks every earlier contract both before and after
+composition and refuses old-map relabelling, self-repinning and mixed selectors.
+
+The source reader and 90 defensive controls pass; the current repository CI
+commands select V5, with three existing routing and omission controls passing.
+These observations concern the listed research source and CI command contract.
+The complete V42 M12 run still retains its local socket EPERM failure pending
+the isolated ai395 rerun. V43 consumer qualification, all 31 current feature
+contexts and all nine whole-chain retirement gates remain independent work.
+
 ## 2026-12-18 — Original-equivalent read-only payment reobservation
 
 The GR43 coordinator moves the original public reobserve_payment decision into
