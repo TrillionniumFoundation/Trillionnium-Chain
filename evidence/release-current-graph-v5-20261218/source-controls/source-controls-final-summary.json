@@ -1,0 +1,29 @@
+{
+  "scope": "Source-only admission; no current native Release qualification",
+  "seven_files_frozen": true,
+  "source_identities": "source-identities.json",
+  "new_namespace_controls": {
+    "tests": 10,
+    "status": "PASS",
+    "raw": "initial-controls"
+  },
+  "original_v41_document_controls": {
+    "tests": 65,
+    "status": "PASS",
+    "head": "8eafe632e77abc78cd74b3a7b92bc56de27a3c82",
+    "raw": "original-v41-documents"
+  },
+  "original_v4_controls": {
+    "historical_head": "61e9e73113653c23fc53e6dba5e8bd68a1a08577",
+    "four_complete_sources_match_current_pins": true,
+    "full_original_control_suite_executed": false,
+    "configured_in_new_workflow": true
+  },
+  "yaml_parse": "PASS",
+  "workflow_steps": 11,
+  "markdown_links": 3,
+  "whitespace": "PASS",
+  "native_release_qualified": false,
+  "m12_node_feature_matrix_qualified": false,
+  "whole_chain_qualified": false
+}
