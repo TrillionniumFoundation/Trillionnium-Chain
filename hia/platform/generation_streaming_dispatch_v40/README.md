@@ -55,6 +55,14 @@ independently reads the raw object, normalized member and final ELF, and execute
 including all journal rows, callback order, errors and COMMIT observations.
 No changed native binary is executed by the readback controls.
 
+The qualifier captures the actually imported repository observer and readback
+modules, including transitive imports, and their semantic JSON inputs. It checks
+their canonical source paths and unchanged identities before observation and at
+completion. A successful fresh report sets
+`observer_and_readback_inputs_captured` and records `observation_input_sha256`.
+Earlier reports remain scoped to their original captured input maps; this added
+claim requires a fresh execution on the source snapshot that includes the check.
+
 The Rust tests separately compare the feature-selected public method with the
 retained original Rust method, including callback object identity, journal
 state, storage failures and recovery checkpoints. Node's existing trusted

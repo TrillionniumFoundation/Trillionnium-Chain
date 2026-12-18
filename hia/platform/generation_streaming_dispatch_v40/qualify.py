@@ -18,9 +18,62 @@ from hia.platform.generation_optimized_native_mutation_v31.elf_exports import pu
 from hia.platform.generation_witness_constructor_v17 import link_readback
 
 
+OBSERVATION_DATA = (
+    "hia/platform/generation_streaming_prepare_v32/error-abi.json",
+    "hia/platform/generation_streaming_prepare_v32/dispatch-errors.json",
+    "hia/toolchain.lock.json",
+)
+
+
 def identity(path):
     raw = build_static.ordinary(path)
     return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def imported_sources():
+    """Bind the actually loaded repository observer/readback import closure."""
+    captured = {}
+    for name, module in tuple(sys.modules.items()):
+        if name != "hia" and not name.startswith("hia."):
+            continue
+        location = ROOT.joinpath(*name.split("."))
+        package_paths = getattr(module, "__path__", None)
+        if package_paths is not None:
+            paths = list(package_paths)
+            if not paths or any(Path(path) != location for path in paths):
+                raise ValueError("An imported HIA package has a foreign namespace: " + name)
+            if location.resolve(strict=True) != location or not location.is_dir():
+                raise ValueError("An imported HIA package is noncanonical: " + name)
+        source = getattr(module, "__file__", None)
+        if source is None:
+            if package_paths is None:
+                raise ValueError("An imported HIA module has no source: " + name)
+            continue
+        expected = location / "__init__.py" if package_paths is not None else location.with_suffix(".py")
+        if Path(source) != expected:
+            raise ValueError("An imported HIA source belongs to another producer: " + name)
+        captured[expected] = identity(expected)
+    return captured
+
+
+def observation_inputs():
+    captured = imported_sources()
+    for relative in OBSERVATION_DATA:
+        path = ROOT / relative
+        captured[path] = identity(path)
+    return captured
+
+
+def verify_inputs(captured):
+    observed = observation_inputs()
+    for path, current in observed.items():
+        if path not in captured:
+            raise ValueError("An executed HIA observer/readback input was not captured: " + str(path))
+        if captured[path] != current:
+            raise ValueError("An executed HIA observer/readback input changed: " + str(path))
+    if any(identity(path) != value for path, value in captured.items()):
+        raise ValueError("A qualified source changed during execution")
+    return observed
 
 
 def bridge(directory, role, entry, archive):
@@ -53,6 +106,7 @@ def qualify(output, compiler, compiler_sha256):
     output.mkdir(parents=True)
     result = {"schema": "trnm.generation-streaming-dispatch-qualification.v40",
               "status": "RUNNING", "producer_native_execution_qualified": False,
+              "observer_and_readback_inputs_captured": False, "source_interval_unchanged": False,
               "original_rust_compared": False, "node_consumer_qualified": False,
               "whole_chain_native": False, "production_activation": False, "backends": {}}
     captured = {HERE / name: identity(HERE / name) for name in (
@@ -66,6 +120,7 @@ def qualify(output, compiler, compiler_sha256):
     ):
         path = ROOT / relative
         captured[path] = identity(path)
+    captured.update(observation_inputs())
     actual = {}
     try:
         for backend in ("direct", "selfhost"):
@@ -85,6 +140,7 @@ def qualify(output, compiler, compiler_sha256):
                     if path in captured and captured[path] != current:
                         raise ValueError("A source changed between native emissions")
                     captured[path] = current
+            verify_inputs(captured)
             inspected = {
                 "dispatch": object_readback(dispatch, "dispatch", build_static.PUBLIC,
                     emitted["compiler_receipt"], dispatch / "libtrnm_generation_dispatch_v40.a"),
@@ -110,11 +166,13 @@ def qualify(output, compiler, compiler_sha256):
                 "cases": len(observation["cases"]), "native_calls": observation["native_calls"]}
         if actual["direct"] != actual["selfhost"] or len(actual["direct"]["cases"]) != 40:
             raise ValueError("Complete declared Direct/Selfhost observations differ")
-        if any(identity(path) != value for path, value in captured.items()):
-            raise ValueError("A qualified source changed during execution")
+        observed = verify_inputs(captured)
         result.update(status="ACTUAL_NATIVE_DISPATCH_AND_MACHINE_READBACK_PASS",
                       producer_native_execution_qualified=True,
+                      observer_and_readback_inputs_captured=True,
                       source_interval_unchanged=True,
+                      observation_input_sha256={p.relative_to(ROOT).as_posix(): value
+                                                for p, value in observed.items()},
                       source_sha256={p.relative_to(ROOT).as_posix(): value for p, value in captured.items()})
     except BaseException as error:
         result.update(status="FAIL", failure=repr(error))
