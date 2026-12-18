@@ -30,6 +30,8 @@ mod native_local_v33;
 mod native_payment_v41;
 #[cfg(feature = "hia-generation-prepare-native")]
 mod native_prepare_v32;
+#[cfg(feature = "hia-generation-payment-native")]
+mod native_reobserve_v43;
 #[cfg(feature = "hia-generation-settlement-native")]
 mod native_settlement_v42;
 #[cfg(feature = "hia-generation-verify-native")]
@@ -1214,6 +1216,21 @@ impl NativeGenerationStoreV2 {
         })
     }
     pub fn reobserve_payment(
+        &self,
+        owner: &mut impl NativeFundingOwnerV1,
+        id: Hash,
+    ) -> Result<NativePaymentObservationV1> {
+        #[cfg(feature = "hia-generation-payment-native")]
+        {
+            self.reobserve_payment_native_v43(owner, id)
+        }
+        #[cfg(not(feature = "hia-generation-payment-native"))]
+        {
+            self.reobserve_payment_original_v2(owner, id)
+        }
+    }
+    #[cfg(any(test, not(feature = "hia-generation-payment-native")))]
+    fn reobserve_payment_original_v2(
         &self,
         owner: &mut impl NativeFundingOwnerV1,
         id: Hash,
