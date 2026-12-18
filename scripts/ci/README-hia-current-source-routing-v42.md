@@ -61,6 +61,16 @@ sources before preparation and after execution. The end check requires the
 same actual Git head, tree, source bytes, file modes and Python executable.
 These source receipts always leave native qualification flags false.
 
+Runner-dependent evidence paths are assigned by the first independent `run`
+step after runner allocation. The step writes `HISTORICAL_SCOPE` or `EVIDENCE`
+to `$GITHUB_ENV` using `$RUNNER_TEMP`; subsequent source guards and artifact
+steps use that value. Every generated active workflow rejects unavailable
+job-level environment contexts before exact source admission, following the
+[GitHub context availability table](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability).
+The controls also execute both setup scripts with a space-containing temporary
+path and require the exact resulting environment records. Historical archive
+bytes and original native commands remain unchanged.
+
 ## Complete original-job coverage
 
 The machine-readable catalog is

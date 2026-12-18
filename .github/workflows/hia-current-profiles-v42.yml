@@ -22,8 +22,12 @@ jobs:
     env:
       EXPECTED_HEAD: ${{ github.sha }}
       PYTHONDONTWRITEBYTECODE: "1"
-      EVIDENCE: ${{ runner.temp }}/current-v42-source-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
+      - name: Bind current source evidence after runner allocation
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          printf 'EVIDENCE=%s/current-v42-source-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - name: Checkout the complete current source and genuine historical objects
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

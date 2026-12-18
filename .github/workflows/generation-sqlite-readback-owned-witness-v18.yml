@@ -20,9 +20,13 @@ jobs:
     env:
       EXPECTED_HEAD: a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c
       ROUTING_HEAD: ${{ github.sha }}
-      HISTORICAL_SCOPE: ${{ runner.temp }}/historical-scope-${{ github.run_id }}-${{ github.run_attempt }}-normal-generation-owned-readback-v18
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Bind historical scope after runner allocation
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          printf 'HISTORICAL_SCOPE=%s/historical-scope-%s-%s-normal-generation-owned-readback-v18\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - name: Checkout the triggering routing authority
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

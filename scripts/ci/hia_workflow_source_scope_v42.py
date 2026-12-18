@@ -87,6 +87,44 @@ def jobs(raw):
     return header + "\n", result
 
 
+def validate_job_env_contexts(raw):
+    """Check the job env scope before a generated workflow reaches Actions.
+
+    Runner, step and env contexts are available only after job allocation. The
+    allowlist follows GitHub's jobs.<job_id>.env context table; step mappings
+    and run scripts deliberately stay outside this job-level check.
+    """
+    allowed = {"github", "needs", "strategy", "matrix", "vars", "secrets", "inputs"}
+    restricted_functions = {"always", "cancelled", "success", "failure", "hashfiles"}
+    checked = 0
+    for name, body in jobs(raw)[1].items():
+        mappings = list(re.finditer(r"(?m)^    env:[^\n]*\n", body))
+        require(len(mappings) <= 1, "Repeated job-level env mapping: " + name)
+        for mapping in mappings:
+            following = re.search(r"(?m)^    \S", body[mapping.end():])
+            end = mapping.end() + following.start() if following else len(body)
+            block = body[mapping.start():end]
+            expressions = list(re.finditer(r"\$\{\{(.*?)\}\}", block, re.S))
+            require(len(expressions) == block.count("${{"),
+                    "Unclosed job-level env expression: " + name)
+            for expression in expressions:
+                # Single-quoted expression literals may contain apparent
+                # context names. Doubled apostrophes escape an apostrophe.
+                value = re.sub(r"'(?:[^']|'')*'", "''", expression[1])
+                for token in re.finditer(r"(?<![A-Za-z0-9_-])([A-Za-z_][A-Za-z0-9_-]*)", value):
+                    if value[:token.start()].rstrip().endswith("."):
+                        continue
+                    word = token[1].lower()
+                    if value[token.end():].lstrip().startswith("("):
+                        require(word not in restricted_functions,
+                                "Unavailable job-level env function: " + name + ": " + token[1])
+                    else:
+                        require(word in allowed or word in {"true", "false", "null"},
+                                "Unavailable job-level env context: " + name + ": " + token[1])
+            checked += 1
+    return checked
+
+
 def job_scope(root, row, name, original):
     """The V2 job needs its actual original Rust tree, unlike the later Worker."""
     overrides = row.get("historical_job_scopes", {})
@@ -152,8 +190,13 @@ def historical_workflow(raw, row, root=ROOT):
         expected = "      EXPECTED_HEAD: ${{ github.sha }}\n"
         require(body.count(expected) == 1, "Each historical job must bind one exact source head")
         body = body.replace(expected, "      EXPECTED_HEAD: " + scope["historical_head"] + "\n"
-            + "      ROUTING_HEAD: ${{ github.sha }}\n"
-            + "      HISTORICAL_SCOPE: ${{ runner.temp }}/historical-scope-${{ github.run_id }}-${{ github.run_attempt }}-" + name + "\n")
+            + "      ROUTING_HEAD: ${{ github.sha }}\n")
+        runtime = ("      - name: Bind historical scope after runner allocation\n"
+            + "        working-directory: ${{ github.workspace }}\n"
+            + "        run: |\n"
+            + "          set -euo pipefail\n"
+            + "          printf 'HISTORICAL_SCOPE=%s/historical-scope-%s-%s-" + name
+            + "\\n' \"$RUNNER_TEMP\" \"$GITHUB_RUN_ID\" \"$GITHUB_RUN_ATTEMPT\" >> \"$GITHUB_ENV\"\n")
         checkout = ("      - name: Checkout the triggering routing authority\n"
             + "        uses: " + CHECKOUT + "\n"
             + "        with:\n"
@@ -168,7 +211,7 @@ def historical_workflow(raw, row, root=ROOT):
             + "            /scripts/ci/hia_current_profiles_v42.json\n"
             + "            /scripts/ci/hia_workflow_source_scope_v42.py\n")
         require(body.count("    steps:\n") == 1, "A historical job needs its original steps")
-        body = body.replace("    steps:\n", "    steps:\n" + checkout, 1)
+        body = body.replace("    steps:\n", "    steps:\n" + runtime + checkout, 1)
         # The V41 join job does not prepare inputs; it still checks the same
         # genuine historical source before replaying any downloaded evidence.
         prepare = re.search(r"(?m)^      - name: (?:Prepare|Join|Independently).+\n", body)
@@ -194,7 +237,9 @@ def historical_workflow(raw, row, root=ROOT):
             + "          if-no-files-found: error\n"
             + "          retention-days: 14\n")
         selected.append(body)
-    return (header + "jobs:\n" + "".join(selected)).encode("utf-8")
+    rendered = (header + "jobs:\n" + "".join(selected)).encode("utf-8")
+    validate_job_env_contexts(rendered)
+    return rendered
 
 
 def git(root, *args):
