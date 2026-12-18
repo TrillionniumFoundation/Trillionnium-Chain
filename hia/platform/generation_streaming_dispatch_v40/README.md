@@ -101,3 +101,14 @@ ELFs, native archives and outputs, compiler dep-info, build-script logs and raw
 command evidence before removing only that context's rebuildable Cargo target.
 An incomplete context keeps its target and failure evidence. Python admission
 controls alone do not set any native execution qualification flag.
+
+The current route's libtest reader keeps the outer named registry separate from
+inherited child-process output. An interrupted test line can receive a detached
+status only while it is the unique pending named test; child failures, missing
+named results and ambiguous statuses are refused. The original failed ai395
+stdout is retained as a refusal fixture and is not relabelled as a passing run.
+Before Cargo execution, every context checks its actual temporary path against
+the retained Unix-socket suffix and performs a real bind/connect/accept round
+trip. The workflow uses a short `/tmp/gc40-.../current` evidence path; all test
+temporary files and both successful and failed observations remain inside the
+evidence tree.

@@ -7,6 +7,8 @@ on:
       - .github/workflows/generation-current-consumers-v40.yml
       - scripts/ci/run_generation_current_consumers_v40.py
       - scripts/ci/test_hia_generation_current_consumers_v40.py
+      - scripts/ci/test_hia_generation_current_observation_v40.py
+      - scripts/ci/fixtures/generation-current-consumers-v40/**
       - scripts/ci/run_generation_dispatch_consumer_v40.py
       - scripts/ci/test_hia_generation_dispatch_consumer_v40.py
       - scripts/ci/test_hia_dispatch_qualification_inputs_v40.py
@@ -50,10 +52,10 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf 'EVIDENCE=%s/generation-current-consumers-v40-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'EVIDENCE=/tmp/gc40-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
             printf 'INPUT_RUNTIME=%s/generation-current-consumers-v40-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           } >> "$GITHUB_ENV"
-          evidence="$RUNNER_TEMP/generation-current-consumers-v40-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          evidence="/tmp/gc40-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           mkdir -m 700 "$evidence"
           printf '%s\n' "exact_head=$EXPECTED_HEAD" "run_id=$GITHUB_RUN_ID" "run_attempt=$GITHUB_RUN_ATTEMPT" > "$evidence/trigger.txt"
       - name: Checkout exact current native producer source scope
@@ -123,7 +125,7 @@ jobs:
           set -euo pipefail
           python3 -B scripts/ci/run_generation_current_consumers_v40.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
-            --output "$EVIDENCE/current-generation-consumers"
+            --output "$EVIDENCE/current"
       - name: Package every retained success and failure observation
         if: always()
         working-directory: ${{ github.workspace }}

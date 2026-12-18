@@ -16,6 +16,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import socket
 import sys
 import traceback
 
@@ -147,6 +148,165 @@ def cargo_arguments(env, operation, mode, kind=None):
                    ["--all-targets", "--", "-D", "warnings"])
 
 
+def complete_execution(raw, expected, ignored, previous=None):
+    """Read named outer results without counting nested libtest output twice.
+
+Single-threaded libtest prints an outer test's name before entering that test.
+Inherited child stdout can interrupt that line. A detached status may finish
+only one explicitly pending name; an unnamed or ambiguous status is refused.
+Header-only children killed by an outer process-death test contribute no test
+results. Completed child runs must supply their own named results and summary.
+"""
+    inputs.require(isinstance(raw, bytes) and isinstance(expected, list)
+                   and expected == sorted(set(expected)) and expected
+                   and isinstance(ignored, list) and ignored == sorted(set(ignored))
+                   and set(ignored) <= set(expected), "Invalid complete test registry")
+    frames, outer, finished = [], None, False
+
+    def empty_children(parent):
+        for child in frames[parent + 1:]:
+            inputs.require(child["count"] == 1 and not child["rows"] and child["pending"] is None,
+                           "An unfinished nested libtest has a partial or ambiguous result")
+        del frames[parent + 1:]
+
+    def result(frame, name, status):
+        inputs.require(name in expected and name not in frame["rows"],
+                       "An actual libtest name is unregistered or repeated")
+        allowed = status == "ok" or status == "ignored" or status.startswith("ignored, ")
+        inputs.require(allowed, "An outer or nested library test failed or has an unsupported status")
+        if frame is outer:
+            inputs.require((status == "ok") == (name not in ignored),
+                           "A library test failed or acquired an unlisted ignore")
+        frame["rows"][name] = status
+        inputs.require(len(frame["rows"]) <= frame["count"], "A libtest frame has more named results than declared")
+
+    for line in raw.decode("utf-8").splitlines():
+        if not line:
+            continue
+        inputs.require(not finished, "Unexpected output after the outer libtest summary")
+        header = re.fullmatch(r"running (\d+) tests?", line)
+        if header:
+            count = int(header[1])
+            if outer is None:
+                inputs.require(count == len(expected), "Outer libtest count differs from its actual registry")
+                outer = {"count": count, "rows": {}, "pending": None}
+                frames.append(outer)
+            else:
+                pending = [index for index, frame in enumerate(frames) if frame["pending"] is not None]
+                inputs.require(pending, "Nested libtest has no interrupted named parent test")
+                empty_children(pending[-1])
+                frames.append({"count": count, "rows": {}, "pending": None})
+            continue
+        inputs.require(outer is not None and frames, "Libtest output has no outer registry header")
+        named = re.fullmatch(r"test ([A-Za-z_][A-Za-z0-9_:]*) \.\.\. (.*)", line)
+        if named:
+            frame = frames[-1]
+            inputs.require(frame["pending"] is None, "Overlapping libtest names have ambiguous completion")
+            name, status = named.groups()
+            inputs.require(name in expected and name not in frame["rows"],
+                           "An actual libtest name is unregistered or repeated")
+            if status:
+                result(frame, name, status)
+            else:
+                frame["pending"] = name
+            continue
+        if line == "ok" or line == "FAILED" or line == "ignored" or line.startswith("ignored, "):
+            pending = [(index, frame) for index, frame in enumerate(frames) if frame["pending"] is not None]
+            inputs.require(len(pending) == 1, "A detached libtest status has no unique named owner")
+            index, frame = pending[0]
+            empty_children(index)
+            result(frame, frame["pending"], line)
+            frame["pending"] = None
+            continue
+        summary = re.fullmatch(r"test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored; "
+                               r"(\d+) measured; (\d+) filtered out; finished in .+", line)
+        if summary:
+            state, passed, failed, ignored_count, measured, filtered = summary.groups()
+            passed, failed, ignored_count, measured, filtered = map(int,
+                (passed, failed, ignored_count, measured, filtered))
+            frame = frames[-1]
+            inputs.require(state == "ok" and failed == measured == 0 and frame["pending"] is None,
+                           "An outer or nested libtest did not finish successfully")
+            exact((len(frame["rows"]), sum(value == "ok" for value in frame["rows"].values()),
+                   sum(value == "ignored" or value.startswith("ignored, ") for value in frame["rows"].values())),
+                  (frame["count"], passed, ignored_count), "Libtest summary lacks its complete named result roster")
+            inputs.require(passed + ignored_count == frame["count"], "Libtest summary counts differ from its header")
+            if frame is outer:
+                exact(sorted(frame["rows"]), expected, "A complete retained library test disappeared or was not observed")
+                inputs.require(filtered == 0 and ignored_count == len(ignored),
+                               "Full library execution did not finish with zero filtered tests")
+                finished = True
+            else:
+                inputs.require(passed + ignored_count + filtered == len(expected),
+                               "A nested libtest does not belong to the actual executable registry")
+                frames.pop()
+            continue
+        inputs.require(not line.startswith(("running ", "test ", "failures:"))
+                       and any(frame["pending"] is not None for frame in frames),
+                       "Unframed or malformed libtest output")
+    inputs.require(finished and outer is not None and frames == [outer],
+                   "Complete outer libtest execution or its summary is missing")
+    ignored_statuses = {name: outer["rows"][name] for name in ignored}
+    if previous is not None:
+        exact(ignored_statuses, previous, "A retained ignored test or its reason changed")
+    return {"registered": len(expected), "passed": len(expected) - len(ignored),
+            "failed": 0, "ignored": len(ignored), "filtered": 0,
+            "tests": [name for name in expected if name not in ignored],
+            "preexisting_current_ignored": ignored_statuses, "ignored_tests_qualified": False}
+
+
+def temporary_path_scope(temporary):
+    temporary = Path(temporary)
+    inputs.require(temporary.is_absolute() and temporary.resolve(strict=True) == temporary
+                   and temporary.is_dir() and not temporary.is_symlink(), "TMPDIR must be a canonical actual directory")
+    # The retained Rust tempfile default uses .tmp + six random characters.
+    # Its longest native-store socket sidecar is native.sqlite-journal.
+    probe = temporary / ".tmp000000/native.sqlite-journal"
+    extent = len(os.fsencode(probe))
+    inputs.require(extent <= 107,
+                   "TMPDIR exceeds the Linux Unix-socket path budget; use a fresh shorter evidence/output path")
+    return {"tmpdir": str(temporary), "tmpdir_bytes": len(os.fsencode(temporary)),
+            "actual_probe": str(probe), "socket_path_bytes": extent, "maximum_socket_path_bytes": 107}
+
+
+def temporary_preflight(context, temporary):
+    report = {"schema": "trnm.current-generation-temporary-path-preflight.v40", "status": "FAIL",
+              "tmpdir": str(temporary), "bind_connect_accept_roundtrip": False}
+    directory = probe = None
+    created = False
+    try:
+        report.update(temporary_path_scope(temporary))
+        probe = Path(report["actual_probe"])
+        directory = probe.parent
+        directory.mkdir(mode=0o700)
+        created = True
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server, socket.socket(
+                socket.AF_UNIX, socket.SOCK_STREAM) as client:
+            server.settimeout(2)
+            client.settimeout(2)
+            server.bind(os.fsencode(probe))
+            server.listen(1)
+            client.connect(os.fsencode(probe))
+            connection, _ = server.accept()
+            with connection:
+                connection.settimeout(2)
+                client.sendall(b"V")
+                inputs.require(connection.recv(1) == b"V", "Actual Unix-socket preflight request differs")
+                connection.sendall(b"4")
+                inputs.require(client.recv(1) == b"4", "Actual Unix-socket preflight response differs")
+        report.update(status="PASS", bind_connect_accept_roundtrip=True)
+    except BaseException as error:
+        report["failure"] = repr(error)
+        raise
+    finally:
+        if created and probe.is_socket():
+            probe.unlink()
+        if created and directory.is_dir() and not any(directory.iterdir()):
+            directory.rmdir()
+        inputs.save(context / "temporary-path-preflight.json", report)
+    return report
+
+
 def library_suite(context, kind, mode, env, baseline, required):
     package = PACKAGES[kind]
     compiled = inputs.run(context, kind + "-build", cargo_arguments(env, "test", mode, kind),
@@ -190,7 +350,7 @@ def library_suite(context, kind, mode, env, baseline, required):
     executed = inputs.run(context, kind + "-execute",
         [executable, "--test-threads=1", "--format", "pretty"], cwd=cwd, env=env, timeout=2400, check=False)
     inputs.require(executed.returncode == 0, "Actual complete library suite failed: " + kind)
-    observation = dispatch.complete_execution(executed.stdout, names, ignored,
+    observation = complete_execution(executed.stdout, names, ignored,
         baseline["executed"]["preexisting_current_ignored"] if baseline else None)
     exact(ordinary(executable), identity, "Actual test image changed during execution")
     return {"executable": str(executable), "identity": identity, "features": artifact["features"],
@@ -397,6 +557,8 @@ def complete_contexts(contexts):
         inputs.require(row["status"] == "PASS" and row["backend"] == backend and row["mode"] == mode
                        and row["fresh_target"] is True and row["source_interval_unchanged"] is True
                        and set(row["suites"]) == set(PACKAGES)
+                       and row["temporary_preflight"]["status"] == "PASS"
+                       and row["temporary_preflight"]["bind_connect_accept_roundtrip"] is True
                        and row["retained_target"]["rebuildable_target_removed"] is True,
                        "A complete current consumer context has not passed")
         exact(sorted(row["coordinator_readback"]), sorted(selected(mode)), "A selected coordinator readback is missing")
@@ -492,6 +654,7 @@ def qualify(input_receipt, expected_head, output):
         cargo = Path(env["TRNM_HIA_RUSTC"]).with_name("cargo")
         inputs.run(output, "format", [cargo, "fmt", "--all", "--check"], cwd=ROOT / "trillionnium", env=env, timeout=180)
         for label, script in (("current-consumer-controls", "test_hia_generation_current_consumers_v40.py"),
+                              ("current-observation-controls", "test_hia_generation_current_observation_v40.py"),
                               ("dispatch-consumer-controls", "test_hia_generation_dispatch_consumer_v40.py"),
                               ("observer-input-controls", "test_hia_dispatch_qualification_inputs_v40.py"),
                               ("registry-source-controls", "test_hia_registry_source_snapshot.py")):
@@ -549,6 +712,7 @@ def qualify(input_receipt, expected_head, output):
             scope = {key: runtime[key] for key in keys if key in runtime}
             scope["build_only_environment"] = {"LD_LIBRARY_PATH": shared.cargo_environment(runtime)["LD_LIBRARY_PATH"]}
             inputs.save(context / "environment.json", scope)
+            row["temporary_preflight"] = temporary_preflight(context, temporary)
             inputs.run(context, "complete-consumer-strict-clippy", cargo_arguments(runtime, "clippy", mode),
                        cwd=ROOT / "trillionnium", env=shared.cargo_environment(runtime), timeout=2400)
             for kind in PACKAGES:

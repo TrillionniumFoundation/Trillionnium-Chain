@@ -41,6 +41,7 @@ def synthetic_contexts():
         suites = {kind: {"registry": names.copy(), "executed": copy.deepcopy(observed)} for kind in runner.PACKAGES}
         contexts[name] = {"status": "PASS", "backend": backend, "mode": mode, "fresh_target": True,
             "source_interval_unchanged": True, "suites": suites,
+            "temporary_preflight": {"status": "PASS", "bind_connect_accept_roundtrip": True},
             "retained_target": {"rebuildable_target_removed": True},
             "coordinator_readback": {role: [{"actual_executed_library_readback": {
                 kind: {"synthetic_admission_record": True} for kind in runner.PACKAGES}}]
@@ -186,6 +187,13 @@ class CompleteCurrentRegistries(unittest.TestCase):
             contexts = synthetic_contexts()
             contexts["direct-verify-dispatch"]["coordinator_readback"]["verify"] = records
             with self.subTest(records=records), self.assertRaisesRegex(ValueError, "ELF readback"):
+                runner.complete_contexts(contexts)
+
+    def test_missing_actual_socket_preflight_cannot_complete_a_context(self):
+        for key, value in (("status", "FAIL"), ("bind_connect_accept_roundtrip", False)):
+            contexts = synthetic_contexts()
+            contexts["current-default"]["temporary_preflight"][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "has not passed"):
                 runner.complete_contexts(contexts)
 
     def test_failed_filtered_or_ignored_execution_cannot_complete_a_context(self):
