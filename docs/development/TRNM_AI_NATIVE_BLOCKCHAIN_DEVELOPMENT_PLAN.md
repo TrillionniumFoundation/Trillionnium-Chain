@@ -1,3 +1,69 @@
+## 2026-12-18 — Recovered V41 native payment and current consumer coverage
+
+The executor replacement removed the prior local checkout and raw validation
+outputs. The verified a40 Git bundle recovered exactly the a40 source tree;
+missing earlier raw outputs are not reassigned to this checkout. V41 and the
+V40 observer-input capture fix are reconstructed source with fresh checks.
+A saved recovery checkpoint retains the exact a40 bundle and available original
+host receipts. The unpublished bd38343b61 and 3eb68c00bf objects are not claimed
+to have been published or recovered.
+
+The distinct GP41 component implements the original public record_payment
+method in 105 HIA functions. It preserves owner-free payment replay,
+settlement-before-owner refusal, the exact 137-byte owner query, 354-byte Payment
+event, original anchor/fence/binding precedence, complete journal and state replay,
+recovery-fence identity, compare-and-swap and first-COMMIT observation. The
+unchanged V34 fold admits the original Payment event. Payment recording adds
+no clock or preparation-deadline predicate.
+
+Fresh Direct and pinned Selfhost qualifications each execute 40 scenarios and
+13,112 native calls, including the 181-record bank crossing. Complete results
+agree. Independent raw-object, archive and actual final ELF readback, inert
+byte-corruption refusal and unchanged 71 captured source inputs pass on the
+reconstructed source. The 20 actual observer/readback/data inputs are captured.
+Full database metadata and journal bytes are compared; recovery tests use the
+same valid but stale fence as the original public API.
+
+A separately compiled external observer calls the actual original public Rust
+method at a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c. All 40 actual original results,
+owner query/call counts, typed reasons and complete persistent metadata/journal
+match both HIA backends. Actual dep-info binds 20 original Git source files;
+60 registry packages were compiled from 76 resolved original-lock packages.
+Every extracted file is compared directly with its immutable locked crate.
+The first attempt stopped on a missing Cargo-generated checksum file; the
+replacement checks actual archive contents. An initial Clippy launch selected
+a rustup shim incorrectly; the direct pinned Clippy driver passes. Both failures
+are retained. Independent review added capture of the generated caller source,
+manifest and lockfile plus their actual dep-info. The fresh complete third run
+passes the original build, all 40 actual public-method observations, caller/
+original/registry intervals and strict Clippy. Both native backends again match
+that strengthened reference, including the complete metadata and journal.
+
+The additive roster contains 558 kernels, 232 foundations and 1,090 HIA sources.
+All 26 original packages remain present; zero have retirement acceptance and
+all nine global gates remain OPEN. V41 has no current M12/Node payment carrier
+or default activation. Settlement preparation, payment reobservation, full
+current consumer execution, cross-target and performance acceptance remain open.
+
+The restored V40 capture and additive seven-context current route have 147
+exact-commit controls passing. The route covers current default and Direct/
+Selfhost verify, dispatch and combined contexts, retaining complete unfiltered
+original library suites, original profiles, all ignored declarations, strict
+Clippy, source/registry intervals and independent archive/ELF readback.
+Historical V39 readers, workflows and gate claims keep their original bytes.
+Seven actual consumer executions remain separate from these control tests.
+
+On ai395, fresh exact-a40 default M12+Node all-targets strict Clippy passes.
+The first complete M12 run retains 135 passes, one failure and one ignored test;
+the failure is an overlong Unix socket path under the selected evidence root.
+The same source/profile under a shorter root passes 136 tests with the same
+one ignored declaration and zero filtered tests. The old reader still rejects
+the interrupted process-death result line; its failed receipt remains unchanged.
+The new current route separately parses the outer and nested libtest frames,
+requires an unambiguous named parent, preserves ignored declarations, rejects
+the original failed log, and preflights the actual Unix socket path and roundtrip.
+Its actual seven-context consumer execution remains a separate gate.
+
 ## 2026-12-18 — V40 HIA BEGIN dispatch and explicit target diagnostics
 
 The new streaming dispatch V40 component moves the original M12 generation
