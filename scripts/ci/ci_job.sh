@@ -88,8 +88,8 @@ case "${1:?required job}" in
     python3 formal/pon-nakamoto-v1/lifecycle_query_tests.py -v
     python3 formal/pon-nakamoto-v1/finite_joint_state_tests.py -v
     python3 formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py -v
-    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --current-source-v3 --check
-    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py --current-source-v3
+    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --current-source-v4 --check
+    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py --current-source-v4
     python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py
     python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py
     python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v

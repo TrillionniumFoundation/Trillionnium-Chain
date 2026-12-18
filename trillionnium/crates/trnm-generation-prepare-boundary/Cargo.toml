@@ -14,6 +14,7 @@ local-mutation = ["native"]
 checked-bulk-fold = ["native"]
 verify = ["native", "checked-bulk-fold"]
 dispatch = ["native", "checked-bulk-fold"]
+payment = ["native", "checked-bulk-fold"]
 
 [package.metadata.trnm]
 module = "M12"

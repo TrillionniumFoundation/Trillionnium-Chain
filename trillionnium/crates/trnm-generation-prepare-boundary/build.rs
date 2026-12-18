@@ -9,6 +9,8 @@ mod build_bulk_v37;
 mod build_dispatch_v40;
 #[cfg(feature = "local-mutation")]
 mod build_local_v33;
+#[cfg(feature = "payment")]
+mod build_payment_v41;
 #[cfg(feature = "verify")]
 mod build_verify_v39;
 
@@ -66,6 +68,8 @@ fn main() {
     build_verify_v39::build(root, &output);
     #[cfg(feature = "dispatch")]
     build_dispatch_v40::build(root, &output);
+    #[cfg(feature = "payment")]
+    build_payment_v41::build(root, &output);
     println!("cargo:rustc-link-lib=c");
     println!("cargo:rerun-if-changed={}", root.join("hia").display());
     for name in [

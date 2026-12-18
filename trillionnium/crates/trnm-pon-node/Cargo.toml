@@ -24,6 +24,7 @@ hia-generation-checked-bulk-fold-native = ["hia-generation-prepare-native", "hia
 hia-generation-verify-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-verify-native"]
 # Ordinary begin dispatch retains the original Node-owned funding and claim calls.
 hia-generation-dispatch-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-dispatch-native"]
+hia-generation-payment-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-payment-native"]
 # Explicit development HIA verifier bridge; no production activation.
 hia-classical-auth-native = []
 pq-root-v3 = ["pq-native-openssl", "trnm-release-bundle/pq-root-v3"]

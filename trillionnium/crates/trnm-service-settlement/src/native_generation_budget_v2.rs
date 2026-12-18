@@ -26,6 +26,8 @@ mod native_dispatch_v40;
 mod native_error_v32;
 #[cfg(feature = "hia-generation-local-mutation-native")]
 mod native_local_v33;
+#[cfg(feature = "hia-generation-payment-native")]
+mod native_payment_v41;
 #[cfg(feature = "hia-generation-prepare-native")]
 mod native_prepare_v32;
 #[cfg(feature = "hia-generation-verify-native")]
@@ -1155,6 +1157,21 @@ impl NativeGenerationStoreV2 {
         })
     }
     pub fn record_payment(
+        &mut self,
+        owner: &mut impl NativeFundingOwnerV1,
+        id: Hash,
+    ) -> Result<()> {
+        #[cfg(feature = "hia-generation-payment-native")]
+        {
+            self.record_payment_native_v41(owner, id)
+        }
+        #[cfg(not(feature = "hia-generation-payment-native"))]
+        {
+            self.record_payment_original_v2(owner, id)
+        }
+    }
+    #[cfg(any(test, not(feature = "hia-generation-payment-native")))]
+    fn record_payment_original_v2(
         &mut self,
         owner: &mut impl NativeFundingOwnerV1,
         id: Hash,

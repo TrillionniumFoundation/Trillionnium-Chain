@@ -823,3 +823,6 @@ mod native_verify_v39;
 
 #[cfg(feature = "hia-generation-dispatch-native")]
 mod native_dispatch_v40;
+
+#[cfg(feature = "hia-generation-payment-native")]
+mod native_payment_v41;

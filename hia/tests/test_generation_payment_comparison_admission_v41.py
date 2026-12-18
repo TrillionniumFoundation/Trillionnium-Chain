@@ -26,6 +26,7 @@ def qualified_metadata():
         "producer_native_execution_qualified": True,
         "source_interval_unchanged": True,
         "observer_and_readback_inputs_captured": True,
+        "backends": {"direct": {"cases": 40}, "selfhost": {"cases": 40}},
     }
     original = {
         "status": "ORIGINAL_PUBLIC_PAYMENT_EXECUTED",
@@ -34,6 +35,7 @@ def qualified_metadata():
         "source_interval_unchanged": True,
         "registry_interval_unchanged": True,
         "caller_inputs_captured": True,
+        "cases": 40,
         "original_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
         "actual_original_source_files": 20,
         "actual_compiled_caller": ["src/main.rs"],
@@ -169,6 +171,43 @@ class QualificationAdmission(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "did not finish successfully|flag must be true"):
                         reader.compare(native_directory, original_directory, output)
                     self.assertFalse(output.exists())
+
+    def test_original_case_count_is_exact_integer(self):
+        for value in (MISSING, None, False, True, 0, 39, 41, 40.0, "40"):
+            with self.subTest(value=value):
+                native, original = qualified_metadata()
+                replace(original, "cases", value)
+                with self.assertRaisesRegex(ValueError, "case count differs"):
+                    reader.require_qualified_metadata(native, original)
+
+    def test_both_backend_case_counts_are_exact_integers(self):
+        for backend in ("direct", "selfhost"):
+            for value in (MISSING, None, False, True, 0, 39, 41, 40.0, "40"):
+                with self.subTest(backend=backend, value=value):
+                    native, original = qualified_metadata()
+                    replace(native["backends"][backend], "cases", value)
+                    with self.assertRaisesRegex(ValueError, "case count differs"):
+                        reader.require_qualified_metadata(native, original)
+
+    def test_missing_spurious_or_nonobject_backend_is_refused(self):
+        for names in ((), ("direct",), ("selfhost",), ("direct", "selfhost", "fallback")):
+            with self.subTest(names=names):
+                native, original = qualified_metadata()
+                native["backends"] = {name: {"cases": 40} for name in names}
+                with self.assertRaisesRegex(ValueError, "backend inventory differs"):
+                    reader.require_qualified_metadata(native, original)
+        for value in (None, False, ["direct", "selfhost"]):
+            with self.subTest(value=value):
+                native, original = qualified_metadata()
+                native["backends"] = value
+                with self.assertRaisesRegex(ValueError, "backend inventory differs"):
+                    reader.require_qualified_metadata(native, original)
+        for value in (None, False, 40, "40"):
+            with self.subTest(value=value):
+                native, original = qualified_metadata()
+                native["backends"]["direct"] = value
+                with self.assertRaisesRegex(ValueError, "case count differs"):
+                    reader.require_qualified_metadata(native, original)
 
 
 if __name__ == "__main__":

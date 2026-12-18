@@ -27,6 +27,7 @@ MANIFEST = "config/pon/joint-consensus-qualification-v1.json"
 CURRENT_MANIFEST = "config/pon/joint-consensus-current-source-v1.json"
 CURRENT_V2_MANIFEST = "config/pon/joint-consensus-current-source-v2.json"
 CURRENT_V3_MANIFEST = "config/pon/joint-consensus-current-source-v3.json"
+CURRENT_V4_MANIFEST = "config/pon/joint-consensus-current-source-v4.json"
 COST_CONTRACT = "formal/pon-nakamoto-v1/fixed_probability_contract_v1.json"
 DEVNET = "config/pon/devnet-v1.json"
 MAX_JSON_BYTES = 262144
@@ -55,6 +56,11 @@ CURRENT_V2_SOURCE_REVIEW_COMMIT = "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b"
 CURRENT_V3_PREVIOUS_MANIFEST_SHA256 = "8dfab5a57ff7728368985dd91a8577fd1b879e6d79070ddac2c070cf4a51983a"
 CURRENT_V3_REVIEWED_SOURCE_MAP_SHA256 = "b28a35aba7d0b75e918dfdb2f18d1a54c3cc5aad3fb467a7357fdf2ff19d6da8"
 CURRENT_V3_SOURCE_REVIEW_COMMIT = "7fa1174ac5086fed062af8d88c66623e5badb7db"
+# V4 reviews only the opt-in V41 payment dependency context. Every prior map
+# and selector keeps its original meaning; this is still listed-source HOLD.
+CURRENT_V4_PREVIOUS_MANIFEST_SHA256 = "29d6e3122c13b25908746fa9ecdce81258495396f71f28cf7bfcd2ffd9294d87"
+CURRENT_V4_REVIEWED_SOURCE_MAP_SHA256 = "eca2eb7bb924ed8e287d2c22ac3a983dab48c697eb5967efa872703b87c4e5b6"
+CURRENT_V4_SOURCE_REVIEW_COMMIT = "7fcc8036d4b2c61e63dafd3f1f94d1c20cf96c15"
 
 # Deliberately a named scope, not a claim to cover every dependency or entrypoint.
 # Omission/addition requires code review; no CLI automatically repins a source.
@@ -328,21 +334,25 @@ def check_development_claims(blobs: dict[str, bytes]) -> None:
 
 
 def inspect(root: Path = ROOT, *, current_source: bool = False,
-            current_source_v2: bool = False, current_source_v3: bool = False) -> dict:
+            current_source_v2: bool = False, current_source_v3: bool = False,
+            current_source_v4: bool = False) -> dict:
     """Check the current listed source and return an explicitly unqualified report.
 
     Hashes identify the bytes that were read. They do not authenticate an owner,
     prove the semantic summary, freeze concurrent writers, or identify a binary.
     Source mutation and unsupported claim promotion are errors, not HOLD passes.
     """
-    require(sum(bool(value) for value in (current_source, current_source_v2, current_source_v3)) <= 1,
+    require(sum(bool(value) for value in (current_source, current_source_v2, current_source_v3, current_source_v4)) <= 1,
             "SOURCE_SELECTION")
     root = Path(root).absolute()
     try:
         require(root.resolve(strict=True) == root and root.is_dir(), "ROOT_ALIAS")
     except (OSError, RuntimeError) as error:
         raise QualificationError("ROOT_UNAVAILABLE") from error
-    if current_source_v3:
+    if current_source_v4:
+        manifest = CURRENT_V4_MANIFEST
+        source_map_sha256 = CURRENT_V4_REVIEWED_SOURCE_MAP_SHA256
+    elif current_source_v3:
         manifest = CURRENT_V3_MANIFEST
         source_map_sha256 = CURRENT_V3_REVIEWED_SOURCE_MAP_SHA256
     elif current_source_v2:
@@ -355,18 +365,23 @@ def inspect(root: Path = ROOT, *, current_source: bool = False,
     frozen_raw = None
     previous_raw = None
     previous_v2_raw = None
-    if current_source or current_source_v2 or current_source_v3:
+    previous_v3_raw = None
+    if current_source or current_source_v2 or current_source_v3 or current_source_v4:
         frozen_raw = read_source(root, MANIFEST, MAX_JSON_BYTES)
         require(hashlib.sha256(frozen_raw).hexdigest() == CURRENT_BASE_MANIFEST_SHA256,
                 "CURRENT_BASE_CONTRACT")
-    if current_source_v2 or current_source_v3:
+    if current_source_v2 or current_source_v3 or current_source_v4:
         previous_raw = read_source(root, CURRENT_MANIFEST, MAX_JSON_BYTES)
         require(hashlib.sha256(previous_raw).hexdigest()
                 == CURRENT_V2_PREVIOUS_MANIFEST_SHA256, "CURRENT_V1_CONTRACT")
-    if current_source_v3:
+    if current_source_v3 or current_source_v4:
         previous_v2_raw = read_source(root, CURRENT_V2_MANIFEST, MAX_JSON_BYTES)
         require(hashlib.sha256(previous_v2_raw).hexdigest()
                 == CURRENT_V3_PREVIOUS_MANIFEST_SHA256, "CURRENT_V2_CONTRACT")
+    if current_source_v4:
+        previous_v3_raw = read_source(root, CURRENT_V3_MANIFEST, MAX_JSON_BYTES)
+        require(hashlib.sha256(previous_v3_raw).hexdigest()
+                == CURRENT_V4_PREVIOUS_MANIFEST_SHA256, "CURRENT_V3_CONTRACT")
     raw = read_source(root, manifest, MAX_JSON_BYTES)
     data = strict_json(raw)
     fields(data, {"schema", "qualification", "reviewed_native_source_commit",
@@ -429,15 +444,19 @@ def inspect(root: Path = ROOT, *, current_source: bool = False,
         require(hashlib.sha256(read_source(root, path)).hexdigest() == observed[path],
                 "SOURCE_CHANGED_DURING_INSPECTION:" + path)
     require(read_source(root, manifest, MAX_JSON_BYTES) == raw, "CONTRACT_CHANGED_DURING_INSPECTION")
-    if current_source or current_source_v2 or current_source_v3:
+    if current_source or current_source_v2 or current_source_v3 or current_source_v4:
         require(read_source(root, MANIFEST, MAX_JSON_BYTES) == frozen_raw,
                 "CURRENT_BASE_CHANGED_DURING_INSPECTION")
-    if current_source_v2 or current_source_v3:
+    if current_source_v2 or current_source_v3 or current_source_v4:
         require(read_source(root, CURRENT_MANIFEST, MAX_JSON_BYTES) == previous_raw,
                 "CURRENT_V1_CHANGED_DURING_INSPECTION")
-    if current_source_v3:
+    if current_source_v3 or current_source_v4:
         require(read_source(root, CURRENT_V2_MANIFEST, MAX_JSON_BYTES) == previous_v2_raw,
                 "CURRENT_V2_CHANGED_DURING_INSPECTION")
+
+    if current_source_v4:
+        require(read_source(root, CURRENT_V3_MANIFEST, MAX_JSON_BYTES) == previous_v3_raw,
+                "CURRENT_V3_CHANGED_DURING_INSPECTION")
 
     report = {
         "schema": "trnm-joint-consensus-qualification-report-v1",
@@ -475,14 +494,16 @@ def inspect(root: Path = ROOT, *, current_source: bool = False,
         "finalized": False,
         "execution_authority": False,
     }
-    if current_source or current_source_v2 or current_source_v3:
+    if current_source or current_source_v2 or current_source_v3 or current_source_v4:
         report.update({
-            "source_selection": ("explicit-current-source-v3" if current_source_v3
+            "source_selection": ("explicit-current-source-v4" if current_source_v4
+                                 else "explicit-current-source-v3" if current_source_v3
                                  else "explicit-current-source-v2" if current_source_v2
                                  else "explicit-current-source-v1"),
             "selected_manifest": manifest,
             "frozen_base_contract_sha256": CURRENT_BASE_MANIFEST_SHA256,
-            "current_source_review_commit": (CURRENT_V3_SOURCE_REVIEW_COMMIT if current_source_v3
+            "current_source_review_commit": (CURRENT_V4_SOURCE_REVIEW_COMMIT if current_source_v4
+                                              else CURRENT_V3_SOURCE_REVIEW_COMMIT if current_source_v3
                                               else CURRENT_V2_SOURCE_REVIEW_COMMIT if current_source_v2
                                               else CURRENT_SOURCE_REVIEW_COMMIT),
         })
@@ -491,6 +512,10 @@ def inspect(root: Path = ROOT, *, current_source: bool = False,
     if current_source_v3:
         report["previous_current_contract_sha256"] = CURRENT_V3_PREVIOUS_MANIFEST_SHA256
         report["frozen_v1_contract_sha256"] = CURRENT_V2_PREVIOUS_MANIFEST_SHA256
+    if current_source_v4:
+        report["previous_current_contract_sha256"] = CURRENT_V4_PREVIOUS_MANIFEST_SHA256
+        report["frozen_v1_contract_sha256"] = CURRENT_V2_PREVIOUS_MANIFEST_SHA256
+        report["frozen_v2_contract_sha256"] = CURRENT_V3_PREVIOUS_MANIFEST_SHA256
     return report
 
 
@@ -504,6 +529,8 @@ def main(argv: list[str] | None = None) -> int:
                            help="explicitly select the reviewed V39 source map; qualification remains HOLD")
     selection.add_argument("--current-source-v3", action="store_true",
                            help="explicitly select the reviewed V40 source map; qualification remains HOLD")
+    selection.add_argument("--current-source-v4", action="store_true",
+                           help="explicitly select the reviewed V41 source map; qualification remains HOLD")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--check", action="store_true", help="check research contract consistency only")
     action.add_argument("--require-qualified", action="store_true", help="V1 must refuse qualification")
@@ -511,7 +538,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         result = inspect(args.root, current_source=args.current_source,
                          current_source_v2=args.current_source_v2,
-                         current_source_v3=args.current_source_v3)
+                         current_source_v3=args.current_source_v3,
+                         current_source_v4=args.current_source_v4)
     except (QualificationError, OSError) as error:
         print(json.dumps({"contract_validation": "FAIL", "qualification": "HOLD_NO_GO",
                           "error": str(error), "production_activation": False}, sort_keys=True))
