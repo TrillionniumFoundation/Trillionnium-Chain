@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/home/qq/t40-f735/n1/target/debug/deps/trnm_pon_node-e166789a9b42f82e",
+    "--test-threads=1",
+    "--format",
+    "pretty"
+  ],
+  "cwd": "/home/qq/trnm-hia-v40-f735ee76b68c-20261218/chain/trillionnium/crates/trnm-pon-node",
+  "exit_code": 0,
+  "seconds": 1050.6248498810455,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 193626,
+    "sha256": "d97b399abc8fa7c3138c983da25b606e07168bdf501c34d7fb23900a01ae1223"
+  },
+  "timed_out": false,
+  "timeout_seconds": 2400,
+  "tool_after": {
+    "bytes": 654124760,
+    "sha256": "a4521708ff5982ead0df3df24f411ab018687c52d4f88a406d18e146b29a7109"
+  },
+  "tool_before": {
+    "bytes": 654124760,
+    "sha256": "a4521708ff5982ead0df3df24f411ab018687c52d4f88a406d18e146b29a7109"
+  }
+}

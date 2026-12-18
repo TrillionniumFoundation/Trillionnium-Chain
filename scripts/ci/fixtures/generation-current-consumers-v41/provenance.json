@@ -1,0 +1,43 @@
+{
+  "actual_original_profile_library": {
+    "failed": 0,
+    "filtered": 0,
+    "ignored": 43,
+    "passed": 1534,
+    "registered": 1577
+  },
+  "files": {
+    "ai395-a40-node-execute-command.json": {
+      "bytes": 840,
+      "sha256": "4d3fc2aa79b1b579c0845ed352c5c0cd1bd820f97cd7005ade6c813841d6e21a"
+    },
+    "ai395-a40-node-execute.stdout.raw": {
+      "bytes": 193626,
+      "sha256": "d97b399abc8fa7c3138c983da25b606e07168bdf501c34d7fb23900a01ae1223"
+    },
+    "ai395-a40-node-ignored-registry.stdout.raw": {
+      "bytes": 4273,
+      "sha256": "803ed756eda43ed381c476d316675f7a8c61942b537f8b50759d2e8ce4e2d541"
+    },
+    "ai395-a40-node-original-reader-error.txt": {
+      "bytes": 1193,
+      "sha256": "3dcaf8a1306059ece5ae2e18174aafbede453c48f09c94524404a6aabc23956d"
+    },
+    "ai395-a40-node-registry.stdout.raw": {
+      "bytes": 179557,
+      "sha256": "606e523798b2038f0bbf0e522f56576c002b8c6b5c03d9a1f72a327390256e6f"
+    },
+    "ai395-a40-node-result-original.json": {
+      "bytes": 1423,
+      "sha256": "e27177adfa9c3bc8ac09f6b95fe618a42724fd4c625a9fe2f47bcf1e5a537921"
+    }
+  },
+  "host": "ai395",
+  "new_parser_control_relabels_original_driver_result": false,
+  "original_driver_status": "FAIL",
+  "production_activation": false,
+  "schema": "trnm.current-v41.original-node-parser-control.v1",
+  "source_commit": "a40aa2cd14292eae8c47154a53d81cb5b54d7a63",
+  "v41_native_execution_claimed": false,
+  "whole_chain_native": false
+}
