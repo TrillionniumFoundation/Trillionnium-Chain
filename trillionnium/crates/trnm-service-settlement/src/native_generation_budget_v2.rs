@@ -30,6 +30,8 @@ mod native_local_v33;
 mod native_payment_v41;
 #[cfg(feature = "hia-generation-prepare-native")]
 mod native_prepare_v32;
+#[cfg(feature = "hia-generation-settlement-native")]
+mod native_settlement_v42;
 #[cfg(feature = "hia-generation-verify-native")]
 mod native_verify_v39;
 mod recovery_checkpoint_v3;
@@ -1113,6 +1115,22 @@ impl NativeGenerationStoreV2 {
     /// The successful new intent is the SERVICE cancellation linearization point.
     /// It is not canonical inclusion, and it performs no signing/submission.
     pub fn prepare_settlement(
+        &mut self,
+        owner: &mut impl NativeGenerationOwnerV2,
+        id: Hash,
+        exact_wire: Vec<u8>,
+    ) -> Result<DispatchDecisionV2> {
+        #[cfg(feature = "hia-generation-settlement-native")]
+        {
+            self.prepare_settlement_native_v42(owner, id, exact_wire)
+        }
+        #[cfg(not(feature = "hia-generation-settlement-native"))]
+        {
+            self.prepare_settlement_original_v2(owner, id, exact_wire)
+        }
+    }
+    #[cfg(any(test, not(feature = "hia-generation-settlement-native")))]
+    fn prepare_settlement_original_v2(
         &mut self,
         owner: &mut impl NativeGenerationOwnerV2,
         id: Hash,

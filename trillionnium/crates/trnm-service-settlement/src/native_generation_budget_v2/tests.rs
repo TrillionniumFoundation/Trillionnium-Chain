@@ -826,3 +826,6 @@ mod native_dispatch_v40;
 
 #[cfg(feature = "hia-generation-payment-native")]
 mod native_payment_v41;
+
+#[cfg(feature = "hia-generation-settlement-native")]
+mod native_settlement_v42;
