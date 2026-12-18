@@ -25,6 +25,7 @@ if __name__ == "__main__":
     python_entry.reexec_canonical_python()
 import hia_exact_ci_inputs_v32 as inputs
 import hia_current_profile_v42 as current_profile
+import hia_current_execution_scope_v44 as execution_scope
 import run_generation_streaming_prepare_v32 as shared
 inputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / "hia_exact_ci_inputs_v32.py"
                and Path(shared.__file__).resolve(strict=True) ==
@@ -44,7 +45,8 @@ PROFILE = "hia/platform/generation_bulk_consumer_v37"
 LOCAL_PROFILE = "hia/platform/generation_streaming_local_mutation_v33"
 BULK = "hia-generation-checked-bulk-fold-native"
 RAW_FILES = {"fold": "g34-fold-raw.o", "prepare": "g32-prepare-raw.o"}
-OBJECT_FILES = {"fold": "g34-fold.o", "prepare": "g32-prepare.o", "mutation": "mutation.o"}
+OBJECT_FILES = {"fold": "g34-fold.o", "prepare": "g32-prepare.o", "mutation": "mutation.o",
+                "readback": "readback.o"}
 NATIVE_ENVIRONMENT_KEYS = (
     "HIA_TOOLCHAIN_ROOT", "TRNM_HIA_PREPARE_BACKEND", "TRNM_HIA_PREPARE_COMPILER",
     "TRNM_HIA_PREPARE_COMPILER_SHA256", "TRNM_HIA_PYTHON", "PATH",
@@ -73,7 +75,7 @@ LOCAL_TESTS = {
          "store::async_w1_generation_v2::tests::recovery_v3::native_local_v33::"),),
 }
 ENTRIES = {"fold": "trnm_g34_fold_step", "prepare": "trnm_g32_prepare_step",
-           "mutation": "trnm_g33_mutate_step"}
+           "mutation": "trnm_g33_mutate_step", "readback": "trnm_g44_readback_step"}
 
 
 def declarations(rows):
@@ -97,7 +99,9 @@ def declared_tests(kind):
     expected = {"m12": (19, 27), "node": (4, 8)}[kind]
     inputs.require((len(local), len(combined)) == expected,
                    "The complete local-only or combined required test roster changed")
-    return {"checked-bulk": combined}
+    common = execution_scope.common_tests(kind)
+    inputs.require(not set(common) & set(combined), "Common V44 tests collide with retained native tests")
+    return {"checked-bulk": sorted(combined + common)}
 
 
 def feature_selection(mode, kind):
@@ -286,21 +290,24 @@ def local_archives(output, target, backend, source, env, prepare_archives):
     return result
 
 
-def linked_consumers(context, suites, prepare_archives, mutation_archives, mode):
+def linked_consumers(context, suites, prepare_archives, mutation_archives, mode, readback_archives):
     module = importlib.import_module("hia.platform.generation_witness_constructor_v17.link_readback")
     inputs.require(Path(module.__file__).resolve(strict=True) ==
                    ROOT / "hia/platform/generation_witness_constructor_v17/link_readback.py",
                    "Actual machine-text reader belongs to another producer")
     inputs.require(mode == "checked-bulk", "Unadmitted linked native feature configuration")
     Image, check = module.Image, module.check_object
-    roles = ("fold", "mutation", "prepare")
+    roles = ("fold", "mutation", "prepare", "readback")
     permitted = {ENTRIES[role] for role in roles}
     prepare_directories = [Path(row["directory"]) for row in prepare_archives]
     mutation_directories = [Path(row["directory"]) for row in mutation_archives]
-    objects = {role: ((mutation_directories[0] if role == "mutation" else prepare_directories[0]) /
-                      OBJECT_FILES[role]).read_bytes() for role in roles}
+    readback_directories = [Path(row["directory"]) for row in readback_archives]
+    directories = {"fold": prepare_directories, "prepare": prepare_directories,
+                   "mutation": mutation_directories, "readback": readback_directories}
+    inputs.require(all(directories.values()), "A required common or retained native object is absent")
+    objects = {role: (directories[role][0] / OBJECT_FILES[role]).read_bytes() for role in roles}
     for role, raw in objects.items():
-        for directory in mutation_directories if role == "mutation" else prepare_directories:
+        for directory in directories[role]:
             inputs.require((directory / OBJECT_FILES[role]).read_bytes() == raw,
                            "Cargo builds supplied different native objects to the two consumers")
     result = {}
@@ -440,7 +447,7 @@ def library_suite(context, root, package, selector, features, env, expected, mod
         exact(names, expected, "Original or required native tests disappeared or changed: " + label)
     if label in PACKAGES:
         symbols = public_symbols(context, label + "-elf-symbols", executable, env)
-        roles = () if mode is None else ("fold", "mutation", "prepare")
+        roles = () if mode is None else ("fold", "mutation", "prepare", "readback")
         actual = {name: value for name, value in symbols.items()
                   if re.fullmatch(r"trnm_g[0-9]+_[A-Za-z0-9_]+_step", name) is not None}
         exact(actual, {ENTRIES[role]: "T" for role in roles},
@@ -599,8 +606,9 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                    and not any(output.is_relative_to(path) for path in (ROOT, reference)),
                    "Fresh independent current/reference/evidence directories are required")
     output.mkdir(parents=True)
-    result = {"schema": 'trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v42', "status": "FAIL",
+    result = {"schema": 'trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v44', "status": "FAIL",
               "expected_head": expected_head, "reference_head": REFERENCE, "contexts": {},
+              "current_v44_common_readback_qualified": False,
               "native_local_mutation_domain_qualified": False, "combined_prepare_domain_qualified": False,
               "native_checked_bulk_consumer_domain_qualified": False, "original_m12_registry_preserved": False,
               "original_node_generation_registry_preserved": False,
@@ -644,6 +652,8 @@ def qualify(input_receipt, expected_head, output, reference, provider):
         env["OPENSSL_NO_VENDOR"] = "1"
         before = inputs.source_snapshot(ROOT, expected_head)
         inputs.save(output / "producer-before.json", before)
+        result["execution_scope"] = execution_scope.capture(before)
+        inputs.save(output / "execution-scope-before.json", result["execution_scope"])
         result["ci_sources"] = {name: before["sources"][name] for name in CI_FILES}
         for name in ("scripts/ci/hia_exact_ci_graph_" + graph_version + ".py",
                      "scripts/ci/test_hia_exact_ci_graph_" + graph_version + ".py"):
@@ -715,6 +725,8 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                        "Cargo-context admission belongs to another producer")
         additions = {name: declared_tests(name) for name in ("m12", "node", "provider")}
         result["declared_native_tests"] = additions
+        common_component = execution_scope.fresh_component(output, env, before)
+        result["fresh_readback_component"] = ordinary(output / "readback-component/result.json")
         original_observer = run_original_observer(output, reference, env, reference_before,
                                                    extra_before["reference"], registry_module,
                                                    registry_metadata, registry_before)
@@ -796,8 +808,10 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                     row["prepare_archives"] = bulk_archives(audit, target, backend, before, runtime)
                     row["local_archives"] = local_archives(audit, target, backend, before, runtime,
                                                            row["prepare_archives"])
+                row["readback_archives"] = execution_scope.common_archives(
+                    audit, target, backend, before, runtime, row["prepare_archives"], common_component)
                 row["linked_consumers"] = linked_consumers(context, row["suites"], row["prepare_archives"],
-                                                             row["local_archives"], mode)
+                                                             row["local_archives"], mode, row["readback_archives"])
                 row["original_local_comparison"] = compare_original_observer(
                     context, original_observer, row["prepare_archives"], row["local_archives"], backend, runtime)
                 with bulk_reader_environment(prepared, runtime):
@@ -853,6 +867,9 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                 after = inputs.source_snapshot(ROOT, expected_head)
                 inputs.save(output / "producer-after.json", after)
                 exact(after, before, "Actual producer changed during the qualification")
+                scope_after = execution_scope.capture(after)
+                execution_scope.exact(scope_after, result["execution_scope"], "V44 common execution scope changed")
+                inputs.save(output / "execution-scope-after.json", scope_after)
                 intervals.append("producer")
             except Exception as error:
                 result.update(status="FAIL", producer_interval_failure=repr(error))
@@ -894,7 +911,8 @@ def qualify(input_receipt, expected_head, output, reference, provider):
                 (output / "python-interval-failure.txt").write_text(traceback.format_exc())
         result["source_unchanged"] = sorted(intervals) == ["compiled", "producer", "provider", "python", "reference", "registry"]
         if result["status"] == "PENDING_SOURCE_INTERVAL" and result["source_unchanged"]:
-            result.update(status="PASS", native_local_mutation_domain_qualified=True,
+            result.update(status=execution_scope.PROFILE_SUCCESS, current_v44_common_readback_qualified=True,
+                          native_local_mutation_domain_qualified=True,
                           combined_prepare_domain_qualified=True, native_checked_bulk_consumer_domain_qualified=True,
                           original_m12_registry_preserved=True, original_node_generation_registry_preserved=True,
                           registry_sources_checked_by_qualification=True)
@@ -912,7 +930,7 @@ def main():
     print(json.dumps({key: result.get(key) for key in (
         "status", "expected_head", "native_checked_bulk_consumer_domain_qualified", "original_m12_registry_preserved",
         "original_node_generation_registry_preserved", "source_unchanged", "failure")}, sort_keys=True))
-    return 0 if result["status"] == "PASS" else 1
+    return 0 if result["status"] == execution_scope.PROFILE_SUCCESS else 1
 
 
 if __name__ == "__main__":

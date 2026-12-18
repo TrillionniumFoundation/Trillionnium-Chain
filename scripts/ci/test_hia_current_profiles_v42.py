@@ -153,11 +153,39 @@ class CompleteAdapterRelations(unittest.TestCase):
             left = definitions((ROOT / relation["retained_driver"]).read_bytes())
             right = definitions((ROOT / relation["current_driver"]).read_bytes())
             self.assertEqual(set(left), set(right), name)
+            extensions = {
+                "generation-checked-bulk-consumer-v37": {"declared_tests", "linked_consumers", "library_suite"},
+                "generation-verify-consumer-v39": {"declared_tests", "linked_consumers", "verify_entry_profile"},
+            }
+            if name in extensions:
+                retained = (ROOT / relation["retained_driver"]).read_bytes()
+                base = definitions(current.execution_base(name, retained, relation))
+                self.assertEqual(set(base), set(right))
+                changed = {function for function in base if dump(base[function]) != dump(right[function])}
+                self.assertEqual(changed, extensions[name] | {"qualify", "main"})
+                # Recheck every prior native reader against its genuine retained
+                # implementation. The added G44 paths have their own exact
+                # source relation, required census and machine-readback controls.
+                right = base
             for function in left:
                 if function not in ("qualify", "load_current_inputs", "exact_ci_qualification") and not (
                         name == "release-unsigned-current-v5" and function == "main"):
                     with self.subTest(profile=name, function=function):
                         self.assertEqual(dump(left[function]), dump(right[function]))
+
+    def test_v44_cannot_redefine_or_skip_the_prior_current_adapter(self):
+        for name in current.V44_BASE_DRIVERS:
+            relation = self.relations[name]
+            retained = (ROOT / relation["retained_driver"]).read_bytes()
+            current.execution_base(name, retained, relation)
+            for key, values in (("base_current_identity", ({"bytes": 1, "sha256": "0" * 64}, None)),
+                                ("base_edit_count", (True, 0, "1", 1.0, len(relation["edits"]))),
+                                ("source_scope", ("historical", None))):
+                for value in values:
+                    changed = copy.deepcopy(relation)
+                    changed["v44_execution_extension"][key] = value
+                    with self.subTest(name=name, key=key, value=value), self.assertRaises(ValueError):
+                        current.execution_base(name, retained, changed)
 
     def test_current_output_namespace_is_distinct_from_all_retained_reports(self):
         schemas = [row["current_schema"] for row in self.relations.values()]

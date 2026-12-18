@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Qualify every current verify, dispatch, payment and settlement feature combination.
 
-This additive V8/V42 route preserves the historical V39/V40/V41 authorities.
+This V44 execution scope keeps the V8/V42 Cargo authority and all 31 selections.
+The common checked-bulk-fold profile also requires GQ44 readback. It preserves
+the historical V39/V40/V41 authorities and prior V42 execution receipts.
 It executes complete current libraries and rechecks the selected coordinator
 archives against their original source/Core authorities. Historical Rust/PQ
 qualification, ignored funded tests and whole-chain activation remain separate.
@@ -30,6 +32,7 @@ if __name__ == "__main__":
         raise RuntimeError("Canonical Python entry belongs to another producer")
     python_entry.reexec_canonical_python()
 
+import hia_current_execution_scope_v44 as execution_scope
 import hia_current_graph_compat_v42 as compat
 import hia_exact_ci_inputs_v42 as inputs
 import hia_registry_source_snapshot as registry
@@ -37,7 +40,8 @@ import run_generation_dispatch_consumer_v40 as dispatch
 import run_generation_current_consumers_v40 as retained_current
 import run_generation_streaming_prepare_v32 as shared
 
-for module, name in ((compat, "hia_current_graph_compat_v42.py"),
+for module, name in ((execution_scope, "hia_current_execution_scope_v44.py"),
+                     (compat, "hia_current_graph_compat_v42.py"),
                      (inputs, "hia_exact_ci_inputs_v42.py"),
                      (registry, "hia_registry_source_snapshot.py"),
                      (dispatch, "run_generation_dispatch_consumer_v40.py"),
@@ -115,7 +119,9 @@ COORDINATORS = {
                    "qualification_schema": "trnm.generation-streaming-settlement-qualification.v42",
                    "qualification_status": "ACTUAL_NATIVE_SETTLEMENT_AND_MACHINE_READBACK_PASS", "cases": 80},
 }
-FRESH_COMPONENTS = ("dispatch", "payment", "reobserve", "settlement")
+COORDINATORS["readback"] = execution_scope.document()["component"]
+COMMON_COMPONENTS = ("readback",)
+FRESH_COMPONENTS = ("dispatch", "payment", "reobserve", "settlement", "readback")
 TEST_SOURCES = {
     "verify": {
         "m12": (("trnm-service-settlement/src/native_generation_budget_v2/tests/native_verify_v39.rs",
@@ -143,9 +149,10 @@ TEST_SOURCES = {
 }
 NATIVE_SELECTORS = dispatch.NATIVE_SELECTORS
 READER_ENVIRONMENT = ("HIA_TOOLCHAIN_ROOT", "TRNM_HIA_PYTHON", "PATH", *NATIVE_SELECTORS)
-SUCCESS = "CURRENT_V42_ALL_VERIFY_DISPATCH_PAYMENT_SETTLEMENT_COMBINATIONS_PASS"
-GROUP_SUCCESS = "CURRENT_V42_REQUESTED_CONTEXT_GROUP_PASS"
-CONTEXT_SUCCESS = "CURRENT_V42_SELECTED_CONTEXT_OBSERVATION_PASS_NOT_FULL_QUALIFICATION"
+REPORT_SCHEMA = execution_scope.REPORT_SCHEMA
+SUCCESS = execution_scope.SUCCESS
+GROUP_SUCCESS = execution_scope.GROUP_SUCCESS
+CONTEXT_SUCCESS = execution_scope.CONTEXT_SUCCESS
 
 
 def selected(mode):
@@ -154,7 +161,9 @@ def selected(mode):
 
 
 def selected_components(mode):
-    return tuple(component for feature in selected(mode) for component in FEATURE_COMPONENTS[feature])
+    roles = selected(mode)
+    return (*COMMON_COMPONENTS, *(component for feature in roles
+                                 for component in FEATURE_COMPONENTS[feature])) if roles else ()
 
 
 def context_directory(name):
@@ -189,7 +198,8 @@ def completion_fields(group, context_selection):
         status, full = (SUCCESS, True) if group == "all" else (GROUP_SUCCESS, False)
     return {"status": status, "requested_contexts_qualified": True,
             "current_complete_active_libraries_qualified": full,
-            "current_verify_dispatch_payment_settlement_composition_qualified": full}
+            "current_verify_dispatch_payment_settlement_composition_qualified": full,
+            "current_v44_common_readback_qualified": full}
 
 
 def entries(mode):
@@ -228,6 +238,7 @@ def required_tests():
             inputs.require(names and len(names) == len(set(names)),
                            "Empty or duplicate declared current test modules: " + feature)
             required[kind][feature] = sorted(names)
+        required[kind]["common"] = execution_scope.common_tests(kind)
         all_names = [name for names in required[kind].values() for name in names]
         inputs.require(len(all_names) == len(set(all_names)), "A native test is assigned to two feature domains")
     return required
@@ -235,8 +246,9 @@ def required_tests():
 
 def verify_registry(names, ignored, baseline, required, mode):
     roles = selected(mode)
-    needed = sorted(name for role in roles for name in required[role])
-    absent = {name for role in FEATURES if role not in roles for name in required[role]}
+    domains = (*roles, "common") if roles else ()
+    needed = sorted(name for role in domains for name in required[role])
+    absent = {name for role in (*FEATURES, "common") if role not in domains for name in required[role]}
     inputs.require(set(needed) <= set(names) and not set(needed) & set(ignored),
                    "A selected coordinator test is missing or ignored")
     inputs.require(not absent & set(names), "An unselected coordinator test was activated")
@@ -548,7 +560,7 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
     input_receipt, output = Path(input_receipt).resolve(strict=True), Path(output).resolve()
     inputs.require(not output.exists() and not output.is_relative_to(ROOT), "Use fresh evidence outside the producer")
     output.mkdir(parents=True)
-    result = {"schema": "trnm.generation-current-consumers-public-ci.v42", "status": "FAIL",
+    result = {"schema": REPORT_SCHEMA, "status": "FAIL",
               "expected_head": expected_head, "root": str(ROOT), "output_root": str(output),
               "group": group if context_selection is None else "context-observation",
               "context_selection": context_selection,
@@ -556,6 +568,7 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
               "requested_contexts_qualified": False,
               "current_complete_active_libraries_qualified": False,
               "current_verify_dispatch_payment_settlement_composition_qualified": False,
+              "current_v44_common_readback_qualified": False,
               "source_and_registry_intervals_unchanged": False,
               "historical_v39_qualification_reused": False,
               "historical_original_full_libraries_compared": False,
@@ -563,10 +576,11 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
               "historical_original_payment40_compared": False,
               "historical_original_settlement80_compared": False,
               "historical_original_reobserve64_compared": False,
+              "historical_original_readback60_compared": False,
               "historical_pq_profile_qualified": False,
               "all_retained_native_objects_requalified": False,
               "ignored_tests_qualified": False, "whole_chain_native": False, "production_activation": False}
-    before = extra_before = registry_before = registry_metadata = env = python_before = None
+    before = extra_before = registry_before = registry_metadata = env = python_before = scope_before = None
 
     def interval(directory, phase):
         observed = inputs.source_snapshot(ROOT, expected_head)
@@ -611,12 +625,16 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
         rust_context = module_at("hia.platform.auth_delta_candidate.run_signed_h1")
         rust_context.check_cargo_context(ROOT / "trillionnium", env)
         before = inputs.source_snapshot(ROOT, expected_head)
+        scope_before = execution_scope.capture(before)
+        result["execution_scope"] = scope_before
+        inputs.save(output / "execution-scope-before.json", scope_before)
         extra_before = shared.extra_compiled_snapshot(ROOT, expected_head)
         inputs.save(output / "source-before.json", before)
         inputs.save(output / "compiled-inputs-before.json", extra_before)
         cargo = Path(env["TRNM_HIA_RUSTC"]).with_name("cargo")
         inputs.run(output, "format", [cargo, "fmt", "--all", "--check"], cwd=ROOT / "trillionnium", env=env, timeout=180)
-        for label, script in (("current-consumer-controls", "test_hia_generation_current_consumers_v42.py"),
+        for label, script in (("current-execution-scope-controls", "test_hia_current_execution_scope_v44.py"),
+                              ("current-consumer-controls", "test_hia_generation_current_consumers_v42.py"),
                               ("current-join-controls", "test_hia_generation_current_join_v42.py"),
                               ("current-observation-controls", "test_hia_generation_current_observation_v42.py"),
                               ("node-observation-controls", "test_hia_generation_current_observation_v41.py"),
@@ -714,6 +732,7 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
         failures = []
         for label, capture, expected in (
                 ("source", lambda: inputs.source_snapshot(ROOT, expected_head), before),
+                ("execution-scope", lambda: execution_scope.capture(before), scope_before),
                 ("compiled-inputs", lambda: shared.extra_compiled_snapshot(ROOT, expected_head), extra_before),
                 ("registry", lambda: registry.snapshot(ROOT, Path(env["CARGO_HOME"]), registry_metadata), registry_before),
                 ("python", lambda: shared.build_python(env), python_before)):
@@ -729,7 +748,8 @@ def qualify(input_receipt, expected_head, output, group="all", context_selection
             result.update(status="FAIL", interval_failures=failures,
                           requested_contexts_qualified=False,
                           current_complete_active_libraries_qualified=False,
-                          current_verify_dispatch_payment_settlement_composition_qualified=False)
+                          current_verify_dispatch_payment_settlement_composition_qualified=False,
+                          current_v44_common_readback_qualified=False)
         if result["status"] in (SUCCESS, GROUP_SUCCESS, CONTEXT_SUCCESS):
             result["source_and_registry_intervals_unchanged"] = True
         inputs.save(output / "result.json", result)

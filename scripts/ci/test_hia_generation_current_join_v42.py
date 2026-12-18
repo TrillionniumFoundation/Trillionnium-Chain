@@ -27,7 +27,8 @@ def groups():
     result = {}
     for group, short in join.GROUP_KEYS.items():
         requested = [name for name, _, _ in join.runner.contexts_for_group(group)]
-        report = {"schema": "trnm.generation-current-consumers-public-ci.v42", "status": join.runner.GROUP_SUCCESS,
+        report = {"schema": join.runner.REPORT_SCHEMA, "status": join.runner.GROUP_SUCCESS,
+            "execution_scope": join.runner.execution_scope.declared_scope(),
             "group": group, "context_selection": None,
             "output_root": "/tmp/gc42-123-1-" + short + "/current", "expected_head": "a" * 40,
             "requested_contexts": requested, "requested_contexts_qualified": True,

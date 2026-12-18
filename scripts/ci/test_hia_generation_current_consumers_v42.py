@@ -33,7 +33,7 @@ def synthetic_contexts():
     contexts = {}
     for name, backend, mode in runner.CONTEXTS:
         names = sorted(["retained::active", "retained::ignored", *(
-            role + "::active" for role in runner.MODES[mode])])
+            role + "::active" for role in ((*runner.MODES[mode], "common") if mode != "default" else ()))])
         observed = {"registered": len(names), "passed": len(names) - 1, "failed": 0,
                     "ignored": 1, "filtered": 0, "ignored_tests_qualified": False,
                     "tests": [name for name in names if name != "retained::ignored"],
@@ -160,9 +160,9 @@ class ExplicitCurrentProfiles(unittest.TestCase):
 
     def test_payment_selects_both_objects_without_adding_a_fifth_feature(self):
         self.assertEqual(tuple(runner.FEATURES), ("verify", "dispatch", "payment", "settlement"))
-        self.assertEqual(runner.selected_components("payment"), ("payment", "reobserve"))
+        self.assertEqual(runner.selected_components("payment"), ("readback", "payment", "reobserve"))
         self.assertEqual(runner.selected_components("verify-dispatch-payment-settlement"),
-                         ("verify", "dispatch", "payment", "reobserve", "settlement"))
+                         ("readback", "verify", "dispatch", "payment", "reobserve", "settlement"))
         self.assertIn("trnm_g41_payment_step", runner.entries("payment"))
         self.assertIn("trnm_g43_reobserve_step", runner.entries("payment"))
         for mode in runner.MODES:
@@ -234,21 +234,22 @@ class ScopedContextObservations(unittest.TestCase):
 class CompleteCurrentRegistries(unittest.TestCase):
     baseline = {"registry": ["old::active", "old::ignored"], "ignored_registry": ["old::ignored"]}
     required = {"verify": ["verify::active"], "dispatch": ["dispatch::active"],
-                "payment": ["payment::active", "reobserve::active"], "settlement": ["settlement::active"]}
+                "payment": ["payment::active", "reobserve::active"], "settlement": ["settlement::active"],
+                "common": ["readback::active"]}
 
     def test_every_selected_declaration_joins_the_retained_default_library(self):
         for mode in runner.MODES:
-            names = sorted([*self.baseline["registry"], *(name for role in runner.MODES[mode] for name in self.required[role])])
+            names = sorted([*self.baseline["registry"], *(name for role in ((*runner.MODES[mode], "common") if mode != "default" else ()) for name in self.required[role])])
             needed = runner.verify_registry(names, self.baseline["ignored_registry"],
                 self.baseline if mode != "default" else None, self.required, mode)
-            self.assertEqual(needed, sorted(name for role in runner.MODES[mode] for name in self.required[role]))
+            self.assertEqual(needed, sorted(name for role in ((*runner.MODES[mode], "common") if mode != "default" else ()) for name in self.required[role]))
         actual = runner.required_tests()
         self.assertEqual(set(actual), set(runner.PACKAGES))
-        self.assertTrue(all(set(roles) == set(runner.FEATURES) and all(roles.values()) for roles in actual.values()))
+        self.assertTrue(all(set(roles) == {*runner.FEATURES, "common"} and all(roles.values()) for roles in actual.values()))
 
     def test_missing_selected_or_activated_unselected_tests_are_rejected(self):
         for mode in set(runner.MODES) - {"default"}:
-            names = sorted([*self.baseline["registry"], *(name for role in runner.MODES[mode] for name in self.required[role])])
+            names = sorted([*self.baseline["registry"], *(name for role in ((*runner.MODES[mode], "common") if mode != "default" else ()) for name in self.required[role])])
             for role in runner.MODES[mode]:
                 with self.subTest(mode=mode, role=role), self.assertRaises(ValueError):
                     runner.verify_registry([name for name in names if name != self.required[role][0]],
@@ -393,7 +394,7 @@ class FreshComponentAdmission(unittest.TestCase):
 
     def test_all_component_namespaces_and_exact_case_censuses_are_distinct(self):
         self.assertEqual({role: runner.COORDINATORS[role]["cases"] for role in runner.FRESH_COMPONENTS},
-                         {"dispatch": 40, "payment": 40, "reobserve": 64, "settlement": 80})
+                         {"dispatch": 40, "payment": 40, "reobserve": 64, "settlement": 80, "readback": 60})
         for role in runner.FRESH_COMPONENTS:
             spec = runner.COORDINATORS[role]
             component = copy.deepcopy(self.component)
