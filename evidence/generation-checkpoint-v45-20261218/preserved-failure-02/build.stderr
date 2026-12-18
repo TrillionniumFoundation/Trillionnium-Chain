@@ -1,0 +1,32 @@
+   Compiling sha2 v0.10.9
+   Compiling serde_json v1.0.149
+   Compiling trnm-generation-prepare-boundary v0.1.0 (/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/trillionnium/crates/trnm-generation-prepare-boundary)
+error: failed to run custom build command for `trnm-generation-prepare-boundary v0.1.0 (/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/trillionnium/crates/trnm-generation-prepare-boundary)`
+
+Caused by:
+  process didn't exit successfully: `/tmp/trnm-chain-f735-v45-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-4e119f09388a6852/build-script-build` (exit status: 101)
+  --- stderr
+
+  thread 'main' (67) panicked at crates/trnm-generation-prepare-boundary/build_bulk_v37.rs:23:5:
+  V37 native compiler refused the source: Traceback (most recent call last):
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_bulk_consumer_v37/build_static.py", line 301, in <module>
+      main()
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_bulk_consumer_v37/build_static.py", line 295, in main
+      report = build(args.repository_root, args.output, args.backend, args.compiler, args.compiler_sha256)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_bulk_consumer_v37/build_static.py", line 220, in build
+      captured, toolchain = admit(root)
+                            ^^^^^^^^^^^
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_bulk_consumer_v37/build_static.py", line 196, in admit
+      checked, composed, _, _, rows = toolchain.checked_source(root / program["source"])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/tools/toolchain.py", line 168, in checked_source
+      raw, inputs = compose_source(source)
+                    ^^^^^^^^^^^^^^^^^^^^^^
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/tools/toolchain.py", line 105, in compose_source
+      _source_path(key)
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/tools/toolchain.py", line 68, in _source_path
+      raise ValueError("Missing HIA dependency")
+  ValueError: Missing HIA dependency
+
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

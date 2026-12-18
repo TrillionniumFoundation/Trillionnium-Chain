@@ -1,3 +1,25 @@
+## 2026-12-18 - Borrowed HIA recovery checkpoint carrier V45
+
+The existing checked-bulk-fold dependency now selects G45 for every current
+nondefault generation feature. Cargo manifests, lockfile and four feature axes
+are unchanged. The borrowed Rust boundary transports read-only requests and
+decodes sequence/root; HIA performs replay, context/root hashing and read-COMMIT.
+Expected/committed fences remain ignored and unchanged, matching the original
+public method. The original Rust body remains for default behavior/comparisons.
+
+Direct run 04 passes 33 selected V41/V43/V44/V45 tests in its actual 197-test
+M12 payment image, with 164 explicitly filtered tests, original Rust settings
+and strict all-targets Clippy. Four G44/G45 archives and the executed ELF pass
+independent text/relocation readback; all 1,578 inputs stay stable during that
+run. Afterwards one test statement is formatted; the other 1,577 inputs,
+including native production sources, stay exact. The pre-format execution is
+not relabelled as formatted byte identity. Workspace formatting now passes.
+Complete-library Direct/Selfhost, Node and the new V45 31-context gate remain open.
+
+See [the actual observations](../../evidence/generation-checkpoint-v45-20261218/README.md).
+All 26 original packages and all nine OPEN whole-chain gates remain; no original
+package is retired and no production activation is granted.
+
 ## 2026-12-18 - Current Worker V12 and separate Release V6 integration
 
 The integrated `c2b093ae` retains public `dca41bf0` and both complete histories.
@@ -21111,3 +21133,10 @@ Independent mathematical/source review corrected the initial single-chain space 
 - Recover the validated local `9accfe7a989f23aa47ed1a9cb490037da01920c8` audit bundle on top of the latest `5e5fe240` candidate, preserving both development and audit contents. Recheck actual current bytes, original corpus and staged/HEAD push gates before normal publication. Retain interrupted and failed observations. No force push, production activation or retrospective qualification is implied.
 - Keep native performance and Cargo observations attached to their original `523f1bf1` identities. Complete current consumer/15-feature-context, settlement carrier, performance, cross-target, full learning, proof migration, whole-chain PQ and all global gates require their own evidence.
 - Make the rectangular-law summary domain explicit: q>=2 is a prime power, m,n>=1 and 0<=r<=min(m,n). Its detailed theorem already has these assumptions; all original mathematical result bytes remain unchanged.
+
+### 2026-12-18 — Complete public recovery-checkpoint replay in HIA V45
+
+- Add the separate [V45 checkpoint producer](../../hia/platform/generation_streaming_checkpoint_v45/README.md) for the original public `recovery_checkpoint_v3()` method. It performs one complete read transaction, retains the original context and checkpoint SHA-512 domains, and publishes sequence plus 64-byte root only after the actual COMMIT acknowledgement. Preserve the original method's absence of recovery-fence validation and its unchanged outer committed-checkpoint fallback. Public open/schema initialization remains a separate Rust path.
+- Execute the fixed 96-case inventory on both Direct and pinned Selfhost: each completes 11,575 actual native calls, 57 successes and 39 typed Invalid refusals. Retain actual normalized objects, archives, final ELF relocated-text readback, all 73 source and 23 observer inputs, and the through-end source interval. The matrix includes full lifecycle replay, stale and foreign outer fences, external appends, 181-record crossing, a 4,096-byte settlement wire, and original schema/journal/state error precedence. Preserve the earlier fixture and bookkeeping failures with their original bytes.
+- Execute the genuine `a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c` public Rust method for all 96 cases on ai395, using exact Rust 1.95, the original opt-level 0/debug-info 2/checks-enabled profile and strict Clippy. The new caller uses an identity-checked ended dependency cache while preserving every prior executed artifact. Reopen the actual original source, locked registry, caller, dep-info and ELF in strict comparison; both native backends match both returned fields, the complete persistent database, typed errors and unchanged outer fence.
+- Keep the initial exact-byte comparison and the fresh comparison after the comparator's EOF-only formatting correction as distinct receipts. All 17 source/metadata/wire refusal controls pass; these controls do not replace native execution. Register only this new producer and preserve the V22/V44 contracts. Real M12/Node carrier integration, full current combinations, physical failure injection, cross-target/performance, default activation and whole-chain Rust retirement require their own evidence.

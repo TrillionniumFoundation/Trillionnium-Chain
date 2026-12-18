@@ -5,6 +5,8 @@ use std::{fs, process::Command};
 
 #[cfg(feature = "checked-bulk-fold")]
 mod build_bulk_v37;
+#[cfg(feature = "checked-bulk-fold")]
+mod build_checkpoint_v45;
 #[cfg(feature = "dispatch")]
 mod build_dispatch_v40;
 #[cfg(feature = "local-mutation")]
@@ -78,6 +80,8 @@ fn main() {
     build_payment_v41::build(root, &output);
     #[cfg(feature = "checked-bulk-fold")]
     build_readback_v44::build(root, &output);
+    #[cfg(feature = "checked-bulk-fold")]
+    build_checkpoint_v45::build(root, &output);
     #[cfg(feature = "payment")]
     build_reobserve_v43::build(root, &output);
     #[cfg(feature = "settlement")]

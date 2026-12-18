@@ -32,6 +32,11 @@ pub use native::payment_v41::{execute_payment, PaymentOwner, PaymentRequest};
 #[cfg(feature = "checked-bulk-fold")]
 pub use native::readback_v44::{execute_readback, ReadbackExecution, ReadbackRequest};
 
+#[cfg(feature = "checked-bulk-fold")]
+pub use native::checkpoint_v45::{
+    execute_checkpoint, CheckpointExecution, CheckpointRequest, CheckpointValue,
+};
+
 #[cfg(feature = "payment")]
 pub use native::reobserve_v43::{execute_reobserve, ReobserveExecution, ReobserveRequest};
 

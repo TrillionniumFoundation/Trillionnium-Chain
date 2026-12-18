@@ -17,6 +17,8 @@ pub type Hash = [u8; 32];
 pub type Result<T> = std::result::Result<T, NativeBudgetErrorV1>;
 pub const NAMESPACE: &str = "pon-native-owner-w1-generation-budget-v2";
 pub const PROFILE: &str = "trnm-w1-risc0-3.0.6-poseidon2-join-v2";
+#[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+mod native_checkpoint_v45;
 #[cfg(feature = "hia-generation-dispatch-native")]
 mod native_dispatch_v40;
 #[cfg(any(

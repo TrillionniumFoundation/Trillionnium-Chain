@@ -79,6 +79,18 @@ impl NativeGenerationStoreV2 {
     /// journal has checkpoint sequence one; the original V2 schema and event
     /// bytes remain unchanged. This root cannot authenticate an unanchored log.
     pub fn recovery_checkpoint_v3(&self) -> Result<GenerationRecoveryCheckpointV3> {
+        #[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+        {
+            self.recovery_checkpoint_native_v45()
+        }
+        #[cfg(not(feature = "hia-generation-checked-bulk-fold-native"))]
+        {
+            self.recovery_checkpoint_original_v3()
+        }
+    }
+
+    #[cfg(any(not(feature = "hia-generation-checked-bulk-fold-native"), test))]
+    pub(super) fn recovery_checkpoint_original_v3(&self) -> Result<GenerationRecoveryCheckpointV3> {
         let tx = self.connection.unchecked_transaction()?;
         let (_, events, event_root) = load(&tx, &self.configuration, self.journal_identity, None)?;
         let point = checkpoint_from_parts_v3(self.recovery_context_v3()?, events, event_root)?;
