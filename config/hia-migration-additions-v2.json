@@ -1559,6 +1559,26 @@
         "hia/platform/generation_streaming_verify_v39/readback.py",
         "hia/platform/generation_streaming_verify_v39/tail-expansion.json"
       ]
+    },
+    {
+      "id": "platform/generation-streaming-dispatch-v40",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit non-default M12 and Node BEGIN dispatch coordinator in HIA. Preserves Done-before-Pending replay without owner calls, original clock/funding/pin/claim ordering, Intent admission, full SQLite journal and state comparison, commit observation and recovery fences. Direct and pinned Selfhost native archive execution, original Rust differential and final source/ELF qualification are recorded separately; full Node, funded settlement/payment, cross-target, performance, activation and Rust retirement remain separate obligations.",
+      "sources": [
+        "hia/platform/generation_streaming_dispatch_v40/dispatch.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_streaming_dispatch_v40/authoring/generate.py",
+        "hia/platform/generation_streaming_dispatch_v40/authoring/dispatch.dsl.py",
+        "hia/platform/generation_streaming_dispatch_v40/build_static.py",
+        "hia/platform/generation_streaming_dispatch_v40/component-fragment.json",
+        "hia/platform/generation_streaming_dispatch_v40/frozen-inputs.json",
+        "hia/platform/generation_streaming_dispatch_v40/native-abi.json",
+        "hia/platform/generation_streaming_dispatch_v40/observe.py",
+        "hia/platform/generation_streaming_dispatch_v40/qualify.py",
+        "hia/platform/generation_streaming_dispatch_v40/README.md"
+      ]
     }
   ],
   "whole_chain_native": false,

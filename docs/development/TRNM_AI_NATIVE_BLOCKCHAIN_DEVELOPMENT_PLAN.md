@@ -1,3 +1,38 @@
+## 2026-12-18 — V40 HIA BEGIN dispatch and explicit target diagnostics
+
+The new streaming dispatch V40 component moves the original M12 generation
+BEGIN decision into HIA. It folds the complete journal on the existing SQLite
+connection, preserves terminal-before-pending replay without owner calls, and
+retains clock, funding, full pin equality and durable claim ordering. HIA
+constructs the exact Intent event and performs the original state transition,
+append, compare-and-swap, complete readback and COMMIT observation. Context,
+stale-anchor and duplicate-operation refusals remain after the durable claim.
+The distinct GD40 entry and component imports leave frozen V32/V33/V34/V39
+programs and their historical qualifications unchanged.
+
+The 116-function composition builds with both Direct and the original pinned
+Selfhost E3 compiler. Each backend executes the same 40 SQLite scenarios and
+12,036 actual native calls. Complete results agree, including journal bytes,
+callback order, typed error representation, recovery fences and a 181-record
+bank-boundary case. Independent raw-object, normalized archive and final ELF
+readback and inert byte-corruption refusal controls pass. These producer
+observations remain separate from the real Rust consumer and full Node suites.
+The qualification driver also records source stability across both backends.
+
+The additive migration roster now accounts for 558 kernels, 231 foundations and
+1,089 HIA source files. All 26 original packages remain accounted for and none
+is retired. The original migration checker passes after its retained test and
+compiler-report inputs are present; it continues to report all nine global
+gates OPEN. Default activation, settlement preparation, payment reobservation,
+full Node migration, arbitrary crash coverage and cross-target execution retain
+their separate acceptance obligations.
+
+The published compiler-environment diagnostic rejects an unsupported native
+host before attempting the x86-64 LP64 bootstrap. Fifteen focused controls pass.
+This makes the ARM limitation explicit; it does not remove an ARM job, emulate
+a qualified target or claim ARM HIA execution. Direct and Selfhost execution
+evidence retains its actual Linux x86-64 target identity.
+
 ## 2026-12-17 — All-feature compiler environment and joint Cell capacity audit
 
 The audit fixes missing pinned component-compiler initialization in seven current

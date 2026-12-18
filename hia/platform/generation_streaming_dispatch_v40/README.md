@@ -1,0 +1,66 @@
+# Streaming generation dispatch V40
+
+V40 implements the original NativeGenerationStoreV2::begin decision in HIA.
+The nondefault hia-generation-dispatch-native feature selects its synchronous
+Rust carrier in M12 and Node. The caller's SQLite connection, original owner,
+typed errors and recovery authority remain borrowed from the original system.
+
+The HIA coordinator reads and folds the complete journal under BEGIN IMMEDIATE.
+Cancellation, verification and failure select Done before the intent flag
+selects Pending; neither replay calls the owner. A fresh dispatch checks the
+original clock/deadline and funding row, compares the complete retained task pin,
+calls the original durable claim, and applies the original Intent semantics.
+Anchor/context and duplicate-operation checks retain their original position
+after the claim. HIA constructs the exact 249-byte Borsh Intent event, its root,
+the append and compare-and-swap, complete state comparison and postcommit read.
+
+## Native interface
+
+The trnm_g40_dispatch_step entry has the retained six-argument borrowed-buffer ABI.
+Its first 260-byte input is:
+
+| Offset | Value |
+| --- | --- |
+| 0 | GD40, version 1, three zero bytes |
+| 8 | Original journal identity, 32 bytes |
+| 40 | Original configuration, 100 bytes |
+| 140 | Operation 1 as little-endian u64 |
+| 148 | Requested record ID, 32 bytes |
+| 180 | Optional original recovery fence, 80 bytes |
+
+The 1 MiB coordinate and state buffers and two sets of 23 record banks retain
+the V32/V34 full-state layout. Success at coordinate offset 4096 contains the
+32-byte ID, 8-byte event count, 32-byte event root and 8-byte decision:
+0 = New, 1 = Pending and 2 = Done. Failure retains the original GE32 error
+domain, first error token, cleanup sequence and COMMIT phase.
+
+Actions 16, 17 and 18 call the original clock, funding and claim respectively.
+Action 20 projects original JSON values mechanically. Actions 32 and 34 use the
+separately compiled checked V34 fold and actual record banks. Action 33 observes
+only the acknowledged write transaction COMMIT. The carrier never implements
+a second business predicate or an alternate state transition.
+
+## Source and execution checks
+
+The structured authoring input is mechanically translated into dispatch.hepta.
+Frozen V32/V33 mechanics are hash checked before derivation.
+The emitter checks exact generated source, registered component imports,
+composed source, Core identity and all 116 functions; it normalizes only the
+public symbol and constructs one deterministic static archive member.
+
+Run authoring/generate.py with --check to verify derivation. The qualify.py
+driver builds fresh Direct and pinned Selfhost dispatch and fold archives,
+independently reads the raw object, normalized member and final ELF, and executes
+40 SQLite scenarios. It compares complete observed outputs between both backends,
+including all journal rows, callback order, errors and COMMIT observations.
+No changed native binary is executed by the readback controls.
+
+The Rust tests separately compare the feature-selected public method with the
+retained original Rust method, including callback object identity, journal
+state, storage failures and recovery checkpoints. Node's existing trusted
+owner and Witness path remain in use.
+
+This component does not activate the feature by default or retire an original
+package. Settlement preparation, payment recording/reobservation, full Node
+migration, arbitrary allocation/crash coverage, other machine targets and
+whole-chain qualification remain separately tracked obligations.
