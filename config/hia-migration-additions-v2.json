@@ -1652,6 +1652,32 @@
         "hia/platform/generation_streaming_reobserve_v43/run_original.py",
         "hia/tests/test_generation_reobserve_comparison_admission_v43.py"
       ]
+    },
+    {
+      "id": "platform/generation-streaming-readback-v44",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original public readback result and one read-only streaming snapshot in HIA. Preserves schema/journal/full replay/recovery/read-COMMIT/record-lookup ordering, exact nine public Borsh fields, original resource-charge priority, optional zero measurements and full historical payment bytes. Direct and Selfhost producer execution have separate actual evidence. Genuine original public-method comparison, real M12/Node carrier, current feature compositions, physical error injection, cross-target, performance, activation and original Rust retirement remain independent obligations.",
+      "sources": [
+        "hia/platform/generation_streaming_readback_v44/readback.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_streaming_readback_v44/README.md",
+        "hia/platform/generation_streaming_readback_v44/authoring/generate.py",
+        "hia/platform/generation_streaming_readback_v44/authoring/readback.dsl.py",
+        "hia/platform/generation_streaming_readback_v44/build_static.py",
+        "hia/platform/generation_streaming_readback_v44/compare_original.py",
+        "hia/platform/generation_streaming_readback_v44/comparison-inputs.json",
+        "hia/platform/generation_streaming_readback_v44/component-fragment.json",
+        "hia/platform/generation_streaming_readback_v44/frozen-inputs.json",
+        "hia/platform/generation_streaming_readback_v44/native-abi.json",
+        "hia/platform/generation_streaming_readback_v44/observe.py",
+        "hia/platform/generation_streaming_readback_v44/readback_original_observer.rs",
+        "hia/platform/generation_streaming_readback_v44/qualify.py",
+        "hia/platform/generation_streaming_readback_v44/run_original.py",
+        "hia/platform/generation_streaming_readback_v44/wire.py",
+        "hia/tests/test_generation_streaming_readback_v44.py"
+      ]
     }
   ],
   "whole_chain_native": false,
