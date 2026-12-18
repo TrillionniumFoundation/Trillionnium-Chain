@@ -1,3 +1,63 @@
+## 2026-12-18 — Original-equivalent read-only payment reobservation
+
+The GR43 coordinator moves the original public reobserve_payment decision into
+70 HIA functions. It preserves two separate complete read snapshots and the
+owner invocation between them. The retained payment supplies the original
+source/subject/beneficiary/operation query. Context, anchor, complete binding
+and operation checks precede the second full replay and final sequence/root
+comparison. Existing recovery fences retain their original priority. Success
+returns all 321 bytes of the original observation. The method writes no event
+and does not update a durable committed checkpoint; independently committed
+owner-callback events survive a later refusal.
+
+Fresh Direct and pinned Selfhost producer qualification each executes all
+64 declared cases and 24,426 actual machine calls. Complete streams agree;
+raw-object, archive, executed-ELF and inert-byte refusal checks pass. Seventy-two
+source inputs and 22 observer/readback inputs, including the actual M12 schema
+source before extraction, remain unchanged through execution. The interrupted
+first native run remains a separate unqualified partial observation.
+
+The actual retained a78f public method executes the same 64 cases with the
+original Rust 1.95 opt0/debug2/assertions/overflow profile: ten successes,
+51 Invalid results and three original owner failures. Fifty-four actual owner
+calls include twelve externally appended events. Twenty original source files,
+63 compiled artifact dep-info files and 60 actually compiled registry packages
+are bound, the new caller is genuinely compiled, and strict Clippy passes.
+The original and both native backends agree on all persistent metadata and
+journal rows, all 321 returned bytes, typed errors and owner ordering. Explicit
+reuse of an ended target preserves all protected earlier images and inputs.
+
+The final comparison requires complete declared input rosters, canonical
+source paths, strict byte-count and SHA-256 identities, literal Boolean flags,
+the exact original compiler/profile, and both complete 64-case inventories.
+Fifteen metadata admission controls pass. Thirteen additional controls mutate
+copies of the actual retained observations or an input during the comparison;
+each refuses without publishing success. The untouched copied baseline passes
+64/64, and the actual original and native artifacts remain byte-identical.
+These reader checks are separate from native execution.
+
+The V41 current-consumer route adds complete original M12/Node library coverage
+for 15 current contexts with strict Clippy and actual executed-ELF readback.
+Its final archive join now reparses retained compiler dep-info and requires the
+exact checkout/fixture dependency union, including omission/undeclared-input
+refusals against an actual original M12 dependency fixture. Source-control
+passes do not claim those complete current suites have executed.
+
+The separately committed V42 carrier has seven selected native M12 tests,
+strict default/selected Clippy and full archive/ELF readback. Its complete local
+library run registers 171 tests and observes 169 passes, one original ignore,
+one Unix socket creation EPERM failure and zero filters; the full suite remains
+failed. A fresh isolated ai395 source and socket-capable environment is being
+used for the complete original-profile rerun. V43 real-consumer integration and
+the four-feature 31-context route remain independent work.
+
+The additive inventory now records 558 kernels, 234 foundations and 1,092 HIA
+source files. All 26 original packages remain, none are retired, and all nine
+whole-chain gates remain OPEN. Preserve the complete prior plan and concurrent
+8ece669b source-audit/diagnostic history, all original failures and immutable
+historical authorities. Full consumer, service-budget, cross-target, model-loop,
+consensus, cryptographic and retirement acceptance retain their own evidence.
+
 ## 2026-12-18 — Payment consumer and original-equivalent settlement preparation
 
 The recovered V41 source was published as
