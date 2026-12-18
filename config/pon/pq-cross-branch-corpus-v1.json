@@ -2927,8 +2927,8 @@
     "trillionnium/crates/trnm-worker-agent/src/audit.rs": "7d31d1fcd37df1480ca973f23e7110702a0c4770",
     "trillionnium/crates/trnm-worker-agent/src/audit/artifact.rs": "f021a33e2969305241099998f703172d29b15251",
     "trillionnium/crates/trnm-worker-agent/src/tests.rs": "b912f8e501aa28d70e661b63322c2d0ec46d0ba3",
-    ".github/workflows/generation-current-consumers-v41.yml": "1a4a06eabe8a24a2ccdcd0c895860abc03b7c31e",
-    "scripts/ci/README-generation-current-consumers-v41.md": "744632ab9e84c95076e153663df3f44ff6867b41",
+    ".github/workflows/generation-current-consumers-v41.yml": "ff42e97605a71f2029fafebc1c3dd277a6e65fbc",
+    "scripts/ci/README-generation-current-consumers-v41.md": "ac5674726dfa8feefa7f20b93574593d39c1c0d8",
     "scripts/ci/fixtures/generation-current-consumers-v41/ai395-a40-node-execute-command.json": "d05346082a85bed297f62275b2248bcd84c756e9",
     "scripts/ci/fixtures/generation-current-consumers-v41/ai395-a40-node-execute.stdout.raw": "d20b46452b4fb52db73472a487583cf76296f241",
     "scripts/ci/fixtures/generation-current-consumers-v41/ai395-a40-node-ignored-registry.stdout.raw": "ba266ae5fa34d92f32b01c1c8bdfd595cccfbc4a",
@@ -2939,13 +2939,15 @@
     "scripts/ci/hia_current_graph_compat_v41.py": "532de6a845d4c4571f81f5862baa1acc30f1a0de",
     "scripts/ci/hia_exact_ci_graph_v41.py": "aa1a9e825f6d14000e195c0cefd2fc579dfa9598",
     "scripts/ci/hia_exact_ci_inputs_v41.py": "af529dd6b0bcf3720a28c5f578c985d36fa79581",
-    "scripts/ci/join_generation_current_consumers_v41.py": "b4ca55899499d9939dbca640f9cefa29d495fd2a",
+    "scripts/ci/join_generation_current_consumers_v41.py": "3ba9eea9c030e0d4f7f080f092b44a5fa1822efa",
     "scripts/ci/run_generation_current_consumers_v41.py": "8cd8c4842dca16ef1083e3e9db570f2042f4730b",
     "scripts/ci/test_hia_exact_ci_graph_v41.py": "9dce61ccdc623d85ba57eb4af0b9fc13b98ee9c7",
     "scripts/ci/test_hia_exact_ci_inputs_v41.py": "895e3f8237f98c499b16877a5f1b6fa36d9eca28",
     "scripts/ci/test_hia_generation_current_consumers_v41.py": "d0c1b477b3436200fbaa77347faa2aeedba6da4e",
-    "scripts/ci/test_hia_generation_current_join_v41.py": "021e50095f223e7fcddb92d4b34c98d239d23e03",
-    "scripts/ci/test_hia_generation_current_observation_v41.py": "e28c2e6d08c695c428805cf05e923b19615d7558"
+    "scripts/ci/test_hia_generation_current_join_v41.py": "97f5f3b1935e2a8f592ac6406356da486bd43394",
+    "scripts/ci/test_hia_generation_current_observation_v41.py": "e28c2e6d08c695c428805cf05e923b19615d7558",
+    "scripts/ci/fixtures/generation-current-consumers-v41-depinfo/m12-payment.dep-info.raw": "c60c640159ef7c7cf794affa2c73f334ee90b0d3",
+    "scripts/ci/fixtures/generation-current-consumers-v41-depinfo/provenance.json": "bb22c1c7e719ff9cc23ab25b2853b05251de46b7"
   },
   "pql11b_module_ancestry": {
     "exact_isolated_failures": 0,
@@ -5670,7 +5672,9 @@
     "scripts/ci/test_hia_exact_ci_inputs_v41.py",
     "scripts/ci/test_hia_generation_current_consumers_v41.py",
     "scripts/ci/test_hia_generation_current_join_v41.py",
-    "scripts/ci/test_hia_generation_current_observation_v41.py"
+    "scripts/ci/test_hia_generation_current_observation_v41.py",
+    "scripts/ci/fixtures/generation-current-consumers-v41-depinfo/m12-payment.dep-info.raw",
+    "scripts/ci/fixtures/generation-current-consumers-v41-depinfo/provenance.json"
   ],
   "schema": "trnm-pq-cross-branch-corpus-v1",
   "source_composition": {

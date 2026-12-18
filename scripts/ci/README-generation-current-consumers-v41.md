@@ -83,6 +83,12 @@ compares complete source/Git bindings, original registry contents, compiler
 identities and compiled fixture domains, and replays every named test result
 from the full raw libtest streams. Original profiles, strict Clippy commands and
 actual invoked executable identities are checked as well.
+The join independently parses every retained rustc dep-info file, including
+escaped paths and line continuations. Per-file declarations and the complete
+checkout/fixture dependency union must match those actual bytes exactly; an
+empty or truncated source map and omitted dep-info files are refused.
+An unchanged retained V41 M12 dep-info fixture anchors the parser to its 25
+actual source paths. It is a parser observation, with native qualification false.
 
 The join reads each selected archive member and replays its machine text and
 call targets against every retained executed library ELF. It holds only one ELF
