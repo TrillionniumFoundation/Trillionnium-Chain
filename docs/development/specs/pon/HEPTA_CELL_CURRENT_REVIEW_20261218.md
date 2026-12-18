@@ -282,3 +282,66 @@ flowchart TD
 - **R06**：[SafeTensors 官方源码/格式](https://github.com/safetensors/safetensors)；[IPFS persistence/pinning](https://docs.ipfs.tech/concepts/persistence/)。二者不自行证明模型效用或永久可用。
 - **R07**：[Petals: Collaborative Inference and Fine-tuning of Large Models](https://arxiv.org/abs/2209.01188)。协作执行不等于 BT 下载或无信任共识。
 - **R08**：[DiLoCo: Distributed Low-Communication Training of Language Models](https://arxiv.org/abs/2311.08105)。论文通信结果不能转授项目安全性或吞吐。
+
+## 8. 最新固定 pair 的最早可执行阻断
+
+本节沿普通调用入口核对同一次任务的“训练或编辑 → Adopt/NoUpdate → signed CURRENT → 完整安装 → FinalUse → 普通下一任务”。运行时源码仍固定为 Chain `523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b` 与 Hepta main `1c9bba2f4add855f5f47bde99d340bad3b7ab731`。本次在审计提交 `686280f0` 后复核，工作树 HEAD 为 `427c6f17805d72400f48baff87752f987c125086`；所读六个 Chain handoff、training、fixture 与接口说明文件均与固定运行时提交逐字节相同。本节是源码证据，不新增 native、模型训练或部署成功记录。
+
+### 8.1 标准 main 入口错配，历史接收端确实存在
+
+Chain 的 [Plan.exec_owner](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/scripts/llm_cell_host_handoff.py#L240-L251) 执行原 owner 固定的 ELF，参数为 `--host-format cell-v2 --host-config PATH --host-config-sha256 HASH`。[接口说明](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md#L1-L46) 指定接收者为 `hepta-neural-agentd`。
+
+固定 Hepta main 的 [Agentd main](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/main.rs#L31-L112) 不接受上述参数；[native worker parser](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-infer-worker-host/src/native_cli.rs#L55-L83) 要求 `--profile native-app-server`，也不接受该 Cell argv。两个标准 parser 都拒绝未知参数。当前 main 精确路径 `codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs` 的 GitHub 获取返回 404；这里不能把标准 Agentd/worker 当成兼容接收者。
+
+**这不是“整个项目没有接收端”。** 沿 Chain [现有真实指针](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md#L195-L205) 追到 Hepta `b93b7c3fc58d088baad281389547264894e864ef`，实际存在 [hepta-neural-agentd.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b93b7c3fc58d088baad281389547264894e864ef/codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs#L44-L90)：它解析 Cell-v2，调用原 `load_smollm_cognitive_cell_host_inputs_v2`、`prepare_smollm_cell_neural_agentd_v2`，然后运行原 Agentd。这是已有实现的源码，不能因 main 检索未命中而抹去。
+
+[精确 GitHub compare](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/b93b7c3fc58d088baad281389547264894e864ef...1c9bba2f4add855f5f47bde99d340bad3b7ab731) 返回 `diverged`，merge-base 为 `2cd71bb9bd44b41313a483e9193c9fd0529b6b05`；历史 host commit 不是本次 main 的祖先。接口源码来自分叉开发线，不能描述成已合入当前 main 后又被删除。比较返回的 commit/file 列表受截断限制，本节不据其推断全部差异。
+
+继续只沿历史 workflow 与关联 PR 中的命名指针查询，分支 `fix/hepta-pn-cell-closure-20261031` 的本次真实 ref 为 `4c93a641945044f904a656cbf1d23e358a074d52`。它相对历史 host [ahead 28、behind 0](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/b93b7c3fc58d088baad281389547264894e864ef...4c93a641945044f904a656cbf1d23e358a074d52)，并仍有 [实际 host 文件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4c93a641945044f904a656cbf1d23e358a074d52/codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs)，其 blob 为 `b7d93351cf035bc45f6b8c300edd19f8a42953c2`，与 `b93b7c3` 相同。这确认了一条仍保留实现的明确开发分支，不是泛扫分支得到的猜测。
+
+但该分支 [smollm_cognitive_process.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4c93a641945044f904a656cbf1d23e358a074d52/codex-rs/hepta-infer-worker-host/src/smollm_cognitive_process.rs#L145-L154) 仍要求 nested owner schema `hepta-smollm-cognitive-host-v1`；当前 Chain [配置校验](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/scripts/llm_cell_host_handoff.py#L283-L310) 要求 `hepta-smollm-cognitive-host-v2` 及 runtime snapshot 等输入。因此仅换回历史 binary 仍不能认定当前 producer/consumer 兼容。历史 [Cell host 文档](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b93b7c3fc58d088baad281389547264894e864ef/codex-rs/hepta-infer-worker-host/CELL_HOST_V2.md#L101-L120) 也明确保留完整模型安装、精确 unified pair 与真实反馈轮次的未完成资格。
+
+另一个沿该 commit 关联记录得到的 Draft PR #8419 head `b08031495246345f8bd8281566196a52cef93e45` 虽包含历史 ancestry，但本次查询该 head 的原 host、process 和 Cell-host 文档路径均返回 404；不能仅用“历史是祖先”证明那个 head 仍有同一运行入口。它不替代上面已实际读取的 `4c93a641` 分支源码。
+
+### 8.2 库接口已有，普通产品调用仍须接线
+
+| 边界 | 已实现的入口 | 当前固定 main 的具体缺项 |
+| --- | --- | --- |
+| 普通任务 → learning capture | `AppServerModelDriver::run_intelligence_with_learning`；`NativeTerminalLearningV1::new` 接受原 runtime handle、Replay policy、原签名 Decision、Observer 和 timeout | [worker main](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs#L63-L86) 实际调用 `run` 或 `run_intelligence`，未安装 learning capture。普通 turn 终态不自行成为训练授权。 |
+| 原 Agentd learning writer | `SharedTerminalRuntimeBootstrapV1::new`、`AgentdConfig::with_shared_terminal_runtime`；typed `Freeze → TrainBound → Publish → Load → Predict` 已实现 | [config](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/config.rs#L474-L499) 要求同一原 intuition writer；标准 main 未安装 bootstrap。已检索到的调用为配置定义及明确的 test/qualification 组合。 |
+| 跨 owner 复用 | `prepare_cross_owner_terminal_reuse` 验原 training/publication、recipient Replay grant、qualification、independent selection 和 relation | [cross_owner_terminal.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/cross_owner_terminal.rs#L59-L138) 是显式 host composition，返回 read-only admission。精确调用检索只有定义与 test/fixture，未找到本次最新 pair 的普通产品 caller；不能称为已部署跨 owner 进化协调器。 |
+| 独立决策 | `prepare_self_evolution_selection_v1`、`admit_self_evolution_selection_v1` 验原 evaluator/observer/selector；plasticity adapter 能写认证 proposal | 仍需原 owner 对同一 candidate、parent、无变化基线、任务/profile 给出真实评估和选择证据。[plasticity_product.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-intelligence/src/plasticity_product.rs#L1-L8) 明确不 train/apply/activate/select。 |
+| 跨阶段协调 → 下一任务 | `LearningIterationCoordinatorV1` 验 stage、operation、owner、predecessor、时间和 observations | [record](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-learning-artifacts/src/learning_iteration.rs#L285-L333) 消费原 owner 已认证的结果，不执行外部工作或以摘要自行验签；标准 Agentd 未接入，限定 Agentd 目录的精确符号检索没有产品 caller。 |
+| CURRENT → 完整安装 → FinalUse | 原 `LearningArtifactOwnerService::publish` 和 `UnixFinalUseAuthorizer` 的验证/消费存在 | publication request 要求原 authority 已签发 CURRENT；当前 native FinalUse 授权 exact App Server turn/start。仍需兼容 Cell host 在真实加载与使用边界接入，不可用 transport complete、argv probe 或成功 DTO 代替安装。 |
+
+[SharedTerminalRuntimeRequestV1](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs#L35-L108) 是进程内 typed API，要求原签名与 File capability；其训练 family 是 tabular terminal policy。Chain [llm_inherited_runtime.py](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/scripts/llm_inherited_runtime.py#L185-L208) 已能调用真实训练 backend，产出 LoRA safetensors、target contract 和 wrapped adapter。缺的是原训练/artifact owner 对模型族和同次任务的准确桥接，不能把不同 family 的几个摘要字段直接对接，也不能误写为“没有训练代码”。
+
+原输入与代码缺口必须分开：[publication config/request](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-learning-artifacts/src/owner_service.rs#L39-L56) 需要原 trust、writer lease、withdrawal frontier、storage binding、payload、signed CURRENT 和 predecessor；[FinalUse config](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs#L77-L107) 需要原 issuer socket、UID、公钥、epoch/revocation 与 durable authority store。本轮没有检查这些部署输入，不能声称部署 owner 不存在。审计者新建 key、grant、Fleet 或账本也不能填补“原 owner”的证据。
+
+### 8.3 NoUpdate 无需虚构 successor，仍须真实 retained next-use
+
+当前 [iteration types](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs#L88-L159) 区分 `NextUse` 与 `RetainedModelNextUse`。NoUpdate 保留原 bundle，无需虚构 successor 或模型 cutover；它仍需要原 selection、当前性/撤销核验，以及不同 run 在同 principal/agent/cell 实际使用原 bundle 的 `committed_step_receipt` 和 `task_owner_publication`。
+
+当前 Training observation 要求 candidate；随后 Evaluation NoUpdate/Proposal NoAdmissibleUpdate 才保留原 bundle。[next_stage/next_task_bundle](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-learning-artifacts/src/learning_iteration.rs#L217-L267) 不将保留决定变为 adoption grant。Chain [training-no-update interop test](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/scripts/test_cell_learning_training_no_update_join.py#L1-L7) 明示原 codec 来自历史 `f97f3c90`，其 end-to-end readback 是 synthetic/零签名；不能借该 fixture 为当前 main 填训练、签名或成功回执。
+
+若未来选择 CellSplit 的真实状态迁移和 route cutover，还需其 [明确列出的 live adapters](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md#L110-L127)。简单 NoUpdate 不应被迫经过虚构 split/successor。
+
+### 8.4 三段原 harness 不能相加为 same-task 闭环
+
+本节只定位源码中的测试，没有新增执行结果；测试应沿仓库原 `just test`/nextest recipe。
+
+| 精确测试名 | 原代码覆盖 | 不能转授的结论 |
+| --- | --- | --- |
+| `intuition_policy::shared_terminal_runtime_tests::training::native_original_sink_to_bound_training_publication_load_and_current_use` | typed 原 writer、bound training、durable publication、load、prediction；使用 qualification keys/records，且断言 `DENY_ALL` | Chain P2P 安装、独立 Adopt、FinalUse、普通下一任务 |
+| `runtime_codex_product_caller_commits_one_authorized_terminal_turn`，target `runtime_codex_product_e2e` | 实际 Fleet/Agentd/App Server、fixture Unix issuer、mock Responses provider、精确 FinalUse 和物理终态 | 本次训练的 Cell 已安装或采用 |
+| `actual_driver_captures_censored_evidence_and_recovers_cancelled_reply`，target `native_terminal_capture_driver` | 实际普通 driver 到原 learning writer 的捕获/历史恢复，本地 fixture provider 与 Observer | 模型质量、独立 adoption 或 Chain 最新 pair 闭环 |
+
+固定测试源码：[A](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs#L50-L51)、[B](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs#L68-L100)、[C](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs#L1-L55)。三者即使分别 PASS，也未共享同一 task/operation、candidate、signed CURRENT、installed bundle 和 next-use owner，不能相加成 same-task E2E PASS。
+
+最小下一步是确认要归并的兼容 host source/binary/schema，再由原 composer 固定同一任务、bundle、评估 profile 与预算，接上真实选择/CURRENT、安装/FinalUse 和下一任务 committed-use readback。标准 main argv、未接入的 bootstrap/caller 属于源码组合问题；尚未检查的原 issuer、配置和部署状态属于输入/访问范围。两者分别保留，不用更多计算、重复 byte fixture 或历史成功记录替代。
+
+### 8.5 后续本轮观测
+
+第 5 节保留的是当时的实验计划；其中原有固定 observer 的 8 MiB+252 B、16 MiB+252 B 各三组观测，已在本轮后续完成，**6 cases / 12 phases 全部 PASS**。按完整 phase 的总字节除以总 wall time，cold 为 **18.89461665 MiB/s**，warm 为 **23.21671778 MiB/s**；分母包括获取、完整读回验证、admission 和 typed compute，warm 无新增网络字节或连接。详见[主报告第 5.3 节](ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md#53-本次真实正常路径验证)与[原生证据 README](../../../../evidence/system-audit-20261218/README.md)。这是单机 loopback TCP、原双源合成 affine-F32 fixture 的实际观测，不是公网吞吐或真实 Hepta 模型闭环；本次文档补记没有重跑实验。
+
+上述完成状态只更新第 5 节的原 observer 行。其余窗口参数扫描、multi-peer 扩展矩阵、WAN 和 continuous/持续运行矩阵仍未执行；不能把已完成的原双源固定六组扩展为整个性能矩阵已经完成。

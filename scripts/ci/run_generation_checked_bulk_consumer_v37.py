@@ -350,6 +350,39 @@ def linked_consumers(context, suites, prepare_archives, mutation_archives, mode)
     return result
 
 
+def suite_failure_message(context, root, package, selector, label, run, names):
+    """Describe a failed execution from its retained command and captured stdout."""
+    folder = Path(context) / "commands" / (label + "-execute")
+    failed = set(re.findall(r"(?m)^test ([A-Za-z_][A-Za-z0-9_:]*) \.\.\. FAILED\r?$",
+                            run.stdout.decode("utf-8", errors="replace"))).intersection(names)
+    shown = sorted(name for name in failed if len(name) <= 256)[:32]
+    details = {
+        "context": Path(context).name, "context_path": str(context), "source_root": str(root),
+        "package": package, "selector": selector, "returncode": run.returncode,
+        "command_json": str(folder / "command.json"),
+        "stdout_path": str(folder / "stdout.raw"), "stderr_path": str(folder / "stderr.raw"),
+        "failed_tests_from_stdout": shown or "unknown", "failed_test_names_omitted": len(failed) - len(shown),
+    }
+    try:
+        recorded = json.loads((folder / "command.json").read_text(encoding="utf-8"))
+        if not isinstance(recorded, dict):
+            raise ValueError("Retained command metadata is not an object")
+        summary = {}
+        for key in ("exit_code", "timed_out", "timeout_seconds", "seconds"):
+            value = recorded.get(key, "unknown")
+            summary[key] = value if value is None or isinstance(value, (int, float, bool)) else "unknown"
+        for key in ("stdout", "stderr"):
+            value = recorded.get(key)
+            summary[key] = {"bytes": value["bytes"], "sha256": value["sha256"]} if (
+                isinstance(value, dict) and type(value.get("bytes")) is int and value["bytes"] >= 0
+                and isinstance(value.get("sha256"), str)
+                and re.fullmatch(r"[0-9a-f]{64}", value["sha256"])) else "unknown"
+        details["recorded_command_summary"] = summary
+    except (OSError, ValueError, UnicodeError) as error:
+        details["recorded_command_summary"] = {"status": "unknown", "error_type": type(error).__name__}
+    return "Actual required Rust suite failed: " + label + "; " + json.dumps(details, sort_keys=True)
+
+
 def library_suite(context, root, package, selector, features, env, expected, mode, label):
     cargo = Path(env["TRNM_HIA_RUSTC"]).with_name("cargo")
     argv = [cargo, "test", "--locked", "--offline", "--manifest-path", root / "trillionnium/Cargo.toml",
@@ -418,7 +451,10 @@ def library_suite(context, root, package, selector, features, env, expected, mod
     run = inputs.run(context, label + "-execute",
                      [executable, selector, "--test-threads=1", "--format", "pretty"],
                      cwd=package_cwd, env=env, timeout=2400, check=False)
-    inputs.require(run.returncode == 0, "Actual required Rust suite failed: " + label)
+    failure = "Actual required Rust suite failed: " + label
+    if run.returncode != 0:
+        failure = suite_failure_message(context, root, package, selector, label, run, names)
+    inputs.require(run.returncode == 0, failure)
     observed = executed_tests(run.stdout, names, ignored)
     exact(ordinary(executable), identity, "Test ELF changed during real execution")
     return {"executable": str(executable), "identity": identity, "features": artifact["features"],

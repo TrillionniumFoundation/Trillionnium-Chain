@@ -163,3 +163,42 @@ Rust 构建、网络实验、迁移证明或全链安全验证。
 
 本次闭合的是声明覆盖与资格不被误报的工程边界。受影响后端迁移、当前证明资格、
 完整运行时依赖审计、全链抗量子论证以及生产激活仍未闭合。
+
+## 后续当前清单：119/119 实际读取
+
+首次记录的 69/119 读取及 50 个未展开路径保持原样。随后在真实提交
+`427c6f17805d72400f48baff87752f987c125086` 上，于 2026-12-18
+08:28:21–08:30:44 UTC 补齐全部 **119/119** 个 Git Cargo 路径：两个从本地
+Git 对象、48 个从 31 个 GitHub blob 恢复，逐个验证原始 Git 身份，没有覆盖
+已有文件或修改 reader、security owner、lockfile、schema 或预算。
+
+新观察仍有 **35 条活动研究目录记录**，与首轮逐项一致。七个新读取的历史
+锁文件/快照另外含 35 条，故完整观察为 **70 条重复声明记录**，其中 42 条直接
+对应三类公告包范围，28 条属于 release 配套修复家族。这不表示漏洞数量翻倍，
+也不改变当前 native workspace 中未出现受检五个包的有限结论。
+
+三种静态命令实际返回 **0 / 2 / 2**。诊断完成仍为
+`KNOWN_AFFECTED_ACTIVE_DECLARATIONS`；要求无受影响活动声明继续拒绝。
+该轮 `--require-current` 拒绝的首个原因是非 Cargo 输入
+`evidence/pon-w1-full-v2-20261105/proof-result.json` 缺失，不能将 Cargo 清单
+完整当成原证明 owner 已完整重放。`current_proof_use_eligible`、
+`migration_approved`、`whole_chain_pq_qualified` 均保持 false。
+
+逐文件身份、原始三种命令和完整输出见[后续证据](../../evidence/system-audit-followup-20261218/README.md)。
+本次没有重跑 18 项控制、编译或运行 RISC Zero 后端，也没有重标首次观察。
+
+### 原 owner 的补齐输入后决策
+
+随后按原 Git 身份补回 `proof-result.json`（198,014 B）和
+`upstream-sources.json.gz`（69,332 B），总计 267,346 B；其余输入未覆盖。
+全部 **25/25** 个固定输入匹配原 pin 后，仅执行一次原静态
+`python3 scripts/ci/w1_upstream_security.py --require-current`。
+该次于 2026-12-18 08:39:55 UTC 实际退出 2，stdout 为
+`KNOWN_AFFECTED_SELECTED_PROFILE`，拒绝理由明确为
+`selected proof profile is not eligible for current use`。
+15 个 selected-backend 包记录属于该 owner 的选定范围，不与全 Cargo 清单
+70 条或活动目录 35 条混用。此前缺件拒绝和全部旧证据保留。
+
+此结果确认原资格 owner 在完整固定输入上实施既有 withdrawal 策略，不是一次
+新 proof 验证或后端运行。仍须关闭受影响依赖、经审阅的新 profile、重新生成的
+proof/verifier 身份绑定及历史迁移审阅条件；资格开关继续为 false。

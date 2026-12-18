@@ -7,9 +7,12 @@ an M12 consumer, or any of the funded original tests executed.
 from __future__ import annotations
 
 import copy
+import json
 import os
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 import unittest
 
 CI = Path(__file__).resolve().parent
@@ -114,6 +117,129 @@ class ActualRequiredSourceRoster(unittest.TestCase):
         self.assertEqual(runner.OBJECT_FILES, {"fold": "g34-fold.o", "prepare": "g32-prepare.o",
                                              "mutation": "mutation.o"})
         self.assertEqual(runner.RAW_FILES, {"fold": "g34-fold-raw.o", "prepare": "g32-prepare-raw.o"})
+
+
+class FailedSuiteDiagnostics(unittest.TestCase):
+    """Formatting controls only; no original or candidate Rust suite is executed."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="v37-diagnostic-control-")
+        self.addCleanup(self.temporary.cleanup)
+        self.directory = Path(self.temporary.name)
+        self.source = self.directory / "source"
+        self.source.mkdir()
+
+    def describe(self, context, process, names=()):
+        message = runner.suite_failure_message(context, self.source, "trnm-pon-node",
+                                               "async_w1_generation_v2", "node", process, names)
+        prefix = "Actual required Rust suite failed: node; "
+        self.assertTrue(message.startswith(prefix))
+        return json.loads(message[len(prefix):])
+
+    def test_real_command_metadata_and_paths_are_reported_without_rewriting(self):
+        context = self.directory / "reference-default"
+        process = runner.inputs.run(context, "node-execute", [sys.executable, "-B", "-c",
+            "print('diagnostic formatter control only'); raise SystemExit(7)"],
+            cwd=self.source, env=dict(os.environ), timeout=10, check=False)
+        folder = context / "commands/node-execute"
+        before = {path.name: path.read_bytes() for path in folder.iterdir()}
+        recorded = json.loads(before["command.json"])
+        result = self.describe(context, process)
+        self.assertEqual(result["context"], "reference-default")
+        self.assertEqual(result["context_path"], str(context))
+        self.assertEqual(result["source_root"], str(self.source))
+        self.assertEqual(result["package"], "trnm-pon-node")
+        self.assertEqual(result["selector"], "async_w1_generation_v2")
+        self.assertEqual(result["returncode"], 7)
+        self.assertEqual(result["failed_tests_from_stdout"], "unknown")
+        for key, name in (("command_json", "command.json"), ("stdout_path", "stdout.raw"),
+                          ("stderr_path", "stderr.raw")):
+            self.assertEqual(result[key], str(folder / name))
+        summary = result["recorded_command_summary"]
+        self.assertEqual(summary, {key: recorded[key] for key in (
+            "exit_code", "timed_out", "timeout_seconds", "seconds", "stdout", "stderr")})
+        self.assertEqual(summary["stdout"], runner.inputs.identity(folder / "stdout.raw"))
+        self.assertEqual(summary["stderr"], runner.inputs.identity(folder / "stderr.raw"))
+        self.assertEqual(before, {path.name: path.read_bytes() for path in folder.iterdir()})
+
+    def test_each_actual_context_keeps_its_own_evidence_paths(self):
+        process = subprocess.CompletedProcess([], 1, b"", b"")
+        for name in ("reference-default", "current-default", "direct-checked-bulk",
+                     "selfhost-checked-bulk"):
+            with self.subTest(context=name):
+                context = self.directory / name
+                result = self.describe(context, process)
+                self.assertEqual(result["context"], name)
+                self.assertEqual(result["command_json"], str(context / "commands/node-execute/command.json"))
+                self.assertEqual(result["recorded_command_summary"],
+                                 {"status": "unknown", "error_type": "FileNotFoundError"})
+                self.assertEqual(result["failed_tests_from_stdout"], "unknown")
+
+    def test_only_registered_libtest_status_lines_supply_failed_names(self):
+        # Explicit formatting fixtures, not output from the historical failed job.
+        stdout = (b"test formatting_control::one ... FAILED\n"
+                  b"test formatting_control::two ... FAILED\r\n"
+                  b"test unregistered::name ... FAILED\n"
+                  b"ordinary output mentions FAILED but has no test status\n")
+        process = subprocess.CompletedProcess([], 101, stdout,
+            b"test formatting_control::stderr_only ... FAILED\n")
+        result = self.describe(self.directory / "current-default", process,
+            ("formatting_control::one", "formatting_control::two", "formatting_control::stderr_only"))
+        self.assertEqual(result["returncode"], 101)
+        self.assertEqual(result["failed_tests_from_stdout"],
+                         ["formatting_control::one", "formatting_control::two"])
+
+    def test_unreadable_metadata_does_not_replace_the_original_failure(self):
+        process = subprocess.CompletedProcess([], -9, b"\xff no test status\n", b"")
+        for index, (payload, error) in enumerate(((b"{", "JSONDecodeError"),
+                                                (b"[]", "ValueError"),
+                                                (b"\xff", "UnicodeDecodeError"))):
+            with self.subTest(error=error):
+                context = self.directory / ("broken-receipt-" + str(index))
+                folder = context / "commands/node-execute"
+                folder.mkdir(parents=True)
+                path = folder / "command.json"
+                path.write_bytes(payload)
+                result = self.describe(context, process)
+                self.assertEqual(result["returncode"], -9)
+                self.assertEqual(result["failed_tests_from_stdout"], "unknown")
+                self.assertEqual(result["recorded_command_summary"],
+                                 {"status": "unknown", "error_type": error})
+                self.assertEqual(path.read_bytes(), payload)
+
+    def test_failed_names_are_canonical_and_bounded_without_exposing_other_metadata(self):
+        context = self.directory / "direct-checked-bulk"
+        folder = context / "commands/node-execute"
+        folder.mkdir(parents=True)
+        private = "private-formatting-fixture-must-not-be-printed"
+        (folder / "command.json").write_text(json.dumps({
+            "exit_code": 101, "timed_out": False, "timeout_seconds": 2400, "seconds": 1.25,
+            "argv": [private], "environment": {"CONTROL": private},
+            "stdout": {"bytes": 0, "sha256": "a" * 64, "extra": private},
+            "stderr": {"bytes": 0, "sha256": private}}), encoding="utf-8")
+        ordinary = ["formatting_control::case_" + str(index).zfill(3) for index in range(40)]
+        names = ordinary + ["formatting_control::" + "a" * 300, "noncanonical name"]
+        stdout = "".join("test " + name + " ... FAILED\n" for name in names).encode()
+        result = self.describe(context, subprocess.CompletedProcess([], 101, stdout, b""), names)
+        self.assertEqual(result["failed_tests_from_stdout"], ordinary[:32])
+        self.assertEqual(result["failed_test_names_omitted"], 9)
+        self.assertNotIn(private, json.dumps(result))
+        self.assertEqual(result["recorded_command_summary"]["stdout"], {"bytes": 0, "sha256": "a" * 64})
+        self.assertEqual(result["recorded_command_summary"]["stderr"], "unknown")
+
+    def test_recorded_timeout_and_unknown_fields_remain_explicit(self):
+        context = self.directory / "selfhost-checked-bulk"
+        folder = context / "commands/node-execute"
+        folder.mkdir(parents=True)
+        # This is metadata-format coverage, not an executed timeout observation.
+        (folder / "command.json").write_text(json.dumps({
+            "exit_code": None, "timed_out": True, "timeout_seconds": 2400}), encoding="utf-8")
+        result = self.describe(context, subprocess.CompletedProcess([], None, b"", b""))
+        self.assertIsNone(result["returncode"])
+        self.assertEqual(result["failed_tests_from_stdout"], "unknown")
+        self.assertEqual(result["recorded_command_summary"], {
+            "exit_code": None, "timed_out": True, "timeout_seconds": 2400,
+            "seconds": "unknown", "stdout": "unknown", "stderr": "unknown"})
 
 
 class NativeSelectorScope(unittest.TestCase):
