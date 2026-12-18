@@ -123,7 +123,9 @@ class InterleavedLibtestObservation(unittest.TestCase):
 
 class ShortTemporaryDirectory(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="gc40-")
+        # This Linux Unix-socket fixture needs a deliberately short root;
+        # the prepared compiler TMPDIR may itself exceed the tested budget.
+        self.temporary = tempfile.TemporaryDirectory(prefix="gc40-", dir="/tmp")
         self.addCleanup(self.temporary.cleanup)
         self.context = Path(self.temporary.name).resolve()
 
