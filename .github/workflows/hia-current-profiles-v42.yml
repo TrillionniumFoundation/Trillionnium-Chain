@@ -43,6 +43,7 @@ jobs:
           python3 -B scripts/ci/test_hia_workflow_source_scope_v42.py -v > "$EVIDENCE/test_hia_workflow_source_scope_v42.stdout.raw" 2> "$EVIDENCE/test_hia_workflow_source_scope_v42.stderr.raw"
           python3 -B scripts/ci/test_hia_current_profiles_v42.py -v > "$EVIDENCE/test_hia_current_profiles_v42.stdout.raw" 2> "$EVIDENCE/test_hia_current_profiles_v42.stderr.raw"
           python3 -B scripts/ci/test_hia_current_execution_scope_v44.py -v > "$EVIDENCE/test_hia_current_execution_scope_v44.stdout.raw" 2> "$EVIDENCE/test_hia_current_execution_scope_v44.stderr.raw"
+          python3 -B scripts/ci/test_generation_witness_owned_transport_current_v3.py -v > "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stdout.raw" 2> "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stderr.raw"
           python3 -B scripts/ci/test_hia_worker_current_graph_v42.py -v > "$EVIDENCE/test_hia_worker_current_graph_v42.stdout.raw" 2> "$EVIDENCE/test_hia_worker_current_graph_v42.stderr.raw"
           python3 -B scripts/ci/test_hia_release_unsigned_current_v5.py -v > "$EVIDENCE/test_hia_release_unsigned_current_v5.stdout.raw" 2> "$EVIDENCE/test_hia_release_unsigned_current_v5.stderr.raw"
           python3 -B scripts/ci/test_hia_original_observer_inputs_current_v42.py -v > "$EVIDENCE/test_hia_original_observer_inputs_current_v42.stdout.raw" 2> "$EVIDENCE/test_hia_original_observer_inputs_current_v42.stderr.raw"
@@ -3095,6 +3096,139 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: current-v42-release-unsigned-full-v2-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  current-owned-typed-witness-v2:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    needs: source-and-archive-current-v42
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=%s/generation-witness-owned-transport-current-v2-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/generation-witness-owned-transport-current-v2-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+      - name: Checkout exact current native producer source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind the exact producer to its local development branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          test -z "$(git status --porcelain)"
+          bash scripts/project-preflight.sh --dev
+      - name: Verify exact V42 graph and unchanged original Witness admission controls
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$EVIDENCE"
+          test -z "${TRNM_V42_GRAPH_TEST_BASELINE-}"
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
+          python3 -B scripts/ci/test_generation_witness_owned_transport_current_v3.py -v > "$EVIDENCE/current-witness-controls.stdout.raw" 2> "$EVIDENCE/current-witness-controls.stderr.raw"
+      - name: Checkout separate genuine original Node source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 44741f8fbd3315f1a2abdc567d715149cbdac898
+          path: witness-original
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json
+            /formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Verify the genuine original source identity and branch
+        working-directory: witness-original
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 44741f8fbd3315f1a2abdc567d715149cbdac898
+          test "$(git rev-parse HEAD:trillionnium)" = 590c080d68b458b7cfc574ed368bb7bfc271a63c
+          test -z "$(git status --porcelain)"
+          git switch --create feature/chain-hia-native 44741f8fbd3315f1a2abdc567d715149cbdac898
+          bash scripts/project-preflight.sh --dev
+      - name: Checkout genuine public pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Admit explicit current and historical source coverage
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase before --output "$EVIDENCE/source-scope-before.json"
+      - name: Prepare exact current graph, official registry and ordinary compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Execute fresh ordinary and fourteen-error Unix owners with independent original Witness
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_generation_witness_owned_transport_current_v3.py \
+            --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
+            --original-root "$GITHUB_WORKSPACE/witness-original" \
+            --output "$EVIDENCE/owned-typed-unix"
+      - name: Recheck explicit current and historical source coverage
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase after --output "$EVIDENCE/source-scope-after.json"
+      - name: Package every retained success and failure observation
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+      - name: Retain complete exact-source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-v42-generation-witness-owned-transport-current-v2-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
