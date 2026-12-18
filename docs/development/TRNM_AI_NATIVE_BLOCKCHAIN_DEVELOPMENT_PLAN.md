@@ -1,3 +1,32 @@
+## 2026-12-18 — Paid-pacer composition and current Witness execution route
+
+The new conditional [paid-pacer resource bridge](../../formal/pon-nakamoto-v1/PACER_RESOURCE_BRIDGE_V1.md)
+combines complete-delivery waiting-time conditions with the original residual
+resource supermartingale. It includes the initial propagation/production
+window, paid selection lag, the common causal filtration and an explicit
+rate/buffer feasible region. Exact finite arithmetic and all 82 original
+mathematical tests pass. Independent review clarified the stopping cuts and
+conditional kernel assumptions while preserving all displayed formulas and
+code. [Execution and review evidence](../../evidence/pon-pacer-resource-20261218/README.md)
+retain distinct document identities. The 13 complete joint obligations and
+18 unknown native environment parameters are not upgraded by this conditional
+component or its illustrative numbers.
+
+The new Witness current V2 route admits only the V7/V41 graph and retains the
+original ordinary and fourteen-error execution, original source/lineage,
+Direct/Selfhost objects, receipt checks and complete observation intervals.
+Its prior qualify, retained_driver and main functions keep their exact ASTs;
+all old V1/V25 source stays unchanged. Nine namespace/preservation controls
+and YAML parsing pass. [The route evidence](../../evidence/witness-current-v2-20261218/README.zh-CN.md)
+also retains all 119 preceding V41 controls and their original failures during
+source recovery. Actual current Witness execution and the separate full
+15-context M12/Node qualification remain required.
+
+The primary audit now records the December 15 RISC Zero 3.2.0 repair boundary.
+The prior 3.1.0 release is historical and cannot be the new migration target.
+Fresh normal proof, compiled verifier/parameter binding, original relation and
+consumer/migration review remain separate work; no production flag changes.
+
 ## 2026-12-18 — Unblock the current consumer observation controls
 
 Both original V41 jobs on `9677fd9e` completed input preparation and stopped

@@ -253,7 +253,9 @@ RISC Zero 的已有 upstream owner 已拒绝旧 W1 profile 的当前使用。本
 
 后续已补齐并实际读取 Git 清单中的全部 **119/119** 个 Cargo 路径，逐个核对当前 Git blob。活动研究目录的 35 条记录逐项不变；补读的历史快照另有 35 条，因此不限目录范围的总记录数为 **70 条重复声明记录**。首次 69/119、50 个未展开路径的观察继续保留，没有事后重标。完整清单不等于当前 proof owner 的全部非 Cargo 输入均已重放，也不改变 `current_proof_use_eligible=false`、`migration_approved=false` 或整体 PQ 资格。
 
-上游 3.1.0 release 要求升级并重新生成依赖的 receipt，不能仅修改版本字符串。新候选要有新的 proof-profile namespace、配套 prover/电路/control root/参数身份和完整原关系验证；旧历史证据保留。当前 RISC0 迁移、具体 QROM 实例化、量子工作成本及其共识资源份额仍未闭合。
+上轮核查的上游 3.1.0 修复记录已成为历史版本边界。**本轮继续核查发现，2026-12-15 发布的 [RISC Zero 3.2.0](https://github.com/risc0/risc0/releases/tag/v3.2.0) 及 [新官方公告](https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4) 将 3.1.0 及此前版本也列为受影响范围，并要求重新生成所依赖的所有 receipt。** 不能将 3.1.0 当作本次迁移完成目标，也不能将上面的固定历史清单冒充覆盖了新公告。
+
+新的研究候选必须同时绑定 `risc0-zkvm`/`r0vm` 3.2.0、rv32im/recursion 4.2.0、新 control root 和实际新 proof/verifier 参数；若选择 Groth16，还涉及 3.0.7 与新的 setup。当前选定的 succinct/Poseidon2 路线也需重做真实 proof。迁移使用新命名空间并保留原完整 W1 关系、原 guest 身份和历史证据；升级 SDK 字符串、正常执行 guest 或仅生成新 lock 均不等于实际证明和独立验证完成。当前 RISC0 迁移、具体 QROM 实例化、量子工作成本及其共识资源份额仍须各自满足原验收条件。
 
 一个仅作解释的资源模型是：原有效攻击份额 q，攻击方相对加速 a，则其他条件不变时有效份额为 `aq/(1-q+aq)`。这不是当前 PoN 的实测或复杂度定理；它说明签名升级不会自动保持原来的资源多数假设，提高全网难度也不会消除不对称加速。
 
