@@ -50,3 +50,25 @@ complete original ordinary and Unix-error domain.
 
 The [sole development plan](../../docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md)
 retains the broader migration and prior observations.
+
+## Integrated observations and the next concrete blocker
+
+The [integration status](integration-status.json) binds the preserved public
+`8eafe632` history, historical Witness V2/current V3 routing and the CI runtime
+environment repair. Exact `21b09953` passes 84 affected source controls, the
+original CI contract and complete Rust formatting. All 143 native inputs remain
+byte-identical to the actual Selfhost execution; these are source checks.
+
+The earlier [complete M12 result](v43-complete-m12-result.json) binds exact
+`25476c5d`: default 136 passed and payment 178 passed, each retaining one
+original ignored test with zero failures and filters. The
+[remote terminal observations](v43-closed-remote-observations.json) also retain
+1,534 passed, 43 originally ignored, zero failed and zero filtered default Node
+tests on exact `1d8ec67d`; the old overall run remains FAIL at its later payment
+Clippy command. The [machine readback](v43-machine-readback-result.json) belongs
+to the fixed V43 payment image and its genuine fresh GP41/GR43 producers.
+
+The [current Worker refusals](worker-current-guard-refusals.json) are actual
+unchanged-guard observations. A separate V12 current adapter is in progress,
+with historical V10/V11/V42 source preserved. The complete current V44 M12 and
+Node execution, all 31 contexts and all nine whole-chain gates remain open.

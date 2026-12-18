@@ -1,3 +1,38 @@
+## 2026-12-18 - V44 integrated execution, CI admission and open Worker scope
+
+The current candidate retains public `8eafe632` and both parent histories. The
+historical Witness V2 obligations now have a distinct current V3 route without
+changing their ordinary or Unix-error commands. A separate CI repair binds
+runner-dependent evidence paths in an actual run step; no job-level env mapping
+uses the unavailable runner context. All 25 existing current native job bodies,
+all archived historical workflow bytes and the complete 31-context selections
+remain unchanged by that repair. Exact `21b09953` passes 84 affected source and
+refusal controls, the original CI contract and complete workspace formatting.
+Its 143 native source inputs exactly match the actual Selfhost execution at
+`1136dc86`; this binding is not a new native execution.
+
+Two earlier full-library observations now have terminal evidence. On exact
+`25476c5d`, the complete M12 default and payment libraries pass 136 and 178 tests,
+respectively, each with one original ignored child fixture and no failures or
+filters. Both strict all-targets Clippy runs pass. Fresh GP41 and GR43 producers,
+both actual Cargo archives and the executed payment ELF pass machine readback.
+The earlier exact `1d8ec67d` default Node library passes 1,534 tests with 43
+original ignored tests, no failures and no filters. That old overall observation
+still fails later at the two original COMMIT-hook API errors; its failure remains
+retained separately from the subsequent fix. These versions do not qualify the
+new V44 complete M12 library, the five V44 Node tests or all 31 contexts.
+
+A current Worker blocker is now reproduced by its unchanged source guards:
+current source is rejected as a changed original Worker and changed original
+Cargo lock. The concurrent V11 candidate contains additional genuine donor
+transform and current-source obligations, so it cannot be silently replaced by
+the existing V42 adapter. A separate V12 current adapter is being implemented;
+its native execution remains open. All nine whole-chain gates remain OPEN,
+all 26 original packages remain and none are retired. No production activation
+is granted by these development observations.
+
+See the [integrated evidence](../../evidence/generation-readback-v44-20261218/README.md).
+
 ## 2026-12-18 - V44 public comparison and actual Rust carrier execution
 
 The actual a78f public Rust readback executes all 60 cases with a newly compiled

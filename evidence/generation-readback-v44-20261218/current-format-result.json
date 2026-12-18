@@ -1,0 +1,36 @@
+{
+  "source_head": "21b09953ad6eb2cb68564afc72e57b79ad86e3fa",
+  "argv": [
+    "/workspace/scratch/f735ee76b68c/toolchains/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "fmt",
+    "--all",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--",
+    "--check"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 22.385138034820557,
+  "tools": {
+    "cargo": {
+      "path": "/workspace/scratch/f735ee76b68c/toolchains/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "cargo-fmt": {
+      "path": "/workspace/scratch/f735ee76b68c/toolchains/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-fmt",
+      "sha256": "cd554fed0211e007995a6a540a7fd67bf22354986ae64960c752bb943d8e1184"
+    },
+    "rustfmt": {
+      "path": "/workspace/scratch/f735ee76b68c/toolchains/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    },
+    "rustc": {
+      "path": "/workspace/scratch/f735ee76b68c/toolchains/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    }
+  },
+  "original_failed_attempt_retained": "v44-final-native-source-bind-01",
+  "corrected_cached_rustup_home": "/workspace/scratch/f735ee76b68c/toolchains/rustup",
+  "new_compilation_or_native_execution": false,
+  "working_tree_unchanged": true
+}
