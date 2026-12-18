@@ -72,3 +72,32 @@ This component does not activate the feature by default or retire an original
 package. Settlement preparation, payment recording/reobservation, full Node
 migration, arbitrary allocation/crash coverage, other machine targets and
 whole-chain qualification remain separately tracked obligations.
+
+## Current consumer CI
+
+The separately versioned
+[`generation-current-consumers-v40.yml`](../../../.github/workflows/generation-current-consumers-v40.yml)
+route uses the exact V6 inputs and V40 producer graph. Its seven contexts are
+current default, Direct and Selfhost verification, Direct and Selfhost dispatch,
+and Direct and Selfhost verification plus dispatch. Every context builds and
+executes the complete active M12 and Node library registries using the original
+Cargo test profiles, preserves existing ignore declarations and reasons, and
+runs strict Clippy for both packages and all their targets.
+
+Verification archives pass the unchanged V39 source/Core authority and fresh
+independent emission/readback. Dispatch archives must match a fresh same-run
+Direct/Selfhost component qualification with complete observer input capture.
+Both selected coordinator objects are independently checked in the actual M12
+and Node test ELFs; combined contexts also preserve each individual registry.
+
+The frozen V39 workflow, input readers, manifests and gates remain unchanged.
+This route does not reuse a historical qualification or claim comparison with
+the historical Rust libraries, original 59-case verification corpus or PQ
+profile. It leaves ignored tests, all retained native objects, whole-chain
+qualification and production activation unqualified.
+
+After a context has passed all its gates, the runner retains its actual executed
+ELFs, native archives and outputs, compiler dep-info, build-script logs and raw
+command evidence before removing only that context's rebuildable Cargo target.
+An incomplete context keeps its target and failure evidence. Python admission
+controls alone do not set any native execution qualification flag.
