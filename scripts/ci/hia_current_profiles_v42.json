@@ -217,7 +217,7 @@
       "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
       "historical_blob": "837e1486b1b524d6c8ada5b84f6746dcf4446caa",
       "current_profiles": [
-        "release-unsigned-current-v5"
+        "release-unsigned-current-v6"
       ]
     },
     {
@@ -227,7 +227,7 @@
       "historical_blob": "e710fe2e4841ae16dd06823483d7dccd19100c53",
       "current_profiles": [
         "worker-current-v42",
-        "release-unsigned-current-v5"
+        "release-unsigned-current-v6"
       ],
       "historical_job_scopes": {
         "complete-release-unsigned-v2": {
@@ -263,6 +263,15 @@
       "historical_blob": "50dcfea9ebc40391a8757ac47bd0d4c1da08055e",
       "current_profiles": [
         "worker-current-v12"
+      ]
+    },
+    {
+      "path": ".github/workflows/release-unsigned-current-graph-v5.yml",
+      "archive": ".github/workflow-history/exact-source-v1/release-unsigned-current-graph-v5.yml",
+      "historical_head": "dca41bf0a11451e7e19f01f49708eae26124713a",
+      "historical_blob": "94f1aad08ef7cdab34f9cf9477d1e937bc84f195",
+      "current_profiles": [
+        "release-unsigned-current-v6"
       ]
     }
   ],
@@ -448,19 +457,28 @@
       "current_schema": "trnm.hia-current-profile.pq-sign-matrix-cache-v24.v42",
       "require_original_native_profile_and_commands": true
     },
-    "release-unsigned-current-v5": {
+    "release-unsigned-current-v6": {
       "retained_driver": "scripts/ci/hia_release_unsigned_full_v4.py",
-      "current_driver": "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py",
       "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
-      "current_schema": "trnm.hia-current-profile.release-unsigned-current-v5.v42",
+      "current_schema": "trnm.hia-current-profile.release-unsigned-current-v6.v42",
       "require_original_native_profile_and_commands": true,
       "component_relations": [
-        "hia/platform/release_unsigned_current_graph_v5/contract.py",
-        "hia/platform/release_unsigned_current_graph_v5/current.py"
+        "hia/platform/release_unsigned_current_graph_v6/contract.py",
+        "hia/platform/release_unsigned_current_graph_v6/current.py"
       ],
       "extra_source_files": [
-        "hia/platform/release_unsigned_current_graph_v5/__init__.py",
+        "hia/platform/release_unsigned_current_graph_v6/__init__.py",
+        "hia/platform/release_unsigned_current_graph_v6/README.md",
+        "scripts/ci/test_hia_release_unsigned_current_v6.py",
         "hia/platform/release_unsigned_current_graph_v5/README.md",
+        "hia/platform/release_unsigned_current_graph_v5/__init__.py",
+        "hia/platform/release_unsigned_current_graph_v5/contract.py",
+        "hia/platform/release_unsigned_current_graph_v5/current.py",
+        "scripts/ci/hia_release_unsigned_full_v5.py",
+        "scripts/ci/test_hia_release_unsigned_full_v5.py",
+        ".github/workflow-history/exact-source-v1/release-unsigned-current-graph-v5.yml",
+        "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py",
         "scripts/ci/test_hia_release_unsigned_current_v5.py"
       ]
     },

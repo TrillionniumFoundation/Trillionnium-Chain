@@ -30,6 +30,20 @@ V44_BASE_DRIVERS = {
 WORKER_V12_BASE_DRIVER = "scripts/ci/run_current_profile_v42_worker_current_v42.py"
 WORKER_V12_BASE_IDENTITY = {"bytes": 6054,
     "sha256": "98f31941506bf852da7a80782a6331766a4c5973be189174aec75280521463f7"}
+RELEASE_V6_BASES = {
+    "release-unsigned-current-v6": {
+        "base_edit_count": 10,
+        "base_identity": {"bytes": 24448, "sha256": "06893733d9ee67ca4e64481848ac9a327e57081dcfa5d1b9613f2c22bcfcba1c"},
+        "previous_path": "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py"},
+    "hia/platform/release_unsigned_current_graph_v6/contract.py": {
+        "base_edit_count": 20,
+        "base_identity": {"bytes": 12710, "sha256": "548efe7e553ed0b11d3c24682a5ab2c2ad77b6fe6418e67833b0d387b182c280"},
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/contract.py"},
+    "hia/platform/release_unsigned_current_graph_v6/current.py": {
+        "base_edit_count": 3,
+        "base_identity": {"bytes": 19213, "sha256": "2211dda366c7590eb2374bdef4b730e6be42b7a21ae75db8c91446872d5067b4"},
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/current.py"},
+}
 COMMON_SOURCES = (HELPER, CATALOG, RELATIONS,
     "scripts/ci/hia_exact_ci_inputs_v42.py", "scripts/ci/hia_exact_ci_graph_v42.py",
     "scripts/ci/hia_current_graph_compat_v42.py",
@@ -121,6 +135,10 @@ def source_relation(profile, root=ROOT):
                 and relation["current_schema"] == "trnm.hia-current-profile.worker-current-v42.v12"
                 and WORKER_V12_BASE_DRIVER in spec.get("extra_source_files", ()),
                 "V12 Worker route must preserve the exact prior current adapter")
+    if profile == "release-unsigned-current-v6":
+        previous = release_v6_base(profile, regular(root, relation["retained_driver"])[0], relation)
+        require(regular(root, RELEASE_V6_BASES[profile]["previous_path"])[0] == previous,
+                "V6 Release must preserve the complete prior current driver separately")
     if profile in V44_BASE_DRIVERS:
         execution_base(profile, regular(root, relation["retained_driver"])[0], relation)
         require(spec.get("execution_scope") == "scripts/ci/hia_current_execution_scope_v44.json"
@@ -141,10 +159,28 @@ def source_relation(profile, root=ROOT):
                 "Retained native controls changed beyond the explicit workflow source scope")
     for name in spec.get("component_relations", ()):
         component = relations["components"][name]
+        if profile == "release-unsigned-current-v6":
+            release_v6_base(name, regular(root, component["retained_driver"])[0], component)
         require(component["current_driver"] == name
                 and regular(root, name)[0] == transform(regular(root, component["retained_driver"])[0], component),
                 "A new internal component changes more than its explicit source-domain relation")
     return relation
+
+
+def release_v6_base(name, retained, relation):
+    """Keep the whole prior V42 implementation before its explicit namespace move."""
+    require(name in RELEASE_V6_BASES, "Unknown Release namespace migration")
+    extension = relation.get("release_v6_extension")
+    expected = RELEASE_V6_BASES[name]
+    require(type(extension) is dict
+            and json.dumps(extension, sort_keys=True, allow_nan=False)
+                == json.dumps(expected, sort_keys=True, allow_nan=False)
+            and type(extension.get("base_edit_count")) is int
+            and len(relation["edits"]) > extension["base_edit_count"],
+            "V6 Release must preserve its exact complete earlier current source relation")
+    return transform(retained, {**relation,
+        "edits": relation["edits"][:extension["base_edit_count"]],
+        "current_identity": expected["base_identity"]})
 
 
 def worker_v12_base(retained, relation):

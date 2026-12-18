@@ -194,7 +194,7 @@ class CompleteAdapterRelations(unittest.TestCase):
                     self.assertEqual(dump(expected), dump(right[function]))
                     continue
                 if function not in ("qualify", "load_current_inputs", "exact_ci_qualification") and not (
-                        name == "release-unsigned-current-v5" and function == "main"):
+                        name == "release-unsigned-current-v6" and function == "main"):
                     with self.subTest(profile=name, function=function):
                         self.assertEqual(dump(left[function]), dump(right[function]))
 

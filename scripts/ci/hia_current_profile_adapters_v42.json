@@ -1113,16 +1113,16 @@
         "component": "hia/platform/worker_ingress_current_graph_v12/contract.py"
       }
     },
-    "release-unsigned-current-v5": {
+    "release-unsigned-current-v6": {
       "retained_driver": "scripts/ci/hia_release_unsigned_full_v4.py",
-      "current_driver": "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py",
       "retained_identity": {
         "bytes": 24441,
         "sha256": "40ddc340b1e70a50f9a9047b56cb472b348317dbfa6a6e4d9a3c2dffedbb37be"
       },
       "current_identity": {
         "bytes": 24448,
-        "sha256": "06893733d9ee67ca4e64481848ac9a327e57081dcfa5d1b9613f2c22bcfcba1c"
+        "sha256": "5cecb04507f9cb01c6c8198b6643614226e19aaa72e602023124b57920e1a085"
       },
       "edits": [
         {
@@ -1174,9 +1174,37 @@
           "old": "parser.add_argument(\"--inputs-json\", type=Path)",
           "new": "parser.add_argument(\"--inputs-json\", type=Path, required=True)",
           "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_current_graph_v5",
+          "new": "release_unsigned_current_graph_v6",
+          "occurrences": 2
+        },
+        {
+          "old": "release-unsigned-current-v5",
+          "new": "release-unsigned-current-v6",
+          "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_v5",
+          "new": "release_unsigned_v6",
+          "occurrences": 2
+        },
+        {
+          "old": "V5",
+          "new": "V6",
+          "occurrences": 3
         }
       ],
-      "current_schema": "trnm.hia-current-profile.release-unsigned-current-v5.v42"
+      "current_schema": "trnm.hia-current-profile.release-unsigned-current-v6.v42",
+      "release_v6_extension": {
+        "base_edit_count": 10,
+        "base_identity": {
+          "bytes": 24448,
+          "sha256": "06893733d9ee67ca4e64481848ac9a327e57081dcfa5d1b9613f2c22bcfcba1c"
+        },
+        "previous_path": "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py"
+      }
     },
     "generation-witness-owned-transport-current-v3": {
       "retained_driver": "scripts/ci/run_generation_witness_owned_transport_current_v2.py",
@@ -1313,8 +1341,8 @@
         "sha256": "79e83f33eb14bf8bb424ef9620d6a9617ea27486c1fe137c26833b997abb5fa3"
       },
       "current_identity": {
-        "bytes": 15284,
-        "sha256": "999ee6015a9fd2c535516b016f27d6fc10049e25b96e4f28ab05e2e3d04020e6"
+        "bytes": 15959,
+        "sha256": "990674de6abc30b1353f1d15a0d91de67d780b030fbe912abc4a6c216110dabf"
       },
       "edits": [
         {
@@ -1351,22 +1379,42 @@
           "old": "                           (\"current_profiles\", [\"generation-witness-owned-transport-v25\"]),\n                           (\"historical_blob\", \"0\" * 40)):\n            changed = copy.deepcopy(original)\n            changed[\"workflows\"][-1][key] = value\n            variations.append(changed)\n        changed = copy.deepcopy(original)\n        changed[\"workflows\"].pop()\n        variations.append(changed)\n        for value in (False, 1, \"true\", None):\n            changed = copy.deepcopy(original)\n",
           "new": "                           (\"current_profiles\", [\"generation-witness-owned-transport-v25\"]),\n                           (\"historical_blob\", \"0\" * 40)):\n            changed = copy.deepcopy(original)\n            next(row for row in changed[\"workflows\"] if row[\"path\"] == HISTORICAL_WORKFLOW)[key] = value\n            variations.append(changed)\n        changed = copy.deepcopy(original)\n        changed[\"workflows\"] = [row for row in changed[\"workflows\"] if row[\"path\"] != HISTORICAL_WORKFLOW]\n        variations.append(changed)\n        for value in (False, 1, \"true\", None):\n            changed = copy.deepcopy(original)\n",
           "occurrences": 1
+        },
+        {
+          "old": "self.assertEqual(len(catalog[\"workflows\"]), 28)",
+          "new": "self.assertEqual(len(catalog[\"workflows\"]), 29)",
+          "occurrences": 1
+        },
+        {
+          "old": "        self.assertEqual(digest(catalog[\"workflows\"][:26]),",
+          "new": "        prior_rows = copy.deepcopy(catalog[\"workflows\"][:26])\n        for row in prior_rows:\n            row[\"current_profiles\"] = [name.replace(\"release-unsigned-current-v6\", \"release-unsigned-current-v5\")\n                                       for name in row[\"current_profiles\"]]\n        self.assertEqual(digest(prior_rows),",
+          "occurrences": 1
+        },
+        {
+          "old": "        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "new": "        # The explicit V6 namespace move keeps the two earlier Release jobs\n        # identical after reversing only their driver/control entry names.\n        for name in (\"current-release-unsigned-current-graph-v4\", \"complete-release-unsigned-v2\"):\n            jobs[name] = jobs[name].replace(\"release_unsigned_current_v6.py\", \"release_unsigned_current_v5.py\")\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "occurrences": 1
+        },
+        {
+          "old": "                                    \"complete-worker-current-v41\")]",
+          "new": "                                    \"complete-worker-current-v41\", \"current-release-unsigned-current-graph-v5\")]",
+          "occurrences": 1
         }
       ],
       "historical_workflow_checks_qualify_current": false
     }
   },
   "components": {
-    "hia/platform/release_unsigned_current_graph_v5/contract.py": {
+    "hia/platform/release_unsigned_current_graph_v6/contract.py": {
       "retained_driver": "hia/platform/release_unsigned_current_graph_v4/contract.py",
-      "current_driver": "hia/platform/release_unsigned_current_graph_v5/contract.py",
+      "current_driver": "hia/platform/release_unsigned_current_graph_v6/contract.py",
       "retained_identity": {
         "bytes": 10681,
         "sha256": "3ecd5a17da417163e20e287cf8110e5221a568cf2141efa26b3817ac9a161bc6"
       },
       "current_identity": {
-        "bytes": 12710,
-        "sha256": "548efe7e553ed0b11d3c24682a5ab2c2ad77b6fe6418e67833b0d387b182c280"
+        "bytes": 14070,
+        "sha256": "5c59b6d21efeb469ffaa20251336d00b0dc942f811ee5644604c2c28e119fb62"
       },
       "edits": [
         {
@@ -1468,19 +1516,82 @@
           "old": "            and command[\"exit_code\"] == 0 and command[\"timed_out\"] is False",
           "new": "            and type(command[\"exit_code\"]) is int and command[\"exit_code\"] == 0\n            and command[\"timed_out\"] is False",
           "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_current_graph_v5",
+          "new": "release_unsigned_current_graph_v6",
+          "occurrences": 1
+        },
+        {
+          "old": "release-unsigned-current-v5",
+          "new": "release-unsigned-current-v6",
+          "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_current_v5",
+          "new": "release_unsigned_current_v6",
+          "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-current-graph-domains.v5",
+          "new": "trnm.release-unsigned-current-graph-domains.v6",
+          "occurrences": 1
+        },
+        {
+          "old": "trnm.release-unsigned-current-registry.v5",
+          "new": "trnm.release-unsigned-current-registry.v6",
+          "occurrences": 1
+        },
+        {
+          "old": "V5",
+          "new": "V6",
+          "occurrences": 1
+        },
+        {
+          "old": "OWN_FILES = (\n",
+          "new": "RETAINED_PUBLIC_V5 = {'hia/platform/release_unsigned_current_graph_v5/README.md': {'bytes': 3237, 'sha256': '8dd12247c6b1608ff5074d537a6e67e05424bdffaf4273adeed1e59da1ce79b9'}, 'hia/platform/release_unsigned_current_graph_v5/__init__.py': {'bytes': 61, 'sha256': 'a7ae5baece81472dbca765d47207a2bfe1e599dd0688bbd69c8af26511d0e4ca'}, 'hia/platform/release_unsigned_current_graph_v5/contract.py': {'bytes': 9632, 'sha256': '845214f43883891b571de0cb2030b444c0744fec500f1c1aae69eb7232ecb2c7'}, 'hia/platform/release_unsigned_current_graph_v5/current.py': {'bytes': 159, 'sha256': 'b01f13ce53462ce11e65fc2d9ac1ef7fa6734e44d03800b4b718f675ed753f0a'}, 'scripts/ci/hia_release_unsigned_full_v5.py': {'bytes': 366, 'sha256': '31b88cde3846bf23d1581d6dae58e14a5687e9142a62b47a0c117533f41d1b6e'}, 'scripts/ci/test_hia_release_unsigned_full_v5.py': {'bytes': 7958, 'sha256': '1589d113da8c68c521c0a3a0df65bb575cef8fab4a97b6e20a4fa29acdb0b171'}, '.github/workflow-history/exact-source-v1/release-unsigned-current-graph-v5.yml': {'bytes': 8640, 'sha256': 'f7c8e336a29ec496ec8b2bc9224aec199d8ea00a75413c9250a816ba74ab376a'}}\nPUBLIC_V5_HEAD = \"dca41bf0a11451e7e19f01f49708eae26124713a\"\nOWN_FILES = (\n",
+          "occurrences": 1
+        },
+        {
+          "old": "OWN_FILES = (*OWN_FILES, *RETAINED_V4,",
+          "new": "OWN_FILES = (*OWN_FILES, *RETAINED_V4, *RETAINED_PUBLIC_V5,",
+          "occurrences": 1
+        },
+        {
+          "old": "{**RETAINED_V3, **RETAINED_V4}.items()",
+          "new": "{**RETAINED_V3, **RETAINED_V4, **RETAINED_PUBLIC_V5}.items()",
+          "occurrences": 1
+        },
+        {
+          "old": "\"Unchanged retained V3 source differs: \"",
+          "new": "\"Unchanged retained Release source differs: \"",
+          "occurrences": 1
+        },
+        {
+          "old": "        \"retained_v3_v4_sources\": sources,",
+          "new": "        \"retained_v3_v4_sources\": sources,\n        \"retained_public_v5_sources\": {name: sources[name] for name in RETAINED_PUBLIC_V5},\n        \"public_v5_historical_head\": PUBLIC_V5_HEAD,",
+          "occurrences": 1
         }
-      ]
+      ],
+      "release_v6_extension": {
+        "base_edit_count": 20,
+        "base_identity": {
+          "bytes": 12710,
+          "sha256": "548efe7e553ed0b11d3c24682a5ab2c2ad77b6fe6418e67833b0d387b182c280"
+        },
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/contract.py"
+      }
     },
-    "hia/platform/release_unsigned_current_graph_v5/current.py": {
+    "hia/platform/release_unsigned_current_graph_v6/current.py": {
       "retained_driver": "hia/platform/release_unsigned_current_graph_v4/current.py",
-      "current_driver": "hia/platform/release_unsigned_current_graph_v5/current.py",
+      "current_driver": "hia/platform/release_unsigned_current_graph_v6/current.py",
       "retained_identity": {
         "bytes": 19212,
         "sha256": "1307442c4dbee4bd7751ecdf4641fe3ec7143b472a883ad83d99e1d5bae44c2a"
       },
       "current_identity": {
         "bytes": 19213,
-        "sha256": "2211dda366c7590eb2374bdef4b730e6be42b7a21ae75db8c91446872d5067b4"
+        "sha256": "c03a7a81fb9bdedf638086bfcd7ac110cdcd68746f80d48ec4797ba7586fbe4e"
       },
       "edits": [
         {
@@ -1497,8 +1608,26 @@
           "old": "trnm.release-unsigned-actual-current-comparison.v4",
           "new": "trnm.release-unsigned-actual-current-comparison.v5",
           "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-crate.v5",
+          "new": "trnm.release-unsigned-actual-current-crate.v6",
+          "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-comparison.v5",
+          "new": "trnm.release-unsigned-actual-current-comparison.v6",
+          "occurrences": 2
         }
-      ]
+      ],
+      "release_v6_extension": {
+        "base_edit_count": 3,
+        "base_identity": {
+          "bytes": 19213,
+          "sha256": "2211dda366c7590eb2374bdef4b730e6be42b7a21ae75db8c91446872d5067b4"
+        },
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/current.py"
+      }
     }
   }
 }
