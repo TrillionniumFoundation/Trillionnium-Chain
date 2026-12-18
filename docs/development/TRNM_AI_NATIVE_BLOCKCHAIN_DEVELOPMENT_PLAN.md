@@ -19,8 +19,11 @@ no clock or preparation-deadline predicate.
 Fresh Direct and pinned Selfhost qualifications each execute 40 scenarios and
 13,112 native calls, including the 181-record bank crossing. Complete results
 agree. Independent raw-object, archive and actual final ELF readback, inert
-byte-corruption refusal and unchanged 71 captured source inputs pass on the
-reconstructed source. The 20 actual observer/readback/data inputs are captured.
+byte-corruption refusal and unchanged 72 captured source inputs pass on the
+reconstructed source. The 21 actual observer/readback/data inputs are captured,
+including the M12 source read to extract the original schema literals before
+derivation and throughout emission. The complete third native run retains the
+same actual 40 scenarios and 13,112 calls per backend with this additional binding.
 Full database metadata and journal bytes are compared; recovery tests use the
 same valid but stale fence as the original public API.
 
@@ -38,6 +41,12 @@ manifest and lockfile plus their actual dep-info. The fresh complete third run
 passes the original build, all 40 actual public-method observations, caller/
 original/registry intervals and strict Clippy. Both native backends again match
 that strengthened reference, including the complete metadata and journal.
+The final comparison reader now requires successful native and original final
+statuses and strict true execution, source, registry, caller-capture and Clippy
+flags before admitting any case artifacts. Eleven refusal controls pass. The
+real second original run is refused without a successful result file; the
+complete third run still matches all 40 cases on each backend. Earlier failed
+reports and qualified artifact bytes remain unchanged.
 
 The additive roster contains 558 kernels, 232 foundations and 1,090 HIA sources.
 All 26 original packages remain present; zero have retirement acceptance and
@@ -45,7 +54,7 @@ all nine global gates remain OPEN. V41 has no current M12/Node payment carrier
 or default activation. Settlement preparation, payment reobservation, full
 current consumer execution, cross-target and performance acceptance remain open.
 
-The restored V40 capture and additive seven-context current route have 147
+The restored V40 capture and additive seven-context current route have 163
 exact-commit controls passing. The route covers current default and Direct/
 Selfhost verify, dispatch and combined contexts, retaining complete unfiltered
 original library suites, original profiles, all ignored declarations, strict
@@ -63,6 +72,16 @@ The new current route separately parses the outer and nested libtest frames,
 requires an unambiguous named parent, preserves ignored declarations, rejects
 the original failed log, and preflights the actual Unix socket path and roundtrip.
 Its actual seven-context consumer execution remains a separate gate.
+
+The concurrent 686280f0 audit is incorporated without dropping its source
+coverage or findings. Its exact V1 and V2 joint source manifests remain frozen.
+The local current map is selected explicitly as V3, with independent literals
+and before/after checks on both preceding manifests. Current V3 and each
+historical fixture have 68 refusal/consistency controls passing. The actual
+current tree refuses the historical selectors; V3 continues to return HOLD
+and refuses qualification. CI explicitly selects V3 while retaining the native
+current/frozen source-carrier gate. Source consistency grants no production
+activation, consensus security, performance or Rust-retirement acceptance.
 
 ## 2026-12-18 — V40 HIA BEGIN dispatch and explicit target diagnostics
 
@@ -20592,3 +20611,13 @@ Independent mathematical/source review corrected the initial single-chain space 
 - Count m as shard-index/domain incidences. A conversion to physical bytes requires equal-size independently materialized shards and explicit padding, header, deduplication and compression assumptions. Shared-domain probabilities do not generally multiply. No actual retention, public swarm, timely fetch, model installation or production qualification is granted.
 - Add the separate [fixed-task product accounting](specs/pon/FIXED_TASK_PRODUCT_ACCOUNTING_V1.md). For one PreparedTask reused for M completed challenges of exactly the same A/B/task, the reference count is N^3+M(N^3+2N^2R), while the distinct fixed product remains one. A deliberately defined deduplicated reference credit gives 4/(4+5M) at N64/R8. Independent source and six-row exact-arithmetic review confirms the count; it is not measured energy, time, NDU, model value, a stopping distribution or a work-hardness bound.
 - Preserve the full 587d00b plan prefix, all existing mathematical evidence and historical source qualifications. Only these new reference/specification/evidence paths and their reviewed current corpus bindings change. No Rust, HIA, dependency lock, native input or original CI gate changes. The earlier 4656 V37 workflow success and the later 587 V37 actual Node-suite failure remain separate observations; neither this mathematical increment nor a source-integrity pass resolves that runtime failure or the V25 witness-signing deadline requirement. All whole-chain, Hepta FinalUse, public-WAN and PQ qualification flags remain unchanged.
+
+
+### 2026-12-18 — Current-source joint review, dependency inventory and actual Cell observations
+
+- Add the subordinate [full-system review](specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md), [Hepta/Cell current-pair review](specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md), [joint source review](specs/pon/JOINT_CURRENT_SOURCE_REVIEW_20261218.md) and [RISC Zero declaration review](../security/RISC0_ADVISORY_REVIEW_20261218.md). Freeze Chain `523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b` and Hepta `1c9bba2f4add855f5f47bde99d340bad3b7ab731`; do not relabel historical Hepta or native HIA results as current-pair qualification. Keep this file as the sole plan and preserve the deliberately empty root README.
+- Repair the genuine 23-path joint current-source drift with an explicitly selected V2 map and independently pinned review. Only the actual lockfile/local prepare-boundary edge and default-off node HIA feature additions change the reviewed source map; all 162 registry entries remain equal. Preserve both old maps, old selectors and old refusal behavior. Preserve all 40 original test method ASTs and add 14 controls; 54/54 pass, and the CI exact-command control passes. V2 check remains HOLD; require-qualified still refuses with exit 3. All 13 proof obligations, 18 unknown environment parameters and 16 unknown cost points remain open.
+- Extend the existing RISC Zero withdrawal owner's declaration coverage with a static Git Cargo inventory and 18 independent passing controls. The retained 2026-12-18 07:36:07 UTC observation reads 69 of 119 paths, reports 50 absent historical/fixture paths, and observes 35 repair-family entries across 7 research lockfiles; these repeated package records are not 35 distinct vulnerabilities. Keep current-use refusal, original historical receipts and all dependency locks. This inventory does not complete migration, prove runtime reachability or reproduce an exploit.
+- Execute the original complementary two-source complete-release test on unchanged current native inputs: 1 PASS in 2.79 s test-body time. Execute the original fixed six-case release observer: 6 cases / 12 phases PASS, all typed outputs checked, both wire ledgers reconciled, the same owner/deadline retained. Cold and warm each verify 75,499,704 bytes; complete-phase wall sums are 3.810721854 s and 3.101305244 s, yielding 18.89461665 and 23.21671778 MiB/s. Warm has zero new network bytes/connections. Retain the full current observation even where lower than historical measurements; different inputs/platform conditions are not a controlled regression comparison. No WAN, model efficacy, continued DA, CURRENT or FinalUse qualification is inferred.
+- Locked Cargo metadata (29 workspace / 186 resolved packages under the selected default features; 191 entries retained in Cargo.lock), original full-workspace formatting, and data-availability all-target default-feature strict Clippy all return zero. The two native commands preserve all 1,802 workspace file digests. This is selected ordinary component evidence, not all-feature/full-workspace runtime acceptance. Retain [native raw observations](../../evidence/system-audit-20261218/README.md) and the [Library recovery checkpoint](https://chatgpt.com/library?file_id=libfile_fde3_f-5880ad89dc708191bc43a5775a29b14e_8da960a3c0b48191a74898256d846263&account_id=personal), including actual failures and source snapshots.
+- Keep the native fork/credit, complete validity, operation/revocation history, PQ lifecycle, independent custody, exact latest Hepta learning/ordinary-next-use, HIA retirement and production gates unchanged. Prioritize actual current-source CI, a same-task/same-owner one-generation Hepta run, retained-proof migration, independent-domain recovery and separate ledger/compute/model-data/useful-learning measurements. Conditional architecture comparisons do not install another consensus engine or activate production.

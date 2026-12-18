@@ -19,6 +19,7 @@ from hia.platform.generation_witness_constructor_v17 import link_readback
 
 
 OBSERVATION_DATA = (
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
     "hia/platform/generation_streaming_prepare_v32/error-abi.json",
     "hia/platform/generation_streaming_prepare_v32/dispatch-errors.json",
     "hia/toolchain.lock.json",

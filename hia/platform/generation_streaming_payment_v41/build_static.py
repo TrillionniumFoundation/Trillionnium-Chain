@@ -50,6 +50,8 @@ def emit(root, output, backend, compiler=None, compiler_sha256=None):
         raise ValueError('V41 fixed compiler entry contract differs')
     if sha(ordinary(source)) != authority['source_sha256']:
         raise ValueError('V41 source differs from the admitted ABI contract')
+    schema_source = root / "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs"
+    schema_input = ordinary(schema_source)
     from hia.platform.generation_streaming_payment_v41.authoring import generate
     for name, derived in generate.derive().items():
         if ordinary(HERE / name) != derived.encode():
@@ -61,6 +63,7 @@ def emit(root, output, backend, compiler=None, compiler_sha256=None):
     frozen = json.loads(ordinary(HERE / 'frozen-inputs.json'))
     captured = {HERE / name: ordinary(HERE / name) for name in
                 ('authoring/generate.py', 'authoring/payment.dsl.py')}
+    captured[schema_source] = schema_input
     for relative, expected in frozen['source_sha256'].items():
         path = root / relative
         raw = ordinary(path)
