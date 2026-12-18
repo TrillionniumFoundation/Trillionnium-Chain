@@ -5,6 +5,8 @@ use std::{fs, process::Command};
 
 #[cfg(feature = "checked-bulk-fold")]
 mod build_bulk_v37;
+#[cfg(feature = "dispatch")]
+mod build_dispatch_v40;
 #[cfg(feature = "local-mutation")]
 mod build_local_v33;
 #[cfg(feature = "verify")]
@@ -62,6 +64,8 @@ fn main() {
     build_local_v33::build(root, &output);
     #[cfg(feature = "verify")]
     build_verify_v39::build(root, &output);
+    #[cfg(feature = "dispatch")]
+    build_dispatch_v40::build(root, &output);
     println!("cargo:rustc-link-lib=c");
     println!("cargo:rerun-if-changed={}", root.join("hia").display());
     for name in [

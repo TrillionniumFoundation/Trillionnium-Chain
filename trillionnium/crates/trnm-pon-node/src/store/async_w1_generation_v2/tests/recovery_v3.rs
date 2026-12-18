@@ -3,6 +3,8 @@
 //! these tests establish neither independent custody nor live provider effects.
 use super::*;
 
+#[cfg(feature = "hia-generation-dispatch-native")]
+mod native_dispatch_v40;
 #[cfg(feature = "hia-generation-local-mutation-native")]
 mod native_local_v33;
 use crate::ingress::pq_network::canonical_tests::key;

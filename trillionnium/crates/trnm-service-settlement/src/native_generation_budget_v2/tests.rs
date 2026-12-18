@@ -820,3 +820,6 @@ mod native_prepare_v32;
 
 #[cfg(feature = "hia-generation-verify-native")]
 mod native_verify_v39;
+
+#[cfg(feature = "hia-generation-dispatch-native")]
+mod native_dispatch_v40;
