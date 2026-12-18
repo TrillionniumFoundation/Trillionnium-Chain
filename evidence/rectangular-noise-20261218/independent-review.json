@@ -1,0 +1,331 @@
+{
+  "schema": "pon-independent-rectangular-noise-review-v1",
+  "reviewed_utc": "2026-12-18T08:14:03.419766+00:00",
+  "status": "PASS",
+  "reviewer": "pon_consensus",
+  "method": "Manual proof and source review, exact comparison of retained JSON records, local SHA-256 readback, and ordinary integer primality verification. Neither arithmetic experiment was rerun.",
+  "repo_files_modified": false,
+  "new_matrix_factor_pairs_enumerated": 0,
+  "proof_review": {
+    "support_and_minimum_fiber": "Valid: extending the target image to a fixed r-dimensional W supplies at least |GL_r| distinct pairs; at rank r, W is forced and each basis determines a unique right factor.",
+    "sharp_condition": "Valid: minimum relative density is q^((m-r)(n-r))*phi_r. The TV deficit identity yields the stated necessary and sufficient criterion and strict additional deficit when it fails.",
+    "rank_and_fiber_formulas": "Equations (1), (4), and (7) validly count finite-field subspaces, surjections and lifts, including r=0 and rectangular boundary cases.",
+    "criterion_classification": "Complete and correct; unique minimum-density equality boundary is q=2,m=n=2,r=1.",
+    "n64_r8": "Exact abstract support fraction, codimension 3136 and next stratum exponent 3249 agree with the formulas; no protocol security or cost bound follows.",
+    "field_domain": "Prime-power q requires a finite field, not an arbitrary integer residue ring. The rank reference uses cardinality identities for q=4,8,9,16; direct enumeration uses only prime q=2,3,5."
+  },
+  "algorithmic_independence": {
+    "rank_reference": "Counts fibers by left-factor rank using Gaussian subspace recurrence and surjection/lift products; derives TV by strata without matrix-pair enumeration.",
+    "direct_reference": "Enumerates complete factor-matrix pairs, multiplies modulo a small prime, counts output tuples, assigns ranks by Gaussian elimination, and computes TV from absolute histogram deviations.",
+    "primary_distribution_construction_is_different": true,
+    "qualification": "The direct program also checks the common rank-count and |GL_r| formulas. This cross-check uses different distribution constructions, not wholly independent assumptions, operators or protocols.",
+    "imports": {
+      "rectangular_noise_rank_reference.py": [
+        "__future__",
+        "argparse",
+        "datetime",
+        "decimal",
+        "fractions",
+        "functools",
+        "hashlib",
+        "json",
+        "math",
+        "pathlib",
+        "platform",
+        "sys",
+        "time"
+      ],
+      "root_exact_enumeration.py": [
+        "collections",
+        "fractions",
+        "hashlib",
+        "itertools",
+        "json",
+        "math",
+        "pathlib",
+        "time"
+      ]
+    }
+  },
+  "retained_grid_readback": {
+    "cases": 2680,
+    "exact_support_complement_cases": 2034,
+    "strict_extra_deficit_cases": 646,
+    "minimum_density_equality_cases": [
+      [
+        2,
+        2,
+        2,
+        1
+      ]
+    ],
+    "full_grid_recomputed": false,
+    "large_case_all_ambient_rank_strata_normalized": false
+  },
+  "common_case_readback": {
+    "case_count": 13,
+    "retained_factor_pair_count": 619265,
+    "all_match": true,
+    "cases": [
+      {
+        "parameters": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "factor_pairs": 1,
+        "support_count": 1,
+        "total_variation": "1/2",
+        "uniform_outside_support": "1/2",
+        "minimum_relative_density": "2",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "factor_pairs": 4,
+        "support_count": 2,
+        "total_variation": "1/4",
+        "uniform_outside_support": "0",
+        "minimum_relative_density": "1/2",
+        "sharp_equality": false,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "factor_pairs": 16,
+        "support_count": 10,
+        "total_variation": "3/8",
+        "uniform_outside_support": "3/8",
+        "minimum_relative_density": "1",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "factor_pairs": 256,
+        "support_count": 16,
+        "total_variation": "15/64",
+        "uniform_outside_support": "0",
+        "minimum_relative_density": "3/8",
+        "sharp_equality": false,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "factor_pairs": 64,
+        "support_count": 50,
+        "total_variation": "231/256",
+        "uniform_outside_support": "231/256",
+        "minimum_relative_density": "8",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "factor_pairs": 4096,
+        "support_count": 344,
+        "total_variation": "483/1024",
+        "uniform_outside_support": "21/64",
+        "minimum_relative_density": "3/4",
+        "sharp_equality": false,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          2,
+          4,
+          4,
+          2
+        ],
+        "factor_pairs": 65536,
+        "support_count": 7576,
+        "total_variation": "7245/8192",
+        "uniform_outside_support": "7245/8192",
+        "minimum_relative_density": "6",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          2,
+          2,
+          3,
+          1
+        ],
+        "factor_pairs": 32,
+        "support_count": 22,
+        "total_variation": "21/32",
+        "uniform_outside_support": "21/32",
+        "minimum_relative_density": "2",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          2,
+          3,
+          4,
+          2
+        ],
+        "factor_pairs": 16384,
+        "support_count": 1576,
+        "total_variation": "315/512",
+        "uniform_outside_support": "315/512",
+        "minimum_relative_density": "3/2",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "factor_pairs": 81,
+        "support_count": 33,
+        "total_variation": "16/27",
+        "uniform_outside_support": "16/27",
+        "minimum_relative_density": "2",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "factor_pairs": 729,
+        "support_count": 339,
+        "total_variation": "6448/6561",
+        "uniform_outside_support": "6448/6561",
+        "minimum_relative_density": "54",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "factor_pairs": 531441,
+        "support_count": 8451,
+        "total_variation": "416/729",
+        "uniform_outside_support": "416/729",
+        "minimum_relative_density": "16/9",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      },
+      {
+        "parameters": [
+          5,
+          2,
+          2,
+          1
+        ],
+        "factor_pairs": 625,
+        "support_count": 145,
+        "total_variation": "96/125",
+        "uniform_outside_support": "96/125",
+        "minimum_relative_density": "4",
+        "sharp_equality": true,
+        "all_comparisons_match": true
+      }
+    ]
+  },
+  "prime_check": {
+    "q": 4294967291,
+    "sqrt_floor": 65535,
+    "checked_integer_divisors_inclusive": [
+      2,
+      65535
+    ],
+    "found_divisor": null,
+    "prime": true,
+    "interpretation": "Ordinary finite-field domain verification only."
+  },
+  "artifact_readback": {
+    "manifest_files": [
+      {
+        "path": "/tmp/chain-audit-16de6d-source/docs/development/specs/pon/FINITE_WORK_PROFILE_RECTANGULAR_NOISE_V1.md",
+        "bytes": 13486,
+        "sha256": "7a7d9a4870bddd259107120df95285f6d1ffe4a313cd00abef6adaea408b9ddb",
+        "matches_manifest": true
+      },
+      {
+        "path": "/workspace/scratch/16de6ded2c95/rectangular-noise-evidence/rectangular_noise_rank_reference.py",
+        "bytes": 9176,
+        "sha256": "cabb1ceb11bc61857d0733e2f1c2836a8a1859ce41376cdb93a22da45f732994",
+        "matches_manifest": true
+      },
+      {
+        "path": "/workspace/scratch/16de6ded2c95/rectangular-noise-evidence/result.json",
+        "bytes": 3114548,
+        "sha256": "a8ebe2287520071d9c03261ef791b93d45a80d6a5acbf69c5e92857bc6ce9808",
+        "matches_manifest": true
+      },
+      {
+        "path": "/workspace/scratch/16de6ded2c95/rectangular-noise-evidence/receipt.json",
+        "bytes": 799,
+        "sha256": "029ca4bd385db26c1109cec38a5e2b5fe5de0d9b75a11a52604001b124dfa6f0",
+        "matches_manifest": true
+      }
+    ],
+    "manifest_sha256": "d61609aacb0fe69ce64ad2dbdad11b22948adf0416239310f4fe40d621e14c38",
+    "direct_source_sha256": "f4d46fca94b4cf9dbe7eecf1803339dc6637e4238864cf1f578ae46418d7c6a2",
+    "direct_result_sha256": "066b55370fb1ca1bca6a61aa4ace4107029bbfb443faa774b8281d58831909dd",
+    "receipt_source_and_result_match": true,
+    "direct_source_matches_result": true,
+    "meaning": "Byte identities and cross-file consistency checked; receipts do not independently attest historical execution, host, timestamp or authenticity."
+  },
+  "scope_review": {
+    "independent_uniform_factor_premise_preserved": true,
+    "winning_nonce_and_adaptive_conditioning_excluded": true,
+    "deterministic_SHA_uniformity_excluded": true,
+    "joint_protocol_transcript_law_excluded": true,
+    "protocol_safety_qualification_excluded": true,
+    "work_cost_and_profitable_shortcut_claims_excluded": true,
+    "quantum_security_claim_excluded": true,
+    "model_quality_claim_excluded": true,
+    "frozen_corpus_and_HOLD_unchanged": true
+  },
+  "checks_passed": 175,
+  "checks_total": 175,
+  "errors": [],
+  "limitations": [
+    "No new experiment execution or timing measurement in this review.",
+    "Only 13 retained small-field cases have a direct enumeration cross-check; the 2680-case output is read back, not independently rederived here.",
+    "Ordinary mathematical/source review, not a machine-checked proof or security qualification."
+  ]
+}
