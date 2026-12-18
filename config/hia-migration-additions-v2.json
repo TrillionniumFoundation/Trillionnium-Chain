@@ -1627,6 +1627,31 @@
         "hia/platform/generation_streaming_settlement_v42/run_original.py",
         "hia/tests/test_generation_settlement_comparison_admission_v42.py"
       ]
+    },
+    {
+      "id": "platform/generation-streaming-reobserve-v43",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Original public reobserve_payment decision in a distinct streaming HIA coordinator. Preserves two independent complete journal snapshots and existing recovery fences, owner invocation outside both snapshots, retained payment query, original context/anchor/binding/operation precedence, final sequence/root comparison and the full returned 321-byte observation. The read-only method performs no durable write or committed-checkpoint update; external owner callback appends survive later refusal. Actual Direct/Selfhost producer execution and genuine original public-method comparison are recorded separately. M12/Node integration, all current compositions, ignored funded tests, cross-target, performance, default activation and original Rust retirement remain separate obligations.",
+      "sources": [
+        "hia/platform/generation_streaming_reobserve_v43/reobserve.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_streaming_reobserve_v43/README.md",
+        "hia/platform/generation_streaming_reobserve_v43/authoring/generate.py",
+        "hia/platform/generation_streaming_reobserve_v43/authoring/reobserve.dsl.py",
+        "hia/platform/generation_streaming_reobserve_v43/build_static.py",
+        "hia/platform/generation_streaming_reobserve_v43/compare_original.py",
+        "hia/platform/generation_streaming_reobserve_v43/comparison-inputs.json",
+        "hia/platform/generation_streaming_reobserve_v43/component-fragment.json",
+        "hia/platform/generation_streaming_reobserve_v43/frozen-inputs.json",
+        "hia/platform/generation_streaming_reobserve_v43/native-abi.json",
+        "hia/platform/generation_streaming_reobserve_v43/observe.py",
+        "hia/platform/generation_streaming_reobserve_v43/reobserve_original_observer.rs",
+        "hia/platform/generation_streaming_reobserve_v43/qualify.py",
+        "hia/platform/generation_streaming_reobserve_v43/run_original.py",
+        "hia/tests/test_generation_reobserve_comparison_admission_v43.py"
+      ]
     }
   ],
   "whole_chain_native": false,
