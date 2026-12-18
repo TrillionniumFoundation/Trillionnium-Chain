@@ -1600,7 +1600,8 @@
         "hia/platform/generation_streaming_payment_v41/observe.py",
         "hia/platform/generation_streaming_payment_v41/payment_original_observer.rs",
         "hia/platform/generation_streaming_payment_v41/qualify.py",
-        "hia/platform/generation_streaming_payment_v41/run_original.py"
+        "hia/platform/generation_streaming_payment_v41/run_original.py",
+        "hia/tests/test_generation_payment_comparison_admission_v41.py"
       ]
     }
   ],

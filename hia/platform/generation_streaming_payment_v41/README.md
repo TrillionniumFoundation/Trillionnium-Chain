@@ -62,6 +62,14 @@ the actual Rust results against both native case streams, including complete
 persistent metadata and journal bytes. These reference fixtures perform no
 signing, payment submission or live-chain operation.
 
+The final comparison requires both qualification reports to have their successful
+terminal status and literal JSON `true` execution, source-interval and capture
+flags. The original report must also have passed strict Clippy and registry
+validation and identify its compiled caller. Failed runs remain useful historical
+observations, including executed Rust observations followed by a Clippy
+failure; they cannot satisfy this final admission. Reader refusal controls run
+with `python3 -B hia/tests/test_generation_payment_comparison_admission_v41.py -v`.
+
 The 2026-12-18 executor replacement lost the earlier unpublished V41 source and
 raw logs. This directory is a newly reconstructed version with fresh identities
 and qualification. Earlier commit hashes and numeric summaries do not establish

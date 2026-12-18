@@ -30,6 +30,29 @@ def rows(path):
     return [json.loads(line) for line in Path(path).read_bytes().splitlines()]
 
 
+def require_qualified_metadata(native, original):
+    """Admit only completed qualifications, before reading their case artifacts."""
+    require(isinstance(native, dict) and isinstance(original, dict),
+            "Qualification metadata must be JSON objects")
+    require(native.get("status") == "ACTUAL_NATIVE_PAYMENT_AND_MACHINE_READBACK_PASS",
+            "Native payment qualification did not finish successfully")
+    for name in ("producer_native_execution_qualified", "source_interval_unchanged",
+                 "observer_and_readback_inputs_captured"):
+        require(native.get(name) is True, "Native qualification flag must be true: " + name)
+    require(original.get("status") == "ORIGINAL_PUBLIC_PAYMENT_EXECUTED",
+            "Original public payment qualification did not finish successfully")
+    for name in ("strict_clippy_passed", "original_public_method_executed", "source_interval_unchanged",
+                 "registry_interval_unchanged", "caller_inputs_captured"):
+        require(original.get(name) is True, "Original qualification flag must be true: " + name)
+    require(original.get("original_head") == "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+            "The original public implementation was not observed")
+    count = original.get("actual_original_source_files")
+    require(type(count) is int and count > 0, "Actual original source file count must be a positive integer")
+    caller = original.get("actual_compiled_caller")
+    require(isinstance(caller, list) and "src/main.rs" in caller,
+            "Actual generated Rust caller inputs were not captured")
+
+
 def compare(native_directory, original_directory, output):
     native_directory = Path(native_directory).resolve(strict=True)
     original_directory = Path(original_directory).resolve(strict=True)
@@ -39,17 +62,9 @@ def compare(native_directory, original_directory, output):
     inputs = {native_path: identity(native_path), original_path: identity(original_path),
               Path(__file__).resolve(): identity(Path(__file__).resolve()), HERE / "observe.py": identity(HERE / "observe.py")}
     native, original = json.loads(native_path.read_bytes()), json.loads(original_path.read_bytes())
-    require(native["status"] == "ACTUAL_NATIVE_PAYMENT_AND_MACHINE_READBACK_PASS"
-            and native["source_interval_unchanged"] and native["observer_and_readback_inputs_captured"],
-            "Fresh actual HIA execution and observer inputs are required")
+    require_qualified_metadata(native, original)
     for relative, expected in native["source_sha256"].items():
         require(identity(ROOT / relative) == expected, "Qualified HIA input changed: " + relative)
-    require(original["original_head"] == "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c"
-            and original["original_public_method_executed"] and original["source_interval_unchanged"]
-            and original["registry_interval_unchanged"] and original["actual_original_source_files"] > 0,
-            "The original public implementation was not observed")
-    require(original.get("caller_inputs_captured") is True
-            and "src/main.rs" in original["actual_compiled_caller"], "Actual generated Rust caller inputs were not captured")
     require(identity(HERE / "payment_original_observer.rs") == original["observer"], "Original caller source changed")
     for relative, expected in original["caller_input_sha256"].items():
         path = Path(original["observer_project"]) / relative
