@@ -49,7 +49,8 @@ jobs:
           python3 -B scripts/ci/test_hia_current_execution_scope_v44.py -v > "$EVIDENCE/test_hia_current_execution_scope_v44.stdout.raw" 2> "$EVIDENCE/test_hia_current_execution_scope_v44.stderr.raw"
           python3 -B scripts/ci/test_generation_witness_owned_transport_current_v3.py -v > "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stdout.raw" 2> "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stderr.raw"
           python3 -B scripts/ci/test_hia_worker_current_graph_v42.py -v > "$EVIDENCE/test_hia_worker_current_graph_v42.stdout.raw" 2> "$EVIDENCE/test_hia_worker_current_graph_v42.stderr.raw"
-          python3 -B scripts/ci/test_hia_release_unsigned_current_v5.py -v > "$EVIDENCE/test_hia_release_unsigned_current_v5.stdout.raw" 2> "$EVIDENCE/test_hia_release_unsigned_current_v5.stderr.raw"
+          python3 -B scripts/ci/test_worker_current_graph_v12.py -v > "$EVIDENCE/test_worker_current_graph_v12.stdout.raw" 2> "$EVIDENCE/test_worker_current_graph_v12.stderr.raw"
+          python3 -B scripts/ci/test_hia_release_unsigned_current_v6.py -v > "$EVIDENCE/test_hia_release_unsigned_current_v6.stdout.raw" 2> "$EVIDENCE/test_hia_release_unsigned_current_v6.stderr.raw"
           python3 -B scripts/ci/test_hia_original_observer_inputs_current_v42.py -v > "$EVIDENCE/test_hia_original_observer_inputs_current_v42.stdout.raw" 2> "$EVIDENCE/test_hia_original_observer_inputs_current_v42.stderr.raw"
           python3 -B scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py -v > "$EVIDENCE/test_generation_witness_optimized_native_stack_current_v42.stdout.raw" 2> "$EVIDENCE/test_generation_witness_optimized_native_stack_current_v42.stderr.raw"
           python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v --result "$EVIDENCE/current-graph-documents.json" > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
@@ -2848,7 +2849,7 @@ jobs:
           python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v \
             > "$EVIDENCE/current-graph-source-controls/selected-current-documents.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/selected-current-documents.stderr"
-          python3 -B scripts/ci/test_hia_release_unsigned_current_v5.py -v \
+          python3 -B scripts/ci/test_hia_release_unsigned_current_v6.py -v \
             > "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stderr"
       - name: Prepare exact Rust, complete current registry and ordinary compiler fixed point
@@ -2861,7 +2862,7 @@ jobs:
       - name: Compare actual current release, complete original release and both current HIA backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py \
+          python3 -B scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py \
             --root "$PWD" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
             --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
@@ -2974,7 +2975,7 @@ jobs:
       - name: Execute complete original and selected Worker gates with current graph
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_worker_current_v42.py \
+          python3 -B scripts/ci/run_current_profile_v42_worker_current_v12.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/worker-hia-donor" \
             --output "$EVIDENCE/worker" --target-dir "$CARGO_TARGET"
@@ -3080,7 +3081,7 @@ jobs:
       - name: Compare complete original release crate with both actual HIA backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py \
+          python3 -B scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py \
             --root "$PWD" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
             --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
@@ -3233,6 +3234,291 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: current-v42-generation-witness-owned-transport-current-v2-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  complete-worker-current-v41:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    needs: source-and-archive-current-v42
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Bind fresh evidence and original independent target
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=/tmp/w11-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/worker-v11-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'CARGO_TARGET=%s/worker-v11-target-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+          mkdir -m 700 "/tmp/w11-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Checkout the exact complete producer source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact producer to the authorized development branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          bash scripts/project-preflight.sh --dev
+      - name: Checkout genuine frozen Worker donor with historical source ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: d7624f818394c5d365f5d610dbd125396aa3cf7d
+          path: worker-hia-donor
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Check the genuine donor boundary
+        working-directory: ${{ github.workspace }}/worker-hia-donor
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = d7624f818394c5d365f5d610dbd125396aa3cf7d
+          bash scripts/project-preflight.sh --audit > "$EVIDENCE/donor-preflight.json" 2> "$EVIDENCE/donor-preflight.stderr"
+      - name: Checkout the genuine pinned Hepta compiler source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Admit explicit current and historical source coverage
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase before --output "$EVIDENCE/source-scope-before.json"
+      - name: Check the V42 documents and V12 Worker source relation
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v > "$EVIDENCE/v41-documents.stdout" 2> "$EVIDENCE/v41-documents.stderr"
+          python3 -B scripts/ci/test_worker_current_graph_v12.py -v > "$EVIDENCE/v11-controls.stdout" 2> "$EVIDENCE/v11-controls.stderr"
+      - name: Prepare original Rust registry and Hepta fixed point under exact V42 inputs
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Execute original donor controls and both complete current Worker phases
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_worker_current_graph_v12.py \
+            --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
+            --donor "$GITHUB_WORKSPACE/worker-hia-donor" \
+            --output "$EVIDENCE/w" --target-dir "$CARGO_TARGET"
+      - name: Recheck explicit current and historical source coverage
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase after --output "$EVIDENCE/source-scope-after.json"
+      - name: Package every retained success and failure
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+      - name: Retain original suites and actual current source intervals
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-v42-worker-current-graph-v11-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  current-release-unsigned-current-graph-v5:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    needs: source-and-archive-current-v42
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=%s/release-unsigned-current-graph-v5-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/release-unsigned-current-graph-v5-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+      - name: Checkout exact producer and complete original gate source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind the exact current producer to its authorized local branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          bash scripts/project-preflight.sh --dev
+      - name: Checkout genuine frozen HIA donor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: d7624f818394c5d365f5d610dbd125396aa3cf7d
+          path: unsigned-hia-donor
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json
+            /formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Checkout the genuine unchanged V4 source-control producer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Trillionnium-Chain
+          ref: 61e9e73113653c23fc53e6dba5e8bd68a1a08577
+          path: unsigned-v4-controls
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json
+            /formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Checkout genuine public pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Admit explicit current and historical source coverage
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase before --output "$EVIDENCE/source-scope-before.json"
+      - name: Validate complete current graph documents and retained Release source controls
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE/current-graph-source-controls"
+          test "$(git -C "$GITHUB_WORKSPACE/unsigned-v4-controls" rev-parse HEAD)" = 61e9e73113653c23fc53e6dba5e8bd68a1a08577
+          python3 -B "$GITHUB_WORKSPACE/unsigned-v4-controls/scripts/ci/test_hia_release_unsigned_full_v4.py" -v \
+            > "$EVIDENCE/current-graph-source-controls/original-v4-source-controls.stdout" \
+            2> "$EVIDENCE/current-graph-source-controls/original-v4-source-controls.stderr"
+          python3 -B scripts/ci/test_hia_exact_ci_python.py -v \
+            > "$EVIDENCE/current-graph-source-controls/canonical-python.stdout" \
+            2> "$EVIDENCE/current-graph-source-controls/canonical-python.stderr"
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v \
+            > "$EVIDENCE/current-graph-source-controls/selected-current-documents.stdout" \
+            2> "$EVIDENCE/current-graph-source-controls/selected-current-documents.stderr"
+          python3 -B scripts/ci/test_hia_release_unsigned_current_v6.py -v \
+            > "$EVIDENCE/current-graph-source-controls/release-v5-source-controls.stdout" \
+            2> "$EVIDENCE/current-graph-source-controls/release-v5-source-controls.stderr"
+      - name: Prepare exact Rust, complete current registry and ordinary compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Compare actual current release, complete original release and both current HIA backends
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py \
+            --root "$PWD" --expected-head "$EXPECTED_HEAD" \
+            --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
+            --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
+      - name: Recheck explicit current and historical source coverage
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase after --output "$EVIDENCE/source-scope-after.json"
+      - name: Package every retained success and failure observation
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+      - name: Retain complete exact-source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-v42-release-unsigned-current-graph-v5-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256

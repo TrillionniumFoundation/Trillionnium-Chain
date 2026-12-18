@@ -1041,15 +1041,15 @@
     },
     "worker-current-v42": {
       "retained_driver": "scripts/ci/run_worker_current_graph_v10.py",
-      "current_driver": "scripts/ci/run_current_profile_v42_worker_current_v42.py",
-      "current_schema": "trnm.hia-current-profile.worker-current-v42.v42",
+      "current_driver": "scripts/ci/run_current_profile_v42_worker_current_v12.py",
+      "current_schema": "trnm.hia-current-profile.worker-current-v42.v12",
       "retained_identity": {
         "bytes": 5117,
         "sha256": "b9a9747a6a66d7950006896e733aec9aa7ed305874e3180280c6bcd19f227b93"
       },
       "current_identity": {
-        "bytes": 6054,
-        "sha256": "98f31941506bf852da7a80782a6331766a4c5973be189174aec75280521463f7"
+        "bytes": 6048,
+        "sha256": "fe62553f5443e2d53b85843b7865359b83d52ad2a80938499af11b40ac019c26"
       },
       "edits": [
         {
@@ -1091,19 +1091,38 @@
           "old": "and not execution[\"timed_out\"], \"Actual complete execution differs\")",
           "new": "and execution[\"timed_out\"] is False, \"Actual complete execution differs\")",
           "occurrences": 1
+        },
+        {
+          "old": "                   and not output.is_relative_to(target) and not target.is_relative_to(output),\n                   \"Use fresh independent evidence and target directories\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.worker-current-v42.v42', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"full_worker_accepted\": False,\n              \"old_results_reused\": False, \"production_activation\": False}\n    try:\n",
+          "new": "                   and not output.is_relative_to(target) and not target.is_relative_to(output),\n                   \"Use fresh independent evidence and target directories\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.worker-current-v42.v12', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"full_worker_accepted\": False,\n              \"old_results_reused\": False, \"production_activation\": False}\n    try:\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        inputs.save(output / \"producer-before.json\", before)\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v42.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head], cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"status\"] == \"PASS\"\n                       and observed[\"schema\"] == \"trnm.worker-current-v42-graph-source-pair-qualification.v42\"\n                       and observed[\"comparison\"][\"current_v42_metadata_intervals_verified\"] is True\n                       and observed[\"full_worker_accepted\"] is True\n                       and observed[\"actual_reference\"][\"head\"] == expected_head\n",
+          "new": "        inputs.save(output / \"producer-before.json\", before)\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v12.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head], cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"status\"] == \"PASS\"\n                       and observed[\"schema\"] == \"trnm.worker-current-v42-source-pair-qualification.v12\"\n                       and observed[\"comparison\"][\"current_v42_metadata_intervals_verified\"] is True\n                       and observed[\"full_worker_accepted\"] is True\n                       and observed[\"actual_reference\"][\"head\"] == expected_head\n",
+          "occurrences": 1
         }
-      ]
+      ],
+      "worker_v12_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_worker_current_v42.py",
+        "base_current_identity": {
+          "bytes": 6054,
+          "sha256": "98f31941506bf852da7a80782a6331766a4c5973be189174aec75280521463f7"
+        },
+        "base_edit_count": 8,
+        "component": "hia/platform/worker_ingress_current_graph_v12/contract.py"
+      }
     },
-    "release-unsigned-current-v5": {
+    "release-unsigned-current-v6": {
       "retained_driver": "scripts/ci/hia_release_unsigned_full_v4.py",
-      "current_driver": "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py",
       "retained_identity": {
         "bytes": 24441,
         "sha256": "40ddc340b1e70a50f9a9047b56cb472b348317dbfa6a6e4d9a3c2dffedbb37be"
       },
       "current_identity": {
         "bytes": 24448,
-        "sha256": "06893733d9ee67ca4e64481848ac9a327e57081dcfa5d1b9613f2c22bcfcba1c"
+        "sha256": "5cecb04507f9cb01c6c8198b6643614226e19aaa72e602023124b57920e1a085"
       },
       "edits": [
         {
@@ -1155,9 +1174,37 @@
           "old": "parser.add_argument(\"--inputs-json\", type=Path)",
           "new": "parser.add_argument(\"--inputs-json\", type=Path, required=True)",
           "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_current_graph_v5",
+          "new": "release_unsigned_current_graph_v6",
+          "occurrences": 2
+        },
+        {
+          "old": "release-unsigned-current-v5",
+          "new": "release-unsigned-current-v6",
+          "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_v5",
+          "new": "release_unsigned_v6",
+          "occurrences": 2
+        },
+        {
+          "old": "V5",
+          "new": "V6",
+          "occurrences": 3
         }
       ],
-      "current_schema": "trnm.hia-current-profile.release-unsigned-current-v5.v42"
+      "current_schema": "trnm.hia-current-profile.release-unsigned-current-v6.v42",
+      "release_v6_extension": {
+        "base_edit_count": 10,
+        "base_identity": {
+          "bytes": 24448,
+          "sha256": "06893733d9ee67ca4e64481848ac9a327e57081dcfa5d1b9613f2c22bcfcba1c"
+        },
+        "previous_path": "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py"
+      }
     },
     "generation-witness-owned-transport-current-v3": {
       "retained_driver": "scripts/ci/run_generation_witness_owned_transport_current_v2.py",
@@ -1193,6 +1240,46 @@
         }
       ],
       "current_schema": "trnm.generation-witness-owned-transport-current-public-ci.v3"
+    },
+    "worker-current-v12": {
+      "retained_driver": "scripts/ci/run_worker_current_graph_v11.py",
+      "current_driver": "scripts/ci/run_worker_current_graph_v12.py",
+      "current_schema": "trnm.worker-current-v42-public-ci.v12",
+      "retained_identity": {
+        "bytes": 7343,
+        "sha256": "ada369d785eeda25c0e27f5e6372ad7af1d986c4a2de78a137925c01e78df6d4"
+      },
+      "current_identity": {
+        "bytes": 7917,
+        "sha256": "cf492d0545d22c2976f2b59b81e7d65efd0affe32ef3e0abe0c9e1464e0432da"
+      },
+      "edits": [
+        {
+          "old": "#!/usr/bin/env python3\n\"\"\"Run every retained Worker suite under separately admitted V7/V41 inputs.\"\"\"\nfrom __future__ import annotations\n\nimport argparse\n",
+          "new": "#!/usr/bin/env python3\n\"\"\"Run every retained Worker suite under separately admitted V8/V42 inputs and closed V12 source intervals.\"\"\"\nfrom __future__ import annotations\n\nimport argparse\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        raise RuntimeError(\"Canonical Python entry belongs to another producer\")\n    python_entry.reexec_canonical_python()\n\nimport hia_exact_ci_inputs_v41 as inputs\nfrom hia.platform.worker_ingress_graph_v11 import contract as c\n\nSCHEMA = \"trnm.worker-current-v41-public-ci.v11\"\n\n\ndef load_inputs(path, expected_head):\n    reader = c.compat.load_reader(ROOT, expected_head)\n    prepared, env = reader.load_inputs(path, ROOT, expected_head)\n    c.require_current_inputs(prepared)\n    return prepared, env\n\n",
+          "new": "        raise RuntimeError(\"Canonical Python entry belongs to another producer\")\n    python_entry.reexec_canonical_python()\n\nimport hia_exact_ci_inputs_v42 as inputs\nimport hia_current_profile_v42 as current_profile\nfrom hia.platform.worker_ingress_current_graph_v12 import contract as c\n\nSCHEMA = \"trnm.worker-current-v42-public-ci.v12\"\n\n\ndef load_inputs(path, expected_head):\n    prepared, env = current_profile.load_inputs('worker-current-v12', path, ROOT, expected_head)\n    c.require_current_inputs(prepared)\n    return prepared, env\n\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    before = None\n    try:\n        inputs.require(c.ROOT == ROOT and Path(c.__file__).resolve(strict=True) ==\n                       ROOT / \"hia/platform/worker_ingress_graph_v11/contract.py\",\n                       \"Current Worker contract belongs to another source\")\n        prepared, env = load_inputs(input_receipt, expected_head)\n        result[\"current_inputs\"] = {\"schema\": prepared[\"schema\"],\n",
+          "new": "    before = None\n    try:\n        inputs.require(c.ROOT == ROOT and Path(c.__file__).resolve(strict=True) ==\n                       ROOT / \"hia/platform/worker_ingress_current_graph_v12/contract.py\",\n                       \"Current Worker contract belongs to another source\")\n        prepared, env = load_inputs(input_receipt, expected_head)\n        result[\"current_inputs\"] = {\"schema\": prepared[\"schema\"],\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        inputs.require(donor_before == donor_after, \"Original donor changed during its original controls\")\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate-current-v41\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_graph_v11.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head],\n            cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"schema\"] == c.SCHEMA\n                       and observed[\"status\"] == \"PASS\" and observed[\"full_worker_accepted\"] is True\n                       and observed[\"actual_reference\"][\"head\"] == expected_head\n                       and observed[\"all_actual_source_domains_unchanged\"] is True\n                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n                       and observed[\"hia_donor_commit\"] == c.DONOR,\n                       \"The genuine current V41 Worker source-pair gate did not pass\")\n        phases = {}\n        for role, wanted in ((\"reference\", (390, 5, 5)), (\"candidate\", (458, 5, 5))):\n            phase, counts = observed[\"actual_worker_phases\"][role], {}\n",
+          "new": "        inputs.require(donor_before == donor_after, \"Original donor changed during its original controls\")\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate-current-v41\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v12.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head],\n            cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"schema\"] == c.SCHEMA\n                       and observed[\"status\"] == \"PASS\" and observed[\"full_worker_accepted\"] is True\n                       and observed[\"comparison\"][\"current_v42_metadata_intervals_verified\"] is True\n                       and observed[\"actual_reference\"][\"head\"] == expected_head\n                       and observed[\"all_actual_source_domains_unchanged\"] is True\n                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n                       and observed[\"hia_donor_commit\"] == c.DONOR,\n                       \"The genuine current V42/V12 Worker source-pair gate did not pass\")\n        phases = {}\n        for role, wanted in ((\"reference\", (390, 5, 5)), (\"candidate\", (458, 5, 5))):\n            phase, counts = observed[\"actual_worker_phases\"][role], {}\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                               and execution[\"passed\"] == count and execution[\"failed\"] == 0\n                               and execution[\"complete_roster_executed\"] is True\n                               and execution[\"status\"] == \"PASS\" and execution[\"exit_code\"] == 0\n                               and not execution[\"timed_out\"]\n                               and suite[\"timeout_seconds\"] == c.DEADLINES[name],\n                               \"Actual complete execution or original deadline differs\")\n                counts[name] = {\"roster\": len(suite[\"roster\"]), \"passed\": execution[\"passed\"], \"failed\": execution[\"failed\"]}\n            inputs.require(phase[\"status\"] == phase[\"fmt\"][\"status\"] == phase[\"strict_clippy\"][\"status\"] == \"PASS\"\n                           and phase[\"current_worker_metadata\"][\"producer_graph\"][\"schema\"] == c.GRAPH_SCHEMA,\n                           \"Actual formatting, strict Clippy or V41 metadata gate failed\")\n            phases[role] = {\"counts\": counts, \"fmt\": phase[\"fmt\"], \"strict_clippy\": phase[\"strict_clippy\"],\n                            \"actual_context\": phase[\"actual_context\"],\n                            \"current_worker_metadata\": phase[\"current_worker_metadata\"]}\n        load_inputs(input_receipt, expected_head)\n        after = inputs.source_snapshot(ROOT, expected_head)\n        inputs.save(output / \"producer-after.json\", after)\n",
+          "new": "                               and execution[\"passed\"] == count and execution[\"failed\"] == 0\n                               and execution[\"complete_roster_executed\"] is True\n                               and execution[\"status\"] == \"PASS\" and execution[\"exit_code\"] == 0\n                               and execution[\"timed_out\"] is False\n                               and suite[\"timeout_seconds\"] == c.DEADLINES[name],\n                               \"Actual complete execution or original deadline differs\")\n                counts[name] = {\"roster\": len(suite[\"roster\"]), \"passed\": execution[\"passed\"], \"failed\": execution[\"failed\"]}\n            inputs.require(phase[\"status\"] == phase[\"fmt\"][\"status\"] == phase[\"strict_clippy\"][\"status\"] == \"PASS\"\n                           and phase[\"current_v42_metadata\"][\"current_producer_graph\"][\"schema\"] == c.GRAPH_SCHEMA\n                           and phase[\"current_v42_metadata\"][\"schema\"] == c.cargo_graph.SCHEMA\n                           and phase[\"current_v42_metadata\"][\"through_end_verified\"] is True\n                           and phase[\"current_v42_metadata\"][\"role\"] == role\n                           and phase[\"current_v42_metadata\"][\"candidate_metadata_relabelled_as_default\"] is False,\n                           \"Actual formatting, strict Clippy or V42/V12 metadata gate failed\")\n            phases[role] = {\"counts\": counts, \"fmt\": phase[\"fmt\"], \"strict_clippy\": phase[\"strict_clippy\"],\n                            \"actual_context\": phase[\"actual_context\"],\n                            \"current_v42_metadata\": phase[\"current_v42_metadata\"]}\n        load_inputs(input_receipt, expected_head)\n        after = inputs.source_snapshot(ROOT, expected_head)\n        inputs.save(output / \"producer-after.json\", after)\n",
+          "occurrences": 1
+        }
+      ]
     }
   },
   "controls": {
@@ -1254,8 +1341,8 @@
         "sha256": "79e83f33eb14bf8bb424ef9620d6a9617ea27486c1fe137c26833b997abb5fa3"
       },
       "current_identity": {
-        "bytes": 14488,
-        "sha256": "cd977e2e3237943f1c7259e811f98ea6530cc2a49cb6cab0c49732b65391e147"
+        "bytes": 15959,
+        "sha256": "990674de6abc30b1353f1d15a0d91de67d780b030fbe912abc4a6c216110dabf"
       },
       "edits": [
         {
@@ -1282,22 +1369,52 @@
           "old": "        self.assertNotIn(\"scripts/ci/run_generation_witness_owned_transport_current_v1.py \\\\\", source)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
           "new": "        self.assertNotIn(\"scripts/ci/run_generation_witness_owned_transport_current_v1.py \\\\\", source)\n\n\nclass CompleteHistoricalAndCurrentScope(unittest.TestCase):\n    def test_b84_workflow_driver_and_tests_keep_their_genuine_original_bytes(self):\n        import hia_workflow_source_scope_v42 as historical\n        archive = current.ROOT / (historical.ARCHIVE_ROOT + Path(HISTORICAL_WORKFLOW).name)\n        raw = historical.git(current.ROOT, \"show\", HISTORICAL_HEAD + \":\" + HISTORICAL_WORKFLOW)\n        self.assertEqual(archive.read_bytes(), raw)\n        self.assertEqual(historical.blob(raw), \"9d160bae552a27388fe30b8fb1f27f96b1a58ed8\")\n        self.assertEqual(hashlib.sha256(raw).hexdigest(),\n                         \"bd28846608ec6fc18939b7c14fa2b40441126919768aa6a9ec4749dafc390ef5\")\n        for name in (\"scripts/ci/run_generation_witness_owned_transport_current_v2.py\",\n                     \"scripts/ci/test_generation_witness_owned_transport_current_v2.py\"):\n            with self.subTest(name=name):\n                self.assertEqual((current.ROOT / name).read_bytes(),\n                                 historical.git(current.ROOT, \"show\", HISTORICAL_HEAD + \":\" + name))\n\n    def test_actual_b84_documents_belong_to_v41_and_current_documents_require_v42(self):\n        import hia_exact_ci_graph_v41 as previous\n        import hia_exact_ci_graph_v42 as graph\n        import hia_workflow_source_scope_v42 as historical\n        def git_document(head, name):\n            return historical.git(current.ROOT, \"show\", head + \":\" + name)\n        baseline = {name: git_document(graph.BASE_COMMIT, name) for name in (graph.WORKSPACE, graph.LOCK)}\n        members = graph.parsed(baseline[graph.WORKSPACE])[\"workspace\"][\"members\"]\n        for member in members:\n            name = \"trillionnium/\" + member + \"/Cargo.toml\"\n            baseline[name] = git_document(graph.BASE_COMMIT, name)\n        old = {name: git_document(HISTORICAL_HEAD, name) for name in baseline}\n        actual = {name: (current.ROOT / name).read_bytes() for name in baseline}\n        self.assertEqual(previous.validate_documents(baseline, old)[\"schema\"], previous.SCHEMA)\n        self.assertEqual(graph.validate_documents(baseline, actual)[\"schema\"], current.GRAPH_SCHEMA)\n        with self.assertRaisesRegex(ValueError, \"change extends beyond the reviewed feature\"):\n            previous.validate_documents(baseline, actual)\n        with self.assertRaisesRegex(ValueError, \"change extends beyond the reviewed feature\"):\n            graph.validate_documents(baseline, old)\n\n    def test_new_scope_is_additive_to_all_twenty_six_prior_rows_and_native_jobs(self):\n        import hia_current_workflow_v42 as routing\n        import hia_workflow_source_scope_v42 as historical\n        catalog = routing.reviewed_catalog(current.ROOT)\n        def digest(value):\n            return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()\n        self.assertEqual(len(catalog[\"workflows\"]), 27)\n        self.assertEqual(digest(catalog[\"workflows\"][:26]),\n                         \"a1a6a4fedecd85b0b54cff53f15c3cc1efa2320215837965be18f932a7f5eb76\")\n        jobs = historical.jobs((current.ROOT / routing.WORKFLOW).read_bytes())[1]\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()\n                    if name not in (routing.SOURCE_JOB, \"current-owned-typed-witness-v2\")]\n        self.assertEqual(len(retained), 24)\n        self.assertEqual(digest(retained), \"664b692d172ae6f1a9586478aff68f5491d6782c5f933d3b8382d11f80358e2e\")\n        row = catalog[\"workflows\"][-1]\n        self.assertEqual(row[\"historical_head\"], HISTORICAL_HEAD)\n        self.assertEqual(row[\"current_profiles\"], [\"generation-witness-owned-transport-current-v3\"])\n        self.assertIn(\"    needs: \" + routing.SOURCE_JOB + \"\\n\", jobs[\"current-owned-typed-witness-v2\"])\n\n    def test_historical_wrapper_uses_fixed_b84_while_current_job_uses_actual_v8_inputs(self):\n        import hia_current_workflow_v42 as routing\n        import hia_workflow_source_scope_v42 as historical\n        header, old = historical.jobs((current.ROOT / HISTORICAL_WORKFLOW).read_bytes())\n        self.assertIn(\"on:\\n  workflow_dispatch:\\n\", header)\n        self.assertNotIn(\"  push:\", header)\n        self.assertEqual(set(old), {\"historical-current-owned-typed-witness-v2\"})\n        self.assertIn(\"      EXPECTED_HEAD: \" + HISTORICAL_HEAD + \"\\n\", next(iter(old.values())))\n        current_job = historical.jobs((current.ROOT / routing.WORKFLOW).read_bytes())[1][\"current-owned-typed-witness-v2\"]\n        self.assertIn(\"      EXPECTED_HEAD: ${{ github.sha }}\\n\", current_job)\n        for operation in (\"prepare\", \"archive\"):\n            self.assertIn(\"scripts/ci/hia_exact_ci_inputs_v42.py \" + operation, current_job)\n        self.assertNotIn(\"hia_exact_ci_inputs_v41.py\", current_job)\n        self.assertEqual(current_job.count(\"--phase before\"), 1)\n        self.assertEqual(current_job.count(\"--phase after\"), 1)\n\n    def test_actual_current_loader_binds_source_relation_before_accepting_namespace(self):\n        node = next(node for node in ast.parse(Path(current.__file__).read_bytes()).body\n                    if isinstance(node, ast.FunctionDef) and node.name == \"load_current_inputs\")\n        calls = [node for node in ast.walk(node) if isinstance(node, ast.Call)]\n        reader = [node for node in calls if ast.unparse(node.func) == \"current_profile.load_inputs\"]\n        admission = [node for node in calls if ast.unparse(node.func) == \"require_current_profile\"]\n        self.assertEqual(len(reader), 1)\n        self.assertEqual(len(admission), 1)\n        self.assertLess(reader[0].lineno, admission[0].lineno)\n        self.assertEqual([ast.unparse(arg) for arg in reader[0].args],\n                         [\"'generation-witness-owned-transport-current-v3'\", \"path\", \"ROOT\", \"expected_head\"])\n\n    def test_witness_scope_cannot_select_current_tree_or_drop_its_complete_current_profile(self):\n        from unittest.mock import patch\n        import hia_current_profile_v42 as source\n        import hia_current_workflow_v42 as routing\n        original = routing.reviewed_catalog(current.ROOT)\n        variations = []\n        for key, value in ((\"historical_head\", \"416a308ee2f3af9fec801149482d5cf94b29522c\"),\n                           (\"current_profiles\", [\"generation-witness-owned-transport-v25\"]),\n                           (\"historical_blob\", \"0\" * 40)):\n            changed = copy.deepcopy(original)\n            changed[\"workflows\"][-1][key] = value\n            variations.append(changed)\n        changed = copy.deepcopy(original)\n        changed[\"workflows\"].pop()\n        variations.append(changed)\n        for value in (False, 1, \"true\", None):\n            changed = copy.deepcopy(original)\n            changed[\"profiles\"][routing.WITNESS_V3_PROFILE][\"require_original_native_profile_and_commands\"] = value\n            variations.append(changed)\n        regular = source.regular\n        for index, changed in enumerate(variations):\n            def read(root, name):\n                raw, mode = regular(root, name)\n                return (json.dumps(changed).encode(), mode) if name == source.CATALOG else (raw, mode)\n            with self.subTest(variation=index), patch.object(source, \"regular\", side_effect=read), self.assertRaises(ValueError):\n                routing.reviewed_catalog(current.ROOT)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
           "occurrences": 1
+        },
+        {
+          "old": "        catalog = routing.reviewed_catalog(current.ROOT)\n        def digest(value):\n            return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()\n        self.assertEqual(len(catalog[\"workflows\"]), 27)\n        self.assertEqual(digest(catalog[\"workflows\"][:26]),\n                         \"a1a6a4fedecd85b0b54cff53f15c3cc1efa2320215837965be18f932a7f5eb76\")\n        jobs = historical.jobs((current.ROOT / routing.WORKFLOW).read_bytes())[1]\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()\n                    if name not in (routing.SOURCE_JOB, \"current-owned-typed-witness-v2\")]\n        self.assertEqual(len(retained), 24)\n        self.assertEqual(digest(retained), \"664b692d172ae6f1a9586478aff68f5491d6782c5f933d3b8382d11f80358e2e\")\n        row = catalog[\"workflows\"][-1]\n        self.assertEqual(row[\"historical_head\"], HISTORICAL_HEAD)\n        self.assertEqual(row[\"current_profiles\"], [\"generation-witness-owned-transport-current-v3\"])\n        self.assertIn(\"    needs: \" + routing.SOURCE_JOB + \"\\n\", jobs[\"current-owned-typed-witness-v2\"])\n",
+          "new": "        catalog = routing.reviewed_catalog(current.ROOT)\n        def digest(value):\n            return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()\n        self.assertEqual(len(catalog[\"workflows\"]), 28)\n        self.assertEqual(digest(catalog[\"workflows\"][:26]),\n                         \"a1a6a4fedecd85b0b54cff53f15c3cc1efa2320215837965be18f932a7f5eb76\")\n        jobs = historical.jobs((current.ROOT / routing.WORKFLOW).read_bytes())[1]\n        # V12 retains the exact earlier current Worker driver separately. Its\n        # sole reviewed workflow adaptation is that new driver's explicit path.\n        worker_name = \"complete-worker-current-graph-v10\"\n        selected_driver = \"scripts/ci/run_current_profile_v42_worker_current_v12.py\"\n        previous_driver = \"scripts/ci/run_current_profile_v42_worker_current_v42.py\"\n        self.assertEqual(jobs[worker_name].count(selected_driver), 1)\n        jobs[worker_name] = jobs[worker_name].replace(selected_driver, previous_driver, 1)\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()\n                    if name not in (routing.SOURCE_JOB, \"current-owned-typed-witness-v2\",\n                                    \"complete-worker-current-v41\")]\n        self.assertEqual(len(retained), 24)\n        self.assertEqual(digest(retained), \"664b692d172ae6f1a9586478aff68f5491d6782c5f933d3b8382d11f80358e2e\")\n        row = next(row for row in catalog[\"workflows\"] if row[\"path\"] == HISTORICAL_WORKFLOW)\n        self.assertEqual(row[\"historical_head\"], HISTORICAL_HEAD)\n        self.assertEqual(row[\"current_profiles\"], [\"generation-witness-owned-transport-current-v3\"])\n        self.assertIn(\"    needs: \" + routing.SOURCE_JOB + \"\\n\", jobs[\"current-owned-typed-witness-v2\"])\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                           (\"current_profiles\", [\"generation-witness-owned-transport-v25\"]),\n                           (\"historical_blob\", \"0\" * 40)):\n            changed = copy.deepcopy(original)\n            changed[\"workflows\"][-1][key] = value\n            variations.append(changed)\n        changed = copy.deepcopy(original)\n        changed[\"workflows\"].pop()\n        variations.append(changed)\n        for value in (False, 1, \"true\", None):\n            changed = copy.deepcopy(original)\n",
+          "new": "                           (\"current_profiles\", [\"generation-witness-owned-transport-v25\"]),\n                           (\"historical_blob\", \"0\" * 40)):\n            changed = copy.deepcopy(original)\n            next(row for row in changed[\"workflows\"] if row[\"path\"] == HISTORICAL_WORKFLOW)[key] = value\n            variations.append(changed)\n        changed = copy.deepcopy(original)\n        changed[\"workflows\"] = [row for row in changed[\"workflows\"] if row[\"path\"] != HISTORICAL_WORKFLOW]\n        variations.append(changed)\n        for value in (False, 1, \"true\", None):\n            changed = copy.deepcopy(original)\n",
+          "occurrences": 1
+        },
+        {
+          "old": "self.assertEqual(len(catalog[\"workflows\"]), 28)",
+          "new": "self.assertEqual(len(catalog[\"workflows\"]), 29)",
+          "occurrences": 1
+        },
+        {
+          "old": "        self.assertEqual(digest(catalog[\"workflows\"][:26]),",
+          "new": "        prior_rows = copy.deepcopy(catalog[\"workflows\"][:26])\n        for row in prior_rows:\n            row[\"current_profiles\"] = [name.replace(\"release-unsigned-current-v6\", \"release-unsigned-current-v5\")\n                                       for name in row[\"current_profiles\"]]\n        self.assertEqual(digest(prior_rows),",
+          "occurrences": 1
+        },
+        {
+          "old": "        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "new": "        # The explicit V6 namespace move keeps the two earlier Release jobs\n        # identical after reversing only their driver/control entry names.\n        for name in (\"current-release-unsigned-current-graph-v4\", \"complete-release-unsigned-v2\"):\n            jobs[name] = jobs[name].replace(\"release_unsigned_current_v6.py\", \"release_unsigned_current_v5.py\")\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "occurrences": 1
+        },
+        {
+          "old": "                                    \"complete-worker-current-v41\")]",
+          "new": "                                    \"complete-worker-current-v41\", \"current-release-unsigned-current-graph-v5\")]",
+          "occurrences": 1
         }
       ],
       "historical_workflow_checks_qualify_current": false
     }
   },
   "components": {
-    "hia/platform/release_unsigned_current_graph_v5/contract.py": {
+    "hia/platform/release_unsigned_current_graph_v6/contract.py": {
       "retained_driver": "hia/platform/release_unsigned_current_graph_v4/contract.py",
-      "current_driver": "hia/platform/release_unsigned_current_graph_v5/contract.py",
+      "current_driver": "hia/platform/release_unsigned_current_graph_v6/contract.py",
       "retained_identity": {
         "bytes": 10681,
         "sha256": "3ecd5a17da417163e20e287cf8110e5221a568cf2141efa26b3817ac9a161bc6"
       },
       "current_identity": {
-        "bytes": 12710,
-        "sha256": "548efe7e553ed0b11d3c24682a5ab2c2ad77b6fe6418e67833b0d387b182c280"
+        "bytes": 14070,
+        "sha256": "5c59b6d21efeb469ffaa20251336d00b0dc942f811ee5644604c2c28e119fb62"
       },
       "edits": [
         {
@@ -1399,19 +1516,82 @@
           "old": "            and command[\"exit_code\"] == 0 and command[\"timed_out\"] is False",
           "new": "            and type(command[\"exit_code\"]) is int and command[\"exit_code\"] == 0\n            and command[\"timed_out\"] is False",
           "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_current_graph_v5",
+          "new": "release_unsigned_current_graph_v6",
+          "occurrences": 1
+        },
+        {
+          "old": "release-unsigned-current-v5",
+          "new": "release-unsigned-current-v6",
+          "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_current_v5",
+          "new": "release_unsigned_current_v6",
+          "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-current-graph-domains.v5",
+          "new": "trnm.release-unsigned-current-graph-domains.v6",
+          "occurrences": 1
+        },
+        {
+          "old": "trnm.release-unsigned-current-registry.v5",
+          "new": "trnm.release-unsigned-current-registry.v6",
+          "occurrences": 1
+        },
+        {
+          "old": "V5",
+          "new": "V6",
+          "occurrences": 1
+        },
+        {
+          "old": "OWN_FILES = (\n",
+          "new": "RETAINED_PUBLIC_V5 = {'hia/platform/release_unsigned_current_graph_v5/README.md': {'bytes': 3237, 'sha256': '8dd12247c6b1608ff5074d537a6e67e05424bdffaf4273adeed1e59da1ce79b9'}, 'hia/platform/release_unsigned_current_graph_v5/__init__.py': {'bytes': 61, 'sha256': 'a7ae5baece81472dbca765d47207a2bfe1e599dd0688bbd69c8af26511d0e4ca'}, 'hia/platform/release_unsigned_current_graph_v5/contract.py': {'bytes': 9632, 'sha256': '845214f43883891b571de0cb2030b444c0744fec500f1c1aae69eb7232ecb2c7'}, 'hia/platform/release_unsigned_current_graph_v5/current.py': {'bytes': 159, 'sha256': 'b01f13ce53462ce11e65fc2d9ac1ef7fa6734e44d03800b4b718f675ed753f0a'}, 'scripts/ci/hia_release_unsigned_full_v5.py': {'bytes': 366, 'sha256': '31b88cde3846bf23d1581d6dae58e14a5687e9142a62b47a0c117533f41d1b6e'}, 'scripts/ci/test_hia_release_unsigned_full_v5.py': {'bytes': 7958, 'sha256': '1589d113da8c68c521c0a3a0df65bb575cef8fab4a97b6e20a4fa29acdb0b171'}, '.github/workflow-history/exact-source-v1/release-unsigned-current-graph-v5.yml': {'bytes': 8640, 'sha256': 'f7c8e336a29ec496ec8b2bc9224aec199d8ea00a75413c9250a816ba74ab376a'}}\nPUBLIC_V5_HEAD = \"dca41bf0a11451e7e19f01f49708eae26124713a\"\nOWN_FILES = (\n",
+          "occurrences": 1
+        },
+        {
+          "old": "OWN_FILES = (*OWN_FILES, *RETAINED_V4,",
+          "new": "OWN_FILES = (*OWN_FILES, *RETAINED_V4, *RETAINED_PUBLIC_V5,",
+          "occurrences": 1
+        },
+        {
+          "old": "{**RETAINED_V3, **RETAINED_V4}.items()",
+          "new": "{**RETAINED_V3, **RETAINED_V4, **RETAINED_PUBLIC_V5}.items()",
+          "occurrences": 1
+        },
+        {
+          "old": "\"Unchanged retained V3 source differs: \"",
+          "new": "\"Unchanged retained Release source differs: \"",
+          "occurrences": 1
+        },
+        {
+          "old": "        \"retained_v3_v4_sources\": sources,",
+          "new": "        \"retained_v3_v4_sources\": sources,\n        \"retained_public_v5_sources\": {name: sources[name] for name in RETAINED_PUBLIC_V5},\n        \"public_v5_historical_head\": PUBLIC_V5_HEAD,",
+          "occurrences": 1
         }
-      ]
+      ],
+      "release_v6_extension": {
+        "base_edit_count": 20,
+        "base_identity": {
+          "bytes": 12710,
+          "sha256": "548efe7e553ed0b11d3c24682a5ab2c2ad77b6fe6418e67833b0d387b182c280"
+        },
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/contract.py"
+      }
     },
-    "hia/platform/release_unsigned_current_graph_v5/current.py": {
+    "hia/platform/release_unsigned_current_graph_v6/current.py": {
       "retained_driver": "hia/platform/release_unsigned_current_graph_v4/current.py",
-      "current_driver": "hia/platform/release_unsigned_current_graph_v5/current.py",
+      "current_driver": "hia/platform/release_unsigned_current_graph_v6/current.py",
       "retained_identity": {
         "bytes": 19212,
         "sha256": "1307442c4dbee4bd7751ecdf4641fe3ec7143b472a883ad83d99e1d5bae44c2a"
       },
       "current_identity": {
         "bytes": 19213,
-        "sha256": "2211dda366c7590eb2374bdef4b730e6be42b7a21ae75db8c91446872d5067b4"
+        "sha256": "c03a7a81fb9bdedf638086bfcd7ac110cdcd68746f80d48ec4797ba7586fbe4e"
       },
       "edits": [
         {
@@ -1428,8 +1608,26 @@
           "old": "trnm.release-unsigned-actual-current-comparison.v4",
           "new": "trnm.release-unsigned-actual-current-comparison.v5",
           "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-crate.v5",
+          "new": "trnm.release-unsigned-actual-current-crate.v6",
+          "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-comparison.v5",
+          "new": "trnm.release-unsigned-actual-current-comparison.v6",
+          "occurrences": 2
         }
-      ]
+      ],
+      "release_v6_extension": {
+        "base_edit_count": 3,
+        "base_identity": {
+          "bytes": 19213,
+          "sha256": "2211dda366c7590eb2374bdef4b730e6be42b7a21ae75db8c91446872d5067b4"
+        },
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/current.py"
+      }
     }
   }
 }

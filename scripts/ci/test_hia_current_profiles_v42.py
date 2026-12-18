@@ -17,6 +17,7 @@ import unittest
 CI = Path(__file__).resolve().parent
 ROOT = CI.parents[1]
 sys.path.insert(0, str(CI))
+sys.path.insert(0, str(ROOT))
 import hia_current_profile_v42 as current
 
 
@@ -126,8 +127,11 @@ class CompleteAdapterRelations(unittest.TestCase):
                     if isinstance(node, ast.Constant) and node.value == "test_hia_original_observer_inputs_current_v42.py":
                         node.value = "test_hia_original_observer_inputs_v33.py"
                     if (name == "worker-current-v42" and isinstance(node, ast.Constant)
-                            and node.value == "hia.platform.worker_ingress_current_graph_v42.qualify"):
+                            and node.value == "hia.platform.worker_ingress_current_graph_v12.qualify"):
                         node.value = "hia.platform.worker_ingress_graph_v10.qualify"
+                    if (name == "worker-current-v12" and isinstance(node, ast.Constant)
+                            and node.value == "hia.platform.worker_ingress_current_graph_v12.qualify"):
+                        node.value = "hia.platform.worker_ingress_graph_v11.qualify"
                 return [dump(node) for node in ast.walk(tree) if isinstance(node, ast.Call)
                         and ((isinstance(node.func, ast.Attribute)
                               and isinstance(node.func.value, ast.Name)
@@ -139,14 +143,17 @@ class CompleteAdapterRelations(unittest.TestCase):
     def test_worker_uses_the_new_internal_graph_and_requires_its_closed_metadata_interval(self):
         profile = self.catalog["profiles"]["worker-current-v42"]
         source = (ROOT / profile["current_driver"]).read_text()
-        self.assertIn('"hia.platform.worker_ingress_current_graph_v42.qualify"', source)
+        self.assertIn('"hia.platform.worker_ingress_current_graph_v12.qualify"', source)
         self.assertNotIn('"hia.platform.worker_ingress_graph_v10.qualify"', source)
         self.assertIn('observed["comparison"]["current_v42_metadata_intervals_verified"] is True', source)
         self.assertIn('phase["current_v42_metadata"]["through_end_verified"] is True', source)
-        self.assertEqual(set(profile["extra_source_files"]),
-            {"hia/platform/worker_ingress_current_graph_v42/" + name for name in
-             ("README.md", "__init__.py", "contract.py", "graph.py", "package.py", "qualify.py", "relations.py", "worker.py")}
-            | {"scripts/ci/test_hia_worker_current_graph_v42.py"})
+        from hia.platform.worker_ingress_current_graph_v12 import contract as worker
+        self.assertTrue(set(worker.OWN_FILES) <= set(profile["extra_source_files"]))
+        self.assertTrue(set(worker.RETAINED_CONTEXT_FILES) <= set(profile["extra_source_files"]))
+        self.assertIn("scripts/ci/test_hia_worker_current_graph_v42.py", profile["extra_source_files"])
+        relation = self.relations["worker-current-v42"]
+        self.assertEqual(current.worker_v12_base((ROOT / relation["retained_driver"]).read_bytes(), relation),
+                         (ROOT / current.WORKER_V12_BASE_DRIVER).read_bytes())
 
     def test_native_readers_and_comparison_functions_are_unchanged(self):
         for name, relation in self.relations.items():
@@ -179,8 +186,15 @@ class CompleteAdapterRelations(unittest.TestCase):
                     self.assertEqual(changed, 1)
                     self.assertEqual(dump(admitted), dump(right[function]))
                     continue
+                if name == "worker-current-v12" and function == "load_inputs":
+                    expected = ast.parse("def load_inputs(path, expected_head):\n"
+                        "    prepared, env = current_profile.load_inputs('worker-current-v12', path, ROOT, expected_head)\n"
+                        "    c.require_current_inputs(prepared)\n"
+                        "    return prepared, env\n").body[0]
+                    self.assertEqual(dump(expected), dump(right[function]))
+                    continue
                 if function not in ("qualify", "load_current_inputs", "exact_ci_qualification") and not (
-                        name == "release-unsigned-current-v5" and function == "main"):
+                        name == "release-unsigned-current-v6" and function == "main"):
                     with self.subTest(profile=name, function=function):
                         self.assertEqual(dump(left[function]), dump(right[function]))
 
@@ -197,6 +211,19 @@ class CompleteAdapterRelations(unittest.TestCase):
                     changed["v44_execution_extension"][key] = value
                     with self.subTest(name=name, key=key, value=value), self.assertRaises(ValueError):
                         current.execution_base(name, retained, changed)
+
+    def test_worker_v12_cannot_redefine_or_skip_the_prior_current_adapter(self):
+        relation = self.relations["worker-current-v42"]
+        retained = (ROOT / relation["retained_driver"]).read_bytes()
+        for key, values in (("base_current_driver", (None, "unreviewed.py")),
+                            ("base_current_identity", ({"bytes": 1, "sha256": "0" * 64}, None)),
+                            ("base_edit_count", (True, 0, "8", 8.0, len(relation["edits"]))),
+                            ("component", (None, "hia/platform/worker_ingress_graph_v11/contract.py"))):
+            for value in values:
+                changed = copy.deepcopy(relation)
+                changed["worker_v12_extension"][key] = value
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    current.worker_v12_base(retained, changed)
 
     def test_current_output_namespace_is_distinct_from_all_retained_reports(self):
         schemas = [row["current_schema"] for row in self.relations.values()]

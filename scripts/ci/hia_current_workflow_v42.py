@@ -32,7 +32,8 @@ CONTROL_FILES = (
     "test_hia_current_execution_scope_v44.py",
     "test_generation_witness_owned_transport_current_v3.py",
     "test_hia_worker_current_graph_v42.py",
-    "test_hia_release_unsigned_current_v5.py",
+    "test_worker_current_graph_v12.py",
+    "test_hia_release_unsigned_current_v6.py",
     "test_hia_original_observer_inputs_current_v42.py",
     "test_generation_witness_optimized_native_stack_current_v42.py",
 )
@@ -109,11 +110,11 @@ REVIEWED_SCOPES = {'.github/workflows/generation-checked-bulk-consumer-v37.yml':
                                                     ['pq-sign-matrix-cache-v24']],
  '.github/workflows/release-unsigned-source-pair-v3.yml': ['523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b',
                                                            '837e1486b1b524d6c8ada5b84f6746dcf4446caa',
-                                                           ['release-unsigned-current-v5']],
+                                                           ['release-unsigned-current-v6']],
  '.github/workflows/worker-persisted-v9-qualification.yml': ['a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c',
                                                              'e710fe2e4841ae16dd06823483d7dccd19100c53',
                                                              ['worker-current-v42',
-                                                              'release-unsigned-current-v5']],
+                                                              'release-unsigned-current-v6']],
  '.github/workflows/generation-current-consumers-v41.yml': ['c8f1837dd06584ad3b6d4924588386e6e50cc87a',
                                                             'ff42e97605a71f2029fafebc1c3dd277a6e65fbc',
                                                             ['current-consumers-v42']]}
@@ -186,13 +187,13 @@ OBLIGATIONS = (('.github/workflows/generation-checked-bulk-consumer-v37.yml',
  ('.github/workflows/pq-sign-matrix-cache-v24.yml', 'pq-sign-matrix-cache-v24', 'pq-sign-matrix-cache-v24'),
  ('.github/workflows/release-unsigned-source-pair-v3.yml',
   'current-release-unsigned-current-graph-v4',
-  'release-unsigned-current-v5'),
+  'release-unsigned-current-v6'),
  ('.github/workflows/worker-persisted-v9-qualification.yml',
   'complete-worker-current-graph-v10',
   'worker-current-v42'),
  ('.github/workflows/worker-persisted-v9-qualification.yml',
   'complete-release-unsigned-v2',
-  'release-unsigned-current-v5'),
+  'release-unsigned-current-v6'),
  ('.github/workflows/generation-current-consumers-v41.yml',
   'current-complete-generation-v41',
   'current-consumers-v42'),
@@ -218,6 +219,24 @@ REVIEWED_SCOPES[WITNESS_V2_WORKFLOW] = [
     "9d160bae552a27388fe30b8fb1f27f96b1a58ed8", [WITNESS_V3_PROFILE]]
 OBLIGATIONS = (*OBLIGATIONS,
     (WITNESS_V2_WORKFLOW, "current-owned-typed-witness-v2", WITNESS_V3_PROFILE))
+
+
+WORKER_V11_WORKFLOW = ".github/workflows/worker-current-graph-v11.yml"
+WORKER_V12_PROFILE = "worker-current-v12"
+REVIEWED_SCOPES[WORKER_V11_WORKFLOW] = [
+    "8eafe632e77abc78cd74b3a7b92bc56de27a3c82",
+    "50dcfea9ebc40391a8757ac47bd0d4c1da08055e", [WORKER_V12_PROFILE]]
+OBLIGATIONS = (*OBLIGATIONS,
+    (WORKER_V11_WORKFLOW, "complete-worker-current-v41", WORKER_V12_PROFILE))
+
+
+RELEASE_V5_WORKFLOW = ".github/workflows/release-unsigned-current-graph-v5.yml"
+RELEASE_V6_PROFILE = "release-unsigned-current-v6"
+REVIEWED_SCOPES[RELEASE_V5_WORKFLOW] = [
+    "dca41bf0a11451e7e19f01f49708eae26124713a",
+    "94f1aad08ef7cdab34f9cf9477d1e937bc84f195", [RELEASE_V6_PROFILE]]
+OBLIGATIONS = (*OBLIGATIONS,
+    (RELEASE_V5_WORKFLOW, "current-release-unsigned-current-graph-v5", RELEASE_V6_PROFILE))
 
 
 def reviewed_catalog(root=ROOT):
@@ -281,15 +300,17 @@ def current_job(root, catalog, row, name, body):
                         "A retained native job needs its original host")
     # The inputs.v8 reader validates the actual current source and graph. No old
     # metadata, receipt, source snapshot or reader globals are projected.
-    input_pattern = (r"scripts/ci/hia_exact_ci_inputs_v41\.py" if profile == WITNESS_V3_PROFILE
+    input_pattern = (r"scripts/ci/hia_exact_ci_inputs(?:_v41)?\.py" if row["path"] == RELEASE_V5_WORKFLOW
+                     else r"scripts/ci/hia_exact_ci_inputs_v41\.py" if profile in (WITNESS_V3_PROFILE, WORKER_V12_PROFILE)
                      else r"scripts/ci/hia_exact_ci_inputs(?:_v32)?\.py")
     body, changes = re.subn(
         input_pattern,
         "scripts/ci/hia_exact_ci_inputs_v42.py", body)
     require(changes >= 2, "The original input preparation and failure archive are required")
-    retained = spec["retained_driver"]
+    retained = ("scripts/ci/hia_release_unsigned_full_v5.py" if row["path"] == RELEASE_V5_WORKFLOW
+                else spec["retained_driver"])
     if name == "complete-release-unsigned-v2":
-        # V5 preserves the full V2 native suite through its pinned suite engine,
+        # V6 preserves the full V2 native suite through its pinned suite engine,
         # and executes the actual current crate as an additional source domain.
         retained = "scripts/ci/hia_release_unsigned_full_v2.py"
     body = replace_once(body, retained, spec["current_driver"],
@@ -300,11 +321,15 @@ def current_job(root, catalog, row, name, body):
         "scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py":
             "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py",
         "scripts/ci/test_hia_release_unsigned_full_v4.py":
-            "scripts/ci/test_hia_release_unsigned_current_v5.py",
+            "scripts/ci/test_hia_release_unsigned_current_v6.py",
     }
     for old, new in replacements.items():
-        if old in body:
+        if old in body and row["path"] != RELEASE_V5_WORKFLOW:
             body = replace_once(body, old, new, "An original source-control entry is ambiguous")
+    if row["path"] == RELEASE_V5_WORKFLOW:
+        for old, new in (("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py"),
+                         ("scripts/ci/test_hia_release_unsigned_full_v5.py", "scripts/ci/test_hia_release_unsigned_current_v6.py")):
+            body = replace_once(body, old, new, "The public V5 Release current admission changed")
     if profile == WITNESS_V3_PROFILE:
         for old, new in (
                 ("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py"),
@@ -314,6 +339,15 @@ def current_job(root, catalog, row, name, body):
                 ("Verify exact V41 graph and unchanged original Witness admission controls",
                  "Verify exact V42 graph and unchanged original Witness admission controls")):
             body = replace_once(body, old, new, "The separate Witness current source admission changed")
+    if profile == WORKER_V12_PROFILE:
+        for old, new in (
+                ("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py"),
+                ("scripts/ci/test_worker_current_graph_v11.py", "scripts/ci/test_worker_current_graph_v12.py"),
+                ("Check the V41 documents and new Worker source relation",
+                 "Check the V42 documents and V12 Worker source relation"),
+                ("Prepare original Rust registry and Hepta fixed point under exact V41 inputs",
+                 "Prepare original Rust registry and Hepta fixed point under exact V42 inputs")):
+            body = replace_once(body, old, new, "The separate V12 Worker current source admission changed")
     # Use a complete current producer checkout. Existing donor/reference
     # checkouts remain byte-for-byte identical, including their immutable refs.
     starts = list(re.finditer(r"(?m)^      - name: .+\n", body))
@@ -331,7 +365,7 @@ def current_job(root, catalog, row, name, body):
     body = body[:begin] + checkout + body[end:]
     # The source-scope receipt is distinct from the native receipt; a PASS here
     # always says native execution was not performed by this source checker.
-    entry = re.search(r"(?m)^      - name: (?:Prepare|Validate complete|Verify complete).+\n", body)
+    entry = re.search(r"(?m)^      - name: (?:Prepare|Validate complete|Verify complete|Check the V42 documents).+\n", body)
     require(entry is not None, "Retained native input entry is missing")
     body = body[:entry.start()] + current_source_step(phase="before") + body[entry.start():]
     packaging = re.search(r"(?m)^      - name: (?:Package|Archive|Retain|Upload).+\n", body)
@@ -406,8 +440,8 @@ def current_workflow(root=ROOT):
             coverage.append((row["path"], name, profile))
             if profile != "current-consumers-v42":
                 bodies.append(current_job(root, catalog, row, name, body))
-    require(tuple(coverage) == OBLIGATIONS and len(bodies) == 25,
-            "Every one of the 29 original jobs must retain its explicit current coverage")
+    require(tuple(coverage) == OBLIGATIONS and len(bodies) == 27,
+            "Every one of the 31 original jobs must retain its explicit current coverage")
     header = (
         "name: Current V42 complete retained native profiles\n"
         "# Historical workflow bytes and execution stay in their fixed source domains.\n"
@@ -434,7 +468,7 @@ def current_consumers(root=ROOT):
             "The original complete V42 consumer workflow source changed")
     text = raw.decode()
     # Run the complete route on every current-branch push, including all of the
-    # paths that formerly triggered the 27 separate workflows.
+    # paths that formerly triggered the 29 separate workflows.
     event = re.search(r"(?ms)^on:\n.*?(?=^[A-Za-z_])", text)
     require(event is not None and "    paths:\n" in event[0],
             "Original current consumer trigger scope changed")
@@ -478,8 +512,8 @@ def validate(root=ROOT, *, actual_git=False):
                             "The V2 source scope does not have its original frozen Rust tree")
             scopes.append({"workflow": row["path"], "job": job, **selected,
                            "current_profile": original_profile(row, job)})
-    return {"historical_workflows": 27, "original_jobs": len(scopes),
-            "current_native_jobs": 25, "current_native_profiles": 24,
+    return {"historical_workflows": 29, "original_jobs": len(scopes),
+            "current_native_jobs": 27, "current_native_profiles": 25,
             "separate_current_consumer_contexts": 31,
             "actual_historical_git_bytes_checked": actual_git,
             "original_job_scopes": scopes}

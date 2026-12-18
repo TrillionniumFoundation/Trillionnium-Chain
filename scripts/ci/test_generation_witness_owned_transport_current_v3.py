@@ -171,15 +171,31 @@ class CompleteHistoricalAndCurrentScope(unittest.TestCase):
         catalog = routing.reviewed_catalog(current.ROOT)
         def digest(value):
             return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-        self.assertEqual(len(catalog["workflows"]), 27)
-        self.assertEqual(digest(catalog["workflows"][:26]),
+        self.assertEqual(len(catalog["workflows"]), 29)
+        prior_rows = copy.deepcopy(catalog["workflows"][:26])
+        for row in prior_rows:
+            row["current_profiles"] = [name.replace("release-unsigned-current-v6", "release-unsigned-current-v5")
+                                       for name in row["current_profiles"]]
+        self.assertEqual(digest(prior_rows),
                          "a1a6a4fedecd85b0b54cff53f15c3cc1efa2320215837965be18f932a7f5eb76")
         jobs = historical.jobs((current.ROOT / routing.WORKFLOW).read_bytes())[1]
+        # V12 retains the exact earlier current Worker driver separately. Its
+        # sole reviewed workflow adaptation is that new driver's explicit path.
+        worker_name = "complete-worker-current-graph-v10"
+        selected_driver = "scripts/ci/run_current_profile_v42_worker_current_v12.py"
+        previous_driver = "scripts/ci/run_current_profile_v42_worker_current_v42.py"
+        self.assertEqual(jobs[worker_name].count(selected_driver), 1)
+        jobs[worker_name] = jobs[worker_name].replace(selected_driver, previous_driver, 1)
+        # The explicit V6 namespace move keeps the two earlier Release jobs
+        # identical after reversing only their driver/control entry names.
+        for name in ("current-release-unsigned-current-graph-v4", "complete-release-unsigned-v2"):
+            jobs[name] = jobs[name].replace("release_unsigned_current_v6.py", "release_unsigned_current_v5.py")
         retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()
-                    if name not in (routing.SOURCE_JOB, "current-owned-typed-witness-v2")]
+                    if name not in (routing.SOURCE_JOB, "current-owned-typed-witness-v2",
+                                    "complete-worker-current-v41", "current-release-unsigned-current-graph-v5")]
         self.assertEqual(len(retained), 24)
         self.assertEqual(digest(retained), "664b692d172ae6f1a9586478aff68f5491d6782c5f933d3b8382d11f80358e2e")
-        row = catalog["workflows"][-1]
+        row = next(row for row in catalog["workflows"] if row["path"] == HISTORICAL_WORKFLOW)
         self.assertEqual(row["historical_head"], HISTORICAL_HEAD)
         self.assertEqual(row["current_profiles"], ["generation-witness-owned-transport-current-v3"])
         self.assertIn("    needs: " + routing.SOURCE_JOB + "\n", jobs["current-owned-typed-witness-v2"])
@@ -222,10 +238,10 @@ class CompleteHistoricalAndCurrentScope(unittest.TestCase):
                            ("current_profiles", ["generation-witness-owned-transport-v25"]),
                            ("historical_blob", "0" * 40)):
             changed = copy.deepcopy(original)
-            changed["workflows"][-1][key] = value
+            next(row for row in changed["workflows"] if row["path"] == HISTORICAL_WORKFLOW)[key] = value
             variations.append(changed)
         changed = copy.deepcopy(original)
-        changed["workflows"].pop()
+        changed["workflows"] = [row for row in changed["workflows"] if row["path"] != HISTORICAL_WORKFLOW]
         variations.append(changed)
         for value in (False, 1, "true", None):
             changed = copy.deepcopy(original)
