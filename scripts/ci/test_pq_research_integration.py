@@ -82,6 +82,53 @@ OVERWRITES = {
 }
 
 
+# Independent literal scope; these checks do not derive their roster from the
+# checker being tested and cannot disappear when its required set is reduced.
+JOINT_CURRENT_SOURCE_V2_PATHS = (
+    "config/pon/joint-consensus-qualification-v1.json",
+    "config/pon/joint-consensus-current-source-v1.json",
+    "config/pon/joint-consensus-current-source-v2.json",
+    "docs/development/specs/pon/JOINT_CURRENT_SOURCE_REVIEW_20261218.md",
+    "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+    "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py",
+    "formal/pon-nakamoto-v1/vectors/joint-current-source-v1-inputs.json",
+    "scripts/ci/check_ci_contract.py",
+    "scripts/ci/check_pq_research_integration.py",
+    "scripts/ci/ci_job.sh",
+    "scripts/ci/test_ci_contract.py",
+    "scripts/ci/test_pq_research_integration.py",
+)
+
+
+# Independent literal roster for the current review and its evidence.
+SYSTEM_AUDIT_20261218_PATHS = (
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md",
+    "docs/development/specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md",
+    "docs/development/specs/pon/JOINT_CURRENT_SOURCE_REVIEW_20261218.md",
+    "docs/security/RISC0_ADVISORY_REVIEW_20261218.md",
+    "scripts/ci/risc0_advisory_inventory.py",
+    "scripts/ci/test_risc0_advisory_inventory.py",
+    "scripts/ci/pq_source_reader.py",
+    "scripts/ci/w1_upstream_security.py",
+    "config/pon/w1-upstream-security-v1.json",
+    "trillionnium/Cargo.toml",
+    "trillionnium/Cargo.lock",
+    "evidence/system-audit-20261218/README.md",
+    "evidence/system-audit-20261218/cargo-clippy-da.stderr",
+    "evidence/system-audit-20261218/cargo-validation.json",
+    "evidence/system-audit-20261218/manifest.json",
+    "evidence/system-audit-20261218/partial-release-observer-phases.csv",
+    "evidence/system-audit-20261218/partial-release-observer-result.json",
+    "evidence/system-audit-20261218/partial-release-observer-summary.json",
+    "evidence/system-audit-20261218/partial-release-observer.jsonl",
+    "evidence/system-audit-20261218/partial-release-observer.stderr.log",
+    "evidence/system-audit-20261218/partial-release-positive.json",
+    "evidence/system-audit-20261218/partial-release-positive.log",
+    "evidence/system-audit-20261218/workspace-source-hashes.json",
+)
+
+
 def blob(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
@@ -162,6 +209,80 @@ class CorpusGateTests(unittest.TestCase):
         q = self.root / "config/pon/pq-cross-branch-corpus-v1.json"
         q.parent.mkdir(parents=True, exist_ok=True)
         q.write_text(json.dumps(self.manifest))
+
+    def test_joint_current_source_v2_requires_each_path_and_pin(self):
+        self.assertTrue(set(JOINT_CURRENT_SOURCE_V2_PATHS).issubset(NATIVE_REQUIRED_PATHS))
+        original = copy.deepcopy(self.manifest)
+        for name in JOINT_CURRENT_SOURCE_V2_PATHS:
+            for omission in ("required", "pin", "required-and-pin"):
+                with self.subTest(path=name, omission=omission):
+                    self.manifest = copy.deepcopy(original)
+                    if omission in ("required", "required-and-pin"):
+                        self.manifest["required_paths"].remove(name)
+                    if omission in ("pin", "required-and-pin"):
+                        del self.manifest["pinned_blobs"][name]
+                    self.save()
+                    with self.assertRaises(IntegrityError):
+                        check(self.root)
+        self.manifest = original
+        self.save()
+        result = check(self.root)
+        self.assertEqual(result["status"], "HOLD_NO_GO")
+        self.assertIs(result["cryptographic_acceptance"], False)
+        self.assertIs(result["node_activated"], False)
+
+    def test_joint_current_source_v2_bytes_remain_bound_without_qualification(self):
+        self.assertTrue(set(JOINT_CURRENT_SOURCE_V2_PATHS).issubset(NATIVE_REQUIRED_PATHS))
+        for name in JOINT_CURRENT_SOURCE_V2_PATHS:
+            path = self.root / name
+            before = path.read_bytes()
+            try:
+                path.write_bytes(before + b"\nchanged reviewed joint source\n")
+                with self.subTest(path=name), self.assertRaisesRegex(IntegrityError, "changed source"):
+                    check(self.root)
+            finally:
+                path.write_bytes(before)
+        result = check(self.root)
+        self.assertEqual(result["status"], "HOLD_NO_GO")
+        self.assertIs(result["cryptographic_acceptance"], False)
+        self.assertIs(result["node_activated"], False)
+
+    def test_current_system_audit_requires_each_path_and_pin(self):
+        self.assertTrue(set(SYSTEM_AUDIT_20261218_PATHS).issubset(NATIVE_REQUIRED_PATHS))
+        original = copy.deepcopy(self.manifest)
+        for name in SYSTEM_AUDIT_20261218_PATHS:
+            for omission in ("required", "pin", "required-and-pin"):
+                with self.subTest(path=name, omission=omission):
+                    self.manifest = copy.deepcopy(original)
+                    if omission in ("required", "required-and-pin"):
+                        self.manifest["required_paths"].remove(name)
+                    if omission in ("pin", "required-and-pin"):
+                        del self.manifest["pinned_blobs"][name]
+                    self.save()
+                    with self.assertRaises(IntegrityError):
+                        check(self.root)
+        self.manifest = original
+        self.save()
+        result = check(self.root)
+        self.assertEqual(result["status"], "HOLD_NO_GO")
+        self.assertIs(result["cryptographic_acceptance"], False)
+        self.assertIs(result["node_activated"], False)
+
+    def test_current_system_audit_bytes_remain_bound_without_qualification(self):
+        self.assertTrue(set(SYSTEM_AUDIT_20261218_PATHS).issubset(NATIVE_REQUIRED_PATHS))
+        for name in SYSTEM_AUDIT_20261218_PATHS:
+            path = self.root / name
+            before = path.read_bytes()
+            try:
+                path.write_bytes(before + b"\nchanged current audit source\n")
+                with self.subTest(path=name), self.assertRaisesRegex(IntegrityError, "changed source"):
+                    check(self.root)
+            finally:
+                path.write_bytes(before)
+        result = check(self.root)
+        self.assertEqual(result["status"], "HOLD_NO_GO")
+        self.assertIs(result["cryptographic_acceptance"], False)
+        self.assertIs(result["node_activated"], False)
 
     def test_typed_pending_worker_requires_each_path_and_pin(self):
         # This reviewed scope is deliberately independent of the reader roster.

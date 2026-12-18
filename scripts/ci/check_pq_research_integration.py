@@ -1137,6 +1137,56 @@ ECONOMICS_INTEGRATION_REQUIRED_PATHS = frozenset((
 NATIVE_REQUIRED_PATHS |= ECONOMICS_INTEGRATION_REQUIRED_PATHS
 
 
+# Explicit V2 selection preserves both historical maps and all HOLD boundaries.
+# Keep the reader, independent controls and CI selectors inside the same scope.
+JOINT_CURRENT_SOURCE_V2_REQUIRED_PATHS = frozenset((
+    "config/pon/joint-consensus-qualification-v1.json",
+    "config/pon/joint-consensus-current-source-v1.json",
+    "config/pon/joint-consensus-current-source-v2.json",
+    "docs/development/specs/pon/JOINT_CURRENT_SOURCE_REVIEW_20261218.md",
+    "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+    "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py",
+    "formal/pon-nakamoto-v1/vectors/joint-current-source-v1-inputs.json",
+    "scripts/ci/check_ci_contract.py",
+    "scripts/ci/check_pq_research_integration.py",
+    "scripts/ci/ci_job.sh",
+    "scripts/ci/test_ci_contract.py",
+    "scripts/ci/test_pq_research_integration.py",
+))
+NATIVE_REQUIRED_PATHS |= JOINT_CURRENT_SOURCE_V2_REQUIRED_PATHS
+
+
+# Dated review, raw observations and advisory-reader code/policy inputs.
+# Source coverage grants no proof, model, WAN or production acceptance.
+SYSTEM_AUDIT_20261218_REQUIRED_PATHS = frozenset((
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md",
+    "docs/development/specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md",
+    "docs/development/specs/pon/JOINT_CURRENT_SOURCE_REVIEW_20261218.md",
+    "docs/security/RISC0_ADVISORY_REVIEW_20261218.md",
+    "scripts/ci/risc0_advisory_inventory.py",
+    "scripts/ci/test_risc0_advisory_inventory.py",
+    "scripts/ci/pq_source_reader.py",
+    "scripts/ci/w1_upstream_security.py",
+    "config/pon/w1-upstream-security-v1.json",
+    "trillionnium/Cargo.toml",
+    "trillionnium/Cargo.lock",
+    "evidence/system-audit-20261218/README.md",
+    "evidence/system-audit-20261218/cargo-clippy-da.stderr",
+    "evidence/system-audit-20261218/cargo-validation.json",
+    "evidence/system-audit-20261218/manifest.json",
+    "evidence/system-audit-20261218/partial-release-observer-phases.csv",
+    "evidence/system-audit-20261218/partial-release-observer-result.json",
+    "evidence/system-audit-20261218/partial-release-observer-summary.json",
+    "evidence/system-audit-20261218/partial-release-observer.jsonl",
+    "evidence/system-audit-20261218/partial-release-observer.stderr.log",
+    "evidence/system-audit-20261218/partial-release-positive.json",
+    "evidence/system-audit-20261218/partial-release-positive.log",
+    "evidence/system-audit-20261218/workspace-source-hashes.json",
+))
+NATIVE_REQUIRED_PATHS |= SYSTEM_AUDIT_20261218_REQUIRED_PATHS
+
+
 # Preserve complete inputs of the independently retained research components.
 NATIVE_REQUIRED_PATHS |= frozenset(('config/pon/pq128-lifetime-composition-v2.json',
  'config/pon/pq128-lifetime-composition-current-v3.json',

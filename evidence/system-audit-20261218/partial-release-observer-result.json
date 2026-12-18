@@ -1,0 +1,30 @@
+{
+  "source_commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+  "argv": [
+    "cargo",
+    "run",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "--release",
+    "-p",
+    "trnm-data-availability",
+    "--example",
+    "partial_release_observer"
+  ],
+  "started_utc": "2026-12-18T07:28:26.537658+00:00",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "logical_cpu_count": 9,
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)"
+  },
+  "profile": "repository release profile; build jobs=2; incremental disabled; unchanged fixed six-case example",
+  "exit_code": 0,
+  "compile_and_observe_wall_seconds": 324.422079831,
+  "workspace_files_checked": 1802,
+  "workspace_inputs_unchanged": true,
+  "stdout_sha256": "c479360a93bed0ef381fa26028d6f11552add6bc07086e8238a695d66ce8b937",
+  "stderr_sha256": "39b9a824c7892513e75ad6903de3104f38742cb12762ab6ede96c16dc8be677c",
+  "binary_sha256": "718cbbae63e69717caf1f2ad84a61973e0ee5f331d657977171db0968c7acec7"
+}

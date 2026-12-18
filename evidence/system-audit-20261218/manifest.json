@@ -1,0 +1,51 @@
+{
+  "schema": "trnm-system-audit-evidence-20261218-v1",
+  "base_commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+  "scope": "selected ordinary component verification; no production, consensus, PQ or model-efficacy qualification",
+  "cargo_resolved_packages": 186,
+  "cargo_workspace_packages": 29,
+  "cargo_registry_packages": 157,
+  "cargo_graph_sha256": "aa4a5ccef82ea410454c7bae8c0f66ab62e2d7629325eb2682114747d0da66a9",
+  "files": {
+    "partial-release-positive.json": {
+      "bytes": 831,
+      "sha256": "4a2be39a9a3d9d9b308631057b3dea9634e8fa4d6126b39aca09550a5664ef6e"
+    },
+    "partial-release-positive.log": {
+      "bytes": 6296,
+      "sha256": "2cf3ebd538eefe0ca38f930d83d12bf387d25b23d45f81d1260dc9cae35864f0"
+    },
+    "workspace-source-hashes.json": {
+      "bytes": 266081,
+      "sha256": "007b75b9849f9a94fd8b4011ee4f76fef9af0af1700cb454689b82911f7484b6"
+    },
+    "partial-release-observer.jsonl": {
+      "bytes": 71850,
+      "sha256": "c479360a93bed0ef381fa26028d6f11552add6bc07086e8238a695d66ce8b937"
+    },
+    "partial-release-observer-result.json": {
+      "bytes": 1030,
+      "sha256": "19b389aed60d4f92589c62489fac065c868b5f71363f46b8b5e3036ec69b2331"
+    },
+    "partial-release-observer.stderr.log": {
+      "bytes": 3175,
+      "sha256": "39b9a824c7892513e75ad6903de3104f38742cb12762ab6ede96c16dc8be677c"
+    },
+    "partial-release-observer-summary.json": {
+      "bytes": 1834,
+      "sha256": "23ce07294948d01acc1ac9883d49f867f13aadf0f031a6f4ce49f43372e41b1b"
+    },
+    "partial-release-observer-phases.csv": {
+      "bytes": 1607,
+      "sha256": "9c425bbb5511fe50f19eb8b83db8063c3935f527e20f2fa8c2711d9d14bfc2fe"
+    },
+    "cargo-validation.json": {
+      "bytes": 1542,
+      "sha256": "b5b110447d94285655e4409ba2175629114bb0080ec64e9590cef69feda24916"
+    },
+    "cargo-clippy-da.stderr": {
+      "bytes": 2193,
+      "sha256": "873699279831d98983d17cd5494681e0799ee13609ea418f08d2f6687bef7b68"
+    }
+  }
+}
