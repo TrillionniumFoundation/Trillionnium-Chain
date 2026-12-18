@@ -19,7 +19,7 @@
 | 对象 | 本次冻结的基线 | 解释 |
 | --- | --- | --- |
 | Chain main | `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88` | 2026-11-15 的整合版本，不代表全部最新开发 |
-| Chain 开发前沿 | `523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b` | `feature/chain-hia-native`；现有集成 PR #949 |
+| Chain 本轮原生执行基线 | `523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b` | `feature/chain-hia-native`；现有集成 PR #949；后续并发增量见 1.3 |
 | Hepta main | `1c9bba2f4add855f5f47bde99d340bad3b7ab731` | 本次集成审查所读的最新 Hepta；旧 `215ae819...` 结果不转授此组合 |
 
 本次 GitHub API 观察共 212 个 branch、153 个 open PR。不要把包含 issue 的 `open_issues_count=173` 写成 PR 数量。冻结前沿的 59 个 Actions run 在所读快照中为 51 queued、8 pending，没有完成结论；这些状态不能记为通过，也不能仅凭排队推断账户、计费或 runner 的具体故障。
@@ -38,6 +38,16 @@ Git 全树枚举到 52,068 个条目，主要包括 evidence 34,660、hia 11,472
 | OPEN / HOLD | 还缺证明、参数、当前组合实验、运维或独立验收，不能用前述状态替代 |
 
 不提供“完成 90%”之类没有分母和验收权重的数字。`config/pon/module-maturity-v1.json` 的 18 个模块记录已有文档、组件和可执行契约，同时全部仍有 `native_product_integrated=false`、`independent_accepted=false`。这些是项目自己的成熟度声明，需要与源码及实际测试一起看；既不意味着没有实现，也不意味着产品只差发布。
+
+### 1.3 交付期间的并发开发、恢复与验证归属
+
+前两笔审计增量 `686280f0a8192d657eeb6c7d3b29471f2b0cc665`、`427c6f17805d72400f48baff87752f987c125086` 已正常推送。第三笔本地审计修复 `9accfe7a989f23aa47ed1a9cb490037da01920c8` 与随后实读的远端 `f8b26a32b3767600c15be1167bf76b5dc7eb4a04` 同以 `427c6f17` 为父，不能覆盖其一。
+
+`f8b26a32` 带入 V40 HIA dispatch、V41 payment 组件、显式非默认 carrier、V40 当前消费者路线及 joint-current-source V3。随后实读的后继 `5e5fe2404fe344e21b30c90c4477924b62e5d4a3` 又增加非默认 V41 payment 的 M12/Node 接线、独立 V42 settlement producer 和显式 current-source V4。其计划记录了 selected payment M12、原始方法比较及较早 exact-a40 默认 Node 完整 suite 的观察；本轮只审阅这些来源记录，没有把它们算入本轮实际执行。较早默认源码的通过不等于新增 payment、settlement 或全部 15 个当前 feature contexts 已通过；完整当前消费者、跨目标和全局迁移资格仍独立开放。587 的原失败及其诊断缺件也没有被这些不同输入的记录抹去。
+
+本地 V3 合并曾完成 2,791 个固定源码字节检查及 68 项控制；随后 V4 控制实际通过 78/78，`--check` 返回 0/HOLD、`--require-qualified` 返回 3，CI 精确命令控制通过。执行器随后离线，临时源码目录丢失；工作区证据、原始日志及三个 Git bundle 仍保留。最后一次 V4 corpus 刷新没有得到执行确认，未被重标为通过。恢复使用校验过的 `9accfe7a` bundle，在 `5e5fe240` 上重放相同审计补丁，并重新检查最终 current corpus 和提交边界；原有失败和未确认记录均保留。
+
+V1/V2/V3 历史选择器继续保留；当前 V4 的源码一致性通过仍只意味着 HOLD，不会关闭联合安全义务。本轮 `523f1bf1` 原生性能数字也不能直接授予改变了 runtime/features 的新提交。下文各观察以原命令的源码 SHA 和记录时间为准；本节没有追加新的原生性能测量，所有模块成熟度、共识激活与整体抗量子资格继续由各自原 owner 判断。
 
 ## 2. 技术开发文档是否足够
 
@@ -75,6 +85,14 @@ Git 全树枚举到 52,068 个条目，主要包括 evidence 34,660、hia 11,472
 
 对异构 Cell，先固定模型状态、tokenizer/encoder/router、任务分布、评估预算、采用规则和费用承担者，再研究可组合的更新。Hepta 的冻结语义下充分统计量合并是有界具体结果，不等同于任意 Transformer、MoE 权重的交换律或持续更新正确性。独立 holdout、重复产物去重、评估者相关性、失败成本与有害更新回退必须进入同一政策。
 
+### 3.3 已定位到具体入口和版本错配
+
+继续沿普通调用入口追踪后，HC-01 已从笼统的“缺闭环证据”落实到可检查的实现边界。Chain 完整 Cell handoff 调用原固定 ELF 的 `--host-format cell-v2 --host-config ... --host-config-sha256 ...`；Hepta main `1c9bba2f` 的标准 Agentd/worker parser 不接受这组参数，标准启动也没有安装已经存在的 SharedTerminal learning bootstrap/caller。真实 tabular 训练接口、LoRA 训练产物、独立选择、signed CURRENT 和 FinalUse 各有实现，但尚未由同次任务的普通入口贯通。
+
+沿 Chain 原文档又找到了真实历史接收端：Hepta `b93b7c3fc58d088baad281389547264894e864ef`，以及仍保留它的 `fix/hepta-pn-cell-closure-20261031`，实读 head 为 `4c93a641945044f904a656cbf1d23e358a074d52`。这条开发线与当前 main 是 diverged，不是已经合入后被删除。该分支的 nested owner decoder 接受 `hepta-smollm-cognitive-host-v1`，当前 Chain loader 要求 `host-v2`，所以直接替换旧 binary 仍不构成当前兼容。下一项工程工作应明确归并哪个 source/binary/schema，并在原 owner 上验证完整调用链，不能仅改版本字符串或把旧资格转给新组合。
+
+NoUpdate 可以保留原 bundle，但仍须真实 selection/currentness 与不同 run 的 `RetainedModelNextUse`，不需要虚构 successor。原 issuer、writer lease、撤销状态与部署配置是否存在未在本次现场检查；输入尚未取得和源码未接入是两种不同缺口。39 条精确源码及历史分支证据、三个原 harness 的限定范围见 [Hepta 专项第 8 节](HEPTA_CELL_CURRENT_REVIEW_20261218.md#8-最新固定-pair-的最早可执行阻断)。三个不同 task 的组件 PASS 不能相加为一次完整闭环。
+
 ## 4. PoN 共识的正确性、安全条件与激励
 
 ### 4.1 值得保留的真实实现
@@ -109,7 +127,7 @@ N^3+M(N^3+2N^2R),
 
 原有限噪声研究已经区分了小 tile 与全矩阵。64×8 乘 8×64 的全矩阵噪声输出最多有 q^1024 个，而均匀 64×64 矩阵有 q^4096 个；由支持集直接得总变差距离至少 `1-q^-3072`。这不构成具体攻击，也不推翻明确允许相关低秩噪声的假设；它说明不能用约 2.33e-10 的固定 tile 边缘距离冒充联合、适应性、全 transcript 的安全损失。
 
-本轮随后完成了[矩形乘积噪声的精确推导](FINITE_WORK_PROFILE_RECTANGULAR_NOISE_V1.md)。对于独立均匀的 `m×r` 与 `r×n` 有限域矩阵，支持集内最小点概率来自秩 r，精确因子数为 `|GL_r|`。因此总变差等于均匀分布落在支持集外的概率，当且仅当 `q^((m-r)(n-r))*product(j=1..r)(1-q^-j)>=1`。当前 N64/R8 抽象分布满足此条件，`1-TV` 的精确支持比例为 `q^-4096*sum(k=0..8)N_64,64(k)`，主阶为 `q^-3136`，约 `1.09113054559×10^-30209`；原有较松下界继续成立。
+本轮随后完成了[矩形乘积噪声的精确推导](FINITE_WORK_PROFILE_RECTANGULAR_NOISE_V1.md)。设 q≥2 为素数幂、m,n≥1、0≤r≤min(m,n)；对于独立均匀的 `m×r` 与 `r×n` 有限域矩阵，支持集内最小点概率来自秩 r，精确因子数为 `|GL_r|`。因此总变差等于均匀分布落在支持集外的概率，当且仅当 `q^((m-r)(n-r))*product(j=1..r)(1-q^-j)>=1`。当前 N64/R8 抽象分布满足此条件，`1-TV` 的精确支持比例为 `q^-4096*sum(k=0..8)N_64,64(k)`，主阶为 `q^-3136`，约 `1.09113054559×10^-30209`；原有较松下界继续成立。
 
 分层精确计数实际检查 2,680 个参数组；另一方法显式枚举 13 组、619,265 对因子，构造输出直方图，公共结果全部精确一致。独立读回与证明审查又核对 175 项，未重跑实验。两种构造仍共享部分闭式断言，不能宣称所有假设或执行主体独立。完整结果和原始收据见[数学证据](../../../../evidence/rectangular-noise-20261218/README.md)。这个定理要求完整因子独立均匀；它不覆盖被挑选的 winning nonce、确定性 SHA 展开、适应性观察、成本下界、量子安全或完整 PoN 安全，未关闭联合共识资格。
 
@@ -233,6 +251,8 @@ FIPS 203/204/205 标准分别针对 ML-KEM、ML-DSA、SLH-DSA。算法成为标�
 
 RISC Zero 的已有 upstream owner 已拒绝旧 W1 profile 的当前使用。本次扩展声明清单发现 7 份研究锁文件中的 35 个受影响修复家族记录，包含重复；21 个直接对应三个 GHSA 包范围、14 个为 release 配套两个包，不是 35 个独立漏洞。主 workspace lock 没有这五个受检包，不能据此宣称已完成所有运行时可达性审计。未复现公告漏洞，未证明部署节点受损。
 
+后续已补齐并实际读取 Git 清单中的全部 **119/119** 个 Cargo 路径，逐个核对当前 Git blob。活动研究目录的 35 条记录逐项不变；补读的历史快照另有 35 条，因此不限目录范围的总记录数为 **70 条重复声明记录**。首次 69/119、50 个未展开路径的观察继续保留，没有事后重标。完整清单不等于当前 proof owner 的全部非 Cargo 输入均已重放，也不改变 `current_proof_use_eligible=false`、`migration_approved=false` 或整体 PQ 资格。
+
 上游 3.1.0 release 要求升级并重新生成依赖的 receipt，不能仅修改版本字符串。新候选要有新的 proof-profile namespace、配套 prover/电路/control root/参数身份和完整原关系验证；旧历史证据保留。当前 RISC0 迁移、具体 QROM 实例化、量子工作成本及其共识资源份额仍未闭合。
 
 一个仅作解释的资源模型是：原有效攻击份额 q，攻击方相对加速 a，则其他条件不变时有效份额为 `aq/(1-q+aq)`。这不是当前 PoN 的实测或复杂度定理；它说明签名升级不会自动保持原来的资源多数假设，提高全网难度也不会消除不对称加速。
@@ -282,15 +302,29 @@ MatMul PoUW 的最新正式研究也需要保留其安全猜想和相关低秩�
 
 **RISC Zero 声明覆盖。** 新增静态 Cargo 清单，复用已有 upstream owner，不新增迁移批准列表。18/18 控制 PASS；默认诊断成功仍报告 affected 与 false eligibility，要求无已知受影响声明的模式返回 2。首次完整 roster 为 119 个路径、69 个实际读取、50 个未展开历史/fixture；缺失部分没有记为已审阅。之后为集成取回的原文件须另记执行与覆盖，不反写首次观察。
 
+该后续覆盖观察已在 `427c6f17` 上实际完成：2 个路径从本地 Git、48 个路径从 31 个 GitHub blob 恢复，119 个路径全部匹配真实对象；已有文件与 reader/security owner 字节保持不变。新观察返回 0/2/2，分别是诊断、要求无受影响声明、要求当前 proof use；第三种在该次观察仍因缺失非 Cargo 的原 proof-result 输入而拒绝，不能记为完整 owner 重放通过。研究目录 35 条不变，历史声明补读增加 35 条；没有编译或执行 RISC0 后端。
+
+随后只补回原 owner 缺少的两个固定历史输入，共 267,346 B；25/25 个输入均符合原 pin 后，仅运行一次原 `w1_upstream_security.py --require-current` 静态命令。实际仍退出 2，但此时已到达原 eligibility 决策：`KNOWN_AFFECTED_SELECTED_PROFILE`，理由为 `selected proof profile is not eligible for current use`。这关闭了源码缺件造成的诊断不确定性，保留了真正的迁移 blocker；没有重新生成或验证 proof。完整读取及原 owner 输出见[后续证据](../../../../evidence/system-audit-followup-20261218/README.md)。
+
 **当前 Cell 正常全版路径。** 重新执行原真实两源 example test 通过，并保留执行前后完整 workspace 摘要。没有为不存在的 wrapper 缺口新增 API，也没有用历史性能代替当前测试。
 
 ### 9.2 不由这些改动关闭的事项
 
-这些工作未改变 Rust runtime、共识参数、密码参数、已有 Cargo.lock、历史 HIA 输入、生产开关或已部署状态。没有关闭 13 项联合安全证明、18 个未知环境参数、16 个未知成本点、最新 Hepta 全闭环、RISC0 迁移、WAN/独立域可用性或完整 PQ 生命周期。
+本审计自身的三个增量未改变 Rust runtime、共识参数、密码参数、已有 Cargo.lock、历史 HIA 输入、生产开关或已部署状态。第 1.3 节单列的并发 HIA 实现确有 runtime/feature 改动，其执行和资格另行归属。整合这些改动没有关闭 13 项联合安全证明、18 个未知环境参数、16 个未知成本点、最新 Hepta 全闭环、RISC0 迁移、WAN/独立域可用性或完整 PQ 生命周期。
 
 ### 9.3 同一输入上的构建质量检查
 
 本轮原有 `cargo metadata --locked`、全 workspace `cargo fmt --all -- --check`，以及 `trnm-data-availability --all-targets` 默认 feature 的 `cargo clippy -- -D warnings` 均实际返回 0。默认选择下的解析图为 29 个 workspace package、186 个 resolved package，其中 157 个 registry package；保留的 Cargo.lock 则有 191 个 entry、162 个 registry entry。锁文件清单和当前选择的依赖图是不同范围，不能混用计数。这不是 all-features 或所有 runtime suite 的通过声明。原始命令、时间、返回码和摘要见 [本轮证据](../../../../evidence/system-audit-20261218/README.md)。
+
+### 9.4 原 CI 失败事实和最小诊断修复
+
+已实际读取历史 `587d00b7a926e843288eb5c8b966b72f3d06a3bc` 的 [V37 job](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50048797479/job/154289581111) 与 [V25 job](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50048797343/job/154289580216) 完整日志。前者在实际 required Rust Node suite 返回失败，`source_unchanged=true`；它不是单纯的历史 pin 拒绝。后者实际 PASS，`ordinary_owned_transport_qualified=true`、`unix_error_domain_qualified=true`。V25 的完整签名与继承 deadline 性能要求仍独立未闭合，不能把它解释成该次 V25 失败，更不能推定为 V37 的已证实原因。
+
+V37 公共日志只有 `Actual required Rust suite failed: node`。541,849,219 B artifact 的专用读取返回 UNKNOWN，已确认 ProfHepta 身份的只读 ZIP API 返回 HTTP 403；未取得具体测试断言或失败 context，也未验证 archive 实际字节摘要。因此原 runtime failure 继续保留，不能在不知道失败点时修改业务行为或延长 250 ms 预算。
+
+本轮修复 `run_generation_checked_bulk_consumer_v37.py` 的失败报告：仅在原执行已返回非零时，在既有异常文本中加入 context、source root、package/selector、returncode、原 command/raw-log 路径与已有日志摘要。失败测试名只取真实 registry 中匹配规范 libtest 状态行的名称，最多 32 个、每个 256 字符；缺少证据明确为 unknown。不会输出任意 raw 片段、argv 或环境字段。原 `run.returncode == 0` 条件、全部实际命令、schema、feature、profile、ignored roster、时限及历史 source authority 保持原状。
+
+最终源上的 V37 Python 控制 **24/24 PASS**（原 18 项与新增 6 项），V39 input/domain 控制 **12/12 PASS**；删除唯一诊断增量后的 runner AST 与原版完整一致。一个本地 Python 控制进程退出 7 只用于产生真实结构的 command metadata，没有执行 Node/M12/HIA runtime suite。此改动关闭的是诊断缺口，尚未关闭历史 Node 失败；验证、原日志身份和获取失败记录见[后续证据](../../../../evidence/system-audit-followup-20261218/README.md)。
 
 ## 10. 下一步按依赖关闭 blocker
 

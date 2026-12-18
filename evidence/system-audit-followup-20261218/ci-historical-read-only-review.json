@@ -1,0 +1,145 @@
+{
+  "source_head": "427c6f17805d72400f48baff87752f987c125086",
+  "historical_head": "587d00b7a926e843288eb5c8b966b72f3d06a3bc",
+  "v37": {
+    "run": 50048797479,
+    "job": 154289581111,
+    "artifact": 17117019669,
+    "artifact_bytes": 541849219,
+    "artifact_digest": "7979e510a56002555c8ab151e78faf3971dc45431ee21ce57e0d19bd96471f6b",
+    "status": "failure",
+    "error": "ValueError('Actual required Rust suite failed: node')",
+    "source_unchanged": true,
+    "exact_failing_test": "unknown",
+    "failing_context": "unknown",
+    "download_connector": "UNKNOWN",
+    "authorized_ProfHepta_range_artifact_api": "HTTP 403",
+    "cache_file_writes": 0
+  },
+  "v25": {
+    "run": 50048797343,
+    "job": 154289580216,
+    "status": "success",
+    "ordinary_owned_transport_qualified": true,
+    "unix_error_domain_qualified": true,
+    "full_deadline_performance_qualified": false
+  },
+  "unchanged_git_blobs": {
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": "8d3773f7d4cd73b2a9ee7b6b236ac46d306947f1",
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": "3a38da1061df615b98e46b0d2fd56133f493b4cd",
+    "scripts/ci/run_generation_witness_owned_transport_current_v1.py": "f77109f491a30c6cc699fee1a69feb8e4be710bf",
+    "hia/tests/rust_generation_witness_owned_transport_v25_reference.rs": "9a0379171d76b5f0681d312d964fcbb1d6b9c8f7"
+  },
+  "v37_runner_changes": [
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 579,
+      "text": "        graph_profiles = {"
+    },
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 580,
+      "text": "            (\"trnm.hia-public-exact-ci-inputs.v4\","
+    },
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 581,
+      "text": "             \"trnm.generation-checked-bulk-fold-producer-graph.v37\"): \"v37\","
+    },
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 582,
+      "text": "            (\"trnm.hia-public-exact-ci-inputs.v5\","
+    },
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 583,
+      "text": "             \"trnm.generation-verify-producer-graph.v39\"): \"v39\","
+    },
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 584,
+      "text": "        }"
+    },
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 585,
+      "text": "        graph_key = (prepared[\"schema\"], prepared.get(\"producer_graph\", {}).get(\"schema\"))"
+    },
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 586,
+      "text": "        inputs.require(graph_key in graph_profiles and prepared[\"workspace_members\"] == 29,"
+    },
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 587,
+      "text": "                       \"V37 requires its separately admitted exact v4 or v5 producer graph\")"
+    },
+    {
+      "sign": "+",
+      "old_line": 579,
+      "new_line": 588,
+      "text": "        graph_version = graph_profiles[graph_key]"
+    },
+    {
+      "sign": "-",
+      "old_line": 579,
+      "new_line": 589,
+      "text": "        inputs.require(prepared[\"schema\"] == \"trnm.hia-public-exact-ci-inputs.v4\""
+    },
+    {
+      "sign": "-",
+      "old_line": 580,
+      "new_line": 589,
+      "text": "                       and prepared[\"workspace_members\"] == 29"
+    },
+    {
+      "sign": "-",
+      "old_line": 581,
+      "new_line": 589,
+      "text": "                       and prepared.get(\"producer_graph\", {}).get(\"schema\") =="
+    },
+    {
+      "sign": "-",
+      "old_line": 582,
+      "new_line": 589,
+      "text": "                       \"trnm.generation-checked-bulk-fold-producer-graph.v37\","
+    },
+    {
+      "sign": "-",
+      "old_line": 583,
+      "new_line": 589,
+      "text": "                       \"V37 requires its separately admitted exact 29-member inputs.v4 graph\")"
+    },
+    {
+      "sign": "-",
+      "old_line": 584,
+      "new_line": 589,
+      "text": "        graph_version = \"v37\""
+    },
+    {
+      "sign": "+",
+      "old_line": 604,
+      "new_line": 608,
+      "text": "                               if name.startswith((\"TRNM_V32_GRAPH_TEST_\", \"TRNM_V33_GRAPH_TEST_\", \"TRNM_V37_GRAPH_TEST_\", \"TRNM_V39_GRAPH_TEST_\"))),"
+    },
+    {
+      "sign": "-",
+      "old_line": 604,
+      "new_line": 609,
+      "text": "                               if name.startswith((\"TRNM_V32_GRAPH_TEST_\", \"TRNM_V33_GRAPH_TEST_\", \"TRNM_V37_GRAPH_TEST_\"))),"
+    }
+  ],
+  "edits_performed": false,
+  "tests_executed": false
+}

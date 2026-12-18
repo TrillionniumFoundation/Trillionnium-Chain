@@ -1,0 +1,56 @@
+{
+  "all_119_cargo_bytes_match_pinned_head_tree": true,
+  "current_active_known_affected_record_count": 35,
+  "current_known_affected_record_count": 70,
+  "current_observation_read_count": 119,
+  "current_proof_use_eligible": false,
+  "direct_advisory_range_records": 42,
+  "github_unique_blobs": 31,
+  "interpretation": "Cargo declaration read coverage is now complete for the unchanged 119-path roster. Global declaration records increase from 35 to 70 only because historical copies are now visible. The 35 formal research records are unchanged. This does not establish runtime reachability or remediation. The current-use owner still refuses on the separately recorded missing non-Cargo proof-result input.",
+  "migration_approved": false,
+  "mode_exit_codes": {
+    "inventory": 0,
+    "no-known-affected": 2,
+    "require-current": 2
+  },
+  "mode_stderr": {
+    "inventory": "",
+    "no-known-affected": "{\"current_proof_use_eligible\": false, \"migration_approved\": false, \"reason\": \"active declaration review is blocked\", \"schema\": \"trnm-risc0-advisory-inventory-v1\", \"status\": \"REFUSE\", \"whole_chain_pq_qualified\": false}\n",
+    "require-current": "{\"current_proof_use_eligible\": false, \"migration_approved\": false, \"reason\": \"missing source: evidence/pon-w1-full-v2-20261105/proof-result.json\", \"schema\": \"trnm-risc0-advisory-inventory-v1\", \"status\": \"REFUSE\", \"whole_chain_pq_qualified\": false}\n"
+  },
+  "native_workspace_selected_package_matches": 0,
+  "new_historical_paths": [
+    "evidence/pon-w1-batch-guest-msrv-20261028-r8/after-guest-Cargo.lock",
+    "evidence/pon-w1-batch-guest-msrv-20261028-r8/before-guest-Cargo.lock",
+    "evidence/pon-w1-batch-guest-msrv-20261028-r8/unchanged-native-Cargo.lock",
+    "evidence/pon-w1-batch-ruint-security-20261028-r8/restore-fixed-lock/rejected-guest-Cargo.lock",
+    "evidence/pon-w1-batch-ruint-security-20261028-r8/restore-fixed-lock/restored-fixed-guest-Cargo.lock",
+    "evidence/pon-w1-closure-current-source-20261110/precommit-preparation/old-zkvm-Cargo.lock",
+    "evidence/pon-w1-join-diagnostic-20261105/tool/Cargo.lock"
+  ],
+  "new_historical_record_count": 35,
+  "observation_finish": {
+    "america_new_york": "2026-12-18T03:30:44.729125-05:00",
+    "utc": "2026-12-18T08:30:44.729125+00:00"
+  },
+  "observation_head": "427c6f17805d72400f48baff87752f987c125086",
+  "observation_start": {
+    "america_new_york": "2026-12-18T03:28:21.290374-05:00",
+    "utc": "2026-12-18T08:28:21.290374+00:00"
+  },
+  "old_35_active_records_exactly_equal": true,
+  "old_known_affected_record_count": 35,
+  "original_existing_cargo_files_preserved": true,
+  "prior_evidence_preserved": true,
+  "prior_observation_read_count": 69,
+  "proof_backend_executed": false,
+  "reader_sources_preserved": true,
+  "release_family_records": 28,
+  "restored_missing_paths": 50,
+  "restored_using_local_git_objects": 2,
+  "restored_using_verified_github_blob_responses": 48,
+  "schema": "trnm-pq-cargo-coverage-conclusion-v1",
+  "source_budgets_changed": false,
+  "tests_rerun": false,
+  "whole_chain_pq_qualified": false
+}

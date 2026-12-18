@@ -1,0 +1,30 @@
+{
+  "source_head_before_patch": "427c6f17805d72400f48baff87752f987c125086",
+  "affected_files": [
+    "scripts/ci/run_generation_checked_bulk_consumer_v37.py",
+    "scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py"
+  ],
+  "baseline_sha256": {
+    "scripts/ci/run_generation_checked_bulk_consumer_v37.py": "1ed94f7a4ed3c26f7f3a25bd92d1b6b5463349324e8dd6359b2333f29debb4ac",
+    "scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py": "a308cc8f65703c92c7312a8a876fff59e451f3e72a4ccd9f87bba24ede168a78"
+  },
+  "source_authority": "CI_FILES entries bind these current files to the triggering HEAD source snapshot; qualification runs the existing consumer control file.",
+  "frozen_authorities_checked": {
+    "hia_exact_ci_graph_v37.py": "f1a382bfb508e71b4e5a01adb1427661b528b7b6e527e7546f165c81ff7e4481",
+    "hia_exact_ci_inputs.py": "6258dfafe4cb04eff073b6bf374a34d3c66aa69186f56af27c7eb72ce1cdf7bc",
+    "hia_exact_ci_graph_v32.py": "d2301f5fc4aef2ce380f4a2c1e3edd9ecf9437b19cd88685a8ec884cec548bf6",
+    "hia_exact_ci_graph_v33.py": "5556a67a3f245558ed108dd9c8f38c823da1b8d6b44df67579b8bf8f8284fc9d"
+  },
+  "specific_hardcoded_freeze_for_changed_runner_or_test_found": false,
+  "new_protocol_namespace_needed": false,
+  "stored_result_schema_changed": false,
+  "preflight": {
+    "command": "bash scripts/project-preflight.sh",
+    "exit_code": 0,
+    "result": "PASS",
+    "mode": "--dev",
+    "packages": 29,
+    "branch": "feature/chain-hia-native",
+    "remote_policy_mutated": false
+  }
+}

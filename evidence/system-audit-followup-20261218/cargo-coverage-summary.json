@@ -1,0 +1,1210 @@
+{
+  "active_known_affected_locked_entries": 35,
+  "advisory_remediated": false,
+  "affected_entries_by_source_scope": {
+    "formal_research_source_location": 35,
+    "historical_or_fixture_source_location": 35
+  },
+  "files_after": [
+    {
+      "bytes": 10141,
+      "directory_entry_exists": true,
+      "git_blob_oid": "d97fdf768e9530d8a29ba362a2248446539cd609",
+      "path": "evidence/heplcp03-interop-20261111/isolated-Cargo.lock",
+      "sha256": "b43f2edd9d9e958d5da66387ff0cd9d9cbf375072d4cade76639d77d3e18d0c6",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 10141,
+      "directory_entry_exists": true,
+      "git_blob_oid": "f529f182786faf0b996a8e8601d59ae27add375e",
+      "path": "evidence/heplcp04-interop-20261111/isolated-Cargo.lock",
+      "sha256": "fe6962b19cb111e8c1d472b9f008aa6b42b56e5b56fc85e1afb58831bc5941d3",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 40044,
+      "directory_entry_exists": true,
+      "git_blob_oid": "ce7b3d41c35e691bb4c21c3b6dc5be6b2bd8155e",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/sources/trillionnium/Cargo.lock",
+      "sha256": "39ab5baeecb55c5445e6bbbbb359cb4ddcddd75a237e19ec243dc2f0f92849be",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2204,
+      "directory_entry_exists": true,
+      "git_blob_oid": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/sources/trillionnium/Cargo.toml",
+      "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1794,
+      "directory_entry_exists": true,
+      "git_blob_oid": "69c086b2ed1c0c7c15d902d3bbd4b3232cc1f726",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/b66-remote/native-complete-source-gates/sources/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "98f1a0ee417eb117c7a5a425de49160b21c4a147a756db0a0fa815ec9dbdeb7b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 40044,
+      "directory_entry_exists": true,
+      "git_blob_oid": "ce7b3d41c35e691bb4c21c3b6dc5be6b2bd8155e",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/sources/trillionnium/Cargo.lock",
+      "sha256": "39ab5baeecb55c5445e6bbbbb359cb4ddcddd75a237e19ec243dc2f0f92849be",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2204,
+      "directory_entry_exists": true,
+      "git_blob_oid": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/sources/trillionnium/Cargo.toml",
+      "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1794,
+      "directory_entry_exists": true,
+      "git_blob_oid": "69c086b2ed1c0c7c15d902d3bbd4b3232cc1f726",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/final-source-gates/merged-native/original/attempt-02/sources/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "98f1a0ee417eb117c7a5a425de49160b21c4a147a756db0a0fa815ec9dbdeb7b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 40044,
+      "directory_entry_exists": true,
+      "git_blob_oid": "ce7b3d41c35e691bb4c21c3b6dc5be6b2bd8155e",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/native-risk/attempt-01/sources/trillionnium/Cargo.lock",
+      "sha256": "39ab5baeecb55c5445e6bbbbb359cb4ddcddd75a237e19ec243dc2f0f92849be",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2204,
+      "directory_entry_exists": true,
+      "git_blob_oid": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/native-risk/attempt-01/sources/trillionnium/Cargo.toml",
+      "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1794,
+      "directory_entry_exists": true,
+      "git_blob_oid": "69c086b2ed1c0c7c15d902d3bbd4b3232cc1f726",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/native-risk/attempt-01/sources/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "98f1a0ee417eb117c7a5a425de49160b21c4a147a756db0a0fa815ec9dbdeb7b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 40044,
+      "directory_entry_exists": true,
+      "git_blob_oid": "ce7b3d41c35e691bb4c21c3b6dc5be6b2bd8155e",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/native-risk/attempt-02/sources/trillionnium/Cargo.lock",
+      "sha256": "39ab5baeecb55c5445e6bbbbb359cb4ddcddd75a237e19ec243dc2f0f92849be",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2204,
+      "directory_entry_exists": true,
+      "git_blob_oid": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/native-risk/attempt-02/sources/trillionnium/Cargo.toml",
+      "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1794,
+      "directory_entry_exists": true,
+      "git_blob_oid": "69c086b2ed1c0c7c15d902d3bbd4b3232cc1f726",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/native-risk/attempt-02/sources/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "98f1a0ee417eb117c7a5a425de49160b21c4a147a756db0a0fa815ec9dbdeb7b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 40044,
+      "directory_entry_exists": true,
+      "git_blob_oid": "ce7b3d41c35e691bb4c21c3b6dc5be6b2bd8155e",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/native-risk/attempt-03/remote/sources/trillionnium/Cargo.lock",
+      "sha256": "39ab5baeecb55c5445e6bbbbb359cb4ddcddd75a237e19ec243dc2f0f92849be",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2204,
+      "directory_entry_exists": true,
+      "git_blob_oid": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/native-risk/attempt-03/remote/sources/trillionnium/Cargo.toml",
+      "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1794,
+      "directory_entry_exists": true,
+      "git_blob_oid": "69c086b2ed1c0c7c15d902d3bbd4b3232cc1f726",
+      "path": "evidence/pon-joint-state-risk-ledger-20261107/native-risk/attempt-03/remote/sources/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "98f1a0ee417eb117c7a5a425de49160b21c4a147a756db0a0fa815ec9dbdeb7b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2204,
+      "directory_entry_exists": true,
+      "git_blob_oid": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+      "path": "evidence/pon-pq-system-continuation-20261101/hosted-initial/source/trillionnium/Cargo.toml",
+      "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 998,
+      "directory_entry_exists": true,
+      "git_blob_oid": "b2bb5a60236231b6b967ae5ec8f1e354dde28734",
+      "path": "evidence/pon-pq-system-continuation-20261101/hosted-initial/source/trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+      "sha256": "9aa41333719fd478a784a57ffb2bf5afdae18359af815f30db03217440c36fff",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1552,
+      "directory_entry_exists": true,
+      "git_blob_oid": "c652f12b636e6a17f8be48d644a1b6bb815fd4de",
+      "path": "evidence/pon-pq-system-continuation-20261101/hosted-initial/source/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "1812538452780ded5975c893488a7a007d10f030986cc53736ee62431e21f389",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2204,
+      "directory_entry_exists": true,
+      "git_blob_oid": "44df8f8d5eec880d10da42c12a903c03658cfc65",
+      "path": "evidence/pon-runtime-fixture-closure-20261103/hosted-current/c5dd/runtime-source/Cargo.toml",
+      "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 37506,
+      "directory_entry_exists": true,
+      "git_blob_oid": "b42e77c0d8ad4964b6d18b196d95e41492e4cc0d",
+      "path": "evidence/pon-w1-batch-guest-msrv-20261028-r8/after-guest-Cargo.lock",
+      "sha256": "6de3cb567deb89569bdabe5c224e44b6fd5232ae9a91d9074e55bd4f9b43a993",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 37525,
+      "directory_entry_exists": true,
+      "git_blob_oid": "6d2ee496115f3e7cd3833f3b22aed1e06bb9039b",
+      "path": "evidence/pon-w1-batch-guest-msrv-20261028-r8/before-guest-Cargo.lock",
+      "sha256": "018423c898d09d0be7a7fbe207e4a1672c5b6f36202dda765a81da852c044d18",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 67876,
+      "directory_entry_exists": true,
+      "git_blob_oid": "dda606c9a0e095e6967ea815ae7076e837e0665d",
+      "path": "evidence/pon-w1-batch-guest-msrv-20261028-r8/unchanged-native-Cargo.lock",
+      "sha256": "32953cbb86bb56186137507ee9e9bf59827bd8325c6e28c12b40d5c166fbfa4d",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 37506,
+      "directory_entry_exists": true,
+      "git_blob_oid": "b42e77c0d8ad4964b6d18b196d95e41492e4cc0d",
+      "path": "evidence/pon-w1-batch-ruint-security-20261028-r8/restore-fixed-lock/rejected-guest-Cargo.lock",
+      "sha256": "6de3cb567deb89569bdabe5c224e44b6fd5232ae9a91d9074e55bd4f9b43a993",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 37525,
+      "directory_entry_exists": true,
+      "git_blob_oid": "6d2ee496115f3e7cd3833f3b22aed1e06bb9039b",
+      "path": "evidence/pon-w1-batch-ruint-security-20261028-r8/restore-fixed-lock/restored-fixed-guest-Cargo.lock",
+      "sha256": "018423c898d09d0be7a7fbe207e4a1672c5b6f36202dda765a81da852c044d18",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 74353,
+      "directory_entry_exists": true,
+      "git_blob_oid": "febe77d3c19d689ba409ef049205dcf65936e76b",
+      "path": "evidence/pon-w1-closure-current-source-20261110/precommit-preparation/old-zkvm-Cargo.lock",
+      "sha256": "af7ee60b8f9f95c200d3dddac41b70c037e2bb3395122fe67ab20885140f247f",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 67615,
+      "directory_entry_exists": true,
+      "git_blob_oid": "4b2780d16c1ce355ca46046a44fa8cc317b710b2",
+      "path": "evidence/pon-w1-join-diagnostic-20261105/tool/Cargo.lock",
+      "sha256": "2a029f0372a18f5fef3faa07df1defe65e11b85016a6f1e8f4e541602c1a74d8",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 313,
+      "directory_entry_exists": true,
+      "git_blob_oid": "d6b2c62780dfcedf607659f4968bd1529765f6ef",
+      "path": "evidence/pon-w1-join-diagnostic-20261105/tool/Cargo.toml",
+      "sha256": "efa940664b4164bff420214bef8d4c5dc1a55dc107cf41f4fdf9936c4992ba11",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 17136,
+      "directory_entry_exists": true,
+      "git_blob_oid": "fbc0c60eafd5749d8a39d057c0d547d0276a0ae8",
+      "path": "evidence/pon-w1-nonblocking-cache-20261101b/host-module-harness/Cargo.lock",
+      "sha256": "c65968ad6434937125b6c7e865598b349e55ee3fe0e969932c1f8405133d8c6f",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 392,
+      "directory_entry_exists": true,
+      "git_blob_oid": "e524b682cbe5dc23a73986f70c0bd8f9d9cff922",
+      "path": "evidence/pon-w1-nonblocking-cache-20261101b/host-module-harness/Cargo.toml",
+      "sha256": "018aa6ca4603b49fa8fe3cef9f5eb716c8c0c6e2265680380355a74aa9b7d622",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 7207,
+      "directory_entry_exists": true,
+      "git_blob_oid": "195e03f3ca3ac401ea83a28e506c0bcc25a739b8",
+      "path": "evidence/pon-w1-work-security-20261101/matching-direct-deps/harness/Cargo.lock",
+      "sha256": "cb63cf4fc40a3a8ae05045abfd23e991728653bd2a694187a1f5aec2c84fbb21",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 644,
+      "directory_entry_exists": true,
+      "git_blob_oid": "80c01b3389af5ab97475afbda8251e72f21b6006",
+      "path": "evidence/pon-w1-work-security-20261101/matching-direct-deps/harness/Cargo.toml",
+      "sha256": "a22fc89e5a26a1e5379fad4afde15a06efa2c48ed32fb5e453b1720c6c526fd5",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2611,
+      "directory_entry_exists": true,
+      "git_blob_oid": "efb1742c8c657493251672188cf4982b24e50b35",
+      "path": "evidence/pon-w1-work-security-20261101/matching-direct-deps/harness/crypto/Cargo.lock",
+      "sha256": "a5282de5bdb579a886a8ca579aa89a419280548a4ff93e04791dc670d9d4da60",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 189,
+      "directory_entry_exists": true,
+      "git_blob_oid": "8c8514bfee67946762101643b2b0e91fe228cb0f",
+      "path": "evidence/pon-w1-work-security-20261101/matching-direct-deps/harness/crypto/Cargo.toml",
+      "sha256": "7c59607ea68664bec9245ee662e128a3af603a11e04b52033182cfc4dbfacf77",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 210,
+      "directory_entry_exists": true,
+      "git_blob_oid": "36118ceed547de6048aa00f9b9aeeb265ce3abb5",
+      "path": "evidence/pon-w1-work-security-20261101/matching-direct-deps/harness/protocol/Cargo.toml",
+      "sha256": "714b29344d26bc65a2193cb3628b6bd1b5f0cb0e478ebe6351ae9d36d8239132",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 7455,
+      "directory_entry_exists": true,
+      "git_blob_oid": "16472725519e46e16d2d057a291fbeb24503cb23",
+      "path": "evidence/pon-w1-work-security-20261101/trial-1/harness/Cargo.lock",
+      "sha256": "2b43c3281e939be185b4689582b8b7bbc6322ee4303d653fec69d9572b8ee6aa",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 652,
+      "directory_entry_exists": true,
+      "git_blob_oid": "08f8654cb6e338ae819356321a41bbd58efda54b",
+      "path": "evidence/pon-w1-work-security-20261101/trial-1/harness/Cargo.toml",
+      "sha256": "70f99152712f99065609c5fa6286059356c9fda713d34549c2e855e9e5a9c40a",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 228,
+      "directory_entry_exists": true,
+      "git_blob_oid": "30cec36637c653978382d6525d67360c6ba02d2f",
+      "path": "evidence/pon-work-security-eight-samples-20261101/cache-benchmark/Cargo.toml",
+      "sha256": "9980f8577db5b0059e42a3bc3e53578f37525eea35df5c12e4905d2435e498fc",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 6405,
+      "directory_entry_exists": true,
+      "git_blob_oid": "f22644cb132fa97ce5662060302b81d934b791cf",
+      "path": "evidence/pon-work-security-eight-samples-20261101/cache-benchmark/baseline-Cargo.lock",
+      "sha256": "2e04cdc62e48b6b0f95bb1d60406580be704d3b0a08a6bbc7d7036115f74c8e3",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 6405,
+      "directory_entry_exists": true,
+      "git_blob_oid": "f22644cb132fa97ce5662060302b81d934b791cf",
+      "path": "evidence/pon-work-security-eight-samples-20261101/cache-benchmark/candidate-Cargo.lock",
+      "sha256": "2e04cdc62e48b6b0f95bb1d60406580be704d3b0a08a6bbc7d7036115f74c8e3",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 39745,
+      "directory_entry_exists": true,
+      "git_blob_oid": "7a298d02ad14470a8c45094b4791c24109fc4519",
+      "path": "evidence/pon-work-security-eight-samples-20261101/cache-benchmark/source-workspace-Cargo.lock",
+      "sha256": "fbe64b5b4662405980becd75c81c9ef699a78b56449d71ed33185531db851c69",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 4909,
+      "directory_entry_exists": true,
+      "git_blob_oid": "3aab92c0129f40ac27f18dc701eb096abe165694",
+      "path": "formal/pon-nakamoto-v1/selected_nonce_bank_research/native_selected/Cargo.lock",
+      "sha256": "c8d66fe14008ffeb39a78f6d802ecac2255fe1eb1de58a423aa5d5824a31717c",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 306,
+      "directory_entry_exists": true,
+      "git_blob_oid": "9b2b14801851e0faaab33193b3f72225cf147e49",
+      "path": "formal/pon-nakamoto-v1/selected_nonce_bank_research/native_selected/Cargo.toml",
+      "sha256": "01c5359788e35f6a44306e56853f329838ec74cb6aa26e6ba66ad32055c675f4",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 67890,
+      "directory_entry_exists": true,
+      "git_blob_oid": "70ef9c45aaa139a857e8123c4af8da175c390636",
+      "path": "formal/pon-nakamoto-v1/w1_batch/Cargo.lock",
+      "sha256": "e56accd1c0259adba715ea17e252aee6214eb5ff06a449b5cee4d4c72b18ac8a",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 297,
+      "directory_entry_exists": true,
+      "git_blob_oid": "fefc45520ce491f2a1eb693df5a2a11132701ed7",
+      "path": "formal/pon-nakamoto-v1/w1_batch/Cargo.toml",
+      "sha256": "c15cabe3c3e3ab00a34b3c9ddee47713a661fdf1501c6046f0f1fd36f5e17dce",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 534,
+      "directory_entry_exists": true,
+      "git_blob_oid": "89e630cad70ff015b4449dfc05b5c7e6d815edfa",
+      "path": "formal/pon-nakamoto-v1/w1_batch/host/Cargo.toml",
+      "sha256": "5c82b60f91f52f1b58708d06165cec440eb99db1af87864af45f99297a2f0b6b",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 225,
+      "directory_entry_exists": true,
+      "git_blob_oid": "0a9aea97c3a94280d1f7d3e187592b0c891d884d",
+      "path": "formal/pon-nakamoto-v1/w1_batch/methods/Cargo.toml",
+      "sha256": "85337345d2cc451c56ca36d5faca64fb8a5bb1b179920390658d663ac7a6401b",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 37525,
+      "directory_entry_exists": true,
+      "git_blob_oid": "6d2ee496115f3e7cd3833f3b22aed1e06bb9039b",
+      "path": "formal/pon-nakamoto-v1/w1_batch/methods/guest/Cargo.lock",
+      "sha256": "018423c898d09d0be7a7fbe207e4a1672c5b6f36202dda765a81da852c044d18",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 423,
+      "directory_entry_exists": true,
+      "git_blob_oid": "13ed2eb7134ad2621f7d5f08b789a94563e8bebc",
+      "path": "formal/pon-nakamoto-v1/w1_batch/methods/guest/Cargo.toml",
+      "sha256": "19b7da62cddb1516974e63541f44c3f56f5f8333f292c8f1f1de9865803fc3ec",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 180,
+      "directory_entry_exists": true,
+      "git_blob_oid": "5840173cfc0c4d09714ec6bc92231aefdd1181a8",
+      "path": "formal/pon-nakamoto-v1/w1_batch/statement/Cargo.toml",
+      "sha256": "d2b446bb7b111178d40dc1bedaf36c308bfc16b9c7d50025a80aa3e1644905ac",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 38332,
+      "directory_entry_exists": true,
+      "git_blob_oid": "1020d2fd06b76312c69972261be5b56ebeb66972",
+      "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.lock",
+      "sha256": "3d6b7e7895169e638240a0ed835a5352d64a0ae44f4b56ba0a00acc2ec6b3865",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 349,
+      "directory_entry_exists": true,
+      "git_blob_oid": "b0976468fc6d2f2bab29182e1154c235b794c0a5",
+      "path": "formal/pon-nakamoto-v1/w1_hardened_verifier/Cargo.toml",
+      "sha256": "9ed358e1e24b58505d5d37e0a88ef3538b2c6146c3303a87c33b19208d667d25",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 14175,
+      "directory_entry_exists": true,
+      "git_blob_oid": "97b3158d54c2984522ad623713d3c85bcdc9b04b",
+      "path": "formal/pon-nakamoto-v1/w1_native_cost/Cargo.lock",
+      "sha256": "8efa576892c4bead2648bc545e2dc562c4c3f5440d1a3cff937973ba572b4dd9",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 840,
+      "directory_entry_exists": true,
+      "git_blob_oid": "50443c0fbc0169c400b9106ec3a22fa069d70b3b",
+      "path": "formal/pon-nakamoto-v1/w1_native_cost/Cargo.toml",
+      "sha256": "3bb0f3dbc88bcf0fe16fcc76f12044dc63e964697c15a49fa273fdd6ff738aff",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 40831,
+      "directory_entry_exists": true,
+      "git_blob_oid": "375ebc32357ea8175c70acd9c6f458ecc42e50d5",
+      "path": "formal/pon-nakamoto-v1/w1_node_adapter_research/Cargo.lock",
+      "sha256": "8515d0a40902459cb68e8f0aa5fe4276130b642f79adb7580d5856b792c6b97d",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 671,
+      "directory_entry_exists": true,
+      "git_blob_oid": "9758825bf9ab2f5a19b17ab5b6534c92bd2b8a69",
+      "path": "formal/pon-nakamoto-v1/w1_node_adapter_research/Cargo.toml",
+      "sha256": "c64b9a09215a74df5dcebe8e0a153d1b4b633b80b4e5fb61a78af3fb3037e7e2",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 18270,
+      "directory_entry_exists": true,
+      "git_blob_oid": "f4aa755210a9c9c2b8e07ec67ca8013f82f07104",
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.lock",
+      "sha256": "24f146fc5d5ba89f6070725a4453fbfe160fae0a81fb2449932f420fd2b7f281",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 797,
+      "directory_entry_exists": true,
+      "git_blob_oid": "a096098a0411de6c9b3ad2d2fc4b3fa557693ebc",
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/Cargo.toml",
+      "sha256": "f4b3ac509ba9ff16fef73f16f096e89436ebd7d6b11eb0158113dc6a2d5c39f5",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 17799,
+      "directory_entry_exists": true,
+      "git_blob_oid": "58c5110b6a01fc6c3bc76d6321a704120cd95f6c",
+      "path": "formal/pon-nakamoto-v1/w1_public_stark_research/security_model_audit/source_inputs/w1_Cargo.lock",
+      "sha256": "35e29723f30ca10dd6712403456755ac41cb8d73d963ab73f8cbd7a8d69d3ae1",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 46018,
+      "directory_entry_exists": true,
+      "git_blob_oid": "7cdfb0225d37ec8140fb6672a57851854371030c",
+      "path": "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock",
+      "sha256": "93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 498,
+      "directory_entry_exists": true,
+      "git_blob_oid": "9cbb5a8387e17246fe5bb2404df8dea4dc78fe11",
+      "path": "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.toml",
+      "sha256": "65263e60248f29008ff098d5fcf1f573a19da5a40f87ecdaa6d3cd5063c104ba",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 74944,
+      "directory_entry_exists": true,
+      "git_blob_oid": "63c1e23a50334006714d281eab1748db0ded94db",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock",
+      "sha256": "a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 397,
+      "directory_entry_exists": true,
+      "git_blob_oid": "520ac7e39e98ab1f6ca1284aa0d09e4d2c7dd1af",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/Cargo.toml",
+      "sha256": "955e810713a1c15cf7b9af3f635705e7fdd20434aee829080f314fd68b98725e",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 757,
+      "directory_entry_exists": true,
+      "git_blob_oid": "a62bc7f5ab439cd692ced14288e1008bbec65076",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/host-v2/Cargo.toml",
+      "sha256": "13792b57de314f786743446901a0f6324daf4e8bb8315140231a0eb403876696",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 567,
+      "directory_entry_exists": true,
+      "git_blob_oid": "038fc45a00ab03305a15e0924739952d7e0b1336",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/host/Cargo.toml",
+      "sha256": "bf01ec894a797b14aaf6373ba374dd97e83e934b5cf988081491d23ef0412cf8",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 315,
+      "directory_entry_exists": true,
+      "git_blob_oid": "1eb2b333956c9f8efcabc0b8fde6f8270109f555",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/methods-v2/Cargo.toml",
+      "sha256": "2ee7afcca220981e860c8d752d59efba705abe036e8cd9850ba02fddf0229c73",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 222,
+      "directory_entry_exists": true,
+      "git_blob_oid": "5911cbaa6b5a5ba0ffafaea9a2037a316fa324d1",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/Cargo.toml",
+      "sha256": "9f5d7be9a8a6fcf50bb6136170ae28beb41478ac7cd498d2f96612b95e873133",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 46025,
+      "directory_entry_exists": true,
+      "git_blob_oid": "79c0652b73163740e6114be1e02c02bb441271d5",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.lock",
+      "sha256": "03a3b7f6cc81a6e1678f2fd23b2b448f8f90931c258f4e66a7bcdc422447d2bf",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 564,
+      "directory_entry_exists": true,
+      "git_blob_oid": "5d39bcb571af842326a73848983f5f2fab803cfe",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest-v2/Cargo.toml",
+      "sha256": "48f1c4580ff7de989bdcf1055d12ed5128b105994e653e6d11a593c029bd2037",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 46021,
+      "directory_entry_exists": true,
+      "git_blob_oid": "828d317c2ca5907239cd358edd40b9525a8d0785",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest/Cargo.lock",
+      "sha256": "b9f3e243c5b78300329827d1837244dd3244ca1eba569cac967fe8d5e012314c",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 643,
+      "directory_entry_exists": true,
+      "git_blob_oid": "25758ff0dff887ca57a71d49ae69408a632dfc9d",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/methods/guest/Cargo.toml",
+      "sha256": "4b009fdeaa378a9f99b3b59fe1a5ee297235b70e433f2e1b4013763d85e66ee4",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 290,
+      "directory_entry_exists": true,
+      "git_blob_oid": "5e6a02e79718ac2b0d89b5700aa9a67911faf054",
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/relation/Cargo.toml",
+      "sha256": "98317da54f1b107b02486236f409f240c1910c948eaf31b5e093365147e2004f",
+      "source_scope": "formal_research_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 17927,
+      "directory_entry_exists": true,
+      "git_blob_oid": "54168d8dc7d36cdd2f5f79c6ee4e5006ed5e20f7",
+      "path": "hia/platform/service_settlement/qualification/reference.Cargo.lock",
+      "sha256": "ca18c1de089fa9bbd866ccc11893d2033e57b195e2f92135c2c83c893e8f33f8",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 357,
+      "directory_entry_exists": true,
+      "git_blob_oid": "f42f88780c75561f8d06224c1c82dad882ad2a37",
+      "path": "hia/platform/service_settlement/qualification/reference.Cargo.toml",
+      "sha256": "c8658a935911ce71b4930d79f02780cfbb6826faf38d6466d01c836ad0077285",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2607,
+      "directory_entry_exists": true,
+      "git_blob_oid": "f6069bc49b47e47a0c429d267ed1f9b4f482f826",
+      "path": "hia/platform/worker_task_state_static/Cargo.lock",
+      "sha256": "d9d694065abdb070bb5bd4681818b7402f5d628efabbd82c37749aba995cf731",
+      "source_scope": "other_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 183,
+      "directory_entry_exists": true,
+      "git_blob_oid": "85e07aee7bfd4e2081b4677d3fd027df629eb40e",
+      "path": "hia/platform/worker_task_state_static/Cargo.toml",
+      "sha256": "f9948c7c5f99ba5c1ecaa21ab6eb521c28b8d36586bd6b559451059e0e1c806e",
+      "source_scope": "other_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 7516,
+      "directory_entry_exists": true,
+      "git_blob_oid": "e030e3b9b0b2e437e094436095b4580ca79c87c4",
+      "path": "hia/qualification/history-original-lock-20261210/history-lock-projection/Cargo.lock",
+      "sha256": "1a0da12f864b0850f571fb58a43382d86a579b1a119ab7446bbe200317ee6949",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 203,
+      "directory_entry_exists": true,
+      "git_blob_oid": "2f6e4652c1a1f3d1139c9781565a1ebf5b709939",
+      "path": "hia/qualification/history-original-lock-20261210/history-lock-projection/Cargo.toml",
+      "sha256": "9cd67ead7fb4176c4b5a16b69fbf8b358f547e9fc09bb68dbb65e570c961a31f",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 7309,
+      "directory_entry_exists": true,
+      "git_blob_oid": "fe7d198b1949d959712fce59c3238dee6486ebc7",
+      "path": "hia/qualification/history-original-lock-20261210/history-lock-resolution/Cargo.lock",
+      "sha256": "d75e9ae5b313c89537dba18ff34d708cc8be21a0c02a3aa30071390e53ad9d21",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 203,
+      "directory_entry_exists": true,
+      "git_blob_oid": "2f6e4652c1a1f3d1139c9781565a1ebf5b709939",
+      "path": "hia/qualification/history-original-lock-20261210/history-lock-resolution/Cargo.toml",
+      "sha256": "9cd67ead7fb4176c4b5a16b69fbf8b358f547e9fc09bb68dbb65e570c961a31f",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 3904,
+      "directory_entry_exists": true,
+      "git_blob_oid": "eae6db91b199fe590265f366584b3b15bc4af839",
+      "path": "hia/qualification/worker-subreaper-shared-20261209/positive/original/dependencies/Cargo.lock",
+      "sha256": "51c5793f7f59dcb958b13034eef839bbbf319e5f37240826db582dff237bf251",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 200,
+      "directory_entry_exists": true,
+      "git_blob_oid": "3fd1df03532ad18c3325bc1195dabff2ab3faaf5",
+      "path": "hia/qualification/worker-subreaper-shared-20261209/positive/original/dependencies/Cargo.toml",
+      "sha256": "0c2803be68b053e8ea934e04c9b5241b3a7f768dd5d3f7d4dd308f133b322155",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 4902,
+      "directory_entry_exists": true,
+      "git_blob_oid": "9fdf1f15a201eccb730b5533828e409a33b7fa99",
+      "path": "hia/tests/fixtures/node_resource_snapshot_fold_v1.Cargo.lock",
+      "sha256": "fc28f9732dd90051d8588d73439987a24fe9a695047b8e1c70d6ab01933898f5",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2669,
+      "directory_entry_exists": true,
+      "git_blob_oid": "ef41b2c9d268ea9af67ab4f66553841ac1352958",
+      "path": "qualification/pq-local-canonical-cell-recovery-20261111/Cargo.lock",
+      "sha256": "bdb527b8e704a3037d2bac2caf411418ea5d064b1b75b0a149fa290165835652",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 150,
+      "directory_entry_exists": true,
+      "git_blob_oid": "eed0bb5a72f192183deebb6cb0d28a04a748ddb9",
+      "path": "qualification/pq-local-canonical-cell-recovery-20261111/Cargo.toml",
+      "sha256": "19f162bb12e2bd40559a69e7f733d9fbfb2f6b62af5b247f75ab273c72344d00",
+      "source_scope": "historical_or_fixture_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 35547,
+      "directory_entry_exists": true,
+      "git_blob_oid": "a15bedeeb16c468aae3d4b0e8225395e787b2df1",
+      "path": "tests/fuzz/Cargo.lock",
+      "sha256": "a04de14631d729ac7de8028d50ba29bb69925b49a493d53724661e4ee62c1b13",
+      "source_scope": "other_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1122,
+      "directory_entry_exists": true,
+      "git_blob_oid": "a55d73741e6971601f1f3df6dec9b19a924d9a8e",
+      "path": "tests/fuzz/Cargo.toml",
+      "sha256": "4c9521a3eacb98598cfc0b7c8f2b52cced5fa9b3eba3d0c41d9cb0594fe15321",
+      "source_scope": "other_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 42586,
+      "directory_entry_exists": true,
+      "git_blob_oid": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+      "path": "trillionnium/Cargo.lock",
+      "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2325,
+      "directory_entry_exists": true,
+      "git_blob_oid": "9a0a5aa0c3fecdc0b1e0d373bfe7eb58f4679df6",
+      "path": "trillionnium/Cargo.toml",
+      "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 273,
+      "directory_entry_exists": true,
+      "git_blob_oid": "0252a6a570ac9ac64745697706d994a255602a5a",
+      "path": "trillionnium/crates/trnm-audit-events/Cargo.toml",
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 341,
+      "directory_entry_exists": true,
+      "git_blob_oid": "70d56f08c4892ec14c7e16b10e534b53224689fd",
+      "path": "trillionnium/crates/trnm-bench/Cargo.toml",
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1076,
+      "directory_entry_exists": true,
+      "git_blob_oid": "55f5d41a3c6dcb329f7136b1e665ffe5d8f6d9b3",
+      "path": "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 331,
+      "directory_entry_exists": true,
+      "git_blob_oid": "957d104fd3bab32bfdd69c9dd54a67d025eea8bd",
+      "path": "trillionnium/crates/trnm-checkpoint-types/Cargo.toml",
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 333,
+      "directory_entry_exists": true,
+      "git_blob_oid": "4b41ec5aa5901ba9fb330e0e6990af5e5fbafa47",
+      "path": "trillionnium/crates/trnm-control-plane/Cargo.toml",
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1164,
+      "directory_entry_exists": true,
+      "git_blob_oid": "11414504f89edfe84eb0aab6a363bad9593cf5fe",
+      "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "sha256": "9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1261,
+      "directory_entry_exists": true,
+      "git_blob_oid": "c8587cf09dc20b7b5b463bbbcade44957d707415",
+      "path": "trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 347,
+      "directory_entry_exists": true,
+      "git_blob_oid": "6ff7598967a829c71b634264947e3871cd99c1bd",
+      "path": "trillionnium/crates/trnm-escrow-vault/Cargo.toml",
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 184,
+      "directory_entry_exists": true,
+      "git_blob_oid": "6ed0a58b6557204f2384bba131305d3634ef347e",
+      "path": "trillionnium/crates/trnm-executor/Cargo.toml",
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 697,
+      "directory_entry_exists": true,
+      "git_blob_oid": "7f7249d6e476231103a4c65ca2f179de1adfe3ff",
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml",
+      "sha256": "4a143dbbdae0b42407583af9a1c671ae832f923a81a8ef66b8b0c794266c8923",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 351,
+      "directory_entry_exists": true,
+      "git_blob_oid": "c2196efdc03ccc339c50c98017e3925d2ef3bf98",
+      "path": "trillionnium/crates/trnm-governance-guard/Cargo.toml",
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 157,
+      "directory_entry_exists": true,
+      "git_blob_oid": "eabcba52f3bb0f8ea8797ca096ba4dc419f175e8",
+      "path": "trillionnium/crates/trnm-mempool/Cargo.toml",
+      "sha256": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 998,
+      "directory_entry_exists": true,
+      "git_blob_oid": "303c9cf5670099d7b544a4aa1a9507f9545f87ca",
+      "path": "trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 251,
+      "directory_entry_exists": true,
+      "git_blob_oid": "7c04204d59971846729f5dd6133e1fee708cb251",
+      "path": "trillionnium/crates/trnm-oracle/Cargo.toml",
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 2011,
+      "directory_entry_exists": true,
+      "git_blob_oid": "73687c9dbc823eb90062efb8b21d5c878bb97f7c",
+      "path": "trillionnium/crates/trnm-peer-lease/Cargo.toml",
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 3287,
+      "directory_entry_exists": true,
+      "git_blob_oid": "cd4a1dee2d3d15c8a50462b3d2ee7da0da8f43d1",
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "21f31a2cfa5c2f4a3a17e1eb0a28818d4e834521096aaed9207abebf59c1a9b0",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 684,
+      "directory_entry_exists": true,
+      "git_blob_oid": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5",
+      "path": "trillionnium/crates/trnm-protocol/Cargo.toml",
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 673,
+      "directory_entry_exists": true,
+      "git_blob_oid": "3bb6a071982b4c21be5a8a4481d0e46276f42a57",
+      "path": "trillionnium/crates/trnm-release-bundle/Cargo.toml",
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 442,
+      "directory_entry_exists": true,
+      "git_blob_oid": "0cc1c71d4fee1bb88f5db32cf09ae9599109b2a9",
+      "path": "trillionnium/crates/trnm-research-protocol/Cargo.toml",
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 1324,
+      "directory_entry_exists": true,
+      "git_blob_oid": "4cdbcb6c169af28700bf69c85e29c380ea47ccd0",
+      "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml",
+      "sha256": "034ec20bef287e9ae49101c19e7080846dd56a65b13cad655201dbb4daa65bd3",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 594,
+      "directory_entry_exists": true,
+      "git_blob_oid": "8f61cb972d60e67d8b83db6e9111998f372b5c95",
+      "path": "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 408,
+      "directory_entry_exists": true,
+      "git_blob_oid": "4a30501a73aa419fd16e130f8b0c69e990fd631c",
+      "path": "trillionnium/crates/trnm-state-import/Cargo.toml",
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 563,
+      "directory_entry_exists": true,
+      "git_blob_oid": "27b44911eaefd67ab18a8185b4237a6dd6e9325f",
+      "path": "trillionnium/crates/trnm-task-kernel/Cargo.toml",
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 395,
+      "directory_entry_exists": true,
+      "git_blob_oid": "d87b9de3738ddfce79506a82fc0bba42e960be8c",
+      "path": "trillionnium/crates/trnm-transport/Cargo.toml",
+      "sha256": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 254,
+      "directory_entry_exists": true,
+      "git_blob_oid": "8372bda8d58e768b97503047a6412bc989872784",
+      "path": "trillionnium/crates/trnm-types/Cargo.toml",
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 336,
+      "directory_entry_exists": true,
+      "git_blob_oid": "40c52b49b2bb599e5e4d3fc77281b98b8f0ea24b",
+      "path": "trillionnium/crates/trnm-verification-profiles/Cargo.toml",
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 298,
+      "directory_entry_exists": true,
+      "git_blob_oid": "f21ee07d02dc123c95570e3785deff2318f0164e",
+      "path": "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml",
+      "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 913,
+      "directory_entry_exists": true,
+      "git_blob_oid": "fc605b745b5070b0e8250c1e1e75bd0be92a9b4d",
+      "path": "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "sha256": "59117dcaff39ed550f163603337efee31609af7d9cf17dc0f50b6401a70592a4",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    },
+    {
+      "bytes": 287,
+      "directory_entry_exists": true,
+      "git_blob_oid": "d6d172bf7d806b656e1996a1780497d80e4e8ccd",
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
+      "sha256": "6a81729724f50ef941aec5cd6bddf701a33cbc01a25281ec2cb5ae9d7d529307",
+      "source_scope": "native_workspace_source_location",
+      "status": "READ"
+    }
+  ],
+  "head": "427c6f17805d72400f48baff87752f987c125086",
+  "head_after": "427c6f17805d72400f48baff87752f987c125086",
+  "inventory": {
+    "active_source_inventory_complete": true,
+    "current_proof_use_eligible": false,
+    "dependency_review_clear": false,
+    "inventory_complete": true,
+    "migration_approved": false,
+    "read_source_count": 119,
+    "roster_sha256": "e4d9f7188a4906cefd8113ad929eff47a50c2bb3597d1658ecd7460c7d6a8878",
+    "runtime_dependency_reachability_verified": false,
+    "source_count": 119,
+    "status": "KNOWN_AFFECTED_ACTIVE_DECLARATIONS",
+    "whole_chain_pq_qualified": false
+  },
+  "known_affected_locked_entries": 70,
+  "mode_commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/ci/risc0_advisory_inventory.py"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "display": "python3 scripts/ci/risc0_advisory_inventory.py",
+      "duration_ns": 717215615,
+      "exit_code": 0,
+      "finished_at": {
+        "america_new_york": "2026-12-18T03:30:43.022194-05:00",
+        "utc": "2026-12-18T08:30:43.022194+00:00"
+      },
+      "label": "inventory",
+      "local_git_no_lazy_fetch": true,
+      "started_at": {
+        "america_new_york": "2026-12-18T03:30:42.304807-05:00",
+        "utc": "2026-12-18T08:30:42.304807+00:00"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "037-inventory.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 138167,
+        "path": "037-inventory.stdout",
+        "sha256": "fe3fbdb901d56adabcd7f8417fcdc5a788c4ed98a3be4d3c6dd5cfcad538f692"
+      },
+      "tls_verification_disabled": false
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/ci/risc0_advisory_inventory.py",
+        "--require-no-known-affected"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "display": "python3 scripts/ci/risc0_advisory_inventory.py --require-no-known-affected",
+      "duration_ns": 634833509,
+      "exit_code": 2,
+      "finished_at": {
+        "america_new_york": "2026-12-18T03:30:43.659182-05:00",
+        "utc": "2026-12-18T08:30:43.659182+00:00"
+      },
+      "label": "no-known-affected",
+      "local_git_no_lazy_fetch": true,
+      "started_at": {
+        "america_new_york": "2026-12-18T03:30:43.024364-05:00",
+        "utc": "2026-12-18T08:30:43.024364+00:00"
+      },
+      "stderr": {
+        "bytes": 218,
+        "path": "038-no-known-affected.stderr",
+        "sha256": "9b25954f3b7951a2cea6d52ae55765697c0ac5340da2b38b3e198afbb13ae2c4"
+      },
+      "stdout": {
+        "bytes": 138167,
+        "path": "038-no-known-affected.stdout",
+        "sha256": "fe3fbdb901d56adabcd7f8417fcdc5a788c4ed98a3be4d3c6dd5cfcad538f692"
+      },
+      "tls_verification_disabled": false
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/ci/risc0_advisory_inventory.py",
+        "--require-current"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "display": "python3 scripts/ci/risc0_advisory_inventory.py --require-current",
+      "duration_ns": 1017285420,
+      "exit_code": 2,
+      "finished_at": {
+        "america_new_york": "2026-12-18T03:30:44.679420-05:00",
+        "utc": "2026-12-18T08:30:44.679420+00:00"
+      },
+      "label": "require-current",
+      "local_git_no_lazy_fetch": true,
+      "started_at": {
+        "america_new_york": "2026-12-18T03:30:43.662013-05:00",
+        "utc": "2026-12-18T08:30:43.662013+00:00"
+      },
+      "stderr": {
+        "bytes": 248,
+        "path": "039-require-current.stderr",
+        "sha256": "ce808839b4c4ac16d3b920b67ea7904f68539de3bdb58b077ebfa4bd023d540a"
+      },
+      "stdout": {
+        "bytes": 138167,
+        "path": "039-require-current.stdout",
+        "sha256": "fe3fbdb901d56adabcd7f8417fcdc5a788c4ed98a3be4d3c6dd5cfcad538f692"
+      },
+      "tls_verification_disabled": false
+    }
+  ],
+  "observed_finish": {
+    "america_new_york": "2026-12-18T03:30:44.729125-05:00",
+    "utc": "2026-12-18T08:30:44.729125+00:00"
+  },
+  "observed_start": {
+    "america_new_york": "2026-12-18T03:28:21.290374-05:00",
+    "utc": "2026-12-18T08:28:21.290374+00:00"
+  },
+  "original_read_files_unchanged": true,
+  "prior_evidence_files_unchanged": true,
+  "proof_backend_executed": false,
+  "reader_sources_unchanged": true,
+  "schema": "trnm-pq-cargo-final-coverage-v1",
+  "source_budgets_changed": false,
+  "tls_verification_disabled": false,
+  "unavailable_or_invalid_sources": []
+}
