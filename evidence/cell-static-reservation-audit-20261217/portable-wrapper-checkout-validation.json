@@ -1,0 +1,53 @@
+{
+  "schema": "static-publication-portability-validation-v1",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "formal/cell-static-reservation-v1/run_portable_campaign.py",
+    "--output",
+    "/tmp/chain-static-publication-verification-cd98-20261217/run"
+  ],
+  "cwd": "/tmp/chain-static-publication-verification-cd98-20261217/checkout",
+  "exit_code": 0,
+  "repository_snapshot_unchanged": true,
+  "files_checked": 18,
+  "before": {
+    "docs/development/specs/pon/CELL_DEADLINE_CAPACITY_V1.md": "fd7ce1dc8b52d4e7d7366ef43bd1a3e9921e5b74e7cdea1d926d229d3b61c99e",
+    "docs/development/specs/pon/CELL_STATIC_RESERVATION_V1.md": "123433f270ef9450718431c89e0b353270e105ddbadd82106e9a32353dee7340",
+    "evidence/cell-deadline-capacity-audit-20261217/independent-math-result.json": "dd81a35be759450e92f0da749d9417fb7d103b4f2e55c87dccf2c20fabb8721f",
+    "evidence/cell-deadline-capacity-audit-20261217/local-reference-result.json": "80b3545ec9ff938d55c97c8cff08c3cac183ac74a575b2997969e3f7d7337b01",
+    "evidence/cell-static-reservation-audit-20261217/README.md": "75363c4c51c54d2c36db57da3fb292f1352b87dbe62f06912d6f303bef89c82f",
+    "evidence/cell-static-reservation-audit-20261217/artifact_readback.json": "7f2624a3d17fbc91a22bb9c4ad911e4ecb3b6c68b96157181916ed0f0239c84b",
+    "evidence/cell-static-reservation-audit-20261217/example_readback.json": "819312d2b8fb44435175b9eb0429181ba045ac7537301baed685bd9cfcfde834",
+    "evidence/cell-static-reservation-audit-20261217/independent_math_review.json": "c22cb233739306f970b43b40a0e1e44a46654c7503a61836fb866e7b2a7685c3",
+    "evidence/cell-static-reservation-audit-20261217/original-artifact-index.json": "b1ed9b3ddd2ac8fa3c951252511ab784514f36fa129f12dae76d5a3995f5ade5",
+    "evidence/cell-static-reservation-audit-20261217/original_static_reservation_theorem_ZH.md": "694004d423386717467028d3f58a27ceb73ddd789f10203edaf6b059601ef9c8",
+    "evidence/cell-static-reservation-audit-20261217/static_campaign_result.json": "a1ed479bc72df0247560da6ea2ab2e41eeebbf299386a5f7a2f7731ba85912e5",
+    "evidence/cell-static-reservation-audit-20261217/static_comparisons.jsonl.gz": "de43fd9d70fbb05d1ae0f2c9852001ac5c72ef76a29bb8be3fc92a4666dd94cf",
+    "formal/cell-deadline-capacity-v1/cell_deadline_flow_v1.py": "e541a76f82ff7cca83f7f38a9a236823417f5ca23f986ed3dd4baee1ff9e790f",
+    "formal/cell-static-reservation-v1/README.md": "ecd37db6ae2d1c98350c60938c899af97eabaf87a66706db7b62dc80228c6002",
+    "formal/cell-static-reservation-v1/preregistration.json": "d13261e11cd3f7551ed1dc51e0e29e38d782dd04e50430f1627977a8b8463506",
+    "formal/cell-static-reservation-v1/run_portable_campaign.py": "1404ea66814698c10bf177e99fa2923c52aebc15367b47d8dddabe256497a444",
+    "formal/cell-static-reservation-v1/run_static_campaign.py": "ed9c1c367bbd6b76fe58a6ed6c3f1e4400b7888c420e68998db100ee21c391b7",
+    "formal/cell-static-reservation-v1/static_capacity_reference.py": "3e42ea6051f9fb41d7c30d2cadf5420d85e84620e452c5cbb3390c9021145608"
+  },
+  "after": {
+    "docs/development/specs/pon/CELL_DEADLINE_CAPACITY_V1.md": "fd7ce1dc8b52d4e7d7366ef43bd1a3e9921e5b74e7cdea1d926d229d3b61c99e",
+    "docs/development/specs/pon/CELL_STATIC_RESERVATION_V1.md": "123433f270ef9450718431c89e0b353270e105ddbadd82106e9a32353dee7340",
+    "evidence/cell-deadline-capacity-audit-20261217/independent-math-result.json": "dd81a35be759450e92f0da749d9417fb7d103b4f2e55c87dccf2c20fabb8721f",
+    "evidence/cell-deadline-capacity-audit-20261217/local-reference-result.json": "80b3545ec9ff938d55c97c8cff08c3cac183ac74a575b2997969e3f7d7337b01",
+    "evidence/cell-static-reservation-audit-20261217/README.md": "75363c4c51c54d2c36db57da3fb292f1352b87dbe62f06912d6f303bef89c82f",
+    "evidence/cell-static-reservation-audit-20261217/artifact_readback.json": "7f2624a3d17fbc91a22bb9c4ad911e4ecb3b6c68b96157181916ed0f0239c84b",
+    "evidence/cell-static-reservation-audit-20261217/example_readback.json": "819312d2b8fb44435175b9eb0429181ba045ac7537301baed685bd9cfcfde834",
+    "evidence/cell-static-reservation-audit-20261217/independent_math_review.json": "c22cb233739306f970b43b40a0e1e44a46654c7503a61836fb866e7b2a7685c3",
+    "evidence/cell-static-reservation-audit-20261217/original-artifact-index.json": "b1ed9b3ddd2ac8fa3c951252511ab784514f36fa129f12dae76d5a3995f5ade5",
+    "evidence/cell-static-reservation-audit-20261217/original_static_reservation_theorem_ZH.md": "694004d423386717467028d3f58a27ceb73ddd789f10203edaf6b059601ef9c8",
+    "evidence/cell-static-reservation-audit-20261217/static_campaign_result.json": "a1ed479bc72df0247560da6ea2ab2e41eeebbf299386a5f7a2f7731ba85912e5",
+    "evidence/cell-static-reservation-audit-20261217/static_comparisons.jsonl.gz": "de43fd9d70fbb05d1ae0f2c9852001ac5c72ef76a29bb8be3fc92a4666dd94cf",
+    "formal/cell-deadline-capacity-v1/cell_deadline_flow_v1.py": "e541a76f82ff7cca83f7f38a9a236823417f5ca23f986ed3dd4baee1ff9e790f",
+    "formal/cell-static-reservation-v1/README.md": "ecd37db6ae2d1c98350c60938c899af97eabaf87a66706db7b62dc80228c6002",
+    "formal/cell-static-reservation-v1/preregistration.json": "d13261e11cd3f7551ed1dc51e0e29e38d782dd04e50430f1627977a8b8463506",
+    "formal/cell-static-reservation-v1/run_portable_campaign.py": "1404ea66814698c10bf177e99fa2923c52aebc15367b47d8dddabe256497a444",
+    "formal/cell-static-reservation-v1/run_static_campaign.py": "ed9c1c367bbd6b76fe58a6ed6c3f1e4400b7888c420e68998db100ee21c391b7",
+    "formal/cell-static-reservation-v1/static_capacity_reference.py": "3e42ea6051f9fb41d7c30d2cadf5420d85e84620e452c5cbb3390c9021145608"
+  }
+}

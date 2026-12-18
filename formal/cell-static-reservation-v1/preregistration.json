@@ -1,0 +1,30 @@
+{
+  "schema": "static-cell-reservation-campaign-preregistration-v1",
+  "scope": "finite complete fixed-version MDS reservation model, equal whole shards, fixed unknown silent failure set",
+  "implementation": "standard-library exhaustive enumeration; no network or learned model",
+  "families": [
+    {"rows_per_cell": [1, 1], "domains": 3, "all_holder_graphs": true, "capacities_each": [0, 1, 2], "thresholds_each": [1], "failures": [0, 1, 2, 3], "expected_instances": 6912},
+    {"rows_per_cell": [2, 2], "domains": 2, "all_holder_graphs": true, "capacities_each": [0, 1, 2], "thresholds_each": [1, 2], "failures": [0, 1, 2], "expected_instances": 27648},
+    {"rows_per_cell": [2], "domains": 3, "all_holder_graphs": true, "capacities_each": [0, 1, 2], "thresholds_each": [1, 2], "failures": [0, 1, 2, 3], "expected_instances": 13824},
+    {"rows_per_cell": [1, 1], "domains": 4, "all_holder_graphs": true, "capacities_each": [0, 1], "thresholds_each": [1], "failures": [0, 1, 2, 3, 4], "expected_instances": 20480}
+  ],
+  "expected_total_instances": 68864,
+  "primary_assertion": "exact solution-set equality between linear 0-1 clauses and independently enumerated domain choices with literal distinct deliveries",
+  "additional_assertions": [
+    "failure-eliminated row-subset domain condition equals the same solution set",
+    "static feasibility implies separate offline feasibility for each failure set",
+    "f=0 gives equality of static and offline feasibility",
+    "2 Cells / 3 unit-capacity domains / f=1: 27 bounded schedules, 8 full schedules, no static solution, offline solutions for every failure set",
+    "capacities [2,1,1] and four unit-capacity domains each provide explicit feasible constructions",
+    "global shared reservation budget 3 blocks the [2,1,1] construction; budget 4 permits it",
+    "duplicate replicas do not count as distinct coding rows",
+    "the auxiliary binary-y OR constraints agree on all bounded plans of the explicit examples",
+    "original published theorem source and earlier result hashes remain unchanged"
+  ],
+  "not_claimed": [
+    "physical capacity or complete codeword validation",
+    "dynamic/adaptive online scheduling",
+    "network, model training, throughput or production DA",
+    "universal correctness from enumeration alone"
+  ]
+}

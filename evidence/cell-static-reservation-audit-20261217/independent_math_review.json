@@ -1,0 +1,19 @@
+{
+  "schema": "static-reservation-independent-math-review-v1",
+  "reviewer": "/root/protocol_research",
+  "scope": "Independent review of the stated quantifiers, equivalence and boundary assumptions; no independent file or execution-byte audit claimed",
+  "conclusion": "The T/F linear constraints and failure-eliminated domain-union condition are equivalent under the stated uniform at-most-f failure family.",
+  "proof_observations": [
+    "Fewer than k_i surviving rows is equivalent to the existence of n_i-k_i+1 entirely undelivered rows.",
+    "Every allowed F leaves at least one reservation in T exactly when the union of reserved domains for T has cardinality at least f+1."
+  ],
+  "boundary_comments": [
+    "x must be fixed before F is known.",
+    "Per-domain capacity must sum reservations across every Cell and row.",
+    "The report uses 1 <= k_i <= n_i; zero demand can be omitted, and k_i > n_i is infeasible.",
+    "f >= the number of domains makes positive demand infeasible.",
+    "Unequal-size rows are outside this fixed equal-whole-shard theorem.",
+    "Static infeasibility must not be extrapolated to feedback-based adaptive policies."
+  ],
+  "independent_experiment_reexecution": false
+}

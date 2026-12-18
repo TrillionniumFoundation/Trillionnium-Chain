@@ -1,0 +1,50 @@
+{
+  "schema": "static-reservation-artifact-index-v1",
+  "files": [
+    {
+      "name": "artifact_readback.json",
+      "bytes": 260,
+      "sha256": "7f2624a3d17fbc91a22bb9c4ad911e4ecb3b6c68b96157181916ed0f0239c84b"
+    },
+    {
+      "name": "example_readback.json",
+      "bytes": 9255,
+      "sha256": "819312d2b8fb44435175b9eb0429181ba045ac7537301baed685bd9cfcfde834"
+    },
+    {
+      "name": "independent_math_review.json",
+      "bytes": 1214,
+      "sha256": "c22cb233739306f970b43b40a0e1e44a46654c7503a61836fb866e7b2a7685c3"
+    },
+    {
+      "name": "preregistration.json",
+      "bytes": 2303,
+      "sha256": "d13261e11cd3f7551ed1dc51e0e29e38d782dd04e50430f1627977a8b8463506"
+    },
+    {
+      "name": "run_static_campaign.py",
+      "bytes": 10766,
+      "sha256": "ed9c1c367bbd6b76fe58a6ed6c3f1e4400b7888c420e68998db100ee21c391b7"
+    },
+    {
+      "name": "static_campaign_result.json",
+      "bytes": 3943,
+      "sha256": "a1ed479bc72df0247560da6ea2ab2e41eeebbf299386a5f7a2f7731ba85912e5"
+    },
+    {
+      "name": "static_capacity_reference.py",
+      "bytes": 9121,
+      "sha256": "3e42ea6051f9fb41d7c30d2cadf5420d85e84620e452c5cbb3390c9021145608"
+    },
+    {
+      "name": "static_comparisons.jsonl.gz",
+      "bytes": 231108,
+      "sha256": "de43fd9d70fbb05d1ae0f2c9852001ac5c72ef76a29bb8be3fc92a4666dd94cf"
+    },
+    {
+      "name": "static_reservation_theorem_ZH.md",
+      "bytes": 14103,
+      "sha256": "694004d423386717467028d3f58a27ceb73ddd789f10203edaf6b059601ef9c8"
+    }
+  ]
+}
