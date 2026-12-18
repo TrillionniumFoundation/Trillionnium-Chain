@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import io
+import inspect
 import json
 from pathlib import Path
 import tarfile
@@ -248,6 +249,101 @@ class ArchiveAndCommandAdmission(unittest.TestCase):
                            ("tool_after", join.identity(b"changed")), ("stdout", join.identity(b"changed"))):
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 join.command(evidence({**row, key: value}), "current/control", "execute", row["argv"], row["cwd"], tool)
+
+    def compiler_evidence(self, *, raw_change=None, receipt_change=None, extra_dep_info=False):
+        directory, root = "current/control", "/producer"
+        old = directory + "/target/debug/deps/control.d"
+        kept = directory + "/retained-target/debug/deps/control.d"
+        names = ["formal/fixture.json", "trillionnium/crates/control/src/lib.rs",
+                 "trillionnium/crates/control/src/quoted file.rs"]
+        source = {"sources": {name: join.identity(("inert control input: " + name).encode()) for name in names[1:]}}
+        extra = {names[0]: {**join.identity(b"inert fixture"), "blob": "a" * 40, "mode": "100644"}}
+        raw = ("/tmp/" + self.stem + "/" + old[:-2] + ": /producer/" + names[1] + " \\\n"
+               " crates/control/src/quoted\\ file.rs ../formal/fixture.json /outside/registry/source.rs\n"
+               "/producer/" + names[1] + ":\n# env-dep:CONTROL=/producer/uncompiled.rs\n").encode()
+        if raw_change:
+            raw = raw_change(raw)
+        record = {"path": "/tmp/" + self.stem + "/" + old, **join.identity(raw), "source_inputs": names}
+        compiled = {"schema": "trnm.v32.actual-compiled-source-inputs.v1", "dep_infos": [record],
+                    "source_inputs": {**source["sources"], names[0]: {key: extra[names[0]][key]
+                        for key in ("bytes", "sha256")}}, "extra_inputs": [names[0]],
+                    "all_actual_checkout_inputs_admitted": True}
+        if receipt_change:
+            receipt_change(compiled)
+        payloads = {kept: raw}
+        if extra_dep_info:
+            payloads[directory + "/retained-target/debug/deps/omitted.d"] = raw
+        evidence = join.ArchiveEvidence(self.archive(payloads), self.stem)
+        return evidence, directory, {old: kept}, compiled, source, extra, root
+
+    def test_retained_dependency_bytes_reconstruct_exact_checkout_and_fixture_union(self):
+        args = self.compiler_evidence()
+        observed = join.compiled_dependencies(*args)
+        self.assertEqual(observed, {"dep_info_files": 1,
+                                    "source_inputs": sorted(args[3]["source_inputs"])})
+        self.assertIn("compiled_dependencies(evidence, directory, paths, compiled, source, extra, root)",
+                      inspect.getsource(join.validate_group))
+
+    def test_actual_retained_payment_dep_info_reconstructs_all_twenty_five_inputs(self):
+        fixture = join.runner.CI_ROOT / "fixtures/generation-current-consumers-v41-depinfo"
+        provenance_raw = (fixture / "provenance.json").read_bytes()
+        self.assertEqual(join.identity(provenance_raw)["sha256"],
+                         "0721d8d7adc18f3822f422036960086bbb690c07f881d1967f60fcead050f8de")
+        provenance = json.loads(provenance_raw)
+        raw = (fixture / "m12-payment.dep-info.raw").read_bytes()
+        self.assertEqual(join.identity(raw), {"bytes": 5961,
+            "sha256": "f08fd98107c8afd9b889c9dd9abf583d3334e687332ef70b9145a95440fc89f1"})
+        self.assertEqual(join.identity(raw), provenance["dep_info"])
+        self.assertIs(provenance["native_consumer_qualified"], False)
+        directory = "current/control"
+        old, kept = directory + "/target/debug/deps/actual.d", directory + "/retained-target/debug/deps/actual.d"
+        sources = provenance["source_inputs"]
+        record = {"path": "/tmp/" + self.stem + "/" + old, **join.identity(raw), "source_inputs": sorted(sources)}
+        compiled = {"schema": "trnm.v32.actual-compiled-source-inputs.v1", "dep_infos": [record],
+                    "source_inputs": sources, "extra_inputs": [], "all_actual_checkout_inputs_admitted": True}
+        evidence = join.ArchiveEvidence(self.archive({kept: raw}), self.stem)
+        observed = join.compiled_dependencies(evidence, directory, {old: kept}, compiled,
+            {"sources": sources}, {}, provenance["original_checkout"])
+        self.assertEqual(observed, {"dep_info_files": 1, "source_inputs": sorted(sources)})
+        self.assertEqual(len(observed["source_inputs"]), 25)
+
+    def test_empty_missing_or_additional_declared_compiler_sources_are_refused(self):
+        def empty(value):
+            value["source_inputs"].clear()
+        def missing(value):
+            del value["source_inputs"]["trillionnium/crates/control/src/lib.rs"]
+        def added(value):
+            value["source_inputs"]["trillionnium/uncompiled.rs"] = join.identity(b"uncompiled control")
+        for change in (empty, missing, added):
+            with self.subTest(change=change.__name__), self.assertRaises(ValueError):
+                join.compiled_dependencies(*self.compiler_evidence(receipt_change=change))
+
+    def test_per_file_and_fixture_declarations_cannot_omit_actual_dependencies(self):
+        def missing_per_file(value):
+            value["dep_infos"][0]["source_inputs"].pop()
+        def missing_extra(value):
+            value["extra_inputs"].clear()
+        def wrong_identity(value):
+            value["source_inputs"]["formal/fixture.json"] = join.identity(b"changed fixture control")
+        for change in (missing_per_file, missing_extra, wrong_identity):
+            with self.subTest(change=change.__name__), self.assertRaises(ValueError):
+                join.compiled_dependencies(*self.compiler_evidence(receipt_change=change))
+
+    def test_actual_dep_info_with_unadmitted_checkout_path_is_refused_after_rehashing(self):
+        changed = self.compiler_evidence(raw_change=lambda raw: raw + b"/producer/unadmitted.rs:\n")
+        with self.assertRaisesRegex(ValueError, "unadmitted checkout input"):
+            join.compiled_dependencies(*changed)
+
+    def test_dep_info_file_roster_must_match_both_receipt_and_retained_archive(self):
+        args = self.compiler_evidence(extra_dep_info=True)
+        with self.assertRaisesRegex(ValueError, "manifest omitted"):
+            join.compiled_dependencies(*args)
+        args[2]["current/control/target/debug/deps/omitted.d"] = "current/control/retained-target/debug/deps/omitted.d"
+        with self.assertRaisesRegex(ValueError, "omitted from the receipt"):
+            join.compiled_dependencies(*args)
+        args = self.compiler_evidence(receipt_change=lambda value: value["dep_infos"].append(value["dep_infos"][0]))
+        with self.assertRaisesRegex(ValueError, "repeated"):
+            join.compiled_dependencies(*args)
 
 
 if __name__ == "__main__":

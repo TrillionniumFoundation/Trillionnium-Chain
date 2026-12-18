@@ -1,0 +1,115 @@
+{
+  "schema": "trnm.actual-payment-v41-depinfo-parser-fixture.v1",
+  "original_source_head": "be004f61a3c9984a912875a10a577e669bbd98db",
+  "original_checkout": "/workspace/scratch/f735ee76b68c/chain-payment-v41-native",
+  "original_dep_info": "/workspace/scratch/f735ee76b68c/native-validation/payment-v41-runtime/target/debug/deps/trnm_service_settlement-3d90198ead23ed75.d",
+  "dep_info": {
+    "bytes": 5961,
+    "sha256": "f08fd98107c8afd9b889c9dd9abf583d3334e687332ef70b9145a95440fc89f1"
+  },
+  "source_inputs": {
+    "hia/platform/generation_streaming_local_mutation_v33/local-fixtures.jsonl": {
+      "bytes": 4232141,
+      "sha256": "0ee213b62eb70c76f4c79acc23567aa8ebb435b4cca5861d951291244626041d"
+    },
+    "trillionnium/crates/trnm-service-settlement/fixtures/rejection-cases.json": {
+      "bytes": 2634,
+      "sha256": "1db8dd123fd06dc5254bac6756cb750b701bcd9f5183562f2e32856ca8cd9e62"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/codec.rs": {
+      "bytes": 2276,
+      "sha256": "4b275a3d30792c12983036df46ef2320eaa4ce23dd30e5eaa11037847e7f01db"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/engine.rs": {
+      "bytes": 41287,
+      "sha256": "bbec1ec6d64e7eb5d4806634a43656e2510b34cd4ee278aef179a84ed6d666f6"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/error.rs": {
+      "bytes": 1865,
+      "sha256": "342c4fc091387732c8bdd1fee6b7a46c19d62c2173f40499c45c39654fac842f"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/lib.rs": {
+      "bytes": 1365,
+      "sha256": "ef08c4a61ae24f477e47f8da98a1d006194116d9e9d1ce660b7714bd53b90080"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": {
+      "bytes": 71463,
+      "sha256": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/evidence.rs": {
+      "bytes": 18604,
+      "sha256": "70f4e6622d2e1d1277f1adf7a09009a032060078831edd315d21c04b2fa94d78"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs": {
+      "bytes": 41272,
+      "sha256": "ff74be236b76a82053f647f31547bb673a4546c7965869909d86c94345e07a5e"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs": {
+      "bytes": 29405,
+      "sha256": "a535b8d6e66c6976a5850eb7dad4119925ef23fe7cd279d96daa384bbffa6bb3"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/tests.rs": {
+      "bytes": 80676,
+      "sha256": "8974f47fb34c9d0cb69e81f14cac750ebf35de6749c5f853ebaf18c11f150ede"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+      "bytes": 47893,
+      "sha256": "29ff20b91e338a91dd724e02227b9a6dd7e61a8f0008670d8e90637ff823bf0d"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_error_v32.rs": {
+      "bytes": 20432,
+      "sha256": "162a4f8aeb169e0f27f69292325eeefa9b37d587a861cafb4e92545df1004265"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_local_v33.rs": {
+      "bytes": 3746,
+      "sha256": "b69d267b012f45a0c44969d9ada3aa6c3728641685c0f1d0088ae7890ce7f884"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_payment_v41.rs": {
+      "bytes": 3566,
+      "sha256": "778ceeed336551eff1eb74622dd65c22f3b40e07c342b0fc0845313beb72dda0"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_prepare_v32.rs": {
+      "bytes": 4075,
+      "sha256": "efd3a50c917c7b6c811d3d757214eab8e10b316b2ea5c7933e9998256e81dfa3"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/recovery_checkpoint_v3.rs": {
+      "bytes": 3651,
+      "sha256": "af4d32879a2509f2cd9877b19b69b233ca3fe609949eed04dba7942a00340618"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests.rs": {
+      "bytes": 29582,
+      "sha256": "b9b22ea3175559f87caf5bcdd89137413c91bb8dc10343caceda7d1504a3fc5b"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_local_v33.rs": {
+      "bytes": 21410,
+      "sha256": "7554c7bad1cfa04482e96758559c9d0a279ee4df88bad2df64227fb7b794bc21"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_payment_v41.rs": {
+      "bytes": 22119,
+      "sha256": "4b4eda48bcee578c6ad0d347267689647c543eee901253423ae522c12237e0f6"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_prepare_v32.rs": {
+      "bytes": 21308,
+      "sha256": "51d3d7bc08ae20aa3d7c8c7e077baf1a3080ce11f824d4405f86eab817440499"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/store.rs": {
+      "bytes": 145036,
+      "sha256": "fc55d512d94320c70c931004a3d0359a2abbff83f6d0c9a7f5390ab665cefa17"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/tests.rs": {
+      "bytes": 101340,
+      "sha256": "80288dd52f4b9df68aece89c88decf24a24f130f5e2a307c7c3cd26b9549502f"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/types.rs": {
+      "bytes": 12984,
+      "sha256": "002c1fd3fdc7f04e63d30cde86bd3ca60c87d30c1b0f616e3f64a1fd886a6992"
+    },
+    "trillionnium/crates/trnm-service-settlement/test-vectors/protocol_fee_u128.json": {
+      "bytes": 131887,
+      "sha256": "5c542cdcec4550cc757550b9a2cad9aae1c4db8a3a240466f7871df42a70d4be"
+    }
+  },
+  "scope": "Actual retained M12 compiler dep-info bytes and genuine Git source identities for parser controls only; no new compiler execution or historical source interval is qualified.",
+  "native_consumer_qualified": false,
+  "full_fifteen_contexts_qualified": false
+}

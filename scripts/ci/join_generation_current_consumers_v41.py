@@ -12,7 +12,9 @@ import copy
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
+import posixpath
 import re
+import shlex
 import sys
 import tarfile
 import traceback
@@ -84,7 +86,7 @@ class ArchiveEvidence:
                 inputs.require(short != ".", "Archive root is not a directory")
                 stream = archive.extractfile(member)
                 inputs.require(stream is not None, "Evidence payload is absent")
-                keep = (short.endswith((".json", ".o", ".a")) or short == "trigger.txt"
+                keep = (short.endswith((".json", ".o", ".a", ".d")) or short == "trigger.txt"
                         or short.startswith("current/") and "/commands/" in short and short.endswith(".raw"))
                 inputs.require(not keep or member.size <= 64 << 20, "Oversized metadata evidence member")
                 digest, size, chunks = hashlib.sha256(), 0, []
@@ -214,6 +216,57 @@ def command(evidence, directory, label, argv, cwd, tool=None):
     for stream in ("stdout", "stderr"):
         exact(row[stream], evidence.files[prefix + stream + ".raw"], "Raw command stream digest differs")
     return evidence.read(prefix + "stdout.raw")
+
+
+def compiled_dependencies(evidence, directory, paths, compiled, source, extra, root):
+    """Reconstruct the exact checkout input union from retained rustc dep-info."""
+    inputs.require(type(compiled) is dict
+                   and compiled.get("schema") == "trnm.v32.actual-compiled-source-inputs.v1"
+                   and compiled.get("all_actual_checkout_inputs_admitted") is True
+                   and type(compiled.get("dep_infos")) is list and compiled["dep_infos"]
+                   and type(compiled.get("source_inputs")) is dict and compiled["source_inputs"],
+                   "Actual compiler input evidence is empty or malformed")
+    checkout = PurePosixPath(root)
+    inputs.require(checkout.is_absolute() and checkout.as_posix() == root
+                   and posixpath.normpath(root) == root, "Compiler checkout root is not canonical")
+    admitted, observed, dep_infos = {**source["sources"], **extra}, {}, {}
+    for item in compiled["dep_infos"]:
+        inputs.require(type(item) is dict and type(item.get("path")) is str,
+                       "Malformed compiler dep-info record")
+        old = evidence.absolute(item["path"])
+        inputs.require(old in paths and old.endswith(".d") and old not in dep_infos,
+                       "Compiler dep-info is absent, repeated or not retained")
+        kept = paths[old]
+        raw = evidence.read(kept)
+        exact(identity(raw), {key: item[key] for key in ("bytes", "sha256")}, "Compiler dep-info differs")
+        names = set()
+        for line in raw.decode().replace("\\\n", " ").splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            for token in shlex.split(line, comments=False, posix=True):
+                token = token.rstrip(":")
+                if not token:
+                    continue
+                dependency = PurePosixPath(posixpath.normpath(
+                    token if token.startswith("/") else str(checkout / "trillionnium" / token)))
+                if not dependency.is_relative_to(checkout):
+                    continue
+                name = dependency.relative_to(checkout).as_posix()
+                inputs.require(name in admitted, "Retained dep-info contains an unadmitted checkout input: " + name)
+                observed[name] = {key: admitted[name][key] for key in ("bytes", "sha256")}
+                names.add(name)
+        exact(item.get("source_inputs"), sorted(names), "Per-file compiler source roster differs from actual dep-info")
+        dep_infos[old] = kept
+    exact(sorted(dep_infos), sorted(name for name in paths if name.endswith(".d")),
+          "A retained compiler dep-info file was omitted from the receipt")
+    exact(sorted(dep_infos.values()), sorted(name for name in evidence.files
+        if name.startswith(directory + "/retained-target/") and name.endswith(".d")),
+        "The retained target manifest omitted an actual compiler dep-info file")
+    inputs.require(observed, "Retained compiler dep-info has no actual checkout source inputs")
+    exact(compiled["source_inputs"], observed, "Complete compiler source union differs from retained dep-info")
+    exact(compiled.get("extra_inputs"), sorted(set(observed).intersection(extra)),
+          "Compiled fixture inputs differ from the actual dependency union")
+    return {"dep_info_files": len(dep_infos), "source_inputs": sorted(observed)}
 
 
 def validate_group(evidence, group, head, run_id, attempt, current_source, graph):
@@ -354,14 +407,7 @@ def validate_group(evidence, group, head, run_id, attempt, current_source, graph
         compiled_path = directory + "/actual-compiler-dependencies.json"
         exact(evidence.files[compiled_path], row["actual_compiler_dependencies"], "Compiler dependency receipt differs")
         compiled = evidence.json(compiled_path)
-        inputs.require(compiled["all_actual_checkout_inputs_admitted"] is True and compiled["dep_infos"],
-                       "Actual checkout compiler inputs were not captured")
-        for item in compiled["dep_infos"]:
-            kept = paths[evidence.absolute(item["path"])]
-            exact(evidence.files[kept], {key: item[key] for key in ("bytes", "sha256")}, "Compiler dep-info differs")
-        for path, value in compiled["source_inputs"].items():
-            admitted = {**source["sources"], **extra}[path]
-            exact(value, {key: admitted[key] for key in ("bytes", "sha256")}, "Compiled source input differs")
+        compiled_dependencies(evidence, directory, paths, compiled, source, extra, root)
         for role in roles:
             spec = runner.COORDINATORS[role]
             for index, record in enumerate(row["coordinator_readback"][role]):

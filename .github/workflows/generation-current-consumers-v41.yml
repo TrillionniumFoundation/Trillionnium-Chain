@@ -11,6 +11,7 @@ on:
       - scripts/ci/run_generation_current_consumers_v40.py
       - scripts/ci/test_hia_generation_current_observation_v41.py
       - scripts/ci/fixtures/generation-current-consumers-v41/**
+      - scripts/ci/fixtures/generation-current-consumers-v41-depinfo/**
       - scripts/ci/test_hia_generation_current_consumers_v41.py
       - scripts/ci/test_hia_generation_current_observation_v40.py
       - scripts/ci/fixtures/generation-current-consumers-v40/**
