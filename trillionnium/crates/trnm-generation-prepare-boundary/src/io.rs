@@ -165,7 +165,8 @@ struct Lifecycle {
 }
 
 /// Owns all cursor borrows and error objects for one synchronous native call.
-/// The exclusive input borrow prevents outside use of Connection until finish.
+/// The ordinary constructor borrows Connection exclusively until finish. The
+/// private read-only constructor admits the original shared snapshot interface.
 #[must_use = "finish the provider and inspect its lifecycle before reporting a result"]
 pub struct Provider<'conn, E> {
     connection: &'conn Connection,
@@ -176,6 +177,9 @@ pub struct Provider<'conn, E> {
     cleanup_started: bool,
     normal_rollback_attempted: bool,
     entry_autocommit: bool,
+    // None retains the original exclusive-provider cleanup rule. A shared
+    // reader owns only transactions started by its actual successful BEGIN.
+    read_transaction_owned: Option<bool>,
     cleaned: bool,
 }
 
@@ -239,8 +243,86 @@ impl<'conn, E> Provider<'conn, E> {
             cleanup_started: false,
             normal_rollback_attempted: false,
             entry_autocommit,
+            read_transaction_owned: None,
             cleaned: false,
         }
+    }
+
+    /// GR43 preserves the original shared Connection borrow. Only its narrow
+    /// read-only dispatcher is used with this constructor.
+    #[cfg(feature = "payment")]
+    pub(crate) fn new_readonly(connection: &'conn Connection) -> Self {
+        let entry_autocommit = connection.is_autocommit();
+        Self {
+            connection,
+            slots: std::array::from_fn(|_| Slot::empty()),
+            column: None,
+            retained: None,
+            secondary: None,
+            cleanup_started: false,
+            normal_rollback_attempted: false,
+            entry_autocommit,
+            read_transaction_owned: Some(false),
+            cleaned: false,
+        }
+    }
+
+    #[cfg(feature = "payment")]
+    pub(crate) fn read_snapshot_complete(&self) -> bool {
+        self.read_transaction_owned == Some(false)
+            && self.connection.is_autocommit()
+            && self
+                .slots
+                .iter()
+                .all(|slot| slot.statement.is_none() && slot.rows.is_none())
+    }
+
+    /// A mechanical read capability: HIA still selects the SQL, bindings,
+    /// snapshots and failure cleanup. No write statement or durable append
+    /// operation is available through this entry.
+    #[cfg(feature = "payment")]
+    pub(crate) fn invoke_readonly(
+        &mut self,
+        opcode: u64,
+        raw: &[u8],
+    ) -> Result<Vec<u8>, ErrorAbiFault> {
+        need(
+            self.read_transaction_owned.is_some(),
+            "V43 read dispatcher requires a shared read provider",
+        )?;
+        let result = match opcode {
+            1 => {
+                let result = self.prepare(raw)?;
+                if word(&result, 0)? == 0 {
+                    let at = slot(raw)?;
+                    need(
+                        self.slots[at].idle_statement()?.readonly(),
+                        "V43 requested a statement that is not SQLite read-only",
+                    )?;
+                }
+                Ok(result)
+            }
+            7 => {
+                need(
+                    matches!(raw, b"BEGIN DEFERRED" | b"COMMIT" | b"ROLLBACK"),
+                    "V43 requested a batch outside its read transaction capability",
+                )?;
+                self.invoke(opcode, raw)
+            }
+            2..=5 | 8..=13 => self.invoke(opcode, raw),
+            _ => Err(ErrorAbiFault(
+                "V43 requested an operation outside its read capability",
+            )),
+        }?;
+        if opcode == 7 {
+            if raw == b"BEGIN DEFERRED" && word(&result, 0)? == 0 {
+                self.read_transaction_owned = Some(true);
+            }
+            if self.connection.is_autocommit() {
+                self.read_transaction_owned = Some(false);
+            }
+        }
+        Ok(result)
     }
 
     fn retain(&mut self, cause: RetainedCause<E>) -> Result<u64, ErrorAbiFault> {
@@ -395,7 +477,7 @@ impl<'conn, E> Provider<'conn, E> {
         // Provider::finish and Provider::drop all drop Rows before reconstructing
         // and dropping the unique Box owner.
         // The shared Connection reference outlives both, and the caller's
-        // original exclusive borrow lasts until this synchronous Provider ends.
+        // original Connection borrow lasts until this synchronous Provider ends.
         // Moving Provider/Slot moves only NonNull handles, never the Statement.
         let rows: Rows<'conn> = unsafe { std::mem::transmute::<Rows<'_>, Rows<'conn>>(rows) };
         self.slots[at].rows = Some(rows);
@@ -608,7 +690,8 @@ impl<'conn, E> Provider<'conn, E> {
             slot.clear();
         }
         let exit_autocommit = self.connection.is_autocommit();
-        let abandoned_transaction = self.entry_autocommit && !exit_autocommit;
+        let abandoned_transaction =
+            self.read_transaction_owned.unwrap_or(self.entry_autocommit) && !exit_autocommit;
         let emergency_rollback_attempted = abandoned_transaction && !self.normal_rollback_attempted;
         // Preserve both the original first cause and its post-error connection
         // state. Retrying a normally attempted rollback can change an error's

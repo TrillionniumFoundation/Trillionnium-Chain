@@ -11,6 +11,8 @@ mod build_dispatch_v40;
 mod build_local_v33;
 #[cfg(feature = "payment")]
 mod build_payment_v41;
+#[cfg(feature = "payment")]
+mod build_reobserve_v43;
 #[cfg(feature = "settlement")]
 mod build_settlement_v42;
 #[cfg(feature = "verify")]
@@ -72,6 +74,8 @@ fn main() {
     build_dispatch_v40::build(root, &output);
     #[cfg(feature = "payment")]
     build_payment_v41::build(root, &output);
+    #[cfg(feature = "payment")]
+    build_reobserve_v43::build(root, &output);
     #[cfg(feature = "settlement")]
     build_settlement_v42::build(root, &output);
     println!("cargo:rustc-link-lib=c");
