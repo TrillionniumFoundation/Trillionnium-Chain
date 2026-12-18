@@ -1,36 +1,15 @@
-name: Streaming native generation bulk fold
+# Explicit historical execution only. Current obligations run in the V42 routes.
+# The original bytes and their immutable historical digest are preserved separately.
+name: Historical source / Streaming native generation bulk fold
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/chain-hia-native]
-    paths:
-      - .github/workflows/generation-streaming-bulk-fold-v34.yml
-      - scripts/ci/run_generation_streaming_bulk_fold_v34.py
-      - scripts/ci/hia_exact_ci_*.py
-      - scripts/ci/test_hia_exact_ci_python.py
-      - scripts/ci/test_hia_exact_ci_inputs_v37.py
-      - scripts/ci/test_hia_exact_ci_inputs_v39.py
-      - scripts/ci/test_hia_exact_ci_graph_v*.py
-      - scripts/ci/hia_registry_source_snapshot.py
-      - scripts/ci/test_hia_registry_source_snapshot.py
-      - scripts/project-preflight.sh
-      - hia/**
-      - trillionnium/**
-      - config/**
-      - formal/**
-      - evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json
-      - rust-toolchain.toml
-      - .githooks/**
-      - PROJECT_BOUNDARY.json
-      - PROJECT_ID
-      - AGENTS.md
 permissions:
   contents: read
 concurrency:
-  group: generation-streaming-bulk-fold-v34-${{ github.sha }}
+  group: historical-generation-streaming-bulk-fold-v34-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  native-generation-bulk-fold-v34:
+  historical-native-generation-bulk-fold-v34:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -39,9 +18,24 @@ jobs:
         shell: bash
         working-directory: chain
     env:
-      EXPECTED_HEAD: ${{ github.sha }}
+      EXPECTED_HEAD: 523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b
+      ROUTING_HEAD: ${{ github.sha }}
+      HISTORICAL_SCOPE: ${{ runner.temp }}/historical-scope-${{ github.run_id }}-${{ github.run_attempt }}-native-generation-bulk-fold-v34
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Checkout the triggering routing authority
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.ROUTING_HEAD }}
+          path: routing
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /scripts/ci/hia_current_profile_v42.py
+            /scripts/ci/hia_current_profiles_v42.json
+            /scripts/ci/hia_workflow_source_scope_v42.py
       - name: Bind fresh runtime and evidence directories
         working-directory: ${{ github.workspace }}
         run: |
@@ -104,6 +98,15 @@ jobs:
             tools
             examples/hia_bootstrap
             docs
+      - name: Admit genuine historical source scope
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-streaming-bulk-fold-v34.yml \
+            --job native-generation-bulk-fold-v34 \
+            --phase before --output "$HISTORICAL_SCOPE/historical-source-scope-before.json"
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
@@ -121,6 +124,16 @@ jobs:
           python3 -B scripts/ci/run_generation_streaming_bulk_fold_v34.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/native-bulk-fold"
+      - name: Recheck historical source scope without current qualification
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-streaming-bulk-fold-v34.yml \
+            --job native-generation-bulk-fold-v34 \
+            --phase after --output "$HISTORICAL_SCOPE/historical-source-scope-after.json"
       - name: Package every retained success and failure observation
         if: always()
         working-directory: ${{ github.workspace }}
@@ -145,10 +158,18 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: generation-streaming-bulk-fold-v34-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: historical-generation-streaming-bulk-fold-v34-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
           if-no-files-found: error
           compression-level: 0
+          retention-days: 14
+      - name: Retain explicit historical source scope
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-source-scope-native-generation-bulk-fold-v34-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.HISTORICAL_SCOPE }}
+          if-no-files-found: error
           retention-days: 14

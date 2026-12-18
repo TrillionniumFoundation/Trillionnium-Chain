@@ -1,36 +1,15 @@
-name: Current V33/V37 unsigned release graph and complete retained tests
+# Explicit historical execution only. Current obligations run in the V42 routes.
+# The original bytes and their immutable historical digest are preserved separately.
+name: Historical source / Current V33/V37 unsigned release graph and complete retained tests
 on:
-  push:
-    branches: [feature/chain-hia-native]
-    paths:
-      - .github/workflows/release-unsigned-source-pair-v3.yml
-      - scripts/ci/hia_release_unsigned_full_v*.py
-      - scripts/ci/test_hia_release_unsigned_full_v4.py
-      - scripts/ci/test_hia_exact_ci_graph_v33.py
-      - scripts/ci/test_hia_exact_ci_python.py
-      - scripts/ci/hia_exact_ci_*.py
-      - scripts/ci/hia_current_graph_compat_v37.py
-      - scripts/ci/test_hia_current_graph_compat_v37.py
-      - scripts/ci/test_hia_exact_ci_graph_v37.py
-      - scripts/ci/test_hia_exact_ci_inputs_v37.py
-      - scripts/ci/test_hia_exact_ci_graph_v39.py
-      - scripts/ci/test_hia_exact_ci_inputs_v39.py
-      - scripts/project-preflight.sh
-      - hia/**
-      - trillionnium/**
-      - config/**
-      - formal/**
-      - rust-toolchain.toml
-      - .githooks/**
-      - PROJECT_BOUNDARY.json
-      - PROJECT_ID
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: release-unsigned-current-graph-v4-${{ github.sha }}
+  group: historical-release-unsigned-current-graph-v4-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  current-release-unsigned-current-graph-v4:
+  historical-current-release-unsigned-current-graph-v4:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -39,9 +18,24 @@ jobs:
         shell: bash
         working-directory: chain
     env:
-      EXPECTED_HEAD: ${{ github.sha }}
+      EXPECTED_HEAD: 523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b
+      ROUTING_HEAD: ${{ github.sha }}
+      HISTORICAL_SCOPE: ${{ runner.temp }}/historical-scope-${{ github.run_id }}-${{ github.run_attempt }}-current-release-unsigned-current-graph-v4
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Checkout the triggering routing authority
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.ROUTING_HEAD }}
+          path: routing
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /scripts/ci/hia_current_profile_v42.py
+            /scripts/ci/hia_current_profiles_v42.json
+            /scripts/ci/hia_workflow_source_scope_v42.py
       - name: Bind fresh runtime and evidence directories
         working-directory: ${{ github.workspace }}
         run: |
@@ -125,6 +119,15 @@ jobs:
           python3 -B scripts/ci/test_hia_release_unsigned_full_v4.py -v \
             > "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stderr"
+      - name: Admit genuine historical source scope
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/release-unsigned-source-pair-v3.yml \
+            --job current-release-unsigned-current-graph-v4 \
+            --phase before --output "$HISTORICAL_SCOPE/historical-source-scope-before.json"
       - name: Prepare exact Rust, complete current registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
@@ -139,6 +142,16 @@ jobs:
             --root "$PWD" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
             --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
+      - name: Recheck historical source scope without current qualification
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/release-unsigned-source-pair-v3.yml \
+            --job current-release-unsigned-current-graph-v4 \
+            --phase after --output "$HISTORICAL_SCOPE/historical-source-scope-after.json"
       - name: Package every retained success and failure observation
         if: always()
         run: |
@@ -148,10 +161,18 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: release-unsigned-current-graph-v4-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: historical-release-unsigned-current-graph-v4-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
           if-no-files-found: error
           compression-level: 0
+          retention-days: 14
+      - name: Retain explicit historical source scope
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-source-scope-current-release-unsigned-current-graph-v4-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.HISTORICAL_SCOPE }}
+          if-no-files-found: error
           retention-days: 14
