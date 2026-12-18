@@ -25,3 +25,6 @@ pub use native::verify_v39;
 pub use native::dispatch_v40::{
     execute_dispatch, DispatchDecision, DispatchExecution, DispatchRequest, Dispatched,
 };
+
+#[cfg(feature = "payment")]
+pub use native::payment_v41::{execute_payment, PaymentOwner, PaymentRequest};
