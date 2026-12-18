@@ -1,0 +1,16 @@
+usage: worker.py [-h] --output OUTPUT --target-dir TARGET_DIR --native NATIVE
+                 --donor DONOR --role {reference,candidate}
+
+Execute one actual original or jointly selected Worker without filtered tests.
+This additive phase retains the original build, registry, runtime and deadline
+controls. The current graph and the genuine frozen HIA donor have distinct
+source admission; all 68 selected Worker regressions and original suites stay
+unchanged.
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --target-dir TARGET_DIR
+  --native NATIVE
+  --donor DONOR
+  --role {reference,candidate}

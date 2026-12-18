@@ -1,0 +1,155 @@
+[
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/rustc",
+      "--version",
+      "--verbose"
+    ],
+    "elapsed_ns": 64149719,
+    "ended_unix_ns": 1797595177429403945,
+    "name": "rustc-version",
+    "returncode": 0,
+    "started_unix_ns": 1797595177365248024,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 196,
+    "stdout_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "--version",
+      "--verbose"
+    ],
+    "elapsed_ns": 64236573,
+    "ended_unix_ns": 1797595177494009008,
+    "name": "cargo-version",
+    "returncode": 0,
+    "started_unix_ns": 1797595177429773217,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 339,
+    "stdout_sha256": "c034ed37e1ee0ec102326f27e9b3b8fe6a481f8c8ad28df58a2e117b241c0f0e",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "fmt",
+      "--manifest-path",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/Cargo.toml",
+      "--",
+      "--check"
+    ],
+    "elapsed_ns": 64092823,
+    "ended_unix_ns": 1797595177558492743,
+    "name": "fmt-check",
+    "returncode": 0,
+    "started_unix_ns": 1797595177494400571,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "metadata",
+      "--locked",
+      "--format-version",
+      "1",
+      "--manifest-path",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/Cargo.toml"
+    ],
+    "elapsed_ns": 8932322276,
+    "ended_unix_ns": 1797595186491230788,
+    "name": "locked-resolved-metadata",
+    "returncode": 0,
+    "started_unix_ns": 1797595177558909373,
+    "stderr_bytes": 1515,
+    "stderr_sha256": "3b4e29b2cdcf7d8beabe8eb5baf4187157124c778c361f3582e4b2f7d8b7184c",
+    "stdout_bytes": 1442985,
+    "stdout_sha256": "b7c7d51a52d594133856d1c155082d00d25d53b0615d4d96d9cd1238de6b6fd6",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "clippy",
+      "--locked",
+      "--manifest-path",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/Cargo.toml",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "elapsed_ns": 20912015754,
+    "ended_unix_ns": 1797595207405013742,
+    "name": "clippy",
+    "returncode": 0,
+    "started_unix_ns": 1797595186492998559,
+    "stderr_bytes": 5702,
+    "stderr_sha256": "7723a175771c76e0d4ff726a192ffcda2997a568205f046c4ed7185539fdb201",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "build",
+      "--release",
+      "--locked",
+      "--manifest-path",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/Cargo.toml"
+    ],
+    "elapsed_ns": 85589927233,
+    "ended_unix_ns": 1797595292995297774,
+    "name": "release-binary",
+    "returncode": 0,
+    "started_unix_ns": 1797595207405371953,
+    "stderr_bytes": 7490,
+    "stderr_sha256": "458883bbd4d5e1100cb805b64eb20954789ba5e7e90ed3c60928fc80c4054cd9",
+    "stdout_bytes": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/target/release/w1-current-v3",
+      "--profile"
+    ],
+    "elapsed_ns": 1878709,
+    "ended_unix_ns": 1797595293040734564,
+    "name": "compiled-profile",
+    "returncode": 0,
+    "started_unix_ns": 1797595293038854382,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 681,
+    "stdout_sha256": "f214c1850d985817f146ff5318dfac6de1fd622c2be7dceb375a16d9db2951e7",
+    "timed_out": false
+  },
+  {
+    "argv": [
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/formal/pon-nakamoto-v1/w1_current_v3/target/release/w1-current-v3",
+      "--native-once",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/evidence/pon-w1-full-v2-20261105/input.bin",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/evidence/pon-w1-full-v2-20261105/header.bin",
+      "/home/qian-qi/trnm-w1-current-v3-20261218-build-c1/source/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+    ],
+    "elapsed_ns": 3613168,
+    "ended_unix_ns": 1797595293044536876,
+    "name": "native-original-relation",
+    "returncode": 0,
+    "started_unix_ns": 1797595293040923769,
+    "stderr_bytes": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 405,
+    "stdout_sha256": "3395ebfec5032d85b8f59b5f7a31f6cddc77ac04b93f087abcf76cd5a03798ce",
+    "timed_out": false
+  }
+]

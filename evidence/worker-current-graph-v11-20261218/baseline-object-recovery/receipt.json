@@ -1,0 +1,33 @@
+{
+  "baseline_commit": "b77f9783e0b8c6dfbfda4770347f9082ff5f9f54",
+  "argv": [
+    "git",
+    "-c",
+    "http.sslCAInfo=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem",
+    "cat-file",
+    "--batch"
+  ],
+  "seconds": 13.643699626001762,
+  "returncode": 0,
+  "objects": [
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml",
+      "blob": "a28ce8db01de0471b643bf172993e4588bbf5fe7",
+      "bytes": 1035,
+      "sha256": "62c99e0a5a9cf78337edb0fb6cb32b72d136d6e76f6686e0998d40f842d3a037"
+    },
+    {
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml",
+      "blob": "3c41e1c96389606f4cfe6b9c072d3c0528405669",
+      "bytes": 625,
+      "sha256": "2be6c27ed7c096bd3bdcf16becb38e36380d014580551b722ce3c77693536ded"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "blob": "e0b3ab778b478ac3bdba2b717f3ebafb1ca3e0e8",
+      "bytes": 2823,
+      "sha256": "54777337d6fb839fc705b5f66229ab2f898a373eaf60dd6b5a26485cbfc09226"
+    }
+  ],
+  "current_worktree_overwritten": false
+}

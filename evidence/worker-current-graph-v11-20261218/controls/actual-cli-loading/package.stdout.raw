@@ -1,0 +1,10 @@
+usage: package.py [-h] --output OUTPUT --donor DONOR --expected-head
+                  EXPECTED_HEAD
+
+Build unchanged frozen native owners and bind a current-graph package.
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --donor DONOR
+  --expected-head EXPECTED_HEAD
