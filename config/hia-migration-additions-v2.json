@@ -1678,6 +1678,32 @@
         "hia/platform/generation_streaming_readback_v44/wire.py",
         "hia/tests/test_generation_streaming_readback_v44.py"
       ]
+    },
+    {
+      "id": "platform/generation-streaming-checkpoint-v45",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Original public recovery_checkpoint_v3 in a distinct streaming HIA coordinator: one complete schema, journal, configuration, hash and state replay in a read transaction, with the original sequence and SHA-512 root released only after the actual read COMMIT acknowledgement. Preserves the public method's lack of recovery-fence checking and leaves the outer committed checkpoint unchanged. Actual Direct/Selfhost 96-case producer execution and genuine a78 original public-method comparison are separately retained. M12/Node carrier, current feature compositions, physical error injection, cross-target, performance, default activation and original Rust retirement remain independent obligations.",
+      "sources": [
+        "hia/platform/generation_streaming_checkpoint_v45/checkpoint.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_streaming_checkpoint_v45/README.md",
+        "hia/platform/generation_streaming_checkpoint_v45/authoring/checkpoint.dsl.py",
+        "hia/platform/generation_streaming_checkpoint_v45/authoring/generate.py",
+        "hia/platform/generation_streaming_checkpoint_v45/build_static.py",
+        "hia/platform/generation_streaming_checkpoint_v45/checkpoint_original_observer.rs",
+        "hia/platform/generation_streaming_checkpoint_v45/compare_original.py",
+        "hia/platform/generation_streaming_checkpoint_v45/comparison-inputs.json",
+        "hia/platform/generation_streaming_checkpoint_v45/component-fragment.json",
+        "hia/platform/generation_streaming_checkpoint_v45/frozen-inputs.json",
+        "hia/platform/generation_streaming_checkpoint_v45/native-abi.json",
+        "hia/platform/generation_streaming_checkpoint_v45/observe.py",
+        "hia/platform/generation_streaming_checkpoint_v45/qualify.py",
+        "hia/platform/generation_streaming_checkpoint_v45/run_original.py",
+        "hia/platform/generation_streaming_checkpoint_v45/wire.py",
+        "hia/tests/test_generation_streaming_checkpoint_v45.py"
+      ]
     }
   ],
   "whole_chain_native": false,
