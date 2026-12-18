@@ -1,3 +1,34 @@
+## 2026-12-18 - V44 public comparison and actual Rust carrier execution
+
+The actual a78f public Rust readback executes all 60 cases with a newly compiled
+observer, original Rust 1.95 opt0/debug2/assertion/overflow profile and strict
+Clippy. Direct and Selfhost agree on all nine fields, full public bytes, typed
+Invalid results, persistent metadata and complete journal rows. Retained proof
+includes the actual ELF, 63 dep-info files, 20 compiled original sources and full
+registry maps. Relocation preserves native artifacts; it is not new execution.
+
+The Direct Rust carrier executes nine V44 tests with strict all-targets Clippy
+and actual archive/executed-ELF readback. Exact integrated source 1136dc86 also
+executes seven V41, eight V43 and nine V44 tests through pinned Selfhost, with
+the original profile, zero failed selected tests, strict Clippy and 143 unchanged
+source inputs. Both Cargo archives and linked machine text/relocations pass
+independent readback. The 164 other registered tests are explicitly filtered.
+The first Selfhost session completed successfully; its initially unavailable
+terminal response and resulting duplicate execution are documented without
+rewriting reports. The three Direct compile failures remain retained.
+
+A distinct V44 scope requires common readback, nine M12/five Node tests and
+actual archive/ELF verification across every existing nondefault context. The
+four Cargo axes, V8 input contract and V42 graph remain unchanged. Old V42
+reports cannot enter the V44 join. The integrated source passes 101 source/refusal
+controls. Whole-library, Node and all 31 contexts still require actual execution.
+The concurrent b84 Witness V2 source mismatch is being repaired separately while
+preserving its ordinary and Unix-error obligations.
+
+See [the retained observations](../../evidence/generation-readback-v44-20261218/README.md).
+All 26 original packages and all nine open whole-chain gates remain. No original
+package is retired and these observations grant no production activation.
+
 ## 2026-12-18 — Borrowed-connection complete readback carrier V44
 
 The existing checked-bulk-fold profile now selects the HIA public readback
