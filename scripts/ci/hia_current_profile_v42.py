@@ -27,6 +27,18 @@ V44_BASE_DRIVERS = {
     "generation-verify-consumer-v39": {"bytes": 64768,
         "sha256": "0f5653bbe364016813a470659bbd510131702f964b8c1a45793316749b866e9d"},
 }
+V45_BASE_DRIVERS = {
+    "generation-checked-bulk-consumer-v37": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py",
+        "base_current_identity": {"bytes": 63101, "sha256": "0f856b8ffa7b9d3a72ac3cc2bb309c1797b8cd5477917836e6b4d3cab8a5f8ab"},
+        "base_edit_count": 20,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"},
+    "generation-verify-consumer-v39": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py",
+        "base_current_identity": {"bytes": 66289, "sha256": "d392f4349a597d82665737e0e136cebc1e1c2ceaa5d80b13b6d260ec166f79a6"},
+        "base_edit_count": 23,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"},
+}
 WORKER_V12_BASE_DRIVER = "scripts/ci/run_current_profile_v42_worker_current_v42.py"
 WORKER_V12_BASE_IDENTITY = {"bytes": 6054,
     "sha256": "98f31941506bf852da7a80782a6331766a4c5973be189174aec75280521463f7"}
@@ -141,12 +153,15 @@ def source_relation(profile, root=ROOT):
                 "V6 Release must preserve the complete prior current driver separately")
     if profile in V44_BASE_DRIVERS:
         execution_base(profile, regular(root, relation["retained_driver"])[0], relation)
-        require(spec.get("execution_scope") == "scripts/ci/hia_current_execution_scope_v44.json"
-                and relation["current_schema"].endswith(".v44")
-                and {"scripts/ci/hia_current_execution_scope_v44.py", spec["execution_scope"],
-                     "scripts/ci/test_hia_current_execution_scope_v44.py"}
+        previous = execution_v45_base(profile, regular(root, relation["retained_driver"])[0], relation)
+        require(regular(root, V45_BASE_DRIVERS[profile]["base_current_driver"])[0] == previous
+                and spec.get("execution_scope") == "scripts/ci/hia_current_execution_scope_v45.json"
+                and relation["current_schema"].endswith(".v45")
+                and {"scripts/ci/hia_current_execution_scope_v45.py", spec["execution_scope"],
+                     "scripts/ci/test_hia_current_execution_scope_v45.py",
+                     V45_BASE_DRIVERS[profile]["base_current_driver"]}
                     <= set(spec.get("extra_source_files", ())),
-                "Common V44 execution lacks its explicit current source scope")
+                "Common V45 execution lacks both components or its retained V44 source scope")
     expected = transform(regular(root, relation["retained_driver"])[0], relation)
     require(regular(root, relation["current_driver"])[0] == expected,
             "The actual current driver changes more than its declared source admission")
@@ -213,6 +228,22 @@ def execution_base(profile, retained, relation):
     return transform(retained, {**relation,
         "edits": relation["edits"][:extension["base_edit_count"]],
         "current_identity": V44_BASE_DRIVERS[profile]})
+
+
+def execution_v45_base(profile, retained, relation):
+    """Reproduce the entire V44 adapter before adding the common checkpoint."""
+    require(profile in V45_BASE_DRIVERS, "Unknown V45 current adapter extension")
+    extension = relation.get("v45_execution_extension")
+    expected = V45_BASE_DRIVERS[profile]
+    require(type(extension) is dict
+            and json.dumps(extension, sort_keys=True, allow_nan=False)
+                == json.dumps(expected, sort_keys=True, allow_nan=False)
+            and type(extension.get("base_edit_count")) is int
+            and len(relation["edits"]) > extension["base_edit_count"],
+            "V45 extension must preserve its complete earlier V44 adapter")
+    return transform(retained, {**relation,
+        "edits": relation["edits"][:extension["base_edit_count"]],
+        "current_identity": expected["base_current_identity"]})
 
 
 def tracked(root, expected_head, name):

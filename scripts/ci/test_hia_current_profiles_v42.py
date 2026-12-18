@@ -162,7 +162,7 @@ class CompleteAdapterRelations(unittest.TestCase):
             self.assertEqual(set(left), set(right), name)
             extensions = {
                 "generation-checked-bulk-consumer-v37": {"declared_tests", "linked_consumers", "library_suite"},
-                "generation-verify-consumer-v39": {"declared_tests", "linked_consumers", "verify_entry_profile"},
+                "generation-verify-consumer-v39": {"declared_tests", "linked_consumers", "verify_entry_profile", "library_suite"},
             }
             if name in extensions:
                 retained = (ROOT / relation["retained_driver"]).read_bytes()
@@ -171,7 +171,7 @@ class CompleteAdapterRelations(unittest.TestCase):
                 changed = {function for function in base if dump(base[function]) != dump(right[function])}
                 self.assertEqual(changed, extensions[name] | {"qualify", "main"})
                 # Recheck every prior native reader against its genuine retained
-                # implementation. The added G44 paths have their own exact
+                # implementation. The added G44/G45 paths have their own exact
                 # source relation, required census and machine-readback controls.
                 right = base
             for function in left:
@@ -233,6 +233,27 @@ class CompleteAdapterRelations(unittest.TestCase):
             current_source = (ROOT / relation["current_driver"]).read_text()
             self.assertNotIn(relation["current_schema"], original, name)
             self.assertIn(relation["current_schema"], current_source, name)
+
+    def test_v45_preserves_the_complete_v44_adapter_and_refuses_scope_relabelling(self):
+        for name, expected in current.V45_BASE_DRIVERS.items():
+            relation = self.relations[name]
+            retained = (ROOT / relation["retained_driver"]).read_bytes()
+            self.assertEqual(current.execution_v45_base(name, retained, relation),
+                             (ROOT / expected["base_current_driver"]).read_bytes())
+            self.assertEqual(self.catalog["profiles"][name]["execution_scope"],
+                             "scripts/ci/hia_current_execution_scope_v45.json")
+            for key, value in (("base_current_driver", "another/source.py"),
+                               ("base_current_identity", {"bytes": 1, "sha256": "0" * 64}),
+                               ("base_edit_count", 0), ("base_edit_count", True),
+                               ("base_edit_count", float(expected["base_edit_count"])),
+                               ("source_scope", "scripts/ci/hia_current_execution_scope_v44.json")):
+                changed = copy.deepcopy(relation)
+                changed["v45_execution_extension"][key] = value
+                with self.subTest(name=name, key=key, value=value), self.assertRaises(ValueError):
+                    current.execution_v45_base(name, retained, changed)
+            for value in (None, {}, "true", 1):
+                with self.assertRaises(ValueError):
+                    current.execution_v45_base(name, retained, {**relation, "v45_execution_extension": value})
 
     def test_all_native_commands_changed_or_omitted_are_refused(self):
         for name, relation in self.relations.items():

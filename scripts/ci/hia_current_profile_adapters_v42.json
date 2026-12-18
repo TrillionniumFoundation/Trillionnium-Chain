@@ -5,15 +5,15 @@
   "profiles": {
     "generation-checked-bulk-consumer-v37": {
       "retained_driver": "scripts/ci/run_generation_checked_bulk_consumer_v37.py",
-      "current_driver": "scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py",
-      "current_schema": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v44",
+      "current_driver": "scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py",
+      "current_schema": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v45",
       "retained_identity": {
         "bytes": 61169,
         "sha256": "cbd935218ea466781237355b5c465650d378da4d5817e338a5f3d3535d2a7e30"
       },
       "current_identity": {
-        "bytes": 63101,
-        "sha256": "0f856b8ffa7b9d3a72ac3cc2bb309c1797b8cd5477917836e6b4d3cab8a5f8ab"
+        "bytes": 63627,
+        "sha256": "6883f9d79dfa8a555c71627d434a4fce30f50d4ecc9665b38ec6536fc7edb9dd"
       },
       "edits": [
         {
@@ -115,6 +115,81 @@
           "old": "    print(json.dumps({key: result.get(key) for key in (\n        \"status\", \"expected_head\", \"native_checked_bulk_consumer_domain_qualified\", \"original_m12_registry_preserved\",\n        \"original_node_generation_registry_preserved\", \"source_unchanged\", \"failure\")}, sort_keys=True))\n    return 0 if result[\"status\"] == \"PASS\" else 1\n\n\nif __name__ == \"__main__\":\n",
           "new": "    print(json.dumps({key: result.get(key) for key in (\n        \"status\", \"expected_head\", \"native_checked_bulk_consumer_domain_qualified\", \"original_m12_registry_preserved\",\n        \"original_node_generation_registry_preserved\", \"source_unchanged\", \"failure\")}, sort_keys=True))\n    return 0 if result[\"status\"] == execution_scope.PROFILE_SUCCESS else 1\n\n\nif __name__ == \"__main__\":\n",
           "occurrences": 1
+        },
+        {
+          "old": "hia_current_execution_scope_v44",
+          "new": "hia_current_execution_scope_v45",
+          "occurrences": 1
+        },
+        {
+          "old": "current_v44_common_readback_qualified",
+          "new": "current_v45_common_readback_and_checkpoint_qualified",
+          "occurrences": 2
+        },
+        {
+          "old": ".v44'",
+          "new": ".v45'",
+          "occurrences": 1
+        },
+        {
+          "old": "Common V44 tests",
+          "new": "Common V45 tests",
+          "occurrences": 1
+        },
+        {
+          "old": "V44 common execution scope",
+          "new": "V45 common execution scope",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": \"readback.o\"",
+          "new": "\"readback\": \"readback.o\", \"checkpoint\": \"checkpoint.o\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": \"trnm_g44_readback_step\"",
+          "new": "\"readback\": \"trnm_g44_readback_step\", \"checkpoint\": \"trnm_g45_checkpoint_step\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"prepare\", \"readback\")",
+          "new": "\"prepare\", \"readback\", \"checkpoint\")",
+          "occurrences": 2
+        },
+        {
+          "old": "readback_archives",
+          "new": "common_archives",
+          "occurrences": 4
+        },
+        {
+          "old": "    readback_directories = [Path(row[\"directory\"]) for row in common_archives]",
+          "new": "    exact(sorted(common_archives), sorted(execution_scope.COMMON_COMPONENTS), \"Both common archive rosters are required\")\n    common_directories = {role: [Path(row[\"directory\"]) for row in common_archives[role]]\n                          for role in execution_scope.COMMON_COMPONENTS}",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": readback_directories}",
+          "new": "**common_directories}",
+          "occurrences": 1
+        },
+        {
+          "old": "common_component = execution_scope.fresh_component(output, env, before)\n        result[\"fresh_readback_component\"] = ordinary(output / \"readback-component/result.json\")",
+          "new": "common_components = execution_scope.fresh_components(output, env, before)\n        for role in execution_scope.COMMON_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))",
+          "occurrences": 1
+        },
+        {
+          "old": "row[\"prepare_archives\"], common_component)",
+          "new": "row[\"prepare_archives\"], common_components)",
+          "occurrences": 1
+        },
+        {
+          "old": "              \"current_v45_common_readback_and_checkpoint_qualified\": False,",
+          "new": "              \"current_v45_common_readback_and_checkpoint_qualified\": False,\n              \"historical_original_checkpoint96_compared\": False,",
+          "occurrences": 1
+        },
+        {
+          "old": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
+          "new": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    execution_scope.verify_original_test_profile(artifact[\"profile\"], label)\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
+          "occurrences": 1
         }
       ],
       "v44_execution_extension": {
@@ -124,6 +199,15 @@
         },
         "base_edit_count": 7,
         "source_scope": "scripts/ci/hia_current_execution_scope_v44.json"
+      },
+      "v45_execution_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py",
+        "base_current_identity": {
+          "bytes": 63101,
+          "sha256": "0f856b8ffa7b9d3a72ac3cc2bb309c1797b8cd5477917836e6b4d3cab8a5f8ab"
+        },
+        "base_edit_count": 20,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"
       }
     },
     "generation-checkpoint-v22": {
@@ -583,15 +667,15 @@
     },
     "generation-verify-consumer-v39": {
       "retained_driver": "scripts/ci/run_generation_verify_consumer_v39.py",
-      "current_driver": "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py",
-      "current_schema": "trnm.hia-current-profile.generation-verify-consumer-v39.v44",
+      "current_driver": "scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py",
+      "current_schema": "trnm.hia-current-profile.generation-verify-consumer-v39.v45",
       "retained_identity": {
         "bytes": 64262,
         "sha256": "9f129619f3c576f763697c95a49d9c84752135ea4a74fa37875a4e7d2423d1ef"
       },
       "current_identity": {
-        "bytes": 66289,
-        "sha256": "d392f4349a597d82665737e0e136cebc1e1c2ceaa5d80b13b6d260ec166f79a6"
+        "bytes": 66815,
+        "sha256": "13b16b6489806bf30ae54bb3c0538f8502384251941eb638870a7848e0b84362"
       },
       "edits": [
         {
@@ -708,6 +792,81 @@
           "old": "    print(json.dumps({key: result.get(key) for key in (\n        \"status\", \"expected_head\", \"native_verify_consumer_domain_qualified\", \"original_m12_registry_preserved\",\n        \"original_node_generation_registry_preserved\", \"source_unchanged\", \"failure\")}, sort_keys=True))\n    return 0 if result[\"status\"] == \"PASS\" else 1\n\n\nif __name__ == \"__main__\":\n",
           "new": "    print(json.dumps({key: result.get(key) for key in (\n        \"status\", \"expected_head\", \"native_verify_consumer_domain_qualified\", \"original_m12_registry_preserved\",\n        \"original_node_generation_registry_preserved\", \"source_unchanged\", \"failure\")}, sort_keys=True))\n    return 0 if result[\"status\"] == execution_scope.PROFILE_SUCCESS else 1\n\n\nif __name__ == \"__main__\":\n",
           "occurrences": 1
+        },
+        {
+          "old": "hia_current_execution_scope_v44",
+          "new": "hia_current_execution_scope_v45",
+          "occurrences": 1
+        },
+        {
+          "old": "current_v44_common_readback_qualified",
+          "new": "current_v45_common_readback_and_checkpoint_qualified",
+          "occurrences": 2
+        },
+        {
+          "old": ".v44'",
+          "new": ".v45'",
+          "occurrences": 1
+        },
+        {
+          "old": "Common V44 tests",
+          "new": "Common V45 tests",
+          "occurrences": 1
+        },
+        {
+          "old": "V44 common execution scope",
+          "new": "V45 common execution scope",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": \"readback.o\"",
+          "new": "\"readback\": \"readback.o\", \"checkpoint\": \"checkpoint.o\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": \"trnm_g44_readback_step\"",
+          "new": "\"readback\": \"trnm_g44_readback_step\", \"checkpoint\": \"trnm_g45_checkpoint_step\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"verify\", \"readback\")",
+          "new": "\"verify\", \"readback\", \"checkpoint\")",
+          "occurrences": 2
+        },
+        {
+          "old": "readback_archives",
+          "new": "common_archives",
+          "occurrences": 4
+        },
+        {
+          "old": "    readback_directories = [Path(row[\"directory\"]) for row in common_archives]",
+          "new": "    exact(sorted(common_archives), sorted(execution_scope.COMMON_COMPONENTS), \"Both common archive rosters are required\")\n    common_directories = {role: [Path(row[\"directory\"]) for row in common_archives[role]]\n                          for role in execution_scope.COMMON_COMPONENTS}",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": readback_directories}",
+          "new": "**common_directories}",
+          "occurrences": 1
+        },
+        {
+          "old": "common_component = execution_scope.fresh_component(output, env, before)\n        result[\"fresh_readback_component\"] = ordinary(output / \"readback-component/result.json\")",
+          "new": "common_components = execution_scope.fresh_components(output, env, before)\n        for role in execution_scope.COMMON_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))",
+          "occurrences": 1
+        },
+        {
+          "old": "row[\"prepare_archives\"], common_component)",
+          "new": "row[\"prepare_archives\"], common_components)",
+          "occurrences": 1
+        },
+        {
+          "old": "              \"current_v45_common_readback_and_checkpoint_qualified\": False,",
+          "new": "              \"current_v45_common_readback_and_checkpoint_qualified\": False,\n              \"historical_original_checkpoint96_compared\": False,",
+          "occurrences": 1
+        },
+        {
+          "old": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
+          "new": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    execution_scope.verify_original_test_profile(artifact[\"profile\"], label)\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
+          "occurrences": 1
         }
       ],
       "v44_execution_extension": {
@@ -717,6 +876,15 @@
         },
         "base_edit_count": 10,
         "source_scope": "scripts/ci/hia_current_execution_scope_v44.json"
+      },
+      "v45_execution_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py",
+        "base_current_identity": {
+          "bytes": 66289,
+          "sha256": "d392f4349a597d82665737e0e136cebc1e1c2ceaa5d80b13b6d260ec166f79a6"
+        },
+        "base_edit_count": 23,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"
       }
     },
     "generation-witness-binding-v15": {
@@ -1341,8 +1509,8 @@
         "sha256": "79e83f33eb14bf8bb424ef9620d6a9617ea27486c1fe137c26833b997abb5fa3"
       },
       "current_identity": {
-        "bytes": 15959,
-        "sha256": "990674de6abc30b1353f1d15a0d91de67d780b030fbe912abc4a6c216110dabf"
+        "bytes": 16420,
+        "sha256": "a189336740a6ff788d9088c8322f13c528acb73159951bd9477ecb859b333f16"
       },
       "edits": [
         {
@@ -1398,6 +1566,11 @@
         {
           "old": "                                    \"complete-worker-current-v41\")]",
           "new": "                                    \"complete-worker-current-v41\", \"current-release-unsigned-current-graph-v5\")]",
+          "occurrences": 1
+        },
+        {
+          "old": "        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "new": "        # Both new V45 adapters keep the complete prior current V44 source.\n        # Reverse only their explicitly selected script paths for this digest.\n        for name in (\"native-generation-checked-bulk-v37\", \"native-generation-verify-v39\"):\n            self.assertEqual(jobs[name].count(\"scripts/ci/run_current_profile_v45_\"), 1)\n            jobs[name] = jobs[name].replace(\"scripts/ci/run_current_profile_v45_\", \"scripts/ci/run_current_profile_v42_\", 1)\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
           "occurrences": 1
         }
       ],

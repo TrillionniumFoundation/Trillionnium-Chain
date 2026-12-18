@@ -1,4 +1,10 @@
-# Current generation consumers: V44 execution on V42 and inputs.v8
+# Retained generation consumers: V44 execution on V42 and inputs.v8
+
+This document preserves the earlier V44 execution route and its report meanings.
+The active current workflow now selects the separate
+[V45 readback and checkpoint scope](README-hia-current-execution-v45.md).
+Run the retained V44 commands only on source matching their unchanged V44
+authority; their results cannot qualify the newer checkpoint carrier.
 
 This route admits the actual current Cargo source with four independent optional
 features: verify, dispatch, payment and settlement. It uses its own V42 graph

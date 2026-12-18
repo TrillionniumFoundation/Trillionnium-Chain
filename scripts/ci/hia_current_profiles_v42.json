@@ -278,20 +278,30 @@
   "profiles": {
     "generation-checked-bulk-consumer-v37": {
       "retained_driver": "scripts/ci/run_generation_checked_bulk_consumer_v37.py",
-      "current_driver": "scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py",
+      "current_driver": "scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py",
       "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
-      "current_schema": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v44",
+      "current_schema": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v45",
       "require_original_native_profile_and_commands": true,
       "current_control_scripts": [
         "scripts/ci/test_hia_original_observer_inputs_current_v42.py"
       ],
-      "execution_scope": "scripts/ci/hia_current_execution_scope_v44.json",
+      "execution_scope": "scripts/ci/hia_current_execution_scope_v45.json",
       "extra_source_files": [
         "scripts/ci/hia_current_execution_scope_v44.py",
         "scripts/ci/hia_current_execution_scope_v44.json",
         "scripts/ci/test_hia_current_execution_scope_v44.py",
         "scripts/ci/run_generation_current_consumers_v42.py",
-        "scripts/ci/join_generation_current_consumers_v42.py"
+        "scripts/ci/join_generation_current_consumers_v42.py",
+        "scripts/ci/hia_current_execution_scope_v45.json",
+        "scripts/ci/hia_current_execution_scope_v45.py",
+        "scripts/ci/test_hia_current_execution_scope_v45.py",
+        "scripts/ci/run_generation_current_consumers_v45.py",
+        "scripts/ci/join_generation_current_consumers_v45.py",
+        "scripts/ci/test_hia_generation_current_consumers_v45.py",
+        "scripts/ci/test_hia_generation_current_join_v45.py",
+        "scripts/ci/test_hia_generation_current_observation_v45.py",
+        "scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py",
+        "scripts/ci/README-hia-current-execution-v45.md"
       ]
     },
     "generation-checkpoint-v22": {
@@ -302,10 +312,10 @@
       "require_original_native_profile_and_commands": true
     },
     "current-consumers-v42": {
-      "current_driver": "scripts/ci/run_generation_current_consumers_v42.py",
+      "current_driver": "scripts/ci/run_generation_current_consumers_v45.py",
       "current_workflow": ".github/workflows/generation-current-consumers-v42.yml",
-      "scope": "31-current-complete-original-profile-library-contexts-five-selected-coordinators-and-common-readback-v44",
-      "execution_scope": "scripts/ci/hia_current_execution_scope_v44.json"
+      "scope": "31-current-complete-original-profile-library-contexts-five-selected-coordinators-and-common-readback-checkpoint-v45",
+      "execution_scope": "scripts/ci/hia_current_execution_scope_v45.json"
     },
     "generation-native-current-v14": {
       "retained_driver": "scripts/ci/run_generation_native_current_v14.py",
@@ -382,20 +392,30 @@
     },
     "generation-verify-consumer-v39": {
       "retained_driver": "scripts/ci/run_generation_verify_consumer_v39.py",
-      "current_driver": "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py",
+      "current_driver": "scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py",
       "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
-      "current_schema": "trnm.hia-current-profile.generation-verify-consumer-v39.v44",
+      "current_schema": "trnm.hia-current-profile.generation-verify-consumer-v39.v45",
       "require_original_native_profile_and_commands": true,
       "current_control_scripts": [
         "scripts/ci/test_hia_original_observer_inputs_current_v42.py"
       ],
-      "execution_scope": "scripts/ci/hia_current_execution_scope_v44.json",
+      "execution_scope": "scripts/ci/hia_current_execution_scope_v45.json",
       "extra_source_files": [
         "scripts/ci/hia_current_execution_scope_v44.py",
         "scripts/ci/hia_current_execution_scope_v44.json",
         "scripts/ci/test_hia_current_execution_scope_v44.py",
         "scripts/ci/run_generation_current_consumers_v42.py",
-        "scripts/ci/join_generation_current_consumers_v42.py"
+        "scripts/ci/join_generation_current_consumers_v42.py",
+        "scripts/ci/hia_current_execution_scope_v45.json",
+        "scripts/ci/hia_current_execution_scope_v45.py",
+        "scripts/ci/test_hia_current_execution_scope_v45.py",
+        "scripts/ci/run_generation_current_consumers_v45.py",
+        "scripts/ci/join_generation_current_consumers_v45.py",
+        "scripts/ci/test_hia_generation_current_consumers_v45.py",
+        "scripts/ci/test_hia_generation_current_join_v45.py",
+        "scripts/ci/test_hia_generation_current_observation_v45.py",
+        "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py",
+        "scripts/ci/README-hia-current-execution-v45.md"
       ]
     },
     "generation-witness-binding-v15": {

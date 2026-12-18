@@ -199,10 +199,11 @@ class CompleteSourceScope(unittest.TestCase):
         for item in ("a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c", "80d569af0eda35f49c05a4425e9db5c9a8ce4be3",
                      "Build the original pinned static OpenSSL 3.5.9 provider", "bash scripts/ci/prepare_pq_provider.sh",
                      '--pq-provider "$EVIDENCE/pq-provider/provider.json"',
-                     "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py",
+                     "scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py",
                      "hia/platform/generation_streaming_local_mutation_v33/authoring/generate.py"):
             self.assertIn(item, body)
         self.assertNotIn("run_generation_current_consumers_v42.py", body)
+        self.assertNotIn("run_generation_current_consumers_v45.py", body)
 
     def test_the_three_current_release_jobs_remain_separate(self):
         bodies = historical.jobs((ROOT / current.WORKFLOW).read_bytes())[1]
@@ -213,14 +214,20 @@ class CompleteSourceScope(unittest.TestCase):
             self.assertIn("timeout-minutes: 240", bodies[name])
         self.assertNotIn("scripts/ci/hia_release_unsigned_full_v2.py", bodies["complete-release-unsigned-v2"])
 
-    def test_full_31_context_commands_groups_and_join_are_unchanged(self):
+    def test_full_31_context_commands_and_groups_keep_only_the_explicit_v45_entry_changes(self):
         original = historical.jobs((ROOT / current.CONSUMER_ARCHIVE).read_bytes())[1]
         actual = historical.jobs((ROOT / current.CONSUMER_WORKFLOW).read_bytes())[1]
         self.assertEqual(set(actual), set(original))
-        self.assertEqual(actual["current-complete-generation-v42-join"], original["current-complete-generation-v42-join"])
+        self.assertEqual(actual["current-complete-generation-v42-join"],
+            original["current-complete-generation-v42-join"].replace(
+                "scripts/ci/join_generation_current_consumers_v42.py",
+                "scripts/ci/join_generation_current_consumers_v45.py"))
         name = "current-complete-generation-v42"
         before, after = run_steps(original[name]), run_steps(actual[name])
-        self.assertEqual({key: after[key] for key in before}, before)
+        self.assertEqual({key: after[key] for key in before}, {
+            key: command.replace("scripts/ci/run_generation_current_consumers_v42.py",
+                                 "scripts/ci/run_generation_current_consumers_v45.py")
+            for key, command in before.items()})
         self.assertEqual(set(after) - set(before), {
             "Admit explicit current and historical source coverage",
             "Recheck explicit current and historical source coverage"})
@@ -429,7 +436,8 @@ class ScopeRefusals(unittest.TestCase):
             (b"bash scripts/ci/prepare_pq_provider.sh", b"true"),
             (b"timeout-minutes: 180", b"timeout-minutes: 1"),
             (b"scripts/ci/hia_exact_ci_inputs_v42.py archive", b"scripts/ci/no_archive.py archive"),
-            (b"scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py", b"scripts/ci/run_generation_verify_consumer_v39.py"),
+            (b"scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py", b"scripts/ci/run_generation_verify_consumer_v39.py"),
+            (b"scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py", b"scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py"),
             (b"    needs: source-and-archive-current-v42\n", b"")):
             changed = raw.replace(old, new, 1)
             self.assertNotEqual(changed, raw)
@@ -439,6 +447,8 @@ class ScopeRefusals(unittest.TestCase):
     def test_scoped_consumer_or_narrow_trigger_cannot_replace_full_current_coverage(self):
         raw = (ROOT / current.CONSUMER_WORKFLOW).read_bytes()
         for old, new in (
+            (b"scripts/ci/run_generation_current_consumers_v45.py", b"scripts/ci/run_generation_current_consumers_v42.py"),
+            (b"scripts/ci/join_generation_current_consumers_v45.py", b"scripts/ci/join_generation_current_consumers_v42.py"),
             (b"--group ", b"--context "),
             (b"    branches: [feature/chain-hia-native]\n", b"    branches: [feature/chain-hia-native]\n    paths: [README.md]\n"),
             (b"          - group: part-e\n            short: e\n", b"")):

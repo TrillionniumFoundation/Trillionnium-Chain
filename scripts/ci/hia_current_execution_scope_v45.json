@@ -1,0 +1,360 @@
+{
+  "schema": "trnm.generation-current-execution-authority.v45",
+  "scope": "four-existing-feature-axes-with-common-readback-and-checkpoint-v45",
+  "cargo_input_schema": "trnm.hia-public-exact-ci-inputs.v8",
+  "cargo_graph_schema": "trnm.generation-settlement-producer-graph.v42",
+  "feature_axes": [
+    "verify",
+    "dispatch",
+    "payment",
+    "settlement"
+  ],
+  "unique_contexts": 31,
+  "common_components": [
+    "readback",
+    "checkpoint"
+  ],
+  "components": {
+    "readback": {
+      "feature": "hia-generation-checked-bulk-fold-native",
+      "entry": "trnm_g44_readback_step",
+      "profile": "hia/platform/generation_streaming_readback_v44",
+      "directory": "readback-v44",
+      "receipt": "v44-native-build.json",
+      "archive": "libtrnm_generation_readback_v44.a",
+      "schema": "trnm.hia.generation-streaming-readback-static.v44",
+      "qualification_schema": "trnm.generation-streaming-readback-qualification.v44",
+      "qualification_status": "ACTUAL_NATIVE_READBACK_AND_MACHINE_READBACK_PASS",
+      "cases": 60
+    },
+    "checkpoint": {
+      "feature": "hia-generation-checked-bulk-fold-native",
+      "entry": "trnm_g45_checkpoint_step",
+      "profile": "hia/platform/generation_streaming_checkpoint_v45",
+      "directory": "checkpoint-v45",
+      "receipt": "v45-native-build.json",
+      "archive": "libtrnm_generation_checkpoint_v45.a",
+      "schema": "trnm.hia.generation-streaming-checkpoint-static.v45",
+      "qualification_schema": "trnm.generation-streaming-checkpoint-qualification.v45",
+      "qualification_status": "ACTUAL_NATIVE_CHECKPOINT_AND_MACHINE_READBACK_PASS",
+      "cases": 96
+    }
+  },
+  "required_common_tests": {
+    "m12": [
+      {
+        "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_readback_v44.rs",
+        "selector": "native_generation_budget_v2::tests::native_readback_v44::",
+        "names": [
+          "native_generation_budget_v2::tests::native_readback_v44::native_v44_absent_zero_and_overrun_measurements_keep_original_charge_and_cancellation",
+          "native_generation_budget_v2::tests::native_readback_v44::native_v44_all_six_history_prefixes_keep_all_nine_original_public_fields",
+          "native_generation_budget_v2::tests::native_readback_v44::native_v44_complete_public_read_crosses_the_first_record_bank",
+          "native_generation_budget_v2::tests::native_readback_v44::native_v44_effective_recovery_fence_precedes_unknown_record_and_never_advances",
+          "native_generation_budget_v2::tests::native_readback_v44::native_v44_nested_read_failure_preserves_the_callers_live_transaction",
+          "native_generation_budget_v2::tests::native_readback_v44::native_v44_physical_read_refusals_keep_original_errors_before_record_lookup",
+          "native_generation_budget_v2::tests::native_readback_v44::native_v44_real_write_fence_has_priority_without_a_read_checkpoint_update",
+          "native_generation_budget_v2::tests::native_readback_v44::native_v44_shared_read_has_one_commit_and_no_write_or_rollback_attempt",
+          "native_generation_budget_v2::tests::native_readback_v44::native_v44_utf8_jobs_and_maximum_binary_settlement_retain_exact_public_bytes"
+        ]
+      },
+      {
+        "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_checkpoint_v45.rs",
+        "selector": "native_generation_budget_v2::tests::native_checkpoint_v45::",
+        "names": [
+          "native_generation_budget_v2::tests::native_checkpoint_v45::native_v45_all_six_history_prefixes_keep_original_checkpoint_after_cold_open",
+          "native_generation_budget_v2::tests::native_checkpoint_v45::native_v45_checkpoint_ignores_stale_and_foreign_fences_without_advancing_them",
+          "native_generation_budget_v2::tests::native_checkpoint_v45::native_v45_checkpoint_preserves_the_real_write_fence_and_committed_head",
+          "native_generation_budget_v2::tests::native_checkpoint_v45::native_v45_complete_checkpoint_crosses_the_first_record_bank_and_rejects_corruption",
+          "native_generation_budget_v2::tests::native_checkpoint_v45::native_v45_empty_journal_has_sequence_one_and_binds_actual_journal_identity",
+          "native_generation_budget_v2::tests::native_checkpoint_v45::native_v45_failure_measurements_and_cancellation_are_replayed_before_checkpoint",
+          "native_generation_budget_v2::tests::native_checkpoint_v45::native_v45_five_physical_read_refusals_keep_original_errors_and_cleanup",
+          "native_generation_budget_v2::tests::native_checkpoint_v45::native_v45_nested_checkpoint_refusal_preserves_the_callers_live_transaction",
+          "native_generation_budget_v2::tests::native_checkpoint_v45::native_v45_shared_checkpoint_has_one_commit_and_no_writes_or_rollback"
+        ]
+      }
+    ],
+    "node": [
+      {
+        "path": "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_readback_v44.rs",
+        "selector": "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::",
+        "names": [
+          "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_cancelled_terminal_failure_keeps_full_charge_and_all_optional_fields",
+          "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_changed_sqlite_head_after_signed_read_refuses_before_unknown_record_lookup",
+          "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_lost_payment_ack_preserves_nine_fields_until_signed_cold_recovery",
+          "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_signed_payment_history_keeps_all_nine_fields_across_reorg_and_cold_readback",
+          "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_unknown_record_and_unavailable_witness_preserve_history_without_clearing_quarantine"
+        ]
+      }
+    ]
+  },
+  "cargo_authority_sha256": {
+    "scripts/ci/hia_exact_ci_inputs_v42.py": {
+      "bytes": 27909,
+      "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
+    },
+    "scripts/ci/hia_exact_ci_graph_v42.py": {
+      "bytes": 15217,
+      "sha256": "0580067ab340239309ea42b10cf0cb8433bdce6c7f79280c79223b532213396c"
+    },
+    "scripts/ci/hia_current_graph_compat_v42.py": {
+      "bytes": 7850,
+      "sha256": "3b7aebeb98de480e597f50384fda266171392a0e30ce5a4e8b6ec207492e6584"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2325,
+      "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42586,
+      "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml": {
+      "bytes": 827,
+      "sha256": "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"
+    },
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml": {
+      "bytes": 1692,
+      "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 3777,
+      "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"
+    }
+  },
+  "retained_execution_sources": {
+    "scripts/ci/hia_current_execution_scope_v44.json": {
+      "bytes": 9975,
+      "sha256": "a82c9ce75db7c92e1a22190ffee114f49550cb3a234cc49126dfc0db833c07f9"
+    },
+    "scripts/ci/hia_current_execution_scope_v44.py": {
+      "bytes": 9444,
+      "sha256": "846d01afdffabdfb1addf249879812a3d510af26df188447d776dae5788c7fbe"
+    },
+    "scripts/ci/test_hia_current_execution_scope_v44.py": {
+      "bytes": 16851,
+      "sha256": "2435da344a59bd5dec2e3ccb4f8994cb8dab05e66abbab33da6545ddbd9462a3"
+    },
+    "scripts/ci/run_generation_current_consumers_v42.py": {
+      "bytes": 49089,
+      "sha256": "813ea3e1950adf9e1677ecefe29e27be4046bee7cbc0b115c121784a06d63cbf"
+    },
+    "scripts/ci/join_generation_current_consumers_v42.py": {
+      "bytes": 42424,
+      "sha256": "edeea9995bec0e4e6593f767232108cc270a7d2cc7326d205d3515036791533e"
+    },
+    "scripts/ci/test_hia_generation_current_consumers_v42.py": {
+      "bytes": 36052,
+      "sha256": "f99aeda6ab7013457d75ac073f9d89a02cf7ce23f0d289f090687463ee0c7af5"
+    },
+    "scripts/ci/test_hia_generation_current_join_v42.py": {
+      "bytes": 30135,
+      "sha256": "4fe658e346358522c0e5fdad7fec697d79f3c03cf3f0fd9023c1566ac99a2c4b"
+    },
+    "scripts/ci/test_hia_generation_current_observation_v42.py": {
+      "bytes": 2147,
+      "sha256": "6b305ec3989b82248bb695ccdbb9b9c2b318f976f3944aa746a3060c3661969c"
+    },
+    "scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py": {
+      "bytes": 63101,
+      "sha256": "0f856b8ffa7b9d3a72ac3cc2bb309c1797b8cd5477917836e6b4d3cab8a5f8ab"
+    },
+    "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py": {
+      "bytes": 66289,
+      "sha256": "d392f4349a597d82665737e0e136cebc1e1c2ceaa5d80b13b6d260ec166f79a6"
+    }
+  },
+  "source_sha256": {
+    "hia/platform/generation_streaming_checkpoint_v45/authoring/checkpoint.dsl.py": {
+      "bytes": 1927,
+      "sha256": "f988fbf11bc34e92134a2b9a1bc04fbb9c268fc9b1fe5d48023031cb0851ca5c"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/authoring/generate.py": {
+      "bytes": 7245,
+      "sha256": "9e2a8fc82d847fd8d61d3192f2a03cea9c8c5696df29df56614d98ab768e8689"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/build_static.py": {
+      "bytes": 8220,
+      "sha256": "2aa76ac0bfd6d1f5f53a0e59ad63327413dbc0a51c0c6512452ff33849d77824"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/checkpoint.hepta": {
+      "bytes": 165914,
+      "sha256": "66f79d7e1547f477a7b7467b5b681c4a53b80880b76a0f16549a1c466bcd011a"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/checkpoint_original_observer.rs": {
+      "bytes": 9541,
+      "sha256": "e2e725d2cab280f0f855113534b1d811a3c4cd50f83e69a1b1138fa126a21e8a"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/compare_original.py": {
+      "bytes": 20822,
+      "sha256": "fcfd31210ffcfa0556a8620e2f682a5659c7b3e561617000db0123157435a94f"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/comparison-inputs.json": {
+      "bytes": 6621,
+      "sha256": "966ec7c67cdd638a772a69ec10ce26b97327a73cdc34292f0a8182e02b1948e4"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/component-fragment.json": {
+      "bytes": 1043,
+      "sha256": "a2970ec347d905674cf1fe81865132a7c0118fc93ab192befcd2762d8c317789"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/frozen-inputs.json": {
+      "bytes": 2436,
+      "sha256": "faaf6f431149254c8d8270c2cc9e3fec33aae0753ac760e9870260203716b32d"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/native-abi.json": {
+      "bytes": 919,
+      "sha256": "78cc05aff3c0e75a7c8f471c9b1c6354dfb18df099190d348d43009219dbe3be"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/observe.py": {
+      "bytes": 18233,
+      "sha256": "30fc22803044fa71696a513289a79690b982c52256455c959b6a39279f5d72e4"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/qualify.py": {
+      "bytes": 9956,
+      "sha256": "dade1e2fe54b8ecf9b0e696b88eb68dbd9b2b945a23e370889c9788e2618eb6d"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/run_original.py": {
+      "bytes": 24863,
+      "sha256": "e25216bf3d42f8666db6786a7be20f02e96f801f139eff040dcd2bcbe264a3e9"
+    },
+    "hia/platform/generation_streaming_checkpoint_v45/wire.py": {
+      "bytes": 814,
+      "sha256": "29911364d5bb7f9bde6d3819869939fdc7c0600611420df1183c4d810649ec47"
+    },
+    "hia/platform/generation_streaming_readback_v44/authoring/generate.py": {
+      "bytes": 7688,
+      "sha256": "90c4d29d6bd863d9c04a22271471aa0307cf6c596a15462349de3a8636d9c75e"
+    },
+    "hia/platform/generation_streaming_readback_v44/authoring/readback.dsl.py": {
+      "bytes": 4729,
+      "sha256": "4ec1d226b21f0a48e30bac5eaddb59765a338a99f48d2ded82275ee854f840e4"
+    },
+    "hia/platform/generation_streaming_readback_v44/build_static.py": {
+      "bytes": 8186,
+      "sha256": "809b494fe91c98f8d87274eb00400bb15c561b1ead1ff679cd41cecec257f5fa"
+    },
+    "hia/platform/generation_streaming_readback_v44/compare_original.py": {
+      "bytes": 14714,
+      "sha256": "f303f55017c05853d31c383932392d3e5a811cf900e91cb9bb0723d20a583981"
+    },
+    "hia/platform/generation_streaming_readback_v44/comparison-inputs.json": {
+      "bytes": 6703,
+      "sha256": "aed9aa4e428bcec21681fce1c9f48ee759550378d147474ba9e944dd2ac8968c"
+    },
+    "hia/platform/generation_streaming_readback_v44/component-fragment.json": {
+      "bytes": 1039,
+      "sha256": "f882acc0bc795ad2bd19817209f1c171cfc30303f84b901884c2dc3d6a225c32"
+    },
+    "hia/platform/generation_streaming_readback_v44/frozen-inputs.json": {
+      "bytes": 2434,
+      "sha256": "8fc4c7f770ac578b69956ae1e2f873d8b260a681c375c3b4aa2b7e785d5968e1"
+    },
+    "hia/platform/generation_streaming_readback_v44/native-abi.json": {
+      "bytes": 863,
+      "sha256": "c917c70319274fa262028dcc705e0911dbfc7605a531ca0c4228c90be670efcd"
+    },
+    "hia/platform/generation_streaming_readback_v44/observe.py": {
+      "bytes": 11411,
+      "sha256": "60cadce595350d6baf18663594e9bd350500406118838d1520574e005c0d60ac"
+    },
+    "hia/platform/generation_streaming_readback_v44/qualify.py": {
+      "bytes": 9914,
+      "sha256": "82705a32e74b0a5533cb5442d90f05f73f5d6333445d7fff7a93d3ace858015d"
+    },
+    "hia/platform/generation_streaming_readback_v44/readback.hepta": {
+      "bytes": 195472,
+      "sha256": "2cc0f23a0a2d3b07c2412a67ce5e0b990b384a872c574320978e5ce625802605"
+    },
+    "hia/platform/generation_streaming_readback_v44/readback_original_observer.rs": {
+      "bytes": 8521,
+      "sha256": "f17057e4d128bf152053ae408b638232b9978d87720690ac07d9dcee887bf89f"
+    },
+    "hia/platform/generation_streaming_readback_v44/run_original.py": {
+      "bytes": 23729,
+      "sha256": "971fd44de09e5c6a977afca2d1fb33a48dae8da1e67967370373bd610262429c"
+    },
+    "hia/platform/generation_streaming_readback_v44/wire.py": {
+      "bytes": 1094,
+      "sha256": "a33f219d79dcf0ab4f3a6d16539e9bb003017453539700b72371fec8a4a68e55"
+    },
+    "hia/tests/test_generation_streaming_checkpoint_v45.py": {
+      "bytes": 10518,
+      "sha256": "cc87e4482e58783adcb913fd0545026e87b5c3778bf53034480a339dbc0786e9"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/build.rs": {
+      "bytes": 3747,
+      "sha256": "8c4af15f20ef47e38a6164f35a55ca500bf1f3d8910241ab3e114b602a7e1c1b"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/build_checkpoint_v45.rs": {
+      "bytes": 1861,
+      "sha256": "a0d0f7db6f501c14f2394c80e04ccf0e5bf03c6f52ec26674d8bd2ca6fd3ad86"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/build_readback_v44.rs": {
+      "bytes": 1853,
+      "sha256": "610fdbd8c612ec128c9495aa913493411dfc6547694bfdfcd284054474b15a0c"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/src/io.rs": {
+      "bytes": 56845,
+      "sha256": "bafe732d8a919ad8ceab066d18542cd0d25d4eaf7621368abd9ef43aabe056b8"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/src/lib.rs": {
+      "bytes": 1574,
+      "sha256": "c12fce940865d5346a32014d6e3f5d91959a6d2a08cf10c3b17de7b86a05f56c"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/src/native.rs": {
+      "bytes": 17712,
+      "sha256": "f370dd19103db265a69c6bed5578b00cb9efe08af996e8460f5aa3f96eac87a4"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/src/native/checkpoint_v45.rs": {
+      "bytes": 5698,
+      "sha256": "f4a8eee97815da003ac993f222a05a8db9e45a2a1ee777b8f236e70189491038"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/src/native/readback_v44.rs": {
+      "bytes": 8005,
+      "sha256": "44b9e69e10d2e0cb28c22128d9dc2196494f4d5f25628756326a608aba14a917"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/recovery_v3.rs": {
+      "bytes": 9882,
+      "sha256": "ef3b54afdc5ff3b3c3c52939eed897674fac8c930299bdea2fda0ad08cfc630a"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3.rs": {
+      "bytes": 22402,
+      "sha256": "39205c135b7cdb956a066d78304e4958ae5c5754fff99e4ac57a34ac842f2fc5"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_readback_v44.rs": {
+      "bytes": 13092,
+      "sha256": "8b69460ea6c9275cf503b2704c95ff496929458f8a964ee3ef2ed155f715085d"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+      "bytes": 49826,
+      "sha256": "70af555fedfa8333c2699cfaef29d2769d5f568738666f75941e88ee62fea2e8"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_checkpoint_v45.rs": {
+      "bytes": 1349,
+      "sha256": "b12a4359d1918f0d5f623978e3a7cf319436fcd5fabcad5863878a0e56946aea"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_readback_v44.rs": {
+      "bytes": 2376,
+      "sha256": "ba390641faeec47910151cb13161adfdb6a24abe7d513b4381f2cf57d8ac4f2c"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/recovery_checkpoint_v3.rs": {
+      "bytes": 4121,
+      "sha256": "2346568beec8883eb5a5759faaa9e2febd8034ada29b6da505c798fffac6b73e"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests.rs": {
+      "bytes": 29914,
+      "sha256": "80b8145d59136b0979a18c34f15a12b58c6113a807ba842c78f451d45bf661ef"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_checkpoint_v45.rs": {
+      "bytes": 17357,
+      "sha256": "7b1f60db18729d24f2dc582076924f0573b64a9056b2e51a4bec2276d1bb5375"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_readback_v44.rs": {
+      "bytes": 20468,
+      "sha256": "4ec21b8066cfc0484c14e226295d2b5017014842028894698563b06648fe8dae"
+    }
+  },
+  "historical_execution_qualifies_current": false,
+  "source_controls_are_native_qualification": false,
+  "whole_chain_native": false,
+  "production_activation": false
+}

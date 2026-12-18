@@ -20,26 +20,30 @@ independently executes the full 31-context current route. Its five groups each
 execute a fresh default and their six selected contexts. The final join admits
 the exact same source and registry domains, all complete named library
 executions, original profiles, strict Clippy and retained archive/ELF readbacks.
-The group and join commands remain identical to the initial V42 workflow.
+The group and join arguments, profiles, deadlines and failure archives remain
+identical to the initial V42 workflow. Their executable paths explicitly select
+the separately versioned V45 runner and join.
 Payment selects both GP41 recording and GR43 reobservation. Settlement selects
 GS42. The scoped observation option cannot satisfy the five-group join.
 
-The V44 execution-scope extension also requires common GQ44 readback for every
-nondefault selection, without changing inputs.v8, the V42 Cargo graph, or the
-31-context topology. Its group/join reports have distinct `.v44` schemas and
-statuses. The exact-source V42 observations retain their earlier scope. The
-execution authority binds all readback carrier/producer inputs and the required
-nine M12 plus five Node tests; actual native qualification still requires every
-full library execution and independent archive/ELF readback.
+The [V45 execution scope](README-hia-current-execution-v45.md) requires common
+GQ44 readback and GC45 checkpoint for every nondefault selection. Inputs.v8,
+the V42 Cargo graph and all 31 selections remain unchanged. The new runner and
+join use distinct `.v45` schemas and statuses. The complete V44 scope, readers,
+controls and reports retain their original bytes and meaning. The V45 authority
+binds both current producer/carrier domains, nine readback plus nine checkpoint
+M12 tests, and the five existing Node tests that exercise the signed checkpoint
+owner. Qualification still requires every complete library execution and
+independent archive/ELF readback of both common objects.
 
-The current V37 and V39 adapters have the same explicit V44 extension. Their
-prior current adapter identities remain fixed in the source relation. They keep
+The current V37 and V39 adapters have the same explicit V45 extension. Their
+full earlier V44 adapters remain separate, byte-bound source files. They keep
 all original commands, selectors, deadlines, a78 reference, OpenSSL/PQ source
-domain and original comparisons; add fresh V44 producer execution and its actual
-Cargo archive; and apply the existing three corruption refusals to the GQ44 code
-in each executed ELF. Their required native additions become 36/13 M12/Node for
-V37 and 47/18 for V39. Their reports and success status are separately V44. This
-does not modify or promote the retained original V37/V39 readers or receipts.
+domain and original comparisons; execute both current common producers afresh;
+and apply the existing three corruption refusals to both common objects in each
+executed ELF. Required native additions are 45/13 M12/Node for V37 and 56/18 for
+V39. Their reports and success status are separately V45. No retained original
+or V44 report can satisfy this new scope.
 
 Both current workflows trigger on every push to the existing development
 branch. This covers the union of all former path filters, including changes
@@ -117,8 +121,9 @@ a `trnm.generation-witness-owned-transport-current-public-ci.v3` report. The job
 depends on the shared source gate and captures the routing interval itself.
 
 The first 26 historical rows remain byte bound. The original 24 current native
-job bodies are retained with one explicit later Worker driver-path adaptation;
-its exact earlier source is preserved and independently checked. The extra Witness job is retained even though another original V25
+job bodies are retained with explicit Worker, Release and V45 adapter entry-path
+adaptations. Each complete prior implementation remains preserved and checked.
+The extra Witness job is retained even though another original V25
 profile already covers the same native owner family. Neither historical V2 nor
 current V3 execution qualifies the independent 31-context consumer composition.
 
@@ -198,9 +203,10 @@ Neither result implies the other. The original repository, Markdown, registry,
 Clippy and native gates remain mandatory and may refuse an incomplete checkout.
 
 The initial V42 workflow is also retained as a byte-exact migration baseline.
-It is used to check that broadening automatic triggers and adding source-interval
-guards did not alter any consumer command, group, join or failure archive. It
-is not a historical native qualification result.
+It checks the full consumer commands, groups, join and failure archives after
+reversing only the declared V45 runner/join entry paths and adding the explicit
+source-interval guards and automatic trigger coverage. It is not a historical
+native qualification result.
 
 ## Public Release V5 collision and separate current V6
 

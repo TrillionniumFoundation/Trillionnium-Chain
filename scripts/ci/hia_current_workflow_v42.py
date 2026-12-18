@@ -29,7 +29,7 @@ SCHEMA = "trnm.hia-current-workflow-source-coverage.v42"
 CONTROL_FILES = (
     "test_hia_workflow_source_scope_v42.py",
     "test_hia_current_profiles_v42.py",
-    "test_hia_current_execution_scope_v44.py",
+    "test_hia_current_execution_scope_v45.py",
     "test_generation_witness_owned_transport_current_v3.py",
     "test_hia_worker_current_graph_v42.py",
     "test_worker_current_graph_v12.py",
@@ -256,10 +256,10 @@ def reviewed_catalog(root=ROOT):
             and set(observed["profiles"]) == {profile for _, _, profile in OBLIGATIONS},
             "Every retained profile needs an explicit current replacement")
     require(observed["profiles"]["current-consumers-v42"] == {
-        "current_driver": "scripts/ci/run_generation_current_consumers_v42.py",
+        "current_driver": "scripts/ci/run_generation_current_consumers_v45.py",
         "current_workflow": CONSUMER_WORKFLOW,
-        "scope": "31-current-complete-original-profile-library-contexts-five-selected-coordinators-and-common-readback-v44",
-        "execution_scope": "scripts/ci/hia_current_execution_scope_v44.json"},
+        "scope": "31-current-complete-original-profile-library-contexts-five-selected-coordinators-and-common-readback-checkpoint-v45",
+        "execution_scope": "scripts/ci/hia_current_execution_scope_v45.json"},
         "A scoped or older consumer route cannot replace complete current coverage")
     for name, profile in observed["profiles"].items():
         if name != "current-consumers-v42":
@@ -467,6 +467,14 @@ def current_consumers(root=ROOT):
     require(source.identity(raw) == CONSUMER_ARCHIVE_IDENTITY,
             "The original complete V42 consumer workflow source changed")
     text = raw.decode()
+    # V45 adds one common checkpoint to every selected context. The complete
+    # original group and join command arguments, profiles and deadlines remain.
+    for old, new in (("scripts/ci/run_generation_current_consumers_v42.py",
+                      "scripts/ci/run_generation_current_consumers_v45.py"),
+                     ("scripts/ci/join_generation_current_consumers_v42.py",
+                      "scripts/ci/join_generation_current_consumers_v45.py")):
+        text = replace_once(text, "python3 -B " + old, "python3 -B " + new,
+                            "The complete consumer execution entry changed")
     # Run the complete route on every current-branch push, including all of the
     # paths that formerly triggered the 29 separate workflows.
     event = re.search(r"(?ms)^on:\n.*?(?=^[A-Za-z_])", text)

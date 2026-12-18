@@ -118,7 +118,7 @@ jobs:
       - name: Execute the exact complete library group with every selected object
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_generation_current_consumers_v42.py \
+          python3 -B scripts/ci/run_generation_current_consumers_v45.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/current" --group "$CONTEXT_GROUP"
       - name: Recheck explicit current and historical source coverage
@@ -220,7 +220,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$EXECUTION_GROUPS_RESULT" = success
-          python3 -B scripts/ci/join_generation_current_consumers_v42.py \
+          python3 -B scripts/ci/join_generation_current_consumers_v45.py \
             --part-a "$GITHUB_WORKSPACE/current-groups/gc42-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-a.tar.gz" \
             --part-b "$GITHUB_WORKSPACE/current-groups/gc42-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-b.tar.gz" \
             --part-c "$GITHUB_WORKSPACE/current-groups/gc42-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-c.tar.gz" \
