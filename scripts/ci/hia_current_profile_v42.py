@@ -21,6 +21,12 @@ RELATIONS = "scripts/ci/hia_current_profile_adapters_v42.json"
 HELPER = "scripts/ci/hia_current_profile_v42.py"
 INPUT_SCHEMA = "trnm.hia-public-exact-ci-inputs.v8"
 GRAPH_SCHEMA = "trnm.generation-settlement-producer-graph.v42"
+V44_BASE_DRIVERS = {
+    "generation-checked-bulk-consumer-v37": {"bytes": 61547,
+        "sha256": "b60916051933c48f428e74320936ab1054da39dac8d05700dbecc6f0d2e52455"},
+    "generation-verify-consumer-v39": {"bytes": 64768,
+        "sha256": "0f5653bbe364016813a470659bbd510131702f964b8c1a45793316749b866e9d"},
+}
 COMMON_SOURCES = (HELPER, CATALOG, RELATIONS,
     "scripts/ci/hia_exact_ci_inputs_v42.py", "scripts/ci/hia_exact_ci_graph_v42.py",
     "scripts/ci/hia_current_graph_compat_v42.py",
@@ -106,6 +112,14 @@ def source_relation(profile, root=ROOT):
             and relation["current_schema"] == spec["current_schema"]
             and spec.get("require_original_native_profile_and_commands") is True,
             "Current profile source map and relation disagree")
+    if profile in V44_BASE_DRIVERS:
+        execution_base(profile, regular(root, relation["retained_driver"])[0], relation)
+        require(spec.get("execution_scope") == "scripts/ci/hia_current_execution_scope_v44.json"
+                and relation["current_schema"].endswith(".v44")
+                and {"scripts/ci/hia_current_execution_scope_v44.py", spec["execution_scope"],
+                     "scripts/ci/test_hia_current_execution_scope_v44.py"}
+                    <= set(spec.get("extra_source_files", ())),
+                "Common V44 execution lacks its explicit current source scope")
     expected = transform(regular(root, relation["retained_driver"])[0], relation)
     require(regular(root, relation["current_driver"])[0] == expected,
             "The actual current driver changes more than its declared source admission")
@@ -122,6 +136,22 @@ def source_relation(profile, root=ROOT):
                 and regular(root, name)[0] == transform(regular(root, component["retained_driver"])[0], component),
                 "A new internal component changes more than its explicit source-domain relation")
     return relation
+
+
+def execution_base(profile, retained, relation):
+    """Reproduce the exact prior current adapter before the reviewed V44 additions."""
+    require(profile in V44_BASE_DRIVERS, "Unknown V44 current adapter extension")
+    extension = relation.get("v44_execution_extension")
+    require(type(extension) is dict and set(extension) == {
+                "base_current_identity", "base_edit_count", "source_scope"}
+            and extension["base_current_identity"] == V44_BASE_DRIVERS[profile]
+            and type(extension["base_edit_count"]) is int
+            and 0 < extension["base_edit_count"] < len(relation["edits"])
+            and extension["source_scope"] == "scripts/ci/hia_current_execution_scope_v44.json",
+            "V44 extension must preserve its exact prior current adapter")
+    return transform(retained, {**relation,
+        "edits": relation["edits"][:extension["base_edit_count"]],
+        "current_identity": V44_BASE_DRIVERS[profile]})
 
 
 def tracked(root, expected_head, name):

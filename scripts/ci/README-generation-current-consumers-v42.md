@@ -1,9 +1,17 @@
-# Current generation consumers: V42 and inputs.v8
+# Current generation consumers: V44 execution on V42 and inputs.v8
 
 This route admits the actual current Cargo source with four independent optional
 features: verify, dispatch, payment and settlement. It uses its own V42 graph
 authority and inputs.v8 namespace. Earlier input readers, graph authorities and
 qualification receipts retain their original meanings and bytes.
+
+The current execution contract is separately named V44. The exact inputs.v8
+reader, V42 Cargo graph, four feature axes and all 31 selections remain unchanged.
+[hia_current_execution_scope_v44.json](hia_current_execution_scope_v44.json) binds
+the readback producer and carrier, the unchanged Cargo authorities, and the exact
+nine M12 plus five Node common tests. Source admission checks these actual bytes
+inside the complete before/after source interval. A source declaration is not
+an execution receipt.
 
 The route is implemented; a source-control or metadata PASS does not establish
 that the complete native consumer qualification has run. The full qualification
@@ -24,6 +32,7 @@ object and V43 reobservation object. Reobservation has no separate Cargo feature
 | payment | V41 payment recording | `trnm_g41_payment_step` |
 | payment | V43 payment reobservation | `trnm_g43_reobserve_step` |
 | settlement | V42 settlement preparation | `trnm_g42_settlement_step` |
+| every nondefault selection | V44 common readback | `trnm_g44_readback_step` |
 
 Every native context also requires the retained prepare, local-mutation and
 checked-fold entries. The default context must contain none of these native
@@ -32,6 +41,15 @@ back from its actual emitted archive and both executed M12 and Node ELF images.
 Producer-source keys are component-relative; consumer-source keys are repository-
 relative. The reader checks both against captured actual source, without accepting
 absolute paths or directory traversal.
+
+V44 belongs to the existing checked-bulk-fold dependency. It adds no Cargo feature
+or selection. Every native context requires its nine M12 and five Node tests once;
+the default context must register none of them. Fresh Direct and Selfhost V44
+producer qualification requires 60 cases each and equal actual native-call
+observations. Actual Cargo raw objects, normalized objects and archives must match
+that fresh execution and independent normalization. The final join repeats the
+archive-member and both executed ELF text/relocation readbacks for GQ44 as it does
+for each selected coordinator.
 
 The hosted workflow divides the work into five groups. Each group executes its
 own fresh default; therefore there are 35 library contexts in five jobs and 31
@@ -80,15 +98,16 @@ python3 -B scripts/ci/run_generation_current_consumers_v42.py \
 ```
 
 `--context selfhost-payment` executes a fresh default followed by the complete
-Selfhost payment M12 and Node libraries, strict Clippy and the V41 plus V43 object
+Selfhost payment M12 and Node libraries, strict Clippy and the V41, V43 and common V44 object
 readbacks. It also runs the source/metadata controls and fresh standalone producer
 checks used by the route. `--context current-default` runs the default libraries
 only, with the same admission and interval requirements. Both selections use the
 same complete-library implementation as full groups; neither filters test names.
 
 A successful scoped observation has status
-`CURRENT_V42_SELECTED_CONTEXT_OBSERVATION_PASS_NOT_FULL_QUALIFICATION` and group
-`context-observation`. Its two complete-qualification flags remain false. It
+`CURRENT_V44_SELECTED_CONTEXT_WITH_COMMON_READBACK_PASS_NOT_FULL_QUALIFICATION` and group
+`context-observation`. Its complete-library, four-feature-composition and common
+V44 qualification flags remain false. It
 cannot be submitted to the final group join, even if a summary status is relabelled.
 `--context` and `--group` are mutually exclusive. Use a new output directory for
 every attempt and preserve any earlier failed observation.
@@ -98,6 +117,14 @@ For the hosted split, use the exact workflow
 `.github/workflows/generation-current-consumers-v42.yml`; it supplies the required
 group, immutable source head, workflow run/attempt and short evidence-root binding.
 The final join requires all five archives from that exact workflow attempt.
+
+New group reports use `trnm.generation-current-consumers-public-ci.v44`; the final
+join uses `trnm.generation-current-consumers-joined.v44`. Their status names contain
+`CURRENT_V44`. An earlier V42 report, a relabelled status, an absent common object,
+or a missing execution-scope capture cannot satisfy this admission. The CLI paths
+and workflow artifact names retain V42 because they still select that unchanged
+Cargo authority. Earlier exact-source observations remain historical evidence of
+their own source and scope.
 
 ## Retained evidence and final admission
 
@@ -125,10 +152,12 @@ socket bind/connect/accept round trip with the original Rust suffix budget.
 
 The 26 exact workflow copies under
 `.github/workflow-history/exact-source-v1/` preserve reviewed historical bytes.
-Adding those archives does not change the active historical workflows or make
-their frozen graph authorities compatible with newer Cargo manifests. Their
-existing automatic-trigger refusal remains a real routing blocker pending a
-separate, explicit historical/current source-scope migration.
+Their active paths are explicit manual wrappers that execute genuine fixed
+historical sources. The separate
+[current profile workflow](../../.github/workflows/hia-current-profiles-v42.yml)
+retains every original native obligation on the actual current source; the
+[source-scope catalog](README-hia-current-source-routing-v42.md) records the full
+historical/current mapping. Archived execution does not qualify current source.
 
 This route does not replace the separate historical original-Rust comparisons,
 OpenSSL/PQ provider profile, a78 and local/public/provider obligations, complete

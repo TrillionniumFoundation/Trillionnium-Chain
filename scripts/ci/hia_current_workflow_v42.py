@@ -29,6 +29,7 @@ SCHEMA = "trnm.hia-current-workflow-source-coverage.v42"
 CONTROL_FILES = (
     "test_hia_workflow_source_scope_v42.py",
     "test_hia_current_profiles_v42.py",
+    "test_hia_current_execution_scope_v44.py",
     "test_hia_worker_current_graph_v42.py",
     "test_hia_release_unsigned_current_v5.py",
     "test_hia_original_observer_inputs_current_v42.py",
@@ -228,7 +229,8 @@ def reviewed_catalog(root=ROOT):
     require(observed["profiles"]["current-consumers-v42"] == {
         "current_driver": "scripts/ci/run_generation_current_consumers_v42.py",
         "current_workflow": CONSUMER_WORKFLOW,
-        "scope": "31-current-complete-original-profile-library-contexts-and-five-coordinators"},
+        "scope": "31-current-complete-original-profile-library-contexts-five-selected-coordinators-and-common-readback-v44",
+        "execution_scope": "scripts/ci/hia_current_execution_scope_v44.json"},
         "A scoped or older consumer route cannot replace complete current coverage")
     for name, profile in observed["profiles"].items():
         if name != "current-consumers-v42":

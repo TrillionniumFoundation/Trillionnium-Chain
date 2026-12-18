@@ -24,6 +24,23 @@ The group and join commands remain identical to the initial V42 workflow.
 Payment selects both GP41 recording and GR43 reobservation. Settlement selects
 GS42. The scoped observation option cannot satisfy the five-group join.
 
+The V44 execution-scope extension also requires common GQ44 readback for every
+nondefault selection, without changing inputs.v8, the V42 Cargo graph, or the
+31-context topology. Its group/join reports have distinct `.v44` schemas and
+statuses. The exact-source V42 observations retain their earlier scope. The
+execution authority binds all readback carrier/producer inputs and the required
+nine M12 plus five Node tests; actual native qualification still requires every
+full library execution and independent archive/ELF readback.
+
+The current V37 and V39 adapters have the same explicit V44 extension. Their
+prior current adapter identities remain fixed in the source relation. They keep
+all original commands, selectors, deadlines, a78 reference, OpenSSL/PQ source
+domain and original comparisons; add fresh V44 producer execution and its actual
+Cargo archive; and apply the existing three corruption refusals to the GQ44 code
+in each executed ELF. Their required native additions become 36/13 M12/Node for
+V37 and 47/18 for V39. Their reports and success status are separately V44. This
+does not modify or promote the retained original V37/V39 readers or receipts.
+
 Both current workflows trigger on every push to the existing development
 branch. This covers the union of all former path filters, including changes
 that affect only a retained profile adapter. Manual dispatch remains available.

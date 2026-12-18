@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Join this workflow attempt's V42 groups using retained raw execution evidence.
+"""Join V44 execution-scope groups on the unchanged V42 Cargo graph.
 
 Archives remain immutable. A streaming pass checks every member against its
 inventory. A second reads each retained ELF and replays every selected native
@@ -30,10 +30,12 @@ import run_generation_current_consumers_v42 as runner
 inputs, exact, ROOT = runner.inputs, runner.exact, runner.ROOT
 GROUP_KEYS = runner.GROUP_KEYS
 FALSE_FLAGS = ("current_complete_active_libraries_qualified",
-    "current_verify_dispatch_payment_settlement_composition_qualified", "historical_v39_qualification_reused",
+    "current_verify_dispatch_payment_settlement_composition_qualified", "current_v44_common_readback_qualified",
+    "historical_v39_qualification_reused",
     "historical_original_full_libraries_compared", "historical_original_verify59_compared",
     "historical_original_payment40_compared", "historical_original_settlement80_compared",
-    "historical_original_reobserve64_compared", "historical_pq_profile_qualified",
+    "historical_original_reobserve64_compared", "historical_original_readback60_compared",
+    "historical_pq_profile_qualified",
     "all_retained_native_objects_requalified", "ignored_tests_qualified", "whole_chain_native",
     "production_activation")
 
@@ -159,7 +161,7 @@ class ArchiveEvidence:
 
 def admit_group(report, group, expected_head, stem):
     inputs.require(type(report) is dict and group in GROUP_KEYS
-                   and report.get("schema") == "trnm.generation-current-consumers-public-ci.v42"
+                   and report.get("schema") == runner.REPORT_SCHEMA
                    and report.get("status") == runner.GROUP_SUCCESS
                    and report.get("expected_head") == expected_head and report.get("group") == group
                    and "context_selection" in report and report["context_selection"] is None
@@ -168,6 +170,7 @@ def admit_group(report, group, expected_head, stem):
                    and report.get("source_and_registry_intervals_unchanged") is True
                    and all(report.get(name) is False for name in FALSE_FLAGS),
                    "Partial, failed, relabelled or overclaimed current group")
+    runner.execution_scope.admit(report.get("execution_scope"))
     exact(report["requested_contexts"], [name for name, _, _ in runner.contexts_for_group(group)],
           "Requested group roster is incomplete")
     runner.complete_context_group(report["contexts"], group)
@@ -359,6 +362,11 @@ def validate_group(evidence, group, head, run_id, attempt, current_source, graph
     source = evidence.json("current/source-before.json")
     exact(source_domain(source, head, root), current_source,
           "Group source bytes or Git bindings differ from this triggering checkout")
+    actual_scope = runner.execution_scope.capture(source)
+    exact(report["execution_scope"], actual_scope, "Group common execution scope differs from triggering source")
+    for phase in ("before", "after"):
+        exact(evidence.json("current/execution-scope-" + phase + ".json"), actual_scope,
+              "V44 execution scope changed across the actual group")
     prepared = evidence.json("inputs/inputs.json")
     admit_prepared(prepared, head, root, graph)
     exact(evidence.files["inputs/inputs.json"], report["producer_inputs"]["receipt"], "Prepared receipt differs")
@@ -576,14 +584,15 @@ def finish_intervals(result, expected_head, output, before, evidence, python_bef
         result.update(status="FAIL", interval_failure=repr(error),
                       source_and_registry_intervals_unchanged=False,
                       current_complete_active_libraries_qualified=False,
-                      current_verify_dispatch_payment_settlement_composition_qualified=False)
+                      current_verify_dispatch_payment_settlement_composition_qualified=False,
+                      current_v44_common_readback_qualified=False)
 
 
 def qualify(group_archives, expected_head, run_id, attempt, output):
     output = Path(output).resolve()
     inputs.require(not output.exists() and not output.is_relative_to(ROOT), "Use fresh external join evidence")
     output.mkdir(parents=True)
-    result = {"schema": "trnm.generation-current-consumers-joined.v42", "status": "FAIL",
+    result = {"schema": runner.execution_scope.JOIN_SCHEMA, "status": "FAIL",
               "expected_head": expected_head, "run_id": run_id, "run_attempt": attempt,
               **{name: False for name in FALSE_FLAGS}, "raw_named_results_replayed": False,
               "all_selected_archive_and_elf_readbacks_replayed": False,
@@ -595,6 +604,7 @@ def qualify(group_archives, expected_head, run_id, attempt, output):
                        and re.fullmatch(r"[1-9][0-9]*", attempt) is not None, "Invalid workflow attempt identity")
         before = inputs.source_snapshot(ROOT, expected_head)
         inputs.save(output / "source-before.json", before)
+        result["execution_scope"] = runner.execution_scope.capture(before)
         python = Path(sys.executable).resolve(strict=True)
         python_before = {"path": str(python), **runner.ordinary(python)}
         result["join_python"] = python_before
@@ -618,6 +628,7 @@ def qualify(group_archives, expected_head, run_id, attempt, output):
                       actual_context_executions=sum(len(runner.contexts_for_group(group)) for group in GROUP_KEYS),
                       current_complete_active_libraries_qualified=True,
                       current_verify_dispatch_payment_settlement_composition_qualified=True,
+                      current_v44_common_readback_qualified=True,
                       raw_named_results_replayed=True, all_selected_archive_and_elf_readbacks_replayed=True,
                       contexts=contexts, archives={key: {"path": str(value.path), **value.identity}
                                                    for key, value in evidence.items()})

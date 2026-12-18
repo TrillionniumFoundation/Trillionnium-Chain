@@ -42,6 +42,7 @@ jobs:
           set -euo pipefail
           python3 -B scripts/ci/test_hia_workflow_source_scope_v42.py -v > "$EVIDENCE/test_hia_workflow_source_scope_v42.stdout.raw" 2> "$EVIDENCE/test_hia_workflow_source_scope_v42.stderr.raw"
           python3 -B scripts/ci/test_hia_current_profiles_v42.py -v > "$EVIDENCE/test_hia_current_profiles_v42.stdout.raw" 2> "$EVIDENCE/test_hia_current_profiles_v42.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_execution_scope_v44.py -v > "$EVIDENCE/test_hia_current_execution_scope_v44.stdout.raw" 2> "$EVIDENCE/test_hia_current_execution_scope_v44.stderr.raw"
           python3 -B scripts/ci/test_hia_worker_current_graph_v42.py -v > "$EVIDENCE/test_hia_worker_current_graph_v42.stdout.raw" 2> "$EVIDENCE/test_hia_worker_current_graph_v42.stderr.raw"
           python3 -B scripts/ci/test_hia_release_unsigned_current_v5.py -v > "$EVIDENCE/test_hia_release_unsigned_current_v5.stdout.raw" 2> "$EVIDENCE/test_hia_release_unsigned_current_v5.stderr.raw"
           python3 -B scripts/ci/test_hia_original_observer_inputs_current_v42.py -v > "$EVIDENCE/test_hia_original_observer_inputs_current_v42.stdout.raw" 2> "$EVIDENCE/test_hia_original_observer_inputs_current_v42.stderr.raw"

@@ -1,0 +1,194 @@
+{
+  "schema": "trnm.generation-current-execution-authority.v44",
+  "scope": "four-existing-feature-axes-with-common-readback-v44",
+  "cargo_input_schema": "trnm.hia-public-exact-ci-inputs.v8",
+  "cargo_graph_schema": "trnm.generation-settlement-producer-graph.v42",
+  "feature_axes": [
+    "verify",
+    "dispatch",
+    "payment",
+    "settlement"
+  ],
+  "unique_contexts": 31,
+  "common_component": "readback",
+  "component": {
+    "feature": "hia-generation-checked-bulk-fold-native",
+    "entry": "trnm_g44_readback_step",
+    "profile": "hia/platform/generation_streaming_readback_v44",
+    "directory": "readback-v44",
+    "receipt": "v44-native-build.json",
+    "archive": "libtrnm_generation_readback_v44.a",
+    "schema": "trnm.hia.generation-streaming-readback-static.v44",
+    "qualification_schema": "trnm.generation-streaming-readback-qualification.v44",
+    "qualification_status": "ACTUAL_NATIVE_READBACK_AND_MACHINE_READBACK_PASS",
+    "cases": 60
+  },
+  "required_common_tests": {
+    "m12": {
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_readback_v44.rs",
+      "selector": "native_generation_budget_v2::tests::native_readback_v44::",
+      "names": [
+        "native_generation_budget_v2::tests::native_readback_v44::native_v44_absent_zero_and_overrun_measurements_keep_original_charge_and_cancellation",
+        "native_generation_budget_v2::tests::native_readback_v44::native_v44_all_six_history_prefixes_keep_all_nine_original_public_fields",
+        "native_generation_budget_v2::tests::native_readback_v44::native_v44_complete_public_read_crosses_the_first_record_bank",
+        "native_generation_budget_v2::tests::native_readback_v44::native_v44_effective_recovery_fence_precedes_unknown_record_and_never_advances",
+        "native_generation_budget_v2::tests::native_readback_v44::native_v44_nested_read_failure_preserves_the_callers_live_transaction",
+        "native_generation_budget_v2::tests::native_readback_v44::native_v44_physical_read_refusals_keep_original_errors_before_record_lookup",
+        "native_generation_budget_v2::tests::native_readback_v44::native_v44_real_write_fence_has_priority_without_a_read_checkpoint_update",
+        "native_generation_budget_v2::tests::native_readback_v44::native_v44_shared_read_has_one_commit_and_no_write_or_rollback_attempt",
+        "native_generation_budget_v2::tests::native_readback_v44::native_v44_utf8_jobs_and_maximum_binary_settlement_retain_exact_public_bytes"
+      ]
+    },
+    "node": {
+      "path": "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_readback_v44.rs",
+      "selector": "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::",
+      "names": [
+        "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_cancelled_terminal_failure_keeps_full_charge_and_all_optional_fields",
+        "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_changed_sqlite_head_after_signed_read_refuses_before_unknown_record_lookup",
+        "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_lost_payment_ack_preserves_nine_fields_until_signed_cold_recovery",
+        "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_signed_payment_history_keeps_all_nine_fields_across_reorg_and_cold_readback",
+        "store::async_w1_generation_v2::tests::recovery_v3::native_readback_v44::native_v44_unknown_record_and_unavailable_witness_preserve_history_without_clearing_quarantine"
+      ]
+    }
+  },
+  "cargo_authority_sha256": {
+    "scripts/ci/hia_exact_ci_inputs_v42.py": {
+      "bytes": 27909,
+      "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
+    },
+    "scripts/ci/hia_exact_ci_graph_v42.py": {
+      "bytes": 15217,
+      "sha256": "0580067ab340239309ea42b10cf0cb8433bdce6c7f79280c79223b532213396c"
+    },
+    "scripts/ci/hia_current_graph_compat_v42.py": {
+      "bytes": 7850,
+      "sha256": "3b7aebeb98de480e597f50384fda266171392a0e30ce5a4e8b6ec207492e6584"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2325,
+      "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42586,
+      "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml": {
+      "bytes": 827,
+      "sha256": "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"
+    },
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml": {
+      "bytes": 1692,
+      "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 3777,
+      "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"
+    }
+  },
+  "source_sha256": {
+    "hia/platform/generation_streaming_readback_v44/authoring/generate.py": {
+      "bytes": 7688,
+      "sha256": "90c4d29d6bd863d9c04a22271471aa0307cf6c596a15462349de3a8636d9c75e"
+    },
+    "hia/platform/generation_streaming_readback_v44/authoring/readback.dsl.py": {
+      "bytes": 4729,
+      "sha256": "4ec1d226b21f0a48e30bac5eaddb59765a338a99f48d2ded82275ee854f840e4"
+    },
+    "hia/platform/generation_streaming_readback_v44/build_static.py": {
+      "bytes": 8186,
+      "sha256": "809b494fe91c98f8d87274eb00400bb15c561b1ead1ff679cd41cecec257f5fa"
+    },
+    "hia/platform/generation_streaming_readback_v44/compare_original.py": {
+      "bytes": 14714,
+      "sha256": "f303f55017c05853d31c383932392d3e5a811cf900e91cb9bb0723d20a583981"
+    },
+    "hia/platform/generation_streaming_readback_v44/comparison-inputs.json": {
+      "bytes": 6703,
+      "sha256": "aed9aa4e428bcec21681fce1c9f48ee759550378d147474ba9e944dd2ac8968c"
+    },
+    "hia/platform/generation_streaming_readback_v44/component-fragment.json": {
+      "bytes": 1039,
+      "sha256": "f882acc0bc795ad2bd19817209f1c171cfc30303f84b901884c2dc3d6a225c32"
+    },
+    "hia/platform/generation_streaming_readback_v44/frozen-inputs.json": {
+      "bytes": 2434,
+      "sha256": "8fc4c7f770ac578b69956ae1e2f873d8b260a681c375c3b4aa2b7e785d5968e1"
+    },
+    "hia/platform/generation_streaming_readback_v44/native-abi.json": {
+      "bytes": 863,
+      "sha256": "c917c70319274fa262028dcc705e0911dbfc7605a531ca0c4228c90be670efcd"
+    },
+    "hia/platform/generation_streaming_readback_v44/observe.py": {
+      "bytes": 11411,
+      "sha256": "60cadce595350d6baf18663594e9bd350500406118838d1520574e005c0d60ac"
+    },
+    "hia/platform/generation_streaming_readback_v44/qualify.py": {
+      "bytes": 9914,
+      "sha256": "82705a32e74b0a5533cb5442d90f05f73f5d6333445d7fff7a93d3ace858015d"
+    },
+    "hia/platform/generation_streaming_readback_v44/readback.hepta": {
+      "bytes": 195472,
+      "sha256": "2cc0f23a0a2d3b07c2412a67ce5e0b990b384a872c574320978e5ce625802605"
+    },
+    "hia/platform/generation_streaming_readback_v44/run_original.py": {
+      "bytes": 23729,
+      "sha256": "971fd44de09e5c6a977afca2d1fb33a48dae8da1e67967370373bd610262429c"
+    },
+    "hia/platform/generation_streaming_readback_v44/wire.py": {
+      "bytes": 1094,
+      "sha256": "a33f219d79dcf0ab4f3a6d16539e9bb003017453539700b72371fec8a4a68e55"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/build.rs": {
+      "bytes": 3593,
+      "sha256": "0ab043cfeb75a4a86489c0b6bd5f5d97bf3f3b899b8a9ebb51454d8f3a27e136"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/build_readback_v44.rs": {
+      "bytes": 1853,
+      "sha256": "610fdbd8c612ec128c9495aa913493411dfc6547694bfdfcd284054474b15a0c"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/src/io.rs": {
+      "bytes": 56845,
+      "sha256": "bafe732d8a919ad8ceab066d18542cd0d25d4eaf7621368abd9ef43aabe056b8"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/src/lib.rs": {
+      "bytes": 1417,
+      "sha256": "8347b6a21f9098be5a93a23a35ff97412fa3f287637fab111312a5418df9742d"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/src/native.rs": {
+      "bytes": 17650,
+      "sha256": "200a7798c8f20d4c74718e03019a170877c9edb2492aab40fc73cfbcad05df55"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/src/native/readback_v44.rs": {
+      "bytes": 8005,
+      "sha256": "44b9e69e10d2e0cb28c22128d9dc2196494f4d5f25628756326a608aba14a917"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+      "bytes": 49739,
+      "sha256": "299f6f1aa9953b4d1196c6793f4c6d0dc33c5f96a0ba99357bf91097c1dfbaac"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_readback_v44.rs": {
+      "bytes": 2376,
+      "sha256": "ba390641faeec47910151cb13161adfdb6a24abe7d513b4381f2cf57d8ac4f2c"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests.rs": {
+      "bytes": 29826,
+      "sha256": "fff057eb223d414366da1481923e3d48fbfe8de30ee5262070399345d064d95a"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_readback_v44.rs": {
+      "bytes": 20468,
+      "sha256": "4ec21b8066cfc0484c14e226295d2b5017014842028894698563b06648fe8dae"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3.rs": {
+      "bytes": 22402,
+      "sha256": "39205c135b7cdb956a066d78304e4958ae5c5754fff99e4ac57a34ac842f2fc5"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_readback_v44.rs": {
+      "bytes": 13092,
+      "sha256": "8b69460ea6c9275cf503b2704c95ff496929458f8a964ee3ef2ed155f715085d"
+    }
+  },
+  "historical_execution_qualifies_current": false,
+  "source_controls_are_native_qualification": false,
+  "whole_chain_native": false,
+  "production_activation": false
+}
