@@ -899,7 +899,7 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 -m unittest discover -s formal/pon-nakamoto-v1/experiments -p 'test_architecture_compare.py' -v
     python3 scripts/ci/pq_chain_claim_guard.py
     python3 scripts/ci/check_repository.py
-    python3 scripts/refresh_distributed_source_inventory.py --check
+    bash scripts/ci/check_distributed_source_carrier_v3.sh
     python3 scripts/ci/test_repository.py
     python3 scripts/ci/test_invariants_registry.py
     python3 scripts/ci/test_responsibility_evidence.py

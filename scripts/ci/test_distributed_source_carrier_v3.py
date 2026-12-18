@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -292,6 +293,34 @@ class SourceBindingTests(unittest.TestCase):
     def test_real_legacy_script_keeps_its_original_frozen_identity(self):
         self.assertEqual(CARRIER.identity((ROOT / CARRIER.LEGACY).read_bytes())["sha256"],
                          CARRIER.LEGACY_SHA256)
+
+    def test_failed_command_retains_original_exit_status_and_both_streams(self):
+        command = [sys.executable, "-I", "-S", "-c",
+                   "import sys; print('original stdout'); print('original stderr',file=sys.stderr); sys.exit(7)"]
+        with self.assertRaisesRegex(ValueError, "original output is retained"):
+            CARRIER.run_command(command, self.root, self.root, "failed")
+        result = CARRIER.decode((self.root / "failed.json").read_bytes())
+        self.assertEqual(result["returncode"], 7)
+        self.assertEqual((self.root / "failed.stdout").read_bytes(), b"original stdout\n")
+        self.assertEqual((self.root / "failed.stderr").read_bytes(), b"original stderr\n")
+
+    def test_timed_out_command_retains_partial_raw_output_as_failure(self):
+        command = [sys.executable, "-I", "-S", "-u", "-c",
+                   "import time; print('before timeout',flush=True); time.sleep(2)"]
+        with self.assertRaisesRegex(ValueError, "original output is retained"):
+            CARRIER.run_command(command, self.root, self.root, "timed-out", timeout=0.2)
+        result = CARRIER.decode((self.root / "timed-out.json").read_bytes())
+        self.assertIsNone(result["returncode"])
+        self.assertTrue(result["timed_out"])
+        self.assertEqual((self.root / "timed-out.stdout").read_bytes(), b"before timeout\n")
+
+    def test_ci_admission_refuses_the_wrong_head_before_tool_install_or_checkout(self):
+        environment = dict(os.environ, TRNM_EXPECTED_SOURCE_SHA="0" * 40,
+                           RUNNER_TEMP=str(self.root), TRNM_CI_RECEIPT_DIR=str(self.root))
+        result = subprocess.run(["bash", ROOT / "scripts/ci/check_distributed_source_carrier_v3.sh"],
+                                env=environment, capture_output=True, timeout=30)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.root / "source-carrier-v3").exists())
 
 
 if __name__ == "__main__":

@@ -1715,7 +1715,7 @@
     "scripts/ci/chain_system_security.py": "26c17514e862c74d4a40e69b524649c080940505",
     "scripts/ci/check_cell_content_graph_vectors_v3.py": "195ed4e18fb8995bd73eb01098b6a15229e51dbd",
     "scripts/ci/check_cell_current_api_readback.py": "63ee03b89b6eda6e331879444e06ed77dc2d3a63",
-    "scripts/ci/check_ci_contract.py": "5282eba5c95d422fce22d1ca185853d04b76dd23",
+    "scripts/ci/check_ci_contract.py": "cdfa802cf74c4437a01e8bab1778ae858770e67c",
     "scripts/ci/check_collected_unit_empty_v1.py": "e21e8b05889d9264d022656e13097d512841c79c",
     "scripts/ci/check_consensus_roster.py": "5c60d9835ead82e7b095415e2dddb6e8936a78b1",
     "scripts/ci/check_content_commitment_vectors.py": "6723f6fe073c0413921561c2ad1b8c8e2578349f",
@@ -1727,7 +1727,7 @@
     "scripts/ci/check_public_readiness_evidence.py": "bf35f8a1ca128b1e6d4cf315f37d0be02405110f",
     "scripts/ci/check_sqlite_build_requalification.py": "568f4b9a00235a69f48d63a517a0fb2910fe9653",
     "scripts/ci/check_w1_native_roster.py": "3dbbb1cd5475ef2f776848882eb069ea488d89d2",
-    "scripts/ci/ci_job.sh": "2c66211a6e537abf4c75372bd21fddb1f57dac2a",
+    "scripts/ci/ci_job.sh": "a904b77942c3f4707e954fdfe8d5d2308ce28180",
     "scripts/ci/ci_observation.py": "9ee54850767a1fce3848483660860dd8d976c777",
     "scripts/ci/collect_pinned_codeql_metadata_v1.py": "bd4b98f504ad756d09b2176367cec691bb5e2091",
     "scripts/ci/fixtures/collected-unit-empty-v1/original-b23c0ef8/.github/workflows/pon-history-epoch-v1-native.yml": "4407770349745a3e1d3cc0ad0a1fd0e63fc12ca4",
@@ -2778,7 +2778,7 @@
     "trillionnium/crates/trnm-worker-agent/src/audit.rs": "7d31d1fcd37df1480ca973f23e7110702a0c4770",
     "trillionnium/crates/trnm-worker-agent/src/audit/artifact.rs": "f021a33e2969305241099998f703172d29b15251",
     "trillionnium/crates/trnm-worker-agent/src/tests.rs": "b912f8e501aa28d70e661b63322c2d0ec46d0ba3",
-    ".github/workflows/pon-throughput-evidence.yml": "f11980dc6309816b97a1c40c3d3fe5949ba046d2",
+    ".github/workflows/pon-throughput-evidence.yml": "ef7fd38c1dfa65e9d7a54b1033dba8676ac8316b",
     "config/pon/fixtures/cell-availability-reference-v1.json": "223159fe49c79ca05f3bc87bc2a950c0fc224b27",
     "config/pon/fixtures/pon-finite-noise-preregistration-v1.json": "1ffdd85529739373d7b9123e668b083f29e81648",
     "docs/architecture/CURRENT_IMPLEMENTATION.md": "26b680e7ee176e6ba6c2c1662721d0c3581bfe4d",
@@ -2822,7 +2822,11 @@
     "evidence/adversarial-system-audit-20261217/fixed-task-product-accounting.json": "3738c579f00a1621479700cac450801602bf0daa",
     "evidence/adversarial-system-audit-20261217/replicated-domain-results.json": "eaf41789bd4f4d9a9964959c6bcf074957ec35d9",
     "evidence/adversarial-system-audit-20261217/replicated-domain-review.json": "469508dbf730ec3edd5fe852f2d30126080a8c06",
-    "scripts/pon_cell_replicated_domain_reference_v1.py": "d636d753bc60a49ead11b006a9846ed24e1b7214"
+    "scripts/pon_cell_replicated_domain_reference_v1.py": "d636d753bc60a49ead11b006a9846ed24e1b7214",
+    "scripts/ci/check_distributed_source_carrier_v3.sh": "f147107c2606cb2253f5425fc7dc23487d1c26e5",
+    "scripts/ci/test_distributed_source_carrier_v3.py": "1dc97bfae0eb7b9f504440984d29b9111066a4d4",
+    "scripts/distributed_source_carrier_v3.py": "21e1b37e400bb9b4400ec3cf66a5c71d9ebf9a96",
+    "scripts/source_carrier_v3/runtime.rs": "6defd5a954d016ce56a9d8b108628398bc0950f9"
   },
   "pql11b_module_ancestry": {
     "exact_isolated_failures": 0,
@@ -5424,7 +5428,11 @@
     "trillionnium/crates/trnm-types/tests/relay_auth_serde_bounds.rs",
     "trillionnium/crates/trnm-worker-agent/src/audit.rs",
     "trillionnium/crates/trnm-worker-agent/src/audit/artifact.rs",
-    "trillionnium/crates/trnm-worker-agent/src/tests.rs"
+    "trillionnium/crates/trnm-worker-agent/src/tests.rs",
+    "scripts/ci/check_distributed_source_carrier_v3.sh",
+    "scripts/ci/test_distributed_source_carrier_v3.py",
+    "scripts/distributed_source_carrier_v3.py",
+    "scripts/source_carrier_v3/runtime.rs"
   ],
   "schema": "trnm-pq-cross-branch-corpus-v1",
   "source_composition": {

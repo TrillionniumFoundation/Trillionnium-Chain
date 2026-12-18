@@ -30,7 +30,8 @@ MAX_FILE = 64 * 1024 * 1024
 MAX_TOTAL = 1024 * 1024 * 1024
 MAX_FILES = 50_000
 SOURCE_SUFFIXES = frozenset((".rs", ".py", ".sh", ".json", ".toml", ".hepta",
-                            ".c", ".h", ".S", ".s", ".ld", ".map", ".md", ".txt", ".der"))
+                            ".c", ".h", ".S", ".s", ".ld", ".map", ".md", ".txt", ".der",
+                            ".yml", ".yaml"))
 MANIFESTS = tuple("trillionnium/crates/trnm-worker-task-state-boundary/native/" + name + "_source.json"
                   for name in ("task_lock", "ack_append", "log_append", "ingress_flush_update",
                                "private_owner_bridge", "private_submission_v6"))
@@ -167,7 +168,7 @@ def selected_paths(root, commit, domain):
         if name.startswith(("trillionnium/crates/", "config/")) and (
                 path.suffix in (".rs", ".json", ".der") or path.name == "Cargo.toml"):
             paths.add(name)
-        if domain == "current" and name.startswith(("hia/", "scripts/")) and (
+        if domain == "current" and name.startswith(("hia/", "scripts/", ".github/workflows/")) and (
                 not name.startswith("hia/qualification/") and path.suffix in SOURCE_SUFFIXES):
             paths.add(name)
     if domain == "current":
@@ -184,6 +185,8 @@ def selected_paths(root, commit, domain):
 def repository_context(root, expected):
     root = Path(root)
     require(root.is_absolute() and root.resolve(strict=True) == root, "repository root must be canonical")
+    require(git(root, "rev-parse", "--show-toplevel").decode().strip() == str(root),
+            "use the actual repository root")
     require(git(root, "rev-parse", "HEAD").decode().strip() == expected, "source commit differs")
     require(not git(root, "status", "--porcelain=v1", "--untracked-files=all"), "source checkout is not clean")
     require(not git(root, "for-each-ref", "--format=%(refname)", "refs/replace/"), "replacement refs are not allowed")
@@ -237,13 +240,18 @@ print(json.dumps({'schema':'trnm.source-carrier-original-donor.v3',
 
 def run_command(command, cwd, output, name, environment=None, timeout=120):
     record = {"argv": [str(word) for word in command], "cwd": str(cwd), "timeout_seconds": timeout}
-    process = subprocess.run(record["argv"], cwd=cwd, env=environment, capture_output=True, timeout=timeout)
-    (output / (name + ".stdout")).write_bytes(process.stdout)
-    (output / (name + ".stderr")).write_bytes(process.stderr)
-    record.update(returncode=process.returncode, stdout=identity(process.stdout), stderr=identity(process.stderr))
+    try:
+        process = subprocess.run(record["argv"], cwd=cwd, env=environment, capture_output=True, timeout=timeout)
+        stdout, stderr, returncode = process.stdout, process.stderr, process.returncode
+    except subprocess.TimeoutExpired as error:
+        stdout, stderr, returncode = error.stdout or b"", error.stderr or b"", None
+        record["timed_out"] = True
+    (output / (name + ".stdout")).write_bytes(stdout)
+    (output / (name + ".stderr")).write_bytes(stderr)
+    record.update(returncode=returncode, stdout=identity(stdout), stderr=identity(stderr))
     (output / (name + ".json")).write_bytes(encode(record))
-    require(process.returncode == 0, name + " failed; original output is retained")
-    return process.stdout
+    require(returncode == 0, name + " failed; original output is retained")
+    return stdout
 
 
 def make_manifest(snapshots, donor_observation):
@@ -255,7 +263,7 @@ def make_manifest(snapshots, donor_observation):
     return {"schema": SCHEMA, "source_domains": {name: snapshots[name]["context"] for name in DOMAINS},
             "records": records, "payload_bytes": sum(row["bytes"] for row in records),
             "original_donor_observation": donor_observation,
-            "scope": "current Rust/config and HIA authoring sources plus both complete legacy inventory rosters",
+            "scope": "current Rust/config, HIA authoring and CI sources plus both complete legacy inventory rosters",
             "claims": {"separate_original_and_current_payloads": True,
                        "frozen_manifest_rebound": False, "old_fingerprint_format_changed": False,
                        "current_worker_or_node_qualified": False, "native_runtime_selected": False,
@@ -264,8 +272,9 @@ def make_manifest(snapshots, donor_observation):
 
 def inventory_source(manifest, roots, manifest_path):
     raw = encode(manifest)
+    require(not any(ord(ch) < 32 for ch in str(manifest_path)), "control character in manifest path")
     rows = ["// Source carrier v3: generated from actual, separately captured Git domains.",
-            "pub const MANIFEST_JSON: &[u8] = include_bytes!(" + json.dumps(str(manifest_path)) + ");",
+            "pub const MANIFEST_JSON: &[u8] = include_bytes!(" + json.dumps(str(manifest_path), ensure_ascii=False) + ");",
             'pub const MANIFEST_SHA256: &str = "' + hashlib.sha256(raw).hexdigest() + '";',
             "pub const PAYLOAD_BYTES: u64 = " + str(manifest["payload_bytes"]) + ";",
             "pub const FILES: &[SourceFile] = &["]
@@ -282,7 +291,9 @@ def inventory_source(manifest, roots, manifest_path):
 def verify_export(destination, expected_manifest):
     """Independent byte/mode reader; does not execute delivered source or tools."""
     raw, mode = ordinary_bytes(destination, "manifest.json")
-    require(mode == "100644" and raw == encode(expected_manifest), "delivered manifest differs")
+    require(mode == "100644" and raw == encode(expected_manifest)
+            and stat.S_IMODE((destination / "manifest.json").stat(follow_symlinks=False).st_mode) == 0o644,
+            "delivered manifest differs")
     expected_files = {"manifest.json"}
     expected_directories = set()
     total = 0
@@ -319,6 +330,7 @@ def qualify(current, current_commit, donor, rustc, output):
     require(current != donor and not current.is_relative_to(donor) and not donor.is_relative_to(current),
             "source domains need distinct real directories")
     require(output.is_absolute() and not output.exists() and not output.is_symlink()
+            and output.parent.resolve(strict=True) == output.parent
             and all(not output.is_relative_to(root) and not root.is_relative_to(output) for root in roots.values()),
             "evidence output must be absent and outside both source domains")
     output.mkdir(mode=0o700, parents=True)
@@ -336,6 +348,8 @@ def qualify(current, current_commit, donor, rustc, output):
                     "original legacy generator must remain unchanged")
         environment = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1",
                            GIT_NO_REPLACE_OBJECTS="1", GIT_TERMINAL_PROMPT="0")
+        run_command([Path(sys.executable).resolve(), "-I", "-S", "-B", donor / LEGACY, "--check"],
+                    donor, output, "original-donor-cli-check", environment)
         donor_raw = run_command([Path(sys.executable).resolve(), "-I", "-S", "-B", "-c", DONOR_PROGRAM],
                                 donor, output, "original-donor-check", environment)
         donor_observation = decode(donor_raw)
