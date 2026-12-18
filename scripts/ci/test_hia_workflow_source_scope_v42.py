@@ -5,7 +5,10 @@ import copy
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
+import textwrap
 import unittest
 from unittest.mock import patch
 
@@ -93,6 +96,7 @@ class CompleteSourceScope(unittest.TestCase):
                     before, after = run_steps(body), run_steps(actual["historical-" + name])
                     self.assertEqual({key: after[key] for key in before}, before)
                     self.assertEqual(set(after) - set(before), {
+                        "Bind historical scope after runner allocation",
                         "Admit genuine historical source scope",
                         "Recheck historical source scope without current qualification"})
                     self.assertEqual(re.findall(r"(?m)^    timeout-minutes: .+$", body),
@@ -234,6 +238,102 @@ class CompleteSourceScope(unittest.TestCase):
                     with self.subTest(profile=name, required=required):
                         self.assertIn(required, names)
         self.assertIn(historical.RELEASE_V2_SCOPE["archive"], source.source_files("release-unsigned-current-v5", ROOT))
+
+
+class RuntimeEnvironmentControls(unittest.TestCase):
+    @staticmethod
+    def workflow(environment, step="        run: echo ready\n"):
+        return ("name: Job environment control\non: workflow_dispatch\njobs:\n"
+                "  checked:\n    runs-on: ubuntu-24.04\n" + environment
+                + "    steps:\n      - name: Actual runner step\n" + step).encode()
+
+    def test_all_runtime_paths_are_bound_in_steps_after_runner_allocation(self):
+        catalog = current.reviewed_catalog(ROOT)
+        count = 0
+        for row in catalog["workflows"]:
+            raw = (ROOT / row["path"]).read_bytes()
+            historical.validate_job_env_contexts(raw)
+            for name, body in historical.jobs(raw)[1].items():
+                with self.subTest(workflow=row["path"], job=name):
+                    selected = steps(body)
+                    self.assertEqual(selected[0][0], "Bind historical scope after runner allocation")
+                    self.assertIn('"$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"', selected[0][1])
+                    self.assertIn("working-directory: ${{ github.workspace }}", selected[0][1])
+                    self.assertNotIn("HISTORICAL_SCOPE:", body.split("    steps:\n", 1)[0])
+                    self.assertIn("-" + name.removeprefix("historical-") + "\\n'", selected[0][1])
+                    count += 1
+        self.assertEqual(count, 29)
+        raw = (ROOT / current.WORKFLOW).read_bytes()
+        historical.validate_job_env_contexts(raw)
+        body = historical.jobs(raw)[1][current.SOURCE_JOB]
+        self.assertEqual(steps(body)[0][0], "Bind current source evidence after runner allocation")
+        self.assertNotIn("EVIDENCE:", body.split("    steps:\n", 1)[0])
+
+    def test_runtime_binding_steps_execute_with_space_containing_runner_paths(self):
+        catalog = current.reviewed_catalog(ROOT)
+        row = catalog["workflows"][-1]
+        historical_name, historical_body = next(iter(historical.jobs((ROOT / row["path"]).read_bytes())[1].items()))
+        current_body = historical.jobs((ROOT / current.WORKFLOW).read_bytes())[1][current.SOURCE_JOB]
+        with tempfile.TemporaryDirectory(prefix="trnm runtime env ") as directory:
+            root = Path(directory)
+            runner = root / "runner temp with spaces"
+            runner.mkdir()
+            for label, body, key, suffix in (
+                ("historical", historical_body, "HISTORICAL_SCOPE", "historical-scope-123-4-" + historical_name.removeprefix("historical-")),
+                ("current", current_body, "EVIDENCE", "current-v42-source-123-4")):
+                env_file = root / (label + "-github-env.txt")
+                script = textwrap.dedent(steps(body)[0][1].split("        run: |\n", 1)[1])
+                process = subprocess.run(["/bin/bash", "-c", script], cwd=root,
+                    env={"PATH": "/usr/bin:/bin", "RUNNER_TEMP": str(runner),
+                         "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "4", "GITHUB_ENV": str(env_file)},
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=10)
+                self.assertEqual(process.stdout, b"")
+                self.assertEqual(env_file.read_text(), key + "=" + str(runner / suffix) + "\n")
+
+    def test_allowed_job_contexts_and_runner_step_contexts_remain_distinct(self):
+        environment = "    env:\n" + "".join(
+            "      VALUE_" + str(index) + ": ${{ " + expression + " }}\n"
+            for index, expression in enumerate(("github.sha", "needs.prepare.outputs.head", "strategy.job-index",
+                "matrix['group']", "vars.SOURCE", "secrets.PREPARE", "inputs.source", "toJSON(github)",
+                "format('runner.temp {0}', github.run_id)", "true && 'runner' || null")))
+        raw = self.workflow(environment, "        env:\n          STEP_TEMP: ${{ runner.temp }}\n"
+                            "        run: echo '${{ steps.prepare.outputs.path }} ${{ env.STEP_TEMP }}'\n")
+        self.assertEqual(historical.validate_job_env_contexts(raw), 1)
+
+    def test_unavailable_job_env_contexts_and_special_functions_are_refused(self):
+        for expression in ("runner.temp", "runner['temp']", "runner . temp", "toJSON(runner)", "RUNNER.temp",
+                           "env.EVIDENCE", "steps.prepare.outputs.path", "job.status", "jobs.other.outputs.path",
+                           "unknown.path", "format('{0}', runner.temp)", "hashFiles('*.rs')", "success()"):
+            for environment in ("    env:\n      EVIDENCE: ${{ " + expression + " }}\n",
+                                "    env: { EVIDENCE: \"${{ " + expression + " }}\" }\n",
+                                "    env:\n      EVIDENCE: >-\n        ${{ " + expression + " }}\n"):
+                with self.subTest(expression=expression, environment=environment), self.assertRaisesRegex(ValueError, "Unavailable job-level env"):
+                    historical.validate_job_env_contexts(self.workflow(environment))
+        for environment in ("    env:\n      EVIDENCE: ${{ runner.temp\n",
+                            "    env:\n      A: one\n    env:\n      B: two\n"):
+            with self.assertRaises(ValueError):
+                historical.validate_job_env_contexts(self.workflow(environment))
+
+    def test_actual_current_and_historical_readers_refuse_illegal_job_env_context(self):
+        catalog = current.reviewed_catalog(ROOT)
+        for name in (current.WORKFLOW, current.CONSUMER_WORKFLOW, *(row["path"] for row in catalog["workflows"])):
+            raw = (ROOT / name).read_bytes()
+            changed = raw.replace(b"    env:\n", b"    env:\n      INVALID_RUNNER_TEMP: ${{ runner.temp }}\n", 1)
+            self.assertNotEqual(raw, changed)
+            with self.subTest(workflow=name), changed_file(name, changed), self.assertRaisesRegex(ValueError, "Unavailable job-level env context"):
+                current.validate(ROOT)
+
+    def test_missing_or_late_runtime_binding_cannot_pass_exact_workflow_admission(self):
+        catalog = current.reviewed_catalog(ROOT)
+        for name, job in ((current.WORKFLOW, current.SOURCE_JOB),
+                          (catalog["workflows"][-1]["path"], "historical-current-owned-typed-witness-v2")):
+            raw = (ROOT / name).read_bytes()
+            body = historical.jobs(raw)[1][job]
+            runtime = steps(body)[0][1].encode()
+            for changed in (raw.replace(runtime, b"", 1),
+                            raw.replace(runtime, b"", 1) + runtime):
+                with self.subTest(workflow=name), changed_file(name, changed), self.assertRaises(ValueError):
+                    current.validate(ROOT)
 
 
 class ScopeRefusals(unittest.TestCase):

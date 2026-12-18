@@ -358,8 +358,12 @@ def source_job():
         "    env:\n"
         "      EXPECTED_HEAD: ${{ github.sha }}\n"
         "      PYTHONDONTWRITEBYTECODE: \"1\"\n"
-        "      EVIDENCE: ${{ runner.temp }}/current-v42-source-${{ github.run_id }}-${{ github.run_attempt }}\n"
         "    steps:\n"
+        "      - name: Bind current source evidence after runner allocation\n"
+        "        working-directory: ${{ github.workspace }}\n"
+        "        run: |\n"
+        "          set -euo pipefail\n"
+        "          printf 'EVIDENCE=%s/current-v42-source-%s-%s\\n' \"$RUNNER_TEMP\" \"$GITHUB_RUN_ID\" \"$GITHUB_RUN_ATTEMPT\" >> \"$GITHUB_ENV\"\n"
         "      - name: Checkout the complete current source and genuine historical objects\n"
         "        uses: " + CHECKOUT + "\n"
         "        with:\n"
@@ -420,6 +424,7 @@ def current_workflow(root=ROOT):
         "jobs:\n")
     raw = (header + source_job() + "".join(bodies)).encode()
     require(len(raw) < 490_000, "The complete current workflow exceeds its actual workflow size budget")
+    historical.validate_job_env_contexts(raw)
     return raw
 
 
@@ -451,6 +456,8 @@ def current_consumers(root=ROOT):
 def validate(root=ROOT, *, actual_git=False):
     root = Path(root).resolve(strict=True)
     catalog = reviewed_catalog(root)
+    for name in (WORKFLOW, CONSUMER_WORKFLOW, *(row["path"] for row in catalog["workflows"])):
+        historical.validate_job_env_contexts(source.regular(root, name)[0])
     require(source.regular(root, WORKFLOW)[0] == current_workflow(root),
             "Current workflow dropped or altered a retained native obligation")
     require(source.regular(root, CONSUMER_WORKFLOW)[0] == current_consumers(root),

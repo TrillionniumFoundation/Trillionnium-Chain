@@ -28,11 +28,15 @@ jobs:
     env:
       EXPECTED_HEAD: c8f1837dd06584ad3b6d4924588386e6e50cc87a
       ROUTING_HEAD: ${{ github.sha }}
-      HISTORICAL_SCOPE: ${{ runner.temp }}/historical-scope-${{ github.run_id }}-${{ github.run_attempt }}-current-complete-generation-v41
       CONTEXT_GROUP: ${{ matrix.group }}
       GROUP_SHORT: ${{ matrix.short }}
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Bind historical scope after runner allocation
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          printf 'HISTORICAL_SCOPE=%s/historical-scope-%s-%s-current-complete-generation-v41\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - name: Checkout the triggering routing authority
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -195,10 +199,14 @@ jobs:
     env:
       EXPECTED_HEAD: c8f1837dd06584ad3b6d4924588386e6e50cc87a
       ROUTING_HEAD: ${{ github.sha }}
-      HISTORICAL_SCOPE: ${{ runner.temp }}/historical-scope-${{ github.run_id }}-${{ github.run_attempt }}-current-complete-generation-v41-join
       PYTHONDONTWRITEBYTECODE: "1"
       EXECUTION_GROUPS_RESULT: ${{ needs.historical-current-complete-generation-v41.result }}
     steps:
+      - name: Bind historical scope after runner allocation
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          printf 'HISTORICAL_SCOPE=%s/historical-scope-%s-%s-current-complete-generation-v41-join\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - name: Checkout the triggering routing authority
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
