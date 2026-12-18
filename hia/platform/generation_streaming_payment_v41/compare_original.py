@@ -51,6 +51,14 @@ def require_qualified_metadata(native, original):
     caller = original.get("actual_compiled_caller")
     require(isinstance(caller, list) and "src/main.rs" in caller,
             "Actual generated Rust caller inputs were not captured")
+    require(type(original.get("cases")) is int and original["cases"] == 40,
+            "Original payment case count differs")
+    backends = native.get("backends")
+    require(isinstance(backends, dict) and set(backends) == {"direct", "selfhost"},
+            "Native backend inventory differs")
+    for backend in backends.values():
+        require(isinstance(backend, dict) and type(backend.get("cases")) is int
+                and backend["cases"] == 40, "A native payment case count differs")
 
 
 def compare(native_directory, original_directory, output):
@@ -64,8 +72,12 @@ def compare(native_directory, original_directory, output):
     native, original = json.loads(native_path.read_bytes()), json.loads(original_path.read_bytes())
     require_qualified_metadata(native, original)
     for relative, expected in native["source_sha256"].items():
-        require(identity(ROOT / relative) == expected, "Qualified HIA input changed: " + relative)
-    require(identity(HERE / "payment_original_observer.rs") == original["observer"], "Original caller source changed")
+        path = ROOT / relative
+        require(identity(path) == expected, "Qualified HIA input changed: " + relative)
+        inputs[path] = expected
+    observer = HERE / "payment_original_observer.rs"
+    require(identity(observer) == original["observer"], "Original caller source changed")
+    inputs[observer] = original["observer"]
     for relative, expected in original["caller_input_sha256"].items():
         path = Path(original["observer_project"]) / relative
         require(identity(path) == expected, "Generated original caller input changed: " + relative)
