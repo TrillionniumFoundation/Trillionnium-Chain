@@ -33,6 +33,36 @@ This makes the ARM limitation explicit; it does not remove an ARM job, emulate
 a qualified target or claim ARM HIA execution. Direct and Selfhost execution
 evidence retains its actual Linux x86-64 target identity.
 
+The explicit nondefault M12 and Node feature now selects the V40 carrier. Six
+new M12 tests include a 50-case comparison with the retained original Rust
+method, owner error identity and actual SQLite BEGIN/INSERT/UPDATE refusals.
+All six pass. The complete original-profile M12 observations are 135 passed,
+one failed and one preexisting ignored by default; with dispatch they are 168
+passed, one failed and the same preexisting ignored. Both failures occur in the
+unchanged UnixListener sidecar test at bind with host EPERM. Both standard Node
+test builds were terminated with SIGKILL before a test executable was available.
+These failures remain retained and the complete consumer gate remains open.
+
+The separate V40 inputs.v6 and Cargo authority pass 64 document, source and
+actual offline metadata controls. The new current CI executes every registered
+M12 and Node library test in default, Direct dispatch and Selfhost dispatch
+contexts, preserving the original profiles and all existing test assertions.
+It requires source/registry intervals, actual Cargo archive-to-ELF readback,
+strict Clippy and the fresh two-backend component qualification. Its 27 controls
+pass and correctly refuse both actual failed M12 logs. The two current
+all-feature rosters explicitly include dispatch; their existing comparisons
+and refusal assertions remain. Historical V39 input and runner authorities
+retain their exact original bytes and do not confer V40 qualification.
+
+The current source distribution now has a separate native carrier for current
+and frozen donor bytes. On its own exact committed source it exports and
+independently reads back 10,652 files and 200,655,895 bytes, preserving all 31
+same-path differences between domains. The unchanged historical generator and
+its six getters pass against their genuine donor. Twenty-four native/source
+controls, Rust formatting and strict Clippy pass. These observations belong to
+that carrier commit; the integrated candidate needs its own source-interval
+check. No historical expected digest is replaced with current source bytes.
+
 ## 2026-12-17 — All-feature compiler environment and joint Cell capacity audit
 
 The audit fixes missing pinned component-compiler initialization in seven current
