@@ -1,3 +1,85 @@
+## 2026-12-18 — Payment consumer and original-equivalent settlement preparation
+
+The recovered V41 source was published as
+`f8b26a32b3767600c15be1167bf76b5dc7eb4a04`, with exact tree
+`97135abd9382f1f30fe19d671ea6eb140003cd41`. Both concurrent upstream audit and
+rectangular-noise research commits are preserved. The original push preflight
+passed on the actual API-created commit before the conditional nonforce ref
+update; independent API and ordinary Git readback confirmed the published ref.
+
+The new opt-in V41 payment consumer is integrated into the real M12 public
+record_payment method and exposed by the Node feature. Its mechanical adapter
+borrows the actual original NativeFundingOwnerV1 and SQLite connection, preserves
+the weaker funding-owner capability, and moves an original callback error only
+once. It supplies the exact 137-byte query and 321-byte typed observation to HIA,
+retains the original recovery fence and first-COMMIT observation, and allocates
+record banks lazily. Default features remain empty.
+
+Seven actual Selfhost M12 payment tests pass with zero failures and zero ignored
+tests, while 164 other tests are filtered in this selected run. The actual test
+binary registers 171 tests with one original ignored declaration. The selected
+tests include 44 original-method differential scenarios, an 181-record bank
+crossing, owner String/IO allocation identity, real SQLite BEGIN/INSERT/UPDATE
+refusal, COMMIT refusal and rollback/retry, postcommit readback failure and cold
+replay, and stale recovery-fence refusal. The original stale-fence fixture failure
+is retained; its corrected retry uses the acknowledged committed checkpoint.
+Strict original-profile M12 default/payment all-targets Clippy passes through the
+actual pinned Rust 1.95 driver. Independent archive/object and actual M12 ELF
+readback agrees across 402,180 machine-text bytes and all three retained archives.
+The three added signed Node recovery tests still require complete Node execution
+on the integrated candidate; selected M12 observations do not grant that result.
+
+The distinct GS42 component implements the original public prepare_settlement
+method in 116 HIA functions. Exact settlement-wire replay returns Pending or Done
+without an owner call. A new settlement retains verification/cancellation/failure
+fences, original clock and deadline checks, receipt-only funding, full repin
+equality, and the complete original owner wire before its size refusal. The
+137-byte typed query is checked before original context/anchor/settlement-fence
+ordering. The ordinary Settlement event is admitted by the unchanged V34 fold;
+its payload is placed at 720000 to avoid overlapping live coordinator fields.
+
+On the integrated source, fresh Direct and pinned Selfhost qualifications each
+execute 80 settlement cases and 18,785 native calls. Both complete streams agree,
+with independent raw-object, archive and actual ELF readback, inert-byte refusal,
+and unchanged 72 source inputs including 21 observer/readback/data inputs. The
+actual original public method at a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c executes
+the same 80 cases: 12 New, two Pending, one Done and 65 refusals. Its genuine
+original-profile Rust observer, 20 original source files, 60 actually compiled
+registry packages, generated caller/dep-info, immutable crate contents and strict
+Clippy pass. Complete persistent metadata, journal bytes, callback order, typed
+causes, decisions and 80-byte success packets match both native backends. The
+full original owner receives oversized wires up to 8192 bytes. The initial
+ENOSPC failure is retained separately from the successful complete rerun.
+
+Fresh integrated V41 qualifications also repeat 40 cases and 13,112 calls per
+backend and match the genuine original-03 observation. The payment comparison
+reader now binds every qualified source and the original caller through the end
+of comparison and requires exact 40-case integer counts and both named backends.
+Fourteen admission controls pass. Three further controls over the retained real
+streams change isolated copies of a HIA input, the extracted-schema Rust input,
+or the original observer during comparison; each is refused without a successful
+result. Retained native/original evidence bytes remain unchanged. These reader
+controls do not claim additional native execution.
+
+The ai395 exact-a40 default Node run has completed its whole original-profile
+library suite: 1,577 registered, 1,534 passed, zero failed, 43 original ignored,
+zero filtered, with unchanged source and registry intervals. The earlier short
+root M12 suite passed 136 with one original ignored and zero filtered. The frozen
+a40 runner still rejects the nested process-death output framing; its failed
+receipt remains intact, and the repaired current parser independently accepts
+the complete raw success logs while rejecting the retained failed M12 log. These
+actual default-a40 runs close the earlier compile-capability uncertainty; they
+do not qualify the new payment consumer or the 15 current feature contexts.
+
+The additive roster now contains 558 kernels, 233 foundations and 1,091 HIA
+sources. All 26 original packages remain, zero are retired, and all nine global
+gates remain OPEN. Complete current consumer suites, all current feature
+combinations, the real settlement consumer, payment reobservation, cross-target
+execution and performance acceptance retain their own required evidence. The
+next consumer qualification authority must select the exact current graph and
+join complete original suites and source intervals; historical graph refusals
+must remain visible and must never be converted into qualification by repinning.
+
 ## 2026-12-18 — Recovered V41 native payment and current consumer coverage
 
 The executor replacement removed the prior local checkout and raw validation
