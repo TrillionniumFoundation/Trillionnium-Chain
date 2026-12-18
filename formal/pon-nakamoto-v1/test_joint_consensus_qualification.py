@@ -31,6 +31,12 @@ V2_INPUT_SHA256 = {
         "21f31a2cfa5c2f4a3a17e1eb0a28818d4e834521096aaed9207abebf59c1a9b0",
 }
 
+V3_INPUTS = "formal/pon-nakamoto-v1/vectors/joint-current-source-v3-inputs.json"
+V3_INPUT_SHA256 = {
+    "trillionnium/crates/trnm-pon-node/Cargo.toml":
+        "3b9528aefbefdf75ed232cb48f495087dca0742054170ff9ec96ed2d9ec5e1a0",
+}
+
 
 def check_historical_git_bytes(commit, name, raw, expected):
     """The fixture's claim is checked against independently fixed Git bytes."""
@@ -45,7 +51,7 @@ def check_historical_git_bytes(commit, name, raw, expected):
 
 def copy_contract_scope(root):
     paths = set(q.SOURCE_PATHS) | {
-        q.MANIFEST, q.CURRENT_MANIFEST, q.CURRENT_V2_MANIFEST, q.CURRENT_V3_MANIFEST}
+        q.MANIFEST, q.CURRENT_MANIFEST, q.CURRENT_V2_MANIFEST, q.CURRENT_V3_MANIFEST, q.CURRENT_V4_MANIFEST}
     paths.update(path for path, _ in q.OBLIGATIONS.values())
     for path in paths:
         target = root / path
@@ -90,19 +96,38 @@ def restore_v2_test_inputs(root):
         (root / name).write_bytes(raw)
 
 
+def restore_v3_test_inputs(root):
+    """Restore the V40 Node manifest only inside the disposable V3 test scope."""
+    fixture = json.loads((q.ROOT / V3_INPUTS).read_text())
+    if (fixture.get("schema") != "trnm-joint-current-source-v3-fixture-v1"
+            or fixture.get("source_commit") != "f8b26a32b3767600c15be1167bf76b5dc7eb4a04"
+            or set(fixture.get("files", {})) != set(V3_INPUT_SHA256)):
+        raise AssertionError("historical V3 fixture identity")
+    for name, expected in V3_INPUT_SHA256.items():
+        item = fixture["files"][name]
+        raw = item["content"].encode("utf-8")
+        if item["sha256"] != expected or hashlib.sha256(raw).hexdigest() != expected:
+            raise AssertionError("historical V3 fixture digest: " + name)
+        check_historical_git_bytes("f8b26a32b3767600c15be1167bf76b5dc7eb4a04", name, raw, expected)
+        (root / name).write_bytes(raw)
+
+
 class JointQualificationTests(unittest.TestCase):
     # The test runner must opt in explicitly, just like the production reader.
     current_source = False
     current_source_v2 = False
     current_source_v3 = False
+    current_source_v4 = False
 
     def inspect(self, root):
         return q.inspect(root, current_source=self.current_source,
                          current_source_v2=self.current_source_v2,
-                         current_source_v3=self.current_source_v3)
+                         current_source_v3=self.current_source_v3,
+                         current_source_v4=self.current_source_v4)
 
     def cli(self, argv):
-        selector = (["--current-source-v3"] if self.current_source_v3
+        selector = (["--current-source-v4"] if self.current_source_v4
+                    else ["--current-source-v3"] if self.current_source_v3
                     else ["--current-source-v2"] if self.current_source_v2
                     else ["--current-source"] if self.current_source else [])
         return q.main(selector + argv)
@@ -111,7 +136,8 @@ class JointQualificationTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(prefix="joint-qualification-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.manifest = (q.CURRENT_V3_MANIFEST if self.current_source_v3
+        self.manifest = (q.CURRENT_V4_MANIFEST if self.current_source_v4
+                         else q.CURRENT_V3_MANIFEST if self.current_source_v3
                          else q.CURRENT_V2_MANIFEST if self.current_source_v2
                          else q.CURRENT_MANIFEST if self.current_source else q.MANIFEST)
         self.original = json.loads((q.ROOT / self.manifest).read_text())
@@ -120,6 +146,8 @@ class JointQualificationTests(unittest.TestCase):
             restore_v1_test_inputs(self.root)
         elif self.current_source_v2:
             restore_v2_test_inputs(self.root)
+        elif self.current_source_v3:
+            restore_v3_test_inputs(self.root)
 
     def write(self, data):
         (self.root / self.manifest).write_text(json.dumps(data))
@@ -653,11 +681,12 @@ class CurrentSourceV3Tests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         copy_contract_scope(self.root)
+        restore_v3_test_inputs(self.root)
 
     def inspect(self):
         return q.inspect(self.root, current_source_v3=True)
 
-    def test_v3_checks_actual_v40_bytes_without_upgrading_any_claim(self):
+    def test_v3_checks_anchored_v40_bytes_without_upgrading_any_claim(self):
         report = self.inspect()
         self.assertEqual(report["source_selection"], "explicit-current-source-v3")
         self.assertEqual(report["selected_manifest"], q.CURRENT_V3_MANIFEST)
@@ -810,14 +839,154 @@ class CurrentSourceV3Tests(unittest.TestCase):
         self.assertIs(report["production_activation"], False)
 
 
+class CurrentSourceV4Tests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="joint-source-v4-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        copy_contract_scope(self.root)
+
+    def inspect(self):
+        return q.inspect(self.root, current_source_v4=True)
+
+    def test_actual_payment_source_map_keeps_all_holds_and_unknowns(self):
+        report = self.inspect()
+        self.assertEqual(report["source_selection"], "explicit-current-source-v4")
+        self.assertEqual(report["selected_manifest"], q.CURRENT_V4_MANIFEST)
+        self.assertEqual(report["reviewed_source_map_sha256"],
+                         "eca2eb7bb924ed8e287d2c22ac3a983dab48c697eb5967efa872703b87c4e5b6")
+        self.assertEqual(report["current_source_review_commit"], "7fcc8036d4b2c61e63dafd3f1f94d1c20cf96c15")
+        self.assertEqual((report["contract_validation"], report["qualification"], report["source_files_checked"]),
+                         ("PASS", "HOLD_NO_GO", 23))
+        self.assertEqual((report["unknown_parameter_count"], len(report["open_obligations"])), (18, 13))
+        for name in ("production_activation", "finalized", "execution_authority", "native_execution_performed",
+                     "native_semantics_formally_verified", "current_repository_ancestry_verified",
+                     "full_build_closure_verified", "security_probability_calibrated"):
+            self.assertIs(report[name], False)
+        for name in ("actual_lifetime_failure_bound", "common_prefix_failure_bound", "chain_growth_failure_bound",
+                     "chain_quality_failure_bound", "six_confirmations_failure_bound"):
+            self.assertIsNone(report[name])
+
+    def test_only_actual_node_cargo_changed_in_the_reviewed_source_map(self):
+        previous = json.loads((self.root / q.CURRENT_V3_MANIFEST).read_bytes())
+        current = json.loads((self.root / q.CURRENT_V4_MANIFEST).read_bytes())
+        changes = {name for name in previous["source_sha256"]
+                   if previous["source_sha256"][name] != current["source_sha256"][name]}
+        self.assertEqual(changes, {"trillionnium/crates/trnm-pon-node/Cargo.toml"})
+        for name in changes:
+            self.assertEqual(current["source_sha256"][name],
+                             hashlib.sha256((q.ROOT / name).read_bytes()).hexdigest())
+        current["source_sha256"] = previous["source_sha256"]
+        self.assertEqual(current, previous)
+
+    def test_published_v3_bytes_and_all_prior_literals_remain_fixed(self):
+        self.assertEqual(hashlib.sha256((self.root / q.CURRENT_V3_MANIFEST).read_bytes()).hexdigest(),
+                         "29d6e3122c13b25908746fa9ecdce81258495396f71f28cf7bfcd2ffd9294d87")
+        self.assertEqual(q.CURRENT_V3_REVIEWED_SOURCE_MAP_SHA256,
+                         "b28a35aba7d0b75e918dfdb2f18d1a54c3cc5aad3fb467a7357fdf2ff19d6da8")
+        report = self.inspect()
+        self.assertEqual(report["previous_current_contract_sha256"], q.CURRENT_V4_PREVIOUS_MANIFEST_SHA256)
+        self.assertEqual(report["frozen_v1_contract_sha256"], q.CURRENT_V2_PREVIOUS_MANIFEST_SHA256)
+        self.assertEqual(report["frozen_v2_contract_sha256"], q.CURRENT_V3_PREVIOUS_MANIFEST_SHA256)
+
+    def test_actual_old_selectors_refuse_the_current_payment_manifest(self):
+        for options, path in (({}, "trillionnium/Cargo.lock"),
+                              ({"current_source": True}, "trillionnium/Cargo.lock"),
+                              ({"current_source_v2": True}, "trillionnium/crates/trnm-pon-node/Cargo.toml"),
+                              ({"current_source_v3": True}, "trillionnium/crates/trnm-pon-node/Cargo.toml")):
+            with self.subTest(options=options), self.assertRaisesRegex(
+                    q.QualificationError, "SOURCE_DIGEST_MISMATCH:" + path):
+                q.inspect(q.ROOT, **options)
+
+    def test_prior_map_relabelling_and_missing_v4_are_refused(self):
+        path = self.root / q.CURRENT_V4_MANIFEST
+        for name in (q.CURRENT_MANIFEST, q.CURRENT_V2_MANIFEST, q.CURRENT_V3_MANIFEST):
+            path.write_bytes((self.root / name).read_bytes())
+            with self.subTest(name=name), self.assertRaisesRegex(q.QualificationError, "REVIEWED_SOURCE_MAP"):
+                self.inspect()
+        path.unlink()
+        with self.assertRaises(q.QualificationError):
+            self.inspect()
+
+    def test_each_historical_contract_is_checked_before_and_after_composition(self):
+        for name, label in ((q.MANIFEST, "BASE"), (q.CURRENT_MANIFEST, "V1"),
+                            (q.CURRENT_V2_MANIFEST, "V2"), (q.CURRENT_V3_MANIFEST, "V3")):
+            with self.subTest(name=name):
+                path = self.root / name
+                raw = path.read_bytes()
+                path.write_bytes(raw + b"\n")
+                with self.assertRaisesRegex(q.QualificationError, "CURRENT_" + label + "_CONTRACT"):
+                    self.inspect()
+                path.write_bytes(raw)
+                audit = q.audit_contract
+                def mutate(*args, **kwargs):
+                    result = audit(*args, **kwargs)
+                    path.write_bytes(raw + b"\n")
+                    return result
+                with patch.object(q, "audit_contract", side_effect=mutate), self.assertRaisesRegex(
+                        q.QualificationError, "CURRENT_" + label + "_CHANGED_DURING_INSPECTION"):
+                    self.inspect()
+                path.write_bytes(raw)
+
+    def test_selected_v4_contract_is_rechecked_after_composition(self):
+        path = self.root / q.CURRENT_V4_MANIFEST
+        audit = q.audit_contract
+        def mutate(*args, **kwargs):
+            result = audit(*args, **kwargs)
+            path.write_bytes(path.read_bytes() + b"\n")
+            return result
+        with patch.object(q, "audit_contract", side_effect=mutate), self.assertRaisesRegex(
+                q.QualificationError, "CONTRACT_CHANGED_DURING_INSPECTION"):
+            self.inspect()
+
+    def test_repinning_a_changed_payment_dependency_does_not_make_a_review(self):
+        name = "trillionnium/crates/trnm-pon-node/Cargo.toml"
+        path = self.root / name
+        path.write_bytes(path.read_bytes() + b"\n")
+        manifest = self.root / q.CURRENT_V4_MANIFEST
+        data = json.loads(manifest.read_bytes())
+        data["source_sha256"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        manifest.write_text(json.dumps(data))
+        with self.assertRaisesRegex(q.QualificationError, "REVIEWED_SOURCE_MAP"):
+            self.inspect()
+
+    def test_all_historical_fixtures_fail_v4_and_v3_is_bound_to_published_git(self):
+        for restore in (restore_v1_test_inputs, restore_v2_test_inputs, restore_v3_test_inputs):
+            copy_contract_scope(self.root)
+            restore(self.root)
+            with self.subTest(restore=restore.__name__), self.assertRaisesRegex(
+                    q.QualificationError, "SOURCE_DIGEST_MISMATCH"):
+                self.inspect()
+        name = "trillionnium/crates/trnm-pon-node/Cargo.toml"
+        with self.assertRaisesRegex(AssertionError, "historical Git source digest"):
+            check_historical_git_bytes("f8b26a32b3767600c15be1167bf76b5dc7eb4a04", name,
+                                       (q.ROOT / name).read_bytes(), V3_INPUT_SHA256[name])
+
+    def test_v4_cannot_mix_selectors_or_grant_qualification(self):
+        for prior in ("current_source", "current_source_v2", "current_source_v3"):
+            with self.subTest(prior=prior), self.assertRaisesRegex(q.QualificationError, "SOURCE_SELECTION"):
+                q.inspect(self.root, current_source_v4=True, **{prior: True})
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as refusal:
+                q.main(["--root", str(self.root), "--current-source-v4", "--" + prior.replace("_", "-"), "--check"])
+            self.assertEqual(refusal.exception.code, 2)
+        with redirect_stdout(io.StringIO()) as output:
+            code = q.main(["--root", str(self.root), "--current-source-v4", "--require-qualified"])
+        self.assertEqual(code, 3)
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["qualification"], "HOLD_NO_GO")
+        self.assertEqual(report["qualification_request"], "REFUSED_UNPROVED_JOINT_CONSENSUS")
+
+
 if __name__ == "__main__":
     selection = argparse.ArgumentParser(add_help=False)
     source = selection.add_mutually_exclusive_group()
     source.add_argument("--current-source", action="store_true")
     source.add_argument("--current-source-v2", action="store_true")
     source.add_argument("--current-source-v3", action="store_true")
+    source.add_argument("--current-source-v4", action="store_true")
     args, remaining = selection.parse_known_args()
     JointQualificationTests.current_source = args.current_source
     JointQualificationTests.current_source_v2 = args.current_source_v2
     JointQualificationTests.current_source_v3 = args.current_source_v3
+    JointQualificationTests.current_source_v4 = args.current_source_v4
     unittest.main(argv=[sys.argv[0], *remaining])
