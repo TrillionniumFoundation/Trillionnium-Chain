@@ -1,0 +1,20 @@
+test_active_absence_refuses_and_inactive_absence_is_explicit (__main__.OriginalRegistrySources.test_active_absence_refuses_and_inactive_absence_is_explicit) ... ok
+test_arbitrary_lock_cannot_redefine_the_original_registry (__main__.OriginalRegistrySources.test_arbitrary_lock_cannot_redefine_the_original_registry) ... ok
+test_archive_path_escape_duplicate_link_and_marker_shadow_are_rejected (__main__.OriginalRegistrySources.test_archive_path_escape_duplicate_link_and_marker_shadow_are_rejected) ... ok
+test_exact_original_payload_and_actual_cargo_marker_pass_without_writes (__main__.OriginalRegistrySources.test_exact_original_payload_and_actual_cargo_marker_pass_without_writes) ... ok
+test_extra_checksum_manifest_is_not_an_admission_override (__main__.OriginalRegistrySources.test_extra_checksum_manifest_is_not_an_admission_override) ... ok
+test_extra_compilation_file_is_rejected (__main__.OriginalRegistrySources.test_extra_compilation_file_is_rejected) ... ok
+test_extra_directory_is_rejected (__main__.OriginalRegistrySources.test_extra_directory_is_rejected) ... ok
+test_generated_marker_requires_the_observed_cargo_195_bytes (__main__.OriginalRegistrySources.test_generated_marker_requires_the_observed_cargo_195_bytes) ... ok
+test_hardlinked_source_file_is_rejected (__main__.OriginalRegistrySources.test_hardlinked_source_file_is_rejected) ... ok
+test_missing_published_file_is_rejected (__main__.OriginalRegistrySources.test_missing_published_file_is_rejected) ... ok
+test_modified_source_is_rejected_even_with_forged_cargo_checksum (__main__.OriginalRegistrySources.test_modified_source_is_rejected_even_with_forged_cargo_checksum) ... ok
+test_original_archive_hash_is_not_replaced_by_source_metadata (__main__.OriginalRegistrySources.test_original_archive_hash_is_not_replaced_by_source_metadata) ... ok
+test_published_executable_bit_is_bound_without_requiring_writable_modes (__main__.OriginalRegistrySources.test_published_executable_bit_is_bound_without_requiring_writable_modes) ... ok
+test_symlinked_source_file_or_directory_is_rejected (__main__.OriginalRegistrySources.test_symlinked_source_file_or_directory_is_rejected) ... ok
+test_vcs_info_is_an_original_payload_and_cannot_change (__main__.OriginalRegistrySources.test_vcs_info_is_an_original_payload_and_cannot_change) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.082s
+
+OK

@@ -1,0 +1,10 @@
+test_a_loaded_observer_cannot_be_rebound_to_a_foreign_file (__main__.ActualObservationInputs.test_a_loaded_observer_cannot_be_rebound_to_a_foreign_file) ... ok
+test_an_extra_namespace_root_is_rejected_even_if_its_current_file_is_local (__main__.ActualObservationInputs.test_an_extra_namespace_root_is_rejected_even_if_its_current_file_is_local) ... ok
+test_an_omitted_transitive_reader_cannot_claim_a_source_interval (__main__.ActualObservationInputs.test_an_omitted_transitive_reader_cannot_claim_a_source_interval) ... ok
+test_changed_semantic_data_cannot_keep_a_previous_capture (__main__.ActualObservationInputs.test_changed_semantic_data_cannot_keep_a_previous_capture) ... ok
+test_loaded_observer_and_transitive_readback_sources_and_data_are_captured (__main__.ActualObservationInputs.test_loaded_observer_and_transitive_readback_sources_and_data_are_captured) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.026s
+
+OK

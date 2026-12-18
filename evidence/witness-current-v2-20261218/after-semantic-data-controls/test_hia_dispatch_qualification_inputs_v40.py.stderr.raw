@@ -1,0 +1,61 @@
+test_a_loaded_observer_cannot_be_rebound_to_a_foreign_file (__main__.ActualObservationInputs.test_a_loaded_observer_cannot_be_rebound_to_a_foreign_file) ... ok
+test_an_extra_namespace_root_is_rejected_even_if_its_current_file_is_local (__main__.ActualObservationInputs.test_an_extra_namespace_root_is_rejected_even_if_its_current_file_is_local) ... ok
+test_an_omitted_transitive_reader_cannot_claim_a_source_interval (__main__.ActualObservationInputs.test_an_omitted_transitive_reader_cannot_claim_a_source_interval) ... ERROR
+test_changed_semantic_data_cannot_keep_a_previous_capture (__main__.ActualObservationInputs.test_changed_semantic_data_cannot_keep_a_previous_capture) ... ERROR
+test_loaded_observer_and_transitive_readback_sources_and_data_are_captured (__main__.ActualObservationInputs.test_loaded_observer_and_transitive_readback_sources_and_data_are_captured) ... ERROR
+
+======================================================================
+ERROR: test_an_omitted_transitive_reader_cannot_claim_a_source_interval (__main__.ActualObservationInputs.test_an_omitted_transitive_reader_cannot_claim_a_source_interval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-16de6d-source/scripts/ci/test_hia_dispatch_qualification_inputs_v40.py", line 42, in test_an_omitted_transitive_reader_cannot_claim_a_source_interval
+    captured = qualify.observation_inputs()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/qualify.py", line 63, in observation_inputs
+    captured[path] = identity(path)
+                     ^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/qualify.py", line 29, in identity
+    raw = build_static.ordinary(path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/build_static.py", line 27, in ordinary
+    raise ValueError('Noncanonical regular native input: ' + str(path))
+ValueError: Noncanonical regular native input: /tmp/chain-audit-16de6d-source/hia/toolchain.lock.json
+
+======================================================================
+ERROR: test_changed_semantic_data_cannot_keep_a_previous_capture (__main__.ActualObservationInputs.test_changed_semantic_data_cannot_keep_a_previous_capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-16de6d-source/scripts/ci/test_hia_dispatch_qualification_inputs_v40.py", line 63, in test_changed_semantic_data_cannot_keep_a_previous_capture
+    captured = qualify.observation_inputs()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/qualify.py", line 63, in observation_inputs
+    captured[path] = identity(path)
+                     ^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/qualify.py", line 29, in identity
+    raw = build_static.ordinary(path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/build_static.py", line 27, in ordinary
+    raise ValueError('Noncanonical regular native input: ' + str(path))
+ValueError: Noncanonical regular native input: /tmp/chain-audit-16de6d-source/hia/toolchain.lock.json
+
+======================================================================
+ERROR: test_loaded_observer_and_transitive_readback_sources_and_data_are_captured (__main__.ActualObservationInputs.test_loaded_observer_and_transitive_readback_sources_and_data_are_captured)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/chain-audit-16de6d-source/scripts/ci/test_hia_dispatch_qualification_inputs_v40.py", line 22, in test_loaded_observer_and_transitive_readback_sources_and_data_are_captured
+    captured = qualify.observation_inputs()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/qualify.py", line 63, in observation_inputs
+    captured[path] = identity(path)
+                     ^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/qualify.py", line 29, in identity
+    raw = build_static.ordinary(path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/build_static.py", line 27, in ordinary
+    raise ValueError('Noncanonical regular native input: ' + str(path))
+ValueError: Noncanonical regular native input: /tmp/chain-audit-16de6d-source/hia/toolchain.lock.json
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.032s
+
+FAILED (errors=3)

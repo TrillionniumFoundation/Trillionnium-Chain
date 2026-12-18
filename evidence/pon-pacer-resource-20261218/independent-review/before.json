@@ -1,0 +1,17 @@
+{
+  "document_before": {
+    "bytes": 18389,
+    "sha256": "095b3b230bbcf12793365d3e111c9f10393d2d7762136bcb5c9d03264df249f9"
+  },
+  "experiment_source_before": {
+    "bytes": 15760,
+    "sha256": "096debf0e1e4bf669d1c53168193246058c3fc17fda19a193ce085bf80dd53cb"
+  },
+  "preflight": {
+    "result": "PASS",
+    "mode": "--dev",
+    "packages": 29,
+    "branch": "feature/chain-hia-native"
+  },
+  "historical_evidence_rewritten": false
+}

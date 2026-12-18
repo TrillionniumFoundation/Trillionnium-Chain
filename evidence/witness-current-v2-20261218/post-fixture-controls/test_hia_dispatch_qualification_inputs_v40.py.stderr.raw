@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/chain-audit-16de6d-source/scripts/ci/test_hia_dispatch_qualification_inputs_v40.py", line 17, in <module>
+    from hia.platform.generation_streaming_dispatch_v40 import qualify
+ModuleNotFoundError: No module named 'hia'

@@ -1,0 +1,14 @@
+test_current_pair_requires_complete_typed_graph_and_metadata_fields (__main__.CurrentInputNamespace.test_current_pair_requires_complete_typed_graph_and_metadata_fields) ... ok
+test_default_activation_is_not_admitted_by_integer_or_truthy_values (__main__.CurrentInputNamespace.test_default_activation_is_not_admitted_by_integer_or_truthy_values) ... ok
+test_each_valid_historical_pair_stays_outside_the_new_route (__main__.CurrentInputNamespace.test_each_valid_historical_pair_stays_outside_the_new_route) ... ok
+test_exact_v7_v41_namespace_pair_is_selected (__main__.CurrentInputNamespace.test_exact_v7_v41_namespace_pair_is_selected) ... ok
+test_relabelled_input_or_metadata_does_not_become_current (__main__.CurrentInputNamespace.test_relabelled_input_or_metadata_does_not_become_current) ... ok
+test_complete_execution_and_original_reader_functions_keep_the_prior_asts (__main__.OriginalExecutionPreservation.test_complete_execution_and_original_reader_functions_keep_the_prior_asts) ... ok
+test_complete_original_driver_is_loaded_from_unchanged_exact_bytes (__main__.OriginalExecutionPreservation.test_complete_original_driver_is_loaded_from_unchanged_exact_bytes) ... ok
+test_new_admission_sources_and_original_lineage_are_in_the_execution_roster (__main__.OriginalExecutionPreservation.test_new_admission_sources_and_original_lineage_are_in_the_execution_roster) ... ok
+test_new_workflow_preserves_original_source_and_runs_the_new_namespace (__main__.OriginalExecutionPreservation.test_new_workflow_preserves_original_source_and_runs_the_new_namespace) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.074s
+
+OK

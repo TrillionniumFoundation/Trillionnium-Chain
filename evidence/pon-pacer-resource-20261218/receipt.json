@@ -1,0 +1,129 @@
+{
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_head": "9677fd9e5ace9b533ae5e026f7563248e0e71157",
+  "source_interval_unchanged": true,
+  "source_files": 17,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "returncode": 0,
+      "started_unix": 1797593507.8820698,
+      "elapsed_seconds": 0.22876906394958496,
+      "stdout_sha256": "97175ab916901b72e2305caf51a6e18cc20712df2e0bf6de8b1f3a6e2b38539b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/00-stdout.txt",
+      "stderr": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/00-stderr.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "formal/pon-nakamoto-v1/pacer_resource_bridge_v1.py",
+        "--output",
+        "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/exact-result.json"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "returncode": 0,
+      "started_unix": 1797593508.1108909,
+      "elapsed_seconds": 3.0439844131469727,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/01-stdout.txt",
+      "stderr": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/01-stderr.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "formal/pon-nakamoto-v1",
+        "-p",
+        "test_native_execution_certificate.py",
+        "-v"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "returncode": 0,
+      "started_unix": 1797593511.1549008,
+      "elapsed_seconds": 0.620978832244873,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b8de03865973af1a85a7b0e131f7e9c20255661964eabfdae23bb36cd2564628",
+      "stdout": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/02-stdout.txt",
+      "stderr": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/02-stderr.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "formal/pon-nakamoto-v1",
+        "-p",
+        "test_native_fork_witness.py",
+        "-v"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "returncode": 0,
+      "started_unix": 1797593511.7759075,
+      "elapsed_seconds": 8.549844980239868,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "569a2be5ee64dc84c29da3f004274d4e327b28da835c98163cc9883165e7e757",
+      "stdout": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/03-stdout.txt",
+      "stderr": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/03-stderr.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "formal/pon-nakamoto-v1",
+        "-p",
+        "test_work_scale_contract.py",
+        "-v"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "returncode": 0,
+      "started_unix": 1797593520.3257806,
+      "elapsed_seconds": 0.8505227565765381,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b54960a87f459c8ffbc6f190afcdcc4a8318b5218d76f8d01879264bab06ae30",
+      "stdout": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/04-stdout.txt",
+      "stderr": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/04-stderr.txt"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "formal/pon-nakamoto-v1",
+        "-p",
+        "test_stateful_tail_snapshot.py",
+        "-v"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "returncode": 0,
+      "started_unix": 1797593521.17633,
+      "elapsed_seconds": 0.08952546119689941,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8dbd4f61be907932791b849e6f2d81bbdcdb4e2abd663b18abf8dc3c6ccadeea",
+      "stdout": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/05-stdout.txt",
+      "stderr": "/workspace/scratch/16de6ded2c95/pon-joint-r2/repo-validation/05-stderr.txt"
+    }
+  ],
+  "native_execution": false
+}
