@@ -76,8 +76,10 @@ retained-original-v2-binary 路径，未重编译 guest。** 原 guest 的构建
 其内容包含完整命令、原日志、120 文件 manifest、前后身份和任务结果；另保留
 控制器的 allocate/bind/run/collect/release 原始回执。失败记录不改写为成功。
 
-后续在已有配置的 ROG 主机运行正常隔离构建，使用实测 cargo/rustc `1.100.0`。
-不能将该结果归于 Colab 安装未成功的 Rust 1.95.0。原 120 文件在该主机再次
+后续在已有配置的 ROG 主机运行正常隔离构建。原始 c1/c2/c3 版本 stdout
+实际均为 cargo/rustc `1.95.0`；本文件先前写作 `1.100.0` 是工具链归属的
+文字错误，现按原日志更正。机器另有安装的工具链不代表它编译了该 release
+binary，也不能将本次构建归于 Colab 的失败安装。原 120 文件在该主机再次
 逐字节核验通过；以下观察仍保留各自的完整时间区间与原始输出：
 
 | 步骤 | 实际结果与范围 |
@@ -104,8 +106,38 @@ retained-original-v2-binary 路径，未重编译 guest。** 原 guest 的构建
 Rayon 线程、CPUQuota 400%、MemoryMax 8 GiB、supervisor 7,200 秒限时。
 系统 cgroup 已观察到 `CPUQuotaPerSecUSec=4s`、
 `MemoryMax=8589934592`；这些是实际资源边界，不能据此宣告 proof 完成。
-本文件冻结时尚未取得新 receipt 或独立验证成功结果。上述 14 项测试、静态图、
-release binary 和实际 backend 身份不替代这两项证据。
+本文件首次发布冻结时尚未取得新 receipt 或独立验证成功结果；这保留为当时的
+观察。随后原 job 已正常完成，新增的正向证据如下。上述 14 项测试和构建身份
+本身不替代新 proof/独立验证，也不替代全仓消费者资格。
+
+### 完整新 proof 与独立验证的后续实际结果
+
+原证明 job `1a2890837e2-774e-5346` 已取得 authoritative `succeeded`、
+exit 0、完整耐久日志和终态发布确认。正常 prove 调用耗时
+`4,753,888,572,690 ns`，生成 256,990 字节新 receipt，SHA-256 为
+`25111b516783f7168ad5c0e0d45bdc3c3783c5feff35e5b4762aa546897dad77`。
+它在当前 3.2.0 控制根/参数下证明原完整输入，完整 journal SHA-256 保持
+`56a5fcd0a18fc4db36aa37583dc8f7f75fe8f811482eec36d9b7121bae6f07ee`。
+生成器的结果仍明确标注独立进程验证尚未发生。
+
+后续独立 job `1a289595908-774e-5737` 重新启动实际 release binary 的
+`--verify`，取得真实 exit 0 和完整正向密码学验证。它同时核对外部 header、
+artifact commitments、完整 journal、work ID、原 image 和当前 verifier 参数。
+验证器报告的 decode/public/crypto 分项为 `10,714,414 ns`，控制器测得该
+子进程墙钟 `11,795,325 ns`。实际 `--profile`、`r0vm --version`、
+`r0vm --elf ... --id` 和 `--native-once` 也分别成功。120 文件冻结闭包及工具/
+输入在验证前后逐项一致。完整记录见
+[fresh proof 与独立验证证据](../../evidence/pon-w1-risc0-current-v3-20261218/fresh-proof-c1/README.md)。
+
+第一次独立验证启动曾返回 `launch_unknown`。原身份通过正式的原锁退休
+能力 fence 未来执行，历史执行未知保留；第二次使用独立目录取得成功。
+原失败/unknown、退休和后续成功的回执都保留，没有改写旧结果或盲重放。
+
+最终成本收尾首次因缺少 user bus 环境失败；正常读取当前用户 runtime 后，
+原 systemd unit 已回收，最终 CPU/peak 字段不可用。前期采样仅是阶段样本。
+冻结程序未保存新 ProveInfo segment/cycle stats，不能沿用旧 proof 数字，
+也不能用单次观察外推稳态吞吐或完整成本。该次普通路径执行未构成不可替换
+执行授权；新 native 消费者、funded owner、guest 重建和迁移批准仍分别开放。
 
 完整构建证据包 `build-evidence-c3.tar.xz` 为 105,880 字节，SHA-256
 `5d7823760ac04af9c30e9db72d6b3fdb857342bf7b937b973c1ca21d5dc7ca93`，

@@ -49,17 +49,41 @@ Git 全树枚举到 52,068 个条目，主要包括 evidence 34,660、hia 11,472
 
 V1/V2/V3 历史选择器继续保留；当前 V4 的源码一致性通过仍只意味着 HOLD，不会关闭联合安全义务。本轮 `523f1bf1` 原生性能数字也不能直接授予改变了 runtime/features 的新提交。下文各观察以原命令的源码 SHA 和记录时间为准；本节没有追加新的原生性能测量，所有模块成熟度、共识激活与整体抗量子资格继续由各自原 owner 判断。
 
-### 1.4 本轮继续推进的当前身份与依赖状态
+### 1.4 dca41bf0 发布点的历史状态
 
-本轮已正常发布 `4b6af388`、`b84fd5dd`、`8eafe632` 三笔后继；前述冻结基线仍描述其各自观察，不能改名成为后继源码的运行结果。当前新 Release V5 在同一 V7/V41 图上保留完整原 Release gate，七份新源码和十项实际源控制见[专门证据](../../../../evidence/release-current-graph-v5-20261218/README.md)。原 V41 文档/输入域 65 项在 `8eafe632` 通过，但原生 Release、Worker、Witness 和 M12/Node 全 contexts 都有各自完整执行义务。四个旧 V4 控制的完整源码已和真实 `61e9e731` 生产者核对，本轮尚未运行其历史 suite。
+截至本节的发布点，已正常发布 `4b6af388`、`b84fd5dd`、`8eafe632`、`dca41bf0` 四笔后继；前述冻结基线仍描述其各自观察，不能改名成为后继源码的运行结果。当前新 Release V5 在同一 V7/V41 图上保留完整原 Release gate，七份新源码和十项实际源控制见[专门证据](../../../../evidence/release-current-graph-v5-20261218/README.md)。原 V41 文档/输入域 65 项在 `8eafe632` 通过，但原生 Release、Worker、Witness 和 M12/Node 全 contexts 都有各自完整执行义务。四个旧 V4 控制的完整源码已和真实 `61e9e731` 生产者核对，本轮尚未运行其历史 suite。
 
 GR43 的独立 HIA producer 和原方法比较已经存在；当前 Cargo feature 与完整消费者 CI 尚未接通。31 contexts 是待实现、待执行的验收范围，不能把它写成现有测试全绿。较早 V41 的 15 contexts 即使通过，也不能替代历史 full libraries、verify59、payment40 及后继源码的独立消费者 owner。
 
-RISC0 当前候选已迁移到 3.2.0，并实际通过四项 profile、十项原关系、locked 309 节点、严格 Clippy、fmt 和 release 构建；[当前迁移记录](../../../security/RISC0_MIGRATION_CURRENT_V3_20261218.md)与[原始构建输出](../../../../evidence/pon-w1-risc0-current-v3-20261218/README.md)保留成功和此前失败。完整新 proof、独立 verifier、guest 构建谱系及原迁移 owner 继续开放，不能用构建成功替代。
+RISC0 当前候选已迁移到 3.2.0，并实际通过四项 profile、十项原关系、locked 309 节点、严格 Clippy、fmt 和 release 构建；[当前迁移记录](../../../security/RISC0_MIGRATION_CURRENT_V3_20261218.md)与[原始构建输出](../../../../evidence/pon-w1-risc0-current-v3-20261218/README.md)保留成功和此前失败。在该构建记录首次发布时，完整新 proof 与独立 verifier 尚待执行；它们的后续结果见 1.5。guest 构建谱系及原迁移 owner 仍独立开放，不能用构建成功替代。
 
 最新 Hepta 读取固定为 `009f20254945e6a3b7220c9f43a22a0522d35940`。标准 worker 仍是 native-app-server 入口；SharedTerminal runtime、同一 learning writer 和模型提供者尚未由标准启动装配贯通。Chain 的旧 cell-v2 调用不能因改标签成为当前集成。真实 SmolLM 权重在 ai395 已恢复完整 269,060,552 字节及 SHA；ROG 的当前依赖和权重准备是另一份观察，尚未完成 forward。模型文件恢复、同一 task/version 的后续消费及学习收益分别验收。
 
 新增 delivered-pacer 映射和 clipped 资源包络给出了明确的条件概率界、buffer 优化与 deficit 反解，并保留精确有限检查及独立数学审阅。原十三项联合义务和十八个未知环境参数未由这些条件结果关闭，见[交付 pacer 证据](../../../../evidence/pon-delivered-pacer-20261218/README.md)。所有生产、全链 PQ、完整学习迭代与独立接受标识仍为 false/HOLD。
+
+### 1.5 完整新证明与独立验证已经取得正向证据
+
+原 RISC0 3.2.0 正常 proof job 已成功生成 256,990 字节的新 succinct/Poseidon2 receipt，随后独立进程对完整 journal、外部 header/artifact commitments、work ID、原 image 与当前 control root/parameters 共同验证并退出 0。两份权威终态、实际 receipt、全部原始输出及 120 文件前后身份见[新证明证据](../../../../evidence/pon-w1-risc0-current-v3-20261218/fresh-proof-c1/README.md)。这关闭了此前“只有新配置和构建、没有新完整证明及独立正向验证”的缺口。
+
+| RISC0 迁移依赖 | 本次状态 |
+| --- | --- |
+| 3.2.0 编译配置、完整新 proof、独立正向验证 | 本次实际通过，固定原完整输入与新参数 |
+| 实际 Node／M12 当前版本消费者 | 新版本化单元正在独立编译、验证；本证据未授予其资格 |
+| 原 funded generation、intent-once、deadline、恢复、结算与支付 | OPEN；该独立 proof 不能追认成尚未开始的新 owner generation |
+| guest 源码重建、任意输入上的源／二进制关系、不可替换执行 | OPEN；保留已核对的历史谱系与当前路径观察 |
+| 全部成本、联合安全、全链 PQ、独立生产接受 | OPEN；没有修改准入标识 |
+
+本次 prove 调用耗时约 4,753.89 秒，独立进程内部 decode/public/crypto 验证为 10.714414 毫秒、该子进程墙钟为 11.795325 毫秒。只有一次 proof 和一次独立正向验证，不能据此倒算共识 TPS、p99 或持续诚实进展下界。原程序未保存新 segment/cycle 统计；最终 systemd 单元已回收，CPU／peak 总量不可用，实际资源边界不能当作用量。下一次必要的原 owner generation 应同时保留这些分项。
+
+复核原始构建 stdout 还纠正了一处版本归属错误：该 release binary 实际由 **Rust/Cargo 1.95.0** 构建，旧文档的 1.100.0 是机器另一已安装工具链的错误归属。原日志保持不变，迁移文档、构建说明及唯一计划已同步纠正。
+
+### 1.6 合并远端当前消费者进展，保留两条执行身份
+
+新证明准备推送时，正常 parent 检查观察到远端已推进为 `52d661b8b79ccd3757976da19b8760100460d9a0`，因而拒绝覆盖。该后继保留 `dca41bf0`，并有 238 条路径差分，包括 GR42/43/44 消费接线、四个 feature 轴的 31-context 当前路线、Witness V3、Worker V12 与独立 Release V6。上述增量与本次完整新证明现已在同一候选源码中合并；corpus 和唯一计划保留两边内容，没有重命名历史执行结果。
+
+远端提交的[集成记录](../../../../evidence/current-release-worker-routes-20261218/README.md)报告 119 项源控制、原 CI 合同及 600 文件执行区间；[V44 记录](../../../../evidence/generation-readback-v44-20261218/README.md)区分 selected carrier 执行、完整历史库与待执行的当前全库。它们都明确保留当前 M12／Node 全库、全部 31 contexts 及 Worker／Release 原生执行义务。本审阅不能将源控制通过写成完整 native qualification，也不能继续把 1.4 的“尚未接线”当作当前实现状态。
+
+本次 RISC0 证据仍绑定其原冻结 120 文件与实际编译 binary。后继消费者已变化，因此新版本消费者必须在最新对应源码上另行建立完整执行、feature、依赖和时间区间证据。当前测试与独立历史测试按各自真实 owner 继续验收；所有 production、whole-chain PQ 和完整学习接受标识保持不变。
 
 ## 2. 技术开发文档是否足够
 

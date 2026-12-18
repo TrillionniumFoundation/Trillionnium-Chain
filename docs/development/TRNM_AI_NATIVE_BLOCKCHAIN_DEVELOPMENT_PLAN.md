@@ -1,3 +1,31 @@
+## 2026-12-18 — Fresh current-v3 proof and independent verification
+
+The [new original proof evidence](../../evidence/pon-w1-risc0-current-v3-20261218/fresh-proof-c1/README.md)
+closes the fresh complete RISC0 3.2.0 proof and separate-process positive
+verification obligations for the frozen original W1 input. The original normal
+job completed successfully with a 256,990-byte succinct/Poseidon2 receipt,
+SHA-256 `25111b516783f7168ad5c0e0d45bdc3c3783c5feff35e5b4762aa546897dad77`.
+The independent process verified the full journal, external header/artifact
+commitments, work/image identities and current control root/parameters. Both
+actual job terminal records and all independent command streams are retained.
+
+The prove call took 4,753.89 seconds. Independent decode/public/crypto verification
+took 10.714414 ms inside the verifier and 11.795325 ms for the subprocess.
+These are single-instance observations. Final CPU/RSS totals are unavailable:
+the original transient unit had already been collected when read normally.
+The failed first resource query and the subsequent not-found result are kept.
+The 120 frozen source/input files and observed tools remained identical across
+verification. The unchanged original build stdout identifies Rust/Cargo 1.95.0;
+the earlier 1.100.0 documentation attribution is corrected explicitly.
+
+The actual funded owner migration, all current consumer feature contexts,
+immutable execution identity, retained-guest rebuild, full resource accounting,
+quantum work and independent production acceptance remain separate dependencies.
+This standalone proof predates any new funded prepare/intent and cannot be
+retroactively treated as that generation. Current-use and activation flags
+remain false. The next implementation gate is real current-v3 consumer execution
+followed by a complete original funding/recovery/settlement path.
+
 ## 2026-12-18 - Current Worker V12 and separate Release V6 integration
 
 The integrated `c2b093ae` retains public `dca41bf0` and both complete histories.
@@ -243,7 +271,9 @@ actual version were verified. The original 120 selected source/input files
 remain bound across the observed build intervals. The [raw build evidence](../../evidence/pon-w1-risc0-current-v3-20261218/README.md)
 retains the preceding Colab file-limit failure, first host temporary-directory
 failure and offline dependency failure alongside the successful commands.
-The configured host's actual Rust 1.100.0 is not relabelled as Rust 1.95.0.
+Correction from the unchanged original version stdout: this build used Rust/Cargo
+1.95.0. The former 1.100.0 attribution was a documentation error; the newer
+installed host toolchain did not compile this retained release binary.
 
 Fresh complete proof and separate process verification are distinct running
 work; this publication does not claim either completed. Guest source/lock
