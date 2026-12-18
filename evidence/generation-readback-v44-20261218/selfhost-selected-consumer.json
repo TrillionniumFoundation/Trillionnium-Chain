@@ -1,0 +1,85 @@
+{
+  "backend": "selfhost",
+  "executable": {
+    "bytes": 52778080,
+    "path": "/tmp/trnm-chain-f735-v44-integrated-selfhost-01/debug/deps/trnm_service_settlement-556a469df9eb8534",
+    "sha256": "89f5f57ec4b38b2e0337a42e2b12dfdccfe6668be400d4a2a730184f4ad5085b"
+  },
+  "full_contexts_qualified": false,
+  "hia_compiler": {
+    "bytes": 673903,
+    "path": "/workspace/scratch/f735ee76b68c/native-validation/compiler-canonical-checkout/E3.elf",
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "node_qualified": false,
+  "production_activation": false,
+  "profile": {
+    "debug_assertions": true,
+    "debuginfo": 2,
+    "opt_level": "0",
+    "overflow_checks": true,
+    "test": true
+  },
+  "profile_overrides": {},
+  "schema": "trnm.generation-readback-scoped-development.v44",
+  "scope": "all selected M12 payment V41, reobserve V43 and readback V44 regression modules and whole-package strict Clippy; no full-library or Node qualification",
+  "selected_modules": {
+    "native_payment_v41": 7,
+    "native_readback_v44": 9,
+    "native_reobserve_v43": 8
+  },
+  "selected_native_tests_passed": true,
+  "selected_tests": [
+    "native_generation_budget_v2::tests::native_payment_v41::native_v41_callback_error_objects_move_once_without_retry_or_append: test",
+    "native_generation_budget_v2::tests::native_payment_v41::native_v41_commit_refusal_rolls_back_and_retry_records_one_payment: test",
+    "native_generation_budget_v2::tests::native_payment_v41::native_v41_original_results_queries_error_precedence_and_complete_journals_match: test",
+    "native_generation_budget_v2::tests::native_payment_v41::native_v41_payment_crosses_the_first_record_bank_without_truncating_the_journal: test",
+    "native_generation_budget_v2::tests::native_payment_v41::native_v41_physical_sql_refusals_preserve_callback_order_error_type_and_rollback: test",
+    "native_generation_budget_v2::tests::native_payment_v41::native_v41_postcommit_failure_preserves_actual_head_and_cold_owner_free_replay: test",
+    "native_generation_budget_v2::tests::native_payment_v41::native_v41_stale_recovery_fence_refuses_before_the_owner_observation: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_absent_zero_and_overrun_measurements_keep_original_charge_and_cancellation: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_all_six_history_prefixes_keep_all_nine_original_public_fields: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_complete_public_read_crosses_the_first_record_bank: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_effective_recovery_fence_precedes_unknown_record_and_never_advances: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_nested_read_failure_preserves_the_callers_live_transaction: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_physical_read_refusals_keep_original_errors_before_record_lookup: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_real_write_fence_has_priority_without_a_read_checkpoint_update: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_shared_read_has_one_commit_and_no_write_or_rollback_attempt: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_utf8_jobs_and_maximum_binary_settlement_retain_exact_public_bytes: test",
+    "native_generation_budget_v2::tests::native_reobserve_v43::native_v43_actual_first_write_checkpoint_takes_precedence_without_read_checkpoint_update: test",
+    "native_generation_budget_v2::tests::native_reobserve_v43::native_v43_original_results_queries_error_precedence_and_unchanged_journals_match: test",
+    "native_generation_budget_v2::tests::native_reobserve_v43::native_v43_owned_callback_errors_move_once_without_retry_or_checkpoint: test",
+    "native_generation_budget_v2::tests::native_reobserve_v43::native_v43_physical_read_begin_and_commit_refusals_preserve_order_and_retry: test",
+    "native_generation_budget_v2::tests::native_reobserve_v43::native_v43_same_connection_owner_transactions_survive_callback_and_second_begin_errors: test",
+    "native_generation_budget_v2::tests::native_reobserve_v43::native_v43_second_connection_append_refuses_current_and_fenced_heads_after_owner: test",
+    "native_generation_budget_v2::tests::native_reobserve_v43::native_v43_shared_readonly_connection_ends_both_snapshots_without_write_attempts: test",
+    "native_generation_budget_v2::tests::native_reobserve_v43::native_v43_two_complete_snapshots_replay_across_the_first_private_record_bank: test"
+  ],
+  "source_files": 143,
+  "source_head": "1136dc86c3a316b5fcbf1cc48982bcb7199f54f2",
+  "source_interval_unchanged": true,
+  "source_is_working_candidate": false,
+  "status": "SELECTED_NATIVE_TESTS_AND_STRICT_CLIPPY_PASS",
+  "strict_clippy_passed": true,
+  "target": "/tmp/trnm-chain-f735-v44-integrated-selfhost-01",
+  "tools": {
+    "cargo": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "cargo-clippy": {
+      "bytes": 1263912,
+      "sha256": "b71b1263063707608daa1e9b231ad9d87507c11d6aa178ede2b01d8372d5effb"
+    },
+    "clippy-driver": {
+      "bytes": 20339280,
+      "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    }
+  },
+  "whole_chain_native": false,
+  "whole_library_qualified": false
+}

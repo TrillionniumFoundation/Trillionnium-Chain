@@ -1,0 +1,207 @@
+{
+  "actual_artifacts_unchanged": true,
+  "actual_selected_tests": 24,
+  "backend": "selfhost",
+  "driver": {
+    "bytes": 5656,
+    "sha256": "b77cc148324ac346a06893e633582b9642cc5fa9267dc95c65806f6de2106544"
+  },
+  "executed_elf": {
+    "bytes": 52778080,
+    "path": "/tmp/trnm-chain-f735-v44-integrated-selfhost-01/debug/deps/trnm_service_settlement-556a469df9eb8534",
+    "sha256": "89f5f57ec4b38b2e0337a42e2b12dfdccfe6668be400d4a2a730184f4ad5085b"
+  },
+  "execution_archive": {
+    "bytes": 16779281,
+    "path": "/workspace/scratch/f735ee76b68c/native-validation/v44-integrated-selfhost-scoped-01/V44_Integrated_Selfhost_Scoped_01.zip",
+    "sha256": "76f925d112cb2fa4ab120af8bf43786e4b42e874580f5ca26e99942767a884ff"
+  },
+  "execution_result": {
+    "bytes": 5622,
+    "sha256": "508b6fdecf4d8858b04bc90d2c0b6da99feda1c3434acd081c9f95374b5484af"
+  },
+  "full_contexts_qualified": false,
+  "node_qualified": false,
+  "original_rust_profile": {
+    "debug_assertions": true,
+    "debuginfo": 2,
+    "opt_level": "0",
+    "overflow_checks": true,
+    "test": true
+  },
+  "production_activation": false,
+  "readbacks": [
+    {
+      "actual_build_receipt": "/tmp/trnm-chain-f735-v44-integrated-selfhost-01/debug/build/trnm-generation-prepare-boundary-06fe7fd664ab5b27/out/readback-v44/v44-native-build.json",
+      "actual_build_receipt_identity": {
+        "bytes": 8626,
+        "sha256": "eabc7ed72e356649ff1f252921d8f0807e1ee046042c76ade33b9293861e3b63"
+      },
+      "archive_readback": {
+        "altered_objects_executed": false,
+        "archive": {
+          "bytes": 277968,
+          "member_sha256": "abbf0b170d10d2d35e9e3c905d23d35b8e75ebf66e849f78883064dc86f20f21",
+          "members": [
+            "readback.o"
+          ],
+          "sha256": "1e5569b13adf987a42b50feb5cbe52acae6613812d1c23c964cb5b4e33fc4a93"
+        },
+        "normalization_argv": [
+          "objcopy",
+          "--redefine-sym=f0=trnm_g44_readback_step",
+          "/workspace/scratch/f735ee76b68c/native-validation/v44-integrated-selfhost-readback-01/archive-0/readback-raw.o",
+          "/workspace/scratch/f735ee76b68c/native-validation/v44-integrated-selfhost-readback-01/archive-0/readback-normalization-readback.o"
+        ],
+        "object": {
+          "bytes": 277808,
+          "sha256": "abbf0b170d10d2d35e9e3c905d23d35b8e75ebf66e849f78883064dc86f20f21"
+        },
+        "raw": {
+          "bytes": 277792,
+          "sha256": "3907b170a90d0413bb677cd1f4b4892e6d89d8949f0ef49432e9fdaedd0429be"
+        },
+        "rejected_data_controls": [
+          {
+            "name": "readback_changed_normalized_text_with_updated_hash",
+            "reason": "The normalized object differs from independent replay of the actual raw object",
+            "rejected": true
+          }
+        ],
+        "replay": {
+          "bytes": 277808,
+          "sha256": "abbf0b170d10d2d35e9e3c905d23d35b8e75ebf66e849f78883064dc86f20f21"
+        }
+      },
+      "executed_library_readback": {
+        "actual_native_targets_bound_inside_image": true,
+        "anchor": "trnm_g44_readback_step",
+        "complete_text_equal_after_exact_relocations": true,
+        "private_direct_call_relocations": 0,
+        "private_direct_functions": [],
+        "relocations": 6,
+        "targets": [
+          "calloc",
+          "free"
+        ],
+        "text_bytes": 276935,
+        "text_sha256": "b3ffdd7635ea8cf89bc1505743b937257ec825922005c24fc493845f3df21cf7"
+      }
+    },
+    {
+      "actual_build_receipt": "/tmp/trnm-chain-f735-v44-integrated-selfhost-01/debug/build/trnm-generation-prepare-boundary-f86a5d4650ee0d26/out/readback-v44/v44-native-build.json",
+      "actual_build_receipt_identity": {
+        "bytes": 8626,
+        "sha256": "b3da01f7394f11a6ec8473ae4e5f879a208aa91e153813527daf9f0e37ba1b07"
+      },
+      "archive_readback": {
+        "altered_objects_executed": false,
+        "archive": {
+          "bytes": 277968,
+          "member_sha256": "abbf0b170d10d2d35e9e3c905d23d35b8e75ebf66e849f78883064dc86f20f21",
+          "members": [
+            "readback.o"
+          ],
+          "sha256": "1e5569b13adf987a42b50feb5cbe52acae6613812d1c23c964cb5b4e33fc4a93"
+        },
+        "normalization_argv": [
+          "objcopy",
+          "--redefine-sym=f0=trnm_g44_readback_step",
+          "/workspace/scratch/f735ee76b68c/native-validation/v44-integrated-selfhost-readback-01/archive-1/readback-raw.o",
+          "/workspace/scratch/f735ee76b68c/native-validation/v44-integrated-selfhost-readback-01/archive-1/readback-normalization-readback.o"
+        ],
+        "object": {
+          "bytes": 277808,
+          "sha256": "abbf0b170d10d2d35e9e3c905d23d35b8e75ebf66e849f78883064dc86f20f21"
+        },
+        "raw": {
+          "bytes": 277792,
+          "sha256": "3907b170a90d0413bb677cd1f4b4892e6d89d8949f0ef49432e9fdaedd0429be"
+        },
+        "rejected_data_controls": [
+          {
+            "name": "readback_changed_normalized_text_with_updated_hash",
+            "reason": "The normalized object differs from independent replay of the actual raw object",
+            "rejected": true
+          }
+        ],
+        "replay": {
+          "bytes": 277808,
+          "sha256": "abbf0b170d10d2d35e9e3c905d23d35b8e75ebf66e849f78883064dc86f20f21"
+        }
+      },
+      "executed_library_readback": {
+        "actual_native_targets_bound_inside_image": true,
+        "anchor": "trnm_g44_readback_step",
+        "complete_text_equal_after_exact_relocations": true,
+        "private_direct_call_relocations": 0,
+        "private_direct_functions": [],
+        "relocations": 6,
+        "targets": [
+          "calloc",
+          "free"
+        ],
+        "text_bytes": 276935,
+        "text_sha256": "b3ffdd7635ea8cf89bc1505743b937257ec825922005c24fc493845f3df21cf7"
+      }
+    }
+  ],
+  "reader_inputs": {
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/generation_optimized_native_mutation_v31/elf_exports.py": {
+      "bytes": 5297,
+      "sha256": "97d6e015b6361fc2fcaa60e14082d08281f1d2b945c0acb7a733512a2c14014f"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+      "bytes": 7921,
+      "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/generation_streaming_bulk_fold_v34/build_static.py": {
+      "bytes": 9005,
+      "sha256": "159343db4fdcfe477ed2bd5895096e109e7595887720b3d6194dad6053f68f17"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/generation_streaming_bulk_fold_v34/qualify_static.py": {
+      "bytes": 20238,
+      "sha256": "bd8e3c3855582253a6c277157bf7e9368c8fd670c24b675698f65c7a03e60ac0"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/generation_streaming_prepare_v32/fold_fixtures.py": {
+      "bytes": 2973,
+      "sha256": "3fb99d81fa584b86df74ac870e311ed77c2fab7053dc3b226008a5a8a2243ae7"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/generation_streaming_prepare_v32/qualify_fold.py": {
+      "bytes": 4407,
+      "sha256": "6ab2a3c3aef1f0fc547b674d85f963054c8d5931c50255b842e4ff59b799d32f"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/generation_streaming_prepare_v32/qualify_prepare.py": {
+      "bytes": 14144,
+      "sha256": "0425d6cf31540d9cb615dd3fac7f42034585a6f2785802faecdf1cdefdcbd54d"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/generation_streaming_prepare_v32/qualify_state.py": {
+      "bytes": 11083,
+      "sha256": "64b5ed3613a9eaec5e132ca00e9b41cd90860c8e566bb888765ac71b2072ee49"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/generation_witness_constructor_v17/link_readback.py": {
+      "bytes": 4150,
+      "sha256": "197b297878de535041bf6bb0fc131d7b1309973e39fe1afc802a8a4331effef7"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/platform/task_kernel/readback_provider.py": {
+      "bytes": 50387,
+      "sha256": "9158d74b99752f9445ef0029945f252a1b18a37229a54fbaa4cd6dd1d62f300d"
+    },
+    "/workspace/scratch/f735ee76b68c/Trillionnium-Chain/hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    }
+  },
+  "reader_inputs_unchanged": true,
+  "schema": "trnm.g44.actual-integrated-selfhost-rust-consumer-readback.v44",
+  "selected_modules": {
+    "native_payment_v41": 7,
+    "native_readback_v44": 9,
+    "native_reobserve_v43": 8
+  },
+  "source_head": "1136dc86c3a316b5fcbf1cc48982bcb7199f54f2",
+  "source_interval_unchanged": true,
+  "status": "ACTUAL_RUST_ELF_NATIVE_TEXT_RELOCATIONS_AND_ARCHIVE_PASS",
+  "whole_chain_native": false,
+  "whole_library_qualified": false
+}
