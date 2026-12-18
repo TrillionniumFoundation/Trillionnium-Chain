@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/workspace/scratch/f735ee76b68c/toolchains/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo-clippy",
+    "clippy",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-service-settlement",
+    "--locked",
+    "--offline",
+    "--no-default-features",
+    "--features",
+    "hia-generation-payment-native",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 82.99309134483337
+}

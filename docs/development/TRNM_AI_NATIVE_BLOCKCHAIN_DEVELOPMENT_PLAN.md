@@ -1,3 +1,25 @@
+## 2026-12-18 - Borrowed HIA recovery checkpoint carrier V45
+
+The existing checked-bulk-fold dependency now selects G45 for every current
+nondefault generation feature. Cargo manifests, lockfile and four feature axes
+are unchanged. The borrowed Rust boundary transports read-only requests and
+decodes sequence/root; HIA performs replay, context/root hashing and read-COMMIT.
+Expected/committed fences remain ignored and unchanged, matching the original
+public method. The original Rust body remains for default behavior/comparisons.
+
+Direct run 04 passes 33 selected V41/V43/V44/V45 tests in its actual 197-test
+M12 payment image, with 164 explicitly filtered tests, original Rust settings
+and strict all-targets Clippy. Four G44/G45 archives and the executed ELF pass
+independent text/relocation readback; all 1,578 inputs stay stable during that
+run. Afterwards one test statement is formatted; the other 1,577 inputs,
+including native production sources, stay exact. The pre-format execution is
+not relabelled as formatted byte identity. Workspace formatting now passes.
+Complete-library Direct/Selfhost, Node and the new V45 31-context gate remain open.
+
+See [the actual observations](../../evidence/generation-checkpoint-v45-20261218/README.md).
+All 26 original packages and all nine OPEN whole-chain gates remain; no original
+package is retired and no production activation is granted.
+
 ## 2026-12-18 - V44 integrated execution, CI admission and open Worker scope
 
 The current candidate retains public `8eafe632` and both parent histories. The

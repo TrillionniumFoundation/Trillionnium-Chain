@@ -1,0 +1,44 @@
+{
+  "backend": "direct",
+  "dependency_cache_origin": {
+    "bytes": 1674,
+    "only_previously_built_dependencies_reused": true,
+    "previous_m12_executable_present": false,
+    "prior_failed_execution": "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-scoped-02/result.json",
+    "sha256": "5e5c76b2a928d94148d01c16d62c7fc5685c7c520b169617fc2429b98db4bb72"
+  },
+  "failure": "RuntimeError('Actual native M12 compilation failed')",
+  "full_contexts_qualified": false,
+  "node_qualified": false,
+  "production_activation": false,
+  "profile_overrides": {},
+  "schema": "trnm.generation-checkpoint-scoped-development.v45",
+  "scope": "All selected M12 payment V41, reobserve V43, readback V44 and checkpoint V45 tests, plus strict all-targets Clippy",
+  "source_files": 1578,
+  "source_head": "f01790a601cca1d6fcffe8427fb14ec60910ae59",
+  "source_interval_unchanged": true,
+  "source_is_working_candidate": true,
+  "status": "FAILED",
+  "target": "/tmp/trnm-chain-f735-v45-carrier-direct-01",
+  "tools": {
+    "cargo": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "cargo-clippy": {
+      "bytes": 1263912,
+      "sha256": "b71b1263063707608daa1e9b231ad9d87507c11d6aa178ede2b01d8372d5effb"
+    },
+    "clippy-driver": {
+      "bytes": 20339280,
+      "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    }
+  },
+  "whole_chain_native": false,
+  "whole_library_qualified": false,
+  "working_tree_interval_unchanged": true
+}
