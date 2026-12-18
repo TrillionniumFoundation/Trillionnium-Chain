@@ -354,14 +354,47 @@ fn native_v43_owned_callback_errors_move_once_without_retry_or_checkpoint() {
     assert!(store.connection.is_autocommit());
 }
 
+fn assert_sqlite_transaction_authorizer_mapping() {
+    let mut connection = rusqlite::Connection::open_in_memory().unwrap();
+    let operations = Arc::new(Mutex::new(Vec::new()));
+    let observed = operations.clone();
+    connection
+        .authorizer(Some(move |context: AuthContext<'_>| {
+            if let AuthAction::Transaction { operation } = context.action {
+                observed.lock().unwrap().push(operation);
+            }
+            Authorization::Allow
+        }))
+        .unwrap();
+    connection
+        .execute_batch("BEGIN; COMMIT; BEGIN; ROLLBACK;")
+        .unwrap();
+    connection
+        .authorizer(None::<fn(AuthContext<'_>) -> Authorization>)
+        .unwrap();
+    assert!(connection.is_autocommit());
+    // The locked rusqlite 0.41.1 maps SQLite's COMMIT event to Unknown.
+    // Observe the real SQLite sequence before using that mapping in either test.
+    assert_eq!(
+        *operations.lock().unwrap(),
+        [
+            TransactionOperation::Begin,
+            TransactionOperation::Unknown,
+            TransactionOperation::Begin,
+            TransactionOperation::Rollback,
+        ]
+    );
+}
+
 #[test]
 fn native_v43_physical_read_begin_and_commit_refusals_preserve_order_and_retry() {
+    assert_sqlite_transaction_authorizer_mapping();
     for point in 0..6 {
         let directory = tempfile::tempdir().unwrap();
-        let (native, mut a, id) = fixture(&directory.path().join("native.sqlite"), 4);
-        let (original, mut b, _) = fixture(&directory.path().join("original.sqlite"), 4);
+        let (mut native, mut a, id) = fixture(&directory.path().join("native.sqlite"), 4);
+        let (mut original, mut b, _) = fixture(&directory.path().join("original.sqlite"), 4);
         let before = image(&native);
-        for store in [&native, &original] {
+        for store in [&mut native, &mut original] {
             let begins = Arc::new(AtomicUsize::new(0));
             let denied = Arc::new(AtomicUsize::new(0));
             store
@@ -392,10 +425,11 @@ fn native_v43_physical_read_begin_and_commit_refusals_preserve_order_and_retry()
                                     ..
                                 }
                             ),
+                            // The helper observes COMMIT as Unknown in the locked API.
                             2 => matches!(
                                 context.action,
                                 AuthAction::Transaction {
-                                    operation: TransactionOperation::Commit
+                                    operation: TransactionOperation::Unknown
                                 }
                             ),
                             _ => unreachable!(),
@@ -417,7 +451,7 @@ fn native_v43_physical_read_begin_and_commit_refusals_preserve_order_and_retry()
         assert_eq!(outcome(&n), outcome(&o), "physical refusal point {point}");
         assert_eq!(a.queries, b.queries);
         assert_eq!(a.queries.len(), usize::from(point >= 3));
-        for store in [&native, &original] {
+        for store in [&mut native, &mut original] {
             store
                 .connection
                 .authorizer(None::<fn(AuthContext<'_>) -> Authorization>)
@@ -437,8 +471,9 @@ fn native_v43_physical_read_begin_and_commit_refusals_preserve_order_and_retry()
 
 #[test]
 fn native_v43_shared_readonly_connection_ends_both_snapshots_without_write_attempts() {
+    assert_sqlite_transaction_authorizer_mapping();
     let directory = tempfile::tempdir().unwrap();
-    let (store, mut owner, id) = fixture(&directory.path().join("native.sqlite"), 4);
+    let (mut store, mut owner, id) = fixture(&directory.path().join("native.sqlite"), 4);
     let before = image(&store);
     let trace = Arc::new(Mutex::new(Vec::new()));
     let actual = trace.clone();
@@ -451,8 +486,9 @@ fn native_v43_shared_readonly_connection_ends_both_snapshots_without_write_attem
                 AuthAction::Transaction {
                     operation: TransactionOperation::Begin,
                 } => actual.lock().unwrap().push("begin"),
+                // The helper observes COMMIT as Unknown in the locked API.
                 AuthAction::Transaction {
-                    operation: TransactionOperation::Commit,
+                    operation: TransactionOperation::Unknown,
                 } => actual.lock().unwrap().push("commit"),
                 AuthAction::Transaction {
                     operation: TransactionOperation::Rollback,
