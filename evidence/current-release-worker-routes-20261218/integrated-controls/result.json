@@ -1,0 +1,83 @@
+{
+  "all_31_contexts_qualified": false,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_release_unsigned_current_v6.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_tests": 17,
+      "observed_count": 17,
+      "seconds": 2.577818161000323
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_worker_current_graph_v12.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_tests": 37,
+      "observed_count": 37,
+      "seconds": 5.308747445000336
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_current_profiles_v42.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_tests": 18,
+      "observed_count": 18,
+      "seconds": 2.5159872580006777
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_workflow_source_scope_v42.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_tests": 32,
+      "observed_count": 32,
+      "seconds": 3.4927231689980545
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_tests": 15,
+      "observed_count": 15,
+      "seconds": 1.0658520239994687
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/check_ci_contract.py"
+      ],
+      "exit_code": 0,
+      "expected_tests": null,
+      "seconds": 0.2820005809990107
+    }
+  ],
+  "head": "c2b093ae46a8a98a37daca4335158cf5e7c2695d",
+  "native_execution_performed": false,
+  "source_controls": 119,
+  "source_files": 600,
+  "source_interval_unchanged": true,
+  "status": "SOURCE_CONTROLS_PASS",
+  "whole_chain_native": false,
+  "working_tree_clean": true
+}

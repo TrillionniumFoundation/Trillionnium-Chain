@@ -1,3 +1,25 @@
+## 2026-12-18 - Current Worker V12 and separate Release V6 integration
+
+The integrated `c2b093ae` retains public `dca41bf0` and both complete histories.
+Worker V12 closes the source-admission mismatch while preserving both Worker
+job obligations. Public Release V5 retains its exact six source/driver/test
+files and genuine dca workflow archive; its V7/V41 historical entry remains
+separate. The complete local V8/V42 Release implementation now has the V6
+namespace, with all three independent current Release jobs and their original
+native commands, full suites, deadlines and raw comparison obligations.
+
+The exact integrated source passes 119 source/refusal controls and the original
+CI contract; 600 captured files are unchanged through the observations. Routing
+retains 29 historical workflows, 31 original jobs, 27 current native jobs and
+25 profiles, alongside the unchanged four-feature 31-context consumer route.
+These are source controls; native Worker/Release, current full M12/Node and all
+31 contexts retain their execution gates. The separate frozen b319 execution
+continues. V45 carrier development is not included in this publication.
+
+See [the actual commands and source observations](../../evidence/current-release-worker-routes-20261218/README.md).
+All 26 original packages remain, none are retired and all nine whole-chain
+gates remain OPEN. No production activation follows from this increment.
+
 ## 2026-12-18 - V44 integrated execution, CI admission and open Worker scope
 
 The current candidate retains public `8eafe632` and both parent histories. The

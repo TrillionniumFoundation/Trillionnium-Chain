@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_current_profiles_v42.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "expected_tests": 18,
+  "observed_count": 18,
+  "seconds": 2.5159872580006777
+}
