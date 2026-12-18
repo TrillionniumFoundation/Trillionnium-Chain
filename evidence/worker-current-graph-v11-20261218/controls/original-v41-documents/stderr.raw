@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/tmp/chain-audit-16de6d-source/scripts/ci/test_hia_exact_ci_graph_v41.py", line 453, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/tmp/chain-audit-16de6d-source/scripts/ci/test_hia_exact_ci_graph_v41.py", line 404, in main
+    graph.require(git("cat-file", "-t", graph.BASE_COMMIT) == b"commit\n",
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/chain-audit-16de6d-source/scripts/ci/test_hia_exact_ci_graph_v41.py", line 402, in git
+    return subprocess.check_output(["git", "--no-replace-objects", *argv], cwd=root,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '--no-replace-objects', 'cat-file', '-t', 'b77f9783e0b8c6dfbfda4770347f9082ff5f9f54']' returned non-zero exit status 128.

@@ -1,0 +1,39 @@
+{
+  "delayed_progress_checks": {
+    "accepted_finite_schedules": 1731,
+    "exact_deadline_cuts": 6111,
+    "outside_progress_envelope_schedules": 429,
+    "rational_time_cuts": 182995,
+    "scope": "through last supplied completion plus Delta only; no finite-trace extrapolation",
+    "zero_delay_time_cuts": 45703
+  },
+  "elapsed_seconds": 5.652053161000367,
+  "frontier_checks": {
+    "before_after_causal_cuts": 62620,
+    "declared_score_models": 3180,
+    "delivery_deadline_cuts": 17832,
+    "node_delivery_offsets": "0, floor(Delta/2), Delta",
+    "paid_zero_increments": 2904,
+    "scope": "declared retained score inequalities; not complete native execution",
+    "weights_at_least_2_pow_100": 3006
+  },
+  "native_common_prefix_proved": false,
+  "native_execution": false,
+  "physical_parameters_measured": false,
+  "production_activation": false,
+  "qualification": "HOLD_NO_GO",
+  "quantum_cost_model_calibrated": false,
+  "resource_checks": {
+    "rational_envelope_points": 1350,
+    "strict_capped_bound_comparisons": 54
+  },
+  "schema": "trnm-delivered-pacer-bridge-finite-checks-v1",
+  "source_sha256": {
+    "DELIVERED_PACER_BRIDGE_V1.md": "a90528d9596423367ed36af23cf68ec07c4e4580d15bc05a21a9f689e43c27be",
+    "NATIVE_EXECUTION_CERTIFICATE_V1.md": "511fd7050202f051f1285f574216860f28ed2d6f79b30a03db7976904187800d",
+    "PACER_RESOURCE_BRIDGE_V1.md": "b366a1150f6b7117642dc388a2150533cac2f087b825c60f7faf05271fa81c46",
+    "PACER_RESOURCE_ENVELOPE_REFINEMENT_V1.md": "1faab5eae4dfb5eb6497c5b71ccc98a1421303cd50f532417ca693f3cfb2c174",
+    "delivered_pacer_bridge_v1.py": "ef244202af3c7b44d201370933979ac1cf5ef7d778b0d613e1a9d1e56323a121"
+  },
+  "status": "EXACT_FINITE_ABSTRACT_CHECKS_PASS"
+}

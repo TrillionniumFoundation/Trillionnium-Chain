@@ -1,3 +1,56 @@
+## 2026-12-18 — Current Worker route and actual RISC Zero 3.2 build
+
+The new [Worker V11 consumer route](../../hia/platform/worker_ingress_graph_v11/README.md)
+keeps the complete original reference and candidate execution: 390/458 binary
+tests and both original five-test suites, with the 1200/60/60-second deadlines.
+It admits the existing V7/V41 source graph, runs the byte-pinned transform in
+its genuine d762 donor, preserves that transform's complete raw output, and
+requires its inverse to recover all seven current originals. Explicit source
+derivations and metadata projections retain the original V10 qualification
+logic without changing legacy module state. Ten new source controls, all
+three actual module command entries, and all 65 original V41 document/input
+domain controls pass. These checks do not stand in for complete native Worker
+execution or the separate 15-context M12/Node suites.
+
+The [isolated RISC Zero current-v3 migration](../security/RISC0_MIGRATION_CURRENT_V3_20261218.md)
+now has an actual 3.2.0 compiled profile and release verifier, an exact 309-node
+locked graph, four passing new profile tests, all ten original relation tests,
+strict all-target Clippy and formatting. The official backend's bytes and
+actual version were verified. The original 120 selected source/input files
+remain bound across the observed build intervals. The [raw build evidence](../../evidence/pon-w1-risc0-current-v3-20261218/README.md)
+retains the preceding Colab file-limit failure, first host temporary-directory
+failure and offline dependency failure alongside the successful commands.
+The configured host's actual Rust 1.100.0 is not relabelled as Rust 1.95.0.
+
+Fresh complete proof and separate process verification are distinct running
+work; this publication does not claim either completed. Guest source/lock
+lineage, actual migration consumers and original acceptance owners remain
+required. The frozen configuration is a candidate specification, not a
+mutable status record. Current-use, consensus, PQ and production flags remain
+false. The verified build and conditional mathematical results are published
+while independent native suites, normal proof and real-model work continue.
+
+## 2026-12-18 — Delivered-pacer reduction and tighter resource composition
+
+The [clipped-envelope refinement](../../formal/pon-nakamoto-v1/PACER_RESOURCE_ENVELOPE_REFINEMENT_V1.md)
+retains nonnegative honest progress in the initial window and reduces the
+priced resource offset to `beta+rho*(b+1/nu)`. It gives an explicit constrained
+buffer optimizer and inverse required-deficit formula. A separate reviewer
+derives the same result by allocating the failure budget between both tails;
+the rational and high-precision checks retain their actual source identities.
+
+The [delivered-pacer reduction](../../formal/pon-nakamoto-v1/DELIVERED_PACER_BRIDGE_V1.md)
+counts only paid pacers whose complete delivery deadline has strictly passed.
+It removes the global maximum-pacer-weight debit from this alternative native
+mapping and pays the delivery offset `rho*Delta` in the probability bound.
+The same-timestamp, zero-delay, initial-window, retained-baseline and original
+conditional-law obligations are explicit. The actual finite experiment covers
+3,180 score models, 62,620 frontier cuts and 182,995 shifted-progress cuts.
+[Raw results and independent review](../../evidence/pon-delivered-pacer-20261218/README.md)
+preserve the earlier observations and a formula-identical notation correction.
+These conditional mathematical components do not qualify unknown native rates,
+complete delivery, residual resources, quantum work or production activation.
+
 ## 2026-12-18 — Paid-pacer composition and current Witness execution route
 
 The new conditional [paid-pacer resource bridge](../../formal/pon-nakamoto-v1/PACER_RESOURCE_BRIDGE_V1.md)

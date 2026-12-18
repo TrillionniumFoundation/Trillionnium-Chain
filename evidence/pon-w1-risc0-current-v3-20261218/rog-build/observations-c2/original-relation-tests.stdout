@@ -1,0 +1,15 @@
+
+running 10 tests
+test tests::every_noncanonical_u32_is_rejected_in_all_three_matrices ... ok
+test tests::rejects_all_omission_classes_before_any_proof_can_be_issued ... ok
+test v2::tests::wrong_manifest_commitments_and_cross_task_artifacts_are_rejected ... ok
+test v2::tests::v1_and_v2_domains_lengths_and_headers_cannot_be_substituted ... ok
+test tests::public_binding_rejects_header_trace_ticket_id_and_noncanonical_product ... ok
+test tests::canonical_task_product_and_transcript_forgeries_match_scalar_rejection ... ok
+test v2::tests::full_native_replay_rejects_each_matrix_transcript_and_noncanonical_material ... ok
+test tests::exact_native_product_ticket_trace_and_unique_identity_are_public ... ok
+test v2::tests::original_native_scalar_artifact_and_v1_identity_controls_agree ... ok
+test tests::boundary_products_and_journals_agree_with_full_scalar_replay ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+

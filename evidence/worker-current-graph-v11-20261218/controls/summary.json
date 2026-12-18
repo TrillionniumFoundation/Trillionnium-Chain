@@ -1,0 +1,47 @@
+{
+  "scope": "Source/document controls only; no native Worker execution",
+  "commands": [
+    {
+      "label": "v11-controls",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_worker_current_graph_v11.py",
+        "-v"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "started_utc": "2026-12-18T12:04:27.812478+00:00",
+      "finished_utc": "2026-12-18T12:04:29.575749+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1737,
+        "sha256": "66d66f5b083489047348b91aa8b3182846ed84d325fa8bb79aa82f5e6ddfe180"
+      }
+    },
+    {
+      "label": "original-v41-documents",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_exact_ci_graph_v41.py",
+        "-v"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "started_utc": "2026-12-18T12:04:29.576455+00:00",
+      "finished_utc": "2026-12-18T12:04:29.687062+00:00",
+      "exit_code": 1,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1291,
+        "sha256": "7fce8f2f06dae43ee76134fc2b793b41d3ba231f8649d1269f935d6953ca5a83"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_exact_ci_graph_v41.py",
+    "-v"
+  ],
+  "cwd": "/tmp/chain-audit-16de6d-source",
+  "started_utc": "2026-12-18T12:18:58.933653+00:00",
+  "finished_utc": "2026-12-18T12:19:00.180825+00:00",
+  "exit_code": 0,
+  "scope": "Original V41 document/input-domain controls using actual Git baseline; no native Cargo execution",
+  "stdout": {
+    "bytes": 639,
+    "sha256": "6560ae2ecb00955a77891e0021e25f7af0320a3c4343030845eeae1af79f5b88"
+  },
+  "stderr": {
+    "bytes": 9344,
+    "sha256": "9889b1dd00f53f552dd994172b7a8d58cc13f294cea24420be6baefe8c48a792"
+  }
+}
