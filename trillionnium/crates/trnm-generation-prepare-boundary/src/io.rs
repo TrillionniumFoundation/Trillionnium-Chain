@@ -248,9 +248,9 @@ impl<'conn, E> Provider<'conn, E> {
         }
     }
 
-    /// GR43 preserves the original shared Connection borrow. Only its narrow
+    /// GR43 and V44 preserve the original shared Connection borrow. Only their narrow
     /// read-only dispatcher is used with this constructor.
-    #[cfg(feature = "payment")]
+    #[cfg(feature = "checked-bulk-fold")]
     pub(crate) fn new_readonly(connection: &'conn Connection) -> Self {
         let entry_autocommit = connection.is_autocommit();
         Self {
@@ -280,7 +280,7 @@ impl<'conn, E> Provider<'conn, E> {
     /// A mechanical read capability: HIA still selects the SQL, bindings,
     /// snapshots and failure cleanup. No write statement or durable append
     /// operation is available through this entry.
-    #[cfg(feature = "payment")]
+    #[cfg(feature = "checked-bulk-fold")]
     pub(crate) fn invoke_readonly(
         &mut self,
         opcode: u64,

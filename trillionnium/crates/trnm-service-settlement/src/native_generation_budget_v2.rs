@@ -30,6 +30,8 @@ mod native_local_v33;
 mod native_payment_v41;
 #[cfg(feature = "hia-generation-prepare-native")]
 mod native_prepare_v32;
+#[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+mod native_readback_v44;
 #[cfg(feature = "hia-generation-payment-native")]
 mod native_reobserve_v43;
 #[cfg(feature = "hia-generation-settlement-native")]
@@ -285,6 +287,7 @@ pub struct GenerationReadbackV2 {
     pub resource_charge: GenerationResourcesV2,
 }
 impl Record {
+    #[cfg(any(test, not(feature = "hia-generation-checked-bulk-fold-native")))]
     fn readback(&self) -> GenerationReadbackV2 {
         GenerationReadbackV2 {
             statement: self.statement.clone(),
@@ -904,6 +907,17 @@ impl NativeGenerationStoreV2 {
         Ok(value)
     }
     pub fn readback(&self, id: Hash) -> Result<GenerationReadbackV2> {
+        #[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+        {
+            self.readback_native_v44(id)
+        }
+        #[cfg(not(feature = "hia-generation-checked-bulk-fold-native"))]
+        {
+            self.readback_original_v2(id)
+        }
+    }
+    #[cfg(any(test, not(feature = "hia-generation-checked-bulk-fold-native")))]
+    fn readback_original_v2(&self, id: Hash) -> Result<GenerationReadbackV2> {
         Ok(self.snapshot()?.record(id)?.readback())
     }
     pub fn journal_identity(&self) -> Hash {

@@ -830,5 +830,8 @@ mod native_payment_v41;
 #[cfg(feature = "hia-generation-payment-native")]
 mod native_reobserve_v43;
 
+#[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+mod native_readback_v44;
+
 #[cfg(feature = "hia-generation-settlement-native")]
 mod native_settlement_v42;

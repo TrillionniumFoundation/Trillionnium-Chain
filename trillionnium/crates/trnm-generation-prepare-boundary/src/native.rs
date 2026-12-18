@@ -13,6 +13,8 @@ pub use local_v33::{execute_local, LocalFailureKind, LocalMutation, LocalRequest
 pub mod dispatch_v40;
 #[cfg(feature = "payment")]
 pub mod payment_v41;
+#[cfg(feature = "checked-bulk-fold")]
+pub mod readback_v44;
 #[cfg(feature = "payment")]
 pub mod reobserve_v43;
 #[cfg(feature = "settlement")]

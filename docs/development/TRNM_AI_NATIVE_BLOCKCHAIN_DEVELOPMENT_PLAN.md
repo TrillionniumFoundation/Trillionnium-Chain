@@ -1,3 +1,42 @@
+## 2026-12-18 — Borrowed-connection complete readback carrier V44
+
+The existing checked-bulk-fold profile now selects the HIA public readback
+coordinator for M12 and its Node consumers. All four current generation
+features inherit that same profile. The Cargo manifests, lockfile and 31
+feature selections are unchanged. The Rust boundary borrows the actual shared
+connection, transports read-only SQLite actions and decodes the nine original
+public field types. HIA owns replay, effective-fence priority, the completed
+read transaction, record lookup and the complete resource/public result.
+
+An actual Direct development observation builds the current M12 library with
+Rust 1.95, opt0/debug2, debug assertions and overflow checks. Its actual
+173-test registry contains the nine new tests; all nine selected tests pass,
+with 164 filtered tests explicitly retained in the record. Whole-package,
+all-targets strict Clippy passes. The complete 50,379,000-byte executed ELF has
+SHA-256 `3c1dc43645b874d96973ae5d84e71a1c3498377ac515369fd5a73df541118ca2`.
+Both actual Cargo readback archives pass independent raw normalization,
+archive membership, inert-byte refusal and executed-ELF text/relocation
+readback. All 143 captured build/source inputs and all 16 readback-reader
+inputs remain unchanged across their respective observations.
+
+The regressions compare the retained original method on actual SQLite. They
+cover all six history prefixes and nine fields, UTF-8 and binary boundaries,
+absent/zero/overrun measurements, cancellation, effective recovery fences,
+five physical refusal points, unknown-record ordering, a single real read
+COMMIT, preservation of the caller's pre-existing transaction and a complete
+181-record bank crossing. The locked rusqlite maps the actual COMMIT
+notification to Unknown; an explicit real-SQL probe checks that mapping before
+using it in refusal/transaction observations. Earlier compilation failures and
+their exact sources remain separate retained observations.
+
+Five additional Node regressions cover canonical payment and reorganization,
+signed checkpoints, cold recovery, lost acknowledgements, unavailable witness
+quarantine and a concurrent physical journal advance. Their source and
+formatting are checked; their actual Node execution is still pending. The
+complete current libraries, Selfhost carrier and joined 31-context validation
+remain separate gates from this selected Direct development run. All nine
+whole-chain gates remain OPEN and no original package is retired.
+
 ## 2026-12-18 — Complete public readback producer V44
 
 The new single-snapshot coordinator implements the public readback result in
