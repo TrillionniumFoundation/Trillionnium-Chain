@@ -1,3 +1,153 @@
+## 2026-12-18 — Recovered V41 native payment and current consumer coverage
+
+The executor replacement removed the prior local checkout and raw validation
+outputs. The verified a40 Git bundle recovered exactly the a40 source tree;
+missing earlier raw outputs are not reassigned to this checkout. V41 and the
+V40 observer-input capture fix are reconstructed source with fresh checks.
+A saved recovery checkpoint retains the exact a40 bundle and available original
+host receipts. The unpublished bd38343b61 and 3eb68c00bf objects are not claimed
+to have been published or recovered.
+
+The distinct GP41 component implements the original public record_payment
+method in 105 HIA functions. It preserves owner-free payment replay,
+settlement-before-owner refusal, the exact 137-byte owner query, 354-byte Payment
+event, original anchor/fence/binding precedence, complete journal and state replay,
+recovery-fence identity, compare-and-swap and first-COMMIT observation. The
+unchanged V34 fold admits the original Payment event. Payment recording adds
+no clock or preparation-deadline predicate.
+
+Fresh Direct and pinned Selfhost qualifications each execute 40 scenarios and
+13,112 native calls, including the 181-record bank crossing. Complete results
+agree. Independent raw-object, archive and actual final ELF readback, inert
+byte-corruption refusal and unchanged 72 captured source inputs pass on the
+reconstructed source. The 21 actual observer/readback/data inputs are captured,
+including the M12 source read to extract the original schema literals before
+derivation and throughout emission. The complete third native run retains the
+same actual 40 scenarios and 13,112 calls per backend with this additional binding.
+Full database metadata and journal bytes are compared; recovery tests use the
+same valid but stale fence as the original public API.
+
+A separately compiled external observer calls the actual original public Rust
+method at a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c. All 40 actual original results,
+owner query/call counts, typed reasons and complete persistent metadata/journal
+match both HIA backends. Actual dep-info binds 20 original Git source files;
+60 registry packages were compiled from 76 resolved original-lock packages.
+Every extracted file is compared directly with its immutable locked crate.
+The first attempt stopped on a missing Cargo-generated checksum file; the
+replacement checks actual archive contents. An initial Clippy launch selected
+a rustup shim incorrectly; the direct pinned Clippy driver passes. Both failures
+are retained. Independent review added capture of the generated caller source,
+manifest and lockfile plus their actual dep-info. The fresh complete third run
+passes the original build, all 40 actual public-method observations, caller/
+original/registry intervals and strict Clippy. Both native backends again match
+that strengthened reference, including the complete metadata and journal.
+The final comparison reader now requires successful native and original final
+statuses and strict true execution, source, registry, caller-capture and Clippy
+flags before admitting any case artifacts. Eleven refusal controls pass. The
+real second original run is refused without a successful result file; the
+complete third run still matches all 40 cases on each backend. Earlier failed
+reports and qualified artifact bytes remain unchanged.
+
+The additive roster contains 558 kernels, 232 foundations and 1,090 HIA sources.
+All 26 original packages remain present; zero have retirement acceptance and
+all nine global gates remain OPEN. V41 has no current M12/Node payment carrier
+or default activation. Settlement preparation, payment reobservation, full
+current consumer execution, cross-target and performance acceptance remain open.
+
+The restored V40 capture and additive seven-context current route have 163
+exact-commit controls passing. The route covers current default and Direct/
+Selfhost verify, dispatch and combined contexts, retaining complete unfiltered
+original library suites, original profiles, all ignored declarations, strict
+Clippy, source/registry intervals and independent archive/ELF readback.
+Historical V39 readers, workflows and gate claims keep their original bytes.
+Seven actual consumer executions remain separate from these control tests.
+
+On ai395, fresh exact-a40 default M12+Node all-targets strict Clippy passes.
+The first complete M12 run retains 135 passes, one failure and one ignored test;
+the failure is an overlong Unix socket path under the selected evidence root.
+The same source/profile under a shorter root passes 136 tests with the same
+one ignored declaration and zero filtered tests. The old reader still rejects
+the interrupted process-death result line; its failed receipt remains unchanged.
+The new current route separately parses the outer and nested libtest frames,
+requires an unambiguous named parent, preserves ignored declarations, rejects
+the original failed log, and preflights the actual Unix socket path and roundtrip.
+Its actual seven-context consumer execution remains a separate gate.
+
+The concurrent 686280f0 audit is incorporated without dropping its source
+coverage or findings. Its exact V1 and V2 joint source manifests remain frozen.
+The local current map is selected explicitly as V3, with independent literals
+and before/after checks on both preceding manifests. Current V3 and each
+historical fixture have 68 refusal/consistency controls passing. The actual
+current tree refuses the historical selectors; V3 continues to return HOLD
+and refuses qualification. CI explicitly selects V3 while retaining the native
+current/frozen source-carrier gate. Source consistency grants no production
+activation, consensus security, performance or Rust-retirement acceptance.
+
+## 2026-12-18 — V40 HIA BEGIN dispatch and explicit target diagnostics
+
+The new streaming dispatch V40 component moves the original M12 generation
+BEGIN decision into HIA. It folds the complete journal on the existing SQLite
+connection, preserves terminal-before-pending replay without owner calls, and
+retains clock, funding, full pin equality and durable claim ordering. HIA
+constructs the exact Intent event and performs the original state transition,
+append, compare-and-swap, complete readback and COMMIT observation. Context,
+stale-anchor and duplicate-operation refusals remain after the durable claim.
+The distinct GD40 entry and component imports leave frozen V32/V33/V34/V39
+programs and their historical qualifications unchanged.
+
+The 116-function composition builds with both Direct and the original pinned
+Selfhost E3 compiler. Each backend executes the same 40 SQLite scenarios and
+12,036 actual native calls. Complete results agree, including journal bytes,
+callback order, typed error representation, recovery fences and a 181-record
+bank-boundary case. Independent raw-object, normalized archive and final ELF
+readback and inert byte-corruption refusal controls pass. These producer
+observations remain separate from the real Rust consumer and full Node suites.
+The qualification driver also records source stability across both backends.
+
+The additive migration roster now accounts for 558 kernels, 231 foundations and
+1,089 HIA source files. All 26 original packages remain accounted for and none
+is retired. The original migration checker passes after its retained test and
+compiler-report inputs are present; it continues to report all nine global
+gates OPEN. Default activation, settlement preparation, payment reobservation,
+full Node migration, arbitrary crash coverage and cross-target execution retain
+their separate acceptance obligations.
+
+The published compiler-environment diagnostic rejects an unsupported native
+host before attempting the x86-64 LP64 bootstrap. Fifteen focused controls pass.
+This makes the ARM limitation explicit; it does not remove an ARM job, emulate
+a qualified target or claim ARM HIA execution. Direct and Selfhost execution
+evidence retains its actual Linux x86-64 target identity.
+
+The explicit nondefault M12 and Node feature now selects the V40 carrier. Six
+new M12 tests include a 50-case comparison with the retained original Rust
+method, owner error identity and actual SQLite BEGIN/INSERT/UPDATE refusals.
+All six pass. The complete original-profile M12 observations are 135 passed,
+one failed and one preexisting ignored by default; with dispatch they are 168
+passed, one failed and the same preexisting ignored. Both failures occur in the
+unchanged UnixListener sidecar test at bind with host EPERM. Both standard Node
+test builds were terminated with SIGKILL before a test executable was available.
+These failures remain retained and the complete consumer gate remains open.
+
+The separate V40 inputs.v6 and Cargo authority pass 64 document, source and
+actual offline metadata controls. The new current CI executes every registered
+M12 and Node library test in default, Direct dispatch and Selfhost dispatch
+contexts, preserving the original profiles and all existing test assertions.
+It requires source/registry intervals, actual Cargo archive-to-ELF readback,
+strict Clippy and the fresh two-backend component qualification. Its 27 controls
+pass and correctly refuse both actual failed M12 logs. The two current
+all-feature rosters explicitly include dispatch; their existing comparisons
+and refusal assertions remain. Historical V39 input and runner authorities
+retain their exact original bytes and do not confer V40 qualification.
+
+The current source distribution now has a separate native carrier for current
+and frozen donor bytes. On its own exact committed source it exports and
+independently reads back 10,652 files and 200,655,895 bytes, preserving all 31
+same-path differences between domains. The unchanged historical generator and
+its six getters pass against their genuine donor. Twenty-four native/source
+controls, Rust formatting and strict Clippy pass. These observations belong to
+that carrier commit; the integrated candidate needs its own source-interval
+check. No historical expected digest is replaced with current source bytes.
+
 ## 2026-12-17 — All-feature compiler environment and joint Cell capacity audit
 
 The audit fixes missing pinned component-compiler initialization in seven current

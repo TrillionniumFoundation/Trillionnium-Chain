@@ -20,3 +20,8 @@ pub use native::{execute_local, LocalFailureKind, LocalMutation, LocalRequest};
 
 #[cfg(feature = "verify")]
 pub use native::verify_v39;
+
+#[cfg(feature = "dispatch")]
+pub use native::dispatch_v40::{
+    execute_dispatch, DispatchDecision, DispatchExecution, DispatchRequest, Dispatched,
+};

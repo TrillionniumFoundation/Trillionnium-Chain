@@ -69,11 +69,11 @@ jobs:
           python3 -B scripts/ci/test_prepare_hia_component_environment.py -v
       - name: Reproduce original records without granting throughput qualification
         run: python3 formal/throughput-v1/reproduce_reports.py --output "$RUNNER_TEMP/throughput-evidence/reproduced"
-      - name: Verify unchanged source guards and original resource controls
+      - name: Verify current source delivery and original resource controls
         run: |
           set -euo pipefail
           python3 scripts/ci/check_pq_research_integration.py
-          python3 scripts/refresh_distributed_source_inventory.py --check
+          TRNM_CI_RECEIPT_DIR="$RUNNER_TEMP/throughput-evidence" bash scripts/ci/check_distributed_source_carrier_v3.sh
           python3 scripts/ci/check_ci_contract.py
           python3 scripts/ci/check_repository.py
           python3 -m unittest discover -s scripts/ci -p test_ci_source_integrity.py -v

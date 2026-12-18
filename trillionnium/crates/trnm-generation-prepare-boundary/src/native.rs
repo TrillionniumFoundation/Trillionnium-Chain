@@ -9,6 +9,8 @@ mod local_v33;
 #[cfg(feature = "local-mutation")]
 pub use local_v33::{execute_local, LocalFailureKind, LocalMutation, LocalRequest};
 
+#[cfg(feature = "dispatch")]
+pub mod dispatch_v40;
 #[cfg(feature = "verify")]
 pub mod verify_v39;
 
