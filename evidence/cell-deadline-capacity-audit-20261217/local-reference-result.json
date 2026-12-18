@@ -1,0 +1,227 @@
+{
+  "campaign_cpu_seconds": 6.200736444,
+  "campaign_wall_seconds": 6.214767505996861,
+  "capacity_calibrated": false,
+  "comparisons_archive_sha256": "179939c5c22360b22db51bb679e8c60acf6af369f6c3adfc96dbef636f40f31c",
+  "comparisons_sha256": "b292843a2c71ab9c789cc2043c66fa9e67fc1f9adc20bb7496eb08cd06d24875",
+  "counterexamples": {
+    "individual_success_joint_failure": {
+      "actual_network_or_model_executed": false,
+      "assignments": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "complete_version_feasible_under_assumptions": false,
+      "cut": {
+        "capacity": 1,
+        "cells": [
+          0,
+          1
+        ],
+        "crossing_unit_edges": 0,
+        "deficit": 1,
+        "neighbor_domains": [
+          0
+        ],
+        "shards": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "demand": 2,
+      "failed_domains": [],
+      "maximum_complete_shards": 1,
+      "production_qualification": false
+    },
+    "rs46_one_loss_two_slots_each": {
+      "actual_failure_domains_authenticated": false,
+      "all_declared_failures_feasible": true,
+      "production_qualification": false,
+      "scenarios": 4,
+      "worst": {
+        "actual_network_or_model_executed": false,
+        "assignments": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            3,
+            1
+          ]
+        ],
+        "complete_version_feasible_under_assumptions": true,
+        "cut": {
+          "capacity": 4,
+          "cells": [],
+          "crossing_unit_edges": 0,
+          "deficit": 0,
+          "neighbor_domains": [],
+          "shards": []
+        },
+        "demand": 4,
+        "failed_domains": [],
+        "maximum_complete_shards": 4,
+        "production_qualification": false
+      }
+    },
+    "six_rows_three_slots": {
+      "actual_network_or_model_executed": false,
+      "assignments": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          4,
+          2
+        ]
+      ],
+      "complete_version_feasible_under_assumptions": false,
+      "cut": {
+        "capacity": 3,
+        "cells": [
+          0
+        ],
+        "crossing_unit_edges": 0,
+        "deficit": 1,
+        "neighbor_domains": [
+          0,
+          1,
+          2
+        ],
+        "shards": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      "demand": 4,
+      "failed_domains": [],
+      "maximum_complete_shards": 3,
+      "production_qualification": false
+    },
+    "total_slots_wrong_placement": {
+      "actual_network_or_model_executed": false,
+      "assignments": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "complete_version_feasible_under_assumptions": false,
+      "cut": {
+        "capacity": 2,
+        "cells": [
+          0,
+          1
+        ],
+        "crossing_unit_edges": 0,
+        "deficit": 1,
+        "neighbor_domains": [
+          0
+        ],
+        "shards": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "demand": 3,
+      "failed_domains": [],
+      "maximum_complete_shards": 2,
+      "production_qualification": false
+    }
+  },
+  "counts": {
+    "one_cell": 47298,
+    "one_cell_failures": 512,
+    "three_cells": 4096,
+    "two_cell_failures": 448,
+    "two_cells": 11664
+  },
+  "host": {
+    "machine": "x86_64",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "system": "Linux"
+  },
+  "independent_algorithms": [
+    "augmenting_path_flow",
+    "exhaustive_assignments",
+    "enumerated_cut_formula"
+  ],
+  "native_runtime_integrated": false,
+  "negative_input_cases": 8,
+  "network_or_model_executed": false,
+  "production_qualification": false,
+  "result": "PASS",
+  "schema": "cell-deadline-capacity-finite-reference-v1",
+  "source_sha256": {
+    "cell_deadline_flow_v1.py": "e541a76f82ff7cca83f7f38a9a236823417f5ca23f986ed3dd4baee1ff9e790f",
+    "independent_checks.py": "3ff9b6b21980453b6ee2d852d716d3d772efbe8997c49b9731262dedd0cd8c5a",
+    "preregistration.json": "ea9008c1e78f9626a84bb8882a46beb82d0171d3485cfa63af52e7905e4bce6c",
+    "run_campaign.py": "a040da51ac8aae16c5000c742e748f9c26b3120608c7e4f26a9e3e6485515ba9"
+  },
+  "source_unchanged": true,
+  "total_case_comparisons": 64018
+}

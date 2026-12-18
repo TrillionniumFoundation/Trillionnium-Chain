@@ -1,0 +1,2832 @@
+{
+  "source_sha": "87fdbf870398c75ec85f081c39865ad70b335560",
+  "workflow_files_scanned": 68,
+  "workspace_manifests_scanned": 29,
+  "confirmed_current_all_feature_workflows": 10,
+  "covered_job_definitions": 13,
+  "existing_initialized_workflows": 3,
+  "patched_initialized_workflows": 7,
+  "remaining_confirmed_current_missing_initialization": [],
+  "native_build_execution": false,
+  "arm64_native_qualification": false,
+  "frozen_historical_workflows_unchanged": 15,
+  "frozen_historical_jobs": 16,
+  "original_28_member_inputs_jobs": [
+    [
+      "generation-checkpoint-v22.yml",
+      "physical-generation-checkpoint-v22"
+    ],
+    [
+      "generation-native-current-v14.yml",
+      "normal-native-composition-v14"
+    ],
+    [
+      "generation-native-mutation-v29.yml",
+      "native-generation-mutation-v29"
+    ],
+    [
+      "generation-optimized-native-mutation-v31.yml",
+      "native-generation-mutation-v31"
+    ],
+    [
+      "generation-physical-result-v23.yml",
+      "native-typed-result-v23"
+    ],
+    [
+      "generation-sqlite-fenced-prepare-v21.yml",
+      "physical-recovery-fence-v21"
+    ],
+    [
+      "generation-sqlite-readback-owned-witness-v18.yml",
+      "normal-generation-owned-readback-v18"
+    ],
+    [
+      "generation-sqlite-readback-recoverable-owner-v20.yml",
+      "recoverable-constructor-ownership-v20"
+    ],
+    [
+      "generation-witness-binding-v15.yml",
+      "normal-generation-binding-v15"
+    ],
+    [
+      "generation-witness-constructor-v17.yml",
+      "normal-generation-constructor-v17"
+    ],
+    [
+      "generation-witness-linux-io-v26.yml",
+      "native-linux-io-v26"
+    ],
+    [
+      "generation-witness-native-stack-v27.yml",
+      "native-witness-stack-v27"
+    ],
+    [
+      "generation-witness-request-v16.yml",
+      "normal-native-request-v16"
+    ],
+    [
+      "pq-sign-matrix-cache-v24.yml",
+      "pq-sign-matrix-cache-v24"
+    ],
+    [
+      "worker-persisted-v9-qualification.yml",
+      "complete-worker-current-graph-v10"
+    ],
+    [
+      "worker-persisted-v9-qualification.yml",
+      "complete-release-unsigned-v2"
+    ]
+  ],
+  "versioned_current_inputs_jobs": [
+    [
+      "generation-checked-bulk-consumer-v37.yml",
+      "native-generation-checked-bulk-v37"
+    ],
+    [
+      "generation-streaming-bulk-fold-v34.yml",
+      "native-generation-bulk-fold-v34"
+    ],
+    [
+      "generation-streaming-local-mutation-v33.yml",
+      "native-generation-local-mutation-v33"
+    ],
+    [
+      "generation-streaming-prepare-v32.yml",
+      "native-generation-prepare-v32"
+    ],
+    [
+      "generation-verify-consumer-v39.yml",
+      "native-generation-verify-v39"
+    ],
+    [
+      "generation-witness-optimized-native-stack-v30.yml",
+      "native-witness-stack-v30"
+    ],
+    [
+      "generation-witness-owned-transport-v25.yml",
+      "owned-typed-witness-v25"
+    ],
+    [
+      "release-unsigned-source-pair-v3.yml",
+      "current-release-unsigned-current-graph-v4"
+    ]
+  ],
+  "coverage": [
+    {
+      "workflow": "cpq1-full-content.yml",
+      "job": "native-components",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": true,
+      "arm64_native_qualified": false
+    },
+    {
+      "workflow": "pon-baseline-diagnostic-readback.yml",
+      "job": "native-boundary",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": true,
+      "arm64_native_qualified": false
+    },
+    {
+      "workflow": "pon-branch-encoding-acceptance.yml",
+      "job": "branch",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": true,
+      "arm64_native_qualified": false
+    },
+    {
+      "workflow": "pon-legacy-reorg-cost-20261104.yml",
+      "job": "controls",
+      "source": "EXISTING",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": true,
+      "arm64_native_qualified": false
+    },
+    {
+      "workflow": "pon-original-workspace-large-state-cpu.yml",
+      "job": "original-workspace-state-and-exit",
+      "source": "EXISTING",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": true,
+      "arm64_native_qualified": false
+    },
+    {
+      "workflow": "pon-pq-system-continuation.yml",
+      "job": "native",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": true,
+      "arm64_native_qualified": false
+    },
+    {
+      "workflow": "pon-recent-batch-acceptance.yml",
+      "job": "recent",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": true,
+      "arm64_native_qualified": false
+    },
+    {
+      "workflow": "pon-throughput-evidence.yml",
+      "job": "native-components",
+      "source": "EXISTING",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": false,
+      "arm64_native_qualified": null
+    },
+    {
+      "workflow": "pon-w1-work-security.yml",
+      "job": "legal-factorial",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": true,
+      "arm64_native_qualified": false
+    },
+    {
+      "workflow": "trnm-required-baseline.yml",
+      "job": "protocol-contract",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": false,
+      "arm64_native_qualified": null
+    },
+    {
+      "workflow": "trnm-required-baseline.yml",
+      "job": "rust-baseline-shards",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": false,
+      "arm64_native_qualified": null
+    },
+    {
+      "workflow": "trnm-required-baseline.yml",
+      "job": "prospective-rust-shards",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": false,
+      "arm64_native_qualified": null
+    },
+    {
+      "workflow": "trnm-required-baseline.yml",
+      "job": "prospective-merge",
+      "source": "PATCH_V3",
+      "component_initialization_before_native_caller": true,
+      "arm_matrix_or_runner_preserved": false,
+      "arm64_native_qualified": null
+    }
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/cell-chb1-native-receiver-diagnostic.yml",
+      "source_git_blob_sha1": "8b0fcf9e4b0b228768d1fe37649266b842c0e314",
+      "candidate_sha256": "bd4d450a027eddd07f8317eaf0149cd71115418000aae020493f8398242ca14d",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "exact-private-receiver",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap exact pinned Selfhost",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/cell-learning-business-readback.yml",
+      "source_git_blob_sha1": "df1868da3fddd27335e8230be106a2e00b15620b",
+      "candidate_sha256": "2d949cb562ce3358a24a0cfda90602a703eed6c9972b2413efe42a965ab924d8",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/cell-learning-local-decision-readback.yml",
+      "source_git_blob_sha1": "a75e1609ff0a07e8dea5b83990e22d08035f0769",
+      "candidate_sha256": "49cd83d42f7405ad3f79e63ca9345f662db61fecd0003d182517fb44575d8a10",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/chain-hepta-closure-candidate.yml",
+      "source_git_blob_sha1": "7671376ca3eb4d2f3360a2b2c0de966fedc91b17",
+      "candidate_sha256": "fb8e01c3b954ab75a3dddcbcc129b7536750ce36e5157d10abe8a76cd86e552e",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/codeql-analysis-export.yml",
+      "source_git_blob_sha1": "d62dece51c0c073722240358a17a467d7906dfda",
+      "candidate_sha256": "a0cdb1cf9e8d42e59d2ea62cce64144e68c3183d2f6785cee61978601cee0502",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/codeql-real-exact-source.yml",
+      "source_git_blob_sha1": "9cea88c15ec764ed5627c70dcab73416e96d6b6d",
+      "candidate_sha256": "9d65b79ee632c3490a84bb55e7015a78d468b6b5ff6ed74d01f2179831c00c32",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/cpq1-full-content.yml",
+      "source_git_blob_sha1": "d942705a245ed392e1dcb186bd2c1899f04b9d4f",
+      "candidate_sha256": "eda09071667fb1cd8184b38c789a9d95428b66f7de9d07717857cfd03c27bb16",
+      "modified": true,
+      "classification": "PATCH_V3_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "native-components",
+          "runs_on": "${{ matrix.runner }}",
+          "matrix": {
+            "runner": [
+              "ubuntu-24.04",
+              "ubuntu-24.04-arm"
+            ]
+          },
+          "calls": [
+            {
+              "step": "Validate exact-source content implementations",
+              "index": 4,
+              "if": null,
+              "lines": [
+                "record retained-feature-libraries cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml \"${packages[@]}\" --all-features --lib",
+                "record native-history-features cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-features --lib store::migration_history_v2 -- --test-threads=1",
+                "record strict-clippy cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml \"${packages[@]}\" -p trnm-pon-node --all-targets --all-features -- -D warnings"
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 3,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-checked-bulk-consumer-v37.yml",
+      "source_git_blob_sha1": "9437836036ded4354db225e411d3e274493d84d0",
+      "candidate_sha256": "ad20080d618b648ca77018bb81947ac0652a63df175821761bda2954c929b188",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-generation-checked-bulk-v37",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs_v32.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-checkpoint-v22.yml",
+      "source_git_blob_sha1": "cbe8aaf2712dee7ff02651d4aca88bac9434bf69",
+      "candidate_sha256": "c87b970722f19e4e3eaef41fe30e5ec393e7d8a7b69679c34daf32412fb49077",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "physical-generation-checkpoint-v22",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-native-current-v14.yml",
+      "source_git_blob_sha1": "437f7310a17d615860f85c316735cf431d33d202",
+      "candidate_sha256": "32dde17d4895d01f9f1c3a8c2a01705a662f7c5748dc4b7ec5d51c86b49068b5",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "normal-native-composition-v14",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-native-mutation-v29.yml",
+      "source_git_blob_sha1": "f3e3b26ac5588906a84932d7ac718176115b19f9",
+      "candidate_sha256": "562702e3f3f27fbc19d718a2319365a2f76f6f3c6d13e7935a04152eb787707b",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-generation-mutation-v29",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-optimized-native-mutation-v31.yml",
+      "source_git_blob_sha1": "d8f87338045e461078b325263c4a1e484d186e7d",
+      "candidate_sha256": "d19e8853c62219ef5ec3e1d9a34fcfb78cbdcb91b80910bb7d3895a0cc8ae417",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-generation-mutation-v31",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-physical-result-v23.yml",
+      "source_git_blob_sha1": "09345613abb4828ce345b77e58b49b79ad8fc36c",
+      "candidate_sha256": "4f701ee239ea4fdd7a3eb3ceb3d4cadb8b8790fcf72ad787ce044483a0e8336d",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-typed-result-v23",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare pinned toolchain and ordinary compiler fixed point",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-sqlite-fenced-prepare-v21.yml",
+      "source_git_blob_sha1": "3485652b52950ed711a51ba93cfa45254d84b713",
+      "candidate_sha256": "e9fea75e2742ab088264b0e77f9e9c5c464cfbc02654e294f709f5873ad99971",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "physical-recovery-fence-v21",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-sqlite-readback-owned-witness-v18.yml",
+      "source_git_blob_sha1": "0ac54b259215a6b737b63824e41b28aedaf331e7",
+      "candidate_sha256": "b7bc26b5da3172faabf4e1d3e02def60f9aeedcb254ff241c20e2a3910ff261b",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "normal-generation-owned-readback-v18",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-sqlite-readback-recoverable-owner-v20.yml",
+      "source_git_blob_sha1": "dc39007e011514b7dc28b9e0bab2e02e14679949",
+      "candidate_sha256": "bae926ab408bc935ea7dfba5ceda4c767c38b6fb593f5ae51b916de6cf79af1b",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "recoverable-constructor-ownership-v20",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-streaming-bulk-fold-v34.yml",
+      "source_git_blob_sha1": "0b23b779ba7483270964eebc19ce6e4caec85921",
+      "candidate_sha256": "ae18413fb50960c97cac28fdb35e6eaf26a4274fd229853231019a7b40778af5",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-generation-bulk-fold-v34",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs_v32.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-streaming-local-mutation-v33.yml",
+      "source_git_blob_sha1": "38006d3013badfcd3bd78b55487f1eabfe77c4b8",
+      "candidate_sha256": "0632509bed698c6e066f32140d27f62324c8fccad31aec1155ce9e8cbd18dc11",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-generation-local-mutation-v33",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs_v32.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-streaming-prepare-v32.yml",
+      "source_git_blob_sha1": "ca74ea51e330e1af465618b8f8ff6d430a775614",
+      "candidate_sha256": "cb291b136d2361d3ed76f8fc5b4ee6db9d86036367eab805b048d73be857c847",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-generation-prepare-v32",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs_v32.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-verify-consumer-v39.yml",
+      "source_git_blob_sha1": "0022bee1e47ba54e9d2fb99ef164de3128363311",
+      "candidate_sha256": "f34d2fc4d6771d43a5b7f345d350f6fcb55f70c0e58a1ab0a4ed2fe5c0c358fe",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-generation-verify-v39",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs_v32.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-witness-binding-v15.yml",
+      "source_git_blob_sha1": "14d94cbc03d66b707d2c709caa32762456cef667",
+      "candidate_sha256": "adb11bddf76a9b717c99957ff5f9de3a8439b8e6e1ca3c1a4b0a28b27d02f279",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "normal-generation-binding-v15",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-witness-constructor-v17.yml",
+      "source_git_blob_sha1": "88f4395e97942623e8c9d76973d7ff585968e5c3",
+      "candidate_sha256": "92e67713181ac6caea9f6e64a16f654eb16ac1aac368f4dc5065230f87955bb3",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "normal-generation-constructor-v17",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-witness-linux-io-v26.yml",
+      "source_git_blob_sha1": "16043e4e9b9c538844a2b1b3d092c2fa0f6d88e3",
+      "candidate_sha256": "0f86d03b4f8b7ef457f2ede6cf500b09b2b22bbba3dbbb5c6432d5907ed72e46",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-linux-io-v26",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare pinned toolchain and ordinary compiler fixed point",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-witness-native-stack-v27.yml",
+      "source_git_blob_sha1": "ec03d5693c4033fb194088c5312a64458290a883",
+      "candidate_sha256": "04a2d1935ba6b3c9d9637cdc0ecfa3cb16705c01de3115d6320a2733a4bd92a4",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-witness-stack-v27",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 7,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-witness-optimized-native-stack-v30.yml",
+      "source_git_blob_sha1": "793cf507272b4334ab7c7878509ace1f2f2ce6ac",
+      "candidate_sha256": "3c5c2a60e6ecca7331a2cd3b1f06bf4b585b22aa0f1ddfa3217cb4a7cd88da28",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-witness-stack-v30",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs_v32.py prepare",
+              "step": "Prepare exact current graph Rust registry and ordinary compiler fixed point",
+              "index": 8,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-witness-owned-transport-v25.yml",
+      "source_git_blob_sha1": "0063dadaafe00cc8701c062a3b203e83f4b40332",
+      "candidate_sha256": "a215c7f11d32a5b6d46ceda4e8f65fee7243a18d222f68a7c27025ced72200ea",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "owned-typed-witness-v25",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs_v32.py prepare",
+              "step": "Prepare exact current graph, official registry and ordinary compiler fixed point",
+              "index": 7,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/generation-witness-request-v16.yml",
+      "source_git_blob_sha1": "8983b47b551767bd6905b4f0e38d36965748214b",
+      "candidate_sha256": "a219cb74f49f2f8ce9d2a19252698d2b85cd7cc62d6b8f3db7ed93920933ae62",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "normal-native-request-v16",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 5,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/hia-arm64-abr1-borrowed.yml",
+      "source_git_blob_sha1": "4e5c41622984171309392e601516e3fcfb837e48",
+      "candidate_sha256": "1a11419dcfdb0bcbb78a990bedc209e6b31ef39f584070de96d9daed3b6d716b",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/hia-arm64-bench-fixed4.yml",
+      "source_git_blob_sha1": "a84c1a7115ca8451cd49cb6d297cc7d243b51582",
+      "candidate_sha256": "514d15c3e60739f0226622c9c6b0cb595d6be6dcc9b59c261bbb42aab917dc76",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/hia-arm64-cache-capacity.yml",
+      "source_git_blob_sha1": "08bdc7ba4d359fb0a7f68871e9b37b7ae03347fb",
+      "candidate_sha256": "817e097f165c9a1a8afa2c506f50ae09e8fd6a58a9361595f3aac02b1f6215cb",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/hia-arm64-rac1.yml",
+      "source_git_blob_sha1": "bcfe0279a6fc9aa55c58d71214f53e2ab8f98ba9",
+      "candidate_sha256": "f99b23af276b94bde62426ed26d276530d65b1e4a5211c2147140ce33bbef519",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/hia-bench-corrected-evidence.yml",
+      "source_git_blob_sha1": "c296f8fab39ec990d46c0508a78a96450cbdfa87",
+      "candidate_sha256": "eb3f5256679faf1280c3185efbd2289bfd90970cb09e75c4eee15cc24b9ca079",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/hia-control-guard-cli.yml",
+      "source_git_blob_sha1": "77831b85d14a004a783fd73a3816b4f2fb1810a0",
+      "candidate_sha256": "ecdd86026d3506a60f033fef2a2392670b4d55bfa36a25ea1fe5ed7cc36e3315",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "standalone-guard",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bind pristine source and bootstrap pinned self-host compiler",
+              "index": 2,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/hia-native-migration.yml",
+      "source_git_blob_sha1": "7ccb44343b11c777f17d434849cf6fbec15eda25",
+      "candidate_sha256": "48351c6d2f2cbc767a7773bb15a28f7cdd597d4be90bf87c2129b664a9cece42",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "native-components",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-b",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-da",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-da-bep52",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-cell-model",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-da-cell",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-da-tensor",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-da-tensor-readback",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-checkpoint-activation",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-checkpoint-values",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-model-node-values",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-node-history-owner",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-node-history",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-cell-values",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-da-cell-cache",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-c",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-release-sqlite",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-release-finality-values",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-release-finality-owners",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-release-finality-raw",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-sqlite-held-node",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-sqlite-cold-node",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-settlement",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-settlement-held-replay",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-state-import",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-state-import-snapshot",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-general-worker",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-oracle",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-bench",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-crypto-types",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-ml-dsa",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-pq-tuf",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-pq-release",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-pq-release-rotation",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-root-v3",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-state-root",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components-research",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-platform",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-host",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-executor",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-rs46-original",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-transport",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-node-authenticated-ingress-original",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 4,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-node-authenticated-ingress-default",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 4,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-node-authenticated-ingress-native",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 4,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-node-authenticated-ingress-compare",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 5,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-node-delta",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-response",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-node-settings",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-typed-store",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-typed-store-produce",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-typed-store-cold",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-typed-store-bounds",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-host-resource",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-continuity",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-continuity-capacity",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-thread-cpu",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-genesis-semantic",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-genesis-crash",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-genesis-prefix",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-genesis-namespace",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-genesis-corruption",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-paid-cpu",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-execution-state",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-prepare-semantic",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-prepare-physical",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-mempool-typed",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-execution-application",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-batch-semantic",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-prefix-0",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-prefix-1",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-prefix-2",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-prefix-3",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-batch-physical",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-prefix-scoped",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pon-baseline-diagnostic-readback.yml",
+      "source_git_blob_sha1": "c758f5d0e10be8972e9b9fcc250e07d3a852877d",
+      "candidate_sha256": "199bc330a54af2732f87a9ba6417fd7485336c12784540880750fce2a33b6e31",
+      "modified": true,
+      "classification": "PATCH_V3_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "native-boundary",
+          "runs_on": "${{ matrix.runner }}",
+          "matrix": {
+            "runner": [
+              "ubuntu-24.04",
+              "ubuntu-24.04-arm"
+            ],
+            "source": [
+              "head",
+              "prospective-merge"
+            ]
+          },
+          "calls": [
+            {
+              "step": "Execute strict native all-target Clippy before long campaigns",
+              "index": 6,
+              "if": "${{ !cancelled() && steps.source.outcome == 'success' && steps.tools.outcome == 'success' && steps.pq_provider.outcome == 'success' }}",
+              "lines": [
+                "cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee \"$TRNM_CI_RECEIPT_DIR/clippy.log\""
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 5,
+              "if": "${{ !cancelled() && steps.source.outcome == 'success' && steps.tools.outcome == 'success' && steps.pq_provider.outcome == 'success' }}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pon-branch-encoding-acceptance.yml",
+      "source_git_blob_sha1": "45b9594701a408974303c0e4d135e1c7231f51d6",
+      "candidate_sha256": "db649d7854a6142a344ed11f55a51714f4051da88d02f8c6ba279ac6dcd03244",
+      "modified": true,
+      "classification": "PATCH_V3_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "branch",
+          "runs_on": "${{ matrix.runner }}",
+          "matrix": {
+            "runner": [
+              "ubuntu-24.04",
+              "ubuntu-24.04-arm"
+            ],
+            "source": [
+              "head",
+              "prospective-merge"
+            ]
+          },
+          "calls": [
+            {
+              "step": "Require exact state-root grammar and unchanged complete-state errors",
+              "index": 5,
+              "if": null,
+              "lines": [
+                "cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol --all-targets --all-features -- -D warnings 2>&1 | tee \"$OUT/state-wire-clippy.log\""
+              ]
+            },
+            {
+              "step": "Check complete native target lint without allowances",
+              "index": 13,
+              "if": null,
+              "lines": [
+                "cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee \"$OUT/clippy.log\""
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 12,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pon-budget-controls.yml",
+      "source_git_blob_sha1": "7db3783f96580a352ae15fce725dc20129f3a636",
+      "candidate_sha256": "a1de1e923ab3cf5742ec25025be929c339400c421c7c9583c2922dfe546a25c6",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-cloud-build-inputs.yml",
+      "source_git_blob_sha1": "36d0cdef797a21aca7e6884082ffb2a8d861b8a6",
+      "candidate_sha256": "71f7770ee8433aca8ac00f809a978d5813601e42ce128357377d9b58d6b9fc23",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-credit-envelope.yml",
+      "source_git_blob_sha1": "a54e2492abbef92685af3ea9c654bb6720511e95",
+      "candidate_sha256": "a4e9debdf960431ce37e4799543aa658e3b10faa16d083a8e1989911d0e3a55c",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-fixed-host-root-f0.yml",
+      "source_git_blob_sha1": "19979c73dea632842eb8edf5c7098703e4387e8a",
+      "candidate_sha256": "bcc790adee96acb233385c37c5391e3f18244cce95292fd89e57860d253b199d",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-history-stage-diagnostic.yml",
+      "source_git_blob_sha1": "88b0ed45d65aff17d5cf5e0e14f7516efee24746",
+      "candidate_sha256": "bf88e21b12c120f73b09bd1daca562c41b20d8223392430f95950b62f70c71b7",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-learning-outcome-composition.yml",
+      "source_git_blob_sha1": "6a183a6add41884730b202a402a934c9dbbcca65",
+      "candidate_sha256": "9d9b9cb19054cf6801ffafc14d4ed9da00f44026bb9bb7c80f62af1f988156a2",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-legacy-reorg-cost-20261104.yml",
+      "source_git_blob_sha1": "a27eaf994df3fee80bd00642f771bf2287d2c19a",
+      "candidate_sha256": "8bfb9fa5f9d9c05e28563877077401b91f8fcdb0657fe3974c131de55ba2b2e4",
+      "modified": false,
+      "classification": "EXISTING_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "controls",
+          "runs_on": "ubuntu-24.04-arm",
+          "matrix": null,
+          "calls": [
+            {
+              "step": "Build the original complete workspace in the unchanged test profile",
+              "index": 8,
+              "if": "${{ !cancelled() && steps.source.outcome == 'success' && steps.source_controls.outcome == 'success' && steps.toolchain.outcome == 'success' && steps.pq_provider.outcome == 'success' && steps.format.outcome == 'success' && steps.locked_inputs.outcome == 'success' && steps.hia_compiler.outcome == 'success' }}",
+              "lines": [
+                "\"trillionnium/Cargo.toml\", \"--workspace\", \"--all-targets\", \"--all-features\",",
+                "/usr/bin/time -v -o \"$TRNM_CI_RECEIPT_DIR/build.resources.txt\" cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features --no-run --message-format=json > \"$TRNM_CI_RECEIPT_DIR/build.jsonl\" 2> \"$TRNM_CI_RECEIPT_DIR/build.stderr\""
+              ]
+            },
+            {
+              "step": "Execute every new behavior comparison and retained SQL cancellation control",
+              "index": 10,
+              "if": "${{ !cancelled() && steps.build.outcome == 'success' && steps.registry.outcome == 'success' }}",
+              "lines": [
+                "bash \"$TRNM_CI_RECEIPT_DIR/run-command.sh\" \"$label\" cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --all-features \"$selector\" -- --exact --show-output --test-threads=1 || native_status=$?"
+              ]
+            },
+            {
+              "step": "Retain the original strict Node Clippy gate",
+              "index": 11,
+              "if": "${{ !cancelled() && steps.build.outcome == 'success' }}",
+              "lines": [
+                "bash \"$TRNM_CI_RECEIPT_DIR/run-command.sh\" clippy cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --tests --all-features -- -D warnings"
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for original all-features builds",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pon-model-parent-acceptance.yml",
+      "source_git_blob_sha1": "9305c93f54dfee7d8ad6fd88df6df5e881ca7d0c",
+      "candidate_sha256": "a2fb71f718810d4365df5c877fd84432553d2788f50f32762a90a08c571f6fea",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-native-campaign-qualification.yml",
+      "source_git_blob_sha1": "a11dbcd8476d149fa89aeac7979c5ddefad9108c",
+      "candidate_sha256": "65ae89b813cfadda98cc7fedececb1ad5aa05d6d34d660fa2746a10281b1658d",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-native-fullpath.yml",
+      "source_git_blob_sha1": "f6791e25103f95067d9fe3de46018c41460dd668",
+      "candidate_sha256": "8f5dc92659cb6c731a4d53e09b439179e5537851af1572e7db44d51174ca7ec6",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-next-architecture-security.yml",
+      "source_git_blob_sha1": "a2c1d0fc734b10b50fd3a71b0644e24898f35c06",
+      "candidate_sha256": "0bab9026c4498fb2a361edeece98ef8c88b1d8d5ff31e8b340d8906deeb146b2",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-original-large-state-cpu.yml",
+      "source_git_blob_sha1": "b304444ad20e6341fae8f977fac8536da78c7eca",
+      "candidate_sha256": "b24118d008c44a7c1bafc84683943ef57a39588f674ab3c8687f0369d52a34c2",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-original-quarter-core-feasibility.yml",
+      "source_git_blob_sha1": "3167d5b6a04a72bc7b5b0b8b9bc2e07ccbf55567",
+      "candidate_sha256": "f36624c4cd832f066dc31091f7325852a28ea544182a15c9b3b389293c8ea9c9",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-original-workspace-large-state-cpu.yml",
+      "source_git_blob_sha1": "fb7be3e29c37856a01c7cbf4f31a6fa1d797c2a4",
+      "candidate_sha256": "9c9fd109569642c293b5475a61e076695b1d48ec0f773a8b3d65b3979fa93083",
+      "modified": false,
+      "classification": "EXISTING_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "original-workspace-state-and-exit",
+          "runs_on": "${{ matrix.runner }}",
+          "matrix": {
+            "runner": [
+              "ubuntu-24.04",
+              "ubuntu-24.04-arm"
+            ],
+            "source": [
+              "head",
+              "prospective-merge"
+            ]
+          },
+          "calls": [
+            {
+              "step": "Build the original complete workspace in the unchanged test profile",
+              "index": 5,
+              "if": null,
+              "lines": [
+                "\"trillionnium/Cargo.toml\", \"--workspace\", \"--all-targets\", \"--all-features\",",
+                "/usr/bin/time -v -o \"$TRNM_CI_RECEIPT_DIR/build.resources.txt\" cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features --no-run --message-format=json > \"$TRNM_CI_RECEIPT_DIR/build.jsonl\" 2> \"$TRNM_CI_RECEIPT_DIR/build.stderr\""
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for original all-features builds",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pon-owned-process-cleanup.yml",
+      "source_git_blob_sha1": "d68dd4e7fdfb3c64f2a8d06aa6215900ea8c269b",
+      "candidate_sha256": "49d3cb349eb1f0a34f7a5be0142f06f08d327dcc7822a7a8d45b377f343e9347",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-pq-system-continuation.yml",
+      "source_git_blob_sha1": "75a8f1a913f7e9e3ffb2445bed11451d6cb6de1e",
+      "candidate_sha256": "c80bbe3d77bea82cca3d297918dd56cf5a11568c942776fa7330ca9b2502e3b5",
+      "modified": true,
+      "classification": "PATCH_V3_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "native",
+          "runs_on": "${{ matrix.runner }}",
+          "matrix": {
+            "runner": [
+              "ubuntu-24.04",
+              "ubuntu-24.04-arm"
+            ],
+            "source": [
+              "head",
+              "prospective-merge"
+            ]
+          },
+          "calls": [
+            {
+              "step": "Record compiler, exact locked graph and formatting",
+              "index": 6,
+              "if": null,
+              "lines": [
+                "bash \"$PQ_OUT/run-command.sh\" build cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --all-features --no-run --message-format=json"
+              ]
+            },
+            {
+              "step": "Execute every required native effect and rejection control",
+              "index": 7,
+              "if": null,
+              "lines": [
+                "bash \"$PQ_OUT/run-command.sh\" native-registry cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --all-features -- --list",
+                "if ! bash \"$PQ_OUT/run-command.sh\" \"$label\" cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --all-features \"$selector\" -- --exact --show-output --test-threads=1; then"
+              ]
+            },
+            {
+              "step": "Execute supplemental account scope and witness retry controls",
+              "index": 8,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "if ! bash \"$PQ_OUT/run-command.sh\" \"$label\" cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --all-features \"$selector\" -- --exact --show-output --test-threads=1; then"
+              ]
+            },
+            {
+              "step": "Require admitted migration handoff and checkpoint endpoint ownership",
+              "index": 9,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "if ! bash \"$PQ_OUT/run-command.sh\" \"$label\" cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --all-features \"$selector\" -- --exact --show-output --test-threads=1; then"
+              ]
+            },
+            {
+              "step": "Refuse classical submit recovery for retained PQ network owners",
+              "index": 11,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "bash \"$PQ_OUT/run-command.sh\" public-submit-pq-owner cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test public_submit_recovery --all-features \"$selector\" -- --exact --show-output --test-threads=1",
+                "bash \"$PQ_OUT/run-command.sh\" public-submit-recovery cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test public_submit_recovery --all-features -- --show-output --test-threads=1"
+              ]
+            },
+            {
+              "step": "Require native TLS and ordinary binary controls from actual registries",
+              "index": 12,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "lib) target=(--lib --all-features) ;;",
+                "cli) target=(--test pq_tls_cli --all-features) ;;",
+                "lib) target=(--lib --all-features) ;;",
+                "cli) target=(--test pq_tls_cli --all-features) ;;"
+              ]
+            },
+            {
+              "step": "Require the explicit TLS witness CLI controls from the actual binary",
+              "index": 13,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "bash \"$PQ_OUT/run-command.sh\" tls-witness-cli-registry cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test pq_tls_witness_cli --all-features -- --list",
+                "if ! bash \"$PQ_OUT/run-command.sh\" \"$label\" cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test pq_tls_witness_cli --all-features \"$selector\" -- --exact --show-output --test-threads=1; then"
+              ]
+            },
+            {
+              "step": "Require fixed-endpoint TLS controls without replacing loopback or witness controls",
+              "index": 14,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "bash \"$PQ_OUT/run-command.sh\" tls-endpoint-lib-registry cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --all-features -- --list",
+                "bash \"$PQ_OUT/run-command.sh\" tls-endpoint-cli-registry cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test pq_tls_endpoint_cli --all-features -- --list",
+                "lib) target=(--lib --all-features) ;;",
+                "cli) target=(--test pq_tls_endpoint_cli --all-features) ;;"
+              ]
+            },
+            {
+              "step": "Require original transaction scope controls",
+              "index": 15,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "if ! bash \"$PQ_OUT/run-command.sh\" \"$label\" cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-sqlite-io-boundary --lib --all-features \"$selector\" -- --exact --show-output --test-threads=1; then"
+              ]
+            },
+            {
+              "step": "Preserve the complete original Node library regression suite",
+              "index": 18,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "bash \"$PQ_OUT/run-command.sh\" node-lib cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --all-features -- --show-output --test-threads=1"
+              ]
+            },
+            {
+              "step": "Check strict Clippy without rewriting source",
+              "index": 19,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "bash \"$PQ_OUT/run-command.sh\" clippy cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --tests --all-features -- -D warnings"
+              ]
+            },
+            {
+              "step": "Observe complete component costs with unchanged native budgets",
+              "index": 20,
+              "if": "${{ !cancelled() && steps.pq_build.outcome == 'success' }}",
+              "lines": [
+                "if ! bash \"$PQ_OUT/run-command.sh\" \"$label\" cargo +1.95.0 test --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --all-features \"$selector\" -- --exact --ignored --show-output --test-threads=1; then"
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 5,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pon-priority-acceptance.yml",
+      "source_git_blob_sha1": "d44a2288c0ee0a20778df24cd69e9cc300fd8a75",
+      "candidate_sha256": "6a7eeb14bc2fe1a005d0ee7403e1c6d2e5ba41e941c51892baf35002ecdd62fb",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-recent-batch-acceptance.yml",
+      "source_git_blob_sha1": "217249fb98ba5169984414e06f4c8d7658a35faf",
+      "candidate_sha256": "5931c2b70af67fd7f26669366d912e67880e420c5319a442e1ec3b396a52de35",
+      "modified": true,
+      "classification": "PATCH_V3_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "recent",
+          "runs_on": "${{ matrix.runner }}",
+          "matrix": {
+            "runner": [
+              "ubuntu-24.04",
+              "ubuntu-24.04-arm"
+            ],
+            "source": [
+              "head",
+              "prospective-merge"
+            ]
+          },
+          "calls": [
+            {
+              "step": "Check complete native target lint",
+              "index": 25,
+              "if": null,
+              "lines": [
+                "cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee \"$OUT/clippy.log\""
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 24,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pon-smollm-hosted-once.yml",
+      "source_git_blob_sha1": "15638b7be5eb2448f56a434fd99fe944febb71aa",
+      "candidate_sha256": "f9bd0275cfae5cd0e644b3a2142ba60b049f8da4ade1432c13f39890bb8215ff",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-throughput-evidence.yml",
+      "source_git_blob_sha1": "f11980dc6309816b97a1c40c3d3fe5949ba046d2",
+      "candidate_sha256": "e6917bb083e1a7d4f778ba8f33218f4332a57b6fef669c90fcbfd8c31bdc9f7b",
+      "modified": false,
+      "classification": "EXISTING_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "evidence-controls",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Verify failure denominators and native confirmation distinctions",
+              "index": 2,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "native-components",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [
+            {
+              "step": "Check locked graphs, formatting and strict component Clippy",
+              "index": 5,
+              "if": null,
+              "lines": [
+                "cargo +1.95.0 metadata --locked --all-features --manifest-path trillionnium/Cargo.toml --format-version 1 > \"$TRNM_COMPONENT_RECEIPTS/graph-all-features.json\"",
+                "cargo +1.95.0 clippy --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-mvcc-fee -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee \"$TRNM_COMPONENT_RECEIPTS/clippy.txt\""
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features build checks",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pon-w1-qrom-closure.yml",
+      "source_git_blob_sha1": "fe0a830ee9b120bdc1928f044bfe8384243b2f38",
+      "candidate_sha256": "6e101deb0b31ea1d0b79fcffd3133fbcb0f30efb38edd79a623ed012bbf77921",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-w1-qrom-implementation.yml",
+      "source_git_blob_sha1": "eca8b1d4733f452a685894e8e942461f64f74a1e",
+      "candidate_sha256": "8863db7c7c997cf8f5aa2cfc382bc27ac4b97ba31f56e7c1b1a6b10cbab7d38a",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-w1-qrom-proof-chain.yml",
+      "source_git_blob_sha1": "11db1f8c113d24d711531b4340972af79da0f186",
+      "candidate_sha256": "028b76e835ef3e381e0c4bc9e04a753584f4e783bf6a26f6fe2aeacbfcf1759c",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-w1-transparent-profile.yml",
+      "source_git_blob_sha1": "6b0ea0fcceb61c245cb516ba4a8bb2e9c0570ad8",
+      "candidate_sha256": "71d85b406625bb49f5cb6df6fe486b53733aebf9434fe94f4d62c7aa9bce2581",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pon-w1-work-security.yml",
+      "source_git_blob_sha1": "ce94e0a5423d91840849d91579ec541081117274",
+      "candidate_sha256": "b78dbac12aaa350b134c85832eb77a83294428a6c0b84489694df5101e692887",
+      "modified": true,
+      "classification": "PATCH_V3_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "legal-factorial",
+          "runs_on": "${{ matrix.runner }}",
+          "matrix": {
+            "arch": [
+              "x64",
+              "arm64"
+            ],
+            "source": [
+              "head",
+              "prospective-merge"
+            ],
+            "include": [
+              {
+                "arch": "x64",
+                "runner": "ubuntu-24.04"
+              },
+              {
+                "arch": "arm64",
+                "runner": "ubuntu-24.04-arm"
+              }
+            ]
+          },
+          "calls": [
+            {
+              "step": "Run strict native lint for all affected owners",
+              "index": 9,
+              "if": null,
+              "lines": [
+                "cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee \"$OUT/factorial-node-clippy.log\""
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 8,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/pon-work-time-contract-v1.yml",
+      "source_git_blob_sha1": "edf52aa66d2b46cd8795420ef7c508ea0a3357e9",
+      "candidate_sha256": "46ef9667b09d695d0dd247c39c3fc0a6411a70abecbe6c757b7162ddd102570e",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/pq-sign-matrix-cache-v24.yml",
+      "source_git_blob_sha1": "a060f9a073428fcd0a420042a0240d8cae382939",
+      "candidate_sha256": "52c8cae28ec7adb1c5c77d621b3786365620fb01275c99082da719c4cb38449a",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "pq-sign-matrix-cache-v24",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 6,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/release-finality-reference.yml",
+      "source_git_blob_sha1": "53be8e4d1ee721831662e64d483a1a958d5de041",
+      "candidate_sha256": "5a6557916152305febe25d83d3927d9e7a5920ecc6d2213cfc85577505794b0f",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": []
+    },
+    {
+      "path": ".github/workflows/release-unsigned-source-pair-v3.yml",
+      "source_git_blob_sha1": "837e1486b1b524d6c8ada5b84f6746dcf4446caa",
+      "candidate_sha256": "ab6f7358e7fabc1fa08fd9adc5954c98a36c99e89bbe7d66fd7ce600b49aa45e",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "current-release-unsigned-current-graph-v4",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs_v32.py prepare",
+              "step": "Prepare exact Rust, complete current registry and ordinary compiler fixed point",
+              "index": 5,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/trnm-required-baseline.yml",
+      "source_git_blob_sha1": "7837ff18f48b3cb9b0d38f161fc8f27a9fdbf919",
+      "candidate_sha256": "1a48449aee7a667cb308af586e469706a52db98cd851993ebdabd3d8332a52e4",
+      "modified": true,
+      "classification": "PATCH_V3_COMPONENT_BOOTSTRAP",
+      "jobs": [
+        {
+          "job": "repository-truth",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [
+            {
+              "step": "Run actual repository-truth checks",
+              "index": 6,
+              "if": null,
+              "lines": [
+                "bash scripts/ci/ci_job.sh repository-truth"
+              ]
+            }
+          ],
+          "helpers": []
+        },
+        {
+          "job": "protocol-contract",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [
+            {
+              "step": "Run actual protocol-contract checks",
+              "index": 7,
+              "if": null,
+              "lines": [
+                "bash scripts/ci/ci_job.sh protocol-contract"
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 6,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "fuzz-smoke",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [
+            {
+              "step": "Run actual fuzz-smoke checks",
+              "index": 5,
+              "if": null,
+              "lines": [
+                "bash scripts/ci/ci_job.sh fuzz-smoke"
+              ]
+            }
+          ],
+          "helpers": []
+        },
+        {
+          "job": "rust-baseline-shards",
+          "runs_on": "ubuntu-24.04",
+          "matrix": {
+            "shard": [
+              "runtime",
+              "quality"
+            ]
+          },
+          "calls": [
+            {
+              "step": "Run retained Rust shard",
+              "index": 8,
+              "if": null,
+              "lines": [
+                "python3 scripts/ci/rust_baseline_shards.py run --kind head --candidate \"$TRNM_EXPECTED_SOURCE_SHA\" --tested \"$TRNM_EXPECTED_SOURCE_SHA\" --shard \"${{ matrix.shard }}\" --output \"$RUNNER_TEMP/ci-observations/rust-shard.json\""
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 7,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "prospective-rust-shards",
+          "runs_on": "ubuntu-24.04",
+          "matrix": {
+            "shard": [
+              "runtime",
+              "quality"
+            ]
+          },
+          "calls": [
+            {
+              "step": "Run retained Rust shard",
+              "index": 8,
+              "if": null,
+              "lines": [
+                "python3 scripts/ci/rust_baseline_shards.py run --kind prospective-merge --candidate \"$TRNM_EXPECTED_CANDIDATE_SHA\" --base \"$TRNM_EXPECTED_BASE_SHA\" --tested \"$TRNM_EXPECTED_SOURCE_SHA\" --shard \"${{ matrix.shard }}\" --output \"$RUNNER_TEMP/ci-observations/rust-shard.json\""
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 7,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "external-evidence-contract",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [
+            {
+              "step": "Run actual external-evidence-contract checks",
+              "index": 4,
+              "if": null,
+              "lines": [
+                "bash scripts/ci/ci_job.sh external-evidence-contract"
+              ]
+            }
+          ],
+          "helpers": []
+        },
+        {
+          "job": "prospective-merge",
+          "runs_on": "ubuntu-24.04",
+          "matrix": {
+            "lane": [
+              "repository-truth",
+              "protocol-contract",
+              "fuzz-smoke",
+              "external-evidence-contract"
+            ]
+          },
+          "calls": [
+            {
+              "step": "Execute the same lane on the prospective merge",
+              "index": 11,
+              "if": null,
+              "lines": [
+                "bash scripts/ci/ci_job.sh \"${{ matrix.lane }}\""
+              ]
+            }
+          ],
+          "helpers": [
+            {
+              "helper": "prepare_hia_component_environment.py",
+              "step": "Recover the pinned HIA compiler for all-features checks",
+              "index": 10,
+              "if": "matrix.lane == 'protocol-contract'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/worker-original-owner-diagnostic.yml",
+      "source_git_blob_sha1": "cff3409b130a52307dc7ea1097e3d41c88d23de8",
+      "candidate_sha256": "1144ff0907d7beb18258ac53513e11228dc6185aa4f671177e7f38c5360a415e",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "replay",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the pinned native HIA compiler",
+              "index": 4,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "owned-composed-flush",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the pinned native HIA compiler",
+              "index": 3,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "owned-normal-flush-shadow",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "bootstrap_native_hia_compiler.sh",
+              "step": "Bootstrap and self-reproduce the pinned native HIA compiler",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/worker-persisted-v9-qualification.yml",
+      "source_git_blob_sha1": "e710fe2e4841ae16dd06823483d7dccd19100c53",
+      "candidate_sha256": "1fe15533b5830859044895cdc86227916b7349760b4f5743dcc6ae63d3d09f43",
+      "modified": false,
+      "classification": "NO_DIRECT_ALL_FEATURE_NATIVE_CALL; SEE_HELPER_CALLS",
+      "jobs": [
+        {
+          "job": "complete-worker-current-graph-v10",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 5,
+              "if": null
+            }
+          ]
+        },
+        {
+          "job": "complete-release-unsigned-v2",
+          "runs_on": "ubuntu-24.04",
+          "matrix": null,
+          "calls": [],
+          "helpers": [
+            {
+              "helper": "hia_exact_ci_inputs.py prepare",
+              "step": "Prepare exact Rust, original registry and ordinary compiler fixed point",
+              "index": 4,
+              "if": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

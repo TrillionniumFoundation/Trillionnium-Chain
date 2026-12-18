@@ -1,3 +1,28 @@
+## 2026-12-17 — All-feature compiler environment and joint Cell capacity audit
+
+The audit fixes missing pinned component-compiler initialization in seven current
+workflows, covering ten job steps. The existing helper, fixed Hepta source,
+compiler hashes, original commands, feature matrices, budgets and historical
+qualification predicates remain unchanged. All ten identified workflows now
+either retain or explicitly call the same component environment helper. This
+closes the reviewed environment wiring omission; fresh E3/Cargo execution and
+the unsupported ARM native boundary remain separate obligations.
+
+The [conditional Cell deadline capacity result](specs/pon/CELL_DEADLINE_CAPACITY_V1.md)
+derives an integral flow and exact cut criterion for a fixed complete version.
+The frozen finite reference checks 64,018 cases; an independent implementation
+checks 141,288 flow/cut equalities. These are conditional arithmetic experiments,
+not measured bandwidth or a deployed P2P network. Known-before-window failure
+sets may use different offline assignments; the explicit hidden-failure
+counterexample prevents an online guarantee from being inferred.
+
+All original Rust, HIA, Cargo manifests, lockfiles, signed domains and stored
+schemas are preserved. Only reviewed current-source corpus pins affected by this
+CI/document change are rebound. Historical source qualifications, the 13 open
+PoN obligations, the 18 unknown environment parameters and whole-chain PQ/release
+qualification remain unchanged.
+
+
 ## 2026-12-17 — Current PQ source correspondence after the preserved merge
 
 The current register now records the complete 46 actual source inputs reviewed at `f4a34f1522368faf2e1f06c2eeb7c351ed0433ac`. The existing Node Cargo manifest already contains the V39 verify feature. This child updates that one source digest and the explicit review base; every production validator function remains unchanged.

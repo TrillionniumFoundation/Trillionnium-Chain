@@ -273,6 +273,22 @@ jobs:
       - name: Prepare pinned OpenSSL 3.5.9 PQ provider
         shell: bash
         run: bash scripts/ci/prepare_pq_provider.sh
+      - name: Recover the pinned HIA compiler for all-features checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          hia_source="$RUNNER_TEMP/required-protocol-$GITHUB_JOB-hia-toolchain-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$hia_source"
+          {
+            git init --quiet "$hia_source"
+            git -C "$hia_source" remote add origin https://github.com/TrillionniumFoundation/Hepta.git
+            git -C "$hia_source" sparse-checkout set --cone hepta tools examples/hia_bootstrap docs
+            git -C "$hia_source" fetch --no-tags --depth=1 --filter=blob:none origin f33d8da316de8fdf27b504371f1a5310997ff548
+            git -C "$hia_source" checkout --detach FETCH_HEAD
+          } > "$TRNM_CI_RECEIPT_DIR/hia-fetch.stdout" 2> "$TRNM_CI_RECEIPT_DIR/hia-fetch.stderr"
+          python3 -B scripts/ci/prepare_hia_component_environment.py \
+            --toolchain "$hia_source" --output "$TRNM_CI_RECEIPT_DIR/hia-compiler" \
+            --github-env "$GITHUB_ENV"
       - name: Run actual protocol-contract checks
         run: bash scripts/ci/ci_job.sh protocol-contract
       - name: Verify source remained unchanged
@@ -361,6 +377,22 @@ jobs:
       - name: Prepare pinned OpenSSL 3.5.9 PQ provider
         shell: bash
         run: bash scripts/ci/prepare_pq_provider.sh
+      - name: Recover the pinned HIA compiler for all-features checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          hia_source="$RUNNER_TEMP/required-rust-$GITHUB_JOB-hia-toolchain-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$hia_source"
+          {
+            git init --quiet "$hia_source"
+            git -C "$hia_source" remote add origin https://github.com/TrillionniumFoundation/Hepta.git
+            git -C "$hia_source" sparse-checkout set --cone hepta tools examples/hia_bootstrap docs
+            git -C "$hia_source" fetch --no-tags --depth=1 --filter=blob:none origin f33d8da316de8fdf27b504371f1a5310997ff548
+            git -C "$hia_source" checkout --detach FETCH_HEAD
+          } > "$TRNM_CI_RECEIPT_DIR/hia-fetch.stdout" 2> "$TRNM_CI_RECEIPT_DIR/hia-fetch.stderr"
+          python3 -B scripts/ci/prepare_hia_component_environment.py \
+            --toolchain "$hia_source" --output "$TRNM_CI_RECEIPT_DIR/hia-compiler" \
+            --github-env "$GITHUB_ENV"
       - name: Run retained Rust shard
         run: python3 scripts/ci/rust_baseline_shards.py run --kind head --candidate "$TRNM_EXPECTED_SOURCE_SHA" --tested "$TRNM_EXPECTED_SOURCE_SHA" --shard "${{ matrix.shard }}" --output "$RUNNER_TEMP/ci-observations/rust-shard.json"
       - name: Verify source remained unchanged
@@ -463,6 +495,22 @@ jobs:
       - name: Prepare pinned OpenSSL 3.5.9 PQ provider
         shell: bash
         run: bash scripts/ci/prepare_pq_provider.sh
+      - name: Recover the pinned HIA compiler for all-features checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          hia_source="$RUNNER_TEMP/required-rust-$GITHUB_JOB-hia-toolchain-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$hia_source"
+          {
+            git init --quiet "$hia_source"
+            git -C "$hia_source" remote add origin https://github.com/TrillionniumFoundation/Hepta.git
+            git -C "$hia_source" sparse-checkout set --cone hepta tools examples/hia_bootstrap docs
+            git -C "$hia_source" fetch --no-tags --depth=1 --filter=blob:none origin f33d8da316de8fdf27b504371f1a5310997ff548
+            git -C "$hia_source" checkout --detach FETCH_HEAD
+          } > "$TRNM_CI_RECEIPT_DIR/hia-fetch.stdout" 2> "$TRNM_CI_RECEIPT_DIR/hia-fetch.stderr"
+          python3 -B scripts/ci/prepare_hia_component_environment.py \
+            --toolchain "$hia_source" --output "$TRNM_CI_RECEIPT_DIR/hia-compiler" \
+            --github-env "$GITHUB_ENV"
       - name: Run retained Rust shard
         run: python3 scripts/ci/rust_baseline_shards.py run --kind prospective-merge --candidate "$TRNM_EXPECTED_CANDIDATE_SHA" --base "$TRNM_EXPECTED_BASE_SHA" --tested "$TRNM_EXPECTED_SOURCE_SHA" --shard "${{ matrix.shard }}" --output "$RUNNER_TEMP/ci-observations/rust-shard.json"
       - name: Verify source remained unchanged
@@ -623,6 +671,23 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/runtime-release-env"
           "$RUNNER_TEMP/runtime-release-env/bin/python" -m pip --isolated install --disable-pip-version-check --only-binary=:all: --require-hashes --report "$RUNNER_TEMP/ci-observations/runtime-release-dependencies.json" -r scripts/ci/runtime-release-requirements.txt
           printf 'TRNM_RUNTIME_RELEASE_PYTHON=%s/runtime-release-env/bin/python\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Recover the pinned HIA compiler for all-features checks
+        if: matrix.lane == 'protocol-contract'
+        shell: bash
+        run: |
+          set -euo pipefail
+          hia_source="$RUNNER_TEMP/required-protocol-$GITHUB_JOB-hia-toolchain-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$hia_source"
+          {
+            git init --quiet "$hia_source"
+            git -C "$hia_source" remote add origin https://github.com/TrillionniumFoundation/Hepta.git
+            git -C "$hia_source" sparse-checkout set --cone hepta tools examples/hia_bootstrap docs
+            git -C "$hia_source" fetch --no-tags --depth=1 --filter=blob:none origin f33d8da316de8fdf27b504371f1a5310997ff548
+            git -C "$hia_source" checkout --detach FETCH_HEAD
+          } > "$TRNM_CI_RECEIPT_DIR/hia-fetch.stdout" 2> "$TRNM_CI_RECEIPT_DIR/hia-fetch.stderr"
+          python3 -B scripts/ci/prepare_hia_component_environment.py \
+            --toolchain "$hia_source" --output "$TRNM_CI_RECEIPT_DIR/hia-compiler" \
+            --github-env "$GITHUB_ENV"
       - name: Execute the same lane on the prospective merge
         run: bash scripts/ci/ci_job.sh "${{ matrix.lane }}"
       - name: Verify merge source remained unchanged
