@@ -1,3 +1,30 @@
+## 2026-12-18 — Current unsigned Release consumer and remaining feature owners
+
+The [new Release V5 route](../../hia/platform/release_unsigned_current_graph_v5/README.md)
+admits the actual V7/V41 graph through explicit reversible derivations of the
+complete retained V4 implementation. It preserves original command ASTs and
+deadlines, both complete 55-test Rust rosters, both zero-doctest commands,
+twelve ordinary/Selfhost cases, five existing Direct cases, all 29 raw pairs
+and original 168-byte projections. Seven Direct cases remain outside its
+existing extent. No old module state or test selection is modified.
+
+[The new source evidence](../../evidence/release-current-graph-v5-20261218/README.md)
+records ten passing namespace/derivation controls and all 65 original V41
+document/input-domain controls on 8eafe632. The four retained V4 control bodies
+are byte-correlated with their genuine 61e9e731 producer; this is not a claim
+that their historical suite has run in the current observation. The workflow
+executes that unchanged suite in its historical producer, separately from the
+current graph. Actual fresh native Release execution remains required.
+
+The next dependency is the complete current consumer graph, not a cumulative
+test count. GR43 already has independent producer and original-method evidence,
+but the current Cargo manifests do not yet declare its consumer feature or
+the corresponding complete CI contexts. The proposed 31 contexts cannot be
+recorded as an existing passing suite. The separate historical full-library,
+verify59 and payment40 comparison owners also remain required. A complete
+V41 run at b84fd5dd, if successful, will retain that exact source identity;
+it cannot confer runtime qualification on a later published head.
+
 ## 2026-12-18 — Current Worker route and actual RISC Zero 3.2 build
 
 The new [Worker V11 consumer route](../../hia/platform/worker_ingress_graph_v11/README.md)

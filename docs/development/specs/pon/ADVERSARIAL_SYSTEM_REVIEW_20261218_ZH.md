@@ -49,6 +49,18 @@ Git 全树枚举到 52,068 个条目，主要包括 evidence 34,660、hia 11,472
 
 V1/V2/V3 历史选择器继续保留；当前 V4 的源码一致性通过仍只意味着 HOLD，不会关闭联合安全义务。本轮 `523f1bf1` 原生性能数字也不能直接授予改变了 runtime/features 的新提交。下文各观察以原命令的源码 SHA 和记录时间为准；本节没有追加新的原生性能测量，所有模块成熟度、共识激活与整体抗量子资格继续由各自原 owner 判断。
 
+### 1.4 本轮继续推进的当前身份与依赖状态
+
+本轮已正常发布 `4b6af388`、`b84fd5dd`、`8eafe632` 三笔后继；前述冻结基线仍描述其各自观察，不能改名成为后继源码的运行结果。当前新 Release V5 在同一 V7/V41 图上保留完整原 Release gate，七份新源码和十项实际源控制见[专门证据](../../../../evidence/release-current-graph-v5-20261218/README.md)。原 V41 文档/输入域 65 项在 `8eafe632` 通过，但原生 Release、Worker、Witness 和 M12/Node 全 contexts 都有各自完整执行义务。四个旧 V4 控制的完整源码已和真实 `61e9e731` 生产者核对，本轮尚未运行其历史 suite。
+
+GR43 的独立 HIA producer 和原方法比较已经存在；当前 Cargo feature 与完整消费者 CI 尚未接通。31 contexts 是待实现、待执行的验收范围，不能把它写成现有测试全绿。较早 V41 的 15 contexts 即使通过，也不能替代历史 full libraries、verify59、payment40 及后继源码的独立消费者 owner。
+
+RISC0 当前候选已迁移到 3.2.0，并实际通过四项 profile、十项原关系、locked 309 节点、严格 Clippy、fmt 和 release 构建；[当前迁移记录](../../../security/RISC0_MIGRATION_CURRENT_V3_20261218.md)与[原始构建输出](../../../../evidence/pon-w1-risc0-current-v3-20261218/README.md)保留成功和此前失败。完整新 proof、独立 verifier、guest 构建谱系及原迁移 owner 继续开放，不能用构建成功替代。
+
+最新 Hepta 读取固定为 `009f20254945e6a3b7220c9f43a22a0522d35940`。标准 worker 仍是 native-app-server 入口；SharedTerminal runtime、同一 learning writer 和模型提供者尚未由标准启动装配贯通。Chain 的旧 cell-v2 调用不能因改标签成为当前集成。真实 SmolLM 权重在 ai395 已恢复完整 269,060,552 字节及 SHA；ROG 的当前依赖和权重准备是另一份观察，尚未完成 forward。模型文件恢复、同一 task/version 的后续消费及学习收益分别验收。
+
+新增 delivered-pacer 映射和 clipped 资源包络给出了明确的条件概率界、buffer 优化与 deficit 反解，并保留精确有限检查及独立数学审阅。原十三项联合义务和十八个未知环境参数未由这些条件结果关闭，见[交付 pacer 证据](../../../../evidence/pon-delivered-pacer-20261218/README.md)。所有生产、全链 PQ、完整学习迭代与独立接受标识仍为 false/HOLD。
+
 ## 2. 技术开发文档是否足够
 
 答案是：**存在详细技术文档，问题主要是当前证据与版本管理，而不是没有架构说明。** 唯一计划超过两万行，另有 protocol/details、formal、development/specs、security、portability inventory、current source corpus 和大量 executable contracts。内容已经覆盖工作原语、fork choice、状态执行、恢复、PQ、模型发布、保留、加载、资源预算和跨仓装配。

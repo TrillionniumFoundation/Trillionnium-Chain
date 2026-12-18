@@ -1,0 +1,27 @@
+{
+  "head": "61e9e73113653c23fc53e6dba5e8bd68a1a08577",
+  "retrieval": "GitHub raw exact immutable commit",
+  "scope": "Source bytes only; historical suite execution not claimed",
+  "files": [
+    {
+      "path": "hia/platform/release_unsigned_current_graph_v4/contract.py",
+      "bytes": 10681,
+      "sha256": "3ecd5a17da417163e20e287cf8110e5221a568cf2141efa26b3817ac9a161bc6"
+    },
+    {
+      "path": "hia/platform/release_unsigned_current_graph_v4/current.py",
+      "bytes": 19212,
+      "sha256": "1307442c4dbee4bd7751ecdf4641fe3ec7143b472a883ad83d99e1d5bae44c2a"
+    },
+    {
+      "path": "scripts/ci/hia_release_unsigned_full_v4.py",
+      "bytes": 24441,
+      "sha256": "40ddc340b1e70a50f9a9047b56cb472b348317dbfa6a6e4d9a3c2dffedbb37be"
+    },
+    {
+      "path": "scripts/ci/test_hia_release_unsigned_full_v4.py",
+      "bytes": 18646,
+      "sha256": "40e81115b8980c54c38760b017e0595c9746359aa0fca413064beafe02ee7d07"
+    }
+  ]
+}
