@@ -16,6 +16,8 @@ import prepare_hia_component_environment as setup
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/pon-throughput-evidence.yml"
 FIXTURE = b"controlled E3 bytes; not a native compiler"
+SUPPORTED_HOST = {"system": "Linux", "machine": "x86_64",
+                  "pointer_bits": 64, "byteorder": "little"}
 
 
 def receipt(directory):
@@ -38,6 +40,12 @@ class CompilerEnvironmentGuards(unittest.TestCase):
         self.executable = self.compiler / "E3.elf"
         self.executable.write_bytes(FIXTURE)
         self.executable.chmod(0o500)
+        self.actual_compiler_host = setup.compiler_host
+        # These parser/process controls do not execute the pinned compiler.
+        # Fix their host input so they also exercise success on ARM test hosts.
+        host = patch.object(setup, "compiler_host", return_value=SUPPORTED_HOST)
+        host.start()
+        self.addCleanup(host.stop)
         # Test-only identities allow positive parser controls without pretending
         # the synthetic bytes are the real independently pinned native compiler.
         for name, value in (("COMPILER", hashlib.sha256(FIXTURE).hexdigest()),
@@ -136,8 +144,86 @@ class CompilerEnvironmentGuards(unittest.TestCase):
                 setup.prepare(toolchain, output, runtime, github_env)
         self.assertEqual(github_env.read_text(), "EXISTING=value\n")
         self.assertEqual((output / "recovery.stderr").read_bytes(), b"original refusal\n")
-        self.assertEqual(json.loads((output / "result.json").read_text())["recovery_exit"], 17)
+        report = json.loads((output / "result.json").read_text())
+        self.assertEqual(report["recovery_exit"], 17)
+        self.assertEqual(report["failure_code"], "COMPILER_RECOVERY_FAILED")
+        self.assertEqual(report["recovery_diagnostic"], {"receipt": "missing"})
+        self.assertTrue(report["recovery_started"])
         self.assertFalse((output / "environment.json").exists())
+
+    def test_unsupported_host_is_a_retained_failure_without_recovery_or_exports(self):
+        chain, runtime, toolchain, github_env = self.prepared_paths()
+        changes = (("machine", "aarch64"), ("machine", "AMD64"),
+                   ("system", "Darwin"), ("pointer_bits", 32), ("byteorder", "big"))
+        for index, (key, value) in enumerate(changes):
+            with self.subTest(field=key, value=value):
+                host = {**SUPPORTED_HOST, key: value}
+                output = runtime / f"unsupported-{index}"
+                with patch.object(setup, "ROOT", chain), \
+                        patch.object(setup, "compiler_host", return_value=host), \
+                        patch.object(setup.subprocess, "run") as run:
+                    with self.assertRaisesRegex(ValueError, "requires a Linux x86-64 LP64"):
+                        setup.prepare(toolchain, output, runtime, github_env)
+                    run.assert_not_called()
+                report = json.loads((output / "result.json").read_text())
+                self.assertEqual(report["status"], "FAIL")
+                self.assertEqual(report["failure_code"], "UNSUPPORTED_COMPILER_HOST")
+                self.assertEqual(report["compiler_host"], host)
+                self.assertFalse(report["recovery_started"])
+                self.assertFalse(report["whole_chain_native"])
+                self.assertFalse((output / "environment.json").exists())
+                self.assertFalse((output / "compiler").exists())
+                self.assertFalse((output / "command.json").exists())
+                self.assertEqual(github_env.read_text(), "EXISTING=value\n")
+
+    def test_runner_labels_cannot_grant_compiler_host_support(self):
+        with patch.object(setup.platform, "system", return_value="Linux"), \
+                patch.object(setup.platform, "machine", return_value="aarch64"), \
+                patch.dict(os.environ, {"RUNNER_ARCH": "X64", "RUNNER_OS": "Linux"}):
+            host = self.actual_compiler_host()
+        self.assertEqual(host["machine"], "aarch64")
+        with self.assertRaisesRegex(ValueError, "requires a Linux x86-64 LP64"):
+            setup.require_compiler_host(host)
+
+    def test_original_failed_recovery_cause_is_visible_without_granting_readiness(self):
+        chain, runtime, toolchain, github_env = self.prepared_paths()
+        cause = "HIAProgramNativeRejected('E_HIA_PROGRAM_TARGET: original target refusal')"
+
+        def fail(command, **kwargs):
+            directory = Path(command[-1])
+            directory.mkdir()
+            report = receipt(directory)
+            report.update(status="FAIL", failure=cause)
+            (directory / "result.json").write_text(json.dumps(report))
+            kwargs["stderr"].write(cause.encode())
+            return subprocess.CompletedProcess(command, 23)
+
+        output = runtime / "failed-cause"
+        with patch.object(setup, "ROOT", chain), \
+                patch.object(setup.subprocess, "run", side_effect=fail):
+            with self.assertRaisesRegex(ValueError, "E_HIA_PROGRAM_TARGET.*exit 23"):
+                setup.prepare(toolchain, output, runtime, github_env)
+        report = json.loads((output / "result.json").read_text())
+        self.assertEqual(report["recovery_diagnostic"]["failure"], cause)
+        self.assertEqual(report["status"], "FAIL")
+        self.assertEqual(report["recovery_exit"], 23)
+        self.assertIn(cause, report["failure"])
+        self.assertIn(str(output / "recovery.stderr"), report["failure"])
+        self.assertEqual(github_env.read_text(), "EXISTING=value\n")
+        self.assertFalse((output / "environment.json").exists())
+
+    def test_foreign_or_successful_diagnostic_cannot_replace_a_nonzero_recovery(self):
+        for changes in ({"schema": "foreign"}, {"toolchain_commit": "0" * 40},
+                        {"required_compiler_sha256": "0" * 64},
+                        {"status": "EXACT_COMPILER_RECOVERED"}, {"failure": ""}):
+            with self.subTest(changes=changes):
+                report = receipt(self.compiler)
+                report.update(status="FAIL", failure="original refusal")
+                report.update(changes)
+                (self.compiler / "result.json").write_text(json.dumps(report))
+                diagnostic = setup.recovery_failure(self.compiler)
+                self.assertIn("receipt_error", diagnostic)
+                self.assertNotIn("failure", diagnostic)
 
     def test_prepare_exports_only_after_the_actual_output_passes(self):
         chain, runtime, toolchain, github_env = self.prepared_paths()

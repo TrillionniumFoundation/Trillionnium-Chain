@@ -12,7 +12,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import stat
+import struct
 import subprocess
 import sys
 
@@ -38,6 +40,44 @@ def unique(pairs):
 
 def read_json(path):
     return json.loads(path.read_text(), object_pairs_hook=unique)
+
+
+def compiler_host():
+    """Observe the executing Python host, not a caller-selected runner label."""
+    return {"system": platform.system(), "machine": platform.machine(),
+            "pointer_bits": struct.calcsize("P") * 8, "byteorder": sys.byteorder}
+
+
+def require_compiler_host(host):
+    require(host == {"system": "Linux", "machine": "x86_64",
+                     "pointer_bits": 64, "byteorder": "little"},
+            "the pinned selfhost compiler requires a Linux x86-64 LP64 "
+            "little-endian host; observed " + json.dumps(host, sort_keys=True)
+            + "; native ARM compiler/component qualification remains open")
+
+
+def recovery_failure(directory):
+    """Carry the original failed recovery diagnosis; never grant qualification."""
+    path = directory / "result.json"
+    if not path.exists():
+        return {"receipt": "missing"}
+    try:
+        require(not path.is_symlink() and path.is_file()
+                and path.stat().st_size <= 65536, "invalid recovery failure receipt")
+        report = read_json(path)
+        require(isinstance(report, dict)
+                and report.get("schema") == "trnm.exact-compiler-recovery.v1"
+                and report.get("toolchain_commit") == HEPTA
+                and report.get("required_compiler_sha256") == COMPILER,
+                "recovery failure receipt source differs")
+        failure = report.get("failure")
+        require(report.get("status") == "FAIL" and isinstance(failure, str)
+                and 0 < len(failure) <= 8192, "invalid original recovery failure")
+        return {"receipt": str(path), "failure": failure}
+    except (OSError, ValueError, TypeError) as error:
+        # A malformed diagnostic must not replace the process's nonzero exit or
+        # make its unsuccessful recovery look like a successful source receipt.
+        return {"receipt": str(path), "receipt_error": str(error)}
 
 
 def verify_recovery(directory, report):
@@ -115,7 +155,8 @@ def prepare(toolchain, output, runner_temp, github_env=None):
     output.mkdir(mode=0o700)
     result = {"schema": "trnm.hia-component-build-environment.v1", "status": "FAIL",
               "backend": "selfhost", "production_activation": False,
-              "full_cold_qualification": False, "whole_chain_native": False}
+              "full_cold_qualification": False, "whole_chain_native": False,
+              "compiler_host": compiler_host(), "recovery_started": False}
     recovery_bytes = RECOVERY.read_bytes()
     lock_bytes = (ROOT / "hia/toolchain.lock.json").read_bytes()
     compiler_directory = output / "compiler"
@@ -127,14 +168,27 @@ def prepare(toolchain, output, runner_temp, github_env=None):
         require(lock["repository"] == "TrillionniumFoundation/Hepta"
                 and lock["revision"] == HEPTA and lock["target"] == "x86_64-linux-gnu",
                 "locked upstream compiler source differs")
+        try:
+            require_compiler_host(result["compiler_host"])
+        except ValueError:
+            result["failure_code"] = "UNSUPPORTED_COMPILER_HOST"
+            raise
         (output / "command.json").write_text(json.dumps(command, indent=2) + "\n")
         with (output / "recovery.stdout").open("wb") as stdout, \
                 (output / "recovery.stderr").open("wb") as stderr:
+            result["recovery_started"] = True
             completed = subprocess.run(command, cwd=ROOT,
                 env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
                 stdout=stdout, stderr=stderr, timeout=600, check=False)
         result["recovery_exit"] = completed.returncode
-        require(completed.returncode == 0, "original compiler recovery failed")
+        if completed.returncode != 0:
+            result["failure_code"] = "COMPILER_RECOVERY_FAILED"
+            result["recovery_diagnostic"] = recovery_failure(compiler_directory)
+            detail = result["recovery_diagnostic"].get("failure")
+            require(False, "original compiler recovery failed"
+                    + (": " + detail if detail else "")
+                    + f"; exit {completed.returncode}; retained stderr: "
+                    + str(output / "recovery.stderr"))
         compiler = verify_recovery(compiler_directory, read_json(compiler_directory / "result.json"))
         require(RECOVERY.read_bytes() == recovery_bytes
                 and (ROOT / "hia/toolchain.lock.json").read_bytes() == lock_bytes,
