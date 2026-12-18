@@ -1,3 +1,19 @@
+## 2026-12-18 — Unblock the current consumer observation controls
+
+Both original V41 jobs on `9677fd9e` completed input preparation and stopped
+before any consumer context in three short Unix-socket fixture checks. The
+prepared compiler TMPDIR exceeded the fixture's own socket budget. The repaired
+fixture explicitly uses a private temporary directory under `/tmp`; all 15
+original test methods, production path limits and refusal cases are unchanged.
+The complete original control suite passes under ordinary TMPDIR and an actual
+long TMPDIR. Original artifact identities, failures, commands and source checks
+are retained in [the fixture evidence](../../evidence/current-consumer-fixture-20261218/README.md).
+
+The actual 15-context current M12/Node suites and the remaining current consumer
+families still require execution on their exact source. Earlier fixed graph
+refusals remain visible. No global gate, production flag, cryptographic profile
+or original runtime test selection changes in this repair.
+
 ## 2026-12-18 — Original-equivalent read-only payment reobservation
 
 The GR43 coordinator moves the original public reobserve_payment decision into
