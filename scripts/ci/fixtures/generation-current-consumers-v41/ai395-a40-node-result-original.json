@@ -1,0 +1,40 @@
+{
+  "backend": "current-default",
+  "counts": {
+    "failed": 0,
+    "filtered": 0,
+    "ignored": 43,
+    "measured": 0,
+    "passed": 1534
+  },
+  "elapsed": "1050.61s",
+  "executable": "/home/qq/t40-f735/n1/target/debug/deps/trnm_pon_node-e166789a9b42f82e",
+  "exit_code": 0,
+  "identity": {
+    "bytes": 654124760,
+    "sha256": "a4521708ff5982ead0df3df24f411ab018687c52d4f88a406d18e146b29a7109"
+  },
+  "ignored_tests_qualified": false,
+  "native_build_python": {
+    "bytes": 7477160,
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "observed_summary": "test result: ok. 1534 passed; 0 failed; 43 ignored; 0 measured; 0 filtered out; finished in 1050.61s\n",
+  "old_v40_driver_qualified": false,
+  "old_v40_parser_failure_retained": "/home/qq/t40-f735/q/failure.txt",
+  "original_node_reader_error": "ValueError('A complete retained library test disappeared, repeated or was not observed')",
+  "original_test_profile": {
+    "debug_assertions": true,
+    "debuginfo": 2,
+    "opt_level": "3",
+    "overflow_checks": true,
+    "test": true
+  },
+  "registered": 1577,
+  "schema": "trnm.independent-original-profile-node-observation.v1",
+  "source_and_registry_intervals_unchanged": true,
+  "source_head": "a40aa2cd14292eae8c47154a53d81cb5b54d7a63",
+  "status": "ACTUAL_ORIGINAL_PROFILE_DEFAULT_NODE_LIBRARY_PASS",
+  "whole_chain_native": false
+}

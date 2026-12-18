@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<string>", line 39, in <module>
+    observed=original.library_suite(OUT,"node",None,env,None,[])
+  File "/home/qq/trnm-hia-v40-f735ee76b68c-20261218/chain/scripts/ci/run_generation_dispatch_consumer_v40.py", line 184, in library_suite
+    observation = complete_execution(executed.stdout, names, ignored,
+        baseline["executed"]["preexisting_current_ignored"] if native else None)
+  File "/home/qq/trnm-hia-v40-f735ee76b68c-20261218/chain/scripts/ci/run_generation_dispatch_consumer_v40.py", line 99, in complete_execution
+    inputs.require(len(rows) == len(expected) and sorted(name for name, _ in rows) == expected,
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   "A complete retained library test disappeared, repeated or was not observed")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/trnm-hia-v40-f735ee76b68c-20261218/chain/scripts/ci/hia_exact_ci_inputs_v40.py", line 123, in require
+    raise ValueError(message)
+ValueError: A complete retained library test disappeared, repeated or was not observed
