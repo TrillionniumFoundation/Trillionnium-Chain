@@ -5,11 +5,13 @@ This directory retains raw observations for the isolated
 The [migration review](../../docs/security/RISC0_MIGRATION_CURRENT_V3_20261218.md)
 separates the fixed profile, actual execution, original guest lineage and
 consumer acceptance. The manifest identifies every copied raw file, including
-failed commands. This directory does not contain a completed fresh proof.
+failed commands. The later [fresh proof and independent verification](fresh-proof-c1/README.md)
+are retained separately from these original build observations.
 
 ## What ran
 
-The configured ROG host reported Rust/Cargo 1.100.0. In its own isolated source
+The actual build stdout reports Rust/Cargo 1.95.0. The earlier 1.100.0
+attribution was a documentation error, corrected against the unchanged raw logs. In its own isolated source
 and temporary directory, it ran the new profile's four tests and the original
 complete relation's ten library tests. All fourteen passed without ignored or
 filtered tests. Locked metadata, strict all-target Clippy, formatting and the
@@ -50,8 +52,8 @@ and released. The unmodified 81 MiB backend itself exceeds that profile's
 per-file limit. The original controller receipts remain in the audit Library
 checkpoint; the raw task observations are retained under `colab-attempt`.
 
-The complete fresh proof is a separate, bounded normal job. Its receipt and
-independent verifier result must be recorded separately when actually
-available. Guest-source reproduction, actual consumers, migration approval,
+The separate bounded normal job has now produced a complete fresh proof. Its
+receipt, independent verifier result, original failures and cost limitations
+are retained in [fresh-proof-c1](fresh-proof-c1/README.md). Guest-source reproduction, actual consumers, migration approval,
 post-quantum soundness, quantum work and production acceptance remain separate
 obligations. No qualification flag is changed by this build evidence.
