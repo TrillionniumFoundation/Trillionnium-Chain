@@ -9,6 +9,8 @@ mod native_dispatch_v40;
 mod native_local_v33;
 #[cfg(feature = "hia-generation-payment-native")]
 mod native_payment_v41;
+#[cfg(feature = "hia-generation-settlement-native")]
+mod native_settlement_v42;
 use crate::ingress::pq_network::canonical_tests::key;
 use crate::pq_rollback_witness::{
     Checkpoint, DurableWitness, WitnessBinding, WitnessClient, WitnessTransport,

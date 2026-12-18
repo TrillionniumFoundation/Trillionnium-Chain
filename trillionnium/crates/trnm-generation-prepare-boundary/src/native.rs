@@ -13,6 +13,8 @@ pub use local_v33::{execute_local, LocalFailureKind, LocalMutation, LocalRequest
 pub mod dispatch_v40;
 #[cfg(feature = "payment")]
 pub mod payment_v41;
+#[cfg(feature = "settlement")]
+pub mod settlement_v42;
 #[cfg(feature = "verify")]
 pub mod verify_v39;
 

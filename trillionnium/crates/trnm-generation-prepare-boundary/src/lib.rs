@@ -28,3 +28,9 @@ pub use native::dispatch_v40::{
 
 #[cfg(feature = "payment")]
 pub use native::payment_v41::{execute_payment, PaymentOwner, PaymentRequest};
+
+#[cfg(feature = "settlement")]
+pub use native::settlement_v42::{
+    execute_settlement, Settled, SettlementDecision, SettlementExecution, SettlementOwner,
+    SettlementRequest,
+};
