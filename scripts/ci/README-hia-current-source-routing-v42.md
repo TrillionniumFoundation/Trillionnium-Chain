@@ -8,7 +8,7 @@ consumer context, the complete workspace, or a production deployment.
 ## Active current routes
 
 [hia-current-profiles-v42.yml](../../.github/workflows/hia-current-profiles-v42.yml)
-executes 25 native jobs covering 24 retained native profiles. Each job uses the
+executes 26 native jobs covering 25 retained native profiles. Each job uses the
 actual current checkout, the separately versioned inputs.v8 reader, and the V42
 Cargo authority. The new driver has an explicit complete source relation to its
 retained driver. The declared relation changes input admission, report namespace
@@ -47,7 +47,7 @@ that affect only a retained profile adapter. Manual dispatch remains available.
 The current native job IDs retain the original job IDs. Historical job IDs and
 artifact names have an explicit historical prefix.
 
-The 25 native jobs depend on the source-and-archive job, which checks:
+The 26 native jobs depend on the source-and-archive job, which checks:
 
 - Every original workflow, archived Git blob, fixed source revision and job.
 - Every current replacement and complete declared driver/component relation.
@@ -74,8 +74,8 @@ bytes and original native commands remain unchanged.
 ## Complete original-job coverage
 
 The machine-readable catalog is
-[hia_current_profiles_v42.json](hia_current_profiles_v42.json). Its 27 workflow
-rows account for all 29 original jobs. The source checker contains the explicit
+[hia_current_profiles_v42.json](hia_current_profiles_v42.json). Its 28 workflow
+rows account for all 30 original jobs. The source checker contains the explicit
 reviewed archive/source identities and the complete original-job mapping.
 Omitting or relabelling a row is refused.
 
@@ -88,7 +88,8 @@ Omitting or relabelling a row is refused.
 | V32 prepare, V33 local mutation and V34 streaming bulk fold | Original independent Rust references, full native observations and readbacks |
 | V37 checked bulk consumer and V39 verify consumer | Original separate a78 reference, pinned OpenSSL 3.5.9 provider, complete registry, local/public/provider observations, workspace Clippy and all original object readbacks |
 | Witness current V2 from b84 | Separate V3 current namespace under actual V8/V42 inputs; complete ordinary and fourteen Unix error domains preserved |
-| Worker V10 | New Worker current V42 namespace preserving the complete original native command roster |
+| Worker V10 | Separate V12 outer adapter preserving its complete original native command roster |
+| Concurrent Worker V11 from 8eafe | Separate V12 current job retaining both original donor control modules and all native Worker phases |
 | Release V4 job | New Release V5 namespace, complete original and actual current crate suites and comparisons |
 | Worker's independent Release V2 job | A separate current Release V5 job preserving the V2 native suite engine and adding the actual current domain |
 | V40 dispatch, V40 current consumers, V41 groups and V41 join | Full current 31-context route and independent five-group join |
@@ -115,14 +116,15 @@ archives. The current profile workflow runs it in the preserved
 a `trnm.generation-witness-owned-transport-current-public-ci.v3` report. The job
 depends on the shared source gate and captures the routing interval itself.
 
-The first 26 historical rows and the original 24 current native job bodies remain
-byte bound. The extra Witness job is retained even though another original V25
+The first 26 historical rows remain byte bound. The original 24 current native
+job bodies are retained with one explicit later Worker driver-path adaptation;
+its exact earlier source is preserved and independently checked. The extra Witness job is retained even though another original V25
 profile already covers the same native owner family. Neither historical V2 nor
 current V3 execution qualifies the independent 31-context consumer composition.
 
 ## Genuine historical execution
 
-All 27 archived workflow byte sequences remain unchanged in
+All 28 archived workflow byte sequences remain unchanged in
 [the exact-source-v1 archive](../../.github/workflow-history/exact-source-v1/).
 Their historical Git blob IDs and every older digest remain unchanged.
 The active paths now contain deterministic manual historical wrappers, with
@@ -137,6 +139,7 @@ authority separately from the genuine fixed historical source.
 | V41 fifteen-context route | c8f1837dd06584ad3b6d4924588386e6e50cc87a |
 | Worker's independent original Release V2 job | c7e2f81f332cc40c4294729cb1529bc71ab85b97 |
 | Concurrent Witness current V2 and its exact V7/V41 source | b84fd5dd5900bd563c07e77cd8cc80a9c752bd04 |
+| Concurrent Worker V11 and its exact V7/V41 source | 8eafe632e77abc78cd74b3a7b92bc56de27a3c82 |
 
 The V2 job requires its original Rust tree
 590c080d68b458b7cfc574ed368bb7bfc271a63c. The later a78 Worker source has a different
@@ -154,13 +157,28 @@ remain historical evidence; this migration does not replace their results.
 ## Worker and Release internal admission
 
 The old Worker V10 phase fixes 28 workspace members and its complete source
-relation. Its files remain untouched. The new
-[Worker namespace](../../hia/platform/worker_ingress_current_graph_v42/README.md)
-preserves the original commands and deadlines while admitting actual current
-metadata in each source domain. The candidate's original Worker feature
-metadata is independently compared with its actual default metadata; only the
-reviewed empty Worker marker and corresponding resolved feature are allowed.
-Reference metadata is never substituted for the candidate.
+relation. V11 has a separate V7/V41 authority and executes the original transform
+in its genuine donor. Both complete namespaces and the earlier current V42
+namespace remain unchanged. The latter's original Worker binding and lock guard
+correctly refuse the current graph; its one-marker metadata assumption also
+omits the real candidate library and build-dependency declarations.
+
+The new [Worker V12 namespace](../../hia/platform/worker_ingress_current_graph_v12/README.md)
+uses actual V8/V42 admission, a complete donor/current Worker and type source
+comparison, and the unchanged transform executed in its genuine donor. It binds
+the actual command, raw streams, all selected source bytes and seven-original
+inverse. Its candidate Cargo metadata is compared field by field with a
+separately executed producer-default command; only two empty feature declarations,
+one library target, hex/sha2 build edges and enumerated source paths may differ.
+The candidate output never becomes a default receipt. All manifests, the lock,
+command bytes and source authorities remain bound through the end of each phase.
+
+Two current Worker jobs remain. The older V10-derived outer command list and the
+V11-derived outer command list have distinct V12 adapters; the latter still runs
+both original donor unittest modules. Both preserve 390 + 5 + 5 reference tests,
+458 + 5 + 5 candidate tests, original deadlines, fmt, strict Clippy and object
+readbacks. No source-control result or historical V11 run certifies these actual
+current executions or the independent 31-context consumer matrix.
 
 The old Release V4 contract fixes its earlier input reader and graph namespaces.
 Its files remain untouched. The new
@@ -175,7 +193,7 @@ crate and comparison reports use new V5 namespaces.
 Source controls can prove this routing and byte-preservation relationship.
 They do not execute the native profile jobs. Actual qualification requires
 successful fresh native reports on the exact current head. The complete
-31-context join and the 25 retained-profile jobs are separate obligations.
+31-context join and the 26 retained-profile jobs are separate obligations.
 Neither result implies the other. The original repository, Markdown, registry,
 Clippy and native gates remain mandatory and may refuse an incomplete checkout.
 

@@ -29,6 +29,7 @@ ANCHORS = (
     "c8f1837dd06584ad3b6d4924588386e6e50cc87a",
     "c7e2f81f332cc40c4294729cb1529bc71ab85b97",
     "b84fd5dd5900bd563c07e77cd8cc80a9c752bd04",
+    "8eafe632e77abc78cd74b3a7b92bc56de27a3c82",
 )
 RELEASE_V2_SCOPE = {
     "historical_head": "c7e2f81f332cc40c4294729cb1529bc71ab85b97",
@@ -53,7 +54,7 @@ def catalog(root):
             and observed.get("historical_execution_qualifies_current") is False
             and observed.get("current_qualification_claimed") is False
             and observed.get("workflow_scope_version") == "exact-source-v1"
-            and type(observed.get("workflows")) is list and len(observed["workflows"]) == 27,
+            and type(observed.get("workflows")) is list and len(observed["workflows"]) == 28,
             "Complete explicit historical/current workflow scope is required")
     names = [row.get("path") for row in observed["workflows"]]
     require(len(set(names)) == len(names), "A retained workflow source scope is repeated")

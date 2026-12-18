@@ -27,6 +27,9 @@ V44_BASE_DRIVERS = {
     "generation-verify-consumer-v39": {"bytes": 64768,
         "sha256": "0f5653bbe364016813a470659bbd510131702f964b8c1a45793316749b866e9d"},
 }
+WORKER_V12_BASE_DRIVER = "scripts/ci/run_current_profile_v42_worker_current_v42.py"
+WORKER_V12_BASE_IDENTITY = {"bytes": 6054,
+    "sha256": "98f31941506bf852da7a80782a6331766a4c5973be189174aec75280521463f7"}
 COMMON_SOURCES = (HELPER, CATALOG, RELATIONS,
     "scripts/ci/hia_exact_ci_inputs_v42.py", "scripts/ci/hia_exact_ci_graph_v42.py",
     "scripts/ci/hia_current_graph_compat_v42.py",
@@ -112,6 +115,12 @@ def source_relation(profile, root=ROOT):
             and relation["current_schema"] == spec["current_schema"]
             and spec.get("require_original_native_profile_and_commands") is True,
             "Current profile source map and relation disagree")
+    if profile == "worker-current-v42":
+        previous = worker_v12_base(regular(root, relation["retained_driver"])[0], relation)
+        require(regular(root, WORKER_V12_BASE_DRIVER)[0] == previous
+                and relation["current_schema"] == "trnm.hia-current-profile.worker-current-v42.v12"
+                and WORKER_V12_BASE_DRIVER in spec.get("extra_source_files", ()),
+                "V12 Worker route must preserve the exact prior current adapter")
     if profile in V44_BASE_DRIVERS:
         execution_base(profile, regular(root, relation["retained_driver"])[0], relation)
         require(spec.get("execution_scope") == "scripts/ci/hia_current_execution_scope_v44.json"
@@ -136,6 +145,22 @@ def source_relation(profile, root=ROOT):
                 and regular(root, name)[0] == transform(regular(root, component["retained_driver"])[0], component),
                 "A new internal component changes more than its explicit source-domain relation")
     return relation
+
+
+def worker_v12_base(retained, relation):
+    """Keep the complete previous current Worker driver as a separate exact source."""
+    extension = relation.get("worker_v12_extension")
+    require(type(extension) is dict and set(extension) == {
+                "base_current_driver", "base_current_identity", "base_edit_count", "component"}
+            and extension["base_current_driver"] == WORKER_V12_BASE_DRIVER
+            and extension["base_current_identity"] == WORKER_V12_BASE_IDENTITY
+            and type(extension["base_edit_count"]) is int
+            and 0 < extension["base_edit_count"] < len(relation["edits"])
+            and extension["component"] == "hia/platform/worker_ingress_current_graph_v12/contract.py",
+            "V12 Worker extension must preserve its genuine prior current source relation")
+    return transform(retained, {**relation,
+        "edits": relation["edits"][:extension["base_edit_count"]],
+        "current_identity": WORKER_V12_BASE_IDENTITY})
 
 
 def execution_base(profile, retained, relation):

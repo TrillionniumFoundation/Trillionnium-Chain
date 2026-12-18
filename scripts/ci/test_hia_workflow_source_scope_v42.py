@@ -53,11 +53,11 @@ class CompleteSourceScope(unittest.TestCase):
     def setUpClass(cls):
         cls.catalog = current.reviewed_catalog(ROOT)
 
-    def test_all_27_workflows_and_29_jobs_have_complete_current_coverage(self):
+    def test_all_28_workflows_and_30_jobs_have_complete_current_coverage(self):
         observed = current.validate(ROOT)
         self.assertEqual(tuple(observed[key] for key in (
             "historical_workflows", "original_jobs", "current_native_jobs",
-            "current_native_profiles", "separate_current_consumer_contexts")), (27, 29, 25, 24, 31))
+            "current_native_profiles", "separate_current_consumer_contexts")), (28, 30, 26, 25, 31))
         self.assertIs(observed["actual_historical_git_bytes_checked"], False)
         self.assertEqual([(row["workflow"], row["job"], row["current_profile"])
                           for row in observed["original_job_scopes"]], list(current.OBLIGATIONS))
@@ -65,7 +65,7 @@ class CompleteSourceScope(unittest.TestCase):
     def test_archive_bytes_equal_their_actual_fixed_git_source(self):
         observed = current.validate(ROOT, actual_git=True)
         self.assertIs(observed["actual_historical_git_bytes_checked"], True)
-        self.assertEqual(len(observed["original_job_scopes"]), 29)
+        self.assertEqual(len(observed["original_job_scopes"]), 30)
 
     def test_historical_wrappers_are_manual_and_bind_every_genuine_job(self):
         for row in self.catalog["workflows"]:
@@ -139,9 +139,15 @@ class CompleteSourceScope(unittest.TestCase):
                     if profile == current.WITNESS_V3_PROFILE:
                         before = {step.replace("Verify exact V41 graph", "Verify exact V42 graph"): command
                                   for step, command in before.items()}
+                    if profile == current.WORKER_V12_PROFILE:
+                        before = {step.replace("Check the V41 documents and new Worker source relation",
+                                               "Check the V42 documents and V12 Worker source relation").replace(
+                            "Prepare original Rust registry and Hepta fixed point under exact V41 inputs",
+                            "Prepare original Rust registry and Hepta fixed point under exact V42 inputs"): command
+                            for step, command in before.items()}
                     for step, command in before.items():
                         pattern = (r"scripts/ci/hia_exact_ci_inputs_v41\.py"
-                                   if profile == current.WITNESS_V3_PROFILE
+                                   if profile in (current.WITNESS_V3_PROFILE, current.WORKER_V12_PROFILE)
                                    else r"scripts/ci/hia_exact_ci_inputs(?:_v32)?\.py")
                         expected = re.sub(pattern,
                                           "scripts/ci/hia_exact_ci_inputs_v42.py", command)
@@ -154,6 +160,9 @@ class CompleteSourceScope(unittest.TestCase):
                             expected = expected.replace("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py")
                             expected = expected.replace("scripts/ci/test_generation_witness_owned_transport_current_v2.py", "scripts/ci/test_generation_witness_owned_transport_current_v3.py")
                             expected = expected.replace("TRNM_V41_GRAPH_TEST_BASELINE", "TRNM_V42_GRAPH_TEST_BASELINE")
+                        if profile == current.WORKER_V12_PROFILE:
+                            expected = expected.replace("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py")
+                            expected = expected.replace("scripts/ci/test_worker_current_graph_v11.py", "scripts/ci/test_worker_current_graph_v12.py")
                         self.assertEqual(after[step], expected)
                     self.assertEqual(set(after) - set(before), {
                         "Admit explicit current and historical source coverage",
@@ -262,7 +271,7 @@ class RuntimeEnvironmentControls(unittest.TestCase):
                     self.assertNotIn("HISTORICAL_SCOPE:", body.split("    steps:\n", 1)[0])
                     self.assertIn("-" + name.removeprefix("historical-") + "\\n'", selected[0][1])
                     count += 1
-        self.assertEqual(count, 29)
+        self.assertEqual(count, 30)
         raw = (ROOT / current.WORKFLOW).read_bytes()
         historical.validate_job_env_contexts(raw)
         body = historical.jobs(raw)[1][current.SOURCE_JOB]
@@ -326,7 +335,7 @@ class RuntimeEnvironmentControls(unittest.TestCase):
     def test_missing_or_late_runtime_binding_cannot_pass_exact_workflow_admission(self):
         catalog = current.reviewed_catalog(ROOT)
         for name, job in ((current.WORKFLOW, current.SOURCE_JOB),
-                          (catalog["workflows"][-1]["path"], "historical-current-owned-typed-witness-v2")):
+                          (current.WORKER_V11_WORKFLOW, "historical-complete-worker-current-v41")):
             raw = (ROOT / name).read_bytes()
             body = historical.jobs(raw)[1][job]
             runtime = steps(body)[0][1].encode()
