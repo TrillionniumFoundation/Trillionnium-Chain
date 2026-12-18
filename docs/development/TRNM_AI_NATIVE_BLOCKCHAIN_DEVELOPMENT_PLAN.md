@@ -1,3 +1,49 @@
+## 2026-12-18 — Complete public readback producer V44
+
+The new single-snapshot coordinator implements the public readback result in
+68 HIA functions. Its native record-bank output contains the exact original
+Borsh bytes of all nine public fields. Full replay, the effective recovery
+fence and actual read COMMIT precede record lookup. Verified measurements,
+present failure measurements and the original reservation retain their exact
+priority; cancellation preserves earlier resource and historical-payment data.
+
+Fresh Direct and pinned Selfhost each execute 60 cases and 17,340 actual machine
+calls, with complete streams equal. Object normalization, archive membership,
+executed-image text/relocations and inert-byte refusal controls pass. The actual
+interval binds 74 source inputs and 24 observer/readback inputs. Twelve separate
+metadata and transport admission tests pass. The initial successful run lost
+its temporary raw artifacts when the execution host reconnected; that loss is
+recorded explicitly. A new complete execution reproduces the result, and all
+35 native artifacts plus their source bytes are retained in a persistent ZIP
+and the Library V44 readback package. The frozen original a78f public caller is
+prepared for independent nine-field comparison; its actual execution and the
+real M12/Node readback carrier remain separate acceptance steps.
+
+The complete V42 M12 rerun is now closed on exact remote commit
+`e44e3cdb5d8545759c40d20066072740c2b739cc`, tree
+`db84f067331c5974ebb1a9bb128a3c33e1f28194`. Default registers 137 tests with
+136 passing; settlement registers 171 with 170 passing. Each retains the same
+one original ignored child fixture, has zero failed tests and zero filters.
+Both actual strict Clippy invocations pass. Raw/object/archive/actual-ELF
+readback passes, and all 52,202 current files (8,138,057,146 bytes), 162 locked
+registry archives and unpacked sources retain exact before/after identities.
+The prior local socket EPERM and remote driver failures remain preserved.
+This M12 observation does not qualify Node or the new 31-context composition.
+
+The separately committed current route `1d8ec67df6d32436f0c003ec31e1c61aac6e496a`
+adds all 31 four-feature execution contexts. A scoped observation includes a
+fresh default, complete current libraries and strict Clippy, and cannot satisfy
+the full-group join. The actual default and all 15 nonempty Cargo metadata
+selections and the source/admission controls have passed; native full-context
+execution remains independently tracked. V43 same-connection transaction
+ownership has a dedicated consumer regression and awaits that exact consumer
+execution.
+
+The additive migration inventory now records 558 kernels, 235 foundations and
+1,093 HIA sources. All 26 original packages remain, none are retired and all
+nine whole-chain gates remain OPEN. Preserve the complete earlier plan, failed
+observations and historical source authorities.
+
 ## 2026-12-18 — Settlement dependency source binding V5
 
 The independently selected V5 source map adds the reviewed settlement feature
