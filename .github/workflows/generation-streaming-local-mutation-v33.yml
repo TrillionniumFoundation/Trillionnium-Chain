@@ -1,43 +1,15 @@
-name: Streaming native generation local mutations
+# Explicit historical execution only. Current obligations run in the V42 routes.
+# The original bytes and their immutable historical digest are preserved separately.
+name: Historical source / Streaming native generation local mutations
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/chain-hia-native]
-    paths:
-      - .github/workflows/generation-streaming-local-mutation-v33.yml
-      - scripts/ci/run_generation_streaming_local_mutation_v33.py
-      - scripts/ci/run_generation_streaming_prepare_v32.py
-      - scripts/ci/hia_local_mutation_original_v33.py
-      - scripts/ci/test_hia_local_mutation_original_v33.py
-      - scripts/ci/hia_original_observer_inputs_v33.py
-      - scripts/ci/test_hia_original_observer_inputs_v33.py
-      - scripts/ci/prepare_pq_provider.sh
-      - scripts/ci/test_pq_provider_ci.py
-      - scripts/ci/hia_exact_ci_*.py
-      - scripts/ci/test_hia_exact_ci_python.py
-      - scripts/ci/test_hia_exact_ci_inputs_v37.py
-      - scripts/ci/test_hia_exact_ci_inputs_v39.py
-      - scripts/ci/test_hia_exact_ci_graph_v*.py
-      - scripts/ci/hia_registry_source_snapshot.py
-      - scripts/ci/test_hia_registry_source_snapshot.py
-      - scripts/project-preflight.sh
-      - hia/**
-      - trillionnium/**
-      - config/**
-      - formal/**
-      - evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json
-      - rust-toolchain.toml
-      - .githooks/**
-      - PROJECT_BOUNDARY.json
-      - PROJECT_ID
-      - AGENTS.md
 permissions:
   contents: read
 concurrency:
-  group: generation-streaming-local-mutation-v33-${{ github.sha }}
+  group: historical-generation-streaming-local-mutation-v33-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  native-generation-local-mutation-v33:
+  historical-native-generation-local-mutation-v33:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -46,9 +18,24 @@ jobs:
         shell: bash
         working-directory: chain
     env:
-      EXPECTED_HEAD: ${{ github.sha }}
+      EXPECTED_HEAD: 523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b
+      ROUTING_HEAD: ${{ github.sha }}
+      HISTORICAL_SCOPE: ${{ runner.temp }}/historical-scope-${{ github.run_id }}-${{ github.run_attempt }}-native-generation-local-mutation-v33
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Checkout the triggering routing authority
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.ROUTING_HEAD }}
+          path: routing
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /scripts/ci/hia_current_profile_v42.py
+            /scripts/ci/hia_current_profiles_v42.json
+            /scripts/ci/hia_workflow_source_scope_v42.py
       - name: Bind fresh runtime and evidence directories
         working-directory: ${{ github.workspace }}
         run: |
@@ -146,6 +133,15 @@ jobs:
             tools
             examples/hia_bootstrap
             docs
+      - name: Admit genuine historical source scope
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-streaming-local-mutation-v33.yml \
+            --job native-generation-local-mutation-v33 \
+            --phase before --output "$HISTORICAL_SCOPE/historical-source-scope-before.json"
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
@@ -183,6 +179,16 @@ jobs:
             --reference-root "$GITHUB_WORKSPACE/prepare-reference" \
             --pq-provider "$EVIDENCE/pq-provider/provider.json" \
             --output "$EVIDENCE/native-local-mutations"
+      - name: Recheck historical source scope without current qualification
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-streaming-local-mutation-v33.yml \
+            --job native-generation-local-mutation-v33 \
+            --phase after --output "$HISTORICAL_SCOPE/historical-source-scope-after.json"
       - name: Package every retained success and failure observation
         if: always()
         working-directory: ${{ github.workspace }}
@@ -207,10 +213,18 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: generation-streaming-local-mutation-v33-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: historical-generation-streaming-local-mutation-v33-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
           if-no-files-found: error
           compression-level: 0
+          retention-days: 14
+      - name: Retain explicit historical source scope
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-source-scope-native-generation-local-mutation-v33-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.HISTORICAL_SCOPE }}
+          if-no-files-found: error
           retention-days: 14

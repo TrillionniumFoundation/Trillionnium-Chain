@@ -1,0 +1,133 @@
+# Current V42 and historical workflow source scopes
+
+This source migration separates historical execution from qualification of the
+current source. It preserves every original native obligation and every frozen
+reader. A source-control PASS does not qualify a native program, a current
+consumer context, the complete workspace, or a production deployment.
+
+## Active current routes
+
+[hia-current-profiles-v42.yml](../../.github/workflows/hia-current-profiles-v42.yml)
+executes 24 native jobs covering 23 retained native profiles. Each job uses the
+actual current checkout, the separately versioned inputs.v8 reader, and the V42
+Cargo authority. The new driver has an explicit complete source relation to its
+retained driver. The declared relation changes input admission, report namespace
+and the necessary current source controls. Native commands, arguments, deadlines,
+fixtures, comparison counts, source guards and failure archives remain present.
+
+[generation-current-consumers-v42.yml](../../.github/workflows/generation-current-consumers-v42.yml)
+independently executes the full 31-context current route. Its five groups each
+execute a fresh default and their six selected contexts. The final join admits
+the exact same source and registry domains, all complete named library
+executions, original profiles, strict Clippy and retained archive/ELF readbacks.
+The group and join commands remain identical to the initial V42 workflow.
+Payment selects both GP41 recording and GR43 reobservation. Settlement selects
+GS42. The scoped observation option cannot satisfy the five-group join.
+
+Both current workflows trigger on every push to the existing development
+branch. This covers the union of all former path filters, including changes
+that affect only a retained profile adapter. Manual dispatch remains available.
+The current native job IDs retain the original job IDs. Historical job IDs and
+artifact names have an explicit historical prefix.
+
+The 24 native jobs depend on the new source-and-archive job, which checks:
+
+- Every original workflow, archived Git blob, fixed source revision and job.
+- Every current replacement and complete declared driver/component relation.
+- The full current workflow bodies, including all original native commands.
+- The current 31-context workflow without a narrowed selection.
+- Source/refusal controls for the Worker and Release internal namespaces.
+- The original complete repository gate on a complete current checkout.
+
+The current native job and each consumer group also capture these routing
+sources before preparation and after execution. The end check requires the
+same actual Git head, tree, source bytes, file modes and Python executable.
+These source receipts always leave native qualification flags false.
+
+## Complete original-job coverage
+
+The machine-readable catalog is
+[hia_current_profiles_v42.json](hia_current_profiles_v42.json). Its 26 workflow
+rows account for all 28 original jobs. The source checker contains the explicit
+reviewed archive/source identities and the complete original-job mapping.
+Omitting or relabelling a row is refused.
+
+| Original obligation | Actual current execution |
+| --- | --- |
+| V14–V18 generation composition, binding, request, construction and owned readback | Separate current adapters with the original native profiles |
+| V20–V23 recoverable owner, fenced prepare, checkpoint and typed result | Separate current adapters with the original native profiles |
+| V24 PQ signing and matrix cache | Complete retained PQ profile under actual current inputs |
+| V25–V31 transport, Linux I/O, native stacks and mutation | Separate current adapters; original exchange budgets and source controls retained |
+| V32 prepare, V33 local mutation and V34 streaming bulk fold | Original independent Rust references, full native observations and readbacks |
+| V37 checked bulk consumer and V39 verify consumer | Original separate a78 reference, pinned OpenSSL 3.5.9 provider, complete registry, local/public/provider observations, workspace Clippy and all original object readbacks |
+| Worker V10 | New Worker current V42 namespace preserving the complete original native command roster |
+| Release V4 job | New Release V5 namespace, complete original and actual current crate suites and comparisons |
+| Worker's independent Release V2 job | A separate current Release V5 job preserving the V2 native suite engine and adding the actual current domain |
+| V40 dispatch, V40 current consumers, V41 groups and V41 join | Full current 31-context route and independent five-group join |
+
+The separate Release job is retained even though its native computational
+obligations are also contained in the later Release profile. A successful V5
+job is not written back as a V2 or V4 public-gate PASS.
+
+## Genuine historical execution
+
+The original 26 active workflow byte sequences remain unchanged in
+[the exact-source-v1 archive](../../.github/workflow-history/exact-source-v1/).
+Their historical Git blob IDs and every older digest remain unchanged.
+The active paths now contain deterministic manual historical wrappers, with
+the original native job bodies preserved. They check out the current routing
+authority separately from the genuine fixed historical source.
+
+| Historical family | Fixed source revision |
+| --- | --- |
+| Original 28-member input family and Worker V10 | a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c |
+| V32/V33/V37/V39 current-at-the-time profiles | 523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b |
+| V40 dispatch and seven-context route | f8b26a32b3767600c15be1167bf76b5dc7eb4a04 |
+| V41 fifteen-context route | c8f1837dd06584ad3b6d4924588386e6e50cc87a |
+| Worker's independent original Release V2 job | c7e2f81f332cc40c4294729cb1529bc71ab85b97 |
+
+The V2 job requires its original Rust tree
+590c080d68b458b7cfc574ed368bb7bfc271a63c. The later a78 Worker source has a different
+Rust tree. The separately archived c7 workflow is the genuine source for this
+one job; its complete V2 job body equals the later retained V2 job body. The
+Worker V10 job continues to use a78.
+
+Before historical execution and before artifact packaging, the wrapper checks
+the actual fixed Git head, the historical workflow's actual Git and working-tree
+bytes, source cleanliness and the routing authority's tracked bytes. The after
+receipt must equal the before source interval. It cannot label historical
+execution as current qualification. Original failures and older parser refusals
+remain historical evidence; this migration does not replace their results.
+
+## Worker and Release internal admission
+
+The old Worker V10 phase fixes 28 workspace members and its complete source
+relation. Its files remain untouched. The new
+[Worker namespace](../../hia/platform/worker_ingress_current_graph_v42/README.md)
+preserves the original commands and deadlines while admitting actual current
+metadata in each source domain. The candidate's original Worker feature
+metadata is independently compared with its actual default metadata; only the
+reviewed empty Worker marker and corresponding resolved feature are allowed.
+Reference metadata is never substituted for the candidate.
+
+The old Release V4 contract fixes its earlier input reader and graph namespaces.
+Its files remain untouched. The new
+[Release namespace](../../hia/platform/release_unsigned_current_graph_v5/README.md)
+uses actual inputs.v8 and V42 metadata, while retaining the full original V2
+suite engine, original Rust reference, both native backends, current crate
+suite, original deadlines and complete comparison interval. Its actual current
+crate and comparison reports use new V5 namespaces.
+
+## Evidence and limits
+
+Source controls can prove this routing and byte-preservation relationship.
+They do not execute the native profile jobs. Actual qualification requires
+successful fresh native reports on the exact current head. The complete
+31-context join and the 24 retained-profile jobs are separate obligations.
+Neither result implies the other. The original repository, Markdown, registry,
+Clippy and native gates remain mandatory and may refuse an incomplete checkout.
+
+The initial V42 workflow is also retained as a byte-exact migration baseline.
+It is used to check that broadening automatic triggers and adding source-interval
+guards did not alter any consumer command, group, join or failure archive. It
+is not a historical native qualification result.

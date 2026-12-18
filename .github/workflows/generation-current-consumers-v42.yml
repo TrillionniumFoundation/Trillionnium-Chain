@@ -3,40 +3,6 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/chain-hia-native]
-    paths:
-      - .github/workflows/generation-current-consumers-v42.yml
-      - .github/workflow-history/exact-source-v1/**
-      - scripts/ci/run_generation_current_consumers_v42.py
-      - scripts/ci/join_generation_current_consumers_v42.py
-      - scripts/ci/test_hia_generation_current_join_v42.py
-      - scripts/ci/run_generation_current_consumers_v40.py
-      - scripts/ci/test_hia_generation_current_observation_v42.py
-      - scripts/ci/test_hia_generation_current_observation_v41.py
-      - scripts/ci/fixtures/generation-current-consumers-v41/**
-      - scripts/ci/fixtures/generation-current-consumers-v41-depinfo/**
-      - scripts/ci/test_hia_generation_current_consumers_v42.py
-      - scripts/ci/test_hia_generation_current_observation_v40.py
-      - scripts/ci/fixtures/generation-current-consumers-v40/**
-      - scripts/ci/run_generation_dispatch_consumer_v40.py
-      - scripts/ci/test_hia_generation_dispatch_consumer_v40.py
-      - scripts/ci/test_hia_dispatch_qualification_inputs_v40.py
-      - scripts/ci/run_generation_streaming_prepare_v32.py
-      - scripts/ci/hia_current_graph_compat_v42.py
-      - scripts/ci/hia_exact_ci_*.py
-      - scripts/ci/test_hia_exact_ci_*.py
-      - scripts/ci/hia_registry_source_snapshot.py
-      - scripts/ci/test_hia_registry_source_snapshot.py
-      - scripts/project-preflight.sh
-      - hia/**
-      - trillionnium/**
-      - config/**
-      - formal/**
-      - evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json
-      - rust-toolchain.toml
-      - .githooks/**
-      - PROJECT_BOUNDARY.json
-      - PROJECT_ID
-      - AGENTS.md
 permissions:
   contents: read
 concurrency:
@@ -133,6 +99,11 @@ jobs:
             tools
             examples/hia_bootstrap
             docs
+      - name: Admit explicit current and historical source coverage
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase before --output "$EVIDENCE/source-scope-before.json"
       - name: Prepare explicit V42 inputs and exact compiler fixed point
         run: |
           set -euo pipefail
@@ -150,6 +121,12 @@ jobs:
           python3 -B scripts/ci/run_generation_current_consumers_v42.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/current" --group "$CONTEXT_GROUP"
+      - name: Recheck explicit current and historical source coverage
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
+            --phase after --output "$EVIDENCE/source-scope-after.json"
       - name: Package every retained success and failure observation
         if: always()
         working-directory: ${{ github.workspace }}

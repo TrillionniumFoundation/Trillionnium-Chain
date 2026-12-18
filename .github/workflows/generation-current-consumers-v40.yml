@@ -1,41 +1,15 @@
-name: HIA current verify dispatch and combined complete M12 and Node libraries
+# Explicit historical execution only. Current obligations run in the V42 routes.
+# The original bytes and their immutable historical digest are preserved separately.
+name: Historical source / HIA current verify dispatch and combined complete M12 and Node libraries
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/chain-hia-native]
-    paths:
-      - .github/workflows/generation-current-consumers-v40.yml
-      - scripts/ci/run_generation_current_consumers_v40.py
-      - scripts/ci/test_hia_generation_current_consumers_v40.py
-      - scripts/ci/test_hia_generation_current_observation_v40.py
-      - scripts/ci/fixtures/generation-current-consumers-v40/**
-      - scripts/ci/run_generation_dispatch_consumer_v40.py
-      - scripts/ci/test_hia_generation_dispatch_consumer_v40.py
-      - scripts/ci/test_hia_dispatch_qualification_inputs_v40.py
-      - scripts/ci/run_generation_streaming_prepare_v32.py
-      - scripts/ci/hia_current_graph_compat_v40.py
-      - scripts/ci/hia_exact_ci_*.py
-      - scripts/ci/test_hia_exact_ci_*.py
-      - scripts/ci/hia_registry_source_snapshot.py
-      - scripts/ci/test_hia_registry_source_snapshot.py
-      - scripts/project-preflight.sh
-      - hia/**
-      - trillionnium/**
-      - config/**
-      - formal/**
-      - evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json
-      - rust-toolchain.toml
-      - .githooks/**
-      - PROJECT_BOUNDARY.json
-      - PROJECT_ID
-      - AGENTS.md
 permissions:
   contents: read
 concurrency:
-  group: generation-current-consumers-v40-${{ github.sha }}
+  group: historical-generation-current-consumers-v40-${{ github.sha }}
   cancel-in-progress: false
 jobs:
-  current-complete-generation-v40:
+  historical-current-complete-generation-v40:
     if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
     runs-on: ubuntu-24.04
     timeout-minutes: 360
@@ -44,9 +18,24 @@ jobs:
         shell: bash
         working-directory: chain
     env:
-      EXPECTED_HEAD: ${{ github.sha }}
+      EXPECTED_HEAD: f8b26a32b3767600c15be1167bf76b5dc7eb4a04
+      ROUTING_HEAD: ${{ github.sha }}
+      HISTORICAL_SCOPE: ${{ runner.temp }}/historical-scope-${{ github.run_id }}-${{ github.run_attempt }}-current-complete-generation-v40
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
+      - name: Checkout the triggering routing authority
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.ROUTING_HEAD }}
+          path: routing
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /scripts/ci/hia_current_profile_v42.py
+            /scripts/ci/hia_current_profiles_v42.json
+            /scripts/ci/hia_workflow_source_scope_v42.py
       - name: Bind fresh runtime and evidence directories
         working-directory: ${{ github.workspace }}
         run: |
@@ -109,6 +98,15 @@ jobs:
             tools
             examples/hia_bootstrap
             docs
+      - name: Admit genuine historical source scope
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-current-consumers-v40.yml \
+            --job current-complete-generation-v40 \
+            --phase before --output "$HISTORICAL_SCOPE/historical-source-scope-before.json"
       - name: Prepare explicit V40 inputs and exact compiler fixed point
         run: |
           set -euo pipefail
@@ -126,6 +124,16 @@ jobs:
           python3 -B scripts/ci/run_generation_current_consumers_v40.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/current"
+      - name: Recheck historical source scope without current qualification
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-current-consumers-v40.yml \
+            --job current-complete-generation-v40 \
+            --phase after --output "$HISTORICAL_SCOPE/historical-source-scope-after.json"
       - name: Package every retained success and failure observation
         if: always()
         working-directory: ${{ github.workspace }}
@@ -150,10 +158,18 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: generation-current-consumers-v40-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: historical-generation-current-consumers-v40-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
           if-no-files-found: error
           compression-level: 0
+          retention-days: 14
+      - name: Retain explicit historical source scope
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-source-scope-current-complete-generation-v40-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.HISTORICAL_SCOPE }}
+          if-no-files-found: error
           retention-days: 14
