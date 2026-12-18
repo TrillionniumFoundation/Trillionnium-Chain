@@ -1603,6 +1603,30 @@
         "hia/platform/generation_streaming_payment_v41/run_original.py",
         "hia/tests/test_generation_payment_comparison_admission_v41.py"
       ]
+    },
+    {
+      "id": "platform/generation-streaming-settlement-v42",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Original public prepare_settlement decision and durable update in a distinct streaming HIA coordinator. Preserves complete journal replay, owner-free exact-wire replay, receipt-only funding and full-pin checks, owner observation of the complete wire before size refusal, original query/anchor/fence precedence, full event/state comparison, recovery fence and first COMMIT observation. Native producer and actual original public-method comparison have independent evidence; M12/Node consumer integration, all current contexts, physical COMMIT uncertainty, cross-target, performance, activation and Rust retirement remain separate obligations.",
+      "sources": [
+        "hia/platform/generation_streaming_settlement_v42/settlement.hepta"
+      ],
+      "tests": [
+        "hia/platform/generation_streaming_settlement_v42/README.md",
+        "hia/platform/generation_streaming_settlement_v42/authoring/generate.py",
+        "hia/platform/generation_streaming_settlement_v42/authoring/settlement.dsl.py",
+        "hia/platform/generation_streaming_settlement_v42/build_static.py",
+        "hia/platform/generation_streaming_settlement_v42/compare_original.py",
+        "hia/platform/generation_streaming_settlement_v42/component-fragment.json",
+        "hia/platform/generation_streaming_settlement_v42/frozen-inputs.json",
+        "hia/platform/generation_streaming_settlement_v42/native-abi.json",
+        "hia/platform/generation_streaming_settlement_v42/observe.py",
+        "hia/platform/generation_streaming_settlement_v42/settlement_original_observer.rs",
+        "hia/platform/generation_streaming_settlement_v42/qualify.py",
+        "hia/platform/generation_streaming_settlement_v42/run_original.py",
+        "hia/tests/test_generation_settlement_comparison_admission_v42.py"
+      ]
     }
   ],
   "whole_chain_native": false,
