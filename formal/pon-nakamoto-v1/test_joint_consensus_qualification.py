@@ -346,10 +346,10 @@ class SourceSelectionTests(unittest.TestCase):
         self.assertEqual(q.REVIEWED_SOURCE_MAP_SHA256,
                          "f923c702372be072b3016ed10edbc766b6f0e1969430848767eefff003ab716e")
         self.assertEqual(q.CURRENT_REVIEWED_SOURCE_MAP_SHA256,
-                         "96a09b2952e2b7a206916dc5e367aa1e678369ff401a89798fcdee64a11dee02")
+                         "b28a35aba7d0b75e918dfdb2f18d1a54c3cc5aad3fb467a7357fdf2ff19d6da8")
         changes = {path for path in frozen["source_sha256"]
                    if frozen["source_sha256"][path] != current["source_sha256"][path]}
-        self.assertEqual(changes, {"trillionnium/crates/trnm-pon-node/Cargo.toml"})
+        self.assertEqual(changes, {"trillionnium/Cargo.lock", "trillionnium/crates/trnm-pon-node/Cargo.toml"})
         current["source_sha256"] = frozen["source_sha256"]
         self.assertEqual(current, frozen)
 
@@ -359,7 +359,7 @@ class SourceSelectionTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(json.loads(output.getvalue()), {
             "contract_validation": "FAIL",
-            "error": "SOURCE_DIGEST_MISMATCH:trillionnium/crates/trnm-pon-node/Cargo.toml",
+            "error": "SOURCE_DIGEST_MISMATCH:trillionnium/Cargo.lock",
             "production_activation": False,
             "qualification": "HOLD_NO_GO",
         })
@@ -368,8 +368,10 @@ class SourceSelectionTests(unittest.TestCase):
         report = q.inspect(self.root, current_source=True)
         self.assertEqual(report["source_selection"], "explicit-current-source-v1")
         self.assertEqual(report["selected_manifest"], q.CURRENT_MANIFEST)
+        self.assertEqual(report["current_source_review_commit"],
+                         "822b973426c3c40d6aab11c74ef7ee69f60257c3")
         self.assertEqual(report["reviewed_source_map_sha256"],
-                         "96a09b2952e2b7a206916dc5e367aa1e678369ff401a89798fcdee64a11dee02")
+                         "b28a35aba7d0b75e918dfdb2f18d1a54c3cc5aad3fb467a7357fdf2ff19d6da8")
         self.assertEqual(report["frozen_base_contract_sha256"],
                          "abe5c09b3db2ef60ea6b23a7adfc92d492d41a15c83a71eb6c6c13c87567d3f5")
         with redirect_stdout(io.StringIO()) as output:
@@ -379,6 +381,19 @@ class SourceSelectionTests(unittest.TestCase):
         self.assertEqual(result["qualification_request"], "REFUSED_UNPROVED_JOINT_CONSENSUS")
         self.assertEqual(result["qualification"], "HOLD_NO_GO")
         self.assertIs(result["production_activation"], False)
+
+    def test_prior_current_source_map_keeps_its_identity_and_remains_refused(self):
+        previous = json.loads((self.root / q.CURRENT_MANIFEST).read_bytes())
+        previous["source_sha256"]["trillionnium/Cargo.lock"] = (
+            "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f")
+        previous["source_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            "784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be")
+        canonical = json.dumps(previous["source_sha256"], sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(),
+                         "96a09b2952e2b7a206916dc5e367aa1e678369ff401a89798fcdee64a11dee02")
+        (self.root / q.CURRENT_MANIFEST).write_text(json.dumps(previous))
+        with self.assertRaisesRegex(q.QualificationError, "REVIEWED_SOURCE_MAP"):
+            q.inspect(self.root, current_source=True)
 
     def test_current_mode_preserves_frozen_manifest_bytes(self):
         path = self.root / q.MANIFEST

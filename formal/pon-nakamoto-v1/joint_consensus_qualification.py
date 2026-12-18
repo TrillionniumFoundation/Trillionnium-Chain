@@ -40,9 +40,9 @@ REVIEWED_SOURCE_MAP_SHA256 = "f923c702372be072b3016ed10edbc766b6f0e1969430848767
 # Explicit additive selection. Neither the frozen contract nor its anchor changes.
 # These independent literals require review; no map is generated during inspection.
 CURRENT_BASE_MANIFEST_SHA256 = "abe5c09b3db2ef60ea6b23a7adfc92d492d41a15c83a71eb6c6c13c87567d3f5"
-CURRENT_REVIEWED_SOURCE_MAP_SHA256 = "96a09b2952e2b7a206916dc5e367aa1e678369ff401a89798fcdee64a11dee02"
+CURRENT_REVIEWED_SOURCE_MAP_SHA256 = "b28a35aba7d0b75e918dfdb2f18d1a54c3cc5aad3fb467a7357fdf2ff19d6da8"
 # Review context only: the reader does not verify repository ancestry or a build.
-CURRENT_SOURCE_REVIEW_COMMIT = "38d70ae2c253fcc42db52f05d316fb16ab99b3b6"
+CURRENT_SOURCE_REVIEW_COMMIT = "822b973426c3c40d6aab11c74ef7ee69f60257c3"
 
 # Deliberately a named scope, not a claim to cover every dependency or entrypoint.
 # Omission/addition requires code review; no CLI automatically repins a source.

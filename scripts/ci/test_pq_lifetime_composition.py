@@ -284,6 +284,19 @@ class ArithmeticContractTests(ContractCase):
 
 
 class InventoryContractTests(ContractCase):
+    def test_pre_dispatch_root_identity_cannot_be_relabelled_as_current(self):
+        for field, previous in (
+            ("declared_revision", "f4a34f1522368faf2e1f06c2eeb7c351ed0433ac"),
+            ("sha256", "ca944200f29042e2cd6749da0b1ec9532c34963228a2257bfd75eb9919630b89"),
+            ("declared_revision", "5c04c60e463462d9df8884786e0d5bb32af08a64"),
+            ("sha256", "fd1d88b059af2c04680fdb469ada4ca451a05a2e0e8059efdb43562d87ab672b"),
+        ):
+            with self.subTest(field=field, previous=previous):
+                data = load(MANIFEST)
+                data["input_manifests"]["root"][field] = previous
+                with self.assertRaises(composition.CompositionError):
+                    composition.validate_manifest(data)
+
     def test_checked_in_manifest_matches_the_frozen_contract(self):
         data = load(MANIFEST)
         self.assertEqual(data, composition.default_manifest())
