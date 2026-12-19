@@ -7,6 +7,8 @@ on:
       - .github/workflows/hia-arm64-cache-capacity.yml
       - scripts/ci/hia_arm64_cache_capacity.py
       - scripts/ci/test_hia_arm64_cache_capacity.py
+      - scripts/ci/run_hia_arm64_cache_capacity_source_pair.py
+      - scripts/ci/test_hia_arm64_cache_capacity_source_pair.py
       - scripts/ci/hia_arm64_market_reputation.py
       - scripts/ci/test_hia_arm64_market_reputation.py
       - hia/src/types/market_reputation.hepta
@@ -27,10 +29,16 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       HIA_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}
+      HIA_DIAGNOSTIC_ROOT: ${{ github.workspace }}/cache-capacity-current
+      HIA_DIAGNOSTIC_DONOR: ${{ github.workspace }}/cache-capacity-original
+    defaults:
+      run:
+        working-directory: cache-capacity-current
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          path: cache-capacity-current
           fetch-depth: 1
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -44,11 +52,32 @@ jobs:
             /trillionnium/crates/trnm-data-availability/src/cell/cache_budget.rs
             /scripts/ci/hia_arm64_cache_capacity.py
             /scripts/ci/test_hia_arm64_cache_capacity.py
+            /scripts/ci/run_hia_arm64_cache_capacity_source_pair.py
+            /scripts/ci/test_hia_arm64_cache_capacity_source_pair.py
+            /.github/workflows/hia-arm64-cache-capacity.yml
             /scripts/ci/hia_arm64_market_reputation.py
             /scripts/ci/test_hia_arm64_market_reputation.py
             /hia/src/types/market_reputation.hepta
             /hia/tests/test_market_reputation.py
             /trillionnium/crates/trnm-types/src/market_reputation.rs
+          persist-credentials: false
+      - name: Checkout the genuine original cache capacity diagnostic
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6be801e92d2748f544cbf8f2ebd50fb0cd07f6c2
+          path: cache-capacity-original
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /hia/__init__.py
+            /hia/tests/__init__.py
+            /hia/tests/native_support.py
+            /hia/tests/test_cache_capacity.py
+            /hia/src/data_availability/cache_capacity.hepta
+            /hia/toolchain.lock.json
+            /trillionnium/crates/trnm-data-availability/src/cell.rs
+            /trillionnium/crates/trnm-data-availability/src/cell/cache_budget.rs
+            /scripts/ci/hia_arm64_cache_capacity.py
           persist-credentials: false
       - name: Fetch exact public Hepta and install signed native toolchain
         shell: bash
@@ -78,8 +107,9 @@ jobs:
           out="$RUNNER_TEMP/hia-cache-capacity"
           mkdir "$out"
           python3 -B scripts/ci/test_hia_arm64_cache_capacity.py
-          python3 -B scripts/ci/hia_arm64_cache_capacity.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/hia-cache-capacity-hepta" "$out" "$HIA_DIAGNOSTIC_HEAD"
-          tar -C "$out" -cf "$RUNNER_TEMP/hia-arm64-cache-capacity.tar" report.json input.txt original.stdout hia.stdout native.o native-driver.rs reference.rs
+          python3 -B scripts/ci/test_hia_arm64_cache_capacity_source_pair.py --donor "$HIA_DIAGNOSTIC_DONOR" -v
+          python3 -B scripts/ci/run_hia_arm64_cache_capacity_source_pair.py --donor "$HIA_DIAGNOSTIC_DONOR" --hepta "$RUNNER_TEMP/hia-cache-capacity-hepta" --output "$out" --expected-head "$HIA_DIAGNOSTIC_HEAD"
+          tar -C "$out" -cf "$RUNNER_TEMP/hia-arm64-cache-capacity.tar" source-pair.json report.json input.txt original.stdout hia.stdout native.o native-driver.rs reference.rs
           test "$(stat -c %s "$RUNNER_TEMP/hia-arm64-cache-capacity.tar")" -le 262144
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -95,7 +125,7 @@ jobs:
           out="$RUNNER_TEMP/hia-market-reputation"
           mkdir "$out"
           python3 -B scripts/ci/test_hia_arm64_market_reputation.py
-          timeout 30s python3 -B scripts/ci/hia_arm64_market_reputation.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/hia-cache-capacity-hepta" "$out" "$HIA_DIAGNOSTIC_HEAD"
+          timeout 30s python3 -B scripts/ci/hia_arm64_market_reputation.py "$HIA_DIAGNOSTIC_ROOT" "$RUNNER_TEMP/hia-cache-capacity-hepta" "$out" "$HIA_DIAGNOSTIC_HEAD"
           tar -C "$out" --format=ustar -cf "$RUNNER_TEMP/hia-arm64-market-reputation.tar" report.json score-inputs.bin original.bin hia.bin native.o native-driver.rs reference.rs
           test "$(stat -c %s "$RUNNER_TEMP/hia-arm64-market-reputation.tar")" -le 262144
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

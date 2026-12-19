@@ -1,0 +1,147 @@
+# System audit and bounded acceptance record — 2026-12-19
+
+**Revision:** reconstructed R2 candidate, authored from retained source and execution evidence while the earlier cloud workspace is offline. This revision has its own content identity and must be bound to the eventual publication commit.
+
+**Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The candidate test and diagnostic-routing changes described below are additional, uncommitted work at the time of reconstruction. They must not be attributed retrospectively to that baseline commit.
+
+**Authoritative development plan:** [TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md](../../../TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md). This note supplements the single plan; it does not create a second roadmap or change a production activation gate.
+
+## 1. Claim discipline and current conclusion
+
+The repository contains detailed protocol specifications, native implementations, defensive controls and retained execution evidence. Those categories require separate labels:
+
+| Category | Meaning in this note |
+|---|---|
+| Implemented | The cited source contains the mechanism. |
+| Observed | A retained command record identifies the exact source, command, environment, exit status and observations. |
+| Conditional | A deduction depends on explicitly stated protocol or resource assumptions. |
+| Open | A required system property or acceptance gate lacks the necessary evidence. |
+
+The Chain remains a research and engineering basis for a decentralized intelligent network. Ordinary consumer integration and independent system acceptance remain unqualified. Historical component evidence, a successful source wrapper, or one fresh proof cannot grant whole-network execution, liveness, useful-training or production authority.
+
+This is a public Chain-side note. It contains no private consumer source or private repository excerpts.
+
+## 2. PoN semantics and unresolved security obligations
+
+The current PoN ledger follows Nakamoto-style accumulated required-work selection. The native implementation computes `floor(2^256/(T+1))` with a 512-bit work representation, rejects zero targets and replaces the selected branch only when accumulated work is strictly greater. Difficulty derives from the parent's verified ancestry; MTP, future-header admission and confirmation depth/work conditions remain separate controls. Confirmation is not an external execution authorization.
+
+The W1 profile is the exact finite-field `n=64, rank=8` relation. Complete transcript/product verification establishes that relation. It does not establish that a large-model training update occurred, that a declared FLOP cost was actually unavoidable, or that all legal reuse and preprocessing strategies have the assumed cost. Under independent uniform tickets and equal-cost attempts, `p=(T+1)/2^256` gives an expected `1/p` attempts. Those resource and distribution assumptions require qualification in the deployed system.
+
+The current joint-source register still contains **13 open obligations and 18 unknown environment parameters**. Common prefix, chain growth, chain quality, complete delivery, honest progress, attacker resource tails, timing/target/credit composition and the native-to-model mapping must retain their open status. Conditional paid/delivered-pacer bounds are useful research results; their assumptions are not measured public-network security probabilities.
+
+Source anchors at the baseline:
+
+- [Native consensus](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/trillionnium/crates/trnm-pon-node/src/consensus.rs)
+- [W1 profile](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/config/pon/work-profile-v1.json)
+- [Joint obligation register](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/config/pon/joint-consensus-current-source-v5.json)
+
+## 3. V6 source aggregation: existing correction and its limits
+
+The current V6 implementation aggregates complete increments by known source relative to the parent, evaluates the full composition and complete-source omissions, and applies source-level rounding, caps and authorized claims. Revision 18 accounts for a nonzero parent. The earlier component-level resplitting issue must not be presented as wholly uncorrected in the current implementation.
+
+For fixed admitted source identities, parent, task, budget and caps, equal per-source sums of parent-relative increments produce equal full and source-omitted models. Deterministic evaluation then gives equal source weights and gross source entitlements. This conditional invariance does not establish admission equivalence, equal net proceeds after transaction fees, unknown common-control discovery, coalition fairness, causal credit or future-task utility.
+
+The bounded fixture uses 25 public historical tasks. Along one monotone adoption branch with the same fixed task set, an initial score `a0` permits at most `25-a0` further strictly improving adoptions. A valid `NoUpdate` at the maximum is expected. Dynamic task-window research is a separate qualification problem.
+
+See [the V6 owner](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs) and [the retained historical execution](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/evidence/chain-source-composition-v6-20261112-6478/README.md). Historical execution belongs to its recorded source commit.
+
+## 4. New two-generation acceptance test and the first real failure
+
+The test target contains **six original tests plus one new two-generation test**, seven in total. The new case preserves the original production configuration and requires:
+
+- 204 actual PNW1 maintenance packets through Node make/admit/activate.
+- Signed submissions, commit/reveal evaluation, adoption, release and claims for two generations.
+- A genuine nonzero second-generation parent derived from the first adopted artifact, with the fixed-fixture score moving from 24/25 to 25/25.
+- Cold database reopening and exact active-state comparison at heights 128 and 204.
+- A second budget of 100,001 units, two source entitlements of 50,000, actual claim fees and a one-unit remainder.
+- The original expiry period and refund accounting, including maturing rewards. The continuation after height 204 is explicitly application-only M06 execution; it is not additional PNW1 or another cold-database experiment.
+
+### First native attempt
+
+The retained Desktop command executed all seven tests against the candidate source:
+
+```text
+cargo test --locked --offline --manifest-path trillionnium/Cargo.toml \
+  -p trnm-pon-node --test model_source_composition_v6 -- --nocapture
+```
+
+Durable job `1a28cb83c0e-774e-76ec` returned **exit 101: six passed, the new case failed**, with a reported test duration of 127.47 seconds and total command wall time of 579.959 seconds. The 1,837-file source inventory was stable before and after the run. This failed attempt and its complete logs remain part of the evidence.
+
+The new case completed its height-184 assertions and then indexed a temporary `contribution:` entry when checking the later persistent release. The normal mandatory transition removes a contribution when its parent no longer matches `model:current`, or when its submission round differs. After the adoption at height 184, parent-based removal occurs beginning at 185. The separate TTL branch marks eligible objects expired; it is not the cause of this missing entry.
+
+The mistake was the added test's assumption about a temporary object's lifetime. The result does not establish a production-state bug. See [the unchanged mandatory transition](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs#L2790).
+
+### Minimal test correction and repaired-candidate evidence
+
+Only the newly added `tests/model_source_composition_v6/two_generations.rs` child was corrected after that failure:
+
+1. Capture the actual two distinct source IDs from complete-scored contributions at height 176.
+2. Recheck those IDs against the still-live contributions at 184.
+3. Explicitly require the contribution entries to be absent at 185 and 204 under the unchanged cleanup rule.
+4. At 204, validate the persistent composition record and source reservation entries using the previously captured identities.
+
+The aggregate/omission artifacts and scores, payees, representatives, weights, qualification flags, reservations, claim amounts, fees, parent linkage, 204-packet path, both cold reopens and original expiry/refund assertions are preserved. No production cleanup rule, lifetime, source budget or missing-entry default was changed.
+
+The reviewed, formatted child SHA256 is:
+
+`4aa9136005be778a7747ad3dfd930462bd13ec78a42576881aef7edb999373c5`
+
+**Corrected native result: all seven tests passed, exit 0.** Rerun `1a28cdd3f84-774e-77f9` completed successfully: tests 173.87 s (command 180.174 s), focused strict Clippy exit 0 (68.682 s), and package format check exit 0 (17.657 s). All 1,837 monitored source hashes stayed unchanged across every step. The completed observation includes 204 actual PNW1 blocks, cold reopens at 128/204, budget 100,001, two claims of 50,000, and a separate 1,000-transition M06 expiry continuation refunding one unit.
+
+The complete retained record is `native-v6-attempt2/native-validation.json`, SHA256 `82c7d3dc87d7ff5c6e16c5695c153bb7a7b983d59714dec72aa10a8e170ee465`, together with original stdout/stderr and source inventories. Preserve the failed first attempt as well.
+
+This passing record establishes lifecycle and financial conformance on the existing public fixture. Independent future-task gain, unknown common-control discovery and production activation remain outside that claim.
+
+## 5. Historical diagnostic donors and current producer identities
+
+Two diagnostics require genuine historical source routing because their unchanged historical checkers bind frozen source bytes.
+
+| Diagnostic | Genuine original donor | Boundary retained |
+|---|---|---|
+| CHB1 held-link/receiver diagnostic | `906e6320803fc3218f0f3b87de4d1c714873b2c4` | Preserve the held-link checker and historical Rust source identity; keep current-head Rust controls separate. |
+| ARM64 cache-capacity diagnostic | `6be801e92d2748f544cbf8f2ebd50fb0cd07f6c2` | Preserve the original checker, all original pins, 553 input rows and 1,106 scalar comparisons. |
+
+The companion receipts bind current producer and historical subject separately. A donor report must retain its donor HEAD/tree. It must not be relabeled as current full-Rust qualification. Current native qualification and whole-Chain gate flags remain false unless their own independent acceptance records support them.
+
+Observed wrapper/source controls are evidence about source routing and rejection behavior. They are not substitutes for CHB1 native/socket execution or actual hosted ARM64 program comparison. The ARM workflow's market-reputation lane continues to use the current checkout/current HEAD; it is not switched to the historical cache donor. The cache-specific ARM diagnostic and the whole-workspace selfhost compiler's ARM qualification are distinct gates.
+
+The current-head CI review also distinguished genuine expected negative controls from arbitrary failures. In budget run `50433790926`, the three historical before jobs stopped at the identical-input guard with zero native control processes and zero matched expected failures. They did not reproduce their intended native counterexamples. Source-scope admission, queued jobs and incomplete consumer groups likewise cannot be counted as complete native acceptance.
+
+## 6. Distributed model weights: retain existing paging, state exact limits
+
+The source already implements retained RS plan paging, complete page catalogs, bounded per-codeword restore and persistent cross-page operation budgets. Paging itself must not be listed as unimplemented.
+
+The 16 GiB number belongs to a specific **complete paged retained union**. `MAX_CELL_PAGED_RETAINED_CHUNKS_V2=4096` in `cell/erasure/retained_plan/paged.rs`, combined with `MAX_CHUNK_BYTES=4 MiB` in `cell/manifest.rs`, limits that full union to at most 16 GiB (17,179,869,184 payload bytes). The separate `MAX_CELL_BYTES=64 GiB` bounds one Cell manifest; it does not raise the paged-union limit. The network can hold other Cells and versions outside one admitted union. Execution of a larger model through only a smaller resident window still needs an ordinary consumer/loader acceptance record.
+
+See the baseline [paged plan](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan/paged.rs), [manifest limits](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/trillionnium/crates/trnm-data-availability/src/cell/manifest.rs) and [paged restore](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan/paged/restore.rs).
+
+The remaining storage goal is ordinary consumption of the exact version closure, retention over promised lifetimes, repair in independent failure domains, and a bounded live set with prefetch, cancellation and real device loading. Content identity, model quality and continued availability are distinct claims.
+
+## 7. Post-quantum evidence and migration
+
+Real post-quantum signatures and hybrid transport components are implemented. The repository also retains a fresh RISC Zero 3.2.0 proof and independent verification. This progress must be acknowledged; it does not automatically qualify every legacy host, verifier profile, receipt/image namespace or deployment path.
+
+Keep remaining migration scopes, key custody, hash/work assumptions and ordinary consumer acceptance explicit. The whole end-to-end quantum-security and production-activation claims remain unqualified.
+
+- [Current migration note](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/docs/security/RISC0_MIGRATION_CURRENT_V3_20261218.md)
+- [Fresh proof C1](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/evidence/pon-w1-risc0-current-v3-20261218/fresh-proof-c1/proof-c1/result.json)
+- [Independent verification C2](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/evidence/pon-w1-risc0-current-v3-20261218/fresh-proof-c1/independent-verify-c2/result.json)
+
+## 8. Remaining acceptance work
+
+Preserve deterministic application, source-level reward and content-closure semantics while closing normal consumer paths. Measure qualified ledger goodput, useful computation, useful model improvement and model-weight access separately. Component microbenchmarks and short cold bursts do not establish sustained public-network throughput.
+
+Priority records are genuine-donor hosted diagnostics, full current consumer/profile completion, ordinary consumer integration, long-lived independent availability and real resource calibration for the 13 open consensus obligations. Each record must identify its source, exact command, assumptions, complete observations and before/after source inventories; retain failures alongside successes.
+
+Bitcoin-NG, Prism, GHOSTDAG and parallel-chain fast difficulty adjustment are research comparison arms. BFT dissemination/order separation can inform scheduling, while importing committee assumptions changes the permissionless trust model. Compare complete backends under equal work, data, resources, sustained demand and confirmation-risk targets.
+
+Closure remains per property and per retained, source-bound execution record. Whole-system closure and production activation remain unqualified.
+
+
+## 9. Published evidence package
+
+The [native evidence index](../../../../../evidence/system-audit-20261219-8d0f/README.md)
+links the exact completed validation record and compressed complete evidence.
+The archive retains both attempts and all recorded source inventories without
+turning the failed first attempt into a successful observation. These files
+supplement the execution claim above; they do not alter any qualification flag.

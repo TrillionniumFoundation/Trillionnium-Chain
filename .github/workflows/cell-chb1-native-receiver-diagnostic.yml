@@ -1,3 +1,4 @@
+# Recovered R1 candidate; new hashes require fresh independent review.
 name: Private Cell CHB1 native frame receiver diagnostic
 
 on:
@@ -5,6 +6,8 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - .github/workflows/cell-chb1-native-receiver-diagnostic.yml
+      - scripts/ci/run_cell_chb1_source_pair.py
+      - scripts/ci/test_cell_chb1_source_pair.py
       - hia/tests/*host_research_frame*
       - hia/src/data_availability/cell_host_research_frame.hepta
       - hia/components.json
@@ -29,9 +32,10 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: chain
+        working-directory: chain/current
     env:
       EXPECTED_CHB1_HEAD: ${{ github.event.pull_request.head.sha }}
+      CHB1_DONOR_ROOT: ${{ github.workspace }}/chain/original
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
       HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
@@ -41,7 +45,13 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ env.EXPECTED_CHB1_HEAD }}
-          path: chain
+          path: chain/current
+          persist-credentials: false
+      - name: Checkout real frozen CHB1 donor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 906e6320803fc3218f0f3b87de4d1c714873b2c4
+          path: chain/original
           persist-credentials: false
       - name: Checkout pinned HIA source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -68,8 +78,9 @@ jobs:
           bash scripts/project-preflight.sh --audit
           rustup toolchain install 1.95.0 --profile minimal
           cargo +1.95.0 fetch --locked --manifest-path trillionnium/Cargo.toml
+          cargo +1.95.0 fetch --locked --manifest-path "$CHB1_DONOR_ROOT/trillionnium/Cargo.toml"
           printf 'TRNM_HIA_RUSTC=%s\n' "$(rustup which --toolchain 1.95.0 rustc)" >> "$GITHUB_ENV"
-      - name: Run unchanged Rust original first
+      - name: Run unchanged current-head Rust native control first
         run: |
           set -euo pipefail
           log="$RUNNER_TEMP/chb1-receiver/original.log"
@@ -79,10 +90,14 @@ jobs:
         run: |
           source scripts/ci/bootstrap_native_hia_compiler.sh
           cp "$RUNNER_TEMP/hia-bootstrap/bootstrap.json" "$RUNNER_TEMP/chb1-receiver/compiler.json"
-      - name: Observe original receiver consume the exact native bytes
+      - name: Check genuine current and historical source routing
         run: |
           set -euo pipefail
-          python3 -B -m hia.tests.cell_host_research_frame_held_link --hosted-receiver 2>&1 | tee "$RUNNER_TEMP/chb1-receiver/native-receiver.log"
+          python3 -B scripts/ci/test_cell_chb1_source_pair.py --current "$PWD" --donor "$CHB1_DONOR_ROOT" --expected-current-head "$EXPECTED_CHB1_HEAD"
+      - name: Observe frozen historical receiver consume exact native bytes
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_cell_chb1_source_pair.py --current "$PWD" --donor "$CHB1_DONOR_ROOT" --expected-current-head "$EXPECTED_CHB1_HEAD" --output "$RUNNER_TEMP/chb1-receiver/source-pair.json" --hosted-receiver 2>&1 | tee "$RUNNER_TEMP/chb1-receiver/native-receiver.log"
       - name: Rebind retained source and hash observations
         if: always()
         run: |

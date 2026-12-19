@@ -1,0 +1,98 @@
+{
+  "schema": "native-v6-two-generations-validation-v2",
+  "base_commit": "358568c4b1c409bb6aea861235f0a465dca8cc5d",
+  "source_sha256": "4aa9136005be778a7747ad3dfd930462bd13ec78a42576881aef7edb999373c5",
+  "source_files": 1837,
+  "profile": "original installed Cargo.toml package test opt levels; no RUSTFLAGS or profile overrides",
+  "env": {
+    "PATH": "/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-audit-evidence-20261219-8d0f/native-target",
+    "CARGO_BUILD_JOBS": "2"
+  },
+  "commands": [
+    {
+      "label": "native-v6-tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--test",
+        "model_source_composition_v6",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-20261219-8d0f",
+      "started_unix": 1797659642.013001,
+      "stdout": "/home/qian-qi/chain-audit-evidence-20261219-8d0f/native-v6-attempt2/native-v6-tests.stdout",
+      "stderr": "/home/qian-qi/chain-audit-evidence-20261219-8d0f/native-v6-attempt2/native-v6-tests.stderr",
+      "pid": 1788721,
+      "returncode": 0,
+      "wall_seconds": 180.17352890968323,
+      "stdout_sha256": "3c7008d1ef394d8e89d2a1c96bcd9372010077d429a4b5eadb13ab5b412cd92a",
+      "stderr_sha256": "60c5f08a3ace9837e7c37849b9fe05d1f9beb7a9ef715f2e0bfd68d7b31ec5da",
+      "source_files_unchanged": true
+    },
+    {
+      "label": "focused-strict-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--test",
+        "model_source_composition_v6",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-20261219-8d0f",
+      "started_unix": 1797659822.610267,
+      "stdout": "/home/qian-qi/chain-audit-evidence-20261219-8d0f/native-v6-attempt2/focused-strict-clippy.stdout",
+      "stderr": "/home/qian-qi/chain-audit-evidence-20261219-8d0f/native-v6-attempt2/focused-strict-clippy.stderr",
+      "pid": 1800020,
+      "returncode": 0,
+      "wall_seconds": 68.68177247047424,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "98d1ecff8927f48e29314ae6a2101ed033dd47314c9198e7a814789128034257",
+      "source_files_unchanged": true
+    },
+    {
+      "label": "package-format-check",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-pon-node",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-20261219-8d0f",
+      "started_unix": 1797659891.7570114,
+      "stdout": "/home/qian-qi/chain-audit-evidence-20261219-8d0f/native-v6-attempt2/package-format-check.stdout",
+      "stderr": "/home/qian-qi/chain-audit-evidence-20261219-8d0f/native-v6-attempt2/package-format-check.stderr",
+      "pid": 1804340,
+      "returncode": 0,
+      "wall_seconds": 17.656720399856567,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_files_unchanged": true
+    }
+  ],
+  "attempt1_retained": true,
+  "native_tests_passed": true,
+  "clippy_passed": true,
+  "format_passed": true,
+  "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "validation_complete": true
+}

@@ -21303,3 +21303,14 @@ Independent mathematical/source review corrected the initial single-chain space 
 - Execute the fixed 96-case inventory on both Direct and pinned Selfhost: each completes 11,575 actual native calls, 57 successes and 39 typed Invalid refusals. Retain actual normalized objects, archives, final ELF relocated-text readback, all 73 source and 23 observer inputs, and the through-end source interval. The matrix includes full lifecycle replay, stale and foreign outer fences, external appends, 181-record crossing, a 4,096-byte settlement wire, and original schema/journal/state error precedence. Preserve the earlier fixture and bookkeeping failures with their original bytes.
 - Execute the genuine `a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c` public Rust method for all 96 cases on ai395, using exact Rust 1.95, the original opt-level 0/debug-info 2/checks-enabled profile and strict Clippy. The new caller uses an identity-checked ended dependency cache while preserving every prior executed artifact. Reopen the actual original source, locked registry, caller, dep-info and ELF in strict comparison; both native backends match both returned fields, the complete persistent database, typed errors and unchanged outer fence.
 - Keep the initial exact-byte comparison and the fresh comparison after the comparator's EOF-only formatting correction as distinct receipts. All 17 source/metadata/wire refusal controls pass; these controls do not replace native execution. Register only this new producer and preserve the V22/V44 contracts. Real M12/Node carrier integration, full current combinations, physical failure injection, cross-target/performance, default activation and whole-chain Rust retirement require their own evidence.
+
+### System audit reconstruction and bounded V6 acceptance — 2026-12-19
+
+Baseline: `358568c4b1c409bb6aea861235f0a465dca8cc5d`; this reconstructed candidate retains separate execution provenance.
+The native V6 target contains six original tests and one two-generation PNW1 lifecycle test.
+Attempt 1 recorded six passes and one test-lifetime failure after normal parent-based cleanup; production code was unchanged.
+The child-only correction preserves claims, fees, 204 packets, nonzero parent, cold recovery and expiry/refund checks while asserting the expected cleanup.
+The corrected seven-test command, focused strict Clippy and format check passed with 1,837 monitored source hashes unchanged at every step.
+Historical CHB1 and ARM64 donors retain their own identities; wrapper controls confer no current native or whole-system qualification.
+Existing paging, the 16 GiB complete paged-union bound, new RISC Zero 3.2 evidence, remaining migration scopes and 13 open obligations/18 unknown parameters remain separately classified.
+See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/README.md) and retained complete command records for the acceptance boundaries.
