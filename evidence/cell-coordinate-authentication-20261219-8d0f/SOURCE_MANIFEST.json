@@ -1,0 +1,95 @@
+{
+  "all_fifteen_original_members_retained_in_public_mapping": true,
+  "exact_executed_source": {
+    "bytes": 14008,
+    "path": "cell_c4_coordinate_merkle_reference_v1.py",
+    "sha256": "abae3f36282420e1e25983f6e0b15ac5f9b54b88c60f545b848fb9ec80eea420"
+  },
+  "exact_original_contract": {
+    "bytes": 2886,
+    "path": "EXECUTION_CONTRACT.md",
+    "sha256": "2ddc11264f59881e0c6df201baa50c29273d31e11b88a70cc59f98026c43d53f"
+  },
+  "exact_original_result": {
+    "archive_member": "execution-r1/result.json",
+    "bytes": 102820,
+    "sha256": "387639b18725dca4be6cae6a997cc0e3ec3c9b5dd9eef2289bce65caa874f6a2"
+  },
+  "exact_original_result_page": {
+    "bytes": 4440,
+    "path": "RESULTS_ZH.md",
+    "sha256": "c74a733b9ca8f7c6877c84d4a90cd17e07f7e079b940918267ca862f07024371"
+  },
+  "final_layout_v3": {
+    "bytes": 15556,
+    "path": "AUTHENTICATION_LAYOUT_V3_ZH.md",
+    "sha256": "33640c3c31f479d933a206d440f39dd9aff4361bfece6fb49a7595cade2c2153"
+  },
+  "historical_layout_v1": {
+    "archive_member": "Cell_Repair_Authentication_Layout_20261219_ZH.md",
+    "bytes": 8756,
+    "sha256": "1765223640143bac1638928fde5d209001699be2c6e5996d2688846673c17399"
+  },
+  "new_experiment_runs_during_preparation": 0,
+  "original_archive": {
+    "bytes": 28840,
+    "sha256": "3394eb2fdc561a2b93157ec2d1dc0d0d44f01c825faa11bd3d791a11c542a2fd"
+  },
+  "public_archive": {
+    "bytes": 30088,
+    "sha256": "1e26f16535b914265b2f4d7b09fbc29b59ba0c16a5f10ff6ac5e0c523f10ecdb"
+  },
+  "qualification": {
+    "DA": false,
+    "FinalUse": false,
+    "WAN": false,
+    "authorized_manifest": false,
+    "legal_C4_codeword": false,
+    "ordinary_Cell_repair": false,
+    "production": false
+  },
+  "representation_manifest": {
+    "bytes": 10095,
+    "sha256": "566fb5059cfba5194ed8ec70f4bdbc80a6ef17ae4459546eb1f2543daa41d96b"
+  },
+  "schema": "coordinate-authentication-public-source-bindings-v1",
+  "source_or_default_profile_modified": false,
+  "supplementary_review_presentations": [
+    {
+      "only_execution_label_changed": true,
+      "original": {
+        "bytes": 3018,
+        "sha256": "db841274f0e9c0fa826b41e206143049caf7a73dc64121458a0cc9bc9bc1e72a"
+      },
+      "original_name": "c4_coordinate_authentication_original_independent_review_v1.json",
+      "path": "original-independent-review.json",
+      "public": {
+        "bytes": 3027,
+        "sha256": "a2d4cad8b1e51f38c1dc9d78785fb53c7807182422628a4490451344b24be1d1"
+      },
+      "replacement_counts": {
+        "concrete_interpreter_path": 0,
+        "internal_execution_label": 1,
+        "operator_working_directory": 0
+      }
+    },
+    {
+      "only_execution_label_changed": true,
+      "original": {
+        "bytes": 824,
+        "sha256": "f1e7c84bac932ab2b7cfb7b301a37dbb18a344f56e5417e64898b83844eea8d5"
+      },
+      "original_name": "c4_coordinate_authentication_root_readback_v1.json",
+      "path": "root-readback-review.json",
+      "public": {
+        "bytes": 833,
+        "sha256": "1183487f926b4ba3f657c988d725a86ee9aa590fb6c99ca73df71690d1af4f30"
+      },
+      "replacement_counts": {
+        "concrete_interpreter_path": 0,
+        "internal_execution_label": 1,
+        "operator_working_directory": 0
+      }
+    }
+  ]
+}

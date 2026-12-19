@@ -1,6 +1,6 @@
 # System audit and bounded acceptance record — 2026-12-19
 
-**Revision:** evidence update after published `fd6a7994c5c0c5d04ccdabdb078563fc8afc4f9e`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
+**Revision:** evidence update after published `af097388d14ecf4ca7539c5baf24b4282a5b80a4`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
 
 **Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The repaired V6 test and diagnostic-routing changes described below were committed later in the integration lineage through `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. Their execution records retain their exact source identities; they must not be attributed retrospectively to the baseline commit.
 
@@ -260,3 +260,32 @@ correct helpers, new codec/layout identities, authenticated range retrieval,
 bounded repair service and ordinary Cell integration remain explicit
 conditions. No production RS implementation, codec namespace, deadline,
 qualification flag or existing original experiment was changed.
+
+The [coordinate-authentication reference](../../../../../evidence/cell-coordinate-authentication-20261219-8d0f/README.md)
+adds one separate bounded run over arbitrary coordinate vectors. Its original
+ninety valid multiproofs and ninety fixed controls in each of two changed-input
+groups completed under the original limits, with the exact source, full result,
+stdout/stderr and terminal retained. It did not execute the C4 codec or establish
+that the six fixture columns are one legal codeword. The public packet maps all
+fifteen original members, twelve exact and three with declared peripheral
+literal substitutions, and adds the representation manifest as member sixteen.
+Two separate readback reviews normalize only an internal execution label, with
+both identities retained. The
+[independent presentation review](../../../../../evidence/cell-coordinate-authentication-20261219-8d0f-independent-review.json)
+checks those byte and field boundaries without rerunning the reference.
+
+For the stated coordinate tree, five-helper proof bytes are 2560, 1280, 640,
+320, 160 or 2560 depending on the selector; complete six-tree digest caching
+uses 12096 bytes before container and manifest overhead. At `g=4096`, data
+plus this layer's worst-selector proof is 37.01171875% below the 524288-byte
+data-only baseline before the additional manifest, authorization, framing and
+recovery bytes `E`. A positive byte advantage requires `E < 194048`; its actual
+fraction is `(194048-E)/524288`. This is conditional byte arithmetic, not
+measured network throughput. The final layout also shows that the
+stated aligned mapping to existing 16 KiB BEP52 leaves requires `160g`
+complete-leaf payload for bit0, bit1 and parity selectors, so the coordinate
+tree's `80g` figure cannot be transferred to that mapping. Legal-codeword
+admission, authorized roots, timely independent helpers, complete Cell/CAS
+repair, physical I/O, WAN, long-term availability and ordinary FinalUse remain
+separate obligations. No production protocol or qualification flag changes;
+the thirteen open obligations and eighteen unknown parameters remain open.

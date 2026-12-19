@@ -1,0 +1,89 @@
+{
+  "archive": {
+    "bytes": 28840,
+    "members": 15,
+    "path": "deliverables/Trillionnium_Cell_Coordinate_Authentication_Reference_20261219.tar.xz",
+    "sha256": "3394eb2fdc561a2b93157ec2d1dc0d0d44f01c825faa11bd3d791a11c542a2fd"
+  },
+  "billing": [
+    {
+      "cache_digest_bytes": 12096,
+      "five_helper_data_bytes": 80,
+      "four_full_columns_bytes": 128,
+      "g": 1,
+      "proof_bytes_by_target": [
+        2560,
+        1280,
+        640,
+        320,
+        160,
+        2560
+      ]
+    },
+    {
+      "cache_digest_bytes": 12096,
+      "five_helper_data_bytes": 160,
+      "four_full_columns_bytes": 256,
+      "g": 2,
+      "proof_bytes_by_target": [
+        2560,
+        1280,
+        640,
+        320,
+        160,
+        2560
+      ]
+    },
+    {
+      "cache_digest_bytes": 12096,
+      "five_helper_data_bytes": 327680,
+      "four_full_columns_bytes": 524288,
+      "g": 4096,
+      "proof_bytes_by_target": [
+        2560,
+        1280,
+        640,
+        320,
+        160,
+        2560
+      ]
+    }
+  ],
+  "derived_original_case_counts": {
+    "changed_context": 90,
+    "changed_leaf": 90,
+    "valid": 90
+  },
+  "method": "Independent fixture hashes, interval frontier and iterative partial-tree recomputation from the retained original archive. Candidate source never imported or executed. No new cases or codec/model/network execution.",
+  "original_exit_code": 0,
+  "original_observations": {
+    "process_peak_rss_bytes": 13762560,
+    "process_system_seconds": 0.040429,
+    "process_user_seconds": 0.118657,
+    "timing_scope": "whole reference work before result serialization; no protocol throughput",
+    "wall_ns_before_result_serialization": 77169326
+  },
+  "original_result_sha256": "387639b18725dca4be6cae6a997cc0e3ec3c9b5dd9eef2289bce65caa874f6a2",
+  "original_tool_chunk": "reference-run-1",
+  "reviewer_source_sha256": "40e892d4752b03c057e5a46089eba852f16ad3cb9da3b32d03c29fb514ad8350",
+  "scope": {
+    "arbitrary_coordinate_fixture_only": true,
+    "authorization_or_manifest_origin_verified": false,
+    "full_cell_repair_completed": false,
+    "legal_c4_codeword_verified": false,
+    "model_or_codec_executed": false,
+    "network_executed": false,
+    "physical_disk_io_measured": false,
+    "production_qualified": false,
+    "quantum_security_proved": false,
+    "wan_throughput_measured": false
+  },
+  "source_sha256": "abae3f36282420e1e25983f6e0b15ac5f9b54b88c60f545b848fb9ec80eea420",
+  "static_review": {
+    "frontier_order": "Bottom-up maximal complement subtrees sorted by first coordinate agree with left-to-right traversal.",
+    "identity": "Distinct domains, helper/coordinate/length/position binding and acyclic pre-root fixture context.",
+    "resources": "Original finite limits, optimize refusal, source before/after and external terminal required.",
+    "trust_limit": "Fixture roots are given; actual manifest authorization and legal C4 codeword admission are not supplied."
+  },
+  "status": "PASS_INDEPENDENT_ORIGINAL_RECORD_VERIFICATION_ONLY"
+}
