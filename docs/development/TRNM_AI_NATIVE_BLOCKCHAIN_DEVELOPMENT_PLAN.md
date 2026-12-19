@@ -1,3 +1,21 @@
+## 2026-12-18 — Repeatable native builds and complete M12 execution
+
+The exact retained Direct and Selfhost images each pass the complete M12 library
+with 225 active tests and the complete boundary library with 22 active tests on
+desktop Linux. The original M12 child fixture remains in its original ignored
+roster and is explicitly invoked by its parent test. The original socket-path
+test passes in both actual images; the earlier cloud EPERM observations remain
+preserved. The separate earlier default image passes all 136 active M12 tests.
+
+An ordinary Cargo rebuild exposed a populated V37 output directory. Its wrapper
+now recreates only its own `v37-bulk-prepare` child before the unchanged strict
+producer. Both prepopulated backends rebuild and pass strict Clippy without
+`cargo clean`. All 35 object/archive files per backend and all four complete
+test images remain byte-identical to the independently read and executed ones.
+See the [actual execution and repeated-build observations](../../evidence/generation-recovery-digests-v47-20261218/README.md).
+The new public 31-context route is triggered; its independent complete Node and
+cross-feature execution gates remain open. No original package is retired.
+
 ## 2026-12-18 — Native recovery digests and prepared completion V47
 
 The current checked-bulk-fold consumer now links the existing HIA recovery

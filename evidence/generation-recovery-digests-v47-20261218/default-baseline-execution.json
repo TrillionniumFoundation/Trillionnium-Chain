@@ -1,0 +1,20 @@
+{
+  "all_checks_passed": true,
+  "binary_sha256": "f107497d31670ab2945aaf8716ee2e15dc8068ed7fe69b5982df6853875edb38",
+  "failed": 0,
+  "filtered": 0,
+  "host": "ai395",
+  "ignored": 1,
+  "job_id": "1a28bd2707b-774e-6b11",
+  "original_v1_launch_history": "retired_unobserved; not counted as a test result; separate original identity preserved",
+  "passed": 136,
+  "scope": "Original default-feature M12 Cargo lib test image captured from default-m12-01; distinct from final all-feature Direct03/Selfhost02 source intervals.",
+  "seconds": 0.7155121248215437,
+  "socket_fixture": [
+    "test native_budget::tests::native_store_path_controls::native_openers_refuse_nonregular_sidecars_before_creating_database ... ok"
+  ],
+  "source_manifest_sha256": {
+    "source-after.json": "b017984bdbaced5e83bc0c2d32a253b8d7bf84ab0da1c53ec274d66f074175ee",
+    "source-before.json": "b017984bdbaced5e83bc0c2d32a253b8d7bf84ab0da1c53ec274d66f074175ee"
+  }
+}

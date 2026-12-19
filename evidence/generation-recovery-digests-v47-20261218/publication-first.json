@@ -1,0 +1,41 @@
+{
+  "actual_push": {
+    "argv": [
+      "git",
+      "push",
+      "--porcelain",
+      "origin",
+      "HEAD:refs/heads/feature/chain-hia-native"
+    ],
+    "logs": {
+      "stderr": {
+        "bytes": 286,
+        "path": "/workspace/scratch/f59f538fc358/validation/publication-5b2685d/git-push.stderr.raw",
+        "sha256": "fe80031ea8af30cbdd6e92878e36224784e587a6e63f5ef9251d391c93404ac6"
+      },
+      "stdout": {
+        "bytes": 133,
+        "path": "/workspace/scratch/f59f538fc358/validation/publication-5b2685d/git-push.stdout.raw",
+        "sha256": "d86aa8dde84264515413ea16c34c8cdf214671e0d557082d18ae2491daa0536c"
+      }
+    },
+    "returncode": 0
+  },
+  "authenticated_login": "ProfHepta",
+  "evidence": {
+    "bytes": 847821,
+    "path": "/workspace/scratch/f59f538fc358/validation/publication-5b2685d/Trillionnium_Chain_V47_5b2685d_publication_evidence.zip",
+    "sha256": "d6bdc2ebe5ea8b3c2426a1c5e67d98146063ddc0a916c22c87f7979cf6695ed8"
+  },
+  "failed_predecessors_preserved": [
+    "Trillionnium_Chain_V47_5b2685d_initialization.json",
+    "Trillionnium_Chain_V47_5b2685d_publication-v2.json",
+    "Trillionnium_Chain_V47_5b2685d_publication.json"
+  ],
+  "force_used": false,
+  "main_touched": false,
+  "new_head": "5b2685d4201a03ca605463d51d6b7f0e2a37f263",
+  "old_head": "a5ddf8550c82248b027ba2ab20128adf86131e28",
+  "status": "PUBLISHED_FAST_FORWARD_AND_REMOTE_HEAD_VERIFIED",
+  "target_ref": "refs/heads/feature/chain-hia-native"
+}

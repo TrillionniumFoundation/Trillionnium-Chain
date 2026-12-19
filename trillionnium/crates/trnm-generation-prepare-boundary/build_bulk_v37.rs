@@ -2,6 +2,10 @@ use std::{env, fs, path::Path, process::Command};
 
 pub(super) fn build(root: &Path, output: &Path, backend: &str) {
     let native = output.join("v37-bulk-prepare");
+    if native.exists() {
+        fs::remove_dir_all(&native).expect("Remove the prior Cargo-generated V37 object directory");
+    }
+    fs::create_dir(&native).expect("Create the fresh Cargo-generated V37 object directory");
     let source = root.join("hia/platform/generation_bulk_consumer_v37/build_static.py");
     let python = env::var_os("TRNM_HIA_PYTHON").unwrap_or_else(|| "python3".into());
     let result = Command::new(python)
