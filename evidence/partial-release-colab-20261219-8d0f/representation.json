@@ -1,0 +1,66 @@
+{
+  "archive": {
+    "bytes": 3846336,
+    "file": "desktop-build-provenance.tar.xz",
+    "format": "xz",
+    "original_artifact_manifest_sha256": "d917ef5edda735d90936ffd2fb5db83350eeca9811deba9a5107e457bed44422",
+    "original_regular_members": 49,
+    "sha256": "bb4b82a0db3ce7dad3531bd6785677ba6521e0d1dd08bbb0108163ef34facd0f"
+  },
+  "build": {
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-data-availability",
+      "--example",
+      "partial_release_observer"
+    ],
+    "builder_sha256": "06d070f6a6143ab602185a6e72c25789bedfc572bd88bafb6f0014d464a0cd8e",
+    "cargo_cache_reused": true,
+    "elapsed_seconds": 68.80839674919844,
+    "host": "desktop",
+    "lock_sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87",
+    "monitored_source_files": 2915,
+    "observer_sha256": "e0193018f3db7c2af875d6f7b4197b36b907c7819c6fe1410b55a433fe83f031",
+    "packages": 186,
+    "profile": "original release; no flags or feature overrides",
+    "resolve_nodes": 186,
+    "rust_toolchain": "1.95.0",
+    "source_commit": "358568c4b1c409bb6aea861235f0a465dca8cc5d",
+    "source_maps_equal": true,
+    "workspace_members": 29
+  },
+  "elf": {
+    "bytes": 4090064,
+    "file": "partial-release-observer-linux-x86_64",
+    "machine": "Linux x86_64",
+    "recorded_glibc_symbol_requirement": "GLIBC_2.34",
+    "sha256": "a2ad4ec3cf4ac721dddc531c061b38c41d7cdca76348b23cf8c6870378251220"
+  },
+  "historical_gzip": {
+    "bytes": 5015186,
+    "retained_unchanged": true,
+    "sha256": "102a78ab7fdc90f62efd3e00ed690343d2dffd3358fc33a6703fb1dbc9e25963"
+  },
+  "qualification": {
+    "colab_measurement_recorded_in_this_package": false,
+    "independent_failure_domain_experiment": false,
+    "network_tps_qualified": false,
+    "observer_execution_recorded_in_this_package": false,
+    "ordinary_hepta_model_consumer_qualified": false,
+    "private_hepta_source_included": false,
+    "production_qualified": false
+  },
+  "schema": "trnm-partial-release-public-build-provenance-v1",
+  "tar_stream": {
+    "byte_identical_between_representations": true,
+    "bytes": 18595840,
+    "removed_members": 0,
+    "sha256": "ee2e0709318f273fd5ca66179bfe837ba5c782a65396e40db1b9e58446e5464a"
+  }
+}

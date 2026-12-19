@@ -152,3 +152,15 @@ The [W1 primitive build provenance](../../../../../evidence/w1-primitive-colab-2
 resolved graph, and lockfile. It is compiled input for a planned 32-sample plus
 2-warmup Colab observation. Colab measurements, network TPS, work hardness, and
 production qualification remain unclaimed.
+
+The [conditional research materials](research/README.md) preserve the target-credit,
+RS failure-domain and prequential-adoption derivations, arithmetic and their
+explicit assumptions. The 13 open joint obligations and 18 unknown parameters
+remain open. Historical review hashes retain their original scope.
+
+The [partial-release build provenance](../../../../../evidence/partial-release-colab-20261219-8d0f/README.md)
+provides the complete 49-member original Desktop build packet in one XZ
+representation. Its original tar bytes, source, raw logs, Cargo graph, lockfile
+and ELF are retained. This build packet contains no observer run or Colab
+measurement and grants no ordinary-model, independent-network or production
+qualification.

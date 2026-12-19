@@ -1,0 +1,34 @@
+{
+  "schema": "trnm-cell-rs-failure-domain-conditional-v1",
+  "actual_independence_measured": false,
+  "actual_probability_calibrated": false,
+  "native_or_network_test": false,
+  "n": 6,
+  "k": 4,
+  "condition": "For one valid RS(6,4) codeword with nonoverlapping distinct index placements, whole-domain failures, and all valid indices of healthy domains delivered by the deadline, decode-input count is sufficient iff sum of missing shard counts <=2. Partial loss uses actual missing-index counts; communication, verification and decode resources are additional conditions.",
+  "probabilistic_assumptions": "For this illustrative calculation only, domains are independently unavailable with the same probability p in one fixed observation window. Fragment failures within a domain are perfectly correlated.",
+  "rows": [
+    {
+      "domain_unavailability_probability_in_fixed_window": 0.001,
+      "all_6_shards_one_domain": 0.001,
+      "three_domains_2_shards_each": 2.9980000000000003e-06,
+      "six_domains_1_shard_each": 1.9955035990000002e-08
+    },
+    {
+      "domain_unavailability_probability_in_fixed_window": 0.01,
+      "all_6_shards_one_domain": 0.01,
+      "three_domains_2_shards_each": 0.00029800000000000003,
+      "six_domains_1_shard_each": 1.9553590000000005e-05
+    },
+    {
+      "domain_unavailability_probability_in_fixed_window": 0.05,
+      "all_6_shards_one_domain": 0.05,
+      "three_domains_2_shards_each": 0.007250000000000001,
+      "six_domains_1_shard_each": 0.00222984375
+    }
+  ],
+  "model_probability_note": "Do not exponentiate per-stripe success without independence across stripes; union bound is available without that independence but may be loose.",
+  "raw_70b_4bit_weight_bytes": 35000000000,
+  "systematic_6_4_payload_bytes_before_metadata": 52500000000,
+  "independent_arithmetic_review": "cell_failure_domain_independent_check.json"
+}
