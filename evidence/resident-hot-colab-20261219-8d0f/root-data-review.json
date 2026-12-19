@@ -1,0 +1,323 @@
+{
+  "archive_revalidated_by_this_script": false,
+  "case_count": 6,
+  "cases": [
+    {
+      "case_wall_per_call_ns": 277783770.6,
+      "checked_first_use_ns": 218474806,
+      "cohort": 0,
+      "complete_release_payload_bytes": 8388980,
+      "destruction_ns": 5639,
+      "five_call_amortized_ns": 273537048.0,
+      "five_call_lifecycle_phase_sum_ns": 1367685240,
+      "fixture_preparation_ns": 858602778,
+      "fresh_admission_phase_sum_ns": 334283759,
+      "hot_within_case_median_ns": 202507189.0,
+      "original_case_wall_ns": 1388918853,
+      "process_cpu_for_this_phase": null,
+      "process_peak_rss_for_this_phase": null,
+      "resident_hot_checked_call_ns": [
+        202700339,
+        208063556,
+        201843102,
+        202314039
+      ],
+      "setup_components": {
+        "complete_readback_ns": 189258897,
+        "environment_cached_prepare_ns": 47535,
+        "model_cached_prepare_ns": 98365730,
+        "pool_creation_ns": 391,
+        "store_close_ns": 173804,
+        "typed_snapshot_admission_ns": 46437402
+      },
+      "snapshot_preparation_ns": 67710,
+      "store_open_and_owner_creation_ns": 20701290,
+      "tensor_payload_bytes": 8388860,
+      "unattributed_case_residual_ns": 532323
+    },
+    {
+      "case_wall_per_call_ns": 560637142.2,
+      "checked_first_use_ns": 422224555,
+      "cohort": 0,
+      "complete_release_payload_bytes": 16777588,
+      "destruction_ns": 7184,
+      "five_call_amortized_ns": 555009564.8,
+      "five_call_lifecycle_phase_sum_ns": 2775047824,
+      "fixture_preparation_ns": 1328707438,
+      "fresh_admission_phase_sum_ns": 679637814,
+      "hot_within_case_median_ns": 419559206.0,
+      "original_case_wall_ns": 2803185711,
+      "process_cpu_for_this_phase": null,
+      "process_peak_rss_for_this_phase": null,
+      "resident_hot_checked_call_ns": [
+        426137046,
+        425305486,
+        413812926,
+        407922813
+      ],
+      "setup_components": {
+        "complete_readback_ns": 382453037,
+        "environment_cached_prepare_ns": 50148,
+        "model_cached_prepare_ns": 202609784,
+        "pool_creation_ns": 308,
+        "store_close_ns": 130632,
+        "typed_snapshot_admission_ns": 94393905
+      },
+      "snapshot_preparation_ns": 75520,
+      "store_open_and_owner_creation_ns": 27578571,
+      "tensor_payload_bytes": 16777468,
+      "unattributed_case_residual_ns": 559316
+    },
+    {
+      "case_wall_per_call_ns": 560366217.8,
+      "checked_first_use_ns": 429823034,
+      "cohort": 1,
+      "complete_release_payload_bytes": 16777588,
+      "destruction_ns": 6819,
+      "five_call_amortized_ns": 553862965.4,
+      "five_call_lifecycle_phase_sum_ns": 2769314827,
+      "fixture_preparation_ns": 1294839891,
+      "fresh_admission_phase_sum_ns": 679262044,
+      "hot_within_case_median_ns": 417045252.5,
+      "original_case_wall_ns": 2801831089,
+      "process_cpu_for_this_phase": null,
+      "process_peak_rss_for_this_phase": null,
+      "resident_hot_checked_call_ns": [
+        403306863,
+        422825562,
+        416313716,
+        417776789
+      ],
+      "setup_components": {
+        "complete_readback_ns": 386293936,
+        "environment_cached_prepare_ns": 54335,
+        "model_cached_prepare_ns": 198136551,
+        "pool_creation_ns": 282,
+        "store_close_ns": 135451,
+        "typed_snapshot_admission_ns": 94641489
+      },
+      "snapshot_preparation_ns": 64936,
+      "store_open_and_owner_creation_ns": 31937927,
+      "tensor_payload_bytes": 16777468,
+      "unattributed_case_residual_ns": 578335
+    },
+    {
+      "case_wall_per_call_ns": 482562243.2,
+      "checked_first_use_ns": 382610178,
+      "cohort": 1,
+      "complete_release_payload_bytes": 8388980,
+      "destruction_ns": 7707,
+      "five_call_amortized_ns": 478164605.6,
+      "five_call_lifecycle_phase_sum_ns": 2390823028,
+      "fixture_preparation_ns": 1010726124,
+      "fresh_admission_phase_sum_ns": 563794565,
+      "hot_within_case_median_ns": 364371878.0,
+      "original_case_wall_ns": 2412811216,
+      "process_cpu_for_this_phase": null,
+      "process_peak_rss_for_this_phase": null,
+      "resident_hot_checked_call_ns": [
+        382071309,
+        371486716,
+        357257040,
+        333595513
+      ],
+      "setup_components": {
+        "complete_readback_ns": 318079377,
+        "environment_cached_prepare_ns": 68603,
+        "model_cached_prepare_ns": 161877351,
+        "pool_creation_ns": 323,
+        "store_close_ns": 166140,
+        "typed_snapshot_admission_ns": 83602771
+      },
+      "snapshot_preparation_ns": 103356,
+      "store_open_and_owner_creation_ns": 21276459,
+      "tensor_payload_bytes": 8388860,
+      "unattributed_case_residual_ns": 711729
+    },
+    {
+      "case_wall_per_call_ns": 283356839.0,
+      "checked_first_use_ns": 203698574,
+      "cohort": 2,
+      "complete_release_payload_bytes": 8388980,
+      "destruction_ns": 7589,
+      "five_call_amortized_ns": 278992338.6,
+      "five_call_lifecycle_phase_sum_ns": 1394961693,
+      "fixture_preparation_ns": 757212527,
+      "fresh_admission_phase_sum_ns": 351352812,
+      "hot_within_case_median_ns": 207289604.0,
+      "original_case_wall_ns": 1416784195,
+      "process_cpu_for_this_phase": null,
+      "process_peak_rss_for_this_phase": null,
+      "resident_hot_checked_call_ns": [
+        205837000,
+        203722726,
+        208742208,
+        221600784
+      ],
+      "setup_components": {
+        "complete_readback_ns": 191957789,
+        "environment_cached_prepare_ns": 49966,
+        "model_cached_prepare_ns": 112194070,
+        "pool_creation_ns": 304,
+        "store_close_ns": 141338,
+        "typed_snapshot_admission_ns": 47009345
+      },
+      "snapshot_preparation_ns": 63710,
+      "store_open_and_owner_creation_ns": 21323367,
+      "tensor_payload_bytes": 8388860,
+      "unattributed_case_residual_ns": 499135
+    },
+    {
+      "case_wall_per_call_ns": 556436906.6,
+      "checked_first_use_ns": 413671585,
+      "cohort": 2,
+      "complete_release_payload_bytes": 16777588,
+      "destruction_ns": 6634,
+      "five_call_amortized_ns": 550127488.4,
+      "five_call_lifecycle_phase_sum_ns": 2750637442,
+      "fixture_preparation_ns": 1354675280,
+      "fresh_admission_phase_sum_ns": 685497197,
+      "hot_within_case_median_ns": 412087987.0,
+      "original_case_wall_ns": 2782184533,
+      "process_cpu_for_this_phase": null,
+      "process_peak_rss_for_this_phase": null,
+      "resident_hot_checked_call_ns": [
+        406926081,
+        423378189,
+        403907863,
+        417249893
+      ],
+      "setup_components": {
+        "complete_readback_ns": 380295129,
+        "environment_cached_prepare_ns": 47425,
+        "model_cached_prepare_ns": 196789499,
+        "pool_creation_ns": 270,
+        "store_close_ns": 134370,
+        "typed_snapshot_admission_ns": 108230504
+      },
+      "snapshot_preparation_ns": 73359,
+      "store_open_and_owner_creation_ns": 31013442,
+      "tensor_payload_bytes": 16777468,
+      "unattributed_case_residual_ns": 533649
+    }
+  ],
+  "causal_speedup_against_other_runs_claimed": false,
+  "checked_calls": 30,
+  "complete": true,
+  "groups": [
+    {
+      "cohorts": 3,
+      "statistics": {
+        "case_wall_per_call_ns": {
+          "max": 482562243.2,
+          "median": 283356839.0,
+          "min": 277783770.6
+        },
+        "checked_first_use_ns": {
+          "max": 382610178,
+          "median": 218474806,
+          "min": 203698574
+        },
+        "five_call_amortized_ns": {
+          "max": 478164605.6,
+          "median": 278992338.6,
+          "min": 273537048.0
+        },
+        "fresh_admission_phase_sum_ns": {
+          "max": 563794565,
+          "median": 351352812,
+          "min": 334283759
+        },
+        "hot_within_case_median_ns": {
+          "max": 364371878.0,
+          "median": 207289604.0,
+          "min": 202507189.0
+        }
+      },
+      "tensor_payload_bytes": 8388860
+    },
+    {
+      "cohorts": 3,
+      "statistics": {
+        "case_wall_per_call_ns": {
+          "max": 560637142.2,
+          "median": 560366217.8,
+          "min": 556436906.6
+        },
+        "checked_first_use_ns": {
+          "max": 429823034,
+          "median": 422224555,
+          "min": 413671585
+        },
+        "five_call_amortized_ns": {
+          "max": 555009564.8,
+          "median": 553862965.4,
+          "min": 550127488.4
+        },
+        "fresh_admission_phase_sum_ns": {
+          "max": 685497197,
+          "median": 679637814,
+          "min": 679262044
+        },
+        "hot_within_case_median_ns": {
+          "max": 419559206.0,
+          "median": 417045252.5,
+          "min": 412087987.0
+        }
+      },
+      "tensor_payload_bytes": 16777468
+    }
+  ],
+  "input_bindings": {
+    "environment.json": {
+      "bytes": 4466,
+      "sha256": "1836d937ac4bc22ecf33293912d36c9e07c96a943d0f3d000b313b46c8057f47"
+    },
+    "native-command.json": {
+      "bytes": 1263,
+      "sha256": "263249ee7d0313fdac5f02466fb13bc5433c5fa292382b3243ac96adb2eaee40"
+    },
+    "observations.jsonl": {
+      "bytes": 133933,
+      "sha256": "663396e754a00272fb22207dee6d735bb54455db86538d8a138da05a55476598"
+    },
+    "phase-summary.json": {
+      "bytes": 6435,
+      "sha256": "03229000b5eb7d883ba160ec3d0b3ee09608a3b58a7333fa6be6983af5b8647e"
+    },
+    "result.json": {
+      "bytes": 1730,
+      "sha256": "417ecffa32a4226c47acf47413ebce972f7e69953a92017cdf535666eb0f2208"
+    }
+  },
+  "model_quality_measured": false,
+  "native_peak_rss_bytes": 64937984,
+  "native_reexecuted_by_reviewer": false,
+  "native_wall_seconds": 20.261748972000078,
+  "native_whole_process_cpu_seconds": 18.666021999999998,
+  "network_tps_measured": false,
+  "observation_bytes": 133933,
+  "observation_sha256": "663396e754a00272fb22207dee6d735bb54455db86538d8a138da05a55476598",
+  "phase_cpu_attribution": false,
+  "population_tail_guarantee": false,
+  "production_qualified": false,
+  "reference_hashes": {
+    "8388860": {
+      "container_sha256": "0483914616fd2c768585ce33afebbda81bdf32f9c2d7db321a3dabd7669401b4",
+      "elements": 2096189,
+      "input_sha256": "92444de960b1f334ba0e2ca541fccd2f43f7212289cdbd085bd7d311fd71f116",
+      "output_sha256": "a96ef048e1add6c66b7d9c213ed8a1b9dc5f51e3120aeca2a6cd45eee6aca931"
+    },
+    "16777468": {
+      "container_sha256": "02bd811d842ea1c4eb9d93658b812240db3f97c44f859a0a0d2e53e8005c5ab0",
+      "elements": 4193341,
+      "input_sha256": "0cbafbe69c28841d815b1b0b67fe95b0f8d809adf758d7fd393c7a28cb20712f",
+      "output_sha256": "5e39e0ecb93a364ef9028fd2f3b86b66df146e7aa95f1e801d8ca0c49d6536b6"
+    }
+  },
+  "reference_method": "stdlib array binary32 generated from complete independent integer sequences; canonical little-endian; SHA256 and full container reconstruction",
+  "same_handle_hot_reuses": 24,
+  "sample_independence_assumed": false,
+  "schema": "trnm-root-independent-resident-hot-review-v1",
+  "source_scope": "same original task/deadline/cancellation and complete snapshot pins; no external ordinary Hepta FinalUse"
+}

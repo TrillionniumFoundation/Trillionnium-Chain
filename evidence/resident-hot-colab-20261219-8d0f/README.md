@@ -1,5 +1,7 @@
 # Same-task resident snapshot: compiled observation input
 
+The subsequent [completed Colab observation](COLAB_RESULT.md) is retained as a separate execution record. The build-stage statements and false execution flags below remain historical facts; they are not retroactively changed by that later run.
+
 This record supplies a compiled input for a bounded comparison of fresh typed admission and repeated use of the same admitted snapshot. **The resident-hot observer has not been executed in this build record.** No performance result or host authorization is granted.
 
 The [complete v2 build packet](desktop-build-provenance.tar.xz) preserves all 56 original regular members. The [complete original v1 failed build](build-attempt1-original.tar.xz) preserves all 40 original members. Neither packet is partitioned or trimmed. Their identities are recorded in [build-bundle-representation.json](build-bundle-representation.json).

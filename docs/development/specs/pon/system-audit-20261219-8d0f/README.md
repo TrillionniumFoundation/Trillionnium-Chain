@@ -1,6 +1,6 @@
 # System audit and bounded acceptance record — 2026-12-19
 
-**Revision:** evidence update after published `771220c77b2849b72034d475be6896834c1e17fc`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
+**Revision:** evidence update after published `7d76632f4eb9c729498749f4b5cd447d4b34e5d2`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
 
 **Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The repaired V6 test and diagnostic-routing changes described below were committed later in the integration lineage through `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. Their execution records retain their exact source identities; they must not be attributed retrospectively to the baseline commit.
 
@@ -199,3 +199,20 @@ local accessor on one admitted snapshot, with a first call and four later calls
 per case. Only compilation and source/provenance checks have completed in these
 build records; no resident-hot execution, performance improvement, ordinary
 consumer integration or production qualification is claimed by this input.
+
+The separate [completed same-task resident observation](../../../../../evidence/resident-hot-colab-20261219-8d0f/COLAB_RESULT.md)
+retains all 50 original records from six cases and thirty checked computations,
+including twenty-four later uses of the same admitted handle. Original case-wall
+time divided by five calls has medians 0.283356839 s and 0.5603662178 s for the
+two fixed tensor sizes. Admission, guarded computation, bookkeeping and actual
+cleanup keep their separate boundaries; whole-process CPU/RSS are not phase
+measurements. This prefilled local-CAS experiment is not network/model quality
+or ordinary Hepta FinalUse qualification. The first failed build and historical
+build-only records remain intact.
+
+The [conditional retention and repair interface](cell-retention/README.md)
+connects distinct-index failures, finite-prefix completed repair service and
+closed-window recoverability. It retains FIFO/bounded reordering, packetization,
+shared resource allocation, zero initial debt and finite-horizon assumptions.
+No actual worst-case repair constants or new repair protocol are established;
+long-term availability and the 13 obligations / 18 unknown parameters remain open.
