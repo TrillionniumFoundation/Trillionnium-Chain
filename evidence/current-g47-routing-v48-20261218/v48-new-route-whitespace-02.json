@@ -1,0 +1,113 @@
+{
+  "schema": "trnm.v48-new-route-whitespace-check.v1",
+  "status": "PASS",
+  "method": "git --no-index implies --exit-code: code1 with empty diagnostics reports content difference from /dev/null, not a whitespace failure. Additional direct trailing-space and EOF checks must also pass.",
+  "previous_harness_classification_corrected_without_altering_source": "/workspace/scratch/f59f538fc358/validation/v48-new-route-whitespace-01.json",
+  "observations": [
+    {
+      "file": ".github/workflow-history/current-routing-v48/.github/workflows/generation-current-consumers-v42.yml",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/.github/workflows/generation-recovery-digests-v47.yml",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/.github/workflows/hia-current-profiles-v42.yml",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_adapters_v42.json",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_v42.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profiles_v42.json",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_workflow_v42.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/test_hia_current_profiles_v42.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/test_hia_workflow_source_scope_v42.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/manifest.json",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    },
+    {
+      "file": "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "trailing_whitespace_lines": [],
+      "blank_line_at_eof": false
+    }
+  ],
+  "failures": []
+}

@@ -1,3 +1,26 @@
+## 2026-12-18 — Current G47 execution routing V48
+
+The three active workflow entrances now use one V48 current-source contract.
+Their original V45 source pins rejected the completed G47 implementation;
+V48 preserves the exact ten published routing predecessors and admits the
+unchanged 69 production sources and eight Cargo authorities. The complete
+31-context consumers, 27 native jobs, 25 profile drivers, original test rosters,
+Cargo profiles and historical task obligations remain intact.
+
+All 404 affected source/refusal controls pass. The new common helper freshly
+executes Direct and Selfhost readback, checkpoint and recovery-digest components
+for 61,752 native calls, checks all G47 streams against hashlib, and reads 16
+actual common archive rows. All 364 original Cargo artifact identities remain
+unchanged. Independent readback also accepts the four previously executed
+M12/provider ELFs with their original identities. These observations preserve
+their actual source intervals; they do not create a new Rust or Node execution.
+
+See the [routing and component observations](../../evidence/current-g47-routing-v48-20261218/README.md)
+and [current execution contract](../../scripts/ci/README-hia-current-execution-v48.md).
+The original missing-history and incomplete-smoke-input failures are retained.
+Complete current Node, profile and 31-context execution, cross-target support,
+whole-chain Rust retirement and production activation remain separate gates.
+
 ## 2026-12-18 — Repeatable native builds and complete M12 execution
 
 The exact retained Direct and Selfhost images each pass the complete M12 library

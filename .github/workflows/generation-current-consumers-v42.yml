@@ -1,4 +1,4 @@
-name: HIA V42 complete verify dispatch payment settlement combinations
+name: HIA current V48 complete combinations with G47 recovery digests
 on:
   workflow_dispatch:
   push:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: generation-current-consumers-v42-${{ github.sha }}
+  group: generation-current-consumers-v48-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   current-complete-generation-v42:
@@ -42,10 +42,10 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf 'EVIDENCE=/tmp/gc42-%s-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GROUP_SHORT"
-            printf 'INPUT_RUNTIME=%s/generation-current-consumers-v42-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'EVIDENCE=/tmp/gc48-%s-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GROUP_SHORT"
+            printf 'INPUT_RUNTIME=%s/generation-current-consumers-v48-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           } >> "$GITHUB_ENV"
-          evidence="/tmp/gc42-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GROUP_SHORT"
+          evidence="/tmp/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GROUP_SHORT"
           mkdir -m 700 "$evidence"
           printf '%s\n' "exact_head=$EXPECTED_HEAD" "run_id=$GITHUB_RUN_ID" "run_attempt=$GITHUB_RUN_ATTEMPT" "group=$CONTEXT_GROUP" > "$evidence/trigger.txt"
       - name: Checkout exact current native producer source scope
@@ -118,7 +118,7 @@ jobs:
       - name: Execute the exact complete library group with every selected object
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_generation_current_consumers_v45.py \
+          python3 -B scripts/ci/run_generation_current_consumers_v48.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/current" --group "$CONTEXT_GROUP"
       - name: Recheck explicit current and historical source coverage
@@ -139,7 +139,7 @@ jobs:
           import hashlib, os, pathlib, tarfile
           root = pathlib.Path(os.environ['EVIDENCE'])
           root.mkdir(parents=True, exist_ok=True)
-          (root / 'checkout-failure.txt').write_text('Exact producer checkout was unavailable; no V42 native qualification was performed.\n')
+          (root / 'checkout-failure.txt').write_text('Exact producer checkout was unavailable; no V48 native qualification was performed.\n')
           archive = pathlib.Path(str(root) + '.tar.gz')
           with tarfile.open(archive, 'w:gz') as output:
               output.add(root, arcname=root.name)
@@ -151,7 +151,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: generation-current-consumers-v42-${{ matrix.group }}-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: generation-current-consumers-v48-${{ matrix.group }}-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
@@ -213,34 +213,34 @@ jobs:
       - name: Download all five execution groups from this workflow attempt
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          pattern: generation-current-consumers-v42-*-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          pattern: generation-current-consumers-v48-*-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: current-groups
           merge-multiple: true
       - name: Require raw names exact source union and retained archive ELF readbacks
         run: |
           set -euo pipefail
           test "$EXECUTION_GROUPS_RESULT" = success
-          python3 -B scripts/ci/join_generation_current_consumers_v45.py \
-            --part-a "$GITHUB_WORKSPACE/current-groups/gc42-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-a.tar.gz" \
-            --part-b "$GITHUB_WORKSPACE/current-groups/gc42-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-b.tar.gz" \
-            --part-c "$GITHUB_WORKSPACE/current-groups/gc42-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-c.tar.gz" \
-            --part-d "$GITHUB_WORKSPACE/current-groups/gc42-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-d.tar.gz" \
-            --part-e "$GITHUB_WORKSPACE/current-groups/gc42-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-e.tar.gz" \
+          python3 -B scripts/ci/join_generation_current_consumers_v48.py \
+            --part-a "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-a.tar.gz" \
+            --part-b "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-b.tar.gz" \
+            --part-c "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-c.tar.gz" \
+            --part-d "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-d.tar.gz" \
+            --part-e "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-e.tar.gz" \
             --expected-head "$EXPECTED_HEAD" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --output "$RUNNER_TEMP/gc42-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            --output "$RUNNER_TEMP/gc48-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - name: Preserve the join failure when an execution group is incomplete
         if: always()
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          output="$RUNNER_TEMP/gc42-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          output="$RUNNER_TEMP/gc48-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           mkdir -p "$output"
           printf '%s\n' "exact_head=$EXPECTED_HEAD" "groups_result=$EXECUTION_GROUPS_RESULT" > "$output/workflow-groups-status.txt"
       - name: Retain final current coverage readback and any join refusal
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: generation-current-consumers-v42-joined-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/gc42-joined-${{ github.run_id }}-${{ github.run_attempt }}
+          name: generation-current-consumers-v48-joined-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gc48-joined-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           retention-days: 14

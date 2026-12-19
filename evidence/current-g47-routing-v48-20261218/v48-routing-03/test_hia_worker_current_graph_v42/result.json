@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_worker_current_graph_v42.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.032,
+  "test_source_unchanged": true,
+  "source_identity": {
+    "bytes": 12299,
+    "sha256": "0bc20dce24ff717a48ad1f8c4c763fdf508151c598606276ef1b89388a3e3d40"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 4945,
+    "sha256": "c6070268a6df9ee77d5f753fd2bd5096d88ef631379ef578b6b801de30d4d852"
+  },
+  "native_execution_performed": false
+}

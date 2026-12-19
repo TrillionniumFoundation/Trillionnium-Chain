@@ -56,7 +56,11 @@ RELEASE_V6_BASES = {
         "base_identity": {"bytes": 19213, "sha256": "2211dda366c7590eb2374bdef4b730e6be42b7a21ae75db8c91446872d5067b4"},
         "previous_path": "hia/platform/release_unsigned_current_graph_v5/current.py"},
 }
-COMMON_SOURCES = (HELPER, CATALOG, RELATIONS,
+V48_BASE_DRIVERS = {'generation-checked-bulk-consumer-v37': {'base_current_driver': 'scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py', 'base_current_identity': {'bytes': 63627, 'sha256': '6883f9d79dfa8a555c71627d434a4fce30f50d4ecc9665b38ec6536fc7edb9dd'}, 'base_edit_count': 35, 'source_scope': 'scripts/ci/hia_current_execution_scope_v48.json'}, 'generation-verify-consumer-v39': {'base_current_driver': 'scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py', 'base_current_identity': {'bytes': 66815, 'sha256': '13b16b6489806bf30ae54bb3c0538f8502384251941eb638870a7848e0b84362'}, 'base_edit_count': 38, 'source_scope': 'scripts/ci/hia_current_execution_scope_v48.json'}}
+ROUTING_HISTORY = '.github/workflow-history/current-routing-v48/manifest.json'
+ROUTING_HISTORY_SHA256 = "0bb8dfac5e13a3e42272ab7f91163d2a1ebfb8c3eec7d9e370d913379f877fb3"
+ROUTING_HISTORY_FILES = ('.github/workflow-history/current-routing-v48/.github/workflows/generation-current-consumers-v42.yml', '.github/workflow-history/current-routing-v48/.github/workflows/generation-recovery-digests-v47.yml', '.github/workflow-history/current-routing-v48/.github/workflows/hia-current-profiles-v42.yml', '.github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_adapters_v42.json', '.github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_v42.py', '.github/workflow-history/current-routing-v48/scripts/ci/hia_current_profiles_v42.json', '.github/workflow-history/current-routing-v48/scripts/ci/hia_current_workflow_v42.py', '.github/workflow-history/current-routing-v48/scripts/ci/test_generation_witness_owned_transport_current_v3.py', '.github/workflow-history/current-routing-v48/scripts/ci/test_hia_current_profiles_v42.py', '.github/workflow-history/current-routing-v48/scripts/ci/test_hia_workflow_source_scope_v42.py')
+COMMON_SOURCES = (HELPER, CATALOG, RELATIONS, ROUTING_HISTORY, *ROUTING_HISTORY_FILES,
     "scripts/ci/hia_exact_ci_inputs_v42.py", "scripts/ci/hia_exact_ci_graph_v42.py",
     "scripts/ci/hia_current_graph_compat_v42.py",
     "scripts/ci/test_hia_current_profiles_v42.py",
@@ -66,6 +70,7 @@ COMMON_SOURCES = (HELPER, CATALOG, RELATIONS,
     "scripts/ci/README-hia-current-source-routing-v42.md",
     ".github/workflows/hia-current-profiles-v42.yml",
     ".github/workflows/generation-current-consumers-v42.yml",
+    ".github/workflows/generation-recovery-digests-v47.yml",
     ".github/workflow-history/exact-source-v1/generation-current-consumers-v42-initial.yml")
 
 
@@ -155,13 +160,23 @@ def source_relation(profile, root=ROOT):
         execution_base(profile, regular(root, relation["retained_driver"])[0], relation)
         previous = execution_v45_base(profile, regular(root, relation["retained_driver"])[0], relation)
         require(regular(root, V45_BASE_DRIVERS[profile]["base_current_driver"])[0] == previous
-                and spec.get("execution_scope") == "scripts/ci/hia_current_execution_scope_v45.json"
-                and relation["current_schema"].endswith(".v45")
-                and {"scripts/ci/hia_current_execution_scope_v45.py", spec["execution_scope"],
+                and {"scripts/ci/hia_current_execution_scope_v45.py",
+                     "scripts/ci/hia_current_execution_scope_v45.json",
                      "scripts/ci/test_hia_current_execution_scope_v45.py",
                      V45_BASE_DRIVERS[profile]["base_current_driver"]}
                     <= set(spec.get("extra_source_files", ())),
                 "Common V45 execution lacks both components or its retained V44 source scope")
+        complete_v45 = execution_v48_base(profile, regular(root, relation["retained_driver"])[0], relation, root)
+        require(regular(root, V48_BASE_DRIVERS[profile]["base_current_driver"])[0] == complete_v45
+                and spec.get("execution_scope") == "scripts/ci/hia_current_execution_scope_v48.json"
+                and relation["current_schema"].endswith(".v48")
+                and {"scripts/ci/hia_current_execution_scope_v48.py", spec["execution_scope"],
+                     "scripts/ci/test_hia_current_execution_scope_v48.py",
+                     "scripts/ci/hia_current_profile_common_v48.py",
+                     "scripts/ci/test_hia_current_profile_common_v48.py",
+                     V48_BASE_DRIVERS[profile]["base_current_driver"]}
+                    <= set(spec.get("extra_source_files", ())),
+                "Current V48 execution lacks G47 admission or the complete retained V45 adapter")
     expected = transform(regular(root, relation["retained_driver"])[0], relation)
     require(regular(root, relation["current_driver"])[0] == expected,
             "The actual current driver changes more than its declared source admission")
@@ -245,6 +260,34 @@ def execution_v45_base(profile, retained, relation):
         "edits": relation["edits"][:extension["base_edit_count"]],
         "current_identity": expected["base_current_identity"]})
 
+
+
+def execution_v48_base(profile, retained, relation, root=ROOT):
+    """Reconstruct the complete immutable V45 adapter before any V48 edit."""
+    require(profile in V48_BASE_DRIVERS, "Unknown V48 current-profile extension")
+    expected = V48_BASE_DRIVERS[profile]
+    extension = relation.get("v48_execution_extension")
+    require(type(extension) is dict
+            and json.dumps(extension, sort_keys=True, allow_nan=False)
+                == json.dumps(expected, sort_keys=True, allow_nan=False)
+            and type(extension.get("base_edit_count")) is int
+            and len(relation["edits"]) > extension["base_edit_count"],
+            "V48 must preserve the entire V45 adapter and its original edit prefix")
+    archive = ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_adapters_v42.json"
+    raw = regular(root, archive)[0]
+    require(identity(raw) == {"bytes": 167188,
+            "sha256": "4f3751e6c84ae5934d1f8313e605f4d337f15527d3791d211767108f4f2e557d"},
+            "The complete published V45 adapter relations changed")
+    prior = json.loads(raw)["profiles"][profile]
+    require(relation["edits"][:extension["base_edit_count"]] == prior["edits"]
+            and all(relation[key] == prior[key] for key in (
+                "retained_driver", "retained_identity", "v44_execution_extension", "v45_execution_extension"))
+            and prior["current_driver"] == expected["base_current_driver"]
+            and prior["current_identity"] == expected["base_current_identity"],
+            "V48 changed or reordered an original V44/V45 relation prefix")
+    return transform(retained, {**relation,
+        "edits": relation["edits"][:extension["base_edit_count"]],
+        "current_identity": expected["base_current_identity"]})
 
 def tracked(root, expected_head, name):
     raw, mode = regular(root, name)

@@ -5,15 +5,15 @@
   "profiles": {
     "generation-checked-bulk-consumer-v37": {
       "retained_driver": "scripts/ci/run_generation_checked_bulk_consumer_v37.py",
-      "current_driver": "scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py",
-      "current_schema": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v45",
+      "current_driver": "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+      "current_schema": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v48",
       "retained_identity": {
         "bytes": 61169,
         "sha256": "cbd935218ea466781237355b5c465650d378da4d5817e338a5f3d3535d2a7e30"
       },
       "current_identity": {
-        "bytes": 63627,
-        "sha256": "6883f9d79dfa8a555c71627d434a4fce30f50d4ecc9665b38ec6536fc7edb9dd"
+        "bytes": 64946,
+        "sha256": "8ca179fac46771a563216cbc4b41d875a5dd0fabcbf3861f97da1d4302058400"
       },
       "edits": [
         {
@@ -190,6 +190,66 @@
           "old": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
           "new": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    execution_scope.verify_original_test_profile(artifact[\"profile\"], label)\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
           "occurrences": 1
+        },
+        {
+          "old": "import hia_current_execution_scope_v45 as execution_scope",
+          "new": "import hia_current_execution_scope_v48 as execution_scope",
+          "occurrences": 1
+        },
+        {
+          "old": "current_v45_common_readback_and_checkpoint_qualified",
+          "new": "current_v48_common_readback_checkpoint_and_g47_digests_qualified",
+          "occurrences": 2
+        },
+        {
+          "old": ".v45'",
+          "new": ".v48'",
+          "occurrences": 1
+        },
+        {
+          "old": "Common V45 tests",
+          "new": "Common V48 execution tests",
+          "occurrences": 1
+        },
+        {
+          "old": "V45 common execution scope",
+          "new": "V48 common execution scope",
+          "occurrences": 1
+        },
+        {
+          "old": "\"checkpoint\": \"trnm_g45_checkpoint_step\"}",
+          "new": "\"checkpoint\": \"trnm_g45_checkpoint_step\",\n           \"recovery_context\": \"trnm_g47_recovery_context\",\n           \"recovery_checkpoint\": \"trnm_g47_recovery_checkpoint\"}",
+          "occurrences": 1
+        },
+        {
+          "old": "    if kind == \"provider\":\n        return shared.declared_tests(kind)",
+          "new": "    if kind == \"provider\":\n        original = shared.declared_tests(kind)\n        common = execution_scope.common_tests(\"boundary\")\n        inputs.require(not set(original) & set(common), \"Boundary native tests overlap the default registry\")\n        return {\"default\": original, \"native\": sorted(original + common)}",
+          "occurrences": 1
+        },
+        {
+          "old": "    permitted = {ENTRIES[role] for role in roles}",
+          "new": "    permitted = {ENTRIES[role] for role in (*roles, *execution_scope.DIGEST_COMPONENTS)}",
+          "occurrences": 1
+        },
+        {
+          "old": "    inputs.save(context / \"linked-consumer-readback.json\", result)",
+          "new": "    result[\"recovery_digests\"] = execution_scope.linked_recovery(\n        context, suites, common_archives, permitted)\n    inputs.save(context / \"linked-consumer-readback.json\", result)",
+          "occurrences": 1
+        },
+        {
+          "old": "        for role in execution_scope.COMMON_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))",
+          "new": "        for role in execution_scope.STREAM_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))\n        result[\"fresh_recovery_digests_component\"] = ordinary(output / \"recovery-digests-component/result.json\")",
+          "occurrences": 1
+        },
+        {
+          "old": "runtime, additions[\"provider\"],",
+          "new": "runtime, additions[\"provider\"][\"native\" if backend is not None else \"default\"],",
+          "occurrences": 1
+        },
+        {
+          "old": "    if label in PACKAGES:\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"readback\", \"checkpoint\")\n        actual = {name: value for name, value in symbols.items()\n                  if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+_step\", name) is not None}\n        exact(actual, {ENTRIES[role]: \"T\" for role in roles},\n              \"Actual consumer ELF feature-specific HIA entry roster differs\")",
+          "new": "    if label in (*PACKAGES, \"provider\"):\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"readback\", \"checkpoint\",\n                                        *execution_scope.DIGEST_COMPONENTS)\n        actual = {name: value for name, value in symbols.items()\n                  if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+\", name) is not None}\n        expected_entries = {ENTRIES[role]: \"T\" for role in roles}\n        if label == \"provider\":\n            inputs.require(set(actual) <= set(expected_entries)\n                           and all(value == \"T\" for value in actual.values()),\n                           \"Actual boundary ELF exposes an unselected native entry\")\n            required = {ENTRIES[role] for role in execution_scope.DIGEST_COMPONENTS} if mode else set()\n            inputs.require(required <= set(actual), \"Actual boundary ELF omitted a G47 digest\")\n        else:\n            exact(actual, expected_entries, \"Actual consumer ELF feature-specific HIA entry roster differs\")",
+          "occurrences": 1
         }
       ],
       "v44_execution_extension": {
@@ -208,6 +268,15 @@
         },
         "base_edit_count": 20,
         "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"
+      },
+      "v48_execution_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py",
+        "base_current_identity": {
+          "bytes": 63627,
+          "sha256": "6883f9d79dfa8a555c71627d434a4fce30f50d4ecc9665b38ec6536fc7edb9dd"
+        },
+        "base_edit_count": 35,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v48.json"
       }
     },
     "generation-checkpoint-v22": {
@@ -667,15 +736,15 @@
     },
     "generation-verify-consumer-v39": {
       "retained_driver": "scripts/ci/run_generation_verify_consumer_v39.py",
-      "current_driver": "scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py",
-      "current_schema": "trnm.hia-current-profile.generation-verify-consumer-v39.v45",
+      "current_driver": "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
+      "current_schema": "trnm.hia-current-profile.generation-verify-consumer-v39.v48",
       "retained_identity": {
         "bytes": 64262,
         "sha256": "9f129619f3c576f763697c95a49d9c84752135ea4a74fa37875a4e7d2423d1ef"
       },
       "current_identity": {
-        "bytes": 66815,
-        "sha256": "13b16b6489806bf30ae54bb3c0538f8502384251941eb638870a7848e0b84362"
+        "bytes": 68142,
+        "sha256": "18ba65332fb3b947b9a8e082539a19eabef7ff912affc63b240867ab1e4a68a4"
       },
       "edits": [
         {
@@ -867,6 +936,76 @@
           "old": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
           "new": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    execution_scope.verify_original_test_profile(artifact[\"profile\"], label)\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
           "occurrences": 1
+        },
+        {
+          "old": "import hia_current_execution_scope_v45 as execution_scope",
+          "new": "import hia_current_execution_scope_v48 as execution_scope",
+          "occurrences": 1
+        },
+        {
+          "old": "current_v45_common_readback_and_checkpoint_qualified",
+          "new": "current_v48_common_readback_checkpoint_and_g47_digests_qualified",
+          "occurrences": 2
+        },
+        {
+          "old": ".v45'",
+          "new": ".v48'",
+          "occurrences": 1
+        },
+        {
+          "old": "Common V45 tests",
+          "new": "Common V48 execution tests",
+          "occurrences": 1
+        },
+        {
+          "old": "V45 common execution scope",
+          "new": "V48 common execution scope",
+          "occurrences": 1
+        },
+        {
+          "old": "\"checkpoint\": \"trnm_g45_checkpoint_step\"}",
+          "new": "\"checkpoint\": \"trnm_g45_checkpoint_step\",\n           \"recovery_context\": \"trnm_g47_recovery_context\",\n           \"recovery_checkpoint\": \"trnm_g47_recovery_checkpoint\"}",
+          "occurrences": 1
+        },
+        {
+          "old": "    if kind == \"provider\":\n        return shared.declared_tests(kind)",
+          "new": "    if kind == \"provider\":\n        original = shared.declared_tests(kind)\n        common = execution_scope.common_tests(\"boundary\")\n        inputs.require(not set(original) & set(common), \"Boundary native tests overlap the default registry\")\n        return {\"default\": original, \"native\": sorted(original + common)}",
+          "occurrences": 1
+        },
+        {
+          "old": "    permitted = {ENTRIES[role] for role in roles}",
+          "new": "    permitted = {ENTRIES[role] for role in (*roles, *execution_scope.DIGEST_COMPONENTS)}",
+          "occurrences": 1
+        },
+        {
+          "old": "    inputs.save(context / \"linked-consumer-readback.json\", result)",
+          "new": "    result[\"recovery_digests\"] = execution_scope.linked_recovery(\n        context, suites, common_archives, permitted)\n    inputs.save(context / \"linked-consumer-readback.json\", result)",
+          "occurrences": 1
+        },
+        {
+          "old": "        for role in execution_scope.COMMON_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))",
+          "new": "        for role in execution_scope.STREAM_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))\n        result[\"fresh_recovery_digests_component\"] = ordinary(output / \"recovery-digests-component/result.json\")",
+          "occurrences": 1
+        },
+        {
+          "old": "runtime, additions[\"provider\"],",
+          "new": "runtime, additions[\"provider\"][\"native\" if backend is not None else \"default\"],",
+          "occurrences": 1
+        },
+        {
+          "old": "def verify_entry_profile(symbols, mode):\n    inputs.require(mode in (None, \"verify\") and isinstance(symbols, dict)\n                   and all(isinstance(name, str) and isinstance(value, str)\n                           for name, value in symbols.items()),\n                   \"Unadmitted actual consumer native symbol observation\")\n    actual = {name: value for name, value in symbols.items()\n              if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+_step\", name) is not None}\n    roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"verify\", \"readback\", \"checkpoint\")\n    exact(actual, {ENTRIES[role]: \"T\" for role in roles},\n          \"Actual consumer ELF feature-specific HIA entry roster differs\")",
+          "new": "def verify_entry_profile(symbols, mode, kind=\"m12\"):\n    inputs.require(mode in (None, \"verify\") and kind in (\"m12\", \"node\", \"provider\")\n                   and isinstance(symbols, dict)\n                   and all(isinstance(name, str) and isinstance(value, str)\n                           for name, value in symbols.items()),\n                   \"Unadmitted actual consumer native symbol observation\")\n    actual = {name: value for name, value in symbols.items()\n              if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+\", name) is not None}\n    roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"verify\", \"readback\", \"checkpoint\",\n                                    *execution_scope.DIGEST_COMPONENTS)\n    expected = {ENTRIES[role]: \"T\" for role in roles}\n    if kind == \"provider\":\n        inputs.require(set(actual) <= set(expected) and all(value == \"T\" for value in actual.values()),\n                       \"Actual boundary ELF exposes an unselected native entry\")\n        required = {ENTRIES[role] for role in execution_scope.DIGEST_COMPONENTS} if mode else set()\n        inputs.require(required <= set(actual), \"Actual boundary ELF omitted a G47 digest\")\n        return\n    exact(actual, expected, \"Actual consumer ELF feature-specific HIA entry roster differs\")",
+          "occurrences": 1
+        },
+        {
+          "old": "if section and name.startswith(\"trnm_g\") and name.endswith(\"_step\")}",
+          "new": "if section and re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+\", name) is not None}",
+          "occurrences": 1
+        },
+        {
+          "old": "    if label in PACKAGES:\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        verify_entry_profile(symbols, mode)",
+          "new": "    if label in (*PACKAGES, \"provider\"):\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        verify_entry_profile(symbols, mode, label)",
+          "occurrences": 1
         }
       ],
       "v44_execution_extension": {
@@ -885,6 +1024,15 @@
         },
         "base_edit_count": 23,
         "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"
+      },
+      "v48_execution_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py",
+        "base_current_identity": {
+          "bytes": 66815,
+          "sha256": "13b16b6489806bf30ae54bb3c0538f8502384251941eb638870a7848e0b84362"
+        },
+        "base_edit_count": 38,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v48.json"
       }
     },
     "generation-witness-binding-v15": {
@@ -1509,8 +1657,8 @@
         "sha256": "79e83f33eb14bf8bb424ef9620d6a9617ea27486c1fe137c26833b997abb5fa3"
       },
       "current_identity": {
-        "bytes": 16420,
-        "sha256": "a189336740a6ff788d9088c8322f13c528acb73159951bd9477ecb859b333f16"
+        "bytes": 16884,
+        "sha256": "b7bdbebdd28f1089dcad69ca49dd07e88b3b1d163a65216727d3f9c910bd05e3"
       },
       "edits": [
         {
@@ -1571,6 +1719,11 @@
         {
           "old": "        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
           "new": "        # Both new V45 adapters keep the complete prior current V44 source.\n        # Reverse only their explicitly selected script paths for this digest.\n        for name in (\"native-generation-checked-bulk-v37\", \"native-generation-verify-v39\"):\n            self.assertEqual(jobs[name].count(\"scripts/ci/run_current_profile_v45_\"), 1)\n            jobs[name] = jobs[name].replace(\"scripts/ci/run_current_profile_v45_\", \"scripts/ci/run_current_profile_v42_\", 1)\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "occurrences": 1
+        },
+        {
+          "old": "        # Both new V45 adapters keep the complete prior current V44 source.\n        # Reverse only their explicitly selected script paths for this digest.\n",
+          "new": "        # V48 adds the current G47 source domain while retaining the full V45\n        # adapters. Reverse exactly one new route before the original reversal.\n        for name in (\"native-generation-checked-bulk-v37\", \"native-generation-verify-v39\"):\n            self.assertEqual(jobs[name].count(\"scripts/ci/run_current_profile_v48_\"), 1)\n            jobs[name] = jobs[name].replace(\"scripts/ci/run_current_profile_v48_\", \"scripts/ci/run_current_profile_v45_\", 1)\n        # Both new V45 adapters keep the complete prior current V44 source.\n        # Reverse only their explicitly selected script paths for this digest.\n",
           "occurrences": 1
         }
       ],

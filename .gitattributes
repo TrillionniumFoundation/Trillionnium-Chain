@@ -67,3 +67,6 @@ evidence/pon-client-confirmation-v1/**/*.log -text -whitespace
 /evidence/generation-recovery-digests-v47-20261218/*.raw -text -whitespace
 /evidence/generation-recovery-digests-v47-20261218/*.stdout -text -whitespace
 /evidence/generation-recovery-digests-v47-20261218/*.stderr -text -whitespace
+
+# Preserve exact V48 command observations, including original failures.
+/evidence/current-g47-routing-v48-20261218/**/*.raw -text -whitespace

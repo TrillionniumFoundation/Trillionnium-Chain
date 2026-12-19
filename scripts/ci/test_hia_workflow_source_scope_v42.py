@@ -199,11 +199,12 @@ class CompleteSourceScope(unittest.TestCase):
         for item in ("a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c", "80d569af0eda35f49c05a4425e9db5c9a8ce4be3",
                      "Build the original pinned static OpenSSL 3.5.9 provider", "bash scripts/ci/prepare_pq_provider.sh",
                      '--pq-provider "$EVIDENCE/pq-provider/provider.json"',
-                     "scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py",
+                     "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
                      "hia/platform/generation_streaming_local_mutation_v33/authoring/generate.py"):
             self.assertIn(item, body)
         self.assertNotIn("run_generation_current_consumers_v42.py", body)
         self.assertNotIn("run_generation_current_consumers_v45.py", body)
+        self.assertNotIn("run_generation_current_consumers_v48.py", body)
 
     def test_the_three_current_release_jobs_remain_separate(self):
         bodies = historical.jobs((ROOT / current.WORKFLOW).read_bytes())[1]
@@ -214,20 +215,24 @@ class CompleteSourceScope(unittest.TestCase):
             self.assertIn("timeout-minutes: 240", bodies[name])
         self.assertNotIn("scripts/ci/hia_release_unsigned_full_v2.py", bodies["complete-release-unsigned-v2"])
 
-    def test_full_31_context_commands_and_groups_keep_only_the_explicit_v45_entry_changes(self):
+    def test_full_31_context_commands_and_groups_keep_only_explicit_v48_routes_and_evidence(self):
         original = historical.jobs((ROOT / current.CONSUMER_ARCHIVE).read_bytes())[1]
         actual = historical.jobs((ROOT / current.CONSUMER_WORKFLOW).read_bytes())[1]
+        def routed(value):
+            return (value.replace("scripts/ci/run_generation_current_consumers_v42.py",
+                                  "scripts/ci/run_generation_current_consumers_v48.py")
+                         .replace("scripts/ci/join_generation_current_consumers_v42.py",
+                                  "scripts/ci/join_generation_current_consumers_v48.py")
+                         .replace("gc42-", "gc48-")
+                         .replace("generation-current-consumers-v42-", "generation-current-consumers-v48-")
+                         .replace("no V42 native qualification", "no V48 native qualification"))
         self.assertEqual(set(actual), set(original))
         self.assertEqual(actual["current-complete-generation-v42-join"],
-            original["current-complete-generation-v42-join"].replace(
-                "scripts/ci/join_generation_current_consumers_v42.py",
-                "scripts/ci/join_generation_current_consumers_v45.py"))
+                         routed(original["current-complete-generation-v42-join"]))
         name = "current-complete-generation-v42"
         before, after = run_steps(original[name]), run_steps(actual[name])
-        self.assertEqual({key: after[key] for key in before}, {
-            key: command.replace("scripts/ci/run_generation_current_consumers_v42.py",
-                                 "scripts/ci/run_generation_current_consumers_v45.py")
-            for key, command in before.items()})
+        self.assertEqual({key: after[key] for key in before},
+                         {key: routed(command) for key, command in before.items()})
         self.assertEqual(set(after) - set(before), {
             "Admit explicit current and historical source coverage",
             "Recheck explicit current and historical source coverage"})
@@ -235,14 +240,62 @@ class CompleteSourceScope(unittest.TestCase):
             self.assertIn("- group: part-" + group, actual[name])
         self.assertNotIn("--context ", actual[name])
 
-    def test_both_current_routes_cover_the_entire_former_trigger_union(self):
-        for name in (current.WORKFLOW, current.CONSUMER_WORKFLOW):
+    def test_all_three_current_routes_cover_the_entire_former_trigger_union(self):
+        for name in (current.WORKFLOW, current.CONSUMER_WORKFLOW, current.DIGEST_WORKFLOW):
             header = historical.jobs((ROOT / name).read_bytes())[0]
             self.assertIn("on:\n  workflow_dispatch:\n  push:\n    branches: [feature/chain-hia-native]\n", header)
             self.assertNotIn("paths:", header)
             self.assertNotIn("paths-ignore:", header)
             self.assertIn("cancel-in-progress: false", header)
             self.assertIn("contents: read", header)
+
+
+    def test_published_previous_current_routes_are_exact_git_bytes_and_source_only(self):
+        manifest = current.routing_history(ROOT, actual_git=True)
+        self.assertEqual(len(manifest["files"]), 10)
+        self.assertIs(manifest["historical_execution_qualifies_current"], False)
+        for original, record in manifest["files"].items():
+            self.assertEqual((ROOT / record["archive"]).read_bytes(),
+                             historical.git(ROOT, "show", current.ROUTING_HISTORY_HEAD + ":" + original))
+            self.assertIn(record["archive"], current.source_names(ROOT))
+
+    def test_third_current_route_preserves_both_jobs_all_groups_deadlines_and_failures(self):
+        actual = (ROOT / current.DIGEST_WORKFLOW).read_bytes()
+        self.assertEqual(actual, current.current_digests(ROOT))
+        jobs = historical.jobs(actual)[1]
+        self.assertEqual(set(jobs), {"current-recovery-digests-v47", "current-recovery-digests-v47-join"})
+        group, join = jobs["current-recovery-digests-v47"], jobs["current-recovery-digests-v47-join"]
+        self.assertIn("timeout-minutes: 360", group)
+        self.assertIn("timeout-minutes: 90", join)
+        self.assertIn("scripts/ci/run_generation_current_consumers_v48.py", group)
+        self.assertIn("scripts/ci/join_generation_current_consumers_v48.py", join)
+        self.assertEqual(group.count("scripts/ci/test_hia_current_execution_scope_v48.py -v"), 2)
+        self.assertIn(current.current_source_step(phase="before"), group)
+        self.assertIn(current.current_source_step(phase="after"), group)
+        for part in "abcde":
+            self.assertIn("- group: part-" + part, group)
+            self.assertIn("gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-" + part + ".tar.gz", join)
+        self.assertNotIn("--context ", group)
+        self.assertIn("if: always()", group)
+        self.assertIn("if: always()", join)
+        self.assertIn("if-no-files-found: error", group)
+        self.assertIn("if-no-files-found: error", join)
+
+    def test_third_route_and_history_mutations_are_refused(self):
+        raw = (ROOT / current.DIGEST_WORKFLOW).read_bytes()
+        for old, new in ((b"run_generation_current_consumers_v48.py", b"run_generation_current_consumers_v47.py"),
+                         (b"join_generation_current_consumers_v48.py", b"join_generation_current_consumers_v47.py"),
+                         (b"gc48-", b"gc47-"), (b"--group ", b"--context "),
+                         (b"timeout-minutes: 360", b"timeout-minutes: 35"),
+                         (b"          - group: part-e\n            short: e\n", b""),
+                         (b"        if: always()\n", b"")):
+            changed = raw.replace(old, new, 1)
+            self.assertNotEqual(changed, raw)
+            with changed_file(current.DIGEST_WORKFLOW, changed), self.assertRaises(ValueError):
+                current.validate(ROOT)
+        for name in (source.ROUTING_HISTORY, *source.ROUTING_HISTORY_FILES):
+            with self.subTest(name=name), changed_file(name, (ROOT / name).read_bytes() + b"\n"), self.assertRaises(ValueError):
+                current.routing_history(ROOT)
 
     def test_current_source_gate_preserves_the_original_complete_repository_gate(self):
         body = historical.jobs((ROOT / current.WORKFLOW).read_bytes())[1][current.SOURCE_JOB]
@@ -258,7 +311,8 @@ class CompleteSourceScope(unittest.TestCase):
             if "retained_driver" in profile:
                 names = source.source_files(name, ROOT)
                 for required in (current.HELPER, historical.HELPER, current.WORKFLOW,
-                                 current.CONSUMER_WORKFLOW, current.CONSUMER_ARCHIVE):
+                                 current.CONSUMER_WORKFLOW, current.DIGEST_WORKFLOW, current.CONSUMER_ARCHIVE,
+                                 source.ROUTING_HISTORY, *source.ROUTING_HISTORY_FILES):
                     with self.subTest(profile=name, required=required):
                         self.assertIn(required, names)
         self.assertIn(historical.RELEASE_V2_SCOPE["archive"], source.source_files("release-unsigned-current-v6", ROOT))
@@ -436,8 +490,8 @@ class ScopeRefusals(unittest.TestCase):
             (b"bash scripts/ci/prepare_pq_provider.sh", b"true"),
             (b"timeout-minutes: 180", b"timeout-minutes: 1"),
             (b"scripts/ci/hia_exact_ci_inputs_v42.py archive", b"scripts/ci/no_archive.py archive"),
-            (b"scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py", b"scripts/ci/run_generation_verify_consumer_v39.py"),
-            (b"scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py", b"scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py"),
+            (b"scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py", b"scripts/ci/run_generation_verify_consumer_v39.py"),
+            (b"scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py", b"scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py"),
             (b"    needs: source-and-archive-current-v42\n", b"")):
             changed = raw.replace(old, new, 1)
             self.assertNotEqual(changed, raw)
@@ -447,8 +501,8 @@ class ScopeRefusals(unittest.TestCase):
     def test_scoped_consumer_or_narrow_trigger_cannot_replace_full_current_coverage(self):
         raw = (ROOT / current.CONSUMER_WORKFLOW).read_bytes()
         for old, new in (
-            (b"scripts/ci/run_generation_current_consumers_v45.py", b"scripts/ci/run_generation_current_consumers_v42.py"),
-            (b"scripts/ci/join_generation_current_consumers_v45.py", b"scripts/ci/join_generation_current_consumers_v42.py"),
+            (b"scripts/ci/run_generation_current_consumers_v48.py", b"scripts/ci/run_generation_current_consumers_v45.py"),
+            (b"scripts/ci/join_generation_current_consumers_v48.py", b"scripts/ci/join_generation_current_consumers_v45.py"),
             (b"--group ", b"--context "),
             (b"    branches: [feature/chain-hia-native]\n", b"    branches: [feature/chain-hia-native]\n    paths: [README.md]\n"),
             (b"          - group: part-e\n            short: e\n", b"")):

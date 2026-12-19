@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_original_observer_inputs_current_v42.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.762,
+  "test_source_unchanged": true,
+  "source_identity": {
+    "bytes": 17493,
+    "sha256": "034d193993f88d3b30303b1a1df90c213e2481bd4f760466f18a280487056df0"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 3989,
+    "sha256": "524027a580b5cf1435d15b6b8360107ea5f300182e9101a470cf8864391c1afa"
+  },
+  "native_execution_performed": false
+}

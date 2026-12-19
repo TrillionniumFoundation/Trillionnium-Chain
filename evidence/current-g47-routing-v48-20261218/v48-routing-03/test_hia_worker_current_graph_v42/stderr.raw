@@ -1,0 +1,41 @@
+test_candidate_cannot_add_an_unselected_second_feature (__main__.ManifestPairControls.test_candidate_cannot_add_an_unselected_second_feature) ... ok
+test_candidate_symlink_is_refused_before_content_admission (__main__.ManifestPairControls.test_candidate_symlink_is_refused_before_content_admission) ... ok
+test_complete_roster_must_contain_worker_manifest (__main__.ManifestPairControls.test_complete_roster_must_contain_worker_manifest) ... ok
+test_exact_synthetic_document_pair_preserves_each_input (__main__.ManifestPairControls.test_exact_synthetic_document_pair_preserves_each_input) ... ok
+test_lock_bytes_cannot_change (__main__.ManifestPairControls.test_lock_bytes_cannot_change) ... ok
+test_marker_cannot_have_dependencies (__main__.ManifestPairControls.test_marker_cannot_have_dependencies) ... ok
+test_original_manifest_interval_cannot_change (__main__.ManifestPairControls.test_original_manifest_interval_cannot_change) ... ok
+test_boolean_numeric_substitution_is_rejected (__main__.MetadataPairControls.test_boolean_numeric_substitution_is_rejected) ... ok
+test_build_target_directory_cannot_be_relabelled (__main__.MetadataPairControls.test_build_target_directory_cannot_be_relabelled) ... ok
+test_candidate_cannot_activate_a_default_feature (__main__.MetadataPairControls.test_candidate_cannot_activate_a_default_feature) ... ok
+test_candidate_cannot_resolve_another_feature (__main__.MetadataPairControls.test_candidate_cannot_resolve_another_feature) ... ok
+test_candidate_cannot_use_reference_package_identity (__main__.MetadataPairControls.test_candidate_cannot_use_reference_package_identity) ... ok
+test_candidate_must_actually_resolve_the_marker (__main__.MetadataPairControls.test_candidate_must_actually_resolve_the_marker) ... ok
+test_duplicate_package_is_rejected (__main__.MetadataPairControls.test_duplicate_package_is_rejected) ... ok
+test_duplicate_resolve_node_is_rejected (__main__.MetadataPairControls.test_duplicate_resolve_node_is_rejected) ... ok
+test_duplicate_selected_feature_is_rejected (__main__.MetadataPairControls.test_duplicate_selected_feature_is_rejected) ... ok
+test_exact_synthetic_pair_keeps_default_and_selected_roles_separate (__main__.MetadataPairControls.test_exact_synthetic_pair_keeps_default_and_selected_roles_separate) ... ok
+test_marker_cannot_forward_to_another_feature (__main__.MetadataPairControls.test_marker_cannot_forward_to_another_feature) ... ok
+test_metadata_version_boolean_is_rejected (__main__.MetadataPairControls.test_metadata_version_boolean_is_rejected) ... ok
+test_missing_resolve_node_is_rejected (__main__.MetadataPairControls.test_missing_resolve_node_is_rejected) ... ok
+test_other_manifest_feature_cannot_change (__main__.MetadataPairControls.test_other_manifest_feature_cannot_change) ... ok
+test_reference_cannot_already_declare_selected_marker (__main__.MetadataPairControls.test_reference_cannot_already_declare_selected_marker) ... ok
+test_target_fields_cannot_be_dropped (__main__.MetadataPairControls.test_target_fields_cannot_be_dropped) ... ok
+test_target_path_must_belong_to_its_actual_package (__main__.MetadataPairControls.test_target_path_must_belong_to_its_actual_package) ... ok
+test_unknown_json_fields_are_not_discarded (__main__.MetadataPairControls.test_unknown_json_fields_are_not_discarded) ... ok
+test_all_retained_v10_files_are_byte_frozen (__main__.SourceControls.test_all_retained_v10_files_are_byte_frozen) ... ok
+test_counts_and_deadlines_are_the_retained_complete_rosters (__main__.SourceControls.test_counts_and_deadlines_are_the_retained_complete_rosters) ... ok
+test_declared_source_edits_refuse_an_ambiguous_template (__main__.SourceControls.test_declared_source_edits_refuse_an_ambiguous_template) ... ok
+test_missing_current_metadata_cannot_enter_runtime_comparison (__main__.SourceControls.test_missing_current_metadata_cannot_enter_runtime_comparison) ... ok
+test_native_argument_and_clippy_helpers_remain_identical (__main__.SourceControls.test_native_argument_and_clippy_helpers_remain_identical) ... ok
+test_native_package_command_asts_are_identical (__main__.SourceControls.test_native_package_command_asts_are_identical) ... ok
+test_new_phase_is_only_the_declared_source_relation (__main__.SourceControls.test_new_phase_is_only_the_declared_source_relation) ... ok
+test_no_retained_module_global_is_written (__main__.SourceControls.test_no_retained_module_global_is_written) ... ok
+test_qualifier_commands_only_select_the_new_entry_namespace (__main__.SourceControls.test_qualifier_commands_only_select_the_new_entry_namespace) ... ok
+test_unclosed_current_metadata_cannot_enter_runtime_comparison (__main__.SourceControls.test_unclosed_current_metadata_cannot_enter_runtime_comparison) ... ok
+test_worker_runtime_command_asts_are_identical (__main__.SourceControls.test_worker_runtime_command_asts_are_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.228s
+
+OK

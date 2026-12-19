@@ -1,6 +1,6 @@
-name: Current V42 complete retained native profiles
+name: Current V48 complete retained native profiles with G47 digests
 # Historical workflow bytes and execution stay in their fixed source domains.
-# This route preserves every native obligation; the separate V42 route runs all 31 consumer contexts.
+# This route preserves every native obligation; both current V48 consumer routes run all 31 contexts.
 on:
   workflow_dispatch:
   push:
@@ -46,7 +46,11 @@ jobs:
           set -euo pipefail
           python3 -B scripts/ci/test_hia_workflow_source_scope_v42.py -v > "$EVIDENCE/test_hia_workflow_source_scope_v42.stdout.raw" 2> "$EVIDENCE/test_hia_workflow_source_scope_v42.stderr.raw"
           python3 -B scripts/ci/test_hia_current_profiles_v42.py -v > "$EVIDENCE/test_hia_current_profiles_v42.stdout.raw" 2> "$EVIDENCE/test_hia_current_profiles_v42.stderr.raw"
-          python3 -B scripts/ci/test_hia_current_execution_scope_v45.py -v > "$EVIDENCE/test_hia_current_execution_scope_v45.stdout.raw" 2> "$EVIDENCE/test_hia_current_execution_scope_v45.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_execution_scope_v48.py -v > "$EVIDENCE/test_hia_current_execution_scope_v48.stdout.raw" 2> "$EVIDENCE/test_hia_current_execution_scope_v48.stderr.raw"
+          python3 -B scripts/ci/test_hia_generation_current_consumers_v48.py -v > "$EVIDENCE/test_hia_generation_current_consumers_v48.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_consumers_v48.stderr.raw"
+          python3 -B scripts/ci/test_hia_generation_current_join_v48.py -v > "$EVIDENCE/test_hia_generation_current_join_v48.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_join_v48.stderr.raw"
+          python3 -B scripts/ci/test_hia_generation_current_observation_v48.py -v > "$EVIDENCE/test_hia_generation_current_observation_v48.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_observation_v48.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_profile_common_v48.py -v > "$EVIDENCE/test_hia_current_profile_common_v48.stdout.raw" 2> "$EVIDENCE/test_hia_current_profile_common_v48.stderr.raw"
           python3 -B scripts/ci/test_generation_witness_owned_transport_current_v3.py -v > "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stdout.raw" 2> "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stderr.raw"
           python3 -B scripts/ci/test_hia_worker_current_graph_v42.py -v > "$EVIDENCE/test_hia_worker_current_graph_v42.stdout.raw" 2> "$EVIDENCE/test_hia_worker_current_graph_v42.stderr.raw"
           python3 -B scripts/ci/test_worker_current_graph_v12.py -v > "$EVIDENCE/test_worker_current_graph_v12.stdout.raw" 2> "$EVIDENCE/test_worker_current_graph_v12.stderr.raw"
@@ -198,7 +202,7 @@ jobs:
       - name: Execute original and current defaults and both checked-fold native backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py \
+          python3 -B scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --reference-root "$GITHUB_WORKSPACE/prepare-reference" \
             --pq-provider "$EVIDENCE/pq-provider/provider.json" \
@@ -1715,7 +1719,7 @@ jobs:
       - name: Execute original and current defaults and both native verify backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py \
+          python3 -B scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --reference-root "$GITHUB_WORKSPACE/prepare-reference" \
             --pq-provider "$EVIDENCE/pq-provider/provider.json" \

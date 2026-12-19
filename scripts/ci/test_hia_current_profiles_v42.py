@@ -240,7 +240,7 @@ class CompleteAdapterRelations(unittest.TestCase):
             retained = (ROOT / relation["retained_driver"]).read_bytes()
             self.assertEqual(current.execution_v45_base(name, retained, relation),
                              (ROOT / expected["base_current_driver"]).read_bytes())
-            self.assertEqual(self.catalog["profiles"][name]["execution_scope"],
+            self.assertEqual(relation["v45_execution_extension"]["source_scope"],
                              "scripts/ci/hia_current_execution_scope_v45.json")
             for key, value in (("base_current_driver", "another/source.py"),
                                ("base_current_identity", {"bytes": 1, "sha256": "0" * 64}),
@@ -254,6 +254,80 @@ class CompleteAdapterRelations(unittest.TestCase):
             for value in (None, {}, "true", 1):
                 with self.assertRaises(ValueError):
                     current.execution_v45_base(name, retained, {**relation, "v45_execution_extension": value})
+
+
+    def test_v48_preserves_the_entire_v45_adapter_relation_and_refuses_relabelling(self):
+        historical_relations = json.loads((ROOT / current.ROUTING_HISTORY_FILES[
+            next(i for i, path in enumerate(current.ROUTING_HISTORY_FILES)
+                 if path.endswith("/hia_current_profile_adapters_v42.json"))]).read_bytes())
+        for name, expected in current.V48_BASE_DRIVERS.items():
+            relation = self.relations[name]
+            retained = (ROOT / relation["retained_driver"]).read_bytes()
+            self.assertEqual(current.execution_v48_base(name, retained, relation),
+                             (ROOT / expected["base_current_driver"]).read_bytes())
+            prior = historical_relations["profiles"][name]
+            self.assertEqual(relation["edits"][:expected["base_edit_count"]], prior["edits"])
+            for key in ("v44_execution_extension", "v45_execution_extension", "retained_identity", "retained_driver"):
+                self.assertEqual(relation[key], prior[key])
+            self.assertEqual(self.catalog["profiles"][name]["execution_scope"],
+                             "scripts/ci/hia_current_execution_scope_v48.json")
+            for key, value in (("base_current_driver", "another/source.py"),
+                               ("base_current_identity", {"bytes": 1, "sha256": "0" * 64}),
+                               ("base_edit_count", 0), ("base_edit_count", True),
+                               ("base_edit_count", float(expected["base_edit_count"])),
+                               ("source_scope", "scripts/ci/hia_current_execution_scope_v45.json")):
+                changed = copy.deepcopy(relation)
+                changed["v48_execution_extension"][key] = value
+                with self.subTest(name=name, key=key, value=value), self.assertRaises(ValueError):
+                    current.execution_v48_base(name, retained, changed)
+            for value in (None, {}, "true", 1):
+                with self.assertRaises(ValueError):
+                    current.execution_v48_base(name, retained, {**relation, "v48_execution_extension": value})
+
+    def test_v48_keeps_every_unextended_profile_and_the_original_control_prefix(self):
+        archive = next(path for path in current.ROUTING_HISTORY_FILES
+                       if path.endswith("/hia_current_profile_adapters_v42.json"))
+        historical = json.loads((ROOT / archive).read_bytes())
+        for name, prior in historical["profiles"].items():
+            if name not in current.V48_BASE_DRIVERS:
+                self.assertEqual(self.relations[name], prior, name)
+        controls = json.loads((ROOT / current.RELATIONS).read_bytes())["controls"]
+        for name, prior in historical["controls"].items():
+            self.assertEqual(controls[name]["edits"][:len(prior["edits"])], prior["edits"], name)
+            self.assertEqual(controls[name]["retained_identity"], prior["retained_identity"])
+
+    def test_provider_native_registry_adds_g47_without_changing_default(self):
+        import importlib
+        for name in current.V48_BASE_DRIVERS:
+            module = importlib.import_module(Path(self.relations[name]["current_driver"]).stem)
+            observed = module.declared_tests("provider")
+            self.assertEqual(set(observed), {"default", "native"})
+            self.assertEqual(observed["default"], module.shared.declared_tests("provider"))
+            common = module.execution_scope.common_tests("boundary")
+            self.assertEqual(observed["native"], sorted(observed["default"] + common))
+            self.assertFalse(set(observed["default"]) & set(common))
+            self.assertIn("native::recovery_digests_v47::tests::v47_prepared_scratch_survives_later_constructor_refusal",
+                          observed["native"])
+
+    def test_v48_verify_symbols_require_both_g47_entries_and_only_provider_allows_gc(self):
+        import run_current_profile_v48_generation_verify_consumer_v39 as adapter
+        full = {entry: "T" for entry in adapter.ENTRIES.values()}
+        digests = {adapter.ENTRIES[role]: "T" for role in adapter.execution_scope.DIGEST_COMPONENTS}
+        for kind in ("m12", "node", "provider"):
+            adapter.verify_entry_profile(full, "verify", kind)
+            adapter.verify_entry_profile({}, None, kind)
+            for entry in digests:
+                changed = dict(full)
+                del changed[entry]
+                with self.subTest(kind=kind, entry=entry), self.assertRaises(ValueError):
+                    adapter.verify_entry_profile(changed, "verify", kind)
+            for wrong in ({**full, "trnm_g99_unselected": "T"}, {**full, next(iter(digests)): "t"}, full):
+                with self.assertRaises(ValueError):
+                    adapter.verify_entry_profile(wrong, None if wrong is full else "verify", kind)
+        adapter.verify_entry_profile(digests, "verify", "provider")
+        for kind in ("m12", "node"):
+            with self.assertRaises(ValueError):
+                adapter.verify_entry_profile(digests, "verify", kind)
 
     def test_all_native_commands_changed_or_omitted_are_refused(self):
         for name, relation in self.relations.items():

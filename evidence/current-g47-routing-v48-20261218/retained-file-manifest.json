@@ -1,0 +1,346 @@
+{
+  "base_head": "5be21c02d969765a145caaab166ee73652d455fa",
+  "files": {
+    "historical-materialization/blob-result.json": {
+      "bytes": 593,
+      "sha256": "d43857c572ddbd45744e49479dbdfbc5dec16aeefa35b2803b9bb1c2f41f2358",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-history-materialization-01/blob-result.json"
+    },
+    "historical-materialization/fetch.stderr.raw": {
+      "bytes": 750,
+      "sha256": "4b6df1dac703e75fb205a80922c1c7411ea8de2783f2d154a3380e4405e1b4fe",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-history-materialization-01/fetch.stderr.raw"
+    },
+    "historical-materialization/fetch.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-history-materialization-01/fetch.stdout.raw"
+    },
+    "historical-materialization/materialized-blob-identities.json": {
+      "bytes": 30002,
+      "sha256": "f1f53b9eb0ed974e890ca5cb1b396e20679b69f8764ef8952d9dc0f51a3c5c79",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-history-materialization-01/materialized-blob-identities.json"
+    },
+    "historical-materialization/result.json": {
+      "bytes": 681,
+      "sha256": "182ce303101c5cd9e587bb88f0f9cdeaf5b5ff63f5633c8629bbc11dcc46d8f1",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-history-materialization-01/result.json"
+    },
+    "initial-smoke-source-refusal.json": {
+      "bytes": 1396,
+      "sha256": "5ae3159c01092e99b434fb9f68598a55b4ae1bc4601ce1783f2bc29d7e017770",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-01/result.json"
+    },
+    "native-components-and-archives/command.json": {
+      "bytes": 464,
+      "sha256": "3a47f32e64604b57e251cbf679c62d980053299ed73e89800d7586fd21b7643d",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-02/command.json"
+    },
+    "native-components-and-archives/final-preflight.json": {
+      "bytes": 519,
+      "sha256": "e7905b552396a8754d27e349ec2df5007c99b24ce1d9f1195e4ab8a0ef1a03d3",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-02/final-preflight.json"
+    },
+    "native-components-and-archives/final-preflight.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-02/final-preflight.stderr.raw"
+    },
+    "native-components-and-archives/final-preflight.stdout.raw": {
+      "bytes": 155,
+      "sha256": "97175ab916901b72e2305caf51a6e18cc20712df2e0bf6de8b1f3a6e2b38539b",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-02/final-preflight.stdout.raw"
+    },
+    "native-components-and-archives/result.json": {
+      "bytes": 2633,
+      "sha256": "b9e7e9d87502686fc107b03989cde4ae4f3e4fbbb62c27e46152f95c2a799173",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-02/result.json"
+    },
+    "retained-elf-readback/result.json": {
+      "bytes": 17340,
+      "sha256": "0a52d3b88f73e81811fafb7142c8ca8649e906d21649bc425dd9f726b47cf9f4",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-elf-smoke-01/result.json"
+    },
+    "retained-elf-readback/sources-after.json": {
+      "bytes": 2915,
+      "sha256": "91b72850a8ff5aab582134d17813d32cc016ff765821f67094859575bd506160",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-elf-smoke-01/sources-after.json"
+    },
+    "retained-elf-readback/sources-before.json": {
+      "bytes": 2915,
+      "sha256": "91b72850a8ff5aab582134d17813d32cc016ff765821f67094859575bd506160",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-elf-smoke-01/sources-before.json"
+    },
+    "v48-helper-controls-01/result.json": {
+      "bytes": 505,
+      "sha256": "46545d74b142d35b2399cc7268940662fa3b4471a605f65c24e46085f25f5d40",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-controls-01/result.json"
+    },
+    "v48-helper-controls-01/sources-after.json": {
+      "bytes": 808,
+      "sha256": "a62b93a92ce1f0a7fa12626378c2da6c54790301fd2eef97e50ba2884fa74b08",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-controls-01/sources-after.json"
+    },
+    "v48-helper-controls-01/sources-before.json": {
+      "bytes": 808,
+      "sha256": "a62b93a92ce1f0a7fa12626378c2da6c54790301fd2eef97e50ba2884fa74b08",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-controls-01/sources-before.json"
+    },
+    "v48-helper-controls-01/stderr.raw": {
+      "bytes": 4249,
+      "sha256": "7d1235b5278242b3576c04ffe8575cf4cb5c6b7f2ecac82f34cddb925abe8a2f",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-controls-01/stderr.raw"
+    },
+    "v48-helper-controls-01/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-helper-controls-01/stdout.raw"
+    },
+    "v48-new-route-whitespace-01.json": {
+      "bytes": 3656,
+      "sha256": "ddfe4e7290455cc0e5be6462ed36f4844945834926a4b324247dac2500aabbc0",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-new-route-whitespace-01.json"
+    },
+    "v48-new-route-whitespace-02.json": {
+      "bytes": 3748,
+      "sha256": "db302a35d801922469fa6afd37efb92c0ac374943c28eed0e84fe67b20d1d2cb",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-new-route-whitespace-02.json"
+    },
+    "v48-root-controls-01/result.json": {
+      "bytes": 2246,
+      "sha256": "f72eb438d8e7ae435060fb7dc18d259a719898026aea2fcc36f9c04dbb173fd8",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/result.json"
+    },
+    "v48-root-controls-01/test_hia_current_execution_scope_v48/result.json": {
+      "bytes": 403,
+      "sha256": "e7e315f4dded8f07aaa4a49188e2e322b3082dcc52a82cb5e8f83a7dc4362843",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_current_execution_scope_v48/result.json"
+    },
+    "v48-root-controls-01/test_hia_current_execution_scope_v48/stderr.raw": {
+      "bytes": 5105,
+      "sha256": "49033a17aaec7254aa42adfb46b1bdf67570549c30984fd686f4a4f201a87725",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_current_execution_scope_v48/stderr.raw"
+    },
+    "v48-root-controls-01/test_hia_current_execution_scope_v48/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_current_execution_scope_v48/stdout.raw"
+    },
+    "v48-root-controls-01/test_hia_generation_current_consumers_v48/result.json": {
+      "bytes": 407,
+      "sha256": "331beaac80e06ed3a03936c14b047ada0baac3901a3062dfeefd7787a9bf8844",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_generation_current_consumers_v48/result.json"
+    },
+    "v48-root-controls-01/test_hia_generation_current_consumers_v48/stderr.raw": {
+      "bytes": 7063,
+      "sha256": "6021946e3ddb843b66c33b94a5a6df3366e74623da0e7be5e192295b1eb25abd",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_generation_current_consumers_v48/stderr.raw"
+    },
+    "v48-root-controls-01/test_hia_generation_current_consumers_v48/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_generation_current_consumers_v48/stdout.raw"
+    },
+    "v48-root-controls-01/test_hia_generation_current_join_v48/result.json": {
+      "bytes": 403,
+      "sha256": "eebbba5a4dfee84b32425bb422c60f389577da70b142a22da2c92d9ea724a9bc",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_generation_current_join_v48/result.json"
+    },
+    "v48-root-controls-01/test_hia_generation_current_join_v48/stderr.raw": {
+      "bytes": 6510,
+      "sha256": "126c29e0c8297918a4203ddeb44a98b9733031ebc075a92f709974b50d801ace",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_generation_current_join_v48/stderr.raw"
+    },
+    "v48-root-controls-01/test_hia_generation_current_join_v48/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_generation_current_join_v48/stdout.raw"
+    },
+    "v48-root-controls-01/test_hia_generation_current_observation_v48/result.json": {
+      "bytes": 410,
+      "sha256": "45ef881d3e9febb25e7e9b0f5df3f9a389020d789b4457efd2a24e1afd39457a",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_generation_current_observation_v48/result.json"
+    },
+    "v48-root-controls-01/test_hia_generation_current_observation_v48/stderr.raw": {
+      "bytes": 3209,
+      "sha256": "9ee342255450c0cba902172d5a610f94cea0c3ab9bf6f9cb2599972b321ba6e9",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_generation_current_observation_v48/stderr.raw"
+    },
+    "v48-root-controls-01/test_hia_generation_current_observation_v48/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-root-controls-01/test_hia_generation_current_observation_v48/stdout.raw"
+    },
+    "v48-routing-01/test_generation_witness_owned_transport_current_v3/result.json": {
+      "bytes": 578,
+      "sha256": "9d9671d070860d3ac343d2880b1eafa35aa66e153a9b44252257773c712f2802",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-01/test_generation_witness_owned_transport_current_v3/result.json"
+    },
+    "v48-routing-01/test_generation_witness_owned_transport_current_v3/stderr.raw": {
+      "bytes": 6624,
+      "sha256": "b188103f76e41951d8dfd13640d6907f0abdeb6b358771a0038fa721bcdce6f1",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-01/test_generation_witness_owned_transport_current_v3/stderr.raw"
+    },
+    "v48-routing-01/test_generation_witness_owned_transport_current_v3/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-01/test_generation_witness_owned_transport_current_v3/stdout.raw"
+    },
+    "v48-routing-01/test_hia_workflow_source_scope_v42/result.json": {
+      "bytes": 562,
+      "sha256": "382731102ad09a1ae712f9fb6805b29bc4c01696f4cfe8bdb7cf891935207a2d",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-01/test_hia_workflow_source_scope_v42/result.json"
+    },
+    "v48-routing-01/test_hia_workflow_source_scope_v42/stderr.raw": {
+      "bytes": 9696,
+      "sha256": "2998db9eb1df16e4bcdaee1da7560149328689f3f8ff540d9546fd985482a7e4",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-01/test_hia_workflow_source_scope_v42/stderr.raw"
+    },
+    "v48-routing-01/test_hia_workflow_source_scope_v42/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-01/test_hia_workflow_source_scope_v42/stdout.raw"
+    },
+    "v48-routing-02/test_generation_witness_owned_transport_current_v3/result.json": {
+      "bytes": 611,
+      "sha256": "ad4815cd00dca8e2c00f6e3da8a180eedae77ff4c37aedcd2acbf16b4a0f4744",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_generation_witness_owned_transport_current_v3/result.json"
+    },
+    "v48-routing-02/test_generation_witness_owned_transport_current_v3/stderr.raw": {
+      "bytes": 2883,
+      "sha256": "009a13406016c25c4b011e56ed40d2eb32c8d0d10a9da7856a7dd102ff23dafd",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_generation_witness_owned_transport_current_v3/stderr.raw"
+    },
+    "v48-routing-02/test_generation_witness_owned_transport_current_v3/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_generation_witness_owned_transport_current_v3/stdout.raw"
+    },
+    "v48-routing-02/test_hia_current_profiles_v42/result.json": {
+      "bytes": 590,
+      "sha256": "9ce4a5e35ee9fc6c4789b6724ecd508751fa90791c8b82cd3fc7573e313344b1",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_hia_current_profiles_v42/result.json"
+    },
+    "v48-routing-02/test_hia_current_profiles_v42/stderr.raw": {
+      "bytes": 3747,
+      "sha256": "78720b1e5f8030c0b6d3b4ae09fc3c00b4a14833faeb17886c4dafd7cbf99e5a",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_hia_current_profiles_v42/stderr.raw"
+    },
+    "v48-routing-02/test_hia_current_profiles_v42/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_hia_current_profiles_v42/stdout.raw"
+    },
+    "v48-routing-02/test_hia_workflow_source_scope_v42/result.json": {
+      "bytes": 595,
+      "sha256": "04669729b967cc0ec0f3948162c59108b934b8c65a9f51a8dd69e52a8170d99d",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_hia_workflow_source_scope_v42/result.json"
+    },
+    "v48-routing-02/test_hia_workflow_source_scope_v42/stderr.raw": {
+      "bytes": 6065,
+      "sha256": "c2daeecb4d1e37e971dc476798f9ade7b2d59bf5f599658d2eef6e2416db8259",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_hia_workflow_source_scope_v42/stderr.raw"
+    },
+    "v48-routing-02/test_hia_workflow_source_scope_v42/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_hia_workflow_source_scope_v42/stdout.raw"
+    },
+    "v48-routing-03/test_generation_witness_optimized_native_stack_current_v42/result.json": {
+      "bytes": 619,
+      "sha256": "2000d8784b31203ca3e52d3a7159641120dc378b620b0593934cb5550dddae9e",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_generation_witness_optimized_native_stack_current_v42/result.json"
+    },
+    "v48-routing-03/test_generation_witness_optimized_native_stack_current_v42/stderr.raw": {
+      "bytes": 622,
+      "sha256": "73c3f2be0fc8361e4987a180bacaf1d89380fcfdd12537f665f79264bfe245d3",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_generation_witness_optimized_native_stack_current_v42/stderr.raw"
+    },
+    "v48-routing-03/test_generation_witness_optimized_native_stack_current_v42/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_generation_witness_optimized_native_stack_current_v42/stdout.raw"
+    },
+    "v48-routing-03/test_hia_exact_ci_graph_v42/result.json": {
+      "bytes": 590,
+      "sha256": "34e39bbfa07f070160194e72a8ec3e0e610beb9d51e8cf02f31a98daadbc05b1",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_exact_ci_graph_v42/result.json"
+    },
+    "v48-routing-03/test_hia_exact_ci_graph_v42/stderr.raw": {
+      "bytes": 10416,
+      "sha256": "6be59b78e34f67edc584dc0dadae237351e7f18e6d54234e4718fd8eedeb4063",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_exact_ci_graph_v42/stderr.raw"
+    },
+    "v48-routing-03/test_hia_exact_ci_graph_v42/stdout.raw": {
+      "bytes": 671,
+      "sha256": "92dd14574d8dd513d6c92452349b3876783417251a95b18982000248ca287641",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_exact_ci_graph_v42/stdout.raw"
+    },
+    "v48-routing-03/test_hia_original_observer_inputs_current_v42/result.json": {
+      "bytes": 606,
+      "sha256": "742b468ac0ed2605b1e30d5f1a461460326bb27421f5db09f020d2e735f3e5b0",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_original_observer_inputs_current_v42/result.json"
+    },
+    "v48-routing-03/test_hia_original_observer_inputs_current_v42/stderr.raw": {
+      "bytes": 3989,
+      "sha256": "524027a580b5cf1435d15b6b8360107ea5f300182e9101a470cf8864391c1afa",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_original_observer_inputs_current_v42/stderr.raw"
+    },
+    "v48-routing-03/test_hia_original_observer_inputs_current_v42/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_original_observer_inputs_current_v42/stdout.raw"
+    },
+    "v48-routing-03/test_hia_release_unsigned_current_v6/result.json": {
+      "bytes": 597,
+      "sha256": "d00416ec63c2a84573e0a75a1bc7b7a5db6e28f9bfe4c241137e2f301cbaf529",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_release_unsigned_current_v6/result.json"
+    },
+    "v48-routing-03/test_hia_release_unsigned_current_v6/stderr.raw": {
+      "bytes": 3056,
+      "sha256": "0bce942bea1e362aa576e0a7e11aa0dbaea7d945c2dd1cad4c751e99b889a598",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_release_unsigned_current_v6/stderr.raw"
+    },
+    "v48-routing-03/test_hia_release_unsigned_current_v6/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_release_unsigned_current_v6/stdout.raw"
+    },
+    "v48-routing-03/test_hia_worker_current_graph_v42/result.json": {
+      "bytes": 594,
+      "sha256": "962851ebcb779de2239d6998774258f2337aea6bbd192dd3185d845978f979c4",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_worker_current_graph_v42/result.json"
+    },
+    "v48-routing-03/test_hia_worker_current_graph_v42/stderr.raw": {
+      "bytes": 4945,
+      "sha256": "c6070268a6df9ee77d5f753fd2bd5096d88ef631379ef578b6b801de30d4d852",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_worker_current_graph_v42/stderr.raw"
+    },
+    "v48-routing-03/test_hia_worker_current_graph_v42/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_worker_current_graph_v42/stdout.raw"
+    },
+    "v48-routing-03/test_worker_current_graph_v12/result.json": {
+      "bytes": 591,
+      "sha256": "6bb444d47ee2fe0e6cd5ba8188bb7e956521ad94ab9ffc27f573a7f779b9ca3a",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_worker_current_graph_v12/result.json"
+    },
+    "v48-routing-03/test_worker_current_graph_v12/stderr.raw": {
+      "bytes": 6306,
+      "sha256": "2a478ed97d90e3f95152bb2d99626cd38b6dc5e4321e359082fd2bba25c642ea",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_worker_current_graph_v12/stderr.raw"
+    },
+    "v48-routing-03/test_worker_current_graph_v12/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_worker_current_graph_v12/stdout.raw"
+    },
+    "v48-routing-summary-01.json": {
+      "bytes": 7408,
+      "sha256": "e67b98d7dd3a4e7e92af7ea617ce48155ddf4437648a0ccc2fb6a329d0df268b",
+      "source": "/workspace/scratch/f59f538fc358/validation/v48-routing-summary-01.json"
+    }
+  },
+  "schema": "trnm.current-routing-observation-files.v48"
+}

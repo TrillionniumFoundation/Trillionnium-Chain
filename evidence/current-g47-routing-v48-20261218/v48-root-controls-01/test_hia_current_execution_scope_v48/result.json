@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_current_execution_scope_v48.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 35.660048484802246,
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 5105,
+    "sha256": "49033a17aaec7254aa42adfb46b1bdf67570549c30984fd686f4a4f201a87725"
+  }
+}

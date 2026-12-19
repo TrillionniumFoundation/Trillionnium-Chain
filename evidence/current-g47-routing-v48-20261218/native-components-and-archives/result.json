@@ -1,0 +1,81 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-02.py"
+  ],
+  "backends": {
+    "direct": {
+      "bound_recovery_artifacts": 16,
+      "recovery_objects": {
+        "checkpoint": {
+          "bytes": 40592,
+          "sha256": "d2004f459b22fecb027e7b67f635738111a4d123050724552ad15e1765e83cd1"
+        },
+        "context": {
+          "bytes": 36784,
+          "sha256": "deae7d629b2de53556728686b93fd0f9eb0ea11846343d0f1a139643bee6b3ba"
+        }
+      },
+      "roles": {
+        "checkpoint": 2,
+        "readback": 2,
+        "recovery_checkpoint": 2,
+        "recovery_context": 2
+      }
+    },
+    "selfhost": {
+      "bound_recovery_artifacts": 16,
+      "recovery_objects": {
+        "checkpoint": {
+          "bytes": 35064,
+          "sha256": "3b0ea81fce4c8a07fba0b2a85d73dfe33a548ed531fca336177c698ce846e9a7"
+        },
+        "context": {
+          "bytes": 31280,
+          "sha256": "a905f440b260708d0ca0faa6299a1fc61c755f33afb39155856035e8f22db32a"
+        }
+      },
+      "roles": {
+        "checkpoint": 2,
+        "readback": 2,
+        "recovery_checkpoint": 2,
+        "recovery_context": 2
+      }
+    }
+  },
+  "cargo_outputs": {
+    "direct": [
+      {
+        "cargo_output": "/workspace/scratch/f59f538fc358/cargo-target/debug/build/trnm-generation-prepare-boundary-e342174edf85e6d9/out"
+      },
+      {
+        "cargo_output": "/workspace/scratch/f59f538fc358/cargo-target/debug/build/trnm-generation-prepare-boundary-f4707a8084b52768/out"
+      }
+    ],
+    "selfhost": [
+      {
+        "cargo_output": "/workspace/scratch/f59f538fc358/cargo-selfhost/debug/build/trnm-generation-prepare-boundary-e342174edf85e6d9/out"
+      },
+      {
+        "cargo_output": "/workspace/scratch/f59f538fc358/cargo-selfhost/debug/build/trnm-generation-prepare-boundary-f4707a8084b52768/out"
+      }
+    ]
+  },
+  "complete_profile_qualified": false,
+  "cwd": "/workspace/scratch/f59f538fc358/Trillionnium-Chain",
+  "fresh_components": {
+    "checkpoint": "ACTUAL_NATIVE_CHECKPOINT_AND_MACHINE_READBACK_PASS",
+    "readback": "ACTUAL_NATIVE_READBACK_AND_MACHINE_READBACK_PASS",
+    "recovery_digests": "ACTUAL_NATIVE_DIGESTS_REFERENCE_AND_MACHINE_READBACK_PASS"
+  },
+  "original_cargo_artifacts": 364,
+  "original_cargo_artifacts_unchanged": true,
+  "required_source_count": 112,
+  "required_source_interval_unchanged": true,
+  "rust_executed_by_this_smoke": false,
+  "rust_rebuilt": false,
+  "source_capture_count": 5698,
+  "status": "PASS",
+  "unrelated_concurrent_source_changes": []
+}

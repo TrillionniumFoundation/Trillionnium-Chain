@@ -190,6 +190,11 @@ class CompleteHistoricalAndCurrentScope(unittest.TestCase):
         # identical after reversing only their driver/control entry names.
         for name in ("current-release-unsigned-current-graph-v4", "complete-release-unsigned-v2"):
             jobs[name] = jobs[name].replace("release_unsigned_current_v6.py", "release_unsigned_current_v5.py")
+        # V48 adds the current G47 source domain while retaining the full V45
+        # adapters. Reverse exactly one new route before the original reversal.
+        for name in ("native-generation-checked-bulk-v37", "native-generation-verify-v39"):
+            self.assertEqual(jobs[name].count("scripts/ci/run_current_profile_v48_"), 1)
+            jobs[name] = jobs[name].replace("scripts/ci/run_current_profile_v48_", "scripts/ci/run_current_profile_v45_", 1)
         # Both new V45 adapters keep the complete prior current V44 source.
         # Reverse only their explicitly selected script paths for this digest.
         for name in ("native-generation-checked-bulk-v37", "native-generation-verify-v39"):
