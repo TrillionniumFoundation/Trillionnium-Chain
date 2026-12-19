@@ -1,0 +1,62 @@
+{
+  "all_original_and_public_member_hashes_checked": true,
+  "complete_one_to_one_original_roster": true,
+  "declared_transformed_peripheral_members": [
+    "collection_source.py",
+    "derivation_and_execution_contract_v1_zh.md",
+    "execution-v1.json",
+    "independent-static-review-r1.json",
+    "preexecution-intent-v1.json",
+    "run-attempt1.stdout.txt"
+  ],
+  "exact_original_members": 17,
+  "historical_hashes_describe_original_bytes": true,
+  "limits": [
+    "No network throughput or physical IO measurement.",
+    "No production codec, authenticated repair service, deadline, long-term availability or Hepta FinalUse acceptance."
+  ],
+  "new_codec_or_model_execution": false,
+  "only_declared_exact_token_substitutions": true,
+  "original_archive": {
+    "bytes": 145080,
+    "members": 23,
+    "sha256": "954dd7bd00b64c10b12b94463ce251378b79593f151b98f227a79c1d9781b306"
+  },
+  "original_archive_unchanged": true,
+  "original_data_comparisons": {
+    "double_erasure_records": 2160,
+    "fixture_count": 144,
+    "helper_access_rows": 4440,
+    "independent_encoding_records": 144,
+    "single_repairs": 864,
+    "two_stripe_double_erasure_records": 30,
+    "two_stripe_single_records": 12
+  },
+  "original_data_independent_review_sha256": "f3fe52c82d7e400c42d2e32d5c7d3fad93537e0668f9fd16e9ae6a32be1f12a4",
+  "original_result": "passed under the frozen isolated reference budget",
+  "privacy_scan": "No original account directory prefixes, declared private operation identifiers or signed download URLs found in the public members and selected outer files.",
+  "public_archive": {
+    "bytes": 146499,
+    "members": 24,
+    "sha256": "adfb5c9abd579cfa52971d628d1027e10eb5055a1f2498f201df9a6f01e1fdb0"
+  },
+  "publication_list_sha256": "3f2ddae312a0a7c8c272801c2ec34b77aa006828c2ed08c2477eaaeeea062cdc",
+  "qualification": {
+    "byzantine_availability": false,
+    "data_availability_qualification": false,
+    "hepta_final_use": false,
+    "model_loading": false,
+    "network_benchmark": false,
+    "production_codec": false,
+    "production_compatibility": false,
+    "repair_deadline_guarantee": false
+  },
+  "readme_sha256": "93e25098651a531dddf0548bd443f54271fee4d44a289e0eee764d059ad03082",
+  "repository_modified": false,
+  "representation_manifest_sha256": "43a8019b77face7af309d9260c7791553a612d43fd672c2b6c2a668ab80562f6",
+  "schema": "msr32-public-independent-review-v1",
+  "source_sha256": "d8a7f98734b9bf8f7312dfe0c196c62c19d442e067159a5c02b40ca9bcef7927",
+  "transformed_collection_script_executed": false,
+  "unchanged_experiment_source_copies": 2,
+  "unchanged_native_result_members": 13
+}

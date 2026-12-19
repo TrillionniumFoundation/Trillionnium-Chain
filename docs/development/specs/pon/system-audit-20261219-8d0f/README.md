@@ -1,6 +1,6 @@
 # System audit and bounded acceptance record — 2026-12-19
 
-**Revision:** evidence update after published `cf180a672eddfdef49753888b968d1d3e65c1313`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
+**Revision:** evidence update after published `fd6a7994c5c0c5d04ccdabdb078563fc8afc4f9e`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
 
 **Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The repaired V6 test and diagnostic-routing changes described below were committed later in the integration lineage through `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. Their execution records retain their exact source identities; they must not be attributed retrospectively to the baseline commit.
 
@@ -227,3 +227,36 @@ public hashes are separately recorded; the presented lock and harnesses were
 not executed, and no default profile or production loader is changed. Later
 pilot attempts must add their own exact sources and outcomes without rewriting
 these earlier failures.
+
+The separate [isolated full-pilot record](transformers5-full-pilot-r1/README.md)
+retains a later run in which all twelve original CLI phases completed, exit 0,
+under their unchanged per-phase limits. Its 505.275261077-second wall time
+belongs to that complete isolated trial. All three trained roles emitted the
+same `yes` response on all eight calibration/evaluation requests; gain against
+the strongest comparator was zero. Completion is therefore an execution
+observation, with no independent quality, useful-improvement, ordinary-consumer
+or production qualification. The earlier 41/42 tokenizer-state failure remains
+in the prior record. The public representation maps all 101 retained original
+members: 85 byte-identical, 15 with declared directory-prefix substitutions,
+and one complete logical ledger representation with one host value replaced.
+It preserves all 27 event rows, the policy row and the original event
+root/previous fields; it does not claim the presented ledger can be replayed
+or that its changed payload passes the original hash-chain check. The
+[separate presentation review](transformers5-full-pilot-r1-independent-review.json)
+records those byte and row comparisons without rerunning the model.
+
+The [optimal-access array-code reference](../../../../../evidence/cell-msr32-optimal-access-20261219-8d0f/README.md)
+adds a separately named research profile for the published Ye–Barg
+Construction 4, specialized to `n=6, k=4, ell=32` over GF(256). The first
+bounded correctness run passed 144 fixed inputs, 864 single-column repairs and
+2,160 double-erasure recoveries, plus 144 independent encoding comparisons.
+Two explicit pairs of independent stripes supplied twelve normalized 64-byte
+single-column repair records and thirty double-erasure records. All five
+helpers supply sixteen original symbols per 32-byte stripe; the two-stripe
+64-byte target uses 160 payload bytes and 160 selected-symbol reads, compared
+with 256 bytes from four complete columns. This is a semantic symbol-access
+count, not measured disk/page I/O or authenticated network goodput. Five
+correct helpers, new codec/layout identities, authenticated range retrieval,
+bounded repair service and ordinary Cell integration remain explicit
+conditions. No production RS implementation, codec namespace, deadline,
+qualification flag or existing original experiment was changed.
