@@ -1,0 +1,69 @@
+{
+  "all_build_commands_exit_zero": true,
+  "before_after_source_hashes_identical": true,
+  "build_command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--release",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-data-availability",
+    "--example",
+    "resident_hot_observer_v2"
+  ],
+  "build_seconds": 4.889501324854791,
+  "builder": {
+    "bytes": 9748,
+    "sha256": "33380f4adea986b1465abe4e9321952d01aa72a92311a63cba32cfe1c07e5cc9"
+  },
+  "colab_measurement_run": false,
+  "command_count": 14,
+  "default_cargo_graph": {
+    "packages": 186,
+    "resolve_nodes": 186,
+    "workspace_members": 29
+  },
+  "elf": {
+    "bytes": 3743848,
+    "machine": 62,
+    "sha256": "51d73350b2516e218797823d5bdeab88764d1d11aeafc3c84ad5492d138e332a"
+  },
+  "monitored_sources": 2915,
+  "native_measurement_run": false,
+  "observer": {
+    "bytes": 21135,
+    "sha256": "dbb4f42ef6570ad8c27ca1944f4899cfdace7112df6a20e5f86b86529f5ae272"
+  },
+  "ordinary_consumer_integrated": false,
+  "original_failure_archive": {
+    "all_members_retained": true,
+    "bytes": 428516,
+    "failure": "Cargo 101: final nested JSON macro recursion limit",
+    "observer_executed": false,
+    "original_members": 40,
+    "path": "build-attempt1-original.tar.xz",
+    "sha256": "e74f338590d282d8e06bab09deb85fd608956012d6a8394922ba270d400ea448"
+  },
+  "production_activation": false,
+  "production_commit": "358568c4b1c409bb6aea861235f0a465dca8cc5d",
+  "production_tree": "a24bc47085ff48e91d5d3ba107245a9053210aab",
+  "schema": "trnm-resident-hot-build-bundle-representation-v2",
+  "source_lock_sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87",
+  "stage": "compiled input; resident-hot observer has not been executed",
+  "success_archive": {
+    "all_members_retained": true,
+    "bytes": 3595772,
+    "compression": "xz",
+    "manifest_entries": 55,
+    "manifest_sha256": "601ed2fae49ce1edd4a58429da589a5741e8a5b9dced77088be9430181d03312",
+    "original_members": 56,
+    "path": "desktop-build-provenance.tar.xz",
+    "sha256": "3c2f73cd0359da218d23dddb6e98175d1dc769d20ba1292f2cb702dff8fa1ea2",
+    "tar_bytes": 18124800,
+    "tar_sha256": "1a9cdc9b64cf4cf22ba4401572c68ebafb2582a7226e835b7aa0c3de51624ba1"
+  },
+  "whole_business_liveness_qualified": false,
+  "whole_chain_throughput_measured": false
+}

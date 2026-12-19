@@ -1,6 +1,6 @@
 # System audit and bounded acceptance record — 2026-12-19
 
-**Revision:** evidence update after published `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
+**Revision:** evidence update after published `771220c77b2849b72034d475be6896834c1e17fc`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
 
 **Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The repaired V6 test and diagnostic-routing changes described below were committed later in the integration lineage through `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. Their execution records retain their exact source identities; they must not be attributed retrospectively to the baseline commit.
 
@@ -191,3 +191,11 @@ It measures same-process loopback suppliers, empty/warm consumer CAS and fresh
 admission on the public tensor fixture. Whole-process CPU/RSS are not assigned
 to phases, and frame-budget reservations are not completed-message counts.
 Ordinary-model, independent-network and production qualification remain unclaimed.
+
+The [resident-hot build input](../../../../../evidence/resident-hot-colab-20261219-8d0f/README.md)
+retains the complete 56-member v2 Desktop build packet and the complete original
+40-member v1 failed build. The new observer uses the existing same-task checked
+local accessor on one admitted snapshot, with a first call and four later calls
+per case. Only compilation and source/provenance checks have completed in these
+build records; no resident-hot execution, performance improvement, ordinary
+consumer integration or production qualification is claimed by this input.
