@@ -1,0 +1,185 @@
+{
+  "candidate_sources": [
+    {
+      "bytes": 17307,
+      "path": "scripts/llm_tokenizer_contract_v2.py",
+      "sha256": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d"
+    },
+    {
+      "bytes": 15906,
+      "path": "scripts/test_llm_tokenizer_contract_v2.py",
+      "sha256": "ce46785e9d783fee3869cb276c9dcb356779e28b4d489f786b69415ec3a173d6"
+    }
+  ],
+  "dependency_sources": [
+    {
+      "path": "transformers/models/gpt2/tokenization_gpt2.py",
+      "sha256": "a9dbc47fb0304b98cc9a0c4642b9292473f96652c89c1f1d78f420613535f1e5"
+    },
+    {
+      "path": "transformers/tokenization_utils_tokenizers.py",
+      "sha256": "154c32bd9bbe224504c4b4a3c10c02adccb4698752d022bfa0f6957e4e97a97d"
+    },
+    {
+      "path": "transformers/tokenization_utils_base.py",
+      "sha256": "e7eb23b77be31b251570936ca74b2a3f2c04f1a44a13aa079ac4957535916a4b"
+    },
+    {
+      "path": "transformers/models/auto/tokenization_auto.py",
+      "sha256": "0be342af672191e3a010f1f75f7dd09827ca4fb32b1d90bf017712cd5ff31819"
+    }
+  ],
+  "durable_terminal_observed": true,
+  "effective_limits": {
+    "AS": {
+      "before": [
+        -1,
+        -1
+      ],
+      "effective": [
+        8589934592,
+        8589934592
+      ],
+      "requested": 8589934592
+    },
+    "CORE": {
+      "before": [
+        0,
+        -1
+      ],
+      "effective": [
+        0,
+        0
+      ],
+      "requested": 0
+    },
+    "CPU": {
+      "before": [
+        -1,
+        -1
+      ],
+      "effective": [
+        60,
+        60
+      ],
+      "requested": 60
+    },
+    "FSIZE": {
+      "before": [
+        -1,
+        -1
+      ],
+      "effective": [
+        4194304,
+        4194304
+      ],
+      "requested": 4194304
+    },
+    "NOFILE": {
+      "before": [
+        1024,
+        1048576
+      ],
+      "effective": [
+        256,
+        256
+      ],
+      "requested": 256
+    }
+  },
+  "errors": 0,
+  "exit_code": 0,
+  "failures": 0,
+  "fixture": {
+    "complete_members": 7,
+    "model_revision_labels_not_pretrained_attestation": true,
+    "original_tiny_material_constructor_unchanged": true,
+    "pretrained_weights_loaded": false,
+    "tiny_model_constructed_for_fixture": true
+  },
+  "legacy_42_result": {
+    "failure": 1,
+    "passed": 41,
+    "reexecuted": false,
+    "unchanged": true
+  },
+  "original_installation_receipt_sha256": "e0de405ca3643c3cbba4cbf9cfff421cf08dd35c8ed867a4db9ca569c3510d35",
+  "original_lock_sha256": "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334",
+  "original_result": {
+    "bytes": 18619,
+    "sha256": "c718c4d81059b14f7397aa0e841db33fc3e491e32abc48c7ef3194ac6afdf486"
+  },
+  "qualification": {
+    "default_runtime_migrated": false,
+    "final_use_granted": false,
+    "full_model_consumer_executed": false,
+    "model_forward_or_training_executed": false,
+    "ordinary_hepta_consumer_closed": false,
+    "production_qualified": false,
+    "quality_improvement_established": false
+  },
+  "raw_public_records": {
+    "native.stderr": {
+      "byte_identical": true,
+      "bytes": 2562,
+      "sha256": "270ae54ce2aae5f46dfc3c6dfc330419171b37f1f6767245d2567d09a9ad5e79"
+    },
+    "observations.json": {
+      "byte_identical": true,
+      "bytes": 8924,
+      "sha256": "f8ccdc665980a121850beacdb3ec92732cc84da7d564bd09fbc61bdb4d522513"
+    }
+  },
+  "representation": "derived summary; original result has private local directory paths and is retained privately",
+  "result": "PASS_NEW_EXPLICIT_TOKENIZER_V2_CONTROLS_ONLY",
+  "runner_seconds": 17.641079888213426,
+  "runtime_versions": {
+    "accelerate": "1.15.0",
+    "huggingface-hub": "1.5.0",
+    "numpy": "1.26.4",
+    "peft": "0.19.1",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.1",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.17.0"
+  },
+  "schema": "trnm-tokenizer-v2-public-validation-summary-v1",
+  "skips": 0,
+  "source_baseline_files": [
+    {
+      "bytes": 10405,
+      "git_blob": "bbb954b3fb9341543af26fc6e65e68a20f6fc94f",
+      "matched_current_source_corpus": true,
+      "path": "scripts/llm_base_material.py",
+      "sha256": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b"
+    },
+    {
+      "bytes": 13121,
+      "git_blob": "10f4e8ccd4d7b377efa2c57442d7c822f90f1c6d",
+      "matched_current_source_corpus": true,
+      "path": "scripts/test_llm_base_material_torch.py",
+      "sha256": "7740f63d1346a21f915a53152f3b873bb3a6f6a3e2375d994c3b9290bef08d5d"
+    },
+    {
+      "bytes": 126071,
+      "git_blob": "f3f70c555508eecb7ad234a66eea149824622a42",
+      "matched_current_source_corpus": true,
+      "path": "scripts/llm_runtime_pilot.py",
+      "sha256": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7"
+    },
+    {
+      "bytes": 8041,
+      "git_blob": "f8169dddce53778d08fc4c5ee4d2872890d4c62f",
+      "matched_current_source_corpus": true,
+      "path": "scripts/llm_parent_material.py",
+      "sha256": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a"
+    }
+  ],
+  "source_environment_repository_before_after_equal": true,
+  "source_inputs_sha256": "4e450b5775b996a0ff5d4478b041c9ad103a9a9236c01aef5248a1095c816edd",
+  "source_parent": "5428da399ff31a274d7fe6c60caac7040ef314c2",
+  "tests_run": 14,
+  "timed_out": false,
+  "unittest_seconds": 16.022,
+  "wall_budget_seconds": 120
+}

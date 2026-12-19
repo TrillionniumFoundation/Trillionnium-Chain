@@ -1,0 +1,19 @@
+test_authored_bpe_normalizer_decoder_and_postprocessor_are_retained (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_authored_bpe_normalizer_decoder_and_postprocessor_are_retained) ... ok
+test_backend_and_wrapper_drift_rejected_before_checked_use (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_backend_and_wrapper_drift_rejected_before_checked_use) ... ok
+test_class_alias_selects_wrapper_without_rebuilding_backend (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_class_alias_selects_wrapper_without_rebuilding_backend) ... ok
+test_closed_capture_is_independent_of_later_path_changes (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_closed_capture_is_independent_of_later_path_changes) ... ok
+test_declared_token_id_and_existing_metadata_conflicts_are_rejected (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_declared_token_id_and_existing_metadata_conflicts_are_rejected) ... ok
+test_directory_checks_the_complete_material_roster (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_directory_checks_the_complete_material_roster) ... ok
+test_forged_captured_roster_or_bytes_are_rejected (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_forged_captured_roster_or_bytes_are_rejected) ... ok
+test_persistent_backend_padding_and_duplicate_json_are_rejected (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_persistent_backend_padding_and_duplicate_json_are_rejected) ... ok
+test_profile_and_context_are_explicit (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_profile_and_context_are_explicit) ... ok
+test_receipt_binds_all_files_state_and_a_fresh_namespace (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_receipt_binds_all_files_state_and_a_fresh_namespace) ... ok
+test_special_map_and_malformed_extra_token_list_are_rejected (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_special_map_and_malformed_extra_token_list_are_rejected) ... ok
+test_two_v2_entries_match_complete_state_and_actual_encodings (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_two_v2_entries_match_complete_state_and_actual_encodings) ... ok
+test_unadmitted_wrapper_class_is_rejected (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_unadmitted_wrapper_class_is_rejected) ... ok
+test_unsupported_options_do_not_select_ambient_paths_or_conversion (trnm_tokenizer_v2_controls.TokenizerContractV2Tests.test_unsupported_options_do_not_select_ambient_paths_or_conversion) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 16.022s
+
+OK

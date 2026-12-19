@@ -1,6 +1,6 @@
 # System audit and bounded acceptance record — 2026-12-19
 
-**Revision:** evidence update after published `af097388d14ecf4ca7539c5baf24b4282a5b80a4`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
+**Revision:** continuation after published `5428da399ff31a274d7fe6c60caac7040ef314c2`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
 
 **Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The repaired V6 test and diagnostic-routing changes described below were committed later in the integration lineage through `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. Their execution records retain their exact source identities; they must not be attributed retrospectively to the baseline commit.
 
@@ -289,3 +289,23 @@ admission, authorized roots, timely independent helpers, complete Cell/CAS
 repair, physical I/O, WAN, long-term availability and ordinary FinalUse remain
 separate obligations. No production protocol or qualification flag changes;
 the thirteen open obligations and eighteen unknown parameters remain open.
+
+## 10. Explicit tokenizer semantics continuation
+
+The [captured-backend tokenizer v2 contract](../LLM_TOKENIZER_CAPTURED_BACKEND_V2.md)
+adds two real opt-in factories for a complete pinned directory or immutable
+material capture. Both preserve the captured backend and apply the explicitly
+admitted wrapper policy. The first bounded run passed fourteen new functional
+methods with no skips, errors or failures, including an independent backend
+reference and nontrivial authored BPE processing. The old 41/42 tokenizer-state
+failure and original test bytes remain unchanged; this does not rewrite that
+result or replace the default runtime.
+
+The source-bound [validation record](../../../../../evidence/tokenizer-captured-backend-v2-20261219-8d0f/validation.json)
+distinguishes its derived public summary from the retained private original
+result. Its unittest log and observations are original public bytes. The tiny
+fixture constructs weights but does not run a model forward pass or training.
+Complete fixed-model loading and a constrained decode through an explicitly
+bound v2 consumer remain the next separate research gate. No issuer, FinalUse,
+ordinary Hepta completion, quality improvement or production qualification is
+created by these fourteen controls.
