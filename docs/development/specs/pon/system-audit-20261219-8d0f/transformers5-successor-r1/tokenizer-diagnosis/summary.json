@@ -1,0 +1,251 @@
+{
+  "captured_bytes": {
+    "backend": {
+      "bytes": 1245,
+      "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/tokenizer-diagnosis-r1/captured_bytes-backend.json",
+      "sha256": "2499723c1fd7845148b7b2648981c1bbbe777627ef288aa90c2b13dbbcecbddb"
+    },
+    "class": "transformers.models.gpt2.tokenization_gpt2.GPT2Tokenizer",
+    "fixture_encode": [
+      3,
+      4,
+      5,
+      3
+    ],
+    "init_kwargs": {
+      "add_prefix_space": "False",
+      "added_tokens_decoder": "{0: AddedToken(\"<|endoftext|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True), 1: AddedToken(\"<|im_start|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True), 2: AddedToken(\"<|im_end|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True)}",
+      "backend": "tokenizers",
+      "bos_token": "<|im_start|>",
+      "chat_template": "{{ messages[0][\"content\"] }}",
+      "clean_up_tokenization_spaces": "False",
+      "eos_token": "<|im_end|>",
+      "errors": "replace",
+      "extra_special_tokens": "['<|im_start|>', '<|im_end|>']",
+      "model_max_length": "128",
+      "pad_token": "<|im_end|>",
+      "unk_token": "<|endoftext|>"
+    },
+    "state": {
+      "bytes": 1585,
+      "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/tokenizer-diagnosis-r1/captured_bytes-state.json",
+      "sha256": "c48827f732a5d74647305496ac7a7bd2160c4298a4077434fbbe17c4bd4c1688"
+    }
+  },
+  "closed_capture_attempted_material_reopens": [],
+  "finished_utc": "2026-12-19T10:11:58.125044+00:00",
+  "full_result": {
+    "bytes": 95629,
+    "sha256": "07d1b73d2592909810810f34f642a8d845b95ed1901e72e7bea1df7aa5ccad7c"
+  },
+  "installed_sources": [
+    {
+      "bytes": 5370,
+      "installed_equals_official_wheel": true,
+      "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/tokenizer-diagnosis-r1/installed-source/transformers/models/gpt2/tokenization_gpt2.py",
+      "relative": "transformers/models/gpt2/tokenization_gpt2.py",
+      "sha256": "a9dbc47fb0304b98cc9a0c4642b9292473f96652c89c1f1d78f420613535f1e5"
+    },
+    {
+      "bytes": 72340,
+      "installed_equals_official_wheel": true,
+      "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/tokenizer-diagnosis-r1/installed-source/transformers/tokenization_utils_tokenizers.py",
+      "relative": "transformers/tokenization_utils_tokenizers.py",
+      "sha256": "154c32bd9bbe224504c4b4a3c10c02adccb4698752d022bfa0f6957e4e97a97d"
+    },
+    {
+      "bytes": 182553,
+      "installed_equals_official_wheel": true,
+      "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/tokenizer-diagnosis-r1/installed-source/transformers/tokenization_utils_base.py",
+      "relative": "transformers/tokenization_utils_base.py",
+      "sha256": "e7eb23b77be31b251570936ca74b2a3f2c04f1a44a13aa079ac4957535916a4b"
+    },
+    {
+      "bytes": 53966,
+      "installed_equals_official_wheel": true,
+      "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/tokenizer-diagnosis-r1/installed-source/transformers/models/auto/tokenization_auto.py",
+      "relative": "transformers/models/auto/tokenization_auto.py",
+      "sha256": "0be342af672191e3a010f1f75f7dd09827ca4fb32b1d90bf017712cd5ff31819"
+    }
+  ],
+  "official_wheel_sha256": "78ec1ce21579b38dfb83950a0658cd119f87212a2fcfdff478096ce9d6c03801",
+  "old_tests_changed": false,
+  "original_path": {
+    "backend": {
+      "bytes": 1504,
+      "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/tokenizer-diagnosis-r1/original_path-backend.json",
+      "sha256": "243de2ea1f7e1afb50aab737e4526e9074e352eafa83c285149017016b077dd3"
+    },
+    "class": "transformers.models.gpt2.tokenization_gpt2.GPT2Tokenizer",
+    "fixture_encode": [],
+    "init_kwargs": {
+      "add_prefix_space": "False",
+      "added_tokens_decoder": "{0: AddedToken(\"<|endoftext|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True), 1: AddedToken(\"<|im_start|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True), 2: AddedToken(\"<|im_end|>\", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True)}",
+      "backend": "tokenizers",
+      "bos_token": "<|im_start|>",
+      "chat_template": "{{ messages[0][\"content\"] }}",
+      "clean_up_tokenization_spaces": "False",
+      "eos_token": "<|im_end|>",
+      "errors": "replace",
+      "extra_special_tokens": "['<|im_start|>', '<|im_end|>']",
+      "is_local": "True",
+      "local_files_only": "True",
+      "merges_file": "None",
+      "model_max_length": "128",
+      "name_or_path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/tokenizer-diagnosis-r1/fixed-tiny-material",
+      "pad_token": "<|im_end|>",
+      "unk_token": "<|endoftext|>",
+      "vocab_file": "None"
+    },
+    "state": {
+      "bytes": 1844,
+      "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/tokenizer-diagnosis-r1/original_path-state.json",
+      "sha256": "593c414b6b22c7aa7f19e1773a4fe7f73db1fae17e969bdd854c5971c0f603bd"
+    }
+  },
+  "production_qualified": false,
+  "python_optimize": 0,
+  "repository_modified": false,
+  "runner_sha256": "4beb021f6bb2f117a790a130a0e0dbc6dca37dab5cad4055a898c6cbd7341106",
+  "schema": "trnm-tokenizer-default-construction-diagnosis-v1",
+  "source_after": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+    "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+    "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+    "formal/pon-nakamoto-v1/test_llm_adapter_contract.py": "a1e9ca018f5e37b4e2e94d6ea2861f25bcc0304be17e47df1776597c97320219",
+    "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+    "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+    "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+    "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+    "scripts/llm_runtime_pilot.py": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794",
+    "scripts/test_llm_base_material_torch.py": "7740f63d1346a21f915a53152f3b873bb3a6f6a3e2375d994c3b9290bef08d5d",
+    "scripts/test_llm_initial_trainable_setup_v2.py": "e3f5fa3a34f8fb1dd24fdfc824b86ee1e903b5c2f6529380c6394e2cf41cf6bf",
+    "scripts/test_llm_runtime_artifact_loading.py": "a64f6a6f6f1d5a751abaa0fd2a92fe6c66e661e925c55ac3ad9201865f4f8312",
+    "scripts/test_llm_runtime_artifact_loading_torch.py": "4b20b87b4b14d42a8814761dd9a04a0b2acc4c057b3375d78c7e383af529e3d7",
+    "scripts/test_llm_runtime_decode.py": "c81071202df3d10633c40269e9cdb8ccf8f5d7c4f3e0e96e8acdd48c1a912674"
+  },
+  "source_before": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+    "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+    "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+    "formal/pon-nakamoto-v1/test_llm_adapter_contract.py": "a1e9ca018f5e37b4e2e94d6ea2861f25bcc0304be17e47df1776597c97320219",
+    "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+    "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+    "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+    "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+    "scripts/llm_runtime_pilot.py": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794",
+    "scripts/test_llm_base_material_torch.py": "7740f63d1346a21f915a53152f3b873bb3a6f6a3e2375d994c3b9290bef08d5d",
+    "scripts/test_llm_initial_trainable_setup_v2.py": "e3f5fa3a34f8fb1dd24fdfc824b86ee1e903b5c2f6529380c6394e2cf41cf6bf",
+    "scripts/test_llm_runtime_artifact_loading.py": "a64f6a6f6f1d5a751abaa0fd2a92fe6c66e661e925c55ac3ad9201865f4f8312",
+    "scripts/test_llm_runtime_artifact_loading_torch.py": "4b20b87b4b14d42a8814761dd9a04a0b2acc4c057b3375d78c7e383af529e3d7",
+    "scripts/test_llm_runtime_decode.py": "c81071202df3d10633c40269e9cdb8ccf8f5d7c4f3e0e96e8acdd48c1a912674"
+  },
+  "started_utc": "2026-12-19T10:11:44.182006+00:00",
+  "state": "OBSERVED_ORIGINAL_TOKENIZER_STATE_DIFFERENCE",
+  "state_diff": [
+    {
+      "captured_value": null,
+      "path": "/backend/decoder",
+      "path_value": {
+        "add_prefix_space": true,
+        "trim_offsets": true,
+        "type": "ByteLevel",
+        "use_regex": true
+      }
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/model/byte_fallback",
+      "path_present": true,
+      "path_value": false
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/model/continuing_subword_prefix",
+      "path_present": true,
+      "path_value": ""
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/model/dropout",
+      "path_present": true,
+      "path_value": null
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/model/end_of_word_suffix",
+      "path_present": true,
+      "path_value": ""
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/model/fuse_unk",
+      "path_present": true,
+      "path_value": false
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/model/ignore_merges",
+      "path_present": true,
+      "path_value": false
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/model/merges",
+      "path_present": true,
+      "path_value": []
+    },
+    {
+      "captured_value": "WordLevel",
+      "path": "/backend/model/type",
+      "path_value": "BPE"
+    },
+    {
+      "captured_value": "<|endoftext|>",
+      "path": "/backend/model/unk_token",
+      "path_value": null
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/pre_tokenizer/add_prefix_space",
+      "path_present": true,
+      "path_value": false
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/pre_tokenizer/trim_offsets",
+      "path_present": true,
+      "path_value": true
+    },
+    {
+      "captured_value": "WhitespaceSplit",
+      "path": "/backend/pre_tokenizer/type",
+      "path_value": "ByteLevel"
+    },
+    {
+      "captured_present": false,
+      "captured_value": null,
+      "path": "/backend/pre_tokenizer/use_regex",
+      "path_present": true,
+      "path_value": true
+    }
+  ],
+  "transformers_version": "5.17.0"
+}

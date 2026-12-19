@@ -1,0 +1,67 @@
+{
+  "base_material": {
+    "bytes": 166512,
+    "sha256": "341df7635cd4b8aa3f26d3cbe91f6b15bd23abf7665366b0be19678f3be3d3bd",
+    "tensor_count": 20
+  },
+  "checks": {
+    "actual_llama_forward": true,
+    "actual_peft_injection": true,
+    "adapter_safe_save_reload_exact_factors": true,
+    "backbone_unchanged": true,
+    "closed_none_path_bf16_to_fp32_loader": true,
+    "one_real_gradient_optimizer_step": true,
+    "reload_bitwise_equal_logits": true
+  },
+  "finished_utc": "2026-12-19T09:42:39.798914+00:00",
+  "lock": {
+    "path": "/audit/trnm-system-audit/transformers5-successor-r2/resolver-r3-offline/successor-cpu-x86_64-requirements.txt",
+    "sha256": "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334"
+  },
+  "loss": 4.82193660736084,
+  "model": "random-initialized-tiny-Llama",
+  "outputs": [
+    {
+      "bytes": 5132,
+      "path": "adapter/README.md",
+      "sha256": "84de0dac8324fcb2f2213a9f1747958e98926c4caed289d057b75fc24ab8b5db"
+    },
+    {
+      "bytes": 1106,
+      "path": "adapter/adapter_config.json",
+      "sha256": "a299a9e737812ca7c31cf0058c1ae20b60abe44ca394e317f2c122e4cd9af898"
+    },
+    {
+      "bytes": 8192,
+      "path": "adapter/adapter_model.safetensors",
+      "sha256": "15ac23a79ce11508fd982a0b39127ba45f48a8557f1ed5b94a22d739b2f4f038"
+    },
+    {
+      "bytes": 166512,
+      "path": "base.safetensors",
+      "sha256": "341df7635cd4b8aa3f26d3cbe91f6b15bd23abf7665366b0be19678f3be3d3bd"
+    }
+  ],
+  "pretrained_weights": false,
+  "production_qualification": false,
+  "python_executable": "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+  "python_optimize": 0,
+  "python_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "runner_sha256": "9998e057c0e38e015ae184c10098d878332dd2140d7262ebca665046fcdfd5df",
+  "schema": "trnm-tiny-llama-peft-compatibility-v1",
+  "smollm_qualification": false,
+  "source_repository_modified": false,
+  "started_utc": "2026-12-19T09:42:25.829490+00:00",
+  "state": "PASS_API_COMPATIBILITY_ONLY",
+  "trainable_parameters": 1792,
+  "versions": {
+    "accelerate": "1.15.0",
+    "huggingface-hub": "1.5.0",
+    "numpy": "1.26.4",
+    "peft": "0.19.1",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.1",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.17.0"
+  }
+}

@@ -1,0 +1,53 @@
+import argparse,hashlib,importlib.metadata,json,os,re,subprocess,sys,time,traceback
+from datetime import datetime,timezone
+from pathlib import Path
+if sys.flags.optimize:raise SystemExit('optimized mode refused')
+p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--lock',required=True);p.add_argument('--lock-sha256',required=True);p.add_argument('--installation',required=True);p.add_argument('--installation-sha256',required=True);a=p.parse_args()
+b=Path('/audit/trnm-system-audit/transformers5-successor-r2');source=b/'source-adapter-r1/projection';o=Path(a.output);os.umask(0o077);o.mkdir(exist_ok=False)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def now():return datetime.now(timezone.utc).isoformat()
+r={'schema':'trnm-original-42-runtime-tests-source-adapter-v1','started_utc':now(),'production_qualified':False,'full_original_pilot_executed':False,'Rust_native_executed':False,'commands':[],'python_optimize':sys.flags.optimize,'runner_sha256':sha(Path(__file__))}
+try:
+ assert Path(sys.prefix)==b/'venv'
+ assert sha(Path(a.lock))==a.lock_sha256 and sha(Path(a.installation))==a.installation_sha256
+ installed=json.loads(Path(a.installation).read_bytes());assert installed['state']=='INSTALLED_VERIFIED_HASH_CLOSURE_MODELS_NOT_RUN'
+ assert installed['lock_sha256']==a.lock_sha256
+ manifest=source/'source-manifest.json';assert sha(manifest)=='ce04c63ed37efc91c1468c2e26314243d842cd19c8685302cd987158d666d51b'
+ sources=json.loads(manifest.read_bytes());assert sources['state']=='ISOLATED_SUCCESSOR_SOURCE_PROJECTION_UNCOMMITTED' and len(sources['files'])==18
+ pins={x['path']:x['sha256'] for x in sources['files']}
+ base_manifest=b/'original-test-source-r2/source-manifest.json';assert sha(base_manifest)=='8d543658c01dc3088e8375773c859e8104dd83250311d5bcd26b519a076cea38'
+ base_sources=json.loads(base_manifest.read_bytes());base_pins={x['path']:x['sha256'] for x in base_sources['files']}
+ assert set(pins)==set(base_pins) and {n for n in pins if pins[n]!=base_pins[n]}=={'scripts/llm_runtime_pilot.py'}
+ assert sources['tests']==base_sources['tests']
+ r.update(source_base_commit=sources['base_commit'],source_revision=sources['source_revision'],source_uncommitted=True,original_42_test_bytes_unchanged=True)
+ def snapshot():return {name:sha(source/name) for name in pins}
+ assert snapshot()==pins
+ r['source_before']=pins;r['source_manifest_sha256']=sha(manifest);r['lock_sha256']=a.lock_sha256;r['installation_sha256']=a.installation_sha256
+ expected={'torch':'2.13.0+cpu','transformers':'5.17.0','peft':'0.19.1','huggingface-hub':'1.5.0','tokenizers':'0.23.1','safetensors':'0.8.0','accelerate':'1.15.0','numpy':'1.26.4'}
+ actual={n:importlib.metadata.version(n) for n in expected};assert actual==expected;r['versions']=actual
+ targets=sources['tests'];assert [x['methods'] for x in targets]==[7,12,10,13]
+ for number,item in enumerate(targets):
+  assert snapshot()==pins
+  target=source/item['path'];label=target.stem;temp=o/('tmp-'+str(number));temp.mkdir()
+  env=dict(os.environ,TRNM_ACTUAL_DECODER_TENSOR_TESTS='1',TRNM_PON_EVALUATION_POLICY='legacy-first-two-v3',PYTHONDONTWRITEBYTECODE='1',PYTHONOPTIMIZE='',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_HUB_DISABLE_TELEMETRY='1',HF_HOME=str(o/'hf-cache'),TMPDIR=str(temp))
+  boot="import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];target=sys.argv[3];sys.argv=[target,'-v'];runpy.run_path(target,run_name='__main__')"
+  argv=[sys.executable,'-I','-B','-c',boot,str(source/'scripts'),str(source/'formal/pon-nakamoto-v1'),str(target)]
+  started=time.monotonic();row={'label':label,'argv':argv,'expected_methods':item['methods']}
+  try:
+   with (o/(label+'.stdout')).open('wb') as out,(o/(label+'.stderr')).open('wb') as err:
+    completed=subprocess.run(argv,stdin=subprocess.DEVNULL,stdout=out,stderr=err,cwd=o,env=env,timeout=300)
+   row['exit_code']=completed.returncode
+  except subprocess.TimeoutExpired:row.update(exit_code=None,timed_out=True)
+  row['seconds']=time.monotonic()-started
+  for side in ['stdout','stderr']:
+   q=o/(label+'.'+side);row[side]={'bytes':q.stat().st_size,'sha256':sha(q)}
+  log=(o/(label+'.stderr')).read_text();matches=re.findall(r'Ran (\d+) tests? in ',log);row['executed_methods']=int(matches[-1]) if matches else None
+  row['passed']=row.get('exit_code')==0 and row['executed_methods']==item['methods'] and re.search(r'\nOK\s*$',log) is not None and 'skipped=' not in log
+  row['source_after']=snapshot();assert row['source_after']==pins
+  r['commands'].append(row);print(json.dumps({'label':label,'passed':row['passed'],'executed_methods':row['executed_methods'],'exit_code':row.get('exit_code')}),flush=True)
+ assert len(r['commands'])==4
+ r['executed_methods']=sum(x['executed_methods'] or 0 for x in r['commands']);r['state']='PASS_ALL_42_ORIGINAL_RUNTIME_CONTROLS_ONLY' if all(x['passed'] for x in r['commands']) else 'FAILED_ORIGINAL_RUNTIME_CONTROLS'
+except Exception as e:r.update(state='FAILED',error={'type':type(e).__name__,'message':str(e)});traceback.print_exc()
+finally:
+ r['finished_utc']=now();(o/'result.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n');print(json.dumps({'state':r['state'],'result':str(o/'result.json'),'sha256':sha(o/'result.json')}),flush=True)
+if r['state']!='PASS_ALL_42_ORIGINAL_RUNTIME_CONTROLS_ONLY':sys.exit(1)

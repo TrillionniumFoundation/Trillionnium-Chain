@@ -1,0 +1,15 @@
+test_actual_tensor_shape_dtype_device_and_nonfinite_faults_refuse (__main__.ActualDecoderTensorTests.test_actual_tensor_shape_dtype_device_and_nonfinite_faults_refuse) ... ok
+test_checked_execution_scalars_do_not_follow_later_caller_plan_mutation (__main__.ActualDecoderTensorTests.test_checked_execution_scalars_do_not_follow_later_caller_plan_mutation) ... ok
+test_exact_non_prompt_tokens_are_snapshotted_and_not_silently_truncated (__main__.ActualDecoderTensorTests.test_exact_non_prompt_tokens_are_snapshotted_and_not_silently_truncated) ... ok
+test_existing_wrapper_rejects_wrong_vocabulary_shape (__main__.ActualDecoderTensorTests.test_existing_wrapper_rejects_wrong_vocabulary_shape) ... ok
+test_malformed_constructed_input_tensors_refuse_before_model_entry (__main__.ActualDecoderTensorTests.test_malformed_constructed_input_tensors_refuse_before_model_entry) ... ok
+test_original_family_caps_hold_even_when_contract_permits_more (__main__.ActualDecoderTensorTests.test_original_family_caps_hold_even_when_contract_permits_more) ... ok
+test_wrapper_and_direct_path_match_independent_greedy_and_byte_roots (__main__.ActualDecoderTensorTests.test_wrapper_and_direct_path_match_independent_greedy_and_byte_roots) ... ok
+test_caller_growth_after_length_check_is_refused_before_contract_or_tensor (__main__.DecodeRoutingTests.test_caller_growth_after_length_check_is_refused_before_contract_or_tensor) ... ok
+test_direct_tokens_reject_before_tensor_construction (__main__.DecodeRoutingTests.test_direct_tokens_reject_before_tensor_construction) ... ok
+test_existing_prompt_wrapper_delegates_exact_tokens_without_changing_context (__main__.DecodeRoutingTests.test_existing_prompt_wrapper_delegates_exact_tokens_without_changing_context) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.188s
+
+OK

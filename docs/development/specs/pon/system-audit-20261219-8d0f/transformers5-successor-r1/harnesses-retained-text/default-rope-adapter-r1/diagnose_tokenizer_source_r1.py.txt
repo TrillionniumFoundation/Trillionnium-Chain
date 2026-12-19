@@ -1,0 +1,79 @@
+import ast,datetime,hashlib,json,os,sys,sysconfig,traceback,zipfile
+from pathlib import Path
+if sys.flags.optimize:raise SystemExit('optimized mode forbidden')
+b=Path('/audit/trnm-system-audit/transformers5-successor-r2')
+if Path(sys.prefix)!=b/'venv':raise SystemExit('wrong isolated environment')
+o=b/'source-adapter-r1/tokenizer-diagnosis-r1';os.umask(0o077);o.mkdir(exist_ok=False)
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def save(name,raw):
+ p=o/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+ return {'path':str(p),'bytes':len(raw),'sha256':sha(p)}
+r={'schema':'trnm-tokenizer-default-construction-diagnosis-v1','started_utc':now(),'state':'STARTED','production_qualified':False,'old_tests_changed':False,'repository_modified':False,'python_optimize':sys.flags.optimize,'runner_sha256':sha(__file__)}
+try:
+ source=b/'source-adapter-r1/projection';manifest=source/'source-manifest.json'
+ assert sha(manifest)=='ce04c63ed37efc91c1468c2e26314243d842cd19c8685302cd987158d666d51b'
+ pins={x['path']:x['sha256'] for x in json.loads(manifest.read_bytes())['files']}
+ def snapshot():return {n:sha(source/n) for n in pins}
+ assert snapshot()==pins;r['source_before']=pins
+ sys.path[:0]=[str(source/'scripts'),str(source/'formal/pon-nakamoto-v1')]
+ import llm_base_material as base
+ import llm_runtime_pilot as runtime
+ import test_llm_base_material_torch as tests
+ import transformers
+ from transformers import AutoTokenizer,GPT2TokenizerFast
+ from unittest.mock import patch
+ import builtins
+ material_dir=o/'fixed-tiny-material';material_dir.mkdir()
+ fixture_pins,manifest_value,config=tests.tiny_material(material_dir)
+ material=base.capture(material_dir,fixture_pins,runtime.MODEL,runtime.REVISION,fixture_pins['model.safetensors'][1])
+ original=AutoTokenizer.from_pretrained(str(material_dir),local_files_only=True,trust_remote_code=False,use_fast=True);original.padding_side='left'
+ attempts=[];original_open=builtins.open
+ def guarded_open(file,*args,**kwargs):
+  if isinstance(file,(str,os.PathLike)) and Path(file).is_relative_to(material_dir):
+   attempts.append(str(file));raise RuntimeError('captured tokenizer attempted source reopen')
+  return original_open(file,*args,**kwargs)
+ with patch.object(builtins,'open',side_effect=guarded_open),patch.object(Path,'open',side_effect=RuntimeError('Path.open forbidden during captured tokenizer construction')):
+  captured=base.tokenizer_from_material(material)
+ r['closed_capture_attempted_material_reopens']=attempts;states={}
+ for name,t in [('original_path',original),('captured_bytes',captured)]:
+  state=base._tokenizer_state(t);backend=t.backend_tokenizer.to_str().encode();states[name]=json.loads(state)
+  r[name]={'class':type(t).__module__+'.'+type(t).__name__,'state':save(name+'-state.json',state),'backend':save(name+'-backend.json',backend),'init_kwargs':{k:str(v) for k,v in t.init_kwargs.items()},'fixture_encode':t.encode('alpha beta gamma alpha',add_special_tokens=False)}
+ def diffs(a,c,path=''):
+  if type(a)!=type(c):return [{'path':path,'path_value':a,'captured_value':c}]
+  if isinstance(a,dict):
+   result=[]
+   for k in sorted(set(a)|set(c)):
+    if k not in a or k not in c:result.append({'path':path+'/'+k,'path_present':k in a,'captured_present':k in c,'path_value':a.get(k),'captured_value':c.get(k)})
+    else:result.extend(diffs(a[k],c[k],path+'/'+k))
+   return result
+  if isinstance(a,list):
+   if len(a)!=len(c):return [{'path':path,'path_value':a,'captured_value':c}]
+   result=[]
+   for i,(av,cv) in enumerate(zip(a,c)):result.extend(diffs(av,cv,path+'/'+str(i)))
+   return result
+  return [] if a==c else [{'path':path,'path_value':a,'captured_value':c}]
+ r['state_diff']=diffs(states['original_path'],states['captured_bytes'])
+ r['source_after']=snapshot();assert r['source_after']==pins and not attempts
+ r['transformers_version']=transformers.__version__
+ wheel=b.with_name('transformers5-successor-r1')/'wheelhouse-r1/wheels/transformers-5.17.0-py3-none-any.whl'
+ assert sha(wheel)=='78ec1ce21579b38dfb83950a0658cd119f87212a2fcfdff478096ce9d6c03801'
+ r['official_wheel_sha256']=sha(wheel);pure=Path(sysconfig.get_paths()['purelib'])
+ files=['transformers/models/gpt2/tokenization_gpt2.py','transformers/tokenization_utils_tokenizers.py','transformers/tokenization_utils_base.py','transformers/models/auto/tokenization_auto.py'];rows=[]
+ with zipfile.ZipFile(wheel) as z:
+  for rel in files:
+   raw=(pure/rel).read_bytes();assert raw==z.read(rel)
+   row={'relative':rel,'installed_equals_official_wheel':True,**save('installed-source/'+rel,raw)}
+   lines=raw.decode().splitlines();tree=ast.parse(raw)
+   row['relevant_lines']=[{'line':i+1,'text':line} for i,line in enumerate(lines) if any(x in line for x in ['tokenizer_file','tokenizer_object','post_processor','pre_tokenizer','decoder','padding','truncation','_from_pretrained','convert_slow','from_file'])]
+   row['selected_functions']=[]
+   for node in ast.walk(tree):
+    if isinstance(node,ast.FunctionDef) and node.name in ['__init__','_from_pretrained','_update_post_processor']:
+     row['selected_functions'].append({'name':node.name,'line':node.lineno,'end_line':node.end_lineno,'text':'\n'.join(lines[node.lineno-1:node.end_lineno])})
+   rows.append(row)
+ r['installed_sources']=rows;r['state']='OBSERVED_ORIGINAL_TOKENIZER_STATE_DIFFERENCE' if r['state_diff'] else 'ORIGINAL_TOKENIZER_STATES_EQUAL'
+except Exception as e:
+ r.update(state='DIAGNOSTIC_FAILED',error={'type':type(e).__name__,'message':str(e)});traceback.print_exc()
+finally:
+ r['finished_utc']=now();raw=(json.dumps(r,sort_keys=True,indent=2)+'\n').encode();x=save('result.json',raw);print(json.dumps({'state':r['state'],**x}),flush=True)
+if r['state']=='DIAGNOSTIC_FAILED':raise SystemExit(1)

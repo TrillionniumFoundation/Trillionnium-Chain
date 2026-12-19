@@ -1,0 +1,417 @@
+{
+  "attempts": [
+    {
+      "failures": 0,
+      "overall_exit_code": 1,
+      "passed_methods": 35,
+      "setup_errors": 7,
+      "source": "original 81eb runtime"
+    },
+    {
+      "failures": 1,
+      "overall_exit_code": 1,
+      "passed_methods": 41,
+      "setup_errors": 0,
+      "source": "default-rope-adapter-r1"
+    }
+  ],
+  "default_profile_modified": false,
+  "full_pilot_executed": false,
+  "members": [
+    {
+      "bytes": 10454,
+      "path": "README.md",
+      "representation": "new explanatory text; no new execution",
+      "sha256": "0d9664510dbe23fb3e13dde57980e44c1349d2dc669a5f1a6680bd9962d91469"
+    },
+    {
+      "bytes": 6892,
+      "path": "attempts/default-rope-adapter-r1/fixed-smollm/result.json",
+      "replaced_occurrences": 2,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 6940,
+      "retained_original_sha256": "2e9abc032e1dd52c552b63ff3f3e2967543ead9a4f8152a625633c76ac217f26",
+      "retained_source": "source-adapter-r1/execution-r1/fixed-smollm/result.json",
+      "sha256": "10e6008ea7b98e93c42f3927edf39b2d3533026514ca6fa664cb866c678401b5"
+    },
+    {
+      "bytes": 16264,
+      "path": "attempts/default-rope-adapter-r1/original-42/result.json",
+      "replaced_occurrences": 16,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 16648,
+      "retained_original_sha256": "19ca4463960bfe17d04766bca2514d974f874f57d591f4c92788bdaecf754a01",
+      "retained_source": "source-adapter-r1/execution-r1/original-42/result.json",
+      "sha256": "5ba5dd6f0fa1514db74bf3f04291601f664bd88b36405db9a1d78d6bc44d2859"
+    },
+    {
+      "bytes": 3679,
+      "path": "attempts/default-rope-adapter-r1/original-42/test_llm_base_material_torch.stderr",
+      "replaced_occurrences": 1,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 3703,
+      "retained_original_sha256": "2896c21cbb5e19cdb57f0b9bbb3b62cb6ba9b0a163d66402361ec561659d5179",
+      "retained_source": "source-adapter-r1/execution-r1/original-42/test_llm_base_material_torch.stderr",
+      "sha256": "ef069b71182456696ded664f92c23459e93b268071acff34de9be1a9dce6a865"
+    },
+    {
+      "bytes": 2288,
+      "path": "attempts/default-rope-adapter-r1/original-42/test_llm_initial_trainable_setup_v2.stderr",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 2288,
+      "retained_original_sha256": "fd643ca3b738675fc7713c4d9e06e55154bc78fa565b7542df4db4696f9b2d03",
+      "retained_source": "source-adapter-r1/execution-r1/original-42/test_llm_initial_trainable_setup_v2.stderr",
+      "sha256": "fd643ca3b738675fc7713c4d9e06e55154bc78fa565b7542df4db4696f9b2d03"
+    },
+    {
+      "bytes": 2273,
+      "path": "attempts/default-rope-adapter-r1/original-42/test_llm_runtime_artifact_loading_torch.stderr",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 2273,
+      "retained_original_sha256": "7a5953147f4b2085e4bb328a58c8abb1243bb147ab02729b9c38b046847ae9c4",
+      "retained_source": "source-adapter-r1/execution-r1/original-42/test_llm_runtime_artifact_loading_torch.stderr",
+      "sha256": "7a5953147f4b2085e4bb328a58c8abb1243bb147ab02729b9c38b046847ae9c4"
+    },
+    {
+      "bytes": 1845,
+      "path": "attempts/default-rope-adapter-r1/original-42/test_llm_runtime_decode.stderr",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 1845,
+      "retained_original_sha256": "e2e443ca945d2452522c5c28e9d987f256bc904da83676784925244d7d4987cc",
+      "retained_source": "source-adapter-r1/execution-r1/original-42/test_llm_runtime_decode.stderr",
+      "sha256": "e2e443ca945d2452522c5c28e9d987f256bc904da83676784925244d7d4987cc"
+    },
+    {
+      "bytes": 6908,
+      "path": "attempts/default-rope-adapter-r1/result.json",
+      "replaced_occurrences": 18,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 7340,
+      "retained_original_sha256": "acdb6e63d7e28ccaea2c714fb17d85fb411c4a36e8eabbe6166367f32967417c",
+      "retained_source": "source-adapter-r1/execution-r1/result.json",
+      "sha256": "2b58acedc90d4e9f40d564c17ab6e51e755a60caba85836f0b688c150dcc31bd"
+    },
+    {
+      "bytes": 23400,
+      "path": "attempts/default-rope-adapter-r1/rope-boundary/result.json",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 23400,
+      "retained_original_sha256": "1819da4639e3b75c68c266ad10ad67a22c487fc675bf7e2f1703042ae217e141",
+      "retained_source": "source-adapter-r1/execution-r1/rope-boundary/result.json",
+      "sha256": "1819da4639e3b75c68c266ad10ad67a22c487fc675bf7e2f1703042ae217e141"
+    },
+    {
+      "bytes": 6748,
+      "path": "attempts/original-source-v2/fixed-smollm/result.json",
+      "replaced_occurrences": 2,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 6796,
+      "retained_original_sha256": "b7e28ed4c6cf9e03637a4a0e4a55b7098878046c150bb383c39e77837733919b",
+      "retained_source": "v2-native-r1/fixed-smollm/result.json",
+      "sha256": "e09ae24c7bff66a6a1068bfd1a9f5378619311fe431a78f9b3328488ed3288e2"
+    },
+    {
+      "bytes": 16010,
+      "path": "attempts/original-source-v2/original-42/result.json",
+      "replaced_occurrences": 16,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 16394,
+      "retained_original_sha256": "7a095578e244b09a353b0d5c5d587ec07123132dbfac8fb3c0c7578007c69ea6",
+      "retained_source": "v2-native-r1/original-42/result.json",
+      "sha256": "da5326e84e34c1638ccbde2a9dec98ca8cf1af377c9edefc2e0377d678df296d"
+    },
+    {
+      "bytes": 9185,
+      "path": "attempts/original-source-v2/original-42/test_llm_base_material_torch.stderr",
+      "replaced_occurrences": 21,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 9689,
+      "retained_original_sha256": "1e9d596073476cd31a108472ced012f9be7698856d51a197da84ad9ffab5d3a7",
+      "retained_source": "v2-native-r1/original-42/test_llm_base_material_torch.stderr",
+      "sha256": "d3c8695f1f24088248bcb6919f4a8334964650715bfee5ff2dcd98f1e8b89b28"
+    },
+    {
+      "bytes": 2288,
+      "path": "attempts/original-source-v2/original-42/test_llm_initial_trainable_setup_v2.stderr",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 2288,
+      "retained_original_sha256": "980c3033e2dc195193caa6dcd04a2cc6c293f28a2309008bfe37d211847d4c0d",
+      "retained_source": "v2-native-r1/original-42/test_llm_initial_trainable_setup_v2.stderr",
+      "sha256": "980c3033e2dc195193caa6dcd04a2cc6c293f28a2309008bfe37d211847d4c0d"
+    },
+    {
+      "bytes": 2273,
+      "path": "attempts/original-source-v2/original-42/test_llm_runtime_artifact_loading_torch.stderr",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 2273,
+      "retained_original_sha256": "52e624f36abd31186aee2c048622375c7087fedbc10dbf4dfb5834b026ae6e99",
+      "retained_source": "v2-native-r1/original-42/test_llm_runtime_artifact_loading_torch.stderr",
+      "sha256": "52e624f36abd31186aee2c048622375c7087fedbc10dbf4dfb5834b026ae6e99"
+    },
+    {
+      "bytes": 1845,
+      "path": "attempts/original-source-v2/original-42/test_llm_runtime_decode.stderr",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 1845,
+      "retained_original_sha256": "b32048c0d704eee0f14745dbeb738bec5b139e5364e07c47bad8473926996fe6",
+      "retained_source": "v2-native-r1/original-42/test_llm_runtime_decode.stderr",
+      "sha256": "b32048c0d704eee0f14745dbeb738bec5b139e5364e07c47bad8473926996fe6"
+    },
+    {
+      "bytes": 6695,
+      "path": "attempts/original-source-v2/result.json",
+      "replaced_occurrences": 18,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 7127,
+      "retained_original_sha256": "7aa97e39fb07f47cbbc5ade5fb11924b9968f0d8421ee092a6448983cf286f7f",
+      "retained_source": "v2-native-r1/result.json",
+      "sha256": "47c71f5dcbfd0bd5ce3e6e6faf1456af639fca673618db3f2ee47317c8295543"
+    },
+    {
+      "bytes": 2302,
+      "path": "attempts/original-source-v2/tiny-llama/result.json",
+      "replaced_occurrences": 2,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 2350,
+      "retained_original_sha256": "b87c3922340ad75e732cef00178fcdd715338d94706265d3b15bc1556cfd9480",
+      "retained_source": "v2-native-r1/tiny-llama/result.json",
+      "sha256": "0110ab17353c02c87c043981a6f471de68655f1453f85f60922abf53a2140da3"
+    },
+    {
+      "bytes": 1184,
+      "decompressed_bytes": 3611,
+      "decompressed_sha256": "b82c8a66f8c62c1e2ad229884d21ec0d714728cc56d85fd96c34de769abced4a",
+      "path": "candidate/runtime-source.patch.gz",
+      "replaced_occurrences": 0,
+      "representation": "gzip wrapper of exact original patch bytes; blank context lines and semantics preserved",
+      "retained_original_bytes": 3611,
+      "retained_original_sha256": "b82c8a66f8c62c1e2ad229884d21ec0d714728cc56d85fd96c34de769abced4a",
+      "retained_source": "source-adapter-r1/runtime-source.patch",
+      "sha256": "3d631c23a3de3c36a50383b707359771d785d623eaa05b687ade38f54b70b8e7"
+    },
+    {
+      "bytes": 1243,
+      "path": "candidate/source-builder-result.json",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 1243,
+      "retained_original_sha256": "3b298a535b10b2375fdbbe33f5ece0482fa283650057807ff71d463a38b29599",
+      "retained_source": "source-adapter-r1/result.json",
+      "sha256": "3b298a535b10b2375fdbbe33f5ece0482fa283650057807ff71d463a38b29599"
+    },
+    {
+      "bytes": 5166,
+      "path": "candidate/source-manifest.json",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 5166,
+      "retained_original_sha256": "ce04c63ed37efc91c1468c2e26314243d842cd19c8685302cd987158d666d51b",
+      "retained_source": "source-adapter-r1/source-manifest.json",
+      "sha256": "ce04c63ed37efc91c1468c2e26314243d842cd19c8685302cd987158d666d51b"
+    },
+    {
+      "bytes": 5835,
+      "path": "harnesses-retained-text/default-rope-adapter-r1/diagnose_tokenizer_source_r1.py.txt",
+      "replaced_occurrences": 1,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 5859,
+      "retained_original_sha256": "4beb021f6bb2f117a790a130a0e0dbc6dca37dab5cad4055a898c6cbd7341106",
+      "retained_source": "source-adapter-r1/execution-r1/harnesses/diagnose_tokenizer_source_r1.py",
+      "sha256": "b22f4273e3e5d7c4fcb4de8b763104c975d805f0f4e55c02ebe5fe7eb64725e4"
+    },
+    {
+      "bytes": 9067,
+      "path": "harnesses-retained-text/default-rope-adapter-r1/fixed_smollm_adapter_r1.py.txt",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 9067,
+      "retained_original_sha256": "78f366511362d48de56b3582770c2b2ee3cc1d6d1207bc81e7b67ada3f9b4285",
+      "retained_source": "source-adapter-r1/execution-r1/harnesses/fixed_smollm_adapter_r1.py",
+      "sha256": "78f366511362d48de56b3582770c2b2ee3cc1d6d1207bc81e7b67ada3f9b4285"
+    },
+    {
+      "bytes": 5331,
+      "path": "harnesses-retained-text/default-rope-adapter-r1/run_original_42_adapter_r1.py.txt",
+      "replaced_occurrences": 1,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 5355,
+      "retained_original_sha256": "9763efee96407d504b728fccdfe9b595be2010cf3e86e5d0c8cd99c8d0616174",
+      "retained_source": "source-adapter-r1/execution-r1/harnesses/run_original_42_adapter_r1.py",
+      "sha256": "9bf67150503499c5dc728784696526e0bf20873eba90830584d58dcbde4e180d"
+    },
+    {
+      "bytes": 4760,
+      "path": "harnesses-retained-text/default-rope-adapter-r1/run_source_adapter_components.py.txt",
+      "replaced_occurrences": 1,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 4784,
+      "retained_original_sha256": "27419c5d20c2b49e48eed7af72aa0d83c7f463f9650cb0543296e31bf0588c13",
+      "retained_source": "source-adapter-r1/execution-r1/harnesses/run_source_adapter_components.py",
+      "sha256": "850aa7ceeefd4747f2c86b7820d4f2c57b1c376680fc1bcde035c52efc97e3de"
+    },
+    {
+      "bytes": 8537,
+      "path": "harnesses-retained-text/default-rope-adapter-r1/validate_default_rope_equivalence.py.txt",
+      "replaced_occurrences": 1,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 8561,
+      "retained_original_sha256": "3cb00e6ae4fe5403924355e7c7e5646a07f1cdbdafab6dad9a02df92e43c3d19",
+      "retained_source": "source-adapter-r1/execution-r1/harnesses/validate_default_rope_equivalence.py",
+      "sha256": "58ec238c7be7a878a0eb5fa05edb33b22f4928cbe1c074deb56825f282bdeb39"
+    },
+    {
+      "bytes": 8719,
+      "path": "harnesses-retained-text/original-v2/fixed-smollm-peft-component-r1.py.txt",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 8719,
+      "retained_original_sha256": "82e65d0938e264ae289f0ce998f84f3258a8f950396596c8973592f026cecacd",
+      "retained_source": "v2-native-r1/harnesses/fixed-smollm-peft-component-r1.py",
+      "sha256": "82e65d0938e264ae289f0ce998f84f3258a8f950396596c8973592f026cecacd"
+    },
+    {
+      "bytes": 4626,
+      "path": "harnesses-retained-text/original-v2/install_torch213_locked.py.txt",
+      "replaced_occurrences": 1,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 4650,
+      "retained_original_sha256": "f7d3a25f85eacf8e1bfe3f659fcc279768bd37de21dd6d9abb305e656205611d",
+      "retained_source": "v2-native-r1/harnesses/install_torch213_locked.py",
+      "sha256": "43aea1ba73a5db071306f32895fbf985acbe56428b16cee2ae8d667bf8087f65"
+    },
+    {
+      "bytes": 4707,
+      "path": "harnesses-retained-text/original-v2/run_original_42_torch213.py.txt",
+      "replaced_occurrences": 1,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 4731,
+      "retained_original_sha256": "64c7910dfdb79d08b6ebe198c339443734711ad76179cb608cb056a01b12084d",
+      "retained_source": "v2-native-r1/harnesses/run_original_42_torch213.py",
+      "sha256": "618f8bc6a5ce6501f772594138c265b64941cd00d341d557ed23e0c1f994d2eb"
+    },
+    {
+      "bytes": 4660,
+      "path": "harnesses-retained-text/original-v2/run_successor_components.py.txt",
+      "replaced_occurrences": 1,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 4684,
+      "retained_original_sha256": "5957e3785af736931086d15c43ba268f4bf03b15eb591cb88008f0942eca2f5d",
+      "retained_source": "v2-native-r1/harnesses/run_successor_components.py",
+      "sha256": "7bca3788732435d6bc8c0c8f430ef19e64052c335e9401e1dc7a15a48b7c1cab"
+    },
+    {
+      "bytes": 7036,
+      "path": "harnesses-retained-text/original-v2/tiny-llama-peft-compatibility-r1.py.txt",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 7036,
+      "retained_original_sha256": "9998e057c0e38e015ae184c10098d878332dd2140d7262ebca665046fcdfd5df",
+      "retained_source": "v2-native-r1/harnesses/tiny-llama-peft-compatibility-r1.py",
+      "sha256": "9998e057c0e38e015ae184c10098d878332dd2140d7262ebca665046fcdfd5df"
+    },
+    {
+      "bytes": 27085,
+      "path": "profile/closure-validation-result.json",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 27085,
+      "retained_original_sha256": "208ce0725cd3f585a95c7e8ecd1ec44908d511ac1fe8d6138de51d93198dc71d",
+      "retained_source": "v2-profile-final/closure-validation-result.json",
+      "sha256": "208ce0725cd3f585a95c7e8ecd1ec44908d511ac1fe8d6138de51d93198dc71d"
+    },
+    {
+      "bytes": 7595,
+      "path": "profile/installation-result.json",
+      "replaced_occurrences": 9,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 7811,
+      "retained_original_sha256": "e0de405ca3643c3cbba4cbf9cfff421cf08dd35c8ed867a4db9ca569c3510d35",
+      "retained_source": "v2-native-r1/installation/result.json",
+      "sha256": "47ff775bfbfaa48c380c3bb63c7332d477591a4a8e261d43b86fe0c6b449feac"
+    },
+    {
+      "bytes": 4622,
+      "path": "profile/successor-cpu-x86_64-requirements.txt",
+      "replaced_occurrences": 1,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 4646,
+      "retained_original_sha256": "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334",
+      "retained_source": "v2-profile-final/successor-cpu-x86_64-requirements.txt",
+      "sha256": "c32704f10ceb74d9f1d19fc848aa9e4d7c1d1c0cbcd9b5f0bec5fa7904365ba6"
+    },
+    {
+      "bytes": 1245,
+      "path": "tokenizer-diagnosis/captured_bytes-backend.json",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 1245,
+      "retained_original_sha256": "2499723c1fd7845148b7b2648981c1bbbe777627ef288aa90c2b13dbbcecbddb",
+      "retained_source": "source-adapter-r1/tokenizer-diagnosis-r1/captured_bytes-backend.json",
+      "sha256": "2499723c1fd7845148b7b2648981c1bbbe777627ef288aa90c2b13dbbcecbddb"
+    },
+    {
+      "bytes": 1585,
+      "path": "tokenizer-diagnosis/captured_bytes-state.json",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 1585,
+      "retained_original_sha256": "c48827f732a5d74647305496ac7a7bd2160c4298a4077434fbbe17c4bd4c1688",
+      "retained_source": "source-adapter-r1/tokenizer-diagnosis-r1/captured_bytes-state.json",
+      "sha256": "c48827f732a5d74647305496ac7a7bd2160c4298a4077434fbbe17c4bd4c1688"
+    },
+    {
+      "bytes": 1504,
+      "path": "tokenizer-diagnosis/original_path-backend.json",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 1504,
+      "retained_original_sha256": "243de2ea1f7e1afb50aab737e4526e9074e352eafa83c285149017016b077dd3",
+      "retained_source": "source-adapter-r1/tokenizer-diagnosis-r1/original_path-backend.json",
+      "sha256": "243de2ea1f7e1afb50aab737e4526e9074e352eafa83c285149017016b077dd3"
+    },
+    {
+      "bytes": 1844,
+      "path": "tokenizer-diagnosis/original_path-state.json",
+      "replaced_occurrences": 0,
+      "representation": "exact original bytes",
+      "retained_original_bytes": 1844,
+      "retained_original_sha256": "593c414b6b22c7aa7f19e1773a4fe7f73db1fae17e969bdd854c5971c0f603bd",
+      "retained_source": "source-adapter-r1/tokenizer-diagnosis-r1/original_path-state.json",
+      "sha256": "593c414b6b22c7aa7f19e1773a4fe7f73db1fae17e969bdd854c5971c0f603bd"
+    },
+    {
+      "bytes": 12136,
+      "path": "tokenizer-diagnosis/summary.json",
+      "replaced_occurrences": 9,
+      "representation": "operator-path-only replacement; not byte-identical to original",
+      "retained_original_bytes": 12352,
+      "retained_original_sha256": "02d077d7f73ca47084109366b504b8e5a4e76805d12474c4a2a496fe710cd5c3",
+      "retained_source": "source-adapter-r1/tokenizer-diagnosis-r1/summary.json",
+      "sha256": "b618bdd2f228899fa2bdbb585a4638aef247965092ff2fd5f024626516835b90"
+    }
+  ],
+  "new_finite_configuration_controls": {
+    "passed": 82,
+    "planned": 82
+  },
+  "omitted": [
+    "model weights",
+    "wheels",
+    "operator account and scheduling metadata",
+    "complete third-party source files",
+    "raw advisory descriptions"
+  ],
+  "production_qualified": false,
+  "public_harnesses_executed": false,
+  "public_path_prefix": "/audit/trnm-system-audit",
+  "retained_original_42_tests_unchanged": true,
+  "schema": "trnm-transformers5-isolated-successor-public-manifest-v1",
+  "state": "REVIEW_CANDIDATE_NOT_PRODUCTION_MIGRATION"
+}

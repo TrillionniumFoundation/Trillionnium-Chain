@@ -1,0 +1,139 @@
+{
+  "base_commit": "81ebfd0edda1668a5bf80860e650b15ac3c1f05f",
+  "base_source_manifest_sha256": "8d543658c01dc3088e8375773c859e8104dd83250311d5bcd26b519a076cea38",
+  "files": [
+    {
+      "base_git_blob": "f3f70c555508eecb7ad234a66eea149824622a42",
+      "base_sha256": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
+      "bytes": 127781,
+      "path": "scripts/llm_runtime_pilot.py",
+      "sha256": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794",
+      "uncommitted_successor_modified": true
+    },
+    {
+      "bytes": 10405,
+      "git_blob": "bbb954b3fb9341543af26fc6e65e68a20f6fc94f",
+      "path": "scripts/llm_base_material.py",
+      "sha256": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b"
+    },
+    {
+      "bytes": 27789,
+      "git_blob": "02691b70446440bb7804aed84413a0e7662ae378",
+      "path": "formal/pon-nakamoto-v1/llm_adapter_contract.py",
+      "sha256": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5"
+    },
+    {
+      "bytes": 8924,
+      "git_blob": "37f62b2f0913e372bc1c75fed2cd3a3e1267870b",
+      "path": "formal/pon-nakamoto-v1/contract_wire.py",
+      "sha256": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6"
+    },
+    {
+      "bytes": 5293,
+      "git_blob": "125fabd9e147a7e9057ca7960e87f519124a8b68",
+      "path": "config/pon/model-family-smollm2-135m-v1.json",
+      "sha256": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52"
+    },
+    {
+      "bytes": 7793,
+      "git_blob": "f7d8dba05cd0267b716834d76774a7ce94a1276b",
+      "path": "config/pon/ledger-v1.json",
+      "sha256": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a"
+    },
+    {
+      "bytes": 1596,
+      "git_blob": "54e43139d3691b62f76f9e8976e1d2a974e8524b",
+      "path": "config/pon/work-profile-v1.json",
+      "sha256": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880"
+    },
+    {
+      "bytes": 1383,
+      "git_blob": "9a931f21ca86563cf7e5c6415acd20a0ced7da68",
+      "path": "config/pon/model-family-v1.json",
+      "sha256": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1"
+    },
+    {
+      "bytes": 1964,
+      "git_blob": "a60f403b2f0e7343aed61170ca2aef875a787790",
+      "path": "config/pon/devnet-v1.json",
+      "sha256": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4"
+    },
+    {
+      "bytes": 13121,
+      "git_blob": "10f4e8ccd4d7b377efa2c57442d7c822f90f1c6d",
+      "path": "scripts/test_llm_base_material_torch.py",
+      "sha256": "7740f63d1346a21f915a53152f3b873bb3a6f6a3e2375d994c3b9290bef08d5d"
+    },
+    {
+      "bytes": 18421,
+      "git_blob": "9aed534e90f78ea4d165207bec3f699afe0180fe",
+      "path": "scripts/test_llm_runtime_artifact_loading_torch.py",
+      "sha256": "4b20b87b4b14d42a8814761dd9a04a0b2acc4c057b3375d78c7e383af529e3d7"
+    },
+    {
+      "bytes": 12240,
+      "git_blob": "81ec3c85272569d14ae8666d83e928a29153de7d",
+      "path": "scripts/test_llm_runtime_decode.py",
+      "sha256": "c81071202df3d10633c40269e9cdb8ccf8f5d7c4f3e0e96e8acdd48c1a912674"
+    },
+    {
+      "bytes": 15520,
+      "git_blob": "e4ac4ab2d65459a564264e17d1403ed3df2df4da",
+      "path": "scripts/test_llm_initial_trainable_setup_v2.py",
+      "sha256": "e3f5fa3a34f8fb1dd24fdfc824b86ee1e903b5c2f6529380c6394e2cf41cf6bf"
+    },
+    {
+      "bytes": 19654,
+      "git_blob": "c17acbd11ba46bdf9b74f858edacbde4c44fc3f2",
+      "path": "scripts/test_llm_runtime_artifact_loading.py",
+      "sha256": "a64f6a6f6f1d5a751abaa0fd2a92fe6c66e661e925c55ac3ad9201865f4f8312"
+    },
+    {
+      "bytes": 12681,
+      "git_blob": "6c5c9e241d9ece2abdc89e631064cec4a306ce6d",
+      "path": "scripts/llm_initial_trainable_setup_v2.py",
+      "sha256": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79"
+    },
+    {
+      "bytes": 25575,
+      "git_blob": "4798f2be0cdbe0f243ed9b298f5c28c9c9bfac75",
+      "path": "scripts/llm_runtime_parent_step.py",
+      "sha256": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31"
+    },
+    {
+      "bytes": 8041,
+      "git_blob": "f8169dddce53778d08fc4c5ee4d2872890d4c62f",
+      "path": "scripts/llm_parent_material.py",
+      "sha256": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a"
+    },
+    {
+      "bytes": 23304,
+      "git_blob": "f264baee5ff3fd8345064121d1956a53a3a0aa0d",
+      "path": "formal/pon-nakamoto-v1/test_llm_adapter_contract.py",
+      "sha256": "a1e9ca018f5e37b4e2e94d6ea2861f25bcc0304be17e47df1776597c97320219"
+    }
+  ],
+  "native_executed": false,
+  "production_qualified": false,
+  "schema": "trnm-runtime-successor-source-projection-v1",
+  "source_revision": "default-rope-adapter-r1",
+  "state": "ISOLATED_SUCCESSOR_SOURCE_PROJECTION_UNCOMMITTED",
+  "tests": [
+    {
+      "methods": 7,
+      "path": "scripts/test_llm_base_material_torch.py"
+    },
+    {
+      "methods": 12,
+      "path": "scripts/test_llm_runtime_artifact_loading_torch.py"
+    },
+    {
+      "methods": 10,
+      "path": "scripts/test_llm_runtime_decode.py"
+    },
+    {
+      "methods": 13,
+      "path": "scripts/test_llm_initial_trainable_setup_v2.py"
+    }
+  ]
+}

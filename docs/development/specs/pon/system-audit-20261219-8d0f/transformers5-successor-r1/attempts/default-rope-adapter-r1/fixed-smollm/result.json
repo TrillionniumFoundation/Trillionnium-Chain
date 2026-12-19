@@ -1,0 +1,187 @@
+{
+  "checks": {
+    "actual_llama_forward": true,
+    "actual_peft_injection": true,
+    "adapter_safe_save_reload_exact_factors": true,
+    "architecture_canonical_binding_after_api_conversion": true,
+    "backbone_unchanged": true,
+    "closed_loader_exact_full_bf16_to_fp32_inventory": true,
+    "closed_none_path_bf16_to_fp32_loader": true,
+    "one_real_gradient_optimizer_step": true,
+    "reload_bitwise_equal_logits": true
+  },
+  "component_call_arguments": {
+    "backend": "cpu",
+    "recipes": {
+      "candidate": {
+        "initialization_seed": 7,
+        "kind": "lora"
+      }
+    },
+    "seed": 7,
+    "snapshot": "e04953cee0b571cc23ddcf2665e9e1d7ba03b7bd07d98c198a7f156957dfd317",
+    "threads": 2
+  },
+  "finished_utc": "2026-12-19T10:06:40.177732+00:00",
+  "full_original_pilot_executed": false,
+  "lock": {
+    "path": "/audit/trnm-system-audit/transformers5-successor-r2/resolver-r3-offline/successor-cpu-x86_64-requirements.txt",
+    "sha256": "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334"
+  },
+  "loss": 3.0263891220092773,
+  "material_manifest": {
+    "files": {
+      "README.md": {
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "sha256": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4",
+        "size": 6772
+      },
+      "config.json": {
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+        "size": 861
+      },
+      "generation_config.json": {
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+        "size": 132
+      },
+      "model.safetensors": {
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+        "size": 269060552
+      },
+      "special_tokens_map.json": {
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+        "size": 655
+      },
+      "tokenizer.json": {
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "size": 2104556
+      },
+      "tokenizer_config.json": {
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+        "size": 3764
+      }
+    },
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+  },
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "outputs": [
+    {
+      "bytes": 5132,
+      "path": "adapter/README.md",
+      "sha256": "84de0dac8324fcb2f2213a9f1747958e98926c4caed289d057b75fc24ab8b5db"
+    },
+    {
+      "bytes": 1106,
+      "path": "adapter/adapter_config.json",
+      "sha256": "eb7e9beb6a1302a0d046cd8e5b3b3716c6289a04b98179c0fb077ef2051f4b0a"
+    },
+    {
+      "bytes": 937056,
+      "path": "adapter/adapter_model.safetensors",
+      "sha256": "05bf8d1f58cecf551d6abf423ff91e38ba07833dfc8fd14b80d6598739f7e122"
+    }
+  ],
+  "phase": "complete",
+  "pretrained_weights": true,
+  "production_qualification": false,
+  "python_executable": "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+  "python_optimize": 0,
+  "python_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "runner_sha256": "78f366511362d48de56b3582770c2b2ee3cc1d6d1207bc81e7b67ada3f9b4285",
+  "schema": "trnm-fixed-smollm-peft-source-adapter-compatibility-v1",
+  "smollm_qualification": false,
+  "source_after": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+    "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+    "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+    "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+    "scripts/llm_runtime_pilot.py": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794"
+  },
+  "source_base_commit": "81ebfd0edda1668a5bf80860e650b15ac3c1f05f",
+  "source_before": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+    "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+    "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+    "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+    "scripts/llm_runtime_pilot.py": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794"
+  },
+  "source_repository_modified": false,
+  "source_revision": "default-rope-adapter-r1",
+  "source_uncommitted": true,
+  "started_utc": "2026-12-19T10:06:11.849226+00:00",
+  "state": "PASS_FIXED_SMOLLM_COMPONENT_COMPATIBILITY_ONLY",
+  "supervised_token_count": 4,
+  "token_ids": [
+    [
+      1,
+      9690,
+      198,
+      2683,
+      359,
+      253,
+      5356,
+      5646,
+      11173,
+      3365,
+      3511,
+      308,
+      34519,
+      28,
+      7018,
+      411,
+      407,
+      19712,
+      8182,
+      2,
+      198,
+      1,
+      4093,
+      198,
+      9302,
+      318,
+      351,
+      260,
+      2244,
+      2229,
+      4461,
+      30,
+      2,
+      198,
+      1,
+      520,
+      9531,
+      198,
+      16591,
+      2,
+      2,
+      2
+    ]
+  ],
+  "trainable_parameters": 230400,
+  "versions": {
+    "accelerate": "1.15.0",
+    "huggingface-hub": "1.5.0",
+    "numpy": "1.26.4",
+    "peft": "0.19.1",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.1",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.17.0"
+  }
+}

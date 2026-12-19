@@ -1,0 +1,50 @@
+import argparse,hashlib,json,os,subprocess,sys,time,traceback
+from pathlib import Path
+from datetime import datetime,timezone
+if sys.flags.optimize:raise SystemExit('optimized orchestration refused')
+p=argparse.ArgumentParser()
+for name in ['output','lock','lock-sha256','installation','installation-sha256']:p.add_argument('--'+name,required=True)
+a=p.parse_args();b=Path('/audit/trnm-system-audit/transformers5-successor-r2');shared=b.with_name('transformers5-successor-r1')
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def now():return datetime.now(timezone.utc).isoformat()
+os.umask(0o077);o=Path(a.output);o.mkdir(exist_ok=False)
+r={'schema':'trnm-torch213-successor-execution-v1','started_utc':now(),'production_qualified':False,'full_original_pilot_executed':False,'repository_modified':False,'CVE_2026_4538_upstream_fix_verified':False,'global_advisory_api_complete':False,'commands':[],'python_optimize':sys.flags.optimize,'runner_sha256':sha(Path(__file__))}
+pins={'run_original_42_torch213.py':'64c7910dfdb79d08b6ebe198c339443734711ad76179cb608cb056a01b12084d','tiny-llama-peft-compatibility-r1.py':'9998e057c0e38e015ae184c10098d878332dd2140d7262ebca665046fcdfd5df','fixed-smollm-peft-component-r1.py':'82e65d0938e264ae289f0ce998f84f3258a8f950396596c8973592f026cecacd'}
+def inputs():
+ return {n:sha(b/n) for n in pins}
+try:
+ assert inputs()==pins
+ assert sha(Path(a.lock))==a.lock_sha256 and sha(Path(a.installation))==a.installation_sha256
+ installed=json.loads(Path(a.installation).read_bytes());assert installed['state']=='INSTALLED_VERIFIED_HASH_CLOSURE_MODELS_NOT_RUN' and installed['lock_sha256']==a.lock_sha256
+ assert Path(sys.prefix)==b/'venv'
+ r.update(lock_sha256=a.lock_sha256,installation_sha256=a.installation_sha256,harnesses_before=inputs())
+ common=['--lock',a.lock,'--lock-sha256',a.lock_sha256]
+ targets=[
+ ('original-42','run_original_42_torch213.py',common+['--installation',a.installation,'--installation-sha256',a.installation_sha256],1260,'PASS_ALL_42_ORIGINAL_RUNTIME_CONTROLS_ONLY'),
+ ('tiny-llama','tiny-llama-peft-compatibility-r1.py',common,300,'PASS_API_COMPATIBILITY_ONLY'),
+ ('fixed-smollm','fixed-smollm-peft-component-r1.py',common+['--sources',str(shared/'original-component-source-r2'),'--materials',str(shared/'smollm-materials-r2')],300,'PASS_FIXED_SMOLLM_COMPONENT_COMPATIBILITY_ONLY')]
+ for label,script,args,timeout,expected in targets:
+  assert inputs()==pins and sha(Path(a.lock))==a.lock_sha256 and sha(Path(a.installation))==a.installation_sha256
+  result_dir=o/label;temp=o/('tmp-'+label);temp.mkdir()
+  env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONOPTIMIZE='',TRNM_PON_EVALUATION_POLICY='legacy-first-two-v3',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_HUB_DISABLE_TELEMETRY='1',HF_HOME=str(o/'hf-cache'),TMPDIR=str(temp),OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',TOKENIZERS_PARALLELISM='false')
+  argv=[sys.executable,'-I','-B',str(b/script),'--output',str(result_dir)]+args
+  row={'label':label,'argv':argv,'timeout_seconds':timeout,'expected_state':expected};t=time.monotonic()
+  try:
+   with (o/(label+'.stdout')).open('wb') as stdout,(o/(label+'.stderr')).open('wb') as stderr:completed=subprocess.run(argv,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,cwd=o,env=env,timeout=timeout)
+   row['exit_code']=completed.returncode
+  except subprocess.TimeoutExpired:row.update(exit_code=None,timed_out=True)
+  row['seconds']=time.monotonic()-t
+  for side in ['stdout','stderr']:
+   q=o/(label+'.'+side);row[side]={'bytes':q.stat().st_size,'sha256':sha(q)}
+  rp=result_dir/'result.json'
+  if rp.is_file():
+   body=json.loads(rp.read_bytes());row['result']={'path':str(rp),'bytes':rp.stat().st_size,'sha256':sha(rp),'state':body.get('state')}
+  row['passed']=row.get('exit_code')==0 and row.get('result',{}).get('state')==expected
+  row['harnesses_after']=inputs();assert row['harnesses_after']==pins
+  r['commands'].append(row);print(json.dumps({'label':label,'passed':row['passed'],'exit_code':row.get('exit_code'),'state':row.get('result',{}).get('state')}),flush=True)
+ assert len(r['commands'])==3
+ r['state']='PASS_ORIGINAL_CONTROLS_AND_TWO_MODEL_COMPONENTS_ONLY' if all(x['passed'] for x in r['commands']) else 'FAILED_COMPONENT_VALIDATION'
+except Exception as e:r.update(state='FAILED',error={'type':type(e).__name__,'message':str(e)});traceback.print_exc()
+finally:
+ r['finished_utc']=now();(o/'result.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n');print(json.dumps({'state':r['state'],'result':str(o/'result.json'),'sha256':sha(o/'result.json')}),flush=True)
+if r['state']!='PASS_ORIGINAL_CONTROLS_AND_TWO_MODEL_COMPONENTS_ONLY':sys.exit(1)

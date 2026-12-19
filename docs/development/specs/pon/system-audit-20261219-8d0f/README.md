@@ -1,6 +1,6 @@
 # System audit and bounded acceptance record — 2026-12-19
 
-**Revision:** evidence update after published `7d76632f4eb9c729498749f4b5cd447d4b34e5d2`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
+**Revision:** evidence update after published `cf180a672eddfdef49753888b968d1d3e65c1313`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
 
 **Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The repaired V6 test and diagnostic-routing changes described below were committed later in the integration lineage through `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. Their execution records retain their exact source identities; they must not be attributed retrospectively to the baseline commit.
 
@@ -216,3 +216,14 @@ closed-window recoverability. It retains FIFO/bounded reordering, packetization,
 shared resource allocation, zero initial debt and finite-horizon assumptions.
 No actual worst-case repair constants or new repair protocol are established;
 long-term availability and the 13 obligations / 18 unknown parameters remain open.
+
+The [isolated Transformers 5 / Torch CPU successor record](transformers5-successor-r1/README.md)
+retains both original 42-control outcomes: 35 pass with seven setup errors, then
+41 pass with one tokenizer-state failure after one explicit default-RoPE
+normalization candidate. Eighty-two finite RoPE controls and two fixed complete
+SmolLM component observations passed within their own scope. The full pilot and
+production migration remain unqualified. Original and directory-normalized
+public hashes are separately recorded; the presented lock and harnesses were
+not executed, and no default profile or production loader is changed. Later
+pilot attempts must add their own exact sources and outcomes without rewriting
+these earlier failures.

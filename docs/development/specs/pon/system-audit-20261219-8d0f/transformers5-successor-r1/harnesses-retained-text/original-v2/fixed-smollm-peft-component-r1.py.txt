@@ -1,0 +1,104 @@
+#!/usr/bin/python3
+"""Fixed SmolLM component compatibility: original closed loader and real PEFT; no pilot or production qualification."""
+import argparse, hashlib, importlib.metadata, json, os, platform, sys, traceback
+from datetime import datetime,timezone
+from pathlib import Path
+if sys.flags.optimize != 0:
+    raise SystemExit('Optimized Python mode is not an admitted validation environment')
+p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--lock',required=True);p.add_argument('--lock-sha256',required=True);p.add_argument('--sources',required=True);p.add_argument('--materials',required=True);a=p.parse_args()
+def sha(x):return hashlib.sha256(x).hexdigest()
+def now():return datetime.now(timezone.utc).isoformat()
+os.umask(0o077);out=Path(a.output);out.mkdir(exist_ok=False)
+r={'schema':'trnm-fixed-smollm-peft-component-compatibility-v1','started_utc':now(),'pretrained_weights':True,'model':'HuggingFaceTB/SmolLM2-135M-Instruct','revision':'12fd25f77366fa6b3b4b768ec3050bf629380bac','full_original_pilot_executed':False,'smollm_qualification':False,'production_qualification':False,'source_repository_modified':False,'runner_sha256':sha(Path(__file__).read_bytes()),'python_executable':sys.executable,'python_version':sys.version,'python_optimize':sys.flags.optimize,'checks':{}}
+try:
+    assert sha(Path(a.lock).read_bytes())==a.lock_sha256,'lock identity'
+    r['lock']={'path':a.lock,'sha256':a.lock_sha256}
+    versions={n:importlib.metadata.version(n) for n in ['torch','transformers','peft','huggingface-hub','tokenizers','safetensors','accelerate','numpy']}
+    r['versions']=versions
+    expected={'torch':'2.13.0+cpu','transformers':'5.17.0','peft':'0.19.1','huggingface-hub':'1.5.0','tokenizers':'0.23.1','safetensors':'0.8.0','accelerate':'1.15.0','numpy':'1.26.4'}
+    assert versions==expected,'runtime version mismatch'
+    sources=Path(a.sources)
+    pins={"scripts/llm_runtime_pilot.py":"13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7","scripts/llm_base_material.py":"10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b","formal/pon-nakamoto-v1/llm_adapter_contract.py":"e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5","formal/pon-nakamoto-v1/contract_wire.py":"cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6","config/pon/model-family-smollm2-135m-v1.json":"0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52","config/pon/ledger-v1.json":"6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a","config/pon/work-profile-v1.json":"03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880","config/pon/model-family-v1.json":"30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1","config/pon/devnet-v1.json":"4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4"}
+    def source_snapshot():return {name:sha((sources/name).read_bytes()) for name in pins}
+    assert source_snapshot()==pins,'original source bytes changed'
+    r['source_commit']='81ebfd0edda1668a5bf80860e650b15ac3c1f05f';r['source_before']=pins
+    assert os.environ.get('TRNM_PON_EVALUATION_POLICY')=='legacy-first-two-v3'
+    sys.path.insert(0,str(sources/'scripts'))
+    import llm_runtime_pilot as runtime
+    from llm_base_material import capture
+    manifest,configuration=runtime.verify_materials(a.materials)
+    plan={'backend':'cpu','threads':2,'seed':7,'snapshot':runtime.identity(manifest),'recipes':{'candidate':{'kind':'lora','initialization_seed':7}}}
+    r['component_call_arguments']=plan;r['material_manifest']=manifest
+    imports=runtime.runtime_import(plan);torch=imports[0]
+    from safetensors.torch import load as safe_load
+    from peft import PeftModel
+    assert torch.version.cuda is None and platform.machine()=='x86_64'
+    r['phase']='original_closed_loader'
+    base,tokenizer,shapes,inventory=runtime.load_model(a.materials,plan,imports)
+    captured=capture(a.materials,runtime.PUBLIC_FILES,runtime.MODEL,runtime.REVISION,runtime.WEIGHT_SHA)
+    incoming=safe_load(captured.raw('model.safetensors'))
+    assert set(incoming)==set(shapes)
+    for name,tensor in incoming.items():assert torch.equal(base.get_parameter(name),tensor.to(torch.float32)),name
+    del incoming,captured
+    def model_from_bytes():return runtime.load_model(a.materials,plan,imports)[0]
+    tb=runtime.tensor_bytes
+    before={n:sha(tb(t)) for n,t in base.named_parameters()}
+    r['checks']['original_closed_loader_exact_full_bf16_to_fp32_inventory']=True
+    r['checks']['closed_none_path_bf16_to_fp32_loader']=True
+    prompt=runtime.prompt_tokens(tokenizer,{'prompt':'Reply with the single word blue.'},128)
+    target=tokenizer.encode('blue',add_special_tokens=False)+[tokenizer.eos_token_id]*3
+    assert 0<len(prompt)+len(target)<=128
+    ids=torch.tensor([prompt+target],dtype=torch.int64);labels=torch.tensor([[-100]*len(prompt)+target],dtype=torch.int64);mask=torch.ones_like(ids,dtype=torch.bool)
+    r['token_ids']=ids.tolist();r['supervised_token_count']=len(target);r['phase']='forward_and_lora'
+    with torch.no_grad():initial=base(input_ids=ids,attention_mask=mask,use_cache=False).logits
+    assert initial.shape==(1,ids.shape[1],49152) and torch.isfinite(initial).all()
+    r['checks']['actual_llama_forward']=True
+    torch.manual_seed(7)
+    model=runtime.insert_lora(base,plan,'candidate',torch)
+    trainable={n:t for n,t in model.named_parameters() if t.requires_grad}
+    assert sum(t.numel() for t in trainable.values())==230400
+    assert all('lora_' in n for n in trainable)
+    prior={n:sha(tb(t)) for n,t in trainable.items()}
+    r['checks']['actual_peft_injection']=True;r['trainable_parameters']=230400
+    model.train();optimizer=torch.optim.AdamW(trainable.values(),lr=0.001,weight_decay=0)
+    optimizer.zero_grad(set_to_none=True)
+    loss=model(input_ids=ids,attention_mask=mask,labels=labels,use_cache=False).loss
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert any(t.grad is not None and bool(t.grad.count_nonzero()) for t in trainable.values())
+    assert all(t.grad is None or bool(torch.isfinite(t.grad).all()) for t in trainable.values())
+    assert all(t.grad is None for n,t in model.named_parameters() if not t.requires_grad)
+    optimizer.step();model.eval()
+    assert any(sha(tb(t))!=prior[n] for n,t in trainable.items())
+    after={n.replace('.base_layer.','.'):sha(tb(t)) for n,t in model.get_base_model().named_parameters() if 'lora_' not in n}
+    assert after==before,'frozen backbone changed'
+    r['checks']['one_real_gradient_optimizer_step']=True;r['checks']['backbone_unchanged']=True;r['loss']=loss.item()
+    with torch.no_grad():trained=model(input_ids=ids,attention_mask=mask,use_cache=False).logits
+    assert torch.isfinite(trained).all()
+    adapter=out/'adapter'
+    model.save_pretrained(str(adapter),safe_serialization=True,save_embedding_layers=False)
+    assert (adapter/'adapter_model.safetensors').is_file()
+    assert not list(adapter.glob('*.bin'))
+    reload=PeftModel.from_pretrained(model_from_bytes(),str(adapter),is_trainable=False,local_files_only=True);reload.eval()
+    with torch.no_grad():actual=reload(input_ids=ids,attention_mask=mask,use_cache=False).logits
+    assert torch.equal(trained,actual),'logits differ after reload'
+    factors={n:sha(tb(t)) for n,t in model.named_parameters() if 'lora_' in n}
+    restored={n:sha(tb(t)) for n,t in reload.named_parameters() if 'lora_' in n}
+    assert factors==restored,'adapter factors differ after reload'
+    r['checks']['adapter_safe_save_reload_exact_factors']=True;r['checks']['reload_bitwise_equal_logits']=True
+    assert source_snapshot()==pins,'original source bytes changed after execution'
+    r['source_after']=source_snapshot();r['phase']='complete'
+    r['outputs']=[{'path':str(f.relative_to(out)),'bytes':f.stat().st_size,'sha256':sha(f.read_bytes())} for f in sorted(out.rglob('*')) if f.is_file()]
+    r['state']='PASS_FIXED_SMOLLM_COMPONENT_COMPATIBILITY_ONLY'
+except Exception as e:
+    r['state']='FAILED';r['error']={'type':type(e).__name__,'message':str(e)};traceback.print_exc()
+finally:
+    if 'source_snapshot' in locals():
+        try:
+            r['source_after']=source_snapshot()
+            if r['source_after']!=pins:
+                r['state']='FAILED';r['source_guard_error']='original source changed'
+        except Exception as guard_error:
+            r['state']='FAILED';r['source_guard_error']=str(guard_error)
+    r['finished_utc']=now();(out/'result.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n');print(json.dumps({'state':r['state'],'result':str(out/'result.json'),'sha256':sha((out/'result.json').read_bytes())}))
+if r['state']=='FAILED':sys.exit(1)

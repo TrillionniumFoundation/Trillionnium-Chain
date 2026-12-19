@@ -1,0 +1,147 @@
+{
+  "CVE_2026_4538_upstream_fix_verified": false,
+  "commands": [
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "/audit/trnm-system-audit/transformers5-successor-r2/run_original_42_torch213.py",
+        "--output",
+        "/audit/trnm-system-audit/transformers5-successor-r2/execution-r1/original-42",
+        "--lock",
+        "/audit/trnm-system-audit/transformers5-successor-r2/resolver-r3-offline/successor-cpu-x86_64-requirements.txt",
+        "--lock-sha256",
+        "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334",
+        "--installation",
+        "/audit/trnm-system-audit/transformers5-successor-r2/installation-r1/result.json",
+        "--installation-sha256",
+        "e0de405ca3643c3cbba4cbf9cfff421cf08dd35c8ed867a4db9ca569c3510d35"
+      ],
+      "exit_code": 1,
+      "expected_state": "PASS_ALL_42_ORIGINAL_RUNTIME_CONTROLS_ONLY",
+      "harnesses_after": {
+        "fixed-smollm-peft-component-r1.py": "82e65d0938e264ae289f0ce998f84f3258a8f950396596c8973592f026cecacd",
+        "run_original_42_torch213.py": "64c7910dfdb79d08b6ebe198c339443734711ad76179cb608cb056a01b12084d",
+        "tiny-llama-peft-compatibility-r1.py": "9998e057c0e38e015ae184c10098d878332dd2140d7262ebca665046fcdfd5df"
+      },
+      "label": "original-42",
+      "passed": false,
+      "result": {
+        "bytes": 16394,
+        "path": "/audit/trnm-system-audit/transformers5-successor-r2/execution-r1/original-42/result.json",
+        "sha256": "7a095578e244b09a353b0d5c5d587ec07123132dbfac8fb3c0c7578007c69ea6",
+        "state": "FAILED_ORIGINAL_RUNTIME_CONTROLS"
+      },
+      "seconds": 49.03989358479157,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 655,
+        "sha256": "ac4871b6355064b9852ffdbcd4212e021496366f1c85f7097cf710feaecbafe7"
+      },
+      "timeout_seconds": 1260
+    },
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "/audit/trnm-system-audit/transformers5-successor-r2/tiny-llama-peft-compatibility-r1.py",
+        "--output",
+        "/audit/trnm-system-audit/transformers5-successor-r2/execution-r1/tiny-llama",
+        "--lock",
+        "/audit/trnm-system-audit/transformers5-successor-r2/resolver-r3-offline/successor-cpu-x86_64-requirements.txt",
+        "--lock-sha256",
+        "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334"
+      ],
+      "exit_code": 0,
+      "expected_state": "PASS_API_COMPATIBILITY_ONLY",
+      "harnesses_after": {
+        "fixed-smollm-peft-component-r1.py": "82e65d0938e264ae289f0ce998f84f3258a8f950396596c8973592f026cecacd",
+        "run_original_42_torch213.py": "64c7910dfdb79d08b6ebe198c339443734711ad76179cb608cb056a01b12084d",
+        "tiny-llama-peft-compatibility-r1.py": "9998e057c0e38e015ae184c10098d878332dd2140d7262ebca665046fcdfd5df"
+      },
+      "label": "tiny-llama",
+      "passed": true,
+      "result": {
+        "bytes": 2350,
+        "path": "/audit/trnm-system-audit/transformers5-successor-r2/execution-r1/tiny-llama/result.json",
+        "sha256": "b87c3922340ad75e732cef00178fcdd715338d94706265d3b15bc1556cfd9480",
+        "state": "PASS_API_COMPATIBILITY_ONLY"
+      },
+      "seconds": 15.15186527185142,
+      "stderr": {
+        "bytes": 289,
+        "sha256": "3c2a8e0eeca15d2f05c61b645ca084cb404450c64bbe533e54f0717ba5434424"
+      },
+      "stdout": {
+        "bytes": 244,
+        "sha256": "010cb9fdae76dae6aec8e820ffc930151be5ae8ddb73d38a5f838c6d05bc4e4f"
+      },
+      "timeout_seconds": 300
+    },
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "/audit/trnm-system-audit/transformers5-successor-r2/fixed-smollm-peft-component-r1.py",
+        "--output",
+        "/audit/trnm-system-audit/transformers5-successor-r2/execution-r1/fixed-smollm",
+        "--lock",
+        "/audit/trnm-system-audit/transformers5-successor-r2/resolver-r3-offline/successor-cpu-x86_64-requirements.txt",
+        "--lock-sha256",
+        "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334",
+        "--sources",
+        "/audit/trnm-system-audit/transformers5-successor-r1/original-component-source-r2",
+        "--materials",
+        "/audit/trnm-system-audit/transformers5-successor-r1/smollm-materials-r2"
+      ],
+      "exit_code": 0,
+      "expected_state": "PASS_FIXED_SMOLLM_COMPONENT_COMPATIBILITY_ONLY",
+      "harnesses_after": {
+        "fixed-smollm-peft-component-r1.py": "82e65d0938e264ae289f0ce998f84f3258a8f950396596c8973592f026cecacd",
+        "run_original_42_torch213.py": "64c7910dfdb79d08b6ebe198c339443734711ad76179cb608cb056a01b12084d",
+        "tiny-llama-peft-compatibility-r1.py": "9998e057c0e38e015ae184c10098d878332dd2140d7262ebca665046fcdfd5df"
+      },
+      "label": "fixed-smollm",
+      "passed": true,
+      "result": {
+        "bytes": 6796,
+        "path": "/audit/trnm-system-audit/transformers5-successor-r2/execution-r1/fixed-smollm/result.json",
+        "sha256": "b7e28ed4c6cf9e03637a4a0e4a55b7098878046c150bb383c39e77837733919b",
+        "state": "PASS_FIXED_SMOLLM_COMPONENT_COMPATIBILITY_ONLY"
+      },
+      "seconds": 30.80019721807912,
+      "stderr": {
+        "bytes": 687,
+        "sha256": "9301b860e0bc6cf878437c804512477c461da8d759ce5a368be863c5b6c05262"
+      },
+      "stdout": {
+        "bytes": 265,
+        "sha256": "fdb8caf39249d69aadb460e964010251ce74a18b07a3f807df9323738bbe01f8"
+      },
+      "timeout_seconds": 300
+    }
+  ],
+  "finished_utc": "2026-12-19T09:43:11.682888+00:00",
+  "full_original_pilot_executed": false,
+  "global_advisory_api_complete": false,
+  "harnesses_before": {
+    "fixed-smollm-peft-component-r1.py": "82e65d0938e264ae289f0ce998f84f3258a8f950396596c8973592f026cecacd",
+    "run_original_42_torch213.py": "64c7910dfdb79d08b6ebe198c339443734711ad76179cb608cb056a01b12084d",
+    "tiny-llama-peft-compatibility-r1.py": "9998e057c0e38e015ae184c10098d878332dd2140d7262ebca665046fcdfd5df"
+  },
+  "installation_sha256": "e0de405ca3643c3cbba4cbf9cfff421cf08dd35c8ed867a4db9ca569c3510d35",
+  "lock_sha256": "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334",
+  "production_qualified": false,
+  "python_optimize": 0,
+  "repository_modified": false,
+  "runner_sha256": "5957e3785af736931086d15c43ba268f4bf03b15eb591cb88008f0942eca2f5d",
+  "schema": "trnm-torch213-successor-execution-v1",
+  "started_utc": "2026-12-19T09:41:36.682844+00:00",
+  "state": "FAILED_COMPONENT_VALIDATION"
+}

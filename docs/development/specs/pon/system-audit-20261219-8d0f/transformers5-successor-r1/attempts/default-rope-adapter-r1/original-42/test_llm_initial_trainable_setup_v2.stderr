@@ -1,0 +1,18 @@
+test_actual_peft_operator_drift_refuses_before_mutation (__main__.ActualInitialSetupTests.test_actual_peft_operator_drift_refuses_before_mutation) ... ok
+test_actual_public_compile_state_refuses_without_forward_or_mutation (__main__.ActualInitialSetupTests.test_actual_public_compile_state_refuses_without_forward_or_mutation) ... ok
+test_canonical_original_full_sha_and_factor_wire_are_unchanged (__main__.ActualInitialSetupTests.test_canonical_original_full_sha_and_factor_wire_are_unchanged) ... ok
+test_explicit_setup_keeps_tested_function_then_real_gradient_update_starts (__main__.ActualInitialSetupTests.test_explicit_setup_keeps_tested_function_then_real_gradient_update_starts) ... ok
+test_immutable_capture_and_returned_bytes_do_not_alias_tensors (__main__.ActualInitialSetupTests.test_immutable_capture_and_returned_bytes_do_not_alias_tensors) ... ok
+test_missing_extra_and_wrong_dtype_parameters_refuse (__main__.ActualInitialSetupTests.test_missing_extra_and_wrong_dtype_parameters_refuse) ... ok
+test_mutated_or_foreign_capture_and_source_drift_refuse (__main__.ActualInitialSetupTests.test_mutated_or_foreign_capture_and_source_drift_refuse) ... ok
+test_nonfinite_nonzero_B_and_alias_capture_refuse (__main__.ActualInitialSetupTests.test_nonfinite_nonzero_B_and_alias_capture_refuse) ... ok
+test_numeric_positive_and_negative_zero_A_are_both_refused (__main__.ActualInitialSetupTests.test_numeric_positive_and_negative_zero_A_are_both_refused) ... ok
+test_original_double_zero_has_zero_gradients_and_no_optimizer_update (__main__.ActualInitialSetupTests.test_original_double_zero_has_zero_gradients_and_no_optimizer_update) ... ok
+test_other_parent_generation_bytes_and_extra_fields_refuse_without_mutation (__main__.ActualInitialSetupTests.test_other_parent_generation_bytes_and_extra_fields_refuse_without_mutation) ... ok
+test_overlapping_wrappers_frozen_backbone_and_buffer_refuse_before_copy (__main__.ActualInitialSetupTests.test_overlapping_wrappers_frozen_backbone_and_buffer_refuse_before_copy) ... ok
+test_post_copy_failure_is_explicit_and_capture_cannot_retry (__main__.ActualInitialSetupTests.test_post_copy_failure_is_explicit_and_capture_cannot_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 22.389s
+
+OK
