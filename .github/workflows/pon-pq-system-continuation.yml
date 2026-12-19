@@ -25,9 +25,58 @@ on:
       - scripts/ci/test_cpq1_parameter_observation.py
       - scripts/ci/check_sqlite_build_requalification.py
       - .github/workflows/pon-pq-system-continuation.yml
+      - scripts/distributed_source_carrier_v3.py
+      - scripts/source_carrier_v3/**
+      - scripts/ci/check_distributed_source_carrier_v3.sh
+      - scripts/ci/test_distributed_source_carrier_v3.py
+      - scripts/refresh_distributed_source_inventory.py
+      - config/portability-inventory-v1.json
+      - hia/components.json
 permissions:
   contents: read
 jobs:
+  source-inventory:
+    name: Current and frozen source inventory (${{ matrix.source }})
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [head, prospective-merge]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      SOURCE_KIND: ${{ matrix.source }}
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+      EXPECTED_TESTED: ${{ matrix.source == 'head' && github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ matrix.source == 'head' && github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the genuine donor and deliver the current source separately
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TRNM_EXPECTED_SOURCE_SHA="$EXPECTED_TESTED"
+          export TRNM_CI_RECEIPT_DIR="$RUNNER_TEMP/pq-source-inventory-v3"
+          mkdir "$TRNM_CI_RECEIPT_DIR"
+          source_args=(--kind "$SOURCE_KIND" --candidate "$EXPECTED_HEAD" --tested "$EXPECTED_TESTED")
+          if test "$SOURCE_KIND" = prospective-merge; then
+            source_args+=(--base "$EXPECTED_BASE")
+          fi
+          python3 scripts/ci/record_pq_native_command.py "${source_args[@]}" \
+            --label source-carrier-v3 --output "$TRNM_CI_RECEIPT_DIR" -- \
+            bash scripts/ci/check_distributed_source_carrier_v3.sh
+      - name: Retain both source domains and original command failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pq-source-inventory-v3-${{ matrix.source }}-${{ github.event.pull_request.head.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pq-source-inventory-v3/
+          if-no-files-found: error
+          retention-days: 14
   cpq1-parameters:
     name: CPQ1 complete candidate observations (${{ matrix.runner }}, ${{ matrix.source }})
     strategy:
@@ -421,7 +470,6 @@ jobs:
           bash "$PQ_OUT/run-command.sh" pq-source python3 scripts/ci/check_pq_research_integration.py
           bash "$PQ_OUT/run-command.sh" pq-hold python3 scripts/ci/pq_chain_claim_guard.py
           bash "$PQ_OUT/run-command.sh" repository python3 scripts/ci/check_repository.py
-          bash "$PQ_OUT/run-command.sh" inventory python3 scripts/refresh_distributed_source_inventory.py --check
       - name: Install the original pinned compiler
         run: rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy
       - name: Prepare the independently pinned OpenSSL provider
@@ -848,3 +896,4 @@ jobs:
           path: ${{ runner.temp }}/pq-system-records/
           if-no-files-found: error
           retention-days: 14
+    needs: source-inventory

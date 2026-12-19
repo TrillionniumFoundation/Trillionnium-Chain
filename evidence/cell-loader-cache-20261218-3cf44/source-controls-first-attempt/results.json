@@ -1,0 +1,24 @@
+[
+  {
+    "name": "preflight",
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "cwd": "/workspace/scratch/3cf44cd9410f/Trillionnium-Chain",
+    "exit_code": 0,
+    "elapsed_seconds": 0.49707502000001114,
+    "completed_utc": "2026-12-19T01:01:59.553847+00:00"
+  },
+  {
+    "name": "project-boundary-tests",
+    "argv": [
+      "python3",
+      "scripts/ci/test_project_boundary.py"
+    ],
+    "cwd": "/workspace/scratch/3cf44cd9410f/Trillionnium-Chain",
+    "exit_code": 0,
+    "elapsed_seconds": 68.26231696400009,
+    "completed_utc": "2026-12-19T01:03:07.816646+00:00"
+  }
+]

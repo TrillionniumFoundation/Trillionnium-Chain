@@ -1,0 +1,202 @@
+{
+  "schema": "cell-storage-current-pair-source-review-v1",
+  "chain_pin": "a5ddf8550c82248b027ba2ab20128adf86131e28",
+  "hepta_pin": "14454b96147fb56f24b9ac83fc61c0b08a2cc6d7",
+  "method": "Static exact-source comparison; no current-pair native receiver or learning execution has been verified in this review.",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+      "bytes": 9303
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "git_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+      "bytes": 24990
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "git_blob": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+      "sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+      "bytes": 19217
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "git_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+      "bytes": 21991
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "git_blob": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+      "sha256": "43339915fa3c41930cb112a0f7019be8daa1383d15660761013d86abc51e417f",
+      "bytes": 5076
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "git_blob": "e1722f4f219ef60c0672159508239531c106be58",
+      "sha256": "e0ed77fa3be06615ab8ebe4a104084c3b2cd123324084e841b6e420da88373d8",
+      "bytes": 4046
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "git_blob": "6c8d0a6970c1fc17a95b8392f41988db108339e4",
+      "sha256": "e413a96119b8006ee6ee2adc9b8ec95e08fd89e4d19da09e939375ba376ece0c",
+      "bytes": 19595
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+      "git_blob": "af3cb49414aac6c3a62730874bb1d64d5acd8173",
+      "sha256": "ab9e59c8977d6b827f4fe3e126645ab4cc7d9bf567d6c495e7540fb15b4dd43f",
+      "bytes": 6337
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/final_use_control.rs",
+      "git_blob": "ec9fc7fa36aa2e827e37c4e4a5171e96bae7e621",
+      "sha256": "01088010ee655a000c3db1f6bbcd7ea87ea58b34819792ca19f7516dbb68b777",
+      "bytes": 46693
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+      "git_blob": "509777a4727fccd7716d7490d0b0cdd6e2d529e2",
+      "sha256": "f2265cf40e582d6b6386d479023b9343c55138adee5d2104f2530cca5b8cfd05",
+      "bytes": 30693
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs",
+      "git_blob": "019ec47d3b0507b11dde9d9fd1f4019c4d17246e",
+      "sha256": "f34c66777ddd1a7f6ce2e73142bfbc6e721bd3d1fec1f284295f7fce80bcf38a",
+      "bytes": 13919
+    },
+    {
+      "path": "codex-rs/hepta-authbus/src/trust.rs",
+      "git_blob": "e57ef9ec5d97ab4d572496a4d1beaf7cb804db4f",
+      "sha256": "fe2edfeebae33225bca32e3b99b91e345c2c1ee6b6f6c422791ec789ca2783fa",
+      "bytes": 4041
+    }
+  ],
+  "findings": {
+    "chain_cell_v2_exec_flags_accepted_by_standard_agentd_main": false,
+    "chain_cell_v2_exec_flags_accepted_by_standard_worker_native_cli": false,
+    "ordinary_plasticity_bootstrap_present": true,
+    "shared_terminal_bootstrap_installed_by_standard_main": false
+  },
+  "chain_files": [
+    {
+      "path": "scripts/llm_cell_host_handoff.py",
+      "git_blob": "ba245691983091df938d538d4095c9dcfc8c6989",
+      "sha256": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+      "bytes": 22349
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/manifest.rs",
+      "git_blob": "ccbd170297584e9ee7e86edacb2ddd9547985088",
+      "sha256": "cf945af731b8172d6b093bded63d546ac3f3a15756524e739a50187dcdaebdc5",
+      "bytes": 11176
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/closure.rs",
+      "git_blob": "072edd68a39dcb69969d9e74954628d18f7d7d07",
+      "sha256": "72188669d94263583b5a716748e253f3a09eca09b93f0295bfb56f29a647307d",
+      "bytes": 15264
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/model_root.rs",
+      "git_blob": "e073b728532e695cc6d0a31d115cba15b0d8d7bd",
+      "sha256": "6311b100634a1358e2d1aad2d9b71300e75f599326f9f5c61d4eff8149ac3915",
+      "bytes": 6915
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version.rs",
+      "git_blob": "8b94fc41f6e30f5afadb8ce7665dbd0f96f8b87a",
+      "sha256": "e0d11e7cddbb670af8411bed97612e738edf9a7c89b161e1ee4cdd9178cda832",
+      "bytes": 10863
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs",
+      "git_blob": "0b2c451b15782c196973c8627cdfb5eeb9c71d3c",
+      "sha256": "73499faf43769355947c598040ddedf9139341bb1a1745924425cd5f11f6c5e8",
+      "bytes": 27789
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52.rs",
+      "git_blob": "c1a5569fca04316526132148c232005c175defd3",
+      "sha256": "c33ff4435a2227d1de962b40d3e7bb5cb913b6a13c2a442aed1399fe36732447",
+      "bytes": 12578
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs",
+      "git_blob": "d61179fde9613378ff52f6fb5e6befe92a3d7dc1",
+      "sha256": "7016344b38fc51bc6ec7c8d271da2a8ca29b135f371c2433b6df63a43b1b8a52",
+      "bytes": 11203
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs",
+      "git_blob": "3d11964f8c0329bd99fcbed39467b9c67ae8fc24",
+      "sha256": "104ff63ded054e577564d754a1990c126e2aec7157f535bd2d804de46e1c124e",
+      "bytes": 12549
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs",
+      "git_blob": "338fa767a41c317e2dd99dc0c3fa6537dbf6e4cb",
+      "sha256": "50617aaa1e2fe976f57ed7f4a23addbd96f27a312567f63e1a0152e5c1d0e81b",
+      "bytes": 1643
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "git_blob": "19280ce19da03dbe137e0e3695faddf3fd771770",
+      "sha256": "5e6072744cb1603901f9794489ba7efd67008e2fbef898e4c28a90bffe3d0131",
+      "bytes": 13160
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs",
+      "git_blob": "d19f0b0041345fda5de3b13e74ce8806e182ba55",
+      "sha256": "d42ff898c3591f7e919d99e62f4702e7f0d77e002b513f4c3790c82a0b1bb25e",
+      "bytes": 4718
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/retention.rs",
+      "git_blob": "d9350929dbebd5063f029f6a20a1fb35dc8ac14c",
+      "sha256": "b6295308de834a6610cb133f4c810556c426d6da4fdcdc458a99838c5bb00904",
+      "bytes": 75874
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version_retention.rs",
+      "git_blob": "a7edd850d42b71216a57f4ff47451f1f1318b546",
+      "sha256": "ffb0e8d915f22b6cce597a2c5883825a70c397c2f4fffd1da922b53b9eb1c11b",
+      "bytes": 16393
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan/paged.rs",
+      "git_blob": "a217c555c8f9cd235d4d1dacfd36f6e45cabe47f",
+      "sha256": "0b899ea78a63448f9abfd2d0df61a51cb6dc7c7d8dde6905eedd9f869a862f12",
+      "bytes": 21057
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/recoverability.rs",
+      "git_blob": "ead2f2f511ebe894819b400d80bad54e83101d51",
+      "sha256": "52a1ff45e1da32b26b4aba6481ddc5f6e016d05ecfd0db4606989ee4c5b2de1f",
+      "bytes": 15996
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/residency/release_selection.rs",
+      "git_blob": "edd420279869307695822b3a4dc77933715ffbd0",
+      "sha256": "159737b6ef1743aeb5727ae3b5740670b1a9d18b586dc0826d0d0d3c260099c2",
+      "bytes": 7339
+    },
+    {
+      "path": "docs/development/specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md",
+      "git_blob": "4ec475ac6fd7acaa1de3f8b731edfe3133a3c4a9",
+      "sha256": "7834af6ce7c0db6731fe51dab45339b4e22eca9ff08f2b73e9851688a7ad1abc",
+      "bytes": 50247
+    },
+    {
+      "path": "docs/development/specs/pon/CELL_REPLICATED_DOMAIN_BOUND_V1.md",
+      "git_blob": "e4bc668257d0c68f512da31e9620ececb50f9d22",
+      "sha256": "1b2e47825fe53aba4914155b478f2583acb889f5de43df94a98c457fd47a7c1e",
+      "bytes": 10108
+    }
+  ]
+}

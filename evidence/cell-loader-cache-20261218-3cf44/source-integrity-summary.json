@@ -1,0 +1,50 @@
+{
+  "scope": "complete candidate PQ source-integrity unit suite only",
+  "head": "a5ddf8550c82248b027ba2ab20128adf86131e28",
+  "test_module_sha256": "2af428456f3df9a514e22431350ba1b84be5dd9ef9c7f2d8a9a20bcb4ce226ea",
+  "checker_sha256": "8de4b1bb199610c4544eb945fd45311e272c71545b6eda6f1b1ccc723f2c1d7f",
+  "source_graph_files": 7,
+  "source_graph_unchanged": true,
+  "tests": 119,
+  "ok": 119,
+  "skipped": 0,
+  "exit_code": 0,
+  "unittest_elapsed_seconds": 1003.209,
+  "supervised_elapsed_seconds": 1003.9758127349996,
+  "argv": [
+    "python3",
+    "-u",
+    "scripts/ci/test_pq_research_integration.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/3cf44cd9410f/Trillionnium-Chain",
+  "harness_cap_seconds": 3600,
+  "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_stderr_sha256": "15ee2e6ebe919a6ecabd1dc85611359a5083a7c41d781175616adf0c33d99797",
+  "started_utc": "2026-12-19T01:27:54.735003+00:00",
+  "completed_utc": "2026-12-19T01:44:38.711176+00:00",
+  "test_source_profile_protocol_or_deadline_changes_by_validator": false,
+  "supervisor_only_change": "evidence files and available-space guard moved to /tmp, the actual evidence and fixture filesystem; argv/cwd/interpreter/test inputs unchanged",
+  "prior_candidate_attempt": {
+    "exit_code": -15,
+    "elapsed_seconds": 352.65530735799985,
+    "outcome": "stopped: workspace free space below 120 MiB",
+    "completed_ok": 42,
+    "whole_suite_completed": false
+  },
+  "original_117_attempt": {
+    "tests": 117,
+    "ok": 117,
+    "unittest_elapsed_seconds": 528.763,
+    "exit_code": 0,
+    "archive": "pq-source-integrity-original-117-a5ddf855.tar.gz"
+  },
+  "original_240_second_timeout_preserved": true,
+  "not_claimed": [
+    "cryptographic acceptance",
+    "whole-chain post-quantum security",
+    "production activation",
+    "actual updated checkout corpus verification",
+    "full workspace test completion"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "scripts/ci/test_pq_research_integration.py"
+  ],
+  "status": "harness_timeout",
+  "harness_seconds": 240,
+  "actual_exception_timeout_seconds": 239.99996254100006,
+  "process_result_complete": false,
+  "assertion_failure_observed_in_captured_prefix": false,
+  "captured_prefix": "pq-corpus-tests.stderr",
+  "note": "Root test harness terminated this first invocation on its own timeout; not a protocol deadline, not a completed test suite, not PASS. A separate unchanged full-suite run follows."
+}

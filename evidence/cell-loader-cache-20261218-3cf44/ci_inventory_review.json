@@ -1,0 +1,850 @@
+{
+  "ci_failures": [
+    {
+      "artifact_id": 17255190598,
+      "artifact_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50334032681/artifacts/17255190598",
+      "failure_stage": "inventory",
+      "inventory_exit_code": 1,
+      "job_id": 155268938018,
+      "job_label": "PQ network and witness (ubuntu-24.04, head)",
+      "job_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50334032681/job/155268938018",
+      "local_log_identity": {
+        "bytes": 71214,
+        "sha256": "2a2340fab5196267a6501d9ec30fa2b1a96a976f79acae14b042173000a6746e"
+      },
+      "local_log_path": "/workspace/scratch/3cf44cd9410f/ci_log_155268938018.txt",
+      "observed_command_receipts": [
+        {
+          "exit_code": 0,
+          "log_line": 595,
+          "receipt": "/home/runner/work/_temp/pq-system-records/test_ci_source_integrity.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:13:13.5791208Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 596,
+          "receipt": "/home/runner/work/_temp/pq-system-records/test_record_pq_native_command.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:13:25.3371607Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 597,
+          "receipt": "/home/runner/work/_temp/pq-system-records/test_pq_research_integration.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:18:58.9681164Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 598,
+          "receipt": "/home/runner/work/_temp/pq-system-records/test_pq_chain_claim_guard.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:19:10.6519804Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 599,
+          "receipt": "/home/runner/work/_temp/pq-system-records/test_pq_authority_surface_scan.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:19:21.9650002Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 600,
+          "receipt": "/home/runner/work/_temp/pq-system-records/pq-source.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:19:33.7221949Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 601,
+          "receipt": "/home/runner/work/_temp/pq-system-records/pq-hold.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:19:44.7069788Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 602,
+          "receipt": "/home/runner/work/_temp/pq-system-records/repository.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:20:07.0412556Z"
+        },
+        {
+          "exit_code": 1,
+          "log_line": 603,
+          "receipt": "/home/runner/work/_temp/pq-system-records/inventory.json",
+          "status": "command_failed",
+          "timestamp_utc": "2026-12-18T18:20:18.0595488Z"
+        }
+      ],
+      "observed_failure_lines": [
+        {
+          "log_line": 613,
+          "text": "2026-12-18T18:20:18.0688068Z ValueError: Worker task-lock source identity differs: config/portability-inventory-v1.json"
+        },
+        {
+          "log_line": 614,
+          "text": "2026-12-18T18:20:18.0701122Z ##[error]Process completed with exit code 1."
+        }
+      ],
+      "qualification_limit": "The inventory command failed before downstream retained native component tests. Earlier successful source controls and provider preparation do not qualify the unexecuted native suites.",
+      "raw_task_lock_exception_visible_in_this_log": true,
+      "run_id": 50334032681,
+      "runner": "ubuntu-24.04",
+      "same_task_lock_cause_reported_by_parent": false,
+      "source_kind": "head",
+      "tested_commit": "a5ddf8550c82248b027ba2ab20128adf86131e28",
+      "workflow_identity": {
+        "bytes": 54595,
+        "sha256": "c80bbe3d77bea82cca3d297918dd56cf5a11568c942776fa7330ca9b2502e3b5"
+      },
+      "workflow_path": ".github/workflows/pon-pq-system-continuation.yml"
+    },
+    {
+      "artifact_id": 17253386901,
+      "artifact_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50334032974/artifacts/17253386901",
+      "failure_stage": "inventory",
+      "inventory_exit_code": 1,
+      "job_id": 155268938202,
+      "job_label": "CPQ1 complete content bindings / native-components (ubuntu-24.04)",
+      "job_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50334032974/job/155268938202",
+      "local_log_identity": {
+        "bytes": 76588,
+        "sha256": "3f584ae323b6d810672a0d056b19829148b563e8b74926d1c906e69b2fb6963b"
+      },
+      "local_log_path": "/workspace/scratch/3cf44cd9410f/ci_log_155268938202.txt",
+      "observed_command_receipts": [
+        {
+          "exit_code": 0,
+          "log_line": 551,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content-provider/provider.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:00:46.6827356Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 634,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/compiler.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:01:11.0855692Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 635,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/locked-graph.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:01:53.5869779Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 636,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/locked-fuzz-graph.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:02:06.9002085Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 637,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/vectors.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:02:18.9580569Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 638,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/graph-vectors.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:02:30.7941399Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 639,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/hash-purpose-controls.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:02:42.9254816Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 640,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/hash-purpose-source.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:02:54.9842698Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 641,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/source-integrity.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:03:07.6935568Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 642,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/source-controls.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:07:54.5994847Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 643,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/recorder-controls.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:08:07.0360991Z"
+        },
+        {
+          "exit_code": 0,
+          "log_line": 644,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/repository.json",
+          "status": "command_succeeded",
+          "timestamp_utc": "2026-12-18T18:08:32.5628528Z"
+        },
+        {
+          "exit_code": 1,
+          "log_line": 645,
+          "receipt": "/home/runner/work/_temp/cpq1-full-content/inventory.json",
+          "status": "command_failed",
+          "timestamp_utc": "2026-12-18T18:08:44.6320305Z"
+        }
+      ],
+      "observed_failure_lines": [
+        {
+          "log_line": 646,
+          "text": "2026-12-18T18:08:44.6405833Z ##[error]Process completed with exit code 1."
+        }
+      ],
+      "qualification_limit": "The inventory command failed before downstream retained native component tests. Earlier successful source controls and provider preparation do not qualify the unexecuted native suites.",
+      "raw_task_lock_exception_visible_in_this_log": false,
+      "run_id": 50334032974,
+      "runner": "ubuntu-24.04",
+      "same_task_lock_cause_reported_by_parent": true,
+      "source_kind": "head",
+      "tested_commit": "a5ddf8550c82248b027ba2ab20128adf86131e28",
+      "workflow_identity": {
+        "bytes": 6816,
+        "sha256": "eda09071667fb1cd8184b38c789a9d95428b66f7de9d07717857cfd03c27bb16"
+      },
+      "workflow_path": ".github/workflows/cpq1-full-content.yml"
+    }
+  ],
+  "distinct_manifest_sources_checked": 452,
+  "distinct_mismatched_source_count": 6,
+  "distinct_mismatched_sources": [
+    "config/portability-inventory-v1.json",
+    "hia/components.json",
+    "trillionnium/Cargo.lock",
+    "trillionnium/Cargo.toml",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml",
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml"
+  ],
+  "existing_routes": {
+    "source_carrier_v3": {
+      "actual_current_and_donor_payloads_are_separate": true,
+      "ci_entry": "scripts/ci/check_distributed_source_carrier_v3.sh",
+      "current_missing_discovery_paths_in_new_carrier_roster": true,
+      "current_worker_or_node_qualified": false,
+      "driver": "scripts/distributed_source_carrier_v3.py",
+      "genuine_donor_commit": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+      "native_roundtrip_currently_executed_by_this_review": false,
+      "production_activation": false,
+      "qualifier_requires_host": "x86_64-unknown-linux-gnu",
+      "rust_commit_hash": "59807616e1fa2540724bfbac14d7976d7e4a3860",
+      "rust_version": "1.95.0",
+      "unchanged_original_cli_and_six_getters_run_in_donor": true
+    },
+    "worker_v12": {
+      "candidate_suite_counts": [
+        458,
+        5,
+        5
+      ],
+      "contract": "hia/platform/worker_ingress_current_graph_v12/contract.py",
+      "graph_schema": "trnm.generation-settlement-producer-graph.v42",
+      "input_schema": "trnm.hia-public-exact-ci-inputs.v8",
+      "reference_suite_counts": [
+        390,
+        5,
+        5
+      ],
+      "scope": "Separate complete current Worker qualification; exact Cargo, portability, component-graph and full Worker/types relations with genuine frozen donor. Not a PQ inventory replacement.",
+      "source_controls_imply_runtime_qualification": false
+    }
+  },
+  "legacy_inventory": {
+    "canonical_emitter_shape_verified": true,
+    "current_discovery_count": 1873,
+    "current_discovery_missing_from_legacy_count": 67,
+    "current_discovery_missing_from_legacy_paths": [
+      "config/pon/fixtures/cell-availability-reference-v1.json",
+      "config/pon/fixtures/cell-batch-reference-v1.json",
+      "config/pon/fixtures/cell-composition-reference-v1.json",
+      "config/pon/fixtures/cell-replicated-domain-preregistration-v1.json",
+      "config/pon/fixtures/complete-delivery-reference-v1.json",
+      "config/pon/fixtures/pon-finite-noise-preregistration-v1.json",
+      "config/pon/fixtures/robust-evaluation-reference-v1.json",
+      "config/pon/joint-consensus-current-source-v2.json",
+      "config/pon/joint-consensus-current-source-v3.json",
+      "config/pon/joint-consensus-current-source-v4.json",
+      "config/pon/joint-consensus-current-source-v5.json",
+      "config/pon/w1-risc0-migration-current-v3.json",
+      "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
+      "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/dht.rs",
+      "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/bounded_source.rs",
+      "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/bounded_source.rs",
+      "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/rarity_positive.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build_bulk_v37.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build_checkpoint_v45.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build_dispatch_v40.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build_local_v33.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build_payment_v41.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build_readback_v44.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build_reobserve_v43.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build_settlement_v42.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/build_verify_v39.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/errors.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/io.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/lib.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/native.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/native/checkpoint_v45.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/native/dispatch_v40.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/native/local_v33.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/native/payment_v41.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/native/readback_v44.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/native/reobserve_v43.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/native/settlement_v42.rs",
+      "trillionnium/crates/trnm-generation-prepare-boundary/src/native/verify_v39.rs",
+      "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_dispatch_v40.rs",
+      "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_local_v33.rs",
+      "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_payment_v41.rs",
+      "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_prepare_v32.rs",
+      "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_readback_v44.rs",
+      "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_reobserve_v43.rs",
+      "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_settlement_v42.rs",
+      "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3/native_verify_v39.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_checkpoint_v45.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_dispatch_v40.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_error_v32.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_local_v33.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_payment_v41.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_prepare_v32.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_readback_v44.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_reobserve_v43.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_settlement_v42.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_verify_v39.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_checkpoint_v45.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_dispatch_v40.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_local_v33.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_payment_v41.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_prepare_v32.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_readback_v44.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_reobserve_v43.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_settlement_v42.rs",
+      "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_verify_v39.rs"
+    ],
+    "discovery_definition": "Tracked files at the fixed commit below trillionnium/crates/ or config/ whose suffix is .rs/.json/.der or basename is Cargo.toml. Additional frozen owner source closure rows are separate.",
+    "full_legacy_render_executed": false,
+    "git_blob": "faa0ea1fb4e8ad1d236d98cfc725f30d6b5eac33",
+    "identity": {
+      "bytes": 604107,
+      "sha256": "aefe7ac6b7f3028e94908e9ebf8d1b0797f1e6838c86388e8fb14a2d638e9386"
+    },
+    "legacy_rows_outside_current_discovery_count": 414,
+    "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+    "row_count": 2220
+  },
+  "manifest_checks": [
+    {
+      "inspected_worktree_inputs_differing_from_commit": [],
+      "manifest_git_blob": "07c2e60f5f2cb5d62dd284e61213ccd982825cc0",
+      "manifest_identity": {
+        "bytes": 19091,
+        "sha256": "ce77c4607a17e50a733c4f203206e6c38183abdd3aa335d5c706a9d7a4a21068"
+      },
+      "manifest_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_source.json",
+      "manifest_schema": "trnm.worker-task-lock-static-binding.v1",
+      "mismatch_count": 6,
+      "mismatches": [
+        {
+          "current_commit_observed": {
+            "bytes": 31818,
+            "sha256": "1240fec3f3f04c71e53f49b867bc9d091ff57ea30dfbb6c3411126a7746f73a9"
+          },
+          "current_git_blob": "2541947b5dec96aac90b86785616d9d93853ac0d",
+          "historical_expected": {
+            "bytes": 30987,
+            "sha256": "db5daed62b8a2c14b1856855b31f57a5bc41342ab361e1f73120ff5f69712cd9"
+          },
+          "path": "config/portability-inventory-v1.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 1085559,
+            "sha256": "6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247"
+          },
+          "current_git_blob": "989caf26fb79d7253eb352748bfaeeb554860686",
+          "historical_expected": {
+            "bytes": 1016868,
+            "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+          },
+          "path": "hia/components.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 42586,
+            "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+          },
+          "current_git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+          "historical_expected": {
+            "bytes": 42397,
+            "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+          },
+          "path": "trillionnium/Cargo.lock"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 2325,
+            "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+          },
+          "current_git_blob": "9a0a5aa0c3fecdc0b1e0d373bfe7eb58f4679df6",
+          "historical_expected": {
+            "bytes": 2280,
+            "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+          },
+          "path": "trillionnium/Cargo.toml"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 3777,
+            "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"
+          },
+          "current_git_blob": "2804ac3eaaa387e578c69eb426711ad723405171",
+          "historical_expected": {
+            "bytes": 2458,
+            "sha256": "784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be"
+          },
+          "path": "trillionnium/crates/trnm-pon-node/Cargo.toml"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 1692,
+            "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+          },
+          "current_git_blob": "cd0baf750f0f17ad02f33400911579ea8bedfc8d",
+          "historical_expected": {
+            "bytes": 630,
+            "sha256": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e"
+          },
+          "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml"
+        }
+      ],
+      "missing_count": 0,
+      "missing_paths": [],
+      "source_count": 109
+    },
+    {
+      "inspected_worktree_inputs_differing_from_commit": [],
+      "manifest_git_blob": "fce63a043a3c294debd0e7e99a58045b8cb2b7d7",
+      "manifest_identity": {
+        "bytes": 30300,
+        "sha256": "027e723878c5f4bfa79ef6d76b0f3ffae4148ce903ac77e4efd6b689b39ae513"
+      },
+      "manifest_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_source.json",
+      "manifest_schema": "trnm.worker-ack-append-static-binding.v1",
+      "mismatch_count": 4,
+      "mismatches": [
+        {
+          "current_commit_observed": {
+            "bytes": 31818,
+            "sha256": "1240fec3f3f04c71e53f49b867bc9d091ff57ea30dfbb6c3411126a7746f73a9"
+          },
+          "current_git_blob": "2541947b5dec96aac90b86785616d9d93853ac0d",
+          "historical_expected": {
+            "bytes": 30987,
+            "sha256": "db5daed62b8a2c14b1856855b31f57a5bc41342ab361e1f73120ff5f69712cd9"
+          },
+          "path": "config/portability-inventory-v1.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 1085559,
+            "sha256": "6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247"
+          },
+          "current_git_blob": "989caf26fb79d7253eb352748bfaeeb554860686",
+          "historical_expected": {
+            "bytes": 1016868,
+            "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+          },
+          "path": "hia/components.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 42586,
+            "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+          },
+          "current_git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+          "historical_expected": {
+            "bytes": 42397,
+            "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+          },
+          "path": "trillionnium/Cargo.lock"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 2325,
+            "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+          },
+          "current_git_blob": "9a0a5aa0c3fecdc0b1e0d373bfe7eb58f4679df6",
+          "historical_expected": {
+            "bytes": 2280,
+            "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+          },
+          "path": "trillionnium/Cargo.toml"
+        }
+      ],
+      "missing_count": 0,
+      "missing_paths": [],
+      "source_count": 138
+    },
+    {
+      "inspected_worktree_inputs_differing_from_commit": [],
+      "manifest_git_blob": "5831e06bbd26549d2a3007b8c59fc5645847a275",
+      "manifest_identity": {
+        "bytes": 31666,
+        "sha256": "392935f5118437967494a3b3dab9b9709648ef9842df05dbeb13b6c59790294e"
+      },
+      "manifest_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_source.json",
+      "manifest_schema": "trnm.worker-log-append-static-binding.v1",
+      "mismatch_count": 4,
+      "mismatches": [
+        {
+          "current_commit_observed": {
+            "bytes": 31818,
+            "sha256": "1240fec3f3f04c71e53f49b867bc9d091ff57ea30dfbb6c3411126a7746f73a9"
+          },
+          "current_git_blob": "2541947b5dec96aac90b86785616d9d93853ac0d",
+          "historical_expected": {
+            "bytes": 30987,
+            "sha256": "db5daed62b8a2c14b1856855b31f57a5bc41342ab361e1f73120ff5f69712cd9"
+          },
+          "path": "config/portability-inventory-v1.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 1085559,
+            "sha256": "6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247"
+          },
+          "current_git_blob": "989caf26fb79d7253eb352748bfaeeb554860686",
+          "historical_expected": {
+            "bytes": 1016868,
+            "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+          },
+          "path": "hia/components.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 42586,
+            "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+          },
+          "current_git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+          "historical_expected": {
+            "bytes": 42397,
+            "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+          },
+          "path": "trillionnium/Cargo.lock"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 2325,
+            "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+          },
+          "current_git_blob": "9a0a5aa0c3fecdc0b1e0d373bfe7eb58f4679df6",
+          "historical_expected": {
+            "bytes": 2280,
+            "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+          },
+          "path": "trillionnium/Cargo.toml"
+        }
+      ],
+      "missing_count": 0,
+      "missing_paths": [],
+      "source_count": 167
+    },
+    {
+      "inspected_worktree_inputs_differing_from_commit": [],
+      "manifest_git_blob": "5379d54c1304793f292946de3190eb8f775ab307",
+      "manifest_identity": {
+        "bytes": 3359,
+        "sha256": "47c7971d5e92cb75bfeae00d7693954274d78398340e95b1b3bb9bdab9c3fcef"
+      },
+      "manifest_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_source.json",
+      "manifest_schema": "trnm.worker-ingress-flush-update-static.v1",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "current_commit_observed": {
+            "bytes": 1085559,
+            "sha256": "6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247"
+          },
+          "current_git_blob": "989caf26fb79d7253eb352748bfaeeb554860686",
+          "historical_expected": {
+            "bytes": 1016868,
+            "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+          },
+          "path": "hia/components.json"
+        }
+      ],
+      "missing_count": 0,
+      "missing_paths": [],
+      "source_count": 15
+    },
+    {
+      "inspected_worktree_inputs_differing_from_commit": [],
+      "manifest_git_blob": "ef1e617ec7a1ca2717e14159b938ceb9adabaf51",
+      "manifest_identity": {
+        "bytes": 160442,
+        "sha256": "184fd4ec88955e0fdff202bfb9a1dd381e0ed6efd48680cbbd46d6a7f577d8a6"
+      },
+      "manifest_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/private_owner_bridge_source.json",
+      "manifest_schema": "trnm.worker-private-owner-rust-bridge.v2",
+      "mismatch_count": 6,
+      "mismatches": [
+        {
+          "current_commit_observed": {
+            "bytes": 31818,
+            "sha256": "1240fec3f3f04c71e53f49b867bc9d091ff57ea30dfbb6c3411126a7746f73a9"
+          },
+          "current_git_blob": "2541947b5dec96aac90b86785616d9d93853ac0d",
+          "historical_expected": {
+            "bytes": 30987,
+            "sha256": "db5daed62b8a2c14b1856855b31f57a5bc41342ab361e1f73120ff5f69712cd9"
+          },
+          "path": "config/portability-inventory-v1.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 1085559,
+            "sha256": "6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247"
+          },
+          "current_git_blob": "989caf26fb79d7253eb352748bfaeeb554860686",
+          "historical_expected": {
+            "bytes": 1016868,
+            "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+          },
+          "path": "hia/components.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 42586,
+            "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+          },
+          "current_git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+          "historical_expected": {
+            "bytes": 42397,
+            "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+          },
+          "path": "trillionnium/Cargo.lock"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 2325,
+            "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+          },
+          "current_git_blob": "9a0a5aa0c3fecdc0b1e0d373bfe7eb58f4679df6",
+          "historical_expected": {
+            "bytes": 2280,
+            "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+          },
+          "path": "trillionnium/Cargo.toml"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 3777,
+            "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"
+          },
+          "current_git_blob": "2804ac3eaaa387e578c69eb426711ad723405171",
+          "historical_expected": {
+            "bytes": 2458,
+            "sha256": "784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be"
+          },
+          "path": "trillionnium/crates/trnm-pon-node/Cargo.toml"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 1692,
+            "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+          },
+          "current_git_blob": "cd0baf750f0f17ad02f33400911579ea8bedfc8d",
+          "historical_expected": {
+            "bytes": 630,
+            "sha256": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e"
+          },
+          "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml"
+        }
+      ],
+      "missing_count": 0,
+      "missing_paths": [],
+      "source_count": 371
+    },
+    {
+      "inspected_worktree_inputs_differing_from_commit": [],
+      "manifest_git_blob": "47cb80413ad28e08fe0c2b90327c0b0ff0cda37a",
+      "manifest_identity": {
+        "bytes": 196265,
+        "sha256": "e00b1bf8c6568e828bffe1d0b3ee4ac03f39e2f3d7e9f248367efabac28d7204"
+      },
+      "manifest_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/private_submission_v6_source.json",
+      "manifest_schema": "trnm.worker-private-submission-rust-bridge.v6",
+      "mismatch_count": 6,
+      "mismatches": [
+        {
+          "current_commit_observed": {
+            "bytes": 31818,
+            "sha256": "1240fec3f3f04c71e53f49b867bc9d091ff57ea30dfbb6c3411126a7746f73a9"
+          },
+          "current_git_blob": "2541947b5dec96aac90b86785616d9d93853ac0d",
+          "historical_expected": {
+            "bytes": 30987,
+            "sha256": "db5daed62b8a2c14b1856855b31f57a5bc41342ab361e1f73120ff5f69712cd9"
+          },
+          "path": "config/portability-inventory-v1.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 1085559,
+            "sha256": "6bcaf57af03d9dd4beb0e559f50b99c2cd08f495d89732276a9ae855ba827247"
+          },
+          "current_git_blob": "989caf26fb79d7253eb352748bfaeeb554860686",
+          "historical_expected": {
+            "bytes": 1016868,
+            "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+          },
+          "path": "hia/components.json"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 42586,
+            "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+          },
+          "current_git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+          "historical_expected": {
+            "bytes": 42397,
+            "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+          },
+          "path": "trillionnium/Cargo.lock"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 2325,
+            "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+          },
+          "current_git_blob": "9a0a5aa0c3fecdc0b1e0d373bfe7eb58f4679df6",
+          "historical_expected": {
+            "bytes": 2280,
+            "sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd"
+          },
+          "path": "trillionnium/Cargo.toml"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 3777,
+            "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"
+          },
+          "current_git_blob": "2804ac3eaaa387e578c69eb426711ad723405171",
+          "historical_expected": {
+            "bytes": 2458,
+            "sha256": "784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be"
+          },
+          "path": "trillionnium/crates/trnm-pon-node/Cargo.toml"
+        },
+        {
+          "current_commit_observed": {
+            "bytes": 1692,
+            "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+          },
+          "current_git_blob": "cd0baf750f0f17ad02f33400911579ea8bedfc8d",
+          "historical_expected": {
+            "bytes": 630,
+            "sha256": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e"
+          },
+          "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml"
+        }
+      ],
+      "missing_count": 0,
+      "missing_paths": [],
+      "source_count": 435
+    }
+  ],
+  "proposed_route": {
+    "arm_native_qualification_closed": false,
+    "cpq1_sources": [
+      "head"
+    ],
+    "description": "Add an independent Linux x86_64 current/frozen source-carrier prerequisite per actual tested source identity; keep all original native test commands, deadlines, feature selections and ARM lanes. Preserve historical source guards in their genuine donor and retain current generic-inventory failure as separate evidence.",
+    "implemented": false,
+    "legacy_generic_inventory_claim": "HOLD_PREEXISTING_FROZEN_COMPONENTS_IDENTITY",
+    "old_files_consumer_migration_closed": false,
+    "pq_sources": [
+      "head",
+      "prospective-merge"
+    ],
+    "worker_qualification_closed": false
+  },
+  "remaining_limits": [
+    {
+      "detail": "The old 2220-row compile-time FILES list remains directly included by public-reader/history tests and several examples. Separate V3 delivery does not migrate those fingerprint/payload consumers or their original qualification scope.",
+      "id": "legacy_embedded_consumer_migration",
+      "status": "OPEN"
+    },
+    {
+      "detail": "The pinned helper requires Linux x86_64 LP64 little-endian. Both current PQ and CPQ1 native matrices contain ARM and all-features compiler preparation. Inventory routing repair does not qualify ARM or justify removing its obligation.",
+      "id": "arm_hia_compiler",
+      "source": "scripts/ci/prepare_hia_component_environment.py",
+      "status": "OPEN"
+    },
+    {
+      "detail": "The current source must independently pass its full native source-interval, original tests, feature combinations and tooling after source routing changes.",
+      "id": "fresh_current_native_execution",
+      "status": "OPEN"
+    }
+  ],
+  "review_execution": {
+    "historical_manifests_modified": false,
+    "native_builds_executed": false,
+    "production_or_consensus_qualification_claimed": false,
+    "repository_files_edited": false,
+    "static_comparison_only": true,
+    "workflows_edited": false
+  },
+  "root_cause": {
+    "all_six_getters_frozen": true,
+    "classification": "Current workflow routes the changing current source tree into frozen native-owner source predicates. The refusal is valid and must be preserved.",
+    "first_observed_exception": "ValueError: Worker task-lock source identity differs: config/portability-inventory-v1.json",
+    "first_observed_path": "config/portability-inventory-v1.json",
+    "source": "scripts/refresh_distributed_source_inventory.py",
+    "source_hashes_rebound": false,
+    "task_lock_guard_lines": [
+      137,
+      152
+    ],
+    "unconditional_getters_lines": [
+      462,
+      481
+    ],
+    "workflow_failure_suppressed": false
+  },
+  "schema": "trnm.audit.ci-inventory-static-diagnostic.v1",
+  "source_basis": "All compared identities and discovery roster are read from the fixed Git commit; relevant local manifest input files were separately compared. Concurrent Cell patch is not represented as committed source.",
+  "source_commit": "a5ddf8550c82248b027ba2ab20128adf86131e28",
+  "source_repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "source_root": "/workspace/scratch/3cf44cd9410f/Trillionnium-Chain",
+  "source_tree": "da64a3246487135ece186441b9874b7c6e283339",
+  "source_worktree_status_at_capture": [
+    " M trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+    " M trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+    "?? trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/loader_inputs.rs",
+    "?? trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/loader_inputs.rs"
+  ],
+  "status": "STATIC_DIAGNOSTIC_ONLY_CURRENT_GENERIC_INVENTORY_HOLD"
+}

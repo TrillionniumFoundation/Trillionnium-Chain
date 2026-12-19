@@ -21,6 +21,61 @@ The original missing-history and incomplete-smoke-input failures are retained.
 Complete current Node, profile and 31-context execution, cross-target support,
 whole-chain Rust retirement and production activation remain separate gates.
 
+## 2026-12-18 — Whole-system audit and immutable Cell loader metadata reuse
+
+The concurrent V47 recovery-digest commits are retained by normal merge.
+Their changes are outside the reviewed DA dependency closure; the audit records
+exact source identities and does not relabel old native runs as new executions.
+Two CI workflows now use the existing genuine-donor/current carrier before the
+original native lanes. The original historical manifests, platform matrices,
+features, commands and deadlines remain unchanged. See the
+[source-routing review](specs/pon/system-audit-20261218-3cf44/source-inventory-ci-routing.zh-CN.md)
+for the real prior carrier success, pure-source checks and remaining current CI gates.
+
+The [fixed-source audit](specs/pon/system-audit-20261218-3cf44/audit.zh-CN.md)
+separates current implementations, this session's executions, historical evidence,
+conditional derivations and open product obligations. It covers the PoN work and
+Nakamoto chain rules, current CI provenance, throughput, complete-version Cell/BT
+storage, Hepta standard executable integration and post-quantum composition.
+This section remains part of the sole development plan; the linked documents
+are evidence and proposed interface contracts, not competing development plans.
+
+A private Cell complete-release session now reuses only a successful metadata
+validation of the same immutable version and exactly equal model/environment
+owner inputs. Original deadline/cancellation/plan checks remain first; changed
+inputs call the original verifier. Full payload hashing/readback, admission,
+wire accounting and FinalUse are unchanged. No signed domain, stored schema,
+Cargo manifest, dependency or feature is changed.
+
+On the four exact source files retained in the
+[raw validation package](../../evidence/cell-loader-cache-20261218-3cf44/README.md),
+Rust/Cargo 1.95.0 with original dev/test settings and --locked dependencies passes
+workspace formatting, all 15 complete-release module tests (13 original plus
+2 added), and default-feature all-targets strict Clippy. The unchanged normal
+observer passes six cases / twelve cold-warm phases, with every original
+120-second case deadline retained and zero new network bytes on warm reuse.
+The final case takes 48.001017 seconds cold and 68.218408 seconds warm; that slow
+observation is retained. Metadata-only timing is not an end-to-end acceleration
+or public-network TPS claim. The other 988 data-availability package tests,
+whole workspace, all feature contexts and other platforms are not qualified by
+this limited run. The first formatting failure is preserved separately.
+
+The independent 29-path source scope has two added controls. The complete
+source-integrity suite passes 119/119 tests with seven unchanged Python inputs;
+the original project-boundary suite passes 28/28. The earlier 240-second outer
+timeout and the first candidate resource-stop are preserved. These unit results
+do not replace full-corpus reading, native tests or production acceptance.
+
+The [Cell receiver contract draft](specs/pon/system-audit-20261218-3cf44/cell-abi-contract-draft.zh-CN.md)
+and [15-stage evidence schema draft](specs/pon/system-audit-20261218-3cf44/cell-normal-path-evidence-schema-draft.json)
+identify exact current producer/consumer gaps and required real owner/driver
+bindings. They are DRAFT_NOT_IMPLEMENTED, not a working receiver or an accepted
+learning loop. The [qualification matrix](specs/pon/system-audit-20261218-3cf44/consensus-qualification-matrix.zh-CN.md)
+retains all eighteen M00-M17 product integration gates and thirteen open joint
+PoN obligations. Frozen provenance manifests and all activation/acceptance
+flags are preserved. Public WAN qualification, lifetime PQ bounds, current
+Hepta next-task use and full HIA product integration remain open.
+
 ## 2026-12-18 — Repeatable native builds and complete M12 execution
 
 The exact retained Direct and Selfhost images each pass the complete M12 library

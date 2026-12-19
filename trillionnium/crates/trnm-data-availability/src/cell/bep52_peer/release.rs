@@ -20,6 +20,9 @@ const MAX_WIRE_BYTES: u64 = 2 * MAX_CELL_BEP52_RELEASE_PAYLOAD_V2 + 64 * 1024 * 
 mod parallel;
 pub use parallel::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
 
+mod loader_inputs;
+use loader_inputs::ValidatedLoaderInputs;
+
 mod source;
 pub use source::{
     CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
@@ -158,6 +161,7 @@ pub struct CellBep52ReleaseReadUsageV2 {
 /// deadline, attempts, socket counters, refusals, or cancellation latch.
 pub struct CellBep52ReleaseSessionV2<'a> {
     plan: &'a CellBep52ReleasePlanV2,
+    loader_inputs: ValidatedLoaderInputs<'a>,
     commitment: [u8; 64],
     limits: CellBep52ReleaseLimitsV2,
     session: CellBep52PeerSessionV1,
@@ -173,7 +177,7 @@ impl<'a> CellBep52ReleaseSessionV2<'a> {
         limits: CellBep52ReleaseLimitsV2,
     ) -> CellResultV1<Self> {
         require(operation != [0; 32], "BEP52 release operation")?;
-        plan.version.verify_for_loader(expected)?;
+        let loader_inputs = ValidatedLoaderInputs::new(&plan.version, expected)?;
         require(
             plan.commitment() == expected_plan,
             "BEP52 release independent mapping pin",
@@ -206,6 +210,7 @@ impl<'a> CellBep52ReleaseSessionV2<'a> {
         };
         Ok(Self {
             plan,
+            loader_inputs,
             commitment: expected_plan,
             limits,
             session,
@@ -239,7 +244,7 @@ impl<'a> CellBep52ReleaseSessionV2<'a> {
     ) -> CellResultV1<()> {
         self.session.check(self.limits.deadline)?;
         require(pin == self.commitment, "BEP52 release current plan pin")?;
-        self.plan.version.verify_for_loader(expected)
+        self.loader_inputs.verify_current(expected)
     }
 
     /// Read-only discovery for one current, independently pinned member.

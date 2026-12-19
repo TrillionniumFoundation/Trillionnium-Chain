@@ -1,0 +1,183 @@
+[
+  {
+    "input": "cell_v2_abi_closure_contract_draft.md",
+    "input_sha256": "abfacc5b775e95b4756a36741210d0f974dbe5861cfe2b88af5125528640c665",
+    "output": "Cell_v2_ABI_Closure_Contract_Draft_20261218_ZH.md",
+    "output_sha256": "cbcb242e62474608392900e8e0e2cc2e39d5501f14afb917753af1e3e898e68f",
+    "transform": "Separate adjacent reference labels; render the original source-table paths as fixed-commit links; add reference definitions to the first listed source. Source paths verified against the audited Git trees, using the same table row directory for abbreviated filenames. No substantive contract changes.",
+    "resolved_reference_links": [
+      {
+        "label": "C1",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/scripts/llm_cell_host_handoff.py"
+        ]
+      },
+      {
+        "label": "C2",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md"
+        ]
+      },
+      {
+        "label": "C3",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/host_handoff.rs"
+        ]
+      },
+      {
+        "label": "C4",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/scripts/ci/test_llm_cell_host_handoff.py"
+        ]
+      },
+      {
+        "label": "C5",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/version.rs"
+        ]
+      },
+      {
+        "label": "C6",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/host_handoff/fd_handoff.rs"
+        ]
+      },
+      {
+        "label": "C7",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/release_snapshot.rs"
+        ]
+      },
+      {
+        "label": "C8",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/residency/release_selection.rs"
+        ]
+      },
+      {
+        "label": "C9",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/retention.rs",
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/version_retention.rs"
+        ]
+      },
+      {
+        "label": "C10",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/recoverability.rs"
+        ]
+      },
+      {
+        "label": "C11",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/docs/development/specs/pon/CELL_REPLICATED_DOMAIN_BOUND_V1.md"
+        ]
+      },
+      {
+        "label": "C12",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan/paged.rs"
+        ]
+      },
+      {
+        "label": "C13",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/docs/development/specs/pon/CELL_BT_OWNER_CONVERGENCE_V1.md",
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a5ddf8550c82248b027ba2ab20128adf86131e28/docs/development/specs/pon/CELL_STORAGE_CONVERGENCE_DEV_V1.md"
+        ]
+      },
+      {
+        "label": "H1",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-agentd/src/main.rs"
+        ]
+      },
+      {
+        "label": "H2",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-agentd/src/config.rs"
+        ]
+      },
+      {
+        "label": "H3",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-infer-worker-host/src/native_app_server.rs"
+        ]
+      },
+      {
+        "label": "H4",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-infer-worker-host/src/model_worker.rs"
+        ]
+      },
+      {
+        "label": "H5",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-learning-artifacts/src/owner_service.rs"
+        ]
+      },
+      {
+        "label": "H6",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-learning-artifacts/src/selection.rs"
+        ]
+      },
+      {
+        "label": "H7",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-learning-artifacts/src/model.rs"
+        ]
+      },
+      {
+        "label": "H8",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs"
+        ]
+      },
+      {
+        "label": "H9",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-learning-artifacts/src/cell_bundle.rs",
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs"
+        ]
+      },
+      {
+        "label": "H10",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
+        ]
+      },
+      {
+        "label": "H11",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-contracts/src/final_use.rs"
+        ]
+      },
+      {
+        "label": "H12",
+        "targets": [
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+          "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs"
+        ]
+      }
+    ]
+  },
+  {
+    "input": "consensus_qualification_matrix.md",
+    "input_sha256": "f52da852c8b5530b29aeb52009c8965eaac9db0b5eb4fb1edc6f8aa0d5a7bcb6",
+    "output": "Consensus_Qualification_Matrix_20261218_ZH.md",
+    "output_sha256": "f52da852c8b5530b29aeb52009c8965eaac9db0b5eb4fb1edc6f8aa0d5a7bcb6",
+    "transform": "Separate adjacent reference-link labels with one space to prevent CommonMark full-reference misparsing; no substantive edits."
+  },
+  {
+    "input": "cell_normal_path_evidence_schema_draft.json",
+    "output": "Cell_Normal_Path_Evidence_Schema_Draft_20261218.json",
+    "input_sha256": "f7391753f6af2f1210dc6bfc968748c538c3391d7fa957abc27b8ca592a5f109",
+    "output_sha256": "f7391753f6af2f1210dc6bfc968748c538c3391d7fa957abc27b8ca592a5f109",
+    "transform": "byte-identical copy"
+  }
+]
