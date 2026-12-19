@@ -1,0 +1,136 @@
+{
+  "sample_count": 8,
+  "members": 9,
+  "metadata_bytes": 4110,
+  "profile": "default test, unoptimized + debuginfo",
+  "scope": "metadata current() repeated calls only; not end-to-end transfer, consensus, training, model quality, independent-node or production qualification",
+  "cached_ns_per_check": {
+    "min": 197.9453125,
+    "median": 240.33203125,
+    "max": 909.7421875
+  },
+  "uncached_ns_per_check": {
+    "min": 291511.875,
+    "median": 554590.6875,
+    "max": 1078722.7734375
+  },
+  "paired_elapsed_ratios": {
+    "min": 1185.745575240238,
+    "median": 2034.8122522963913,
+    "max": 3067.768217734855
+  },
+  "raw_samples": [
+    {
+      "profile": "cell-bep52-release-metadata-current-v1",
+      "members": 9,
+      "metadata_bytes": 4110,
+      "round": 0,
+      "iterations": 128,
+      "cached_first": false,
+      "cached_ns": 36705,
+      "uncached_ns": 111932739,
+      "log": "native-cache-tests.stdout",
+      "cached_ns_per_check": 286.7578125,
+      "uncached_ns_per_check": 874474.5234375,
+      "uncached_over_cached_elapsed_ratio": 3049.5229260318756
+    },
+    {
+      "profile": "cell-bep52-release-metadata-current-v1",
+      "members": 9,
+      "metadata_bytes": 4110,
+      "round": 1,
+      "iterations": 128,
+      "cached_first": true,
+      "cached_ns": 34373,
+      "uncached_ns": 82359244,
+      "log": "native-cache-tests.stdout",
+      "cached_ns_per_check": 268.5390625,
+      "uncached_ns_per_check": 643431.59375,
+      "uncached_over_cached_elapsed_ratio": 2396.04468623629
+    },
+    {
+      "profile": "cell-bep52-release-metadata-current-v1",
+      "members": 9,
+      "metadata_bytes": 4110,
+      "round": 2,
+      "iterations": 128,
+      "cached_first": false,
+      "cached_ns": 116447,
+      "uncached_ns": 138076515,
+      "log": "native-cache-tests.stdout",
+      "cached_ns_per_check": 909.7421875,
+      "uncached_ns_per_check": 1078722.7734375,
+      "uncached_over_cached_elapsed_ratio": 1185.745575240238
+    },
+    {
+      "profile": "cell-bep52-release-metadata-current-v1",
+      "members": 9,
+      "metadata_bytes": 4110,
+      "round": 3,
+      "iterations": 128,
+      "cached_first": true,
+      "cached_ns": 43282,
+      "uncached_ns": 132779144,
+      "log": "native-cache-tests.stdout",
+      "cached_ns_per_check": 338.140625,
+      "uncached_ns_per_check": 1037337.0625,
+      "uncached_over_cached_elapsed_ratio": 3067.768217734855
+    },
+    {
+      "profile": "cell-bep52-release-metadata-current-v1",
+      "members": 9,
+      "metadata_bytes": 4110,
+      "round": 0,
+      "iterations": 128,
+      "cached_first": false,
+      "cached_ns": 26610,
+      "uncached_ns": 45681467,
+      "log": "native-release-tests.stdout",
+      "cached_ns_per_check": 207.890625,
+      "uncached_ns_per_check": 356886.4609375,
+      "uncached_over_cached_elapsed_ratio": 1716.7030063885757
+    },
+    {
+      "profile": "cell-bep52-release-metadata-current-v1",
+      "members": 9,
+      "metadata_bytes": 4110,
+      "round": 1,
+      "iterations": 128,
+      "cached_first": true,
+      "cached_ns": 25686,
+      "uncached_ns": 37864010,
+      "log": "native-release-tests.stdout",
+      "cached_ns_per_check": 200.671875,
+      "uncached_ns_per_check": 295812.578125,
+      "uncached_over_cached_elapsed_ratio": 1474.110799657401
+    },
+    {
+      "profile": "cell-bep52-release-metadata-current-v1",
+      "members": 9,
+      "metadata_bytes": 4110,
+      "round": 2,
+      "iterations": 128,
+      "cached_first": false,
+      "cached_ns": 27152,
+      "uncached_ns": 37313520,
+      "log": "native-release-tests.stdout",
+      "cached_ns_per_check": 212.125,
+      "uncached_ns_per_check": 291511.875,
+      "uncached_over_cached_elapsed_ratio": 1374.2457277548615
+    },
+    {
+      "profile": "cell-bep52-release-metadata-current-v1",
+      "members": 9,
+      "metadata_bytes": 4110,
+      "round": 3,
+      "iterations": 128,
+      "cached_first": true,
+      "cached_ns": 25337,
+      "uncached_ns": 59615972,
+      "log": "native-release-tests.stdout",
+      "cached_ns_per_check": 197.9453125,
+      "uncached_ns_per_check": 465749.78125,
+      "uncached_over_cached_elapsed_ratio": 2352.921498204207
+    }
+  ]
+}

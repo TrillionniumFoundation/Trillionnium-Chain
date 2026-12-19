@@ -1,0 +1,292 @@
+{
+  "schema": "cell-abi-closure-design-evidence-v1",
+  "status": "DRAFT_NOT_IMPLEMENTED",
+  "source_pair": {
+    "chain": "a5ddf8550c82248b027ba2ab20128adf86131e28",
+    "hepta": "14454b96147fb56f24b9ac83fc61c0b08a2cc6d7"
+  },
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/3cf44cd9410f/cell_v2_abi_closure_contract_draft.md",
+      "bytes": 28473,
+      "sha256": "abfacc5b775e95b4756a36741210d0f974dbe5861cfe2b88af5125528640c665"
+    },
+    {
+      "path": "/workspace/scratch/3cf44cd9410f/cell_normal_path_evidence_schema_draft.json",
+      "bytes": 42431,
+      "sha256": "f7391753f6af2f1210dc6bfc968748c538c3391d7fa957abc27b8ca592a5f109"
+    }
+  ],
+  "source_files": [
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "scripts/llm_cell_host_handoff.py",
+      "base_git_blob": "ba245691983091df938d538d4095c9dcfc8c6989",
+      "base_sha256": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+      "base_bytes": 22349,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md",
+      "base_git_blob": "568a68d48ece8aa856928fe87a14f7db07e47996",
+      "base_sha256": "c7065e1dd8664c43783f2c64ea7843a24fb6275d588a35e1e2f61d52f36755e8",
+      "base_bytes": 17078,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/host_handoff.rs",
+      "base_git_blob": "5607633ac1dbe97e9450c0b82a263b26fd9bed59",
+      "base_sha256": "6a3e976808c1045d5a3056e9ab264720b9c2cdbe8144cf85ce0f47e477ff7a19",
+      "base_bytes": 13058,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "scripts/ci/test_llm_cell_host_handoff.py",
+      "base_git_blob": "c11c27571496843887f31f500aae69d90ac18da1",
+      "base_sha256": "0de5e94bf8a4ec38b85638568d7c1a466040cd6f47ee36d094d5af988f8526d6",
+      "base_bytes": 31395,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version.rs",
+      "base_git_blob": "8b94fc41f6e30f5afadb8ce7665dbd0f96f8b87a",
+      "base_sha256": "e0d11e7cddbb670af8411bed97612e738edf9a7c89b161e1ee4cdd9178cda832",
+      "base_bytes": 10863,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/host_handoff/fd_handoff.rs",
+      "base_git_blob": "5a74387e2bdc8d73958bebb6f8445eb39f49a82f",
+      "base_sha256": "7ab0ecc1688314320140208477dd650269c4df467f75f29d86199341156d2a08",
+      "base_bytes": 11146,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/release_snapshot.rs",
+      "base_git_blob": "3fedcf5049516335be08145e9676551f8c5edf17",
+      "base_sha256": "8b8ec738cfdc47b62b1686b833f36dc94618a7bff246c592c2fb61fcc9947869",
+      "base_bytes": 11158,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/residency/release_selection.rs",
+      "base_git_blob": "edd420279869307695822b3a4dc77933715ffbd0",
+      "base_sha256": "159737b6ef1743aeb5727ae3b5740670b1a9d18b586dc0826d0d0d3c260099c2",
+      "base_bytes": 7339,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/retention.rs",
+      "base_git_blob": "d9350929dbebd5063f029f6a20a1fb35dc8ac14c",
+      "base_sha256": "b6295308de834a6610cb133f4c810556c426d6da4fdcdc458a99838c5bb00904",
+      "base_bytes": 75874,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version_retention.rs",
+      "base_git_blob": "a7edd850d42b71216a57f4ff47451f1f1318b546",
+      "base_sha256": "ffb0e8d915f22b6cce597a2c5883825a70c397c2f4fffd1da922b53b9eb1c11b",
+      "base_bytes": 16393,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/recoverability.rs",
+      "base_git_blob": "ead2f2f511ebe894819b400d80bad54e83101d51",
+      "base_sha256": "52a1ff45e1da32b26b4aba6481ddc5f6e016d05ecfd0db4606989ee4c5b2de1f",
+      "base_bytes": 15996,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "docs/development/specs/pon/CELL_REPLICATED_DOMAIN_BOUND_V1.md",
+      "base_git_blob": "e4bc668257d0c68f512da31e9620ececb50f9d22",
+      "base_sha256": "1b2e47825fe53aba4914155b478f2583acb889f5de43df94a98c457fd47a7c1e",
+      "base_bytes": 10108,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+      "base_git_blob": "d88aba4e01c61adfa3479b073fc80d172648fb96",
+      "base_sha256": "46303930c6dbcf03102c2c882abf14cb1b77f90dc25c24ee7c26100c8e2bae43",
+      "base_bytes": 15630,
+      "working_tree_equals_base": false
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/erasure/retained_plan/paged.rs",
+      "base_git_blob": "a217c555c8f9cd235d4d1dacfd36f6e45cabe47f",
+      "base_sha256": "0b899ea78a63448f9abfd2d0df61a51cb6dc7c7d8dde6905eedd9f869a862f12",
+      "base_bytes": 21057,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "docs/development/specs/pon/CELL_BT_OWNER_CONVERGENCE_V1.md",
+      "base_git_blob": "48af81f8278ad180b31427ba1b69ac6bba7efa61",
+      "base_sha256": "58120263d940bb6400b3cd41eb421f34817ce5eb6f69099a5318b86c251ca32c",
+      "base_bytes": 10959,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "Trillionnium-Chain",
+      "path": "docs/development/specs/pon/CELL_STORAGE_CONVERGENCE_DEV_V1.md",
+      "base_git_blob": "7b6e8406519b2110b16159dc17c16d6a8839c30a",
+      "base_sha256": "f771c507654415a3921f1b8d155dd8cbcbd2a927a6a914540dd464033dc1b82f",
+      "base_bytes": 17939,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "base_git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "base_sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+      "base_bytes": 9303,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "base_git_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "base_sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+      "base_bytes": 24990,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "base_git_blob": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+      "base_sha256": "43339915fa3c41930cb112a0f7019be8daa1383d15660761013d86abc51e417f",
+      "base_bytes": 5076,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "base_git_blob": "9879a974af05c094450fe4fe3c02335035fd23b1",
+      "base_sha256": "219cf3c44c0787383509233057f479be66bc848bdb6ecaf1a68c7ac74319b795",
+      "base_bytes": 67440,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "base_git_blob": "b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7",
+      "base_sha256": "84d0d57fe54f697c9c3bd51e7b43d50716daf1ced38d02ac5abc3faa77e9750a",
+      "base_bytes": 37474,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "base_git_blob": "09a2c265cc427e41f7957ed1fe193b65c3de6842",
+      "base_sha256": "c6d624bbd9de3de9ddc2c43fb2c05fd73092b8459d1fe1bb5fe8f23421cbf428",
+      "base_bytes": 32959,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+      "base_git_blob": "509777a4727fccd7716d7490d0b0cdd6e2d529e2",
+      "base_sha256": "f2265cf40e582d6b6386d479023b9343c55138adee5d2104f2530cca5b8cfd05",
+      "base_bytes": 30693,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+      "base_git_blob": "a847dcd71b355b05f36107de491bdbee8559d3d5",
+      "base_sha256": "9b4a09f1232f14ccf161c9ca6fc40f3e9ced146fbd5c3375b451a719a31386f8",
+      "base_bytes": 27589,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-learning-artifacts/src/model.rs",
+      "base_git_blob": "8f536bc75cac1a860e244c2708e59f4e39e916ac",
+      "base_sha256": "5e914dadd307d0c22f73caa72606018e9885309451270adca073e57f003e35e8",
+      "base_bytes": 3213,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs",
+      "base_git_blob": "019ec47d3b0507b11dde9d9fd1f4019c4d17246e",
+      "base_sha256": "f34c66777ddd1a7f6ce2e73142bfbc6e721bd3d1fec1f284295f7fce80bcf38a",
+      "base_bytes": 13919,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_bundle.rs",
+      "base_git_blob": "64c7018f44b1365d7e2fb51926209758cef00468",
+      "base_sha256": "73aa1067d49ed19d58266be4c2ea2052aa760bd6a56a2294be712c7fc0a52769",
+      "base_bytes": 10758,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+      "base_git_blob": "3d1386a8eeacd7580a955bf365c3e01b5df90792",
+      "base_sha256": "00307d1ea8f3a4b524e80cdb602f4c171c6d54591056b1e3f7d78b02a699e6c3",
+      "base_bytes": 14810,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "base_git_blob": "1a59a211111a8cc62743ee505384f942116c5fcc",
+      "base_sha256": "10f58a0d05aea618fc54f14300053b94dd8a3ac7f8cf070a02aa53a9fcea3857",
+      "base_bytes": 20205,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-contracts/src/final_use.rs",
+      "base_git_blob": "989c4058e88a7966772a638f96b78b66c1ad1670",
+      "base_sha256": "760d6745e47b3bc6ee50b40b389e61cc6709feebc0ba622acdcb42711021fa60",
+      "base_bytes": 35416,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "base_git_blob": "6c8d0a6970c1fc17a95b8392f41988db108339e4",
+      "base_sha256": "e413a96119b8006ee6ee2adc9b8ec95e08fd89e4d19da09e939375ba376ece0c",
+      "base_bytes": 19595,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+      "base_git_blob": "bcd18a4618af0702b7e1ea456fa0b849b8f9ee01",
+      "base_sha256": "cf664e9a28b7cb538fa7b45de696d4c132dfad5c49da10ec51491c1a2290ea44",
+      "base_bytes": 6455,
+      "working_tree_equals_base": true
+    },
+    {
+      "repository": "hepta-private-ci",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "base_git_blob": "e0c0e264320d166ecc1d90fba2ab394e95baa24c",
+      "base_sha256": "a4c1d5835f0800fcfb7e1112a656002be0193b5849487370f3bfa013c1c1abeb",
+      "base_bytes": 9801,
+      "working_tree_equals_base": true
+    }
+  ],
+  "checks": {
+    "json_schema_draft_2020_12_self_validation": "PASS",
+    "native_abi_execution": "NOT_RUN",
+    "owner_authorization_verification": "NOT_RUN",
+    "proof_scope": "Conditional invariants and interface obligations only; not end-to-end implementation or model quality qualification"
+  }
+}
