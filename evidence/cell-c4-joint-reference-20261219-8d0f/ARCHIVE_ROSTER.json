@@ -1,0 +1,3755 @@
+{
+  "all_original_member_bytes_unchanged": true,
+  "binary_or_payload_parts_split": false,
+  "lossless_whole_tar_representation": {
+    "bytes": 4131020,
+    "file": "joint-reference-a-original-complete.tar.xz",
+    "sha256": "c4a3fffdf1ea8a648efd30379b107946837855a631e1c2a3a68536f782b8c2db"
+  },
+  "member_bytes": 31996192,
+  "member_count": 622,
+  "members": [
+    {
+      "bytes": 104797,
+      "name": "artifact-manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ddd1a8d7bfd8fdc5a23082ab8be3a231e2e5609b418972c1d93859184e9825f4"
+    },
+    {
+      "bytes": 427,
+      "name": "environment.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ea8a2d815ce020f60a2074398644bd60b00eab51bed534588a3be308cc358fc5"
+    },
+    {
+      "bytes": 4689,
+      "name": "frozen-inputs/FIXED_CONTROL_ROSTER_V2.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d6c694589a806ff3b1cb9af43b22f22b3bba8fe6f3501a2f71a5c37210ab5eea"
+    },
+    {
+      "bytes": 12841,
+      "name": "frozen-inputs/JOINT_REFERENCE_EXECUTION_CONTRACT_V3_ZH.md",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e83a2f5b5f3bc423c2697b935ad4e2f89df3be2a55354c4d8694f2020ba37391"
+    },
+    {
+      "bytes": 1381,
+      "name": "frozen-inputs/OUTPUT_CAPACITY_PLAN_V1.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "294f5be52c5fffa25c7ecbbde83bc3d6569f12872a4d4e04dcf985f0eab6cfaa"
+    },
+    {
+      "bytes": 592,
+      "name": "frozen-inputs/SOURCE_INPUTS_V2.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "90c903faef9a90deb5007762b3ea14094e29889cb2504f225f12a956a74a57ee"
+    },
+    {
+      "bytes": 46483,
+      "name": "frozen-inputs/cell_c4_authenticated_joint_reference_v2.py",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e71e619cde2cb7da982ec9f46f2a35abfdd24bcfa0a2ba5d990b258a74bb0385"
+    },
+    {
+      "bytes": 14008,
+      "name": "frozen-inputs/pinned/cell_c4_coordinate_merkle_reference_v1.py",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "abae3f36282420e1e25983f6e0b15ac5f9b54b88c60f545b848fb9ec80eea420"
+    },
+    {
+      "bytes": 29187,
+      "name": "frozen-inputs/pinned/cell_msr32_optimal_access_reference_v1.py",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d8a7f98734b9bf8f7312dfe0c196c62c19d442e067159a5c02b40ca9bcef7927"
+    },
+    {
+      "bytes": 1056,
+      "name": "input-manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "44f1706b11a183447dca22de38a96c573d93ee31ddb261177a98794431a06010"
+    },
+    {
+      "bytes": 264,
+      "name": "outer-validation.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "7e2f8f41dcc14363e495bbe6f799d57bc92000204e888cc56046c17e077d7d67"
+    },
+    {
+      "bytes": 79976,
+      "name": "reference/ARTIFACT_MANIFEST.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "567b1ed4502b0a3fb5e19ede1bc0c4d83ca663694b68c05fd734cf6faeb86e21"
+    },
+    {
+      "bytes": 2532,
+      "name": "reference/RESULT.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9f2b773843e22cfc48f2822c645d83b6fa763fcbed0a77f31fc1f97ec28def1c"
+    },
+    {
+      "bytes": 10233,
+      "name": "reference/bep52-layout-arithmetic.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "10ba3ff5a435d129555484735c5e69f0c3382cf9eeb0346db69ea9217b200c05"
+    },
+    {
+      "bytes": 44682,
+      "name": "reference/control-records.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "902f7594d795280aa42f0f6956f6123307b825ae9a3a591c22a38828d6f84624"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/controls/alternate-source-column-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d903b14ed1706f68d5de5cb68b3ebf48852a0bfaffdd664a2d7807c03fce94dd"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/controls/alternate-source-column-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "077b6d32844d19ed428c8c7c0891c37b1eac5502c63f84d648bc7a6d42358023"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/controls/alternate-source-column-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "10a0b3491f293c6d06c92ec5f8a88ced714828c43540b2d37c2026c4cab76917"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/controls/alternate-source-column-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f5051710df29ec4446c57166fcee1584e7310232a4a367c6b442eb400f2bdd14"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/controls/alternate-source-column-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f2ec66bcbed5119ad06a5daf7436652aaa81f6e04773ccf01982052c32957569"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/controls/alternate-source-column-5.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1a1892f26a539feaf70f9e216a5633ca73f7095697438e25035859063550809a"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/alternate-source-manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3ab07fc1b3e7ffe561e63e64882104354e5dcba6312a8f19311ef3fb33eb3f3a"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/controls/alternate-source.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "677c392fd4171e5c014055e5566e961070270c61c18196e5927d816bd49dfbde"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/alternate-version-manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a9f323dc14e6686fe39016cbfa870007bfa9e9c2deabfe1cd8d9c714a131e8aa"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/controls/cancel-after-file-commit/candidate.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f0413a78d01f3883caf425164a0f5755ef3681576fa24c76ee9a3d6991cd6568"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-file-commit/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6bd63ac699e55ba1f5164b6d2c743f721bb56f56e30c4f9fe9f81005d7e72c15"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-file-commit/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c7c3f6ba0e8dc66335d327c6eb372791b7ed1b018d5470380a46e6bcfbb2ccd4"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-file-commit/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "891d90947756f3d293d6e6a8304c01e8e11f5b515e782f608975f27ab7eb306e"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-file-commit/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "59538980274c4910b0248455126e03234f6c63dce89c5e23508b3fd0e28cba5a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-file-commit/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "27e229c557d65ee701f1120a076a0b152dfa2e787312f796e740391faf9bcd5c"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/cancel-after-file-commit/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1894,
+      "name": "reference/controls/cancel-after-file-commit/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "2968b590742e41131d3710fa0b4be0e8c5e217cd043fe33d08fb41894f344825"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-reservation/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "026f83db02ab070dfdde3f30d05b9f8291e60195b2b10aa71cec2a903500eb57"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-reservation/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "98fb63b6fb396161d153036217e6b3630606dcee1e14aaac593fe3dcc87b9836"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-reservation/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f7cdb41b66bd8491f160e82ebc787b000a28ce21cca9bcecb0bbf17f65e1fbcb"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-reservation/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d5d59c72acba199b3c4c0bddf91104f4f5df704965ce04877c41d1fb1338dbb0"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-after-reservation/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3cd52c99dd57d9402852d62c8af8c840f7199d341e15f7a729337129439f8dc5"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/cancel-after-reservation/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1545,
+      "name": "reference/controls/cancel-after-reservation/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "2c62d2bfb4ba60f1dbd860ef39eed3c7e17a6142449ff907c00ecee401f3eb4f"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-decode-block/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "42d726dc7ff2c81d3b5077d9b3bc483c6d30b9bb55f1c94260c038f526ca31cc"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-decode-block/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "12d05acff6a3948bcffa0fa7e0020d0a0c2cdf84a380f50a13dc95676b13a713"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-decode-block/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "238f835a61ed2c5548b67127045ee76b6a4de0f50606375d35042cc3cebe09bc"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-decode-block/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "148c3140b315af5b673ffe23039e7b2c700c4c9fbe72762e1d5d47dc1381c320"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-decode-block/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "fa1da57f91b4872e7ac9bb3783f692579975d49463ffe1d2d92dd3ea65041b22"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/cancel-at-decode-block/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1803,
+      "name": "reference/controls/cancel-at-decode-block/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "20a10eee53021ee78b82e2c5bcdf776de0c0bed5fdbb54180d1f47c16c6bdf3f"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-entry/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "903676fcd8fa50c1f8d1f485150f66d9db94fbff0d28947201e349b820f363f1"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-entry/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3bafcfeb8762178f4a5426d64347bde513b5ffcd952db649bb0d06316903bee6"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-entry/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d48cd69f886b1c3356ffc6f4d410ff1db827997765edb3a10341080a41160214"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-entry/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d17c050a07551581d16929997b63aa2f38f4fb78ed68795bcea7f1621256304a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/cancel-at-entry/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "77dd309610f9a475869275977d137d518fa8b0b387e96ff83582d861b4e7289b"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/cancel-at-entry/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1469,
+      "name": "reference/controls/cancel-at-entry/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b904ae14f72e56ddc5802c8ed293bf411bf8effa3159c4f2aa3b9519f9320dd4"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/changed-complete-column/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8de72f825c8203817aac642a8724987f2d24d5e35c951efd61ddf0f97a291977"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/changed-complete-column/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "fcd1d906780d34749317222a645e1e362398971c4b435fdde3b962f8a7b1e4a3"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/changed-complete-column/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "33e02585485703b2140d8746de63437d1d1e7db405e58d2b5f215b07152409c6"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/changed-complete-column/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "370a64e6bb514cfc9a94ce5c1e1a74948c52dd9557986c7e921a6a88dbbbe677"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/changed-complete-column/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1393,
+      "name": "reference/controls/changed-complete-column/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6cf163f2df807cbc20ff38653fcf85c7cce62b6a0a2a2065c6579639ecd47c7a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-proof-byte/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "893a81ac7562eb331245e3cd575ed3723a1b55687253c36694e1d542b04e5490"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-proof-byte/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d05aaee8a74d6a0135cc4e6d7304c3193b0bef71ba8a4d630036377b275d4a08"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-proof-byte/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "87e2461043881b98af5c0ff4815e12d10c79c44be69bdec377f134c6b3b4adbf"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-proof-byte/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "05fdcae5194cbb1f7a8e50b3f7930cf37e5122187d5ff5099854f06c7366a126"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-proof-byte/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8c8232d50b172fc8fe39f230458faaa51751986111745344737d5eb31f5b012b"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/changed-proof-byte/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1517,
+      "name": "reference/controls/changed-proof-byte/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "02bbf013b52840ddb2b8af892365a080e8df6dc6b0a2fddad60c402a5a2052ed"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-selected-byte/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "bcada14342c1f7e0407d6772d09de12d668d4796c771bf6027da738b2342a511"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-selected-byte/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "fb6e2b045d0779011ca735272a71b5bddedc1738eeab15aab402b64dff43cd54"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-selected-byte/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d0149710f3ea7a0262a7d0fac3e57a52acf71d051f6e04fda4bbc9fcd0ba3c01"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-selected-byte/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e7d19c3395b9a3eecb47a2d4d38641ed212865f0d07fa39bf18d856386fbebe7"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/changed-selected-byte/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "121ba8e233fe6e0cf887f245a398b7dfe0db0b0a84a421c1f58186b49857f1bd"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/changed-selected-byte/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1535,
+      "name": "reference/controls/changed-selected-byte/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a69476a3510a5dd3f326c293416bc35740adb2e7ed81dd4e4b5b6f33befebc1c"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/complete-column-wrong-scope/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f5e30f570141afa88b7db722e6e951b125390df7d58778fd69cf04b5b20ebba5"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/complete-column-wrong-scope/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "eaab7a2047eb56881921881158fea15647fc4be827cf8fdbd81545f85ad59b0c"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/complete-column-wrong-scope/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "185988ad96ba83316c919bf4367c1d9d6dd9900c7362c79970eb02ff9a459b40"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/complete-column-wrong-scope/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "eee61a6f514675fdde9c052ed09a74ddbd2d9e1338227c1558f9000930944a82"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/complete-column-wrong-scope/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1340,
+      "name": "reference/controls/complete-column-wrong-scope/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5115d204dc7adf082121487d50d79af72718c631398fa13d5efad1bc40fd0a0a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/different-legal-source/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0c904f7284462908f478fbad1e245094e35e267d032dd78c035882d7b581863e"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/different-legal-source/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "097841e974ec367a87efc89f7fb273fab931afd58e04dda2300083017dbe69d3"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/different-legal-source/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "2d8c02ab2b3358db7a6969e666f0072324a84f5d66456e48431a2df22ae8bd6e"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/different-legal-source/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "957ae37d8f978f65daa965d0b020383723606d205214766079928f2435305cf2"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/different-legal-source/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e98506a0a9939f5b622474bcaa6b8fe42d77316a68a858d3de54a725f6c08b96"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/different-legal-source/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1541,
+      "name": "reference/controls/different-legal-source/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "da28821de5d63140e0b2846bdbe62ae4872b55463372049e430fae7b1db79c9b"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/duplicate-helper/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8bd4850b8853266ef451471775645863a3b59163ec1a41d1fe9c5caed2bd2027"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/duplicate-helper/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8bd4850b8853266ef451471775645863a3b59163ec1a41d1fe9c5caed2bd2027"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/duplicate-helper/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "72960ab2e5bfba82002775bc8d036d4152143d38b04caf8ec602c28d9b37910f"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/duplicate-helper/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e9487075731252d0fac14defc7243a95c1022ed0f87643ddd4a86f30bb6f1fdc"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/duplicate-helper/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "bb241ad78b80f29b8c9f10cb9bc4157e3d932317d1900da9588dce1b24032cd3"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/duplicate-helper/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1452,
+      "name": "reference/controls/duplicate-helper/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ad5abdcb2adb675077a7244a8c906e1c352701c5c15d112e2d643a3119b3850"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expired-at-entry/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1af84b491dc7bc357b767e63f5e8c476d00acd8eb8eefa90c92308f918e46523"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expired-at-entry/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "818e11cb8f169cc2557bf5a1c4d14c57dbf0890aa9a5da08fecb11475c8455b9"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expired-at-entry/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6795b6e5c3f55dc82b975ef0bc699a92e616a0fed5c18ad18441159c490b309c"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expired-at-entry/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f1c56ebec1111667eca86820de594f655d0c8bc7b1469382512fdd663813219f"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expired-at-entry/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "10248d99dcfe168cf9b5862716bd6dd32b5bba41019b4027a17799c642465af5"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/expired-at-entry/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1428,
+      "name": "reference/controls/expired-at-entry/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "47629f6ad3f7eabfe5ccea3df179a8f2c5188ba67f9cf125368f6db5be4793bd"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expires-after-reservation/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "351ba48a179102b0c272c9200a7aea62c3e4826e6743f29a2755379d0542ccd1"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expires-after-reservation/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "408498ae845ad841cdf4b5e956c0a40b411c461fb8f587faf9e330a6973b8bd5"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expires-after-reservation/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "dc28dd40349b9f9df743d97b17cb1fc90902d2462b97639ee67bfcbbe381c58a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expires-after-reservation/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c64f8219cf9c08ecdee5a16a0cf03ba8fb7be606743d54a9ba31213ee1f463cc"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/expires-after-reservation/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d1b724bbc64a2f9a61f79aa48993646c70c07eae70c8b405ad21acf242831229"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/expires-after-reservation/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1522,
+      "name": "reference/controls/expires-after-reservation/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8482e780d5e947bbc875479af69f92d095024263df94c44206f8188f48f986e7"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/independent-manifest-pin/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0b49f751ec7b46638241761accd6a6344a2b2abdb27aae758a6356bdb97e593c"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/independent-manifest-pin/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0e78cf7e662393a2345877449e5984b1598edff129712e653f51befaf17c39c0"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/independent-manifest-pin/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "196938c4dc8c1e02c1e1e69240764d862df2eb3febbc590de8aab48e83482c4a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/independent-manifest-pin/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9f55fbb42374864caa1fcb87967dfbabfed21a97ae76807a3b1b77ebe73aa265"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/independent-manifest-pin/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "abb77b3d8d0e4b4ca2300aed95fff307b60065fbfa86920ddd7b6102c0fdef13"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/independent-manifest-pin/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a9f323dc14e6686fe39016cbfa870007bfa9e9c2deabfe1cd8d9c714a131e8aa"
+    },
+    {
+      "bytes": 1502,
+      "name": "reference/controls/independent-manifest-pin/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5e0b4d6705d3eec60e6585e16be53012f7b97942957240a3014636bc76f99ea1"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/input-budget-one-byte-short/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d61e0125549968edc558ba5268602e32ee1be787083d95b35442409a5cfe9d2f"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/input-budget-one-byte-short/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "265cb137f9f7343dfdc13605fde61057251c7e49a4dff0daffcdd82cc8b1a84d"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/input-budget-one-byte-short/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "920a19126bb8f204c0915e749dc9214d96f56a7278d30015aea4f3602060a2a6"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/input-budget-one-byte-short/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "af6839f74f7232ec068dedfbb46cd0db5cc71cee9ccb4d5b2af388a46528578a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/input-budget-one-byte-short/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0c6d966070b3ed224754760b321961bea5b99c777a7b34614dbb50cf3a6e8bb8"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/input-budget-one-byte-short/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1506,
+      "name": "reference/controls/input-budget-one-byte-short/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6d8355200f60fc2ccf9698b5c64f1e15edd31eec2e62fe3c7abbf357886e9aa3"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/missing-fifth-message/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c4658d443b1973e603522afd77cb8dba7eacf5d3a4c6e96651417fa1f942eca6"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/missing-fifth-message/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "73681a18e06d33507712b43535ae1d148a6189c37b213ad98d1d930e91635983"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/missing-fifth-message/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b8cccd98663a11c47b95c472801d3dc51364743bc58501c17d66483382f60b1b"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/missing-fifth-message/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e69327dc64780989ce1676e7849b2d19c70ecf6254df3d41bd93b98246fe34f4"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/missing-fifth-message/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1309,
+      "name": "reference/controls/missing-fifth-message/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e42093705d6d172fc3d64c08ee3dbfa69e9e37164f65c59adfd89c05d110df3e"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/no-budget-reset-after-success/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9966241e3a2235e68be44a96f881d4d5593d2cdc37b2463d4c29209186513d14"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/no-budget-reset-after-success/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "7289bbd3341b88949e38d23e9a5ea15872d0285d4361abea3e57b8cedb4d6ef0"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/no-budget-reset-after-success/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a68bb890d14c22594c4be234b5eef8713d6494eed59d91b60e2104775e860df7"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/no-budget-reset-after-success/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9665bfe2d0cd0620a2b70a8bb1f66fc51a7370532f5765742fc5e72574ef319b"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/no-budget-reset-after-success/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9856c91401aeace6102e4ddc340b07849eb1062f7edb44aeadec9e00526ffa89"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/no-budget-reset-after-success/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/controls/no-budget-reset-after-success/primer.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f0413a78d01f3883caf425164a0f5755ef3681576fa24c76ee9a3d6991cd6568"
+    },
+    {
+      "bytes": 3261,
+      "name": "reference/controls/no-budget-reset-after-success/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "291f35e329568c1d4dfe5cb1bade8de9073e3b45b5694d41b155bb508af4f9ee"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/only-three-complete-columns/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "fd047b9884ed153b5e93eae84e55e1b3183dec2d31699031a813635653c41089"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/only-three-complete-columns/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "cae0f8fd95825f039afefc3c2abb89777faef8c80f2afbb6588658eb031bbea7"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/controls/only-three-complete-columns/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "7e95bb53d74d4a0ad194d88e45d6e60f6acfeea7c5e579f5b8c33e8bf7dcb627"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/only-three-complete-columns/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1185,
+      "name": "reference/controls/only-three-complete-columns/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0757059d735b0d4f76e8477a17a1b11f82e92f2f642a52d116469cb4d696e979"
+    },
+    {
+      "bytes": 1572,
+      "name": "reference/controls/publisher-illegal-codeword/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0eb7aa023ec51afb4d859308597957cf1e33c4df72b784511498bdaa76e5fe03"
+    },
+    {
+      "bytes": 1575,
+      "name": "reference/controls/publisher-nonzero-padding/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d20ef2d9edb9f7d012c40fbe7fd6481d281a768376903cca2ac30f517bdb763b"
+    },
+    {
+      "bytes": 1566,
+      "name": "reference/controls/publisher-wrong-source/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d19eabff99c378857e3b218fa04ed0ea0b77947b24fb8204d565a02d4a3bc65d"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/same-bytes-other-version/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a2e7afc83b0fe39f34a5d430f2c5ff2085e0f105af32b66a661ec0715f3749d3"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/same-bytes-other-version/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "02a0f86dd4e8fe4c4cfe948e4edb7900e9c6039df2b767cd47ce19aef0d4341c"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/same-bytes-other-version/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "58dfce61f6d82bcf870b2bb8e1580a5e2da9cb91a617a8fb1e04f00b1dcfd505"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/same-bytes-other-version/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "7203c2854b9e463065c09ae219856c3599390df6c59a90c0b14527eef3cd656a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/same-bytes-other-version/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e5320f4f8e4c465236df9cc0909432f65340a8dc78c7701f55ba4f43f539d965"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/same-bytes-other-version/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1553,
+      "name": "reference/controls/same-bytes-other-version/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "84410f76b14b88558d61222afe9441f924877520cfdde6878dae2a7b762201e4"
+    },
+    {
+      "bytes": 2030,
+      "name": "reference/controls/schema-admission-enum/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f8ea21480280fb2178f6fe22f91266dc90f0af78a308412a8884eeb69ffb4c36"
+    },
+    {
+      "bytes": 406,
+      "name": "reference/controls/schema-admission-enum/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ac231133c9ee71dfe235fd51efefe1afec1ba6db934fca15710ec13755031dda"
+    },
+    {
+      "bytes": 2084,
+      "name": "reference/controls/schema-codec-float/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "647c91789a8a7b1ad7c0a0f3f306c5f5613b457b243e7fe7797fbd978ff554bd"
+    },
+    {
+      "bytes": 358,
+      "name": "reference/controls/schema-codec-float/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5adcb99678cde3aa1358d1cc28f1b88e4e78ef6a83f4ffb9b69065ab2c607bfa"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/schema-controls-legal-base.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4df138abd14b88cc0dee703daca57a0cc715443add6be1b63dacf43d3e621ab1"
+    },
+    {
+      "bytes": 2086,
+      "name": "reference/controls/schema-padding-boolean/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d163f90f22d2302b856dc7101beff50b0e28394c1534d1f9e5c6ecc66e0358ef"
+    },
+    {
+      "bytes": 390,
+      "name": "reference/controls/schema-padding-boolean/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e64fc6ed8308697943856a4770ae06903c9fd09a7df095ef483c54da46ce800f"
+    },
+    {
+      "bytes": 661,
+      "name": "reference/controls/truncated-payload/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6f2b4277828152fd824d63a2af62bca510db76e6ed46a22d5fba4319be350793"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/truncated-payload/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "017ee437c86ef865d53ce17317f7f47c45e22f855907a663497138942e5d172a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/truncated-payload/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "36733ef3922093aeeb179868bf36406edc09387e9efa218c5dd74bf9fce88f60"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/truncated-payload/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "47d154cde16a8293b05d4bd8b8a769503ced800632f57b9472e9f45a5f52fe4c"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/truncated-payload/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c68d94a1752f8432ec0cba6513e14b79b24fcecce84ff35ae227a187db613f42"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/truncated-payload/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1448,
+      "name": "reference/controls/truncated-payload/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "728436cf4f20c060dc98c52d18d2c17381205e3a4280d116d4846ec1f71ffc7a"
+    },
+    {
+      "bytes": 630,
+      "name": "reference/controls/truncated-proof/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1a37d1b5e44dd039b8a920bcbe2e8cad0013e2db7199deddad221e3cb7a237cc"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/truncated-proof/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0c370b9460c7aadcad22bcb84cba0d9732d9e187c1b2ebb35752dea0071b3d97"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/truncated-proof/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0fdf00f05be74ec6b77adbd18ea098c2411ac179d9e8bd75d519f727c8e2893c"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/truncated-proof/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e00d4c9b3da12c1b7d593bd437a41aaba6c8a40ef5881209d5bf4fa3e1fed07e"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/truncated-proof/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1416e427320a2b47ebfb814481081de73da2a15f33950611b4fd97575b68fd6"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/truncated-proof/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1436,
+      "name": "reference/controls/truncated-proof/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "89876f023fb1d5867ce646e7074a6649c908f4ccb3b7031975a80195afb67818"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-generation/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5b3f1cc357b5a0c2a1426c636d4bdd9cb7e0ee622d4f9e6535510095d63d699b"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-generation/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e7d5b363769d2f612d048b4db6f310ef69bddfb43b30b0d2df6d449a946fb600"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-generation/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "7268cdadb5dcb4d7f2cfd6b379706dc7123dc13eb95484b72cac6ae5c58ef2f8"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-generation/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "dc41b8b5caec2292df973e94020468581292db69c42710eb754a3bddb41a07b8"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-generation/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e13a816ccd3952e5bad7fd006dea833961aaf6a8ac5f1271fe959c621a5cc767"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/wrong-generation/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1450,
+      "name": "reference/controls/wrong-generation/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "66ec745da5e2b886d4ea5b91646ba476e1270b22027c9016f84662a44eb5b537"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-helper/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "91fc9b2a27973d720c4e7f5cf79d5a97c91a9bf44a9529993f485934032c11b9"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-helper/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "287a3c5341b7a07f771cb47437cbd4b344ac37675c4200dc786fac82cd13d1c9"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-helper/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "859f9f4f1542ecf9de6ee21e4a6ce8c5c0561d67a5f7f13774495decf43998c0"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-helper/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d9ab3a9fa00a3d0238b25ee28ce5ec0564903ff61c93d6c8cdbd7f8f1e967862"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-helper/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1e3df167e90ea4fa0fac2ed1295350b1916f4686c5a808b3ea42bfaf3cec9881"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/wrong-helper/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1412,
+      "name": "reference/controls/wrong-helper/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b30ed36a7ddbc60ad6652d0e1e042a0b9ae201c49044d5253f15a8796bbd5515"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-operation/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8bd8e164bf7061c5e65eeddba53593c035da4ffc2aad32b0fa01e3fa4b09ee2f"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-operation/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e8f6b4e0cef8e981503dbbd2b34c53ded296584a1de5802b630e26967136bd83"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-operation/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c37b20e64932ff25d7f0baa0cb3fb53a924c63f9505fb89e44ba3684fa82ecc5"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-operation/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1446a9f33af5ab863a15175cd032ae5e614732bf5d04958e7fe7ad7ba56eba3b"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-operation/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4c0fea8f5f6bbd625e7bcafdacc5f929efb27b77ae47863be8ec99c34c7a1215"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/wrong-operation/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1444,
+      "name": "reference/controls/wrong-operation/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "973dbfaee060177e9764a47f8fad6b8860b20b7a8ddf6504ffe64b6320e14030"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-target/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "56a23de3761d09c00f46f3485422cad2c599169e607d7797cadba99810b9cedf"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-target/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8a20490b5e6a3c41ee2c1ad40fdeeac13a3bc7ed6c42e7416cd0a895a0820f45"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-target/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f427806feb978ef04d9826520323846c1925fa36d8d1bfce1bc77a9cbb247597"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-target/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "7aabc98bae77d6e83f6e0db0fefe9dedc2279011b8b822de5b0a004f87a06918"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-target/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "dfa8ebc55816b67014267bd62bc5f36368373c83da8a50650fb678a3c2ef313a"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/wrong-target/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1410,
+      "name": "reference/controls/wrong-target/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "50b956c705191025858c285fe692016a2df488743de96cbd6ec1f2aca64a786e"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-wire-generation/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "55ada1092c4da151fb94da3a6780fda13d517f60a3f5ac022097005ae2fbd06a"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-wire-generation/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9f4b7239f6f889afa4701ed9da0adf62215bf9f11a7f60f412faab28f4eba826"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-wire-generation/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c89afe85d76f95f13eeddd1aebd78275fee8e6bf76843fe633e94ca7d1ca9291"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-wire-generation/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4a6432c9a244ac78e51e2ad84c9550c686f77138eef451aba583afacde958406"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/controls/wrong-wire-generation/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "def3e4648c9bc2529eca58fe8018ebf234d350f546e067bde2ce30ecc027395d"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/controls/wrong-wire-generation/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 1458,
+      "name": "reference/controls/wrong-wire-generation/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "222509e3d69882ebdc5d16a8360f3736a9eee83a5774ede17981ceb004d22320"
+    },
+    {
+      "bytes": 14008,
+      "name": "reference/executed-source/cell_c4_coordinate_merkle_reference_v1.py",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "abae3f36282420e1e25983f6e0b15ac5f9b54b88c60f545b848fb9ec80eea420"
+    },
+    {
+      "bytes": 29187,
+      "name": "reference/executed-source/cell_msr32_optimal_access_reference_v1.py",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d8a7f98734b9bf8f7312dfe0c196c62c19d442e067159a5c02b40ca9bcef7927"
+    },
+    {
+      "bytes": 46483,
+      "name": "reference/executed-source/joint-source.py",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e71e619cde2cb7da982ec9f46f2a35abfdd24bcfa0a2ba5d990b258a74bb0385"
+    },
+    {
+      "bytes": 1389,
+      "name": "reference/execution-intent.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d85e245bc635e40d50af49fe657a356a82d63ed387203b98da2a6551f6a5c4c8"
+    },
+    {
+      "bytes": 292,
+      "name": "reference/field-initialization.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "347197209b674c6527d5ce43bcefa0d6bf6cc4cdb3c9a64c56f3f4e566f25cfa"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/column-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "27e6616421eae15c742dcfcd96638d93285f359019aac63054457cdf5df90602"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/column-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "03ee25460ea5e34186d5d513a1c4a90167f30995c5783e2a669c3f288daaf009"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/column-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d33d8bed0150bb09063fdf9fa63d76dfbd496410bb03704d3ab80a6e9456930d"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/column-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1c52bfb9617ddf3b21d38a6a055d7b6f888c192785ee4936d5af821cbd91a4bb"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/column-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3cdbd208e138654a14cccd2991d98bf3815bca238800a2f8856d0a60da7ce11f"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/column-5.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3a549cd0d6d85056149f921b3746f5572efce0023cdcedcc3362d772e9ab0017"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-1/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-1/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-1/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-1/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-0-1/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1524,
+      "name": "reference/fixtures/0/dual-0-1/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "23909b85955307ecd118c8606835ce56f94bf27702a60a1120422b2012ffe445"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-2/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-2/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-2/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-2/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-0-2/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1525,
+      "name": "reference/fixtures/0/dual-0-2/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1bc4161dcce9344cbb9ef8fb2bd928bea2da787a293e01d6b2b21eafde3707c2"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-0-3/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1527,
+      "name": "reference/fixtures/0/dual-0-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "31d04a4b0ab530d798bd79460014dac0c7096b1315638dd01a604f1806cbb49a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-0-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1529,
+      "name": "reference/fixtures/0/dual-0-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b2280d6672fa95e951adc5e76201a37383b0665e5e5d2175e7960fe928ef83f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-0-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-0-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-0-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e2bb305a71f8d18988cedc8dee04d0430f2e8c46ed37f393983964c7e2f24d12"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-2/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-2/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-2/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-2/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-1-2/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-1-2/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "cec38722226b378da92a801a369e304ba072e89d34b2a0c1b752bd0cf29f951d"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-1-3/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-1-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "469b433a4bded086ecc92673806dd4246fd77a51c896070b9a2e97c3deadbcdd"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-1-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-1-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c8562cac0ad3448d994950e7a511cdd8ddd9b136f14f387c5ad6b75cf68e4124"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-1-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-1-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-1-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "985d5c4193b110bab7de9077db4a5b7f7a0bb96b8320dbeabcf7b48b7d48d81a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-2-3/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-2-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f7d0aaa07aae0bef4241d51a78de0186e46ab5b571b21b92d95469760bb1d06f"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-2-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-2-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "71361673fad4c58a83e7bd1137aa4240c861ab9affdca0a563469cfea6a99032"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-2-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-2-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-2-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a37d554152152e706d94905555802577282e1e3ce4111a8db8617b6ded2938a5"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-3-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-3-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-3-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-3-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "289f0a6689f163d5c6c49fd6c1b0a75f8c2fa8dde3797d1c7770670bbd2ca6dd"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-3-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-3-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "67151c3b85f8b8a0dc3b1165c47795838d1543f6003c6b17381af02b9299c61f"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-3-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-3-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-3-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-3-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "54dd344e3519f6a8ec8a6e5973a09f8d22550fa220f12d6bd650a3c3e30688a4"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-3-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-3-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "417603d9221289d0abcc69a458dadddfd3c3b76c563431f98eeb33718accd159"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-4-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "383b338762ee3438feae1605db05506b26eb8383af846512a510b46f7f7edfe8"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-4-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "522fa3114c5667a10959e945392ee03dee2883762249f85a94af2ac17e23cc3a"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-4-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1fdb936c9caab9f0961f12e41c1fb990c71d406271c446c554a611423d470f1"
+    },
+    {
+      "bytes": 150,
+      "name": "reference/fixtures/0/dual-4-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6835c0cf35d957bb5b357701a85ce63c5d759147a1120406579e543f0034103c"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/dual-4-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/0/dual-4-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "305973ffc9995437fa3753c9ea15072e3e8711bee89b14a578a88ee8053d3b7b"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/fixtures/0/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3a0f02b184c88311bef8862b564d549c1fb02cec1fcb034c784b89d1f6680374"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-0/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3574559d112a22d44a817940a05bca608ce340ecadb81f18b3c7d3433511e421"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-0/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4dfe7d8e8dce12ec9cfd464e498f89a8fe9b0803fa26247bcc3b09332aba9c6b"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-0/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ec5977e726232b3137e99383faaa8d8d3415fffd4ce98fd6ecb61822e142afdf"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-0/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d20ed9719cce24fd538e59cd1825d93e19b7f6f3be101948b5de9f87335fd477"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-0/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4bd37e2017cb6bce53435e14770d83f87969f3b78a44324466d648fad9557bc0"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/single-0/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "27e6616421eae15c742dcfcd96638d93285f359019aac63054457cdf5df90602"
+    },
+    {
+      "bytes": 9342,
+      "name": "reference/fixtures/0/single-0/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "adf435ce596937e8fff7450c13051996381ea2a20e5f57758209753e659363eb"
+    },
+    {
+      "bytes": 390,
+      "name": "reference/fixtures/0/single-1/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "988831dcb144856a3d75369823fee947594f66746422789b76da356f08d39b93"
+    },
+    {
+      "bytes": 390,
+      "name": "reference/fixtures/0/single-1/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "14990510a77b71de939384700d4c4f66e6e62b0c3dbdb89bedd19aa124f9b34f"
+    },
+    {
+      "bytes": 390,
+      "name": "reference/fixtures/0/single-1/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "68658e9ecbe9ded1d79c3c64e4ca023171eea5f85bdf0e282eed5f1ee11b92ba"
+    },
+    {
+      "bytes": 390,
+      "name": "reference/fixtures/0/single-1/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "45d5135515793448e3079b0be862089927c377f77ea1d9386a7c2bfaa59e5f82"
+    },
+    {
+      "bytes": 390,
+      "name": "reference/fixtures/0/single-1/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1d7e8eb1e321dae478c8fe9d9419f9535c4aecedd4b87cae7d89b8a2d9b3751f"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/single-1/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "03ee25460ea5e34186d5d513a1c4a90167f30995c5783e2a669c3f288daaf009"
+    },
+    {
+      "bytes": 6538,
+      "name": "reference/fixtures/0/single-1/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f0e3c27dc417ac4cff403ef920e617b87274472e39334c23cb9b0ed93cb42733"
+    },
+    {
+      "bytes": 262,
+      "name": "reference/fixtures/0/single-2/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9048061315a242572edb156064e26203bb8dcfa527ba5d39ec5a1b34534f2230"
+    },
+    {
+      "bytes": 262,
+      "name": "reference/fixtures/0/single-2/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "49b4188db3ea53bfa331d1d3574ba491c038d02193d037aa0ffe38bee862e5f6"
+    },
+    {
+      "bytes": 262,
+      "name": "reference/fixtures/0/single-2/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "695718f9d444c61560e8889e328da645a9a7b72716e01ccc44ba2b4c13aad512"
+    },
+    {
+      "bytes": 262,
+      "name": "reference/fixtures/0/single-2/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "cb1afc9aceaf187cdf2df8319f18046b4a8656bae15deca5b3f88b32c2cd6dfa"
+    },
+    {
+      "bytes": 262,
+      "name": "reference/fixtures/0/single-2/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d8a566cf2f47ca2ff1323b7fa8546e6e6b6eba86e3d290a4ddf2655869128f46"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/single-2/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d33d8bed0150bb09063fdf9fa63d76dfbd496410bb03704d3ab80a6e9456930d"
+    },
+    {
+      "bytes": 5134,
+      "name": "reference/fixtures/0/single-2/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "72b1bd829e2afa35e290feba7caf4bc08767248304ba32542c568e4d3d0440b0"
+    },
+    {
+      "bytes": 198,
+      "name": "reference/fixtures/0/single-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c1a64e1b9a92cc24ba1fd05f70119269bcb0364ded2623ceb5ca4cb4d62d97c6"
+    },
+    {
+      "bytes": 198,
+      "name": "reference/fixtures/0/single-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "2e586db2deef88f00980c9efe2406c1ef88b4a84aa075498419f0c0cf513c338"
+    },
+    {
+      "bytes": 198,
+      "name": "reference/fixtures/0/single-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "258cc57aae96115aac90ebf2fe82866f7843b48aad68d7188a1d8501d2898c05"
+    },
+    {
+      "bytes": 198,
+      "name": "reference/fixtures/0/single-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "29985c224fceb62d2d53afabc77ff028c7394042f58fa3fcaa9dff61c7205639"
+    },
+    {
+      "bytes": 198,
+      "name": "reference/fixtures/0/single-3/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5adb20ab20eb82b23e02885251b43830f66540e0a9ad74be9c6052c6b5615cfa"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/single-3/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1c52bfb9617ddf3b21d38a6a055d7b6f888c192785ee4936d5af821cbd91a4bb"
+    },
+    {
+      "bytes": 4415,
+      "name": "reference/fixtures/0/single-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ea4627eb3be60bc76ff4a4a6472a7239d0fce0ea778dac66f9c844677504edb2"
+    },
+    {
+      "bytes": 166,
+      "name": "reference/fixtures/0/single-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ff5c59b23e64ddaffcd86be5782c25cb0d1399990185d71af1622fcb69ccb57d"
+    },
+    {
+      "bytes": 166,
+      "name": "reference/fixtures/0/single-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9c2d2eec0ea72dbf73e6bbc6a56cc17d24b5290db5a3a022b196897b5eaa5164"
+    },
+    {
+      "bytes": 166,
+      "name": "reference/fixtures/0/single-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "958b63595a0b7a29796425163c7a2cd268401197e595870332d211dc3c2cf0f6"
+    },
+    {
+      "bytes": 166,
+      "name": "reference/fixtures/0/single-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "60d8a8051aa6c9dccdee7cb74c4659d5ab6b955d9fba5cb1fb50f0caf523f612"
+    },
+    {
+      "bytes": 166,
+      "name": "reference/fixtures/0/single-4/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1b9812cdc4f646abeff3ac21f8d202e08601ac1045851d630002890b2d91fb5c"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/single-4/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3cdbd208e138654a14cccd2991d98bf3815bca238800a2f8856d0a60da7ce11f"
+    },
+    {
+      "bytes": 4061,
+      "name": "reference/fixtures/0/single-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ed40374c5cb8818742fe73a872be8551fce249c628fb9453a3b7d437fa0c3792"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "37bcb77d1bf8735b34bd2b11d110cab9ebcdfc00d987946348d0f22389dece9c"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f42807669a77660258eba9ff1f5a9124c518c5d8dc5f814fea040b745a9f0418"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "fa6f0d0b3fa233daaaa6b2883344e8188563a3c4780bf753fd22fcfdbfe4073f"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e29baa0d059ec6328836c5ddbcc215bbf5b5a1b06d8d38d6d42816dd24141a73"
+    },
+    {
+      "bytes": 646,
+      "name": "reference/fixtures/0/single-5/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "83ab85480b80179ed76627c73c51d2c2aeb97ced533451fa01a6bf4efb98c5c6"
+    },
+    {
+      "bytes": 32,
+      "name": "reference/fixtures/0/single-5/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3a549cd0d6d85056149f921b3746f5572efce0023cdcedcc3362d772e9ab0017"
+    },
+    {
+      "bytes": 9352,
+      "name": "reference/fixtures/0/single-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d6568b7b121794e990962a4b09900c45edc310496d382c1c644a766483a0d834"
+    },
+    {
+      "bytes": 128,
+      "name": "reference/fixtures/0/source.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57811af003878b3a98c56acc821cbf60a878cdacae9efb12662118a2a956ea59"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/column-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f0413a78d01f3883caf425164a0f5755ef3681576fa24c76ee9a3d6991cd6568"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/column-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6dc8ea239134cb5e11509dfbc60ffdc94dd7464054348337799b888057571bd6"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/column-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "635e4382453d94a9cfb9f643ca6dd2fd990e8fd2eb508babb4570e6c8c339efc"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/column-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ebc7561bc6189be7efcb4709c8c32d2587726f213fec65ef4124a48701f8179f"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/column-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6586149e407514abbe49abd4d4b1531ab368ca2b35d24c83782c312762627916"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/column-5.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b891b80f66a21dafb1ef49adfe4230e67b8a2b9c0bbe76513240a259de0c7166"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-1/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-1/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-1/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-1/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-0-1/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1526,
+      "name": "reference/fixtures/1/dual-0-1/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0ebaaae8d530d04fc50006b47fce0690c616af9d998d31f21d87abe5d66a758a"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-2/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-2/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-2/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-2/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-0-2/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1528,
+      "name": "reference/fixtures/1/dual-0-2/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "84c561d8543b782958cd68190193d7a36e5303016305bb2bd52f4a2a76cd8a47"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-0-3/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1528,
+      "name": "reference/fixtures/1/dual-0-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5d266f2de891c43879f1ccfac82124500f0a5ccffdcabc10eb31f8eee56e682c"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-0-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1529,
+      "name": "reference/fixtures/1/dual-0-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a962c7bc7247451130ec822b373fafb3d38dc8830f0d8516b9b832c003a4bec0"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-0-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-0-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/1/dual-0-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "67937ef4ff286dda86a645a58993f2afe25d6b90b8479a6b6d4af9dd827a5f3c"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-2/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-2/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-2/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-2/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-1-2/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/1/dual-1-2/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5dc889824b27423d31322ff6f6da97dc6bbefeef07d6d0510820d381bece423b"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-1-3/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1530,
+      "name": "reference/fixtures/1/dual-1-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e609847ac02cefd2904afa90205f3f57202feba804e38327c4802e7ad2ea8539"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-1-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1531,
+      "name": "reference/fixtures/1/dual-1-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "52818ebdc1a887a2eca40bdb33041576be18ded1783bb22feae0da792389eaf3"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-1-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-1-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1532,
+      "name": "reference/fixtures/1/dual-1-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "496ce84fe9671f87dd18a76f0e23381bbd00ed3e35de1e79edb36d9fab442fb2"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-2-3/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1532,
+      "name": "reference/fixtures/1/dual-2-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "76a628f599c6333bdd09f944c7785e06cca7ccf8eafd17d9b69a5a5fdc8bf72d"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-2-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1532,
+      "name": "reference/fixtures/1/dual-2-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "567937ca9a74776f1a13913a376154ff5e3be68a4c433bca2ae1d5f1a78ea236"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-2-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-2-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1532,
+      "name": "reference/fixtures/1/dual-2-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d933072e8fd442cf26256e1713de0d521340858910a62a8a07ce7b9470347878"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-3-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-3-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-3-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-3-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9637d8c00f9537547ed5982c0d8430b39a508c0569f7218dc7d99a9fb0e0a9a6"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-3-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1532,
+      "name": "reference/fixtures/1/dual-3-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "79524dbf4d0fa585f905402fe56eecd11ce0df82b49b9303d4c60d7bcddf0851"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-3-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-3-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-3-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-3-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aee2992a87b0fd14c5ea269cb5393d5bf9354601a6d35bd74b947c304d520f27"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-3-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1532,
+      "name": "reference/fixtures/1/dual-3-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3445c69ca12ab65c7689092bf0b8f92d468e3ed8a10dcd71fdeda78ac2e1407d"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-4-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e54cd22a26e0f871312b7e6dc6e5df99352ae16c135f2f94768f5c2afc5a2113"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-4-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a4de6afb84d92313b3d107443bce76c84f09be0c8052824ba3b145f1c63498b9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-4-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f164309a2c6c20e930c46537eac6269bbdcd2e35a52f2b4b5e3af62e4ce06cf9"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/dual-4-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8ec0320490e9a864a872c49015142c76c792510bed2b8dccdd6a6b8635e63114"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/dual-4-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 1532,
+      "name": "reference/fixtures/1/dual-4-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "78694242a3e0a36e008303beeffe3b02d6c6c1492145c5f8712adb85ebb2dd06"
+    },
+    {
+      "bytes": 2082,
+      "name": "reference/fixtures/1/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0715f194f2cb5874e8e088c2c9893eb4b18cd66837def1c34455b87aa8ec54f6"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-0/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "746326bc77d5c83fd2d0259f9ed2fdbbc22c371606b91aafcc046e187313b1a0"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-0/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1b966a5258bc819e74d95bfd0fe95ab4c10f0949b0ec93c3066bc4d19cc7dfb6"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-0/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "829986888c0714bfbbb15173e370ed6287af097b38560df135b60125c8fd7ae3"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-0/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "27446810031e5d65d8657f5f8cd50781cfc995a822eae24ad90eea8efb57980b"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-0/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "785e0b1a3304842d7c36376a2efc4a0bcf973c86468601de081e363185653ae4"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/single-0/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f0413a78d01f3883caf425164a0f5755ef3681576fa24c76ee9a3d6991cd6568"
+    },
+    {
+      "bytes": 9343,
+      "name": "reference/fixtures/1/single-0/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a904bde137d69afc3a9a26e903f7b9b673ab61ed3979bf202c7319e652ae41d4"
+    },
+    {
+      "bytes": 406,
+      "name": "reference/fixtures/1/single-1/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ae9e81e683edd5b956e980075dd6d7737f3d4930797ee8f656fd7e970c1e7b6a"
+    },
+    {
+      "bytes": 406,
+      "name": "reference/fixtures/1/single-1/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "2753546ff692b096f9f6fb8043ff6e57c2d1d4aeb9ba96f272a9fe2c00843928"
+    },
+    {
+      "bytes": 406,
+      "name": "reference/fixtures/1/single-1/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ff71767b14580133512fec06fd52ec36cd7e9f5bc71dd91d795e0c699cadda13"
+    },
+    {
+      "bytes": 406,
+      "name": "reference/fixtures/1/single-1/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "394bc0cd7facfa411d217f398d45ab243e62807229091a0305b4597a7c556337"
+    },
+    {
+      "bytes": 406,
+      "name": "reference/fixtures/1/single-1/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "983a5654ff08c43b39329e50a4ccd4f8fa5483775eb54a1af41d401622d22813"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/single-1/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6dc8ea239134cb5e11509dfbc60ffdc94dd7464054348337799b888057571bd6"
+    },
+    {
+      "bytes": 6540,
+      "name": "reference/fixtures/1/single-1/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ba36e0b0524311c3a0153771c4fd08fc10644b6d1e99c8bb2510a68d1a0c9a17"
+    },
+    {
+      "bytes": 278,
+      "name": "reference/fixtures/1/single-2/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3dfd07cfd42b1f836ee60ba9973f6635ff3779fec57384d5f2941a6940afabbe"
+    },
+    {
+      "bytes": 278,
+      "name": "reference/fixtures/1/single-2/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "8d4b3d4b159146a61cb03d0797474fea5f8a24ba1333375aaa8b6330a55fd629"
+    },
+    {
+      "bytes": 278,
+      "name": "reference/fixtures/1/single-2/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9d5690eccfb216eb517263fa997efb14e0a5464bca3d013e4f09a2bf8ddb4401"
+    },
+    {
+      "bytes": 278,
+      "name": "reference/fixtures/1/single-2/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "05e70d1528348d1da7a1ea0b82e5b9d0b488b595ffa814c2da064fe0ae214154"
+    },
+    {
+      "bytes": 278,
+      "name": "reference/fixtures/1/single-2/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d3d952452705c3701b73429855cebb9dedc465ec06dee75a1e1d7743196c23ef"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/single-2/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "635e4382453d94a9cfb9f643ca6dd2fd990e8fd2eb508babb4570e6c8c339efc"
+    },
+    {
+      "bytes": 5136,
+      "name": "reference/fixtures/1/single-2/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f8615e6be7ecd96382b278057c5988082c0d32b109cab3ab87b7949e97a12fab"
+    },
+    {
+      "bytes": 214,
+      "name": "reference/fixtures/1/single-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b3d6caaadf59394c45b48e90b97ce83b8454284507276c0b2b0a74f113215ab4"
+    },
+    {
+      "bytes": 214,
+      "name": "reference/fixtures/1/single-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ca9b27b61ded9807e9128a6931d082029e612f7495b4a29eb825d0313d37ee5c"
+    },
+    {
+      "bytes": 214,
+      "name": "reference/fixtures/1/single-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "db1eacd034562dda8e472e5db5c101fe3473fdc2cb3852333a9aa4b68b9f0d97"
+    },
+    {
+      "bytes": 214,
+      "name": "reference/fixtures/1/single-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a6da28fa7c7b886d777a57a3206bd1e5fc144b2b590d0d13dc600d70efe42507"
+    },
+    {
+      "bytes": 214,
+      "name": "reference/fixtures/1/single-3/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "25af7ba59091997f0261d9d3f443dab41883cd9926f9e6cf5ffa7ee335f0941e"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/single-3/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ebc7561bc6189be7efcb4709c8c32d2587726f213fec65ef4124a48701f8179f"
+    },
+    {
+      "bytes": 4416,
+      "name": "reference/fixtures/1/single-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d99267664e1197599c7831b1e1a5b658e8508b5d2e1bcd9acd5af6cd4cd807ed"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/single-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5ac2b85cef278dabc0b74b8d53a23b7befa899f39c579ef143fa2f27bddf912b"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/single-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "dfd3349db230710f3ca9fda83950de078e1ed8f39142a2232e81af78058eb16b"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/single-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a9400e29069a520319cb71db1df3ad2cf4df9073c4569ffcc17f91471f37661d"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/single-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9d005143f1381cd7f69feb176b253826345b916b0ed46d8dd0a9932fb2b24354"
+    },
+    {
+      "bytes": 182,
+      "name": "reference/fixtures/1/single-4/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0c66774312344ad6a65675b9267ec8fcb395a1c59d1068395dd749d666a18af7"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/single-4/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6586149e407514abbe49abd4d4b1531ab368ca2b35d24c83782c312762627916"
+    },
+    {
+      "bytes": 4061,
+      "name": "reference/fixtures/1/single-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e559f7be7ddf3e7df9c0bf09428cc527f48500388e3312636c8a26dca43c7b57"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a0a0c6434c47919086780990153f73096f643ef00905a03f9768eb27c5a3b43c"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b4a81ad34e8ebad9dd524909f784b10302fd8d21b142920bb1b07c96163b73fd"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f7d158c0679ce3aeeae642fed87421cd52731e86ef9645b283f82d0541a3b408"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "aae6e03ae2b1ad456e11dd10b7788fb4b841cda005ac213e3b937ac988486c4c"
+    },
+    {
+      "bytes": 662,
+      "name": "reference/fixtures/1/single-5/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b2444c9c5d5199b2921569795c47e3c9ef2996ca43d3d083634e8e44a49f0ee4"
+    },
+    {
+      "bytes": 64,
+      "name": "reference/fixtures/1/single-5/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b891b80f66a21dafb1ef49adfe4230e67b8a2b9c0bbe76513240a259de0c7166"
+    },
+    {
+      "bytes": 9352,
+      "name": "reference/fixtures/1/single-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0805914a64a14675a42971886b18933f2d3dc793c8d2b2a962f884e6dfdef579"
+    },
+    {
+      "bytes": 249,
+      "name": "reference/fixtures/1/source.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4ca3bd766759d6b95aefecdeaef2bd62dc23170254609086aca32ca78e18d051"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/column-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a8177d47d9ecd94a174ac5f7c489b86f82249647b2630019bd39ac802ca836d2"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/column-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "221e4f0ce21518d6f3bc806f511c3759f6c79ea67e27eac9db849bd2af876bde"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/column-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f334a8b513e1ebd109b8d26adabc5fb2bdca81182f0e7537500ceea5f8422d2b"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/column-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6ebb7456e5346ade93008511d2436aa9c5086f28ec9b940b047371ab3c3ce6e1"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/column-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6cd8da8d0dbab022c9944af4b3f90e7d13b3c9bb194a9e7559bb1f02c7be0c66"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/column-5.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3794bdc307f52cc35dad6c2db3ba2b44b083ca5609e0034e1aee25b155e930a2"
+    },
+    {
+      "bytes": 131190,
+      "name": "reference/fixtures/2/dual-0-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "beabb2d39ce0f940874856a567b56d042a0980c3619c5240eba7ea168766d1e8"
+    },
+    {
+      "bytes": 131190,
+      "name": "reference/fixtures/2/dual-0-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a6ea738f1b5a0f275fcfff37bd74347bca1476bbd85958bb2be1d31b0240d88d"
+    },
+    {
+      "bytes": 131190,
+      "name": "reference/fixtures/2/dual-0-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "65249d097910a398f3339ea6e932b0f173f2e581f463b9db3af57e7741aaf660"
+    },
+    {
+      "bytes": 131190,
+      "name": "reference/fixtures/2/dual-0-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4b358a5ad3a9803a8b7b5e462e6ecb65a821f15a45931d462e60b939770bf4fb"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/2/dual-0-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ddb55f0b6dfade7a0bc6f0a446fe3e44e2b18eb1600d094c4ee54781bf3f3a0b"
+    },
+    {
+      "bytes": 1561,
+      "name": "reference/fixtures/2/dual-0-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "cb1c1de8643f1916539ed59bd08b3ee5bfd6f069592d665d8bad190c8358542b"
+    },
+    {
+      "bytes": 131190,
+      "name": "reference/fixtures/2/dual-1-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a91b0c1547228c523a6b91dbdf6508772004f2b84f8428a8141e28f97ebc9b04"
+    },
+    {
+      "bytes": 131190,
+      "name": "reference/fixtures/2/dual-1-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a6ea738f1b5a0f275fcfff37bd74347bca1476bbd85958bb2be1d31b0240d88d"
+    },
+    {
+      "bytes": 131190,
+      "name": "reference/fixtures/2/dual-1-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "65249d097910a398f3339ea6e932b0f173f2e581f463b9db3af57e7741aaf660"
+    },
+    {
+      "bytes": 131190,
+      "name": "reference/fixtures/2/dual-1-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "90a926cec8f044a0c3053096b99a6aafe323d9cc6a7885a085d5ecad85a3878a"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/2/dual-1-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ddb55f0b6dfade7a0bc6f0a446fe3e44e2b18eb1600d094c4ee54781bf3f3a0b"
+    },
+    {
+      "bytes": 1562,
+      "name": "reference/fixtures/2/dual-1-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "542b3b216aab14065a5815cac371901128e6fc379d09579db39e1a14e09365fe"
+    },
+    {
+      "bytes": 2088,
+      "name": "reference/fixtures/2/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f54ccae1c2289d6b33fb96e7cb81d1fb82bb5e374aa00d0446980e449d94b866"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-0/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d91f2d213b5c0399f44aebf3ee20dbe7a2d529eaf7c31a868e849d59df4b5b5b"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-0/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "7b22c0ba068eea21db2623320b0e546ed0ad88d04bbde2a8ab0501d046cae387"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-0/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6d9b9ccfdc3a3d00f19fc11890b7def45e79c1f1235d7c4be7e8d088f89da265"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-0/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ab2412d9f86e41ebe144a59950e440c93648804fb650a422c468b7a2ac4c53cf"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-0/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "087ecede61a470ccbf994a04f7bce7ca5cd1b95d53c1e4a0c0380805d7ad67a3"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/single-0/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a8177d47d9ecd94a174ac5f7c489b86f82249647b2630019bd39ac802ca836d2"
+    },
+    {
+      "bytes": 9394,
+      "name": "reference/fixtures/2/single-0/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ad68d9df2903cfd14f8fafd9c633177d3027647af35de06c3f06ad172be20283"
+    },
+    {
+      "bytes": 65910,
+      "name": "reference/fixtures/2/single-1/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1eabf5b28ca741bdff8131d7420c9795e6ee94899934cf58d1898936e04c878"
+    },
+    {
+      "bytes": 65910,
+      "name": "reference/fixtures/2/single-1/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3639f10f5b94565b72bbdb3e269bda13c90b1f4a412978c2ca466049b45948a9"
+    },
+    {
+      "bytes": 65910,
+      "name": "reference/fixtures/2/single-1/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "7b136c838730dd637f333b894f2d313d9d2f1fe018336cb912c03f3ca9c75712"
+    },
+    {
+      "bytes": 65910,
+      "name": "reference/fixtures/2/single-1/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "43e4bdf649b5c335c74bd88276e73942b8b861aeae5294ea4efa0ebed85c2c54"
+    },
+    {
+      "bytes": 65910,
+      "name": "reference/fixtures/2/single-1/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "99368fa4c02c0fb1ca20ae05631027e2c72b9023b3fc73c666453c3c6257b8e9"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/single-1/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "221e4f0ce21518d6f3bc806f511c3759f6c79ea67e27eac9db849bd2af876bde"
+    },
+    {
+      "bytes": 6599,
+      "name": "reference/fixtures/2/single-1/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "607df85210bbae40d61a8715a6872d87f3911118b29b428e727390d2c43b0074"
+    },
+    {
+      "bytes": 65782,
+      "name": "reference/fixtures/2/single-2/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d2920f89e7b1d587f3bd322b6d6642689318226413b7b0b21d2e6b858fcb467a"
+    },
+    {
+      "bytes": 65782,
+      "name": "reference/fixtures/2/single-2/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9e0b8512504e1d3b7fd6e806fe09cfb619e7b505e5b120c6a6f4efdfc652b8ca"
+    },
+    {
+      "bytes": 65782,
+      "name": "reference/fixtures/2/single-2/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c65a3148df9fcd0f21e8b3f5f0f970e706d494c845c2166df1b2a73e99b8dacb"
+    },
+    {
+      "bytes": 65782,
+      "name": "reference/fixtures/2/single-2/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a665380e62dc65c2d2ec1623e0c3cf1f850984dcea2ffd36ebf95859c3069e55"
+    },
+    {
+      "bytes": 65782,
+      "name": "reference/fixtures/2/single-2/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c46f5b15566d59e0d2e696455857446bb201a0458f492e3cb4f965555fff5fa5"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/single-2/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f334a8b513e1ebd109b8d26adabc5fb2bdca81182f0e7537500ceea5f8422d2b"
+    },
+    {
+      "bytes": 5194,
+      "name": "reference/fixtures/2/single-2/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "179602a6010d9477ceeb192077bd9de24c97af6e5c81c00d4d74bf2c0783b318"
+    },
+    {
+      "bytes": 65718,
+      "name": "reference/fixtures/2/single-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b449eaf9bb41f303973cd1f8477809a228c459298bf1e7b8241134308024a752"
+    },
+    {
+      "bytes": 65718,
+      "name": "reference/fixtures/2/single-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5d3ced1be9abf71b5c7c08e5e40305b9a654bee499088cb8cb361f8332091788"
+    },
+    {
+      "bytes": 65718,
+      "name": "reference/fixtures/2/single-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5a8ac51ee3f172b0c9ff01c6957c351455cc302fc7c477651b3a3b15d2f24e98"
+    },
+    {
+      "bytes": 65718,
+      "name": "reference/fixtures/2/single-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e40a8b91924b550626e48193d0b5254762f415bc1a8d761169cf104fbab9d8ae"
+    },
+    {
+      "bytes": 65718,
+      "name": "reference/fixtures/2/single-3/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ea207c31de590bf7959e82f66478648ce4b0e527cdbe33591337b40926ccf107"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/single-3/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6ebb7456e5346ade93008511d2436aa9c5086f28ec9b940b047371ab3c3ce6e1"
+    },
+    {
+      "bytes": 4476,
+      "name": "reference/fixtures/2/single-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a98342eb34ea86577e7934247120da50680de1c20bd39d939b28f4f903f0b094"
+    },
+    {
+      "bytes": 65686,
+      "name": "reference/fixtures/2/single-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "78980ba21290731f6f7862664df32f153a05e7979440cd3a3034592ac6353e1d"
+    },
+    {
+      "bytes": 65686,
+      "name": "reference/fixtures/2/single-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0814bb13086cf9bfb279bb0bea26590e35b483016278bf5d712570ea3bf1ff00"
+    },
+    {
+      "bytes": 65686,
+      "name": "reference/fixtures/2/single-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c0edeffb6a600888c59e8073dce259691aa50adeb01946e0cb3eefd84fde966d"
+    },
+    {
+      "bytes": 65686,
+      "name": "reference/fixtures/2/single-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a271c492b09413d26e207e88ed5ac11a2a679a9d5f891237739ab2e265332ece"
+    },
+    {
+      "bytes": 65686,
+      "name": "reference/fixtures/2/single-4/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f44c09d75f1c3d768eeb4e763eab07299b5937f985547aa4f50f3671e5268a5e"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/single-4/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6cd8da8d0dbab022c9944af4b3f90e7d13b3c9bb194a9e7559bb1f02c7be0c66"
+    },
+    {
+      "bytes": 4123,
+      "name": "reference/fixtures/2/single-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "85d43a938e7ced2826600c9a25744993340cd775d078b4c91745dbea4a1f2b77"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "de93621f836e43b5bc83c346f30865cba6096a2276efb847e4963f90148746e4"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "cd9685cc393bf5ff974f25e478b50defddef39814eb054154e0c2656a51350f3"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "cf1ef5c489a4a67d5c30a3676c1e952b4ee52459ef3b6f3bff0378326a590c48"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3ca6c59ebaf0298b3c583fc33c6e1c86dad65de4ed3f152cfb345db144c11818"
+    },
+    {
+      "bytes": 66166,
+      "name": "reference/fixtures/2/single-5/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "80a3de190d1a9081655b159d4764c151e076c7f0a0f5d41bf315b925beaed9cb"
+    },
+    {
+      "bytes": 131072,
+      "name": "reference/fixtures/2/single-5/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3794bdc307f52cc35dad6c2db3ba2b44b083ca5609e0034e1aee25b155e930a2"
+    },
+    {
+      "bytes": 9413,
+      "name": "reference/fixtures/2/single-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "35fd87a2239c2bb1ef21dfd62f0b0931431205c5364999b6a610ba23eed31f39"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/2/source.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ddb55f0b6dfade7a0bc6f0a446fe3e44e2b18eb1600d094c4ee54781bf3f3a0b"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/column-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "10b916864a31ec5b458cd0e07c00a494cb42e97b78acd9238663b4d7d039bb7f"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/column-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "62e996d9b9bcedf30710204d04319700fd018996a9587f3bece70965fafc57ea"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/column-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "92aede3b099fc8e22a03ca34304470213f7c12419272cde53d37b114eca203e3"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/column-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a261566f4185e517e1312782d8733bb4f5922a2b34968278dddc2b93e8f5db97"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/column-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5fa21b99ad94b7082b3101836a7a6236ebbe167cf13c6a7c61b6ac86e757dd96"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/column-5.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "40ff02ea3520b30846e93ce2631e76041fcf98d7539a4cd0421c9e9d6a0083b5"
+    },
+    {
+      "bytes": 524406,
+      "name": "reference/fixtures/3/dual-0-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4b3f3ee369281e60743b4f727f38ef8404941ac331d7da035850c5f429c08824"
+    },
+    {
+      "bytes": 524406,
+      "name": "reference/fixtures/3/dual-0-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "30cea50cd52bffd798cfd4dabb90b05d321089337e02dbc12454b9859ed22474"
+    },
+    {
+      "bytes": 524406,
+      "name": "reference/fixtures/3/dual-0-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d337d3286a025654686dc4982df3d0fb5353df5fcc64a2f0730f89c7b12b1a68"
+    },
+    {
+      "bytes": 524406,
+      "name": "reference/fixtures/3/dual-0-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "2a5be4b468034c5a10dab33ab492ad0deadf87565b4c119a3b9788a2c6137651"
+    },
+    {
+      "bytes": 2097152,
+      "name": "reference/fixtures/3/dual-0-4/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "836b94533a3884767e5202681b054d322e65a1895c48b8aaf2daefc38ba8450b"
+    },
+    {
+      "bytes": 1566,
+      "name": "reference/fixtures/3/dual-0-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "53df35422ce9c7d315619f26cea14c48d5acc247128d19cc52aa27344c28ee4e"
+    },
+    {
+      "bytes": 524406,
+      "name": "reference/fixtures/3/dual-1-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "6cb985c0added80c2a2b08f9e6558968447873747e7ef00c7b60f75da1c24bf0"
+    },
+    {
+      "bytes": 524406,
+      "name": "reference/fixtures/3/dual-1-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "30cea50cd52bffd798cfd4dabb90b05d321089337e02dbc12454b9859ed22474"
+    },
+    {
+      "bytes": 524406,
+      "name": "reference/fixtures/3/dual-1-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "d337d3286a025654686dc4982df3d0fb5353df5fcc64a2f0730f89c7b12b1a68"
+    },
+    {
+      "bytes": 524406,
+      "name": "reference/fixtures/3/dual-1-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "1e5241bc90806a70695a925cc80f1f46b89f0c96c30d73be9a5b383ed99768dc"
+    },
+    {
+      "bytes": 2097152,
+      "name": "reference/fixtures/3/dual-1-5/restored.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "836b94533a3884767e5202681b054d322e65a1895c48b8aaf2daefc38ba8450b"
+    },
+    {
+      "bytes": 1569,
+      "name": "reference/fixtures/3/dual-1-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "95afec1735c7f926c6837db42b6e7cb84df94b9fbf26de941d51a00628da4221"
+    },
+    {
+      "bytes": 2090,
+      "name": "reference/fixtures/3/manifest.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e9a055abfca58457b14e0d638491b628232ea6dcc86c5749516fd927c3c29213"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-0/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0a80c92243fbcf37e2b150abbe3e87d8a05e1cf253b5a5a4f8bab53f77f8ad82"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-0/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e65f1791308f751563124e2c9a9edb6b7a0d07664124b66cc0435066acabe173"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-0/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "dff1a386ea67e5844955aa3b24a850b3589fa65084159a9a707ae44b5b001d26"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-0/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5018cd1bcc7f42acd7929c860ca8dc390333cad6af90f354e4ca2265da908403"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-0/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "38af58a0967fac2941a3d4f6635cb0996082a5151f06a29b12af0615dd3460d7"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/single-0/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "10b916864a31ec5b458cd0e07c00a494cb42e97b78acd9238663b4d7d039bb7f"
+    },
+    {
+      "bytes": 9412,
+      "name": "reference/fixtures/3/single-0/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e4f0d9a2b931ba58dc1ee6133702c1f157f9b794043abfc736798aa9d9cc3182"
+    },
+    {
+      "bytes": 262518,
+      "name": "reference/fixtures/3/single-1/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4d5e18cf84c8505e6aae01978f5f8d6f5d07e1b81585e5852295551d5154d085"
+    },
+    {
+      "bytes": 262518,
+      "name": "reference/fixtures/3/single-1/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "49e18e2a368d879c4ede0edc8d42a09d2c23d045eb3b9559b0f63d977f59b5b8"
+    },
+    {
+      "bytes": 262518,
+      "name": "reference/fixtures/3/single-1/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "00811e0443a109bcfb21c741397dff9d1b94564af22849a9d2446af0a8bd61ae"
+    },
+    {
+      "bytes": 262518,
+      "name": "reference/fixtures/3/single-1/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "9523958e64f8108e738a211b34f0ff2514e318961bb275e691c63551df4924ff"
+    },
+    {
+      "bytes": 262518,
+      "name": "reference/fixtures/3/single-1/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ed9706ca4cd0ded5ee7fb2194920d64c05df44e9d4889649ac33ecb2a0884df7"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/single-1/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "62e996d9b9bcedf30710204d04319700fd018996a9587f3bece70965fafc57ea"
+    },
+    {
+      "bytes": 6620,
+      "name": "reference/fixtures/3/single-1/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "0fd471399117c424cc409f6e21ed0a0b18c4fcd956e6b5620ec1d24b20d0ad52"
+    },
+    {
+      "bytes": 262390,
+      "name": "reference/fixtures/3/single-2/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "998f06cff0ce1349e5adfdcaa6e195e76834bf6853a4a488df9436feb289439e"
+    },
+    {
+      "bytes": 262390,
+      "name": "reference/fixtures/3/single-2/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "c19f81c670b5fc729bafb34ee0ee807a723ca64e5c30a3bb4e1c24c2624da4a1"
+    },
+    {
+      "bytes": 262390,
+      "name": "reference/fixtures/3/single-2/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "351a0be8b02edca5dd0049c605fe95d2f43f85117c315bb95e0ebabd655f5a02"
+    },
+    {
+      "bytes": 262390,
+      "name": "reference/fixtures/3/single-2/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "21fa3890a8713af924292668613db52e9c05b8ae89399e642135ec14481033bd"
+    },
+    {
+      "bytes": 262390,
+      "name": "reference/fixtures/3/single-2/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "747e00ce747226667929b4083bfe958590b30b3129f2ff5c0feb954c86886e0e"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/single-2/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "92aede3b099fc8e22a03ca34304470213f7c12419272cde53d37b114eca203e3"
+    },
+    {
+      "bytes": 5216,
+      "name": "reference/fixtures/3/single-2/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4503244d9c83ab9900da241461a8c8c7769795a176d0f956346476976df8580d"
+    },
+    {
+      "bytes": 262326,
+      "name": "reference/fixtures/3/single-3/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "342e9a61f805153a76316766af5f3b97737ac3b50284dbe9a55d03fdab787930"
+    },
+    {
+      "bytes": 262326,
+      "name": "reference/fixtures/3/single-3/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "79b8af93f5d43a43e6b4d9c062af04c841c035b729c60093a78a100f1bb1d1b2"
+    },
+    {
+      "bytes": 262326,
+      "name": "reference/fixtures/3/single-3/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "3276c4fcdd6f8997cee3e3cc48b47ab1e5172404971651fdc629f89e4edc9d76"
+    },
+    {
+      "bytes": 262326,
+      "name": "reference/fixtures/3/single-3/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "225b30eb4e19f4236fc6f6aef02ccee1040d165ee1390a9d20a3eaafe8eb9387"
+    },
+    {
+      "bytes": 262326,
+      "name": "reference/fixtures/3/single-3/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "f48cc190bf186f0fccb705dc4ed78e16deb67403aaa5b812e22420e5fe28215f"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/single-3/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a261566f4185e517e1312782d8733bb4f5922a2b34968278dddc2b93e8f5db97"
+    },
+    {
+      "bytes": 4496,
+      "name": "reference/fixtures/3/single-3/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "ec7b465ded8a8c83ea17c9add383195022313ecfc371581bb3a84eec64796054"
+    },
+    {
+      "bytes": 262294,
+      "name": "reference/fixtures/3/single-4/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "78a6ce3c42512c011202a7a8f4ad4e83f87eb89fb5066c513fc1626cb3e81083"
+    },
+    {
+      "bytes": 262294,
+      "name": "reference/fixtures/3/single-4/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "de118e5b746f3a456e0e930d1af426857ae7f35cdc985bbce93f0f817d01efaf"
+    },
+    {
+      "bytes": 262294,
+      "name": "reference/fixtures/3/single-4/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "42ccc5be3d9dac0a5906c1dc592d5e2f468ff40cd16b5c93447d86b367ab0026"
+    },
+    {
+      "bytes": 262294,
+      "name": "reference/fixtures/3/single-4/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "a28a5734d2def53b9101fde1c9e9f612206c4fec27a62ec9e2a98ef7b633c37b"
+    },
+    {
+      "bytes": 262294,
+      "name": "reference/fixtures/3/single-4/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "b06bd07af956979c7f87f274ecdb3dbbbfba73225d322bda73c77d2d34795faf"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/single-4/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5fa21b99ad94b7082b3101836a7a6236ebbe167cf13c6a7c61b6ac86e757dd96"
+    },
+    {
+      "bytes": 4141,
+      "name": "reference/fixtures/3/single-4/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "57218a496a61e20b72f05b0821c1738ae4505e8d744596e4e62346e79de66acb"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-5/input/packet-0.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "da12d35dd9d47b004853c1fef9b032ebf468cf5f3f5a58732e81a1a684d46b87"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-5/input/packet-1.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "dabaabb900d6afd570bcc58687ff2bfc500187ead18e410ef25d3b5d2cf90a6b"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-5/input/packet-2.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "5362d729e25674a7845fe10feb5267e955886140c77e75c98413b1ef94167d31"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-5/input/packet-3.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "92ef24615ab007d080f01146ea7db79faba233d050b92db1bc27440e0cf3f917"
+    },
+    {
+      "bytes": 262774,
+      "name": "reference/fixtures/3/single-5/input/packet-4.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "4b7af8f0654e2b3ba56d1b90891c05e32439e272eb71fec9c6c4e869d806913a"
+    },
+    {
+      "bytes": 524288,
+      "name": "reference/fixtures/3/single-5/repaired.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "40ff02ea3520b30846e93ce2631e76041fcf98d7539a4cd0421c9e9d6a0083b5"
+    },
+    {
+      "bytes": 9431,
+      "name": "reference/fixtures/3/single-5/result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "118bbe005f0950739c2cda58933b246d32961c6a28ca92f227714d83e3c6dd0c"
+    },
+    {
+      "bytes": 2097152,
+      "name": "reference/fixtures/3/source.bin",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "836b94533a3884767e5202681b054d322e65a1895c48b8aaf2daefc38ba8450b"
+    },
+    {
+      "bytes": 6012,
+      "name": "reference/fixtures.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e1cb57c91ce7bd2a4fca96d156ac95adb21393490de6a7500a1634a169e7ec13"
+    },
+    {
+      "bytes": 208356,
+      "name": "reference/normal-records.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "613545b1a64f7ba747af5e7389b8bbfa00fac2be9fbd877fb22504ec647a8376"
+    },
+    {
+      "bytes": 1531,
+      "name": "reference-command.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "39790fe63c4c317d7809a809d253200553ec06d5486a52ec006a059c6d8a4bf9"
+    },
+    {
+      "bytes": 0,
+      "name": "reference.stderr",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 619,
+      "name": "reference.stdout",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "97819c9fe83e7809c1c272ff34fc7ce78d3d2a90b966e5fb5b3534000c0fd378"
+    },
+    {
+      "bytes": 1066,
+      "name": "result.json",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "17c0a2ba0e151eafff2b692b26afd683bdc64f18fcf38320003d6c83c9e6b32b"
+    },
+    {
+      "bytes": 56749,
+      "name": "runner.py",
+      "representation": "original_member_bytes_unchanged",
+      "sha256": "85a1973f806a31c56e44aec2099490f0d96428798438312796dcfe02731489d7"
+    }
+  ],
+  "original_export": {
+    "bytes": 9072984,
+    "sha256": "55aa66e333dbc8ee261c812cbbd135b3eb6231c9eb5e09e94fe335c3802c5c4b"
+  },
+  "same_decompressed_tar": {
+    "bytes": 33146880,
+    "sha256": "cfec0f70174369ccb9af80c2b86af9aa1120ed69363738d664df9bdf90332bb6"
+  },
+  "schema": "trnm-c4-joint-a-complete-public-archive-roster-v1",
+  "source_or_results_reexecuted_for_publication": false
+}
