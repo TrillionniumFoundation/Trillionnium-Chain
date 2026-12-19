@@ -2,7 +2,7 @@
 
 审计日期：2026 年 12 月 18 日（America/New_York）。本报告审阅固定源码、开发文档、实际 CI 日志、已保存实验记录，并把本轮新增实现与历史证据分开。
 
-固定基线：Chain 候选 `a5ddf8550c82248b027ba2ab20128adf86131e28`（`feature/chain-hia-native`，PR #949）；Chain `main` 为 `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`；Hepta `main` 为 `14454b96147fb56f24b9ac83fc61c0b08a2cc6d7`。本轮修改的原生验证与发布状态见第 11 节。基线之后的代码不能自动继承结论。
+固定基线：Chain 候选 `a5ddf8550c82248b027ba2ab20128adf86131e28`（`feature/chain-hia-native`，PR #949）；Chain `main` 为 `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`；Hepta `main` 为 `14454b96147fb56f24b9ac83fc61c0b08a2cc6d7`。本轮修改的原生验证与发布状态见第 11 节。后续远端 V47 `5be21c02d969765a145caaab166ee73652d455fa` 已完成增量审查并保留合并，范围与证据继承限制见第11.5节。
 
 配套文件：[存储可行性条件推导](cell-storage-feasibility-derivation.zh-CN.md)、[资格矩阵](consensus-qualification-matrix.zh-CN.md)、[Cell 接口草案](cell-abi-contract-draft.zh-CN.md)、[证据 Schema 草案](cell-normal-path-evidence-schema-draft.json)、[本轮原生验证](../../../../../evidence/cell-loader-cache-20261218-3cf44/README.md)。本报告为固定来源审计记录，唯一开发计划仍为 [TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md](../../../TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md)。
 
@@ -57,7 +57,7 @@ M00–M17 的 18 个模块都有 documented/native-component/executable-contract
 
 `PoN PQ network and rollback witness` 原始日志显示：`refresh_distributed_source_inventory.py --check` 因 Worker task-lock 来源身份与当前 `config/portability-inventory-v1.json` 不同而终止，尚未进入目标原生测试。CPQ1 同一 inventory 步骤退出 1，但日志无相同 traceback；静态来源差异与共同原因一致，仍应标为推断。[C2] [C3]
 
-六份历史冻结清单分别有 6/4/4/1/6/6 项不匹配，集中于 6 个 workspace/包/组件清单文件。历史来源 roster 有 2,220 行；当前发现器找到的 1,873 条路径中，67 条未被历史 roster 收录。因此来源字节漂移之外，还有当前消费者来源覆盖不完整。六份冻结 manifest 没有缺失文件，拒绝不同来源是正确行为。冻结检查应在真实 donor 上按原命令执行，当前 native gate 仍须在准确当前源码与原 feature/context 上执行；两者来源、产物与区间分开绑定。该 CI 修复本轮尚未实施；不能改旧 hash 或删除 gate 来“转绿”。
+六份历史冻结清单分别有 6/4/4/1/6/6 项不匹配，集中于 6 个 workspace/包/组件清单文件。历史来源 roster 有 2,220 行；当前发现器找到的 1,873 条路径中，67 条未被历史 roster 收录。因此来源字节漂移之外，还有当前消费者来源覆盖不完整。六份冻结 manifest 没有缺失文件，拒绝不同来源是正确行为。冻结检查应在真实 donor 上按原命令执行，当前 native gate 仍须在准确当前源码与原 feature/context 上执行；两者来源、产物与区间分开绑定。本轮已实施两份workflow的来源接线修复，详见第11.6节；最终新提交的CI执行资格仍须实测，旧hash与原native gate保持不变。
 
 ## 3. PoN：正确性、计算成本、有用学习分别证明
 
@@ -401,6 +401,26 @@ session 构造先执行原完整 `verify_for_loader`，保存不可变 version �
 
 证据包 `pq-source-integrity-candidate-119-a5ddf855.tar.gz` 的SHA-256为 `390bf112069f99c9c8d675173beb49089949a671c62d4346518b929c67e8b369`，共37文件。实际发布树的完整corpus读取与Git来源身份单独核验；单元套件通过不推出密码学、学习闭环或节点激活资格。
 
+### 11.5 远端 V47 增量与证据继承边界
+
+审计期间，候选远端新增两次提交，前进至 `5be21c02d969765a145caaab166ee73652d455fa`。本轮先将已验证的局部改动记录为 `8bd3eef13c46b445f0239469fbb78d677da29881`，再正常合并 V47；没有改写远端历史。唯一总计划的双方新增段落均保留，当前 corpus 合并双方新增范围；六份历史冻结 manifest 不重新绑定。
+
+对实际原生测试涉及的 DA 依赖进行了增量审查：四个保守 workspace package 路径闭包的380个原有 Git blob 全部相同；32个 Cargo manifest/lock/toolchain文件相同，固定 lock 中148个可达 package记录不变。15个额外静态 include/path 输入的 Git身份不变；其中13个本地文件实际读回，另2个未物化历史示例输入没有冒称本轮执行。加入本轮两个新文件后，候选382文件的身份与基线加相同四文件补丁相符。V47改变的15个 Rust/build文件处于该 DA 闭包之外。M09说明只修复一个锚点链接，未改变相应功能结论。
+
+因此，原先运行在 `a5ddf855 + 相同补丁` 上的15项测试、strict Clippy及observer，保留其原执行身份；可以证明 `5be21c02 + 相同补丁` 在列明 DA 输入上的字节等价，不能改称已经在新提交重新执行。这个闭包是本轮事后按固定 Git身份重建，原测试当时只捕获了四文件和三个 Cargo输入；没有伪造较早的采集记录。第三方安装源码、系统库和新M12上下文也不被该比较重新验证。全 workspace fmt 已使用原 Rust 1.95.0 对合入工作树单独重跑：exit 0、35.046737秒，stdout/stderr为空；1,907个现存Rust/format输入前后字节相同，运行时index tree为 `af1fc0794df64589c3540698cec8cb0d1a31d775`。另798个未物化历史/非当前workspace条目列出未覆盖，本次命令没有排除package，也没有把它们宣称全部检查。准确命令、工具与前后身份见 `merged-workspace-fmt-summary.json` 和配套原始包；格式通过不代表V47新增Rust已经编译或测试。
+
+逐文件身份、manifest记录与限制见 `concurrent-da-dependency-identity-5be21c02.json`，SHA-256 `aff9e1f19e314ec277ceaea602ee03e3144f1de30e9c75435ef1c973c23782ec`。
+
+### 11.6 两条 CI 来源接线的实际修复
+
+深入读取 job 结果发现：a5ddf855 上 `PoN four-axis throughput evidence controls` 整体失败，但 `evidence-controls` job `155299297532` 已实际输出 `NATIVE_SOURCE_CARRIER_V3_ROUNDTRIP_PASS`，在 current 与 genuine donor 两域独立读回10,910文件、205,800,741字节，并保持来源不变、原 donor检查未删。其 Worker/Node qualification 和 production activation仍为false；同一workflow另一native job失败也保留。不能用整个workflow颜色抹掉局部真实结果。[C4]
+
+两份workflow的错误是把冻结generator直接运行在current根。修复已接入现有未修改carrier：原donor的原检查在其真实历史根执行，当前Git树另行收取并逐字节/mode读回。PQ的native矩阵增加head与prospective-merge两个source gate依赖；CPQ1的两个平台依赖准确head gate。原x64/ARM、feature/source矩阵、native命令、90/40分钟上限及内部deadline全部保留，新增来源job独立20分钟。没有修改冻结hash、放松拒绝或将ARM失败隐藏。
+
+候选9项接线控制、原12项SourceBindingTests及新增7项YAML/事件控制通过；原52+11系统source contract与55项release source contract保留。这些pure-source结果不能替代新整合commit的119项、完整corpus、真实carrier/native Actions。PQ的needs依赖整个双来源矩阵，其他三个原PQ jobs不变；触发事件没有扩张，合入现有PR后仍须观察实际新run。
+
+在V47，carrier当前路径从8,713增至8,732；旧2,220行FILES漏掉的当前路径由67增至70。嵌入旧FILES的消费者、其他旧inventory调用点和ARM HIA host限制仍开放，未由这两文件接线修复解决。详细根因、完整事件矩阵及日志见[来源路由审查](source-inventory-ci-routing.zh-CN.md)和 `inventory-source-gate-evidence.tar.gz`（40文件、131,518字节，SHA-256 `794d75c8b8ce983aebe44b88f44f3ea677f99fd4d22010abe2285a539f4f6bb6`）。
+
 ## 12. 可复核来源
 
 ### 固定源码与 CI
@@ -436,6 +456,7 @@ session 构造先执行原完整 `verify_for_loader`，保存不可变 version �
 [C1]: https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50334032839
 [C2]: https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50334032681
 [C3]: https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50334032974
+[C4]: https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50334032579/job/155299297532
 
 Hepta 标准入口、source hashes、原始 CI 日志、冻结清单差异与本轮执行日志见同交付证据包。所有源码链接固定 commit；当前分支名称没有被当作不可变身份。
 

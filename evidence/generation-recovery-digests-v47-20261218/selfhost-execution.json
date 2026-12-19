@@ -1,0 +1,59 @@
+{
+  "archive": "/tmp/trnm-hia-f59f538fc358-validation/selfhost-exact.tar.xz",
+  "archive_sha256": "f91954964b8fee2c9b77e83e26537964b578bc5fa81b0e24daaeecd85b66d4f0",
+  "finished_utc": "2026-12-19T01:17:11Z",
+  "passed": true,
+  "phase": "selfhost",
+  "runs": [
+    {
+      "argv": [
+        "/tmp/trnm-hia-f59f538fc358-validation/selfhost/artifacts/trnm_generation_prepare_boundary"
+      ],
+      "cwd": "/tmp/trnm-hia-f59f538fc358-validation/selfhost/run-trnm_generation_prepare_boundary",
+      "executable_sha256_after": "822aa015b632cd9e0754b91ecdcd0cf740f513c01322de1965f71abd797c62a3",
+      "executable_sha256_before": "822aa015b632cd9e0754b91ecdcd0cf740f513c01322de1965f71abd797c62a3",
+      "executable_unchanged": true,
+      "exit_code": 0,
+      "finished_utc": "2026-12-19T01:14:19Z",
+      "seconds": 0.11468974594026804,
+      "started_utc": "2026-12-19T01:14:19Z",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2088,
+      "stdout_sha256": "bc6315399375a532e3f3676bb60b571f4ee2e2bce815c0fb609214e0a405773c",
+      "test_result_lines": [
+        "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+      ],
+      "timed_out": false,
+      "unfiltered_original_harness": true
+    },
+    {
+      "argv": [
+        "/tmp/trnm-hia-f59f538fc358-validation/selfhost/artifacts/trnm_service_settlement"
+      ],
+      "cwd": "/tmp/trnm-hia-f59f538fc358-validation/selfhost/run-trnm_service_settlement",
+      "executable_sha256_after": "2cce1fa722a2049d78e9c5e2969cd2dc969ab439de9522dbf082eff3e3fe3182",
+      "executable_sha256_before": "2cce1fa722a2049d78e9c5e2969cd2dc969ab439de9522dbf082eff3e3fe3182",
+      "executable_unchanged": true,
+      "exit_code": 0,
+      "finished_utc": "2026-12-19T01:17:10Z",
+      "seconds": 170.46888299891725,
+      "started_utc": "2026-12-19T01:14:20Z",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 28279,
+      "stdout_sha256": "0b3e1a20919b48c615513574ab3bb83222b885189620a74521258217d6ee06cb",
+      "test_result_lines": [
+        "test result: ok. 225 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 170.39s"
+      ],
+      "timed_out": false,
+      "unfiltered_original_harness": true
+    }
+  ],
+  "source_build_unchanged": true,
+  "source_manifest_sha256": {
+    "source-after.json": "eda5d95c9ee77e6d6e96d7500b8fdca13ec759983763cf776c2074c32cee37c5",
+    "source-before.json": "eda5d95c9ee77e6d6e96d7500b8fdca13ec759983763cf776c2074c32cee37c5"
+  },
+  "started_utc": "2026-12-19T01:14:19Z"
+}

@@ -125,6 +125,7 @@ impl NativeGenerationStoreV2 {
         evidence: &GenerationEvidenceV2<'_>,
     ) -> Result<()> {
         let configuration = wire::<100>(&self.configuration)?;
+        let recovery = self.prepare_recovery_checkpoint_v3()?;
         let snapshot_fence = self
             .recovery_committed_v3
             .or(self.recovery_expected_v3)
@@ -158,15 +159,9 @@ impl NativeGenerationStoreV2 {
                 },
             },
         );
-        if let Some(committed) = execution.committed {
-            if self.recovery_expected_v3.is_some() {
-                self.recovery_committed_v3 =
-                    Some(recovery_checkpoint_v3::checkpoint_from_parts_v3(
-                        self.recovery_context_v3()?,
-                        committed.event_count,
-                        committed.event_root,
-                    )?);
-            }
+        if let (Some(recovery), Some(committed)) = (recovery, execution.committed) {
+            self.recovery_committed_v3 =
+                Some(recovery.complete(committed.event_count, committed.event_root)?);
         }
         match execution.result {
             Ok(_) => Ok(()),

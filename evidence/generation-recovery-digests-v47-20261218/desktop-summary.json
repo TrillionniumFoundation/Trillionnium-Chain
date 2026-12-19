@@ -1,0 +1,156 @@
+{
+  "all_checks_passed": true,
+  "operator_host": "desktop",
+  "phases": {
+    "direct": {
+      "archive_sha256": "d653dd329e3e39f43567eb01fef3479992de69592b71d303d9b510b5faba6d26",
+      "build_directory": "/workspace/scratch/f59f538fc358/validation/direct-build-03",
+      "exit_code": 0,
+      "finished_utc": "2026-12-19T01:16:55Z",
+      "job_id": "1a28bdcdab7-774e-6b92",
+      "source_manifest_sha256": {
+        "source-after.json": "eda5d95c9ee77e6d6e96d7500b8fdca13ec759983763cf776c2074c32cee37c5",
+        "source-before.json": "eda5d95c9ee77e6d6e96d7500b8fdca13ec759983763cf776c2074c32cee37c5"
+      },
+      "started_utc": "2026-12-19T01:14:00Z",
+      "tests": [
+        {
+          "binary_bytes": 14716464,
+          "binary_sha256": "ae386eea9bed2abd036333a73c5c01375042b1a00e10d46fd74d2df45442ef06",
+          "crate": "trnm_generation_prepare_boundary",
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "passed": 22,
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "seconds": 0.11430354043841362,
+          "socket_fixture": [],
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "bdfe8fcd48547f96f2862870c6ce91d6d6ce11fc95f953bd7ea0e088c301e8c2",
+          "v47_tests": [
+            "test native::recovery_digests_v47::tests::v47_prepared_scratch_survives_later_constructor_refusal ... ok"
+          ]
+        },
+        {
+          "binary_bytes": 60338032,
+          "binary_sha256": "b1232c997a4a0b81cff88259248c8264621ac4a683501fc4130bb9d9464648d3",
+          "crate": "trnm_service_settlement",
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 1,
+          "passed": 225,
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "seconds": 174.82435781881213,
+          "socket_fixture": [
+            "test native_budget::tests::native_store_path_controls::native_openers_refuse_nonregular_sidecars_before_creating_database ... ok"
+          ],
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "fb83afe7cf6e5a3ea46dcd33afee94929fdaa2fbafbe10588ae048a65fdd2008",
+          "v47_tests": [
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_preallocation_refusal_preserves_every_selected_mutation_owner_and_fence ... ok",
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_prepared_completion_keeps_its_context_when_new_preparation_is_refused ... ok",
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_pure_digests_preserve_connection_and_both_recovery_fences ... ok",
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_checkpoint_parts_preserve_all_input_bits_endianness_and_overflow ... ok",
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_public_context_matches_original_for_each_typed_input_bit ... ok"
+          ]
+        }
+      ]
+    },
+    "selfhost": {
+      "archive_sha256": "f91954964b8fee2c9b77e83e26537964b578bc5fa81b0e24daaeecd85b66d4f0",
+      "build_directory": "/workspace/scratch/f59f538fc358/validation/selfhost-build-02",
+      "exit_code": 0,
+      "finished_utc": "2026-12-19T01:17:11Z",
+      "job_id": "1a28bdd245f-774e-6b96",
+      "source_manifest_sha256": {
+        "source-after.json": "eda5d95c9ee77e6d6e96d7500b8fdca13ec759983763cf776c2074c32cee37c5",
+        "source-before.json": "eda5d95c9ee77e6d6e96d7500b8fdca13ec759983763cf776c2074c32cee37c5"
+      },
+      "started_utc": "2026-12-19T01:14:19Z",
+      "tests": [
+        {
+          "binary_bytes": 14713160,
+          "binary_sha256": "822aa015b632cd9e0754b91ecdcd0cf740f513c01322de1965f71abd797c62a3",
+          "crate": "trnm_generation_prepare_boundary",
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 0,
+          "passed": 22,
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "seconds": 0.11468974594026804,
+          "socket_fixture": [],
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "bc6315399375a532e3f3676bb60b571f4ee2e2bce815c0fb609214e0a405773c",
+          "v47_tests": [
+            "test native::recovery_digests_v47::tests::v47_prepared_scratch_survives_later_constructor_refusal ... ok"
+          ]
+        },
+        {
+          "binary_bytes": 60198392,
+          "binary_sha256": "2cce1fa722a2049d78e9c5e2969cd2dc969ab439de9522dbf082eff3e3fe3182",
+          "crate": "trnm_service_settlement",
+          "failed": 0,
+          "filtered": 0,
+          "ignored": 1,
+          "passed": 225,
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "seconds": 170.46888299891725,
+          "socket_fixture": [
+            "test native_budget::tests::native_store_path_controls::native_openers_refuse_nonregular_sidecars_before_creating_database ... ok"
+          ],
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "0b3e1a20919b48c615513574ab3bb83222b885189620a74521258217d6ee06cb",
+          "v47_tests": [
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_preallocation_refusal_preserves_every_selected_mutation_owner_and_fence ... ok",
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_prepared_completion_keeps_its_context_when_new_preparation_is_refused ... ok",
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_pure_digests_preserve_connection_and_both_recovery_fences ... ok",
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_checkpoint_parts_preserve_all_input_bits_endianness_and_overflow ... ok",
+            "test native_generation_budget_v2::native_recovery_digests_v47::tests::v47_public_context_matches_original_for_each_typed_input_bit ... ok"
+          ]
+        }
+      ]
+    }
+  },
+  "probe": {
+    "architecture": "x86_64",
+    "host": "qian-qi",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "observed_utc": "2026-12-19T01:06:50Z",
+    "python": "3.12.3",
+    "tmp_space": {
+      "free": 57397096448,
+      "total": 982240026624,
+      "used": 904844656640
+    },
+    "unix_socket_bind": "PASS"
+  },
+  "scope": "Unfiltered original Cargo --all-features --lib test executables for trnm-service-settlement and trnm-generation-prepare-boundary, built with unchanged profiles.",
+  "source_manifests_identical_between_backends": true
+}

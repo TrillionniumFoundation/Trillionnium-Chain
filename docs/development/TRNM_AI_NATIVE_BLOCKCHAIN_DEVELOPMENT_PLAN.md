@@ -1,5 +1,14 @@
 ## 2026-12-18 — Whole-system audit and immutable Cell loader metadata reuse
 
+The concurrent V47 recovery-digest commits are retained by normal merge.
+Their changes are outside the reviewed DA dependency closure; the audit records
+exact source identities and does not relabel old native runs as new executions.
+Two CI workflows now use the existing genuine-donor/current carrier before the
+original native lanes. The original historical manifests, platform matrices,
+features, commands and deadlines remain unchanged. See the
+[source-routing review](specs/pon/system-audit-20261218-3cf44/source-inventory-ci-routing.zh-CN.md)
+for the real prior carrier success, pure-source checks and remaining current CI gates.
+
 The [fixed-source audit](specs/pon/system-audit-20261218-3cf44/audit.zh-CN.md)
 separates current implementations, this session's executions, historical evidence,
 conditional derivations and open product obligations. It covers the PoN work and
@@ -43,6 +52,61 @@ retains all eighteen M00-M17 product integration gates and thirteen open joint
 PoN obligations. Frozen provenance manifests and all activation/acceptance
 flags are preserved. Public WAN qualification, lifetime PQ bounds, current
 Hepta next-task use and full HIA product integration remain open.
+
+## 2026-12-18 — Repeatable native builds and complete M12 execution
+
+The exact retained Direct and Selfhost images each pass the complete M12 library
+with 225 active tests and the complete boundary library with 22 active tests on
+desktop Linux. The original M12 child fixture remains in its original ignored
+roster and is explicitly invoked by its parent test. The original socket-path
+test passes in both actual images; the earlier cloud EPERM observations remain
+preserved. The separate earlier default image passes all 136 active M12 tests.
+
+An ordinary Cargo rebuild exposed a populated V37 output directory. Its wrapper
+now recreates only its own `v37-bulk-prepare` child before the unchanged strict
+producer. Both prepopulated backends rebuild and pass strict Clippy without
+`cargo clean`. All 35 object/archive files per backend and all four complete
+test images remain byte-identical to the independently read and executed ones.
+See the [actual execution and repeated-build observations](../../evidence/generation-recovery-digests-v47-20261218/README.md).
+The new public 31-context route is triggered; its independent complete Node and
+cross-feature execution gates remain open. No original package is retired.
+
+## 2026-12-18 — Native recovery digests and prepared completion V47
+
+The current checked-bulk-fold consumer now links the existing HIA recovery
+context and checkpoint programs through two distinct G47 entries. Their V3
+signed domains, serialized values and overflow semantics remain unchanged.
+The original Rust algorithm bodies remain independently callable for default
+behavior and native comparisons. See the [V47 implementation and exact Cargo
+image readback](../../hia/platform/generation_recovery_digests_v47/README.md).
+The [additive V47 current consumer route](../../scripts/ci/README-hia-current-execution-v47.md)
+keeps the original four feature axes and Cargo authorities, requires both G47
+entries in the actual library images, and executes the complete boundary suite
+alongside M12 and Node. The V45 historical route retains its original bytes.
+
+All six mutating adapters acquire the recovery context, private digest workspace
+and error payload before owner callbacks or durable mutation. After observing
+this invocation's actual COMMIT, digest completion reuses those resources and
+records its own committed head before handling the original operation result.
+It does not reread a newer physical head, allocate a second work arena or replace
+an error with a successful fallback. The default and separately selected
+prepare/local profiles retain their original algorithms.
+
+The added provider regression exercises retained scratch after a subsequent
+constructor refusal. The five M12 digest regressions cover independent original
+Rust comparison, complete input-bit and sequence boundaries, preservation of
+SQLite/fences, preallocation refusal across every selected mutation, and a
+prepared context that survives later preparation refusal. The refusal fixtures
+are explicit test-only injected failures, not observations of system-wide OOM.
+The final consumer reader reproduces both source/Core objects and deterministic
+archives and checks both complete text sections and relocations in the actual
+Rust executable. Source, producer, executable and execution observations remain
+separate records; a build or readback alone does not qualify a full library.
+
+Preserve the original full-suite results, ignored tests, Cargo profiles and all
+failed observations. Complete current feature combinations, Node execution,
+cross-target support, whole-chain Rust retirement and production activation
+remain their own acceptance gates. No original package is retired by this change.
 
 ## 2026-12-18 — Fresh current-v3 proof and independent verification
 

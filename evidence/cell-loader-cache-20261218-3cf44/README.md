@@ -72,3 +72,28 @@ controls. An earlier focused run passed eight controls, including those two;
 it is a subset observation, not eight additional unique full-suite tests.
 These are source-integrity unit results. Actual full-corpus file reading, Git
 publication, cryptographic acceptance and product qualification remain distinct.
+## Concurrent V47 review and source-routing repair
+
+The [dependency identity review](concurrent-da-dependency-identity-5be21c02.json)
+binds the unchanged DA inputs across a5ddf855 and 5be21c02, both with the exact
+same four-file cache patch. The original native executions retain their original
+source identity; no new M12, platform or feature qualification is inferred.
+
+The [source-routing evidence package](inventory-source-gate-evidence.tar.gz)
+retains 40 files and all three original CI observations, candidate workflow
+bytes, exact-event/YAML checks and V47 comparison. Its SHA-256 is
+`794d75c8b8ce983aebe44b88f44f3ea677f99fd4d22010abe2285a539f4f6bb6`.
+Two workflows now route frozen checks through the unchanged genuine-donor
+carrier, and retain their original native lanes and deadlines. The prior
+carrier success is historical at a5ddf855; merged-commit CI must still execute.
+
+## Merged workspace formatting
+
+The [merged formatting summary](merged-workspace-fmt-summary.json) records the
+original all-workspace check with Rust 1.95.0: exit 0, 35.046737 seconds,
+1,907 materialized Rust/format input identities unchanged. The separate list of
+798 unmaterialized historical/non-workspace entries is retained without claiming
+they were checked. No package was explicitly omitted, no source was formatted,
+and no native build/test was run by this gate. The
+[compact raw evidence](merged-workspace-fmt-evidence.tar.gz) has SHA-256
+`3443efbfb19c1c9caf3649ab3f2ed82b602d590776967d8517fda97362f224ae`.

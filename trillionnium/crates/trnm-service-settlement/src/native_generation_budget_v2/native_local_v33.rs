@@ -14,10 +14,7 @@ impl NativeGenerationStoreV2 {
         // Match the original update's ordering and retain this invocation's
         // context before borrowing the connection. No physical head is reread
         // to manufacture a committed checkpoint.
-        let context = self
-            .recovery_expected_v3
-            .map(|_| self.recovery_context_v3())
-            .transpose()?;
+        let recovery = self.prepare_recovery_checkpoint_v3()?;
         let configuration: [u8; 100] = encode(&self.configuration)?
             .try_into()
             .map_err(|_| abi("V33 configuration extent differs"))?;
@@ -35,14 +32,11 @@ impl NativeGenerationStoreV2 {
                 mutation,
             },
         );
-        if let (Some(context), Some(committed)) = (context, execution.committed) {
+        if let (Some(recovery), Some(committed)) = (recovery, execution.committed) {
             // This observation follows the real first COMMIT, even if its
             // subsequent load fails. It is independent of success or failure.
-            self.recovery_committed_v3 = Some(recovery_checkpoint_v3::checkpoint_from_parts_v3(
-                context,
-                committed.event_count,
-                committed.event_root,
-            )?);
+            self.recovery_committed_v3 =
+                Some(recovery.complete(committed.event_count, committed.event_root)?);
         }
         match execution.result {
             Ok(_) => Ok(()),
