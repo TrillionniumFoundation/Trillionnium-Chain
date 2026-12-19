@@ -1,0 +1,63 @@
+{
+  "automatic_v3_v5_manual_v4_frozen": true,
+  "base_commit": "fe3c47f0979d2b1a0f0c1c643464d387ca905438",
+  "external_factories": {
+    "hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs": {
+      "bytes": 1607,
+      "mode": 384,
+      "sha256": "42c078ae830a748643e52398c18dcb8a9ebb8882d340dafbd29bb2b818476e44"
+    },
+    "hia/platform/worker_private_manual_pending_error_bridge/adapter.rs": {
+      "bytes": 6990,
+      "mode": 384,
+      "sha256": "a4ae3d08b3fc818be59b3a1c0db8a28f90d5d3bba1eb728f3da66762b224cd98"
+    },
+    "hia/platform/worker_private_pending_error_bridge/adapter.rs": {
+      "bytes": 12847,
+      "mode": 384,
+      "sha256": "d55def495ed8b034adf5afc10879c0cc0a4010d2aeb37500f5150a1e691d9c25"
+    }
+  },
+  "source_files": {
+    "hia/platform/worker_private_submission_facade_v6/README.md": {
+      "bytes": 4708,
+      "mode": 384,
+      "sha256": "a3811f4b3f3216aed7f4af3ed0cc8df680effaa74d3195d5ef4edaf9449e02d5"
+    },
+    "hia/platform/worker_private_submission_facade_v6/build.py": {
+      "bytes": 2648,
+      "mode": 384,
+      "sha256": "63bd31ee5b5206dff45f24ed50a0f01bfbc88b6de5ee907a37377cb9da5aa534"
+    },
+    "hia/platform/worker_private_submission_facade_v6/compose.py": {
+      "bytes": 1321,
+      "mode": 384,
+      "sha256": "336b5a93787e3e34614435a694a7920f5e9e7a47c56ad1454b8478a10eac73ba"
+    },
+    "hia/platform/worker_private_submission_facade_v6/entry.rs": {
+      "bytes": 7553,
+      "mode": 384,
+      "sha256": "960f26b2b43fa959ba55859f388b4e8bcb97979f139c963a3175260ac5d56243"
+    },
+    "hia/platform/worker_private_submission_facade_v6/poison_observation.rs": {
+      "bytes": 7863,
+      "mode": 384,
+      "sha256": "8efa28cfdf08aba455e86f2ce113e62fb603572469a7b05b05768335a32ecf89"
+    },
+    "hia/platform/worker_private_submission_facade_v6/qualification.rs": {
+      "bytes": 12091,
+      "mode": 384,
+      "sha256": "ece515e7d75b9a222a08a1d6079ee1f293adadc2b6caf37acdcfdfd3172cdd15"
+    },
+    "hia/platform/worker_private_submission_facade_v6/qualify.py": {
+      "bytes": 37731,
+      "mode": 384,
+      "sha256": "79ee5597ef9ac3486cff4d8cbe96c8483a9656f1587d9a195dad0f6366afffdb"
+    },
+    "hia/tests/test_worker_private_submission_facade_v6.py": {
+      "bytes": 1953,
+      "mode": 384,
+      "sha256": "043d818de445c90070b2c4bbb35fb613af69d5027b5eb491ef7bd1fa72d0664f"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "allocator_panic_unwind_equivalence": false,
+  "base_commit_does_not_contain_new_typed_owner": true,
+  "base_git_head": "f8c17a45ded6d562ef137066a989809ef8337c6a",
+  "closed_types": [
+    "AckRecord",
+    "MessageIngressRecord"
+  ],
+  "complete_native_closed_typed_read_api": true,
+  "components_instruction": "No new semantic includes row is required for this owner. Compare the four already-qualified dependency rows; do not replace components.json.",
+  "constructor": {
+    "bytes": 146079,
+    "sha256": "85e1a69f7214331a20c8fd6c32270555e4acf0fbd3e592d0ee398994581b4b3e"
+  },
+  "declared_dependency_files": 126,
+  "declared_source_inputs": 145,
+  "evidence_environment": "TRNM_JOURNAL_TYPED_READ_EVIDENCE=/absolute/new/qualification",
+  "fixed_view_abi": "WJTRD01: 160-byte header, 40-byte index, align8 exact full DTO packets, zero padding",
+  "historical_loader_hold_resolved": false,
+  "independent_dynamic_loader_qualification": false,
+  "independent_retained_readbacks": {
+    "host": {
+      "bytes": 726,
+      "sha256": "bb9b29b89fe6bf2fe43abbab9da3448227a873d5ecd8984171801d71bb198d0e"
+    },
+    "ubuntu": {
+      "bytes": 730,
+      "sha256": "f8a2a4a3858237b33791083185298bf09c96634ebc6cee3eceb387fe6336cb98"
+    }
+  },
+  "ingress_snapshot_digest_implemented": false,
+  "integration_roster": {
+    "bytes": 4558,
+    "sha256": "655efd6d11bba3a11045964a9014d27e886b2e3835eb91757e20998340018ad6"
+  },
+  "native_artifacts": {
+    "owner.elf": {
+      "bytes": 746200,
+      "sha256": "3217c48bb685ca9eb3b372b08511ca934542f9615ec964588a832c795533aafd"
+    },
+    "owner.o": {
+      "bytes": 60688,
+      "sha256": "99fd83039763a47909323b65becb3d8637c8e8123c920c684692d69711c92af8"
+    },
+    "owner.so": {
+      "bytes": 746040,
+      "sha256": "5fb70db6cebcfc26b2fbb8a3c3fd23f1041a493d1b28ac5dd4ae6f1b6e921f4a"
+    }
+  },
+  "new_owner_files": 19,
+  "normal_transport": "WJTRN01 persistent stdin/stdout",
+  "observations": {
+    "direct_public_calls": 72,
+    "ordinary_protocol_pairs": 20,
+    "original_native_read_pairs": 536,
+    "persistent_requests": 6,
+    "real_c_cpp_processes": 4
+  },
+  "owner_object": {
+    "bytes": 60688,
+    "sha256": "99fd83039763a47909323b65becb3d8637c8e8123c920c684692d69711c92af8"
+  },
+  "platform_boundary": "Reviewed x86-64 ownership/syscall glue emitted by actual HIA constructor; exact genuine HIA objects execute DTO semantics.",
+  "production_activation": false,
+  "public_api": [
+    "trnm_worker_journal_typed_read_ack_v1",
+    "trnm_worker_journal_typed_read_ingress_v1",
+    "trnm_worker_journal_typed_read_view_v1",
+    "trnm_worker_journal_typed_read_snapshot_v1",
+    "trnm_worker_journal_typed_read_record_v1",
+    "trnm_worker_journal_typed_read_release_v1"
+  ],
+  "pure_hia_semantics": [
+    "reader UTF-8 and journal admission",
+    "Rust lines and Unicode blank planning",
+    "complete AckRecord derive admission",
+    "complete MessageIngressRecord and nested provenance admission"
+  ],
+  "qualification": {
+    "evidence": "/home/qq/trnm-chain-c70609a5/journal-typed-read-ubuntu-v1",
+    "runtime": {
+      "as": "GNU assembler (GNU Binutils for Ubuntu) 2.42",
+      "as_identity": {
+        "bytes": 745768,
+        "sha256": "bdf8b7e09a08c8923151a2faacb93c489f712bad4d523978b357342f2bfb193c"
+      },
+      "image": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+      "libc": "glibc 2.39",
+      "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+      "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "uid": 1000
+    },
+    "seconds": 116.9065638659522,
+    "source_inputs": 145,
+    "tests": 6
+  },
+  "real_full_domain_views": {
+    "ack-exact64mib-string": {
+      "blob_bytes": 67109241,
+      "blob_sha256": "3ae7c160a7d349bce0f7df942a9c5cefd27f7853387600ac185efbb60849f908",
+      "complete_values_bytes": 67108846,
+      "complete_values_sha256": "ab9c2844758471852377d4321e7cb5d29883f70c88e2087a119606bdb656ca42",
+      "kind": 1,
+      "missing_path": false,
+      "ok": true,
+      "physical_lines": 1,
+      "raw_bytes": 67108864,
+      "read_calls": 1025,
+      "records": 1
+    },
+    "ingress-exact64mib-100000-records": {
+      "blob_bytes": 94009022,
+      "blob_sha256": "5840ed11f39d7c8dceab1a4737b436575feeadef6682dae77db4ecd262fd23ea",
+      "complete_values_bytes": 65008872,
+      "complete_values_sha256": "df0c22bfe6fb0961dbe069576386bf577bd9c6045dce2913d46fe99a487c9926",
+      "kind": 2,
+      "missing_path": false,
+      "ok": true,
+      "physical_lines": 100000,
+      "raw_bytes": 67108864,
+      "read_calls": 1025,
+      "records": 100000
+    }
+  },
+  "registration_owner": "root",
+  "remote_push_performed_by_this_agent": false,
+  "runtime_host_business_proxy": false,
+  "schema": "trnm.worker-journal-typed-read.handoff.v1",
+  "shared_source_edited": false,
+  "source_candidate": "/home/qq/trnm-chain-c70609a5/journal-typed-read-source",
+  "source_manifest": {
+    "bytes": 23230,
+    "sha256": "a3303d3dfcf700766a6e2bb59b46b211e5114741af469bb09310e645313b8f8e"
+  },
+  "status": "ORDINARY_QUALIFICATION_PASS",
+  "test_module": "hia.tests.test_worker_journal_typed_read",
+  "whole_worker_native": false
+}

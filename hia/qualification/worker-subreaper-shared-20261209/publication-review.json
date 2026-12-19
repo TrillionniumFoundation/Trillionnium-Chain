@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "review_archive": {
+    "bytes": 198400,
+    "sha256": "50fe431a0d3dde632bc4befd43e65257f6372c6be92c74c88d93e97665b22460"
+  },
+  "manifest_bound_members": 743,
+  "compact_files_including_manifest": 744,
+  "exact_staged_sources": 42,
+  "source_map_sha256": "3ad408bdc7081464c6436c0d6d58c50f8c90814744ecb30c171030c11e332448",
+  "actual_test_methods": 4,
+  "unittest_seconds": 22.335,
+  "independent_exact_additional_refusals": 3,
+  "mandatory_reader_refusals": 27,
+  "independent_seconds": 5.178876128979027,
+  "authoritative_jobs_observed": {
+    "1a25e7efe99-10ced-13b4": "exit0, complete durable output, no timeout",
+    "1a25e81ea37-10ced-13fc": "exit0, complete durable output, no timeout"
+  },
+  "positive_payload_files_excluding_qualification_json": 895,
+  "positive_payload_bytes_excluding_qualification_json": 113136291,
+  "complete_positive_files": 896,
+  "complete_positive_bytes": 113827554,
+  "whole_job_or_hosted_claim": false,
+  "whole_worker_native": false,
+  "whole_chain_native": false,
+  "production_activation": false,
+  "rust_retired": false,
+  "unchanged_other_workflow_semantics": true,
+  "worker_methods_in_unchanged_existing_group": [
+    "hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests.test_actual_contended_once_has_one_initializer_and_independent_results",
+    "hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests.test_cached_errno_property_recheck_fork_and_thread_local_failures",
+    "hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests.test_normal_elf_c11_cxx17_and_actual_owned_release",
+    "hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests.test_full_readback_rejects_resealed_omissions_and_correlated_wrong_results"
+  ],
+  "pending36_group_working_sources_unchanged": true,
+  "prior_root_review_attempt": {
+    "status": "FAIL",
+    "detail": "Root incorrectly called complete all-partition descriptor with only four Worker IDs. Existing guard correctly refused: All complete component partitions are required. No source/evidence edits occurred before refusal. Corrected review uses actual group_for for each new ID; guard unchanged."
+  },
+  "markdown_links_checked": 910
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "trnm.worker-private-main-split-exact-refusal-readback.v1",
+  "status": "PASS",
+  "scope": "bounded actual retained original build-script rejection; not a replacement full qualifier",
+  "original_r4_status": "FAIL",
+  "script": "/home/qian-qi/chain-90ce-work/main-split-v2/targets-r4/candidate/debug/build/trnm-worker-task-state-boundary-93bd82f67ec8c112/build-script-build",
+  "script_before": {
+    "bytes": 957744,
+    "sha256": "b8e831130c5183a86f06302b7a410114a6a38855e0b68b6b7de3d693f474ac29"
+  },
+  "script_after": {
+    "bytes": 957744,
+    "sha256": "b8e831130c5183a86f06302b7a410114a6a38855e0b68b6b7de3d693f474ac29"
+  },
+  "exit_code": 101,
+  "stderr": {
+    "bytes": 285,
+    "sha256": "bc361af353c052d4563f55f37f50846791436ebe501d3f15a9da5b6b56ba8cd7"
+  },
+  "seconds": 5.617,
+  "source_unchanged": true,
+  "expected_actual_candidate_bytes": 70047,
+  "expected_original_required_bytes": 70819,
+  "four_unrelated_or_changed_diagnostics_refused": true
+}

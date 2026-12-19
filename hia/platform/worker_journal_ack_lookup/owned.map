@@ -1,0 +1,9 @@
+{
+  global:
+    trnm_worker_journal_ack_lookup_contains_v1;
+    trnm_worker_journal_ack_lookup_is_task_acked_v1;
+    trnm_worker_journal_ack_lookup_load_v1;
+    trnm_worker_journal_ack_lookup_release_v1;
+    trnm_worker_journal_ack_lookup_view_v1;
+  local: *;
+};

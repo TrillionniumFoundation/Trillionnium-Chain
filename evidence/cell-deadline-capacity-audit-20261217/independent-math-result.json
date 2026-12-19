@@ -1,0 +1,114 @@
+{
+  "schema": "cell-deadline-independent-finite-check-v1",
+  "started_utc": "2026-12-18T00:23:21.445426+00:00",
+  "elapsed_seconds": 7.8695941400001175,
+  "python": "3.12.16",
+  "script_sha256": "4e639319fd541b36d2f0fee2b27ad5ed3280892a36cfe83958124056ad87338c",
+  "cases": {
+    "two_domain_exhaustive": 9216,
+    "three_domain_exhaustive": 131072,
+    "seeded_larger": 1000
+  },
+  "total_cases": 141288,
+  "all_flow_original_cut_domain_cut_equal": true,
+  "direct_assignment_cases": 10216,
+  "quantifier_counterexample": {
+    "offline_flows": [
+      {
+        "failed_domain": null,
+        "flow": 2
+      },
+      {
+        "failed_domain": 0,
+        "flow": 2
+      },
+      {
+        "failed_domain": 1,
+        "flow": 2
+      },
+      {
+        "failed_domain": 2,
+        "flow": 2
+      }
+    ],
+    "all_static_schedules": 8,
+    "robust_static_schedules": [],
+    "counterexamples": [
+      {
+        "schedule": [
+          0,
+          0,
+          0
+        ],
+        "counterexample_failed_domain": 0
+      },
+      {
+        "schedule": [
+          0,
+          0,
+          1
+        ],
+        "counterexample_failed_domain": 2
+      },
+      {
+        "schedule": [
+          0,
+          1,
+          0
+        ],
+        "counterexample_failed_domain": 1
+      },
+      {
+        "schedule": [
+          0,
+          1,
+          1
+        ],
+        "counterexample_failed_domain": 0
+      },
+      {
+        "schedule": [
+          1,
+          0,
+          0
+        ],
+        "counterexample_failed_domain": 0
+      },
+      {
+        "schedule": [
+          1,
+          0,
+          1
+        ],
+        "counterexample_failed_domain": 1
+      },
+      {
+        "schedule": [
+          1,
+          1,
+          0
+        ],
+        "counterexample_failed_domain": 2
+      },
+      {
+        "schedule": [
+          1,
+          1,
+          1
+        ],
+        "counterexample_failed_domain": 0
+      }
+    ],
+    "service_model": "Every nonfailed domain can complete exactly one chosen whole shard by the deadline; no completion/failure is observed before then."
+  },
+  "individual_not_collective_counterexample": {
+    "one_failure_individual_cell_flows": [
+      1,
+      1
+    ],
+    "one_failure_complete_version_flow": 1,
+    "complete_version_demand": 2
+  },
+  "measured_network": false,
+  "production_qualification": false
+}

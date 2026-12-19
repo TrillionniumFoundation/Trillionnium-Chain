@@ -1,0 +1,115 @@
+{
+  "controls": 11,
+  "image_sha256": "9a71ab9052492df11fa2d6b8355a6c2e7def1a8e43f8e57a85752900fb0d2e3c",
+  "owned_handles_remaining": 0,
+  "rows": [
+    {
+      "cases": 184,
+      "name": "all-short-metadata-extents",
+      "status": "PASS"
+    },
+    {
+      "cases": 43,
+      "name": "noncanonical-typed-metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "copied-metadata-and-independent-message",
+      "status": "PASS"
+    },
+    {
+      "cases": 8,
+      "name": "argument-errors-preserve-entire-owner-allocation",
+      "status": "PASS"
+    },
+    {
+      "cases": 4,
+      "name": "failed-business-and-real-signatures-preserve-entire-owner",
+      "status": "PASS"
+    },
+    {
+      "name": "verified-result-outlives-authority-metadata-signatures",
+      "status": "PASS"
+    },
+    {
+      "name": "error-display-outlives-error-and-authority",
+      "status": "PASS"
+    },
+    {
+      "authorities": 32,
+      "name": "independent-owner-concurrency",
+      "status": "PASS",
+      "threads": 8
+    },
+    {
+      "name": "ordinary-c11-caller-with-independent-result",
+      "status": "PASS"
+    },
+    {
+      "name": "ordinary-cxx17-header",
+      "status": "PASS"
+    },
+    {
+      "name": "distinct-sealed-images-never-alias-reused-descriptor-names",
+      "status": "PASS"
+    }
+  ],
+  "runtime_fault_injection": false,
+  "stages": [
+    {
+      "argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/pq_release_transition",
+        "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v3/normal-controls/caller.c",
+        "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v3/native/pq-release-transition.so",
+        "-o",
+        "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v3/normal-controls/caller"
+      ],
+      "label": "c-compile",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v3/normal-controls/caller",
+        "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v3/normal-controls/c-fixture.bin"
+      ],
+      "label": "c-execute",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/pq_release_transition",
+        "-fsyntax-only",
+        "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v3/normal-controls/caller.cpp"
+      ],
+      "label": "cxx-header",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "\nfrom pathlib import Path\nfrom hia.platform.pq_release_transition.qualification.api import Api, load_image\nimport sys\nemitter = load_image(Path(sys.argv[1]).read_bytes(), \"transition-emitter-first\")\nassert hasattr(emitter, \"f0\")\nowner = Api(sys.argv[2])\nassert emitter._handle != owner.library._handle\nassert owner.t[\"kind\"](None) == 0\nassert Api(sys.argv[2]).library._handle == owner.library._handle\nprint(\"distinct sealed image loader PASS\")\n",
+        "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v3/native/transition-emitter.so",
+        "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v3/native/pq-release-transition.so"
+      ],
+      "label": "distinct-loader",
+      "returncode": 0
+    }
+  ],
+  "status": "PASS"
+}

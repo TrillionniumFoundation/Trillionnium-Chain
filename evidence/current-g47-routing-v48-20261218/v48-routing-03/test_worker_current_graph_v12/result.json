@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_worker_current_graph_v12.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 19.384,
+  "test_source_unchanged": true,
+  "source_identity": {
+    "bytes": 31116,
+    "sha256": "b5d6a9d04af1119d93c70f631624aefda65f93a71966e0eb775bdd37c27c0618"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 6306,
+    "sha256": "2a478ed97d90e3f95152bb2d99626cd38b6dc5e4321e359082fd2bba25c642ea"
+  },
+  "native_execution_performed": false
+}

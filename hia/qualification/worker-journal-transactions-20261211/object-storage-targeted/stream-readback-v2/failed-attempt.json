@@ -1,0 +1,41 @@
+{
+  "stdout": "\nTraceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/journal-object-storage-evidence-package-v1/stream-readback-v2/verify_archive.py\", line 57, in <module>\n    assert row=={\"type\":kind,\"linkname\":member.linkname,\"mode\":member.mode}\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n",
+  "stderr": "",
+  "terminal": {
+    "at_unix_ms": 1797002952262,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a265b8f915-10ced-992f",
+    "launch_nonce": "8d84f01fba5a82db4d2936025d16b833",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 344,
+        "stored": 344
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  }
+}

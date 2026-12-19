@@ -1,0 +1,104 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_task_state_advance_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf,scratch:mutbuf)
+  size:usize = buffer.len(input)
+  eight:usize = const() {"value":8}
+  exact:bool = compare.eq(size,eight)
+  branch exact read_id(input,output) malformed()
+block read_id(ri:readbuf,ro:mutbuf)
+  zero:usize = const() {"value":0}
+  seed:u64 = const() {"value":0}
+  jump decode(ri,ro,zero,seed)
+block decode(di:readbuf,do_:mutbuf,dp:usize,dv:u64)
+  byte:u8 = buffer.load(di,dp)
+  value:u64 = int.cast(byte) {"mode":"wrap"}
+  index:u64 = int.cast(dp) {"mode":"wrap"}
+  eight_bits:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(index,eight_bits)
+  part:u64 = int.shl.checked(value,shift)
+  merged:u64 = bit.or(dv,part)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(dp,one)
+  width:usize = const() {"value":8}
+  done:bool = compare.eq(next,width)
+  branch done increment(do_,merged) decode(di,do_,next,merged)
+block increment(io:mutbuf,iv:u64)
+  max_id:u64 = const() {"value":18446744073709551615}
+  at_max:bool = compare.eq(iv,max_id)
+  branch at_max exhausted() advance(io,iv)
+block advance(ao:mutbuf,av:u64)
+  one_a:u64 = const() {"value":1}
+  new_id:u64 = int.add.wrap(av,one_a)
+  digit_offset:usize = const() {"value":28}
+  jump measure(ao,new_id,new_id,digit_offset)
+block measure(mo:mutbuf,mv:u64,mr:u64,mp:usize)
+  ten:u64 = const() {"value":10}
+  quotient:u64 = int.div.checked(mr,ten)
+  zero_m:u64 = const() {"value":0}
+  done_m:bool = compare.eq(quotient,zero_m)
+  one_m:usize = const() {"value":1}
+  next_m:usize = int.add.wrap(mp,one_m)
+  branch done_m capacity(mo,mv,next_m) measure(mo,mv,quotient,next_m)
+block capacity(co:mutbuf,cv:u64,cp:usize)
+  three_c:usize = const() {"value":3}
+  total:usize = int.add.wrap(cp,three_c)
+  cap:usize = buffer.len(co)
+  fits:bool = compare.le(total,cap)
+  branch fits prefix(co,cv,cp,total) undersize()
+block prefix(po:mutbuf,pv:u64,pp:usize,pt:usize)
+  zero_p:usize = const() {"value":0}
+  eight_p:usize = const() {"value":8}
+  four_p:usize = const() {"value":4}
+  three_p:usize = const() {"value":3}
+  word0:u64 = const() {"value":8314045280926304891}
+  word1:u64 = const() {"value":7592905640070373236}
+  word2:u64 = const() {"value":540680804}
+  suffix:u64 = const() {"value":687370}
+  start_json:usize = call(po,zero_p,pv,eight_p) {"function":"state_word"}
+  a:usize = call(po,start_json,word0,eight_p) {"function":"state_word"}
+  b:usize = call(po,a,word1,eight_p) {"function":"state_word"}
+  _prefix_end:usize = call(po,b,word2,four_p) {"function":"state_word"}
+  _suffix_end:usize = call(po,pp,suffix,three_p) {"function":"state_word"}
+  jump digit(po,pv,pp,pt)
+block digit(go:mutbuf,gv:u64,gp:usize,gt:usize)
+  ten_g:u64 = const() {"value":10}
+  dig:u64 = int.rem.checked(gv,ten_g)
+  quotient_g:u64 = int.div.checked(gv,ten_g)
+  digit_byte:u8 = int.cast(dig) {"mode":"wrap"}
+  ascii0:u8 = const() {"value":48}
+  ascii:u8 = int.add.wrap(digit_byte,ascii0)
+  one_g:usize = const() {"value":1}
+  prev:usize = int.sub.wrap(gp,one_g)
+  _ = buffer.store(go,prev,ascii)
+  zero_g:u64 = const() {"value":0}
+  done_g:bool = compare.eq(quotient_g,zero_g)
+  branch done_g success(gt) digit(go,quotient_g,prev,gt)
+block success(st:usize)
+  count:u32 = int.cast(st) {"mode":"wrap"}
+  ret(count)
+block malformed()
+  invalid:u32 = const() {"value":4294967295}
+  ret(invalid)
+block exhausted()
+  high:u32 = const() {"value":4294967293}
+  ret(high)
+block undersize()
+  short:u32 = const() {"value":4294967294}
+  ret(short)
+end
+fn state_word(output:mutbuf,start:usize,word:u64,count:usize) -> (usize) effects(write,trap) entry(start)
+block start(output:mutbuf,start:usize,word:u64,count:usize)
+  jump emit(output,start,word,count)
+block emit(eo:mutbuf,es:usize,ew:u64,ec:usize)
+  byte_w:u8 = int.cast(ew) {"mode":"wrap"}
+  _ = buffer.store(eo,es,byte_w)
+  one_w:usize = const() {"value":1}
+  next_w:usize = int.add.wrap(es,one_w)
+  done_w:bool = compare.eq(ec,one_w)
+  rest_w:usize = int.sub.wrap(ec,one_w)
+  eight_w:u64 = const() {"value":8}
+  shift_w:u64 = int.shr.checked(ew,eight_w)
+  branch done_w complete(next_w) emit(eo,next_w,shift_w,rest_w)
+block complete(wend:usize)
+  ret(wend)
+end

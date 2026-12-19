@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+    "--edition=2024",
+    "-Dwarnings",
+    "--extern",
+    "trnm_service_settlement=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/libtrnm_service_settlement.rlib",
+    "-L",
+    "dependency=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/deps",
+    "-L",
+    "native=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/build/libsqlite3-sys-5257727007528ba7/out",
+    "--extern",
+    "serde_json=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/deps/libserde_json-f761028051cda371.rlib",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_event_root_v2_reference.rs",
+    "-o",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journal-writer"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.12975719198584557,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "commands/003.stderr.raw",
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout_path": "commands/003.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 120
+}

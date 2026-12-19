@@ -1,0 +1,189 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_admission_readback_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":40}
+  max:usize = const() {"value":1048576}
+  enough:bool = compare.le(min,n)
+  bounded:bool = compare.le(n,max)
+  sizes_ok:bool = bool.and(enough,bounded)
+  extent:u64 = int.cast(n) {"mode":"wrap"}
+  branch sizes_ok frame(r,extent) malformed()
+block frame(fr:readbuf,fnn:u64)
+  p0:u64 = const() {"value":0}
+  p1:u64 = const() {"value":8}
+  p2:u64 = const() {"value":16}
+  p3:u64 = const() {"value":24}
+  p4:u64 = const() {"value":32}
+  expect:u64 = const() {"value":3544405827790129480}
+  maximum:u64 = const() {"value":1048576}
+  magic:u64 = call(fr,p0,p1) {"function":"har_word"}
+  wd:u64 = call(fr,p1,p1) {"function":"har_word"}
+  ad:u64 = call(fr,p2,p1) {"function":"har_word"}
+  wp:u64 = call(fr,p3,p1) {"function":"har_word"}
+  ap:u64 = call(fr,p4,p1) {"function":"har_word"}
+  magic_ok:bool = compare.eq(magic,expect)
+  wd_ok:bool = compare.le(wd,maximum)
+  ad_ok:bool = compare.le(ad,maximum)
+  wp_ok:bool = compare.le(wp,maximum)
+  ap_ok:bool = compare.le(ap,maximum)
+  start:bool = bool.and(magic_ok,wd_ok)
+  sides:bool = bool.and(ad_ok,wp_ok)
+  bounded_frame:bool = bool.and(start,sides)
+  valid:bool = bool.and(bounded_frame,ap_ok)
+  branch valid extents(fr,fnn,wd,ad,wp,ap) malformed()
+block extents(er:readbuf,en:u64,ewd:u64,ead:u64,ewp:u64,eap:u64)
+  header:u64 = const() {"value":40}
+  p_ad:u64 = int.add.wrap(header,ewd)
+  p_wp:u64 = int.add.wrap(p_ad,ead)
+  p_ap:u64 = int.add.wrap(p_wp,ewp)
+  tail:u64 = int.add.wrap(p_ap,eap)
+  exact:bool = compare.eq(tail,en)
+  branch exact delta(er,header,p_ad,p_wp,p_ap,tail) malformed()
+block delta(dr:readbuf,dp:u64,dq:u64,du:u64,dv:u64,de:u64)
+  left:bool = call(dr,dp,dq) {"function":"har_delta"}
+  right:bool = call(dr,dq,du) {"function":"har_delta"}
+  shapes_ok:bool = bool.and(left,right)
+  branch shapes_ok relation(dr,dp,dq,du,dv,de) malformed()
+block relation(rr:readbuf,rp:u64,rq:u64,ru:u64,rv:u64,re:u64)
+  l1:u64 = int.sub.wrap(rq,rp)
+  l2:u64 = int.sub.wrap(ru,rq)
+  same_len:bool = compare.eq(l1,l2)
+  branch same_len delta_equal(rr,rp,rq,ru,rv,re,l1) mismatch()
+block delta_equal(xr:readbuf,xp:u64,xq:u64,xu:u64,xv:u64,xe:u64,xlen:u64)
+  delta_ok:bool = call(xr,xp,xq,xlen) {"function":"har_equal"}
+  branch delta_ok packet(xr,xu,xv,xe) mismatch()
+block packet(pr:readbuf,pu:u64,pv:u64,pe:u64)
+  left_len:u64 = int.sub.wrap(pv,pu)
+  right_len:u64 = int.sub.wrap(pe,pv)
+  p_len:bool = compare.eq(left_len,right_len)
+  branch p_len packet_equal(pr,pu,pv,left_len) mismatch()
+block packet_equal(qr:readbuf,qu:u64,qv:u64,qlen:u64)
+  packet_ok:bool = call(qr,qu,qv,qlen) {"function":"har_equal"}
+  branch packet_ok success() mismatch()
+block success()
+  accepted:u32 = const() {"value":0}
+  ret(accepted)
+block mismatch()
+  refused:u32 = const() {"value":1}
+  ret(refused)
+block malformed()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end
+
+fn har_delta(r:readbuf,start:u64,end:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,start:u64,end:u64)
+  eight:u64 = const() {"value":8}
+  size:u64 = int.sub.wrap(end,start)
+  enough:bool = compare.le(eight,size)
+  branch enough count(r,start,end) bad()
+block count(cr:readbuf,cs:u64,ce:u64)
+  width:u64 = const() {"value":8}
+  max_rows:u64 = const() {"value":256}
+  n:u64 = call(cr,cs,width) {"function":"har_word"}
+  fp:u64 = int.add.wrap(cs,width)
+  bounded:bool = compare.le(n,max_rows)
+  branch bounded row(cr,fp,ce,n) bad()
+block row(rr:readbuf,rp:u64,re:u64,rn:u64)
+  zero:u64 = const() {"value":0}
+  empty:bool = compare.eq(rn,zero)
+  branch empty close(rp,re) key(rr,rp,re,rn)
+block key(kr:readbuf,kp:u64,ke:u64,kn:u64)
+  required:bool = const() {"value":false}
+  next_key:u64 = call(kr,kp,ke,required) {"function":"har_field"}
+  safe_key:bool = compare.le(next_key,ke)
+  branch safe_key before(kr,next_key,ke,kn) bad()
+block before(br:readbuf,bp:u64,be:u64,bn:u64)
+  nullable_before:bool = const() {"value":true}
+  next_value:u64 = call(br,bp,be,nullable_before) {"function":"har_field"}
+  safe_before:bool = compare.le(next_value,be)
+  branch safe_before after(br,next_value,be,bn) bad()
+block after(ar:readbuf,ap:u64,ae:u64,an:u64)
+  nullable_after:bool = const() {"value":true}
+  next_row:u64 = call(ar,ap,ae,nullable_after) {"function":"har_field"}
+  safe_after:bool = compare.le(next_row,ae)
+  one:u64 = const() {"value":1}
+  remaining:u64 = int.sub.wrap(an,one)
+  branch safe_after row(ar,next_row,ae,remaining) bad()
+block close(xp:u64,xe:u64)
+  exact:bool = compare.eq(xp,xe)
+  ret(exact)
+block bad()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn har_field(r:readbuf,start:u64,end:u64,nullable:bool) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,start:u64,end:u64,nullable:bool)
+  eight:u64 = const() {"value":8}
+  size:u64 = int.sub.wrap(end,start)
+  enough:bool = compare.le(eight,size)
+  branch enough bounded(r,start,end,nullable) bad()
+block bounded(br:readbuf,bs:u64,be:u64,bn:bool)
+  width:u64 = const() {"value":8}
+  nil:u64 = const() {"value":18446744073709551615}
+  zero:u64 = const() {"value":0}
+  field_len:u64 = call(br,bs,width) {"function":"har_word"}
+  absent:bool = compare.eq(field_len,nil)
+  can_skip:bool = bool.and(absent,bn)
+  bytes:u64 = select(can_skip,zero,field_len)
+  pos:u64 = int.add.wrap(bs,width)
+  remain:u64 = int.sub.wrap(be,pos)
+  fits:bool = compare.le(bytes,remain)
+  next:u64 = int.add.wrap(pos,bytes)
+  branch fits good(next) bad()
+block good(n:u64)
+  ret(n)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
+
+fn har_equal(r:readbuf,a:u64,b:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,a:u64,b:u64,n:u64)
+  stop:u64 = int.add.wrap(a,n)
+  jump meet(r,a,b,stop)
+block meet(mr:readbuf,ma:u64,mb:u64,ms:u64)
+  more:bool = compare.lt(ma,ms)
+  branch more compare(mr,ma,mb,ms) same()
+block compare(cr:readbuf,ca:u64,cb:u64,cs:u64)
+  i:usize = int.cast(ca) {"mode":"wrap"}
+  j:usize = int.cast(cb) {"mode":"wrap"}
+  x:u8 = buffer.load(cr,i)
+  y:u8 = buffer.load(cr,j)
+  equal:bool = compare.eq(x,y)
+  one:u64 = const() {"value":1}
+  next_a:u64 = int.add.wrap(ca,one)
+  next_b:u64 = int.add.wrap(cb,one)
+  branch equal meet(cr,next_a,next_b,cs) differ()
+block same()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block differ()
+  rejected:bool = const() {"value":false}
+  ret(rejected)
+end
+
+fn har_word(r:readbuf,at:u64,width:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:u64,width:u64)
+  z:u64 = const() {"value":0}
+  jump next(r,at,width,z,z)
+block next(nr:readbuf,na:u64,nw:u64,ni:u64,nv:u64)
+  more:bool = compare.lt(ni,nw)
+  branch more load(nr,na,nw,ni,nv) done(nv)
+block load(lr:readbuf,la:u64,lw:u64,li:u64,lv:u64)
+  off:u64 = int.add.wrap(la,li)
+  i:usize = int.cast(off) {"mode":"wrap"}
+  byte:u8 = buffer.load(lr,i)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  shift:u64 = int.mul.wrap(li,eight)
+  shifted:u64 = int.shl.checked(wide,shift)
+  joined:u64 = bit.or(lv,shifted)
+  one:u64 = const() {"value":1}
+  next_i:u64 = int.add.wrap(li,one)
+  jump next(lr,la,lw,next_i,joined)
+block done(value:u64)
+  ret(value)
+end

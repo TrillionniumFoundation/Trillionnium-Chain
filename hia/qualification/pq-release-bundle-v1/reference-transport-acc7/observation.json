@@ -1,0 +1,77 @@
+{
+  "schema": "trnm.pq-release-bundle-reference-transport-integration.v1",
+  "status": "STATIC_AND_INPUT_TRANSPORT_PASS",
+  "source_files": {
+    "hia/platform/pq_release_bundle_v1/README-original-reference.md": {
+      "bytes": 9704,
+      "sha256": "0632c617dcba1b8365d90712df4f8564419db3ea396272526d02fad17c9a55d9"
+    },
+    "hia/platform/pq_release_bundle_v1/compose_reference.py": {
+      "bytes": 9040,
+      "sha256": "22a3da6c5e0cbb1910cfc2f501ffd235643bb41736e03222bf1d5e27a6576d92"
+    },
+    "hia/platform/pq_release_bundle_v1/corpus.py": {
+      "bytes": 8204,
+      "sha256": "c6d7683100b10c9336ee5338a6ac5f25ffb9389646f2904da313db293090700f"
+    },
+    "hia/platform/pq_release_bundle_v1/reference-source-binding.json": {
+      "bytes": 1411,
+      "sha256": "6636f95a3be5846af2005544ee1b66162fc9cf79049c1697feed9456b96d6754"
+    },
+    "hia/platform/pq_release_bundle_v1/reference.rs": {
+      "bytes": 19559,
+      "sha256": "1c904b4d1aee48ac82902ec557bbabc5862fd8462fdb851024ebf17f4191a5e2"
+    },
+    "hia/platform/pq_release_bundle_v1/run_reference.py": {
+      "bytes": 30285,
+      "sha256": "43b68bafb69ed8dc7683ebc35044df906a3ef140ff19d115895b1c1bf60ff2a0"
+    }
+  },
+  "original_complete_source_inventory": 1830,
+  "root_rechecked_exact_formatter_after_restart": true,
+  "input_transport": {
+    "input_events": 9,
+    "requests": 10,
+    "metadata_wire_roundtrips": 7,
+    "bundle_wires_preserved": 5,
+    "candidate_results_read": false
+  },
+  "archive": {
+    "path": "complete-transport-observations.tar.gz",
+    "bytes": 112201,
+    "sha256": "42eb6d333b8c8a42cf5dc31a954c271e7115659957a45c447a32fda79373078c",
+    "members": {
+      "release_bundle_reference_observations/corpus01/input-binding.json": {
+        "bytes": 3453,
+        "sha256": "396c4a0dda18ab4d0baa9852177af893bf8bb4012cd31d7f3614786263de003e"
+      },
+      "release_bundle_reference_observations/corpus01/preservation.json": {
+        "bytes": 901,
+        "sha256": "bbdfc5cb6c46b2212cf7a186a6d7ca6f5b8c0f3bae78fab6dd92cabfcddf20af"
+      },
+      "release_bundle_reference_observations/corpus01/requests.jsonl": {
+        "bytes": 2060352,
+        "sha256": "a1ead86d2346f9e3d2a20a775007984d35e91a1485b91ff43e576ce3fee3fc44"
+      },
+      "release_bundle_reference_observations/static01/format-attempt01.json": {
+        "bytes": 568,
+        "sha256": "bda7cc05ea070b03599bb6a2226f3cddc6b10e4fac20ec138d4170a6dbdcf4ae"
+      },
+      "release_bundle_reference_observations/static01/format-success01.json": {
+        "bytes": 911,
+        "sha256": "f48a809a3104fed14b9f8b99fa92138a36de416f2172c58b5b50da3ade0ff4fc"
+      },
+      "release_bundle_reference_observations/static01/source-review.json": {
+        "bytes": 1781,
+        "sha256": "9448a0d21517e614c6c8a7ca7e77ce11aadf02551682a0dc80a2763915b31659"
+      }
+    },
+    "readback_verified": true
+  },
+  "original_feature_build_executed": false,
+  "original_public_api_executed": false,
+  "rust_hia_differential_passed": false,
+  "old_qualifiers_modified": false,
+  "production_activation": false,
+  "retirement_accepted": false
+}

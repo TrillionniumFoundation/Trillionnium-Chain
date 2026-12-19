@@ -1,0 +1,122 @@
+{
+  "ack/ack-native-build.json": {
+    "bytes": 143033,
+    "sha256": "7571b70d5484687188af749f114d90d956cc3164b7086ea086db5e1a41ba1a61"
+  },
+  "ack/ack-native-full-observation.tar.xz": {
+    "bytes": 4566632,
+    "sha256": "5e46f36d05b36b8979e4d5392d9fd0105f2e0642d2e2fe165118471aa4241309"
+  },
+  "ack/ack-native-result.json": {
+    "bytes": 1259,
+    "sha256": "e65ed1ef38df926f58dcf81cd3f6a382974140d85d0bc2331307ac5798e249d2"
+  },
+  "ack/ack-native-stderr.raw": {
+    "bytes": 635,
+    "sha256": "44ad5bd2db8a92150a1f772d7e84dd39fccb6309ea524cb41138215fafec08cb"
+  },
+  "integration-controls/migration.process.json": {
+    "bytes": 477,
+    "sha256": "609d5a315a86654ee23c396cd0ffd850f7040c637c61081a711eba77a6e19792"
+  },
+  "integration-controls/migration.stderr.raw": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "integration-controls/migration.stdout.raw": {
+    "bytes": 685,
+    "sha256": "9081e88714a23fb1d951e0c37cab03b9ba2c3626686a6e4bb711bd04d091608c"
+  },
+  "integration-controls/result.json": {
+    "bytes": 3364,
+    "sha256": "f0b8b571000fe31c0ccf2898ccd8e3467d618e20dbf909e9c3bc535785ab42e3"
+  },
+  "integration-controls/source-after.json": {
+    "bytes": 624699,
+    "sha256": "e825a557b6c2cf2a2afa7260b14f7aa8f8c8ed988482c01364c48c3cfeee58e6"
+  },
+  "integration-controls/source-before.json": {
+    "bytes": 624699,
+    "sha256": "e825a557b6c2cf2a2afa7260b14f7aa8f8c8ed988482c01364c48c3cfeee58e6"
+  },
+  "integration-controls/unittest.process.json": {
+    "bytes": 598,
+    "sha256": "3ffaf05b2fcdc4affa52ad5043ccf37abb0f679085172881abf5f7c4d3e436da"
+  },
+  "integration-controls/unittest.stderr.raw": {
+    "bytes": 17460,
+    "sha256": "ad64186b7d6a21afade6899bd2f822f96c19f0094f79de7a48e5c710ce89e095"
+  },
+  "integration-controls/unittest.stdout.raw": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "integration-controls/worker-process-evidence.tar.xz": {
+    "bytes": 544176,
+    "sha256": "eb8d5656045732dd091635339e7d15ef3f048a1a5f4097ca723569aed1d4bb1e"
+  },
+  "task-lock/local-functions-v1-result.json": {
+    "bytes": 133772,
+    "sha256": "b8412b3f19694944844860d3339b7c7d555e501bd8796c7e191596ac1c4db1bd"
+  },
+  "task-lock/local-functions-v1.tar.gz": {
+    "bytes": 40128,
+    "sha256": "8198eb91abce8c3531b4e95f92eeccc1fb70bcc7bb53e53a0369fbd702100778"
+  },
+  "task-lock/native-build-v3.tar.gz": {
+    "bytes": 2040334,
+    "sha256": "6d40f41f90562ee416020732a8a6af7266d0cd46bca17aa5fdd71cc4c175be90"
+  },
+  "task-lock/native-v3-archive.json": {
+    "bytes": 264,
+    "sha256": "e456e0d0d2b3221021d4239aacb4ab27fe8ac0b596868a8bd6a3d0f0c13b3f91"
+  },
+  "task-lock/native-v3-build.json": {
+    "bytes": 66257,
+    "sha256": "bb50322ee9101194e7803a57c7bf6fcf2dd310474d3aa49c79112759d918f3b3"
+  },
+  "task-lock/path-native-v3-complete.tar.gz": {
+    "bytes": 21074,
+    "sha256": "f98abba2e8b73fe0cac96ccf9bedc072ec234703148e46f6c2e4be9c7d76fb4f"
+  },
+  "task-lock/path-native-v3-result.json": {
+    "bytes": 42184,
+    "sha256": "9a19451dde4c69df88395b7de368e2cdb675e032ac7d6857f296c88c1641c8b5"
+  },
+  "task-lock/path-native-v3-summary.json": {
+    "bytes": 395,
+    "sha256": "29e12c75582d8d67e2ad51295e078fc3911d261539f458fccf29707c730a81b1"
+  },
+  "typed-manual/native-build-v2.tar.xz": {
+    "bytes": 3018928,
+    "sha256": "02131b863d4c419b7fac0f0f8b9827991b0008172f72765bb16d769d36ee12b7"
+  },
+  "typed-manual/native-build-v2/process.json": {
+    "bytes": 351,
+    "sha256": "e95ec31cf58c9ece7a21167800497b546bbe9f533aa628058f655d23e5ebd0b3"
+  },
+  "typed-manual/native-build-v2/retained.json": {
+    "bytes": 561,
+    "sha256": "0ee6f1b9887cbfad75e6ca8b794a26d88a19a84013b0245a02cbb62991c6220d"
+  },
+  "typed-manual/native-cases-v1.json": {
+    "bytes": 1115,
+    "sha256": "34622887ae376a78e0b723bdd288078f3468ebf7f6ecded67ac0e6a28f72a845"
+  },
+  "typed-manual/native-cases-v1.tar.xz": {
+    "bytes": 233852,
+    "sha256": "90adfbcbb4e389c141325f0162e6b85d2cac83cb5ac2176bb02fb32b4e048eb1"
+  },
+  "typed-manual/source-manifest.json": {
+    "bytes": 4497,
+    "sha256": "2d8cbeda736107d88cfc3b1ed9d0c568639df5f1f42bb2cb77eff431b6479433"
+  },
+  "typed-manual/values-and-clients-v1.json": {
+    "bytes": 381,
+    "sha256": "da9d63b8d5329ae8af53db94bc7de98c78640c4661b00b9bd8916a7ae65f19a6"
+  },
+  "typed-manual/values-and-clients-v1.tar.xz": {
+    "bytes": 79836,
+    "sha256": "ab34f238fbfe735726ce51b5c07a4b975f095babd631adde8e4fb83bd9548acd"
+  }
+}

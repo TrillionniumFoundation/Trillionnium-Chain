@@ -1,0 +1,9 @@
+{
+  global:
+    trnm_witness_linux_io_v26_new;
+    trnm_witness_linux_io_v26_local;
+    trnm_witness_linux_io_v26_transport;
+    trnm_witness_linux_io_v26_close;
+    trnm_witness_linux_io_v26_release;
+  local: *;
+};

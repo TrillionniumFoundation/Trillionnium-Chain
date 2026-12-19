@@ -1,0 +1,553 @@
+{
+  "status": "SOURCE_PREPARED",
+  "base": "00ad9febdbdc614aac174415b843f939c59c3370",
+  "source_checkout": "/home/qq/chain-90ce-static384",
+  "new_checkout": "/home/qq/chain-90ce-integration-v5",
+  "core_merge_parent": "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af",
+  "core_files": {
+    "hia/platform/worker_private_automatic_poison_error_bridge/README.md": {
+      "bytes": 5386,
+      "sha256": "fa7786157b724b9b8e766dd02374070ced568b8bc35ffe8a6825f20f0bee8254"
+    },
+    "hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs": {
+      "bytes": 1607,
+      "sha256": "42c078ae830a748643e52398c18dcb8a9ebb8882d340dafbd29bb2b818476e44"
+    },
+    "hia/platform/worker_private_automatic_poison_error_bridge/adapter_tests.rs": {
+      "bytes": 9322,
+      "sha256": "1c2fc4a35d88423d67e1f8425a8b64ab3a262ae04dbd4e4cbf738f3d9171a5b0"
+    },
+    "hia/platform/worker_private_automatic_poison_error_bridge/derive.py": {
+      "bytes": 2444,
+      "sha256": "9831f073edfe4ae2b5c50c6097a3da24592aa8457ed57614fd187cdbba97eee2"
+    },
+    "hia/platform/worker_private_automatic_poison_error_bridge/qualify.py": {
+      "bytes": 28461,
+      "sha256": "a94f6eafebcceae84bb91cee37e475eb0f84d1116f3b804df45d7fe382477ff9"
+    },
+    "hia/tests/test_worker_private_automatic_poison_error_bridge.py": {
+      "bytes": 1067,
+      "sha256": "7c2508b0e7263e8ce4ec932fd0baeb6847011c0294500165c17a98bac12f8aae"
+    }
+  },
+  "automatic_files": {
+    "hia/platform/worker_private_automatic_continuation_v5/README.md": {
+      "bytes": 4914,
+      "mode": 384,
+      "sha256": "ddaf9292fafd3aa9cbcdf23c64342290540c64be617ba982bae24e5adad132c4"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/build.py": {
+      "bytes": 2772,
+      "mode": 384,
+      "sha256": "3aa5bccfa1dccaf5ec374118fae80530ec24678686a92922db4cf5f8c53207d1"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/compose.py": {
+      "bytes": 667,
+      "mode": 384,
+      "sha256": "899d5f666c8edc240aee85a2f163d994439c29d94fd795f5e957a3745ec39930"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/derive.py": {
+      "bytes": 5058,
+      "mode": 384,
+      "sha256": "804c7ec4bee93b83fa7e85a54be47b51ad58614708d6ff0037bc867df1dc1515"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/poison_observation.rs": {
+      "bytes": 8721,
+      "mode": 384,
+      "sha256": "0b3ba14e64d7033e584d6496a4b1125e597357a5231aad8ac57a7170a3e435b3"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/qualification.rs": {
+      "bytes": 22385,
+      "mode": 384,
+      "sha256": "c54ca9fd0103042ffe029e562aaa8ced0e9cf948d50f9766bd21f4b89713b208"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/qualify.py": {
+      "bytes": 37522,
+      "mode": 384,
+      "sha256": "878ef62f5f291b4649dffe680af9d31cb8874e78c071ef074ecfaaa7add0a049"
+    },
+    "hia/platform/worker_private_automatic_continuation_v5/rust_boundary.rs": {
+      "bytes": 16237,
+      "mode": 384,
+      "sha256": "8e33cec70a4749e8fe74191652d7964c0b1154541925353bdda445597f1ac7b7"
+    },
+    "hia/tests/test_worker_private_automatic_continuation_v5.py": {
+      "bytes": 1983,
+      "mode": 384,
+      "sha256": "a0fb292c2af9ac3011ed04b3cbe0ffb37c9e034b3e769c19c990795ef5832efa"
+    }
+  },
+  "external_factories": {
+    "hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs": {
+      "bytes": 1607,
+      "mode": 384,
+      "sha256": "42c078ae830a748643e52398c18dcb8a9ebb8882d340dafbd29bb2b818476e44"
+    },
+    "hia/platform/worker_private_manual_pending_error_bridge/adapter.rs": {
+      "bytes": 6990,
+      "mode": 384,
+      "sha256": "a4ae3d08b3fc818be59b3a1c0db8a28f90d5d3bba1eb728f3da66762b224cd98"
+    },
+    "hia/platform/worker_private_pending_error_bridge/adapter.rs": {
+      "bytes": 12847,
+      "mode": 384,
+      "sha256": "d55def495ed8b034adf5afc10879c0cc0a4010d2aeb37500f5150a1e691d9c25"
+    }
+  },
+  "source_checkout_unchanged": true,
+  "core_metadata_keys": [
+    "bundle",
+    "command_count",
+    "commands",
+    "execution",
+    "failed_or_unknown_gate_attempts",
+    "files",
+    "gate_captured_before_commit",
+    "head",
+    "library_saved",
+    "native_artifact",
+    "normal_test_derivation",
+    "observations",
+    "ownership_compile_refusals",
+    "parent",
+    "patch",
+    "result",
+    "schema",
+    "source_after",
+    "source_before",
+    "source_count",
+    "source_unchanged",
+    "strict_clippy",
+    "sum_command_wall_seconds",
+    "tested_source_context",
+    "tree"
+  ],
+  "core_ci_wrapper": {
+    "path": "hia/tests/test_worker_private_automatic_poison_error_bridge.py",
+    "text": "\"\"\"Retain the actual versioned poison factory and normal-error broad gate.\"\"\"\nfrom pathlib import Path\nimport os\nimport tempfile\nimport unittest\n\nfrom hia.platform.worker_private_automatic_poison_error_bridge.qualify import qualify\n\n\nclass WorkerAutomaticPoisonErrorBridge(unittest.TestCase):\n    def test_live_poison_factory_and_frozen_normal_errors(self):\n        supplied = os.environ.get(\"HIA_AUTOMATIC_V5_POISON_ERROR_EVIDENCE\")\n        root = Path(supplied) if supplied else Path(tempfile.mkdtemp(prefix=\"hia-automatic-v5-poison-error-\"))\n        root.mkdir(parents=True, exist_ok=True)\n        result = qualify(root / \"qualification\", root / \"target\")\n        self.assertEqual(result[\"status\"], \"PASS\")\n        self.assertTrue(result[\"source_unchanged\"])\n        self.assertEqual(result[\"execution\"][\"passed\"], 22)\n        self.assertEqual(result[\"observations\"][\"complete_original_native_error_pairs\"], 17992)\n        self.assertEqual(result[\"observations\"][\"separate_poisoned_owner_original_error_pairs\"], 3)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "automatic_ci_wrapper": "\"\"\"Qualify the distinct automatic entry with its actual failed-lock guard.\"\"\"\nfrom hashlib import sha256\nimport json\nimport os\nfrom pathlib import Path\nimport tempfile\nimport unittest\n\nfrom hia.platform.worker_private_automatic_continuation_v5.qualify import qualify\n\n\nclass WorkerPrivateAutomaticContinuationV5Tests(unittest.TestCase):\n    def test_complete_automatic_and_shared_poison_error_allocation(self):\n        configured = os.environ.get(\"HIA_WORKER_PRIVATE_AUTOMATIC_CONTINUATION_V5_EVIDENCE\")\n        parent = (Path(configured).resolve() if configured else\n                  Path(tempfile.mkdtemp(prefix=\"trnm-private-automatic-continuation-v5-\")))\n        parent.mkdir(parents=True, exist_ok=True)\n        source = Path(__file__).resolve()\n        before = sha256(source.read_bytes()).hexdigest()\n        evidence = parent / \"qualification\"\n        try:\n            result = qualify(evidence)\n        finally:\n            after = sha256(source.read_bytes()).hexdigest()\n            (parent / \"unittest-entry.json\").write_text(json.dumps({\n                \"module\": str(source), \"source_before\": before, \"source_after\": after,\n                \"evidence\": str(evidence), \"retained_on_success_and_failure\": True,\n                \"production_activation\": False,\n            }, sort_keys=True, indent=2) + \"\\n\")\n        self.assertEqual(before, after)\n        self.assertEqual(result[\"status\"], \"PASS\")\n        self.assertTrue(result[\"source_unchanged\"])\n        self.assertEqual(result[\"paired_histories\"], 28)\n        self.assertEqual(result[\"complete_original_function_pairs\"], 37)\n        self.assertEqual(len(result[\"ownership_compile_fail_controls\"]), 14)\n        self.assertTrue(result[\"actual_poison_guard_factory_observation\"]\n                        [\"selected_automatic_error_allocation_guard_equal\"])\n        self.assertFalse(result[\"whole_worker_native\"])\n        self.assertFalse(result[\"production_activation\"])\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+  "commands": [
+    {
+      "name": "source-preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "seconds": 0.03955856803804636,
+      "stdout": {
+        "bytes": 163,
+        "sha256": "c36978ab9baa08f1ebe6a5778bade4195021e094558adfd9816fcb1b8bc6e83b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "seconds": 0.0023378231562674046,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "aa10adeface4a0eb65fb87de0324dfb73f01bcb44a29e423b05419837bae609d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-clean",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "seconds": 0.6308830948546529,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "chain-90ce-integration-v5-init",
+      "argv": [
+        "git",
+        "init",
+        "/home/qq/chain-90ce-integration-v5"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "seconds": 0.00543386023491621,
+      "stdout": {
+        "bytes": 77,
+        "sha256": "7a2e54258afe0d8199b2e4252a498783d0ce452af5c93eadcc52406cc0fc5e53"
+      },
+      "stderr": {
+        "bytes": 586,
+        "sha256": "3e70934f1909b0f5a846d62237fcc1509d733b9fb0321187024723dfc67176d3"
+      }
+    },
+    {
+      "name": "chain-90ce-integration-v5-origin",
+      "argv": [
+        "git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.0014435993507504463,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "chain-90ce-integration-v5-source-promisor",
+      "argv": [
+        "git",
+        "config",
+        "--local",
+        "--get-regexp",
+        "^remote\\.origin\\.(promisor|partialclonefilter)$"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 1,
+      "seconds": 0.0008130916394293308,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "chain-90ce-integration-v5-checkout",
+      "argv": [
+        "git",
+        "-c",
+        "core.sparseCheckout=true",
+        "-c",
+        "core.sparseCheckoutCone=false",
+        "checkout",
+        "-b",
+        "feature/chain-hia-v5-integration-90ce",
+        "00ad9febdbdc614aac174415b843f939c59c3370"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 1.1328251818194985,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 65,
+        "sha256": "52f84c611af0f65e2eb52a0ba3d5baf440d57d163f5c10ee33787126202867a3"
+      }
+    },
+    {
+      "name": "chain-90ce-integration-v5-preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.02850873488932848,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "d10abdaa425840447520ec06d077696e05f6071faccf6b11078d92a94cbf7970"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "factory-bundle-verify",
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/handoff-v1/automatic-poison-factory.bundle"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.02358353603631258,
+      "stdout": {
+        "bytes": 190,
+        "sha256": "3c2b2a77b556a9b96541a0ac0c5d4c7144d460994757ea6a50e52993e794d8c8"
+      },
+      "stderr": {
+        "bytes": 102,
+        "sha256": "440cf662549c85f6b0e882f0239cc05bde6468b29d2099aae42d68fed2086c26"
+      }
+    },
+    {
+      "name": "factory-bundle-fetch",
+      "argv": [
+        "git",
+        "fetch",
+        "/home/qq/chain-90ce-work/automatic-poison-error-v5/handoff-v1/automatic-poison-factory.bundle",
+        "HEAD"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.05011470057070255,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 147,
+        "sha256": "7a6f49e9828abc903e939f1004cd1c8419ef71f40d938ace5171148a3e71a0b7"
+      }
+    },
+    {
+      "name": "factory-genuine-identity",
+      "argv": [
+        "git",
+        "rev-parse",
+        "FETCH_HEAD",
+        "FETCH_HEAD^{tree}",
+        "FETCH_HEAD^"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.0007490050047636032,
+      "stdout": {
+        "bytes": 123,
+        "sha256": "554e12860ed6fa7287ba64ecb51281f5d062fe32f23098652d5f8438575cc0ea"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "factory-exact-paths",
+      "argv": [
+        "git",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.004490301012992859,
+      "stdout": {
+        "bytes": 412,
+        "sha256": "7c6c89eb4440714b6b2310a4334354a02b6c82c6a96491bafbb96903fe9cc8e0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "factory-blob-0",
+      "argv": [
+        "git",
+        "show",
+        "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af:hia/platform/worker_private_automatic_poison_error_bridge/README.md"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.0013069426640868187,
+      "stdout": {
+        "bytes": 5386,
+        "sha256": "fa7786157b724b9b8e766dd02374070ced568b8bc35ffe8a6825f20f0bee8254"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "factory-blob-1",
+      "argv": [
+        "git",
+        "show",
+        "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af:hia/platform/worker_private_automatic_poison_error_bridge/adapter.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.0023111319169402122,
+      "stdout": {
+        "bytes": 1607,
+        "sha256": "42c078ae830a748643e52398c18dcb8a9ebb8882d340dafbd29bb2b818476e44"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "factory-blob-2",
+      "argv": [
+        "git",
+        "show",
+        "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af:hia/platform/worker_private_automatic_poison_error_bridge/adapter_tests.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.0012976513244211674,
+      "stdout": {
+        "bytes": 9322,
+        "sha256": "1c2fc4a35d88423d67e1f8425a8b64ab3a262ae04dbd4e4cbf738f3d9171a5b0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "factory-blob-3",
+      "argv": [
+        "git",
+        "show",
+        "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af:hia/platform/worker_private_automatic_poison_error_bridge/derive.py"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.0010830978862941265,
+      "stdout": {
+        "bytes": 2444,
+        "sha256": "9831f073edfe4ae2b5c50c6097a3da24592aa8457ed57614fd187cdbba97eee2"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "factory-blob-4",
+      "argv": [
+        "git",
+        "show",
+        "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af:hia/platform/worker_private_automatic_poison_error_bridge/qualify.py"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.0008997330442070961,
+      "stdout": {
+        "bytes": 28461,
+        "sha256": "a94f6eafebcceae84bb91cee37e475eb0f84d1116f3b804df45d7fe382477ff9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "factory-blob-5",
+      "argv": [
+        "git",
+        "show",
+        "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af:hia/tests/test_worker_private_automatic_poison_error_bridge.py"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.002567534800618887,
+      "stdout": {
+        "bytes": 1067,
+        "sha256": "7c2508b0e7263e8ce4ec932fd0baeb6847011c0294500165c17a98bac12f8aae"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "merge-factory-without-commit",
+      "argv": [
+        "git",
+        "-c",
+        "user.name=Codex",
+        "-c",
+        "user.email=codex@openai.com",
+        "merge",
+        "--no-commit",
+        "--no-ff",
+        "47ee0c3a2fabe8827a8e145ee6ad416596f4a1af"
+      ],
+      "cwd": "/home/qq/chain-90ce-integration-v5",
+      "exit_code": 0,
+      "seconds": 0.4850418590940535,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 66,
+        "sha256": "96bb6a194a796153cbd0c640642866371219451832063763d544b942a8d97c4e"
+      }
+    },
+    {
+      "name": "source-head-after",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "seconds": 0.0017368481494486332,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "aa10adeface4a0eb65fb87de0324dfb73f01bcb44a29e423b05419837bae609d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-clean-after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "seconds": 0.047205283772200346,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

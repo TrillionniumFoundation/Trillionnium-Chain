@@ -1,0 +1,194 @@
+{
+  "all_old_paths_and_pins_retained": true,
+  "base": "8eafe632e77abc78cd74b3a7b92bc56de27a3c82",
+  "commit": "c2b093ae46a8a98a37daca4335158cf5e7c2695d",
+  "different_parent_pins": [
+    {
+      "actual_index": "2b0df7cb4f76330893de2dfc4bf5822b93a4ddb6",
+      "ours": "2b0df7cb4f76330893de2dfc4bf5822b93a4ddb6",
+      "path": ".github/workflows/generation-current-consumers-v40.yml",
+      "theirs": "00911dbd90538672966dc9943be5e2aace3224bd"
+    },
+    {
+      "actual_index": "48ede0f12a6ff8ece11c76af41dff827811fe30e",
+      "ours": "48ede0f12a6ff8ece11c76af41dff827811fe30e",
+      "path": ".github/workflows/generation-current-consumers-v41.yml",
+      "theirs": "ff42e97605a71f2029fafebc1c3dd277a6e65fbc"
+    },
+    {
+      "actual_index": "8c7dc28d8d3afb4cfea3da923a6d30eb708b7ba4",
+      "ours": "8c7dc28d8d3afb4cfea3da923a6d30eb708b7ba4",
+      "path": ".github/workflows/generation-dispatch-consumer-v40.yml",
+      "theirs": "fbee077f9ea1c6c69a599b83ec84d4f83a07b1fc"
+    },
+    {
+      "actual_index": "a51db203f3c5e3370e35e629f9bd19f583293a87",
+      "ours": "a51db203f3c5e3370e35e629f9bd19f583293a87",
+      "path": ".github/workflows/generation-witness-owned-transport-current-v2.yml",
+      "theirs": "9d160bae552a27388fe30b8fb1f27f96b1a58ed8"
+    },
+    {
+      "actual_index": "f27163a37d0aa184b8fa5d6b056b81b9f7911281",
+      "ours": "f27163a37d0aa184b8fa5d6b056b81b9f7911281",
+      "path": ".github/workflows/pon-legacy-reorg-cost-20261104.yml",
+      "theirs": "ddf0b95685fde6053feaadb891c7064afc0c3b49"
+    },
+    {
+      "actual_index": "1d174ee25831ddae4ebe12bb545d0348e95ab026",
+      "ours": "1d174ee25831ddae4ebe12bb545d0348e95ab026",
+      "path": ".github/workflows/pon-original-workspace-large-state-cpu.yml",
+      "theirs": "4433d885257ea14b117be2b4b1c10490d207927d"
+    },
+    {
+      "actual_index": "5099a4e15225db975567ecbc228f59a338d0b9d3",
+      "ours": "5099a4e15225db975567ecbc228f59a338d0b9d3",
+      "path": ".github/workflows/release-unsigned-current-graph-v5.yml",
+      "theirs": "94f1aad08ef7cdab34f9cf9477d1e937bc84f195"
+    },
+    {
+      "actual_index": "6a8a0bb8afafdbb2c259b9bdc55ce268687a84b7",
+      "ours": "6a8a0bb8afafdbb2c259b9bdc55ce268687a84b7",
+      "path": ".github/workflows/worker-current-graph-v11.yml",
+      "theirs": "50dcfea9ebc40391a8757ac47bd0d4c1da08055e"
+    },
+    {
+      "actual_index": "5766b32be58e74f2c6cf0ef41e343404778b5499",
+      "ours": "5766b32be58e74f2c6cf0ef41e343404778b5499",
+      "path": "config/hia-migration-additions-v2.json",
+      "theirs": "dfec9e78b7860a9ce248955c758571b65cd50e34"
+    },
+    {
+      "actual_index": "98eff75ff268353c6637a6e42eb23dd0f910e27b",
+      "ours": "ca6c40f8c25d362dda8b4770edf85803f02c6f42",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "theirs": "0c0c66ad6d62ce0ee09927fa46df19809574adad"
+    },
+    {
+      "actual_index": "e5e6c8f4f012486ff9e76805b6d8073c549232da",
+      "ours": "0ce4f7fd403b81108a9adbc3d332e9262919e9b9",
+      "path": "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md",
+      "theirs": "e5e6c8f4f012486ff9e76805b6d8073c549232da"
+    },
+    {
+      "actual_index": "ef2081f495a2d56ee14d529b98066b247823df46",
+      "ours": "ef2081f495a2d56ee14d529b98066b247823df46",
+      "path": "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+      "theirs": "8ca702cc46b557354518a1eb9c9940885eff586e"
+    },
+    {
+      "actual_index": "07a9f5e600c61b948ff3403e4cea784177d69fe0",
+      "ours": "07a9f5e600c61b948ff3403e4cea784177d69fe0",
+      "path": "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py",
+      "theirs": "cbe1135b42653b89e2303dbba628946aa633216b"
+    },
+    {
+      "actual_index": "33d86016fb8a11b15034a391338678a902964bd4",
+      "ours": "33d86016fb8a11b15034a391338678a902964bd4",
+      "path": "hia/components.json",
+      "theirs": "e10551e154da52f8cbf7d20649a2195a142a5958"
+    },
+    {
+      "actual_index": "cb7f8dbc30e35e44a6f617048a322c1807e6c1e7",
+      "ours": "cb7f8dbc30e35e44a6f617048a322c1807e6c1e7",
+      "path": "scripts/ci/check_ci_contract.py",
+      "theirs": "a314d58f7de6561033b9aac2be404722264de579"
+    },
+    {
+      "actual_index": "c5b8042e8c3890a0124b421e69eaca55bd80a9e1",
+      "ours": "c5b8042e8c3890a0124b421e69eaca55bd80a9e1",
+      "path": "scripts/ci/ci_job.sh",
+      "theirs": "35a24f7a7c9fb4d5e48a9342bcf58a43d9ce5afc"
+    },
+    {
+      "actual_index": "a2b4d8b40b97ca8264b9c19371abea9026604144",
+      "ours": "a2b4d8b40b97ca8264b9c19371abea9026604144",
+      "path": "scripts/ci/test_authenticated_suite_count.py",
+      "theirs": "799cad52e1b9e374c178ee30886245b9b260cf7d"
+    },
+    {
+      "actual_index": "716f9e3b8764dae7668366d577f5b91215ae09bd",
+      "ours": "716f9e3b8764dae7668366d577f5b91215ae09bd",
+      "path": "scripts/ci/test_ci_contract.py",
+      "theirs": "99ff2d2e4c46ed7abc060fd9190d59fa6213d999"
+    },
+    {
+      "actual_index": "6b0255d298f64e4fe8c1a70461ec88cf629a2dd4",
+      "ours": "6b0255d298f64e4fe8c1a70461ec88cf629a2dd4",
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml",
+      "theirs": "22438d19c4e556abb84bcf675efc40909717d6da"
+    },
+    {
+      "actual_index": "701b95e8448568f92ebe5ee92e3ab802bc2ddd90",
+      "ours": "701b95e8448568f92ebe5ee92e3ab802bc2ddd90",
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/build.rs",
+      "theirs": "a88cf93b67c3c5d3c082cbd96a12742b4b391a6d"
+    },
+    {
+      "actual_index": "a8bd1a8187b671f741666599a540d34707f29d5c",
+      "ours": "a8bd1a8187b671f741666599a540d34707f29d5c",
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/src/lib.rs",
+      "theirs": "046109f4fdef0cca455744ddf2c81b4e94b7de2d"
+    },
+    {
+      "actual_index": "1b9b6cd2018be29f788a1223edbe298670f9acac",
+      "ours": "1b9b6cd2018be29f788a1223edbe298670f9acac",
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/src/native.rs",
+      "theirs": "aac7b8c9adfdb404fe1828f2120b70f29143e7a8"
+    },
+    {
+      "actual_index": "2804ac3eaaa387e578c69eb426711ad723405171",
+      "ours": "2804ac3eaaa387e578c69eb426711ad723405171",
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "theirs": "ae7fe5cff9122db3a81586ab885005c6021ab664"
+    },
+    {
+      "actual_index": "2d5f0d137b75eafb579f7b46ea271e60e15b1ffb",
+      "ours": "2d5f0d137b75eafb579f7b46ea271e60e15b1ffb",
+      "path": "trillionnium/crates/trnm-pon-node/src/store/async_w1_generation_v2/tests/recovery_v3.rs",
+      "theirs": "bb29e2e0b59c4f90c5e2fd218e0e26e225b74cc6"
+    },
+    {
+      "actual_index": "cd0baf750f0f17ad02f33400911579ea8bedfc8d",
+      "ours": "cd0baf750f0f17ad02f33400911579ea8bedfc8d",
+      "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml",
+      "theirs": "afc4ecfb5e608c6b5a9b0f6477d6c81d352fadc5"
+    },
+    {
+      "actual_index": "ea1beec880b89562b1a265f1b81c69e2f2965512",
+      "ours": "ea1beec880b89562b1a265f1b81c69e2f2965512",
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+      "theirs": "bcaaa12254b8a09f44d4f77c55db0387a4d8e665"
+    },
+    {
+      "actual_index": "e1e8b70c10b94f64acc566922f74d543c6eb7211",
+      "ours": "e1e8b70c10b94f64acc566922f74d543c6eb7211",
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/tests.rs",
+      "theirs": "b69281653dc418836a3a920d188ce154a695398a"
+    }
+  ],
+  "explicit_reviewed_combinations": [
+    {
+      "actual_index": "98eff75ff268353c6637a6e42eb23dd0f910e27b",
+      "parents": [
+        "0c0c66ad6d62ce0ee09927fa46df19809574adad",
+        "ca6c40f8c25d362dda8b4770edf85803f02c6f42"
+      ],
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    }
+  ],
+  "manifest_sha256": [
+    "3dd0ce70c93073e0e6971c71c6b6a8d4d529a6f7b2a347b4aac3e3f8dc22122a",
+    "67026f12389953f9d6b4ab31854ae896adaadf7a64d2578217d8b1fae188437c",
+    "ee80dcceaae49fa3320f969bb269e5f350deac6fcc6874aff0e2649cfb4731ac"
+  ],
+  "noninventory_metadata_unchanged": true,
+  "parents": [
+    "f88bea61dfce35fc14bc92c67b220f60200ae473",
+    "dca41bf0a11451e7e19f01f49708eae26124713a"
+  ],
+  "pinned_blobs": 3256,
+  "required_paths": 3160,
+  "status": "ADDITIVE_PARENT_INVENTORIES_BOUND_TO_ACTUAL_INDEX",
+  "tree": "e00899700ece74468d9b09b8488eb107f6083927",
+  "working_tree": ""
+}

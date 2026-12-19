@@ -1,0 +1,25 @@
+{
+  "compiler_matches_cold_qualified_image": true,
+  "errors": [
+    "setUpClass (hia.tests.test_worker_child_snapshot.WorkerChildSnapshotTests)",
+    "setUpClass (hia.tests.test_worker_subreaper_install.WorkerSubreaperInstallTests)"
+  ],
+  "failures": 0,
+  "hosted_ci": false,
+  "new_read_and_stream_methods_passed": 9,
+  "qualification_sha256": "6944f16e2bbe00ceb58049b9a9cc367f18856f5067b1aa6b9dc480ae2d49c4e7",
+  "qualifier_wall_seconds": 453.7784841139801,
+  "runtime": "Ubuntu26.04.1/glibc2.43",
+  "rust_oracles_unchanged": true,
+  "schema": "trnm.worker.general-worker-continuation.v1",
+  "skips": 0,
+  "source_commit_observed": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "source_inputs": 4504,
+  "source_unchanged_during_tests": true,
+  "status": "FAIL",
+  "test_methods_run": 116,
+  "unittest_seconds": 451.366,
+  "whole_chain_native": false,
+  "wrapper_receipt_sha256": "629a0adcc2c3b2e5f7cb3d5182042b93fe804aed517725d980a63474ee9d0c03",
+  "wrapper_seconds": 454.4399623302743
+}

@@ -1,0 +1,505 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_held_fixed_dataset_value
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  length:usize = buffer.len(r)
+  minimum_bytes:usize = const() {"value":9}
+  enough:bool = compare.le(minimum_bytes,length)
+  branch enough identify(r,o,length) frame_bad()
+block identify(ir:readbuf,io:mutbuf,in:usize)
+  z:u64 = const() {"value":0}
+  b0:u64 = call(ir,z) {"function":"pes_byte"}
+  p1:u64 = const() {"value":1}
+  b1:u64 = call(ir,p1) {"function":"pes_byte"}
+  p2:u64 = const() {"value":2}
+  b2:u64 = call(ir,p2) {"function":"pes_byte"}
+  p3:u64 = const() {"value":3}
+  b3:u64 = call(ir,p3) {"function":"pes_byte"}
+  e0:u64 = const() {"value":69}
+  e1:u64 = const() {"value":65}
+  e2:u64 = const() {"value":83}
+  e3:u64 = const() {"value":49}
+  c0:bool = compare.eq(b0,e0)
+  c1:bool = compare.eq(b1,e1)
+  c2:bool = compare.eq(b2,e2)
+  c3:bool = compare.eq(b3,e3)
+  c01:bool = bool.and(c0,c1)
+  c23:bool = bool.and(c2,c3)
+  magic:bool = bool.and(c01,c23)
+  branch magic policy(ir,io,in) frame_bad()
+block policy(pr:readbuf,po:mutbuf,pn:usize)
+  c_at:u64 = const() {"value":6}
+  pc:u64 = call(pr,c_at) {"function":"pes_byte"}
+  c_min:u64 = const() {"value":4}
+  c_max:u64 = const() {"value":64}
+  c_low:bool = compare.le(c_min,pc)
+  c_high:bool = compare.le(pc,c_max)
+  c_ok:bool = bool.and(c_low,c_high)
+  branch c_ok minimum(pr,po,pn,pc) comparison_bad()
+block minimum(mr:readbuf,mo:mutbuf,mn:usize,mc:u64)
+  lo_at:u64 = const() {"value":7}
+  hi_at:u64 = const() {"value":8}
+  ml:u64 = call(mr,lo_at) {"function":"pes_byte"}
+  mh:u64 = call(mr,hi_at) {"function":"pes_byte"}
+  radix:u64 = const() {"value":256}
+  mbits:u64 = int.mul.wrap(mh,radix)
+  need:u64 = int.add.wrap(ml,mbits)
+  m_min:u64 = const() {"value":20}
+  m_max:u64 = const() {"value":4096}
+  m_low:bool = compare.le(m_min,need)
+  m_high:bool = compare.le(need,m_max)
+  m_ok:bool = bool.and(m_low,m_high)
+  branch m_ok future(mr,mo,mn,mc,need) minimum_bad()
+block future(fr:readbuf,fo:mutbuf,fn:usize,fc:u64,fm:u64)
+  f_at:u64 = const() {"value":5}
+  ff:u64 = call(fr,f_at) {"function":"pes_byte"}
+  f_one:u64 = const() {"value":1}
+  f_ok:bool = compare.le(ff,f_one)
+  branch f_ok extent(fr,fo,fn,fc,fm,ff) future_bad()
+block extent(er:readbuf,eo:mutbuf,en:usize,ec:u64,em:u64,ef:u64)
+  n_at:u64 = const() {"value":4}
+  nr:u64 = call(er,n_at) {"function":"pes_byte"}
+  n_one:u64 = const() {"value":1}
+  n_max:u64 = const() {"value":64}
+  n_low:bool = compare.le(n_one,nr)
+  n_high:bool = compare.le(nr,n_max)
+  n_ok:bool = bool.and(n_low,n_high)
+  branch n_ok shape(er,eo,en,ec,em,ef,nr) count_bad()
+block shape(sr:readbuf,so:mutbuf,sn:usize,sc:u64,sm:u64,sf:u64,srows:u64)
+  width:u64 = const() {"value":104}
+  start:u64 = const() {"value":9}
+  rows_bytes:u64 = int.mul.wrap(width,srows)
+  total:u64 = int.add.wrap(start,rows_bytes)
+  total_n:usize = int.cast(total) {"mode":"wrap"}
+  size_ok:bool = compare.eq(total_n,sn)
+  branch size_ok validate(sr,so,sc,sm,sf,start,total) frame_bad()
+block validate(vr:readbuf,vo:mutbuf,vc:u64,vm:u64,vf:u64,vs:u64,vt:u64)
+  legacy_columns:u64 = const() {"value":0}
+  code:u32 = call(vr,vs,vt,legacy_columns) {"function":"pes_validate"}
+  good:u32 = const() {"value":0}
+  valid:bool = compare.eq(code,good)
+  branch valid capacity(vr,vo,vc,vm,vf,vt) refused(code)
+block capacity(ar:readbuf,ao:mutbuf,ac:u64,am:u64,af:u64,at:u64)
+  available:usize = buffer.len(ao)
+  required:usize = const() {"value":80}
+  ok:bool = compare.le(required,available)
+  branch ok score(ar,ao,ac,am,af,at) space_bad()
+block score(rr:readbuf,ro:mutbuf,rc:u64,rm:u64,rf:u64,rt:u64)
+  legacy_start:u64 = const() {"value":9}
+  _ = call(rr,ro,legacy_start,rt) {"function":"hv_calc"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block refused(result:u32)
+  ret(result)
+block frame_bad()
+  bad_frame:u32 = const() {"value":100}
+  ret(bad_frame)
+block space_bad()
+  bad_space:u32 = const() {"value":102}
+  ret(bad_space)
+block comparison_bad()
+  bad_comparison:u32 = const() {"value":1}
+  ret(bad_comparison)
+block minimum_bad()
+  bad_minimum:u32 = const() {"value":2}
+  ret(bad_minimum)
+block future_bad()
+  bad_future:u32 = const() {"value":3}
+  ret(bad_future)
+block count_bad()
+  bad_count:u32 = const() {"value":4}
+  ret(bad_count)
+end
+fn pes_byte(r:readbuf,at:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:u64)
+  p:usize = int.cast(at) {"mode":"wrap"}
+  b:u8 = buffer.load(r,p)
+  n:u64 = int.cast(b) {"mode":"wrap"}
+  ret(n)
+end
+fn pes_empty(r:readbuf,at:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:u64)
+  a:u64 = call(r,at) {"function":"pes_byte"}
+  z:u64 = const() {"value":0}
+  e:bool = compare.eq(a,z)
+  ret(e)
+end
+fn pes_equal(r:readbuf,a:u64,b:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,a:u64,b:u64)
+  width:u64 = const() {"value":32}
+  end:u64 = int.add.wrap(a,width)
+  jump loop(r,a,b,end)
+block loop(q:readbuf,qa:u64,qb:u64,qe:u64)
+  done:bool = compare.eq(qa,qe)
+  branch done same() test(q,qa,qb,qe)
+block test(t:readbuf,ta:u64,tb:u64,te:u64)
+  xa:u64 = call(t,ta) {"function":"pes_byte"}
+  xb:u64 = call(t,tb) {"function":"pes_byte"}
+  yes:bool = compare.eq(xa,xb)
+  one:u64 = const() {"value":1}
+  na:u64 = int.add.wrap(ta,one)
+  nb:u64 = int.add.wrap(tb,one)
+  branch yes loop(t,na,nb,te) different()
+block same()
+  equal:bool = const() {"value":true}
+  ret(equal)
+block different()
+  unequal:bool = const() {"value":false}
+  ret(unequal)
+end
+fn pes_text(r:readbuf,at:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:u64)
+  width:u64 = const() {"value":32}
+  end:u64 = int.add.wrap(at,width)
+  pad:bool = const() {"value":false}
+  jump loop(r,at,end,pad)
+block loop(q:readbuf,qa:u64,qe:u64,qp:bool)
+  done:bool = compare.eq(qa,qe)
+  branch done ok() test(q,qa,qe,qp)
+block test(t:readbuf,ta:u64,te:u64,tp:bool)
+  b:u64 = call(t,ta) {"function":"pes_byte"}
+  z:u64 = const() {"value":0}
+  empty:bool = compare.eq(b,z)
+  first:u64 = const() {"value":32}
+  last:u64 = const() {"value":126}
+  lo:bool = compare.le(first,b)
+  hi:bool = compare.le(b,last)
+  ascii:bool = bool.and(lo,hi)
+  false_p:bool = const() {"value":false}
+  unpadded:bool = compare.eq(tp,false_p)
+  text:bool = bool.and(ascii,unpadded)
+  accept:bool = bool.or(empty,text)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(ta,one)
+  branch accept loop(t,next,te,empty) bad()
+block ok()
+  t_ok:bool = const() {"value":true}
+  ret(t_ok)
+block bad()
+  t_bad:bool = const() {"value":false}
+  ret(t_bad)
+end
+fn pes_group_at(r:readbuf,at:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:u64)
+  g:u64 = const() {"value":32}
+  f:u64 = const() {"value":64}
+  flag:u64 = const() {"value":99}
+  fa:u64 = int.add.wrap(at,flag)
+  v:u64 = call(r,fa) {"function":"pes_byte"}
+  z:u64 = const() {"value":0}
+  fallback:bool = compare.eq(v,z)
+  off:u64 = select(fallback,f,g)
+  result:u64 = int.add.wrap(at,off)
+  ret(result)
+end
+fn pes_seen(r:readbuf,first:u64,stop:u64,target:u64,group:bool) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,first:u64,stop:u64,target:u64,group:bool)
+  jump loop(r,first,stop,target,group)
+block loop(lr:readbuf,la:u64,ls:u64,lt:u64,lg:bool)
+  done:bool = compare.eq(la,ls)
+  branch done absent() test(lr,la,ls,lt,lg)
+block test(tr:readbuf,ta:u64,ts:u64,tt:u64,tg:bool)
+  ga:u64 = call(tr,ta) {"function":"pes_group_at"}
+  at:u64 = select(tg,ga,ta)
+  same:bool = call(tr,at,tt) {"function":"pes_equal"}
+  step:u64 = const() {"value":104}
+  next:u64 = int.add.wrap(ta,step)
+  branch same present() loop(tr,next,ts,tt,tg)
+block present()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block absent()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn pes_row_shape(r:readbuf,a:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,a:u64)
+  g_off:u64 = const() {"value":32}
+  f_off:u64 = const() {"value":64}
+  g_at:u64 = int.add.wrap(a,g_off)
+  f_at:u64 = int.add.wrap(a,f_off)
+  id_ok:bool = call(r,a) {"function":"pes_text"}
+  group_ok:bool = call(r,g_at) {"function":"pes_text"}
+  file_ok:bool = call(r,f_at) {"function":"pes_text"}
+  gp_off:u64 = const() {"value":99}
+  fp_off:u64 = const() {"value":100}
+  gp_at:u64 = int.add.wrap(a,gp_off)
+  fp_at:u64 = int.add.wrap(a,fp_off)
+  gp:u64 = call(r,gp_at) {"function":"pes_byte"}
+  fp:u64 = call(r,fp_at) {"function":"pes_byte"}
+  ge:bool = call(r,g_at) {"function":"pes_empty"}
+  fe:bool = call(r,f_at) {"function":"pes_empty"}
+  z:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  g_on:bool = compare.eq(gp,one)
+  f_on:bool = compare.eq(fp,one)
+  g_off_f:bool = compare.eq(gp,z)
+  f_off_f:bool = compare.eq(fp,z)
+  g_pad:bool = bool.and(g_off_f,ge)
+  f_pad:bool = bool.and(f_off_f,fe)
+  g_ok:bool = bool.or(g_on,g_pad)
+  f_ok:bool = bool.or(f_on,f_pad)
+  p1_off:u64 = const() {"value":101}
+  p2_off:u64 = const() {"value":102}
+  p3_off:u64 = const() {"value":103}
+  p1_at:u64 = int.add.wrap(a,p1_off)
+  p2_at:u64 = int.add.wrap(a,p2_off)
+  p3_at:u64 = int.add.wrap(a,p3_off)
+  p1:bool = call(r,p1_at) {"function":"pes_empty"}
+  p2:bool = call(r,p2_at) {"function":"pes_empty"}
+  p3:bool = call(r,p3_at) {"function":"pes_empty"}
+  i_g:bool = bool.and(id_ok,group_ok)
+  text:bool = bool.and(i_g,file_ok)
+  flags:bool = bool.and(g_ok,f_ok)
+  p12:bool = bool.and(p1,p2)
+  pad:bool = bool.and(p12,p3)
+  layout:bool = bool.and(flags,pad)
+  result:bool = bool.and(text,layout)
+  ret(result)
+end
+fn pes_validate(r:readbuf,first:u64,end:u64,extras:u64) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,first:u64,end:u64,extras:u64)
+  jump loop(r,first,end,first,end,extras)
+block loop(lr:readbuf,lf:u64,le:u64,la:u64,lside:u64,lextras:u64)
+  done:bool = compare.eq(la,le)
+  branch done success() syntax(lr,lf,le,la,lside,lextras)
+block syntax(sr:readbuf,sf:u64,se:u64,sa:u64,sside:u64,sextras:u64)
+  valid:bool = call(sr,sa) {"function":"pes_row_shape"}
+  branch valid identity(sr,sf,se,sa,sside,sextras) frame()
+block identity(ir:readbuf,ifirst:u64,ie:u64,ia:u64,iside:u64,iextras:u64)
+  missing:bool = call(ir,ia) {"function":"pes_empty"}
+  branch missing id_bad() duplicate(ir,ifirst,ie,ia,iside,iextras)
+block duplicate(dr:readbuf,df:u64,de:u64,da:u64,dside:u64,dextras:u64)
+  by_id:bool = const() {"value":false}
+  seen:bool = call(dr,df,da,da,by_id) {"function":"pes_seen"}
+  branch seen duplicate_bad() label(dr,df,de,da,dside,dextras)
+block label(br:readbuf,bf:u64,be:u64,ba:u64,bside:u64,bextras:u64)
+  off_l:u64 = const() {"value":96}
+  lat:u64 = int.add.wrap(ba,off_l)
+  l:u64 = call(br,lat) {"function":"pes_byte"}
+  last_class:u64 = const() {"value":2}
+  ok:bool = compare.le(l,last_class)
+  branch ok group(br,bf,be,ba,bside,bextras) label_bad()
+block group(gr:readbuf,gf:u64,ge:u64,ga:u64,gside:u64,gextras:u64)
+  g_at:u64 = call(gr,ga) {"function":"pes_group_at"}
+  empty:bool = call(gr,g_at) {"function":"pes_empty"}
+  branch empty group_bad() binding(gr,gf,ge,ga,gside,gextras,g_at)
+block binding(cr:readbuf,cf:u64,ce:u64,ca:u64,cside:u64,cextras:u64,cg:u64)
+  p_off:u64 = const() {"value":100}
+  p_at:u64 = int.add.wrap(ca,p_off)
+  present:u64 = call(cr,p_at) {"function":"pes_byte"}
+  z:u64 = const() {"value":0}
+  absent:bool = compare.eq(present,z)
+  f_off:u64 = const() {"value":64}
+  f_at:u64 = int.add.wrap(ca,f_off)
+  matches:bool = call(cr,f_at,cg) {"function":"pes_equal"}
+  bound:bool = bool.or(absent,matches)
+  branch bound predict(cr,cf,ce,ca,cside,cextras) binding_bad()
+block predict(pr:readbuf,pf:u64,pe:u64,pa:u64,pside:u64,pextras:u64)
+  c_off:u64 = const() {"value":97}
+  r_off:u64 = const() {"value":98}
+  c_at:u64 = int.add.wrap(pa,c_off)
+  r_at:u64 = int.add.wrap(pa,r_off)
+  c:u64 = call(pr,c_at) {"function":"pes_byte"}
+  rv:u64 = call(pr,r_at) {"function":"pes_byte"}
+  pmax:u64 = const() {"value":2}
+  cok:bool = compare.le(c,pmax)
+  rok:bool = compare.le(rv,pmax)
+  pok:bool = bool.and(cok,rok)
+  stride:u64 = const() {"value":104}
+  next:u64 = int.add.wrap(pa,stride)
+  extr_valid:bool = call(pr,pside,pextras) {"function":"pes_extra_valid"}
+  combined:bool = bool.and(pok,extr_valid)
+  next_side:u64 = int.add.wrap(pside,pextras)
+  branch combined loop(pr,pf,pe,next,next_side,pextras) predict_bad()
+block success()
+  a_ok:u32 = const() {"value":0}
+  ret(a_ok)
+block frame()
+  a_bad:u32 = const() {"value":100}
+  ret(a_bad)
+block id_bad()
+  b_id:u32 = const() {"value":5}
+  ret(b_id)
+block duplicate_bad()
+  b_dup:u32 = const() {"value":6}
+  ret(b_dup)
+block label_bad()
+  b_label:u32 = const() {"value":7}
+  ret(b_label)
+block group_bad()
+  b_group:u32 = const() {"value":8}
+  ret(b_group)
+block binding_bad()
+  b_binding:u32 = const() {"value":9}
+  ret(b_binding)
+block predict_bad()
+  b_predict:u32 = const() {"value":10}
+  ret(b_predict)
+end
+fn pes_extra_valid(r:readbuf,side:u64,stride:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,side:u64,stride:u64)
+  zero:u64 = const() {"value":0}
+  absent:bool = compare.eq(stride,zero)
+  branch absent yes() inspect(r,side)
+block inspect(ir:readbuf,is:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  b:u64 = int.add.wrap(is,one)
+  c:u64 = int.add.wrap(is,two)
+  p0:u64 = call(ir,is) {"function":"pes_byte"}
+  p1:u64 = call(ir,b) {"function":"pes_byte"}
+  p2:u64 = call(ir,c) {"function":"pes_byte"}
+  v0:bool = compare.le(p0,two)
+  v1:bool = compare.le(p1,two)
+  v2:bool = compare.le(p2,two)
+  v01:bool = bool.and(v0,v1)
+  all:bool = bool.and(v01,v2)
+  ret(all)
+block yes()
+  good:bool = const() {"value":true}
+  ret(good)
+end
+fn pes_gcd(a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  jump loop(a,b)
+block loop(x:u64,y:u64)
+  z:u64 = const() {"value":0}
+  done:bool = compare.eq(y,z)
+  branch done answer(x) step(x,y)
+block step(sx:u64,sy:u64)
+  rem:u64 = int.rem.checked(sx,sy)
+  jump loop(sy,rem)
+block answer(g:u64)
+  ret(g)
+end
+fn pes_store(o:mutbuf,at:u64,v:u64) -> () effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:u64,v:u64)
+  size:u64 = const() {"value":8}
+  end:u64 = int.add.wrap(at,size)
+  jump loop(o,at,end,v)
+block loop(lo:mutbuf,la:u64,le:u64,lv:u64)
+  done:bool = compare.eq(la,le)
+  branch done finish() byte(lo,la,le,lv)
+block byte(bo:mutbuf,ba:u64,be:u64,bv:u64)
+  place:usize = int.cast(ba) {"mode":"wrap"}
+  low:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,place,low)
+  one:u64 = const() {"value":1}
+  at_next:u64 = int.add.wrap(ba,one)
+  eight:u64 = const() {"value":8}
+  high:u64 = int.shr.checked(bv,eight)
+  jump loop(bo,at_next,be,high)
+block finish()
+  ret()
+end
+
+fn hv_calc(r:readbuf,o:mutbuf,start:u64,end:u64) -> () effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,start:u64,end:u64)
+  z:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump walk(r,o,start,end,start,z,z,z,one)
+block walk(wr:readbuf,wo:mutbuf,ws:u64,we:u64,wa:u64,wg:u64,wc:u64,wb:u64,wd:u64)
+  last:bool = compare.eq(wa,we)
+  branch last hv_publish(wo,wg,wc,wb,wd) group(wr,wo,ws,we,wa,wg,wc,wb,wd)
+block group(gr:readbuf,go:mutbuf,gs:u64,ge:u64,ga:u64,gg:u64,gc:u64,gb:u64,gd:u64)
+  width:u64 = const() {"value":104}
+  true_g:bool = const() {"value":true}
+  key:u64 = call(gr,ga) {"function":"pes_group_at"}
+  seen:bool = call(gr,gs,ga,key,true_g) {"function":"pes_seen"}
+  after:u64 = int.add.wrap(ga,width)
+  branch seen walk(gr,go,gs,ge,after,gg,gc,gb,gd) add(gr,go,gs,ge,ga,after,gg,gc,gb,gd,key)
+block add(ar:readbuf,ao:mutbuf,as_:u64,ae:u64,aa:u64,ax:u64,ag:u64,ac:u64,ab:u64,ad:u64,ak:u64)
+  size:u64, candidate:u64, selected:u64 = call(ar,aa,ae,ak) {"function":"hv_group"}
+  one_a:u64 = const() {"value":1}
+  g:u64 = int.add.checked(ag,one_a)
+  c0:u64 = int.mul.checked(ac,size)
+  c1:u64 = int.mul.checked(candidate,ad)
+  c:u64 = int.add.checked(c0,c1)
+  b0:u64 = int.mul.checked(ab,size)
+  b1:u64 = int.mul.checked(selected,ad)
+  b:u64 = int.add.checked(b0,b1)
+  den:u64 = int.mul.checked(ad,size)
+  jump walk(ar,ao,as_,ae,ax,g,c,b,den)
+block hv_publish(po:mutbuf,pg:u64,pc:u64,pb:u64,pd:u64)
+  denominator:u64 = int.mul.checked(pg,pd)
+  c_n:u64,c_d:u64 = call(pc,denominator) {"function":"hv_reduce"}
+  r_n:u64,r_d:u64 = call(pb,denominator) {"function":"hv_reduce"}
+  gap:u64 = int.sub.checked(denominator,pc)
+  gap_n:u64,gap_d:u64 = call(gap,denominator) {"function":"hv_reduce"}
+  decreases:bool = compare.lt(pc,pb)
+  larger:u64 = select(decreases,pb,pc)
+  smaller:u64 = select(decreases,pc,pb)
+  abs_num:u64 = int.sub.checked(larger,smaller)
+  diff_n:u64,diff_d:u64 = call(abs_num,denominator) {"function":"hv_reduce"}
+  p0:u64 = const() {"value":0}
+  p1:u64 = const() {"value":8}
+  p2:u64 = const() {"value":16}
+  p3:u64 = const() {"value":24}
+  p4:u64 = const() {"value":32}
+  p5:u64 = const() {"value":40}
+  p6:u64 = const() {"value":48}
+  p7:u64 = const() {"value":56}
+  p8:u64 = const() {"value":64}
+  p9:u64 = const() {"value":72}
+  negative:u64 = int.sub.wrap(p0,diff_n)
+  signed:u64 = select(decreases,negative,diff_n)
+  exact:bool = compare.eq(gap,p0)
+  one_p:u64 = const() {"value":1}
+  exact_bit:u64 = select(exact,one_p,p0)
+  _ = call(po,p0,pg) {"function":"pes_store"}
+  _ = call(po,p1,c_n) {"function":"pes_store"}
+  _ = call(po,p2,c_d) {"function":"pes_store"}
+  _ = call(po,p3,r_n) {"function":"pes_store"}
+  _ = call(po,p4,r_d) {"function":"pes_store"}
+  _ = call(po,p5,signed) {"function":"pes_store"}
+  _ = call(po,p6,diff_d) {"function":"pes_store"}
+  _ = call(po,p7,gap_n) {"function":"pes_store"}
+  _ = call(po,p8,gap_d) {"function":"pes_store"}
+  _ = call(po,p9,exact_bit) {"function":"pes_store"}
+  ret()
+end
+
+fn hv_group(r:readbuf,start:u64,end:u64,wanted:u64) -> (u64,u64,u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,start:u64,end:u64,wanted:u64)
+  z:u64 = const() {"value":0}
+  jump walk(r,start,end,wanted,z,z,z)
+block walk(wr:readbuf,wa:u64,we:u64,wk:u64,ws:u64,wc:u64,wb:u64)
+  stop:bool = compare.eq(wa,we)
+  branch stop publish(ws,wc,wb) row(wr,wa,we,wk,ws,wc,wb)
+block row(ri:readbuf,ra:u64,re:u64,rk:u64,rs:u64,rc:u64,rb:u64)
+  width:u64 = const() {"value":104}
+  key:u64 = call(ri,ra) {"function":"pes_group_at"}
+  belongs:bool = call(ri,key,rk) {"function":"pes_equal"}
+  next:u64 = int.add.wrap(ra,width)
+  branch belongs count(ri,ra,re,rk,rs,rc,rb,next) walk(ri,next,re,rk,rs,rc,rb)
+block count(ci:readbuf,ca:u64,ce:u64,ck:u64,cs:u64,cc:u64,cb:u64,cx:u64)
+  one:u64 = const() {"value":1}
+  label_offset:u64 = const() {"value":96}
+  cand_offset:u64 = const() {"value":97}
+  ref_offset:u64 = const() {"value":98}
+  lpos:u64 = int.add.wrap(ca,label_offset)
+  cpos:u64 = int.add.wrap(ca,cand_offset)
+  rpos:u64 = int.add.wrap(ca,ref_offset)
+  label:u64 = call(ci,lpos) {"function":"pes_byte"}
+  cp:u64 = call(ci,cpos) {"function":"pes_byte"}
+  rp:u64 = call(ci,rpos) {"function":"pes_byte"}
+  cand_ok:bool = compare.eq(label,cp)
+  ref_ok:bool = compare.eq(label,rp)
+  zero_c:u64 = const() {"value":0}
+  add_c:u64 = select(cand_ok,one,zero_c)
+  add_r:u64 = select(ref_ok,one,zero_c)
+  s:u64 = int.add.checked(cs,one)
+  x:u64 = int.add.checked(cc,add_c)
+  y:u64 = int.add.checked(cb,add_r)
+  jump walk(ci,cx,ce,ck,s,x,y)
+block publish(ps:u64,pc:u64,pb:u64)
+  ret(ps,pc,pb)
+end
+
+fn hv_reduce(n:u64,d:u64) -> (u64,u64) effects(trap) entry(entry)
+block entry(n:u64,d:u64)
+  common:u64 = call(n,d) {"function":"pes_gcd"}
+  a:u64 = int.div.checked(n,common)
+  b:u64 = int.div.checked(d,common)
+  ret(a,b)
+end

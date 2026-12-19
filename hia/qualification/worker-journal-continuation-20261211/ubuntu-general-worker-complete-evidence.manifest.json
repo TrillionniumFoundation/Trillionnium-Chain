@@ -1,0 +1,126 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 426489100,
+    "sha256": "cd77657dc7d72c28d72fa979f920a6de95c874ed9d890de88df828d750d2e68f"
+  },
+  "bytes": 426489100,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/ubuntu-evidence-package-v1/ubuntu-general-worker-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 283.30189174599946,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1796993935294558166,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 75023083,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1796993935293244605,
+      "owner_qualification": "hia-observations/worker-journal-file/qualification/qualification.json",
+      "path": "general-worker-ubuntu2404-v3/hia-observations/worker-journal-file/qualification/cases/open-mode000/original/journal",
+      "reason": "Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.",
+      "sha256": null,
+      "uid": 1000
+    },
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1796993935547084935,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 75023090,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1796993935546241179,
+      "owner_qualification": "hia-observations/worker-journal-file/qualification/qualification.json",
+      "path": "general-worker-ubuntu2404-v3/hia-observations/worker-journal-file/qualification/cases/open-mode000/native/journal",
+      "reason": "Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.",
+      "sha256": null,
+      "uid": 1000
+    }
+  ],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 113378,
+  "maximum_part_bytes": 67108864,
+  "members": 153206,
+  "members_manifest": {
+    "bytes": 1320356,
+    "path": "ubuntu-general-worker-complete-evidence.members.json.xz",
+    "sha256": "261765d3f5350ff24693e3c182b1481a72a2cc79e38c2831ab336257a0990c99"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 41210549235,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "cd77657dc7d72c28d72fa979f920a6de95c874ed9d890de88df828d750d2e68f",
+  "source_roots": [
+    "general-worker-ubuntu2404-v1",
+    "general-worker-ubuntu2404-v2",
+    "general-worker-ubuntu2404-v3",
+    "packaging",
+    "qualified-source",
+    "ubuntu-runtime-receipts"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 67108864,
+      "path": "ubuntu-general-worker-complete-evidence.tar.xz.part-00",
+      "sha256": "d4a771a0384133dc15fed5885ead53ac502809633fc5ddcec9a0599f9ae8ba08"
+    },
+    {
+      "bytes": 67108864,
+      "path": "ubuntu-general-worker-complete-evidence.tar.xz.part-01",
+      "sha256": "b2dc3766143dfe8ce71d68921ddb67e7eedf846ca717f75a2cd831537c7d5e7f"
+    },
+    {
+      "bytes": 67108864,
+      "path": "ubuntu-general-worker-complete-evidence.tar.xz.part-02",
+      "sha256": "71b4343f7e8f1ff3ed59e7013a278492dc95cddb98df9df5072a328b8930de96"
+    },
+    {
+      "bytes": 67108864,
+      "path": "ubuntu-general-worker-complete-evidence.tar.xz.part-03",
+      "sha256": "18a34ce5affc24ae9294b170754b10e4e58a5388be2c8eed14df374459e74a92"
+    },
+    {
+      "bytes": 67108864,
+      "path": "ubuntu-general-worker-complete-evidence.tar.xz.part-04",
+      "sha256": "f245b087448d10d950451137b43670cbd8ace85103c586ea30a34371bd9a960f"
+    },
+    {
+      "bytes": 67108864,
+      "path": "ubuntu-general-worker-complete-evidence.tar.xz.part-05",
+      "sha256": "812d74e378b64e5f76a24b32df731eeacc28d350d4609ffbef588771936b652d"
+    },
+    {
+      "bytes": 23835916,
+      "path": "ubuntu-general-worker-complete-evidence.tar.xz.part-06",
+      "sha256": "b6856770a3b6b7d3c7bda422e9a9dd7d85ad2519752ea129d41e79d9042a1753"
+    }
+  ],
+  "unique_regular_payloads": 13317,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

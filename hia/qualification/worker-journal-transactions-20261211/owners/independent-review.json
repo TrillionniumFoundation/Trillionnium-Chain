@@ -1,0 +1,82 @@
+{
+  "archive_bytes": 120282484,
+  "archive_members": 114236,
+  "archive_sha256": "4a52cdb88e549dd4c6527690b9a6fcf55f630d17747d6bac672ed16da9a163cf",
+  "archive_types": {
+    "b'0'": 9702,
+    "b'1'": 73771,
+    "b'2'": 32,
+    "b'5'": 30727,
+    "b'6'": 4
+  },
+  "first_archive_members": [
+    "source",
+    "source/hia",
+    "source/hia/tests",
+    "source/hia/tests/test_worker_journal_next_task.py",
+    "source/hia/tests/test_worker_journal_write.py",
+    "source/hia/tests/test_worker_journal_lock.py",
+    "source/hia/platform",
+    "source/hia/platform/worker_journal_lock",
+    "source/hia/platform/worker_journal_lock/authoring",
+    "source/hia/platform/worker_journal_lock/authoring/path_parts_source.json"
+  ],
+  "fresh_receipts": {
+    "journal-lock": {
+      "base_commit": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+      "elapsed_seconds": 30.42309921141714,
+      "exit_code": 0,
+      "scope": "Fresh original/native path-lock ordinary qualification; old observations and paused next_task gates preserved.",
+      "status": "PASS"
+    },
+    "journal-next-task": {
+      "base_commit": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+      "elapsed_seconds": 16.38311251439154,
+      "exit_code": 0,
+      "scope": "Fresh actual original/native next_task transaction and parser; separate historical consumer and loader gates remain open and were not replayed.",
+      "source_count": 108,
+      "sources_unchanged": true,
+      "status": "ORDINARY_OBSERVATIONS_PASS_INDEPENDENT_GATES_OPEN"
+    },
+    "journal-write": {
+      "base_commit": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+      "elapsed_seconds": 44.25171009777114,
+      "exit_code": 0,
+      "scope": "Fresh four-method writer qualification on 19 recovered uncommitted source/test files above baseline; prior evidence preserved. Does not claim full journal migration, whole-worker retirement or next_task paused gates.",
+      "source_count": 87,
+      "sources_unchanged": true,
+      "status": "PASS"
+    }
+  },
+  "historical_review_hold": "Available source and retained receipts say automatic review stopped the separate consumer task before completion; no fuller review rationale is retained in the inspected artifacts. Paused experiments were not replayed.",
+  "isolated_packaged_and_archive_source_matches": 56,
+  "modules": [
+    {
+      "directory": "hia/platform/worker_journal_write",
+      "production_activation": false,
+      "qualification_status": "PASS",
+      "rust_retired": false,
+      "test_module": "hia.tests.test_worker_journal_write"
+    },
+    {
+      "directory": "hia/platform/worker_journal_lock",
+      "production_activation": false,
+      "qualification_status": "PASS",
+      "rust_retired": false,
+      "test_module": "hia.tests.test_worker_journal_lock"
+    },
+    {
+      "directory": "hia/platform/worker_journal_next_task",
+      "production_activation": false,
+      "qualification_status": "ORDINARY_OBSERVATIONS_PASS_INDEPENDENT_GATES_OPEN",
+      "rust_retired": false,
+      "test_module": "hia.tests.test_worker_journal_next_task"
+    }
+  ],
+  "no_source_mutation": true,
+  "no_tests_reexecuted": true,
+  "schema": "trnm.journal-owner-independent-source-review.v1",
+  "source_files_checked": 56,
+  "source_head": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "status": "PASS"
+}

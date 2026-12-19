@@ -1,0 +1,10 @@
+{
+  global:
+    trnm_worker_journal_append_ack_v2;
+    trnm_worker_journal_append_ack_borrowed_v2;
+    trnm_worker_journal_append_v2;
+    trnm_worker_journal_append_diagnostic_view_v2;
+    trnm_worker_journal_append_diagnostic_context_v2;
+    trnm_worker_journal_append_diagnostic_release_v2;
+  local: *;
+};

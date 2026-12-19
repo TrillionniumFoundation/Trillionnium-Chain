@@ -1,0 +1,13 @@
+{"generation_owner_v4": "actual_existing_connection_policy", "images": {"selfhost": "279c8221d320f789a38b57096a928b0821c3c6fd61cf6e347a7dae8f5cb312ff", "direct": "b59cb4e2427433e2890ac91646d8339832683006bde3039d15877c6a5a9a2fcc"}, "native_snapshot_functions": {"selfhost": 81, "direct": 81}}
+test_actual_five_second_timeout_and_release_match_original_public_update (hia.tests.test_settlement_generation_sqlite_owner_v4.GenerationSqliteOwnerV4Tests.test_actual_five_second_timeout_and_release_match_original_public_update) ... ok
+test_actual_policy_values_original_open_and_delete_to_wal (hia.tests.test_settlement_generation_sqlite_owner_v4.GenerationSqliteOwnerV4Tests.test_actual_policy_values_original_open_and_delete_to_wal) ... ok
+test_all_eight_events_replay_complete_original_histories (hia.tests.test_settlement_generation_sqlite_owner_v4.GenerationSqliteOwnerV4Tests.test_all_eight_events_replay_complete_original_histories) ... ok
+test_policy_actual_failures_and_existing_database_boundary (hia.tests.test_settlement_generation_sqlite_owner_v4.GenerationSqliteOwnerV4Tests.test_policy_actual_failures_and_existing_database_boundary) ... ok
+test_profile_binding_rejects_policy_or_carrier_substitution (hia.tests.test_settlement_generation_sqlite_owner_v4.GenerationSqliteOwnerV4Tests.test_profile_binding_rejects_policy_or_carrier_substitution) ... ok
+test_static_provider_binding_rejects_instruction_and_call_substitution (hia.tests.test_settlement_generation_sqlite_owner_v4.GenerationSqliteOwnerV4Tests.test_static_provider_binding_rejects_instruction_and_call_substitution) ... ok
+test_wrong_policy_replies_are_rejected_before_begin (hia.tests.test_settlement_generation_sqlite_owner_v4.GenerationSqliteOwnerV4Tests.test_wrong_policy_replies_are_rejected_before_begin) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 116.358s
+
+OK

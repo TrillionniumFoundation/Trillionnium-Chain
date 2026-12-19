@@ -1,0 +1,9 @@
+{
+  global:
+    trnm_generation_native_current_v14_new;
+    trnm_generation_native_current_v14_read;
+    trnm_generation_native_current_v14_is_quarantined;
+    trnm_generation_native_current_v14_is_witness_unavailable;
+    trnm_generation_native_current_v14_close;
+  local: *;
+};

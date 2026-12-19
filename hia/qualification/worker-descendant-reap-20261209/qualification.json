@@ -1,0 +1,1794 @@
+{
+  "actual_owned_children_reaped": true,
+  "build": {
+    "artifact": {
+      "bytes": 193432,
+      "elf": {
+        "dynamic_linker": false,
+        "entry": 4194480,
+        "format": "ELF64LE",
+        "instruction_semantics_verified_by_this_check": false,
+        "interpreter": null,
+        "load_flags": "RX",
+        "machine": "x86_64",
+        "stack_flags": "RW",
+        "type": "ET_EXEC"
+      },
+      "sha256": "504dc756947c2d8f282864dd4bd9213dba6aa5fdb7d94f2a1d05462582d57045"
+    },
+    "borrowed_entry_offset": 8368,
+    "borrowed_release_offset": 8624,
+    "build_tools_sha256": {
+      "as": "68e6a187a55c82e55fc5e4a1fe15cfff32c2fbef73d4876d6e5e071c1df5ce13",
+      "objcopy": "f9822587d78b68db3bcdfc6e5b0a640fce8491d48ff628d28d388f64eefe2a7c",
+      "objdump": "e704a8337428ce037b666a9ca6f4b22cc75b6e0acbcd065dfbfc81beec760e7a",
+      "readelf": "a13c29afdce2ec844558d8d18777fca6f1044f81b386bd5694d699c2a78f44cb"
+    },
+    "emitter": {
+      "artifact_bytes": 66408,
+      "artifact_sha256": "0b162bc1a7be507147021b4a6f2ad1f11f4e9a7e2a5441ab155b21e14de068b6",
+      "borrowed_entry_profile": "legacy-f0-private-buffers",
+      "chain_migration": {
+        "backend": "selfhost",
+        "composed_source_sha256": "ef63461d8159c93c21aad27408ab8ca6c2fe656a67fa18b37dd3f637fe35e9d4",
+        "core_sha256": "092a11e4dc8aee920fe3b5629e9eccdb826c1076329f3fd687ad13cfa0ddcd6f",
+        "hosted_build_driver": true,
+        "inputs": [
+          {
+            "path": "platform/worker_descendant_reap/emitter.hepta",
+            "sha256": "ef63461d8159c93c21aad27408ab8ca6c2fe656a67fa18b37dd3f637fe35e9d4"
+          },
+          {
+            "path": "components.json",
+            "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+          }
+        ],
+        "source_sha256": "ef63461d8159c93c21aad27408ab8ca6c2fe656a67fa18b37dd3f637fe35e9d4",
+        "toolchain_repository": "TrillionniumFoundation/Hepta",
+        "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+        "whole_chain_native": false
+      },
+      "claims": {
+        "direct_machine_code": true,
+        "external_linker_used": true,
+        "fallback_used": false,
+        "python_emitter_used": false,
+        "self_hosted": true,
+        "whole_native_delivery_qualified": false
+      },
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "compiler_wire_sha256": "12cd3f7c39fa480958284bd0f54f3c795d3fde725fd4b525c8dc333f21351875",
+      "exports": [
+        "f0"
+      ],
+      "kind": "shared",
+      "object_sha256": "104fb978a27e0d56daaf8942e32f71d31dd88ed729387f07ac53df8390510dd5",
+      "ok": true,
+      "output": "/tmp/trnm-hia-native-od9g9ajv/module.so",
+      "output_profile_selection": "selfhost_elf",
+      "schema": "trnm.hia.selfhost-build.v1",
+      "status": "native_emitted_not_executed"
+    },
+    "emitter_atomic_refusals": 9,
+    "production_activation": false,
+    "reader": {
+      "adapter_text_bytes": 719,
+      "adapter_text_sha256": "e39fe66eb05610f8a8d3ee45f287a1c731c0f404e51414769abc4a0567047c8c",
+      "artifacts": {
+        "proc-identity": {
+          "bytes": 24942,
+          "elf": {
+            "actual_entry": 4194480,
+            "dynamic_linker": false,
+            "entry": 4194480,
+            "format": "ELF64LE",
+            "instruction_semantics_verified_by_this_check": false,
+            "interpreter": null,
+            "load_flags": "RX",
+            "machine": "x86_64",
+            "qualification_only_inherited_fd": false,
+            "stack_flags": "RW",
+            "type": "ET_EXEC"
+          },
+          "sha256": "e1fb21ee2ce1a0041e1bbbecd3f5d14a9171509dc16cd5a945d0599fc177da36"
+        }
+      },
+      "backend": "selfhost-only",
+      "build_tools_sha256": {
+        "as": "68e6a187a55c82e55fc5e4a1fe15cfff32c2fbef73d4876d6e5e071c1df5ce13",
+        "objcopy": "f9822587d78b68db3bcdfc6e5b0a640fce8491d48ff628d28d388f64eefe2a7c",
+        "objdump": "e704a8337428ce037b666a9ca6f4b22cc75b6e0acbcd065dfbfc81beec760e7a",
+        "readelf": "a13c29afdce2ec844558d8d18777fca6f1044f81b386bd5694d699c2a78f44cb"
+      },
+      "close_error_overrides_original_outcome": false,
+      "close_retries": 0,
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "embedded_operation_deadline": false,
+      "emitter_atomic_refusals": 9,
+      "fixture_differing_byte_offsets": [],
+      "maximum_actual_read_bytes": 1048577,
+      "original_maximum_input_bytes": 1048576,
+      "parser_image_offset": 4096,
+      "parser_text_bytes": 20846,
+      "parser_text_sha256": "574267128700674b15b99cd2afbc137040fc8823992449023433a4281453fbe3",
+      "process_control_authority": false,
+      "production_activation": false,
+      "receipts": {
+        "emitter": {
+          "artifact_bytes": 29544,
+          "artifact_sha256": "cf56881e3ddf706e9ecca34f992c9d5a29aee1b406016b3a01335fb291ece343",
+          "borrowed_entry_profile": "legacy-f0-private-buffers",
+          "chain_migration": {
+            "backend": "selfhost",
+            "composed_source_sha256": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+            "core_sha256": "b822cddc24e70b9397c41fcd72b3a6a2bb5fda62e124a52e559e104b4055d9d7",
+            "hosted_build_driver": true,
+            "inputs": [
+              {
+                "path": "platform/worker_proc_identity/emitter.hepta",
+                "sha256": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9"
+              },
+              {
+                "path": "components.json",
+                "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+              }
+            ],
+            "source_sha256": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+            "toolchain_repository": "TrillionniumFoundation/Hepta",
+            "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+            "whole_chain_native": false
+          },
+          "claims": {
+            "direct_machine_code": true,
+            "external_linker_used": true,
+            "fallback_used": false,
+            "python_emitter_used": false,
+            "self_hosted": true,
+            "whole_native_delivery_qualified": false
+          },
+          "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "compiler_wire_sha256": "778189e8a5822223c6d241ca9f156c67e1b01b217cebd7535806591615924873",
+          "exports": [
+            "f0"
+          ],
+          "kind": "shared",
+          "object_sha256": "ed72ceb6171d6008329e59a6e71722091ce7b7368acd0b59ac85b21302c3183a",
+          "ok": true,
+          "output": "/tmp/trnm-hia-native-w6hd4699/module.so",
+          "output_profile_selection": "selfhost_elf",
+          "schema": "trnm.hia.selfhost-build.v1",
+          "status": "native_emitted_not_executed"
+        },
+        "parser": {
+          "artifact_bytes": 21424,
+          "artifact_sha256": "43f41a3d84f6256a61f014bcce7cb97bcc9471ee6d143193c9d0106e1018452a",
+          "borrowed_entry_profile": "legacy-f0-private-buffers",
+          "chain_migration": {
+            "backend": "selfhost",
+            "composed_source_sha256": "ff9e7c1e671f29aa5e116335a8acf94ac550ce25d2914819debf39ac21bd5183",
+            "core_sha256": "1a50575b10a901f9709ca97ec2022db3cb37f8163a85051f9ae55fad4dbe33c5",
+            "hosted_build_driver": true,
+            "inputs": [
+              {
+                "path": "src/worker_agent/proc_identity.hepta",
+                "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+              },
+              {
+                "path": "components.json",
+                "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+              },
+              {
+                "path": "src/codec/json_primitives.hepta",
+                "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+              },
+              {
+                "path": "src/worker_agent/audit_metadata_normalize.hepta",
+                "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+              }
+            ],
+            "source_sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+            "toolchain_repository": "TrillionniumFoundation/Hepta",
+            "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+            "whole_chain_native": false
+          },
+          "claims": {
+            "direct_machine_code": true,
+            "external_linker_used": false,
+            "fallback_used": false,
+            "python_emitter_used": false,
+            "self_hosted": true,
+            "whole_native_delivery_qualified": false
+          },
+          "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "compiler_wire_sha256": "a4500ae99eaa7d6607404f3810957720c25f78a96aa4d07d106c42b56b3ff618",
+          "exports": [
+            "f0"
+          ],
+          "kind": "object",
+          "object_sha256": "43f41a3d84f6256a61f014bcce7cb97bcc9471ee6d143193c9d0106e1018452a",
+          "ok": true,
+          "output": "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/native/reader/proc-parser.o",
+          "output_profile_selection": "selfhost_elf",
+          "schema": "trnm.hia.selfhost-build.v1",
+          "status": "native_emitted_not_executed"
+        }
+      },
+      "runtime_accepts_claimed_identity": false,
+      "runtime_accepts_path_or_descriptor": false,
+      "runtime_dynamic_loader": false,
+      "runtime_host_language": false,
+      "schema": "trnm.worker-proc-identity-build.v1",
+      "shared_adapter_body_identical": false,
+      "source_inputs": {
+        "components.json": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c",
+        "platform/bench/main_build.py": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3",
+        "platform/build.py": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
+        "platform/worker_proc_identity/abi.json": "d802d2531c8cf74e0b38b10b96ff58be7e78a6c653bde1a5b6f7cc20cf1111de",
+        "platform/worker_proc_identity/adapter_linux_x64.S": "84e89c8db7fd6d70dd206ea3e82fcca5cab39c470a4ed86714bcdf4554d3217e",
+        "platform/worker_proc_identity/authoring/generate_emitter.py": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8",
+        "platform/worker_proc_identity/build.py": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9",
+        "platform/worker_proc_identity/emitter.hepta": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+        "qualification/compiler-binding.json": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+        "src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+        "src/worker_agent/audit_metadata_normalize.hepta": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9",
+        "src/worker_agent/proc_identity.hepta": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+        "tests/native_support.py": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+        "toolchain.lock.json": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+        "tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "status": "PASS"
+    },
+    "reader_image_offset": 16384,
+    "reader_patches": [
+      {
+        "new": "c39090",
+        "offset": 798,
+        "old": "4531f6"
+      },
+      {
+        "new": "e851edffff",
+        "offset": 858,
+        "old": "b803000000"
+      }
+    ],
+    "runtime_accepts_proc_bytes_or_child_list": false,
+    "runtime_host_language": false,
+    "schema": "trnm.worker-descendant-reap-build.v1",
+    "snapshot": {
+      "adapter_sha256": "ff033916f7d19c5ff1929ddc74ef6d82a9d3ee677864b80f97d782cc5aef3bda",
+      "aggregate_mappings_grow_with_actual_set": true,
+      "artifacts": {
+        "worker-child-snapshot": {
+          "bytes": 127896,
+          "elf": {
+            "dynamic_linker": false,
+            "entry": 4194480,
+            "format": "ELF64LE",
+            "instruction_semantics_verified_by_this_check": false,
+            "interpreter": null,
+            "load_flags": "RX",
+            "machine": "x86_64",
+            "stack_flags": "RW",
+            "type": "ET_EXEC"
+          },
+          "sha256": "2b7520867358b4612247ae429d47b736c390b768e65902b21eaefa519629dc52"
+        }
+      },
+      "backend": "selfhost-only",
+      "base_mapping_bytes": 3215360,
+      "borrowed_entry_is_not_elf_process_entry": true,
+      "borrowed_qualification_entry_offset": 2491,
+      "borrowed_qualification_release_offset": 2572,
+      "build_tools_sha256": {
+        "as": "68e6a187a55c82e55fc5e4a1fe15cfff32c2fbef73d4876d6e5e071c1df5ce13",
+        "objcopy": "f9822587d78b68db3bcdfc6e5b0a640fce8491d48ff628d28d388f64eefe2a7c",
+        "objdump": "e704a8337428ce037b666a9ca6f4b22cc75b6e0acbcd065dfbfc81beec760e7a",
+        "readelf": "a13c29afdce2ec844558d8d18777fca6f1044f81b386bd5694d699c2a78f44cb"
+      },
+      "emitter_atomic_refusals": 9,
+      "full_descendant_owner_complete": false,
+      "kernel_offsets": {
+        "children": 73728,
+        "task-name": 8192
+      },
+      "kernel_text_bytes": {
+        "children": 54168,
+        "task-name": 9264
+      },
+      "kernel_text_sha256": {
+        "children": "5c518828ddb7bc0a7d257e22ab84f2082795899868242980c6b3ce4c6c050f6a",
+        "task-name": "2fc4212715880f81a776ad502080ce926140b742dadf82b4c9396f944a51dccc"
+      },
+      "normal_and_borrowed_use_same_result_builder_offset": 2188,
+      "normal_and_borrowed_use_same_scan_offset": 351,
+      "normal_runtime_accepts_claimed_tasks_or_children": false,
+      "normal_runtime_accepts_pid_path_or_descriptor": false,
+      "original_per_file_limit": 1048576,
+      "production_activation": false,
+      "receipts": {
+        "children": {
+          "artifact_bytes": 54744,
+          "artifact_sha256": "910e627625509d9962c22c502b15604a0703ebc3c8e3e7d4c81a5ddf26131433",
+          "borrowed_entry_profile": "legacy-f0-private-buffers",
+          "chain_migration": {
+            "backend": "selfhost",
+            "composed_source_sha256": "74604e03434a979f15b1ed52ba34fe3b9da14ce17bdd727ff42728462fed9eb4",
+            "core_sha256": "8be0f344a341e893d68c707e852141d4ac068a4f6d4445a4ba20d5c8802845ea",
+            "hosted_build_driver": true,
+            "inputs": [
+              {
+                "path": "src/worker_agent/proc_children.hepta",
+                "sha256": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3"
+              },
+              {
+                "path": "components.json",
+                "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+              },
+              {
+                "path": "src/codec/json_primitives.hepta",
+                "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+              },
+              {
+                "path": "src/worker_agent/audit_metadata_normalize.hepta",
+                "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+              },
+              {
+                "path": "src/worker_agent/proc_identity.hepta",
+                "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+              }
+            ],
+            "source_sha256": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3",
+            "toolchain_repository": "TrillionniumFoundation/Hepta",
+            "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+            "whole_chain_native": false
+          },
+          "claims": {
+            "direct_machine_code": true,
+            "external_linker_used": false,
+            "fallback_used": false,
+            "python_emitter_used": false,
+            "self_hosted": true,
+            "whole_native_delivery_qualified": false
+          },
+          "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "compiler_wire_sha256": "0cdd998b13d94f0ba81f9dd3c2082acd1a8d6692fa2028f8ea75fb6611d189e8",
+          "exports": [
+            "f0"
+          ],
+          "kind": "object",
+          "object_sha256": "910e627625509d9962c22c502b15604a0703ebc3c8e3e7d4c81a5ddf26131433",
+          "ok": true,
+          "output": "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/native/snapshot/children.o",
+          "output_profile_selection": "selfhost_elf",
+          "schema": "trnm.hia.selfhost-build.v1",
+          "status": "native_emitted_not_executed"
+        },
+        "emitter": {
+          "artifact_bytes": 62312,
+          "artifact_sha256": "2ee935083a809602bab68e66a6f35682d632292fa5f6adb791233cd14aea48d3",
+          "borrowed_entry_profile": "legacy-f0-private-buffers",
+          "chain_migration": {
+            "backend": "selfhost",
+            "composed_source_sha256": "f0c2ea45aabd83b15b1b6b99b622e36b6a768d6c93d85cb55555b12fc18177b2",
+            "core_sha256": "c943b0f7653cd4ae3d3068c0c487c0baec27f0f491cf57c58dd1d9211262e05d",
+            "hosted_build_driver": true,
+            "inputs": [
+              {
+                "path": "platform/worker_child_snapshot/emitter.hepta",
+                "sha256": "f0c2ea45aabd83b15b1b6b99b622e36b6a768d6c93d85cb55555b12fc18177b2"
+              },
+              {
+                "path": "components.json",
+                "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+              }
+            ],
+            "source_sha256": "f0c2ea45aabd83b15b1b6b99b622e36b6a768d6c93d85cb55555b12fc18177b2",
+            "toolchain_repository": "TrillionniumFoundation/Hepta",
+            "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+            "whole_chain_native": false
+          },
+          "claims": {
+            "direct_machine_code": true,
+            "external_linker_used": true,
+            "fallback_used": false,
+            "python_emitter_used": false,
+            "self_hosted": true,
+            "whole_native_delivery_qualified": false
+          },
+          "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "compiler_wire_sha256": "0f8c876fde1d9ca9d71e9f3186be6276943c9696015350ac9f6a9b615f1a8694",
+          "exports": [
+            "f0"
+          ],
+          "kind": "shared",
+          "object_sha256": "38e4a146e351f351f319585c7f86e9f2876b5195f2eddd564adda6accb8e78dd",
+          "ok": true,
+          "output": "/tmp/trnm-hia-native-p1_xp2w7/module.so",
+          "output_profile_selection": "selfhost_elf",
+          "schema": "trnm.hia.selfhost-build.v1",
+          "status": "native_emitted_not_executed"
+        },
+        "task-name": {
+          "artifact_bytes": 9840,
+          "artifact_sha256": "815ce9d80d0c6432c74a32619acc8c727714ee304fa3e1175105cc9bb2eb47d7",
+          "borrowed_entry_profile": "legacy-f0-private-buffers",
+          "chain_migration": {
+            "backend": "selfhost",
+            "composed_source_sha256": "e62d9d939932ca0db0b1936618d4d901903e108e578a5a81d44b49111683c3c8",
+            "core_sha256": "e97dafd4b2a975e2778e1f91f711999827d543ca1191db64e44939d086627c82",
+            "hosted_build_driver": true,
+            "inputs": [
+              {
+                "path": "platform/worker_child_snapshot/task_name.hepta",
+                "sha256": "9a8508931375b868808c65a8f4d0dbaafab6f4beec2a72e9b254c4457d7bf814"
+              },
+              {
+                "path": "components.json",
+                "sha256": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c"
+              },
+              {
+                "path": "src/codec/json_primitives.hepta",
+                "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+              },
+              {
+                "path": "src/worker_agent/proc_identity.hepta",
+                "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+              },
+              {
+                "path": "src/worker_agent/audit_metadata_normalize.hepta",
+                "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+              }
+            ],
+            "source_sha256": "9a8508931375b868808c65a8f4d0dbaafab6f4beec2a72e9b254c4457d7bf814",
+            "toolchain_repository": "TrillionniumFoundation/Hepta",
+            "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+            "whole_chain_native": false
+          },
+          "claims": {
+            "direct_machine_code": true,
+            "external_linker_used": false,
+            "fallback_used": false,
+            "python_emitter_used": false,
+            "self_hosted": true,
+            "whole_native_delivery_qualified": false
+          },
+          "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "compiler_wire_sha256": "8fff1b50a9bfb80c863d7695d82be01297e1c268213865fe90b96f8fed9e9834",
+          "exports": [
+            "f0"
+          ],
+          "kind": "object",
+          "object_sha256": "815ce9d80d0c6432c74a32619acc8c727714ee304fa3e1175105cc9bb2eb47d7",
+          "ok": true,
+          "output": "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/native/snapshot/task-name.o",
+          "output_profile_selection": "selfhost_elf",
+          "schema": "trnm.hia.selfhost-build.v1",
+          "status": "native_emitted_not_executed"
+        }
+      },
+      "runtime_host_language": false,
+      "schema": "trnm.worker-child-snapshot-build.v1",
+      "source_inputs": {
+        "components.json": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c",
+        "platform/bench/main_build.py": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3",
+        "platform/build.py": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
+        "platform/worker_child_snapshot/abi.json": "af96e0309466d5b83c98f6f2e37c320269b9da1cfa245b828a5b555c9a78a2d7",
+        "platform/worker_child_snapshot/adapter_linux_x64.S": "06324e992085c7f7918aaeb9e88a635326bba2885b35a8546fdba2269753b12e",
+        "platform/worker_child_snapshot/authoring/generate_emitter.py": "a24b6f12b6a5171de74c103490a5e73c17215bf88e7a3dae67618a14a35fe53a",
+        "platform/worker_child_snapshot/build.py": "027de1021f252b2462856263f09f6e6328082ece15eab0e0a548cc945c785d72",
+        "platform/worker_child_snapshot/contract.py": "61e9845af7f40e3de219af6c8c76507a9ccacadb64fe33aafd75fd09dfd99c2d",
+        "platform/worker_child_snapshot/emitter.hepta": "f0c2ea45aabd83b15b1b6b99b622e36b6a768d6c93d85cb55555b12fc18177b2",
+        "platform/worker_child_snapshot/task_name.hepta": "9a8508931375b868808c65a8f4d0dbaafab6f4beec2a72e9b254c4457d7bf814",
+        "platform/worker_proc_identity/authoring/generate_emitter.py": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8",
+        "platform/worker_proc_identity/build.py": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9",
+        "qualification/compiler-binding.json": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+        "src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+        "src/worker_agent/audit_metadata_normalize.hepta": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9",
+        "src/worker_agent/proc_children.hepta": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3",
+        "src/worker_agent/proc_identity.hepta": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+        "tests/native_support.py": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+        "toolchain.lock.json": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+        "tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "status": "PASS"
+    },
+    "snapshot_image_offset": 65536,
+    "source_inputs": {
+      "components.json": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c",
+      "platform/bench/main_build.py": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3",
+      "platform/build.py": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
+      "platform/worker_child_snapshot/abi.json": "af96e0309466d5b83c98f6f2e37c320269b9da1cfa245b828a5b555c9a78a2d7",
+      "platform/worker_child_snapshot/adapter_linux_x64.S": "06324e992085c7f7918aaeb9e88a635326bba2885b35a8546fdba2269753b12e",
+      "platform/worker_child_snapshot/authoring/generate_emitter.py": "a24b6f12b6a5171de74c103490a5e73c17215bf88e7a3dae67618a14a35fe53a",
+      "platform/worker_child_snapshot/build.py": "027de1021f252b2462856263f09f6e6328082ece15eab0e0a548cc945c785d72",
+      "platform/worker_child_snapshot/contract.py": "61e9845af7f40e3de219af6c8c76507a9ccacadb64fe33aafd75fd09dfd99c2d",
+      "platform/worker_child_snapshot/emitter.hepta": "f0c2ea45aabd83b15b1b6b99b622e36b6a768d6c93d85cb55555b12fc18177b2",
+      "platform/worker_child_snapshot/task_name.hepta": "9a8508931375b868808c65a8f4d0dbaafab6f4beec2a72e9b254c4457d7bf814",
+      "platform/worker_descendant_reap/README.md": "ec98f2b70809b63085eecb7eafe62598137607a2dfb426771a5897cd1b4bed0a",
+      "platform/worker_descendant_reap/abi.json": "5fb3722e071aaa061483a6fc8191f50bc2d2eac4f1c7b6813df785e72fe8c1d3",
+      "platform/worker_descendant_reap/adapter_linux_x64.S": "3d0dc9d525aa105780541928ec0dbd1d6a60ee35b688a6eb5048080d1f708f8f",
+      "platform/worker_descendant_reap/authoring/generate_emitter.py": "26a957d1b7fe7fc647800b2908f460aee928c7864ed1f45732dfd4603e8fe61b",
+      "platform/worker_descendant_reap/build.py": "3f76a0f82fca40758921048df197c35f96b7a54c84be3746c434813e03dd75f1",
+      "platform/worker_descendant_reap/contract.py": "03d4ac6ef36844985ed639dc9cfb8e13ca6e06a824d69d22461f1c071b5aa2aa",
+      "platform/worker_descendant_reap/emitter.hepta": "ef63461d8159c93c21aad27408ab8ca6c2fe656a67fa18b37dd3f637fe35e9d4",
+      "platform/worker_proc_identity/abi.json": "d802d2531c8cf74e0b38b10b96ff58be7e78a6c653bde1a5b6f7cc20cf1111de",
+      "platform/worker_proc_identity/adapter_linux_x64.S": "84e89c8db7fd6d70dd206ea3e82fcca5cab39c470a4ed86714bcdf4554d3217e",
+      "platform/worker_proc_identity/authoring/generate_emitter.py": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8",
+      "platform/worker_proc_identity/build.py": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9",
+      "platform/worker_proc_identity/emitter.hepta": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+      "qualification/compiler-binding.json": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+      "src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+      "src/worker_agent/audit_metadata_normalize.hepta": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9",
+      "src/worker_agent/proc_children.hepta": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3",
+      "src/worker_agent/proc_identity.hepta": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+      "tests/native_support.py": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+      "toolchain.lock.json": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+      "tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "status": "PASS",
+    "whole_worker_native": false
+  },
+  "foreign_children_and_leaders_preserved": true,
+  "observation_count": 24,
+  "observations": [
+    {
+      "name": "missing",
+      "native": {
+        "after_fds": 3,
+        "backend": "native",
+        "before_fds": 3,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898203533294123,
+        "detail": 16,
+        "elapsed_ns": 22674,
+        "group": 2147483647,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 1,
+          "last_clock_ns": 0,
+          "owner": 1352579,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 1,
+          "wait_calls": 0
+        },
+        "native_hex": "5744525030303031050000001000000001000000ffffff7f83a31400000000002b3add3c65d90d0000000000000000000100000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "released": true,
+        "scenario": "missing",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 3,
+        "backend": "original",
+        "before_fds": 3,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898203532452288,
+        "detail": 16,
+        "elapsed_ns": 31781,
+        "group": 2147483647,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "missing",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "self",
+      "native": {
+        "after_fds": 3,
+        "backend": "native",
+        "before_fds": 3,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898203534840866,
+        "detail": 17,
+        "elapsed_ns": 29829,
+        "group": 1352581,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 1,
+          "last_clock_ns": 0,
+          "owner": 1352581,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 1,
+          "wait_calls": 0
+        },
+        "native_hex": "574452503030303105000000110000000100000085a3140085a314000000000022d4f43c65d90d0000000000000000000100000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "released": true,
+        "scenario": "self",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 3,
+        "backend": "original",
+        "before_fds": 3,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898203534250540,
+        "detail": 17,
+        "elapsed_ns": 35602,
+        "group": 1352580,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "self",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "wrong-group",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898203536398885,
+        "detail": 17,
+        "elapsed_ns": 31861,
+        "group": 1352585,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 1,
+          "last_clock_ns": 0,
+          "owner": 1352584,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 1,
+          "wait_calls": 0
+        },
+        "native_hex": "574452503030303105000000110000000100000089a3140088a3140000000000259a0c3d65d90d0000000000000000000100000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "released": true,
+        "scenario": "wrong-group",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898203535606252,
+        "detail": 17,
+        "elapsed_ns": 26917,
+        "group": 1352583,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "wrong-group",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "leader-only",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 0,
+        "children_reaped": 0,
+        "deadline_ns": 3898203538010439,
+        "detail": 0,
+        "elapsed_ns": 71566,
+        "group": 1352589,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 2,
+          "last_clock_ns": 3898202538068466,
+          "owner": 1352588,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 9,
+          "wait_calls": 1
+        },
+        "native_hex": "57445250303030310000000000000000090000008da314008ca31400000000004731253d65d90d00f2498b0165d90d000100000000000000000000000000000002000000000000000000000000000000000000000000000001000000000000008da314008ca314008da314005d2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "leader-only",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 0,
+        "children_reaped": 0,
+        "deadline_ns": 3898203537282787,
+        "detail": 0,
+        "elapsed_ns": 53794,
+        "group": 1352587,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "leader-only",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "expired",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 0,
+        "detail": 0,
+        "elapsed_ns": 35222,
+        "group": 1352593,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 1,
+          "last_clock_ns": 3898202549471201,
+          "owner": 1352592,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 2,
+          "wait_calls": 0
+        },
+        "native_hex": "574452503030303107000000000000000200000091a3140090a31400000000000000000000000000e147390265d90d0001000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000091a3140090a3140091a314005e2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "expired",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 0,
+        "detail": 0,
+        "elapsed_ns": 43307,
+        "group": 1352591,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "expired",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "one-adopted",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 0,
+        "children_reaped": 1,
+        "deadline_ns": 3898203552282847,
+        "detail": 0,
+        "elapsed_ns": 1209519,
+        "group": 1352598,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 1,
+          "identity_reads": 5,
+          "last_clock_ns": 3898202553467710,
+          "owner": 1352597,
+          "pidfd_opens": 1,
+          "retries": 0,
+          "scans": 1,
+          "stage": 9,
+          "wait_calls": 3
+        },
+        "native_hex": "574452503030303100000000000000000900000096a3140095a3140000000000dff8fe3d65d90d003e43760265d90d0001000000000000000000000000000000050000000000000001000000000000000100000000000000030000000000000096a3140095a3140096a314005f2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "one-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 0,
+        "children_reaped": 1,
+        "deadline_ns": 3898203550243471,
+        "detail": 0,
+        "elapsed_ns": 1146518,
+        "group": 1352595,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "one-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "four-adopted",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 0,
+        "children_reaped": 4,
+        "deadline_ns": 3898203556491771,
+        "detail": 0,
+        "elapsed_ns": 1228020,
+        "group": 1352607,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 4,
+          "identity_reads": 11,
+          "last_clock_ns": 3898202557705402,
+          "owner": 1352606,
+          "pidfd_opens": 4,
+          "retries": 0,
+          "scans": 1,
+          "stage": 9,
+          "wait_calls": 6
+        },
+        "native_hex": "57445250303030310000000000000000090000009fa314009ea3140000000000fb313f3e65d90d00baecb60265d90d00010000000000000000000000000000000b000000000000000400000000000000040000000000000006000000000000009fa314009ea314009fa314005f2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 0,
+        "children_reaped": 4,
+        "deadline_ns": 3898203554465144,
+        "detail": 0,
+        "elapsed_ns": 1189455,
+        "group": 1352601,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "foreign-child",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 0,
+        "children_reaped": 3,
+        "deadline_ns": 3898203560827776,
+        "detail": 0,
+        "elapsed_ns": 1217264,
+        "group": 1352619,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 3,
+          "identity_reads": 11,
+          "last_clock_ns": 3898202562029480,
+          "owner": 1352618,
+          "pidfd_opens": 3,
+          "retries": 0,
+          "scans": 1,
+          "stage": 9,
+          "wait_calls": 5
+        },
+        "native_hex": "5744525030303031000000000000000009000000aba31400aaa3140000000000805b813e65d90d00a8e7f80265d90d00010000000000000000000000000000000b00000000000000030000000000000003000000000000000500000000000000aba31400aaa31400aba31400602f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "foreign-child",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 0,
+        "children_reaped": 3,
+        "deadline_ns": 3898203558767617,
+        "detail": 0,
+        "elapsed_ns": 1184773,
+        "group": 1352613,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "foreign-child",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "live-leader",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 3898202643777504,
+        "detail": 0,
+        "elapsed_ns": 40105160,
+        "group": 1352631,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 38,
+          "last_clock_ns": 3898202643835914,
+          "owner": 1352630,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 2,
+          "wait_calls": 37
+        },
+        "native_hex": "5744525030303031070000000000000002000000b7a31400b6a3140000000000e047d80765d90d000a2cd90765d90d00010000000000000000000000000000002600000000000000000000000000000000000000000000002500000000000000b7a31400b6a31400b7a31400642f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "live-leader",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 3898202602775543,
+        "detail": 0,
+        "elapsed_ns": 40074821,
+        "group": 1352625,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "live-leader",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "live-adopted",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 3898202726400005,
+        "detail": 0,
+        "elapsed_ns": 40036634,
+        "group": 1352707,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 186,
+          "last_clock_ns": 3898202726416217,
+          "owner": 1352706,
+          "pidfd_opens": 74,
+          "retries": 0,
+          "scans": 1,
+          "stage": 9,
+          "wait_calls": 111
+        },
+        "native_hex": "574452503030303107000000000000000900000003a4140002a41400000000000500c50c65d90d00593fc50c65d90d0001000000000000000000000000000000ba000000000000004a0000000000000000000000000000006f0000000000000003a4140002a4140003a414006c2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "live-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 3898202685355189,
+        "detail": 0,
+        "elapsed_ns": 40068043,
+        "group": 1352701,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "live-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "expired-missing",
+      "native": {
+        "after_fds": 3,
+        "backend": "native",
+        "before_fds": 3,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898202729526127,
+        "detail": 16,
+        "elapsed_ns": 22404,
+        "group": 2147483647,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 1,
+          "last_clock_ns": 0,
+          "owner": 1352715,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 1,
+          "wait_calls": 0
+        },
+        "native_hex": "5744525030303031050000001000000001000000ffffff7f0ba41400000000006fb3f40c65d90d0000000000000000000100000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "released": true,
+        "scenario": "missing",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 3,
+        "backend": "original",
+        "before_fds": 3,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898202728189249,
+        "detail": 16,
+        "elapsed_ns": 47740,
+        "group": 2147483647,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "missing",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "expired-foreign",
+      "native": {
+        "after_fds": 3,
+        "backend": "native",
+        "before_fds": 3,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898202731875749,
+        "detail": 17,
+        "elapsed_ns": 54184,
+        "group": 1352717,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 1,
+          "last_clock_ns": 0,
+          "owner": 1352717,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 1,
+          "wait_calls": 0
+        },
+        "native_hex": "57445250303030310500000011000000010000000da414000da4140000000000a58d180d65d90d0000000000000000000100000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "released": true,
+        "scenario": "self",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 3,
+        "backend": "original",
+        "before_fds": 3,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898202730786807,
+        "detail": 17,
+        "elapsed_ns": 34141,
+        "group": 1352716,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "self",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "proc-open-2",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898202774675674,
+        "detail": 16,
+        "elapsed_ns": 38164,
+        "group": 1352725,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 1,
+          "last_clock_ns": 0,
+          "owner": 1352724,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 1,
+          "wait_calls": 0
+        },
+        "native_hex": "574452503030303105000000100000000100000015a4140014a4140000000000daa0a50f65d90d0000000000000000000100000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 5,
+        "children_reaped": 0,
+        "deadline_ns": 3898202773378461,
+        "detail": 16,
+        "elapsed_ns": 12638,
+        "group": 1352719,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "proc-open-13",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 1,
+        "children_reaped": 0,
+        "deadline_ns": 3898202779594667,
+        "detail": 13,
+        "elapsed_ns": 34642,
+        "group": 1352737,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 1,
+          "last_clock_ns": 0,
+          "owner": 1352736,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 1,
+          "wait_calls": 0
+        },
+        "native_hex": "5744525030303031010000000d0000000100000021a4140020a4140000000000abaff00f65d90d0000000000000000000100000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 1,
+        "children_reaped": 0,
+        "deadline_ns": 3898202777286851,
+        "detail": 13,
+        "elapsed_ns": 18532,
+        "group": 1352731,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "proc-read-13",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 1,
+        "children_reaped": 0,
+        "deadline_ns": 3898202783309676,
+        "detail": 13,
+        "elapsed_ns": 58837,
+        "group": 1352749,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 1,
+          "last_clock_ns": 0,
+          "owner": 1352748,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 1,
+          "wait_calls": 0
+        },
+        "native_hex": "5744525030303031010000000d000000010000002da414002ca41400000000006c5f291065d90d0000000000000000000100000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 1,
+        "children_reaped": 0,
+        "deadline_ns": 3898202781099581,
+        "detail": 13,
+        "elapsed_ns": 27267,
+        "group": 1352743,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "proc-read-3",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 1,
+        "children_reaped": 0,
+        "deadline_ns": 3898202826311859,
+        "detail": 3,
+        "elapsed_ns": 40071637,
+        "group": 1352766,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 39,
+          "last_clock_ns": 3898202826366345,
+          "owner": 1352765,
+          "pidfd_opens": 0,
+          "retries": 38,
+          "scans": 39,
+          "stage": 1,
+          "wait_calls": 0
+        },
+        "native_hex": "57445250303030310100000003000000010000003ea414003da4140000000000b388b91265d90d00895dba1265d90d002700000000000000260000000000000027000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 1,
+        "children_reaped": 0,
+        "deadline_ns": 3898202784764128,
+        "detail": 3,
+        "elapsed_ns": 40031941,
+        "group": 1352755,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "pidfd-13",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202870284751,
+        "detail": 13,
+        "elapsed_ns": 167115,
+        "group": 1352782,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 3,
+          "last_clock_ns": 3898202830392008,
+          "owner": 1352781,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 6,
+          "wait_calls": 1
+        },
+        "native_hex": "5744525030303031020000000d000000060000004ea414004da4140000000000cf81581565d90d00c8caf71265d90d000100000000000000000000000000000003000000000000000000000000000000000000000000000001000000000000004ea414004da414004ea414007a2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202868701539,
+        "detail": 13,
+        "elapsed_ns": 93689,
+        "group": 1352776,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "pidfd-3",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202872947750,
+        "detail": 3,
+        "elapsed_ns": 182624,
+        "group": 1352795,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 4,
+          "last_clock_ns": 3898202833069837,
+          "owner": 1352794,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 6,
+          "wait_calls": 1
+        },
+        "native_hex": "57445250303030310200000003000000060000005ba414005aa41400000000002624811565d90d000da7201365d90d000100000000000000000000000000000004000000000000000000000000000000000000000000000001000000000000005ba414005aa414005ba414007b2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202871631715,
+        "detail": 3,
+        "elapsed_ns": 94560,
+        "group": 1352788,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "pidfd-4",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202876450276,
+        "detail": 4,
+        "elapsed_ns": 94509,
+        "group": 1352807,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 3,
+          "last_clock_ns": 3898202836514306,
+          "owner": 1352806,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 6,
+          "wait_calls": 1
+        },
+        "native_hex": "574452503030303102000000040000000600000067a4140066a4140000000000e495b61565d90d000236551365d90d0001000000000000000000000000000000030000000000000000000000000000000000000000000000010000000000000067a4140066a4140067a414007b2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202875436700,
+        "detail": 4,
+        "elapsed_ns": 76008,
+        "group": 1352801,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "leader-wait-10",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202878561569,
+        "detail": 10,
+        "elapsed_ns": 69854,
+        "group": 1352819,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 2,
+          "last_clock_ns": 3898202838608358,
+          "owner": 1352818,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 3,
+          "wait_calls": 1
+        },
+        "native_hex": "5744525030303031020000000a0000000300000073a4140072a414000000000021cdd61565d90d00e629751365d90d0001000000000000000000000000000000020000000000000000000000000000000000000000000000010000000000000073a4140072a4140073a414007b2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202877650828,
+        "detail": 10,
+        "elapsed_ns": 42487,
+        "group": 1352813,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "leader-wait-4",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 3898202921785411,
+        "detail": 0,
+        "elapsed_ns": 40034644,
+        "group": 1352835,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 7589,
+          "last_clock_ns": 3898202921785873,
+          "owner": 1352834,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 2,
+          "wait_calls": 7588
+        },
+        "native_hex": "574452503030303107000000000000000200000083a4140082a414000000000043586a1865d90d00115a6a1865d90d0001000000000000000000000000000000a51d00000000000000000000000000000000000000000000a41d00000000000083a4140082a4140083a41400802f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 3898202879755377,
+        "detail": 0,
+        "elapsed_ns": 40021205,
+        "group": 1352825,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "child-wait-10",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202965582303,
+        "detail": 10,
+        "elapsed_ns": 146862,
+        "group": 1352861,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 4,
+          "last_clock_ns": 3898202925683296,
+          "owner": 1352860,
+          "pidfd_opens": 1,
+          "retries": 0,
+          "scans": 1,
+          "stage": 8,
+          "wait_calls": 2
+        },
+        "native_hex": "5744525030303031020000000a000000080000009da414009ca4140000000000dfa1061b65d90d0060d2a51865d90d000100000000000000000000000000000004000000000000000100000000000000000000000000000002000000000000009da414009ca414009da41400842f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 2,
+        "children_reaped": 0,
+        "deadline_ns": 3898202963953572,
+        "detail": 10,
+        "elapsed_ns": 124648,
+        "group": 1352855,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "child-wait-4",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 3898203010780242,
+        "detail": 0,
+        "elapsed_ns": 40071947,
+        "group": 1352881,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 325,
+          "last_clock_ns": 3898203010832297,
+          "owner": 1352880,
+          "pidfd_opens": 144,
+          "retries": 0,
+          "scans": 1,
+          "stage": 2,
+          "wait_calls": 180
+        },
+        "native_hex": "5744525030303031070000000000000002000000b1a41400b0a4140000000000524cb81d65d90d00a917b91d65d90d0001000000000000000000000000000000450100000000000090000000000000000000000000000000b400000000000000b1a41400b0a41400b1a41400892f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 7,
+        "children_reaped": 0,
+        "deadline_ns": 3898202968580862,
+        "detail": 0,
+        "elapsed_ns": 40067664,
+        "group": 1352867,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    },
+    {
+      "name": "getdents-4",
+      "native": {
+        "after_fds": 4,
+        "backend": "native",
+        "before_fds": 4,
+        "category": 1,
+        "children_reaped": 0,
+        "deadline_ns": 3898203054584548,
+        "detail": 4,
+        "elapsed_ns": 84403,
+        "group": 1352893,
+        "leader_waitable": true,
+        "native": {
+          "children_reaped": 0,
+          "identity_reads": 2,
+          "last_clock_ns": 3898203014627045,
+          "owner": 1352892,
+          "pidfd_opens": 0,
+          "retries": 0,
+          "scans": 1,
+          "stage": 4,
+          "wait_calls": 1
+        },
+        "native_hex": "5744525030303031010000000400000004000000bda41400bca4140000000000e4b2542065d90d00e5fef21d65d90d00010000000000000000000000000000000200000000000000000000000000000000000000000000000100000000000000bda41400bca41400bda414008d2f3c1700000000000000000000000000000000",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "original": {
+        "after_fds": 4,
+        "backend": "original",
+        "before_fds": 4,
+        "category": 1,
+        "children_reaped": 0,
+        "deadline_ns": 3898203053098637,
+        "detail": 4,
+        "elapsed_ns": 56496,
+        "group": 1352887,
+        "leader_waitable": true,
+        "native_hex": "",
+        "released": true,
+        "scenario": "four-adopted",
+        "unrelated_waitable": true
+      },
+      "same_original_result": true
+    }
+  ],
+  "ordinary_elf_executed": true,
+  "original": {
+    "declarations_sha256": {
+      "child_ids": "0d5cb1268dbd2f82bb2f970f78a244b0734cac9ef40133d72c4119f38201b6a1",
+      "identity": "765916c481508d1ddcd84ada3981c71c1be5309d474782bfefff27be35ce0ef4",
+      "identity_type": "e3a52b89f09955dde29ea1c9d3b04228a3a65c5a0a9e16af6ce62a906c5a79fc",
+      "maximum": "e43c42b75e03615e5543e02969da2d44aad625f46cdeb9c786829d9aa03b4d2e",
+      "parse_identity": "71935352ac8789632bee71d01838d09770094165e2d9acb08e2c62ea44784073",
+      "read_bounded": "e7a1fa66e6ec7f47a377ed9394d77c5c0ab2d677f12fc8d1870185debe5a9723",
+      "reap": "126fdcde4263340ea748f5e2264aec497896bc5497e701b53b792b5ebfa4bf99",
+      "reap_one_complete_scan": "3796501a83d09419d79ae58897c24b25535d4836da6dec1a8cf8467a1a4e0ad0",
+      "retry_malformed_proc_numbers": "140a747edbef1d4e6c6e342e00fb0b2bb08c1389b32318773e55aa854c8b545e",
+      "vanished_after_pidfd_srch": "c6067c8a64bfd78e3064285a0627c3ca7c7a5559acd05f1eebccf725c443bd60"
+    },
+    "dependency_construction": {
+      "dependency_lock_sha256": "51c5793f7f59dcb958b13034eef839bbbf319e5f37240826db582dff237bf251",
+      "mode": "exact-offline-build",
+      "original_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "dependency_inputs": {
+      "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/original/dependencies/Cargo.lock": "51c5793f7f59dcb958b13034eef839bbbf319e5f37240826db582dff237bf251",
+      "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/original/dependencies/Cargo.toml": "0c2803be68b053e8ea934e04c9b5241b3a7f768dd5d3f7d4dd308f133b322155",
+      "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/original/dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib": "998efba44453cc2a2025732b8a4b18d2968e173a9b7c15124550379a8e93ea4e",
+      "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/original/dependency-target/debug/deps/libbitflags-53ed63b37ca42593.rlib": "cee7f88993f742632e258fd2e6afb084fcfa299820e802aa22e54d5d4726c73f",
+      "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/original/dependency-target/debug/deps/liblinux_raw_sys-673a2defe50a9e9d.rlib": "de872dd09dceead26c9d919c8e60af48786b1dc76fb39e9b5ad3b0428eecc8ab",
+      "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/original/dependency-target/debug/deps/librustix-c3d791e3c9883e24.rlib": "4d710c8fa3195983455fd2a3172fc273f58ce9765ebf144b8a1b7ba25bba4eb1",
+      "/home/qq/trnm-hia-continuation-386149/worker-dev-v1/tests-v2/qualification/original/dependency-target/debug/deps/libtrnm_worker_install_oracle_deps-bc7cbeac58d81baf.rlib": "b7a87b6c37cb11861cf0710f9c4b68f9789e523338fc55bf64d02c5dd0fab41e"
+    },
+    "driver_sha256": "ea64f054b5f8c77ae887bc12fd63cea2abfe88a46bd3075d3211c2c1f4f7a590",
+    "embedded_native_sha256": "504dc756947c2d8f282864dd4bd9213dba6aa5fdb7d94f2a1d05462582d57045",
+    "executable_sha256": "b1e09a0833c5d2a966528d8f8d2b966f8b185096559b9279d12a87339949ccb2",
+    "host_supplies_only_group_and_deadline": true,
+    "original_operation_body_unchanged": true,
+    "original_source_sha256": "c22179eee51a6d0bc5fd980c45eba7c02d554d2a8ff41ee51868c7bf69629040",
+    "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)"
+  },
+  "original_bodies_unchanged": true,
+  "production_activation": false,
+  "protocol": [
+    {
+      "exit_code": 0,
+      "name": "eof",
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 64,
+      "name": "arguments",
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 64,
+      "name": "short",
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 64,
+      "name": "bad-command",
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 64,
+      "name": "zero-group",
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 64,
+      "name": "wide-group",
+      "stdout_bytes": 0
+    },
+    {
+      "exit_code": 0,
+      "name": "missing",
+      "stdout_bytes": 128
+    },
+    {
+      "exit_code": 64,
+      "name": "retained-prefix",
+      "stdout_bytes": 128
+    },
+    {
+      "exit_code": 0,
+      "name": "repeated",
+      "stdout_bytes": 2048
+    }
+  ],
+  "protocol_count": 9,
+  "runtime_host_language": false,
+  "schema": "trnm.worker-descendant-reap-qualification.v1",
+  "source_inputs": {
+    "hia/components.json": "a30197495d5bfa8d2c003f8a5dff3db4aec07ca3642a85c1c9865fecd9de454c",
+    "hia/platform/bench/main_build.py": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3",
+    "hia/platform/build.py": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
+    "hia/platform/worker_child_snapshot/abi.json": "af96e0309466d5b83c98f6f2e37c320269b9da1cfa245b828a5b555c9a78a2d7",
+    "hia/platform/worker_child_snapshot/adapter_linux_x64.S": "06324e992085c7f7918aaeb9e88a635326bba2885b35a8546fdba2269753b12e",
+    "hia/platform/worker_child_snapshot/authoring/generate_emitter.py": "a24b6f12b6a5171de74c103490a5e73c17215bf88e7a3dae67618a14a35fe53a",
+    "hia/platform/worker_child_snapshot/build.py": "027de1021f252b2462856263f09f6e6328082ece15eab0e0a548cc945c785d72",
+    "hia/platform/worker_child_snapshot/contract.py": "61e9845af7f40e3de219af6c8c76507a9ccacadb64fe33aafd75fd09dfd99c2d",
+    "hia/platform/worker_child_snapshot/emitter.hepta": "f0c2ea45aabd83b15b1b6b99b622e36b6a768d6c93d85cb55555b12fc18177b2",
+    "hia/platform/worker_child_snapshot/task_name.hepta": "9a8508931375b868808c65a8f4d0dbaafab6f4beec2a72e9b254c4457d7bf814",
+    "hia/platform/worker_descendant_reap/README.md": "ec98f2b70809b63085eecb7eafe62598137607a2dfb426771a5897cd1b4bed0a",
+    "hia/platform/worker_descendant_reap/abi.json": "5fb3722e071aaa061483a6fc8191f50bc2d2eac4f1c7b6813df785e72fe8c1d3",
+    "hia/platform/worker_descendant_reap/adapter_linux_x64.S": "3d0dc9d525aa105780541928ec0dbd1d6a60ee35b688a6eb5048080d1f708f8f",
+    "hia/platform/worker_descendant_reap/authoring/generate_emitter.py": "26a957d1b7fe7fc647800b2908f460aee928c7864ed1f45732dfd4603e8fe61b",
+    "hia/platform/worker_descendant_reap/build.py": "3f76a0f82fca40758921048df197c35f96b7a54c84be3746c434813e03dd75f1",
+    "hia/platform/worker_descendant_reap/contract.py": "03d4ac6ef36844985ed639dc9cfb8e13ca6e06a824d69d22461f1c071b5aa2aa",
+    "hia/platform/worker_descendant_reap/emitter.hepta": "ef63461d8159c93c21aad27408ab8ca6c2fe656a67fa18b37dd3f637fe35e9d4",
+    "hia/platform/worker_descendant_reap/original.py": "18e2fa9378639431d8cce1dc3be7ed4b7b00fd7620bc92a7bfa281ecf73e3b43",
+    "hia/platform/worker_descendant_reap/qualify.py": "20a0bf5b4e68b7ec2e041d4f1d278c01689b108554ca153eafe59ca9a9e409da",
+    "hia/platform/worker_descendant_reap/rust_reference.rs": "768b40b199ae16c463d2fa618d3cad72564d235ce5662831a54a03594bef312c",
+    "hia/platform/worker_proc_identity/abi.json": "d802d2531c8cf74e0b38b10b96ff58be7e78a6c653bde1a5b6f7cc20cf1111de",
+    "hia/platform/worker_proc_identity/adapter_linux_x64.S": "84e89c8db7fd6d70dd206ea3e82fcca5cab39c470a4ed86714bcdf4554d3217e",
+    "hia/platform/worker_proc_identity/authoring/generate_emitter.py": "1fb765c4b0e21493ae0df891f5d7c51535a61518435fb21a125a1a2abc410cc8",
+    "hia/platform/worker_proc_identity/build.py": "8d065ac837542237563b2054bdc6aa6eb20338466c41c44fef7198d3c065f1d9",
+    "hia/platform/worker_proc_identity/emitter.hepta": "a44583992b7dd2a7787ca2e0599d7f5e1f7f5e6c9d671c7e9d13bf4aebfb9eb9",
+    "hia/platform/worker_subreaper_install/original.py": "4e3b2d8772f838e192a2cb27a75189ac53bf7e898132fa14ee1b508ab5e8cf79",
+    "hia/qualification/compiler-binding.json": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+    "hia/src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+    "hia/src/worker_agent/audit_metadata_normalize.hepta": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9",
+    "hia/src/worker_agent/proc_children.hepta": "012f78d32ffb208fde406f470386164661a1b12682a304185dc24148c35424e3",
+    "hia/src/worker_agent/proc_identity.hepta": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+    "hia/tests/native_support.py": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+    "hia/tests/test_worker_descendant_reap.py": "50e7a66301837bf9c82a3dd513be1c53a94afd4ef470430d5b0faa68b24caabc",
+    "hia/tests/test_worker_proc_identity.py": "5456f24e78e10c5ad2cb7de2d7ea5073fd0ac77bff52d70c165cb71683c1a9a0",
+    "hia/toolchain.lock.json": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+    "hia/tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
+    "rust-toolchain.toml": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+    "trillionnium/Cargo.lock": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs": "c22179eee51a6d0bc5fd980c45eba7c02d554d2a8ff41ee51868c7bf69629040"
+  },
+  "status": "PASS",
+  "whole_worker_native": false
+}

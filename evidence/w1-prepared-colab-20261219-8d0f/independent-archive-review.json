@@ -1,0 +1,102 @@
+{
+  "schema": "trnm-root-w1-prepared-archive-review-v1",
+  "pass": true,
+  "original_archive": {
+    "bytes": 2334588,
+    "sha256": "6e5c684025dd1b9d06788cb52691963e7280e3a8b817b0dacab6fc31b9431591"
+  },
+  "outer_member_count": 13,
+  "inner_member_count": 40,
+  "all_original_manifests_verified": true,
+  "source_files_before_after": 2915,
+  "cargo_dependency_graph": {
+    "workspace_members": 29,
+    "packages": 186,
+    "resolve_nodes": 186
+  },
+  "actual_binary_sha256": "95ce6afb23777d345755451a9f94649355f24193533a45ea528df8c67803cf3f",
+  "actual_elf_machine": 62,
+  "native_command": {
+    "argv": [
+      "/tmp/trnm-w1-prepared-cpu-v1-07qmmgus/w1-prepared-path-audit-v1-linux-x86_64",
+      "--fixed-valid-paths-v1"
+    ],
+    "cwd": "/tmp/trnm-w1-prepared-cpu-v1-07qmmgus",
+    "label": "native-observation",
+    "pid": 974,
+    "returncode": 0,
+    "started_unix": 1797670752.0772426,
+    "stderr": "00-native-observation.stderr",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "00-native-observation.stdout",
+    "stdout_sha256": "fecfd93acabd87b21f8e28ab8849a363d3fd3449775e976a1b1fa6af527983c4",
+    "wall_seconds": 0.41601084999996374
+  },
+  "native_result_elapsed_seconds": 1.1566496789999974,
+  "logical_cpus": 2,
+  "calling_thread_cpu_only": true,
+  "independent_sample_review_sha256": "fb0468eaad3d098e1586deff44d1a0909f442d9a1dc25a3c8da417a265fd6b08",
+  "lifecycle_statistics": {
+    "generic": {
+      "cohort_count": 4,
+      "calls_per_cohort": 8,
+      "per_proof_lifecycle_ms": [
+        3.697253375,
+        3.734378875,
+        3.643127125,
+        3.577777125
+      ],
+      "min_ms": 3.577777125,
+      "median_ms": 3.67019025,
+      "max_ms": 3.734378875
+    },
+    "prepared": {
+      "cohort_count": 4,
+      "calls_per_cohort": 8,
+      "per_proof_lifecycle_ms": [
+        1.6182065,
+        1.670793875,
+        1.482879375,
+        1.467685875
+      ],
+      "min_ms": 1.467685875,
+      "median_ms": 1.5505429375,
+      "max_ms": 1.670793875,
+      "matched_cohort_generic_to_arm_ratios": [
+        2.2847846520206168,
+        2.2350925095413103,
+        2.456792633588285,
+        2.4376995009235203
+      ],
+      "median_matched_cohort_ratio": 2.3612420764720685
+    },
+    "legal_full_limb": {
+      "cohort_count": 4,
+      "calls_per_cohort": 8,
+      "per_proof_lifecycle_ms": [
+        1.4984165,
+        1.504108125,
+        1.438154125,
+        1.374404875
+      ],
+      "min_ms": 1.374404875,
+      "median_ms": 1.4682853125,
+      "max_ms": 1.504108125,
+      "matched_cohort_generic_to_arm_ratios": [
+        2.467440377892262,
+        2.48278618599976,
+        2.533196589760503,
+        2.603146416371668
+      ],
+      "median_matched_cohort_ratio": 2.507991387880131
+    }
+  },
+  "producer_lifecycle_exclusions": [
+    "shared material/input generation and task identity",
+    "header construction and common challenge",
+    "verification and verified-result disposal",
+    "audit serialization and process startup"
+  ],
+  "native_rerun_by_root": false,
+  "hardness_or_production_qualified": false
+}

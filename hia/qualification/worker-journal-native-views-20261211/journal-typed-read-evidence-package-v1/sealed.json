@@ -1,0 +1,51 @@
+{
+  "all_included_regular_bytes_independently_read_back": true,
+  "archive": "/home/qq/trnm-chain-c70609a5/journal-typed-read-evidence-package-v1/worker-journal-typed-read-source-and-evidence-v1.tar.xz",
+  "archive_members": 10824,
+  "archive_readback": {
+    "bytes": 518,
+    "sha256": "fb6c49a8817a498e8005342bbef27c5ce813fcf0db6ea0f93c45eb1c9bda3638"
+  },
+  "bytes": 61016156,
+  "declared_dependency_files": 126,
+  "every_required_retained_file_present": true,
+  "handoff": {
+    "bytes": 5159,
+    "sha256": "079b2e8b6296e9b6c10f7c90a789ffddc4e51641d130727720be5f21c71afa1c"
+  },
+  "hardlinks_verified": 13,
+  "historical_held_gates_changed": false,
+  "host_native_build_and_smoke_preserved": true,
+  "host_readback": {
+    "bytes": 726,
+    "sha256": "bb9b29b89fe6bf2fe43abbab9da3448227a873d5ecd8984171801d71bb198d0e"
+  },
+  "integration_roster": {
+    "bytes": 4558,
+    "sha256": "655efd6d11bba3a11045964a9014d27e886b2e3835eb91757e20998340018ad6"
+  },
+  "native_owner_executed_by_archival_readback": false,
+  "new_owner_files": 19,
+  "nonrequired_fixture_omissions": [],
+  "parts": [
+    {
+      "bytes": 61016156,
+      "name": "worker-journal-typed-read-source-and-evidence-v1.tar.xz.part001",
+      "sha256": "80b780a006fb917e719b26c5b6d3b74f6a900669bc1196c8eb9bec4737b6d5c2"
+    }
+  ],
+  "production_activation": false,
+  "required_retained_files": 9596,
+  "same_owner_and_constructor_between_host_and_ubuntu": true,
+  "schema": "trnm.worker-journal-typed-read.complete-evidence.v1",
+  "seconds": 34.417867036070675,
+  "sha256": "80b780a006fb917e719b26c5b6d3b74f6a900669bc1196c8eb9bec4737b6d5c2",
+  "source_transfer_and_authoring_receipts_preserved": true,
+  "source_union": 145,
+  "status": "PASS",
+  "ubuntu_readback": {
+    "bytes": 730,
+    "sha256": "f8a2a4a3858237b33791083185298bf09c96634ebc6cee3eceb387fe6336cb98"
+  },
+  "whole_worker_native": false
+}

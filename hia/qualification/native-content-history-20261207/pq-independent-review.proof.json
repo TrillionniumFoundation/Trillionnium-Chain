@@ -1,0 +1,3946 @@
+{
+  "artifact_sha256": "3c221162ae0a0c7b2982f7d29f7215090da7aeaacd2717ee289f78e47fbc8436",
+  "attempts": 479,
+  "batches": 69,
+  "cases": [
+    {
+      "attempts": 1,
+      "input_bytes": 23338,
+      "input_sha256": "fbefcf10de5227027916d7db61270839e8fde8c951795dbdd4c58a8e1c38edd5",
+      "name": "case-000-padding-2-0",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "425e820954ff7b2a1e149b8b7dbabb52e55b0d0b945efd41733fab8b881e4536",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "425e820954ff7b2a1e149b8b7dbabb52e55b0d0b945efd41733fab8b881e4536",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23339,
+      "input_sha256": "5322fc8350e0e8845e33e197f5b9878745645b73add563f8de550a70a47d97ae",
+      "name": "case-001-padding-2-1",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "bb95ee4a49b940d897a58604b1a24ea8e137201ad16a52676a96fabe7b2b750b",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "bb95ee4a49b940d897a58604b1a24ea8e137201ad16a52676a96fabe7b2b750b",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23396,
+      "input_sha256": "61e5ff368a25eb515cab77a2605eba9b88027eb42eb14506a1966d6c62c8e0de",
+      "name": "case-002-padding-2-58",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "5da0e7149e95db602956885f6c8cb1599ed014d0f1509d68394c41f9c8fa8630",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "5da0e7149e95db602956885f6c8cb1599ed014d0f1509d68394c41f9c8fa8630",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23397,
+      "input_sha256": "dd3a07dbca95eac7b42d0ea90aae41be6eda4ecf9018b350b14d9f59084d0e99",
+      "name": "case-003-padding-2-59",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "56a6a0aa0fc146dee9442d9f208d08bcbdf4a64f4cbbaab147995fb0205eaa9e",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "56a6a0aa0fc146dee9442d9f208d08bcbdf4a64f4cbbaab147995fb0205eaa9e",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23398,
+      "input_sha256": "68c518635e4e51a913c25bd93c7ac87f3ddf95cbf519afd55b98b72773bc255d",
+      "name": "case-004-padding-2-60",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "5646a6bdb7b9aba28b9468c09aa4af3dca1b73389ed6c84d41704abf7e2924c9",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "5646a6bdb7b9aba28b9468c09aa4af3dca1b73389ed6c84d41704abf7e2924c9",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23412,
+      "input_sha256": "38cee1bea0f96d6ca3b5763169eea790b898101607862e6a0f6d206498e797d3",
+      "name": "case-005-padding-2-74",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "fd17c22a383b3b10b887cfea509cf71ab30f5eea40d861622e7844cebb474468",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "fd17c22a383b3b10b887cfea509cf71ab30f5eea40d861622e7844cebb474468",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23413,
+      "input_sha256": "89dbb302d756661e76cf0da86003f94f0e8c23c403d4f476a34a8013ae72ee45",
+      "name": "case-006-padding-2-75",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "e376c8255d3be79d9135a6a307fc6fc9ff1463e0dc3c9054ee0c23ae48d77254",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "e376c8255d3be79d9135a6a307fc6fc9ff1463e0dc3c9054ee0c23ae48d77254",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23414,
+      "input_sha256": "1aeb72a930888fbdff08c11f504daec7ced7a1337444adbbe7dfdb8d1ff32876",
+      "name": "case-007-padding-2-76",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "7df9da42e8621d47759dc519b14795ba2641c9c4bd312d00b4685f59f0e48071",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "7df9da42e8621d47759dc519b14795ba2641c9c4bd312d00b4685f59f0e48071",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23465,
+      "input_sha256": "f5187bb95989d3e0eebf9bc34e904970a4571af36469b3ea5796e485b95b7f09",
+      "name": "case-008-padding-2-127",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "17748a9eb1826b60abb1e6d8a0dc3bc9e1a1bc4903718e7dbc4ea2f65f5ca304",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "17748a9eb1826b60abb1e6d8a0dc3bc9e1a1bc4903718e7dbc4ea2f65f5ca304",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23466,
+      "input_sha256": "21313b1c60d2d92ff3efc56b9af3c5bb247f5b38d8854e94511d111f9744e814",
+      "name": "case-009-padding-2-128",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "29d40e531a88f7a76e2720ff0c84047189f3a5323923a81111b036fb4a70eaac",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "29d40e531a88f7a76e2720ff0c84047189f3a5323923a81111b036fb4a70eaac",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23467,
+      "input_sha256": "7a684eb406ca26fb5e1ca5759ccd83c586ee78ad5a0a15ff3be50eddd8b9a165",
+      "name": "case-010-padding-2-129",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "ebfbc9df6adcab2eed1c40019083352853fcdb1d308f22f29a7ac6e0fcfab9ae",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "ebfbc9df6adcab2eed1c40019083352853fcdb1d308f22f29a7ac6e0fcfab9ae",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23524,
+      "input_sha256": "d3ea0ffc69c5dabdbc1d284f9e2814373ca0ba883513afc5e28b367e8b9ad318",
+      "name": "case-011-padding-2-186",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "a2e54fbbdc651f40fcd8b8a6c2c155d57846df5256fc5a3722249149fbaa43bf",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "a2e54fbbdc651f40fcd8b8a6c2c155d57846df5256fc5a3722249149fbaa43bf",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23525,
+      "input_sha256": "f1e4dc36035612c2f7b3a5f12cd9c4b5254a4af068f1f6faa0f6748a6c7806d2",
+      "name": "case-012-padding-2-187",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "8d77bd98048fbb17155a51b1d43d5bdc54a558bd3d97f6a9e06aa0e5868b2546",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "8d77bd98048fbb17155a51b1d43d5bdc54a558bd3d97f6a9e06aa0e5868b2546",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23526,
+      "input_sha256": "f307e5725d9e8a46cebb1547b1b02040d787b9557c06a0033031d97b861152a6",
+      "name": "case-013-padding-2-188",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "9d1f47908671bdf546fd1595e705f999e107717b1d9caf92b698afc475216988",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "9d1f47908671bdf546fd1595e705f999e107717b1d9caf92b698afc475216988",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31529,
+      "input_sha256": "9ba9ded956d4d4860e5881f7ac78689946a3de9d0bb0aa8b677e4c0ae89faa85",
+      "name": "case-014-padding-2-8191",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "838aca963c6629a43bbed2b66ca4598655e68793134a18fdc99e92f356d667c6",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "838aca963c6629a43bbed2b66ca4598655e68793134a18fdc99e92f356d667c6",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31530,
+      "input_sha256": "efc69cca6bccc413438560786c136720acfb94090f5f71a92c67c79606f76e4f",
+      "name": "case-015-padding-2-8192",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "b4afa7385dfc0c9d6c7dc1e4a9ed63a3af46ff56b6fefa81130595f252465cdc",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "b4afa7385dfc0c9d6c7dc1e4a9ed63a3af46ff56b6fefa81130595f252465cdc",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31531,
+      "input_sha256": "839665802807c3d63e729e78d4205da1c67dc4e9277d3bcf3b460636ad66e6cc",
+      "name": "case-016-padding-2-8193",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "7610c3f6807bec266e9e0a550248d43db45a6b6dbb0df94a046b4c7c753dcdb6",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "7610c3f6807bec266e9e0a550248d43db45a6b6dbb0df94a046b4c7c753dcdb6",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31132,
+      "input_sha256": "58dc0669a821b99c6999e39b37f0048a973a0b23a0bab0f7d1eff12fdc8454d3",
+      "name": "case-017-padding-3-0",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "bd6f03d543b9a162705256b6b7b6d5d7de74348c7ceed45c3a81943e5a0dc721",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "bd6f03d543b9a162705256b6b7b6d5d7de74348c7ceed45c3a81943e5a0dc721",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31133,
+      "input_sha256": "320c4ac34542a821c506058d522cbd9ebc26b1cd76ca5d5d58e9c2043d0436fe",
+      "name": "case-018-padding-3-1",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "b5e354dba66d75b8c149b7fd20f5bab35ff510d0977a9ba0503af755c70f8511",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "b5e354dba66d75b8c149b7fd20f5bab35ff510d0977a9ba0503af755c70f8511",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31190,
+      "input_sha256": "75ee79a2f23aabebad100c09a0f42e5c5b8e98d23f06b60a1c6631cfe54216bc",
+      "name": "case-019-padding-3-58",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "ee39b462dc762dad39f587a3580ca13cc6dd13786deb48028b95f93aa1f7c900",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "ee39b462dc762dad39f587a3580ca13cc6dd13786deb48028b95f93aa1f7c900",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31191,
+      "input_sha256": "8721b664d6328a97149576dc08a50d7684e80b5dc2b38df6e8adba62eddfaf67",
+      "name": "case-020-padding-3-59",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "29e2df8338ef6513e77ffa1dff540812472ca03477d69813e2b1358cc789545f",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "29e2df8338ef6513e77ffa1dff540812472ca03477d69813e2b1358cc789545f",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31192,
+      "input_sha256": "bdaf618a7426f79b87d4ac9e42daf0464d9406a4d74b67c4edb7680f6ed79718",
+      "name": "case-021-padding-3-60",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "ddfc97c6a92b5364ec3dabf448a180cddd1e19a64b57f6576844df52f4060637",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "ddfc97c6a92b5364ec3dabf448a180cddd1e19a64b57f6576844df52f4060637",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31206,
+      "input_sha256": "36ac63007b27f66edbe1e50e1f5855234589589662ea3f9f9a8ca9d79e3e3b2e",
+      "name": "case-022-padding-3-74",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "c74f7bf498fd53df456c85183f453dd7f8693fc55a1e51b5791d58dbbb37ee29",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "c74f7bf498fd53df456c85183f453dd7f8693fc55a1e51b5791d58dbbb37ee29",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31207,
+      "input_sha256": "c06d53893335e10d03b854b10903662b41be7145e92e5524c5769566bd056fc1",
+      "name": "case-023-padding-3-75",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "f9ed5553a6fcecda5fdfb77bb0ee6e81c2a34bb4c74cf082e08a56b20137d714",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "f9ed5553a6fcecda5fdfb77bb0ee6e81c2a34bb4c74cf082e08a56b20137d714",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31208,
+      "input_sha256": "849929ae353a71b5395d06290126b75e1eb7c0e32e5c1403ed037072a0a7b939",
+      "name": "case-024-padding-3-76",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "c42ee402d709bdbb35fd4ae45c94d2446d88e8854ae00e3b20e6ec23c6169c4f",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "c42ee402d709bdbb35fd4ae45c94d2446d88e8854ae00e3b20e6ec23c6169c4f",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31259,
+      "input_sha256": "1e533a81a663194d8dd39421ef7a46be133faa006abc90ca7f6258477cd39620",
+      "name": "case-025-padding-3-127",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "af6666234b6505884da6ce0a7ed3303d518cdabebb495044e11af525c0513d58",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "af6666234b6505884da6ce0a7ed3303d518cdabebb495044e11af525c0513d58",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31260,
+      "input_sha256": "fb4dd247d753c6e32de5d56dc7db8f8a0861b58da6a28ec3a96ada7adf8a4e55",
+      "name": "case-026-padding-3-128",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "a1ed5b1ecf29c1a8c373512d799d10bf5988241266c41d68cb870b3e58cbd7ef",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "a1ed5b1ecf29c1a8c373512d799d10bf5988241266c41d68cb870b3e58cbd7ef",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31261,
+      "input_sha256": "ebae5f128ff3701b8459be943c3bca066a5e6997e9ca7a7928bcea549ec7f025",
+      "name": "case-027-padding-3-129",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "dd3dd39223a96d173debe7d299b4b93defeca71a246c518111dec407c8d94037",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "dd3dd39223a96d173debe7d299b4b93defeca71a246c518111dec407c8d94037",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31318,
+      "input_sha256": "73682dfc5223e555fb44bcb5131536efa8477a98a07ff5d980fdc39e879b4286",
+      "name": "case-028-padding-3-186",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "bea11471471e4fafe0ac7a9b19f0343726f377dd25290d310907cf93679665da",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "bea11471471e4fafe0ac7a9b19f0343726f377dd25290d310907cf93679665da",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31319,
+      "input_sha256": "f6170d56549b094e3d29a4eec4a6249f4abbd558f0c92e49ed3b755ddb70b573",
+      "name": "case-029-padding-3-187",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "28482e9f8b3fb89396b880cace24788cdc7b7018a2808501385c54fb0d846036",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "28482e9f8b3fb89396b880cace24788cdc7b7018a2808501385c54fb0d846036",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31320,
+      "input_sha256": "2f746a66e7885c7bea6e09feb35f96706f163deb0c56306d33161be0b1de2e26",
+      "name": "case-030-padding-3-188",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "940a483f8708e71c4b3c346f579bd6836e1066e03b35af1442dda34f6e712012",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "940a483f8708e71c4b3c346f579bd6836e1066e03b35af1442dda34f6e712012",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 39323,
+      "input_sha256": "c71d94aaa225eb1188df23125063bfd95eed60115e1b50bd1c9f0f5dfff62b07",
+      "name": "case-031-padding-3-8191",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "4874a7be6b2d94c82b3b96a02b86e7f1afe8fd4e708547cd072a2c4fd4ad92b6",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "4874a7be6b2d94c82b3b96a02b86e7f1afe8fd4e708547cd072a2c4fd4ad92b6",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 39324,
+      "input_sha256": "cbde7c290cdc8cbf3835bed1ec2bdfb6e2a180d93c27b5e1e2f5cbd01d9b1329",
+      "name": "case-032-padding-3-8192",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "3c94440f1773f87eecf7aa15b4b5179ca8406d46fb7b4086bbbb7c8d1f23d303",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "3c94440f1773f87eecf7aa15b4b5179ca8406d46fb7b4086bbbb7c8d1f23d303",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 39325,
+      "input_sha256": "280428ced8b986001e16058f86f88a899b774c03bfcfc59a14955eb741198644",
+      "name": "case-033-padding-3-8193",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "d2aa3106d697095546af0c4e5b56f4e8e5233d03814d78e0a5ec57878bc1c2e5",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "d2aa3106d697095546af0c4e5b56f4e8e5233d03814d78e0a5ec57878bc1c2e5",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 2,
+      "input_bytes": 40730,
+      "input_sha256": "5008b0bd5d65b050fc0122e9fd595126028b1852c602da17fa92dde3130f7c81",
+      "name": "case-034-new-generations-2",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "2f70c585929c2083cc42953f46ba9867be4d3b988c400a27412c95449ea02542",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "2f70c585929c2083cc42953f46ba9867be4d3b988c400a27412c95449ea02542",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23397,
+      "input_sha256": "0dca0621a81d58dfdc749288647b600ebb22b26c947a15d5ccb5e1f4ebe55217",
+      "name": "case-035-pin-order-2-0",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "56a6a0aa0fc146dee9442d9f208d08bcbdf4a64f4cbbaab147995fb0205eaa9e",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "56a6a0aa0fc146dee9442d9f208d08bcbdf4a64f4cbbaab147995fb0205eaa9e",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 23397,
+      "input_sha256": "6f9834750175b220c77333a6002f8aa90186894f9f0ae5cc4e12d45a5241fd0d",
+      "name": "case-036-pin-order-2-1",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "56a6a0aa0fc146dee9442d9f208d08bcbdf4a64f4cbbaab147995fb0205eaa9e",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "56a6a0aa0fc146dee9442d9f208d08bcbdf4a64f4cbbaab147995fb0205eaa9e",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 10,
+      "input_bytes": 179396,
+      "input_sha256": "77fbf52d84a346d6db30c43d4a2793b089cf79a64c2622582400274911f4ab8f",
+      "name": "case-037-mixed-sticky-2-3-9223372036854775808",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "d3e6ad934a94fed2b495a42732ff61c495b267b746f7814d9f9b01a9b2765188",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "d3e6ad934a94fed2b495a42732ff61c495b267b746f7814d9f9b01a9b2765188",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 10,
+      "input_bytes": 179396,
+      "input_sha256": "b5aa388ee3b01eb5e96176cdb2f9a1b77e30ca5f97c7502c1949d00cb544bc34",
+      "name": "case-038-mixed-sticky-2-99-181",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "9c367406f3741bf7c7fd59ce3da0fbc3e81086e12aea28a08f76388c05b433a3",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "9c367406f3741bf7c7fd59ce3da0fbc3e81086e12aea28a08f76388c05b433a3",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 10,
+      "input_bytes": 179396,
+      "input_sha256": "042fdd9e3fca448608693a68ec3ce27a95520f5dea5dbe65d6e2e7c44af4ff6c",
+      "name": "case-039-mixed-sticky-2-99-180",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "e041318cf396cb34b6d67eb350850cddbbb8be3362557699c443195e6eb43fcf",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "e041318cf396cb34b6d67eb350850cddbbb8be3362557699c443195e6eb43fcf",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 10,
+      "input_bytes": 179396,
+      "input_sha256": "ccf79349c984b34a3758f0b9a6e91cb7af42fc060a0c66781a3f8e9211ad1d11",
+      "name": "case-040-mixed-sticky-2-4-240",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "d0e83ec062822de6ffa8c4c90bc6ba69b6e1c39742dff32a006155bf3e674436",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "d0e83ec062822de6ffa8c4c90bc6ba69b6e1c39742dff32a006155bf3e674436",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 28,
+      "input_bytes": 491402,
+      "input_sha256": "08d6f9821f711725f7bc9c166889dfd7cd05e57ff5d81bb3c1db31ee4ee48dcc",
+      "name": "case-041-three-signer-budget-2",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "edbc83ea05dcce3d2314ddc224829f8c6facacf468b5e61633494ea3398bc596",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "edbc83ea05dcce3d2314ddc224829f8c6facacf468b5e61633494ea3398bc596",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "input_bytes": 4104,
+      "input_sha256": "63bc53a6d9f0a745763c07dc0c75f96eb3bba3694f588b61e47ab3f346f4fe6a",
+      "name": "case-042-constructor-order-2-0",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "1475fefb0b1555380a0a5a9302c6690883b7fef550ed403113e667d3ec77c08a",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "1475fefb0b1555380a0a5a9302c6690883b7fef550ed403113e667d3ec77c08a",
+      "pass": true,
+      "statuses": [
+        [
+          2,
+          12
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "input_bytes": 4104,
+      "input_sha256": "5cd8645fd286d8594461b7386329d4213cb2eedbeffac7d26aaa8855524690d4",
+      "name": "case-043-constructor-order-2-1",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "pass": true,
+      "statuses": [
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "input_bytes": 4104,
+      "input_sha256": "91b7a509df79215e14953707ef6adf69927a45e96cd5312099e67c5a598ad865",
+      "name": "case-044-constructor-order-2-2",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "pass": true,
+      "statuses": [
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "input_bytes": 4104,
+      "input_sha256": "093810ef64864622f314c1aa1c6ac52aa4bebb3e8ff77bcac9f4db093d8b0ddc",
+      "name": "case-045-constructor-order-2-3",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "pass": true,
+      "statuses": [
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 2,
+      "input_bytes": 54398,
+      "input_sha256": "75b943993b553c919cec69232fe48c30671ad3de8d18640711a2dbf9fc8e2ab8",
+      "name": "case-046-new-generations-3",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "33b415863a0b93c80bf0923f71f5e0bc2df292da44519db7c0d4078850e7ea88",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "33b415863a0b93c80bf0923f71f5e0bc2df292da44519db7c0d4078850e7ea88",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31191,
+      "input_sha256": "7357f07af2999f4c02d5a192f6ad44f6ad27b046bd07a516994bfa1a2f5f58cf",
+      "name": "case-047-pin-order-3-0",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "29e2df8338ef6513e77ffa1dff540812472ca03477d69813e2b1358cc789545f",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "29e2df8338ef6513e77ffa1dff540812472ca03477d69813e2b1358cc789545f",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 31191,
+      "input_sha256": "9e7f5a0043d13b9305a71d1aef47c6af0e670c7688bad7199e7d00f5276b83ed",
+      "name": "case-048-pin-order-3-1",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "29e2df8338ef6513e77ffa1dff540812472ca03477d69813e2b1358cc789545f",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "29e2df8338ef6513e77ffa1dff540812472ca03477d69813e2b1358cc789545f",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "attempts": 10,
+      "input_bytes": 240056,
+      "input_sha256": "6be065825611aec8e6f7dafdc311b4ab4bcfd3f636d518279f3f52ebe5722204",
+      "name": "case-049-mixed-sticky-3-3-9223372036854775808",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "dc1eb09092fc583efa32a50215b25de281bdefb9192ae7e7449eb34ed15146ca",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "dc1eb09092fc583efa32a50215b25de281bdefb9192ae7e7449eb34ed15146ca",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 10,
+      "input_bytes": 240056,
+      "input_sha256": "7ccc2bbb08d5fb09467dcc9535af60ea0a42133f2264221c24583e89e47cc6b7",
+      "name": "case-050-mixed-sticky-3-99-181",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "7b4bfefccb10b8a59880aec843eec702946e9e21c001b052e6c8625d143a802f",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "7b4bfefccb10b8a59880aec843eec702946e9e21c001b052e6c8625d143a802f",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 10,
+      "input_bytes": 240056,
+      "input_sha256": "f09ebb29c1e484946d4b4981c31dd463de3febb4b94a7c4ba9e9b17e83a8212c",
+      "name": "case-051-mixed-sticky-3-99-180",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "87ea2150da122edadef8c43b023ec9d099661841349f6cce7f930aefc3ec16be",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "87ea2150da122edadef8c43b023ec9d099661841349f6cce7f930aefc3ec16be",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 10,
+      "input_bytes": 240056,
+      "input_sha256": "15828f3f013c0848f818e5e6e9524e1d5b2e42af83140c61ecd231958353dcc6",
+      "name": "case-052-mixed-sticky-3-4-240",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "cc8daf8ee1390cbf4438ef6806fb6e42328c7a68ce95579c193c52318bba91df",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "cc8daf8ee1390cbf4438ef6806fb6e42328c7a68ce95579c193c52318bba91df",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 28,
+      "input_bytes": 657794,
+      "input_sha256": "e28f6357e7184a0da4756446aff9b8d4c32b33d031f71039c70c4b7b1506ac10",
+      "name": "case-053-three-signer-budget-3",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "4ab56bcb30becfed8178115e553bfb3abd08c354ee8b509468fab0cb571f54d5",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "4ab56bcb30becfed8178115e553bfb3abd08c354ee8b509468fab0cb571f54d5",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "input_bytes": 5384,
+      "input_sha256": "6239d7c965254fc4e24fc65db64e7d511d5077d61a31b01ffd7f8d44744bf376",
+      "name": "case-054-constructor-order-3-0",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "1475fefb0b1555380a0a5a9302c6690883b7fef550ed403113e667d3ec77c08a",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "1475fefb0b1555380a0a5a9302c6690883b7fef550ed403113e667d3ec77c08a",
+      "pass": true,
+      "statuses": [
+        [
+          2,
+          12
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "input_bytes": 5384,
+      "input_sha256": "42322a51187ffa281f0e16e814b723f9683f60f447ad68ff32d43efe43323e82",
+      "name": "case-055-constructor-order-3-1",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "pass": true,
+      "statuses": [
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "input_bytes": 5384,
+      "input_sha256": "d94bc7ee7165b734d7120b8939a41eab063fe353a6985da7f154dcc7a53523ae",
+      "name": "case-056-constructor-order-3-2",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "pass": true,
+      "statuses": [
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "input_bytes": 5384,
+      "input_sha256": "dd8ea2f2dbec46700c02542da15e247e08e8a0a557926050b3bbc01f9b3d54e8",
+      "name": "case-057-constructor-order-3-3",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "b175cee5cfbc53b37a7afea7e782102286f7010bdb147af5011077bef6b353e6",
+      "pass": true,
+      "statuses": [
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 526054,
+      "input_sha256": "42f01083b1cc44a7d1c6996aba2eeb8285f69d06a933a625f199c0c40c6de8cc",
+      "name": "case-058-cross-mutation-2-0",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "78a0cbfe1305528c5b02a8efb0668b5d1764975b22d920ebad119d555c1019bc",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "78a0cbfe1305528c5b02a8efb0668b5d1764975b22d920ebad119d555c1019bc",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 526054,
+      "input_sha256": "156c17e55cf2e3ce7de6d5ff3c8b82f01ce21030a7d62d105b7e65366aa41aee",
+      "name": "case-059-cross-mutation-2-30",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "5bc90a05b8aed1c8e36c8c5b348280a37df48c495f0ab6886f1b23e0db21afdd",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "5bc90a05b8aed1c8e36c8c5b348280a37df48c495f0ab6886f1b23e0db21afdd",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 526054,
+      "input_sha256": "f03958a12c7e6a7ecfa950f2ff6934c8683e34a43aa0cf2376f0a1ce77c9a3f5",
+      "name": "case-060-cross-mutation-2-60",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "948fd8c8fecda21dc2cd7f6a085451d7034f5122f9b75fdc2211ed2801630d8b",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "948fd8c8fecda21dc2cd7f6a085451d7034f5122f9b75fdc2211ed2801630d8b",
+      "pass": true,
+      "statuses": [
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 526054,
+      "input_sha256": "13488d402b87e56df96040eeb98cf4155f17afd68e74f43f38ac505f43058785",
+      "name": "case-061-cross-mutation-2-90",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "92235c9ddcf1d53d75d10ac29db1722999b7db3098f677f3b12d1f358eebaf6b",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "92235c9ddcf1d53d75d10ac29db1722999b7db3098f677f3b12d1f358eebaf6b",
+      "pass": true,
+      "statuses": [
+        [
+          6,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 526054,
+      "input_sha256": "5a68cb489197be67107b3a65d5212aa43d29d83232a783b98803d141932f485d",
+      "name": "case-062-cross-mutation-2-120",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "93dc7db5ea948bff5144913beedaa09ea6d33b002f02139fafe489c2a6a03d39",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "93dc7db5ea948bff5144913beedaa09ea6d33b002f02139fafe489c2a6a03d39",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 704194,
+      "input_sha256": "f8a958e999a908be89d84163ce938e9c8cf7ce9db331606f02a071ecebd197c6",
+      "name": "case-063-cross-mutation-3-0",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "d9cbb7d35fb72a5a3137858ab9d2387a69aa095c55f2ec37a0a9826df038169c",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "d9cbb7d35fb72a5a3137858ab9d2387a69aa095c55f2ec37a0a9826df038169c",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 704194,
+      "input_sha256": "63517f9045f3ff87006a0fcc638027c70ae7a9272568293b38c9de449d597783",
+      "name": "case-064-cross-mutation-3-30",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "54a412731f8fcecb855314f61ebc53b189a33cfb0ef536057ee9ab33f2e1416f",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "54a412731f8fcecb855314f61ebc53b189a33cfb0ef536057ee9ab33f2e1416f",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 704194,
+      "input_sha256": "205250f84e28b121f0c1ee1685165ba8076afefb9157f0b849c191a31da1ac91",
+      "name": "case-065-cross-mutation-3-60",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "b71c28bfb47b10b974f6b827a83f746373951ac331a2382e2a6674a5df715fe2",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "b71c28bfb47b10b974f6b827a83f746373951ac331a2382e2a6674a5df715fe2",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 704194,
+      "input_sha256": "33daebef1eb355359c9e4e1ce0abbe43d7f5d647ea00d4ffd6a6757c4f9aeca8",
+      "name": "case-066-cross-mutation-3-90",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "31499d37469b2df713de0c585c2888137bd45818286374b6f1f8e8b3387dd714",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "31499d37469b2df713de0c585c2888137bd45818286374b6f1f8e8b3387dd714",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    {
+      "attempts": 30,
+      "input_bytes": 704194,
+      "input_sha256": "116e8192966a16d34b40d05b1ea59ebd88b2b5e136c915e00ac0c5f60aa85f95",
+      "name": "case-067-cross-mutation-3-120",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "3b9870b4bea11eda72ce986a5b1d51a5801cd8460a05e0c9cc01bb253cfa27e5",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "3b9870b4bea11eda72ce986a5b1d51a5801cd8460a05e0c9cc01bb253cfa27e5",
+      "pass": true,
+      "statuses": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          13
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "input_bytes": 2097152,
+      "input_sha256": "75cb3c5894b8fd001aabd1357f99b5e06b1d09e81e77c10a6ee07c5377a58d6e",
+      "name": "case-068-exact-two-mib-positive",
+      "native_returncode": 0,
+      "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_stdout_sha256": "ff924e7e80d4fcb1d6a7ff1117894a0bb80aac0e50101fef6882a7c24ce0b286",
+      "original_returncode": 0,
+      "original_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_stdout_sha256": "ff924e7e80d4fcb1d6a7ff1117894a0bb80aac0e50101fef6882a7c24ce0b286",
+      "pass": true,
+      "statuses": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "failed": [],
+  "fixtures": [
+    {
+      "algorithm": 2,
+      "content_bytes": 0,
+      "kind": 5,
+      "name": "fixture-000",
+      "sha256": "fbefcf10de5227027916d7db61270839e8fde8c951795dbdd4c58a8e1c38edd5",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 1,
+      "kind": 1,
+      "name": "fixture-001",
+      "sha256": "5322fc8350e0e8845e33e197f5b9878745645b73add563f8de550a70a47d97ae",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 58,
+      "kind": 5,
+      "name": "fixture-002",
+      "sha256": "61e5ff368a25eb515cab77a2605eba9b88027eb42eb14506a1966d6c62c8e0de",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 59,
+      "kind": 1,
+      "name": "fixture-003",
+      "sha256": "dd3a07dbca95eac7b42d0ea90aae41be6eda4ecf9018b350b14d9f59084d0e99",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 60,
+      "kind": 5,
+      "name": "fixture-004",
+      "sha256": "68c518635e4e51a913c25bd93c7ac87f3ddf95cbf519afd55b98b72773bc255d",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 74,
+      "kind": 1,
+      "name": "fixture-005",
+      "sha256": "38cee1bea0f96d6ca3b5763169eea790b898101607862e6a0f6d206498e797d3",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 75,
+      "kind": 5,
+      "name": "fixture-006",
+      "sha256": "89dbb302d756661e76cf0da86003f94f0e8c23c403d4f476a34a8013ae72ee45",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 76,
+      "kind": 1,
+      "name": "fixture-007",
+      "sha256": "1aeb72a930888fbdff08c11f504daec7ced7a1337444adbbe7dfdb8d1ff32876",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 127,
+      "kind": 5,
+      "name": "fixture-008",
+      "sha256": "f5187bb95989d3e0eebf9bc34e904970a4571af36469b3ea5796e485b95b7f09",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 128,
+      "kind": 1,
+      "name": "fixture-009",
+      "sha256": "21313b1c60d2d92ff3efc56b9af3c5bb247f5b38d8854e94511d111f9744e814",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 129,
+      "kind": 5,
+      "name": "fixture-010",
+      "sha256": "7a684eb406ca26fb5e1ca5759ccd83c586ee78ad5a0a15ff3be50eddd8b9a165",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 186,
+      "kind": 1,
+      "name": "fixture-011",
+      "sha256": "d3ea0ffc69c5dabdbc1d284f9e2814373ca0ba883513afc5e28b367e8b9ad318",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 187,
+      "kind": 5,
+      "name": "fixture-012",
+      "sha256": "f1e4dc36035612c2f7b3a5f12cd9c4b5254a4af068f1f6faa0f6748a6c7806d2",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 188,
+      "kind": 1,
+      "name": "fixture-013",
+      "sha256": "f307e5725d9e8a46cebb1547b1b02040d787b9557c06a0033031d97b861152a6",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 8191,
+      "kind": 5,
+      "name": "fixture-014",
+      "sha256": "9ba9ded956d4d4860e5881f7ac78689946a3de9d0bb0aa8b677e4c0ae89faa85",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 8192,
+      "kind": 1,
+      "name": "fixture-015",
+      "sha256": "efc69cca6bccc413438560786c136720acfb94090f5f71a92c67c79606f76e4f",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 8193,
+      "kind": 5,
+      "name": "fixture-016",
+      "sha256": "839665802807c3d63e729e78d4205da1c67dc4e9277d3bcf3b460636ad66e6cc",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 0,
+      "kind": 5,
+      "name": "fixture-017",
+      "sha256": "58dc0669a821b99c6999e39b37f0048a973a0b23a0bab0f7d1eff12fdc8454d3",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 1,
+      "kind": 1,
+      "name": "fixture-018",
+      "sha256": "320c4ac34542a821c506058d522cbd9ebc26b1cd76ca5d5d58e9c2043d0436fe",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 58,
+      "kind": 5,
+      "name": "fixture-019",
+      "sha256": "75ee79a2f23aabebad100c09a0f42e5c5b8e98d23f06b60a1c6631cfe54216bc",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 59,
+      "kind": 1,
+      "name": "fixture-020",
+      "sha256": "8721b664d6328a97149576dc08a50d7684e80b5dc2b38df6e8adba62eddfaf67",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 60,
+      "kind": 5,
+      "name": "fixture-021",
+      "sha256": "bdaf618a7426f79b87d4ac9e42daf0464d9406a4d74b67c4edb7680f6ed79718",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 74,
+      "kind": 1,
+      "name": "fixture-022",
+      "sha256": "36ac63007b27f66edbe1e50e1f5855234589589662ea3f9f9a8ca9d79e3e3b2e",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 75,
+      "kind": 5,
+      "name": "fixture-023",
+      "sha256": "c06d53893335e10d03b854b10903662b41be7145e92e5524c5769566bd056fc1",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 76,
+      "kind": 1,
+      "name": "fixture-024",
+      "sha256": "849929ae353a71b5395d06290126b75e1eb7c0e32e5c1403ed037072a0a7b939",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 127,
+      "kind": 5,
+      "name": "fixture-025",
+      "sha256": "1e533a81a663194d8dd39421ef7a46be133faa006abc90ca7f6258477cd39620",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 128,
+      "kind": 1,
+      "name": "fixture-026",
+      "sha256": "fb4dd247d753c6e32de5d56dc7db8f8a0861b58da6a28ec3a96ada7adf8a4e55",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 129,
+      "kind": 5,
+      "name": "fixture-027",
+      "sha256": "ebae5f128ff3701b8459be943c3bca066a5e6997e9ca7a7928bcea549ec7f025",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 186,
+      "kind": 1,
+      "name": "fixture-028",
+      "sha256": "73682dfc5223e555fb44bcb5131536efa8477a98a07ff5d980fdc39e879b4286",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 187,
+      "kind": 5,
+      "name": "fixture-029",
+      "sha256": "f6170d56549b094e3d29a4eec4a6249f4abbd558f0c92e49ed3b755ddb70b573",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 188,
+      "kind": 1,
+      "name": "fixture-030",
+      "sha256": "2f746a66e7885c7bea6e09feb35f96706f163deb0c56306d33161be0b1de2e26",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 8191,
+      "kind": 5,
+      "name": "fixture-031",
+      "sha256": "c71d94aaa225eb1188df23125063bfd95eed60115e1b50bd1c9f0f5dfff62b07",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 8192,
+      "kind": 1,
+      "name": "fixture-032",
+      "sha256": "cbde7c290cdc8cbf3835bed1ec2bdfb6e2a180d93c27b5e1e2f5cbd01d9b1329",
+      "signers": 3
+    },
+    {
+      "algorithm": 3,
+      "content_bytes": 8193,
+      "kind": 5,
+      "name": "fixture-033",
+      "sha256": "280428ced8b986001e16058f86f88a899b774c03bfcfc59a14955eb741198644",
+      "signers": 3
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 0,
+      "kind": 4,
+      "name": "fixture-034",
+      "sha256": "3144400a5549fc7eb0983547f5b17d79d44cf337937a93ad9ac9a52a29f94fff",
+      "signers": 1
+    },
+    {
+      "algorithm": 2,
+      "content_bytes": 2088528,
+      "kind": 4,
+      "name": "fixture-035",
+      "sha256": "75cb3c5894b8fd001aabd1357f99b5e06b1d09e81e77c10a6ee07c5377a58d6e",
+      "signers": 1
+    }
+  ],
+  "native_build": {
+    "artifact_bytes": 466672,
+    "artifact_sha256": "3c221162ae0a0c7b2982f7d29f7215090da7aeaacd2717ee289f78e47fbc8436",
+    "attempts_per_batch_maximum": 128,
+    "backend": "selfhost-only",
+    "build_tools_sha256": {
+      "objcopy": "403f90bbd5d26c8ab9a2ad51f56255b812e8858a83aa8740ee71791071ddb580",
+      "objdump": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+      "readelf": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"
+    },
+    "call_targets": [
+      {
+        "offset": 359,
+        "role": "controller"
+      },
+      {
+        "offset": 453,
+        "role": "profile"
+      }
+    ],
+    "caller_checked_values_accepted": false,
+    "elf": {
+      "dynamic_linker": false,
+      "entry": 4194480,
+      "format": "ELF64LE",
+      "instruction_semantics_verified_by_this_check": false,
+      "interpreter": null,
+      "load_flags": "RX",
+      "machine": "x86_64",
+      "stack_flags": "RW",
+      "type": "ET_EXEC"
+    },
+    "emitter_refusals": 5,
+    "node_authority": false,
+    "normalized_adapter_sha256": "0361792a141a0b513dfb6da9b702f77f25cb4367daad47f339506a40d64ce2d0",
+    "private_mapping_bytes": 3149824,
+    "private_profile_bytes": 262144,
+    "private_work_bytes": 786432,
+    "production_activation": false,
+    "profile_scratch_bytes": 131360,
+    "raw_input_maximum": 2097152,
+    "receipts": {
+      "controller": {
+        "artifact_bytes": 96696,
+        "artifact_sha256": "3f49a73cc526fbed5f3c1c108a1c55f9649b3ff5e5c573b69c984244cb85e343",
+        "borrowed_entry_profile": "legacy-f0-private-buffers",
+        "chain_migration": {
+          "backend": "selfhost",
+          "composed_source_sha256": "66250d2cb38f25f2fd4f1356bde5745b42b94007d94c9fca17613f3a6d300d50",
+          "core_sha256": "78e7004ff7fc76f3756df5d1061a9478ec0e2c730856d208c0a2575dc28d64fd",
+          "hosted_build_driver": true,
+          "inputs": [
+            {
+              "path": "platform/pq_content_checked/controller.hepta",
+              "sha256": "a1a873fd59a8dc87f5fa45efcb5ef49287b3cd67175dc15b4e1e38d8686b56c9"
+            },
+            {
+              "path": "components.json",
+              "sha256": "d7851ae39afb9015ab1e42baeb4390934e70331cc301b4a5771ffd1512395cca"
+            },
+            {
+              "path": "src/crypto/pq_profile_auth.hepta",
+              "sha256": "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff"
+            },
+            {
+              "path": "src/crypto/keccak_stream.hepta",
+              "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+            },
+            {
+              "path": "src/crypto/ml_dsa.hepta",
+              "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+            },
+            {
+              "path": "src/crypto/ml_dsa_poly.hepta",
+              "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+            },
+            {
+              "path": "src/crypto/ml_dsa_keygen.hepta",
+              "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+            },
+            {
+              "path": "src/crypto/ml_dsa_owner.hepta",
+              "sha256": "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05"
+            },
+            {
+              "path": "src/crypto/ml_dsa_sign.hepta",
+              "sha256": "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93"
+            },
+            {
+              "path": "src/crypto/sha512_arena.hepta",
+              "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+            },
+            {
+              "path": "src/crypto/sha512_stream.hepta",
+              "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+            },
+            {
+              "path": "src/data_availability/cell_content_manifest_value.hepta",
+              "sha256": "0aff3cd7be7127aa1204855ec0128a9ef60dd814f683ad1725dcc7dfcb037957"
+            },
+            {
+              "path": "src/data_availability/author_authority_value.hepta",
+              "sha256": "5050ece1375d0e45551ebdd9611530f607eac176015be2a78982ad28eb9f4acc"
+            },
+            {
+              "path": "src/research_protocol/command.hepta",
+              "sha256": "4927bd11a4e630d99af65c2b8c66a5f681d51b30b1dd5c9475c9467ae5f27e87"
+            },
+            {
+              "path": "src/research_protocol/payload.hepta",
+              "sha256": "70f67ac299ef457a5dccf22132ab5821f9d2c23a3f7fdcf08fa8a8cf6a4010d2"
+            },
+            {
+              "path": "src/research_protocol/canonical.hepta",
+              "sha256": "ac09a15d2b4f3c45cc1107867130d4d349b566bf60b6b3179944fa07d5513776"
+            },
+            {
+              "path": "src/crypto/ed25519_sign.hepta",
+              "sha256": "0833bb9b6d2661fc49ccc794eb1410e787a51cec2eb0a079bff05b1861dc32e1"
+            },
+            {
+              "path": "src/crypto/sha256_stream.hepta",
+              "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+            },
+            {
+              "path": "src/crypto/ed25519_group.hepta",
+              "sha256": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3"
+            },
+            {
+              "path": "src/verification/closed_round.hepta",
+              "sha256": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2"
+            },
+            {
+              "path": "src/data_availability/cell_manifest.hepta",
+              "sha256": "c8ddd94eecde82e365bc9c3029e6bfa510a282077a1e540bbbc9cd123417f4b9"
+            },
+            {
+              "path": "src/release_bundle/artifact_header.hepta",
+              "sha256": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9"
+            },
+            {
+              "path": "src/release_bundle/sbom_digest.hepta",
+              "sha256": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d"
+            },
+            {
+              "path": "src/release_bundle/exact_source.hepta",
+              "sha256": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340"
+            },
+            {
+              "path": "src/release_bundle/bundle_binding.hepta",
+              "sha256": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f"
+            },
+            {
+              "path": "src/codec/json_primitives.hepta",
+              "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+            },
+            {
+              "path": "src/release_bundle/content_claim_frame.hepta",
+              "sha256": "0cc01c98128b6a6247336b029f38b314281daed716eaf1759af30cc04c9b1a1f"
+            },
+            {
+              "path": "src/release_bundle/root_recovery_checkpoint_v3.hepta",
+              "sha256": "7482290051501bac63c7f43e81d748a37459ca69b1438744ec61e055135efa18"
+            }
+          ],
+          "source_sha256": "a1a873fd59a8dc87f5fa45efcb5ef49287b3cd67175dc15b4e1e38d8686b56c9",
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "whole_chain_native": false
+        },
+        "claims": {
+          "direct_machine_code": true,
+          "external_linker_used": false,
+          "fallback_used": false,
+          "python_emitter_used": false,
+          "self_hosted": true,
+          "whole_native_delivery_qualified": false
+        },
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "compiler_wire_sha256": "db05aaa5864e594c0414635120a42a4beedb31038c737e4a64d6a4cac48b00bc",
+        "exports": [
+          "f0"
+        ],
+        "kind": "object",
+        "object_sha256": "3f49a73cc526fbed5f3c1c108a1c55f9649b3ff5e5c573b69c984244cb85e343",
+        "ok": true,
+        "output": "/tmp/trnm-pq-content-independent-review/native/controller.o",
+        "output_profile_selection": "selfhost_elf",
+        "schema": "trnm.hia.selfhost-build.v1",
+        "status": "native_emitted_not_executed"
+      },
+      "emitter": {
+        "artifact_bytes": 50024,
+        "artifact_sha256": "8e0c6ea3256d26eb120f3d31918c35fa8f3ca81af2e061b3bd6aff3b030b3f56",
+        "borrowed_entry_profile": "legacy-f0-private-buffers",
+        "chain_migration": {
+          "backend": "selfhost",
+          "composed_source_sha256": "68fb7bdb6ef323686d7f86423fcb5033ad31d04a722e42014e153de9415b9817",
+          "core_sha256": "507848601b98459816d33a6b229c3a7e6431a2d052fb60a52b7da6659c8bc8af",
+          "hosted_build_driver": true,
+          "inputs": [
+            {
+              "path": "platform/pq_content_checked/emitter.hepta",
+              "sha256": "68fb7bdb6ef323686d7f86423fcb5033ad31d04a722e42014e153de9415b9817"
+            },
+            {
+              "path": "components.json",
+              "sha256": "d7851ae39afb9015ab1e42baeb4390934e70331cc301b4a5771ffd1512395cca"
+            }
+          ],
+          "source_sha256": "68fb7bdb6ef323686d7f86423fcb5033ad31d04a722e42014e153de9415b9817",
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "whole_chain_native": false
+        },
+        "claims": {
+          "direct_machine_code": true,
+          "external_linker_used": true,
+          "fallback_used": false,
+          "python_emitter_used": false,
+          "self_hosted": true,
+          "whole_native_delivery_qualified": false
+        },
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "compiler_wire_sha256": "b72b270972c5fa60d49e2fcd6b1b70bb7e063b3a40f4d5a900b209b1410d0a19",
+        "exports": [
+          "f0"
+        ],
+        "kind": "shared",
+        "object_sha256": "22088f3d9dc2ecf527f7dfd8e871d087b5191567c3b83693005b0f14641b2093",
+        "ok": true,
+        "output": "/tmp/trnm-hia-native-6r0pt0yh/module.so",
+        "output_profile_selection": "selfhost_elf",
+        "schema": "trnm.hia.selfhost-build.v1",
+        "status": "native_emitted_not_executed"
+      },
+      "profile": {
+        "artifact_bytes": 369088,
+        "artifact_sha256": "4fd40275d5e47c6c99f93ec7fdef3e424e2100640afba0cb928d9acbdc9d5f4f",
+        "borrowed_entry_profile": "legacy-f0-private-buffers",
+        "chain_migration": {
+          "backend": "selfhost",
+          "composed_source_sha256": "320d05c8f78935d1839624071727ac0619d48f4f1fec5daaf2ea2b268a674b71",
+          "core_sha256": "55ad0ef46c957c2b9863ad6369c1556936e1f6219c52681ac6fc2058baf272b4",
+          "hosted_build_driver": true,
+          "inputs": [
+            {
+              "path": "src/crypto/pq_profile_auth.hepta",
+              "sha256": "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff"
+            },
+            {
+              "path": "components.json",
+              "sha256": "d7851ae39afb9015ab1e42baeb4390934e70331cc301b4a5771ffd1512395cca"
+            },
+            {
+              "path": "src/crypto/keccak_stream.hepta",
+              "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+            },
+            {
+              "path": "src/crypto/ml_dsa.hepta",
+              "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+            },
+            {
+              "path": "src/crypto/ml_dsa_poly.hepta",
+              "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+            },
+            {
+              "path": "src/crypto/ml_dsa_keygen.hepta",
+              "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+            },
+            {
+              "path": "src/crypto/ml_dsa_owner.hepta",
+              "sha256": "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05"
+            },
+            {
+              "path": "src/crypto/ml_dsa_sign.hepta",
+              "sha256": "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93"
+            },
+            {
+              "path": "src/crypto/sha512_arena.hepta",
+              "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+            },
+            {
+              "path": "src/crypto/sha512_stream.hepta",
+              "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+            }
+          ],
+          "source_sha256": "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff",
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "whole_chain_native": false
+        },
+        "claims": {
+          "direct_machine_code": true,
+          "external_linker_used": false,
+          "fallback_used": false,
+          "python_emitter_used": false,
+          "self_hosted": true,
+          "whole_native_delivery_qualified": false
+        },
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "compiler_wire_sha256": "96e11a22630f54d6a9a9b169e1e5664a8f76de8e24ff3890ccdb0d959a96d2fc",
+        "exports": [
+          "f0"
+        ],
+        "kind": "object",
+        "object_sha256": "4fd40275d5e47c6c99f93ec7fdef3e424e2100640afba0cb928d9acbdc9d5f4f",
+        "ok": true,
+        "output": "/tmp/trnm-pq-content-independent-review/native/profile.o",
+        "output_profile_selection": "selfhost_elf",
+        "schema": "trnm.hia.selfhost-build.v1",
+        "status": "native_emitted_not_executed"
+      }
+    },
+    "runtime_host_language": false,
+    "schema": "trnm.pq-content-checked.v1",
+    "source_inputs": {
+      "components.json": "d7851ae39afb9015ab1e42baeb4390934e70331cc301b4a5771ffd1512395cca",
+      "platform/build.py": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129",
+      "platform/pq_content_checked/build.py": "fc2b429f7321db9cd38b4e8f1ac525d6537ca38d2289d4dec7cc9e8280b15d6b",
+      "platform/pq_content_checked/controller.hepta": "a1a873fd59a8dc87f5fa45efcb5ef49287b3cd67175dc15b4e1e38d8686b56c9",
+      "platform/pq_content_checked/emitter.hepta": "68fb7bdb6ef323686d7f86423fcb5033ad31d04a722e42014e153de9415b9817",
+      "qualification/compiler-binding.json": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636",
+      "src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+      "src/crypto/ed25519_group.hepta": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3",
+      "src/crypto/ed25519_sign.hepta": "0833bb9b6d2661fc49ccc794eb1410e787a51cec2eb0a079bff05b1861dc32e1",
+      "src/crypto/keccak_stream.hepta": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea",
+      "src/crypto/ml_dsa.hepta": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358",
+      "src/crypto/ml_dsa_keygen.hepta": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea",
+      "src/crypto/ml_dsa_owner.hepta": "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05",
+      "src/crypto/ml_dsa_poly.hepta": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2",
+      "src/crypto/ml_dsa_sign.hepta": "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93",
+      "src/crypto/pq_profile_auth.hepta": "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff",
+      "src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+      "src/crypto/sha512_arena.hepta": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02",
+      "src/crypto/sha512_stream.hepta": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0",
+      "src/data_availability/author_authority_value.hepta": "5050ece1375d0e45551ebdd9611530f607eac176015be2a78982ad28eb9f4acc",
+      "src/data_availability/cell_content_manifest_value.hepta": "0aff3cd7be7127aa1204855ec0128a9ef60dd814f683ad1725dcc7dfcb037957",
+      "src/data_availability/cell_manifest.hepta": "c8ddd94eecde82e365bc9c3029e6bfa510a282077a1e540bbbc9cd123417f4b9",
+      "src/release_bundle/artifact_header.hepta": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9",
+      "src/release_bundle/bundle_binding.hepta": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f",
+      "src/release_bundle/content_claim_frame.hepta": "0cc01c98128b6a6247336b029f38b314281daed716eaf1759af30cc04c9b1a1f",
+      "src/release_bundle/exact_source.hepta": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340",
+      "src/release_bundle/root_recovery_checkpoint_v3.hepta": "7482290051501bac63c7f43e81d748a37459ca69b1438744ec61e055135efa18",
+      "src/release_bundle/sbom_digest.hepta": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d",
+      "src/research_protocol/canonical.hepta": "ac09a15d2b4f3c45cc1107867130d4d349b566bf60b6b3179944fa07d5513776",
+      "src/research_protocol/command.hepta": "4927bd11a4e630d99af65c2b8c66a5f681d51b30b1dd5c9475c9467ae5f27e87",
+      "src/research_protocol/payload.hepta": "70f67ac299ef457a5dccf22132ab5821f9d2c23a3f7fdcf08fa8a8cf6a4010d2",
+      "src/verification/closed_round.hepta": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2",
+      "tests/native_support.py": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+      "toolchain.lock.json": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71",
+      "tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "status": "PASS"
+  },
+  "original": {
+    "binary_sha256": "1eafa8a4f0b1bb96543afcc1c6de9aaa3e7b71d70e040f0ab12ad985beca1e23",
+    "cargo_stderr_sha256": "8c233a54790c4800d3dd585436af679aa838da259bfdb129412e2d51cdb75cdc",
+    "cargo_stdout_sha256": "eb61de6247825f69778af018e19ed6f34dbbb8deb8668ee0d8393cc94b81ad4b",
+    "libraries": {
+      "trnm_crypto_primitives": "d82c5e44e30e77b10423b3d5f1e113dbc157db227a8d4afe6acc32412b0caea6",
+      "trnm_protocol": "b26794248f0a04d92ea0e52c088df580a487106e9fbdb40477f1aef52bbda50c",
+      "zeroize": "caf8195ab9edfe18bd4bb8ec11ae14f6586b17443027dd8764657c6bbd1dcef6"
+    },
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "rustc_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rustc_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_overlay": false,
+    "sources": {
+      "config/pon/applicability-v1.json": "50117a45c52fb2f140ba945d5d2e43298629f4e33dcf33517ef620ae18af009e",
+      "config/pon/binary-diverse60-training-v3.json": "d457f4b01cc6aaa445403e81b1fa9511e24f23e4254a6ef9ff9ec29abab693cf",
+      "config/pon/checkpoint-tile-task-v1.json": "2f2da936598864c6b73b96410ed88d3b8f7bd836357fbf7385b681af5591df46",
+      "config/pon/continuity-v1.json": "6932399d708ae73c81183e67e376bd9321bf2f69bbe792a78a6b672188f34821",
+      "config/pon/cpq1-content-commitments-v1.json": "1c742e6a874b4a9fc2c13438f48d1d8694388d2bb9f57eb020d32c082a3cccc5",
+      "config/pon/decentralization-audit-v1.json": "f37c211a2ec0e5aeab5087a38107a1886c9516cc9b7be38ef01fdf29e6c75b16",
+      "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+      "config/pon/evaluation-round-v1.json": "f65de29ae87bbcdb1cfb3a54bba22323e68d7decfd2976395468c1ba559f5d33",
+      "config/pon/grouped-security-work-metering-v1.json": "944df995a29f809ec180a244a51dad30c76aee0a1d132e260ead162a7744eee2",
+      "config/pon/growth-reference-v2.json": "c2e5479d5230b94f5f5feb1e4ea7f4cfb49be2c59b0edc87bddd52bc70ab88cf",
+      "config/pon/hash-use-contract-v1.json": "32cb14075ffcee2fb18085ba88e8e437e364740857cf7401fc88d69069faf5ff",
+      "config/pon/integer-factor-candidate-v2.json": "c2d14962cfe7940f0b46abd721912aec5a7231beda601142e363bbbedc2d7eb8",
+      "config/pon/invariants-v2.json": "2ce798c610ba4982ba91f019e2722cb12537b44fd42a80024162e73c3614c987",
+      "config/pon/joint-consensus-qualification-v1.json": "abe5c09b3db2ef60ea6b23a7adfc92d492d41a15c83a71eb6c6c13c87567d3f5",
+      "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+      "config/pon/local-resource-owner-v1.json": "6d365f28207d199fd51e66936ff51449a8004228284306f7f08571109dffd9f6",
+      "config/pon/model-composition-v4.json": "7457a42476d943b7f84601433266f5c9ae4fe1ce3838c24f54af58487068b5c3",
+      "config/pon/model-composition-v6.json": "4671747c43c00fe49e223b17ab97c98c0595205a7510e0c9737fe676858d94b7",
+      "config/pon/model-evidence-v3.json": "d665b9aa8f48e0ac90055868e5716ec133f2546497c6fbb4128d6934dfcb5eb0",
+      "config/pon/model-evolution-v5.json": "4a4f0cac92cccf57aa44ef12b736d899e99c9af5bcbe92b29ab4dc80af4f99c7",
+      "config/pon/model-family-evolution-v3.json": "dd754c4ffaf863522da856cafa892cde0957fcbf7766205e6eb914c73f576923",
+      "config/pon/model-family-integer-factor-v2.json": "4ab81531a4f319ee034cf18bf2f72d3a55f7bd2de27fbb04fc4d99148bf199d2",
+      "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+      "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+      "config/pon/model-source-composition-v6.json": "ff09dfd26631dd8ba5eecce8207756fd99d737bccad3b584b5d131c1a89e8401",
+      "config/pon/module-contracts-v1.json": "fb8195c3893cd26bd9708eefe47ee5b315a45197437279be5326a122ceb36dcb",
+      "config/pon/module-maturity-v1.json": "86da7e012c3b25e6753b2a87104ab193bd4d915eb81a1e691824c5a7cb3e104f",
+      "config/pon/next-architecture-security-v1.json": "0ef0277e9b3a03df949e63cc02529347ace2d7d391b3e5fbefb96eed3af55a11",
+      "config/pon/operator-actors-dev-v1.json": "eb7dcd1ada227e3e78a3747e51a89c626ef97b854c056d06dfef7e97c6ffa6ac",
+      "config/pon/operator-checkpoint-tile-v1.json": "7655e910d97801f4e09ddbf41a2b710fe209cfe7dee8ec823395438101a928b6",
+      "config/pon/performance-six-axis-v1.json": "6cdbf90a756b3898650cb018627aa0078d040ce71d689f6f38346edb64be4be3",
+      "config/pon/post-quantum-transition-v1.json": "96758f0820cd5689d3a600a1e2cbddcebfd4bb265ab46bd3613832501f3330b3",
+      "config/pon/pq-authority-effects-v1.json": "447a9278c24d83909614a8b6c2204d7b0e91d75043b39c3754cc8e1ab791c588",
+      "config/pon/pq-cross-branch-corpus-v1.json": "d6888fbfcc61829499342b6f1551c3f81abdc9e14d2b6f2f15393b8fd5edfba3",
+      "config/pon/pq-initial-root-material-required-tests-v1.json": "a359086820e876a3806acdd1225689ff072ebfe10d455ac3a96d8d7060680693",
+      "config/pon/pq-native-tls-endpoint-required-tests-v1.json": "4ee0baeb358255c966dec1558e0d794eea91254015987a86d866336ef904aaef",
+      "config/pon/pq-native-tls-required-tests-v1.json": "6ab89747c57102eba22510152c089c0e0f7c695833949cbafc500621a4c4ad35",
+      "config/pon/pq-native-tls-witness-required-tests-v1.json": "6cef523b3f7ccddb609bfaa249561860933eb683f62e83fa8249b724f64d505a",
+      "config/pon/pq-proof-profile-binding-v1.json": "fdba60909e79946fb95eb52a2c0f306d6e9007e00676db584641869c46e21af9",
+      "config/pon/pq-release-authority-required-tests-v2.json": "3bf03ee3b675f238173a011d1575ec0b70edc9f328ad4edda46985822b57ff16",
+      "config/pon/pq-root-custody-review-v1.json": "9cb8f180b8274217dfc166ebcfb561bf643889015f5e853db668b98741e7abe0",
+      "config/pon/pq-root-custody-review-v2.json": "72265d0860a7cbaec1d7100087607dbf8393b2d6898739d3f2fa62ee396dc8c7",
+      "config/pon/pq-root-dependency-register-v3.json": "afe26668916f1f59f9d6f9560cce3d71b44725e0b0389dfdcfabeb243aa705a9",
+      "config/pon/pq-root-migration-review-v1.json": "14c6a28ddf50948fd13736888c609dc59d2b339d73d3639d723a138184ca8225",
+      "config/pon/pq-system-required-tests-v1.json": "31960141da6e571eaa373ac6374a956e1458b4eaf5beb622aa11bb145b89f3bc",
+      "config/pon/pq-system-supplemental-tests-v1.json": "f9affefc2df901a2d3b7d1e3bdc9e739044b555f00486f9bc969c06480d78c98",
+      "config/pon/pq128-lifetime-budget-v1.json": "0315e07ca2988b3b209a6fd2980ca6d9aa22a5bb3aa98b5444a041852b2f0afd",
+      "config/pon/pq128-lifetime-composition-current-v3.json": "5a8f44909998263d49e811c3c34c55227fb715fab8e98c73a1d7062128cd2ae5",
+      "config/pon/pq128-lifetime-composition-v2.json": "5b527fbd56885bf7a7cba7516a45f0f911479b0d2867d03ff5361ee3e7a8b052",
+      "config/pon/pq128-lifetime-example-v1.json": "1445acf89060118c4afd64e881fa3fc77f3daca6ab30ca5b0ca675817080ec57",
+      "config/pon/pq128-source-correspondence-current-v2.json": "3225f64c5495c94981ccd4b40f92f9bc7aded30c2b53103ef523b798c4214eef",
+      "config/pon/pq128-source-lock-v1.json": "094dcae805f3872ee621d6554ab26a7a3a34c498e21be669740949ada424ccb2",
+      "config/pon/public-evaluation-model-evolution-v5.json": "b4948c9f00f4edcec642d804e06376f6a0633556a7d45e2c6b4b85361eec9ef9",
+      "config/pon/public-evaluation-model-source-composition-v6.json": "451c8f8d96b21a80720448ee5a67ea7014316cfede4c84df1dcb99c4c76307ea",
+      "config/pon/public-evaluation-native-v1.json": "250bf776f46fb9255ea7aa4fd7a52296f6bbeaeb835894f34b436c089bc3632c",
+      "config/pon/public-evaluation-quorum-v2.json": "896978622250af7ecb6f116a21e1167f62f96494d8dd8f8fadb3e9989ca4bbf7",
+      "config/pon/public-evaluation-source-composition-v6.json": "64de4dadba9afcedf8d67f00f4f1ce221d086a2e59b12a89532405b52b6539f2",
+      "config/pon/public-resource-profile-vectors-v1.json": "944b06c216cdf40c1c8c0ac44960ef21bd4341119298585d407267b2e8d5863e",
+      "config/pon/qualified-task-lifecycle-v2.json": "9f67a8a2e7d16927b1307edee265d76a2fda5c6639125d2e9816c6ec29535948",
+      "config/pon/qualified-task-lifecycle-v3.json": "33749de1bfceab71623fefe40ed875a73ba99f8a56a943967422c1901a1c5500",
+      "config/pon/qualified-task-lifecycle-v4.json": "f3051aaa960406828c2ec905caad4150e6e215204b29653ecdb56cdecf21a2de",
+      "config/pon/qualified-work-task-v1.json": "afdceeb7db88e1e8f00c83387d910fa2ed46c1411f8c4facff45f7bb6bd228ee",
+      "config/pon/w1-lifetime-current-source-v2.json": "b3416e5f447d32b3a3ba6950cd97a354534ac3117a41452d72bd68be70d93571",
+      "config/pon/w1-qrom-closure-current-required-tests-v2.json": "f5292042233ba22fad6af1b7d89c0b57298038e9b98558d360b8feae50ecdfed",
+      "config/pon/w1-qrom-closure-required-tests-v1.json": "ee2b11492a362bd4be2f2df4e7ad691f4dd8a78cd9df884979cb3409e117745f",
+      "config/pon/w1-qrom-current-required-tests-v1.json": "55c0114e767107a37d95e2a2f837ebedf5d3932461068b6b90fa3a2b06d690b5",
+      "config/pon/w1-qrom-current-source-observation-v1.json": "7eac13d310d91177dfbdbfd1adc70af4ccfe5eddb64821558e3fa4a109b43353",
+      "config/pon/w1-qrom-implementation-current-v2.json": "cc9b64b8822bac044533a1df4bccbc25db2091fe2a056a61b98170ab005af946",
+      "config/pon/w1-qrom-implementation-v1.json": "7761787fca9ea92c7b678186ccb302900bfabc974460b7f6793c7a0aabb6cf22",
+      "config/pon/w1-qrom-required-tests-v1.json": "ca685b61914435e0be6defdaa0bc4f2368f7430060663315cd96f226adab5bd8",
+      "config/pon/w1-qrom-supplemental-tests-v1.json": "83ee12bd6a91b04ef87dbc71a4572495e8749bc386abc31393e7ee93c03ac019",
+      "config/pon/w1-retained-disposition-v1.json": "322420b8b58184fa5887770f76fb1f622a5a40afafbca8f5d2ca51e268a9846f",
+      "config/pon/w1-stark-literature-evidence-v1.json": "6f056ea71cc00f41d8e4ea665888ca9372f0a50ee57b4cadd6cc45d21b0753b1",
+      "config/pon/w1-stark-route-registry-v1.json": "abd0274a2e50a56c38e2be418c3ca50246497f6f2a6a792d5474377f5649f98a",
+      "config/pon/w1-upstream-security-v1.json": "aa3514f5794804d9bd237220dbec878db903e2960faffceea91d00551e103a34",
+      "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+      "config/pon/work-security-acceptance-v1.json": "4ca674c305112d51672efcab6c0f886e477a5397191addb806d209a08266165f",
+      "reference_adapter": "597ed331d7773e3ce85c86eb0626a4c9784a60453dadb5aac701cbfcbeb3ffda",
+      "rust-toolchain.toml": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "trillionnium/Cargo.lock": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+      "trillionnium/Cargo.toml": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd",
+      "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": "9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_adversarial_cost.rs": "0d091365566386c60d90cd69ef040aff0500bd396a7f94e70410b4aed72e9fd9",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_cost.rs": "a6a7d58f5d3bbfabb63f4c0a9e9a14cc183f02d820b55999f376624180460cae",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_from_zero_filter_cost_v1.rs": "78665546a09da49bc100da9357743781eae282379a6eae40f0e286d7cbbc8cde",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_maintenance_cost.rs": "3310556fde267fdecbad1b2e8d0ff716a1ce536dbf755dee60a2124490bbf0c7",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_one_zero_io.rs": "1efb46c8d663829688a60084031186795ceaf4837e2167f417a27f159afc611d",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_one_zero_locality_cost.rs": "e697d084bd7ee9f3e847649044b311220756c26e63bdaae05686cb5f23336617",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_paired_io.rs": "aed36ea1d2dc71b8b1f5c70af4781a937c00998dabb6d9848c049761411faaa4",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_prepared_cost.rs": "9ac01ea460ec3e8c2280500c390faf918a93a73debc0a66ad55e0cd53c3519ab",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_producer_comparison.rs": "c82c7a6c91cac154b4f229c8b318ca1778fd5d04eebc9de6dca23893cff49493",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_rejection_cost.rs": "68582c646c39079cd0b85ed8317feb82ee5a9639775b8359b5c9410577ee6ec0",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_reused_cost.rs": "9c361257f43d4a2dd1c37b5a5178b3dcdd28b0da41879410b282f14701e24aed",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_routed_int257_grouped.rs": "1c29a290fffc5481b1980e19c13ef381e5caf9540af3787f227f2a145083d128",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_shared_material_v1.rs": "313f7b83dfb36d3eb0b0061bc87001057d9cb05ce4dfea24b9e95b9350d3106c",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_tiled_io.rs": "657ba21f36ca6b2efd229b1c0a019bbc59236a5c96e0b293d3d1a3d5fea5d1bb",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_native_winner_v2.rs": "ee1a573012568b1f104d66f37ff08a083719d8745031c6904929899217e9d7d1",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_rank_batch_v5.rs": "b4906b6782e7bbe28e80f0837bf638bd9ddbeed66926dcc15478ec529eaa2b03",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_w1_zero_paired_lazy_v1.rs": "758f2954bc572a45900c3e653438f6d763643e5c4acb1f0f0fbf84489ae8855e",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_work.rs": "af443df76b65018d287874d22866ce873e283a3ca3526d5be6f9508da5af517a",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_work_expensive_v1.rs": "86cce1ac568a4542f37922ac88887f1e9a0c8071d233cd4be1fc0da19cf4364e",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_work_expensive_verifier_v1.rs": "e27598a342e73e100d9f801b9e040db45c46dd4f92bd900f73245ef270f076b8",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_work_io.rs": "2377bbb748a67fb238c2d113799adce472e905465b5ac46372597ff7ab4dd0b3",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_zero_io.rs": "344f09d0a7112ac4c507d262b9b11391b892df74c24c06b67253b3272fa185cf",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pon_zero_locality_cost.rs": "d3f620c89c05b20a845d0df0207af349efbb637d7e3fc40d3f0a0a69718017ae",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pq_message_oracle.rs": "da7ff070555cb88c7ee88cc3b764611097c79db26a0c00960d9d8e7779b78227",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pq_parameter_bench.rs": "8567e6a09d03fb7b63d73dedc1b0ae8bd77f25790af19a6c9d670974494336fb",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pq_profile_bench.rs": "a4741b0179e52388dd4daeee30eaf82a1ef18b41a330b4806ab66102932a6a5a",
+      "trillionnium/crates/trnm-crypto-primitives/examples/pq_root_v3_cost_observation.rs": "2af82ca049a155882b8577c32f45d7867ad24adf04dd0d42b8d960d58ecbb1fb",
+      "trillionnium/crates/trnm-crypto-primitives/examples/support/w1_material.rs": "ca6196f9067ea3ac86a2d743c13de9c9cac0715e4ae652654cdd6592a6d0cf9a",
+      "trillionnium/crates/trnm-crypto-primitives/src/lib.rs": "83fe52804bfbc593e2768c3a88764b532539deb8c9e866ee7305286491e16115",
+      "trillionnium/crates/trnm-crypto-primitives/src/owned_ed25519.rs": "cb2b365c7f9428cc0adca1deb38e3e627859fab3a8b45816d77370546fb2645d",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_grouped_fresh_seal_v0.rs": "7763bd52066366b0f30c9b4bc314ae713fbcf9063abd651c48c5c495cdfcad29",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_routed_int257_grouped.rs": "e9416457ee3df24cf5446ebffde6d7748a8eeff8f0f46e77b6ad9555e0ef6b0a",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs": "4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts.rs": "b6f453410f588391b8a05427299f7e7c3b10d1972d2057620146cde5ca28fbb9",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/churn_controls.rs": "d8e2d55c858925a749c97ea39d1c8935ef7767ae01436189d0e2fb587076e8c5",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/controls.rs": "1e53a6aa598d0fcb23866253f5c89add025cdd0654d6e82570a761a2d253f7a5",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/full_limb_controls.rs": "b418bcbac9261335b0296f46fed8644f2cdc11d3df368bee9b39f7909a357905",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/arithmetic_facts/tests.rs": "f93b72aa1b5dec2b991de6586214f274a7797f8a347d0444125101f0e52cee2f",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/artifacts.rs": "fd99053e94bb38b929b848898f4f2ad9f7d3ce33d48097e444337f6ed1d82919",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_one_zero.rs": "214552a72056e7b0a87e90f0e094cb2668a54de18bcf82e3eddc1896ab0b0031",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_zero.rs": "be1b375808d0923e3f938f1c4d23475a16bfe43bf665cb464d79d1dc9ef85f8f",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/blocked_zero_paired.rs": "cb3d908e1a88e599d6f17b7678271cf9e93fe8b8dc973be30ff031abcc140b96",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/facts.rs": "d3e10fd0b3f2ab50fbf95778bd38353a1c9da38f44cf6f558d309661f47606a2",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/facts/tests.rs": "010410761dc0a71e03f32f43e82b09f808ee69cab860f5a708081ae661f6396e",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/integer_paired.rs": "fae34d70af6ac6fc61fb0e2e6f022df1548a333aaacd91eb83597e0174f41101",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/legal_attempt.rs": "bc4c29d40d5d80ea13167e8d1c8294a110875742e419ce040bfd3e9dc553de71",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/legal_attempt/low_rank.rs": "b167b51b07a6fbf186a1485c1f742de3df1007cb9794c364c7421d77e0afacb4",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/low_rank_prefix.rs": "83007c8d1395ba38328f4546cb88da89786c7aa5e1048f76a7568787d28732c5",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_limb.rs": "4dcb3b9280005cd022cb99c30752525406463d963419608b1532a7092198891d",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_periodic.rs": "5fd27cac9ddad5c87a4623f25d2a97f488d16d8542d9402f59f621db33dfb9ac",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/maintenance_prefix.rs": "a88ab5bccbc7085fd0c4823e574a6dfe48b18c9d5d70493b817b97cf0a106899",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/paired_product.rs": "3facd5578e8f57b88722e2c3c9c7a19b3d6c3427f9dad22648a13254656a9bab",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/rejection_cache.rs": "2fecf9fc65b9d3557f1cd92e7da3132ddd66e1d014c6d6b6497f35bfc1e06022",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/rejection_cache_tests.rs": "368a78996346f5e5005ba64da42cd85a4f906c25e2ae1bdc45f5e79d2b111a2e",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/statement_boundaries.rs": "4e03678b595de74ec6556c6b1db8c1ea2230dd0660d7c7a97a910c142bd1a496",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/structured.rs": "a0535365dc141d15d6e22242352f554d5ada6d31a02cd627f2eb92135704556c",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/task_product_facts.rs": "3c5dd05a1f7fd2cd90f92f310b7e708963895dd0965946e0006fa2dd2d5d3870",
+      "trillionnium/crates/trnm-crypto-primitives/src/pon_work/task_product_facts/tests.rs": "69a7a12a240f4a71983a815b00c34058dca938f4392ff918a8b84d638c61b97f",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_auth/tests.rs": "3b28edf202a2b7c7b42b12f2e07884d5e25593036fc74d2372900e294b73ee4c",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_auth/tuf.rs": "f94910f4eefc7be98c0741a48140d59d3a638f4613fdc1e7d0f6f5137c3fca73",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_candidate.rs": "2f775934937dc0997579ca43132c3a2aee262103ec66ca4a4be08d3b8f4f93f4",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_content_auth.rs": "5d7cb197c4296777ac00708b6b260cf2ee27aac17b778b43bbd71b9009b708d9",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_content_auth/profile_boundary_tests.rs": "0a5a6950d30d998ea3f89e8698d3aae64dd1c0126fc5435a57c9ee57942f5dd5",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_content_auth/tests.rs": "b96ec0d04833d8c69faeb958a6ddb4c0b7881bfae92035d3ba739f095d8b7ac7",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_profile_auth.rs": "e91a1c00a2b5e1cc598a8ca615a8f19adb51470f0575106140891e60b6d4ca37",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3.rs": "59fd7fb334161fd869237cfe35765747a6b9f675f070e3e617a24d11de2fe2c7",
+      "trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3/tests.rs": "ddc79df2879c9ab011cbec1e6d3ad3945e5236dda69bee4f8b41a5343abb87f9",
+      "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task.rs": "d2e08fc8bbd5527a67467ef39bdb7fc80dc17443242e240f3704d1d2f12b4c86",
+      "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task/lifecycle_v2.rs": "00e0c3ec2a9e51add5393a9b4ce6e6eb58de9d709fb63cd61d2a6b1681ef0a3e",
+      "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task/pq_lifecycle_v4.rs": "e4162c548d62787437564e19a9dbfbf1df8af310b40464db52942742cdfec2a0",
+      "trillionnium/crates/trnm-crypto-primitives/src/qualified_work_task/pq_lifecycle_v5.rs": "9a78f1a2e4c3343e2c4885a95d9ab99eb1c25394f56fc9589cddf0fd9ebc936f",
+      "trillionnium/crates/trnm-crypto-primitives/tests/ed25519_rfc8032.rs": "f59f0291ebce4672f85b8cb3219f77e61aa0186be29038c51dd621bb0165ac94",
+      "trillionnium/crates/trnm-crypto-primitives/tests/pq_openssl_native.rs": "ec5635368af81c3982298d45071efbf57e74963ff3fc66a09a55c9c84d4492c3",
+      "trillionnium/crates/trnm-crypto-primitives/tests/pq_root_v3_native.rs": "3826964229379674be933f963b0860332ee19fc545143cdc40c4e92393b1fac7",
+      "trillionnium/crates/trnm-crypto-primitives/tests/qualified_task_lifecycle_v2.rs": "da2d906d90f5f1a7ed80eff3368305a7275c52bcd80a6a9a4cbfd507901a2a2f",
+      "trillionnium/crates/trnm-crypto-primitives/tests/qualified_work_task.rs": "8ad9579c1b96f319c46bd63acc4d1838e5b39609474bb8e1ecdc14192efc74bd",
+      "trillionnium/crates/trnm-crypto-primitives/tests/tuf_tap21.rs": "ca4fcb7198dfcadf5ed0fa609594f7cb1e6104aeafe428fee57bfba169857052",
+      "trillionnium/crates/trnm-protocol/Cargo.toml": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc",
+      "trillionnium/crates/trnm-protocol/examples/pon_wire.rs": "2452de24afff42aaa72ac9a148d39bb0fe16e70f0547f33a3fae2ab8274260ad",
+      "trillionnium/crates/trnm-protocol/src/content_commitment.rs": "1e85bb848addea4287ae4f8d5f26dcc1aece9919106dfd73c531ba0b96eeb5e1",
+      "trillionnium/crates/trnm-protocol/src/content_commitment/tests.rs": "8ed765a896ea89891c921b216f4a5dd7c3ee89b8f4eb1a5b6b9e1d7e5eec5fe6",
+      "trillionnium/crates/trnm-protocol/src/crypto_profile.rs": "1913065a325e540797df6bf1b7319b331d76ac1c7c2ea1920d19a822e702654a",
+      "trillionnium/crates/trnm-protocol/src/crypto_profile/tests.rs": "600bb311882e1094c55826040b7d215f2f7b680bfcedab10678cdcb409a2ba27",
+      "trillionnium/crates/trnm-protocol/src/funded_service_task_v1.rs": "c7c501901dd9fe38b447db61069a6d605379c5a02555acc874ffebfb2c948cb1",
+      "trillionnium/crates/trnm-protocol/src/integer_evolution_v3.rs": "b16311bcbff7af586641931e1980e6886df6543fc6700251c3b44ec8a9adc305",
+      "trillionnium/crates/trnm-protocol/src/integer_factor_v2.rs": "2300d2683378211e4e6d9e1720a6869eb2f1d30d35666f810cb6876613dccc38",
+      "trillionnium/crates/trnm-protocol/src/lib.rs": "0ed69ce0a7e4868186038042708eb134633f7707c08e939e9eb6ff5b5c7ca844",
+      "trillionnium/crates/trnm-protocol/src/pon_growth.rs": "37b8c818e6dd7341b25cd3c1e66a8b5fe0aecca2c60201272a9a2551db147d5f",
+      "trillionnium/crates/trnm-protocol/src/pon_state.rs": "96af0abf3ced5c462c16c1daceb657cc86eb8bf9e4e48b6af4cd666926dfa9bb",
+      "trillionnium/crates/trnm-protocol/src/pon_state_bulk_tests.rs": "c3e16e156883125f5b7e6f601a5bd8abff7ba7139457220d1cde5299ce800f89",
+      "trillionnium/crates/trnm-protocol/src/pon_wire.rs": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b",
+      "trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic.rs": "8b18f12347a32c4ad55dae7c8fd7400144e0505fdd26ee7407362beafee7f0bb",
+      "trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic/tests.rs": "04d70da9048f5e85a6b580ccfdcf9bcd26576af802084af53bc37f70de71c647",
+      "trillionnium/crates/trnm-protocol/src/pq_frame.rs": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429",
+      "trillionnium/crates/trnm-protocol/src/pq_legacy_profile.rs": "5ba12e5b3bedcfcb2e495ef255ac4c4d457d27cbd9e6f90f8f839dda445fea75",
+      "trillionnium/crates/trnm-protocol/src/pq_native_accounts_v2.rs": "025f9a45830d97583a454241b61a73ca6fee41fdadeafc771ca60a0169a0530f",
+      "trillionnium/crates/trnm-protocol/src/pq_native_accounts_v2/tests.rs": "29c450985b2151b22a67e4863ea042cfdccc87bc4aba7646e43d1a5bb19aefdb",
+      "trillionnium/crates/trnm-protocol/src/pq_transaction.rs": "1e5bb25a4d538374bd68b7409c32b7d6aa8e675e3ea172f9a708f36bd6e1c3e3",
+      "trillionnium/crates/trnm-protocol/src/qualified_work_task.rs": "429d696b9d8438efc8e17733555a4f4913e6d19a96c86b2af411a85ab863ffc5",
+      "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v2.rs": "a1ea641665dc38f8e4dc88d4d2c86358f0b8daa64ee56984e8ba36cd93cf5bd8",
+      "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v3.rs": "312a344ce187b3e942b29e0675915600c85c4f8db72b25ae04e8dc5ae1188069",
+      "trillionnium/crates/trnm-protocol/src/qualified_work_task/lifecycle_v4.rs": "e84890971bb6416e56913fdac1c735a8437e0e67770e1076530cdf5e7f2b41b8",
+      "trillionnium/crates/trnm-protocol/src/qualified_work_task/pq_lifecycle_v4.rs": "aeb3429701913abe20cdead6a33b022548214a1796a48f40fdb85a953a903719",
+      "trillionnium/crates/trnm-protocol/src/qualified_work_task/pq_lifecycle_v5.rs": "002de1ce7bcfafa1c6d3dc540666311e8c8a2a973374f5c0f6a096c34ae643b4",
+      "trillionnium/crates/trnm-protocol/src/sha2_backend_tests.rs": "b55c61c1be3be33e1ffa8d865416a0ac61e2270a41e953fbc51d48390d485379",
+      "trillionnium/crates/trnm-protocol/tests/integer_evolution_v3.rs": "4056f533271873d6b8a4d1ea5aefa99f10ea4a8bf2d7fd8df2aff2410878aecd",
+      "trillionnium/crates/trnm-protocol/tests/qualified_task_lifecycle_v2.rs": "c02f0dc67d6ae82e823729c224d945dbf228cd8eaeca877d7821520efb763873",
+      "trillionnium/crates/trnm-protocol/tests/qualified_task_lifecycle_v3.rs": "d1d0d0e3909768035d4f9770ab94407ad871931cdd44dcd10e16118cac579eb6",
+      "trillionnium/crates/trnm-protocol/tests/qualified_work_task.rs": "e6a79653acace6efc30ba289c0624fb3581f90d1267c4e8a427a44e2b41ea9f8",
+      "trillionnium/crates/trnm-protocol/tests/support/native_pq_accounts_fixture.rs": "d460750af7794feb69d5563859938e79e9f4a2bb9991877ad560c280e351bee1",
+      "trillionnium/crates/trnm-protocol/tests/support/native_pq_fixture.rs": "ec4b8732e4fa8dc151cad9679845213e3d47d7099d3feb4db885de1e5f55706d",
+      "trillionnium/crates/trnm-protocol/tests/support/native_pq_quota_fixture.rs": "660d3efc76338a602240ed2e1062e5a9c91d370ecbc4a3a9039c076ed7f48b0f",
+      "trillionnium/crates/trnm-protocol/tests/support/native_pq_task_fixture.rs": "f094d64efd1f64d01fc7362c54332f2cf14a284077513a779ac76c6b1739bcfa",
+      "trillionnium/crates/trnm-protocol/tests/support/native_pq_task_fixture_v5.rs": "082efa18a67350bc7c5851a19f5c5ab1749ac35f94e8eb1f2254153add9dc707",
+      "trillionnium/crates/trnm-types/Cargo.toml": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538",
+      "trillionnium/crates/trnm-types/src/interop_identity.rs": "db9dad83b84525476871f07e148a3b770c9372e8f2c7cf7ee7f7f3846b65d80d",
+      "trillionnium/crates/trnm-types/src/interop_identity/error.rs": "142cfdbeef3339353304b299e4d609213522415b8645b00b3e3bd8e6eb071c18",
+      "trillionnium/crates/trnm-types/src/interop_identity/hashing.rs": "de90fa6d5444493bbde4a5013436c9912bf7a023b1abb7fc4d588a035981510f",
+      "trillionnium/crates/trnm-types/src/interop_identity/identity.rs": "ed49366431a246740dddf8482cc9f7c72d2f19df3b05dbf423d64b4871e98c04",
+      "trillionnium/crates/trnm-types/src/interop_identity/identity/audit.rs": "653f5c68e0d51f551473aba3990ab673cb977dc600b1f3d638b198015b137c28",
+      "trillionnium/crates/trnm-types/src/interop_identity/identity/capability.rs": "f5b18ad7f433304daf6cee0524f032ec10d58c96ef256df15429c74891b8eddb",
+      "trillionnium/crates/trnm-types/src/interop_identity/identity/did_validation.rs": "d9cd4e6823f8ad289e02e414c5771b16a825113fa03e7b1ff73ceafe20d74b03",
+      "trillionnium/crates/trnm-types/src/interop_identity/normalize.rs": "fd180288e5c247aa10736286b1b17f33f9c5e22f1367b599cbc4d3fb2f1ee5d6",
+      "trillionnium/crates/trnm-types/src/interop_identity/settlement.rs": "dc1c4d75677607a25534831ae1d7d89ee59526f851d566c7be00f7cfc5d14bd1",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/mod.rs": "7dd23e7ba58eb27ada79c4a60d8ca4be4ef1f16c559f4481fe456004969286ae",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry.rs": "ca38d2a6ab1370be6f00c07559a3988fe2f77d121487c7940f1a70d86828884e",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/audit.rs": "3f27e5bdafabaf9372dd9456f028664a9578dbc835bbac88e8c863e245dbf765",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability.rs": "2cf9d42e00a1e2762fd3224517aa4f0488b6815ae0a7b63d0c3b4ee21ba46ce9",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/activity_windows.rs": "27bbbbbbfdc8815499a37ff60d91720673e0d99c25650987efba0d0d5a85b98c",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/issuance.rs": "9d68cad00ef645dab18c52b91885e0f0059668afa9d9c8b633edade79087ebd9",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal.rs": "801eeb60f065f5eeff1625299571596544e8a13128e5fce7b83d2d217a4bfccf",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/renewal_error_paths.rs": "6571dd9266cfb50aa61d770418c101234a3c2488bfe32cdb60e5919c1da7c103",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/capability/revocation.rs": "bafe0ffacf1a3bfebb10397aef8830b22ab78d740719baaac219fe661ed64b8d",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/did.rs": "e5528c6acf9610bb03165014b7d0e9a9acce6a3451e83422849fac0d10eba61d",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths.rs": "462d21721be07de66a0fe18db162970dca4ce5facccb0d3010333409ce1a233c",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/controller_mismatch.rs": "d5b237562b6c6d521a08aca4f2ec12a313414503b16e20de58aae8941ecc5fd2",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/lifecycle_and_issue_inputs.rs": "40a986f4ab75d78793bc2cf03e1502c09911853d83f8bbcb1bb179ec0a38c8f2",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/missing_subject_and_unknown_token.rs": "2c5aed83e848dab466ab426aff51ad92459adb0bc90b96a9e4608a45e31e8537",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/renew_actor_sanitation.rs": "97f8591533593300dfcead07e47e2939a1f6d24501436bdb0d2f9164364ca10a",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/revoke_actor_sanitation.rs": "04b4d0d0f4e6073efb234c8f77fdf75bd47c8d9eebb549edb45d735d3e41c4c3",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/failure_paths/verify_actor_sanitation.rs": "62fcb2737f1befdb8af6a3205fd8e18dfb010773d18706efe10df75fd404c783",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/registry_core.rs": "ecbd08c54b28303db1d6c9055db8e4321cf1f0c399aff8e00f9636d1e3483b1a",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify.rs": "d9ec28b8e5f96cb22a5d687dcde14c26d2633c9edf5ec90c5f327c39de757891",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/controller.rs": "b3cf0a3a2b0745126e4d5d7f8c6197510269943e372a5bfdc69629814f6d8c51",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/error_paths.rs": "b1255b15c05c49163809c0a151faab16051b9836b8da65c8bd40dac641c0ecde",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/happy_path.rs": "ea8aaeafe99382dad4673df3f78af46cf39f4b8150070b56e538f9b428a4ac09",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/registry/verify/proof_claim_binding.rs": "42b145e46c05ffd33125d65ed5cad2e71dfd42e2c95c3f1f742957611d7cb34a",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement.rs": "6a417085ff58fbd317109fdeb8b5f0f03679b823a1e6f2d84881c349408a205e",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/error_paths.rs": "813d6a25fac9e2afd460b939a41465b09b13406420ded52e7ed2994da9623fbc",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle.rs": "18b49dd0bc562369dae41c6ab2fc21c84f586e8b074b58e2591603b404909176",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/revert_reason_aliases.rs": "fea9edd4b6ba2292ae0066f97b714d54a396465f94ea13781f115e5462d14e26",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_conflicts.rs": "abf23c37feaea6020e95448e8376e2a3bab7dffb650cfcfeefffb950485673a9",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/lifecycle/terminal_reapply.rs": "eb071c9b7bdac807143ed69179e0547747ee12e782b6391f2701ecb84c59e18b",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/route.rs": "4a0f911d1a4af6d682d38f6e0a23d12a29c4840ff05823dceee86d71507ddad3",
+      "trillionnium/crates/trnm-types/src/interop_identity/tests/settlement/status.rs": "499beca6aa11baa102fee173d1b9dffc8cd36eb5ebca2b158bd7914927054906",
+      "trillionnium/crates/trnm-types/src/lib.rs": "ab9e48f0e70c44e714394b0455d1d12c5a52f280a4a51f1490525400d2b793d4",
+      "trillionnium/crates/trnm-types/src/market_reputation.rs": "e27ce377793f6230d97fed3cc05a1337fd19cff64aca5859bea5be0f8c269b0a",
+      "trillionnium/crates/trnm-types/src/relay.rs": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979",
+      "trillionnium/crates/trnm-types/src/relay/auth_envelope.rs": "c67c1ad0cb77fbd71b59aa40acb593ab5abffb138a8992ff211a8388132d281d",
+      "trillionnium/crates/trnm-types/src/relay/records.rs": "ec7a92c3c19b72c78d7fa84457e2f3e04543ce3849670a1d66f53f4d1ff20ec0",
+      "trillionnium/crates/trnm-types/src/relay/verifier.rs": "4528d2e108d16bb395b1be9ea08da1ca49cce8a9f5c28036593a889a594cadc6",
+      "trillionnium/crates/trnm-types/src/request_status/mod.rs": "aa4d560b942fa646ea02846a4e0a2f3844ee315475adba243d500250c175a496",
+      "trillionnium/crates/trnm-types/src/request_status/models.rs": "b6edaa492be5f74533955f11ba02d67ca1f3fbca2da7e92de5ede7e9fe845312",
+      "trillionnium/crates/trnm-types/src/request_status/parsing.rs": "d65153081265d25212b1460efd31f968a12d5e375fda699741916628d42365c7",
+      "trillionnium/crates/trnm-types/src/request_status/transitions.rs": "48067606ba9612669f198b20541d82ce312bb99f34b866d3fd4d69ed22d1aa7f",
+      "trillionnium/crates/trnm-types/src/transcript/mod.rs": "148f9b49806364b04ca14002595356ffd0756883730893e5ceaab73c569b2ea6",
+      "trillionnium/crates/trnm-types/src/transcript/normalization.rs": "796f7c2fe656bb9912d25eb3d6f0b61b89ed10a428a315c60aeee8c452c35bd3",
+      "trillionnium/crates/trnm-types/src/transcript/records.rs": "bfac6fff2efbee48450234aa61be9c725332f5cea1a8c34515787ebc75870376",
+      "trillionnium/crates/trnm-types/src/transcript/verification.rs": "7335373a5d2cc7edac0da2f1e68e32deb214b70334b6ed349ccd9825234a2b99",
+      "trillionnium/crates/trnm-types/src/transfer.rs": "05ab34afcfa625248315ddd23bf46a147f7c111d338bc6a11be8885b9584d083",
+      "trillionnium/crates/trnm-types/tests/i1_did_activity_boundary.rs": "53004a2b9e4e131420717a45a1817251ba13ba6084d4b22624869162634ff460",
+      "trillionnium/crates/trnm-types/tests/i2_capability_expiry_inclusive_boundary.rs": "dc8a18e5d43b7922539e5be9d3a7bdf032180a6e10b9518a2ae679bbb3421fb3",
+      "trillionnium/crates/trnm-types/tests/i2_capability_expiry_revoke_boundary.rs": "c74a9d1f41d9b44c7284d8451275d7938c2ffb66e22d3772170af08ac1651d51",
+      "trillionnium/crates/trnm-types/tests/i2_capability_issue_revoke_same_height.rs": "d6014c60f359e66e02da5060658bf9aa0b6754dd68fa33d2b3569231a02d9d5b",
+      "trillionnium/crates/trnm-types/tests/i2_capability_nonexpiring_revocation_boundary.rs": "4e90315d1e82422891f71f68659899ea7896f36d3925bfae58d1af4478a64299",
+      "trillionnium/crates/trnm-types/tests/i2_capability_renew_rejects_revocation_boundary.rs": "bf1d65ef8468ab36c3a820a4082c00560d8c6cc6af8f84f6177038a3f45577ff",
+      "trillionnium/crates/trnm-types/tests/i3_capability_fail_closed_precedence.rs": "11a768602f3a8ae2b8dd2c273c7613b673b1b3c6b31ef5c0bde514f9c38e4a60",
+      "trillionnium/crates/trnm-types/tests/i3_capability_fail_closed_precedence/i3_capability_fail_closed_precedence_boundary.rs": "8deef5caf37ddb564268a52b7645d2a4832028c58f7938608b03a749278e0e55",
+      "trillionnium/crates/trnm-types/tests/i3_capability_fail_closed_precedence/i3_capability_fail_closed_precedence_did.rs": "a2601c431523667f9a635faca3dfe1ac234906215ff1f1e16befa1becf9c6bae",
+      "trillionnium/crates/trnm-types/tests/i3_capability_fail_closed_precedence/i3_capability_fail_closed_precedence_token.rs": "e1acf63ff90f1f80b589ad8553f33f1211b6dbd260111a2ea9c2ab3afeeeb5f7",
+      "trillionnium/crates/trnm-types/tests/i3_capability_issue_renew_revoke_competition.rs": "a7789d485a3994313e0cdb9c07d3702dcda3b87613254f8d51a82faee0b91e51",
+      "trillionnium/crates/trnm-types/tests/i3_capability_issue_renew_revoke_competition/i3_capability_issue_renew_revoke_competition_did_boundary.rs": "63aa6be3487f0e192b760ffbf122b2a0b0500cc3c80f7e025f23a4e0fb4f3348",
+      "trillionnium/crates/trnm-types/tests/i3_capability_issue_renew_revoke_competition/i3_capability_issue_renew_revoke_competition_race.rs": "6bd430c7dbc44d44a9dd20926285e4581836a7971f8f71716d755a7c12c662fb",
+      "trillionnium/crates/trnm-types/tests/i3_capability_issue_renew_revoke_competition/i3_capability_issue_renew_revoke_competition_verify.rs": "1b990b53add020419971d7e79bb23de9824c7fad3ebde74583ac36f301500f3a",
+      "trillionnium/crates/trnm-types/tests/i3_capability_nonexpiring_revoke_competition.rs": "53dfbd8f3d4575cad6ef5cd95a1e738edc84e3153f3299ae0bec54459ad6b34c",
+      "trillionnium/crates/trnm-types/tests/i3_capability_nonexpiring_revoke_competition/i3_capability_nonexpiring_revoke_competition_boundary.rs": "4414a438a241cb5cf3fdfcba34a78cacf5843c82e72e80f056fbc4173af66a5d",
+      "trillionnium/crates/trnm-types/tests/i3_capability_nonexpiring_revoke_competition/i3_capability_nonexpiring_revoke_competition_side_effects.rs": "d9e8b180ce04f45c7663dffe2d27f2275399d971b006586f0fd9abc393ebd498",
+      "trillionnium/crates/trnm-types/tests/i3_did_revoke_cascade_same_height.rs": "086841d751fc31e9d0f1d81bbfa488626961f5cd1d327f75fec9d3460ab28dd8",
+      "trillionnium/crates/trnm-types/tests/i3_did_revoke_cascade_same_height/i3_did_revoke_cascade_same_height_boundary.rs": "edbd5423ecb68949787f06301a72f7a80434c4c876dac7936304ba101e640804",
+      "trillionnium/crates/trnm-types/tests/i3_did_revoke_cascade_same_height/i3_did_revoke_cascade_same_height_replay.rs": "df455e446870f3e4d5faefd1b47910972cbc83fc6b7af7d7844aa11a1fd3a42c",
+      "trillionnium/crates/trnm-types/tests/i3_did_token_revoke_same_height_precedence.rs": "ede4300d453a7bc9c7e146afb14dc1b238da469a459577f1fdef50964093fc9c",
+      "trillionnium/crates/trnm-types/tests/i3_issue_renew_revoke_same_height.rs": "5175d5c389869848810bb48b0e4b4f8a809411dde302e4977bcc232de6a383b4",
+      "trillionnium/crates/trnm-types/tests/identity_registry_serde_bounds.rs": "2ea94298030bf8f00bbde70e0b4fa247227e8e6d856c8f1801d96a0920db34ea",
+      "trillionnium/crates/trnm-types/tests/m2_reputation_upper_bound.rs": "a7161479ffedd45c49213c686a2aec4de4289a7ae9eb648b563e7e5ae1a9a1bb",
+      "trillionnium/crates/trnm-types/tests/relay_auth_serde_bounds.rs": "c3cf9e90678fceb880c5e78544dc7da01d3e11e711d052077b0833d84cd47865",
+      "trillionnium/crates/trnm-types/tests/task_metadata_compatibility_truth_table.rs": "22473eabc3f11852f576c21e404257313b6382977751925cd3e916cf007ffa0d",
+      "trillionnium/crates/trnm-types/tests/task_metadata_settlement_alias.rs": "4104f12ce74ce8169726e4a2436637145fd273357e30119d806475a43fb86c7d",
+      "trillionnium/crates/trnm-types/tests/task_metadata_settlement_threading.rs": "c3d7b220eb1f4f275b116b96a4184a30f484093be3e13665b557dc9cb88410d9",
+      "trillionnium/crates/trnm-types/tests/x3_settlement_stale_pending_replay.rs": "2a9d4efa112c9d0b8afdd00fb54f29b636eafd7948d220f61a78b37c0b5087f5"
+    }
+  },
+  "result": "PASS",
+  "schema": "trnm.pq-content-independent-review.v1",
+  "script_sha256": "2b9cf8ab26710aa659d81841c1de77d98746f26a3086945a3d6929d0448c1eb1",
+  "sources": {
+    "hia/components.json": "d7851ae39afb9015ab1e42baeb4390934e70331cc301b4a5771ffd1512395cca",
+    "hia/platform/pq_content_checked/README.md": "900b54225874cbdbdc27ea12848e769a7d127228828874e1de3c617026cba631",
+    "hia/platform/pq_content_checked/build.py": "fc2b429f7321db9cd38b4e8f1ac525d6537ca38d2289d4dec7cc9e8280b15d6b",
+    "hia/platform/pq_content_checked/controller.hepta": "a1a873fd59a8dc87f5fa45efcb5ef49287b3cd67175dc15b4e1e38d8686b56c9",
+    "hia/platform/pq_content_checked/emitter.hepta": "68fb7bdb6ef323686d7f86423fcb5033ad31d04a722e42014e153de9415b9817",
+    "hia/tests/rust_pq_content_checked_reference.rs": "597ed331d7773e3ce85c86eb0626a4c9784a60453dadb5aac701cbfcbeb3ffda",
+    "hia/tests/test_pq_content_checked.py": "d5057f37285354801cfe4a46bb78d8dfc54fca2728994b8ae2ef64480c7ec7f9"
+  }
+}

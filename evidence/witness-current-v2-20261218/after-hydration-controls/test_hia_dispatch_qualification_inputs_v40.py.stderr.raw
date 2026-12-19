@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/tmp/chain-audit-16de6d-source/scripts/ci/test_hia_dispatch_qualification_inputs_v40.py", line 17, in <module>
+    from hia.platform.generation_streaming_dispatch_v40 import qualify
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/qualify.py", line 14, in <module>
+    from hia.platform.generation_streaming_dispatch_v40 import build_static, observe
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_dispatch_v40/observe.py", line 8, in <module>
+    from hia.platform.generation_streaming_prepare_v32.error_abi import (
+  File "/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_prepare_v32/error_abi.py", line 13, in <module>
+    CONTRACT = json.loads(Path(__file__).with_name('error-abi.json').read_bytes())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_prepare_v32/error-abi.json'

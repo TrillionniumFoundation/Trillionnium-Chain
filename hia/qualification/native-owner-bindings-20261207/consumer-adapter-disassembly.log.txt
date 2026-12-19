@@ -1,0 +1,115 @@
+
+/tmp/trnm-second-checked-integrated/adapter.raw:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	48 83 3c 24 01       	cmpq   $0x1,(%rsp)
+   5:	0f 85 d6 01 00 00    	jne    0x1e1
+   b:	b8 9d 00 00 00       	mov    $0x9d,%eax
+  10:	bf 04 00 00 00       	mov    $0x4,%edi
+  15:	31 f6                	xor    %esi,%esi
+  17:	0f 05                	syscall
+  19:	48 85 c0             	test   %rax,%rax
+  1c:	0f 85 cd 01 00 00    	jne    0x1ef
+  22:	b8 09 00 00 00       	mov    $0x9,%eax
+  27:	31 ff                	xor    %edi,%edi
+  29:	be 00 00 02 00       	mov    $0x20000,%esi
+  2e:	ba 03 00 00 00       	mov    $0x3,%edx
+  33:	41 ba 22 00 00 00    	mov    $0x22,%r10d
+  39:	49 c7 c0 ff ff ff ff 	mov    $0xffffffffffffffff,%r8
+  40:	45 31 c9             	xor    %r9d,%r9d
+  43:	0f 05                	syscall
+  45:	48 3d 01 f0 ff ff    	cmp    $0xfffffffffffff001,%rax
+  4b:	0f 83 9e 01 00 00    	jae    0x1ef
+  51:	49 89 c7             	mov    %rax,%r15
+  54:	45 31 e4             	xor    %r12d,%r12d
+  57:	ba c1 00 01 00       	mov    $0x100c1,%edx
+  5c:	44 29 e2             	sub    %r12d,%edx
+  5f:	0f 84 7c 01 00 00    	je     0x1e1
+  65:	4b 8d 34 27          	lea    (%r15,%r12,1),%rsi
+  69:	31 ff                	xor    %edi,%edi
+  6b:	31 c0                	xor    %eax,%eax
+  6d:	0f 05                	syscall
+  6f:	48 83 f8 fc          	cmp    $0xfffffffffffffffc,%rax
+  73:	74 e2                	je     0x57
+  75:	48 85 c0             	test   %rax,%rax
+  78:	0f 88 71 01 00 00    	js     0x1ef
+  7e:	74 05                	je     0x85
+  80:	49 01 c4             	add    %rax,%r12
+  83:	eb d2                	jmp    0x57
+  85:	49 83 fc 10          	cmp    $0x10,%r12
+  89:	0f 82 52 01 00 00    	jb     0x1e1
+  8f:	48 b8 49 4c 50 41 49 52 31 00 	movabs $0x31524941504c49,%rax
+  99:	49 39 07             	cmp    %rax,(%r15)
+  9c:	0f 85 3f 01 00 00    	jne    0x1e1
+  a2:	45 8b 6f 08          	mov    0x8(%r15),%r13d
+  a6:	45 8b 77 0c          	mov    0xc(%r15),%r14d
+  aa:	41 81 fd 58 80 00 00 	cmp    $0x8058,%r13d
+  b1:	0f 87 2a 01 00 00    	ja     0x1e1
+  b7:	41 81 fe 58 80 00 00 	cmp    $0x8058,%r14d
+  be:	0f 87 1d 01 00 00    	ja     0x1e1
+  c4:	4b 8d 44 35 10       	lea    0x10(%r13,%r14,1),%rax
+  c9:	4c 39 e0             	cmp    %r12,%rax
+  cc:	0f 85 0f 01 00 00    	jne    0x1e1
+  d2:	48 b8 49 4c 50 43 31 00 00 00 	movabs $0x3143504c49,%rax
+  dc:	49 89 87 50 bd 01 00 	mov    %rax,0x1bd50(%r15)
+  e3:	49 c7 87 58 bd 01 00 ff ff ff ff 	movq   $0xffffffffffffffff,0x1bd58(%r15)
+  ee:	49 c7 87 60 bd 01 00 02 00 00 00 	movq   $0x2,0x1bd60(%r15)
+  f9:	49 c7 87 68 bd 01 00 00 00 00 00 	movq   $0x0,0x1bd68(%r15)
+ 104:	49 8d 7f 10          	lea    0x10(%r15),%rdi
+ 108:	4c 89 ee             	mov    %r13,%rsi
+ 10b:	49 8d 97 d0 00 01 00 	lea    0x100d0(%r15),%rdx
+ 112:	b9 28 23 00 00       	mov    $0x2328,%ecx
+ 117:	4d 8d 87 20 47 01 00 	lea    0x14720(%r15),%r8
+ 11e:	41 b9 f8 75 00 00    	mov    $0x75f8,%r9d
+ 124:	e8 27 06 00 00       	call   0x750
+ 129:	41 89 87 58 bd 01 00 	mov    %eax,0x1bd58(%r15)
+ 130:	48 85 c0             	test   %rax,%rax
+ 133:	75 77                	jne    0x1ac
+ 135:	49 c7 87 68 bd 01 00 01 00 00 00 	movq   $0x1,0x1bd68(%r15)
+ 140:	4b 8d 7c 2f 10       	lea    0x10(%r15,%r13,1),%rdi
+ 145:	4c 89 f6             	mov    %r14,%rsi
+ 148:	49 8d 97 f8 23 01 00 	lea    0x123f8(%r15),%rdx
+ 14f:	b9 28 23 00 00       	mov    $0x2328,%ecx
+ 154:	4d 8d 87 20 47 01 00 	lea    0x14720(%r15),%r8
+ 15b:	41 b9 f8 75 00 00    	mov    $0x75f8,%r9d
+ 161:	e8 ea 05 00 00       	call   0x750
+ 166:	41 89 87 5c bd 01 00 	mov    %eax,0x1bd5c(%r15)
+ 16d:	48 85 c0             	test   %rax,%rax
+ 170:	75 3a                	jne    0x1ac
+ 172:	49 c7 87 68 bd 01 00 02 00 00 00 	movq   $0x2,0x1bd68(%r15)
+ 17d:	49 8d bf d0 00 01 00 	lea    0x100d0(%r15),%rdi
+ 184:	be 50 46 00 00       	mov    $0x4650,%esi
+ 189:	49 8d 97 60 bd 01 00 	lea    0x1bd60(%r15),%rdx
+ 190:	b9 01 00 00 00       	mov    $0x1,%ecx
+ 195:	4d 8d 87 20 47 01 00 	lea    0x14720(%r15),%r8
+ 19c:	41 b9 f8 75 00 00    	mov    $0x75f8,%r9d
+ 1a2:	e8 df 9b 02 00       	call   0x29d86
+ 1a7:	48 85 c0             	test   %rax,%rax
+ 1aa:	75 3c                	jne    0x1e8
+ 1ac:	45 31 e4             	xor    %r12d,%r12d
+ 1af:	ba 20 00 00 00       	mov    $0x20,%edx
+ 1b4:	44 29 e2             	sub    %r12d,%edx
+ 1b7:	74 24                	je     0x1dd
+ 1b9:	4b 8d b4 27 50 bd 01 00 	lea    0x1bd50(%r15,%r12,1),%rsi
+ 1c1:	bf 01 00 00 00       	mov    $0x1,%edi
+ 1c6:	b8 01 00 00 00       	mov    $0x1,%eax
+ 1cb:	0f 05                	syscall
+ 1cd:	48 83 f8 fc          	cmp    $0xfffffffffffffffc,%rax
+ 1d1:	74 dc                	je     0x1af
+ 1d3:	48 85 c0             	test   %rax,%rax
+ 1d6:	7e 17                	jle    0x1ef
+ 1d8:	49 01 c4             	add    %rax,%r12
+ 1db:	eb d2                	jmp    0x1af
+ 1dd:	31 ff                	xor    %edi,%edi
+ 1df:	eb 13                	jmp    0x1f4
+ 1e1:	bf 40 00 00 00       	mov    $0x40,%edi
+ 1e6:	eb 0c                	jmp    0x1f4
+ 1e8:	bf 46 00 00 00       	mov    $0x46,%edi
+ 1ed:	eb 05                	jmp    0x1f4
+ 1ef:	bf 47 00 00 00       	mov    $0x47,%edi
+ 1f4:	b8 3c 00 00 00       	mov    $0x3c,%eax
+ 1f9:	0f 05                	syscall
+ 1fb:	0f 0b                	ud2

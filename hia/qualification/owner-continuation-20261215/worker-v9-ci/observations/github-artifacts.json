@@ -1,0 +1,42 @@
+{
+  "artifacts": [
+    {
+      "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/16854436495/zip",
+      "created_at": "2026-12-15T07:22:48Z",
+      "digest": "sha256:e79ee0aaa05f9ea310331480d8f0333d908f7197282174d3319a670206deb751",
+      "expired": false,
+      "expires_at": "2026-12-29T07:22:44Z",
+      "id": 16854436495,
+      "name": "worker-persisted-v9-d7624f818394c5d365f5d610dbd125396aa3cf7d-49479886270-1",
+      "size_in_bytes": 400553122,
+      "updated_at": "2026-12-15T07:22:48Z",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/16854436495",
+      "workflow_run": {
+        "head_branch": "feature/chain-hia-native",
+        "head_repository_id": 1323087357,
+        "head_sha": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "id": 49479886270,
+        "repository_id": 1323087357
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/16853651987/zip",
+      "created_at": "2026-12-15T07:14:52Z",
+      "digest": "sha256:ff6725beabfb69b6b3bec5449caf2e21f1842d52d624d7140fab0e0a87aa50b7",
+      "expired": false,
+      "expires_at": "2026-12-29T07:14:50Z",
+      "id": 16853651987,
+      "name": "release-unsigned-full-v1-d7624f818394c5d365f5d610dbd125396aa3cf7d-49479886270-1",
+      "size_in_bytes": 143976372,
+      "updated_at": "2026-12-15T07:14:52Z",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/artifacts/16853651987",
+      "workflow_run": {
+        "head_branch": "feature/chain-hia-native",
+        "head_repository_id": 1323087357,
+        "head_sha": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "id": 49479886270,
+        "repository_id": 1323087357
+      }
+    }
+  ]
+}

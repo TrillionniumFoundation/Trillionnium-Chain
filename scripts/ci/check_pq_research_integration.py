@@ -1098,6 +1098,7 @@ NATIVE_V2_EXPECTED = {
 # Explicit selected-source coverage for the V6 settlement / joint DAA composition.
 # These byte records do not qualify incentives, consensus, resources or production.
 ECONOMICS_INTEGRATION_REQUIRED_PATHS = frozenset((
+    "config/pon/joint-consensus-current-source-v1.json",
     "config/pon/joint-consensus-qualification-v1.json",
     "docs/development/INCENTIVE_LIABILITY_BOUNDARIES_20261112.md",
     "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md",
@@ -1134,6 +1135,56 @@ ECONOMICS_INTEGRATION_REQUIRED_PATHS = frozenset((
     "trillionnium/crates/trnm-task-kernel/src/tests.rs",
 ))
 NATIVE_REQUIRED_PATHS |= ECONOMICS_INTEGRATION_REQUIRED_PATHS
+
+
+# Explicit V2 selection preserves both historical maps and all HOLD boundaries.
+# Keep the reader, independent controls and CI selectors inside the same scope.
+JOINT_CURRENT_SOURCE_V2_REQUIRED_PATHS = frozenset((
+    "config/pon/joint-consensus-qualification-v1.json",
+    "config/pon/joint-consensus-current-source-v1.json",
+    "config/pon/joint-consensus-current-source-v2.json",
+    "docs/development/specs/pon/JOINT_CURRENT_SOURCE_REVIEW_20261218.md",
+    "formal/pon-nakamoto-v1/joint_consensus_qualification.py",
+    "formal/pon-nakamoto-v1/test_joint_consensus_qualification.py",
+    "formal/pon-nakamoto-v1/vectors/joint-current-source-v1-inputs.json",
+    "scripts/ci/check_ci_contract.py",
+    "scripts/ci/check_pq_research_integration.py",
+    "scripts/ci/ci_job.sh",
+    "scripts/ci/test_ci_contract.py",
+    "scripts/ci/test_pq_research_integration.py",
+))
+NATIVE_REQUIRED_PATHS |= JOINT_CURRENT_SOURCE_V2_REQUIRED_PATHS
+
+
+# Dated review, raw observations and advisory-reader code/policy inputs.
+# Source coverage grants no proof, model, WAN or production acceptance.
+SYSTEM_AUDIT_20261218_REQUIRED_PATHS = frozenset((
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "docs/development/specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md",
+    "docs/development/specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md",
+    "docs/development/specs/pon/JOINT_CURRENT_SOURCE_REVIEW_20261218.md",
+    "docs/security/RISC0_ADVISORY_REVIEW_20261218.md",
+    "scripts/ci/risc0_advisory_inventory.py",
+    "scripts/ci/test_risc0_advisory_inventory.py",
+    "scripts/ci/pq_source_reader.py",
+    "scripts/ci/w1_upstream_security.py",
+    "config/pon/w1-upstream-security-v1.json",
+    "trillionnium/Cargo.toml",
+    "trillionnium/Cargo.lock",
+    "evidence/system-audit-20261218/README.md",
+    "evidence/system-audit-20261218/cargo-clippy-da.stderr",
+    "evidence/system-audit-20261218/cargo-validation.json",
+    "evidence/system-audit-20261218/manifest.json",
+    "evidence/system-audit-20261218/partial-release-observer-phases.csv",
+    "evidence/system-audit-20261218/partial-release-observer-result.json",
+    "evidence/system-audit-20261218/partial-release-observer-summary.json",
+    "evidence/system-audit-20261218/partial-release-observer.jsonl",
+    "evidence/system-audit-20261218/partial-release-observer.stderr.log",
+    "evidence/system-audit-20261218/partial-release-positive.json",
+    "evidence/system-audit-20261218/partial-release-positive.log",
+    "evidence/system-audit-20261218/workspace-source-hashes.json",
+))
+NATIVE_REQUIRED_PATHS |= SYSTEM_AUDIT_20261218_REQUIRED_PATHS
 
 
 # Preserve complete inputs of the independently retained research components.
@@ -1715,6 +1766,43 @@ MINING_TIMESTAMP_ORIGINAL_CONTROLS_REQUIRED_PATHS = frozenset((
     "trillionnium/crates/trnm-pon-node/tests/mining_timestamp_liveness.rs",
 ))
 NATIVE_REQUIRED_PATHS |= MINING_TIMESTAMP_ORIGINAL_CONTROLS_REQUIRED_PATHS
+
+
+# Exact current cache sources and completed audit/evidence files. The archive
+# is bound as a whole; these source identities grant no runtime qualification.
+# Later source-suite outputs are separate evidence, never prerequisites here.
+CELL_LOADER_CACHE_AUDIT_20261218_REQUIRED_PATHS = frozenset((
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/loader_inputs.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/loader_inputs.rs",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "docs/development/specs/pon/system-audit-20261218-3cf44/audit.zh-CN.md",
+    "docs/development/specs/pon/system-audit-20261218-3cf44/cell-abi-contract-draft.zh-CN.md",
+    "docs/development/specs/pon/system-audit-20261218-3cf44/cell-normal-path-evidence-schema-draft.json",
+    "docs/development/specs/pon/system-audit-20261218-3cf44/consensus-qualification-matrix.zh-CN.md",
+    "evidence/cell-loader-cache-20261218-3cf44/README.md",
+    "evidence/cell-loader-cache-20261218-3cf44/RESULT.md",
+    "evidence/cell-loader-cache-20261218-3cf44/audit_scope.json",
+    "evidence/cell-loader-cache-20261218-3cf44/cell-loader-native-validation-a5ddf855.tar.gz",
+    "evidence/cell-loader-cache-20261218-3cf44/cell_abi_contract_design_evidence.json",
+    "evidence/cell-loader-cache-20261218-3cf44/cell_storage_source_evidence.json",
+    "evidence/cell-loader-cache-20261218-3cf44/ci_inventory_review.json",
+    "evidence/cell-loader-cache-20261218-3cf44/ci_refresh_20261218.json",
+    "evidence/cell-loader-cache-20261218-3cf44/final_document_provenance.json",
+    "evidence/cell-loader-cache-20261218-3cf44/metadata-timing-summary.json",
+    "evidence/cell-loader-cache-20261218-3cf44/native-artifact-hashes.json",
+    "evidence/cell-loader-cache-20261218-3cf44/normal-observer-summary.json",
+    "evidence/cell-loader-cache-20261218-3cf44/source-controls-first-attempt/pq-corpus-first-harness-outcome.json",
+    "evidence/cell-loader-cache-20261218-3cf44/source-controls-first-attempt/pq-corpus-tests.stderr",
+    "evidence/cell-loader-cache-20261218-3cf44/source-controls-first-attempt/pq-corpus-tests.stdout",
+    "evidence/cell-loader-cache-20261218-3cf44/source-controls-first-attempt/preflight.stderr",
+    "evidence/cell-loader-cache-20261218-3cf44/source-controls-first-attempt/preflight.stdout",
+    "evidence/cell-loader-cache-20261218-3cf44/source-controls-first-attempt/project-boundary-tests.stderr",
+    "evidence/cell-loader-cache-20261218-3cf44/source-controls-first-attempt/project-boundary-tests.stdout",
+    "evidence/cell-loader-cache-20261218-3cf44/source-controls-first-attempt/results.json",
+))
+NATIVE_REQUIRED_PATHS |= CELL_LOADER_CACHE_AUDIT_20261218_REQUIRED_PATHS
 
 
 class IntegrityError(ValueError):

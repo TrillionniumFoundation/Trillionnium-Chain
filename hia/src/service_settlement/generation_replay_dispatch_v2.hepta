@@ -1,0 +1,576 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_replay_dispatch_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  shape:bool = call(r) {"function":"grd_shape"}
+  branch shape allocate_event(r,o,w) bad()
+block allocate_event(ar:readbuf,ao:mutbuf,aw:mutbuf)
+  len_at:usize = const() {"value":4}
+  len64:u64 = call(ar,len_at) {"function":"gev2_read_u32"}
+  length:usize = int.cast(len64) {"mode":"wrap"}
+  event:buffer,allocated:bool = buffer.try_new(length)
+  branch allocated capture(ar,ao,aw,event,length) event_oom(event)
+block capture(cr:readbuf,co:mutbuf,cw:mutbuf,ce:buffer,cn:usize)
+  event_dest:mutbuf = borrow.mut(ce)
+  event_start:usize = const() {"value":935}
+  zero:usize = const() {"value":0}
+  _ = buffer.copy_range(event_dest,cr,zero,event_start,cn)
+  _ = loan.end(event_dest)
+  event_read:readbuf = borrow.read(ce)
+  decoded:u32,_span1:u64,_span2:u64 = call(event_read) {"function":"gev2_validate"}
+  tag:u8 = buffer.load(event_read,zero)
+  _ = loan.end(event_read)
+  zero_code:u32 = const() {"value":0}
+  valid:bool = compare.eq(decoded,zero_code)
+  branch valid capacity(cr,co,cw,ce,tag) release_event(ce,decoded)
+block capacity(rr:readbuf,ro:mutbuf,rw:mutbuf,re:buffer,rt:u8)
+  body:usize = call(rt) {"function":"grd_result_size"}
+  head:usize = const() {"value":44}
+  total:usize = int.add.wrap(body,head)
+  available:usize = buffer.len(ro)
+  workspace:usize = buffer.len(rw)
+  minimum_work:usize = const() {"value":1264}
+  enough_output:bool = compare.ge(available,total)
+  enough_work:bool = compare.ge(workspace,minimum_work)
+  enough:bool = bool.and(enough_output,enough_work)
+  branch enough payment_identity(rr,ro,rw,re,rt,body) release_short(re)
+block payment_identity(ir:readbuf,io:mutbuf,iw:mutbuf,ie:buffer,it:u8,ib:usize)
+  payment_tag:u8 = const() {"value":7}
+  payment:bool = compare.eq(it,payment_tag)
+  branch payment identity_check(ir,io,iw,ie,it,ib) allocate_projection(ir,io,iw,ie,it,ib)
+block identity_check(kr:readbuf,ko:mutbuf,kw:mutbuf,ke:buffer,kt:u8,kb:usize)
+  status:u32 = call(kr,kw) {"function":"grd_payment_identity"}
+  zero_k:u32 = const() {"value":0}
+  matches:bool = compare.eq(status,zero_k)
+  branch matches allocate_projection(kr,ko,kw,ke,kt,kb) release_event(ke,status)
+block allocate_projection(pr:readbuf,po:mutbuf,pw:mutbuf,pe:buffer,pt:u8,pb:usize)
+  projection_length:usize = call(pr,pt) {"function":"grd_projection_size"}
+  projected:buffer,allocated_p:bool = buffer.try_new(projection_length)
+  branch allocated_p allocate_candidate(pr,po,pw,pe,pt,pb,projected) projection_oom(pe,projected)
+block allocate_candidate(qr:readbuf,qo:mutbuf,qw:mutbuf,qe:buffer,qt:u8,qb:usize,qp:buffer)
+  candidate:buffer,allocated_q:bool = buffer.try_new(qb)
+  branch allocated_q project(qr,qo,qw,qe,qt,qp,candidate) candidate_oom(qe,qp,candidate)
+block project(xr:readbuf,xo:mutbuf,xw:mutbuf,xe:buffer,xt:u8,xp:buffer,xq:buffer)
+  raw_event:readbuf = borrow.read(xe)
+  projection:mutbuf = borrow.mut(xp)
+  _ = call(xr,raw_event,projection,xt) {"function":"grd_project"}
+  _ = loan.end(projection)
+  _ = loan.end(raw_event)
+  prepared:readbuf = borrow.read(xp)
+  staged:mutbuf = borrow.mut(xq)
+  applied:u32 = call(prepared,staged,xw,xt) {"function":"grd_apply"}
+  _ = loan.end(staged)
+  _ = loan.end(prepared)
+  success_code:u32 = const() {"value":0}
+  success:bool = compare.eq(applied,success_code)
+  branch success publish(xr,xo,xe,xt,xp,xq) release_all(xe,xp,xq,applied)
+block publish(yr:readbuf,yo:mutbuf,ye:buffer,yt:u8,yp:buffer,yq:buffer)
+  original_event:readbuf = borrow.read(ye)
+  result:mutbuf = borrow.mut(yq)
+  _ = call(yr,original_event,result,yo,yt) {"function":"grd_publish"}
+  _ = loan.end(result)
+  _ = loan.end(original_event)
+  zero_y:u32 = const() {"value":0}
+  jump release_all(ye,yp,yq,zero_y)
+block release_all(de:buffer,dp:buffer,dq:buffer,dc:u32)
+  _ = owner.drop(dq)
+  _ = owner.drop(dp)
+  _ = owner.drop(de)
+  ret(dc)
+block candidate_oom(fe:buffer,fp:buffer,fq:buffer)
+  code_q:u32 = const() {"value":104}
+  jump release_all(fe,fp,fq,code_q)
+block projection_oom(ge:buffer,gp:buffer)
+  _ = owner.drop(gp)
+  code_p:u32 = const() {"value":104}
+  jump release_event(ge,code_p)
+block event_oom(he:buffer)
+  code_e:u32 = const() {"value":104}
+  jump release_event(he,code_e)
+block release_short(se:buffer)
+  code_s:u32 = const() {"value":102}
+  jump release_event(se,code_s)
+block release_event(ee:buffer,ec:u32)
+  _ = owner.drop(ee)
+  ret(ec)
+block bad()
+  malformed:u32 = const() {"value":101}
+  ret(malformed)
+end
+
+fn grd_shape(r:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf)
+  actual:usize = buffer.len(r)
+  minimum:usize = const() {"value":936}
+  enough:bool = compare.ge(actual,minimum)
+  branch enough header(r,actual) no()
+block header(hr:readbuf,hn:usize)
+  magic_at:usize = const() {"value":0}
+  event_at:usize = const() {"value":4}
+  roster_at:usize = const() {"value":8}
+  operations_at:usize = const() {"value":12}
+  prior_at:usize = const() {"value":116}
+  statement_at:usize = const() {"value":326}
+  magic:u64 = call(hr,magic_at) {"function":"gev2_read_u32"}
+  event_length:u64 = call(hr,event_at) {"function":"gev2_read_u32"}
+  records:u64 = call(hr,roster_at) {"function":"gev2_read_u32"}
+  operations:u64 = call(hr,operations_at) {"function":"gev2_read_u32"}
+  prior:u8 = buffer.load(hr,prior_at)
+  lane:u8 = buffer.load(hr,statement_at)
+  expected_magic:u64 = const() {"value":843338311}
+  maximum_event:u64 = const() {"value":16384}
+  maximum_count:u64 = const() {"value":4096}
+  zero64:u64 = const() {"value":0}
+  zero8:u8 = const() {"value":0}
+  one8:u8 = const() {"value":1}
+  magic_ok:bool = compare.eq(magic,expected_magic)
+  nonempty:bool = compare.gt(event_length,zero64)
+  event_ok:bool = compare.le(event_length,maximum_event)
+  records_ok:bool = compare.le(records,maximum_count)
+  operations_ok:bool = compare.le(operations,maximum_count)
+  prior_ok:bool = compare.le(prior,one8)
+  lane_ok:bool = compare.eq(lane,zero8)
+  pair0:bool = bool.and(magic_ok,nonempty)
+  pair1:bool = bool.and(event_ok,records_ok)
+  pair2:bool = bool.and(operations_ok,prior_ok)
+  pair3:bool = bool.and(pair0,pair1)
+  pair4:bool = bool.and(pair2,lane_ok)
+  bounded:bool = bool.and(pair3,pair4)
+  branch bounded extent(hn,event_length,records,operations) no()
+block extent(en:usize,el:u64,er:u64,eo:u64)
+  head:u64 = const() {"value":935}
+  row:u64 = const() {"value":64}
+  key:u64 = const() {"value":32}
+  rows:u64 = int.mul.wrap(er,row)
+  keys:u64 = int.mul.wrap(eo,key)
+  begin:u64 = int.add.wrap(head,el)
+  middle:u64 = int.add.wrap(begin,rows)
+  full:u64 = int.add.wrap(middle,keys)
+  actual64:u64 = int.cast(en) {"mode":"wrap"}
+  exact:bool = compare.eq(actual64,full)
+  ret(exact)
+block no()
+  false_v:bool = const() {"value":false}
+  ret(false_v)
+end
+
+fn grd_payment_identity(r:readbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf)
+  flags_at:usize = const() {"value":293}
+  flags:u8 = buffer.load(r,flags_at)
+  one:u8 = const() {"value":1}
+  selected:u8 = bit.and(flags,one)
+  present:bool = compare.eq(selected,one)
+  branch present allocate(r,w) missing()
+block allocate(ar:readbuf,aw:mutbuf)
+  size:usize = const() {"value":786}
+  staged:buffer,allocated:bool = buffer.try_new(size)
+  branch allocated capture(ar,aw,staged) oom(staged)
+block capture(cr:readbuf,cw:mutbuf,cs:buffer)
+  mut_s:mutbuf = borrow.mut(cs)
+  source:usize = const() {"value":326}
+  destination:usize = const() {"value":217}
+  length:usize = const() {"value":569}
+  _ = buffer.copy_range(mut_s,cr,destination,source,length)
+  _ = loan.end(mut_s)
+  read_s:readbuf = borrow.read(cs)
+  hashed:bool = call(read_s,cw) {"function":"gev2_prepare_id"}
+  _ = loan.end(read_s)
+  _ = owner.drop(cs)
+  branch hashed compare(cr,cw) internal()
+block compare(rr:readbuf,rw:mutbuf)
+  own_id:usize = const() {"value":294}
+  same:bool = call(rr,rw,own_id) {"function":"grp_id_equal"}
+  success:u32 = const() {"value":0}
+  inconsistent:u32 = const() {"value":105}
+  answer:u32 = select(same,success,inconsistent)
+  ret(answer)
+block missing()
+  okay:u32 = const() {"value":0}
+  ret(okay)
+block oom(owned:buffer)
+  _ = owner.drop(owned)
+  failed:u32 = const() {"value":104}
+  ret(failed)
+block internal()
+  invalid:u32 = const() {"value":103}
+  ret(invalid)
+end
+
+fn grd_result_size(tag:u8) -> (usize) effects() entry(entry)
+block entry(tag:u8)
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  three:u8 = const() {"value":3}
+  six:u8 = const() {"value":6}
+  seven:u8 = const() {"value":7}
+  prepare:bool = compare.eq(tag,zero)
+  intent:bool = compare.eq(tag,one)
+  verified:bool = compare.eq(tag,three)
+  settlement:bool = compare.eq(tag,six)
+  payment:bool = compare.eq(tag,seven)
+  span:bool = bool.or(verified,payment)
+  p:usize = const() {"value":240}
+  i:usize = const() {"value":241}
+  l:usize = const() {"value":9}
+  v:usize = const() {"value":217}
+  s:usize = const() {"value":249}
+  size0:usize = select(span,v,l)
+  size1:usize = select(settlement,s,size0)
+  size2:usize = select(intent,i,size1)
+  size3:usize = select(prepare,p,size2)
+  ret(size3)
+end
+
+fn grd_projection_size(r:readbuf,tag:u8) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,tag:u8)
+  event_at:usize = const() {"value":4}
+  records_at:usize = const() {"value":8}
+  keys_at:usize = const() {"value":12}
+  event64:u64 = call(r,event_at) {"function":"gev2_read_u32"}
+  records64:u64 = call(r,records_at) {"function":"gev2_read_u32"}
+  keys64:u64 = call(r,keys_at) {"function":"gev2_read_u32"}
+  event:usize = int.cast(event64) {"mode":"wrap"}
+  records:usize = int.cast(records64) {"mode":"wrap"}
+  keys:usize = int.cast(keys64) {"mode":"wrap"}
+  row:usize = const() {"value":64}
+  key:usize = const() {"value":32}
+  row_bytes:usize = int.mul.wrap(records,row)
+  key_bytes:usize = int.mul.wrap(keys,key)
+  prepare_base:usize = const() {"value":1147}
+  intent_base:usize = const() {"value":647}
+  local_base:usize = const() {"value":129}
+  rich_base:usize = const() {"value":875}
+  count:usize = const() {"value":4}
+  payment_size:usize = const() {"value":764}
+  prepare_size:usize = int.add.wrap(prepare_base,row_bytes)
+  intent_size:usize = int.add.wrap(intent_base,key_bytes)
+  local_size:usize = int.add.wrap(local_base,event)
+  rich_size:usize = int.add.wrap(rich_base,event)
+  settlement0:usize = int.add.wrap(rich_size,count)
+  settlement_size:usize = int.add.wrap(settlement0,key_bytes)
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  three:u8 = const() {"value":3}
+  six:u8 = const() {"value":6}
+  seven:u8 = const() {"value":7}
+  prepare:bool = compare.eq(tag,zero)
+  intent:bool = compare.eq(tag,one)
+  verified:bool = compare.eq(tag,three)
+  settlement:bool = compare.eq(tag,six)
+  payment:bool = compare.eq(tag,seven)
+  s0:usize = select(payment,payment_size,local_size)
+  s1:usize = select(settlement,settlement_size,s0)
+  s2:usize = select(verified,rich_size,s1)
+  s3:usize = select(intent,intent_size,s2)
+  s4:usize = select(prepare,prepare_size,s3)
+  ret(s4)
+end
+
+fn grd_apply(r:readbuf,o:mutbuf,w:mutbuf,tag:u8) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf,tag:u8)
+  zero:u8 = const() {"value":0}
+  first:bool = compare.eq(tag,zero)
+  branch first prepare(r,o,w) dispatch1(r,o,w,tag)
+block dispatch1(r1:readbuf,o1:mutbuf,w1:mutbuf,t1:u8)
+  one:u8 = const() {"value":1}
+  is1:bool = compare.eq(t1,one)
+  branch is1 intent(r1,o1,w1) dispatch3(r1,o1,w1,t1)
+block dispatch3(r3:readbuf,o3:mutbuf,w3:mutbuf,t3:u8)
+  three:u8 = const() {"value":3}
+  is3:bool = compare.eq(t3,three)
+  branch is3 verified(r3,o3,w3) dispatch6(r3,o3,w3,t3)
+block dispatch6(r6:readbuf,o6:mutbuf,w6:mutbuf,t6:u8)
+  six:u8 = const() {"value":6}
+  is6:bool = compare.eq(t6,six)
+  branch is6 settlement(r6,o6,w6) dispatch7(r6,o6,w6,t6)
+block dispatch7(r7:readbuf,o7:mutbuf,w7:mutbuf,t7:u8)
+  seven:u8 = const() {"value":7}
+  is7:bool = compare.eq(t7,seven)
+  branch is7 payment(r7,o7,w7) local(r7,o7,w7)
+block prepare(pr:readbuf,po:mutbuf,pw:mutbuf)
+  pcode:u32 = call(pr,po,pw) {"function":"grp_prepare"}
+  ret(pcode)
+block intent(ir:readbuf,io:mutbuf,iw:mutbuf)
+  icode:u32 = call(ir,io,iw) {"function":"gri_intent"}
+  ret(icode)
+block local(lr:readbuf,lo:mutbuf,lw:mutbuf)
+  lcode:u32 = call(lr,lo,lw) {"function":"grl_apply"}
+  ret(lcode)
+block verified(vr:readbuf,vo:mutbuf,vw:mutbuf)
+  vcode:u32 = call(vr,vo,vw) {"function":"grv_verified"}
+  ret(vcode)
+block settlement(sr:readbuf,so:mutbuf,sw:mutbuf)
+  scode:u32 = call(sr,so,sw) {"function":"grs_settlement"}
+  ret(scode)
+block payment(ar:readbuf,ao:mutbuf,aw:mutbuf)
+  acode:u32 = call(ar,ao,aw) {"function":"grpay_payment"}
+  ret(acode)
+end
+
+fn grd_project(r:readbuf,e:readbuf,p:mutbuf,tag:u8) -> () effects(read,write,trap) entry(entry)
+block entry(r:readbuf,e:readbuf,p:mutbuf,tag:u8)
+  zero:u8 = const() {"value":0}
+  first:bool = compare.eq(tag,zero)
+  branch first prepare(r,e,p) dispatch1(r,e,p,tag)
+block dispatch1(r1:readbuf,e1:readbuf,p1:mutbuf,t1:u8)
+  one:u8 = const() {"value":1}
+  is1:bool = compare.eq(t1,one)
+  branch is1 intent(r1,e1,p1,t1) dispatch3(r1,e1,p1,t1)
+block dispatch3(r3:readbuf,e3:readbuf,p3:mutbuf,t3:u8)
+  three:u8 = const() {"value":3}
+  six:u8 = const() {"value":6}
+  is3:bool = compare.eq(t3,three)
+  is6:bool = compare.eq(t3,six)
+  rich:bool = bool.or(is3,is6)
+  branch rich rich_event(r3,e3,p3,t3) dispatch7(r3,e3,p3,t3)
+block dispatch7(r7:readbuf,e7:readbuf,p7:mutbuf,t7:u8)
+  seven:u8 = const() {"value":7}
+  is7:bool = compare.eq(t7,seven)
+  branch is7 payment(r7,e7,p7) local(r7,e7,p7,t7)
+block prepare(pr:readbuf,pe:readbuf,pp:mutbuf)
+  _ = call(pr,pe,pp) {"function":"grd_project_prepare"}
+  ret()
+block intent(ir:readbuf,ie:readbuf,ip:mutbuf,it:u8)
+  _ = call(ir,ie,ip) {"function":"grd_project_intent"}
+  jump normalize(ir,ip,it)
+block local(lr:readbuf,le:readbuf,lp:mutbuf,lt:u8)
+  _ = call(lr,le,lp) {"function":"grd_project_local"}
+  jump normalize(lr,lp,lt)
+block rich_event(vr:readbuf,ve:readbuf,vp:mutbuf,vt:u8)
+  _ = call(vr,ve,vp,vt) {"function":"grd_project_rich"}
+  jump normalize(vr,vp,vt)
+block payment(ar:readbuf,ae:readbuf,ap:mutbuf)
+  _ = call(ar,ae,ap) {"function":"grd_project_payment"}
+  ret()
+block normalize(nr:readbuf,np:mutbuf,nt:u8)
+  flags_at:usize = const() {"value":293}
+  flags:u8 = buffer.load(nr,flags_at)
+  low_mask:u8 = const() {"value":127}
+  relevant:u8 = bit.and(flags,low_mask)
+  one_n:u8 = const() {"value":1}
+  three_n:u8 = const() {"value":3}
+  six_n:u8 = const() {"value":6}
+  intent_n:bool = compare.eq(nt,one_n)
+  verified_n:bool = compare.eq(nt,three_n)
+  settlement_n:bool = compare.eq(nt,six_n)
+  rich_n:bool = bool.or(verified_n,settlement_n)
+  local_at:usize = const() {"value":0}
+  intent_at:usize = const() {"value":522}
+  rich_at:usize = const() {"value":273}
+  offset0:usize = select(rich_n,rich_at,local_at)
+  offset:usize = select(intent_n,intent_at,offset0)
+  _ = buffer.store(np,offset,relevant)
+  ret()
+end
+
+fn grd_project_prepare(r:readbuf,e:readbuf,p:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(r:readbuf,e:readbuf,p:mutbuf)
+  source0:usize = const() {"value":0}
+  destination0:usize = const() {"value":0}
+  length0:usize = const() {"value":866}
+  _ = buffer.copy_range(p,e,destination0,source0,length0)
+  source1:usize = const() {"value":20}
+  destination1:usize = const() {"value":866}
+  length1:usize = const() {"value":96}
+  _ = buffer.copy_range(p,r,destination1,source1,length1)
+  source2:usize = const() {"value":16}
+  destination2:usize = const() {"value":962}
+  length2:usize = const() {"value":4}
+  _ = buffer.copy_range(p,r,destination2,source2,length2)
+  source3:usize = const() {"value":116}
+  destination3:usize = const() {"value":966}
+  length3:usize = const() {"value":177}
+  _ = buffer.copy_range(p,r,destination3,source3,length3)
+  source4:usize = const() {"value":8}
+  destination4:usize = const() {"value":1143}
+  length4:usize = const() {"value":4}
+  _ = buffer.copy_range(p,r,destination4,source4,length4)
+  event_size:usize = buffer.len(e)
+  event_base:usize = const() {"value":935}
+  roster_start:usize = int.add.wrap(event_base,event_size)
+  projected_size:usize = buffer.len(p)
+  projected_base:usize = const() {"value":1147}
+  roster_bytes:usize = int.sub.wrap(projected_size,projected_base)
+  _ = buffer.copy_range(p,r,projected_base,roster_start,roster_bytes)
+  ret()
+end
+
+fn grd_project_intent(r:readbuf,e:readbuf,p:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(r:readbuf,e:readbuf,p:mutbuf)
+  source0:usize = const() {"value":0}
+  destination0:usize = const() {"value":0}
+  length0:usize = const() {"value":249}
+  _ = buffer.copy_range(p,e,destination0,source0,length0)
+  source1:usize = const() {"value":20}
+  destination1:usize = const() {"value":249}
+  length1:usize = const() {"value":273}
+  _ = buffer.copy_range(p,r,destination1,source1,length1)
+  source2:usize = const() {"value":293}
+  destination2:usize = const() {"value":522}
+  length2:usize = const() {"value":33}
+  _ = buffer.copy_range(p,r,destination2,source2,length2)
+  source3:usize = const() {"value":711}
+  destination3:usize = const() {"value":555}
+  length3:usize = const() {"value":56}
+  _ = buffer.copy_range(p,r,destination3,source3,length3)
+  source4:usize = const() {"value":799}
+  destination4:usize = const() {"value":611}
+  length4:usize = const() {"value":32}
+  _ = buffer.copy_range(p,r,destination4,source4,length4)
+  source5:usize = const() {"value":12}
+  destination5:usize = const() {"value":643}
+  length5:usize = const() {"value":4}
+  _ = buffer.copy_range(p,r,destination5,source5,length5)
+  key_count_at:usize = const() {"value":12}
+  count64:u64 = call(r,key_count_at) {"function":"gev2_read_u32"}
+  count:usize = int.cast(count64) {"mode":"wrap"}
+  key_size:usize = const() {"value":32}
+  key_bytes:usize = int.mul.wrap(count,key_size)
+  source_size:usize = buffer.len(r)
+  source_start:usize = int.sub.wrap(source_size,key_bytes)
+  destination_start:usize = const() {"value":647}
+  _ = buffer.copy_range(p,r,destination_start,source_start,key_bytes)
+  ret()
+end
+
+fn grd_project_local(r:readbuf,e:readbuf,p:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(r:readbuf,e:readbuf,p:mutbuf)
+  source0:usize = const() {"value":293}
+  destination0:usize = const() {"value":0}
+  length0:usize = const() {"value":33}
+  _ = buffer.copy_range(p,r,destination0,source0,length0)
+  source1:usize = const() {"value":767}
+  destination1:usize = const() {"value":33}
+  length1:usize = const() {"value":96}
+  _ = buffer.copy_range(p,r,destination1,source1,length1)
+  event_size:usize = buffer.len(e)
+  destination_event:usize = const() {"value":129}
+  source_event:usize = const() {"value":0}
+  _ = buffer.copy_range(p,e,destination_event,source_event,event_size)
+  ret()
+end
+
+fn grd_project_rich(r:readbuf,e:readbuf,p:mutbuf,tag:u8) -> () effects(read,write,trap) entry(entry)
+block entry(r:readbuf,e:readbuf,p:mutbuf,tag:u8)
+  source_context:usize = const() {"value":20}
+  zero:usize = const() {"value":0}
+  context_size:usize = const() {"value":875}
+  _ = buffer.copy_range(p,r,zero,source_context,context_size)
+  event_size:usize = buffer.len(e)
+  _ = buffer.copy_range(p,e,context_size,zero,event_size)
+  settlement:u8 = const() {"value":6}
+  has_census:bool = compare.eq(tag,settlement)
+  census_at:usize = int.add.wrap(context_size,event_size)
+  branch has_census census(r,p,census_at) done()
+block census(cr:readbuf,cp:mutbuf,ca:usize)
+  count_at:usize = const() {"value":12}
+  count_size:usize = const() {"value":4}
+  _ = buffer.copy_range(cp,cr,ca,count_at,count_size)
+  count64:u64 = call(cr,count_at) {"function":"gev2_read_u32"}
+  count:usize = int.cast(count64) {"mode":"wrap"}
+  key_size:usize = const() {"value":32}
+  key_bytes:usize = int.mul.wrap(count,key_size)
+  source_size:usize = buffer.len(cr)
+  source_start:usize = int.sub.wrap(source_size,key_bytes)
+  destination_start:usize = int.add.wrap(ca,count_size)
+  _ = buffer.copy_range(cp,cr,destination_start,source_start,key_bytes)
+  ret()
+block done()
+  ret()
+end
+
+fn grd_project_payment(r:readbuf,e:readbuf,p:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(r:readbuf,e:readbuf,p:mutbuf)
+  source0:usize = const() {"value":0}
+  destination0:usize = const() {"value":0}
+  length0:usize = const() {"value":354}
+  _ = buffer.copy_range(p,e,destination0,source0,length0)
+  source1:usize = const() {"value":20}
+  destination1:usize = const() {"value":354}
+  length1:usize = const() {"value":306}
+  _ = buffer.copy_range(p,r,destination1,source1,length1)
+  source2:usize = const() {"value":327}
+  destination2:usize = const() {"value":660}
+  length2:usize = const() {"value":32}
+  _ = buffer.copy_range(p,r,destination2,source2,length2)
+  source3:usize = const() {"value":391}
+  destination3:usize = const() {"value":692}
+  length3:usize = const() {"value":32}
+  _ = buffer.copy_range(p,r,destination3,source3,length3)
+  source4:usize = const() {"value":895}
+  destination4:usize = const() {"value":724}
+  length4:usize = const() {"value":40}
+  _ = buffer.copy_range(p,r,destination4,source4,length4)
+  ret()
+end
+
+fn grd_publish(r:readbuf,e:readbuf,q:mutbuf,o:mutbuf,tag:u8) -> () effects(read,write,trap) entry(entry)
+block entry(r:readbuf,e:readbuf,q:mutbuf,o:mutbuf,tag:u8)
+  prepare_tag:u8 = const() {"value":0}
+  is_prepare:bool = compare.eq(tag,prepare_tag)
+  branch is_prepare header(e,q,o,tag,is_prepare) flags(r,e,q,o,tag,is_prepare)
+block flags(fr:readbuf,fe:readbuf,fq:mutbuf,fo:mutbuf,ft:u8,fp:bool)
+  old_flags_at:usize = const() {"value":293}
+  first:usize = const() {"value":0}
+  old_flags:u8 = buffer.load(fr,old_flags_at)
+  high_mask:u8 = const() {"value":128}
+  high:u8 = bit.and(old_flags,high_mask)
+  current:u8 = buffer.load(fq,first)
+  complete:u8 = bit.or(current,high)
+  _ = buffer.store(fq,first,complete)
+  intent_tag:u8 = const() {"value":1}
+  intent:bool = compare.eq(ft,intent_tag)
+  branch intent header(fe,fq,fo,ft,fp) spans(fe,fq,fo,ft,fp)
+block spans(se:readbuf,sq:mutbuf,so:mutbuf,st:u8,sp:bool)
+  verified_tag:u8 = const() {"value":3}
+  settlement_tag:u8 = const() {"value":6}
+  payment_tag:u8 = const() {"value":7}
+  verified:bool = compare.eq(st,verified_tag)
+  settlement:bool = compare.eq(st,settlement_tag)
+  payment:bool = compare.eq(st,payment_tag)
+  rich:bool = bool.or(verified,payment)
+  local_destination:usize = const() {"value":1}
+  rich_destination:usize = const() {"value":209}
+  settlement_destination:usize = const() {"value":241}
+  destination0:usize = select(rich,rich_destination,local_destination)
+  destination:usize = select(settlement,settlement_destination,destination0)
+  local_source:usize = const() {"value":968}
+  verified_source:usize = const() {"value":1184}
+  settlement_source:usize = const() {"value":1220}
+  source0:usize = select(verified,verified_source,local_source)
+  source:usize = select(settlement,settlement_source,source0)
+  _written:usize = call(sq,destination,source) {"function":"grl_put32"}
+  jump header(se,sq,so,st,sp)
+block header(he:readbuf,hq:mutbuf,ho:mutbuf,ht:u8,hp:bool)
+  zero:usize = const() {"value":0}
+  magic:usize = const() {"value":843272775}
+  _magic:usize = call(ho,zero,magic) {"function":"grl_put32"}
+  tag_at:usize = const() {"value":4}
+  _ = buffer.store(ho,tag_at,ht)
+  pad0:usize = const() {"value":5}
+  pad1:usize = const() {"value":6}
+  pad2:usize = const() {"value":7}
+  pad:u8 = const() {"value":0}
+  _ = buffer.store(ho,pad0,pad)
+  _ = buffer.store(ho,pad1,pad)
+  _ = buffer.store(ho,pad2,pad)
+  size_at:usize = const() {"value":8}
+  size:usize = buffer.len(hq)
+  _size:usize = call(ho,size_at,size) {"function":"grl_put32"}
+  candidate:readbuf = borrow.read(hq)
+  id_out:usize = const() {"value":12}
+  id_size:usize = const() {"value":32}
+  id_in:usize = const() {"value":1}
+  branch hp prepare_id(hq,candidate,ho,size,zero,id_out,id_size) event_id(he,hq,candidate,ho,size,zero,id_out,id_in,id_size)
+block prepare_id(pq:mutbuf,pc:readbuf,po:mutbuf,pn:usize,pz:usize,pi:usize,ps:usize)
+  _ = buffer.copy_range(po,pc,pi,pz,ps)
+  jump body(pq,pc,po,pn,pz)
+block event_id(ee:readbuf,eq:mutbuf,ec:readbuf,eo:mutbuf,en:usize,ez:usize,ei:usize,ef:usize,es:usize)
+  _ = buffer.copy_range(eo,ee,ei,ef,es)
+  jump body(eq,ec,eo,en,ez)
+block body(bq:mutbuf,bc:readbuf,bo:mutbuf,bn:usize,bz:usize)
+  body_at:usize = const() {"value":44}
+  _ = buffer.copy_range(bo,bc,body_at,bz,bn)
+  _ = loan.end(bc)
+  ret()
+end

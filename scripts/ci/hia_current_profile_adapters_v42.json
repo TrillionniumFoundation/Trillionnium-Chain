@@ -1,0 +1,1959 @@
+{
+  "schema": "trnm.hia-current-profile-adapter-relations.v42",
+  "historical_readers_modified": false,
+  "historical_qualification_transferred": false,
+  "profiles": {
+    "generation-checked-bulk-consumer-v37": {
+      "retained_driver": "scripts/ci/run_generation_checked_bulk_consumer_v37.py",
+      "current_driver": "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+      "current_schema": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v48",
+      "retained_identity": {
+        "bytes": 61169,
+        "sha256": "cbd935218ea466781237355b5c465650d378da4d5817e338a5f3d3535d2a7e30"
+      },
+      "current_identity": {
+        "bytes": 64946,
+        "sha256": "8ca179fac46771a563216cbc4b41d875a5dd0fabcbf3861f97da1d4302058400"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify the explicit checked-fold profile in actual M12 and Node consumers.\"\"\"",
+          "new": "'Execute retained generation-checked-bulk-consumer-v37 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs_v32 as inputs\n",
+          "new": "import hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-checked-bulk-consumer-public-ci.v37\"",
+          "new": "'trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-checked-bulk-consumer-v37', ",
+          "occurrences": 2
+        },
+        {
+          "old": "{\n            (\"trnm.hia-public-exact-ci-inputs.v4\",\n             \"trnm.generation-checked-bulk-fold-producer-graph.v37\"): \"v37\",\n            (\"trnm.hia-public-exact-ci-inputs.v5\",\n             \"trnm.generation-verify-producer-graph.v39\"): \"v39\",\n        }",
+          "new": "{(\"trnm.hia-public-exact-ci-inputs.v8\",\n                           \"trnm.generation-settlement-producer-graph.v42\"): \"v42\"}",
+          "occurrences": 1
+        },
+        {
+          "old": "CI_FILES = (*shared.CI_FILES,\n    \"scripts/ci/run_generation_checked_bulk_consumer_v37.py\",\n    \"scripts/ci/hia_local_mutation_original_v33.py\",\n    \"scripts/ci/hia_original_observer_inputs_v33.py\",\n    \"scripts/ci/test_hia_original_observer_inputs_v33.py\",\n    \".github/workflows/generation-checked-bulk-consumer-v37.yml\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\", \"scripts/ci/hia_exact_ci_graph_v37.py\",\n    \"scripts/ci/test_hia_exact_ci_graph_v37.py\", \"scripts/ci/test_hia_exact_ci_inputs_v37.py\",\n    \"scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py\",\n    PROFILE + \"/build_static.py\", PROFILE + \"/readback.py\")",
+          "new": "CI_FILES = (*shared.CI_FILES,\n    \"scripts/ci/run_generation_checked_bulk_consumer_v37.py\",\n    \"scripts/ci/hia_local_mutation_original_v33.py\",\n    \"scripts/ci/hia_original_observer_inputs_v33.py\",\n    \"scripts/ci/test_hia_original_observer_inputs_v33.py\",\n    \".github/workflows/generation-checked-bulk-consumer-v37.yml\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\", \"scripts/ci/hia_exact_ci_graph_v37.py\",\n    \"scripts/ci/test_hia_exact_ci_graph_v37.py\", \"scripts/ci/test_hia_exact_ci_inputs_v37.py\",\n    \"scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py\",\n    PROFILE + \"/build_static.py\", PROFILE + \"/readback.py\")\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-checked-bulk-consumer-v37'))",
+          "occurrences": 1
+        },
+        {
+          "old": "CI_ROOT / \"test_hia_original_observer_inputs_v33.py\"",
+          "new": "CI_ROOT / \"test_hia_original_observer_inputs_current_v42.py\"",
+          "occurrences": 1
+        },
+        {
+          "old": "    python_entry.reexec_canonical_python()\nimport hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\nimport run_generation_streaming_prepare_v32 as shared\ninputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / \"hia_exact_ci_inputs_v32.py\"\n               and Path(shared.__file__).resolve(strict=True) ==\n",
+          "new": "    python_entry.reexec_canonical_python()\nimport hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\nimport hia_current_execution_scope_v44 as execution_scope\nimport run_generation_streaming_prepare_v32 as shared\ninputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / \"hia_exact_ci_inputs_v32.py\"\n               and Path(shared.__file__).resolve(strict=True) ==\n",
+          "occurrences": 1
+        },
+        {
+          "old": "LOCAL_PROFILE = \"hia/platform/generation_streaming_local_mutation_v33\"\nBULK = \"hia-generation-checked-bulk-fold-native\"\nRAW_FILES = {\"fold\": \"g34-fold-raw.o\", \"prepare\": \"g32-prepare-raw.o\"}\nOBJECT_FILES = {\"fold\": \"g34-fold.o\", \"prepare\": \"g32-prepare.o\", \"mutation\": \"mutation.o\"}\nNATIVE_ENVIRONMENT_KEYS = (\n    \"HIA_TOOLCHAIN_ROOT\", \"TRNM_HIA_PREPARE_BACKEND\", \"TRNM_HIA_PREPARE_COMPILER\",\n    \"TRNM_HIA_PREPARE_COMPILER_SHA256\", \"TRNM_HIA_PYTHON\", \"PATH\",\n",
+          "new": "LOCAL_PROFILE = \"hia/platform/generation_streaming_local_mutation_v33\"\nBULK = \"hia-generation-checked-bulk-fold-native\"\nRAW_FILES = {\"fold\": \"g34-fold-raw.o\", \"prepare\": \"g32-prepare-raw.o\"}\nOBJECT_FILES = {\"fold\": \"g34-fold.o\", \"prepare\": \"g32-prepare.o\", \"mutation\": \"mutation.o\",\n                \"readback\": \"readback.o\"}\nNATIVE_ENVIRONMENT_KEYS = (\n    \"HIA_TOOLCHAIN_ROOT\", \"TRNM_HIA_PREPARE_BACKEND\", \"TRNM_HIA_PREPARE_COMPILER\",\n    \"TRNM_HIA_PREPARE_COMPILER_SHA256\", \"TRNM_HIA_PYTHON\", \"PATH\",\n",
+          "occurrences": 1
+        },
+        {
+          "old": "         \"store::async_w1_generation_v2::tests::recovery_v3::native_local_v33::\"),),\n}\nENTRIES = {\"fold\": \"trnm_g34_fold_step\", \"prepare\": \"trnm_g32_prepare_step\",\n           \"mutation\": \"trnm_g33_mutate_step\"}\n\n\ndef declarations(rows):\n",
+          "new": "         \"store::async_w1_generation_v2::tests::recovery_v3::native_local_v33::\"),),\n}\nENTRIES = {\"fold\": \"trnm_g34_fold_step\", \"prepare\": \"trnm_g32_prepare_step\",\n           \"mutation\": \"trnm_g33_mutate_step\", \"readback\": \"trnm_g44_readback_step\"}\n\n\ndef declarations(rows):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    expected = {\"m12\": (19, 27), \"node\": (4, 8)}[kind]\n    inputs.require((len(local), len(combined)) == expected,\n                   \"The complete local-only or combined required test roster changed\")\n    return {\"checked-bulk\": combined}\n\n\ndef feature_selection(mode, kind):\n",
+          "new": "    expected = {\"m12\": (19, 27), \"node\": (4, 8)}[kind]\n    inputs.require((len(local), len(combined)) == expected,\n                   \"The complete local-only or combined required test roster changed\")\n    common = execution_scope.common_tests(kind)\n    inputs.require(not set(common) & set(combined), \"Common V44 tests collide with retained native tests\")\n    return {\"checked-bulk\": sorted(combined + common)}\n\n\ndef feature_selection(mode, kind):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    return result\n\n\ndef linked_consumers(context, suites, prepare_archives, mutation_archives, mode):\n    module = importlib.import_module(\"hia.platform.generation_witness_constructor_v17.link_readback\")\n    inputs.require(Path(module.__file__).resolve(strict=True) ==\n                   ROOT / \"hia/platform/generation_witness_constructor_v17/link_readback.py\",\n                   \"Actual machine-text reader belongs to another producer\")\n    inputs.require(mode == \"checked-bulk\", \"Unadmitted linked native feature configuration\")\n    Image, check = module.Image, module.check_object\n    roles = (\"fold\", \"mutation\", \"prepare\")\n    permitted = {ENTRIES[role] for role in roles}\n    prepare_directories = [Path(row[\"directory\"]) for row in prepare_archives]\n    mutation_directories = [Path(row[\"directory\"]) for row in mutation_archives]\n    objects = {role: ((mutation_directories[0] if role == \"mutation\" else prepare_directories[0]) /\n                      OBJECT_FILES[role]).read_bytes() for role in roles}\n    for role, raw in objects.items():\n        for directory in mutation_directories if role == \"mutation\" else prepare_directories:\n            inputs.require((directory / OBJECT_FILES[role]).read_bytes() == raw,\n                           \"Cargo builds supplied different native objects to the two consumers\")\n    result = {}\n",
+          "new": "    return result\n\n\ndef linked_consumers(context, suites, prepare_archives, mutation_archives, mode, readback_archives):\n    module = importlib.import_module(\"hia.platform.generation_witness_constructor_v17.link_readback\")\n    inputs.require(Path(module.__file__).resolve(strict=True) ==\n                   ROOT / \"hia/platform/generation_witness_constructor_v17/link_readback.py\",\n                   \"Actual machine-text reader belongs to another producer\")\n    inputs.require(mode == \"checked-bulk\", \"Unadmitted linked native feature configuration\")\n    Image, check = module.Image, module.check_object\n    roles = (\"fold\", \"mutation\", \"prepare\", \"readback\")\n    permitted = {ENTRIES[role] for role in roles}\n    prepare_directories = [Path(row[\"directory\"]) for row in prepare_archives]\n    mutation_directories = [Path(row[\"directory\"]) for row in mutation_archives]\n    readback_directories = [Path(row[\"directory\"]) for row in readback_archives]\n    directories = {\"fold\": prepare_directories, \"prepare\": prepare_directories,\n                   \"mutation\": mutation_directories, \"readback\": readback_directories}\n    inputs.require(all(directories.values()), \"A required common or retained native object is absent\")\n    objects = {role: (directories[role][0] / OBJECT_FILES[role]).read_bytes() for role in roles}\n    for role, raw in objects.items():\n        for directory in directories[role]:\n            inputs.require((directory / OBJECT_FILES[role]).read_bytes() == raw,\n                           \"Cargo builds supplied different native objects to the two consumers\")\n    result = {}\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        exact(names, expected, \"Original or required native tests disappeared or changed: \" + label)\n    if label in PACKAGES:\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\")\n        actual = {name: value for name, value in symbols.items()\n                  if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+_step\", name) is not None}\n        exact(actual, {ENTRIES[role]: \"T\" for role in roles},\n",
+          "new": "        exact(names, expected, \"Original or required native tests disappeared or changed: \" + label)\n    if label in PACKAGES:\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"readback\")\n        actual = {name: value for name, value in symbols.items()\n                  if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+_step\", name) is not None}\n        exact(actual, {ENTRIES[role]: \"T\" for role in roles},\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                   and not any(output.is_relative_to(path) for path in (ROOT, reference)),\n                   \"Fresh independent current/reference/evidence directories are required\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v42', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"reference_head\": REFERENCE, \"contexts\": {},\n              \"native_local_mutation_domain_qualified\": False, \"combined_prepare_domain_qualified\": False,\n              \"native_checked_bulk_consumer_domain_qualified\": False, \"original_m12_registry_preserved\": False,\n              \"original_node_generation_registry_preserved\": False,\n",
+          "new": "                   and not any(output.is_relative_to(path) for path in (ROOT, reference)),\n                   \"Fresh independent current/reference/evidence directories are required\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v44', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"reference_head\": REFERENCE, \"contexts\": {},\n              \"current_v44_common_readback_qualified\": False,\n              \"native_local_mutation_domain_qualified\": False, \"combined_prepare_domain_qualified\": False,\n              \"native_checked_bulk_consumer_domain_qualified\": False, \"original_m12_registry_preserved\": False,\n              \"original_node_generation_registry_preserved\": False,\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        env[\"OPENSSL_NO_VENDOR\"] = \"1\"\n        before = inputs.source_snapshot(ROOT, expected_head)\n        inputs.save(output / \"producer-before.json\", before)\n        result[\"ci_sources\"] = {name: before[\"sources\"][name] for name in CI_FILES}\n        for name in (\"scripts/ci/hia_exact_ci_graph_\" + graph_version + \".py\",\n                     \"scripts/ci/test_hia_exact_ci_graph_\" + graph_version + \".py\"):\n",
+          "new": "        env[\"OPENSSL_NO_VENDOR\"] = \"1\"\n        before = inputs.source_snapshot(ROOT, expected_head)\n        inputs.save(output / \"producer-before.json\", before)\n        result[\"execution_scope\"] = execution_scope.capture(before)\n        inputs.save(output / \"execution-scope-before.json\", result[\"execution_scope\"])\n        result[\"ci_sources\"] = {name: before[\"sources\"][name] for name in CI_FILES}\n        for name in (\"scripts/ci/hia_exact_ci_graph_\" + graph_version + \".py\",\n                     \"scripts/ci/test_hia_exact_ci_graph_\" + graph_version + \".py\"):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                       \"Cargo-context admission belongs to another producer\")\n        additions = {name: declared_tests(name) for name in (\"m12\", \"node\", \"provider\")}\n        result[\"declared_native_tests\"] = additions\n        original_observer = run_original_observer(output, reference, env, reference_before,\n                                                   extra_before[\"reference\"], registry_module,\n                                                   registry_metadata, registry_before)\n",
+          "new": "                       \"Cargo-context admission belongs to another producer\")\n        additions = {name: declared_tests(name) for name in (\"m12\", \"node\", \"provider\")}\n        result[\"declared_native_tests\"] = additions\n        common_component = execution_scope.fresh_component(output, env, before)\n        result[\"fresh_readback_component\"] = ordinary(output / \"readback-component/result.json\")\n        original_observer = run_original_observer(output, reference, env, reference_before,\n                                                   extra_before[\"reference\"], registry_module,\n                                                   registry_metadata, registry_before)\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                    row[\"prepare_archives\"] = bulk_archives(audit, target, backend, before, runtime)\n                    row[\"local_archives\"] = local_archives(audit, target, backend, before, runtime,\n                                                           row[\"prepare_archives\"])\n                row[\"linked_consumers\"] = linked_consumers(context, row[\"suites\"], row[\"prepare_archives\"],\n                                                             row[\"local_archives\"], mode)\n                row[\"original_local_comparison\"] = compare_original_observer(\n                    context, original_observer, row[\"prepare_archives\"], row[\"local_archives\"], backend, runtime)\n                with bulk_reader_environment(prepared, runtime):\n",
+          "new": "                    row[\"prepare_archives\"] = bulk_archives(audit, target, backend, before, runtime)\n                    row[\"local_archives\"] = local_archives(audit, target, backend, before, runtime,\n                                                           row[\"prepare_archives\"])\n                row[\"readback_archives\"] = execution_scope.common_archives(\n                    audit, target, backend, before, runtime, row[\"prepare_archives\"], common_component)\n                row[\"linked_consumers\"] = linked_consumers(context, row[\"suites\"], row[\"prepare_archives\"],\n                                                             row[\"local_archives\"], mode, row[\"readback_archives\"])\n                row[\"original_local_comparison\"] = compare_original_observer(\n                    context, original_observer, row[\"prepare_archives\"], row[\"local_archives\"], backend, runtime)\n                with bulk_reader_environment(prepared, runtime):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                after = inputs.source_snapshot(ROOT, expected_head)\n                inputs.save(output / \"producer-after.json\", after)\n                exact(after, before, \"Actual producer changed during the qualification\")\n                intervals.append(\"producer\")\n            except Exception as error:\n                result.update(status=\"FAIL\", producer_interval_failure=repr(error))\n",
+          "new": "                after = inputs.source_snapshot(ROOT, expected_head)\n                inputs.save(output / \"producer-after.json\", after)\n                exact(after, before, \"Actual producer changed during the qualification\")\n                scope_after = execution_scope.capture(after)\n                execution_scope.exact(scope_after, result[\"execution_scope\"], \"V44 common execution scope changed\")\n                inputs.save(output / \"execution-scope-after.json\", scope_after)\n                intervals.append(\"producer\")\n            except Exception as error:\n                result.update(status=\"FAIL\", producer_interval_failure=repr(error))\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                (output / \"python-interval-failure.txt\").write_text(traceback.format_exc())\n        result[\"source_unchanged\"] = sorted(intervals) == [\"compiled\", \"producer\", \"provider\", \"python\", \"reference\", \"registry\"]\n        if result[\"status\"] == \"PENDING_SOURCE_INTERVAL\" and result[\"source_unchanged\"]:\n            result.update(status=\"PASS\", native_local_mutation_domain_qualified=True,\n                          combined_prepare_domain_qualified=True, native_checked_bulk_consumer_domain_qualified=True,\n                          original_m12_registry_preserved=True, original_node_generation_registry_preserved=True,\n                          registry_sources_checked_by_qualification=True)\n",
+          "new": "                (output / \"python-interval-failure.txt\").write_text(traceback.format_exc())\n        result[\"source_unchanged\"] = sorted(intervals) == [\"compiled\", \"producer\", \"provider\", \"python\", \"reference\", \"registry\"]\n        if result[\"status\"] == \"PENDING_SOURCE_INTERVAL\" and result[\"source_unchanged\"]:\n            result.update(status=execution_scope.PROFILE_SUCCESS, current_v44_common_readback_qualified=True,\n                          native_local_mutation_domain_qualified=True,\n                          combined_prepare_domain_qualified=True, native_checked_bulk_consumer_domain_qualified=True,\n                          original_m12_registry_preserved=True, original_node_generation_registry_preserved=True,\n                          registry_sources_checked_by_qualification=True)\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    print(json.dumps({key: result.get(key) for key in (\n        \"status\", \"expected_head\", \"native_checked_bulk_consumer_domain_qualified\", \"original_m12_registry_preserved\",\n        \"original_node_generation_registry_preserved\", \"source_unchanged\", \"failure\")}, sort_keys=True))\n    return 0 if result[\"status\"] == \"PASS\" else 1\n\n\nif __name__ == \"__main__\":\n",
+          "new": "    print(json.dumps({key: result.get(key) for key in (\n        \"status\", \"expected_head\", \"native_checked_bulk_consumer_domain_qualified\", \"original_m12_registry_preserved\",\n        \"original_node_generation_registry_preserved\", \"source_unchanged\", \"failure\")}, sort_keys=True))\n    return 0 if result[\"status\"] == execution_scope.PROFILE_SUCCESS else 1\n\n\nif __name__ == \"__main__\":\n",
+          "occurrences": 1
+        },
+        {
+          "old": "hia_current_execution_scope_v44",
+          "new": "hia_current_execution_scope_v45",
+          "occurrences": 1
+        },
+        {
+          "old": "current_v44_common_readback_qualified",
+          "new": "current_v45_common_readback_and_checkpoint_qualified",
+          "occurrences": 2
+        },
+        {
+          "old": ".v44'",
+          "new": ".v45'",
+          "occurrences": 1
+        },
+        {
+          "old": "Common V44 tests",
+          "new": "Common V45 tests",
+          "occurrences": 1
+        },
+        {
+          "old": "V44 common execution scope",
+          "new": "V45 common execution scope",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": \"readback.o\"",
+          "new": "\"readback\": \"readback.o\", \"checkpoint\": \"checkpoint.o\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": \"trnm_g44_readback_step\"",
+          "new": "\"readback\": \"trnm_g44_readback_step\", \"checkpoint\": \"trnm_g45_checkpoint_step\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"prepare\", \"readback\")",
+          "new": "\"prepare\", \"readback\", \"checkpoint\")",
+          "occurrences": 2
+        },
+        {
+          "old": "readback_archives",
+          "new": "common_archives",
+          "occurrences": 4
+        },
+        {
+          "old": "    readback_directories = [Path(row[\"directory\"]) for row in common_archives]",
+          "new": "    exact(sorted(common_archives), sorted(execution_scope.COMMON_COMPONENTS), \"Both common archive rosters are required\")\n    common_directories = {role: [Path(row[\"directory\"]) for row in common_archives[role]]\n                          for role in execution_scope.COMMON_COMPONENTS}",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": readback_directories}",
+          "new": "**common_directories}",
+          "occurrences": 1
+        },
+        {
+          "old": "common_component = execution_scope.fresh_component(output, env, before)\n        result[\"fresh_readback_component\"] = ordinary(output / \"readback-component/result.json\")",
+          "new": "common_components = execution_scope.fresh_components(output, env, before)\n        for role in execution_scope.COMMON_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))",
+          "occurrences": 1
+        },
+        {
+          "old": "row[\"prepare_archives\"], common_component)",
+          "new": "row[\"prepare_archives\"], common_components)",
+          "occurrences": 1
+        },
+        {
+          "old": "              \"current_v45_common_readback_and_checkpoint_qualified\": False,",
+          "new": "              \"current_v45_common_readback_and_checkpoint_qualified\": False,\n              \"historical_original_checkpoint96_compared\": False,",
+          "occurrences": 1
+        },
+        {
+          "old": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
+          "new": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    execution_scope.verify_original_test_profile(artifact[\"profile\"], label)\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_current_execution_scope_v45 as execution_scope",
+          "new": "import hia_current_execution_scope_v48 as execution_scope",
+          "occurrences": 1
+        },
+        {
+          "old": "current_v45_common_readback_and_checkpoint_qualified",
+          "new": "current_v48_common_readback_checkpoint_and_g47_digests_qualified",
+          "occurrences": 2
+        },
+        {
+          "old": ".v45'",
+          "new": ".v48'",
+          "occurrences": 1
+        },
+        {
+          "old": "Common V45 tests",
+          "new": "Common V48 execution tests",
+          "occurrences": 1
+        },
+        {
+          "old": "V45 common execution scope",
+          "new": "V48 common execution scope",
+          "occurrences": 1
+        },
+        {
+          "old": "\"checkpoint\": \"trnm_g45_checkpoint_step\"}",
+          "new": "\"checkpoint\": \"trnm_g45_checkpoint_step\",\n           \"recovery_context\": \"trnm_g47_recovery_context\",\n           \"recovery_checkpoint\": \"trnm_g47_recovery_checkpoint\"}",
+          "occurrences": 1
+        },
+        {
+          "old": "    if kind == \"provider\":\n        return shared.declared_tests(kind)",
+          "new": "    if kind == \"provider\":\n        original = shared.declared_tests(kind)\n        common = execution_scope.common_tests(\"boundary\")\n        inputs.require(not set(original) & set(common), \"Boundary native tests overlap the default registry\")\n        return {\"default\": original, \"native\": sorted(original + common)}",
+          "occurrences": 1
+        },
+        {
+          "old": "    permitted = {ENTRIES[role] for role in roles}",
+          "new": "    permitted = {ENTRIES[role] for role in (*roles, *execution_scope.DIGEST_COMPONENTS)}",
+          "occurrences": 1
+        },
+        {
+          "old": "    inputs.save(context / \"linked-consumer-readback.json\", result)",
+          "new": "    result[\"recovery_digests\"] = execution_scope.linked_recovery(\n        context, suites, common_archives, permitted)\n    inputs.save(context / \"linked-consumer-readback.json\", result)",
+          "occurrences": 1
+        },
+        {
+          "old": "        for role in execution_scope.COMMON_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))",
+          "new": "        for role in execution_scope.STREAM_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))\n        result[\"fresh_recovery_digests_component\"] = ordinary(output / \"recovery-digests-component/result.json\")",
+          "occurrences": 1
+        },
+        {
+          "old": "runtime, additions[\"provider\"],",
+          "new": "runtime, additions[\"provider\"][\"native\" if backend is not None else \"default\"],",
+          "occurrences": 1
+        },
+        {
+          "old": "    if label in PACKAGES:\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"readback\", \"checkpoint\")\n        actual = {name: value for name, value in symbols.items()\n                  if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+_step\", name) is not None}\n        exact(actual, {ENTRIES[role]: \"T\" for role in roles},\n              \"Actual consumer ELF feature-specific HIA entry roster differs\")",
+          "new": "    if label in (*PACKAGES, \"provider\"):\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"readback\", \"checkpoint\",\n                                        *execution_scope.DIGEST_COMPONENTS)\n        actual = {name: value for name, value in symbols.items()\n                  if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+\", name) is not None}\n        expected_entries = {ENTRIES[role]: \"T\" for role in roles}\n        if label == \"provider\":\n            inputs.require(set(actual) <= set(expected_entries)\n                           and all(value == \"T\" for value in actual.values()),\n                           \"Actual boundary ELF exposes an unselected native entry\")\n            required = {ENTRIES[role] for role in execution_scope.DIGEST_COMPONENTS} if mode else set()\n            inputs.require(required <= set(actual), \"Actual boundary ELF omitted a G47 digest\")\n        else:\n            exact(actual, expected_entries, \"Actual consumer ELF feature-specific HIA entry roster differs\")",
+          "occurrences": 1
+        }
+      ],
+      "v44_execution_extension": {
+        "base_current_identity": {
+          "bytes": 61547,
+          "sha256": "b60916051933c48f428e74320936ab1054da39dac8d05700dbecc6f0d2e52455"
+        },
+        "base_edit_count": 7,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v44.json"
+      },
+      "v45_execution_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py",
+        "base_current_identity": {
+          "bytes": 63101,
+          "sha256": "0f856b8ffa7b9d3a72ac3cc2bb309c1797b8cd5477917836e6b4d3cab8a5f8ab"
+        },
+        "base_edit_count": 20,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"
+      },
+      "v48_execution_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py",
+        "base_current_identity": {
+          "bytes": 63627,
+          "sha256": "6883f9d79dfa8a555c71627d434a4fce30f50d4ecc9665b38ec6536fc7edb9dd"
+        },
+        "base_edit_count": 35,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v48.json"
+      }
+    },
+    "generation-checkpoint-v22": {
+      "retained_driver": "scripts/ci/run_generation_checkpoint_v22.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_checkpoint_v22.py",
+      "current_schema": "trnm.hia-current-profile.generation-checkpoint-v22.v42",
+      "retained_identity": {
+        "bytes": 26499,
+        "sha256": "26848c1a6b44edad6b4983a1299b7184e41e705405e77796e94a4bad90b18d82"
+      },
+      "current_identity": {
+        "bytes": 26959,
+        "sha256": "1fb8a20584df56c8c8c4d6bdf8edefa2ff13f8aa574de8813a08768474e46ec9"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify actual SQLite checkpoint reads on the immutable triggering source.\"\"\"",
+          "new": "'Execute retained generation-checkpoint-v22 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-checkpoint-public-ci.v22'",
+          "new": "'trnm.hia-current-profile.generation-checkpoint-v22.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-checkpoint-v22', ",
+          "occurrences": 2
+        },
+        {
+          "old": "CI_FILES = ('scripts/ci/run_generation_checkpoint_v22.py',\n            '.github/workflows/generation-checkpoint-v22.yml')",
+          "new": "CI_FILES = ('scripts/ci/run_generation_checkpoint_v22.py',\n            '.github/workflows/generation-checkpoint-v22.yml')\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-checkpoint-v22'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-native-current-v14": {
+      "retained_driver": "scripts/ci/run_generation_native_current_v14.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_native_current_v14.py",
+      "current_schema": "trnm.hia-current-profile.generation-native-current-v14.v42",
+      "retained_identity": {
+        "bytes": 5988,
+        "sha256": "ec3475389bba9875812fb4bfa2967c20144868fdc5e47092f4c66755159a5662"
+      },
+      "current_identity": {
+        "bytes": 6375,
+        "sha256": "bc74050896ba2a393a2855f26b52402a5920456067a85f31809155355c587806"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Execute both real native owners and the original oracle on an exact CI head.\"\"\"",
+          "new": "'Execute retained generation-native-current-v14 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-native-current-public-ci.v14\"",
+          "new": "'trnm.hia-current-profile.generation-native-current-v14.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-native-current-v14', ",
+          "occurrences": 2
+        }
+      ]
+    },
+    "generation-native-mutation-v29": {
+      "retained_driver": "scripts/ci/run_generation_native_mutation_v29.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_native_mutation_v29.py",
+      "current_schema": "trnm.hia-current-profile.generation-native-mutation-v29.v42",
+      "retained_identity": {
+        "bytes": 15818,
+        "sha256": "ad23eba467eb0b35ca759558ce7677dfda5ba0e2114e9c9bdc44df7d7dec8085"
+      },
+      "current_identity": {
+        "bytes": 16299,
+        "sha256": "3d5cef46f6a3b530281551d278ab4043cc26b5d3a1def9e35687788f8432a5c6"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify actual native SQLite mutation at the immutable triggering source.\"\"\"",
+          "new": "'Execute retained generation-native-mutation-v29 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-native-mutation-public-ci.v29'",
+          "new": "'trnm.hia-current-profile.generation-native-mutation-v29.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-native-mutation-v29', ",
+          "occurrences": 2
+        },
+        {
+          "old": "CI_FILES = ('scripts/ci/run_generation_native_mutation_v29.py',\n            '.github/workflows/generation-native-mutation-v29.yml',\n            'scripts/ci/hia_exact_ci_python.py',\n            'scripts/ci/test_hia_exact_ci_python.py')",
+          "new": "CI_FILES = ('scripts/ci/run_generation_native_mutation_v29.py',\n            '.github/workflows/generation-native-mutation-v29.yml',\n            'scripts/ci/hia_exact_ci_python.py',\n            'scripts/ci/test_hia_exact_ci_python.py')\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-native-mutation-v29'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-optimized-native-mutation-v31": {
+      "retained_driver": "scripts/ci/run_generation_optimized_native_mutation_v31.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_optimized_native_mutation_v31.py",
+      "current_schema": "trnm.hia-current-profile.generation-optimized-native-mutation-v31.v42",
+      "retained_identity": {
+        "bytes": 19724,
+        "sha256": "1be0868a62cfb8501576a8457bae147040159b5a1c1b42abdfdbb7f74cf774ad"
+      },
+      "current_identity": {
+        "bytes": 20237,
+        "sha256": "001c16e377f1d7c98ead1f1fe7044afcd72180c4c89959910599730b94ec359e"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify the optimized native persistent mutation at its actual triggering source.\"\"\"",
+          "new": "'Execute retained generation-optimized-native-mutation-v31 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-optimized-native-mutation-public-ci.v31'",
+          "new": "'trnm.hia-current-profile.generation-optimized-native-mutation-v31.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-optimized-native-mutation-v31', ",
+          "occurrences": 2
+        },
+        {
+          "old": "CI_FILES = ('scripts/ci/run_generation_optimized_native_mutation_v31.py',\n            '.github/workflows/generation-optimized-native-mutation-v31.yml',\n            'scripts/ci/hia_exact_ci_python.py',\n            'scripts/ci/test_hia_exact_ci_python.py')",
+          "new": "CI_FILES = ('scripts/ci/run_generation_optimized_native_mutation_v31.py',\n            '.github/workflows/generation-optimized-native-mutation-v31.yml',\n            'scripts/ci/hia_exact_ci_python.py',\n            'scripts/ci/test_hia_exact_ci_python.py')\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-optimized-native-mutation-v31'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-physical-result-v23": {
+      "retained_driver": "scripts/ci/run_generation_physical_result_v23.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_physical_result_v23.py",
+      "current_schema": "trnm.hia-current-profile.generation-physical-result-v23.v42",
+      "retained_identity": {
+        "bytes": 12506,
+        "sha256": "6e4d9510b0825876d1a7616730b4816715f474cff63aa31725721da0f325c110"
+      },
+      "current_identity": {
+        "bytes": 12984,
+        "sha256": "3c86b0e65e4ebe798f46949fe63fbed6601794a3d0ebab09bc74742041660e3b"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Execute the independent typed physical-result unit at the immutable CI head.\"\"\"",
+          "new": "'Execute retained generation-physical-result-v23 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-physical-result-public-ci.v23'",
+          "new": "'trnm.hia-current-profile.generation-physical-result-v23.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-physical-result-v23', ",
+          "occurrences": 2
+        },
+        {
+          "old": "CI_FILES = ('scripts/ci/run_generation_physical_result_v23.py',\n            '.github/workflows/generation-physical-result-v23.yml')",
+          "new": "CI_FILES = ('scripts/ci/run_generation_physical_result_v23.py',\n            '.github/workflows/generation-physical-result-v23.yml')\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-physical-result-v23'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-sqlite-fenced-prepare-v21": {
+      "retained_driver": "scripts/ci/run_generation_sqlite_fenced_prepare_v21.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_sqlite_fenced_prepare_v21.py",
+      "current_schema": "trnm.hia-current-profile.generation-sqlite-fenced-prepare-v21.v42",
+      "retained_identity": {
+        "bytes": 25980,
+        "sha256": "0117f23c3e1a998fd998e30c2e68c1985b49ac213cbff536f360f150850fefa9"
+      },
+      "current_identity": {
+        "bytes": 26491,
+        "sha256": "0943d59f5747382b72802337b6c2b41d97e81120bfa3ef7f214e17610554e452"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify the physical recovery fence on the triggering immutable CI source.\"\"\"",
+          "new": "'Execute retained generation-sqlite-fenced-prepare-v21 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-fenced-prepare-public-ci.v21'",
+          "new": "'trnm.hia-current-profile.generation-sqlite-fenced-prepare-v21.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-sqlite-fenced-prepare-v21', ",
+          "occurrences": 2
+        },
+        {
+          "old": "CI_FILES = ('scripts/ci/run_generation_sqlite_fenced_prepare_v21.py',\n            '.github/workflows/generation-sqlite-fenced-prepare-v21.yml')",
+          "new": "CI_FILES = ('scripts/ci/run_generation_sqlite_fenced_prepare_v21.py',\n            '.github/workflows/generation-sqlite-fenced-prepare-v21.yml')\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-sqlite-fenced-prepare-v21'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-sqlite-readback-owned-witness-v18": {
+      "retained_driver": "scripts/ci/run_generation_sqlite_readback_owned_witness_v18.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_sqlite_readback_owned_witness_v18.py",
+      "current_schema": "trnm.hia-current-profile.generation-sqlite-readback-owned-witness-v18.v42",
+      "retained_identity": {
+        "bytes": 8874,
+        "sha256": "fd76cdde017c4b70bcf4c43cf77ea0075f8027f21711a6a2bae4da90ff2dc7a2"
+      },
+      "current_identity": {
+        "bytes": 9319,
+        "sha256": "301af96d615f58c318ec032777c114b731dc8744e82236a0ce0391c079be4226"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify actual owned Witness and SQLite readback on the exact CI head.\"\"\"",
+          "new": "'Execute retained generation-sqlite-readback-owned-witness-v18 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-owned-witness-readback-public-ci.v18'",
+          "new": "'trnm.hia-current-profile.generation-sqlite-readback-owned-witness-v18.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-sqlite-readback-owned-witness-v18', ",
+          "occurrences": 2
+        }
+      ]
+    },
+    "generation-sqlite-readback-recoverable-owner-v20": {
+      "retained_driver": "scripts/ci/run_generation_sqlite_readback_recoverable_owner_v20.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_sqlite_readback_recoverable_owner_v20.py",
+      "current_schema": "trnm.hia-current-profile.generation-sqlite-readback-recoverable-owner-v20.v42",
+      "retained_identity": {
+        "bytes": 21142,
+        "sha256": "2ee53adbc32e4ce9e7ae337ea491e0c3336a71fd531c872f40b94c8c1de8d0d0"
+      },
+      "current_identity": {
+        "bytes": 21707,
+        "sha256": "783cb71d5c2a1b17af8a137653cceb2091584dbe7eb15c88355860b34ab77220"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify recoverable native constructor ownership on the exact CI source head.\"\"\"",
+          "new": "'Execute retained generation-sqlite-readback-recoverable-owner-v20 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-recoverable-owner-public-ci.v20'",
+          "new": "'trnm.hia-current-profile.generation-sqlite-readback-recoverable-owner-v20.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-sqlite-readback-recoverable-owner-v20', ",
+          "occurrences": 2
+        },
+        {
+          "old": "CI_FILES = (\n    'scripts/ci/run_generation_sqlite_readback_recoverable_owner_v20.py',\n    '.github/workflows/generation-sqlite-readback-recoverable-owner-v20.yml',\n)",
+          "new": "CI_FILES = (\n    'scripts/ci/run_generation_sqlite_readback_recoverable_owner_v20.py',\n    '.github/workflows/generation-sqlite-readback-recoverable-owner-v20.yml',\n)\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-sqlite-readback-recoverable-owner-v20'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-streaming-bulk-fold-v34": {
+      "retained_driver": "scripts/ci/run_generation_streaming_bulk_fold_v34.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_streaming_bulk_fold_v34.py",
+      "current_schema": "trnm.hia-current-profile.generation-streaming-bulk-fold-v34.v42",
+      "retained_identity": {
+        "bytes": 13131,
+        "sha256": "5e4183a647e276ea55ac02b9b472e24b56a63d480fff2c1cb63429457c0b3c44"
+      },
+      "current_identity": {
+        "bytes": 13176,
+        "sha256": "d1a01a4576a841cfaea6f0df282d172f550668c418c7fdb18986715de513557d"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Admit exact current inputs and execute both fresh static V34 fold contexts.\"\"\"",
+          "new": "'Execute retained generation-streaming-bulk-fold-v34 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs_v32 as inputs\n",
+          "new": "import hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-streaming-bulk-fold-public-ci.v34\"",
+          "new": "'trnm.hia-current-profile.generation-streaming-bulk-fold-v34.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-streaming-bulk-fold-v34', ",
+          "occurrences": 2
+        },
+        {
+          "old": "{\n    (\"trnm.hia-public-exact-ci-inputs.v2\", \"trnm.generation-streaming-prepare-producer-graph.v32\"),\n    (\"trnm.hia-public-exact-ci-inputs.v3\", \"trnm.generation-local-mutation-producer-graph.v33\"),\n    (\"trnm.hia-public-exact-ci-inputs.v4\", \"trnm.generation-checked-bulk-fold-producer-graph.v37\"),\n    (\"trnm.hia-public-exact-ci-inputs.v5\", \"trnm.generation-verify-producer-graph.v39\"),\n}",
+          "new": "{(\"trnm.hia-public-exact-ci-inputs.v8\", \"trnm.generation-settlement-producer-graph.v42\")}",
+          "occurrences": 1
+        },
+        {
+          "old": "{\n            inputs.SCHEMA_V37: \"test_hia_exact_ci_graph_v37.py\",\n            inputs.SCHEMA_V39: \"test_hia_exact_ci_graph_v39.py\",\n        }",
+          "new": "{\"trnm.hia-public-exact-ci-inputs.v8\": \"test_hia_exact_ci_graph_v42.py\"}",
+          "occurrences": 1
+        },
+        {
+          "old": "V34 requires an admitted exact V32, V33, V37 or V39 producer",
+          "new": "The retained V34 native profile requires the exact current V42 producer",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-streaming-local-mutation-v33": {
+      "retained_driver": "scripts/ci/run_generation_streaming_local_mutation_v33.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_streaming_local_mutation_v33.py",
+      "current_schema": "trnm.hia-current-profile.generation-streaming-local-mutation-v33.v42",
+      "retained_identity": {
+        "bytes": 53089,
+        "sha256": "56bdc0e0e7ca34c3b0d6a4f3644b9b4deef19053675ff0dfe802a612c1950253"
+      },
+      "current_identity": {
+        "bytes": 53339,
+        "sha256": "50a2c604ca2e907413b29becf8a56ac783555f6cd6fae8bbba3d94b73eddc1bd"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify original generation methods and both native local-mutation feature configurations.\"\"\"",
+          "new": "'Execute retained generation-streaming-local-mutation-v33 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs_v32 as inputs\n",
+          "new": "import hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-streaming-local-mutation-public-ci.v33\"",
+          "new": "'trnm.hia-current-profile.generation-streaming-local-mutation-v33.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-streaming-local-mutation-v33', ",
+          "occurrences": 2
+        },
+        {
+          "old": "{\n            (\"trnm.hia-public-exact-ci-inputs.v3\",\n             \"trnm.generation-local-mutation-producer-graph.v33\"): \"v33\",\n            (\"trnm.hia-public-exact-ci-inputs.v4\",\n             \"trnm.generation-checked-bulk-fold-producer-graph.v37\"): \"v37\",\n            (\"trnm.hia-public-exact-ci-inputs.v5\",\n             \"trnm.generation-verify-producer-graph.v39\"): \"v39\",\n        }",
+          "new": "{(\"trnm.hia-public-exact-ci-inputs.v8\",\n                           \"trnm.generation-settlement-producer-graph.v42\"): \"v42\"}",
+          "occurrences": 1
+        },
+        {
+          "old": "CI_FILES = (*shared.CI_FILES,\n    \"scripts/ci/run_generation_streaming_local_mutation_v33.py\",\n    \"scripts/ci/hia_local_mutation_original_v33.py\",\n    \"scripts/ci/test_hia_local_mutation_original_v33.py\",\n    \"scripts/ci/hia_original_observer_inputs_v33.py\",\n    \"scripts/ci/test_hia_original_observer_inputs_v33.py\",\n    \".github/workflows/generation-streaming-local-mutation-v33.yml\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\", \"scripts/ci/test_hia_exact_ci_graph_v33.py\")",
+          "new": "CI_FILES = (*shared.CI_FILES,\n    \"scripts/ci/run_generation_streaming_local_mutation_v33.py\",\n    \"scripts/ci/hia_local_mutation_original_v33.py\",\n    \"scripts/ci/test_hia_local_mutation_original_v33.py\",\n    \"scripts/ci/hia_original_observer_inputs_v33.py\",\n    \"scripts/ci/test_hia_original_observer_inputs_v33.py\",\n    \".github/workflows/generation-streaming-local-mutation-v33.yml\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\", \"scripts/ci/test_hia_exact_ci_graph_v33.py\")\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-streaming-local-mutation-v33'))",
+          "occurrences": 1
+        },
+        {
+          "old": "CI_ROOT / \"test_hia_original_observer_inputs_v33.py\"",
+          "new": "CI_ROOT / \"test_hia_original_observer_inputs_current_v42.py\"",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-streaming-prepare-v32": {
+      "retained_driver": "scripts/ci/run_generation_streaming_prepare_v32.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_streaming_prepare_v32.py",
+      "current_schema": "trnm.hia-current-profile.generation-streaming-prepare-v32.v42",
+      "retained_identity": {
+        "bytes": 61524,
+        "sha256": "b71fac45e94ebd53398f3b40db9689a41bd65946995a802cd3b2afbc0136c935"
+      },
+      "current_identity": {
+        "bytes": 61626,
+        "sha256": "b79ccf8983376999631b026e493ebbb0383afa555d729b0041c07c7e8a739cdf"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Run the original M12/Node registries and both actual native V32 consumers.\"\"\"",
+          "new": "'Execute retained generation-streaming-prepare-v32 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs_v32 as inputs\n",
+          "new": "import hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-streaming-prepare-public-ci.v32\"",
+          "new": "'trnm.hia-current-profile.generation-streaming-prepare-v32.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-streaming-prepare-v32', ",
+          "occurrences": 2
+        },
+        {
+          "old": "{\n            (\"trnm.hia-public-exact-ci-inputs.v2\",\n             \"trnm.generation-streaming-prepare-producer-graph.v32\"): \"v32\",\n            (\"trnm.hia-public-exact-ci-inputs.v3\",\n             \"trnm.generation-local-mutation-producer-graph.v33\"): \"v33\",\n            (\"trnm.hia-public-exact-ci-inputs.v4\",\n             \"trnm.generation-checked-bulk-fold-producer-graph.v37\"): \"v37\",\n            (\"trnm.hia-public-exact-ci-inputs.v5\",\n             \"trnm.generation-verify-producer-graph.v39\"): \"v39\",\n        }",
+          "new": "{(\"trnm.hia-public-exact-ci-inputs.v8\",\n                           \"trnm.generation-settlement-producer-graph.v42\"): \"v42\"}",
+          "occurrences": 1
+        },
+        {
+          "old": "CI_FILES = (\"scripts/ci/run_generation_streaming_prepare_v32.py\",\n            \".github/workflows/generation-streaming-prepare-v32.yml\",\n            \"scripts/ci/hia_exact_ci_inputs_v32.py\", \"scripts/ci/hia_exact_ci_graph_v32.py\",\n            \"scripts/ci/hia_exact_ci_python.py\", \"scripts/ci/test_hia_exact_ci_python.py\",\n            \"scripts/ci/hia_registry_source_snapshot.py\", \"scripts/ci/test_hia_registry_source_snapshot.py\",\n            \"scripts/ci/prepare_pq_provider.sh\")",
+          "new": "CI_FILES = (\"scripts/ci/run_generation_streaming_prepare_v32.py\",\n            \".github/workflows/generation-streaming-prepare-v32.yml\",\n            \"scripts/ci/hia_exact_ci_inputs_v32.py\", \"scripts/ci/hia_exact_ci_graph_v32.py\",\n            \"scripts/ci/hia_exact_ci_python.py\", \"scripts/ci/test_hia_exact_ci_python.py\",\n            \"scripts/ci/hia_registry_source_snapshot.py\", \"scripts/ci/test_hia_registry_source_snapshot.py\",\n            \"scripts/ci/prepare_pq_provider.sh\")\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-streaming-prepare-v32'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-verify-consumer-v39": {
+      "retained_driver": "scripts/ci/run_generation_verify_consumer_v39.py",
+      "current_driver": "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
+      "current_schema": "trnm.hia-current-profile.generation-verify-consumer-v39.v48",
+      "retained_identity": {
+        "bytes": 64262,
+        "sha256": "9f129619f3c576f763697c95a49d9c84752135ea4a74fa37875a4e7d2423d1ef"
+      },
+      "current_identity": {
+        "bytes": 68142,
+        "sha256": "18ba65332fb3b947b9a8e082539a19eabef7ff912affc63b240867ab1e4a68a4"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify the explicit HIA verify profile in actual M12 and Node consumers.\"\"\"",
+          "new": "'Execute retained generation-verify-consumer-v39 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs_v32 as inputs\n",
+          "new": "import hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-verify-consumer-public-ci.v39\"",
+          "new": "'trnm.hia-current-profile.generation-verify-consumer-v39.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-verify-consumer-v39', ",
+          "occurrences": 2
+        },
+        {
+          "old": "prepared[\"schema\"] == \"trnm.hia-public-exact-ci-inputs.v5\"",
+          "new": "prepared[\"schema\"] == \"trnm.hia-public-exact-ci-inputs.v8\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-verify-producer-graph.v39\",",
+          "new": "\"trnm.generation-settlement-producer-graph.v42\",",
+          "occurrences": 1
+        },
+        {
+          "old": "V39 requires its separately admitted exact 29-member inputs.v5 graph",
+          "new": "The retained verify native profile requires the exact current inputs.v8/V42 graph",
+          "occurrences": 1
+        },
+        {
+          "old": "graph_version = \"v39\"",
+          "new": "graph_version = \"v42\"",
+          "occurrences": 1
+        },
+        {
+          "old": "CI_FILES = (*shared.CI_FILES,\n    \"scripts/ci/run_generation_checked_bulk_consumer_v37.py\",\n    \"scripts/ci/hia_local_mutation_original_v33.py\",\n    \"scripts/ci/hia_original_observer_inputs_v33.py\",\n    \"scripts/ci/test_hia_original_observer_inputs_v33.py\",\n    \".github/workflows/generation-checked-bulk-consumer-v37.yml\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\", \"scripts/ci/hia_exact_ci_graph_v37.py\",\n    \"scripts/ci/test_hia_exact_ci_graph_v37.py\", \"scripts/ci/test_hia_exact_ci_inputs_v37.py\",\n    \"scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py\",\n    PROFILE + \"/build_static.py\", PROFILE + \"/readback.py\",\n    \"scripts/ci/run_generation_verify_consumer_v39.py\",\n    \"scripts/ci/hia_exact_ci_graph_v39.py\", \"scripts/ci/test_hia_exact_ci_graph_v39.py\",\n    \"scripts/ci/test_hia_exact_ci_inputs_v39.py\", \"scripts/ci/test_hia_generation_verify_consumer_v39.py\",\n    \".github/workflows/generation-verify-consumer-v39.yml\",\n    VERIFY_PROFILE + \"/build_static.py\", VERIFY_PROFILE + \"/readback.py\")",
+          "new": "CI_FILES = (*shared.CI_FILES,\n    \"scripts/ci/run_generation_checked_bulk_consumer_v37.py\",\n    \"scripts/ci/hia_local_mutation_original_v33.py\",\n    \"scripts/ci/hia_original_observer_inputs_v33.py\",\n    \"scripts/ci/test_hia_original_observer_inputs_v33.py\",\n    \".github/workflows/generation-checked-bulk-consumer-v37.yml\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\", \"scripts/ci/hia_exact_ci_graph_v37.py\",\n    \"scripts/ci/test_hia_exact_ci_graph_v37.py\", \"scripts/ci/test_hia_exact_ci_inputs_v37.py\",\n    \"scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py\",\n    PROFILE + \"/build_static.py\", PROFILE + \"/readback.py\",\n    \"scripts/ci/run_generation_verify_consumer_v39.py\",\n    \"scripts/ci/hia_exact_ci_graph_v39.py\", \"scripts/ci/test_hia_exact_ci_graph_v39.py\",\n    \"scripts/ci/test_hia_exact_ci_inputs_v39.py\", \"scripts/ci/test_hia_generation_verify_consumer_v39.py\",\n    \".github/workflows/generation-verify-consumer-v39.yml\",\n    VERIFY_PROFILE + \"/build_static.py\", VERIFY_PROFILE + \"/readback.py\")\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-verify-consumer-v39'))",
+          "occurrences": 1
+        },
+        {
+          "old": "CI_ROOT / \"test_hia_original_observer_inputs_v33.py\"",
+          "new": "CI_ROOT / \"test_hia_original_observer_inputs_current_v42.py\"",
+          "occurrences": 1
+        },
+        {
+          "old": "    python_entry.reexec_canonical_python()\nimport hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\nimport run_generation_streaming_prepare_v32 as shared\ninputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / \"hia_exact_ci_inputs_v32.py\"\n               and Path(shared.__file__).resolve(strict=True) ==\n",
+          "new": "    python_entry.reexec_canonical_python()\nimport hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\nimport hia_current_execution_scope_v44 as execution_scope\nimport run_generation_streaming_prepare_v32 as shared\ninputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / \"hia_exact_ci_inputs_v32.py\"\n               and Path(shared.__file__).resolve(strict=True) ==\n",
+          "occurrences": 1
+        },
+        {
+          "old": "VERIFY_PROFILE = \"hia/platform/generation_streaming_verify_v39\"\nRAW_FILES = {\"fold\": \"g34-fold-raw.o\", \"prepare\": \"g32-prepare-raw.o\"}\nOBJECT_FILES = {\"fold\": \"g34-fold.o\", \"prepare\": \"g32-prepare.o\", \"mutation\": \"mutation.o\",\n                \"verify\": \"verify.o\"}\nNATIVE_ENVIRONMENT_KEYS = (\n    \"HIA_TOOLCHAIN_ROOT\", \"TRNM_HIA_PREPARE_BACKEND\", \"TRNM_HIA_PREPARE_COMPILER\",\n    \"TRNM_HIA_PREPARE_COMPILER_SHA256\", \"TRNM_HIA_PYTHON\", \"PATH\",\n",
+          "new": "VERIFY_PROFILE = \"hia/platform/generation_streaming_verify_v39\"\nRAW_FILES = {\"fold\": \"g34-fold-raw.o\", \"prepare\": \"g32-prepare-raw.o\"}\nOBJECT_FILES = {\"fold\": \"g34-fold.o\", \"prepare\": \"g32-prepare.o\", \"mutation\": \"mutation.o\",\n                \"verify\": \"verify.o\", \"readback\": \"readback.o\"}\nNATIVE_ENVIRONMENT_KEYS = (\n    \"HIA_TOOLCHAIN_ROOT\", \"TRNM_HIA_PREPARE_BACKEND\", \"TRNM_HIA_PREPARE_COMPILER\",\n    \"TRNM_HIA_PREPARE_COMPILER_SHA256\", \"TRNM_HIA_PYTHON\", \"PATH\",\n",
+          "occurrences": 1
+        },
+        {
+          "old": "              \"store::async_w1_generation_v2::tests::recovery_v3::native_verify_v39::\"),),\n}\nENTRIES = {\"fold\": \"trnm_g34_fold_step\", \"prepare\": \"trnm_g32_prepare_step\",\n           \"mutation\": \"trnm_g33_mutate_step\", \"verify\": \"trnm_g39_verify_step\"}\n\n\ndef declarations(rows):\n",
+          "new": "              \"store::async_w1_generation_v2::tests::recovery_v3::native_verify_v39::\"),),\n}\nENTRIES = {\"fold\": \"trnm_g34_fold_step\", \"prepare\": \"trnm_g32_prepare_step\",\n           \"mutation\": \"trnm_g33_mutate_step\", \"verify\": \"trnm_g39_verify_step\",\n           \"readback\": \"trnm_g44_readback_step\"}\n\n\ndef declarations(rows):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    verify = declarations(VERIFY_TESTS[kind])\n    inputs.require(len(verify) == {\"m12\": 11, \"node\": 5}[kind]\n                   and not set(verify) & set(combined), \"New verify tests are missing or collide with retained tests\")\n    return {\"verify\": sorted(combined + verify)}\n\n\ndef feature_selection(mode, kind):\n",
+          "new": "    verify = declarations(VERIFY_TESTS[kind])\n    inputs.require(len(verify) == {\"m12\": 11, \"node\": 5}[kind]\n                   and not set(verify) & set(combined), \"New verify tests are missing or collide with retained tests\")\n    common = execution_scope.common_tests(kind)\n    inputs.require(not set(common) & set(combined + verify), \"Common V44 tests collide with retained native tests\")\n    return {\"verify\": sorted(combined + verify + common)}\n\n\ndef feature_selection(mode, kind):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                   \"Unadmitted actual consumer native symbol observation\")\n    actual = {name: value for name, value in symbols.items()\n              if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+_step\", name) is not None}\n    roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"verify\")\n    exact(actual, {ENTRIES[role]: \"T\" for role in roles},\n          \"Actual consumer ELF feature-specific HIA entry roster differs\")\n\n",
+          "new": "                   \"Unadmitted actual consumer native symbol observation\")\n    actual = {name: value for name, value in symbols.items()\n              if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+_step\", name) is not None}\n    roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"verify\", \"readback\")\n    exact(actual, {ENTRIES[role]: \"T\" for role in roles},\n          \"Actual consumer ELF feature-specific HIA entry roster differs\")\n\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    return result\n\n\ndef linked_consumers(context, suites, prepare_archives, mutation_archives, verify_archives, mode):\n    module = importlib.import_module(\"hia.platform.generation_witness_constructor_v17.link_readback\")\n    inputs.require(Path(module.__file__).resolve(strict=True) ==\n                   ROOT / \"hia/platform/generation_witness_constructor_v17/link_readback.py\",\n                   \"Actual machine-text reader belongs to another producer\")\n    inputs.require(mode == \"verify\", \"Unadmitted linked native feature configuration\")\n    Image, check = module.Image, module.check_object\n    roles = (\"fold\", \"mutation\", \"prepare\", \"verify\")\n    permitted = {ENTRIES[role] for role in roles}\n    prepare_directories = [Path(row[\"directory\"]) for row in prepare_archives]\n    mutation_directories = [Path(row[\"directory\"]) for row in mutation_archives]\n    verify_directories = [Path(row[\"directory\"]) for row in verify_archives]\n    directories = {\"fold\": prepare_directories, \"prepare\": prepare_directories,\n                   \"mutation\": mutation_directories, \"verify\": verify_directories}\n    inputs.require(all(directories.values()), \"A required native object producer is absent\")\n    objects = {role: (directories[role][0] / OBJECT_FILES[role]).read_bytes() for role in roles}\n    for role, raw in objects.items():\n",
+          "new": "    return result\n\n\ndef linked_consumers(context, suites, prepare_archives, mutation_archives, verify_archives, mode, readback_archives):\n    module = importlib.import_module(\"hia.platform.generation_witness_constructor_v17.link_readback\")\n    inputs.require(Path(module.__file__).resolve(strict=True) ==\n                   ROOT / \"hia/platform/generation_witness_constructor_v17/link_readback.py\",\n                   \"Actual machine-text reader belongs to another producer\")\n    inputs.require(mode == \"verify\", \"Unadmitted linked native feature configuration\")\n    Image, check = module.Image, module.check_object\n    roles = (\"fold\", \"mutation\", \"prepare\", \"verify\", \"readback\")\n    permitted = {ENTRIES[role] for role in roles}\n    prepare_directories = [Path(row[\"directory\"]) for row in prepare_archives]\n    mutation_directories = [Path(row[\"directory\"]) for row in mutation_archives]\n    verify_directories = [Path(row[\"directory\"]) for row in verify_archives]\n    readback_directories = [Path(row[\"directory\"]) for row in readback_archives]\n    directories = {\"fold\": prepare_directories, \"prepare\": prepare_directories,\n                   \"mutation\": mutation_directories, \"verify\": verify_directories,\n                   \"readback\": readback_directories}\n    inputs.require(all(directories.values()), \"A required native object producer is absent\")\n    objects = {role: (directories[role][0] / OBJECT_FILES[role]).read_bytes() for role in roles}\n    for role, raw in objects.items():\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                   and not any(output.is_relative_to(path) for path in (ROOT, reference)),\n                   \"Fresh independent current/reference/evidence directories are required\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.generation-verify-consumer-v39.v42', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"reference_head\": REFERENCE, \"contexts\": {},\n              \"native_local_mutation_domain_qualified\": False, \"combined_prepare_domain_qualified\": False,\n              \"native_checked_bulk_consumer_domain_qualified\": False, \"native_verify_consumer_domain_qualified\": False,\n              \"original_public_verify59_compared_in_this_run\": False, \"original_m12_registry_preserved\": False,\n",
+          "new": "                   and not any(output.is_relative_to(path) for path in (ROOT, reference)),\n                   \"Fresh independent current/reference/evidence directories are required\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.generation-verify-consumer-v39.v44', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"reference_head\": REFERENCE, \"contexts\": {},\n              \"current_v44_common_readback_qualified\": False,\n              \"native_local_mutation_domain_qualified\": False, \"combined_prepare_domain_qualified\": False,\n              \"native_checked_bulk_consumer_domain_qualified\": False, \"native_verify_consumer_domain_qualified\": False,\n              \"original_public_verify59_compared_in_this_run\": False, \"original_m12_registry_preserved\": False,\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        env[\"OPENSSL_NO_VENDOR\"] = \"1\"\n        before = inputs.source_snapshot(ROOT, expected_head)\n        inputs.save(output / \"producer-before.json\", before)\n        result[\"ci_sources\"] = {name: before[\"sources\"][name] for name in CI_FILES}\n        for name in (\"scripts/ci/hia_exact_ci_graph_\" + graph_version + \".py\",\n                     \"scripts/ci/test_hia_exact_ci_graph_\" + graph_version + \".py\"):\n",
+          "new": "        env[\"OPENSSL_NO_VENDOR\"] = \"1\"\n        before = inputs.source_snapshot(ROOT, expected_head)\n        inputs.save(output / \"producer-before.json\", before)\n        result[\"execution_scope\"] = execution_scope.capture(before)\n        inputs.save(output / \"execution-scope-before.json\", result[\"execution_scope\"])\n        result[\"ci_sources\"] = {name: before[\"sources\"][name] for name in CI_FILES}\n        for name in (\"scripts/ci/hia_exact_ci_graph_\" + graph_version + \".py\",\n                     \"scripts/ci/test_hia_exact_ci_graph_\" + graph_version + \".py\"):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                       \"Cargo-context admission belongs to another producer\")\n        additions = {name: declared_tests(name) for name in (\"m12\", \"node\", \"provider\")}\n        result[\"declared_native_tests\"] = additions\n        original_observer = run_original_observer(output, reference, env, reference_before,\n                                                   extra_before[\"reference\"], registry_module,\n                                                   registry_metadata, registry_before)\n",
+          "new": "                       \"Cargo-context admission belongs to another producer\")\n        additions = {name: declared_tests(name) for name in (\"m12\", \"node\", \"provider\")}\n        result[\"declared_native_tests\"] = additions\n        common_component = execution_scope.fresh_component(output, env, before)\n        result[\"fresh_readback_component\"] = ordinary(output / \"readback-component/result.json\")\n        original_observer = run_original_observer(output, reference, env, reference_before,\n                                                   extra_before[\"reference\"], registry_module,\n                                                   registry_metadata, registry_before)\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                                                           row[\"prepare_archives\"])\n                    row[\"verify_archives\"] = verify_archive_inputs(audit, target, backend, before,\n                                                                   row[\"prepare_archives\"])\n                row[\"linked_consumers\"] = linked_consumers(context, row[\"suites\"], row[\"prepare_archives\"],\n                                                             row[\"local_archives\"], row[\"verify_archives\"], mode)\n                row[\"original_local_comparison\"] = compare_original_observer(\n                    context, original_observer, row[\"prepare_archives\"], row[\"local_archives\"], backend, runtime)\n                with bulk_reader_environment(prepared, runtime):\n",
+          "new": "                                                           row[\"prepare_archives\"])\n                    row[\"verify_archives\"] = verify_archive_inputs(audit, target, backend, before,\n                                                                   row[\"prepare_archives\"])\n                row[\"readback_archives\"] = execution_scope.common_archives(\n                    audit, target, backend, before, runtime, row[\"prepare_archives\"], common_component)\n                row[\"linked_consumers\"] = linked_consumers(context, row[\"suites\"], row[\"prepare_archives\"],\n                                                             row[\"local_archives\"], row[\"verify_archives\"], mode,\n                                                             row[\"readback_archives\"])\n                row[\"original_local_comparison\"] = compare_original_observer(\n                    context, original_observer, row[\"prepare_archives\"], row[\"local_archives\"], backend, runtime)\n                with bulk_reader_environment(prepared, runtime):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                after = inputs.source_snapshot(ROOT, expected_head)\n                inputs.save(output / \"producer-after.json\", after)\n                exact(after, before, \"Actual producer changed during the qualification\")\n                intervals.append(\"producer\")\n            except Exception as error:\n                result.update(status=\"FAIL\", producer_interval_failure=repr(error))\n",
+          "new": "                after = inputs.source_snapshot(ROOT, expected_head)\n                inputs.save(output / \"producer-after.json\", after)\n                exact(after, before, \"Actual producer changed during the qualification\")\n                scope_after = execution_scope.capture(after)\n                execution_scope.exact(scope_after, result[\"execution_scope\"], \"V44 common execution scope changed\")\n                inputs.save(output / \"execution-scope-after.json\", scope_after)\n                intervals.append(\"producer\")\n            except Exception as error:\n                result.update(status=\"FAIL\", producer_interval_failure=repr(error))\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                (output / \"python-interval-failure.txt\").write_text(traceback.format_exc())\n        result[\"source_unchanged\"] = sorted(intervals) == [\"compiled\", \"producer\", \"provider\", \"python\", \"reference\", \"registry\"]\n        if result[\"status\"] == \"PENDING_SOURCE_INTERVAL\" and result[\"source_unchanged\"]:\n            result.update(status=\"PASS\", native_local_mutation_domain_qualified=True,\n                          combined_prepare_domain_qualified=True, native_checked_bulk_consumer_domain_qualified=True,\n                          native_verify_consumer_domain_qualified=True,\n                          original_m12_registry_preserved=True, original_node_generation_registry_preserved=True,\n",
+          "new": "                (output / \"python-interval-failure.txt\").write_text(traceback.format_exc())\n        result[\"source_unchanged\"] = sorted(intervals) == [\"compiled\", \"producer\", \"provider\", \"python\", \"reference\", \"registry\"]\n        if result[\"status\"] == \"PENDING_SOURCE_INTERVAL\" and result[\"source_unchanged\"]:\n            result.update(status=execution_scope.PROFILE_SUCCESS, current_v44_common_readback_qualified=True,\n                          native_local_mutation_domain_qualified=True,\n                          combined_prepare_domain_qualified=True, native_checked_bulk_consumer_domain_qualified=True,\n                          native_verify_consumer_domain_qualified=True,\n                          original_m12_registry_preserved=True, original_node_generation_registry_preserved=True,\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    print(json.dumps({key: result.get(key) for key in (\n        \"status\", \"expected_head\", \"native_verify_consumer_domain_qualified\", \"original_m12_registry_preserved\",\n        \"original_node_generation_registry_preserved\", \"source_unchanged\", \"failure\")}, sort_keys=True))\n    return 0 if result[\"status\"] == \"PASS\" else 1\n\n\nif __name__ == \"__main__\":\n",
+          "new": "    print(json.dumps({key: result.get(key) for key in (\n        \"status\", \"expected_head\", \"native_verify_consumer_domain_qualified\", \"original_m12_registry_preserved\",\n        \"original_node_generation_registry_preserved\", \"source_unchanged\", \"failure\")}, sort_keys=True))\n    return 0 if result[\"status\"] == execution_scope.PROFILE_SUCCESS else 1\n\n\nif __name__ == \"__main__\":\n",
+          "occurrences": 1
+        },
+        {
+          "old": "hia_current_execution_scope_v44",
+          "new": "hia_current_execution_scope_v45",
+          "occurrences": 1
+        },
+        {
+          "old": "current_v44_common_readback_qualified",
+          "new": "current_v45_common_readback_and_checkpoint_qualified",
+          "occurrences": 2
+        },
+        {
+          "old": ".v44'",
+          "new": ".v45'",
+          "occurrences": 1
+        },
+        {
+          "old": "Common V44 tests",
+          "new": "Common V45 tests",
+          "occurrences": 1
+        },
+        {
+          "old": "V44 common execution scope",
+          "new": "V45 common execution scope",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": \"readback.o\"",
+          "new": "\"readback\": \"readback.o\", \"checkpoint\": \"checkpoint.o\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": \"trnm_g44_readback_step\"",
+          "new": "\"readback\": \"trnm_g44_readback_step\", \"checkpoint\": \"trnm_g45_checkpoint_step\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"verify\", \"readback\")",
+          "new": "\"verify\", \"readback\", \"checkpoint\")",
+          "occurrences": 2
+        },
+        {
+          "old": "readback_archives",
+          "new": "common_archives",
+          "occurrences": 4
+        },
+        {
+          "old": "    readback_directories = [Path(row[\"directory\"]) for row in common_archives]",
+          "new": "    exact(sorted(common_archives), sorted(execution_scope.COMMON_COMPONENTS), \"Both common archive rosters are required\")\n    common_directories = {role: [Path(row[\"directory\"]) for row in common_archives[role]]\n                          for role in execution_scope.COMMON_COMPONENTS}",
+          "occurrences": 1
+        },
+        {
+          "old": "\"readback\": readback_directories}",
+          "new": "**common_directories}",
+          "occurrences": 1
+        },
+        {
+          "old": "common_component = execution_scope.fresh_component(output, env, before)\n        result[\"fresh_readback_component\"] = ordinary(output / \"readback-component/result.json\")",
+          "new": "common_components = execution_scope.fresh_components(output, env, before)\n        for role in execution_scope.COMMON_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))",
+          "occurrences": 1
+        },
+        {
+          "old": "row[\"prepare_archives\"], common_component)",
+          "new": "row[\"prepare_archives\"], common_components)",
+          "occurrences": 1
+        },
+        {
+          "old": "              \"current_v45_common_readback_and_checkpoint_qualified\": False,",
+          "new": "              \"current_v45_common_readback_and_checkpoint_qualified\": False,\n              \"historical_original_checkpoint96_compared\": False,",
+          "occurrences": 1
+        },
+        {
+          "old": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
+          "new": "    executable, target = Path(artifact[\"executable\"]), Path(env[\"CARGO_TARGET_DIR\"])\n    execution_scope.verify_original_test_profile(artifact[\"profile\"], label)\n    inputs.require(not artifact[\"fresh\"] and executable.parent == target / \"debug/deps\"",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_current_execution_scope_v45 as execution_scope",
+          "new": "import hia_current_execution_scope_v48 as execution_scope",
+          "occurrences": 1
+        },
+        {
+          "old": "current_v45_common_readback_and_checkpoint_qualified",
+          "new": "current_v48_common_readback_checkpoint_and_g47_digests_qualified",
+          "occurrences": 2
+        },
+        {
+          "old": ".v45'",
+          "new": ".v48'",
+          "occurrences": 1
+        },
+        {
+          "old": "Common V45 tests",
+          "new": "Common V48 execution tests",
+          "occurrences": 1
+        },
+        {
+          "old": "V45 common execution scope",
+          "new": "V48 common execution scope",
+          "occurrences": 1
+        },
+        {
+          "old": "\"checkpoint\": \"trnm_g45_checkpoint_step\"}",
+          "new": "\"checkpoint\": \"trnm_g45_checkpoint_step\",\n           \"recovery_context\": \"trnm_g47_recovery_context\",\n           \"recovery_checkpoint\": \"trnm_g47_recovery_checkpoint\"}",
+          "occurrences": 1
+        },
+        {
+          "old": "    if kind == \"provider\":\n        return shared.declared_tests(kind)",
+          "new": "    if kind == \"provider\":\n        original = shared.declared_tests(kind)\n        common = execution_scope.common_tests(\"boundary\")\n        inputs.require(not set(original) & set(common), \"Boundary native tests overlap the default registry\")\n        return {\"default\": original, \"native\": sorted(original + common)}",
+          "occurrences": 1
+        },
+        {
+          "old": "    permitted = {ENTRIES[role] for role in roles}",
+          "new": "    permitted = {ENTRIES[role] for role in (*roles, *execution_scope.DIGEST_COMPONENTS)}",
+          "occurrences": 1
+        },
+        {
+          "old": "    inputs.save(context / \"linked-consumer-readback.json\", result)",
+          "new": "    result[\"recovery_digests\"] = execution_scope.linked_recovery(\n        context, suites, common_archives, permitted)\n    inputs.save(context / \"linked-consumer-readback.json\", result)",
+          "occurrences": 1
+        },
+        {
+          "old": "        for role in execution_scope.COMMON_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))",
+          "new": "        for role in execution_scope.STREAM_COMPONENTS:\n            result[\"fresh_\" + role + \"_component\"] = ordinary(output / (role + \"-component/result.json\"))\n        result[\"fresh_recovery_digests_component\"] = ordinary(output / \"recovery-digests-component/result.json\")",
+          "occurrences": 1
+        },
+        {
+          "old": "runtime, additions[\"provider\"],",
+          "new": "runtime, additions[\"provider\"][\"native\" if backend is not None else \"default\"],",
+          "occurrences": 1
+        },
+        {
+          "old": "def verify_entry_profile(symbols, mode):\n    inputs.require(mode in (None, \"verify\") and isinstance(symbols, dict)\n                   and all(isinstance(name, str) and isinstance(value, str)\n                           for name, value in symbols.items()),\n                   \"Unadmitted actual consumer native symbol observation\")\n    actual = {name: value for name, value in symbols.items()\n              if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+_step\", name) is not None}\n    roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"verify\", \"readback\", \"checkpoint\")\n    exact(actual, {ENTRIES[role]: \"T\" for role in roles},\n          \"Actual consumer ELF feature-specific HIA entry roster differs\")",
+          "new": "def verify_entry_profile(symbols, mode, kind=\"m12\"):\n    inputs.require(mode in (None, \"verify\") and kind in (\"m12\", \"node\", \"provider\")\n                   and isinstance(symbols, dict)\n                   and all(isinstance(name, str) and isinstance(value, str)\n                           for name, value in symbols.items()),\n                   \"Unadmitted actual consumer native symbol observation\")\n    actual = {name: value for name, value in symbols.items()\n              if re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+\", name) is not None}\n    roles = () if mode is None else (\"fold\", \"mutation\", \"prepare\", \"verify\", \"readback\", \"checkpoint\",\n                                    *execution_scope.DIGEST_COMPONENTS)\n    expected = {ENTRIES[role]: \"T\" for role in roles}\n    if kind == \"provider\":\n        inputs.require(set(actual) <= set(expected) and all(value == \"T\" for value in actual.values()),\n                       \"Actual boundary ELF exposes an unselected native entry\")\n        required = {ENTRIES[role] for role in execution_scope.DIGEST_COMPONENTS} if mode else set()\n        inputs.require(required <= set(actual), \"Actual boundary ELF omitted a G47 digest\")\n        return\n    exact(actual, expected, \"Actual consumer ELF feature-specific HIA entry roster differs\")",
+          "occurrences": 1
+        },
+        {
+          "old": "if section and name.startswith(\"trnm_g\") and name.endswith(\"_step\")}",
+          "new": "if section and re.fullmatch(r\"trnm_g[0-9]+_[A-Za-z0-9_]+\", name) is not None}",
+          "occurrences": 1
+        },
+        {
+          "old": "    if label in PACKAGES:\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        verify_entry_profile(symbols, mode)",
+          "new": "    if label in (*PACKAGES, \"provider\"):\n        symbols = public_symbols(context, label + \"-elf-symbols\", executable, env)\n        verify_entry_profile(symbols, mode, label)",
+          "occurrences": 1
+        }
+      ],
+      "v44_execution_extension": {
+        "base_current_identity": {
+          "bytes": 64768,
+          "sha256": "0f5653bbe364016813a470659bbd510131702f964b8c1a45793316749b866e9d"
+        },
+        "base_edit_count": 10,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v44.json"
+      },
+      "v45_execution_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py",
+        "base_current_identity": {
+          "bytes": 66289,
+          "sha256": "d392f4349a597d82665737e0e136cebc1e1c2ceaa5d80b13b6d260ec166f79a6"
+        },
+        "base_edit_count": 23,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"
+      },
+      "v48_execution_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py",
+        "base_current_identity": {
+          "bytes": 66815,
+          "sha256": "13b16b6489806bf30ae54bb3c0538f8502384251941eb638870a7848e0b84362"
+        },
+        "base_edit_count": 38,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v48.json"
+      }
+    },
+    "generation-witness-binding-v15": {
+      "retained_driver": "scripts/ci/run_generation_witness_binding_v15.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_witness_binding_v15.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-binding-v15.v42",
+      "retained_identity": {
+        "bytes": 5797,
+        "sha256": "751cfbb13157533ed73e51bfa93de0f2d58b6161faf85b1039874d2469ccc953"
+      },
+      "current_identity": {
+        "bytes": 6184,
+        "sha256": "a2cda19a0a37be1e2876665c8001019dab917c2f53157efa0d48ee5de821b01a"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Fresh binding primitive/original constructor qualification on an exact CI head.\"\"\"",
+          "new": "'Execute retained generation-witness-binding-v15 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-witness-binding-public-ci.v15\"",
+          "new": "'trnm.hia-current-profile.generation-witness-binding-v15.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-witness-binding-v15', ",
+          "occurrences": 2
+        }
+      ]
+    },
+    "generation-witness-constructor-v17": {
+      "retained_driver": "scripts/ci/run_generation_witness_constructor_v17.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_witness_constructor_v17.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-constructor-v17.v42",
+      "retained_identity": {
+        "bytes": 8448,
+        "sha256": "2226bfd732460b4944ccf9f5264412f8b806f6133361db2804cfdaa88fc0edd6"
+      },
+      "current_identity": {
+        "bytes": 8849,
+        "sha256": "2b0bd7f7461da8e0e449a9ccf3802a3411347da74f2e608560dba8534a1946cb"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify actual native constructor and service ownership on the exact CI head.\"\"\"",
+          "new": "'Execute retained generation-witness-constructor-v17 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-witness-constructor-public-ci.v17'",
+          "new": "'trnm.hia-current-profile.generation-witness-constructor-v17.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-witness-constructor-v17', ",
+          "occurrences": 2
+        }
+      ]
+    },
+    "generation-witness-linux-io-v26": {
+      "retained_driver": "scripts/ci/run_generation_witness_linux_io_v26.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_witness_linux_io_v26.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-linux-io-v26.v42",
+      "retained_identity": {
+        "bytes": 8418,
+        "sha256": "55161a983e9077894012a56098e438aeaae9ffe6948e9f0850179a66644e686a"
+      },
+      "current_identity": {
+        "bytes": 8922,
+        "sha256": "d6a5aa928d3b697b502243cc56468f72bd0993e3c65ce7e7026270de9958d952"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Run local fresh V26 I/O or the immutable-head public CI contract.\"\"\"",
+          "new": "'Execute retained generation-witness-linux-io-v26 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.witness-linux-io-public-ci.v26'",
+          "new": "'trnm.hia-current-profile.generation-witness-linux-io-v26.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-witness-linux-io-v26', ",
+          "occurrences": 2
+        },
+        {
+          "old": "CI_FILES = (\n    'scripts/ci/run_generation_witness_linux_io_v26.py',\n    '.github/workflows/generation-witness-linux-io-v26.yml',\n    'scripts/ci/hia_exact_ci_inputs.py', 'scripts/ci/hia_exact_ci_compiler.py',\n    'hia/platform/generation_witness_linux_io_v26/build.py',\n    'hia/platform/generation_witness_linux_io_v26/readback.py',\n    'hia/platform/generation_witness_linux_io_v26/reader_negative_controls.py',\n)",
+          "new": "CI_FILES = (\n    'scripts/ci/run_generation_witness_linux_io_v26.py',\n    '.github/workflows/generation-witness-linux-io-v26.yml',\n    'scripts/ci/hia_exact_ci_inputs.py', 'scripts/ci/hia_exact_ci_compiler.py',\n    'hia/platform/generation_witness_linux_io_v26/build.py',\n    'hia/platform/generation_witness_linux_io_v26/readback.py',\n    'hia/platform/generation_witness_linux_io_v26/reader_negative_controls.py',\n)\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-witness-linux-io-v26'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-witness-native-stack-v27": {
+      "retained_driver": "scripts/ci/run_generation_witness_native_stack_v27.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_witness_native_stack_v27.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-native-stack-v27.v42",
+      "retained_identity": {
+        "bytes": 14145,
+        "sha256": "cdf2f62cf20d911d97538605819e7141b6a010f1c8204a030d81bb9b4d637754"
+      },
+      "current_identity": {
+        "bytes": 14605,
+        "sha256": "4c70706dc23fa41b16e3f6ff132a1a26fb96fe6001358c19f31aa87805cf5af0"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify the cached native signing, typed transport and Linux I/O composition at the immutable triggering source.\"\"\"",
+          "new": "'Execute retained generation-witness-native-stack-v27 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-witness-native-stack-public-ci.v27.2'",
+          "new": "'trnm.hia-current-profile.generation-witness-native-stack-v27.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-witness-native-stack-v27', ",
+          "occurrences": 2
+        },
+        {
+          "old": "CI_FILES = ('scripts/ci/run_generation_witness_native_stack_v27.py',\n            '.github/workflows/generation-witness-native-stack-v27.yml',\n            'scripts/ci/hia_exact_ci_python.py',\n            'scripts/ci/test_hia_exact_ci_python.py')",
+          "new": "CI_FILES = ('scripts/ci/run_generation_witness_native_stack_v27.py',\n            '.github/workflows/generation-witness-native-stack-v27.yml',\n            'scripts/ci/hia_exact_ci_python.py',\n            'scripts/ci/test_hia_exact_ci_python.py')\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-witness-native-stack-v27'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-witness-optimized-native-stack-v30": {
+      "retained_driver": "scripts/ci/run_generation_witness_optimized_native_stack_current_v1.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_witness_optimized_native_stack_v30.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-optimized-native-stack-v30.v42",
+      "retained_identity": {
+        "bytes": 17439,
+        "sha256": "60ad0947510aa2c615b8846f83250dc58790b056f4dc3b8c236d4ff5fe76f158"
+      },
+      "current_identity": {
+        "bytes": 17605,
+        "sha256": "62b15275bf3521f29f96cc905276da94a6264a3d3302f1e32033d707b65d9b6d"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify the retained V30 optimized native profile on independent current V33/V37 inputs.\n\nThe original V25 failure and the V24/V28/V30 source authorities remain separate.\nNo runtime authority, original 250 ms deadline or retained scenario is changed.\n\"\"\"",
+          "new": "'Execute retained generation-witness-optimized-native-stack-v30 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs_v32 as inputs\n",
+          "new": "import hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-witness-optimized-native-stack-current-public-ci.v1'",
+          "new": "'trnm.hia-current-profile.generation-witness-optimized-native-stack-v30.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.hia-public-exact-ci-inputs.v3'",
+          "new": "'trnm.hia-public-exact-ci-inputs.v8'",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.generation-local-mutation-producer-graph.v33'",
+          "new": "'trnm.generation-settlement-producer-graph.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "def load_current_inputs(path, expected_head):\n    \"\"\"Validate the complete official input, then its exact V33/V37 namespace pair.\"\"\"\n    retained_driver_identity()\n    reader = compat.load_reader(ROOT, expected_head)\n    prepared, env = reader.load_inputs(path, ROOT, expected_head)\n    compat.input_profile(prepared)\n    return prepared, env",
+          "new": "def load_current_inputs(path, expected_head):\n    \"\"\"Admit the actual V42 source and matching inputs.v8 without projection.\"\"\"\n    retained_driver_identity()\n    return current_profile.load_inputs('generation-witness-optimized-native-stack-v30', path, ROOT, expected_head)",
+          "occurrences": 1
+        },
+        {
+          "old": "CI_FILES = (\n    'scripts/ci/run_generation_witness_optimized_native_stack_current_v1.py',\n    RETAINED_DRIVER,\n    '.github/workflows/generation-witness-optimized-native-stack-v30.yml',\n    'scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py',\n    'scripts/ci/run_generation_witness_request_v16.py',\n    'scripts/ci/hia_exact_ci_inputs.py',\n    'scripts/ci/hia_exact_ci_inputs_v32.py',\n    'scripts/ci/hia_exact_ci_graph_v32.py',\n    'scripts/ci/hia_exact_ci_graph_v33.py',\n    'scripts/ci/test_hia_exact_ci_graph_v33.py',\n    'scripts/ci/hia_exact_ci_python.py',\n    'scripts/ci/test_hia_exact_ci_python.py',\n    'scripts/ci/hia_current_graph_compat_v37.py',\n    'scripts/ci/test_hia_current_graph_compat_v37.py',\n    'scripts/ci/hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_inputs_v37.py',\n)",
+          "new": "CI_FILES = (\n    'scripts/ci/run_generation_witness_optimized_native_stack_current_v1.py',\n    RETAINED_DRIVER,\n    '.github/workflows/generation-witness-optimized-native-stack-v30.yml',\n    'scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py',\n    'scripts/ci/run_generation_witness_request_v16.py',\n    'scripts/ci/hia_exact_ci_inputs.py',\n    'scripts/ci/hia_exact_ci_inputs_v32.py',\n    'scripts/ci/hia_exact_ci_graph_v32.py',\n    'scripts/ci/hia_exact_ci_graph_v33.py',\n    'scripts/ci/test_hia_exact_ci_graph_v33.py',\n    'scripts/ci/hia_exact_ci_python.py',\n    'scripts/ci/test_hia_exact_ci_python.py',\n    'scripts/ci/hia_current_graph_compat_v37.py',\n    'scripts/ci/test_hia_current_graph_compat_v37.py',\n    'scripts/ci/hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_inputs_v37.py',\n)\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-witness-optimized-native-stack-v30'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-witness-owned-transport-v25": {
+      "retained_driver": "scripts/ci/run_generation_witness_owned_transport_current_v1.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_witness_owned_transport_v25.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-owned-transport-v25.v42",
+      "retained_identity": {
+        "bytes": 11760,
+        "sha256": "5600ca171cd95714437fe0533f953ad73841f344cd415be475428300bd840e7f"
+      },
+      "current_identity": {
+        "bytes": 12060,
+        "sha256": "49fd47e780d9ba2ba7f0a65b8d1f35181a9051a0678247ed502a5b73e66464c2"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify the retained V25 native domain against the independently admitted current V33/V37 graph.\"\"\"",
+          "new": "'Execute retained generation-witness-owned-transport-v25 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs_v32 as inputs\n",
+          "new": "import hia_exact_ci_inputs_v32 as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-witness-owned-transport-current-public-ci.v1\"",
+          "new": "'trnm.hia-current-profile.generation-witness-owned-transport-v25.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.hia-public-exact-ci-inputs.v3\"",
+          "new": "'trnm.hia-public-exact-ci-inputs.v8'",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.generation-local-mutation-producer-graph.v33\"",
+          "new": "'trnm.generation-settlement-producer-graph.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "def load_current_inputs(path, expected_head):\n    \"\"\"Validate the complete official input, then its exact V33/V37 namespace pair.\"\"\"\n    reader = compat.load_reader(ROOT, expected_head)\n    prepared, env = reader.load_inputs(path, ROOT, expected_head)\n    compat.input_profile(prepared)\n    return prepared, env",
+          "new": "def load_current_inputs(path, expected_head):\n    \"\"\"Admit the actual V42 source and matching inputs.v8 without projection.\"\"\"\n    return current_profile.load_inputs('generation-witness-owned-transport-v25', path, ROOT, expected_head)",
+          "occurrences": 1
+        },
+        {
+          "old": "CI_FILES = (\n    \"scripts/ci/run_generation_witness_owned_transport_current_v1.py\",\n    RETAINED_DRIVER,\n    \".github/workflows/generation-witness-owned-transport-v25.yml\",\n    \"scripts/ci/run_generation_witness_request_v16.py\",\n    \"scripts/ci/hia_exact_ci_inputs.py\",\n    \"scripts/ci/hia_exact_ci_inputs_v32.py\",\n    \"scripts/ci/hia_exact_ci_graph_v32.py\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\",\n    \"scripts/ci/test_hia_exact_ci_graph_v33.py\",\n    \"scripts/ci/hia_exact_ci_python.py\",\n    \"scripts/ci/hia_exact_ci_compiler.py\",\n    'scripts/ci/hia_current_graph_compat_v37.py',\n    'scripts/ci/test_hia_current_graph_compat_v37.py',\n    'scripts/ci/hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_inputs_v37.py',\n)",
+          "new": "CI_FILES = (\n    \"scripts/ci/run_generation_witness_owned_transport_current_v1.py\",\n    RETAINED_DRIVER,\n    \".github/workflows/generation-witness-owned-transport-v25.yml\",\n    \"scripts/ci/run_generation_witness_request_v16.py\",\n    \"scripts/ci/hia_exact_ci_inputs.py\",\n    \"scripts/ci/hia_exact_ci_inputs_v32.py\",\n    \"scripts/ci/hia_exact_ci_graph_v32.py\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\",\n    \"scripts/ci/test_hia_exact_ci_graph_v33.py\",\n    \"scripts/ci/hia_exact_ci_python.py\",\n    \"scripts/ci/hia_exact_ci_compiler.py\",\n    'scripts/ci/hia_current_graph_compat_v37.py',\n    'scripts/ci/test_hia_current_graph_compat_v37.py',\n    'scripts/ci/hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_inputs_v37.py',\n)\nCI_FILES = (*CI_FILES, *current_profile.source_files('generation-witness-owned-transport-v25'))",
+          "occurrences": 1
+        }
+      ]
+    },
+    "generation-witness-request-v16": {
+      "retained_driver": "scripts/ci/run_generation_witness_request_v16.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_generation_witness_request_v16.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-request-v16.v42",
+      "retained_identity": {
+        "bytes": 7886,
+        "sha256": "3103aadb674949a21d347299cb0dd3f65e9e17dc0ec8216ade1596a467a86fd2"
+      },
+      "current_identity": {
+        "bytes": 8283,
+        "sha256": "954d8e72fbecbca641db44fa50e40d7112e428204fcf4a5c0a685d9906a433c8"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Qualify native Current/advance and original deadline semantics on an exact head.\"\"\"",
+          "new": "'Execute retained generation-witness-request-v16 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.witness-request-public-ci.v16\"",
+          "new": "'trnm.hia-current-profile.generation-witness-request-v16.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('generation-witness-request-v16', ",
+          "occurrences": 2
+        }
+      ]
+    },
+    "pq-sign-matrix-cache-v24": {
+      "retained_driver": "scripts/ci/run_pq_sign_matrix_cache_v24.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_pq_sign_matrix_cache_v24.py",
+      "current_schema": "trnm.hia-current-profile.pq-sign-matrix-cache-v24.v42",
+      "retained_identity": {
+        "bytes": 4692,
+        "sha256": "7416d1240be6ffe4cb4e1bb2e1dc1f3051ec7df3e2baaadad720e0af9a947aaa"
+      },
+      "current_identity": {
+        "bytes": 5071,
+        "sha256": "953b13dae07b6dff667c53be7f455d0abca9cd7a861e1be1fc0dc1b520d9b912"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Rebuild and qualify V24 owned signing on the exact triggering source.\"\"\"",
+          "new": "'Execute retained pq-sign-matrix-cache-v24 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "'trnm.pq-sign-matrix-cache-public-ci.v24'",
+          "new": "'trnm.hia-current-profile.pq-sign-matrix-cache-v24.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('pq-sign-matrix-cache-v24', ",
+          "occurrences": 2
+        }
+      ]
+    },
+    "worker-current-v42": {
+      "retained_driver": "scripts/ci/run_worker_current_graph_v10.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_worker_current_v12.py",
+      "current_schema": "trnm.hia-current-profile.worker-current-v42.v12",
+      "retained_identity": {
+        "bytes": 5117,
+        "sha256": "b9a9747a6a66d7950006896e733aec9aa7ed305874e3180280c6bcd19f227b93"
+      },
+      "current_identity": {
+        "bytes": 6048,
+        "sha256": "fe62553f5443e2d53b85843b7865359b83d52ad2a80938499af11b40ac019c26"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Run the current-graph Worker gate with a genuine frozen HIA donor.\"\"\"",
+          "new": "'Execute retained worker-current-v42 native observations under genuine current V42 admission.\\n\\nThe separately versioned source route preserves the historical driver. Native\\ncommands, deadlines, observers, comparison counts and refusal gates are retained.\\nHistorical execution is not current qualification.'",
+          "occurrences": 1
+        },
+        {
+          "old": "import hia_exact_ci_inputs as inputs\n",
+          "new": "import hia_exact_ci_inputs as inputs\nimport hia_current_profile_v42 as current_profile\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.worker-current-component-graph-public-ci.v10\"",
+          "new": "'trnm.hia-current-profile.worker-current-v42.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "inputs.load_inputs(",
+          "new": "current_profile.load_inputs('worker-current-v42', ",
+          "occurrences": 2
+        },
+        {
+          "old": "hia.platform.worker_ingress_graph_v10.qualify",
+          "new": "hia.platform.worker_ingress_current_graph_v42.qualify",
+          "occurrences": 1
+        },
+        {
+          "old": "        inputs.require(process.returncode == 0 and observed[\"status\"] == \"PASS\"",
+          "new": "        inputs.require(process.returncode == 0 and observed[\"status\"] == \"PASS\"\n                       and observed[\"schema\"] == \"trnm.worker-current-v42-graph-source-pair-qualification.v42\"\n                       and observed[\"comparison\"][\"current_v42_metadata_intervals_verified\"] is True",
+          "occurrences": 1
+        },
+        {
+          "old": "            phase, counts = observed[\"actual_worker_phases\"][role], {}",
+          "new": "            phase, counts = observed[\"actual_worker_phases\"][role], {}\n            inputs.require(phase[\"current_v42_metadata\"][\"through_end_verified\"] is True\n                           and phase[\"current_v42_metadata\"][\"role\"] == role\n                           and phase[\"current_v42_metadata\"][\"candidate_metadata_relabelled_as_default\"] is False,\n                           \"Actual Worker metadata/source interval did not close\")",
+          "occurrences": 1
+        },
+        {
+          "old": "and not execution[\"timed_out\"], \"Actual complete execution differs\")",
+          "new": "and execution[\"timed_out\"] is False, \"Actual complete execution differs\")",
+          "occurrences": 1
+        },
+        {
+          "old": "                   and not output.is_relative_to(target) and not target.is_relative_to(output),\n                   \"Use fresh independent evidence and target directories\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.worker-current-v42.v42', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"full_worker_accepted\": False,\n              \"old_results_reused\": False, \"production_activation\": False}\n    try:\n",
+          "new": "                   and not output.is_relative_to(target) and not target.is_relative_to(output),\n                   \"Use fresh independent evidence and target directories\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.worker-current-v42.v12', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"full_worker_accepted\": False,\n              \"old_results_reused\": False, \"production_activation\": False}\n    try:\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        inputs.save(output / \"producer-before.json\", before)\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v42.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head], cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"status\"] == \"PASS\"\n                       and observed[\"schema\"] == \"trnm.worker-current-v42-graph-source-pair-qualification.v42\"\n                       and observed[\"comparison\"][\"current_v42_metadata_intervals_verified\"] is True\n                       and observed[\"full_worker_accepted\"] is True\n                       and observed[\"actual_reference\"][\"head\"] == expected_head\n",
+          "new": "        inputs.save(output / \"producer-before.json\", before)\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v12.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head], cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"status\"] == \"PASS\"\n                       and observed[\"schema\"] == \"trnm.worker-current-v42-source-pair-qualification.v12\"\n                       and observed[\"comparison\"][\"current_v42_metadata_intervals_verified\"] is True\n                       and observed[\"full_worker_accepted\"] is True\n                       and observed[\"actual_reference\"][\"head\"] == expected_head\n",
+          "occurrences": 1
+        }
+      ],
+      "worker_v12_extension": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_worker_current_v42.py",
+        "base_current_identity": {
+          "bytes": 6054,
+          "sha256": "98f31941506bf852da7a80782a6331766a4c5973be189174aec75280521463f7"
+        },
+        "base_edit_count": 8,
+        "component": "hia/platform/worker_ingress_current_graph_v12/contract.py"
+      }
+    },
+    "release-unsigned-current-v6": {
+      "retained_driver": "scripts/ci/hia_release_unsigned_full_v4.py",
+      "current_driver": "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py",
+      "retained_identity": {
+        "bytes": 24441,
+        "sha256": "40ddc340b1e70a50f9a9047b56cb472b348317dbfa6a6e4d9a3c2dffedbb37be"
+      },
+      "current_identity": {
+        "bytes": 24448,
+        "sha256": "5cecb04507f9cb01c6c8198b6643614226e19aaa72e602023124b57920e1a085"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Fresh unsigned source pair with complete V33/V37 current Cargo admission and retained native suites.\"\"\"",
+          "new": "'Fresh unsigned source pair with genuine V42 admission and complete retained native suites.'",
+          "occurrences": 1
+        },
+        {
+          "old": "from hia.platform.release_unsigned_current_graph_v4 import current",
+          "new": "from hia.platform.release_unsigned_current_graph_v5 import current",
+          "occurrences": 1
+        },
+        {
+          "old": "\"hia.platform.release_unsigned_current_graph_v4.contract\"",
+          "new": "\"hia.platform.release_unsigned_current_graph_v5.contract\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"trnm.release-unsigned-current-graph-source-pair.v4\"",
+          "new": "'trnm.hia-current-profile.release-unsigned-current-v5.v42'",
+          "occurrences": 1
+        },
+        {
+          "old": "\"release_unsigned_v4_canonical_python\"",
+          "new": "\"release_unsigned_v5_canonical_python\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"release_unsigned_v4_original_suite\"",
+          "new": "\"release_unsigned_v5_original_suite\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"V4 current graph contract came from another source\"",
+          "new": "\"V5 current graph contract came from another source\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"V4 current builder came from another actual producer\"",
+          "new": "\"V5 current builder came from another actual producer\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"Executing V4 qualifier source changed\"",
+          "new": "\"Executing V5 qualifier source changed\"",
+          "occurrences": 1
+        },
+        {
+          "old": "parser.add_argument(\"--inputs-json\", type=Path)",
+          "new": "parser.add_argument(\"--inputs-json\", type=Path, required=True)",
+          "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_current_graph_v5",
+          "new": "release_unsigned_current_graph_v6",
+          "occurrences": 2
+        },
+        {
+          "old": "release-unsigned-current-v5",
+          "new": "release-unsigned-current-v6",
+          "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_v5",
+          "new": "release_unsigned_v6",
+          "occurrences": 2
+        },
+        {
+          "old": "V5",
+          "new": "V6",
+          "occurrences": 3
+        }
+      ],
+      "current_schema": "trnm.hia-current-profile.release-unsigned-current-v6.v42",
+      "release_v6_extension": {
+        "base_edit_count": 10,
+        "base_identity": {
+          "bytes": 24448,
+          "sha256": "06893733d9ee67ca4e64481848ac9a327e57081dcfa5d1b9613f2c22bcfcba1c"
+        },
+        "previous_path": "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py"
+      }
+    },
+    "generation-witness-owned-transport-current-v3": {
+      "retained_driver": "scripts/ci/run_generation_witness_owned_transport_current_v2.py",
+      "current_driver": "scripts/ci/run_generation_witness_owned_transport_current_v3.py",
+      "retained_identity": {
+        "bytes": 12684,
+        "sha256": "4189233ac06d0ac073a1e3ba76a3b0f4b2c25b3a7eeb70660f4cd607b57bfdaa"
+      },
+      "current_identity": {
+        "bytes": 12881,
+        "sha256": "0fe663a8df8812a3e32246eefb04a563750070623cc5bd8e1fb3b2deec9cc16c"
+      },
+      "edits": [
+        {
+          "old": "#!/usr/bin/env python3\n\"\"\"Execute the original V25 Witness domain under the separately admitted V7/V41 graph.\n\nThis new receipt namespace retains the complete original ordinary/Unix-error\nexecution and validators. It grants no M12/Node feature-matrix qualification.\n",
+          "new": "#!/usr/bin/env python3\n\"\"\"Execute the original V25 Witness domain under the separately admitted V8/V42 graph.\n\nThis new receipt namespace retains the complete original ordinary/Unix-error\nexecution and validators. It grants no M12/Node feature-matrix qualification.\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    if Path(python_entry.__file__).resolve(strict=True) != CI_ROOT / \"hia_exact_ci_python.py\":\n        raise RuntimeError(\"Canonical Python entry belongs to another producer\")\n    python_entry.reexec_canonical_python()\nimport hia_exact_ci_inputs_v41 as inputs\nimport hia_current_graph_compat_v41 as compat\nif Path(compat.__file__).resolve(strict=True) != CI_ROOT / 'hia_current_graph_compat_v41.py':\n    raise RuntimeError('Current graph pair reader belongs to another producer')\ninputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / \"hia_exact_ci_inputs_v41.py\",\n               \"Current input admission belongs to another producer\")\n\nSCHEMA = \"trnm.generation-witness-owned-transport-current-public-ci.v2\"\nINPUT_SCHEMA = \"trnm.hia-public-exact-ci-inputs.v7\"\nGRAPH_SCHEMA = \"trnm.generation-payment-producer-graph.v41\"\nRETAINED_DRIVER = \"scripts/ci/run_generation_witness_owned_transport_v25.py\"\nRETAINED_DRIVER_SHA256 = \"5e773afb766585376bdc6284f05c1194a3d5f640cc7d1ce056d360534dfd04db\"\nCI_FILES = (\n",
+          "new": "    if Path(python_entry.__file__).resolve(strict=True) != CI_ROOT / \"hia_exact_ci_python.py\":\n        raise RuntimeError(\"Canonical Python entry belongs to another producer\")\n    python_entry.reexec_canonical_python()\nimport hia_exact_ci_inputs_v42 as inputs\nimport hia_current_profile_v42 as current_profile\nimport hia_current_graph_compat_v42 as compat\nif Path(compat.__file__).resolve(strict=True) != CI_ROOT / 'hia_current_graph_compat_v42.py':\n    raise RuntimeError('Current graph pair reader belongs to another producer')\ninputs.require(Path(inputs.__file__).resolve(strict=True) == CI_ROOT / \"hia_exact_ci_inputs_v42.py\",\n               \"Current input admission belongs to another producer\")\n\nSCHEMA = \"trnm.generation-witness-owned-transport-current-public-ci.v3\"\nINPUT_SCHEMA = \"trnm.hia-public-exact-ci-inputs.v8\"\nGRAPH_SCHEMA = \"trnm.generation-settlement-producer-graph.v42\"\nRETAINED_DRIVER = \"scripts/ci/run_generation_witness_owned_transport_v25.py\"\nRETAINED_DRIVER_SHA256 = \"5e773afb766585376bdc6284f05c1194a3d5f640cc7d1ce056d360534dfd04db\"\nCI_FILES = (\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    'scripts/ci/test_hia_exact_ci_graph_v41.py',\n    'scripts/ci/test_hia_exact_ci_inputs_v41.py',\n)\n\n\ndef retained_driver():\n",
+          "new": "    'scripts/ci/test_hia_exact_ci_graph_v41.py',\n    'scripts/ci/test_hia_exact_ci_inputs_v41.py',\n)\nCI_FILES = tuple(dict.fromkeys((*CI_FILES,\n    *current_profile.source_files(\"generation-witness-owned-transport-current-v3\"))))\n\n\ndef retained_driver():\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    selected = compat.input_profile(prepared)\n    inputs.require(selected[\"input_schema\"] == INPUT_SCHEMA\n                   and prepared[\"producer_graph\"][\"schema\"] == GRAPH_SCHEMA,\n                   \"Current Witness V2 requires its exact V7/V41 source authority\")\n    compat.metadata_profile(prepared[\"producer_graph\"], prepared[\"producer_metadata\"])\n    return selected\n\n\ndef load_current_inputs(path, expected_head):\n    \"\"\"First validate the actual immutable source/graph, then select exact V7/V41.\"\"\"\n    reader = compat.load_reader(ROOT, expected_head)\n    prepared, env = reader.load_inputs(path, ROOT, expected_head)\n    require_current_profile(prepared)\n    return prepared, env\n\n",
+          "new": "    selected = compat.input_profile(prepared)\n    inputs.require(selected[\"input_schema\"] == INPUT_SCHEMA\n                   and prepared[\"producer_graph\"][\"schema\"] == GRAPH_SCHEMA,\n                   \"Current Witness V3 requires its exact V8/V42 source authority\")\n    compat.metadata_profile(prepared[\"producer_graph\"], prepared[\"producer_metadata\"])\n    return selected\n\n\ndef load_current_inputs(path, expected_head):\n    \"\"\"Validate the genuine V8/V42 reader and the complete current source relation.\"\"\"\n    prepared, env = current_profile.load_inputs(\n        \"generation-witness-owned-transport-current-v3\", path, ROOT, expected_head)\n    require_current_profile(prepared)\n    return prepared, env\n\n",
+          "occurrences": 1
+        }
+      ],
+      "current_schema": "trnm.generation-witness-owned-transport-current-public-ci.v3"
+    },
+    "worker-current-v12": {
+      "retained_driver": "scripts/ci/run_worker_current_graph_v11.py",
+      "current_driver": "scripts/ci/run_worker_current_graph_v12.py",
+      "current_schema": "trnm.worker-current-v42-public-ci.v12",
+      "retained_identity": {
+        "bytes": 7343,
+        "sha256": "ada369d785eeda25c0e27f5e6372ad7af1d986c4a2de78a137925c01e78df6d4"
+      },
+      "current_identity": {
+        "bytes": 7917,
+        "sha256": "cf492d0545d22c2976f2b59b81e7d65efd0affe32ef3e0abe0c9e1464e0432da"
+      },
+      "edits": [
+        {
+          "old": "#!/usr/bin/env python3\n\"\"\"Run every retained Worker suite under separately admitted V7/V41 inputs.\"\"\"\nfrom __future__ import annotations\n\nimport argparse\n",
+          "new": "#!/usr/bin/env python3\n\"\"\"Run every retained Worker suite under separately admitted V8/V42 inputs and closed V12 source intervals.\"\"\"\nfrom __future__ import annotations\n\nimport argparse\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        raise RuntimeError(\"Canonical Python entry belongs to another producer\")\n    python_entry.reexec_canonical_python()\n\nimport hia_exact_ci_inputs_v41 as inputs\nfrom hia.platform.worker_ingress_graph_v11 import contract as c\n\nSCHEMA = \"trnm.worker-current-v41-public-ci.v11\"\n\n\ndef load_inputs(path, expected_head):\n    reader = c.compat.load_reader(ROOT, expected_head)\n    prepared, env = reader.load_inputs(path, ROOT, expected_head)\n    c.require_current_inputs(prepared)\n    return prepared, env\n\n",
+          "new": "        raise RuntimeError(\"Canonical Python entry belongs to another producer\")\n    python_entry.reexec_canonical_python()\n\nimport hia_exact_ci_inputs_v42 as inputs\nimport hia_current_profile_v42 as current_profile\nfrom hia.platform.worker_ingress_current_graph_v12 import contract as c\n\nSCHEMA = \"trnm.worker-current-v42-public-ci.v12\"\n\n\ndef load_inputs(path, expected_head):\n    prepared, env = current_profile.load_inputs('worker-current-v12', path, ROOT, expected_head)\n    c.require_current_inputs(prepared)\n    return prepared, env\n\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    before = None\n    try:\n        inputs.require(c.ROOT == ROOT and Path(c.__file__).resolve(strict=True) ==\n                       ROOT / \"hia/platform/worker_ingress_graph_v11/contract.py\",\n                       \"Current Worker contract belongs to another source\")\n        prepared, env = load_inputs(input_receipt, expected_head)\n        result[\"current_inputs\"] = {\"schema\": prepared[\"schema\"],\n",
+          "new": "    before = None\n    try:\n        inputs.require(c.ROOT == ROOT and Path(c.__file__).resolve(strict=True) ==\n                       ROOT / \"hia/platform/worker_ingress_current_graph_v12/contract.py\",\n                       \"Current Worker contract belongs to another source\")\n        prepared, env = load_inputs(input_receipt, expected_head)\n        result[\"current_inputs\"] = {\"schema\": prepared[\"schema\"],\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        inputs.require(donor_before == donor_after, \"Original donor changed during its original controls\")\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate-current-v41\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_graph_v11.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head],\n            cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"schema\"] == c.SCHEMA\n                       and observed[\"status\"] == \"PASS\" and observed[\"full_worker_accepted\"] is True\n                       and observed[\"actual_reference\"][\"head\"] == expected_head\n                       and observed[\"all_actual_source_domains_unchanged\"] is True\n                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n                       and observed[\"hia_donor_commit\"] == c.DONOR,\n                       \"The genuine current V41 Worker source-pair gate did not pass\")\n        phases = {}\n        for role, wanted in ((\"reference\", (390, 5, 5)), (\"candidate\", (458, 5, 5))):\n            phase, counts = observed[\"actual_worker_phases\"][role], {}\n",
+          "new": "        inputs.require(donor_before == donor_after, \"Original donor changed during its original controls\")\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate-current-v41\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v12.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head],\n            cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"schema\"] == c.SCHEMA\n                       and observed[\"status\"] == \"PASS\" and observed[\"full_worker_accepted\"] is True\n                       and observed[\"comparison\"][\"current_v42_metadata_intervals_verified\"] is True\n                       and observed[\"actual_reference\"][\"head\"] == expected_head\n                       and observed[\"all_actual_source_domains_unchanged\"] is True\n                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n                       and observed[\"hia_donor_commit\"] == c.DONOR,\n                       \"The genuine current V42/V12 Worker source-pair gate did not pass\")\n        phases = {}\n        for role, wanted in ((\"reference\", (390, 5, 5)), (\"candidate\", (458, 5, 5))):\n            phase, counts = observed[\"actual_worker_phases\"][role], {}\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                               and execution[\"passed\"] == count and execution[\"failed\"] == 0\n                               and execution[\"complete_roster_executed\"] is True\n                               and execution[\"status\"] == \"PASS\" and execution[\"exit_code\"] == 0\n                               and not execution[\"timed_out\"]\n                               and suite[\"timeout_seconds\"] == c.DEADLINES[name],\n                               \"Actual complete execution or original deadline differs\")\n                counts[name] = {\"roster\": len(suite[\"roster\"]), \"passed\": execution[\"passed\"], \"failed\": execution[\"failed\"]}\n            inputs.require(phase[\"status\"] == phase[\"fmt\"][\"status\"] == phase[\"strict_clippy\"][\"status\"] == \"PASS\"\n                           and phase[\"current_worker_metadata\"][\"producer_graph\"][\"schema\"] == c.GRAPH_SCHEMA,\n                           \"Actual formatting, strict Clippy or V41 metadata gate failed\")\n            phases[role] = {\"counts\": counts, \"fmt\": phase[\"fmt\"], \"strict_clippy\": phase[\"strict_clippy\"],\n                            \"actual_context\": phase[\"actual_context\"],\n                            \"current_worker_metadata\": phase[\"current_worker_metadata\"]}\n        load_inputs(input_receipt, expected_head)\n        after = inputs.source_snapshot(ROOT, expected_head)\n        inputs.save(output / \"producer-after.json\", after)\n",
+          "new": "                               and execution[\"passed\"] == count and execution[\"failed\"] == 0\n                               and execution[\"complete_roster_executed\"] is True\n                               and execution[\"status\"] == \"PASS\" and execution[\"exit_code\"] == 0\n                               and execution[\"timed_out\"] is False\n                               and suite[\"timeout_seconds\"] == c.DEADLINES[name],\n                               \"Actual complete execution or original deadline differs\")\n                counts[name] = {\"roster\": len(suite[\"roster\"]), \"passed\": execution[\"passed\"], \"failed\": execution[\"failed\"]}\n            inputs.require(phase[\"status\"] == phase[\"fmt\"][\"status\"] == phase[\"strict_clippy\"][\"status\"] == \"PASS\"\n                           and phase[\"current_v42_metadata\"][\"current_producer_graph\"][\"schema\"] == c.GRAPH_SCHEMA\n                           and phase[\"current_v42_metadata\"][\"schema\"] == c.cargo_graph.SCHEMA\n                           and phase[\"current_v42_metadata\"][\"through_end_verified\"] is True\n                           and phase[\"current_v42_metadata\"][\"role\"] == role\n                           and phase[\"current_v42_metadata\"][\"candidate_metadata_relabelled_as_default\"] is False,\n                           \"Actual formatting, strict Clippy or V42/V12 metadata gate failed\")\n            phases[role] = {\"counts\": counts, \"fmt\": phase[\"fmt\"], \"strict_clippy\": phase[\"strict_clippy\"],\n                            \"actual_context\": phase[\"actual_context\"],\n                            \"current_v42_metadata\": phase[\"current_v42_metadata\"]}\n        load_inputs(input_receipt, expected_head)\n        after = inputs.source_snapshot(ROOT, expected_head)\n        inputs.save(output / \"producer-after.json\", after)\n",
+          "occurrences": 1
+        }
+      ]
+    }
+  },
+  "controls": {
+    "scripts/ci/test_hia_original_observer_inputs_current_v42.py": {
+      "retained_driver": "scripts/ci/test_hia_original_observer_inputs_v33.py",
+      "current_driver": "scripts/ci/test_hia_original_observer_inputs_current_v42.py",
+      "retained_identity": {
+        "bytes": 17397,
+        "sha256": "27a6aafdaa189ff50ed4883ba95abaf9c0c7397efdc28bcdde53ec7bab5c7d5f"
+      },
+      "current_identity": {
+        "bytes": 17493,
+        "sha256": "034d193993f88d3b30303b1a1df90c213e2481bd4f760466f18a280487056df0"
+      },
+      "edits": [
+        {
+          "old": "(adapter.ROOT / \".github/workflows\" / workflow).read_text()",
+          "new": "(adapter.ROOT / \".github/workflow-history/exact-source-v1\" / workflow).read_text()",
+          "occurrences": 1
+        },
+        {
+          "old": "\"\"\"Data controls for the standalone Cargo observer's actual compilation root.\n\nThese controls use a temporary real Git repository and dep-info files. They do\nnot execute a Rust observer or qualify native business behavior.\n\"\"\"",
+          "new": "'Current-route source controls with explicit retained historical workflow scope.\\n\\nNative input/refusal controls are unchanged. Only the archived original\\nworkflow read uses the versioned historical path; current adapter and\\nworkflow obligations are independently checked by V42 source controls.'",
+          "occurrences": 1
+        }
+      ],
+      "historical_workflow_checks_qualify_current": false
+    },
+    "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py": {
+      "retained_driver": "scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py",
+      "current_driver": "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py",
+      "retained_identity": {
+        "bytes": 16305,
+        "sha256": "b6b4094c40d2985c5807ddf965fbb44e0b19ab0786a459951342e4c3eab76eee"
+      },
+      "current_identity": {
+        "bytes": 16422,
+        "sha256": "d0c27a5843107681a06c5bda7619c68f1bbd634b91a7df61ab716431d000aa7e"
+      },
+      "edits": [
+        {
+          "old": "(ROOT / WORKFLOW).read_text(encoding='utf-8')",
+          "new": "(ROOT / \".github/workflow-history/exact-source-v1\" / Path(WORKFLOW).name).read_text(encoding='utf-8')",
+          "occurrences": 1
+        },
+        {
+          "old": "\"\"\"Ordinary source-relation controls for the independent current V30 entry.\n\nThese controls execute no native image, Cargo process, altered native scenario\nor old input reader. Complete native acceptance remains the retained V30 gate.\n\"\"\"",
+          "new": "'Current-route source controls with explicit retained historical workflow scope.\\n\\nNative input/refusal controls are unchanged. Only the archived original\\nworkflow read uses the versioned historical path; current adapter and\\nworkflow obligations are independently checked by V42 source controls.'",
+          "occurrences": 1
+        }
+      ],
+      "historical_workflow_checks_qualify_current": false
+    },
+    "scripts/ci/test_generation_witness_owned_transport_current_v3.py": {
+      "retained_driver": "scripts/ci/test_generation_witness_owned_transport_current_v2.py",
+      "current_driver": "scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+      "retained_identity": {
+        "bytes": 6941,
+        "sha256": "79e83f33eb14bf8bb424ef9620d6a9617ea27486c1fe137c26833b997abb5fa3"
+      },
+      "current_identity": {
+        "bytes": 16884,
+        "sha256": "b7bdbebdd28f1089dcad69ca49dd07e88b3b1d163a65216727d3f9c910bd05e3"
+      },
+      "edits": [
+        {
+          "old": "import ast\nimport copy\nimport hashlib\nfrom pathlib import Path\nimport sys\nimport unittest\n\nCI = Path(__file__).resolve().parent\nsys.path.insert(0, str(CI))\nimport run_generation_witness_owned_transport_current_v2 as current\n\n\ndef metadata_fixture(graph_schema=current.GRAPH_SCHEMA):\n",
+          "new": "import ast\nimport copy\nimport hashlib\nimport json\nfrom pathlib import Path\nimport sys\nimport unittest\n\nCI = Path(__file__).resolve().parent\nsys.path.insert(0, str(CI))\nimport run_generation_witness_owned_transport_current_v3 as current\n\nHISTORICAL_HEAD = \"b84fd5dd5900bd563c07e77cd8cc80a9c752bd04\"\nHISTORICAL_WORKFLOW = \".github/workflows/generation-witness-owned-transport-current-v2.yml\"\n\n\ndef metadata_fixture(graph_schema=current.GRAPH_SCHEMA):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\n\nclass CurrentInputNamespace(unittest.TestCase):\n    def test_exact_v7_v41_namespace_pair_is_selected(self):\n        selected = current.require_current_profile(metadata_fixture())\n        self.assertEqual(selected[\"input_schema\"], \"trnm.hia-public-exact-ci-inputs.v7\")\n        self.assertEqual(selected[\"authority\"], \"scripts/ci/hia_exact_ci_graph_v41.py\")\n        self.assertEqual(current.SCHEMA, \"trnm.generation-witness-owned-transport-current-public-ci.v2\")\n\n    def test_each_valid_historical_pair_stays_outside_the_new_route(self):\n        for graph in current.compat.PROFILES:\n            if graph != current.GRAPH_SCHEMA:\n                with self.subTest(graph=graph), self.assertRaisesRegex(ValueError, \"exact V7/V41\"):\n                    current.require_current_profile(metadata_fixture(graph))\n\n    def test_relabelled_input_or_metadata_does_not_become_current(self):\n",
+          "new": "\n\nclass CurrentInputNamespace(unittest.TestCase):\n    def test_exact_v8_v42_namespace_pair_is_selected(self):\n        selected = current.require_current_profile(metadata_fixture())\n        self.assertEqual(selected[\"input_schema\"], \"trnm.hia-public-exact-ci-inputs.v8\")\n        self.assertEqual(selected[\"authority\"], \"scripts/ci/hia_exact_ci_graph_v42.py\")\n        self.assertEqual(current.SCHEMA, \"trnm.generation-witness-owned-transport-current-public-ci.v3\")\n\n    def test_each_valid_historical_pair_stays_outside_the_new_route(self):\n        for graph in current.compat.PROFILES:\n            if graph != current.GRAPH_SCHEMA:\n                with self.subTest(graph=graph), self.assertRaisesRegex(ValueError, \"exact V8/V42\"):\n                    current.require_current_profile(metadata_fixture(graph))\n\n    def test_relabelled_input_or_metadata_does_not_become_current(self):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "\n    def test_new_admission_sources_and_original_lineage_are_in_the_execution_roster(self):\n        required = {\n            \"scripts/ci/run_generation_witness_owned_transport_current_v2.py\",\n            \"scripts/ci/test_generation_witness_owned_transport_current_v2.py\",\n            \"scripts/ci/hia_exact_ci_inputs_v41.py\", \"scripts/ci/hia_current_graph_compat_v41.py\",\n            \"scripts/ci/hia_exact_ci_graph_v41.py\", current.RETAINED_DRIVER,\n            \"scripts/ci/run_generation_witness_request_v16.py\",\n            \".github/workflows/generation-witness-owned-transport-current-v2.yml\",\n        }\n        self.assertTrue(required <= set(current.CI_FILES))\n        self.assertEqual(len(current.CI_FILES), len(set(current.CI_FILES)))\n",
+          "new": "\n    def test_new_admission_sources_and_original_lineage_are_in_the_execution_roster(self):\n        required = {\n            \"scripts/ci/run_generation_witness_owned_transport_current_v3.py\",\n            \"scripts/ci/test_generation_witness_owned_transport_current_v3.py\",\n            \"scripts/ci/hia_exact_ci_inputs_v42.py\", \"scripts/ci/hia_current_graph_compat_v42.py\",\n            \"scripts/ci/hia_exact_ci_graph_v42.py\", current.RETAINED_DRIVER,\n            \"scripts/ci/run_generation_witness_request_v16.py\",\n            \".github/workflows/hia-current-profiles-v42.yml\",\n        }\n        self.assertTrue(required <= set(current.CI_FILES))\n        self.assertEqual(len(current.CI_FILES), len(set(current.CI_FILES)))\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                self.assertTrue((current.ROOT / name).is_file())\n\n    def test_new_workflow_preserves_original_source_and_runs_the_new_namespace(self):\n        path = current.ROOT / \".github/workflows/generation-witness-owned-transport-current-v2.yml\"\n        source = path.read_text()\n        for required in (\n            \"44741f8fbd3315f1a2abdc567d715149cbdac898\",\n            \"590c080d68b458b7cfc574ed368bb7bfc271a63c\",\n            \"f33d8da316de8fdf27b504371f1a5310997ff548\",\n            \"scripts/ci/hia_exact_ci_inputs_v41.py prepare\",\n            \"scripts/ci/run_generation_witness_owned_transport_current_v2.py\",\n            \"scripts/ci/test_generation_witness_owned_transport_current_v2.py -v\",\n            '--expected-head \"$EXPECTED_HEAD\"', '--original-root \"$GITHUB_WORKSPACE/witness-original\"',\n            \"if: always()\", \"if-no-files-found: error\",\n        ):\n",
+          "new": "                self.assertTrue((current.ROOT / name).is_file())\n\n    def test_new_workflow_preserves_original_source_and_runs_the_new_namespace(self):\n        path = current.ROOT / \".github/workflows/hia-current-profiles-v42.yml\"\n        import hia_workflow_source_scope_v42 as historical\n        source = historical.jobs(path.read_bytes())[1][\"current-owned-typed-witness-v2\"]\n        for required in (\n            \"44741f8fbd3315f1a2abdc567d715149cbdac898\",\n            \"590c080d68b458b7cfc574ed368bb7bfc271a63c\",\n            \"f33d8da316de8fdf27b504371f1a5310997ff548\",\n            \"scripts/ci/hia_exact_ci_inputs_v42.py prepare\",\n            \"scripts/ci/run_generation_witness_owned_transport_current_v3.py\",\n            \"scripts/ci/test_generation_witness_owned_transport_current_v3.py -v\",\n            '--expected-head \"$EXPECTED_HEAD\"', '--original-root \"$GITHUB_WORKSPACE/witness-original\"',\n            \"if: always()\", \"if-no-files-found: error\",\n        ):\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        self.assertNotIn(\"scripts/ci/run_generation_witness_owned_transport_current_v1.py \\\\\", source)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+          "new": "        self.assertNotIn(\"scripts/ci/run_generation_witness_owned_transport_current_v1.py \\\\\", source)\n\n\nclass CompleteHistoricalAndCurrentScope(unittest.TestCase):\n    def test_b84_workflow_driver_and_tests_keep_their_genuine_original_bytes(self):\n        import hia_workflow_source_scope_v42 as historical\n        archive = current.ROOT / (historical.ARCHIVE_ROOT + Path(HISTORICAL_WORKFLOW).name)\n        raw = historical.git(current.ROOT, \"show\", HISTORICAL_HEAD + \":\" + HISTORICAL_WORKFLOW)\n        self.assertEqual(archive.read_bytes(), raw)\n        self.assertEqual(historical.blob(raw), \"9d160bae552a27388fe30b8fb1f27f96b1a58ed8\")\n        self.assertEqual(hashlib.sha256(raw).hexdigest(),\n                         \"bd28846608ec6fc18939b7c14fa2b40441126919768aa6a9ec4749dafc390ef5\")\n        for name in (\"scripts/ci/run_generation_witness_owned_transport_current_v2.py\",\n                     \"scripts/ci/test_generation_witness_owned_transport_current_v2.py\"):\n            with self.subTest(name=name):\n                self.assertEqual((current.ROOT / name).read_bytes(),\n                                 historical.git(current.ROOT, \"show\", HISTORICAL_HEAD + \":\" + name))\n\n    def test_actual_b84_documents_belong_to_v41_and_current_documents_require_v42(self):\n        import hia_exact_ci_graph_v41 as previous\n        import hia_exact_ci_graph_v42 as graph\n        import hia_workflow_source_scope_v42 as historical\n        def git_document(head, name):\n            return historical.git(current.ROOT, \"show\", head + \":\" + name)\n        baseline = {name: git_document(graph.BASE_COMMIT, name) for name in (graph.WORKSPACE, graph.LOCK)}\n        members = graph.parsed(baseline[graph.WORKSPACE])[\"workspace\"][\"members\"]\n        for member in members:\n            name = \"trillionnium/\" + member + \"/Cargo.toml\"\n            baseline[name] = git_document(graph.BASE_COMMIT, name)\n        old = {name: git_document(HISTORICAL_HEAD, name) for name in baseline}\n        actual = {name: (current.ROOT / name).read_bytes() for name in baseline}\n        self.assertEqual(previous.validate_documents(baseline, old)[\"schema\"], previous.SCHEMA)\n        self.assertEqual(graph.validate_documents(baseline, actual)[\"schema\"], current.GRAPH_SCHEMA)\n        with self.assertRaisesRegex(ValueError, \"change extends beyond the reviewed feature\"):\n            previous.validate_documents(baseline, actual)\n        with self.assertRaisesRegex(ValueError, \"change extends beyond the reviewed feature\"):\n            graph.validate_documents(baseline, old)\n\n    def test_new_scope_is_additive_to_all_twenty_six_prior_rows_and_native_jobs(self):\n        import hia_current_workflow_v42 as routing\n        import hia_workflow_source_scope_v42 as historical\n        catalog = routing.reviewed_catalog(current.ROOT)\n        def digest(value):\n            return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()\n        self.assertEqual(len(catalog[\"workflows\"]), 27)\n        self.assertEqual(digest(catalog[\"workflows\"][:26]),\n                         \"a1a6a4fedecd85b0b54cff53f15c3cc1efa2320215837965be18f932a7f5eb76\")\n        jobs = historical.jobs((current.ROOT / routing.WORKFLOW).read_bytes())[1]\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()\n                    if name not in (routing.SOURCE_JOB, \"current-owned-typed-witness-v2\")]\n        self.assertEqual(len(retained), 24)\n        self.assertEqual(digest(retained), \"664b692d172ae6f1a9586478aff68f5491d6782c5f933d3b8382d11f80358e2e\")\n        row = catalog[\"workflows\"][-1]\n        self.assertEqual(row[\"historical_head\"], HISTORICAL_HEAD)\n        self.assertEqual(row[\"current_profiles\"], [\"generation-witness-owned-transport-current-v3\"])\n        self.assertIn(\"    needs: \" + routing.SOURCE_JOB + \"\\n\", jobs[\"current-owned-typed-witness-v2\"])\n\n    def test_historical_wrapper_uses_fixed_b84_while_current_job_uses_actual_v8_inputs(self):\n        import hia_current_workflow_v42 as routing\n        import hia_workflow_source_scope_v42 as historical\n        header, old = historical.jobs((current.ROOT / HISTORICAL_WORKFLOW).read_bytes())\n        self.assertIn(\"on:\\n  workflow_dispatch:\\n\", header)\n        self.assertNotIn(\"  push:\", header)\n        self.assertEqual(set(old), {\"historical-current-owned-typed-witness-v2\"})\n        self.assertIn(\"      EXPECTED_HEAD: \" + HISTORICAL_HEAD + \"\\n\", next(iter(old.values())))\n        current_job = historical.jobs((current.ROOT / routing.WORKFLOW).read_bytes())[1][\"current-owned-typed-witness-v2\"]\n        self.assertIn(\"      EXPECTED_HEAD: ${{ github.sha }}\\n\", current_job)\n        for operation in (\"prepare\", \"archive\"):\n            self.assertIn(\"scripts/ci/hia_exact_ci_inputs_v42.py \" + operation, current_job)\n        self.assertNotIn(\"hia_exact_ci_inputs_v41.py\", current_job)\n        self.assertEqual(current_job.count(\"--phase before\"), 1)\n        self.assertEqual(current_job.count(\"--phase after\"), 1)\n\n    def test_actual_current_loader_binds_source_relation_before_accepting_namespace(self):\n        node = next(node for node in ast.parse(Path(current.__file__).read_bytes()).body\n                    if isinstance(node, ast.FunctionDef) and node.name == \"load_current_inputs\")\n        calls = [node for node in ast.walk(node) if isinstance(node, ast.Call)]\n        reader = [node for node in calls if ast.unparse(node.func) == \"current_profile.load_inputs\"]\n        admission = [node for node in calls if ast.unparse(node.func) == \"require_current_profile\"]\n        self.assertEqual(len(reader), 1)\n        self.assertEqual(len(admission), 1)\n        self.assertLess(reader[0].lineno, admission[0].lineno)\n        self.assertEqual([ast.unparse(arg) for arg in reader[0].args],\n                         [\"'generation-witness-owned-transport-current-v3'\", \"path\", \"ROOT\", \"expected_head\"])\n\n    def test_witness_scope_cannot_select_current_tree_or_drop_its_complete_current_profile(self):\n        from unittest.mock import patch\n        import hia_current_profile_v42 as source\n        import hia_current_workflow_v42 as routing\n        original = routing.reviewed_catalog(current.ROOT)\n        variations = []\n        for key, value in ((\"historical_head\", \"416a308ee2f3af9fec801149482d5cf94b29522c\"),\n                           (\"current_profiles\", [\"generation-witness-owned-transport-v25\"]),\n                           (\"historical_blob\", \"0\" * 40)):\n            changed = copy.deepcopy(original)\n            changed[\"workflows\"][-1][key] = value\n            variations.append(changed)\n        changed = copy.deepcopy(original)\n        changed[\"workflows\"].pop()\n        variations.append(changed)\n        for value in (False, 1, \"true\", None):\n            changed = copy.deepcopy(original)\n            changed[\"profiles\"][routing.WITNESS_V3_PROFILE][\"require_original_native_profile_and_commands\"] = value\n            variations.append(changed)\n        regular = source.regular\n        for index, changed in enumerate(variations):\n            def read(root, name):\n                raw, mode = regular(root, name)\n                return (json.dumps(changed).encode(), mode) if name == source.CATALOG else (raw, mode)\n            with self.subTest(variation=index), patch.object(source, \"regular\", side_effect=read), self.assertRaises(ValueError):\n                routing.reviewed_catalog(current.ROOT)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+          "occurrences": 1
+        },
+        {
+          "old": "        catalog = routing.reviewed_catalog(current.ROOT)\n        def digest(value):\n            return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()\n        self.assertEqual(len(catalog[\"workflows\"]), 27)\n        self.assertEqual(digest(catalog[\"workflows\"][:26]),\n                         \"a1a6a4fedecd85b0b54cff53f15c3cc1efa2320215837965be18f932a7f5eb76\")\n        jobs = historical.jobs((current.ROOT / routing.WORKFLOW).read_bytes())[1]\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()\n                    if name not in (routing.SOURCE_JOB, \"current-owned-typed-witness-v2\")]\n        self.assertEqual(len(retained), 24)\n        self.assertEqual(digest(retained), \"664b692d172ae6f1a9586478aff68f5491d6782c5f933d3b8382d11f80358e2e\")\n        row = catalog[\"workflows\"][-1]\n        self.assertEqual(row[\"historical_head\"], HISTORICAL_HEAD)\n        self.assertEqual(row[\"current_profiles\"], [\"generation-witness-owned-transport-current-v3\"])\n        self.assertIn(\"    needs: \" + routing.SOURCE_JOB + \"\\n\", jobs[\"current-owned-typed-witness-v2\"])\n",
+          "new": "        catalog = routing.reviewed_catalog(current.ROOT)\n        def digest(value):\n            return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()\n        self.assertEqual(len(catalog[\"workflows\"]), 28)\n        self.assertEqual(digest(catalog[\"workflows\"][:26]),\n                         \"a1a6a4fedecd85b0b54cff53f15c3cc1efa2320215837965be18f932a7f5eb76\")\n        jobs = historical.jobs((current.ROOT / routing.WORKFLOW).read_bytes())[1]\n        # V12 retains the exact earlier current Worker driver separately. Its\n        # sole reviewed workflow adaptation is that new driver's explicit path.\n        worker_name = \"complete-worker-current-graph-v10\"\n        selected_driver = \"scripts/ci/run_current_profile_v42_worker_current_v12.py\"\n        previous_driver = \"scripts/ci/run_current_profile_v42_worker_current_v42.py\"\n        self.assertEqual(jobs[worker_name].count(selected_driver), 1)\n        jobs[worker_name] = jobs[worker_name].replace(selected_driver, previous_driver, 1)\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()\n                    if name not in (routing.SOURCE_JOB, \"current-owned-typed-witness-v2\",\n                                    \"complete-worker-current-v41\")]\n        self.assertEqual(len(retained), 24)\n        self.assertEqual(digest(retained), \"664b692d172ae6f1a9586478aff68f5491d6782c5f933d3b8382d11f80358e2e\")\n        row = next(row for row in catalog[\"workflows\"] if row[\"path\"] == HISTORICAL_WORKFLOW)\n        self.assertEqual(row[\"historical_head\"], HISTORICAL_HEAD)\n        self.assertEqual(row[\"current_profiles\"], [\"generation-witness-owned-transport-current-v3\"])\n        self.assertIn(\"    needs: \" + routing.SOURCE_JOB + \"\\n\", jobs[\"current-owned-typed-witness-v2\"])\n",
+          "occurrences": 1
+        },
+        {
+          "old": "                           (\"current_profiles\", [\"generation-witness-owned-transport-v25\"]),\n                           (\"historical_blob\", \"0\" * 40)):\n            changed = copy.deepcopy(original)\n            changed[\"workflows\"][-1][key] = value\n            variations.append(changed)\n        changed = copy.deepcopy(original)\n        changed[\"workflows\"].pop()\n        variations.append(changed)\n        for value in (False, 1, \"true\", None):\n            changed = copy.deepcopy(original)\n",
+          "new": "                           (\"current_profiles\", [\"generation-witness-owned-transport-v25\"]),\n                           (\"historical_blob\", \"0\" * 40)):\n            changed = copy.deepcopy(original)\n            next(row for row in changed[\"workflows\"] if row[\"path\"] == HISTORICAL_WORKFLOW)[key] = value\n            variations.append(changed)\n        changed = copy.deepcopy(original)\n        changed[\"workflows\"] = [row for row in changed[\"workflows\"] if row[\"path\"] != HISTORICAL_WORKFLOW]\n        variations.append(changed)\n        for value in (False, 1, \"true\", None):\n            changed = copy.deepcopy(original)\n",
+          "occurrences": 1
+        },
+        {
+          "old": "self.assertEqual(len(catalog[\"workflows\"]), 28)",
+          "new": "self.assertEqual(len(catalog[\"workflows\"]), 29)",
+          "occurrences": 1
+        },
+        {
+          "old": "        self.assertEqual(digest(catalog[\"workflows\"][:26]),",
+          "new": "        prior_rows = copy.deepcopy(catalog[\"workflows\"][:26])\n        for row in prior_rows:\n            row[\"current_profiles\"] = [name.replace(\"release-unsigned-current-v6\", \"release-unsigned-current-v5\")\n                                       for name in row[\"current_profiles\"]]\n        self.assertEqual(digest(prior_rows),",
+          "occurrences": 1
+        },
+        {
+          "old": "        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "new": "        # The explicit V6 namespace move keeps the two earlier Release jobs\n        # identical after reversing only their driver/control entry names.\n        for name in (\"current-release-unsigned-current-graph-v4\", \"complete-release-unsigned-v2\"):\n            jobs[name] = jobs[name].replace(\"release_unsigned_current_v6.py\", \"release_unsigned_current_v5.py\")\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "occurrences": 1
+        },
+        {
+          "old": "                                    \"complete-worker-current-v41\")]",
+          "new": "                                    \"complete-worker-current-v41\", \"current-release-unsigned-current-graph-v5\")]",
+          "occurrences": 1
+        },
+        {
+          "old": "        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "new": "        # Both new V45 adapters keep the complete prior current V44 source.\n        # Reverse only their explicitly selected script paths for this digest.\n        for name in (\"native-generation-checked-bulk-v37\", \"native-generation-verify-v39\"):\n            self.assertEqual(jobs[name].count(\"scripts/ci/run_current_profile_v45_\"), 1)\n            jobs[name] = jobs[name].replace(\"scripts/ci/run_current_profile_v45_\", \"scripts/ci/run_current_profile_v42_\", 1)\n        retained = [(name, hashlib.sha256(body.encode()).hexdigest()) for name, body in jobs.items()",
+          "occurrences": 1
+        },
+        {
+          "old": "        # Both new V45 adapters keep the complete prior current V44 source.\n        # Reverse only their explicitly selected script paths for this digest.\n",
+          "new": "        # V48 adds the current G47 source domain while retaining the full V45\n        # adapters. Reverse exactly one new route before the original reversal.\n        for name in (\"native-generation-checked-bulk-v37\", \"native-generation-verify-v39\"):\n            self.assertEqual(jobs[name].count(\"scripts/ci/run_current_profile_v48_\"), 1)\n            jobs[name] = jobs[name].replace(\"scripts/ci/run_current_profile_v48_\", \"scripts/ci/run_current_profile_v45_\", 1)\n        # Both new V45 adapters keep the complete prior current V44 source.\n        # Reverse only their explicitly selected script paths for this digest.\n",
+          "occurrences": 1
+        }
+      ],
+      "historical_workflow_checks_qualify_current": false
+    }
+  },
+  "components": {
+    "hia/platform/release_unsigned_current_graph_v6/contract.py": {
+      "retained_driver": "hia/platform/release_unsigned_current_graph_v4/contract.py",
+      "current_driver": "hia/platform/release_unsigned_current_graph_v6/contract.py",
+      "retained_identity": {
+        "bytes": 10681,
+        "sha256": "3ecd5a17da417163e20e287cf8110e5221a568cf2141efa26b3817ac9a161bc6"
+      },
+      "current_identity": {
+        "bytes": 14070,
+        "sha256": "5c59b6d21efeb469ffaa20251336d00b0dc942f811ee5644604c2c28e119fb62"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Independent current V33/V37 Cargo admission with unchanged unsigned Release source domains.\n\nThe retained V1/V2/V3 guards remain at their original paths.  This namespace\nadmits the current graph explicitly; it never asks an old 28-package guard to\naccept a new producer or changes any original module's globals.\n\"\"\"",
+          "new": "'Independent current V42 admission with unchanged unsigned Release native obligations.\\n\\nV1 through V4 sources and namespaces remain frozen. This contract binds the\\nactual inputs.v8/graph.v42 pair and captures the complete new source interval.\\nNo historical qualification or projected graph can label current execution.'",
+          "occurrences": 1
+        },
+        {
+          "old": "from scripts.ci import hia_current_graph_compat_v37 as compat",
+          "new": "from scripts.ci import hia_current_graph_compat_v42 as compat\nfrom scripts.ci import hia_current_profile_v42 as current_profile",
+          "occurrences": 1
+        },
+        {
+          "old": "NEW_PLATFORM = \"hia/platform/release_unsigned_current_graph_v4\"",
+          "new": "NEW_PLATFORM = \"hia/platform/release_unsigned_current_graph_v5\"",
+          "occurrences": 1
+        },
+        {
+          "old": "SCHEMA = \"trnm.release-unsigned-current-graph-domains.v4\"",
+          "new": "SCHEMA = \"trnm.release-unsigned-current-graph-domains.v5\"",
+          "occurrences": 1
+        },
+        {
+          "old": "INPUT_SCHEMA = \"trnm.hia-public-exact-ci-inputs.v3\"",
+          "new": "INPUT_SCHEMA = \"trnm.hia-public-exact-ci-inputs.v8\"",
+          "occurrences": 1
+        },
+        {
+          "old": "GRAPH_SCHEMA = \"trnm.generation-local-mutation-producer-graph.v33\"",
+          "new": "GRAPH_SCHEMA = \"trnm.generation-settlement-producer-graph.v42\"",
+          "occurrences": 1
+        },
+        {
+          "old": "CURRENT_INPUTS = \"scripts/ci/hia_exact_ci_inputs_v32.py\"",
+          "new": "CURRENT_INPUTS = \"scripts/ci/hia_exact_ci_inputs_v42.py\"",
+          "occurrences": 1
+        },
+        {
+          "old": "{\n    \"bytes\": 26642, \"sha256\": \"5efc111509741359da45d7cac5b1f767e8f55863e49d8f62f8bf157c6957fe97\"}",
+          "new": "{'bytes': 27909, 'sha256': 'ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415'}",
+          "occurrences": 1
+        },
+        {
+          "old": "RETAINED_V3 = {\n    \"hia/platform/release_unsigned_full_v3/contract.py\": {\n        \"bytes\": 5166, \"sha256\": \"530aba7902112d1d2ce8e541246de761008895580dff19b3411985a3df27f1d0\"},\n    \"hia/platform/release_unsigned_full_v3/current.py\": {\n        \"bytes\": 18778, \"sha256\": \"0d866cef2171d7021ec0e6f80e3b49c5b6b1ec14d416e80a816716f12007621d\"},\n    \"scripts/ci/hia_release_unsigned_full_v3.py\": {\n        \"bytes\": 20982, \"sha256\": \"ff855f8a9039e85364228e63bb4ba7888e508143df9aac03070caa5047c20f62\"},\n}",
+          "new": "RETAINED_V3 = {\n    \"hia/platform/release_unsigned_full_v3/contract.py\": {\n        \"bytes\": 5166, \"sha256\": \"530aba7902112d1d2ce8e541246de761008895580dff19b3411985a3df27f1d0\"},\n    \"hia/platform/release_unsigned_full_v3/current.py\": {\n        \"bytes\": 18778, \"sha256\": \"0d866cef2171d7021ec0e6f80e3b49c5b6b1ec14d416e80a816716f12007621d\"},\n    \"scripts/ci/hia_release_unsigned_full_v3.py\": {\n        \"bytes\": 20982, \"sha256\": \"ff855f8a9039e85364228e63bb4ba7888e508143df9aac03070caa5047c20f62\"},\n}\nRETAINED_V4 = {'hia/platform/release_unsigned_current_graph_v4/__init__.py': {'bytes': 80, 'sha256': '12b5b43d2ada8c982615136a9aac79a8af6cfa36d0d411347bbf95a87da25bee'}, 'hia/platform/release_unsigned_current_graph_v4/contract.py': {'bytes': 10681, 'sha256': '3ecd5a17da417163e20e287cf8110e5221a568cf2141efa26b3817ac9a161bc6'}, 'hia/platform/release_unsigned_current_graph_v4/current.py': {'bytes': 19212, 'sha256': '1307442c4dbee4bd7751ecdf4641fe3ec7143b472a883ad83d99e1d5bae44c2a'}, 'hia/platform/release_unsigned_current_graph_v4/README.md': {'bytes': 5317, 'sha256': 'd70cd1a949b8915a21ab269e954f9b54bcca5a8bab2e85ae54834b3c0c455e1c'}, 'scripts/ci/hia_release_unsigned_full_v4.py': {'bytes': 24441, 'sha256': '40ddc340b1e70a50f9a9047b56cb472b348317dbfa6a6e4d9a3c2dffedbb37be'}, 'scripts/ci/test_hia_release_unsigned_full_v4.py': {'bytes': 18646, 'sha256': '40e81115b8980c54c38760b017e0595c9746359aa0fca413064beafe02ee7d07'}}",
+          "occurrences": 1
+        },
+        {
+          "old": "OWN_FILES = (\n    NEW_PLATFORM + \"/__init__.py\", NEW_PLATFORM + \"/contract.py\",\n    NEW_PLATFORM + \"/current.py\", NEW_PLATFORM + \"/README.md\",\n    \"scripts/ci/hia_release_unsigned_full_v4.py\",\n    \"scripts/ci/test_hia_release_unsigned_full_v4.py\",\n    \".github/workflows/release-unsigned-source-pair-v3.yml\",\n    CURRENT_INPUTS, \"scripts/ci/hia_exact_ci_python.py\", \"scripts/ci/test_hia_exact_ci_python.py\",\n    \"scripts/ci/hia_exact_ci_graph_v32.py\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\", \"scripts/ci/test_hia_exact_ci_graph_v33.py\",\n    'scripts/ci/hia_current_graph_compat_v37.py',\n    'scripts/ci/test_hia_current_graph_compat_v37.py',\n    'scripts/ci/hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_inputs_v37.py',\n)",
+          "new": "OWN_FILES = (\n    NEW_PLATFORM + \"/__init__.py\", NEW_PLATFORM + \"/contract.py\",\n    NEW_PLATFORM + \"/current.py\", NEW_PLATFORM + \"/README.md\",\n    \"scripts/ci/hia_release_unsigned_full_v4.py\",\n    \"scripts/ci/test_hia_release_unsigned_full_v4.py\",\n    \".github/workflows/release-unsigned-source-pair-v3.yml\",\n    CURRENT_INPUTS, \"scripts/ci/hia_exact_ci_python.py\", \"scripts/ci/test_hia_exact_ci_python.py\",\n    \"scripts/ci/hia_exact_ci_graph_v32.py\",\n    \"scripts/ci/hia_exact_ci_graph_v33.py\", \"scripts/ci/test_hia_exact_ci_graph_v33.py\",\n    'scripts/ci/hia_current_graph_compat_v37.py',\n    'scripts/ci/test_hia_current_graph_compat_v37.py',\n    'scripts/ci/hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_graph_v37.py',\n    'scripts/ci/test_hia_exact_ci_inputs_v37.py',\n)\nOWN_FILES = (*OWN_FILES, *RETAINED_V4,\n    \"scripts/ci/hia_current_profile_v42.py\", \"scripts/ci/hia_current_profiles_v42.json\",\n    \"scripts/ci/hia_current_profile_adapters_v42.json\",\n    \"scripts/ci/hia_current_graph_compat_v42.py\",\n    \"scripts/ci/hia_exact_ci_graph_v42.py\", \"scripts/ci/test_hia_exact_ci_graph_v42.py\",\n    \"scripts/ci/test_hia_release_unsigned_current_v5.py\",\n    \".github/workflows/hia-current-profiles-v42.yml\",\n    \"scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py\")",
+          "occurrences": 1
+        },
+        {
+          "old": "for name, expected in RETAINED_V3.items():",
+          "new": "for name, expected in {**RETAINED_V3, **RETAINED_V4}.items():",
+          "occurrences": 1
+        },
+        {
+          "old": "\"retained_v3_sources\": sources,",
+          "new": "\"retained_v3_v4_sources\": sources,",
+          "occurrences": 1
+        },
+        {
+          "old": "/ \"scripts/ci/hia_current_graph_compat_v37.py\",",
+          "new": "/ \"scripts/ci/hia_current_graph_compat_v42.py\",",
+          "occurrences": 1
+        },
+        {
+          "old": "CURRENT_INPUTS_IDENTITY == compat.V33_READER_IDENTITY",
+          "new": "CURRENT_INPUTS_IDENTITY == compat.V42_READER_IDENTITY",
+          "occurrences": 1
+        },
+        {
+          "old": "\"The retained V33 reader pin was changed\"",
+          "new": "\"The separate V42 reader pin was changed\"",
+          "occurrences": 1
+        },
+        {
+          "old": "\"schema\": \"trnm.release-unsigned-current-registry.v4\"",
+          "new": "\"schema\": \"trnm.release-unsigned-current-registry.v5\"",
+          "occurrences": 1
+        },
+        {
+          "old": "    compat.require_authority(root, graph, authority)\n    return graph, authority",
+          "new": "    require(graph[\"schema\"] == GRAPH_SCHEMA, \"This current Release route requires the actual V42 graph\")\n    compat.require_authority(root, graph, authority)\n    return graph, authority",
+          "occurrences": 1
+        },
+        {
+          "old": "    prepared, env = reader.load_inputs(path, root, expected_head)\n",
+          "new": "    require(Path(reader.__file__).resolve(strict=True) == Path(root) / CURRENT_INPUTS,\n            \"The actual current Release input reader belongs to another source\")\n    prepared, env = current_profile.load_inputs(\"release-unsigned-current-v5\", path, root, expected_head)\n",
+          "occurrences": 1
+        },
+        {
+          "old": "    return compat.metadata_profile(graph, observation)",
+          "new": "    require(type(graph) is dict and graph.get(\"schema\") == GRAPH_SCHEMA,\n            \"Current V5 Release readback requires the exact V42 graph\")\n    return compat.metadata_profile(graph, observation)",
+          "occurrences": 1
+        },
+        {
+          "old": "            and command[\"exit_code\"] == 0 and command[\"timed_out\"] is False",
+          "new": "            and type(command[\"exit_code\"]) is int and command[\"exit_code\"] == 0\n            and command[\"timed_out\"] is False",
+          "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_current_graph_v5",
+          "new": "release_unsigned_current_graph_v6",
+          "occurrences": 1
+        },
+        {
+          "old": "release-unsigned-current-v5",
+          "new": "release-unsigned-current-v6",
+          "occurrences": 1
+        },
+        {
+          "old": "release_unsigned_current_v5",
+          "new": "release_unsigned_current_v6",
+          "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-current-graph-domains.v5",
+          "new": "trnm.release-unsigned-current-graph-domains.v6",
+          "occurrences": 1
+        },
+        {
+          "old": "trnm.release-unsigned-current-registry.v5",
+          "new": "trnm.release-unsigned-current-registry.v6",
+          "occurrences": 1
+        },
+        {
+          "old": "V5",
+          "new": "V6",
+          "occurrences": 1
+        },
+        {
+          "old": "OWN_FILES = (\n",
+          "new": "RETAINED_PUBLIC_V5 = {'hia/platform/release_unsigned_current_graph_v5/README.md': {'bytes': 3237, 'sha256': '8dd12247c6b1608ff5074d537a6e67e05424bdffaf4273adeed1e59da1ce79b9'}, 'hia/platform/release_unsigned_current_graph_v5/__init__.py': {'bytes': 61, 'sha256': 'a7ae5baece81472dbca765d47207a2bfe1e599dd0688bbd69c8af26511d0e4ca'}, 'hia/platform/release_unsigned_current_graph_v5/contract.py': {'bytes': 9632, 'sha256': '845214f43883891b571de0cb2030b444c0744fec500f1c1aae69eb7232ecb2c7'}, 'hia/platform/release_unsigned_current_graph_v5/current.py': {'bytes': 159, 'sha256': 'b01f13ce53462ce11e65fc2d9ac1ef7fa6734e44d03800b4b718f675ed753f0a'}, 'scripts/ci/hia_release_unsigned_full_v5.py': {'bytes': 366, 'sha256': '31b88cde3846bf23d1581d6dae58e14a5687e9142a62b47a0c117533f41d1b6e'}, 'scripts/ci/test_hia_release_unsigned_full_v5.py': {'bytes': 7958, 'sha256': '1589d113da8c68c521c0a3a0df65bb575cef8fab4a97b6e20a4fa29acdb0b171'}, '.github/workflow-history/exact-source-v1/release-unsigned-current-graph-v5.yml': {'bytes': 8640, 'sha256': 'f7c8e336a29ec496ec8b2bc9224aec199d8ea00a75413c9250a816ba74ab376a'}}\nPUBLIC_V5_HEAD = \"dca41bf0a11451e7e19f01f49708eae26124713a\"\nOWN_FILES = (\n",
+          "occurrences": 1
+        },
+        {
+          "old": "OWN_FILES = (*OWN_FILES, *RETAINED_V4,",
+          "new": "OWN_FILES = (*OWN_FILES, *RETAINED_V4, *RETAINED_PUBLIC_V5,",
+          "occurrences": 1
+        },
+        {
+          "old": "{**RETAINED_V3, **RETAINED_V4}.items()",
+          "new": "{**RETAINED_V3, **RETAINED_V4, **RETAINED_PUBLIC_V5}.items()",
+          "occurrences": 1
+        },
+        {
+          "old": "\"Unchanged retained V3 source differs: \"",
+          "new": "\"Unchanged retained Release source differs: \"",
+          "occurrences": 1
+        },
+        {
+          "old": "        \"retained_v3_v4_sources\": sources,",
+          "new": "        \"retained_v3_v4_sources\": sources,\n        \"retained_public_v5_sources\": {name: sources[name] for name in RETAINED_PUBLIC_V5},\n        \"public_v5_historical_head\": PUBLIC_V5_HEAD,",
+          "occurrences": 1
+        }
+      ],
+      "release_v6_extension": {
+        "base_edit_count": 20,
+        "base_identity": {
+          "bytes": 12710,
+          "sha256": "548efe7e553ed0b11d3c24682a5ab2c2ad77b6fe6418e67833b0d387b182c280"
+        },
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/contract.py"
+      }
+    },
+    "hia/platform/release_unsigned_current_graph_v6/current.py": {
+      "retained_driver": "hia/platform/release_unsigned_current_graph_v4/current.py",
+      "current_driver": "hia/platform/release_unsigned_current_graph_v6/current.py",
+      "retained_identity": {
+        "bytes": 19212,
+        "sha256": "1307442c4dbee4bd7751ecdf4641fe3ec7143b472a883ad83d99e1d5bae44c2a"
+      },
+      "current_identity": {
+        "bytes": 19213,
+        "sha256": "c03a7a81fb9bdedf638086bfcd7ac110cdcd68746f80d48ec4797ba7586fbe4e"
+      },
+      "edits": [
+        {
+          "old": "\"\"\"Build complete V33/V37-admitted current release and retain every V3 unsigned observation.\"\"\"",
+          "new": "'Build the complete V42-admitted current Release and retain all original unsigned observations.'",
+          "occurrences": 1
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-crate.v4",
+          "new": "trnm.release-unsigned-actual-current-crate.v5",
+          "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-comparison.v4",
+          "new": "trnm.release-unsigned-actual-current-comparison.v5",
+          "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-crate.v5",
+          "new": "trnm.release-unsigned-actual-current-crate.v6",
+          "occurrences": 2
+        },
+        {
+          "old": "trnm.release-unsigned-actual-current-comparison.v5",
+          "new": "trnm.release-unsigned-actual-current-comparison.v6",
+          "occurrences": 2
+        }
+      ],
+      "release_v6_extension": {
+        "base_edit_count": 3,
+        "base_identity": {
+          "bytes": 19213,
+          "sha256": "2211dda366c7590eb2374bdef4b730e6be42b7a21ae75db8c91446872d5067b4"
+        },
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/current.py"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "base_commit": "686280f0a8192d657eeb6c7d3b29471f2b0cc665",
+  "meaning": "Publication mapping of unchanged executed/reviewed artifacts; not a new execution or qualification.",
+  "production_activation": false,
+  "protocol_execution": false,
+  "published_specification": "docs/development/specs/pon/FINITE_WORK_PROFILE_RECTANGULAR_NOISE_V1.md",
+  "published_specification_sha256": "b56a214d98a03ff20d6e5829644bc3437cfe496ecead18a436062a8a5e773585",
+  "raw_files": {
+    "evidence/rectangular-noise-20261218/direct-reference.py": {
+      "bytes": 4304,
+      "sha256": "f4d46fca94b4cf9dbe7eecf1803339dc6637e4238864cf1f578ae46418d7c6a2"
+    },
+    "evidence/rectangular-noise-20261218/direct-result.json": {
+      "bytes": 9818,
+      "sha256": "066b55370fb1ca1bca6a61aa4ace4107029bbfb443faa774b8281d58831909dd"
+    },
+    "evidence/rectangular-noise-20261218/independent-review.json": {
+      "bytes": 10664,
+      "sha256": "6e3474a63db93090addf8fd7b82ef928319bd229733418c380b0f2ca0f81abb9"
+    },
+    "evidence/rectangular-noise-20261218/rank-receipt.json": {
+      "bytes": 799,
+      "sha256": "029ca4bd385db26c1109cec38a5e2b5fe5de0d9b75a11a52604001b124dfa6f0"
+    },
+    "evidence/rectangular-noise-20261218/rank-result.json": {
+      "bytes": 3114548,
+      "sha256": "a8ebe2287520071d9c03261ef791b93d45a80d6a5acbf69c5e92857bc6ce9808"
+    },
+    "evidence/rectangular-noise-20261218/reviewed-input-manifest.json": {
+      "bytes": 1196,
+      "sha256": "d61609aacb0fe69ce64ad2dbdad11b22948adf0416239310f4fe40d621e14c38"
+    },
+    "evidence/rectangular-noise-20261218/reviewed-specification.txt": {
+      "bytes": 13486,
+      "sha256": "7a7d9a4870bddd259107120df95285f6d1ffe4a313cd00abef6adaea408b9ddb"
+    },
+    "scripts/pon_rectangular_noise_rank_reference_v1.py": {
+      "bytes": 9176,
+      "sha256": "cabb1ceb11bc61857d0733e2f1c2836a8a1859ce41376cdb93a22da45f732994"
+    }
+  },
+  "schema": "trnm-rectangular-noise-publication-v1",
+  "security_qualification": false
+}

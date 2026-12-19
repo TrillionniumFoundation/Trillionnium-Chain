@@ -1,0 +1,97 @@
+{
+  "schema": "trnm-native-finite-height-target-envelope-v1",
+  "source_commit": "358568c4b1c409bb6aea861235f0a465dca8cc5d",
+  "source_file": "trillionnium/crates/trnm-pon-node/src/consensus.rs",
+  "source_sha256": "dbbd44790428ae0aff32d7305e062a6fc09ca0add0e3c4c077deefd8bfec760d",
+  "calculation": "Exact Python integers for mathematical lower-envelope recurrence; no simulated or actual mining, no platform test",
+  "parameters": {
+    "interval": 16,
+    "spacing": 10,
+    "desired_span": 150,
+    "lower_span": 38,
+    "initial_target_hex": "7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  "all_private_branch_height_cap_proven": false,
+  "simultaneous_extremal_timestamps_feasible_proven": false,
+  "resource_budget_calibrated": false,
+  "production_qualified": false,
+  "rows": [
+    {
+      "branch_height_cap": 0,
+      "maximum_retarget_count": 0,
+      "arithmetic_target_lower_bound": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+      "integer_credit_upper_bound": "2",
+      "coarse_fourfold_credit_upper_bound": "2"
+    },
+    {
+      "branch_height_cap": 16,
+      "maximum_retarget_count": 1,
+      "arithmetic_target_lower_bound": "14666997970060051420318991434433801661414198057647804778331293974335663087724",
+      "integer_credit_upper_bound": "7",
+      "coarse_fourfold_credit_upper_bound": "11"
+    },
+    {
+      "branch_height_cap": 32,
+      "maximum_retarget_count": 2,
+      "arithmetic_target_lower_bound": "3715639485748546359814144496723229754224930174604110543843927806831701315556",
+      "integer_credit_upper_bound": "31",
+      "coarse_fourfold_credit_upper_bound": "47"
+    },
+    {
+      "branch_height_cap": 64,
+      "maximum_retarget_count": 4,
+      "arithmetic_target_lower_bound": "238461485218706708603183317923037500671146629872370472236028077913998964429",
+      "integer_credit_upper_bound": "485",
+      "coarse_fourfold_credit_upper_bound": "767"
+    },
+    {
+      "branch_height_cap": 128,
+      "maximum_retarget_count": 8,
+      "arithmetic_target_lower_bound": "982172103591097741333347655902756981727273084889985337276726206951672384",
+      "integer_credit_upper_bound": "117893",
+      "coarse_fourfold_credit_upper_bound": "196607"
+    },
+    {
+      "branch_height_cap": 256,
+      "maximum_retarget_count": 16,
+      "arithmetic_target_lower_bound": "16661967970808171690666163544361463084310182146771918112785094995040",
+      "integer_credit_upper_bound": "6949484565",
+      "coarse_fourfold_credit_upper_bound": "12884901887"
+    },
+    {
+      "branch_height_cap": 512,
+      "maximum_retarget_count": 32,
+      "arithmetic_target_lower_bound": "4795166552202923660067205558740623214068862043254010684915",
+      "integer_credit_upper_bound": "24147667860279165185",
+      "coarse_fourfold_credit_upper_bound": "55340232221128654847"
+    },
+    {
+      "branch_height_cap": 1024,
+      "maximum_retarget_count": 64,
+      "arithmetic_target_lower_bound": "397153595117196376045437112536517035924",
+      "integer_credit_upper_bound": "291554931545179677973959752891316400332",
+      "coarse_fourfold_credit_upper_bound": "1020847100762815390390123822295304634367"
+    },
+    {
+      "branch_height_cap": 1536,
+      "maximum_retarget_count": 96,
+      "arithmetic_target_lower_bound": "32893743397098802240",
+      "integer_credit_upper_bound": "3520185824989713717116632844008816673687986517690959575911",
+      "coarse_fourfold_credit_upper_bound": "18831305206160042291507368269622999248307066333392103538687"
+    },
+    {
+      "branch_height_cap": 2048,
+      "maximum_retarget_count": 128,
+      "arithmetic_target_lower_bound": "2",
+      "integer_credit_upper_bound": "38597363079105398474523661669562635951089994888546854679819194669304376546645",
+      "coarse_fourfold_credit_upper_bound": "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+    },
+    {
+      "branch_height_cap": 2064,
+      "maximum_retarget_count": 129,
+      "arithmetic_target_lower_bound": "1",
+      "integer_credit_upper_bound": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "coarse_fourfold_credit_upper_bound": "57896044618658097711785492504343953926634992332820282019728792003956564819968"
+    }
+  ]
+}

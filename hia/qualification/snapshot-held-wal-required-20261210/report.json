@@ -1,0 +1,207 @@
+{
+  "actual_final": {
+    "actual_build_validation": {
+      "actual_builds": 6,
+      "actual_log_checked_by_production_reader": true,
+      "all_actual_build_provenance_valid": true,
+      "all_five_original_oracles_fenced": true,
+      "backends": {
+        "direct": 2,
+        "selfhost": 4
+      },
+      "linked_builds": 0,
+      "native_calls_through_shared_runner": [
+        {
+          "backend": "direct",
+          "count": 4,
+          "outcome": "returned"
+        },
+        {
+          "backend": "selfhost",
+          "count": 4,
+          "outcome": "returned"
+        }
+      ],
+      "pinned_cold_compiler": true,
+      "scope": "Build and raw-log acceptance conditions on actual local output. Full hosted lineage and the other 36 actual jobs remain NOT_EXECUTED.",
+      "selfhost_builds": 4,
+      "status": "PASS"
+    },
+    "base": "cf35341120a150553eb33107bee5aa6028a4eb7e",
+    "builds": 6,
+    "candidate_sources": {
+      "hia/platform/state_import_snapshot/README.md": {
+        "bytes": 10010,
+        "sha256": "67657489c9603eb6fac380cdf7a975bd6ba066da1f905eca7b716c59e097cf10"
+      },
+      "hia/platform/state_import_snapshot/qualify.py": {
+        "bytes": 11524,
+        "sha256": "f2bedd2cc1957819617f401cc9b434d0057be2e901cda99c1521685243ce88e7"
+      },
+      "hia/platform/state_import_snapshot/strict_qualification.json": {
+        "bytes": 2509,
+        "sha256": "51b7eb90d962c486331177d8dbbd54ea24f90880a39482cfd049727a84057270"
+      },
+      "hia/tests/test_state_import_snapshot_owner.py": {
+        "bytes": 8822,
+        "sha256": "f717055e2e1c37bd53f327188e4533d7803e4dcf6dde3b57b21e0681ddff7739"
+      }
+    },
+    "elapsed_seconds": 106.50885849865153,
+    "failure": null,
+    "lineage_requested": false,
+    "linked_builds": 0,
+    "local_execution_not_hosted": true,
+    "qualification_status": "PASS",
+    "snapshot_controls": {
+      "all_full_scope_flags_false": true,
+      "candidate_four_inputs_unchanged": true,
+      "denial": {
+        "elapsed_ns": 25130237089,
+        "failure": "RuntimeError('held-WAL execution explicitly denied by negative gate test')",
+        "held_wal_status": "FAIL",
+        "semantic_status": "PASS",
+        "source_after": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "status": "FAIL"
+      },
+      "final_committable_source_map_equal": true,
+      "held_wal": {
+        "actual_library": {
+          "bytes": 639624,
+          "sha256": "57bc079dfac6be7796970093f11a4f3b1cabeb14691cc752feb32378bf91426e"
+        },
+        "exact_production_objects": {
+          "coordinator-named.o": {
+            "bytes": 290896,
+            "sha256": "52642c858780d26abdd54a0a4c57f594f5cb38a97c163f6ea88420276ec7a6d2"
+          },
+          "rows-named.o": {
+            "bytes": 331360,
+            "sha256": "dfba74076c653238a061050df946e0ba608247b8a6641ef56f388bda282a9777"
+          },
+          "snapshot-driver-public.o": {
+            "bytes": 5496,
+            "sha256": "6866ac237485cf158c7baff5998626d8d0487dd61d428df75f48ee701b25a6dc"
+          }
+        },
+        "exit_code": 0,
+        "failure": null,
+        "native_public_calls": 15,
+        "original_calls": 5,
+        "owned_group_absent": true,
+        "predecessor_complete_rows": 6,
+        "source_error": null,
+        "status": "HELD_WAL_PASS",
+        "stderr_bytes": 0,
+        "successor_complete_rows": 5,
+        "timed_out": false,
+        "timeline_ordered": true,
+        "worker_source_equal": true
+      },
+      "normal": {
+        "elapsed_ns": 34950770094,
+        "failure": null,
+        "held_wal_status": "PASS",
+        "physical_status": "NOT_EXECUTED_BY_THIS_SCOPED_QUALIFIER",
+        "schema": "trnm.snapshot-private-custody-qualification.v2",
+        "semantic_status": "PASS",
+        "source_after": {
+          "errors": [],
+          "status": "PASS"
+        },
+        "status": "SCOPED_CONTROLS_PASS"
+      },
+      "status": "ACTUAL_PUBLIC_AND_HELD_WAL_PASS_NEGATIVE_GATE_REFUSED",
+      "strict_missing": [
+        "native-arena-relocation",
+        "native-allocation-failure",
+        "late-sqlite-failure",
+        "guarded-carrier-lifetimes",
+        "negative-source-integrity",
+        "existing-stream-full-gate"
+      ]
+    },
+    "source_count": 4455,
+    "source_equal": true,
+    "stages": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "elapsed_seconds": 0.08939687209203839,
+        "exit_code": 0,
+        "name": "preflight",
+        "timeout_seconds": 60
+      },
+      {
+        "argv": [
+          "bash",
+          "-c",
+          "set -euo pipefail\nfor tool in strace as readelf objcopy nm; do command -v \"$tool\" >/dev/null; done\npython3 -B hia/tools/qualify.py --require-rust-oracle --shard general-state-import-snapshot --output \"$RUNNER_TEMP/hia-observations/qualification.json\" 2>&1 | tee \"$RUNNER_TEMP/hia-observations/qualification.log\"\n"
+        ],
+        "elapsed_seconds": 106.17577488580719,
+        "exit_code": 0,
+        "name": "actual-shard",
+        "timeout_seconds": 300
+      }
+    ],
+    "status": "PASS",
+    "tests": {
+      "errors": [],
+      "failures": [],
+      "run": 6,
+      "skipped": []
+    }
+  },
+  "boundary": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "scripts.ci.test_project_boundary"
+    ],
+    "elapsed_seconds": 11.9588763830252,
+    "exit_code": 0
+  },
+  "candidate_sources": {
+    "hia/platform/state_import_snapshot/README.md": {
+      "bytes": 10010,
+      "sha256": "67657489c9603eb6fac380cdf7a975bd6ba066da1f905eca7b716c59e097cf10"
+    },
+    "hia/platform/state_import_snapshot/qualify.py": {
+      "bytes": 11524,
+      "sha256": "f2bedd2cc1957819617f401cc9b434d0057be2e901cda99c1521685243ce88e7"
+    },
+    "hia/platform/state_import_snapshot/strict_qualification.json": {
+      "bytes": 2509,
+      "sha256": "51b7eb90d962c486331177d8dbbd54ea24f90880a39482cfd049727a84057270"
+    },
+    "hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 8822,
+      "sha256": "f717055e2e1c37bd53f327188e4533d7803e4dcf6dde3b57b21e0681ddff7739"
+    }
+  },
+  "final_source_matches_execution": true,
+  "hosted_all_37": "NOT_EXECUTED",
+  "old_stack_can_be_removed": false,
+  "parent": "cf35341120a150553eb33107bee5aa6028a4eb7e",
+  "production_activation": false,
+  "source_count": 4455,
+  "status": "MANDATORY_HELD_WAL_LOCAL_QUALIFICATION_PASS",
+  "strict_missing_controls": [
+    "native-arena-relocation",
+    "native-allocation-failure",
+    "late-sqlite-failure",
+    "guarded-carrier-lifetimes",
+    "negative-source-integrity",
+    "existing-stream-full-gate"
+  ],
+  "strict_status": "FAIL",
+  "whole_chain_native": false
+}

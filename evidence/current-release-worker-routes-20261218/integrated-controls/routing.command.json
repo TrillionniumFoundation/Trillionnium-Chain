@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_workflow_source_scope_v42.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "expected_tests": 32,
+  "observed_count": 32,
+  "seconds": 3.4927231689980545
+}

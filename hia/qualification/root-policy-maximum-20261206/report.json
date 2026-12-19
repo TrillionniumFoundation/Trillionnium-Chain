@@ -1,0 +1,435 @@
+{
+  "archive": {
+    "archive_bytes": 35687100,
+    "archive_git_blob_sha1": "5369b1d260f5ee8279cfe3632c9a2ff1946b236e",
+    "archive_headers_padding_and_compression_excluded_from_payload_totals": true,
+    "archive_sha256": "f92ae886241c234bb9126b1ef334083e03e2e6a4158d5cfadf9c006315a1fc13",
+    "data_file_count": 2104,
+    "data_file_payload_bytes": 139873619,
+    "embedded_manifest": {
+      "bytes": 424266,
+      "name": "MEMBERS.json",
+      "sha256": "cb0872aa548db5fec278884276fa592853a6041a9023658eef82e19b11fb66e6"
+    },
+    "member_manifest": "members.json",
+    "parent_full_archive_readback_status": "ARCHIVE_FULL_READBACK_PASS",
+    "part_reassembly_status": "PASS",
+    "parts": 5,
+    "parts_manifest": "archive-parts.json",
+    "reassembly_command_observation": "reassembly-check.json",
+    "total_regular_file_count": 2105,
+    "total_regular_file_payload_bytes": 140297885
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "elapsed_ns": 493726399047,
+  "exact_copies": {
+    "archive-receipt.json": {
+      "archive_member": null,
+      "bytes": 517,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "a324496fa78e9b704be9d1f466b63d660e614efd53b1384c7e2b6e8e96a150b6",
+      "source": "/tmp/root-positive-backup-1e67c7876368/archive-receipt.json"
+    },
+    "drivers/root_maximum_normal_functional.py": {
+      "archive_member": "drivers/root_maximum_normal_functional.py",
+      "bytes": 6641,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "0ffc828e152646989de3755172530398888154cb0b2f4ea423e72ed80ffb5ecc",
+      "source": "/workspace/scratch/1e67c7876368/root_maximum_normal_functional.py"
+    },
+    "drivers/run_root_focused_observations.py": {
+      "archive_member": "drivers/run_root_focused_observations.py",
+      "bytes": 5646,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "5f6d1d73c67bc7fae5a2d386413b256b55fba19dd95335913f5a0b941e1114d2",
+      "source": "/workspace/scratch/1e67c7876368/run_root_focused_observations.py"
+    },
+    "focused-run.json": {
+      "archive_member": "observations/report.json",
+      "bytes": 1837599,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "9aee04306e283fbad0e930f129d5279ca5c0cd245f6cd389a7db1233f69670f4",
+      "source": "/tmp/root-positive-backup-1e67c7876368/review-records/report.json"
+    },
+    "maximum-focused-report.json": {
+      "archive_member": "observations/maximum-focused-report.json",
+      "bytes": 788123,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "1f47e1613029d537eb4d737e0b1e5ba4b7542c41ac5ba4afac2477ffd55e401a",
+      "source": "/tmp/root-positive-backup-1e67c7876368/review-records/maximum-focused-report.json"
+    },
+    "native-build/build.json": {
+      "archive_member": "observations/native-build/build.json",
+      "bytes": 15914,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "e70ae530c5964e2f472a66c300ddf95c6aa3ebd8d41e8ae71824910d1a4a784f",
+      "source": "/tmp/root-positive-backup-1e67c7876368/review-records/native-build/build.json"
+    },
+    "original-build/report.json": {
+      "archive_member": "observations/original-build/report.json",
+      "bytes": 659539,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "eb4819492a3dfd367e34073d8638f0b29062634c877f1e35bf64aba9a207fa40",
+      "source": "/tmp/root-positive-backup-1e67c7876368/review-records/original-build/report.json"
+    },
+    "policy-focused-report.json": {
+      "archive_member": "observations/policy-focused-report.json",
+      "bytes": 234599,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "0b81c17da7a32a9a2adbaa8effd68496c538ea9d12adc8df6222d7ce0cd85114",
+      "source": "/tmp/root-positive-backup-1e67c7876368/review-records/policy-focused-report.json"
+    },
+    "reproducible-target-omission.json": {
+      "archive_member": "observations/reproducible-target-omission.json",
+      "bytes": 71256,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "11c2f8f1286622069c2b2d4bbc8aaed89b6c3595086dc339915125e179a0b1f0",
+      "source": "/tmp/root-positive-backup-1e67c7876368/review-records/reproducible-target-omission.json"
+    },
+    "workspace-reclamation.json": {
+      "archive_member": null,
+      "bytes": 609,
+      "exact_copy_readback": "PASS",
+      "mode": 420,
+      "sha256": "11fd2c3a48159bf6e8d6a0a85686076a82f79fcc70e3b278d37818a9511d77ec",
+      "source": "/tmp/root-positive-backup-1e67c7876368/workspace-reclamation.json"
+    }
+  },
+  "full_qualification_status": "NOT_RUN",
+  "integration_history": [
+    {
+      "attempt": 1,
+      "reason": "Integration counted 2104 declared data files as all archive members; the archive also contains the embedded MEMBERS.json, for a total of 2105 regular files.",
+      "source_evidence_changed": false,
+      "status": "FAILED_COUNT_ASSERTION"
+    },
+    {
+      "attempt": 2,
+      "maximum_report_copy_before_restoration": {
+        "bytes": 786432,
+        "exact_prefix_of_complete_report": true,
+        "mode": 420,
+        "sha256": "a2c0b655306e4bac1d01042b64f7cb0a0dd304f36c3e7a723f18fdca8d80c6d7"
+      },
+      "reason": "Parent verified all 2104 data-file hashes and modes plus exact embedded MEMBERS.json; copying reports into the repository then failed for lack of disk space.",
+      "source_evidence_changed": false,
+      "status": "ARCHIVE_VERIFIED_THEN_COPY_FAILED_ENOSPC"
+    },
+    {
+      "archive_extraction_repeated": false,
+      "attempt": 3,
+      "native_code_or_test_inputs_executed": false,
+      "reason": "Restored exact report and driver bytes from the retained mirrors and original helper files, with file hash and mode readback. Existing archive parts, manifests, reassembler and reassembly observation were not modified.",
+      "status": "EXACT_SMALL_REPORT_RESTORATION_PASS"
+    }
+  ],
+  "native_build": {
+    "executable": {
+      "bytes": 612418,
+      "sha256": "c7381936c1948b7267be1833768be10573d293c1eedc29ba0398e30b5c125d8f"
+    },
+    "original_rust_executed_in_build_only_report": false,
+    "report": "native-build/build.json",
+    "source_after_status": "PASS",
+    "source_files": 55,
+    "source_set_sha256": "a184f613142d64d03aa37485ba4daaa788ac4895a32f378dea569518ff1c052f",
+    "status": "PASS"
+  },
+  "negative_corpus_executed": false,
+  "original_build": {
+    "actual_original_root_state_maximum_functional": true,
+    "actual_original_root_state_policy_functional": true,
+    "executable": {
+      "bytes": 31323056,
+      "path": "/workspace/scratch/1e67c7876368/root-positive-observations-01/original-build/original-root-v3",
+      "sha256": "100871856a973047ddd7dd0e485913e6e46ac0f8f36257354014f19c32c8684a"
+    },
+    "original_module": {
+      "bytes": 23689,
+      "sha256": "59fd7fb334161fd869237cfe35765747a6b9f675f070e3e617a24d11de2fe2c7"
+    },
+    "original_state_module": {
+      "bytes": 23998,
+      "sha256": "06caa4741b9289c20d4f7cfc7377ad16b64cb10f7ca98fc10fdd0424631b6438"
+    },
+    "production_authority_claim": false,
+    "report": "original-build/report.json",
+    "status": "BUILT_AND_ACTUALLY_EXECUTED"
+  },
+  "original_tools": {
+    "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    }
+  },
+  "physical_control_status": "NOT_RUN",
+  "production_authority_claim": false,
+  "provider": {
+    "environment": {
+      "bytes": 501,
+      "path": "/workspace/scratch/1e67c7876368/pq-provider-setup/provider.env",
+      "sha256": "ed98eaa1b4e750d80ee95bfe9d1e9a658ed6d7bb7d65daaf12d544dded4acfc0"
+    },
+    "environment_guard": {
+      "cargo_configuration": [],
+      "overrides": [],
+      "policy": "reject-unbound-rust-cargo-loader-v1"
+    },
+    "native_backend_inputs": [
+      {
+        "bytes": 8839432,
+        "path": "/workspace/scratch/1e67c7876368/pq-provider-setup/trnm-pq-provider-3.5.9.xPmPrOtu/install/bin/openssl",
+        "sha256": "5d11dfcf719df71d8db591dbb116bc1d50734c89b0c626e3682c24fc6b48ed06"
+      },
+      {
+        "bytes": 3449,
+        "path": "/workspace/scratch/1e67c7876368/pq-provider-setup/trnm-pq-provider-3.5.9.xPmPrOtu/install/include/openssl/opensslv.h",
+        "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
+      },
+      {
+        "bytes": 4729,
+        "path": "/workspace/scratch/1e67c7876368/pq-provider-setup/trnm-pq-provider-3.5.9.xPmPrOtu/install/include/openssl/configuration.h",
+        "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
+      },
+      {
+        "bytes": 12103496,
+        "path": "/workspace/scratch/1e67c7876368/pq-provider-setup/trnm-pq-provider-3.5.9.xPmPrOtu/install/lib/libcrypto.a",
+        "sha256": "d774f1bf029c8050b86979f38b70d9b98b694d15ef4380727efe4f6d89b85892"
+      },
+      {
+        "bytes": 2073650,
+        "path": "/workspace/scratch/1e67c7876368/pq-provider-setup/trnm-pq-provider-3.5.9.xPmPrOtu/install/lib/libssl.a",
+        "sha256": "ce766975e2748030cdcab09302cae4a2e774130dff9376e42e1bef4f9918a490"
+      }
+    ],
+    "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
+    "receipt": {
+      "bytes": 2924,
+      "path": "/workspace/scratch/1e67c7876368/pq-provider-setup/ci-observations/pq-provider/provider.json",
+      "sha256": "6f513b292901c93abe3fb3f60f1aba8f8e51d66b02cbd05f9a4d092790ae761d"
+    },
+    "source_archive_sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "version": "OpenSSL 3.5.9 29 Sep 2026"
+  },
+  "qualification_gates_unchanged": true,
+  "reproducible_cargo_target_omission": {
+    "all_original_raw_stage_streams_retained": true,
+    "bytes": 379515176,
+    "files": 650,
+    "native_artifacts_and_comparison_streams_untouched": true,
+    "report": "reproducible-target-omission.json",
+    "status": "OMITTED_REPRODUCIBLE_TARGET_ONLY"
+  },
+  "retained_input_replay_executed": false,
+  "schema": "trnm.hia.root-policy-maximum-retained-functional-summary.v1",
+  "scope": "fresh-positive-functional-only",
+  "source_binding": {
+    "before_after_auxiliary_sources_equal": true,
+    "before_after_inputs_equal": true,
+    "binding_is_to_captured_file_bytes_not_a_claim_about_a_later_git_head": true,
+    "captured_files": 224,
+    "source_after_status": "PASS",
+    "source_paths_and_individual_hashes": [
+      "policy-focused-report.json",
+      "maximum-focused-report.json"
+    ],
+    "source_set_sha256": "0410acff30e29eb9a3a08e1f7b42719ad220691f42fa1c9d156f196ce786e4b7"
+  },
+  "status": "FOCUSED_FUNCTIONAL_PASS",
+  "tests": {
+    "maximum": {
+      "cases": 858,
+      "cleanup_errors": [],
+      "elapsed_ns": 423393197823,
+      "independent_stream_readback": {
+        "cases": 858,
+        "compared_fields": [
+          "op",
+          "sequence",
+          "status",
+          "result",
+          "data_hex",
+          "live_objects"
+        ],
+        "excluded_comparison_fields": [
+          "live_blocks"
+        ],
+        "input": {
+          "bytes": 11077296,
+          "sha256": "41202bab3c2a9d223c8a9575e52f962ad144687e8ab3d8ab04c9a09824dd007d"
+        },
+        "native_terminal_live_blocks": 0,
+        "output_streams": {
+          "native": {
+            "bytes": 7700736,
+            "sha256": "847155a898e988c3e7321b925d03e19056be0055a98f99af96d363185b5359bf"
+          },
+          "original": {
+            "bytes": 7700736,
+            "sha256": "de3104202dbf5aaefaf2011824f6be0c8ee36aa2bf4683987680d36321af9726"
+          }
+        },
+        "raw_output_streams_equal": false,
+        "semantic_fields_equal": true
+      },
+      "observations": {
+        "actual_original_signatures": 512,
+        "canonical_state_bytes": 2181251,
+        "canonical_state_sha256": "48e54e2eb1b28064c1b81fa68cafa7c544439ce0f8581c53d7a3c056b8275195",
+        "complete_snapshot_windows": 34,
+        "full_qualification_status": "NOT_RUN",
+        "maximum_intent_bytes": 16532,
+        "private_keys_retained": false,
+        "scope": "positive-functional",
+        "successful_original_native_maximum_applies": 128
+      },
+      "scope": "fresh-positive-functional-only",
+      "sessions": {
+        "native": {
+          "clean_close": true,
+          "cleanup_limit_seconds": 3,
+          "commands": 858,
+          "elapsed_ns": 417431725175,
+          "exit_code": 0,
+          "failure": null,
+          "instrumentation": {
+            "mremap_errno_injected": false,
+            "trace": false
+          },
+          "runtime_host_proxy": false,
+          "stderr_bytes": 0,
+          "wall_limit_seconds": 2400
+        },
+        "original": {
+          "clean_close": true,
+          "cleanup_limit_seconds": 3,
+          "commands": 858,
+          "elapsed_ns": 417418065642,
+          "exit_code": 0,
+          "failure": null,
+          "instrumentation": {
+            "engine": "byte-identical-original-root-v3",
+            "mremap_errno_injected": false,
+            "trace": false
+          },
+          "runtime_host_proxy": false,
+          "stderr_bytes": 0,
+          "wall_limit_seconds": 2400
+        }
+      },
+      "started_monotonic_ns": 3359981418092,
+      "status": "FOCUSED_FUNCTIONAL_PASS"
+    },
+    "policy": {
+      "cases": 91,
+      "cleanup_errors": [],
+      "elapsed_ns": 30113690482,
+      "independent_stream_readback": {
+        "cases": 91,
+        "compared_fields": [
+          "op",
+          "sequence",
+          "status",
+          "result",
+          "data_hex",
+          "live_objects"
+        ],
+        "excluded_comparison_fields": [
+          "live_blocks"
+        ],
+        "input": {
+          "bytes": 1271495,
+          "sha256": "652760a3faa894760b93fc83f6968b6192876d40819b0ec6e133570b2aefbae9"
+        },
+        "native_terminal_live_blocks": 0,
+        "output_streams": {
+          "native": {
+            "bytes": 582061,
+            "sha256": "7278054db948605346fd524e963bd10377831c5d4efbf5deea6b5de87fd8bc7d"
+          },
+          "original": {
+            "bytes": 582061,
+            "sha256": "4615b37d5e9e2b2c3ec4849added0d779740c00801fe93fd3714d486c05af971"
+          }
+        },
+        "raw_output_streams_equal": false,
+        "semantic_fields_equal": true
+      },
+      "observations": {
+        "actual_original_signatures": 56,
+        "boundary_cases": 0,
+        "complete_state_bytes": 43077,
+        "final_generation": 4,
+        "final_revocation_count": 1,
+        "private_keys_retained": false,
+        "scope": "positive-functional",
+        "successful_original_native_normal_applies": 3,
+        "successful_original_native_policy_applies": [
+          "Rotate",
+          "Rotate",
+          "PolicyChange",
+          "Recover"
+        ],
+        "successful_original_native_revoke_applies": 1
+      },
+      "scope": "fresh-positive-functional-only",
+      "sessions": {
+        "native": {
+          "clean_close": true,
+          "cleanup_limit_seconds": 3,
+          "commands": 91,
+          "elapsed_ns": 25239073817,
+          "exit_code": 0,
+          "failure": null,
+          "instrumentation": {
+            "mremap_errno_injected": false,
+            "trace": false
+          },
+          "runtime_host_proxy": false,
+          "stderr_bytes": 0,
+          "wall_limit_seconds": 1200
+        },
+        "original": {
+          "clean_close": true,
+          "cleanup_limit_seconds": 3,
+          "commands": 91,
+          "elapsed_ns": 25218915116,
+          "exit_code": 0,
+          "failure": null,
+          "instrumentation": {
+            "engine": "byte-identical-original-root-v3",
+            "mremap_errno_injected": false,
+            "trace": false
+          },
+          "runtime_host_proxy": false,
+          "stderr_bytes": 0,
+          "wall_limit_seconds": 1200
+        }
+      },
+      "started_monotonic_ns": 3324811208059,
+      "status": "FOCUSED_FUNCTIONAL_PASS"
+    }
+  },
+  "time_basis": "Original reports record monotonic starts and elapsed nanoseconds; no wall-clock test-start timestamp is inferred.",
+  "toolchain": {
+    "assembly_schema": "hia-asm.v1",
+    "language_schema": "hepta.hia.program.v8",
+    "repository": "TrillionniumFoundation/Hepta",
+    "revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "target": "x86_64-linux-gnu"
+  },
+  "trace_or_syscall_instrumentation": false
+}

@@ -3,12 +3,49 @@ use std::collections::HashSet;
 use anyhow::Result;
 
 use crate::{
-    append_ack, append_event, append_progress, is_idempotent_duplicate_ok, is_task_acked,
-    load_ingress_snapshot, persisted_ack_hashes_for_task, run_adapter_with_retry_bounded,
-    save_ingress_snapshot, should_execute_reveal, transition_request_status,
-    trim_boundary_audit_fillers, try_acquire_task_lock, AdapterExecResult, ProgressRecord,
+    is_idempotent_duplicate_ok, is_task_acked, load_ingress_snapshot,
+    persisted_ack_hashes_for_task, run_adapter_with_retry_bounded, save_ingress_snapshot,
+    should_execute_reveal, trim_boundary_audit_fillers, AdapterExecResult, ProgressRecord,
     SubmissionRecord, WorkerEvent, RC_SKIPPED,
 };
+
+// Event and Progress retain the caller's timestamp and share the selected Ack
+// append owner. The same branch tests also execute the original Rust imports.
+#[cfg(not(worker_log_append_hia))]
+use crate::{append_event, append_progress};
+#[cfg(any(test, worker_log_append_hia))]
+#[path = "native_log_append.rs"]
+mod native_log_append;
+#[cfg(worker_log_append_hia)]
+use native_log_append::{append_event, append_progress};
+
+// The selected complete Ack owner performs one clock/encode/append operation.
+// The unchanged original remains the paired oracle; failures never retry it.
+#[cfg(not(worker_ack_append_hia))]
+use crate::append_ack;
+#[cfg(worker_ack_append_hia)]
+#[path = "native_ack_append.rs"]
+mod native_ack_append;
+#[cfg(worker_ack_append_hia)]
+use native_ack_append::append_ack;
+
+// Keep the original main.rs owner byte-for-byte as the baseline oracle. Only
+// this explicit build profile changes the real flush consumer's whole lock
+// lifetime; an acquisition failure never retries through the Rust owner.
+#[cfg(not(worker_task_lock_hia))]
+use crate::try_acquire_task_lock;
+#[cfg(worker_task_lock_hia)]
+#[path = "native_task_lock.rs"]
+mod native_task_lock;
+#[cfg(worker_task_lock_hia)]
+use native_task_lock::try_acquire_task_lock;
+
+// Select the existing pure HIA update without changing the snapshot read/CAS.
+#[cfg(not(worker_ingress_flush_update_hia))]
+use crate::transition_request_status;
+#[cfg(worker_ingress_flush_update_hia)]
+#[path = "native_ingress_flush_update.rs"]
+mod native_ingress_flush_update;
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum FlushRecordOutcome {
@@ -190,6 +227,7 @@ pub(crate) fn process_submission_record(
         Some(run_id.to_string()),
     )?;
 
+    #[cfg(not(worker_ingress_flush_update_hia))]
     if update_ingress {
         let mut ingress = load_ingress_snapshot(ingress_file)?;
         let mut changed = false;
@@ -216,6 +254,21 @@ pub(crate) fn process_submission_record(
             }
         }
         if changed {
+            save_ingress_snapshot(ingress_file, &ingress)?;
+        }
+    }
+
+    #[cfg(worker_ingress_flush_update_hia)]
+    if update_ingress {
+        let mut ingress = load_ingress_snapshot(ingress_file)?;
+        if native_ingress_flush_update::update(
+            &mut ingress,
+            rec.task_id,
+            ack_status,
+            commit_tx_hash_for_ack.as_deref(),
+            reveal_tx_hash_for_ack.as_deref(),
+            reason_code,
+        )? {
             save_ingress_snapshot(ingress_file, &ingress)?;
         }
     }
@@ -320,6 +373,7 @@ fn receipt_hash_observed(
     observed_tx_hash.is_some() || stage_tx_hash_for_ack(None, previous_tx_hash, rc).is_some()
 }
 
+#[cfg(any(test, not(worker_ingress_flush_update_hia)))]
 fn verifier_status_for_ack_status(ack_status: &str) -> &'static str {
     match ack_status {
         "accepted" => "accepted",

@@ -1,0 +1,74 @@
+{
+  "schema": "trnm.worker-private-main-split-exact-integration-failure.v1",
+  "status": "FAIL",
+  "producer_head": "cad22414ba234c1d6c62f1aff5857e0e99f274ef",
+  "producer_tree": "a3056f56e7cfbcc2b9e24b74168cbc0893416829",
+  "job_id": "1a26f36951b-10ced-13591",
+  "host": "desktop",
+  "original_job_terminal": {
+    "at_unix_ms": 1797162223300,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a26f36951b-10ced-13591",
+    "launch_nonce": "f5d3d8cf4dc45eb7a7e1d1c94e517009",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 6648,
+        "stored": 6648
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "raw_inspection": {
+    "head": [
+      "cad22414ba234c1d6c62f1aff5857e0e99f274ef",
+      "a3056f56e7cfbcc2b9e24b74168cbc0893416829"
+    ],
+    "files": {
+      "command.json": {
+        "bytes": 991,
+        "sha256": "184b214495f9359a5ec0004c9cebdcad2943605a38c2620b448af1307d8e1e85",
+        "text": "{\n  \"argv\": [\n    \"/usr/bin/git\",\n    \"clone\",\n    \"--shared\",\n    \"--no-hardlinks\",\n    \"--no-checkout\",\n    \"/home/qian-qi/chain-90ce-exact-main-split-v2\",\n    \"/home/qian-qi/chain-90ce-work/cad22414-main-split-v1/split/qualification/reference-checkout\"\n  ],\n  \"cwd\": \"/home/qian-qi/chain-90ce-exact-main-split-v2\",\n  \"directory\": \"001-reference-checkout-clone\",\n  \"exit_code\": 128,\n  \"name\": \"reference-checkout-clone\",\n  \"seconds\": 7.253653525840491,\n  \"stderr\": {\n    \"bytes\": 580,\n    \"sha256\": \"355e664a83a4481f3ebc0483e268900e3eb51296631b16a1a67f48f1895f6a4a\"\n  },\n  \"stdout\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"timed_out\": false,\n  \"timeout_seconds\": 240,\n  \"tool_after\": {\n    \"bytes\": 4066232,\n    \"sha256\": \"2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a\"\n  },\n  \"tool_before\": {\n    \"bytes\": 4066232,\n    \"sha256\": \"2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a\"\n  }\n}\n"
+      },
+      "stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stderr.raw": {
+        "bytes": 580,
+        "sha256": "355e664a83a4481f3ebc0483e268900e3eb51296631b16a1a67f48f1895f6a4a",
+        "text": "Cloning into '/home/qian-qi/chain-90ce-work/cad22414-main-split-v1/split/qualification/reference-checkout'...\nremote: warning: lazy fetching disabled; some objects may not be available        \nremote: fatal: could not fetch 8437900e5c318d7578e0ae0b79f24f05b6a278ac from promisor remote        \nerror: git upload-pack: git-pack-objects died with error.\nfatal: git upload-pack: aborting due to possible repository corruption on the remote side.\nremote: aborting due to possible repository corruption on the remote side.\nfatal: early EOF\nfatal: fetch-pack: invalid index-pack output\n"
+      }
+    },
+    "alternates": "/home/qian-qi/chain-90ce-main-split-v2/.git/objects\n"
+  },
+  "failure_stage": "actual reference shared clone before Rust compilation",
+  "retained_original_directory": "/home/qian-qi/chain-90ce-work/cad22414-main-split-v1",
+  "rust_tests_executed": false,
+  "whole_chain_native": false,
+  "production_activation": false
+}

@@ -1,0 +1,16 @@
+{
+ global:
+  trnm_worker_journal_ingress_snapshot_diagnostic_context_v3;
+  trnm_worker_journal_ingress_snapshot_diagnostic_release_v3;
+  trnm_worker_journal_ingress_snapshot_diagnostic_view_v3;
+  trnm_worker_journal_ingress_snapshot_digest_v3;
+  trnm_worker_journal_ingress_snapshot_metadata_v3;
+  trnm_worker_journal_ingress_snapshot_read_v3;
+  trnm_worker_journal_ingress_snapshot_record_v3;
+  trnm_worker_journal_ingress_snapshot_release_v3;
+  trnm_worker_journal_ingress_snapshot_utf8_context_v3;
+  trnm_worker_journal_ingress_snapshot_utf8_release_v3;
+  trnm_worker_journal_ingress_snapshot_utf8_view_v3;
+  trnm_worker_journal_ingress_snapshot_view_v3;
+ local: *;
+};

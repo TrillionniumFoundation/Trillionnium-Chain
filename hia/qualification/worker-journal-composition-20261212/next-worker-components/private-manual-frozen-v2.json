@@ -1,0 +1,117 @@
+{
+  "archive": {
+    "bytes": 68700,
+    "sha256": "631c302e59ba8f7cfe2d982573f515acaef16d7e55eed5551c85834e265c075d"
+  },
+  "base": "b1f437345c9ea1fa965b97e5a5ef83303ac8869e",
+  "changed_files": [
+    "hia/platform/worker_private_manual_append/README.md",
+    "hia/platform/worker_private_manual_append/concurrency.py",
+    "hia/platform/worker_private_manual_append/qualify.py",
+    "hia/tests/test_worker_private_manual_append.py"
+  ],
+  "comparison_pairs": 85,
+  "files": {
+    "hia/platform/worker_private_manual_append/INTERNAL_ABI.md": {
+      "bytes": 2953,
+      "sha256": "101bf973303e586aefbcdbd4347f07e16974e9a70ea20e46beba7cd02597376e"
+    },
+    "hia/platform/worker_private_manual_append/README.md": {
+      "bytes": 8047,
+      "sha256": "dd431d949ce6d8c06ef32729c25f51ba6bde82b93099e38071ee3f2db912e153"
+    },
+    "hia/platform/worker_private_manual_append/abi.json": {
+      "bytes": 1536,
+      "sha256": "adb4077be89db7f11b899d18356d0c3892bdccd95aa79bf223c8c06fd854c488"
+    },
+    "hia/platform/worker_private_manual_append/adapter_linux_x64.S": {
+      "bytes": 8694,
+      "sha256": "5ba5b447dcd3a216899bcbb2971352637a7b297c48b1a925e89049accb2b7f62"
+    },
+    "hia/platform/worker_private_manual_append/authoring/generate_emitter.py": {
+      "bytes": 6700,
+      "sha256": "c2f36b5af094418d3e325505e54f8bb12205c16f5ca833d4eb5c5e0db01dfd8d"
+    },
+    "hia/platform/worker_private_manual_append/build.py": {
+      "bytes": 14040,
+      "sha256": "9e6de40243045d1589e36d00cb7690bb1731334f48fa4663452dca5ab04241d7"
+    },
+    "hia/platform/worker_private_manual_append/cases.py": {
+      "bytes": 5522,
+      "sha256": "7565f1ebdb2db38ebd30a522520d0e30c4acfbca10379038563303ba9f4740a6"
+    },
+    "hia/platform/worker_private_manual_append/concurrency.py": {
+      "bytes": 17432,
+      "sha256": "2545f569158923dd5c9148770528680994a83b5cfc53330c88cc834d3224dbbb"
+    },
+    "hia/platform/worker_private_manual_append/contract.py": {
+      "bytes": 3233,
+      "sha256": "697ac404b83e6ddd219d576fb53a923533292f73637acb61a298c7a23c909b5e"
+    },
+    "hia/platform/worker_private_manual_append/emitter.hepta": {
+      "bytes": 158361,
+      "sha256": "8b9cf2ae85d13699ea6266d7eda76e4a6948cc9de15e9be54989aa2bfb0a6bd3"
+    },
+    "hia/platform/worker_private_manual_append/observe.py": {
+      "bytes": 12224,
+      "sha256": "f7dc5c5c15011254913ef8da64d685f3e9e3aee42fa2f11a515e6441f5b1d334"
+    },
+    "hia/platform/worker_private_manual_append/original.py": {
+      "bytes": 3905,
+      "sha256": "2a54547c778d38edd9db8655690145c684c02e05cd2edf5e669eb28af9bcb16b"
+    },
+    "hia/platform/worker_private_manual_append/owned.map": {
+      "bytes": 101,
+      "sha256": "71eb8a589f9e17ab8782bef5ffff2188dd7a09df8e9aebe2c1f510c09ec1612f"
+    },
+    "hia/platform/worker_private_manual_append/owner_context.S": {
+      "bytes": 1952,
+      "sha256": "4e1298fabebff5adb98ad90849a204ee1852c16360395f560e4409318bb8b44b"
+    },
+    "hia/platform/worker_private_manual_append/owner_sections.ld": {
+      "bytes": 438,
+      "sha256": "ba9a82f18df0a81ce8c3072dff1b560b1c14c704779dc6a39f395366387e0894"
+    },
+    "hia/platform/worker_private_manual_append/policy.hepta": {
+      "bytes": 15595,
+      "sha256": "3f837c262fb43a53367e084a7292648459b0ebc3c9ea8f6a419b07de5becdfdb"
+    },
+    "hia/platform/worker_private_manual_append/qualification/caller.c": {
+      "bytes": 7131,
+      "sha256": "c0b8715cdce30e6e3e882107882f4dff0d7cbc7245029ef5cb68a82d94111a6b"
+    },
+    "hia/platform/worker_private_manual_append/qualification/caller_common.h": {
+      "bytes": 4575,
+      "sha256": "ddf1280591ea431e69f4ea5c3b189ca4cfdff1ed0d392a7bebd678aee23ab3f3"
+    },
+    "hia/platform/worker_private_manual_append/qualification/reuse_client.c": {
+      "bytes": 2714,
+      "sha256": "0ba3f365b3290d58f285b2f397091e82a7662d3865590ec6c444f7205a1a0bff"
+    },
+    "hia/platform/worker_private_manual_append/qualification/thread_client.c": {
+      "bytes": 1680,
+      "sha256": "0528a3c137ec0c7efa1702113b8b463700485ed31a7e198fd739237c1631fc16"
+    },
+    "hia/platform/worker_private_manual_append/qualify.py": {
+      "bytes": 15581,
+      "sha256": "7e052fe30f279b35796b21f5bb9d9aabe35250d33b9e6becc6d550a43b4db1b1"
+    },
+    "hia/platform/worker_private_manual_append/rust_reference.rs": {
+      "bytes": 2998,
+      "sha256": "46b6128062cb896d2d5f5a6765b71f916c3cc8649478287e934b282ad5d29c5d"
+    },
+    "hia/platform/worker_private_manual_append/worker_private_manual_append.h": {
+      "bytes": 1481,
+      "sha256": "fcb5d0cda885a896ce1bfa98fc0d2fdd13e6135c5bff175d037e216956e79994"
+    },
+    "hia/tests/test_worker_private_manual_append.py": {
+      "bytes": 5013,
+      "sha256": "907f2618acbc389bd9c287a846bf53feb1b493347646d97b1c81cf93dc1b3bfa"
+    }
+  },
+  "parent_archive_sha256": "3231a13166ae93635669aa802c1ba2f49f8295f8d06684ecf8faba017eeb60eb",
+  "qualification_complete": false,
+  "runtime_sources_unchanged": true,
+  "schema": "trnm.private-manual-source-freeze.v1",
+  "whole_worker_native": false
+}

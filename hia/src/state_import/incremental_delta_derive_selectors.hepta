@@ -1,0 +1,137 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_state_import_incremental_delta_derive_selectors
+fn f0(raw:readbuf,out:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,out:mutbuf,w:mutbuf)
+  n0:usize = buffer.len(raw)
+  n:u64 = int.cast(n0) {"mode":"wrap"}
+  min:u64 = const() {"value":16}
+  max:u64 = const() {"value":1048576}
+  low:bool = compare.ge(n,min)
+  high:bool = compare.le(n,max)
+  frame:bool = bool.and(low,high)
+  branch frame capacity(raw,out,w,n) malformed()
+block capacity(r1:readbuf,o1:mutbuf,w1:mutbuf,n1:u64)
+  scratch:usize = buffer.len(w1)
+  outlen:usize = buffer.len(o1)
+  minw:usize = const() {"value":768}
+  mino:usize = const() {"value":17}
+  fitsw:bool = compare.ge(scratch,minw)
+  fitso:bool = compare.ge(outlen,mino)
+  room:bool = bool.and(fitsw,fitso)
+  branch room counts(r1,o1,w1,n1) short()
+block counts(r2:readbuf,o2:mutbuf,w2:mutbuf,n2:u64)
+  a2:u64 = const() {"value":0}
+  b2:u64 = const() {"value":8}
+  ac:u64 = call(r2,a2) {"function":"dh_be"}
+  bc:u64 = call(r2,b2) {"function":"dh_be"}
+  fita:bool = compare.le(ac,b2)
+  fitb:bool = compare.le(bc,b2)
+  fit:bool = bool.and(fita,fitb)
+  branch fit base(r2,o2,w2,n2,ac,bc) short()
+block base(r3:readbuf,o3:mutbuf,w3:mutbuf,n3:u64,ac3:u64,bc3:u64)
+  begin:u64 = const() {"value":16}
+  zero3:u64 = const() {"value":0}
+  sa:u32,aftera:u64,_somea:u64 = call(r3,w3,n3,begin,ac3,zero3,zero3) {"function":"tp_table"}
+  success3:u32 = const() {"value":0}
+  oka:bool = compare.eq(sa,success3)
+  branch oka target(r3,o3,w3,n3,ac3,bc3,aftera) refusal(sa)
+block target(r4:readbuf,o4:mutbuf,w4:mutbuf,n4:u64,ac4:u64,bc4:u64,at4:u64)
+  lane4:u64 = const() {"value":0}
+  tableb:u64 = const() {"value":384}
+  sb:u32,afterb:u64,_someb:u64 = call(r4,w4,n4,at4,bc4,tableb,lane4) {"function":"tp_table"}
+  success4:u32 = const() {"value":0}
+  okb:bool = compare.eq(sb,success4)
+  branch okb framing(r4,o4,w4,n4,ac4,bc4,afterb) refusal(sb)
+block framing(r5:readbuf,o5:mutbuf,w5:mutbuf,n5:u64,ac5:u64,bc5:u64,after5:u64)
+  exact:bool = compare.eq(after5,n5)
+  branch exact start(r5,o5,w5,ac5,bc5) malformed()
+block start(r6:readbuf,o6:mutbuf,w6:mutbuf,ac6:u64,bc6:u64)
+  zero6:u64 = const() {"value":0}
+  one6:u64 = const() {"value":1}
+  stride:u64 = const() {"value":48}
+  bstart:u64 = const() {"value":384}
+  al:u64 = int.mul.wrap(ac6,stride)
+  blen:u64 = int.mul.wrap(bc6,stride)
+  bl:u64 = int.add.wrap(bstart,blen)
+  jump scan(r6,o6,w6,zero6,bstart,al,bl,one6)
+block scan(rs:readbuf,os:mutbuf,ws:mutbuf,ascan:u64,bs:u64,als:u64,bls:u64,at:u64)
+  havea:bool = compare.lt(ascan,als)
+  haveb:bool = compare.lt(bs,bls)
+  branch havea a_alive(rs,os,ws,ascan,bs,als,bls,at,haveb) a_dead(rs,os,ws,ascan,bs,als,bls,at,haveb)
+block a_alive(ra:readbuf,oa:mutbuf,wa:mutbuf,aa:u64,ba:u64,ala:u64,bla:u64,ata:u64,hba:bool)
+  branch hba compare_keys(ra,oa,wa,aa,ba,ala,bla,ata) delete(ra,oa,wa,aa,ba,ala,bla,ata)
+block a_dead(rd:readbuf,od:mutbuf,wd:mutbuf,ad:u64,bd:u64,ald:u64,bld:u64,atd:u64,hbd:bool)
+  branch hbd insert(rd,od,wd,ad,bd,ald,bld,atd) done(od,atd)
+block compare_keys(rk:readbuf,ok:mutbuf,wk:mutbuf,ak:u64,bk:u64,alk:u64,blk:u64,atk:u64)
+  a_first:bool = call(rk,wk,ak,bk) {"function":"tp_before"}
+  branch a_first delete(rk,ok,wk,ak,bk,alk,blk,atk) compare_reverse(rk,ok,wk,ak,bk,alk,blk,atk)
+block compare_reverse(rr:readbuf,orr:mutbuf,wr:mutbuf,ar:u64,br:u64,alr:u64,blr:u64,atr:u64)
+  b_first:bool = call(rr,wr,br,ar) {"function":"tp_before"}
+  branch b_first insert(rr,orr,wr,ar,br,alr,blr,atr) compare_value(rr,orr,wr,ar,br,alr,blr,atr)
+block compare_value(rv:readbuf,ov:mutbuf,wv:mutbuf,av:u64,bv:u64,alv:u64,blv:u64,atv:u64)
+  same:bool = call(rv,wv,av,bv) {"function":"derive_value_equal"}
+  advancev:u64 = const() {"value":48}
+  av2:u64 = int.add.wrap(av,advancev)
+  branch same unchanged(rv,ov,wv,av2,bv,alv,blv,atv) insert(rv,ov,wv,av2,bv,alv,blv,atv)
+block unchanged(ru:readbuf,ou:mutbuf,wu:mutbuf,au:u64,bu:u64,alu:u64,blu:u64,atu:u64)
+  nextu:u64 = const() {"value":48}
+  bu2:u64 = int.add.wrap(bu,nextu)
+  jump scan(ru,ou,wu,au,bu2,alu,blu,atu)
+block delete(rx:readbuf,ox:mutbuf,wx:mutbuf,ax:u64,bx:u64,alx:u64,blx:u64,atx:u64)
+  stridex:u64 = const() {"value":48}
+  laboffx:u64 = const() {"value":40}
+  labptrx:u64 = int.add.wrap(ax,laboffx)
+  labelx:u64 = call(wx,labptrx) {"function":"tr_get"}
+  ax2:u64 = int.add.wrap(ax,stridex)
+  jump emit(rx,ox,wx,ax2,bx,alx,blx,atx,labelx)
+block insert(ri:readbuf,oi:mutbuf,wi:mutbuf,ai:u64,bi:u64,ali:u64,bli:u64,ati:u64)
+  stridei:u64 = const() {"value":48}
+  highi:u64 = const() {"value":128}
+  laboffi:u64 = const() {"value":40}
+  labptri:u64 = int.add.wrap(bi,laboffi)
+  indexi:u64 = call(wi,labptri) {"function":"tr_get"}
+  labeli:u64 = int.add.wrap(indexi,highi)
+  bi2:u64 = int.add.wrap(bi,stridei)
+  jump emit(ri,oi,wi,ai,bi2,ali,bli,ati,labeli)
+block emit(re:readbuf,oe:mutbuf,we:mutbuf,ae:u64,be:u64,ale:u64,ble:u64,ate:u64,label:u64)
+  slot:usize = int.cast(ate) {"mode":"wrap"}
+  byte:u8 = int.cast(label) {"mode":"wrap"}
+  _ = buffer.store(oe,slot,byte)
+  onee:u64 = const() {"value":1}
+  ate2:u64 = int.add.wrap(ate,onee)
+  jump scan(re,oe,we,ae,be,ale,ble,ate2)
+block done(oz:mutbuf,atz:u64)
+  onez:u64 = const() {"value":1}
+  indexz:usize = const() {"value":0}
+  countz:u64 = int.sub.wrap(atz,onez)
+  bytez:u8 = int.cast(countz) {"mode":"wrap"}
+  _ = buffer.store(oz,indexz,bytez)
+  success:u32 = const() {"value":0}
+  ret(success)
+block malformed()
+  format:u32 = const() {"value":100}
+  ret(format)
+block short()
+  capacity_status:u32 = const() {"value":102}
+  ret(capacity_status)
+block refusal(error:u32)
+  ret(error)
+end
+
+fn derive_value_equal(raw:readbuf,w:mutbuf,a:u64,b:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,w:mutbuf,a:u64,b:u64)
+  ap:u64,an:u64,ak:u64 = call(w,a) {"function":"tp_tuple"}
+  bp:u64,bn:u64,bk:u64 = call(w,b) {"function":"tp_tuple"}
+  valueoff:u64 = const() {"value":24}
+  avptr:u64 = int.add.wrap(a,valueoff)
+  bvptr:u64 = int.add.wrap(b,valueoff)
+  avlen:u64 = call(w,avptr) {"function":"tr_get"}
+  bvlen:u64 = call(w,bvptr) {"function":"tr_get"}
+  avprefix:u64 = int.add.wrap(an,ak)
+  bvprefix:u64 = int.add.wrap(bn,bk)
+  a_value:u64 = int.add.wrap(ap,avprefix)
+  b_value:u64 = int.add.wrap(bp,bvprefix)
+  lex:u32 = call(raw,a_value,avlen,b_value,bvlen) {"function":"step_lex"}
+  zero:u32 = const() {"value":0}
+  eq:bool = compare.eq(lex,zero)
+  ret(eq)
+end

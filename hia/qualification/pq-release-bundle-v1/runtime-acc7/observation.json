@@ -1,0 +1,873 @@
+{
+  "allocation_and_panic_parity": false,
+  "archive": {
+    "bytes": 2012249,
+    "members": {
+      "native/selfhost/build.json": {
+        "bytes": 128784,
+        "sha256": "bd2b0bf061a87578ffb00fde64ebba7ff441c6c629369a7d6c2c88f17def1a38"
+      },
+      "native/selfhost/command-01-unsigned-compile/command.json": {
+        "bytes": 528,
+        "sha256": "65dea9ce7be1c8fbce494a2bfb77b9b0bcce4e8835ce00bb9dbd5ed7d34a6f95"
+      },
+      "native/selfhost/command-01-unsigned-compile/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-01-unsigned-compile/stdout.raw": {
+        "bytes": 169216,
+        "sha256": "ae68df9d9e5b7a103b6b5374717191e4f8fb427a8ef1d2adf42da2717b9c78d5"
+      },
+      "native/selfhost/command-02-unsigned-bind/command.json": {
+        "bytes": 618,
+        "sha256": "cfeacbb0e219d59b6f47bc1afd00576d9975f3c88f69e510f3634d84388eccbb"
+      },
+      "native/selfhost/command-02-unsigned-bind/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-02-unsigned-bind/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-03-unsigned-text/command.json": {
+        "bytes": 619,
+        "sha256": "4b37e90a2965df228221957f2283b58828f4da1578c8d803cc4a14b5282dc1d2"
+      },
+      "native/selfhost/command-03-unsigned-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-03-unsigned-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-04-unsigned-text/command.json": {
+        "bytes": 616,
+        "sha256": "67573d28c04ef1e9ab5b5dff06f217661c6961545f04f487f62f570f2958a005"
+      },
+      "native/selfhost/command-04-unsigned-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-04-unsigned-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-05-identity-compile/command.json": {
+        "bytes": 527,
+        "sha256": "9090ba9e7a24cf0dc0d6daa15c6dea634223c5f49e8cc49da36b684e523215c7"
+      },
+      "native/selfhost/command-05-identity-compile/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-05-identity-compile/stdout.raw": {
+        "bytes": 78304,
+        "sha256": "768e233e6da9538a173112e8143c202ac171e302d945cfb4e5b8ee12839a6e9a"
+      },
+      "native/selfhost/command-06-identity-bind/command.json": {
+        "bytes": 619,
+        "sha256": "707b82962f828992ec41ed2ccde4e2f2adb12dc22891e45273b8d13f61c60d1c"
+      },
+      "native/selfhost/command-06-identity-bind/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-06-identity-bind/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-07-identity-text/command.json": {
+        "bytes": 619,
+        "sha256": "e3076c40a3df36b663236f2634ec79d1e6ffa4b356b0f956c02be78e472a351e"
+      },
+      "native/selfhost/command-07-identity-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-07-identity-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-08-identity-text/command.json": {
+        "bytes": 616,
+        "sha256": "400f5c5a1bcf5f77f2c2dfbdf043dc7cefb2432b8fb16b6cfd996dd1ff317815"
+      },
+      "native/selfhost/command-08-identity-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-08-identity-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-09-locator-compile/command.json": {
+        "bytes": 525,
+        "sha256": "f9de020aeab935fdbab93f917777d542c0d13079026dbf276499dbe600bf9b2e"
+      },
+      "native/selfhost/command-09-locator-compile/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-09-locator-compile/stdout.raw": {
+        "bytes": 88296,
+        "sha256": "6497d3fc722176d6f50174070b19eb4853ff51e322cf222323a65989b8e898e1"
+      },
+      "native/selfhost/command-10-locator-bind/command.json": {
+        "bytes": 614,
+        "sha256": "2d617c0402a02ecbbab520dd70ce9773b321b535a25939c9c2b7620f22757a67"
+      },
+      "native/selfhost/command-10-locator-bind/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-10-locator-bind/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-11-locator-text/command.json": {
+        "bytes": 614,
+        "sha256": "c54f96894b6d031fbae1cf2b3fb1c6ed18dfaa15b5e4b49143a7868f0093d970"
+      },
+      "native/selfhost/command-11-locator-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-11-locator-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-12-locator-text/command.json": {
+        "bytes": 612,
+        "sha256": "d4a0c91762bc404963c960812d1aeb0059a72327de66743089990d6b965de490"
+      },
+      "native/selfhost/command-12-locator-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-12-locator-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-13-message-compile/command.json": {
+        "bytes": 522,
+        "sha256": "153f001efc625484c10782aa07213adc456c3d8d17a8870b3dc7196038338a96"
+      },
+      "native/selfhost/command-13-message-compile/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-13-message-compile/stdout.raw": {
+        "bytes": 8600,
+        "sha256": "36aeb107b28f8c53d49ea8eb13a6bd9e2cbb14868463fc69397f6415ad95db04"
+      },
+      "native/selfhost/command-14-message-bind/command.json": {
+        "bytes": 613,
+        "sha256": "eb43682587d8515bfa1fd807cd2cd557cc0562d1d9524e3ca8c4b61dea8bea1f"
+      },
+      "native/selfhost/command-14-message-bind/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-14-message-bind/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-15-message-text/command.json": {
+        "bytes": 615,
+        "sha256": "05d91c8a3c11e7da47237f3f1f1223951b2984dbf99f1c7cecae689252915f50"
+      },
+      "native/selfhost/command-15-message-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-15-message-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-16-message-text/command.json": {
+        "bytes": 612,
+        "sha256": "66feff6e7ea74f78de724c42060273861f5de28bf09fa228af2ea1fa6340ceb3"
+      },
+      "native/selfhost/command-16-message-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-16-message-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-17-quorum-compile/command.json": {
+        "bytes": 523,
+        "sha256": "95fc0566a37f25462d692b937d3291ad25bbb4c67a9ee751298e3448460e3240"
+      },
+      "native/selfhost/command-17-quorum-compile/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-17-quorum-compile/stdout.raw": {
+        "bytes": 215480,
+        "sha256": "cf7beae9498ea811ee72f32867358bb711a9c2c7681ab0e3fb9717f02b260a7b"
+      },
+      "native/selfhost/command-18-quorum-bind/command.json": {
+        "bytes": 607,
+        "sha256": "2a33cdefb876a7181ea2585bec100fd3988055cb0202b163e4e75ef0647a2e75"
+      },
+      "native/selfhost/command-18-quorum-bind/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-18-quorum-bind/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-19-quorum-text/command.json": {
+        "bytes": 610,
+        "sha256": "9735054bec16f4b0db4923616c3889620565df5b4e045962288209c6e4a4b8f1"
+      },
+      "native/selfhost/command-19-quorum-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-19-quorum-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-20-quorum-text/command.json": {
+        "bytes": 608,
+        "sha256": "323fcf0c869b8d447384e3a7f3713005d4a5dbe1e1beb78348adc19d4b15b03e"
+      },
+      "native/selfhost/command-20-quorum-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-20-quorum-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-21-state-compile/command.json": {
+        "bytes": 519,
+        "sha256": "d43194fe1ae8a865d0264a57e64fe5a842daeb4b137e274f41274b941ec82e8f"
+      },
+      "native/selfhost/command-21-state-compile/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-21-state-compile/stdout.raw": {
+        "bytes": 99016,
+        "sha256": "b5ce5d7f17e4465f6dcbd5101ee1d63dea9a0c055290de2b9997f610050dfc16"
+      },
+      "native/selfhost/command-22-state-bind/command.json": {
+        "bytes": 602,
+        "sha256": "acdd908a935200f4b23e895c39251cd6cc335bfe70fda946ac90eafef481c883"
+      },
+      "native/selfhost/command-22-state-bind/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-22-state-bind/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-23-state-text/command.json": {
+        "bytes": 605,
+        "sha256": "11158b046642382ebbb4f9f32a59e0a1cfb37606009d179efdeada04d85ae29d"
+      },
+      "native/selfhost/command-23-state-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-23-state-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-24-state-text/command.json": {
+        "bytes": 604,
+        "sha256": "bfb35d5f0bb3ca8fd5ffafe75e77f894894b794c5e0f86f8e4db51144f7880b9"
+      },
+      "native/selfhost/command-24-state-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-24-state-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-25-guard-compile/command.json": {
+        "bytes": 520,
+        "sha256": "35989204469abdd64e99614366b50b9ebe7f8ac818c693406bcbdc2e21cb392a"
+      },
+      "native/selfhost/command-25-guard-compile/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-25-guard-compile/stdout.raw": {
+        "bytes": 10168,
+        "sha256": "ad949b88337a0352f00c349ff69f751368aafeff5bb54da0513f4c96e674c435"
+      },
+      "native/selfhost/command-26-guard-bind/command.json": {
+        "bytes": 603,
+        "sha256": "dd9c163d5e44ae6befc25553187ba4b3713d0942a274ec4cfb3fa973233e846a"
+      },
+      "native/selfhost/command-26-guard-bind/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-26-guard-bind/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-27-guard-text/command.json": {
+        "bytes": 606,
+        "sha256": "555863d06bc2ee663bbc6bdac9d0ad13665a5c0ffbb34953323b5257a2881a1a"
+      },
+      "native/selfhost/command-27-guard-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-27-guard-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-28-guard-text/command.json": {
+        "bytes": 604,
+        "sha256": "13bfe3a91bd8df82e56fdc69d8d7d3ba05e0069ed462152b8117df56a24c1c1e"
+      },
+      "native/selfhost/command-28-guard-text/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-28-guard-text/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-29-bridge/command.json": {
+        "bytes": 828,
+        "sha256": "bf3bc9dbdcfe97032846a5b4498fdbec23b3287763969c51dbf7341c00a939a9"
+      },
+      "native/selfhost/command-29-bridge/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-29-bridge/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-30-link/command.json": {
+        "bytes": 1999,
+        "sha256": "8c1e837c78e08552df6b775900fe7b2bdc8d806c01c9fd24476ccf566047e5a0"
+      },
+      "native/selfhost/command-30-link/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-30-link/stdout.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-31-original-owner-symbols/command.json": {
+        "bytes": 605,
+        "sha256": "5ecdbbe6a5ce5f1e327cba2840fd78f01d85c83ca9576b2328a1f4162883c8b8"
+      },
+      "native/selfhost/command-31-original-owner-symbols/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-31-original-owner-symbols/stdout.raw": {
+        "bytes": 10165,
+        "sha256": "55ab41dc69f8f0a0b3a25e1ffb910d89fc413e279dc99211ac6925d978775ce9"
+      },
+      "native/selfhost/command-32-linked-owner-symbols/command.json": {
+        "bytes": 552,
+        "sha256": "a9fa1ed21936ba312ba7159706db4d5c69bf95486a46d1e16f41d97c77bc36fb"
+      },
+      "native/selfhost/command-32-linked-owner-symbols/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-32-linked-owner-symbols/stdout.raw": {
+        "bytes": 10249,
+        "sha256": "64cb7bbfb0f3e1ce1590b24eda619a90e9844ed261bb454b8420b59cfd04cb52"
+      },
+      "native/selfhost/command-33-linked-owner-dynamic/command.json": {
+        "bytes": 530,
+        "sha256": "e7cc11c476a9a2743d7d210f1f851502f5dd25c90232fd25b21de5dccc49646b"
+      },
+      "native/selfhost/command-33-linked-owner-dynamic/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/selfhost/command-33-linked-owner-dynamic/stdout.raw": {
+        "bytes": 956,
+        "sha256": "9505a57795b9fe938ed0da5706ac056394d05867fc0e73463d983ae8041a72e4"
+      },
+      "native/selfhost/guard/build.json": {
+        "bytes": 1075,
+        "sha256": "323551b1e9ed0e11f9d5302e46f2a9dab4feb1a84b397d3c0167f248dcfa2699"
+      },
+      "native/selfhost/guard/compiler-input.hia": {
+        "bytes": 13340,
+        "sha256": "a609caff7c4709f00937d8252f1e9b060a33a0ae0f5c91478495a9c8d7ffe011"
+      },
+      "native/selfhost/guard/original.o": {
+        "bytes": 10168,
+        "sha256": "ad949b88337a0352f00c349ff69f751368aafeff5bb54da0513f4c96e674c435"
+      },
+      "native/selfhost/guard/original.text": {
+        "bytes": 9585,
+        "sha256": "a81a2cfe68494c5ebac437aec225fed16d3a7bb389df7b022c8f156abaf401cf"
+      },
+      "native/selfhost/guard/private.o": {
+        "bytes": 10184,
+        "sha256": "68dd6e6f257a5884b7ae52c8361d7b562d8cd0b91554fbe8e7c39c615e33c956"
+      },
+      "native/selfhost/guard/private.text": {
+        "bytes": 9585,
+        "sha256": "a81a2cfe68494c5ebac437aec225fed16d3a7bb389df7b022c8f156abaf401cf"
+      },
+      "native/selfhost/guard/source.hepta": {
+        "bytes": 13358,
+        "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+      },
+      "native/selfhost/identity/build.json": {
+        "bytes": 1082,
+        "sha256": "26859913084396ff0d08418eb9ae90ccdb0f99b3984e761e9422599e2092a450"
+      },
+      "native/selfhost/identity/compiler-input.hia": {
+        "bytes": 113098,
+        "sha256": "71fddcc79227b126c6109969cbdb9be212d809e29b356a0b107ef200cb2431ef"
+      },
+      "native/selfhost/identity/original.o": {
+        "bytes": 78304,
+        "sha256": "768e233e6da9538a173112e8143c202ac171e302d945cfb4e5b8ee12839a6e9a"
+      },
+      "native/selfhost/identity/original.text": {
+        "bytes": 77728,
+        "sha256": "f62054473b0a745c7a6d73cf00b779179d1a9f10cf7c18216c5705f483b00650"
+      },
+      "native/selfhost/identity/private.o": {
+        "bytes": 78328,
+        "sha256": "4b1ad7206f7b46eee9d1647355b1932cf27f3b027ec7a00ec7147d093bb243ad"
+      },
+      "native/selfhost/identity/private.text": {
+        "bytes": 77728,
+        "sha256": "f62054473b0a745c7a6d73cf00b779179d1a9f10cf7c18216c5705f483b00650"
+      },
+      "native/selfhost/identity/source.hepta": {
+        "bytes": 113118,
+        "sha256": "40139196315e7e64a214a00ba4ff1270d88fd996ea644915e0160dcf31bc6641"
+      },
+      "native/selfhost/locator/build.json": {
+        "bytes": 1081,
+        "sha256": "2f369004e59a629d16aaaf859749aef00dd257496a862a81c403e18835e9bd98"
+      },
+      "native/selfhost/locator/compiler-input.hia": {
+        "bytes": 121957,
+        "sha256": "dd56eb9659d3aec5a70ec27b3833c39aca653611aee9898e473a1a33023cabf5"
+      },
+      "native/selfhost/locator/original.o": {
+        "bytes": 88296,
+        "sha256": "6497d3fc722176d6f50174070b19eb4853ff51e322cf222323a65989b8e898e1"
+      },
+      "native/selfhost/locator/original.text": {
+        "bytes": 87719,
+        "sha256": "3eafb3e790ca2d86281298d7c7a83cc912bdfc543ea36c1122abe7ce3d1c06ff"
+      },
+      "native/selfhost/locator/private.o": {
+        "bytes": 88320,
+        "sha256": "ee7a8a2af93716bebcf3f8de291bc873f6de4fda21daf0cfaa9625cabd55f5ed"
+      },
+      "native/selfhost/locator/private.text": {
+        "bytes": 87719,
+        "sha256": "3eafb3e790ca2d86281298d7c7a83cc912bdfc543ea36c1122abe7ce3d1c06ff"
+      },
+      "native/selfhost/locator/source.hepta": {
+        "bytes": 121984,
+        "sha256": "21963d73e3c0134a5b3b2072e8a4c6d51ea5712bfa6d03ec63fc628c6f3567f2"
+      },
+      "native/selfhost/message/build.json": {
+        "bytes": 1073,
+        "sha256": "9c65c3e77a96a2a928c8c9afff335b67bb35bc0333d64980a522555be97375f4"
+      },
+      "native/selfhost/message/compiler-input.hia": {
+        "bytes": 9597,
+        "sha256": "6b50cb5233ed50c7a6b510b87952c51c02444efdbbdc9b43fca2a246de75a2f1"
+      },
+      "native/selfhost/message/original.o": {
+        "bytes": 8600,
+        "sha256": "36aeb107b28f8c53d49ea8eb13a6bd9e2cbb14868463fc69397f6415ad95db04"
+      },
+      "native/selfhost/message/original.text": {
+        "bytes": 8022,
+        "sha256": "044814e75f0b679b6ae8a754d42f5d6a3692fe403d165e87ddc91f519c27e116"
+      },
+      "native/selfhost/message/private.o": {
+        "bytes": 8624,
+        "sha256": "869f5f6b38736c1f571ac11e8aab8ddff4575209110b357bdee416e189f93aeb"
+      },
+      "native/selfhost/message/private.text": {
+        "bytes": 8022,
+        "sha256": "044814e75f0b679b6ae8a754d42f5d6a3692fe403d165e87ddc91f519c27e116"
+      },
+      "native/selfhost/message/source.hepta": {
+        "bytes": 9620,
+        "sha256": "3cb5dc26e111770a2b94b4fa350064389d2dadb0587a4bfa1dc49b1998f58d60"
+      },
+      "native/selfhost/owned.map": {
+        "bytes": 3841,
+        "sha256": "c06288adaa8f31c530354cc0c7e850b11826e5a422366dd806a92c55a21b6230"
+      },
+      "native/selfhost/owner-bridge.o": {
+        "bytes": 7680,
+        "sha256": "f3b8403ee5cdd38adc7517c2296b170e8ea96fe7775a69d66840ae809729fe80"
+      },
+      "native/selfhost/pq-release-bundle-v1.so": {
+        "bytes": 1776752,
+        "sha256": "f66b3e49067a410b786703747b5919511ac9716f91aa370f24674a0f58a2bde4"
+      },
+      "native/selfhost/quorum/build.json": {
+        "bytes": 1083,
+        "sha256": "6563f1c1da3c39b757eaec1e52544d8784ec05f5f0d316667a9598618e5ce74d"
+      },
+      "native/selfhost/quorum/compiler-input.hia": {
+        "bytes": 236649,
+        "sha256": "25f70d6682424d584584051df715205a1447cda193753bd0c37c7704b5aa0a86"
+      },
+      "native/selfhost/quorum/original.o": {
+        "bytes": 215480,
+        "sha256": "cf7beae9498ea811ee72f32867358bb711a9c2c7681ab0e3fb9717f02b260a7b"
+      },
+      "native/selfhost/quorum/original.text": {
+        "bytes": 214904,
+        "sha256": "ff1cb1a663ce07d4fc4ce4f30c4001b32cd1b5a3fe3571c70e49fcc8aefe0447"
+      },
+      "native/selfhost/quorum/private.o": {
+        "bytes": 215496,
+        "sha256": "cbe659d9dca903acbb7d7913911f9d8130d6a40f7e541e1de6299cdaa27fdc75"
+      },
+      "native/selfhost/quorum/private.text": {
+        "bytes": 214904,
+        "sha256": "ff1cb1a663ce07d4fc4ce4f30c4001b32cd1b5a3fe3571c70e49fcc8aefe0447"
+      },
+      "native/selfhost/quorum/source.hepta": {
+        "bytes": 236678,
+        "sha256": "5a20d4306f73f58cb487801fa1ff54fc1aeb7f465425c86177040ccd4f14fe7d"
+      },
+      "native/selfhost/retained-original/auth-private.o": {
+        "bytes": 464400,
+        "sha256": "c1619c1e87a73bf2e4809ddbb30084584debee306fe68fa2bac79946b6e6237d"
+      },
+      "native/selfhost/retained-original/owned.o": {
+        "bytes": 24296,
+        "sha256": "f2ce7390aa8bdefaac79f57b9a232235d1f17975847fccd1154d4fc3d37a3f5e"
+      },
+      "native/selfhost/retained-original/profile-private.o": {
+        "bytes": 369112,
+        "sha256": "156cef6b7edbcb4b32197a8a3e8b98e2dbe712fd923b70309b83dacdec13d032"
+      },
+      "native/selfhost/retained-original/release-owned.o": {
+        "bytes": 13808,
+        "sha256": "e9b0e800454ad33264087d985591602483a5decb516136574b937f28dfcfe61f"
+      },
+      "native/selfhost/retained-original/rotation-owned.o": {
+        "bytes": 16880,
+        "sha256": "b090f03db983c37a9da33ee611112b33fd2a3b15392f4b88f289f5fbd3678bf1"
+      },
+      "native/selfhost/retained-original/sha256-private.o": {
+        "bytes": 29552,
+        "sha256": "03703afd96ea499282d2e0965700575014053d1f3f5bfd797fbd01eb7a048c73"
+      },
+      "native/selfhost/retained-original/sha512-private.o": {
+        "bytes": 43800,
+        "sha256": "edb505b8356a1fcdc0cb31bb4a4cde23ccf1468cc694f888038bec1f10d4bd48"
+      },
+      "native/selfhost/retained-original/transition-owned.o": {
+        "bytes": 12672,
+        "sha256": "e2c1b000de8899ec1b4370f58b616fe139687e1a5cd31787017c55f92d7a1bc7"
+      },
+      "native/selfhost/retained-original/verify-private.o": {
+        "bytes": 124928,
+        "sha256": "7961cbd1c8ac146848c94fc929163ff065e7e529b30f3d20f618b7f55731c9d8"
+      },
+      "native/selfhost/state/build.json": {
+        "bytes": 1079,
+        "sha256": "bdc4dfffab2708eb3bf763912b7899ce662c4458d4b795c18377844cbfec02f3"
+      },
+      "native/selfhost/state/compiler-input.hia": {
+        "bytes": 136418,
+        "sha256": "c7fbc9abfa5cbf1dca5c493ef60181e5d4d947738a027bb127035b5a8a3ed246"
+      },
+      "native/selfhost/state/original.o": {
+        "bytes": 99016,
+        "sha256": "b5ce5d7f17e4465f6dcbd5101ee1d63dea9a0c055290de2b9997f610050dfc16"
+      },
+      "native/selfhost/state/original.text": {
+        "bytes": 98437,
+        "sha256": "1639b1bfafa5bceabea822d1bca68da6d3a902baf70b8a0a87cc8ed10801d64b"
+      },
+      "native/selfhost/state/private.o": {
+        "bytes": 99032,
+        "sha256": "ce84491c1ad1e9e429c8e4e691ac6718ce2ca75551e1c42cf5e3a5e6e226f12d"
+      },
+      "native/selfhost/state/private.text": {
+        "bytes": 98437,
+        "sha256": "1639b1bfafa5bceabea822d1bca68da6d3a902baf70b8a0a87cc8ed10801d64b"
+      },
+      "native/selfhost/state/source.hepta": {
+        "bytes": 136465,
+        "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+      },
+      "native/selfhost/unsigned/build.json": {
+        "bytes": 1085,
+        "sha256": "1c5bf6587dab36e4fa40312711271904a92e95c92ec782a099392ac4a386a81f"
+      },
+      "native/selfhost/unsigned/compiler-input.hia": {
+        "bytes": 205795,
+        "sha256": "98ca93060381e2d60b04494064490652a6f42c03926fa7e07fc36bd35e2bd32a"
+      },
+      "native/selfhost/unsigned/original.o": {
+        "bytes": 169216,
+        "sha256": "ae68df9d9e5b7a103b6b5374717191e4f8fb427a8ef1d2adf42da2717b9c78d5"
+      },
+      "native/selfhost/unsigned/original.text": {
+        "bytes": 168639,
+        "sha256": "1104c55cb0849185b745c30677a86d6f75c8c6b204895cb97ec996643165ec96"
+      },
+      "native/selfhost/unsigned/private.o": {
+        "bytes": 169240,
+        "sha256": "73e9027e8f50031532856dc52e40ab975c81dfe0483182f319cc7f49cee6ed14"
+      },
+      "native/selfhost/unsigned/private.text": {
+        "bytes": 168639,
+        "sha256": "1104c55cb0849185b745c30677a86d6f75c8c6b204895cb97ec996643165ec96"
+      },
+      "native/selfhost/unsigned/source.hepta": {
+        "bytes": 205890,
+        "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+      },
+      "observations/corpus.json": {
+        "bytes": 2037453,
+        "sha256": "f263391e60acb90719218f478fb072927274bf1d7a3a80e2e80ac83ce61a71b3"
+      },
+      "observations/result.json": {
+        "bytes": 2052301,
+        "sha256": "56aa2489db11cb8a9dfa47e5c68f4f3eb260ec623a34a161a8af0d590ed0902e"
+      },
+      "source/hia/platform/pq_release_bundle_v1/README.md": {
+        "bytes": 6696,
+        "sha256": "f28fc34668d64eb0cd26ff64dea075a1e0e7e967265f8b6e1742e13684cdb966"
+      },
+      "source/hia/platform/pq_release_bundle_v1/build.py": {
+        "bytes": 20377,
+        "sha256": "6c66463e73592c7fc064fa5afd5e89643957e23f6b30a4527708163a58850282"
+      },
+      "source/hia/platform/pq_release_bundle_v1/guard-source-binding.json": {
+        "bytes": 3122,
+        "sha256": "c4ec25be7642a7cb9ec6ce8ed72eb3515bbd18c6484d2a766b2367b68f0bac38"
+      },
+      "source/hia/platform/pq_release_bundle_v1/layout-pins.json": {
+        "bytes": 1387,
+        "sha256": "e201a389bbeaf3397b478580f924ac7552c56e4dbfc659dd0ce6fa9d65994a36"
+      },
+      "source/hia/platform/pq_release_bundle_v1/observe_normal.py": {
+        "bytes": 22917,
+        "sha256": "a5b9186a5afccceabd87e93939b8e16182dcaf7d89738d76677b7921db6f1239"
+      },
+      "source/hia/platform/pq_release_bundle_v1/owner_bridge.c": {
+        "bytes": 15170,
+        "sha256": "46b7ad70748dcbb82d382e67df74155cc5f9d039f484fa55a81b48bbdba83bea"
+      },
+      "source/hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h": {
+        "bytes": 2019,
+        "sha256": "9b944efb95c1cba277ebae589183f5df8d772271f8e375761a082d219aa0f99b"
+      },
+      "source/hia/platform/pq_release_bundle_v1/state-source-binding.json": {
+        "bytes": 7790,
+        "sha256": "228198abce7409cdd52aa6db16fb4301aa0de24ab1c0b7a249f19673ed092e68"
+      },
+      "source/hia/src/release_bundle/pq_bundle_guard_v1.hepta": {
+        "bytes": 13358,
+        "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+      },
+      "source/hia/src/release_bundle/pq_bundle_owned_state_v1.hepta": {
+        "bytes": 136465,
+        "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+      },
+      "source/hia/tools/generate_pq_bundle_guard_v1.py": {
+        "bytes": 10124,
+        "sha256": "458bf58d8da78413b8030b301193ab955b90b78b8e4943e3b1c71fb966fe9197"
+      },
+      "source/hia/tools/generate_pq_bundle_owned_state_v1.py": {
+        "bytes": 9337,
+        "sha256": "25f35b0cbd541128eb19b8bf57b85e94669d9af392088cf430c149192211f602"
+      },
+      "state-adaptation/before/hia/platform/pq_release_bundle_v1/state-source-binding.json": {
+        "bytes": 7408,
+        "sha256": "d5b38a2ce353516ea91fb1554ec75ef19849427547e6dbf1e506f358b0a688ed"
+      },
+      "state-adaptation/before/hia/src/release_bundle/pq_bundle_owned_state_v1.hepta": {
+        "bytes": 136608,
+        "sha256": "a8e9e05ad8f14f0789e725efe687b9e87577bacca606e7ef3464b6539f4cc0fe"
+      },
+      "state-adaptation/before/hia/tools/generate_pq_bundle_owned_state_v1.py": {
+        "bytes": 8724,
+        "sha256": "64986c5369b68e801b2c069c5b56a63c7874139677feded17bf42d031ab20402"
+      },
+      "state-adaptation/first-edit-failure.json": {
+        "bytes": 435,
+        "sha256": "78bb36783abe22f311835bcd22b6a6c6b590defdfc30e76eb4d8cfe55241ac87"
+      },
+      "state-adaptation/first-edit-generator.py": {
+        "bytes": 9337,
+        "sha256": "da3afcb09effba09cd5b1afbfea4fd4c0ca20e0f4c8b46730837c819a96070c4"
+      }
+    },
+    "path": "/workspace/scratch/acc7bb0c9f99/release_bundle_observations/same_call_normal02/complete-native-and-normal.tar.gz",
+    "sha256": "3de6d056bfdef0c8f03ccc8e2bbcf645f0b125a501b0f4a64f1f99149fa20c35",
+    "verified_complete": true
+  },
+  "full_owner_gate": false,
+  "input_only_corpus": {
+    "bytes": 2037453,
+    "path": "/tmp/acc7-m15-signed-normal02/corpus.json",
+    "same_bytes_as_normal01": true,
+    "sha256": "f263391e60acb90719218f478fb072927274bf1d7a3a80e2e80ac83ce61a71b3"
+  },
+  "native_build": {
+    "bytes": 128784,
+    "image": {
+      "bytes": 1776752,
+      "sha256": "f66b3e49067a410b786703747b5919511ac9716f91aa370f24674a0f58a2bde4"
+    },
+    "path": "/tmp/acc7-m15-owner-linked05/selfhost/build.json",
+    "sha256": "bd2b0bf061a87578ffb00fde64ebba7ff441c6c629369a7d6c2c88f17def1a38",
+    "source_unchanged": true,
+    "state_source": {
+      "bytes": 136465,
+      "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+    },
+    "status": "LINKED_NOT_EXECUTED"
+  },
+  "normal_run": {
+    "bytes": 2052301,
+    "live_native_handles_remaining": 0,
+    "ordinary_accepted": 2,
+    "original_native_recoveries": 1,
+    "path": "/tmp/acc7-m15-signed-normal02/result.json",
+    "root_rotations": 1,
+    "same_call_accepted": 5,
+    "seconds": 6.8514251230008085,
+    "sha256": "56aa2489db11cb8a9dfa47e5c68f4f3eb260ec623a34a161a8af0d590ed0902e",
+    "status": "PASS"
+  },
+  "old_frozen_sources_changed": false,
+  "original_rust_differential": false,
+  "preflight": {
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 157,
+      "sha256": "73decd916b9dac332c870743850689c7977ac01a298ef70b39bbe758a0583a82"
+    }
+  },
+  "prepared_verifier_work_equivalence": false,
+  "production_activation": false,
+  "retirement_accepted": false,
+  "schema": "trnm.pq-release-bundle-same-call-handoff.v1",
+  "signature_call_count_instrumented": false,
+  "source_checks": [
+    {
+      "check": "Python AST",
+      "path": "hia/platform/pq_release_bundle_v1/build.py",
+      "status": "PASS"
+    },
+    {
+      "check": "JSON parse",
+      "path": "hia/platform/pq_release_bundle_v1/guard-source-binding.json",
+      "status": "PASS"
+    },
+    {
+      "check": "JSON parse",
+      "path": "hia/platform/pq_release_bundle_v1/layout-pins.json",
+      "status": "PASS"
+    },
+    {
+      "check": "Python AST",
+      "path": "hia/platform/pq_release_bundle_v1/observe_normal.py",
+      "status": "PASS"
+    },
+    {
+      "check": "JSON parse",
+      "path": "hia/platform/pq_release_bundle_v1/state-source-binding.json",
+      "status": "PASS"
+    },
+    {
+      "check": "Python AST",
+      "path": "hia/tools/generate_pq_bundle_guard_v1.py",
+      "status": "PASS"
+    },
+    {
+      "check": "Python AST",
+      "path": "hia/tools/generate_pq_bundle_owned_state_v1.py",
+      "status": "PASS"
+    }
+  ],
+  "source_files": {
+    "hia/platform/pq_release_bundle_v1/README.md": {
+      "bytes": 6696,
+      "sha256": "f28fc34668d64eb0cd26ff64dea075a1e0e7e967265f8b6e1742e13684cdb966"
+    },
+    "hia/platform/pq_release_bundle_v1/build.py": {
+      "bytes": 20377,
+      "sha256": "6c66463e73592c7fc064fa5afd5e89643957e23f6b30a4527708163a58850282"
+    },
+    "hia/platform/pq_release_bundle_v1/guard-source-binding.json": {
+      "bytes": 3122,
+      "sha256": "c4ec25be7642a7cb9ec6ce8ed72eb3515bbd18c6484d2a766b2367b68f0bac38"
+    },
+    "hia/platform/pq_release_bundle_v1/layout-pins.json": {
+      "bytes": 1387,
+      "sha256": "e201a389bbeaf3397b478580f924ac7552c56e4dbfc659dd0ce6fa9d65994a36"
+    },
+    "hia/platform/pq_release_bundle_v1/observe_normal.py": {
+      "bytes": 22917,
+      "sha256": "a5b9186a5afccceabd87e93939b8e16182dcaf7d89738d76677b7921db6f1239"
+    },
+    "hia/platform/pq_release_bundle_v1/owner_bridge.c": {
+      "bytes": 15170,
+      "sha256": "46b7ad70748dcbb82d382e67df74155cc5f9d039f484fa55a81b48bbdba83bea"
+    },
+    "hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h": {
+      "bytes": 2019,
+      "sha256": "9b944efb95c1cba277ebae589183f5df8d772271f8e375761a082d219aa0f99b"
+    },
+    "hia/platform/pq_release_bundle_v1/state-source-binding.json": {
+      "bytes": 7790,
+      "sha256": "228198abce7409cdd52aa6db16fb4301aa0de24ab1c0b7a249f19673ed092e68"
+    },
+    "hia/src/release_bundle/pq_bundle_guard_v1.hepta": {
+      "bytes": 13358,
+      "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+    },
+    "hia/src/release_bundle/pq_bundle_owned_state_v1.hepta": {
+      "bytes": 136465,
+      "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+    },
+    "hia/tools/generate_pq_bundle_guard_v1.py": {
+      "bytes": 10124,
+      "sha256": "458bf58d8da78413b8030b301193ab955b90b78b8e4943e3b1c71fb966fe9197"
+    },
+    "hia/tools/generate_pq_bundle_owned_state_v1.py": {
+      "bytes": 9337,
+      "sha256": "25f35b0cbd541128eb19b8bf57b85e94669d9af392088cf430c149192211f602"
+    }
+  },
+  "state_adaptation": "Remove the frozen shadow nonzero-anchor requirement from the new exclusive-owner projection; original accept_with_quorum only checks checkpoint equality. The prior source and its original observations retain their original identities.",
+  "status": "PASS",
+  "whole_original_crate_qualified": false
+}

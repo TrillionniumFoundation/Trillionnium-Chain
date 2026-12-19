@@ -1,0 +1,47 @@
+{
+  "new_observer": {
+    "bytes": 56270,
+    "sha256": "1e39524659671b95ee3f0cd133624f26785abfd29d4e9f01c428a1ed33f9b82a"
+  },
+  "new_remote_integration_attempt": true,
+  "original_reference_helper": {
+    "bytes": 22964,
+    "sha256": "4763bf426f3a9dafe090dce77c28a3317267a1e5b82b7811b4c81caa1e13033e"
+  },
+  "original_sources": {
+    "hia/platform/generation_sqlite_readback_current_v11/qualify.py": {
+      "bytes": 22964,
+      "sha256": "4763bf426f3a9dafe090dce77c28a3317267a1e5b82b7811b4c81caa1e13033e"
+    },
+    "hia/platform/generation_sqlite_readback_native_current_v14/qualify.py": {
+      "bytes": 21701,
+      "sha256": "10e285e139ba978a68455e71125cf6cf09c19ffbef655a867ddf915894536867"
+    },
+    "hia/platform/generation_sqlite_readback_v8/wire.py": {
+      "bytes": 4964,
+      "sha256": "860bdc488017e109a6648c788cfbe58289f2b7ed0e22a3736a24ce9012df45be"
+    },
+    "hia/platform/generation_witness_constructor_v17/qualify.py": {
+      "bytes": 16159,
+      "sha256": "ddd73d5e62c3fa4dbb97e3f55902401381c3efc2e0aceff0a0cd25f39c064df1"
+    },
+    "hia/tests/rust_generation_sqlite_readback_native_current_v14_reference.rs": {
+      "bytes": 41160,
+      "sha256": "e0485cd93046e82a465eec51f1da5fef7bef098546f387f3f56d75159a19d5d6"
+    },
+    "hia/tests/rust_generation_witness_constructor_v17_reference.rs": {
+      "bytes": 34548,
+      "sha256": "8a3abcb1acd0f0799362ef5f485ed8eb2051fc562448a6f1f8630e348c5cb327"
+    },
+    "hia/tools/generation_original_reference.py": {
+      "bytes": 7258,
+      "sha256": "9c6b8df50931cca080b391faa8b4277fe263a5955b6984b017b8bda27f1b3797"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": {
+      "bytes": 40278,
+      "sha256": "18684092d5a701e4a11587361b0181d2ce80e8ec194e3092b7e6276b9a81a561"
+    }
+  },
+  "prior_cloud_draft_recovered": false,
+  "schema": "trnm.generation-owned-witness-source-inputs.v18"
+}

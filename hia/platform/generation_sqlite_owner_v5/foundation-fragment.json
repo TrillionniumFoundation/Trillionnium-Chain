@@ -1,0 +1,22 @@
+{
+  "id": "platform/generation-sqlite-owner-v5",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Additive GPO5 raw-Event entry joins exact source-bound native initialization to the unchanged held v3 owner through one private provider and actual SQLite connection. HIA retains the randomblob journal identity, original configuration, schema and WAL policy; the first snapshot adopts that live handle before BEGIN IMMEDIATE and preserves complete precommit and postcommit replay. Plain and observed normal executions on Direct and exact pinned Selfhost initialize absent and physically empty files, publish the actual 72-byte identity/head, and pass untouched original Rust cold reopen. Actual observed transcripts contain one initialization OPEN and one final-replay CLOSE. Original public Prepare replays the retained first event and Begin/Bind continue all four native journals under the same identity. Original full qualification, recursive parent creation, public make/Replay and external owner callbacks, recovery authority, full accepted capacities, allocation/panic equivalence, service budgets, cross-target execution, Node integration, production activation and retirement remain open.",
+  "sources": [
+    "hia/platform/generation_sqlite_owner_v5/owner.hepta",
+    "hia/platform/generation_sqlite_owner_v5/initialize.hepta",
+    "hia/platform/generation_sqlite_owner_v5/initialize_binding.hepta",
+    "hia/platform/generation_sqlite_owner_v5/snapshot.hepta"
+  ],
+  "tests": [
+    "hia/platform/generation_sqlite_owner_v5/api.h",
+    "hia/platform/generation_sqlite_owner_v5/carrier.c",
+    "hia/platform/generation_sqlite_owner_v5/binding.json",
+    "hia/platform/generation_sqlite_owner_v5/binding.py",
+    "hia/platform/generation_sqlite_owner_v5/build.py",
+    "hia/platform/generation_sqlite_owner_v5/fixture_host.py",
+    "hia/platform/generation_sqlite_owner_v5/qualify.py",
+    "hia/tests/test_settlement_generation_sqlite_owner_v5.py"
+  ]
+}

@@ -1,0 +1,169 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_two_record_prefix_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  n:usize = buffer.len(s)
+  cap:usize = const() {"value":1048576}
+  fits:bool = compare.eq(n,cap)
+  branch fits dispatch(r,s,w) refuse()
+block dispatch(dr:readbuf,ds:mutbuf,dw:mutbuf)
+  phase_slot:u64 = const() {"value":0}
+  phase:u64 = call(ds,phase_slot) {"function":"cp_get"}
+  closed:u64 = const() {"value":29}
+  poisoned:bool = compare.eq(phase,closed)
+  branch poisoned refuse() run(dr,ds,dw,phase)
+block run(qr:readbuf,qs:mutbuf,qw:mutbuf,phase_before:u64)
+  phase_slot_q:u64 = const() {"value":0}
+  response:u32 = call(qr,qs,qw) {"function":"gsf_read"}
+  next_phase:u64 = call(qs,phase_slot_q) {"function":"cp_get"}
+  row_step:u64 = const() {"value":18}
+  finalize:u64 = const() {"value":19}
+  need:u32 = const() {"value":198}
+  from_step:bool = compare.eq(phase_before,row_step)
+  to_finalize:bool = compare.eq(next_phase,finalize)
+  pending:bool = compare.eq(response,need)
+  final_step:bool = bool.and(from_step,to_finalize)
+  before_finalize:bool = bool.and(final_step,pending)
+  branch before_finalize replay(qs,qw) return_response(response)
+block replay(rs:mutbuf,rw:mutbuf)
+  result:u32 = call(rs,rw) {"function":"gtsp_stage"}
+  continue_code:u32 = const() {"value":198}
+  pass:bool = compare.eq(result,continue_code)
+  branch pass return_response(result) seal(rs)
+block seal(ss:mutbuf)
+  phase_at:u64 = const() {"value":0}
+  phase_terminal:u64 = const() {"value":29}
+  extent_at:u64 = const() {"value":56}
+  zero:u64 = const() {"value":0}
+  _discard:u64 = call(ss,extent_at,zero) {"function":"cp_put"}
+  _seal:u64 = call(ss,phase_at,phase_terminal) {"function":"cp_put"}
+  jump refuse()
+block return_response(rc:u32)
+  ret(rc)
+block refuse()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end
+fn gtsp_stage(s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(s:mutbuf,w:mutbuf)
+  count_at:u64 = const() {"value":4228}
+  count:u64 = call(s,count_at) {"function":"cp_get"}
+  six:u64 = const() {"value":6}
+  expected_count:bool = compare.eq(count,six)
+  branch expected_count fixed_rows(s,w) refuse()
+block fixed_rows(fs:mutbuf,fw:mutbuf)
+  a_at:u64 = const() {"value":4308}
+  b_at:u64 = const() {"value":5222}
+  i_at:u64 = const() {"value":6136}
+  j_at:u64 = const() {"value":6433}
+  al:u64 = call(fs,a_at) {"function":"cp_get"}
+  bl:u64 = call(fs,b_at) {"function":"cp_get"}
+  il:u64 = call(fs,i_at) {"function":"cp_get"}
+  jl:u64 = call(fs,j_at) {"function":"cp_get"}
+  prep:u64 = const() {"value":866}
+  intent:u64 = const() {"value":249}
+  a:bool = compare.eq(al,prep)
+  b:bool = compare.eq(bl,prep)
+  i:bool = compare.eq(il,intent)
+  j:bool = compare.eq(jl,intent)
+  prep_ok:bool = bool.and(a,b)
+  intent_ok:bool = bool.and(i,j)
+  fixed:bool = bool.and(prep_ok,intent_ok)
+  branch fixed bind_a(fs,fw) refuse()
+block bind_a(xs:mutbuf,xw:mutbuf)
+  a_at_x:u64 = const() {"value":6730}
+  al_x:u64 = call(xs,a_at_x) {"function":"cp_get"}
+  lo:u64 = const() {"value":133}
+  hi:u64 = const() {"value":645}
+  min_a:bool = compare.ge(al_x,lo)
+  max_a:bool = compare.le(al_x,hi)
+  a_ok:bool = bool.and(min_a,max_a)
+  branch a_ok bind_b(xs,xw,al_x,lo,hi) refuse()
+block bind_b(ys:mutbuf,yw:mutbuf,ya:u64,yl:u64,yh:u64)
+  b_at_y0:u64 = const() {"value":6778}
+  b_at_y:u64 = int.add.wrap(b_at_y0,ya)
+  bl_y:u64 = call(ys,b_at_y) {"function":"cp_get"}
+  min_b:bool = compare.ge(bl_y,yl)
+  max_b:bool = compare.le(bl_y,yh)
+  b_ok:bool = bool.and(min_b,max_b)
+  branch b_ok extent(ys,yw,ya,bl_y) refuse()
+block extent(es:mutbuf,ew:mutbuf,ea:u64,eb:u64)
+  cursor_at:u64 = const() {"value":96}
+  observed:u64 = call(es,cursor_at) {"function":"cp_get"}
+  pair:u64 = int.add.wrap(ea,eb)
+  snapshot_fixed:u64 = const() {"value":6786}
+  end:u64 = int.add.wrap(snapshot_fixed,pair)
+  precise:bool = compare.eq(end,observed)
+  branch precise allocate(es,ew,ea,eb,pair) refuse()
+block allocate(ks:mutbuf,kw:mutbuf,ka:u64,kb:u64,kp:u64)
+  wire_fixed:u64 = const() {"value":2338}
+  bytes_k:u64 = int.add.wrap(kp,wire_fixed)
+  cap_k:usize = int.cast(bytes_k) {"mode":"wrap"}
+  candidate:buffer,ok_k:bool = buffer.try_new(cap_k)
+  branch ok_k allocate_output(ks,kw,ka,kb,candidate) drop_one(candidate)
+block allocate_output(os:mutbuf,ow:mutbuf,oa:u64,ob:u64,oi:buffer)
+  cap_o:usize = const() {"value":66}
+  output:buffer,ok_o:bool = buffer.try_new(cap_o)
+  branch ok_o pack(os,ow,oa,ob,oi,output) drop_two(oi,output)
+block pack(ps:mutbuf,pw:mutbuf,pa:u64,pb:u64,pi:buffer,po:buffer)
+  target:mutbuf = borrow.mut(pi)
+  z:u64 = const() {"value":0}
+  cfg_from:u64 = const() {"value":4128}
+  cfg_bytes:u64 = const() {"value":100}
+  _cfg:u64 = call(ps,cfg_from,target,z,cfg_bytes) {"function":"cp_wout"}
+  word_bits:u64 = const() {"value":32}
+  second:u64 = int.shl.checked(pb,word_bits)
+  packed:u64 = bit.or(pa,second)
+  _sizes:u64 = call(target,cfg_bytes,packed) {"function":"cp_put"}
+  a_from:u64 = const() {"value":4316}
+  b_from:u64 = const() {"value":5230}
+  i_from:u64 = const() {"value":6144}
+  j_from:u64 = const() {"value":6441}
+  a_to:u64 = const() {"value":108}
+  b_to:u64 = const() {"value":974}
+  i_to:u64 = const() {"value":1840}
+  j_to:u64 = const() {"value":2089}
+  prep_n:u64 = const() {"value":866}
+  intent_n:u64 = const() {"value":249}
+  _a:u64 = call(ps,a_from,target,a_to,prep_n) {"function":"cp_wout"}
+  _b:u64 = call(ps,b_from,target,b_to,prep_n) {"function":"cp_wout"}
+  _i:u64 = call(ps,i_from,target,i_to,intent_n) {"function":"cp_wout"}
+  _j:u64 = call(ps,j_from,target,j_to,intent_n) {"function":"cp_wout"}
+  bind_a_from:u64 = const() {"value":6738}
+  bind_b_base:u64 = const() {"value":6786}
+  bind_b_from:u64 = int.add.wrap(bind_b_base,pa)
+  bind_a_to:u64 = const() {"value":2338}
+  bind_b_to:u64 = int.add.wrap(bind_a_to,pa)
+  _ba:u64 = call(ps,bind_a_from,target,bind_a_to,pa) {"function":"cp_wout"}
+  _bb:u64 = call(ps,bind_b_from,target,bind_b_to,pb) {"function":"cp_wout"}
+  _ = loan.end(target)
+  input_loan:readbuf = borrow.read(pi)
+  output_loan:mutbuf = borrow.mut(po)
+  result:u32 = call(input_loan,output_loan,pw) {"function":"gtp_two_prefix"}
+  _ = loan.end(output_loan)
+  _ = loan.end(input_loan)
+  _ = owner.drop(pi)
+  zero_rc:u32 = const() {"value":0}
+  accepted:bool = compare.eq(result,zero_rc)
+  branch accepted retain(ps,po) drop_one(po)
+block retain(rs:mutbuf,ro:buffer)
+  result_view:readbuf = borrow.read(ro)
+  from:u64 = const() {"value":0}
+  dest:u64 = const() {"value":4096}
+  len:u64 = const() {"value":66}
+  _body:u64 = call(result_view,from,rs,dest,len) {"function":"cp_copy"}
+  _ = loan.end(result_view)
+  _ = owner.drop(ro)
+  pending_at:u64 = const() {"value":56}
+  _pending:u64 = call(rs,pending_at,len) {"function":"cp_put"}
+  next:u32 = const() {"value":198}
+  ret(next)
+block drop_two(di:buffer,do0:buffer)
+  _ = owner.drop(di)
+  jump drop_one(do0)
+block drop_one(x:buffer)
+  _ = owner.drop(x)
+  jump refuse()
+block refuse()
+  fail:u32 = const() {"value":100}
+  ret(fail)
+end

@@ -1,0 +1,112 @@
+{
+  "baseline_unchanged": true,
+  "controls": 21,
+  "rows": [
+    {
+      "error": "Missing or linked evidence: /home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification-readback-mutants/missing-original-executable/original/pipe-reference",
+      "name": "missing-original-executable",
+      "refused": true
+    },
+    {
+      "error": "Unchanged complete original helper bodies absent",
+      "name": "missing-original-declaration",
+      "refused": true
+    },
+    {
+      "error": "Complete native Worker pipe owner differs",
+      "name": "changed-image-relabelled",
+      "refused": true
+    },
+    {
+      "error": "Incomplete real pipe case roster",
+      "name": "empty-case-roster",
+      "refused": true
+    },
+    {
+      "error": "Actual complete pipe bytes differ: binary:original:stdout",
+      "name": "wrong-bytes-both-observers",
+      "refused": true
+    },
+    {
+      "error": "Changed original compiler invocation",
+      "name": "empty-original-argv",
+      "refused": true
+    },
+    {
+      "error": "Original compiler family/version changed",
+      "name": "wrong-compiler-identity",
+      "refused": true
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification-readback-mutants/missing-compiler-streams/original/rustc.stdout.raw'",
+      "name": "missing-compiler-streams",
+      "refused": true
+    },
+    {
+      "error": "Changed exact original/native case invocation: empty",
+      "name": "wrong-case-argv",
+      "refused": true
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification-readback-mutants/missing-anyhow-dependency/original/dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib'",
+      "name": "missing-anyhow-dependency",
+      "refused": true
+    },
+    {
+      "error": "Incomplete native callable controls",
+      "name": "unrelated-callable-names",
+      "refused": true
+    },
+    {
+      "error": "Incomplete native callable controls",
+      "name": "failed-callable-row",
+      "refused": true
+    },
+    {
+      "error": "'schema'",
+      "name": "minimal-emitter-receipt",
+      "refused": true
+    },
+    {
+      "error": "Mandatory native source closure omitted",
+      "name": "empty-native-source-inputs",
+      "refused": true
+    },
+    {
+      "error": "Actual emitter invocation/refusal roster changed",
+      "name": "renamed-emitter-refusals",
+      "refused": true
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification-readback-mutants/missing-protocol-raw/protocol-controls/eof.stdin.raw'",
+      "name": "missing-protocol-raw",
+      "refused": true
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification-readback-mutants/missing-c-callers/c-callers/caller.c'",
+      "name": "missing-c-callers",
+      "refused": true
+    },
+    {
+      "error": "Native protocol outcome changed",
+      "name": "bogus-protocol-results",
+      "refused": true
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification-readback-mutants/missing-cargo-execution-evidence/original/dependency-0.command.json'",
+      "name": "missing-cargo-execution-evidence",
+      "refused": true
+    },
+    {
+      "error": "[Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification-readback-mutants/missing-native-compiler-execution/native/compiler-invocation.receipt.json'",
+      "name": "missing-native-compiler-execution",
+      "refused": true
+    },
+    {
+      "error": "Ordinary actual pipe bytes/closure changed",
+      "name": "changed-second-query-output",
+      "refused": true
+    }
+  ],
+  "status": "PASS"
+}

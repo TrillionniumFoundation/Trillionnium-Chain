@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/observe_normal.py",
+    "--library",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/direct/pq-prepared-owner-v2.so",
+    "--corpus",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/inputs/corpus.json",
+    "--original-observations",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/inputs/original",
+    "--output",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/direct-normal"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain",
+  "exit_code": 0,
+  "seconds": 0.3607477033510804,
+  "status": "COMPLETED"
+}

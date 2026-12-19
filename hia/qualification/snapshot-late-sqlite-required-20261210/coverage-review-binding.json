@@ -1,0 +1,45 @@
+{
+  "all_full_scope_flags_false": true,
+  "exact_production_provider_objects": {
+    "provider.o": {
+      "bytes": 15464,
+      "sha256": "07022f3e9db25cec3667f4349b41200d476fbf7ebc5aca320e8ee6d9559516b6"
+    },
+    "sqlite.o": {
+      "bytes": 3217392,
+      "sha256": "5e0219330050b233bccb25c33700a2f5806097109917bbbc3a4f857e7ef15b5f"
+    },
+    "witness.o": {
+      "bytes": 2520,
+      "sha256": "aefd87df014bb55af5df02e884e70d223d377dbdc9c7c9e5123a9e506121add1"
+    }
+  },
+  "exact_sqlite_source": {
+    "bytes": 9582521,
+    "sha256": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
+  },
+  "final_source_proof": {
+    "bytes": 34241,
+    "sha256": "e4aa4d59bd2c14549cfe85ad3303667b6a7c45e4f310966981ab51a23b67e77f"
+  },
+  "prior_raw_traces_remain_prior_run_evidence": true,
+  "prior_review": {
+    "bytes": 14598,
+    "sha256": "bd5d888722c2d3a90479dfdd7d69da974415b1adf1b28156d568fc8cb175a2c3"
+  },
+  "prior_review_summary": {
+    "bytes": 36349,
+    "sha256": "87a633a8a870890437efad43b0e6f1919b1289314bb772bc271e13c77902a48a"
+  },
+  "provider_cleanup_sites": {
+    "sqlite3_close": 2,
+    "sqlite3_close_v2": 1,
+    "sqlite3_finalize": 3,
+    "trnm_task_provider_reset": 1
+  },
+  "row_rs_only_post_run_readonly_review_not_producer_fence": true,
+  "source_review_did_not_execute_new_runtime": true,
+  "sqlite_reset_not_wrapped": true,
+  "status": "UNCHANGED_REVIEWED_CODE_AND_PROVIDER_OBJECT_BOUND_TO_FINAL_RUNTIME",
+  "strict_control_admitted": false
+}

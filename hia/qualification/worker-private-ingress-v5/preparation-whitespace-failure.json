@@ -1,0 +1,90 @@
+{
+  "after_source": {
+    "bytes": 7549,
+    "sha256": "b2a1e90af7da23a3a3c5ea85a80000033fa4b9e0e48b5f9e70dc6eaf49bbf9ee"
+  },
+  "all_42_native_capsule_files_unchanged": true,
+  "before_source": {
+    "bytes": 7550,
+    "sha256": "7a35e91b0756f0ce571487013703d6ee0dba9df1fc18d7845f1aae92a98824c2"
+  },
+  "correction": "Remove exactly one additional final LF from the new v5 transform source. No retained original, native capsule, Rust boundary, test, inventory or runtime evidence is changed.",
+  "failed_attempt": {
+    "at_unix_ms": 1797237667504,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a273b65e2f-10ced-1785a",
+    "launch_nonce": "24f835503cbb6b0c828e028ddc327a99",
+    "log_bytes": {
+      "stderr": {
+        "seen": 604,
+        "stored": 604
+      },
+      "stdout": {
+        "seen": 155,
+        "stored": 155
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "failed_command": {
+    "argv": [
+      "/usr/bin/git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "cwd": "/tmp/trnm-chain-hia-b95d52bd/composed-v5-producer",
+    "directory": "002-staged-whitespace",
+    "exit_code": 2,
+    "name": "staged-whitespace",
+    "seconds": 0.031730381306260824,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 81,
+      "sha256": "3216ba45d23516560aaddf89f8d4be8e107e3af83371761b7c124babdf05904c"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 4066232,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+    },
+    "tool_before": {
+      "bytes": 4066232,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+    }
+  },
+  "failed_command_identity": {
+    "bytes": 802,
+    "sha256": "337554934d3f156eaa9e232f74d200b3d658d343a1a3816cf862415a16b5ab1a"
+  },
+  "historical_failure_relabelled": false,
+  "repaired_source_controls": 13,
+  "schema": "trnm.worker-ack-v2-preparation-whitespace-failure.v1",
+  "stderr": "",
+  "stdout": "hia/platform/worker_ingress_consumer_v5/transform.py:151: new blank line at EOF.\n",
+  "worker_runtime_started_by_failed_attempt": false
+}

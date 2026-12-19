@@ -1,0 +1,56 @@
+{
+  "controls": 5,
+  "owned_handles_remaining": 0,
+  "rows": [
+    {
+      "cases": 5,
+      "live_alias_flags_unchanged": true,
+      "name": "refused-adoption-does-not-transfer-descriptors",
+      "status": "PASS",
+      "unrepresentable_borrowed_fd_refusals": 4
+    },
+    {
+      "bytes": 15,
+      "name": "prepare-order-preserves-flags-and-read-prefix",
+      "state": [
+        3552873154018822480,
+        8388593,
+        4,
+        18446744073709551615,
+        15,
+        0,
+        1,
+        16781312,
+        2,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "eof-closes-descriptor-and-release-unmaps-output",
+      "state": [
+        3552873154018822480,
+        8388593,
+        18446744073709551615,
+        18446744073709551615,
+        15,
+        0,
+        1,
+        16781312,
+        3,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "name": "absent-stream-does-not-read-or-progress",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid-accessible-handles-and-borrowed-fcntl-error",
+      "status": "PASS"
+    }
+  ],
+  "runtime_host_business_proxy": false,
+  "status": "PASS"
+}

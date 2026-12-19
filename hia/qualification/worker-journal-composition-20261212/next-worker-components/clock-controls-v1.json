@@ -1,0 +1,23 @@
+{
+  "schema": "trnm.clock-integrated-control.v1",
+  "status": "PASS",
+  "base": "5c728b939f59e69740d66ee77dd88b34c034e56b",
+  "scope": "four existing discovery/workflow/source controls on integrated worktree; separate from complete Worker qualification",
+  "selected_methods": 4,
+  "exit_code": 0,
+  "seconds": 1.169784648998757,
+  "source_count": 4846,
+  "source_unchanged": true,
+  "source_sha256": "82b20aefdc36be7884983d7946ebd44d9803bf70421401e7214ba5cd8ad8dce0",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_component_partition.ComponentPartitions.test_all_partitions_execute_every_fixture_exactly_once",
+    "hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines",
+    "hia.tests.test_component_partition.ComponentPartitions.test_native_owner_linker_and_build_metadata_are_source_bound",
+    "hia.tests.test_component_partition.ComponentReadback.test_new_owner_source_and_test_bytes_are_mandatory"
+  ]
+}

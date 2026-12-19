@@ -1,0 +1,73 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 38444548,
+    "sha256": "c2dfdc1d8ac3a40a80ca39187dbf31a42ebbb78eadc837c53da9b92feb03f981"
+  },
+  "bytes": 38444548,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-ack-evidence-package-v1/worker-ack-record-complete-v1.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 27.853703944943845,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 492,
+  "maximum_part_bytes": 67108864,
+  "members": 1501,
+  "members_manifest": {
+    "bytes": 33952,
+    "path": "worker-ack-record-complete-v1.members.json.xz",
+    "sha256": "5979cd9b6fa0a65afc10e57fec86c0bf47717d70669fc2b8083625ba5000d259"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 383753930,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "c2dfdc1d8ac3a40a80ca39187dbf31a42ebbb78eadc837c53da9b92feb03f981",
+  "source_roots": [
+    "authoring",
+    "bootstrap",
+    "development-differential",
+    "development-source",
+    "formal-v1-fail",
+    "formal-v2-fail",
+    "formal-v3-pass",
+    "formal-wrapper-v1.py",
+    "formal-wrapper-v2.py",
+    "formal-wrapper-v3.py",
+    "incomplete-handoff-v1",
+    "lane-admission",
+    "original-development-probe",
+    "package-driver.py",
+    "qualified-handoff-v2",
+    "runtime-records",
+    "strict-packager.py",
+    "unknown-launch-reconciliation"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 38444548,
+      "path": "worker-ack-record-complete-v1.tar.xz.part-00",
+      "sha256": "c2dfdc1d8ac3a40a80ca39187dbf31a42ebbb78eadc837c53da9b92feb03f981"
+    }
+  ],
+  "unique_regular_payloads": 628,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

@@ -1,0 +1,53 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_prepare_make_binding_v12
+fn gp12_make(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(entry__r:readbuf,entry__s:mutbuf,entry__w:mutbuf)
+  entry__sn:usize = buffer.len(entry__s)
+  entry__want:usize = const() {"value":327680}
+  entry__sok:bool = compare.eq(entry__sn,entry__want)
+  entry__wn:usize = buffer.len(entry__w)
+  entry__need:usize = const() {"value":4096}
+  entry__wok:bool = compare.ge(entry__wn,entry__need)
+  entry__good:bool = bool.and(entry__sok,entry__wok)
+  branch entry__good span(entry__r,entry__s,entry__w) short()
+block span(span__r:readbuf,span__s:mutbuf,span__w:mutbuf)
+  span__n:usize = buffer.len(span__r)
+  span__lo:usize = const() {"value":8}
+  span__hi:usize = const() {"value":1045240}
+  span__a:bool = compare.ge(span__n,span__lo)
+  span__b:bool = compare.le(span__n,span__hi)
+  span__valid:bool = bool.and(span__a,span__b)
+  branch span__valid capture(span__r,span__s,span__w,span__n) malformed(span__s)
+block capture(capture__r:readbuf,capture__s:mutbuf,capture__w:mutbuf,capture__n:usize)
+  capture__held:buffer,capture__made:bool = buffer.try_new(capture__n)
+  branch capture__made copy(capture__r,capture__s,capture__w,capture__n,capture__held) oom(capture__held,capture__s)
+block copy(copy__r:readbuf,copy__s:mutbuf,copy__w:mutbuf,copy__n:usize,copy__h:buffer)
+  copy__dst:mutbuf = borrow.mut(copy__h)
+  copy__z:usize = const() {"value":0}
+  _ = buffer.copy_range(copy__dst,copy__r,copy__z,copy__z,copy__n)
+  _ = loan.end(copy__dst)
+  copy__src:readbuf = borrow.read(copy__h)
+  copy__code:u32 = call(copy__src,copy__s,copy__w) {"function":"gp10_dispatch"}
+  _ = loan.end(copy__src)
+  _ = owner.drop(copy__h)
+  copy__zero:u32 = const() {"value":0}
+  copy__waiting:u32 = const() {"value":198}
+  copy__done:bool = compare.eq(copy__code,copy__zero)
+  copy__pending:bool = compare.eq(copy__code,copy__waiting)
+  copy__allowed:bool = bool.or(copy__done,copy__pending)
+  branch copy__allowed result(copy__code) seal(copy__s,copy__code)
+block seal(seal__s:mutbuf,seal__c:u32)
+  seal__status:u32 = call(seal__s,seal__c) {"function":"gp10_refuse"}
+  ret(seal__status)
+block oom(oom__h:buffer,oom__s:mutbuf)
+  _ = owner.drop(oom__h)
+  oom__code:u32 = const() {"value":104}
+  jump seal(oom__s,oom__code)
+block malformed(malformed__s:mutbuf)
+  malformed__code:u32 = const() {"value":100}
+  jump seal(malformed__s,malformed__code)
+block short()
+  short__code:u32 = const() {"value":102}
+  ret(short__code)
+block result(result__c:u32)
+  ret(result__c)
+end

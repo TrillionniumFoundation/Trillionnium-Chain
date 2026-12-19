@@ -1,0 +1,392 @@
+{
+  "schema": "trnm.adversarial-system-audit.v1",
+  "date": "2026-12-17",
+  "native_initial_baseline": "e343c402d7a6af5db47e149692526aa3e253ddcd",
+  "current_candidate_base": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+  "hepta_source": "215ae819345d0211b512edcbfbe59a03176ee4b8",
+  "runtime_source": "f9dfe4f4b7ddebe0f715c051b0a1dac31316fbf9",
+  "upstream_delta_paths_reviewed": 48,
+  "workspace_packages": 29,
+  "native_crypto_default_tests": {
+    "passed": 231,
+    "ignored": 0,
+    "base": "e343c402d7a6af5db47e149692526aa3e253ddcd",
+    "real_slh_feature_runtime_covered": false
+  },
+  "native_work_grid": {
+    "settings": 48,
+    "arms": 96,
+    "all_checks_including_prechecks": 576,
+    "prechecks": 96,
+    "zero_bridge_tests": 5,
+    "zero_bridge_native_invocations": 88,
+    "forged_accepted": 0,
+    "scope": "fixed original native component grid, not best-adversary or WAN bound",
+    "conditional_public_ingress_path_reviewed": true,
+    "wan_dos_demonstrated": false,
+    "ingress_reachability_record": "ingress-cost-reachability.json"
+  },
+  "latest_da": {
+    "base": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+    "passed": 1001,
+    "failed": 0,
+    "ignored": 0,
+    "filtered": 0,
+    "test_seconds": 85.34,
+    "focused_new_source_owner_tests": 4,
+    "strict_all_target_clippy": true,
+    "all_features_clippy": true,
+    "additional_public_features": [],
+    "raw_stdout_sha256": "40c140a1ebd72bb01c4a73e6e346f5a0f17d5abde647c9f8eefc46a00b5d60bf",
+    "source_interval_unchanged": true,
+    "record": "native-da-validation-6cdea.json"
+  },
+  "availability": {
+    "reference_source_sha256": "5c3fb79ddad60da98f5c08bfc1d0587289ee0502c7d87753613886e0a6832575",
+    "stable_sha256": "0ab3eb7f8f3888f7fdb9bc3543459accaa675f5e7fd0d4521d29504ffe3232eb",
+    "local_and_colab_equal": true,
+    "fixed_sampling_checks": 284,
+    "independent_sampling_cases": 505,
+    "independent_three_domain_placements": 729,
+    "network_measured": false
+  },
+  "full_native_feature_clippy": {
+    "state": "PASS_X86_64_COMPONENT",
+    "base": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+    "packages": [
+      "trnm-mvcc-fee",
+      "trnm-pon-node"
+    ],
+    "all_targets": true,
+    "all_features": true,
+    "warnings_denied": true,
+    "seconds": 41.14185350947082,
+    "source_interval_unchanged": true,
+    "source_interval_files": 9173,
+    "record": "native-component-gates-6cdea.json",
+    "arm_native_hia_qualified": false,
+    "default_node_mvcc_runtime_tests_executed": false,
+    "cold_build_benchmark": false
+  },
+  "blockers": [
+    {
+      "id": "DA_V2_DHT",
+      "priority": "P1",
+      "status": "CLOSED_COMPONENT",
+      "goal": "Validated StorageV2 and complete-release DHT use the same original session.",
+      "evidence": "6cdea candidate: 1001 lib tests, zero failed/ignored; four real TCP/CAS source-owner controls; strict component Clippy and unchanged source interval.",
+      "remaining": "Real WAN retention and whole-node qualification remain separate."
+    },
+    {
+      "id": "CURRENT_PQ_MAPS",
+      "priority": "P1",
+      "status": "CLOSED_SOURCE_CONSISTENCY",
+      "goal": "Reviewed current correspondence/hash/authority/root drift and independent pins.",
+      "evidence": "Source guards and negative old-snapshot tests; HOLD/false/null preserved.",
+      "remaining": "No cryptographic qualification from hash updates."
+    },
+    {
+      "id": "HEPTA_DOCUMENTATION",
+      "priority": "P1",
+      "status": "CLOSED_DOCUMENTATION",
+      "goal": "Actual v3 and future v4; historical adapter vs current Hepta owner.",
+      "evidence": "Source inspection and historical 24+19 join tests.",
+      "remaining": "Current same-owner full loop is open."
+    },
+    {
+      "id": "CI_FEATURE_ROSTER",
+      "priority": "P1",
+      "status": "CLOSED_CONTRACT",
+      "goal": "Current exact seven-feature roster, original equality/negative tests.",
+      "evidence": "20 tests on actual V37 input.",
+      "remaining": "Not a feature runtime test."
+    },
+    {
+      "id": "HIA_BUILD_INPUT",
+      "priority": "P1",
+      "status": "CLOSED_X86_COMPONENT",
+      "goal": "Explicit actual pinned selfhost input for all-features component builds.",
+      "evidence": "Actual pinned compiler and V32/V33/V37 archives; final 6cdea x86 all-targets/all-features strict Clippy (41.141853509 s) and format pass; previous actual 61e9 native observations retained.",
+      "remaining": "ARM native HIA and full cold qualification remain open; default node/mvcc runtime tests were not executed in this lane."
+    },
+    {
+      "id": "AVAILABILITY_REFERENCE",
+      "priority": "P1",
+      "status": "CLOSED_CONDITIONAL_REFERENCE",
+      "goal": "Exact sampling and failure-domain placement proofs and independent enumeration.",
+      "evidence": "Local/Colab stable output equal; 284 checks plus independent 505/729.",
+      "remaining": "Deployment assumptions remain unmeasured."
+    },
+    {
+      "id": "PON_WORK_QUALIFICATION",
+      "priority": "P0",
+      "status": "OPEN_RESEARCH",
+      "goal": "Complete work relation cost against optimal classical/quantum adversaries.",
+      "evidence": "Fixed native 96-arm/576-check cost experiment; forgeries rejected. Exact reference/cached-producer operation counts and a finite-noise marginal refinement witness were independently checked; no hardness or profitable-shortcut conclusion.",
+      "remaining": "Task distribution, batching, preprocessing, hardware and effective-work assumptions."
+    },
+    {
+      "id": "JOINT_CONSENSUS",
+      "priority": "P0",
+      "status": "OPEN_RESEARCH",
+      "goal": "Safety/liveness under actual work, validation, network, data and recovery.",
+      "evidence": "13 joint obligations and 18 unknown parameters remain open.",
+      "remaining": "Need shared assumptions and implementation refinement plus fault campaign."
+    },
+    {
+      "id": "CURRENT_HEPTA_FINAL_USE",
+      "priority": "P0",
+      "status": "OPEN_INTEGRATION",
+      "goal": "Same current commits/task/version through original owner and next normal task.",
+      "evidence": "Current owner/learning components and payload binding exist.",
+      "remaining": "Install, next-task use, net NDU, rollback and settlement must be measured together."
+    },
+    {
+      "id": "PUBLIC_CELL_AVAILABILITY",
+      "priority": "P1",
+      "status": "OPEN_DEPLOYMENT",
+      "goal": "Independent domain retention, withholding resistance and repair.",
+      "evidence": "Real loopback storage/recovery; no independent public operator campaign.",
+      "remaining": "Fixed fault target, whole-version closure and sustained actual data retrieval."
+    },
+    {
+      "id": "UTILITY_AND_INCENTIVES",
+      "priority": "P0",
+      "status": "OPEN_RESEARCH",
+      "goal": "Independent utility, poisoning/collusion resistance and cost-compatible rewards.",
+      "evidence": "Task/evaluation/state components and conditional math.",
+      "remaining": "Measured independent forward utility and complete verification/storage cost."
+    },
+    {
+      "id": "WHOLE_SYSTEM_PQ",
+      "priority": "P0",
+      "status": "OPEN_SECURITY",
+      "goal": "All authority/commitment/proof/transport/revocation/recovery paths.",
+      "evidence": "Real ML-DSA components; explicit curated maps.",
+      "remaining": "Remaining classical authority and lifecycle/quantum composition assumptions."
+    },
+    {
+      "id": "CURRENT_HIA_QUALIFICATION",
+      "priority": "P1",
+      "status": "OPEN_QUALIFICATION",
+      "goal": "Current graph must have fresh matching qualification.",
+      "evidence": "V37 graph/build work progresses; frozen original CHB1/Worker/ARM source identities remain.",
+      "remaining": "Fresh versioned CHB1/Worker/ARM qualification; generation boundary and pinned E3 target are x86_64 only. Do not drop ARM matrix/features or repin historical bytes."
+    },
+    {
+      "id": "PUBLIC_THROUGHPUT",
+      "priority": "P1",
+      "status": "OPEN_MEASUREMENT",
+      "goal": "Consensus TPS, useful-work rate, verified payload goodput and cold-load tails.",
+      "evidence": "Separate component and historical loopback results.",
+      "remaining": "Real multi-host adversarial load with fixed security/evaluator assumptions."
+    },
+    {
+      "id": "PUBLIC_V3_DEFAULT16_COST",
+      "priority": "P1",
+      "status": "OPEN_REVIEW_BLOCKED",
+      "goal": "Default 16-bit admission complete pipeline cost and honest service under sustained pressure.",
+      "evidence": "Actual ingress/cost source review. A separately preregistered default16 experiment reached preparation only, then automatic safety review stopped it for possible cybersecurity risk. No build, receiver or requests ran; no retry or alternate execution after rejection.",
+      "remaining": "Default16 complete-pipeline and honest-service measurements remain absent. Existing 8-bit fixtures and static counts were not relabelled as default16 execution."
+    }
+  ],
+  "qualification": {
+    "whole_chain_accepted": false,
+    "whole_chain_pq_qualified": false,
+    "hepta_final_use_integrated": false,
+    "public_wan_accepted": false,
+    "production_activation": false
+  },
+  "current_source_tests": {
+    "suites": 8,
+    "passed": 279,
+    "failed": 0,
+    "record": "current-source-tests.json",
+    "base": "6cdea8ee23610baa3d9466771ffb578d9f46554a"
+  },
+  "repository_check": {
+    "activation": false,
+    "local_links": 8741,
+    "normal_dependency_edges": 30,
+    "result": "PASS",
+    "runtime_implemented": false,
+    "rust_files": 1693,
+    "source_state": "dirty-candidate",
+    "workspace_packages": 29,
+    "base": "04d074b70d66b9aa1d350e584f8443c2a1480e97",
+    "scope": "Original checker on the separately materialized current candidate and real historical Git blobs; dirty-candidate does not identify the parent tree as the changed tree.",
+    "historical_failures_retained": true
+  },
+  "selected_native_pq_root_tests": {
+    "passed": 3,
+    "failed": 0,
+    "ignored": 0,
+    "suite_total": 9,
+    "filtered_each_execution": 8,
+    "provider": "OpenSSL 3.5.9",
+    "real_ml_dsa_87_and_slh_sha2_256s_sign_verify": true,
+    "joint_wrong_message_and_domain_rejection": true,
+    "slh_signature_corruption_rejection": true,
+    "independently_isolated_slh_wrong_message": false,
+    "binary_sha256": "2bb8ed0045dbdaedbcc933c0ea988b22b71d712add829adc49e5cca0bf0a6cba",
+    "record": "native-component-gates-v37.json",
+    "base": "61e9e73113653c23fc53e6dba5e8bd68a1a08577",
+    "executed_again_at_6cdea": false,
+    "protected_source_bytes_unchanged": true
+  },
+  "upstream_increments": [
+    {
+      "base": "e343c402d7a6af5db47e149692526aa3e253ddcd",
+      "head": "61e9e73113653c23fc53e6dba5e8bd68a1a08577",
+      "paths_reviewed": 42
+    },
+    {
+      "base": "61e9e73113653c23fc53e6dba5e8bd68a1a08577",
+      "head": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+      "paths_reviewed": 6,
+      "full_upstream_plan_prefix_preserved": true,
+      "unchanged_earlier_native_crypto_source": true
+    }
+  ],
+  "previous_da_v37": {
+    "passed": 997,
+    "failed": 0,
+    "ignored": 0,
+    "test_seconds": 83.45,
+    "strict_all_target_clippy": true,
+    "all_features_clippy": true,
+    "additional_public_features": [],
+    "raw_stdout_sha256": "43a57103ff7a1c2fd3bc195c5b39d6468cc4a1b9104cac80336dba6a12862706",
+    "base": "61e9e73113653c23fc53e6dba5e8bd68a1a08577"
+  },
+  "previous_repository_check_v37": {
+    "status": "PASS",
+    "workspace_packages": 29,
+    "rust_files": 1691,
+    "local_links": 11048,
+    "normal_dependency_edges": 30,
+    "source_state": "dirty-candidate",
+    "runtime_implemented": false,
+    "activation": false,
+    "historical_failures_retained": true,
+    "base": "61e9e73113653c23fc53e6dba5e8bd68a1a08577"
+  },
+  "previous_full_native_feature_clippy_v37": {
+    "state": "PASS_X86_64_COMPONENT",
+    "base": "61e9e73113653c23fc53e6dba5e8bd68a1a08577",
+    "packages": [
+      "trnm-mvcc-fee",
+      "trnm-pon-node"
+    ],
+    "all_targets": true,
+    "all_features": true,
+    "warnings_denied": true,
+    "seconds": 37.16066854912788,
+    "source_interval_unchanged": true,
+    "record": "native-component-gates-v37.json",
+    "arm_native_hia_qualified": false,
+    "default_node_mvcc_runtime_tests_executed": false
+  },
+  "finite_work_profile": {
+    "record": "finite-work-profile-review.json",
+    "actual_matrix_pairs_enumerated": 659624,
+    "independent_rank_stratified_counts_equal": true,
+    "static_counts_independently_reviewed": true,
+    "hardness_qualified": false,
+    "exact_marginal_extension": {
+      "record": "finite-noise-exact-review.json",
+      "q_ge_3_equality_proved_and_independently_checked": true,
+      "independent_rank_grids": [
+        96,
+        30
+      ],
+      "native_sources_unchanged": true,
+      "joint_or_adaptive_security_error_qualified": false
+    }
+  },
+  "default16_measurement_attempt": {
+    "state": "OPEN_AUTOMATED_REVIEW_BLOCKED",
+    "review_reason": "possible cybersecurity risk",
+    "preparation_completed": true,
+    "rust_build_started": false,
+    "receiver_process_started": false,
+    "adversarial_requests_sent": 0,
+    "honest_requests_sent": 0,
+    "retried_after_rejection": false,
+    "status_record_sha256": "f4b306eac625a1f3c483ff4704b96489f58de4b711ecc8cefb18ef011666f822",
+    "preregistration_sha256": "0068339510411b91c9427cc9be52264912629cdc08a810e3d6bef0bb2f2e7475"
+  },
+  "current_corpus_check": {
+    "status": "HOLD_NO_GO",
+    "command_exit_code": 0,
+    "base": "04d074b70d66b9aa1d350e584f8443c2a1480e97",
+    "exact_source_blobs": 2676,
+    "required_paths": 2580,
+    "cryptographic_acceptance": false,
+    "node_activated": false,
+    "all_original_semantic_checks_retained": true,
+    "missing_historical_files_restored_from_original_git_blobs": true
+  },
+  "mathematical_followup": {
+    "base": "4656e52f9a6cdabf169508ea0ceaea3c5f902346",
+    "scope": "Pure finite-field probability refinement; previous native observations and original lower-bound evidence retain their identities.",
+    "production_activation": false
+  },
+  "current_hepta_artifact_payload": {
+    "record": "hepta-artifact-payload-tests.json",
+    "source_commit": "215ae819345d0211b512edcbfbe59a03176ee4b8",
+    "selected_passed": 5,
+    "unselected_not_executed": 149,
+    "model_forward_executed": false,
+    "chain_final_use_integrated": false
+  },
+  "current_qrom_source_followup": {
+    "repair_base": "04d074b70d66b9aa1d350e584f8443c2a1480e97",
+    "record": "current-qrom-controls.json",
+    "original_semantics_report": "evidence/pon-w1-qrom-semantics-current-20261217/report.json",
+    "original_semantics_report_sha256": "c545981749188901d0c6d2972e16d2252654b2d6d38158c7daafb044bece2b14",
+    "historical_observations_preserved": true,
+    "native_16_paths_unchanged": true,
+    "qualification_changed": false
+  },
+  "hia_ci_readback": {
+    "source_commit": "4656e52f9a6cdabf169508ea0ceaea3c5f902346",
+    "record": "hia-ci-failure-review.json",
+    "current_qualification_passed": false
+  },
+  "finite_noise_joint_scope": {
+    "matrix_shape": [
+      64,
+      64
+    ],
+    "factor_rank_bound": 8,
+    "support_cardinality_upper_exponent": 1024,
+    "uniform_cardinality_exponent": 4096,
+    "total_variation_lower_bound": "1-q^(-3072)",
+    "exact_joint_distance_claimed": false,
+    "transcript_attack_or_hardness_refutation_claimed": false
+  },
+  "previous_repository_check_6cdea": {
+    "status": "PASS",
+    "base": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+    "workspace_packages": 29,
+    "rust_files": 1693,
+    "local_links": 8723,
+    "normal_dependency_edges": 30,
+    "source_state": "dirty-candidate",
+    "runtime_implemented": false,
+    "activation": false,
+    "scope": "Original checker on an independent materialized candidate and actual HEAD historical dependencies; link count describes that materialized closure, not all archive contents.",
+    "historical_failures_retained": true
+  },
+  "previous_current_corpus_check_6cdea": {
+    "status": "HOLD_NO_GO",
+    "command_exit_code": 0,
+    "exact_source_blobs": 2667,
+    "required_paths": 2571,
+    "cryptographic_acceptance": false,
+    "node_activated": false,
+    "all_original_semantic_checks_retained": true,
+    "missing_historical_files_restored_from_original_git_blobs": true
+  }
+}

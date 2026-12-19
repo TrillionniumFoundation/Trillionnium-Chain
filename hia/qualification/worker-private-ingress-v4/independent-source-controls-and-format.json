@@ -1,0 +1,36 @@
+{
+  "additions": 33,
+  "artifacts": 12,
+  "candidate_unit_tests": 423,
+  "changed_paths": 27,
+  "controls": 13,
+  "effective_sources": 15,
+  "fmt_targets": 16,
+  "formatter": {
+    "identity": {
+      "bytes": 5295560,
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    },
+    "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+    "version": "rustfmt 1.9.0-stable (59807616e1 2026-04-14)"
+  },
+  "full_worker_gate_executed": false,
+  "inverse_originals": 6,
+  "logical_index_unchanged": true,
+  "native_execution_claimed": false,
+  "original_task_lock_adapter": {
+    "bytes": 9329,
+    "sha256": "aba202847c76a46212124c2a98a29d00e3deb6518a7a2b2453764b7382829938"
+  },
+  "reference_unit_tests": 390,
+  "runtime_acceptance_claimed": false,
+  "selected_task_lock_adapter": {
+    "bytes": 9353,
+    "sha256": "5810543a8b17bb0eb070e705977522a4a2304570bdef0b56cdc69901d3ad7fa3"
+  },
+  "source_head": "08b341421cbec84a97d08fef63ff46f592149793",
+  "source_inputs": 101,
+  "source_interval_unchanged": true,
+  "status": "PASS",
+  "task_lock_added_tests": 5
+}

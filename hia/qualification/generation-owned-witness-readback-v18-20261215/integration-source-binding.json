@@ -1,0 +1,192 @@
+{
+  "actual_current_inputs": 2055,
+  "actual_current_source_differences": {
+    "config/hia-migration-additions-v2.json": {
+      "integrated": {
+        "bytes": 92556,
+        "sha256": "9d91a6f5567494f0e68dd267bf790adb4cf221772e2d20185153a108f1342be8"
+      },
+      "qualified": {
+        "bytes": 92556,
+        "sha256": "1a3702c47ed9f377ae92428ba62b39e47d50d03ccda4f6a0bc5936b3d99dd90e"
+      }
+    }
+  },
+  "captured_runtime_inputs": 2055,
+  "copy_receipt": {
+    "bytes": 2348,
+    "sha256": "c2a1fe3a8ce657f5314697d4e75b4f701aedc0f1c139b78e9e749d2480f9d00e"
+  },
+  "external_helper": {
+    "bytes": 22368,
+    "sha256": "8ad977bc8adea27ef7c6535cc40d90997f17c3696d9d00eea524cff4732d6791"
+  },
+  "historical_run_relabelled_as_current_head": false,
+  "native_gate_rerun_on_publication_parent": false,
+  "owned_files": {
+    ".github/workflows/generation-sqlite-readback-owned-witness-v18.yml": {
+      "bytes": 6420,
+      "mode": 420,
+      "sha256": "b7bc26b5da3172faabf4e1d3e02def60f9aeedcb254ff241c20e2a3910ff261b"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/README.md": {
+      "bytes": 3979,
+      "mode": 420,
+      "sha256": "89caf545d29902f531d17059a623fcbc008958f5305dcb63b9e46a9acffd76ee"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/api.h": {
+      "bytes": 3445,
+      "mode": 420,
+      "sha256": "e83b03ac137ce2425dc42ccc9662426bdcead751e2897392286d08f4b712ff42"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/authoring/frame.dsl.py": {
+      "bytes": 1095,
+      "mode": 420,
+      "sha256": "9703615655564deba06686c34feac5a1226e269ff4c454b19058d915801d6c3b"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/authoring/generate_carrier.py": {
+      "bytes": 4215,
+      "mode": 420,
+      "sha256": "91e6c45c0e8f906ec2d9d0fbb76f4ef5fe1cc9b1673622f8ee0bdf829c73a211"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/authoring/generate_frame.py": {
+      "bytes": 1195,
+      "mode": 420,
+      "sha256": "ba14d11c415dcc19972ad6fbbcfb34e6e537bb44e9a1d1cd342da64d2166bab5"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/binding.py": {
+      "bytes": 3049,
+      "mode": 420,
+      "sha256": "e1dbdd44d09329bc3cb7b3707db08d62e50bca5280d15f8555d9f929da34f313"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/build.py": {
+      "bytes": 15880,
+      "mode": 420,
+      "sha256": "2fd89625939aada62f08c2d9aa0ee7cca0ed6091e8106ad24b16f553b43286eb"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/carrier_emitter.hepta": {
+      "bytes": 70899,
+      "mode": 420,
+      "sha256": "6f96106d9c3d3f49b9e618158794a1c05821755eeccd27dd69488a8f8d1d6f58"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/carrier_linux_x64.S": {
+      "bytes": 10660,
+      "mode": 420,
+      "sha256": "85f79757603bd5438baf8c30e34144de8192e04a2fb6fea9666ce411ca550231"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/component-fragment.json": {
+      "bytes": 163,
+      "mode": 420,
+      "sha256": "bda0d8331062c3c0f6890b3afff7f737aada60983b3ef0be421c5134aab87b0a"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/emit_host.py": {
+      "bytes": 2984,
+      "mode": 420,
+      "sha256": "92e4833b8cbf7394407f38f04a4b4b00d427181b1bafa81f53a79e2bf06ae5ba"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/exports.json": {
+      "bytes": 2166,
+      "mode": 420,
+      "sha256": "c34a17e20485665c55499a5b5d3d0ef7dc944889ee28ea631259c90b5b09d10f"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/exports.map": {
+      "bytes": 2026,
+      "mode": 420,
+      "sha256": "8dbc2f00bc5e9de0a1d5b60efbf2c75cee70823f4e791ca23ac740054887d52c"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/foundation-fragment.json": {
+      "bytes": 2631,
+      "mode": 420,
+      "sha256": "3625dc0cb58fae0b483c484e16064a2fa621dc985d941373da6db79af0eaa7ea"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/frame.hepta": {
+      "bytes": 9757,
+      "mode": 420,
+      "sha256": "3d42f546d0254df7448a1fd9c0fbdf106e61ee4fa35f2ee33c693173fe1dbb21"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/observation.py": {
+      "bytes": 17805,
+      "mode": 420,
+      "sha256": "0fbead4f114e9518fab89f7ca1a5d4cc1282a0808ad110cc4680502539a71663"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/predecessor-case-map.json": {
+      "bytes": 1761,
+      "mode": 420,
+      "sha256": "d71499ba69436f5617bf40f8916c47f1f40b0c30a6c023c4f2da7fd587e79c3f"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/qualify.py": {
+      "bytes": 22114,
+      "mode": 420,
+      "sha256": "d48e22512b7a26a1aea15ca670d18067460fe0a9ab8cb5739ad75c039c729e1c"
+    },
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/source-inputs.json": {
+      "bytes": 1891,
+      "mode": 420,
+      "sha256": "b30cb0cd7040349bd7bde43038fbd14a5038988d0458a04abb66f9b54f3b60d8"
+    },
+    "hia/tests/rust_generation_sqlite_readback_owned_witness_v18_reference.rs": {
+      "bytes": 56270,
+      "mode": 420,
+      "sha256": "1e39524659671b95ee3f0cd133624f26785abfd29d4e9f01c428a1ed33f9b82a"
+    },
+    "hia/tests/test_settlement_generation_sqlite_readback_owned_witness_v18.py": {
+      "bytes": 3167,
+      "mode": 420,
+      "sha256": "83c108a1176da8b9938af51d4e8e3d1ac2083fc29fecc7a17495c924148e24bb"
+    },
+    "scripts/ci/run_generation_sqlite_readback_owned_witness_v18.py": {
+      "bytes": 8874,
+      "mode": 420,
+      "sha256": "fd76cdde017c4b70bcf4c43cf77ea0075f8027f21711a6a2bae4da90ff2dc7a2"
+    }
+  },
+  "production_activation": false,
+  "publication_parent": "e352c90fd737a5655da617579fa1f68e58d583cb",
+  "publication_parent_tree": "44fe9135f31cfe8afdb74c36bdd30b7a5443fa93",
+  "qualified_git": [
+    "44741f8fbd3315f1a2abdc567d715149cbdac898",
+    "a09c067f232d65725f62540f9a27dfdb67ad3504",
+    "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+  ],
+  "qualified_runtime_result": {
+    "bytes": 6521525,
+    "sha256": "f12cb48942bb335ced6cd89d731e6cd5cf5cb569ad247a855e112179461274e9"
+  },
+  "qualified_source_commit_matches_entire_worktree": false,
+  "root": "/home/qq/work/trnm-hia-c010-v18-integrated-e352-01",
+  "schema": "trnm.v18.e352-integration-source-binding.v1",
+  "semantic_sources_changed_after_gate": false,
+  "shared_registration": {
+    "config/hia-migration-additions-v2.json": {
+      "added_foundation_id": "service-settlement/generation-sqlite-readback-owned-witness-v18",
+      "after": {
+        "bytes": 92556,
+        "sha256": "9d91a6f5567494f0e68dd267bf790adb4cf221772e2d20185153a108f1342be8"
+      },
+      "before": {
+        "bytes": 89808,
+        "sha256": "4c8ede280f9241bf6b0f80b02a2237058b2613ebf6fc7efda5e41cb30d0e4947"
+      }
+    },
+    "hia/components.json": {
+      "added_includes": {
+        "platform/generation_sqlite_readback_owned_witness_v18/carrier_emitter.hepta": [],
+        "platform/generation_sqlite_readback_owned_witness_v18/frame.hepta": []
+      },
+      "after": {
+        "bytes": 1056076,
+        "sha256": "dcae97e9e17568b37415e9158a22dda89606ae3ded455fcd49cc60ffe5040438"
+      },
+      "before": {
+        "bytes": 1055912,
+        "sha256": "45cdfb2855eae308e1419bfc22abf4322331704cc05a16bf93b6b008f37395ef"
+      }
+    }
+  },
+  "source_archive": {
+    "bytes": 60563,
+    "sha256": "e2235d485bac0c405f52ff0913921983f8df249a383a11f6f295f0a13ae43268"
+  },
+  "status": "QUALIFIED_BYTES_PRESERVED",
+  "whole_chain_complete": false
+}

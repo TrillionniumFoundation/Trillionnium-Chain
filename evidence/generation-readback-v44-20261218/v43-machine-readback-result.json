@@ -1,0 +1,307 @@
+{
+  "all_31_contexts_qualified": false,
+  "components": {
+    "payment": {
+      "backends": {
+        "direct": {
+          "cases": 40,
+          "native_calls": 13112
+        },
+        "selfhost": {
+          "cases": 40,
+          "native_calls": 13112
+        }
+      },
+      "status": "ACTUAL_NATIVE_PAYMENT_AND_MACHINE_READBACK_PASS"
+    },
+    "reobserve": {
+      "backends": {
+        "direct": {
+          "cases": 64,
+          "native_calls": 24426
+        },
+        "selfhost": {
+          "cases": 64,
+          "native_calls": 24426
+        }
+      },
+      "status": "ACTUAL_NATIVE_REOBSERVE_AND_MACHINE_READBACK_PASS"
+    }
+  },
+  "coordinator_readback": {
+    "payment": [
+      {
+        "actual_executed_library_readback": {
+          "m12": {
+            "actual_native_targets_bound_inside_image": true,
+            "anchor": "trnm_g41_payment_step",
+            "complete_text_equal_after_exact_relocations": true,
+            "private_direct_call_relocations": 0,
+            "private_direct_functions": [],
+            "relocations": 15,
+            "targets": [
+              "calloc",
+              "free"
+            ],
+            "text_bytes": 402180,
+            "text_sha256": "6c452fc79beb67567c162154455d1bd56c03b3eb08a3d43b213a13c291862ec0"
+          }
+        },
+        "archive_readback": {
+          "altered_objects_executed": false,
+          "archive": {
+            "bytes": 403430,
+            "member_sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0",
+            "members": [
+              "payment.o"
+            ],
+            "sha256": "c2c81251d9596ca79ec3c032d5fee62554bce08168db4d8902f343d185f21d4d"
+          },
+          "normalization_argv": [
+            "objcopy",
+            "--redefine-sym=f0=trnm_g41_payment_step",
+            "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-389f70ab8c589751/out/payment-v41/payment-raw.o",
+            "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-389f70ab8c589751/out/payment-v41/payment-normalization-readback.o"
+          ],
+          "object": {
+            "bytes": 403272,
+            "sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0"
+          },
+          "raw": {
+            "bytes": 403256,
+            "sha256": "6df2ee656acc217fd0d7b53666394fcd8bd0e191fea00d122467d084048e1926"
+          },
+          "rejected_data_controls": [
+            {
+              "name": "payment_changed_normalized_text_with_updated_hash",
+              "reason": "The normalized object differs from independent replay of the actual raw object",
+              "rejected": true
+            }
+          ],
+          "replay": {
+            "bytes": 403272,
+            "sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0"
+          }
+        },
+        "object": {
+          "bytes": 403272,
+          "sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0"
+        },
+        "receipt": {
+          "bytes": 9485,
+          "path": "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-389f70ab8c589751/out/payment-v41/v41-native-build.json",
+          "retained": "/home/qq/g43fix-f735-p2/readback-15/actual-consumer/payment-receipt-0.json",
+          "sha256": "f562ee3468d4d012daee0537c2eba95c242ea42000f0f5bb5cd8987b1abd6544"
+        }
+      },
+      {
+        "actual_executed_library_readback": {
+          "m12": {
+            "actual_native_targets_bound_inside_image": true,
+            "anchor": "trnm_g41_payment_step",
+            "complete_text_equal_after_exact_relocations": true,
+            "private_direct_call_relocations": 0,
+            "private_direct_functions": [],
+            "relocations": 15,
+            "targets": [
+              "calloc",
+              "free"
+            ],
+            "text_bytes": 402180,
+            "text_sha256": "6c452fc79beb67567c162154455d1bd56c03b3eb08a3d43b213a13c291862ec0"
+          }
+        },
+        "archive_readback": {
+          "altered_objects_executed": false,
+          "archive": {
+            "bytes": 403430,
+            "member_sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0",
+            "members": [
+              "payment.o"
+            ],
+            "sha256": "c2c81251d9596ca79ec3c032d5fee62554bce08168db4d8902f343d185f21d4d"
+          },
+          "normalization_argv": [
+            "objcopy",
+            "--redefine-sym=f0=trnm_g41_payment_step",
+            "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-f86a5d4650ee0d26/out/payment-v41/payment-raw.o",
+            "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-f86a5d4650ee0d26/out/payment-v41/payment-normalization-readback.o"
+          ],
+          "object": {
+            "bytes": 403272,
+            "sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0"
+          },
+          "raw": {
+            "bytes": 403256,
+            "sha256": "6df2ee656acc217fd0d7b53666394fcd8bd0e191fea00d122467d084048e1926"
+          },
+          "rejected_data_controls": [
+            {
+              "name": "payment_changed_normalized_text_with_updated_hash",
+              "reason": "The normalized object differs from independent replay of the actual raw object",
+              "rejected": true
+            }
+          ],
+          "replay": {
+            "bytes": 403272,
+            "sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0"
+          }
+        },
+        "object": {
+          "bytes": 403272,
+          "sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0"
+        },
+        "receipt": {
+          "bytes": 9485,
+          "path": "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-f86a5d4650ee0d26/out/payment-v41/v41-native-build.json",
+          "retained": "/home/qq/g43fix-f735-p2/readback-15/actual-consumer/payment-receipt-1.json",
+          "sha256": "9ec284e1bffc084b0f6a8f0652b4453769401ead265eb8f9beabf460947fb523"
+        }
+      }
+    ],
+    "reobserve": [
+      {
+        "actual_executed_library_readback": {
+          "m12": {
+            "actual_native_targets_bound_inside_image": true,
+            "anchor": "trnm_g43_reobserve_step",
+            "complete_text_equal_after_exact_relocations": true,
+            "private_direct_call_relocations": 0,
+            "private_direct_functions": [],
+            "relocations": 6,
+            "targets": [
+              "calloc",
+              "free"
+            ],
+            "text_bytes": 268450,
+            "text_sha256": "f860df22152562aed056276ba0b449776a27b5dcbcf3fdb3e0fd0ab42c5025ba"
+          }
+        },
+        "archive_readback": {
+          "altered_objects_executed": false,
+          "archive": {
+            "bytes": 269488,
+            "member_sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2",
+            "members": [
+              "reobserve.o"
+            ],
+            "sha256": "07706b05f13d2c00f4f6251da514da8950de0b74702fd5abfb28970f0c013964"
+          },
+          "normalization_argv": [
+            "objcopy",
+            "--redefine-sym=f0=trnm_g43_reobserve_step",
+            "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-389f70ab8c589751/out/reobserve-v43/reobserve-raw.o",
+            "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-389f70ab8c589751/out/reobserve-v43/reobserve-normalization-readback.o"
+          ],
+          "object": {
+            "bytes": 269328,
+            "sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2"
+          },
+          "raw": {
+            "bytes": 269312,
+            "sha256": "7f779ca9daea73658f8f75d1e32ea14403890d7b2cfbade49e1a8fcbdc9d6571"
+          },
+          "rejected_data_controls": [
+            {
+              "name": "reobserve_changed_normalized_text_with_updated_hash",
+              "reason": "The normalized object differs from independent replay of the actual raw object",
+              "rejected": true
+            }
+          ],
+          "replay": {
+            "bytes": 269328,
+            "sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2"
+          }
+        },
+        "object": {
+          "bytes": 269328,
+          "sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2"
+        },
+        "receipt": {
+          "bytes": 8617,
+          "path": "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-389f70ab8c589751/out/reobserve-v43/v43-native-build.json",
+          "retained": "/home/qq/g43fix-f735-p2/readback-15/actual-consumer/reobserve-receipt-0.json",
+          "sha256": "8fd5e54ff1058c2b255c225ab718a187c8b560a824b55064f60ff5a8846b2432"
+        }
+      },
+      {
+        "actual_executed_library_readback": {
+          "m12": {
+            "actual_native_targets_bound_inside_image": true,
+            "anchor": "trnm_g43_reobserve_step",
+            "complete_text_equal_after_exact_relocations": true,
+            "private_direct_call_relocations": 0,
+            "private_direct_functions": [],
+            "relocations": 6,
+            "targets": [
+              "calloc",
+              "free"
+            ],
+            "text_bytes": 268450,
+            "text_sha256": "f860df22152562aed056276ba0b449776a27b5dcbcf3fdb3e0fd0ab42c5025ba"
+          }
+        },
+        "archive_readback": {
+          "altered_objects_executed": false,
+          "archive": {
+            "bytes": 269488,
+            "member_sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2",
+            "members": [
+              "reobserve.o"
+            ],
+            "sha256": "07706b05f13d2c00f4f6251da514da8950de0b74702fd5abfb28970f0c013964"
+          },
+          "normalization_argv": [
+            "objcopy",
+            "--redefine-sym=f0=trnm_g43_reobserve_step",
+            "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-f86a5d4650ee0d26/out/reobserve-v43/reobserve-raw.o",
+            "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-f86a5d4650ee0d26/out/reobserve-v43/reobserve-normalization-readback.o"
+          ],
+          "object": {
+            "bytes": 269328,
+            "sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2"
+          },
+          "raw": {
+            "bytes": 269312,
+            "sha256": "7f779ca9daea73658f8f75d1e32ea14403890d7b2cfbade49e1a8fcbdc9d6571"
+          },
+          "rejected_data_controls": [
+            {
+              "name": "reobserve_changed_normalized_text_with_updated_hash",
+              "reason": "The normalized object differs from independent replay of the actual raw object",
+              "rejected": true
+            }
+          ],
+          "replay": {
+            "bytes": 269328,
+            "sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2"
+          }
+        },
+        "object": {
+          "bytes": 269328,
+          "sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2"
+        },
+        "receipt": {
+          "bytes": 8617,
+          "path": "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/build/trnm-generation-prepare-boundary-f86a5d4650ee0d26/out/reobserve-v43/v43-native-build.json",
+          "retained": "/home/qq/g43fix-f735-p2/readback-15/actual-consumer/reobserve-receipt-1.json",
+          "sha256": "ad22917a3ff863d4b9443127afab103e5f8c65caf323182ceb8b0ad80b7faaa9"
+        }
+      }
+    ]
+  },
+  "executed_elf": {
+    "bytes": 52016744,
+    "sha256": "64f1a53ac490ec547f8788450ed77d8f1fd5db426e6f6214c5cfa0da79809c60"
+  },
+  "expected_head": "25476c5d84bd085b6c7c042a102a196c9ad4a2ef",
+  "node_qualified": false,
+  "schema": "trnm.v43.executed-m12-payment-readback.v1",
+  "scope": "GP41 and GR43 actual M12 selfhost-payment archives and executed ELF only",
+  "source_execution_result": {
+    "bytes": 75441,
+    "sha256": "b314634a9bd1300bb248394b3593240b9e44bf4656a94f1f3e3a2256b500cd8f"
+  },
+  "source_interval_unchanged": true,
+  "status": "M12_PAYMENT_ARCHIVE_AND_EXECUTED_ELF_READBACK_PASS_NOT_NODE_OR_FULL_MATRIX"
+}

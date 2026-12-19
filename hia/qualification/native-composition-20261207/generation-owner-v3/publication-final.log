@@ -1,0 +1,22 @@
+{"generation_owner_v3": "actual_held_write_and_two_readbacks", "images": {"selfhost": "2d17cb8d5cc641d3e4827bfd283c99235f53fd63da2eb7a938e12d611bc6cb7b", "direct": "0acd7c9ae24069646037e75fdbef98463bae60dc91fa1121502dc271c2b31c26"}, "operations": {"selfhost": 4323, "direct": 4323}}
+test_all_eight_events_replay_complete_original_histories (hia.tests.test_settlement_generation_sqlite_owner_v3.GenerationSqliteOwnerV3Tests.test_all_eight_events_replay_complete_original_histories) ... ok
+test_multiple_records_task_and_operation_census (hia.tests.test_settlement_generation_sqlite_owner_v3.GenerationSqliteOwnerV3Tests.test_multiple_records_task_and_operation_census) ... ok
+test_postcommit_prefix_accepts_valid_suffix_and_rejects_invalid_replay (hia.tests.test_settlement_generation_sqlite_owner_v3.GenerationSqliteOwnerV3Tests.test_postcommit_prefix_accepts_valid_suffix_and_rejects_invalid_replay) ... ok
+test_raw_history_refusals_configuration_and_real_capacity (hia.tests.test_settlement_generation_sqlite_owner_v3.GenerationSqliteOwnerV3Tests.test_raw_history_refusals_configuration_and_real_capacity) ... ok
+test_same_write_transaction_blocks_old_row_change_and_checks_three_scans (hia.tests.test_settlement_generation_sqlite_owner_v3.GenerationSqliteOwnerV3Tests.test_same_write_transaction_blocks_old_row_change_and_checks_three_scans) ... ok
+test_sigkill_readback_boundaries_and_actual_failed_commit (hia.tests.test_settlement_generation_sqlite_owner_v3.GenerationSqliteOwnerV3Tests.test_sigkill_readback_boundaries_and_actual_failed_commit) ... ok
+test_static_provider_binding_rejects_instruction_and_call_substitution (hia.tests.test_settlement_generation_sqlite_owner_v3.GenerationSqliteOwnerV3Tests.test_static_provider_binding_rejects_instruction_and_call_substitution) ... ok
+test_distinct_owners_may_share_a_real_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_distinct_owners_may_share_a_real_test_caller) ... ok
+test_duplicate_source_or_identity_cannot_hide_ownership (hia.tests.test_migration_inventory.CompleteSourceInventory.test_duplicate_source_or_identity_cannot_hide_ownership) ... ok
+test_each_owner_requires_a_nonempty_distinct_test_roster (hia.tests.test_migration_inventory.CompleteSourceInventory.test_each_owner_requires_a_nonempty_distinct_test_roster) ... ok
+test_finite_foundation_cannot_claim_node_integration_or_retirement (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_foundation_cannot_claim_node_integration_or_retirement) ... ok
+test_finite_kernel_cannot_claim_node_integration (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_kernel_cannot_claim_node_integration) ... ok
+test_hia_source_cannot_substitute_for_a_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_hia_source_cannot_substitute_for_a_test_caller) ... ok
+test_kernels_runtime_and_native_callers_are_all_accounted_for (hia.tests.test_migration_inventory.CompleteSourceInventory.test_kernels_runtime_and_native_callers_are_all_accounted_for) ... ok
+test_missing_aliased_or_escaping_inputs_are_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_missing_aliased_or_escaping_inputs_are_refused) ... ok
+test_unlisted_source_in_any_hia_subdirectory_is_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_unlisted_source_in_any_hia_subdirectory_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 80.733s
+
+OK

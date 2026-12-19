@@ -1,0 +1,132 @@
+{
+  "all_31_contexts_qualified": false,
+  "all_original_packages_retired": false,
+  "archives": {
+    "original_and_comparison": {
+      "bytes": 21002164,
+      "entries": 529,
+      "filename": "V44_Original_Readback_And_Comparison_01.zip",
+      "raw_entry_bytes": 135865566,
+      "sha256": "9dae9008437c4b024761df45ff1583e195fb31f01491980860ac36f52e680bb0"
+    },
+    "v44-carrier-direct-scoped-01": {
+      "bytes": 1977079,
+      "filename": "V44_Carrier_Direct_Scoped_01.zip",
+      "sha256": "1da8eee87ee0046bad8644cbe09b245ff2e8bdb6c78d9b6b60d9940ce212171a"
+    },
+    "v44-carrier-direct-scoped-02": {
+      "bytes": 1978128,
+      "filename": "V44_Carrier_Direct_Scoped_02.zip",
+      "sha256": "5764f5efb3fb9d52a2082232f8fd39c2ad2e498013a359a346d8f3a05698a406"
+    },
+    "v44-carrier-direct-scoped-03": {
+      "bytes": 1978872,
+      "filename": "V44_Carrier_Direct_Scoped_03.zip",
+      "sha256": "c3d990869209077b4d3b89b0e6d0894e050a133d95d88ba2193e38c180ab6941"
+    },
+    "v44-carrier-direct-scoped-04": {
+      "bytes": 15532310,
+      "filename": "V44_Carrier_Direct_Scoped_04.zip",
+      "sha256": "d7110558f20da8eb796b6b52df5831457f4cdcc85197bc5e3e467b6d4ed594ca"
+    },
+    "v44-carrier-readback-01": {
+      "bytes": 580316,
+      "filename": "V44_Actual_Rust_ELF_Readback_01.zip",
+      "sha256": "ba5fb2984801460827983557896cb80616f3e4a9b352e07fb06d2665d6ae91e5"
+    },
+    "v44-integrated-selfhost-readback-01": {
+      "bytes": 541684,
+      "filename": "V44_Integrated_Selfhost_ELF_Readback_01.zip",
+      "sha256": "d39c6a52fd5c7223f78d50f4bbf68866ae0669c6d190cd8f02bf85464bbd087b"
+    },
+    "v44-integrated-selfhost-scoped-01": {
+      "bytes": 16779281,
+      "filename": "V44_Integrated_Selfhost_Scoped_01.zip",
+      "sha256": "76f925d112cb2fa4ab120af8bf43786e4b42e874580f5ca26e99942767a884ff"
+    },
+    "v44-integrated-selfhost-scoped-02": {
+      "bytes": 33319492,
+      "filename": "V44_Integrated_Selfhost_Scoped_02.zip",
+      "sha256": "52c7c9a6c2e16adec53011e69f2df4e1afa07d196bd2a2b5c7784b97d29c485f"
+    },
+    "v44-readback-recovery-02": {
+      "bytes": 2802350,
+      "filename": "V44_Readback_Native_Qualification_02.zip",
+      "sha256": "c7e32774bebe93cbc4def599a8c73e4508a4d7848140cf6f01cb919b0f5a0643"
+    }
+  },
+  "current_node_qualified": false,
+  "current_whole_m12_library_qualified": false,
+  "direct_carrier_commit": "6d598424952b63c3f948adea00075eb02c4fa460",
+  "direct_selected_tests": 9,
+  "frozen_producer_head": "6fcb5b70e984d09a51b7c19349d1ed476682c89f",
+  "observed_consumer_source_inputs": 143,
+  "original_and_both_native_cases": {
+    "direct": 60,
+    "selfhost": 60
+  },
+  "original_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+  "original_public_fields": 9,
+  "production_activation": false,
+  "retained_original_packages": 26,
+  "retained_reports": {
+    "direct-executed-elf-readback.json": {
+      "bytes": 13970,
+      "sha256": "a035e4d8eacc3bdf40cfe216aed63600ebbe10e83280ec42a3d1fd9727871c24"
+    },
+    "direct-selected-consumer.json": {
+      "bytes": 6556,
+      "sha256": "5f3c785eb72d93f4fb248f5882d5da44b99f087d8b7e297626f11267e92c2a7d"
+    },
+    "integrated-source-controls.json": {
+      "bytes": 2405,
+      "sha256": "fe936b770d5357aee5bd6ffd972e9a650ccb4274e939e166f6b69791492a084d"
+    },
+    "original-native-comparison.json": {
+      "bytes": 20863,
+      "sha256": "b87de3dcbbe155e99ab0cab3fd580f19414496d1672584e706320b489a38543c"
+    },
+    "original-public-result.json": {
+      "bytes": 3398,
+      "sha256": "0dc6ff8ff77656e83c8fb2ee0723bd24c87b88f7dde15c6cb005c568507eccd4"
+    },
+    "selfhost-executed-elf-readback.json": {
+      "bytes": 8826,
+      "sha256": "1b7dcf142b126d58fc693138a30eddf8c6bb1635d7ce4bc6eaa7bba45b648a72"
+    },
+    "selfhost-selected-consumer.json": {
+      "bytes": 5622,
+      "sha256": "508b6fdecf4d8858b04bc90d2c0b6da99feda1c3434acd081c9f95374b5484af"
+    },
+    "selfhost-session-observation-correction.json": {
+      "bytes": 1329,
+      "sha256": "fbc8a9e6e6416db8dc359dd6abd2c5f0af94c9de0857a9e2f474ccec13ab01d8"
+    }
+  },
+  "retired_original_packages": 0,
+  "schema": "trnm.v44.observed-public-readback-progress.v1",
+  "selfhost_compilation_profile": {
+    "debug_assertions": true,
+    "debuginfo": 2,
+    "opt_level": "0",
+    "overflow_checks": true,
+    "test": true
+  },
+  "selfhost_executed_head": "1136dc86c3a316b5fcbf1cc48982bcb7199f54f2",
+  "selfhost_selected_modules": {
+    "native_payment_v41": 7,
+    "native_readback_v44": 9,
+    "native_reobserve_v43": 8
+  },
+  "selfhost_selected_tests": 24,
+  "source_control_head": "416a308ee2f3af9fec801149482d5cf94b29522c",
+  "source_control_suites": {
+    "current": 39,
+    "join": 25,
+    "profile_relations": 17,
+    "scope": 20
+  },
+  "source_control_total": 101,
+  "whole_chain_native": false,
+  "whole_chain_open_gates": 9
+}

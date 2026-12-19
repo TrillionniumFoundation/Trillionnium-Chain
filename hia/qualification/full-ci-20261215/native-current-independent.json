@@ -1,0 +1,222 @@
+{
+  "actual_producer_source_blobs_verified": 10053,
+  "advance_or_cas_late_match_migrated": false,
+  "all_artifact_member_hashes_verified": 2305,
+  "artifact_id": 16902918340,
+  "audit_parser_correction": "The original stdout consists of two authoring-check JSON records followed by the full gate JSON; all three records and the original raw-byte hashes are required. The first single-document parser attempt and error remain retained.",
+  "case_checks": [
+    {
+      "all_original_bytes_equal": true,
+      "backend": "direct",
+      "body": {
+        "bytes": 608,
+        "sha256": "ba1904df5de3b4fcb8852fd526ce7977a7f2638bccb1aaabf8ab58f3b513e49b"
+      },
+      "case": "prepared",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "direct",
+      "body": {
+        "bytes": 608,
+        "sha256": "ba1904df5de3b4fcb8852fd526ce7977a7f2638bccb1aaabf8ab58f3b513e49b"
+      },
+      "case": "repeat",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "direct",
+      "body": {
+        "bytes": 608,
+        "sha256": "ba1904df5de3b4fcb8852fd526ce7977a7f2638bccb1aaabf8ab58f3b513e49b"
+      },
+      "case": "append",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "direct",
+      "body": {
+        "bytes": 640,
+        "sha256": "97032779f72c3b228814819a940ad6ca81078316e506b100535cba0e4d0ba4d6"
+      },
+      "case": "cancel",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "direct",
+      "body": {
+        "bytes": 640,
+        "sha256": "97032779f72c3b228814819a940ad6ca81078316e506b100535cba0e4d0ba4d6"
+      },
+      "case": "cold",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "direct",
+      "body": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "case": "unknown",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 108
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "direct",
+      "body": {
+        "bytes": 640,
+        "sha256": "97032779f72c3b228814819a940ad6ca81078316e506b100535cba0e4d0ba4d6"
+      },
+      "case": "known_after_unknown",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "selfhost",
+      "body": {
+        "bytes": 608,
+        "sha256": "ba1904df5de3b4fcb8852fd526ce7977a7f2638bccb1aaabf8ab58f3b513e49b"
+      },
+      "case": "prepared",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "selfhost",
+      "body": {
+        "bytes": 608,
+        "sha256": "ba1904df5de3b4fcb8852fd526ce7977a7f2638bccb1aaabf8ab58f3b513e49b"
+      },
+      "case": "repeat",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "selfhost",
+      "body": {
+        "bytes": 608,
+        "sha256": "ba1904df5de3b4fcb8852fd526ce7977a7f2638bccb1aaabf8ab58f3b513e49b"
+      },
+      "case": "append",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "selfhost",
+      "body": {
+        "bytes": 640,
+        "sha256": "97032779f72c3b228814819a940ad6ca81078316e506b100535cba0e4d0ba4d6"
+      },
+      "case": "cancel",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "selfhost",
+      "body": {
+        "bytes": 640,
+        "sha256": "97032779f72c3b228814819a940ad6ca81078316e506b100535cba0e4d0ba4d6"
+      },
+      "case": "cold",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "selfhost",
+      "body": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "case": "unknown",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 108
+    },
+    {
+      "all_original_bytes_equal": true,
+      "backend": "selfhost",
+      "body": {
+        "bytes": 640,
+        "sha256": "97032779f72c3b228814819a940ad6ca81078316e506b100535cba0e4d0ba4d6"
+      },
+      "case": "known_after_unknown",
+      "full_snapshot_closes": 2,
+      "original_deadline_ns": 250000000,
+      "status": 0
+    }
+  ],
+  "commands": 22,
+  "constructor_retired": false,
+  "counts": {
+    "actual_clock_reads": 56,
+    "actual_current_transport_calls": 14,
+    "actual_full_snapshots": 28,
+    "actual_reply_verify_calls": 14,
+    "actual_sign_and_selfverify_calls": 14,
+    "native_physical_effect_calls": 112,
+    "native_readback_calls": 14,
+    "native_readback_stage_calls": 56,
+    "native_witness_current_calls": 14,
+    "native_witness_stage_calls": 126
+  },
+  "head": "39952e27fe0e78d58ce1016eff0feb172a2d35c5",
+  "inner_archive": {
+    "bytes": 91538222,
+    "sha256": "a6b2468c8b284cb7d7c0a6fa455e2728dd8ca688777656bccf91340c83ba3ad1"
+  },
+  "job_id": 152693153591,
+  "native_images": {
+    "direct": {
+      "bytes": 2565752,
+      "sha256": "05eb6b9fc7cdcbda8d84b62c08b8edc04285e33407de05ac7ea62f5a7a287d18"
+    },
+    "selfhost": {
+      "bytes": 2534272,
+      "sha256": "9ee0c7d4c68d66505bbc733732764ce35bc1c13ef6a9e2513f2e28be668066f8"
+    }
+  },
+  "normal_gate_source_records_verified": 1950,
+  "normal_seconds": 161.642374644,
+  "production_activation": false,
+  "raw_audit_state_pairs_verified": 686,
+  "run_id": 49586880189,
+  "schema": "trnm.independent-native-current-public-ci-audit.v1",
+  "scope": "Independent verification of preserved CI artifact/source/command/native-stage bytes; no fresh execution, full-domain proof or package retirement.",
+  "source_before_after_equal": true,
+  "status": "INDEPENDENT_RETAINED_NATIVE_RECEIPTS_VERIFIED",
+  "tree": "bd32475ed6e4985e246965567ccfd4759528a760",
+  "whole_chain_native": false,
+  "zip": {
+    "bytes": 91538759,
+    "sha256": "56fc674c370b4535fa9c18e9dceb602aa07bd6e12519ecc86be05d06823dadde"
+  }
+}

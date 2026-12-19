@@ -1,0 +1,9 @@
+test_original_committee_admission_and_identity_on_both_native_emitters (hia.tests.test_release_finality_committee.ReleaseFinalityCommitteeTests.test_original_committee_admission_and_identity_on_both_native_emitters) ... {"adapter_source_sha256": "2cf710082acc4ff1455743ca06b27dd63643c766600819f0dcb6313c031b8e18", "cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f", "combined_source_sha256": "f00348d5301dd27bbd59ea773ea2e385a86bb0acc71d4e4c6b6f58025434e5fc", "committee_fixture_sha256": "9e1f4ce6e09b130bfc8ccabd7b9d6bc6d86bbf0b39194666d30bf13b5225f9ea", "dependency_artifact_sha256": {"hex": "dc5c09bd83920cc7cf13b0e94712d1ba3d4425a57bbbbb9aae63e0307f78e369", "serde_json": "708dbd565b2d93553bc57cd5dc30a769efd5e2325ba70ff2257b0dd33bdea026", "sha2": "87ea045d8861ccfa95726225bf16d22efc8102f1ae02056163cab51328744a76", "trnm_crypto_primitives": "32051f0038d3d401689294aa9dbc73b0d558529e43e08ee05cb80cd26d14a4cd"}, "oracle_binary_sha256": "5b87b823b594ded2760b48e2a1cc9edc997b32f56d15e1d7013e7439b433164d", "oracle_stdout_sha256": "7d6d32f8cb01f83b748ddbbcde864f0f3492f727450de4ee536912eb823f6f79", "original_source_sha256": "5a70f3985c511a5bec6b107e9184ea5f5a6f533aa4be647b9ced23be0b7232df"}
+{"actual_original_comparisons": 252, "artifact_sha256": "2aaea1735973ea6d4f675917d2bc6e1899a3fd1eee6310611405eccce3a79c7d", "backend": "selfhost", "local_abi_controls": 13, "status_counts": {"0": 135, "16": 11, "17": 106}}
+{"actual_original_comparisons": 252, "artifact_sha256": "aba59f75ba54c248730320feed1e093ebfc9d443fa761ec3a3a1dcb3fe1079e6", "backend": "direct", "local_abi_controls": 13, "status_counts": {"0": 135, "16": 11, "17": 106}}
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 22.732s
+
+OK

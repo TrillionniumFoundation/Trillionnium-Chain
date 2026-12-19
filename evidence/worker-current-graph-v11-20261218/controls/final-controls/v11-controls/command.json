@@ -1,0 +1,21 @@
+{
+  "name": "v11-controls",
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_worker_current_graph_v11.py",
+    "-v"
+  ],
+  "cwd": "/tmp/chain-audit-16de6d-source",
+  "started_utc": "2026-12-18T12:10:12.111235+00:00",
+  "finished_utc": "2026-12-18T12:10:12.750357+00:00",
+  "exit_code": 0,
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 1737,
+    "sha256": "d7a68ddfd837a54d725f5763ef3c9307956d6e035e926458ee3c92464b23587d"
+  }
+}

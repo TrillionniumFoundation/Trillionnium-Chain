@@ -1,0 +1,33 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "bytes": 12031092,
+  "elapsed_seconds": 4.845359792001545,
+  "encoding": "tar internal hardlinks for byte-identical regular files; xz -T2 -6",
+  "excluded": [
+    {
+      "path": "snapshot-wal-v6-full-six/qualification-held-wal-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-wal-v6-full-six/qualification/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-wal-v6-final-cli/hia-state-import-snapshot/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-wal-v6-final-cli/hia-state-import-snapshot/negative-held-wal-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    }
+  ],
+  "hardlink_members": 7136,
+  "members": 8016,
+  "readback_method": "Forward-only: every distinct stored payload decoded and hashed, every internal link checked against its earlier verified payload and the independent original-file hash for that logical member.",
+  "regular_bytes": 922287883,
+  "sha256": "f142b6fff177551fb2e078bba06bc81d1039a36d2b72e46253bc5f4f3fcff714",
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "unique_regular_payloads": 876,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

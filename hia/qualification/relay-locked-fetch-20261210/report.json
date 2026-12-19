@@ -1,0 +1,274 @@
+{
+  "actual_cache_reproduction": {
+    "cargo_home": "/home/qq/trnm-hia-continuation-81b89/relay-fetch-v5-runtime/cargo-home",
+    "commands": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "elapsed_seconds": 0.11455962201580405,
+        "exit_code": 0,
+        "name": "preflight",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 166,
+          "sha256": "aa5d6522bc05c7df4a26eab77506e9b09c3684ea6be561a25e89bc5d8b46840e"
+        }
+      },
+      {
+        "argv": [
+          "cargo",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--format-version=1",
+          "--filter-platform",
+          "x86_64-unknown-linux-gnu",
+          "--manifest-path",
+          "/home/qq/trnm-hia-continuation-81b89/relay-fetch-v5-source/trillionnium/Cargo.toml"
+        ],
+        "elapsed_seconds": 0.16523527260869741,
+        "exit_code": 101,
+        "name": "metadata-before-fetch",
+        "stderr": {
+          "bytes": 122,
+          "sha256": "48c333efb94dd71cc7562f6d2deb238b53737f523d6725bd8bb088d0709755c9"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "argv": [
+          "bash",
+          "-c",
+          "set -euo pipefail\nmkdir \"$RUNNER_TEMP/hia-relay-dependencies\"\ncargo fetch --locked --manifest-path trillionnium/Cargo.toml \\\n  >\"$RUNNER_TEMP/hia-relay-dependencies/cargo-fetch.stdout.raw\" \\\n  2>\"$RUNNER_TEMP/hia-relay-dependencies/cargo-fetch.stderr.raw\"\n"
+        ],
+        "elapsed_seconds": 10.081027203705162,
+        "exit_code": 0,
+        "name": "actual-workflow-fetch",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "argv": [
+          "cargo",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--format-version=1",
+          "--filter-platform",
+          "x86_64-unknown-linux-gnu",
+          "--manifest-path",
+          "/home/qq/trnm-hia-continuation-81b89/relay-fetch-v5-source/trillionnium/Cargo.toml"
+        ],
+        "elapsed_seconds": 0.1141678262501955,
+        "exit_code": 0,
+        "name": "metadata-after-fetch",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 728246,
+          "sha256": "694bf770c835ea50d0129b06c8ccd1a74643eaee963561c678df1d1fd0b73287"
+        }
+      },
+      {
+        "argv": [
+          "bash",
+          "-c",
+          "source scripts/ci/build_original_rust_core_policies.sh"
+        ],
+        "elapsed_seconds": 13.091512145940214,
+        "exit_code": 0,
+        "name": "original-core-prerequisite",
+        "stderr": {
+          "bytes": 3280,
+          "sha256": "bbf65b1e90580eeb5c7c53e5de6b87f330af9128f29f7fe67d26716fde1d9a32"
+        },
+        "stdout": {
+          "bytes": 102777,
+          "sha256": "515cf7d02c7cf5d306b6b2ebd0b8fac32e5b50ab6b56cac861f3e37b3a3f8ea5"
+        }
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "hia.tests.test_relay_auth_preflight",
+          "hia.tests.test_relay_auth_history"
+        ],
+        "elapsed_seconds": 44.53587361192331,
+        "exit_code": 0,
+        "name": "relay-full-twenty",
+        "stderr": {
+          "bytes": 3792,
+          "sha256": "ae1238f7b724c1995b8d231c3b93381543ddee6af470e93bea0ab9c52d7f155c"
+        },
+        "stdout": {
+          "bytes": 1112,
+          "sha256": "3de9c2669bc53b0674bccc31d6620ddcdb897ad95e26ece2860d8b9531205c9d"
+        }
+      }
+    ],
+    "elapsed_seconds": 69.06473415764049,
+    "failure": null,
+    "head": "f21e8e106fc15ae2fd180fb54f99d3b1b34064ee",
+    "original_lock_unchanged": true,
+    "schema": "trnm.hia.relay-locked-fetch-repair.v1",
+    "source_count": 6638,
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "archive": {
+    "bytes": 390336,
+    "members": 54,
+    "private_cache_and_build_targets_excluded": true,
+    "remote_reproduction": "/home/qq/trnm-hia-continuation-81b89/relay-fetch-v5-runtime",
+    "sha256": "9b4d3d509af94e94fc6af1f1fbfd32d8fd06c17dd3ada379d101eabfccb595ab"
+  },
+  "base_commit": "68584154c15447250d49dd44b9b2e5ebfb05dbd3",
+  "final_run": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "scripts.ci.test_hia_workflow_bootstrap",
+      "hia.tests.test_relay_auth_preflight",
+      "hia.tests.test_relay_auth_history"
+    ],
+    "elapsed_seconds": 68.80452367383987,
+    "exception": null,
+    "exit_code": 0,
+    "head": "68584154c15447250d49dd44b9b2e5ebfb05dbd3",
+    "original_core_helper_sha256": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631",
+    "source_count": 6638,
+    "source_unchanged": true,
+    "status": "PASS",
+    "tested_code": {
+      ".github/workflows/hia-native-migration.yml": {
+        "bytes": 481259,
+        "sha256": "21c78a38364f157c7296bdec4053559646eedc7dc78f227701a48d7b9b61bc23"
+      },
+      "scripts/ci/test_hia_workflow_bootstrap.py": {
+        "bytes": 79969,
+        "sha256": "981bdd3ea6062a48b3040b003cd02de7057611e0bcfdcb972567c5750082e636"
+      }
+    }
+  },
+  "first_bootstrap_run": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "scripts.ci.test_hia_workflow_bootstrap"
+    ],
+    "elapsed_seconds": 41.85867984686047,
+    "exit_code": 1,
+    "head": "f21e8e106fc15ae2fd180fb54f99d3b1b34064ee",
+    "source_unchanged": true,
+    "sources": 6638,
+    "status": "FAIL"
+  },
+  "historical_object_recovery": {
+    "actual_source_repository": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/settings-view-checkout",
+    "blob_count": 1700,
+    "git_no_lazy_fetch": true,
+    "imported_object_count": 1995,
+    "original_test_and_time_limits_unchanged": true,
+    "pack_bytes": 6561134,
+    "pack_sha256": "acc91cd235d2518dd943e6a9c34c54d600515567c48cafb8eb5e4a7afcce68d0",
+    "status": "EXACT_OBJECTS_READY",
+    "tree": "563bb7e471b3db278d50feceb3cbac7de4ab281a"
+  },
+  "original_core_helper": {
+    "bytes": 4121,
+    "sha256": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631"
+  },
+  "original_lock": {
+    "bytes": 42397,
+    "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+  },
+  "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "relay_observations": [
+    {
+      "relay_preflight": {
+        "native_artifacts": {
+          "direct": "4d8f9a4f79f9374b2f70f51fd72fe93fd6816214e369aca45e82dcadfdcadbf2",
+          "selfhost": "3fa4c16e10d3afa7fe57b33c22a37529e489ea1a15c29a29020d3a143f0b54a1"
+        },
+        "native_cases": 3818,
+        "native_worker_processes": 188,
+        "original_cases": 1531,
+        "original_processes": 18,
+        "original_source_sha256": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979"
+      }
+    },
+    {
+      "relay_history": {
+        "capacity_fixture_artifacts": {
+          "direct": "e56a24e3048cf0ab295fb9d8abcc0eb2ec4bcec15ca6b371235f18161760a7d4",
+          "selfhost": "3bba9ede70f24342557336ed28e165e55d27312179cdd2094ca8c3cc5e0949c9"
+        },
+        "history_envelopes": 350,
+        "native_artifacts": {
+          "direct": "844443b25290c41c47258de29bf02d55121ff64d03ee1037607a5aab2cec6681",
+          "selfhost": "ba24e44dc78f0d2ccee1278b8fdfa3a071576d4df81d89c6a6304a4c0ed3d022"
+        },
+        "native_capacity_records_constructed": 1799996,
+        "native_cases": 430,
+        "native_worker_processes": 238,
+        "original_capacity_records_constructed": 999998,
+        "original_processes": 44,
+        "original_requests": 295,
+        "original_source_sha256": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979"
+      }
+    }
+  ],
+  "reviewed_plan_blob_change": {
+    "after": "9b8ec5bdd83687348f2c3ab41ef27793ef19875e",
+    "before": "3a23e179678c720afc129c5d773f9cc19bb1975b",
+    "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  },
+  "schema": "trnm.hia.relay-offline-metadata-fetch-repair.v1",
+  "scope": {
+    "hosted_pass_claimed": false,
+    "original_packages": 26,
+    "production_activation": false,
+    "retired_packages": 0,
+    "supply_chain_waiver": false,
+    "whole_chain_gates_open": 9,
+    "whole_crypto_partition_pass_claimed": false,
+    "whole_node_qualified": false
+  },
+  "status": "LOCAL_REPAIR_AND_FINAL_45_TESTS_PASS",
+  "tested_code": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 481259,
+      "sha256": "21c78a38364f157c7296bdec4053559646eedc7dc78f227701a48d7b9b61bc23"
+    },
+    "scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 79969,
+      "sha256": "981bdd3ea6062a48b3040b003cd02de7057611e0bcfdcb972567c5750082e636"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+binding 4
+Traceback (most recent call last):
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/hia_agent_assembly.py", line 238, in assemble_program
+    return verify_program(document)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/hia_program.py", line 956, in verify_program
+    functions, block_maps = _primitive_structure(data)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/hia_program.py", line 840, in _primitive_structure
+    return _reference_primitive_structure(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/hia_program.py", line 860, in _reference_primitive_structure
+    blocks = _function_shape(fn, recursive_chain=supports_feature(data["schema"], "recursive_chain"),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/hia_program.py", line 519, in _function_shape
+    return _reference_function_shape(fn,recursive_chain=recursive_chain,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/hia_program.py", line 579, in _reference_function_shape
+    _reject(f"SSA value {value} is defined more than once", "E_HIA_SSA")
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/hia_program.py", line 61, in _reject
+    raise HIAProgramRejected(message, code)
+hepta.hia_program.HIAProgramRejected: E_HIA_SSA: SSA value mode_at is defined more than once
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/native_support.py", line 84, in __init__
+    self.receipt, self.document = build_native(self.source, self.library,
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tools/toolchain.py", line 184, in build_native
+    checked, raw, root, pin, inputs = checked_source(source)
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tools/toolchain.py", line 169, in checked_source
+    checked = assemble_program(raw)
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/toolchain/Hepta/hepta/hia_agent_assembly.py", line 242, in assemble_program
+    raise HIAAssemblyRejected(str(exc).removeprefix(exc.code + ": "), exc.code,
+hepta.hia_agent_assembly.HIAAssemblyRejected: E_HIA_SSA: SSA value mode_at is defined more than once

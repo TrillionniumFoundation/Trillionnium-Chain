@@ -1,0 +1,1489 @@
+{
+  "copied_files": [
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/cancel-after-verified-keeps-measurement.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/cancel-after-verified-keeps-measurement.direct.output.raw",
+      "sha256": "bd6ca87dd483539abe13228cdf072dbce4e03e0aaa7f35339b68bb801c85a01a"
+    },
+    {
+      "bytes": 2500,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/cancel-after-verified-keeps-measurement.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/cancel-after-verified-keeps-measurement.request.raw",
+      "sha256": "af8d5a3a0545455e41bd7522153dd9aa06dbae43fbcc9459c18b50b1f2df9360"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/cancel-after-verified-keeps-measurement.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/cancel-after-verified-keeps-measurement.selfhost.output.raw",
+      "sha256": "bd6ca87dd483539abe13228cdf072dbce4e03e0aaa7f35339b68bb801c85a01a"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/cancel-after-verified-keeps-measurement.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/cancel-after-verified-keeps-measurement.sqlite",
+      "sha256": "356792cfcf959ffa89a86854907a4c7a3721e714b21a3339c90640c38ee0d89d"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/historical-payment-keeps-event-anchor.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/historical-payment-keeps-event-anchor.direct.output.raw",
+      "sha256": "9b38bff0d641b25210f388472d5a523addb430306b84c8483a7c3d206e27a8b7"
+    },
+    {
+      "bytes": 4052,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/historical-payment-keeps-event-anchor.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/historical-payment-keeps-event-anchor.request.raw",
+      "sha256": "b5033dd81c32536d5e84a549b9b8e10ef015f773e9d2d97da44d09cb9a5e5f66"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/historical-payment-keeps-event-anchor.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/historical-payment-keeps-event-anchor.selfhost.output.raw",
+      "sha256": "9b38bff0d641b25210f388472d5a523addb430306b84c8483a7c3d206e27a8b7"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/historical-payment-keeps-event-anchor.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/historical-payment-keeps-event-anchor.sqlite",
+      "sha256": "a7cacb3b78bd4541bb8f24c7c94bc86facabf23edcb7534de81c83263ced7e62"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun-then-cancel.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-overrun-then-cancel.direct.output.raw",
+      "sha256": "630831da47832fbf7ac4bcb0410f73736e76764ff4dd22a21ea82437c668c0fe"
+    },
+    {
+      "bytes": 2012,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun-then-cancel.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-overrun-then-cancel.request.raw",
+      "sha256": "cd93a134c594d3df4a58c5fd93d8f61a4ead2f23c0592c7563f5c82022faf070"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun-then-cancel.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-overrun-then-cancel.selfhost.output.raw",
+      "sha256": "630831da47832fbf7ac4bcb0410f73736e76764ff4dd22a21ea82437c668c0fe"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun-then-cancel.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-overrun-then-cancel.sqlite",
+      "sha256": "6c366e13276085cda47edfa70351a6a95e339586e21665cc0136b26059e88b94"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-overrun.direct.output.raw",
+      "sha256": "6110944f20d3bc568358e7a76b5b9377b90c840f44957a38852512eb27bfa369"
+    },
+    {
+      "bytes": 1899,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-overrun.request.raw",
+      "sha256": "b3f872cda5d1758ea1da5d82fc82695468439417ca258a726479700dec6520dd"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-overrun.selfhost.output.raw",
+      "sha256": "6110944f20d3bc568358e7a76b5b9377b90c840f44957a38852512eb27bfa369"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-overrun.sqlite",
+      "sha256": "b469434028b81b3f517f829b39c7b9650dd0aec925cd389a011018e83ea46022"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero-then-cancel.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-zero-then-cancel.direct.output.raw",
+      "sha256": "dae1336fa9de2ebf7005479d7f9de42b3268bee9a1a60fa52e34e74e2216c800"
+    },
+    {
+      "bytes": 2012,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero-then-cancel.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-zero-then-cancel.request.raw",
+      "sha256": "850da20ee8c911e3fe71ae0d19bfa2647644543ee699a3268b020de27bc974b2"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero-then-cancel.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-zero-then-cancel.selfhost.output.raw",
+      "sha256": "dae1336fa9de2ebf7005479d7f9de42b3268bee9a1a60fa52e34e74e2216c800"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero-then-cancel.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-zero-then-cancel.sqlite",
+      "sha256": "0ba41a8dad5a60369e02f3cd0ac0b92a8464e0b22fbefb7544b2b1fe84241c71"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-zero.direct.output.raw",
+      "sha256": "13af72b6fb4baf28e7d03e29395f0a329953780853970bf09729a50a41fc4050"
+    },
+    {
+      "bytes": 1899,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-zero.request.raw",
+      "sha256": "ab653481d6d250be80f7e5e7f4991ceb17712240eb4f7c33a85af7b20046d4a3"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-zero.selfhost.output.raw",
+      "sha256": "13af72b6fb4baf28e7d03e29395f0a329953780853970bf09729a50a41fc4050"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/measured-zero.sqlite",
+      "sha256": "5fa82a730c4caa6ed6ccfdd11be4060a53fa36d629a1ac1f3ca5b9f47935bf35"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-1.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/original-public-journal-1.direct.output.raw",
+      "sha256": "21e5a728036a2a616d43690f0f61bfb086dfb26a3a6f03746cb3ee65a11f6be5"
+    },
+    {
+      "bytes": 1746,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-1.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/original-public-journal-1.request.raw",
+      "sha256": "d56c41f104c25e530378b6c7d08097a494e867cbabec211de1fdf96b21da9b3d"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-1.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/original-public-journal-1.selfhost.output.raw",
+      "sha256": "21e5a728036a2a616d43690f0f61bfb086dfb26a3a6f03746cb3ee65a11f6be5"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-1.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/original-public-journal-1.sqlite",
+      "sha256": "be55ba7c1d24bb05eec56c85d2be78ca57bace4ba9fe42e0d5c81529c4401951"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-2.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/original-public-journal-2.direct.output.raw",
+      "sha256": "885d2d7b2809f27332dbae002b3bf8459bc1493e048e8793a13cbbbce93e95dc"
+    },
+    {
+      "bytes": 1987,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-2.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/original-public-journal-2.request.raw",
+      "sha256": "f25feb39c419cf9f7c2844a061192170e5f8ec2273de43dfed7d616f9427c4ac"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-2.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/original-public-journal-2.selfhost.output.raw",
+      "sha256": "885d2d7b2809f27332dbae002b3bf8459bc1493e048e8793a13cbbbce93e95dc"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-2.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/original-public-journal-2.sqlite",
+      "sha256": "acaed9467d5c4856124553df597b5f9d25f34e3bd7acfb8adbc0774e80abae4b"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-1.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-1.direct.output.raw",
+      "sha256": "5065aa8dd387e33c9ee3d82caf43c4b34274f9f0f9a25fbe06eac0aec774bcbf"
+    },
+    {
+      "bytes": 1258,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-1.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-1.request.raw",
+      "sha256": "368feb65a79441372d2622418aa3b95bf73ffa485ce422edbf9a9dbb6071264b"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-1.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-1.selfhost.output.raw",
+      "sha256": "5065aa8dd387e33c9ee3d82caf43c4b34274f9f0f9a25fbe06eac0aec774bcbf"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-1.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-1.sqlite",
+      "sha256": "c55c51a4cf9deef887c98df908c3e9b76b2014cf21c7a487538425b8a78c4eec"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-2.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-2.direct.output.raw",
+      "sha256": "e888af72cb5a0683beccd09f63a3980486c58c5dd7af18313f6230e6ed5b85ac"
+    },
+    {
+      "bytes": 1555,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-2.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-2.request.raw",
+      "sha256": "f71545c588a798bc11b5d2cf690e4af1811c70c5bce5daee0de73a7f86c77b0a"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-2.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-2.selfhost.output.raw",
+      "sha256": "e888af72cb5a0683beccd09f63a3980486c58c5dd7af18313f6230e6ed5b85ac"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-2.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-2.sqlite",
+      "sha256": "aa124c7436b533ecf7aff99764433b66f6a0948f051189560fe54916bc5d1f78"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-3.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-3.direct.output.raw",
+      "sha256": "ad5293d259e25fcc3c446bd481b6855427e9e948c09c36db126b89b750a6a986"
+    },
+    {
+      "bytes": 1752,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-3.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-3.request.raw",
+      "sha256": "917f1a2800ffbe6d8ccacb168008f833cd2f435ef52857bdf9fd16cafa3ac831"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-3.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-3.selfhost.output.raw",
+      "sha256": "ad5293d259e25fcc3c446bd481b6855427e9e948c09c36db126b89b750a6a986"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-3.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-3.sqlite",
+      "sha256": "ee112dbaab827e01ac9afad5b1c758b45ec5e7e0a96fc2e16a9edee1798a8b62"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-4.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-4.direct.output.raw",
+      "sha256": "cc09ca2d45b3b379a9d1f804bf2d8c5f9a7f9a424d9c0db448ab42e58ec3be52"
+    },
+    {
+      "bytes": 2387,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-4.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-4.request.raw",
+      "sha256": "b0dde3613c238566e54bf9ca02e94a6fbd9d83e55c874a47e1486d2161b10247"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-4.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-4.selfhost.output.raw",
+      "sha256": "cc09ca2d45b3b379a9d1f804bf2d8c5f9a7f9a424d9c0db448ab42e58ec3be52"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-4.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-4.sqlite",
+      "sha256": "2fafba8009aa87fc10c4cc9448e0f54e784d7779345f2f2bb1bce743521c959b"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-5.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-5.direct.output.raw",
+      "sha256": "f960b9f314da6228ee36bc5efbf51b0072739cb8276477fdeb1bef5573317e57"
+    },
+    {
+      "bytes": 2736,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-5.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-5.request.raw",
+      "sha256": "355603da1b6ae9499cb7879930da5009166f9759e9e86bb4af4f6aa269f08f68"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-5.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-5.selfhost.output.raw",
+      "sha256": "f960b9f314da6228ee36bc5efbf51b0072739cb8276477fdeb1bef5573317e57"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-5.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-5.sqlite",
+      "sha256": "b6ff74fe839eba577aa1a171735f169bb1aed1f50673867df41819a6466eb1ad"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-6.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-6.direct.output.raw",
+      "sha256": "cdae44a2d0df6a62ad8c54a0490883222444f26bea65a9cd7a7c421e293a8a1b"
+    },
+    {
+      "bytes": 3138,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-6.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-6.request.raw",
+      "sha256": "823397271ceb956cb6de29e16b7b2819c4e63fe068567ca6df46bd3f4cc430e4"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-6.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-6.selfhost.output.raw",
+      "sha256": "cdae44a2d0df6a62ad8c54a0490883222444f26bea65a9cd7a7c421e293a8a1b"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-6.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/paid-history-prefix-6.sqlite",
+      "sha256": "f175956b5932669d3ddaa9c5c72c3fb06f3dee638928d601520a458385a5d937"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/second-record-unprepared-fields-remain-absent.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/second-record-unprepared-fields-remain-absent.direct.output.raw",
+      "sha256": "270b105f15e577ec981d6b4a01091f5ce9cfbbc8e9f435d9fa5a9fc9102f28a0"
+    },
+    {
+      "bytes": 4052,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/second-record-unprepared-fields-remain-absent.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/second-record-unprepared-fields-remain-absent.request.raw",
+      "sha256": "3a28f589dea27299e98be2171950a8b3afc02b4b7483fbfa3c7d37c6900e8aa5"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/second-record-unprepared-fields-remain-absent.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/second-record-unprepared-fields-remain-absent.selfhost.output.raw",
+      "sha256": "270b105f15e577ec981d6b4a01091f5ce9cfbbc8e9f435d9fa5a9fc9102f28a0"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/second-record-unprepared-fields-remain-absent.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/second-record-unprepared-fields-remain-absent.sqlite",
+      "sha256": "a7cacb3b78bd4541bb8f24c7c94bc86facabf23edcb7534de81c83263ced7e62"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/some-zero-cancellation.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/some-zero-cancellation.direct.output.raw",
+      "sha256": "ceb83bdfe05b084fc09fdeb58c8792727028368afb824847d28184ba89d0c224"
+    },
+    {
+      "bytes": 1371,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/some-zero-cancellation.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/some-zero-cancellation.request.raw",
+      "sha256": "bc79fae57c0bda2d5cc42d05e05f86e37b2200d5ed00e9898fa9675c6de0184f"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/some-zero-cancellation.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/some-zero-cancellation.selfhost.output.raw",
+      "sha256": "ceb83bdfe05b084fc09fdeb58c8792727028368afb824847d28184ba89d0c224"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/some-zero-cancellation.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/some-zero-cancellation.sqlite",
+      "sha256": "900fd23a64e517cf72766f55e125e639a507efe844616455050d67507b5085d4"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation-then-cancel.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/unknown-full-reservation-then-cancel.direct.output.raw",
+      "sha256": "6f170bb4fb1565cb11c1cc11575571204d03737ca76f279ecd28cad1be248937"
+    },
+    {
+      "bytes": 1980,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation-then-cancel.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/unknown-full-reservation-then-cancel.request.raw",
+      "sha256": "fc5c00ad8fa8e6bde033550c59661ccda1c78b345b56af00e2a8bab09ab496c7"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation-then-cancel.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/unknown-full-reservation-then-cancel.selfhost.output.raw",
+      "sha256": "6f170bb4fb1565cb11c1cc11575571204d03737ca76f279ecd28cad1be248937"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation-then-cancel.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/unknown-full-reservation-then-cancel.sqlite",
+      "sha256": "3b2168dae1b9b0320be2242041c9a1ae7491d407ce471be4a35c14cfd6f63b8c"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation.direct.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/unknown-full-reservation.direct.output.raw",
+      "sha256": "c51e3c4863a16e82173a750271509a63246a93b225de7d065ef3ad1fcad7113f"
+    },
+    {
+      "bytes": 1867,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation.request.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/unknown-full-reservation.request.raw",
+      "sha256": "765618d5d27cec93e87680860b51fd4258485dff1bf15915024b729014e1270b"
+    },
+    {
+      "bytes": 6232,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation.selfhost.output.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/unknown-full-reservation.selfhost.output.raw",
+      "sha256": "c51e3c4863a16e82173a750271509a63246a93b225de7d065ef3ad1fcad7113f"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/cases/unknown-full-reservation.sqlite",
+      "sha256": "0c5cdbaed4027f1e017c7f795eac9e999576b689c016de6434a535e952512d83"
+    },
+    {
+      "bytes": 568,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/000.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/000.json",
+      "sha256": "3b378135a2f1fe0ca968a915443aa6a02567df2232b45619f0d4501dd1924084"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/000.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/000.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 82,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/000.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/000.stdout.raw",
+      "sha256": "e7a6d3e087f8ca1b3226634c2e1e62b681612fe757f0d98508e18c0275e1ed9c"
+    },
+    {
+      "bytes": 589,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/001.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/001.json",
+      "sha256": "b48491875ee9e3e45e7d3918afb1ed7cb8806ecd7de1098026707519fe684bc8"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/001.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/001.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 36,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/001.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/001.stdout.raw",
+      "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+    },
+    {
+      "bytes": 1184,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/002.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/002.json",
+      "sha256": "e66390d9228449d2e931d2ab4af71abd6a688d7890ac91cd0e0f0f79f0be9e65"
+    },
+    {
+      "bytes": 2256,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/002.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/002.stderr.raw",
+      "sha256": "1268ba785b6b92ae6e19277fc2aaba62c013b8260920eb3061554757a71bce16"
+    },
+    {
+      "bytes": 71202,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/002.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/002.stdout.raw",
+      "sha256": "8242451d5f06c65b14b16cd1324eef7732219393e009b0f8882ea26cff165380"
+    },
+    {
+      "bytes": 1533,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/003.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/003.json",
+      "sha256": "71c40564be2935b5ded544992003465977ccd0c891304a311b997d3d5c5db516"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/003.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/003.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/003.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/003.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1528,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/004.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/004.json",
+      "sha256": "5032c281ffe78f20c63d700038abbb9c13a392c2181ab7cf238b63acee1a9e24"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/004.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/004.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/004.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/004.stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 797,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/005.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/005.json",
+      "sha256": "79f9bf900b79c4856d50078fc2ed199c3f6277c15e413d9f87c7eb0227ee43aa"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/005.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/005.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 336,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/005.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/005.stdout.raw",
+      "sha256": "931ee937e26aa6b7d2a5af6a0cc60a0dd9d66950eb3759bb78b9b4d35c688814"
+    },
+    {
+      "bytes": 1035,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/006.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/006.json",
+      "sha256": "f27ba35749f87d0ba80751322a39cd4a7205775cb80a3b5e143dd54517c495c4"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/006.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/006.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 718,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/006.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/006.stdout.raw",
+      "sha256": "96e1e7eb93f07fc822f2b01e0b13cb139c07ea2dd479964f7f880c6adbf13e9d"
+    },
+    {
+      "bytes": 1058,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/007.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/007.json",
+      "sha256": "0514b95eea73163e3c4f68be6ddded60f58d6eece271f0e7937d0070802d303e"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/007.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/007.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 718,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/007.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/007.stdout.raw",
+      "sha256": "96e1e7eb93f07fc822f2b01e0b13cb139c07ea2dd479964f7f880c6adbf13e9d"
+    },
+    {
+      "bytes": 1036,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/008.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/008.json",
+      "sha256": "a568617a47796dc16feec6f9aa184dac07568b5fa24e3adfa669595e40342a88"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/008.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/008.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 959,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/008.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/008.stdout.raw",
+      "sha256": "da31f4e6e8e50f8c7e55584ef755d568d80994bb0f691f3b5c92261e899228c5"
+    },
+    {
+      "bytes": 1058,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/009.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/009.json",
+      "sha256": "6824e81becc8535a70a71d27faba79541e6e4288cec79ec4838ab1aa16ff9dcc"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/009.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/009.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 959,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/009.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/009.stdout.raw",
+      "sha256": "da31f4e6e8e50f8c7e55584ef755d568d80994bb0f691f3b5c92261e899228c5"
+    },
+    {
+      "bytes": 1032,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/010.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/010.json",
+      "sha256": "c1ae31ea74c05629a6002759cd7df1c11d0273cd7c0c7d28cceb31cdb3e56b27"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/010.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/010.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 608,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/010.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/010.stdout.raw",
+      "sha256": "656d0787564f2206d6a86573acf75e4711d1896447405f93ab017ab0ebbe9e72"
+    },
+    {
+      "bytes": 1054,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/011.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/011.json",
+      "sha256": "957c38639e61f7f1856c2e06274d52fbdf233571e9791219f4d0e9defa2d3b8e"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/011.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/011.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 608,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/011.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/011.stdout.raw",
+      "sha256": "656d0787564f2206d6a86573acf75e4711d1896447405f93ab017ab0ebbe9e72"
+    },
+    {
+      "bytes": 1031,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/012.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/012.json",
+      "sha256": "e7c5ba671a6c6ff218c2a917fd476951b3a7ed66b1c7dd9740e879fa740a0be4"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/012.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/012.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 608,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/012.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/012.stdout.raw",
+      "sha256": "3927c5000b9010ce80b9ec73bcc160a67578100df35cc22a6576258766e535f7"
+    },
+    {
+      "bytes": 1055,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/013.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/013.json",
+      "sha256": "8b0a538ed86908cb0726c7cfca8c676cd261f9d9d3738c7122708db14ee8c1f6"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/013.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/013.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 608,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/013.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/013.stdout.raw",
+      "sha256": "3927c5000b9010ce80b9ec73bcc160a67578100df35cc22a6576258766e535f7"
+    },
+    {
+      "bytes": 1032,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/014.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/014.json",
+      "sha256": "c7d62b3ac8b8d961b87bf2c7fc9207dfeb3ae0ae9eff35c1abaf532057c680b3"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/014.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/014.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 724,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/014.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/014.stdout.raw",
+      "sha256": "35121c0a19600582fbb2c473255ac65a600b8be037a36eff70a29d81650758d2"
+    },
+    {
+      "bytes": 1055,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/015.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/015.json",
+      "sha256": "aab1f773be96c7f53720c7757d7f4eb51929291179f7892175a620233f267675"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/015.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/015.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 724,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/015.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/015.stdout.raw",
+      "sha256": "35121c0a19600582fbb2c473255ac65a600b8be037a36eff70a29d81650758d2"
+    },
+    {
+      "bytes": 1033,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/016.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/016.json",
+      "sha256": "43bfac6e6dfb1e12fc7a0d9172a24ff6f977457f02fb91e0c55f3ae3d6afc18d"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/016.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/016.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1062,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/016.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/016.stdout.raw",
+      "sha256": "b923abdbb0ca7916bf2140df58d846eef9fcbed41eb5d852017f0c7e863253bf"
+    },
+    {
+      "bytes": 1055,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/017.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/017.json",
+      "sha256": "8f1e7f0f9f8ec3fed7ccb280c7855e8c02c5d2fe0ddebf4a8594f969fe4c4d1e"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/017.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/017.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1062,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/017.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/017.stdout.raw",
+      "sha256": "b923abdbb0ca7916bf2140df58d846eef9fcbed41eb5d852017f0c7e863253bf"
+    },
+    {
+      "bytes": 1032,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/018.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/018.json",
+      "sha256": "d804e59915609ca2a9de8c640b63157a085717926e8135c019925f4d5752c896"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/018.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/018.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1114,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/018.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/018.stdout.raw",
+      "sha256": "2e0865a2347f025e55c9fa200813490d0d58fc10f180007c0d048b00ec231b9d"
+    },
+    {
+      "bytes": 1056,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/019.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/019.json",
+      "sha256": "8e1b39b660fec6247f7bf96fd6757fc65492286e17828fd377fb2fe0765ba495"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/019.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/019.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1114,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/019.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/019.stdout.raw",
+      "sha256": "2e0865a2347f025e55c9fa200813490d0d58fc10f180007c0d048b00ec231b9d"
+    },
+    {
+      "bytes": 1033,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/020.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/020.json",
+      "sha256": "ed20cee2c000898b049a766f057e8877eedda2c6ee1e8fb1934d60016cc8ada5"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/020.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/020.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1435,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/020.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/020.stdout.raw",
+      "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+    },
+    {
+      "bytes": 1059,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/021.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/021.json",
+      "sha256": "e88fa93f06324775f29b81d6aace3c38e96cc5f4661666fcb2a4fbe7d2276d01"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/021.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/021.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1435,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/021.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/021.stdout.raw",
+      "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+    },
+    {
+      "bytes": 1035,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/022.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/022.json",
+      "sha256": "f45e2a7f42e022858980cbb9ce813bc7dbc0eb7d6bc179a9614b186a8066183c"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/022.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/022.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 758,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/022.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/022.stdout.raw",
+      "sha256": "01616280502da42ea64c04d974db7e066bf2637ff337a3328e1b15c57fa270b2"
+    },
+    {
+      "bytes": 1058,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/023.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/023.json",
+      "sha256": "7889809430f73982844c272fe82853752d36ad47fce772976093fd203ea1a820"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/023.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/023.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 758,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/023.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/023.stdout.raw",
+      "sha256": "01616280502da42ea64c04d974db7e066bf2637ff337a3328e1b15c57fa270b2"
+    },
+    {
+      "bytes": 1047,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/024.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/024.json",
+      "sha256": "5b6b301c1bb51cafa10c0ec5c4a96c467bff1843295348a1a66c31f449934a17"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/024.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/024.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 790,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/024.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/024.stdout.raw",
+      "sha256": "de394a6358b54c0c7e69aa09f0607b52e9cbaf28074609eae4921e9ccce5b109"
+    },
+    {
+      "bytes": 1070,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/025.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/025.json",
+      "sha256": "a83e0046b7ac54f5c4e0a5e601c874cc9fdcd32ba644addcf4baa98048fda896"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/025.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/025.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 790,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/025.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/025.stdout.raw",
+      "sha256": "de394a6358b54c0c7e69aa09f0607b52e9cbaf28074609eae4921e9ccce5b109"
+    },
+    {
+      "bytes": 1024,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/026.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/026.json",
+      "sha256": "27cd1622ce1150572d4b5a16f95605fb849988a3e0e1dc11667d0556c03a1ff9"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/026.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/026.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 790,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/026.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/026.stdout.raw",
+      "sha256": "d3295f038bf153f90e85acf94ec1bb6f1588f1faeb046c210d1aeb1bf35c84e0"
+    },
+    {
+      "bytes": 1047,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/027.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/027.json",
+      "sha256": "12fa897acd2279edd8ed97b35f00c57d1d8cc2dd71b8862ce1a8ab8ada5c376e"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/027.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/027.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 790,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/027.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/027.stdout.raw",
+      "sha256": "d3295f038bf153f90e85acf94ec1bb6f1588f1faeb046c210d1aeb1bf35c84e0"
+    },
+    {
+      "bytes": 1036,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/028.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/028.json",
+      "sha256": "5c0302451d4cccd24efd424ecb3eccfd709cf58e481193757111c0f01ea04d97"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/028.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/028.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 822,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/028.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/028.stdout.raw",
+      "sha256": "e6389f568021ab4331a1471d676dd57694bca146fc7c9aebf9a5b17b729e446e"
+    },
+    {
+      "bytes": 1058,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/029.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/029.json",
+      "sha256": "324bc37227978c74c624215dfe52a271e7fb2f6d08770f326907516f24b2b03f"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/029.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/029.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 822,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/029.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/029.stdout.raw",
+      "sha256": "e6389f568021ab4331a1471d676dd57694bca146fc7c9aebf9a5b17b729e446e"
+    },
+    {
+      "bytes": 1027,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/030.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/030.json",
+      "sha256": "6d8a99f9aa98cb0a2a41e4f80480b28945d09778c6b4ac31abc12bd2e816931e"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/030.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/030.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 790,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/030.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/030.stdout.raw",
+      "sha256": "a3316733136602f844419436672e1d9fe9cba255b1477286d9e1d37140ea4bd7"
+    },
+    {
+      "bytes": 1049,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/031.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/031.json",
+      "sha256": "943af2f321e209b87b344f29bcce882d0b7c2b52d11d68adeb925b6c2d59131a"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/031.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/031.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 790,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/031.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/031.stdout.raw",
+      "sha256": "a3316733136602f844419436672e1d9fe9cba255b1477286d9e1d37140ea4bd7"
+    },
+    {
+      "bytes": 1039,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/032.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/032.json",
+      "sha256": "bf61ca6ce7a0688d971c646b2d051cdeaeebd9c58ff62070cfadfa192a568afb"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/032.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/032.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 822,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/032.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/032.stdout.raw",
+      "sha256": "8c5b67e7c8986690718bce516e3f421bcd4d1ebc679506a9cd303e8bb2af2d3e"
+    },
+    {
+      "bytes": 1062,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/033.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/033.json",
+      "sha256": "5beb87c29ea6c3c29a2bef7b959d394e41b2b48b95a30c3a5ef094609dad44f7"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/033.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/033.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 822,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/033.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/033.stdout.raw",
+      "sha256": "8c5b67e7c8986690718bce516e3f421bcd4d1ebc679506a9cd303e8bb2af2d3e"
+    },
+    {
+      "bytes": 1033,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/034.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/034.json",
+      "sha256": "71cc7b0e4c64d3d4f3d7a1e4d21a2320280d98f2520bdbb791a7846aac77196a"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/034.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/034.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 640,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/034.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/034.stdout.raw",
+      "sha256": "c7f0dfb714075bc65ebc3e0f58a64bf7c694aebfc0486d1c614fffccc7552a43"
+    },
+    {
+      "bytes": 1055,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/035.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/035.json",
+      "sha256": "5b60359d2218b58d18a88325947494adcc055db051fb6f06387da5ca950e5dc3"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/035.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/035.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 640,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/035.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/035.stdout.raw",
+      "sha256": "c7f0dfb714075bc65ebc3e0f58a64bf7c694aebfc0486d1c614fffccc7552a43"
+    },
+    {
+      "bytes": 1051,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/036.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/036.json",
+      "sha256": "f1af77222121965eba7846c1ec123f605db86940a5c60bd50c20f17b479d8401"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/036.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/036.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1094,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/036.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/036.stdout.raw",
+      "sha256": "3c519e0f09f4dd5d567e2e9544a87cd5958a668951668ed6f92fbc27272bc7d5"
+    },
+    {
+      "bytes": 1074,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/037.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/037.json",
+      "sha256": "7817f0a451cdaa7f2ae8dff13a1942dee7618414f32db28c8e93f30f93a021cc"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/037.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/037.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1094,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/037.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/037.stdout.raw",
+      "sha256": "3c519e0f09f4dd5d567e2e9544a87cd5958a668951668ed6f92fbc27272bc7d5"
+    },
+    {
+      "bytes": 1049,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/038.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/038.json",
+      "sha256": "040e3377ee3d6d7dc0e838299aad38dc0dd409d566a50dc21086233f55a17e40"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/038.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/038.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1435,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/038.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/038.stdout.raw",
+      "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+    },
+    {
+      "bytes": 1072,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/039.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/039.json",
+      "sha256": "9fc6126e8ed69f03241dca6258a1b32e4ad3e53166f9deda46dcc0bc752e6605"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/039.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/039.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1435,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/039.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/039.stdout.raw",
+      "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+    },
+    {
+      "bytes": 1056,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/040.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/040.json",
+      "sha256": "9e78323c73b35795fb8a714427eb971959fb79e39760bb0229ab16c808e8cbd1"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/040.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/040.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 608,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/040.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/040.stdout.raw",
+      "sha256": "e0875493bbb7b21afbd2940f35b93df33b93277466cff775cca4177c5d3f9afe"
+    },
+    {
+      "bytes": 1078,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/041.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/041.json",
+      "sha256": "38845231fd2ec4c4fe94667b79346cdd51de1e2b3d7a054c5dc16f278cc466ef"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/041.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/041.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 608,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/041.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/041.stdout.raw",
+      "sha256": "e0875493bbb7b21afbd2940f35b93df33b93277466cff775cca4177c5d3f9afe"
+    },
+    {
+      "bytes": 569,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/042.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/042.json",
+      "sha256": "2cbb4b7e9c757b57b684aee2e087203bf2e0436cbd9349887150161b22a78532"
+    },
+    {
+      "bytes": 0,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/042.stderr.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/042.stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 82,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/commands/042.stdout.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/commands/042.stdout.raw",
+      "sha256": "e7a6d3e087f8ca1b3226634c2e1e62b681612fe757f0d98508e18c0275e1ed9c"
+    },
+    {
+      "bytes": 100,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/configuration.borsh",
+      "sha256": "472b876b56fe2eee81b33606a24e925545cd2ad1e5ab168141f5c19fcf1d8573"
+    },
+    {
+      "bytes": 10995,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/direct-build.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/direct-build.json",
+      "sha256": "f3450681e838703c515884dc4a5b673603ea14733522acc11da7be4c0a8c3340"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals/events-1.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/original-journals/events-1.sqlite",
+      "sha256": "be55ba7c1d24bb05eec56c85d2be78ca57bace4ba9fe42e0d5c81529c4401951"
+    },
+    {
+      "bytes": 12288,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals/events-2.sqlite",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/original-journals/events-2.sqlite",
+      "sha256": "acaed9467d5c4856124553df597b5f9d25f34e3bd7acfb8adbc0774e80abae4b"
+    },
+    {
+      "bytes": 1574,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals/snapshot-1.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/original-journals/snapshot-1.raw",
+      "sha256": "177685244be18a55a15aa9b74ee39549febde483068df9f23db87f1d94f80077"
+    },
+    {
+      "bytes": 1815,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals/snapshot-2.raw",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/original-journals/snapshot-2.raw",
+      "sha256": "4458197ee5b0c14b4252f1412e730b82cfbab2e8edeb4792c448c75e986daf45"
+    },
+    {
+      "bytes": 116001,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/result.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/result.json",
+      "sha256": "cf34ca2be2d5b669788cef82b0fec8f6fb0028e3fc7f1755c32ab2d1d932f8b5"
+    },
+    {
+      "bytes": 4883,
+      "original": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/selfhost-build.json",
+      "path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/selfhost-build.json",
+      "sha256": "1002835c6dcd673504e431b8583cc954b85645d22d610f6ed82dba08df877d43"
+    }
+  ],
+  "copied_receipts_are_reusable_provider_build": false,
+  "copy_semantics": "unchanged original bytes; any xz packaging is mapped by git-ready index",
+  "native_calls": 36,
+  "qualified_source_files": 37,
+  "retained_external_artifacts": [
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/cancel-after-verified-keeps-measurement.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/cancel-after-verified-keeps-measurement.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/historical-payment-keeps-event-anchor.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/historical-payment-keeps-event-anchor.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun-then-cancel.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun-then-cancel.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero-then-cancel.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero-then-cancel.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-1.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-1.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-2.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-2.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-1.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-1.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-2.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-2.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-3.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-3.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-4.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-4.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-5.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-5.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-6.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-6.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/second-record-unprepared-fields-remain-absent.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/second-record-unprepared-fields-remain-absent.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/some-zero-cancellation.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/some-zero-cancellation.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation-then-cancel.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation-then-cancel.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 279312,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/direct.so",
+      "sha256": "7a56c89c5ef5cd8d401eee3f088565cae18c69a3c2ce88c8a1dfa6bfaf1489ac"
+    },
+    {
+      "bytes": 26740400,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journal-writer",
+      "sha256": "76aa9fb5c15b45dc7528e78f08d04766bbab4303deae481452cf9276fe96fb09"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals/events-1.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals/events-1.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 32768,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals/events-2.sqlite-shm",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "bytes": 0,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals/events-2.sqlite-wal",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 26647392,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+      "sha256": "d3d9723aa41a2c827e3af6a709ba1ea02602ab86284d2c6ae95e0e5da4ccd63b"
+    },
+    {
+      "bytes": 263504,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/selfhost.so",
+      "sha256": "b19c7d969c2b8a6e393e8968a50153b728f9a46ced364ac8aeee88dc1f226e7a"
+    }
+  ],
+  "role": "v8",
+  "runner_temp": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner",
+  "schema": "trnm.ci-default-retention-copied-raw.v1",
+  "shared_libraries_included": false,
+  "special_evidence_env_set": false
+}

@@ -1,0 +1,58 @@
+{
+  "actual_candidate": {
+    "clean_worktree": true,
+    "head": "885d8fd75f5ba0f57a71e464ed05eeec1f2f27b4",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v6-r2/candidate-checkout",
+    "tree": "4911882741252c9698a26b9f1442a50ce1035ba1"
+  },
+  "actual_reference": {
+    "clean_worktree": true,
+    "head": "1a98882002c512c90ed289b6d934f41cca8d07a7",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v6-r2/reference-checkout",
+    "tree": "da04484e7d429d54efc72b46f70769a16cf47567"
+  },
+  "all_actual_source_domains_unchanged": true,
+  "compressed_qualification": {
+    "bytes": 83752,
+    "sha256": "905cfb820a64595605a3b73d453b8c4b67fcd2a68da6c5254f2302314d954c3e"
+  },
+  "earlier_failures_relabelled": false,
+  "evidence_commit_is_not_an_additional_runtime_candidate": true,
+  "fmt_and_strict_clippy": "PASS for both actual source roles",
+  "full_worker_accepted": true,
+  "native_globals": 95,
+  "native_objects": 40,
+  "production_activation": false,
+  "publication_receipt": {
+    "bytes": 1246,
+    "sha256": "c6dfc550a6796e5055cfc5874a4ade1b20313a009d21ce80c992eb5ffed6493d"
+  },
+  "raw_qualification": {
+    "bytes": 1077378,
+    "sha256": "de4af5de9041ad024302f3b4feb591131fc5137240a88b7d12aba9805d7f4071"
+  },
+  "runtime_attributed_only_to_recorded_reference_candidate_pair": true,
+  "rust_packages_retired": 0,
+  "schema": "trnm.worker-composed-retained-runtime-evidence.v6",
+  "status": "PASS",
+  "suites": {
+    "candidate": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 435
+    },
+    "reference": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 390
+    }
+  },
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

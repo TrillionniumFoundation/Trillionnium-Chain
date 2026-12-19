@@ -1,0 +1,120 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_checkpoint_store_external_journal_checkpoint_v1
+fn f0(raw:readbuf,out:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,out:mutbuf,w:mutbuf)
+  n:usize = buffer.len(raw)
+  exact:usize = const() {"value":84}
+  frame:bool = compare.eq(n,exact)
+  branch frame header(raw,out,w) malformed()
+block header(r1:readbuf,o1:mutbuf,w1:mutbuf)
+  zero1:u64 = const() {"value":0}
+  eight1:u64 = const() {"value":8}
+  signature:u64 = call(r1,zero1) {"function":"tr_read"}
+  version:u64 = call(r1,eight1) {"function":"tr_read"}
+  magic:u64 = const() {"value":3555680155799016020}
+  low_word:u64 = const() {"value":4294967295}
+  one1:u64 = const() {"value":1}
+  version_reserved:u64 = bit.and(version,low_word)
+  magic_ok:bool = compare.eq(signature,magic)
+  version_ok:bool = compare.eq(version_reserved,one1)
+  prefix_ok:bool = bool.and(magic_ok,version_ok)
+  branch prefix_ok capacity(r1,o1,w1) malformed()
+block capacity(r2:readbuf,o2:mutbuf,w2:mutbuf)
+  wn:usize = buffer.len(w2)
+  on:usize = buffer.len(o2)
+  wmin:usize = const() {"value":1264}
+  omin:usize = const() {"value":40}
+  wfit:bool = compare.ge(wn,wmin)
+  ofit:bool = compare.ge(on,omin)
+  fit:bool = bool.and(wfit,ofit)
+  branch fit init(r2,o2,w2) short()
+block init(r3:readbuf,o3:mutbuf,w3:mutbuf)
+  init_rc:u64 = call(w3) {"function":"tr_sha_init"}
+  zero3:u64 = const() {"value":0}
+  init_ok:bool = compare.eq(init_rc,zero3)
+  branch init_ok domain(r3,o3,w3) internal()
+block domain(r4:readbuf,o4:mutbuf,w4:mutbuf)
+  ptr0:u64 = const() {"value":1208}
+  word0:u64 = const() {"value":8392569155683775092}
+  _d0:u64 = call(w4,ptr0,word0) {"function":"tr_put"}
+  ptr1:u64 = const() {"value":1216}
+  word1:u64 = const() {"value":8029405129162519141}
+  _d1:u64 = call(w4,ptr1,word1) {"function":"tr_put"}
+  ptr2:u64 = const() {"value":1224}
+  word2:u64 = const() {"value":7738140083767567716}
+  _d2:u64 = call(w4,ptr2,word2) {"function":"tr_put"}
+  ptr3:u64 = const() {"value":1232}
+  word3:u64 = const() {"value":8028280363344818032}
+  _d3:u64 = call(w4,ptr3,word3) {"function":"tr_put"}
+  ptr4:u64 = const() {"value":1240}
+  word4:u64 = const() {"value":8675390200713474677}
+  _d4:u64 = call(w4,ptr4,word4) {"function":"tr_put"}
+  ptr5:u64 = const() {"value":1248}
+  word5:u64 = const() {"value":13922215753052016}
+  _d5:u64 = call(w4,ptr5,word5) {"function":"tr_put"}
+  ptr6:u64 = const() {"value":1256}
+  word6:u64 = const() {"value":3746994889972252672}
+  _d6:u64 = call(w4,ptr6,word6) {"function":"tr_put"}
+  domain_len:u64 = const() {"value":56}
+  domain_rc:u64 = call(w4,ptr0,domain_len) {"function":"tr_sha_update_work"}
+  zero4:u64 = const() {"value":0}
+  domain_ok:bool = compare.eq(domain_rc,zero4)
+  branch domain_ok body(r4,o4,w4,zero4) internal()
+block body(r5:readbuf,o5:mutbuf,w5:mutbuf,z5:u64)
+  body_len:u64 = const() {"value":52}
+  body_rc:u64 = call(r5,z5,body_len,w5) {"function":"tr_sha_update"}
+  body_ok:bool = compare.eq(body_rc,z5)
+  branch body_ok final_hash(r5,o5,w5,z5) internal()
+block final_hash(r6:readbuf,o6:mutbuf,w6:mutbuf,z6:u64)
+  final_rc:u64 = call(w6) {"function":"tr_sha_final"}
+  final_ok:bool = compare.eq(final_rc,z6)
+  branch final_ok checksum(r6,o6,w6,z6) internal()
+block checksum(r7:readbuf,o7:mutbuf,w7:mutbuf,z7:u64)
+  hash_at:u64 = const() {"value":52}
+  same:bool = call(r7,w7,hash_at) {"function":"r_digest_match"}
+  branch same empty_shape(r7,o7,z7) malformed()
+block empty_shape(r8:readbuf,o8:mutbuf,z8:u64)
+  at_count:u64 = const() {"value":12}
+  at_root0:u64 = const() {"value":20}
+  at_root1:u64 = const() {"value":28}
+  at_root2:u64 = const() {"value":36}
+  at_root3:u64 = const() {"value":44}
+  count:u64 = call(r8,at_count) {"function":"tr_read"}
+  root0:u64 = call(r8,at_root0) {"function":"tr_read"}
+  root1:u64 = call(r8,at_root1) {"function":"tr_read"}
+  root2:u64 = call(r8,at_root2) {"function":"tr_read"}
+  root3:u64 = call(r8,at_root3) {"function":"tr_read"}
+  left:u64 = bit.or(root0,root1)
+  right:u64 = bit.or(root2,root3)
+  root:u64 = bit.or(left,right)
+  no_count:bool = compare.eq(count,z8)
+  no_root:bool = compare.eq(root,z8)
+  consistent:bool = compare.eq(no_count,no_root)
+  branch consistent emit(r8,o8,z8) invalid()
+block emit(r9:readbuf,o9:mutbuf,i9:u64)
+  first9:u64 = const() {"value":12}
+  width9:u64 = const() {"value":40}
+  next9:u64 = const() {"value":1}
+  raw_at9:u64 = int.add.wrap(first9,i9)
+  raw_pos9:usize = int.cast(raw_at9) {"mode":"wrap"}
+  out_pos9:usize = int.cast(i9) {"mode":"wrap"}
+  item:u8 = buffer.load(r9,raw_pos9)
+  _ = buffer.store(o9,out_pos9,item)
+  ahead9:u64 = int.add.wrap(i9,next9)
+  finished:bool = compare.eq(ahead9,width9)
+  branch finished success() emit(r9,o9,ahead9)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block malformed()
+  bad_encoding:u32 = const() {"value":100}
+  ret(bad_encoding)
+block invalid()
+  bad_shape:u32 = const() {"value":101}
+  ret(bad_shape)
+block short()
+  capacity_rc:u32 = const() {"value":102}
+  ret(capacity_rc)
+block internal()
+  hash_rc:u32 = const() {"value":103}
+  ret(hash_rc)
+end

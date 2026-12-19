@@ -1,0 +1,132 @@
+{
+  "commit": "721950c904be822655c597293fcdc355a6e0c75c",
+  "files": [
+    {
+      "path": "formal/pon-nakamoto-v1/bounded_process.py",
+      "bytes": 9088,
+      "sha256": "823cd4f915b359207b6fe6f92a5a12fde7da71d55b2c5c49ce420b6ff808f95e",
+      "already_present": false,
+      "exact_git_blob": "252abc1d84a34e38cdccea04e349666190648968"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/contract_wire.py",
+      "bytes": 8924,
+      "sha256": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+      "already_present": false,
+      "exact_git_blob": "37f62b2f0913e372bc1c75fed2cd3a3e1267870b"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/evaluation.py",
+      "bytes": 5485,
+      "sha256": "64abdc175b20a446421371380e244f401f658662a55e925f4bfb76c956f87842",
+      "already_present": false,
+      "exact_git_blob": "71fb186646c1e61672bf4cfdb56bbf46d5d3863a"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/evaluation_bundle.py",
+      "bytes": 15573,
+      "sha256": "69468989c22369f812a866fde48ed4c8dd16f15306620a222527d4e645f5699f",
+      "already_present": false,
+      "exact_git_blob": "c0d1447b6caec75a64736150e651c127d8385f08"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/ledger.py",
+      "bytes": 37985,
+      "sha256": "129e64be6e26a97f0bfbbc698fee573c6d5b8fea2ef361e9e7ab2fe0ddd0333e",
+      "already_present": false,
+      "exact_git_blob": "ea90d7df31a6765302d59ae53a86ed5486dc7618"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/model_contract.py",
+      "bytes": 2416,
+      "sha256": "e09bc14470c4115803fbb831700078f9b050d5c36d3b19693565e5047d5531bd",
+      "already_present": false,
+      "exact_git_blob": "eb5f30a1b4f67c9117d696da6233ff90655ae218"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/strict_signature.py",
+      "bytes": 2151,
+      "sha256": "73bc57699d1104d568130d565a090a555bfb13e9c70748cc77a84f3594e2a49e",
+      "already_present": false,
+      "exact_git_blob": "b0cedca3a0423f2563359a8645ba322f966804dc"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/upgrade_policy.py",
+      "bytes": 19577,
+      "sha256": "8d34ba29233b5ebbf28495d9269f1d46a9805c9f013ba97c2c63ec922330affa",
+      "already_present": false,
+      "exact_git_blob": "b88a4ed2a727cff06a12b0689e1503d214af22c6"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json",
+      "bytes": 31741,
+      "sha256": "e1146d6a055790c89a8b66f96bc5a9c36bc1b0bf1102d6bf3b4063cc308ab737",
+      "already_present": false,
+      "exact_git_blob": "c3a86442e0b2d0b57fbdd5d0954288b5e92e6dc2"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json",
+      "bytes": 34557,
+      "sha256": "2ebfa83522e95b9ce259b18f16905a7fb6b62bd8cf7a71c3419d1c0343e87836",
+      "already_present": false,
+      "exact_git_blob": "97203541ef5d72bda982dfdb9bff2d6d3202e943"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/header-short.bin",
+      "bytes": 317,
+      "sha256": "e55f9ea7142e25ced369034404ec6497b1c6b669119808a1961fbd04f45ad55f",
+      "already_present": false,
+      "exact_git_blob": "c9268a89df1bcfd6485d1638ad665c72217ed67b"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/header-trailing.bin",
+      "bytes": 319,
+      "sha256": "ac95ac689a744fe82a0b288667fc63069bd5e5ca0bab5489e9bfa187b61acc6e",
+      "already_present": false,
+      "exact_git_blob": "7d95dee576ed5e97077789459cfa29a49b793f14"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/header-version.bin",
+      "bytes": 318,
+      "sha256": "20326f4dbe84c995dbe17f5586ceed9824a4cb8621f292e8d42a65bf3b1a5ec1",
+      "already_present": false,
+      "exact_git_blob": "74c07e20e6697a4eda085c19c952aeb62fca1632"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/header.bin",
+      "bytes": 318,
+      "sha256": "af1eb43700a2ac269c7360e21acd6be5f21f9d7e0400b4a62e07f4ee6b12e71b",
+      "already_present": false,
+      "exact_git_blob": "da90d3ab6d55d2f8496f3005c14a65dd2d22f8df"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/model-evolution-v5.json",
+      "bytes": 58922,
+      "sha256": "c572fea49b7ea4c1beee64623c499fe2565ab462bfe431747aeaea0dc27db1e5",
+      "already_present": false,
+      "exact_git_blob": "0903107d5ff92f32eaefe58f3aaf7c2de0ab044f"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/vectors/quantum-daa-asert-bchn-v1.json",
+      "bytes": 6993,
+      "sha256": "7412b08ebb1bbdfbdc6d2d6debeb006a8d1375e6a19061b11cc21f70fa1adb7d",
+      "already_present": false,
+      "exact_git_blob": "d8e23bb1d9d1128bcf5354d5e405e4f400db922e"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/work_backend.py",
+      "bytes": 1841,
+      "sha256": "cdda8a8ee3cc6fa280dbb7bce2e7527527f26602ea7056173d7e7e31ec4d1e27",
+      "already_present": false,
+      "exact_git_blob": "bc2f7ab213bd598c8028030da9907b40b2e20e1b"
+    },
+    {
+      "path": "formal/pon-nakamoto-v1/work_oracle.py",
+      "bytes": 2944,
+      "sha256": "2b90584fc4f102e9eb40ed5ab138746f4a4b3748544cd287f076a8804c955c18",
+      "already_present": false,
+      "exact_git_blob": "9cbfccd2d50af48fc43522b967ffdfb1f45ec098"
+    }
+  ],
+  "tracked_source_modified": false
+}

@@ -1,0 +1,113 @@
+{
+  "schema": "trnm.local-integration-observations.v1",
+  "source_base": "a6776cccf44c709e41fb8add417655aa03e87800",
+  "observations": [
+    {
+      "status": "FAIL",
+      "command": "python3 -B -m hia.platform.worker_private_owner_bridge.package --output /home/agent/chain-90ce-work/private-bridge-main-split-v1",
+      "exec_session": 84561,
+      "exit_code": 1,
+      "failure": "ValueError: selfhost requires an explicit compiler path and SHA256",
+      "cause": "Launcher supplied exact compiler path and independently checked its digest but omitted required HIA_NATIVE_COMPILER_SHA256 environment input",
+      "source_guard_modified": false,
+      "partial_build_directory_retained": true
+    },
+    {
+      "status": "FAIL",
+      "exec_session": 50029,
+      "unittest_status": "FAILED (failures=1)",
+      "tests": 33,
+      "seconds": 13.028,
+      "failed_test": "hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines",
+      "failure": "Exact expected Worker job block lacked the newly added HIA_PRIVATE_MAIN_SPLIT_V2_EVIDENCE binding",
+      "fix": "Added the same explicit new evidence binding to the exact expected block; retained equality assertion, all original commands, 37 groups and deadlines",
+      "observed_shell_exit_code": 0,
+      "shell_exit_note": "Following git diff/status commands exited zero; that is not the unittest outcome"
+    },
+    {
+      "status": "FAIL",
+      "run": "main-split-precommit-v3",
+      "command": {
+        "name": "migration",
+        "args": [
+          "python3",
+          "-B",
+          "hia/tools/check_migration.py"
+        ],
+        "exit_code": 2,
+        "seconds": 0.1823257209980511
+      },
+      "actual_streams": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 39,
+          "sha256": "d652a6e2679dc9735816dd25092e5eeda9540e29906b6434ae5fc7e3f24ef15a",
+          "text": "Missing retained history archive index\n"
+        }
+      },
+      "scope": "Local sparse checkout required archived inputs not yet materialized; guards unchanged",
+      "full_exact_gate_will_use_existing_complete_checkout": true
+    },
+    {
+      "status": "FAIL",
+      "run": "main-split-precommit-v4",
+      "command": {
+        "name": "migration",
+        "args": [
+          "python3",
+          "-B",
+          "hia/tools/check_migration.py"
+        ],
+        "exit_code": 2,
+        "seconds": 0.19117698799527716
+      },
+      "actual_streams": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 99,
+          "sha256": "af21e238e7ef7721d2c2d0a8536319c001bde8c06f6b2956cc105f85ea0465b6",
+          "text": "[Errno 2] No such file or directory: '/home/agent/chain-90ce/hia/qualification/compiler-cold.json'\n"
+        }
+      },
+      "scope": "Local sparse checkout required archived inputs not yet materialized; guards unchanged",
+      "full_exact_gate_will_use_existing_complete_checkout": true
+    },
+    {
+      "status": "FAIL",
+      "run": "main-split-precommit-v5",
+      "command": {
+        "name": "pq",
+        "args": [
+          "python3",
+          "-B",
+          "scripts/ci/check_pq_research_integration.py"
+        ],
+        "exit_code": 1,
+        "seconds": 0.09487415900366614
+      },
+      "actual_streams": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        },
+        "stderr": {
+          "bytes": 116,
+          "sha256": "3a954f8be33dabe0e62f0db55e0132705fb2c1989aef54ffde671af3eb7adfdd",
+          "text": "HOLD_NO_GO: missing source: evidence/cell-storage-convergence-f2568-20261109/controls/original-auth-server-tests.rs\n"
+        }
+      },
+      "scope": "Local sparse checkout required archived inputs not yet materialized; guards unchanged",
+      "full_exact_gate_will_use_existing_complete_checkout": true
+    }
+  ],
+  "raw_output_scope": "Original full stdout/stderr are in the tool transcript; this file is a bounded observation summary, not a raw-stream archive."
+}

@@ -1,0 +1,168 @@
+{
+  "original_archive": {
+    "bytes": 870462,
+    "sha256": "bf3375920fa77b4cd5f8551e4cfaa58c831d326d7b89e512e73585f8aac36f69"
+  },
+  "reason": "Preserve original trailing whitespace and terminal blank lines while satisfying unchanged git diff --check. No original bytes stripped.",
+  "records": [
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 238,
+        "sha256": "f6ab9d76ae8dcab3e133254944fbc77f41e0ba766287e289345c1ab77df09c45"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/diagnose01/cc-version.stdout",
+      "stored": {
+        "bytes": 264,
+        "sha256": "51be6c3dd56007b11d6a5f0364ed8b701f9bd072e0057512a917b44a8df4ff1f"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/diagnose01/cc-version.stdout.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 9586,
+        "sha256": "fdbbd0379c9ba0a18744de3540cb963adbbc60e53fca93d3a0d862b836d6e271"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/diagnose01/observer-relocations.stdout",
+      "stored": {
+        "bytes": 2080,
+        "sha256": "91fe5ab2e34d19e1a8a393db5f2ea65b7eee4b36388c4aa3fac1c0a47dea1e85"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/diagnose01/observer-relocations.stdout.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 18906,
+        "sha256": "a443a6bb854a38a40a4782209bf3ca3990306e708651c1483d34671e2363874c"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh01/direct-observed/inspect-carrier-instructions.stdout",
+      "stored": {
+        "bytes": 3140,
+        "sha256": "23e3f3b211f794eb3d9e03d875392e0a3471029700702c557b6feba8cae007a9"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh01/direct-observed/inspect-carrier-instructions.stdout.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 18495,
+        "sha256": "79194b94ee52de2d988e72372531198953e8edfaceb60c5493baace2b9578709"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh01/direct-plain/inspect-carrier-instructions.stdout",
+      "stored": {
+        "bytes": 3096,
+        "sha256": "cead9eb08dc4b3db0f165f8c3066dbe499295c934838e476ac96db892ce8a451"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh01/direct-plain/inspect-carrier-instructions.stdout.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 259,
+        "sha256": "60f7dc07ed00e918c903d995b6f86bfcd5452856f75f2816cc8ca379ce2b5344"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh01/provider/compiler-version.stdout.raw",
+      "stored": {
+        "bytes": 280,
+        "sha256": "3ad20a46fb16e257728af7ebc7a925f369e5137850d6f05d1f146c5c323f898e"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh01/provider/compiler-version.stdout.raw.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 259,
+        "sha256": "60f7dc07ed00e918c903d995b6f86bfcd5452856f75f2816cc8ca379ce2b5344"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh01/provider/native-witness/probe-compiler-version.stdout.raw",
+      "stored": {
+        "bytes": 280,
+        "sha256": "3ad20a46fb16e257728af7ebc7a925f369e5137850d6f05d1f146c5c323f898e"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh01/provider/native-witness/probe-compiler-version.stdout.raw.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 18906,
+        "sha256": "45cc514c11abe7280e4744f5af010a90ef719e971c25cc1de495d9ee3714b90f"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/direct-observed/inspect-carrier-instructions.stdout",
+      "stored": {
+        "bytes": 3140,
+        "sha256": "4a81038670cdf3e12ecac636595cd683472d99d9f7de7468ebf626b2cfd7aa55"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/direct-observed/inspect-carrier-instructions.stdout.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 18495,
+        "sha256": "9ed003e11880bf8b6174e90b5589d55cd71cbc23961358a3bad36ea0b1ba4c03"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/direct-plain/inspect-carrier-instructions.stdout",
+      "stored": {
+        "bytes": 3096,
+        "sha256": "b94734f64f14094bc3417d9fe7d3ab613efc9ed0abb8e71b456efd4c9116d23a"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/direct-plain/inspect-carrier-instructions.stdout.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 259,
+        "sha256": "60f7dc07ed00e918c903d995b6f86bfcd5452856f75f2816cc8ca379ce2b5344"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/provider/compiler-version.stdout.raw",
+      "stored": {
+        "bytes": 280,
+        "sha256": "3ad20a46fb16e257728af7ebc7a925f369e5137850d6f05d1f146c5c323f898e"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/provider/compiler-version.stdout.raw.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 259,
+        "sha256": "60f7dc07ed00e918c903d995b6f86bfcd5452856f75f2816cc8ca379ce2b5344"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/provider/native-witness/probe-compiler-version.stdout.raw",
+      "stored": {
+        "bytes": 280,
+        "sha256": "3ad20a46fb16e257728af7ebc7a925f369e5137850d6f05d1f146c5c323f898e"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/provider/native-witness/probe-compiler-version.stdout.raw.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 18908,
+        "sha256": "4b8cf4883713b63cb1800d8a1d3338cac527a952d5b299254ca0ee9710c4f01f"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/selfhost-observed/inspect-carrier-instructions.stdout",
+      "stored": {
+        "bytes": 3144,
+        "sha256": "4bd9908adf17380b3a757e4374844938e2557ae554be0497c011138af42235ca"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/selfhost-observed/inspect-carrier-instructions.stdout.xz"
+    },
+    {
+      "byte_exact_roundtrip": true,
+      "original": {
+        "bytes": 18497,
+        "sha256": "57eeb030ef8fa8b29559be2cb3453592c4ff8a833edd86853f95b1809a712499"
+      },
+      "original_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/selfhost-plain/inspect-carrier-instructions.stdout",
+      "stored": {
+        "bytes": 3092,
+        "sha256": "abd4d302f9a980b23b067938cef114941604d3dc5f7af1f931b8823901a813e5"
+      },
+      "stored_path": "hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/selfhost-plain/inspect-carrier-instructions.stdout.xz"
+    }
+  ],
+  "runtime_source_modified": false,
+  "schema": "trnm.original-observation-lossless-repack.v1",
+  "source_roster_sha256": "e9867f7dd3f207d90c90c0bdf31973df39dec78679233288ed9efea56e0aadf1"
+}

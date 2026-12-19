@@ -1,0 +1,9 @@
+# Independent PQ content consumer review
+
+Result: no concrete implementation defect found. Actual original full-library differential: 69 batches, 479 attempts, zero mismatches. Static native executable SHA-256: `3c221162ae0a0c7b2982f7d29f7215090da7aeaacd2717ee289f78e47fbc8436`.
+
+Read-only source review covers complete CCH1 observation domain/header/content, original claim and expected-message joins, private profile and content budgets including refusal precedence, and the two-call syscall adapter. Actual profile callback receives only the declared 131,360-byte scratch region. Controller metadata, generated request, and published result lie outside that extent; SHA-512 streaming stores state below 1,512 and result at 131,168..131,231, preserving the signature budget above 131,335. The adapter maps new anonymous private memory, reads complete input through EOF, invokes the actual controller and profile images, and emits only the controller's completed output.
+
+Independent corpus includes ML-DSA-65 and ML-DSA-87 with three actual signers, SHA-512 padding and 8,192-byte reader boundaries, genuinely resigned alternate generations/instances, pin reordering, mixed decode/binding/signature/read and aggregate signature-budget failures, 300 seeded multiple-field mutations, and a genuinely signed complete 2 MiB positive transport. Full binary input/output and stderr are retained separately for every original and native call. Existing suite assertions/corpus were not reused.
+
+This observation qualifies these local complete-content/profile joins. It does not grant installed configuration, node authority, freshness, persistence, or block admission. All reviewed source files remain unchanged. See proof.json for source fences, original-library identities, actual native build receipts, all case identities, and exact script SHA.

@@ -1,0 +1,11 @@
+{
+  "schema": "trnm.lossless-workspace-reclamation.v1",
+  "archive_sha256": "f92ae886241c234bb9126b1ef334083e03e2e6a4158d5cfadf9c006315a1fc13",
+  "archive_readback": "All 2104 declared data files and exact embedded MEMBERS.json verified before copy-stage ENOSPC",
+  "current_raw_files_checked_before_removal": 1872,
+  "logical_bytes_reclaimed": 132967666,
+  "removed_root": "/workspace/scratch/1e67c7876368/root-positive-observations-01",
+  "retained_reports": "/tmp/root-positive-backup-1e67c7876368/review-records",
+  "complete_archive_and_cloud_chunks_retained": true,
+  "unique_evidence_deleted": false
+}

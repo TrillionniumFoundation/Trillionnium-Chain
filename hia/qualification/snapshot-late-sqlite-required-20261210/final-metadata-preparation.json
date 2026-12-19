@@ -1,0 +1,19 @@
+{
+  "base_before_ci_parent_adoption": "8bd9d146e536c571defbb7252f342af9ac5322fd",
+  "evidence": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/hia/qualification/snapshot-late-sqlite-required-20261210",
+  "final_corpus_sha256": "1c3e95ba5defb7a0591eb8ecb1232ed5fb1f774858494d672602f6d37a224026",
+  "final_plan_blob": "a64799b82b66df2f795189295f8de3c93a9e9b5f",
+  "final_tested_files": 18,
+  "frozen_parent_files": 7,
+  "index_untouched": true,
+  "only_global_change_since_prior_pass": [
+    "config/pon/pq-cross-branch-corpus-v1.json"
+  ],
+  "own_source_files": 11,
+  "parent_corpus_sha256": "0a7d2012fbe936b402a17d4582e3d9a6f7afad20a45ced3eb468ebb3a9920b97",
+  "parent_plan_blob": "2bf33b1259c8005997b35af925bedc802aa927c5",
+  "parent_plan_sha256": "c74e130409a9d12e500fc4f849036e440eeb01e129a893a74c9f1e429a5d2a7a",
+  "source_count": 4470,
+  "source_map_sha256": "3318af6f0c22cb5b5926d0a085eb98dde55c23e5fe29b3859019107dbc7dee55",
+  "status": "FINAL_V10_SOURCE_AND_POLICY_FROZEN_BEFORE_RUNTIME"
+}

@@ -1,0 +1,33 @@
+{
+  "archive": {
+    "bytes": 4105508,
+    "sha256": "d9b31eb93efb0208ba8dea3aa480de5dd3c6dbf01a5267cd58c9bd79f2763b83"
+  },
+  "compiler_and_abi_admission_unchanged": true,
+  "excluded": [],
+  "handoff": {
+    "bytes": 18608,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ack-set-handoff-v1/handoff.json",
+    "sha256": "92af2a1d934327a07737a028a58d81a78071ce4beac45312e9749a1c0791e10e"
+  },
+  "manifest": {
+    "bytes": 2328,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ack-set-evidence-package-v1/journal-ack-set-complete-evidence.manifest.json",
+    "sha256": "493553bd1a1637b75988550bff0e5aaffbc05676bc71410f88caad5505e7fa7e"
+  },
+  "members": 1975,
+  "original_entry_profile_refusal_preserved": true,
+  "production_activation": false,
+  "readback": {
+    "all_logical_members_independently_read_back": true,
+    "all_parts_reread_and_ordered_stream_sha256_verified": true,
+    "hardlink_members": 863,
+    "members": 1975,
+    "unique_regular_payloads": 765,
+    "xz_integrity_test_passed": true
+  },
+  "rust_retired": false,
+  "status": "ALL_EVIDENCE_ARCHIVED_AND_INDEPENDENTLY_READ_BACK",
+  "whole_read_owner_exercised": false,
+  "whole_worker_native": false
+}

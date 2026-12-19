@@ -1,0 +1,62 @@
+{
+  "all_current_contexts_qualified": false,
+  "cloud_socket_fixture_failure_preserved": true,
+  "complete_original_library_runs": {
+    "direct": [
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "library": "trnm_generation_prepare_boundary",
+        "measured": 0,
+        "passed": 22,
+        "sha256": "ae386eea9bed2abd036333a73c5c01375042b1a00e10d46fd74d2df45442ef06"
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 1,
+        "library": "trnm_service_settlement",
+        "measured": 0,
+        "passed": 225,
+        "sha256": "b1232c997a4a0b81cff88259248c8264621ac4a683501fc4130bb9d9464648d3"
+      }
+    ],
+    "selfhost": [
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "library": "trnm_generation_prepare_boundary",
+        "measured": 0,
+        "passed": 22,
+        "sha256": "822aa015b632cd9e0754b91ecdcd0cf740f513c01322de1965f71abd797c62a3"
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 1,
+        "library": "trnm_service_settlement",
+        "measured": 0,
+        "passed": 225,
+        "sha256": "2cce1fa722a2049d78e9c5e2969cd2dc969ab439de9522dbf082eff3e3fe3182"
+      }
+    ]
+  },
+  "executables_reused_only_after_full_byte_identity_comparison": true,
+  "ignored_fixture_explicitly_executed_by_parent_test": "process_death_preserves_fail_closed_and_exact_retry",
+  "original_m12_ignored_fixture": "store::snapshot_tests::process_death_child_fixture",
+  "original_packages_retired": 0,
+  "production_activation": false,
+  "repeat_build_fix_source": {
+    "bytes": 1474,
+    "git_blob": "d39b6ed3d3cca308d907561ceb26b88ec715e754",
+    "path": "trillionnium/crates/trnm-generation-prepare-boundary/build_bulk_v37.rs",
+    "sha256": "f19ac221c7ded194fc103810e58a29faf96e06b8199d72f0e94769a24c209a83"
+  },
+  "schema": "trnm.hia.recovery-digests-development-observation.v47",
+  "source_implementation_commit": "5b2685d4201a03ca605463d51d6b7f0e2a37f263",
+  "v47_public_ci_run": 50424550249,
+  "v47_public_ci_state_at_first_observation": "queued",
+  "whole_chain_native": false
+}

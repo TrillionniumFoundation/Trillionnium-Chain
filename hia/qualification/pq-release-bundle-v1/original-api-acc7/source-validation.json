@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "python_ast": true,
+  "markdown_links": [
+    {
+      "source": "hia/platform/pq_release_bundle_v1/README.md",
+      "target": "../../../trillionnium/crates/trnm-release-bundle/src/pq_release.rs"
+    },
+    {
+      "source": "hia/platform/pq_release_bundle_v1/README.md",
+      "target": "../../../trillionnium/crates/trnm-release-bundle/src/pq_release/bundle_quorum.rs"
+    },
+    {
+      "source": "hia/platform/pq_release_bundle_v1/README.md",
+      "target": "pq_release_bundle_v1.h"
+    },
+    {
+      "source": "hia/platform/pq_release_bundle_v1/README.md",
+      "target": "../../qualification/pq-release-bundle-v1/original-api-acc7/README.md"
+    },
+    {
+      "source": "hia/platform/pq_release_bundle_v1/README-original-reference.md",
+      "target": "../../qualification/pq-release-bundle-v1/original-api-acc7/README.md"
+    },
+    {
+      "source": "hia/qualification/pq-release-bundle-v1/original-api-acc7/README.md",
+      "target": "../runtime-acc7/README.md"
+    },
+    {
+      "source": "hia/qualification/pq-release-bundle-v1/original-api-acc7/README.md",
+      "target": "complete-observations.tar.gz"
+    },
+    {
+      "source": "hia/qualification/pq-release-bundle-v1/original-api-acc7/README.md",
+      "target": "archive-readback.json"
+    },
+    {
+      "source": "hia/qualification/pq-release-bundle-v1/original-api-acc7/README.md",
+      "target": "source-binding-comparison03.tar.gz"
+    },
+    {
+      "source": "hia/qualification/pq-release-bundle-v1/original-api-acc7/README.md",
+      "target": "comparison03-archive-readback.json"
+    },
+    {
+      "source": "hia/qualification/pq-release-bundle-v1/original-api-acc7/README.md",
+      "target": "../../../platform/pq_release_bundle_v1/README-original-reference.md"
+    },
+    {
+      "source": "hia/qualification/pq-release-bundle-v1/original-api-acc7/README.md",
+      "target": "../../../platform/pq_release_bundle_v1/compare_normal.py"
+    },
+    {
+      "source": "hia/qualification/pq-release-bundle-v1/original-api-acc7/README.md",
+      "target": "comparison.json"
+    }
+  ],
+  "migration_source_gate": {
+    "all_hia_source_files": 1010,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 198,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "comparator": {
+    "bytes": 18023,
+    "sha256": "d40ef187d122e904b34e3b2ec42ec940dbae0efbb2d3b3ee12a189b4a7e3cafb"
+  },
+  "normal_comparison_report_sha256": "65b47154f783550c5e07e74268b163037939ac6a39c4fee9da57d10e41c183f5",
+  "product_runtime_rerun_by_source_checks": false
+}

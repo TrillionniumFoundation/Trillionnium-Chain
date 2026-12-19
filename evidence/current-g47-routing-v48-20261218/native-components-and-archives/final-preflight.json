@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "bash",
+    "scripts/project-preflight.sh"
+  ],
+  "cwd": "/workspace/scratch/f59f538fc358/Trillionnium-Chain",
+  "frozen_helper_sources": {
+    "scripts/ci/hia_current_profile_common_v48.py": {
+      "bytes": 17084,
+      "sha256": "a7b180f87eeb764ff56e6f44894d1ebf6d06c602f3fb36dee57d8145be4f3483"
+    },
+    "scripts/ci/test_hia_current_profile_common_v48.py": {
+      "bytes": 15828,
+      "sha256": "dc0d262140d45882c389f407b1d6abae440f4bdb6556f420bb388477794d8b6a"
+    }
+  },
+  "returncode": 0
+}

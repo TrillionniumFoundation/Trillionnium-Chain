@@ -65,26 +65,40 @@ pub use bep52::{
 };
 pub use bep52_peer::{
     fetch_cell_bep52, fetch_cell_bep52_with_content, lookup_cell_bep52_dht_peers,
-    query_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
-    CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1, CellBep52DhtNodeHintV1,
-    CellBep52FetchReportV1, CellBep52PeerLimitsV1, CellBep52PeerSessionV1, CellBep52PeerUsageV1,
-    CellBep52SeedV1, CELL_BEP52_PEER_PROFILE_V1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
-    MAX_CELL_BEP52_PEER_FRAME_BYTES_V1,
+    lookup_cell_bep52_storage_dht_peers, query_cell_bep52_dht_peers,
+    query_cell_bep52_storage_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
+    CellBep52DhtLookupReportV1, CellBep52DhtLookupRequestV1, CellBep52DhtLookupStopV1,
+    CellBep52DhtNodeHintV1, CellBep52FetchReportV1, CellBep52PeerLimitsV1, CellBep52PeerSessionV1,
+    CellBep52PeerUsageV1, CellBep52SeedV1, CELL_BEP52_PEER_PROFILE_V1,
+    MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1, MAX_CELL_BEP52_PEER_FRAME_BYTES_V1,
+};
+pub use bep52_peer::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
+    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
 };
 pub use bep52_peer::{
     CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2, CellBep52ReleaseReadUsageV2,
     CellBep52ReleaseSessionV2, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
 };
+pub use bep52_peer::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
+pub use bep52_peer::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
 pub use bep52_storage::{
-    fetch_cell_bep52_storage_v2, CellBep52LeafLocationV2, CellBep52LeafProofV2,
-    CellBep52StorageAssemblerV2, CellBep52StorageBindingV2, CellBep52StorageFetchReportV2,
-    CellBep52StorageSeedV2, CellBep52VerifiedStorageChunkV2, CELL_BEP52_LEAF_BYTES_V2,
-    CELL_BEP52_STORAGE_PEER_PROFILE_V2, CELL_BEP52_STORAGE_PROFILE_V2,
-    MAX_CELL_BEP52_LEAF_PROOF_BYTES_V2, MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
+    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
+    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+};
+pub use bep52_storage::{
+    fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2, CellBep52LeafLocationV2,
+    CellBep52LeafProofV2, CellBep52StorageAssemblerV2, CellBep52StorageBindingV2,
+    CellBep52StorageFetchReportV2, CellBep52StorageRequestWindowV1, CellBep52StorageSeedV2,
+    CellBep52VerifiedStorageChunkV2, CELL_BEP52_LEAF_BYTES_V2, CELL_BEP52_STORAGE_PEER_PROFILE_V2,
+    CELL_BEP52_STORAGE_PROFILE_V2, MAX_CELL_BEP52_LEAF_PROOF_BYTES_V2,
+    MAX_CELL_BEP52_REQUEST_WINDOW_V1, MAX_CELL_BEP52_STORAGE_INFO_BYTES_V2,
     MAX_CELL_BEP52_STORAGE_MAPPING_BYTES_V2, MAX_CELL_BEP52_STORAGE_METAINFO_BYTES_V2,
     MAX_CELL_BEP52_STORAGE_PIECES_V2,
 };
+pub use bep52_storage::{CellBep52SourceWorkLimitsV1, CellBep52SourceWorkUsageV1};
+pub use bep52_storage::{CellBep52StorageSourceSessionV1, CELL_BEP52_STORAGE_SOURCE_PROFILE_V1};
 pub use cache_budget::{CellCacheConfigV4, CellCacheUsageV2};
 pub use closure::{
     CellClosureFileV1, CellFileRoleV1, CellLoaderContextV1, CellReleaseClosureV1,

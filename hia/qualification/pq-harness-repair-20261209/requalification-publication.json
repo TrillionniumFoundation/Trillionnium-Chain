@@ -1,0 +1,16 @@
+{
+  "all_complete_module_streams_retained": true,
+  "complete_owner_reports_retained": 3,
+  "full_review_archive": {
+    "bytes": 9087543,
+    "path": "/home/qq/trnm-hia-continuation-386149/pq-harness-complete-review-v1/pq-harness-complete-review.tar.gz",
+    "sha256": "a69d167a57121f2d9803ea369c345f8fccd038107345b41beb99b9a944621a4b"
+  },
+  "original_crypto_execution": "prior source/provider-bound 343+2 proof reused; no fresh crypto claim",
+  "schema": "trnm.pq-owner-harness-bounded-publication.v1",
+  "scope": "12 complete owner unittest methods; 36-group CI and GitHub hosted whole workflow not executed by these component wrappers",
+  "self_contained_full_proof": false,
+  "source_setup_failure_preserved": "v1 missing promisor object; v2 ordinary clean worktree succeeded without source guard exceptions",
+  "status": "PASS",
+  "strict_current_source_readback": "all three PASS"
+}

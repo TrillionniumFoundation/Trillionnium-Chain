@@ -1,0 +1,27 @@
+{
+  "profiles": {
+    "observed": {
+      "assembly_sha256": "720435abc3d006d710d34d315fbb03ce518a30ac3173b7ead3e0cdd03336953f",
+      "functions": 6,
+      "native_emitter_required": true,
+      "object_bytes": 2720,
+      "object_sha256": "694f785bef9f7544ed3995935b928a3777b14509fd371c8b5209f64c5ab3d1e5",
+      "observed": true,
+      "runtime_c_carrier": false,
+      "source_bytes": 40947,
+      "source_sha256": "7d739c6a7b0fd9be7c58632768b52c86a051279d4ed06a7f287325cdf18dbdf0"
+    },
+    "plain": {
+      "assembly_sha256": "720435abc3d006d710d34d315fbb03ce518a30ac3173b7ead3e0cdd03336953f",
+      "functions": 6,
+      "native_emitter_required": true,
+      "object_bytes": 2536,
+      "object_sha256": "ebe116bdcf16e0470dbb87891300fab049a96d0c200b08c95980052fa4b31368",
+      "observed": false,
+      "runtime_c_carrier": false,
+      "source_bytes": 38165,
+      "source_sha256": "b564e76edc1f52d6e25717e453e428316cd047088df88e0da8345778c7ec6e9a"
+    }
+  },
+  "schema": "trnm.hia.generation-readback-carrier-authoring.v9"
+}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tools/build.py", line 32, in <module>
+    main()
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tools/build.py", line 21, in main
+    receipt, _ = build_native(args.source, args.output, byte_exports=args.byte_export,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tools/toolchain.py", line 201, in build_native
+    raise ValueError("selfhost requires an explicit compiler path and SHA256")
+ValueError: selfhost requires an explicit compiler path and SHA256

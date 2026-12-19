@@ -1,0 +1,114 @@
+{
+  "direct/build.json": {
+    "bytes": 6525,
+    "sha256": "7dfc2a44c833ed72a6a29758f3929701d7350552966c1016150c0c13b919319c"
+  },
+  "direct/decision.so": {
+    "bytes": 91832,
+    "sha256": "6384734b86c15698fb2edf77ace610f1fdbaa3dcd34c45028c9eb678bedd5e6f"
+  },
+  "direct/observations.json": {
+    "bytes": 4149230,
+    "sha256": "de0cb1ffd5b5e67d270f196dbefcc36bc569024100ec85f5a0cec3086dffb774"
+  },
+  "result.json": {
+    "bytes": 2544,
+    "sha256": "b52e4a614814a3afdd8da86f8e8619b9e5d636fd16c2fde86e5604158cb3822a"
+  },
+  "selfhost/build.json": {
+    "bytes": 2002,
+    "sha256": "2b458de60fe8df65ddc9bd27ee4fff5b440a59e5e8d07d12b88129906cdacc56"
+  },
+  "selfhost/decision.so": {
+    "bytes": 90984,
+    "sha256": "8705c6b41a08a665be39af0be13b9a139c75271ac64f44fe0706526fa0499376"
+  },
+  "selfhost/observations.json": {
+    "bytes": 4149230,
+    "sha256": "de0cb1ffd5b5e67d270f196dbefcc36bc569024100ec85f5a0cec3086dffb774"
+  },
+  "source/hia/components.json": {
+    "bytes": 1057334,
+    "sha256": "a1b34f859c964c88e124391e53bb4170b5d7d3cfc3aa67d916ea8c6f9e10b1df"
+  },
+  "source/hia/platform/generation_witness_physical_result_v23/README.md": {
+    "bytes": 8806,
+    "sha256": "0895b16b20594811fba41e9309a90de9509f9a158da4d0351b41d37a809abf00"
+  },
+  "source/hia/platform/generation_witness_physical_result_v23/api.h": {
+    "bytes": 2467,
+    "sha256": "5c7e6b157613e337f1d4aa16b361de81e7297d49de7823d861765322360cf41b"
+  },
+  "source/hia/platform/generation_witness_physical_result_v23/authoring/decision.dsl.py": {
+    "bytes": 6335,
+    "sha256": "3e1627b7d99e7f143071abd342cd7e9cfbba8a7fffaeb3ddeb9e9c4d6d53406b"
+  },
+  "source/hia/platform/generation_witness_physical_result_v23/authoring/generate.py": {
+    "bytes": 1884,
+    "sha256": "51da9ee22f4bba9088aca6e490644897a85516da7f2fe9b492b0d6296c535a37"
+  },
+  "source/hia/platform/generation_witness_physical_result_v23/component-fragment.json": {
+    "bytes": 75,
+    "sha256": "3869ea8f39ef29c8c57fdd7c39715c444504bd774579669e11ef5282c57cc65b"
+  },
+  "source/hia/platform/generation_witness_physical_result_v23/decision.hepta": {
+    "bytes": 47734,
+    "sha256": "9af7364dea98a2e27b1b13694bfd44ec62a288c93f9367f820b6bcf4a4c450aa"
+  },
+  "source/hia/platform/generation_witness_physical_result_v23/foundation-fragment.json": {
+    "bytes": 1454,
+    "sha256": "ce6b9127f33dbbbbfdf5d2b89b60ddc8c1a68462cc57e6c9927374fdc2841326"
+  },
+  "source/hia/platform/generation_witness_physical_result_v23/qualify.py": {
+    "bytes": 8342,
+    "sha256": "8826f3c9856d3b226611af618cdcddd468df34436bcbdd9d914b40be27b0480f"
+  },
+  "source/hia/platform/generation_witness_physical_result_v23/source-inputs.json": {
+    "bytes": 760,
+    "sha256": "a3ceeb9415c65c303c67072ba442803080eff2aaeb33e7cfd85faaca529e6405"
+  },
+  "source/hia/platform/generation_witness_request_v16/authoring/request.dsl.py": {
+    "bytes": 8027,
+    "sha256": "4330e970e6d445e8efe1542b2058b77d74e1b2deb7dc423b5b77c7a7785938b3"
+  },
+  "source/hia/platform/model_state_owner/authoring/structured_ssa.py": {
+    "bytes": 12447,
+    "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+  },
+  "source/hia/tests/native_support.py": {
+    "bytes": 11826,
+    "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+  },
+  "source/hia/tests/test_settlement_generation_witness_physical_result_v23.py": {
+    "bytes": 12164,
+    "sha256": "2eb36e458960dfb5c371ed4e89ea379d4851c6b3d02c21757e6bb531678e6140"
+  },
+  "source/hia/toolchain.lock.json": {
+    "bytes": 221,
+    "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+  },
+  "source/hia/tools/toolchain.py": {
+    "bytes": 14370,
+    "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+  },
+  "source/trillionnium/crates/trnm-pon-node/src/error.rs": {
+    "bytes": 37309,
+    "sha256": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc"
+  },
+  "source/trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": {
+    "bytes": 40278,
+    "sha256": "18684092d5a701e4a11587361b0181d2ce80e8ec194e3092b7e6276b9a81a561"
+  },
+  "source-after.json": {
+    "bytes": 3050,
+    "sha256": "e68679be6b37ae4778f4a31202ae0d369c7f75dadf0773209696968320943c74"
+  },
+  "source-before.json": {
+    "bytes": 3050,
+    "sha256": "e68679be6b37ae4778f4a31202ae0d369c7f75dadf0773209696968320943c74"
+  },
+  "tests.log": {
+    "bytes": 1426,
+    "sha256": "cddb75dcc32e3da771a3348e753067935363424e1c94660265575f297ae9e03a"
+  }
+}

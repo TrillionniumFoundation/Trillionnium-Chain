@@ -1,0 +1,17 @@
+test_same_handle_write_rescan_and_postcommit_read (hia.tests.test_settlement_generation_sqlite_held_snapshot_v3.HeldGenerationSnapshotV3Tests.test_same_handle_write_rescan_and_postcommit_read) ... {"held_snapshot": "selfhost", "artifact_sha256": "10fb7e4ca369e56dbe5e66e246c6c2c91cc177a7480c91fc684055eaeecce081", "native_functions": 65, "normal_scenarios": 2, "held_scans": 6}
+{"held_snapshot": "direct", "artifact_sha256": "2f7f6c478405d65306c79ca64a231d3de8deca76464ea6a5135cc21a2bdf122c", "native_functions": 65, "normal_scenarios": 2, "held_scans": 6}
+ok
+test_distinct_owners_may_share_a_real_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_distinct_owners_may_share_a_real_test_caller) ... ok
+test_duplicate_source_or_identity_cannot_hide_ownership (hia.tests.test_migration_inventory.CompleteSourceInventory.test_duplicate_source_or_identity_cannot_hide_ownership) ... ok
+test_each_owner_requires_a_nonempty_distinct_test_roster (hia.tests.test_migration_inventory.CompleteSourceInventory.test_each_owner_requires_a_nonempty_distinct_test_roster) ... ok
+test_finite_foundation_cannot_claim_node_integration_or_retirement (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_foundation_cannot_claim_node_integration_or_retirement) ... ok
+test_finite_kernel_cannot_claim_node_integration (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_kernel_cannot_claim_node_integration) ... ok
+test_hia_source_cannot_substitute_for_a_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_hia_source_cannot_substitute_for_a_test_caller) ... ok
+test_kernels_runtime_and_native_callers_are_all_accounted_for (hia.tests.test_migration_inventory.CompleteSourceInventory.test_kernels_runtime_and_native_callers_are_all_accounted_for) ... ok
+test_missing_aliased_or_escaping_inputs_are_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_missing_aliased_or_escaping_inputs_are_refused) ... ok
+test_unlisted_source_in_any_hia_subdirectory_is_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_unlisted_source_in_any_hia_subdirectory_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 42.329s
+
+OK

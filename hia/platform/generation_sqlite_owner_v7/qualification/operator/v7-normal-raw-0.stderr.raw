@@ -1,0 +1,62 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py", line 379, in <module>
+    main()
+    ~~~~^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py", line 374, in main
+    run(args.output, tuple(args.backend) if args.backend else ("direct", "selfhost"),
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        provider_directory=args.provider)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py", line 255, in run
+    with LinkedOwner(backend, provider.parent, observed=observed,
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     output=output / profile) as image:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py", line 137, in __init__
+    need(symbols["defined"] == {"trnm_generation_owner_v3_observe"} and
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         symbols["undefined"] <= {"getenv", "strtoul", "kill", "getpid", "_exit",
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  "read", "write", "__errno_location"}, "Observer has foreign effects")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py", line 35, in need
+    raise ValueError(reason)
+ValueError: Observer has foreign effects
+Error in sys.excepthook:
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 238, in partial_apport_excepthook
+    return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
+  File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 122, in apport_excepthook
+    report["ExecutableTimestamp"] = str(int(os.stat(binary).st_mtime))
+                                            ~~~~~~~^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/-m'
+
+Original exception was:
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py", line 379, in <module>
+    main()
+    ~~~~^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py", line 374, in main
+    run(args.output, tuple(args.backend) if args.backend else ("direct", "selfhost"),
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        provider_directory=args.provider)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py", line 255, in run
+    with LinkedOwner(backend, provider.parent, observed=observed,
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     output=output / profile) as image:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py", line 137, in __init__
+    need(symbols["defined"] == {"trnm_generation_owner_v3_observe"} and
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         symbols["undefined"] <= {"getenv", "strtoul", "kill", "getpid", "_exit",
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  "read", "write", "__errno_location"}, "Observer has foreign effects")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py", line 35, in need
+    raise ValueError(reason)
+ValueError: Observer has foreign effects

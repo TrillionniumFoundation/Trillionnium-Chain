@@ -1,0 +1,102 @@
+{
+  "arithmetic": "Python integers only",
+  "canonical_row_framing": "Compact JSON [values_by_subset_mask, actual_gains, contextual_lower, base_only_lower], separators comma/colon, LF after every function; lexicographic values order.",
+  "domain": {
+    "all_contexts_per_pair": 2,
+    "all_set_function_values": [
+      -1,
+      0,
+      1
+    ],
+    "labels": 3,
+    "order": "lexicographic itertools.product, values indexed by subset bit mask"
+  },
+  "expected": {
+    "canonical_all_rows_sha256": "23fddb507a5b9fe773267144f6bdd70e48bfde458f416e6cf4351e9c04de8e3d",
+    "cubic_example": {
+      "actual_full_gain": -1,
+      "all_context_lower": -9,
+      "base_only_lower": 3,
+      "values_by_mask": [
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        -1
+      ]
+    },
+    "first_base_only_failure": {
+      "actual_gain": 0,
+      "base_only_lower": 1,
+      "subset_mask": 7,
+      "valid_contextual_lower": -2,
+      "values_by_mask": [
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        -1
+      ]
+    },
+    "tight_quadratic": {
+      "actual_gains": [
+        0,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "lower_bounds": [
+        0,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "values_by_mask": [
+        0,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3
+      ]
+    },
+    "totals": {
+      "baseline_pair_bound_violations": 338,
+      "baseline_positive_bound_nonpositive_actual": 196,
+      "contextual_bound_equalities": 36066,
+      "contextual_bound_violations": 0,
+      "contextual_positive_bound_nonpositive_actual": 0,
+      "contextual_positive_bound_subsets": 10431,
+      "function_count": 6561,
+      "functions_with_actual_positive_subset": 4245,
+      "functions_with_positive_actual_but_no_positive_lower": 600,
+      "functions_with_positive_certified_subset": 3645,
+      "maximum_slack": 16,
+      "minimum_slack": 0,
+      "subset_comparisons": 52488
+    }
+  },
+  "pair_bound_scope": "Fixed three-label universe; the same all-context pair constants are reused for all eight subsets.",
+  "schema": "trnm.research.cell-composition-exact-expectations.v1",
+  "source": {
+    "bytes": 6381,
+    "path": "scripts/pon_cell_composition_reference.py",
+    "sha256": "4ea76732462cbf1f969088b051dd17fc327ce976a211b5aa80638a04e35e914b"
+  }
+}

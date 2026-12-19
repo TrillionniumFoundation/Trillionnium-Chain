@@ -1,0 +1,414 @@
+{
+  "current_31_contexts_qualified": false,
+  "current_native_profiles_qualified": false,
+  "native_execution_performed": false,
+  "node_observed": false,
+  "permitted_native_entries": [
+    "trnm_g32_prepare_step",
+    "trnm_g33_mutate_step",
+    "trnm_g34_fold_step",
+    "trnm_g39_verify_step",
+    "trnm_g40_dispatch_step",
+    "trnm_g41_payment_step",
+    "trnm_g42_settlement_step",
+    "trnm_g43_reobserve_step",
+    "trnm_g44_readback_step",
+    "trnm_g45_checkpoint_step",
+    "trnm_g47_recovery_checkpoint",
+    "trnm_g47_recovery_context"
+  ],
+  "phases": {
+    "direct": {
+      "m12": {
+        "actual_native_roster_admitted": true,
+        "executable_format_admitted": true,
+        "identity": {
+          "bytes": 60338032,
+          "sha256": "b1232c997a4a0b81cff88259248c8264621ac4a683501fc4130bb9d9464648d3"
+        },
+        "linked_image": {
+          "altered_images_executed": false,
+          "consumer_executed_by_this_reader": false,
+          "image": {
+            "bytes": 60338032,
+            "sha256": "b1232c997a4a0b81cff88259248c8264621ac4a683501fc4130bb9d9464648d3"
+          },
+          "native_entries": [
+            "trnm_g47_recovery_checkpoint",
+            "trnm_g47_recovery_context"
+          ],
+          "objects": {
+            "checkpoint": {
+              "actual_native_targets_bound_inside_image": true,
+              "anchor": "trnm_g47_recovery_checkpoint",
+              "complete_text_equal_after_exact_relocations": true,
+              "private_direct_call_relocations": 146,
+              "private_direct_functions": [
+                "__hia_native_fn_0",
+                "__hia_native_fn_1",
+                "__hia_native_fn_10",
+                "__hia_native_fn_2",
+                "__hia_native_fn_3",
+                "__hia_native_fn_4",
+                "__hia_native_fn_5",
+                "__hia_native_fn_6",
+                "__hia_native_fn_7",
+                "__hia_native_fn_8",
+                "__hia_native_fn_9"
+              ],
+              "relocations": 157,
+              "targets": [
+                "abort"
+              ],
+              "text_bytes": 35610,
+              "text_sha256": "bd28171b06dc9dcd250d76cc199096ac093257a228068be7e9f834423c213029"
+            },
+            "context": {
+              "actual_native_targets_bound_inside_image": true,
+              "anchor": "trnm_g47_recovery_context",
+              "complete_text_equal_after_exact_relocations": true,
+              "private_direct_call_relocations": 147,
+              "private_direct_functions": [
+                "__hia_native_fn_0",
+                "__hia_native_fn_1",
+                "__hia_native_fn_10",
+                "__hia_native_fn_2",
+                "__hia_native_fn_3",
+                "__hia_native_fn_4",
+                "__hia_native_fn_5",
+                "__hia_native_fn_6",
+                "__hia_native_fn_7",
+                "__hia_native_fn_8",
+                "__hia_native_fn_9"
+              ],
+              "relocations": 159,
+              "targets": [
+                "abort",
+                "memcpy"
+              ],
+              "text_bytes": 31736,
+              "text_sha256": "43a3bfc94ed1e9895e2f6edba6243fed1c5033d776804c4f6fda70bf7bc43bcf"
+            }
+          },
+          "rejected_data_controls": [
+            {
+              "name": "trnm_g47_recovery_context_linked_text_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_context",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_context_linked_entry_retargeted",
+              "reason": "Private Direct call escaped its exact retained function: __hia_native_fn_1",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_context_linked_call_retargeted",
+              "reason": "Private Direct call escaped its exact retained function: __hia_native_fn_1",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_text_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_checkpoint",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_entry_retargeted",
+              "reason": "Private Direct call escaped its exact retained function: __hia_native_fn_1",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_call_retargeted",
+              "reason": "Private Direct call escaped its exact retained function: __hia_native_fn_1",
+              "rejected": true
+            }
+          ],
+          "rust_rebuilt": false
+        },
+        "original_build_manifest": "/workspace/scratch/f59f538fc358/validation/direct-build-03/artifacts.json",
+        "original_desktop_summary": "/workspace/scratch/f59f538fc358/validation/desktop-01/summary.json",
+        "retained_executable": "/workspace/scratch/f59f538fc358/validation/direct-build-03/artifacts/trnm_service_settlement"
+      },
+      "provider": {
+        "actual_native_roster_admitted": true,
+        "executable_format_admitted": true,
+        "identity": {
+          "bytes": 14716464,
+          "sha256": "ae386eea9bed2abd036333a73c5c01375042b1a00e10d46fd74d2df45442ef06"
+        },
+        "linked_image": {
+          "altered_images_executed": false,
+          "consumer_executed_by_this_reader": false,
+          "image": {
+            "bytes": 14716464,
+            "sha256": "ae386eea9bed2abd036333a73c5c01375042b1a00e10d46fd74d2df45442ef06"
+          },
+          "native_entries": [
+            "trnm_g47_recovery_checkpoint",
+            "trnm_g47_recovery_context"
+          ],
+          "objects": {
+            "checkpoint": {
+              "actual_native_targets_bound_inside_image": true,
+              "anchor": "trnm_g47_recovery_checkpoint",
+              "complete_text_equal_after_exact_relocations": true,
+              "private_direct_call_relocations": 146,
+              "private_direct_functions": [
+                "__hia_native_fn_0",
+                "__hia_native_fn_1",
+                "__hia_native_fn_10",
+                "__hia_native_fn_2",
+                "__hia_native_fn_3",
+                "__hia_native_fn_4",
+                "__hia_native_fn_5",
+                "__hia_native_fn_6",
+                "__hia_native_fn_7",
+                "__hia_native_fn_8",
+                "__hia_native_fn_9"
+              ],
+              "relocations": 157,
+              "targets": [
+                "abort"
+              ],
+              "text_bytes": 35610,
+              "text_sha256": "bd28171b06dc9dcd250d76cc199096ac093257a228068be7e9f834423c213029"
+            },
+            "context": {
+              "actual_native_targets_bound_inside_image": true,
+              "anchor": "trnm_g47_recovery_context",
+              "complete_text_equal_after_exact_relocations": true,
+              "private_direct_call_relocations": 147,
+              "private_direct_functions": [
+                "__hia_native_fn_0",
+                "__hia_native_fn_1",
+                "__hia_native_fn_10",
+                "__hia_native_fn_2",
+                "__hia_native_fn_3",
+                "__hia_native_fn_4",
+                "__hia_native_fn_5",
+                "__hia_native_fn_6",
+                "__hia_native_fn_7",
+                "__hia_native_fn_8",
+                "__hia_native_fn_9"
+              ],
+              "relocations": 159,
+              "targets": [
+                "abort",
+                "memcpy"
+              ],
+              "text_bytes": 31736,
+              "text_sha256": "43a3bfc94ed1e9895e2f6edba6243fed1c5033d776804c4f6fda70bf7bc43bcf"
+            }
+          },
+          "rejected_data_controls": [
+            {
+              "name": "trnm_g47_recovery_context_linked_text_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_context",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_context_linked_entry_retargeted",
+              "reason": "Private Direct call escaped its exact retained function: __hia_native_fn_1",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_context_linked_call_retargeted",
+              "reason": "Private Direct call escaped its exact retained function: __hia_native_fn_1",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_text_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_checkpoint",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_entry_retargeted",
+              "reason": "Private Direct call escaped its exact retained function: __hia_native_fn_1",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_call_retargeted",
+              "reason": "Private Direct call escaped its exact retained function: __hia_native_fn_1",
+              "rejected": true
+            }
+          ],
+          "rust_rebuilt": false
+        },
+        "original_build_manifest": "/workspace/scratch/f59f538fc358/validation/direct-build-03/artifacts.json",
+        "original_desktop_summary": "/workspace/scratch/f59f538fc358/validation/desktop-01/summary.json",
+        "retained_executable": "/workspace/scratch/f59f538fc358/validation/direct-build-03/artifacts/trnm_generation_prepare_boundary"
+      }
+    },
+    "selfhost": {
+      "m12": {
+        "actual_native_roster_admitted": true,
+        "executable_format_admitted": true,
+        "identity": {
+          "bytes": 60198392,
+          "sha256": "2cce1fa722a2049d78e9c5e2969cd2dc969ab439de9522dbf082eff3e3fe3182"
+        },
+        "linked_image": {
+          "altered_images_executed": false,
+          "consumer_executed_by_this_reader": false,
+          "image": {
+            "bytes": 60198392,
+            "sha256": "2cce1fa722a2049d78e9c5e2969cd2dc969ab439de9522dbf082eff3e3fe3182"
+          },
+          "native_entries": [
+            "trnm_g47_recovery_checkpoint",
+            "trnm_g47_recovery_context"
+          ],
+          "objects": {
+            "checkpoint": {
+              "actual_native_targets_bound_inside_image": true,
+              "anchor": "trnm_g47_recovery_checkpoint",
+              "complete_text_equal_after_exact_relocations": true,
+              "private_direct_call_relocations": 0,
+              "private_direct_functions": [],
+              "relocations": 0,
+              "static_call_displacements_compared_as_text": true,
+              "targets": [],
+              "text_bytes": 34463,
+              "text_sha256": "a830af2813ef884dc245a4402cf4442aaeefd5f5b59c5588d09b74368a15086f"
+            },
+            "context": {
+              "actual_native_targets_bound_inside_image": true,
+              "anchor": "trnm_g47_recovery_context",
+              "complete_text_equal_after_exact_relocations": true,
+              "private_direct_call_relocations": 0,
+              "private_direct_functions": [],
+              "relocations": 0,
+              "static_call_displacements_compared_as_text": true,
+              "targets": [],
+              "text_bytes": 30678,
+              "text_sha256": "e2ef132c63b116858faef235c1cb79c94783c8a1584121d4bd45269bcdafc7c0"
+            }
+          },
+          "rejected_data_controls": [
+            {
+              "name": "trnm_g47_recovery_context_linked_text_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_context",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_context_linked_entry_retargeted",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_context",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_context_linked_complete_text_tail_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_context",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_text_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_checkpoint",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_entry_retargeted",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_checkpoint",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_complete_text_tail_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_checkpoint",
+              "rejected": true
+            }
+          ],
+          "rust_rebuilt": false
+        },
+        "original_build_manifest": "/workspace/scratch/f59f538fc358/validation/selfhost-build-02/artifacts.json",
+        "original_desktop_summary": "/workspace/scratch/f59f538fc358/validation/desktop-01/summary.json",
+        "retained_executable": "/workspace/scratch/f59f538fc358/validation/selfhost-build-02/artifacts/trnm_service_settlement"
+      },
+      "provider": {
+        "actual_native_roster_admitted": true,
+        "executable_format_admitted": true,
+        "identity": {
+          "bytes": 14713160,
+          "sha256": "822aa015b632cd9e0754b91ecdcd0cf740f513c01322de1965f71abd797c62a3"
+        },
+        "linked_image": {
+          "altered_images_executed": false,
+          "consumer_executed_by_this_reader": false,
+          "image": {
+            "bytes": 14713160,
+            "sha256": "822aa015b632cd9e0754b91ecdcd0cf740f513c01322de1965f71abd797c62a3"
+          },
+          "native_entries": [
+            "trnm_g47_recovery_checkpoint",
+            "trnm_g47_recovery_context"
+          ],
+          "objects": {
+            "checkpoint": {
+              "actual_native_targets_bound_inside_image": true,
+              "anchor": "trnm_g47_recovery_checkpoint",
+              "complete_text_equal_after_exact_relocations": true,
+              "private_direct_call_relocations": 0,
+              "private_direct_functions": [],
+              "relocations": 0,
+              "static_call_displacements_compared_as_text": true,
+              "targets": [],
+              "text_bytes": 34463,
+              "text_sha256": "a830af2813ef884dc245a4402cf4442aaeefd5f5b59c5588d09b74368a15086f"
+            },
+            "context": {
+              "actual_native_targets_bound_inside_image": true,
+              "anchor": "trnm_g47_recovery_context",
+              "complete_text_equal_after_exact_relocations": true,
+              "private_direct_call_relocations": 0,
+              "private_direct_functions": [],
+              "relocations": 0,
+              "static_call_displacements_compared_as_text": true,
+              "targets": [],
+              "text_bytes": 30678,
+              "text_sha256": "e2ef132c63b116858faef235c1cb79c94783c8a1584121d4bd45269bcdafc7c0"
+            }
+          },
+          "rejected_data_controls": [
+            {
+              "name": "trnm_g47_recovery_context_linked_text_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_context",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_context_linked_entry_retargeted",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_context",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_context_linked_complete_text_tail_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_context",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_text_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_checkpoint",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_entry_retargeted",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_checkpoint",
+              "rejected": true
+            },
+            {
+              "name": "trnm_g47_recovery_checkpoint_linked_complete_text_tail_changed",
+              "reason": "Actual linked machine text differs: trnm_g47_recovery_checkpoint",
+              "rejected": true
+            }
+          ],
+          "rust_rebuilt": false
+        },
+        "original_build_manifest": "/workspace/scratch/f59f538fc358/validation/selfhost-build-02/artifacts.json",
+        "original_desktop_summary": "/workspace/scratch/f59f538fc358/validation/desktop-01/summary.json",
+        "retained_executable": "/workspace/scratch/f59f538fc358/validation/selfhost-build-02/artifacts/trnm_generation_prepare_boundary"
+      }
+    }
+  },
+  "production_activation": false,
+  "reader_import_interval_unchanged": true,
+  "rust_rebuilt": false,
+  "schema": "trnm.v48-profile-helper-retained-elf-smoke.v1",
+  "status": "FOUR_RETAINED_EXECUTABLE_READBACKS_PASS_NOT_NEW_EXECUTION",
+  "whole_chain_native": false
+}

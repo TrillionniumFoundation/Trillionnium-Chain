@@ -25,7 +25,7 @@ import w1_qrom_supplemental_controls as supplemental
 
 ROOT = Path(__file__).resolve().parents[2]
 ROSTER = 'config/pon/w1-qrom-current-required-tests-v1.json'
-ROSTER_SHA256 = '88a96c11d81b5a5ea7f4d587564b09db0973b95a771068ec02ace8d6c51df363'
+ROSTER_SHA256 = '55c0114e767107a37d95e2a2f837ebedf5d3932461068b6b90fa3a2b06d690b5'
 MODULES = ('test_w1_control_tree_audit', 'test_w1_qrom_conditional_budget',
            'test_w1_qrom_current_implementation_audit', 'test_w1_fri_transcript_audit',
            'test_w1_qrom_current_ci')

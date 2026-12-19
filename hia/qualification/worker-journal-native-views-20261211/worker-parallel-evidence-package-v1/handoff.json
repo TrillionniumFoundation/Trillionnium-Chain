@@ -1,0 +1,84 @@
+{
+  "actual_native_fixture_observations_in_retained_nested_receipts": true,
+  "all_existing_post_test_acceptance_gates_byte_identical": true,
+  "base_head": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "changes": [
+    {
+      "action": "modify",
+      "new": {
+        "bytes": 60681,
+        "sha256": "e6c878417abacfb7cb3e229a0f279e88679f3c45d3f87614add8dee7a35883f5"
+      },
+      "old": {
+        "bytes": 59585,
+        "sha256": "63d4bc577aafd0d01914312331fbdf6733c96e53cad8b53a827cd828a5e2c3d7"
+      },
+      "path": "hia/tools/qualify.py"
+    },
+    {
+      "action": "add",
+      "new": {
+        "bytes": 16153,
+        "sha256": "a1fa03ae5c8ec6c7e06ec35542bb5aa21a4858ad05fae7f583bc1835e2e582b4"
+      },
+      "old": null,
+      "path": "hia/tools/worker_suite.py"
+    },
+    {
+      "action": "add",
+      "new": {
+        "bytes": 2408,
+        "sha256": "d2e1a98d6221238929ccee54d4fd5789defe28cf469e1d12a97ca37f985bf5e9"
+      },
+      "old": null,
+      "path": "hia/tools/WORKER_SUITE_PROCESSES.md"
+    },
+    {
+      "action": "add",
+      "new": {
+        "bytes": 6158,
+        "sha256": "6493a8ad3947be4c648981bb5423dac4f4a11ac6c3e9606b6d1221307765a26c"
+      },
+      "old": null,
+      "path": "hia/tests/test_worker_suite.py"
+    },
+    {
+      "action": "add",
+      "new": {
+        "bytes": 3480,
+        "sha256": "b099189c3b5087a2377cab9c3d1695ded2e5197f5fc1657edfbecf65dc93e1ab"
+      },
+      "old": null,
+      "path": "hia/tests/worker_suite_fixture_a.py"
+    },
+    {
+      "action": "add",
+      "new": {
+        "bytes": 634,
+        "sha256": "c8ed4d0a7920236b38049b6be5afdac61a80fe70666f5fc7d4f513b6499455ae"
+      },
+      "old": null,
+      "path": "hia/tests/worker_suite_fixture_b.py"
+    }
+  ],
+  "compiler_and_native_entry_admission_unchanged": true,
+  "complete_child_native_provenance_validated": true,
+  "failed_and_incomplete_child_observations_retained": true,
+  "fresh_ubuntu_whole_group_pending": true,
+  "host_test_seconds": 2.564582104794681,
+  "max_module_processes": 2,
+  "old_native_observer_setup_byte_identical": true,
+  "outer_budget_seconds": 1200,
+  "outer_ci_groups": 37,
+  "production_activation": false,
+  "rust_retired": false,
+  "schema": "trnm.hia.worker-suite-processes.handoff.v1",
+  "source_inputs": 4701,
+  "source_root": "/home/qq/trnm-chain-c70609a5/worker-parallel-source",
+  "source_unchanged": true,
+  "status": "HOST_FUNCTIONAL_QUALIFICATION_PASS",
+  "test_module": "hia.tests.test_worker_suite",
+  "test_skips_not_converted_to_pass": true,
+  "tests": 5,
+  "whole_chain_native": false
+}

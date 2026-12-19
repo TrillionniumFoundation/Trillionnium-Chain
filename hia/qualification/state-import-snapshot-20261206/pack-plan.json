@@ -1,0 +1,34 @@
+{
+  "full_snapshot_qualification": false,
+  "inputs": {
+    "archive-metadata/packager.py": "/workspace/scratch/1e67c7876368/archive-snapshot-final.py",
+    "delivery/README.md": "/workspace/scratch/1e67c7876368/snapshot-final-delivery-20261206/README.md",
+    "delivery/report.json": "/workspace/scratch/1e67c7876368/snapshot-final-delivery-20261206/delivery-report.json",
+    "delivery/snapshot-canonical-install.json": "/workspace/scratch/1e67c7876368/snapshot-canonical-install.json",
+    "delivery/snapshot-canonical-ordinary-invocation.json": "/workspace/scratch/1e67c7876368/snapshot-canonical-ordinary-invocation.json",
+    "delivery/snapshot-canonical-ordinary-v2-invocation.json": "/workspace/scratch/1e67c7876368/snapshot-canonical-ordinary-v2-invocation.json",
+    "delivery/snapshot-canonical-ordinary-v3-invocation.json": "/workspace/scratch/1e67c7876368/snapshot-canonical-ordinary-v3-invocation.json",
+    "delivery/snapshot-canonical-source-freeze-v4.json": "/workspace/scratch/1e67c7876368/snapshot-canonical-source-freeze-v4.json",
+    "delivery/snapshot-canonical-source-freeze-v5.json": "/workspace/scratch/1e67c7876368/snapshot-canonical-source-freeze-v5.json",
+    "delivery/snapshot-canonical-source-freeze.json": "/workspace/scratch/1e67c7876368/snapshot-canonical-source-freeze.json",
+    "delivery/snapshot-wal-sql-static-check.json": "/workspace/scratch/1e67c7876368/snapshot-wal-sql-static-check.json",
+    "delivery/verify-snapshot-wal-sql-literals.py": "/workspace/scratch/1e67c7876368/verify-snapshot-wal-sql-literals.py",
+    "ordinary-v1-failed": "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v1",
+    "ordinary-v2-passed": "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v2",
+    "ordinary-v3-final": "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3",
+    "preserved-failed-ordinary-v1/members.json": "/workspace/scratch/1e67c7876368/snapshot-canonical-failed-v1-members.json",
+    "preserved-failed-ordinary-v1/observations.tar.gz": "/workspace/scratch/1e67c7876368/snapshot-canonical-failed-v1.tar.gz",
+    "preserved-failed-ordinary-v1/target-reclamation.json": "/workspace/scratch/1e67c7876368/snapshot-canonical-failed-v1-target-reclamation.json",
+    "source-final/hia/components.json": "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/components.json",
+    "source-final/hia/platform/state_import_snapshot": "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/platform/state_import_snapshot",
+    "source-final/hia/tests/test_state_import_snapshot_owner.py": "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/test_state_import_snapshot_owner.py",
+    "wal-v1-failed": "/workspace/scratch/1e67c7876368/snapshot-canonical-held-wal-20261206-v1",
+    "wal-v2-final": "/workspace/scratch/1e67c7876368/snapshot-canonical-held-wal-20261206-v2"
+  },
+  "omit_cargo_targets": [
+    "ordinary-v2-passed/original/target",
+    "ordinary-v3-final/original/target"
+  ],
+  "schema": "trnm.hia.snapshot-final-pack-plan.v1",
+  "source_module_frozen": true
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_worker_current_graph_v12.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "expected_tests": 37,
+  "observed_count": 37,
+  "seconds": 5.308747445000336
+}

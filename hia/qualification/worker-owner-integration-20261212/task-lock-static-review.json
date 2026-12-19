@@ -1,0 +1,51 @@
+{
+  "schema": "trnm.worker-task-lock-independent-static-review.v1",
+  "result": "NO_CONCRETE_DEFECT_IDENTIFIED_IN_REVIEWED_PATHS",
+  "inputs": {
+    "hia/platform/worker_task_lock/adapter_linux_x64.S": {
+      "bytes": 3681,
+      "sha256": "9428cda43dbd66075b551d8428bbb9658485fe7be25885e133467cba991db24c"
+    },
+    "hia/platform/worker_task_lock/worker_task_lock.h": {
+      "bytes": 2953,
+      "sha256": "b91817007ff6bb430f8c06b678b51a8d84173e803cb017f59f41228aca8af9d1"
+    },
+    "hia/platform/worker_task_lock/authoring/generate_path.py": {
+      "bytes": 10419,
+      "sha256": "8353c67fc57b875f354cfc1c5139081bf04f460ddee502e4357339a732273ad8"
+    },
+    "hia/platform/worker_task_lock/original.py": {
+      "bytes": 4849,
+      "sha256": "9be060977b4dbcb220257085bf0b3678559783e75996c35a17897d5c0a752632"
+    },
+    "hia/platform/worker_task_lock/rust_reference.rs": {
+      "bytes": 4299,
+      "sha256": "480e4ce91f522316ac3b3aa1bca17169b376e2c33b23b9e027ad18afeeacbb68"
+    },
+    "hia/platform/worker_task_lock/qualify.py": {
+      "bytes": 14726,
+      "sha256": "dbf5b9bd85ce164e9373161df1236776a598a5f8bdc4c12d70af862abd33dfc8"
+    },
+    "hia/platform/worker_task_lock/value_qualification.py": {
+      "bytes": 6713,
+      "sha256": "44097f119e62992273a97a62956b547ec16cd6d2fec4a8fedf7613280d28ec2b"
+    },
+    "hia/platform/worker_task_lock/observe.py": {
+      "bytes": 8581,
+      "sha256": "dfdd2175c2f6fb3ace512395612476e4ac24088f8a0110667d2b6f79560a7f96"
+    }
+  },
+  "builds_executed": false,
+  "runtime_tests_executed": false,
+  "findings": [
+    "Acquire stack: six callee-saved pushes plus120 bytes align all outgoing calls; request n+24 and path output n+96 remain within the accepted signed-size bound.",
+    "Path generator preserves raw parent bytes, removes terminal separators and non-leading CurDir, uses fallback only for absent/dot/parent/invalid-UTF8 filename, and formats complete unsigned task IDs. The twelve fixed suffix bytes include leading dot.",
+    "Release issues exactly one actual flock(LOCK_UN), ignores that return as original Drop does, and then tail-calls qualified file release. Retained dup scenario distinguishes this from close-only behavior.",
+    "Original fixture requires exact complete main.rs and journal hashes and extracts four original TaskExecutionLock declarations plus five journal helper bodies without instrumenting them.",
+    "Qualifier binds source bytes, artifact identities, actual command streams, complete private filesystem results, and independent C11/C++17 O0/O2 consumers; source-owned mutation cases require missing/correlated evidence refusal."
+  ],
+  "limits": [
+    "Original Rust1.95 complete six-test qualification was not run by this review.",
+    "Allocator panic, unwind, injected cleanup-fault parity and full Worker retirement remain outside this review."
+  ]
+}

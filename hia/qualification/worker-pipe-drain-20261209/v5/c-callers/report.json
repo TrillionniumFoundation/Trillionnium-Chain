@@ -1,0 +1,58 @@
+{
+  "controls": 2,
+  "rows": [
+    {
+      "argv": [
+        "cc",
+        "-x",
+        "c",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/c-callers/caller.c",
+        "-o",
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/c-callers/c11"
+      ],
+      "binary_sha256": "870e1c066a5902f6e6b502bcf2d365a2c6804ea65504021badfe98e7f392614a",
+      "build_exit_code": 0,
+      "build_timeout_seconds": 30,
+      "exit_code": 0,
+      "name": "c11",
+      "run_argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/c-callers/c11",
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "status": "PASS",
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "c++",
+        "-x",
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/c-callers/caller.c",
+        "-o",
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/c-callers/cpp17"
+      ],
+      "binary_sha256": "b78410665dd21b2fe278ccc247b3541bb7475192cbbf065401546458086bc6b3",
+      "build_exit_code": 0,
+      "build_timeout_seconds": 30,
+      "exit_code": 0,
+      "name": "cpp17",
+      "run_argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/c-callers/cpp17",
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "status": "PASS",
+      "timeout_seconds": 3
+    }
+  ],
+  "status": "PASS"
+}

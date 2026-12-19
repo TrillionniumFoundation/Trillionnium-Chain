@@ -1,0 +1,136 @@
+{
+  "ci_groups": 37,
+  "expected_hia_sources": 961,
+  "files": {
+    ".github/workflows/hia-native-migration.yml": {
+      "before": {
+        "bytes": 485626,
+        "sha256": "84ebfb657693678742d82eebf86acb6d048846cb9fd0b09a5e9d6b8b77c51c20"
+      },
+      "candidate": {
+        "bytes": 486394,
+        "sha256": "b720107bf6886039c9d298a5ce1a82ef0f46082a9ea2560d589ce7df2d9858e2"
+      }
+    },
+    "config/hia-migration-v1.json": {
+      "before": {
+        "bytes": 563269,
+        "sha256": "11c5e4cb6fdeed3b9bf57c60cbed7d046c039ffb825c57b8eef603cef3c68ddb"
+      },
+      "candidate": {
+        "bytes": 571150,
+        "sha256": "18a3fd5abb77f2bc6e518287c6759eee96fe5f8cb408e13f2599e808caa81b0d"
+      }
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "before": {
+        "bytes": 525351,
+        "sha256": "3d6219e9b74e8ff5a5cc202c57b156c2252dfe3c5c5391b07b15e3fb516c53cb"
+      },
+      "candidate": {
+        "bytes": 525351,
+        "sha256": "af298e1f0be231110d2f293837c457aa58873fd899a9e03df6ef5ba208613b17"
+      }
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "before": {
+        "bytes": 1490043,
+        "sha256": "f6c6f54768ea06305bafcd44f2626bc01a6d6d26d71991bd2ad9a2f30a0fd721"
+      },
+      "candidate": {
+        "bytes": 1492018,
+        "sha256": "c80e1e9219af01ddd4da54f64b1706855358612ce212ef05a1ef7b886ddafe87"
+      }
+    },
+    "hia/AUDIT.md": {
+      "before": {
+        "bytes": 120444,
+        "sha256": "d753731f8820038c366322c3fcaf1cf3df6627c1f993a16ab05fbe9d16aee589"
+      },
+      "candidate": {
+        "bytes": 121693,
+        "sha256": "3225ee23d4e8853d927a9b333711803ca787b9781de93b641fabfbf5c224fec4"
+      }
+    },
+    "hia/README.md": {
+      "before": {
+        "bytes": 84058,
+        "sha256": "f334f57ebfcec15e18440a65a204632dc62b6f154e029fc4e749cbbde752149b"
+      },
+      "candidate": {
+        "bytes": 85307,
+        "sha256": "bbbadf14c7a42635dfbe4aa66388964019be992b3a19f8e9bf21c9e1686d8c80"
+      }
+    },
+    "hia/tests/test_component_partition.py": {
+      "before": {
+        "bytes": 221416,
+        "sha256": "72459b1c1753913816015c9623129a5bb5f0c5fc9932e72728880172e1d2c511"
+      },
+      "candidate": {
+        "bytes": 222712,
+        "sha256": "da1d6076770efd5d72ff62d195a74445bf4b36ef9b2c134be745577bc5259198"
+      }
+    },
+    "hia/tools/qualify.py": {
+      "before": {
+        "bytes": 59375,
+        "sha256": "f13ccca09faa984c9faa24bd38b15ad2d64cc28da55af261cc28a077a48c3f97"
+      },
+      "candidate": {
+        "bytes": 59585,
+        "sha256": "63d4bc577aafd0d01914312331fbdf6733c96e53cad8b53a827cd828a5e2c3d7"
+      }
+    }
+  },
+  "foundations": 176,
+  "general_worker_budget_seconds": 1200,
+  "kernels": 546,
+  "new_ci_bindings": [
+    [
+      "test_worker_journal_ack_decode",
+      4,
+      "HIA_WORKER_JOURNAL_ACK_DECODE_EVIDENCE",
+      "worker-journal-ack-decode"
+    ],
+    [
+      "test_worker_journal_ingress_decode",
+      4,
+      "HIA_WORKER_JOURNAL_INGRESS_DECODE_EVIDENCE",
+      "worker-journal-ingress-decode"
+    ],
+    [
+      "test_worker_journal_append",
+      5,
+      "TRNM_JOURNAL_APPEND_EVIDENCE",
+      "worker-journal-append"
+    ],
+    [
+      "test_worker_journal_ingress_encode",
+      5,
+      "TRNM_JOURNAL_INGRESS_ENCODE_EVIDENCE",
+      "worker-journal-ingress-encode"
+    ],
+    [
+      "test_worker_journal_snapshot_digest",
+      3,
+      "HIA_WORKER_SNAPSHOT_DIGEST_EVIDENCE",
+      "worker-snapshot-digest"
+    ],
+    [
+      "test_worker_journal_replace",
+      5,
+      "HIA_WORKER_JOURNAL_REPLACE_EVIDENCE",
+      "worker-journal-replace"
+    ],
+    [
+      "test_worker_journal_lines_plan",
+      4,
+      "HIA_WORKER_JOURNAL_LINES_PLAN_EVIDENCE",
+      "worker-journal-lines-plan"
+    ]
+  ],
+  "plan_blob": "d7480fbfe77b7b5fb10ab246ecb720b79096b3fe",
+  "shared_root_mutated": false,
+  "status": "METADATA_CANDIDATES_PREPARED_NOT_APPLIED"
+}

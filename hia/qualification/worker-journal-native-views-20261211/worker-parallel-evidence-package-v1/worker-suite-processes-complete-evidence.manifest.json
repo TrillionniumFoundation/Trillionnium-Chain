@@ -1,0 +1,66 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 351156,
+    "sha256": "096cab8f3c007a1592b9ed0a5909d4714e3e93bc8b457cb740b5a1a117ffc819"
+  },
+  "bytes": 351156,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/worker-parallel-evidence-package-v1/worker-suite-processes-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 0.6112471385858953,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 72,
+  "maximum_part_bytes": 67108864,
+  "members": 292,
+  "members_manifest": {
+    "bytes": 7756,
+    "path": "worker-suite-processes-complete-evidence.members.json.xz",
+    "sha256": "af8fa7ae693e019d5738f84fb5389201601c730114a52ffb4bb1f0a194cc50fe"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 13498476,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "096cab8f3c007a1592b9ed0a5909d4714e3e93bc8b457cb740b5a1a117ffc819",
+  "source_roots": [
+    "runtime-frozen",
+    "worker-parallel-clone-v1",
+    "worker-parallel-clone-v2",
+    "worker-parallel-fixture-retention-v1",
+    "worker-parallel-handoff-v1",
+    "worker-parallel-handoff-v2",
+    "worker-parallel-source-write-v1",
+    "worker-parallel-tests-v1",
+    "worker-parallel-tests-v2"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 351156,
+      "path": "worker-suite-processes-complete-evidence.tar.xz.part-00",
+      "sha256": "096cab8f3c007a1592b9ed0a5909d4714e3e93bc8b457cb740b5a1a117ffc819"
+    }
+  ],
+  "unique_regular_payloads": 145,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

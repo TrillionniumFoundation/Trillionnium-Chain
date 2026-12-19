@@ -1,0 +1,603 @@
+{
+  "candidate_commit": "c4c62560885bcc6d37fe42188880db2c2b22cc36",
+  "candidate_reference_both_unchanged": true,
+  "candidate_source_count": 9760,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/agent/chain-90ce-source-v2",
+      "exit_code": 0,
+      "name": "candidate-preflight",
+      "seconds": 0.0826858500004164,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 167,
+        "sha256": "760d5f9a54fc73db2525d3938dfe06b9aa36d2bafc3bc3b346f4961d1ab54367"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "tool_after": {
+        "bytes": 1298416,
+        "sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f"
+      },
+      "tool_before": {
+        "bytes": 1298416,
+        "sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f"
+      }
+    },
+    {
+      "argv": [
+        "/usr/local/bin/git",
+        "clone",
+        "--shared",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/home/agent/chain-90ce-source-v2",
+        "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout"
+      ],
+      "cwd": "/home/agent/chain-90ce-source-v2",
+      "exit_code": 0,
+      "name": "reference-clone",
+      "seconds": 0.008930554999096785,
+      "stderr": {
+        "bytes": 98,
+        "sha256": "3718a1749e01afc2ab4e3f0c6ffd73fa7de6c2a96f1535a1b26f32306b815fef"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 21104352,
+        "sha256": "56fcec578e2552192690a8ed9afca51f4a779425d8e8147299685557b8c9ad3c"
+      },
+      "tool_before": {
+        "bytes": 21104352,
+        "sha256": "56fcec578e2552192690a8ed9afca51f4a779425d8e8147299685557b8c9ad3c"
+      }
+    },
+    {
+      "argv": [
+        "/usr/local/bin/git",
+        "remote",
+        "set-url",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+      ],
+      "cwd": "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout",
+      "exit_code": 0,
+      "name": "reference-origin",
+      "seconds": 0.0027345769995008595,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 21104352,
+        "sha256": "56fcec578e2552192690a8ed9afca51f4a779425d8e8147299685557b8c9ad3c"
+      },
+      "tool_before": {
+        "bytes": 21104352,
+        "sha256": "56fcec578e2552192690a8ed9afca51f4a779425d8e8147299685557b8c9ad3c"
+      }
+    },
+    {
+      "argv": [
+        "/usr/local/bin/git",
+        "-c",
+        "core.sparseCheckout=true",
+        "-c",
+        "core.sparseCheckoutCone=false",
+        "checkout",
+        "--detach",
+        "cd269c1a2bec55c784a05e18c4673f8712e52206"
+      ],
+      "cwd": "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout",
+      "exit_code": 0,
+      "name": "reference-checkout",
+      "seconds": 2.791604758996982,
+      "stderr": {
+        "bytes": 490,
+        "sha256": "93b1d44b91371a0289fb627b9d3eaecb66b02c8966c900e3da7f870a48fc31e4"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 21104352,
+        "sha256": "56fcec578e2552192690a8ed9afca51f4a779425d8e8147299685557b8c9ad3c"
+      },
+      "tool_before": {
+        "bytes": 21104352,
+        "sha256": "56fcec578e2552192690a8ed9afca51f4a779425d8e8147299685557b8c9ad3c"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cwd": "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout",
+      "exit_code": 0,
+      "name": "reference-preflight",
+      "seconds": 0.06790442000055918,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 133,
+        "sha256": "0d1696def5ae78bf1355b7406fb83509591998c2bba4aff4535192b9671be0e7"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30,
+      "tool_after": {
+        "bytes": 1298416,
+        "sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f"
+      },
+      "tool_before": {
+        "bytes": 1298416,
+        "sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-B",
+        "/home/agent/chain-90ce-source-v2/hia/platform/worker_private_consumer_source_v2/reference_probe.py",
+        "--reference-root",
+        "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout"
+      ],
+      "cwd": "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout",
+      "exit_code": 0,
+      "name": "reference-source-probe-before",
+      "seconds": 0.5158588389967917,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 67160,
+        "sha256": "2a0361bb3bb6e1009f2ebc5dae92b94cbe71638ed89c3337a48bf78a6a3514ac"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 31028464,
+        "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+      },
+      "tool_before": {
+        "bytes": 31028464,
+        "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-B",
+        "-m",
+        "hia.platform.worker_private_automatic_submission_v2.static_owner",
+        "--output",
+        "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-static-build"
+      ],
+      "cwd": "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout",
+      "exit_code": 0,
+      "name": "unchanged-static-builder",
+      "seconds": 21.5182803639982,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 215,
+        "sha256": "4c6f5b66c383071503382f4060bca001febec94b50ba5b94ea155cd8bfacfb47"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "tool_after": {
+        "bytes": 31028464,
+        "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+      },
+      "tool_before": {
+        "bytes": 31028464,
+        "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-B",
+        "/home/agent/chain-90ce-source-v2/hia/platform/worker_private_consumer_source_v2/reference_probe.py",
+        "--reference-root",
+        "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout"
+      ],
+      "cwd": "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout",
+      "exit_code": 0,
+      "name": "reference-source-probe-after",
+      "seconds": 0.37807966700347606,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 67160,
+        "sha256": "2a0361bb3bb6e1009f2ebc5dae92b94cbe71638ed89c3337a48bf78a6a3514ac"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 31028464,
+        "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+      },
+      "tool_before": {
+        "bytes": 31028464,
+        "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+      }
+    }
+  ],
+  "controls": {
+    "candidate-interval-drift": {
+      "actual_error": "candidate source interval changed",
+      "control": "candidate-interval-drift",
+      "detail": null,
+      "expected_error_fragment": "candidate source interval changed",
+      "status": "REJECTED"
+    },
+    "candidate-map-omission": {
+      "actual_error": "Candidate/reference source domain differs",
+      "control": "candidate-map-omission",
+      "detail": null,
+      "expected_error_fragment": "Candidate/reference source domain differs",
+      "status": "REJECTED"
+    },
+    "candidate-projected-as-current": {
+      "actual_error": "Candidate/reference source domain differs",
+      "control": "candidate-projected-as-current",
+      "detail": null,
+      "expected_error_fragment": "Candidate/reference source domain differs",
+      "status": "REJECTED"
+    },
+    "candidate-raw-source-byte": {
+      "actual_error": "candidate source drift",
+      "control": "candidate-raw-source-byte",
+      "detail": {
+        "actual_candidate_and_reference_modified": false,
+        "before": {
+          "bytes": 15708,
+          "sha256": "2beb3e93b8d76dc4b07336baa3c02c1c2fc3cc30bdc179187ed9ad72ecacb578"
+        },
+        "copied_path": "hia/platform/worker_private_consumer_source_v2/contract.py",
+        "mutated": {
+          "bytes": 15708,
+          "sha256": "e7e7bd05a28c1a649aa885863ae79b75ca42931fe0e9af5744d771cc6dee0302"
+        }
+      },
+      "expected_error_fragment": "candidate source drift",
+      "status": "REJECTED"
+    },
+    "encoded-archive-byte": {
+      "actual_error": "Raw historical binding changed: log_append_selfhost.hex",
+      "control": "encoded-archive-byte",
+      "detail": {
+        "actual_candidate_and_reference_modified": false,
+        "before": {
+          "bytes": 177248,
+          "sha256": "342b4fff55b339f2e65db6ecc67f7ce5c06ccb2d2ffd4a51897316806552b7c9"
+        },
+        "copied_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_selfhost.hex",
+        "mutated": {
+          "bytes": 177248,
+          "sha256": "86bfe0fea1b404075c54b5097c921214b41251c70b9d3790f108c7b1879ac3bb"
+        }
+      },
+      "expected_error_fragment": "Raw historical binding changed",
+      "status": "REJECTED"
+    },
+    "historical-union-source-byte": {
+      "actual_error": "Historical source drift",
+      "control": "historical-union-source-byte",
+      "detail": {
+        "actual_candidate_and_reference_modified": false,
+        "before": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        },
+        "copied_path": "trillionnium/crates/trnm-worker-agent/src/main.rs",
+        "mutated": {
+          "bytes": 70819,
+          "sha256": "af0feb84a7b5816d10ec60a569f6267f8f1860de46336752d133a4ca76df5182"
+        }
+      },
+      "expected_error_fragment": "Historical source drift",
+      "status": "REJECTED"
+    },
+    "legacy-raw-gate-byte": {
+      "actual_error": "Original raw source gate changed: hia/tests/test_worker_execute_payload_digest.py",
+      "control": "legacy-raw-gate-byte",
+      "detail": {
+        "actual_candidate_and_reference_modified": false,
+        "before": {
+          "bytes": 12559,
+          "sha256": "77ff8377ce7d3b20e5e51913a7e021d66d9a825578b05c02bd4f1f6a69c24a07"
+        },
+        "copied_path": "hia/tests/test_worker_execute_payload_digest.py",
+        "mutated": {
+          "bytes": 12559,
+          "sha256": "b010b7b20012e849563056568507593b0b16a37b39f34c1489828fa040e8175c"
+        }
+      },
+      "expected_error_fragment": "Original raw source gate changed",
+      "status": "REJECTED"
+    },
+    "linker-script-byte": {
+      "actual_error": "Raw historical binding changed: ack_append_sections.ld",
+      "control": "linker-script-byte",
+      "detail": {
+        "actual_candidate_and_reference_modified": false,
+        "before": {
+          "bytes": 492,
+          "sha256": "e1eb8cd2e06c14ee14a5de51f6689d9915ecbcdec046bb2c6b2aecf8c9c89713"
+        },
+        "copied_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_sections.ld",
+        "mutated": {
+          "bytes": 492,
+          "sha256": "628228613a5e7ad808db4b48f59c6162535ee6e8f3ac8ae994548d15bbd00dcf"
+        }
+      },
+      "expected_error_fragment": "Raw historical binding changed",
+      "status": "REJECTED"
+    },
+    "manifest-byte": {
+      "actual_error": "Raw historical binding changed: task_lock_source.json",
+      "control": "manifest-byte",
+      "detail": {
+        "actual_candidate_and_reference_modified": false,
+        "before": {
+          "bytes": 19091,
+          "sha256": "ce77c4607a17e50a733c4f203206e6c38183abdd3aa335d5c706a9d7a4a21068"
+        },
+        "copied_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_source.json",
+        "mutated": {
+          "bytes": 19091,
+          "sha256": "4d4afc50deb60a2de7f663d38e96caec5567c4c9f1ea940e6d7aea9f0cb6ad87"
+        }
+      },
+      "expected_error_fragment": "Raw historical binding changed",
+      "status": "REJECTED"
+    },
+    "nonidentity-main": {
+      "actual_error": "Only the identity main inverse is admitted",
+      "control": "nonidentity-main",
+      "detail": {
+        "candidate_mutation": {
+          "bytes": 70819,
+          "sha256": "ae97d174108c62913233f92ba141f598cf08aae00731e723f365823a2ccf54fd"
+        }
+      },
+      "expected_error_fragment": "Only the identity main inverse is admitted",
+      "status": "REJECTED"
+    },
+    "reference-interval-drift": {
+      "actual_error": "reference source interval changed",
+      "control": "reference-interval-drift",
+      "detail": null,
+      "expected_error_fragment": "reference source interval changed",
+      "status": "REJECTED"
+    },
+    "reference-map-omission": {
+      "actual_error": "Candidate/reference source domain differs",
+      "control": "reference-map-omission",
+      "detail": null,
+      "expected_error_fragment": "Candidate/reference source domain differs",
+      "status": "REJECTED"
+    },
+    "reference-mislabeled-original-commit": {
+      "actual_error": "Reference is not the actual frozen static-owner source checkout",
+      "control": "reference-mislabeled-original-commit",
+      "detail": {
+        "clean_worktree": true,
+        "head": "906e6320803fc3218f0f3b87de4d1c714873b2c4",
+        "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+        "reference_is_original_rust_commit": false,
+        "role": "reference",
+        "root": "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout",
+        "tree": "607d3e27a76c37020dd12953eb83198727f1a377"
+      },
+      "expected_error_fragment": "actual frozen static-owner source checkout",
+      "status": "REJECTED"
+    },
+    "reference-raw-source-byte": {
+      "actual_error": "reference source drift",
+      "control": "reference-raw-source-byte",
+      "detail": {
+        "actual_candidate_and_reference_modified": false,
+        "before": {
+          "bytes": 20146,
+          "sha256": "e881b24de416fd8a245f4aad3023a1de654e1df8117c95dbc0733fb2c30a80ed"
+        },
+        "copied_path": "hia/platform/worker_private_automatic_submission_v2/static_owner.py",
+        "mutated": {
+          "bytes": 20146,
+          "sha256": "d8712230e0cda7e16727a4f2d97f30af6dfad681207ff9b6d48187de71acde7e"
+        }
+      },
+      "expected_error_fragment": "reference source drift",
+      "status": "REJECTED"
+    },
+    "reproduced-archive-byte": {
+      "actual_error": "Reproduced static archive differs",
+      "control": "reproduced-archive-byte",
+      "detail": {
+        "changed": {
+          "bytes": 1381714,
+          "sha256": "ef199c7dac1c7f0d2b15a8c26b9e30ac36cf57cb0e97ba32b762ef3b859984d0"
+        },
+        "original": {
+          "bytes": 1381714,
+          "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+        }
+      },
+      "expected_error_fragment": "Reproduced static archive differs",
+      "status": "REJECTED"
+    },
+    "retained-payload-byte": {
+      "actual_error": "Retained original main payload differs",
+      "control": "retained-payload-byte",
+      "detail": {
+        "retained_mutation": {
+          "bytes": 70819,
+          "sha256": "ae97d174108c62913233f92ba141f598cf08aae00731e723f365823a2ccf54fd"
+        }
+      },
+      "expected_error_fragment": "Retained original main payload differs",
+      "status": "REJECTED"
+    },
+    "typed-binding-byte": {
+      "actual_error": "Raw historical binding changed: ack_append_binding.rs",
+      "control": "typed-binding-byte",
+      "detail": {
+        "actual_candidate_and_reference_modified": false,
+        "before": {
+          "bytes": 19322,
+          "sha256": "0787d4ae153a3bd6c50a1ac7b90f8bab62a14335ef33950d1007ecd780400767"
+        },
+        "copied_path": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_binding.rs",
+        "mutated": {
+          "bytes": 19322,
+          "sha256": "e1f9340fea5b8056d3334ecc61143da9d9da7293461656c99fe58c0cea9baf13"
+        }
+      },
+      "expected_error_fragment": "Raw historical binding changed",
+      "status": "REJECTED"
+    },
+    "union-overlap-conflict": {
+      "actual_error": "Historical source union conflict: trillionnium/crates/trnm-worker-agent/src/main.rs",
+      "control": "union-overlap-conflict",
+      "detail": {
+        "path": "trillionnium/crates/trnm-worker-agent/src/main.rs"
+      },
+      "expected_error_fragment": "Historical source union conflict",
+      "status": "REJECTED"
+    },
+    "union-path-omission": {
+      "actual_error": "Historical binding or union omitted from capsule",
+      "control": "union-path-omission",
+      "detail": null,
+      "expected_error_fragment": "Historical binding or union omitted",
+      "status": "REJECTED"
+    },
+    "unsupported-inverse": {
+      "actual_error": "Unsupported or stale main inverse",
+      "control": "unsupported-inverse",
+      "detail": {
+        "candidate_raw": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        },
+        "edits": [
+          {
+            "insert_hex": "00",
+            "offset": 0,
+            "remove": 1
+          }
+        ],
+        "inverse_raw": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        },
+        "kind": "identity",
+        "path": "trillionnium/crates/trnm-worker-agent/src/main.rs",
+        "projected_bytes_claimed_as_current": false,
+        "raw_candidate_is_reference": true,
+        "reference_raw": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        },
+        "retained_path": "hia/platform/worker_private_consumer_source_v2/original_main.rs",
+        "retained_raw": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        },
+        "schema": "trnm.worker-private-main-identity-inverse.v2"
+      },
+      "expected_error_fragment": "Unsupported or stale main inverse",
+      "status": "REJECTED"
+    }
+  },
+  "historical_source_union_count": 231,
+  "original_main_commit": "906e6320803fc3218f0f3b87de4d1c714873b2c4",
+  "reference_commit": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+  "reference_context_is_original_commit": false,
+  "reference_git_history": "genuine shared Git objects; original body origin separately verified",
+  "reference_reproduction": {
+    "actual_archive_readback": true,
+    "archive": {
+      "bytes": 1381714,
+      "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+    },
+    "dynamic_reference": {
+      "bytes": 1378752,
+      "sha256": "67b553e01c9b106bbe979de71f081fbf550db9ea2c6775a4edc88f799b9e784b"
+    },
+    "genuine_hia_objects": 11,
+    "member_count": 16,
+    "public": [
+      "trnm_worker_private_automatic_diagnostic_release_v2",
+      "trnm_worker_private_automatic_submission_v1",
+      "trnm_worker_private_automatic_submission_v2",
+      "trnm_worker_private_manual_append_v1",
+      "trnm_worker_private_manual_submission_v1",
+      "trnm_worker_private_owner_context_v1"
+    ],
+    "runtime_imports": [
+      "__errno_location",
+      "calloc",
+      "clock_gettime",
+      "free"
+    ],
+    "semantic_qualification_reexecuted": false,
+    "source_count": 360,
+    "static_manifest": {
+      "bytes": 89766,
+      "sha256": "f0d7cafd75ba856bd7c8835790773aadbcf2579c1b4b580fa529f7a7645b2cb2"
+    },
+    "unchanged_builder": true
+  },
+  "reference_source_count": 9752,
+  "schema": "trnm.worker-private-consumer-source-qualification.v2",
+  "scope": {
+    "candidate_source_is_actual_raw": true,
+    "clock_unwind_poisoning_equivalence": false,
+    "historical_raw_bindings_unchanged": true,
+    "identity_inverse_only": true,
+    "original_full_test_suite_executed": false,
+    "production_activation": false,
+    "ptrace_invoked": false,
+    "reference_source_is_actual_raw": true,
+    "worker_error_abi_equivalence": false,
+    "worker_runtime_selection": false
+  },
+  "source_capsule": {
+    "bytes": 7187934,
+    "sha256": "6f33d6097e7162fd0e077e98813c317c93d47a0aff588ea9055d279b3b7f28d7"
+  },
+  "status": "PASS"
+}

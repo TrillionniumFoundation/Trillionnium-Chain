@@ -1,0 +1,27 @@
+{
+  "executions_overlap": true,
+  "initial_interruption_inference_withdrawn": true,
+  "original_actual_tests": 24,
+  "original_archive": {
+    "bytes": 16779281,
+    "sha256": "76f925d112cb2fa4ab120af8bf43786e4b42e874580f5ca26e99942767a884ff"
+  },
+  "original_clippy_passed": true,
+  "original_exec_session": 24254,
+  "original_execution_was_not_lost": true,
+  "original_logs_or_reports_rewritten": false,
+  "original_observation": "/workspace/scratch/f735ee76b68c/native-validation/v44-integrated-selfhost-scoped-01",
+  "original_result": {
+    "bytes": 5622,
+    "sha256": "508b6fdecf4d8858b04bc90d2c0b6da99feda1c3434acd081c9f95374b5484af"
+  },
+  "original_source_interval_unchanged": true,
+  "original_status": "SELECTED_NATIVE_TESTS_AND_STRICT_CLIPPY_PASS",
+  "prior_process_listing_observation": "The ordinary exec process listing did not show the earlier unified exec session; that was not authoritative evidence of termination.",
+  "repeat_execution_had_already_started_before_terminal_session_recovered": true,
+  "repeat_execution_session": 9559,
+  "repeat_initial_metadata_preserved_as_an_observation_at_start": true,
+  "schema": "trnm.v44.local-session-observation-correction.v1",
+  "scope": "Both selected module runs only. No full library, Node, 31-context or whole-chain qualification.",
+  "terminal_exit_code": 0
+}

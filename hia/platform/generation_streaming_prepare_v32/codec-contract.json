@@ -1,0 +1,55 @@
+{
+  "schema": "trnm.generation-streaming-prepare-v32.codec.v1",
+  "scope": "Original native_generation_budget_v2::Event Borsh structural decoding only",
+  "reference": {
+    "borsh": "1.8.1",
+    "borsh_archive_sha256": "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a",
+    "borsh_derive": "1.8.1",
+    "borsh_derive_archive_sha256": "12cdfe656708a01f89b451a7d36466e6fe6c414de0aa18fc54f864f6f9ca9f56",
+    "rust": "1.95.0",
+    "rust_commit": "59807616e1fa2540724bfbac14d7976d7e4a3860"
+  },
+  "entry": "g32c_validate(readbuf,mutbuf)->u32",
+  "output_bytes": 64,
+  "return": {"structurally_valid": 0, "codec_failure": 1, "wrong_output_span": 199},
+  "packet": {
+    "magic": "GC32",
+    "version": 1,
+    "selector_u64_offset": 8,
+    "arg0_u64_offset": 16,
+    "arg1_u64_offset": 24,
+    "diagnostic_cursor_u64_offset": 32,
+    "input_length_u64_offset": 40,
+    "reserved_zero_bytes": [48, 64],
+    "word_endian": "little"
+  },
+  "selectors": [
+    {"id": 0, "meaning": "structurally decoded; no business validity claim"},
+    {"id": 1, "message": "Unexpected length of input"},
+    {"id": 2, "message": "Not all bytes read"},
+    {"id": 3, "message": "Unexpected variant tag: {arg0}"},
+    {"id": 4, "message": "Invalid Option representation: {arg0}. The first byte must be 0 or 1"},
+    {"id": 5, "message": "invalid utf-8 sequence of {arg1} bytes from index {arg0}"},
+    {"id": 6, "message": "incomplete utf-8 byte sequence from index {arg0}"}
+  ],
+  "provider": {
+    "opcode": 12,
+    "request": "three little-endian u64 words: selector,arg0,arg1",
+    "error_kind": "std::io::ErrorKind::InvalidData",
+    "payload": "same once-created string-backed std::io::Error retained by token",
+    "rust_payload_reparse": false,
+    "rust_borsh_fallback": false
+  },
+  "integration_order": [
+    "Original schema/configuration/sequence/typed-column/event-size/root checks",
+    "HIA Borsh structural decoding with field-order error precedence",
+    "Original canonical encoding and semantic event dispatch"
+  ],
+  "limits": {
+    "journal_event_bytes_original": 16384,
+    "whole_history_buffer": false,
+    "string_semantic_checks_in_codec": false,
+    "empty_event_reachable_only_if_database_constraints_bypassed": true,
+    "codec_alone_establishes_node_equivalence": false
+  }
+}

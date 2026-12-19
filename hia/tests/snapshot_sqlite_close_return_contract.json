@@ -1,0 +1,262 @@
+{
+  "schema": "trnm.snapshot-sqlite-close-return-contract.v1",
+  "qualification_only": true,
+  "strict_control_admitted": false,
+  "strict_requirement_unchanged": "Actual permitted failure after hidden row seal, including FINALIZE/COMMIT/CLOSE boundaries, never publishes the candidate and preserves real cleanup evidence",
+  "sqlite": {
+    "version_number": 3054001,
+    "version": "3.54.1",
+    "source_id": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+    "amalgamation": {
+      "bytes": 9582521,
+      "sha256": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
+    },
+    "package_id": "registry+https://github.com/rust-lang/crates.io-index#libsqlite3-sys@0.39.1",
+    "features": [
+      "bundled",
+      "bundled_bindings",
+      "cc",
+      "default",
+      "min_sqlite_version_3_45_3",
+      "pkg-config",
+      "vcpkg"
+    ]
+  },
+  "rusqlite": {
+    "version": "0.41.1",
+    "package_id": "registry+https://github.com/rust-lang/crates.io-index#rusqlite@0.41.1",
+    "features": [
+      "bundled",
+      "cache",
+      "default",
+      "fallible_uint",
+      "ffi-sqlite-wasm-rs",
+      "hashlink",
+      "modern_sqlite"
+    ],
+    "sources": {
+      "Cargo.toml": {
+        "bytes": 7544,
+        "sha256": "8a18d2cfc64f75140c5d23633bbd2bbbc77d719a0c3d844f8929cd6bc319f9ed"
+      },
+      "src/inner_connection.rs": {
+        "bytes": 14565,
+        "sha256": "dbe6cb6561ffcd7a35bd4210648cfdadc0e500829b46363bf34ddec311b99e42"
+      },
+      "src/lib.rs": {
+        "bytes": 88111,
+        "sha256": "9eaedb45cb295a96c31c5dfeb82542fba472d3438ed69fb8b88d1f7c18bd0001"
+      },
+      "src/raw_statement.rs": {
+        "bytes": 8551,
+        "sha256": "3ef19352ae332c93d53f5a86043b4c64b91514826c1f440a5fcbc7b6ebea806e"
+      },
+      "src/statement.rs": {
+        "bytes": 48677,
+        "sha256": "d92783eb909ec4eae6deb8b5df240861e1785325024b6754310fcd6023b0bbb2"
+      },
+      "src/transaction.rs": {
+        "bytes": 27024,
+        "sha256": "090ba0b99f970ac5845a6bb7f41758ec7775720ac5ff1c9b71dfeb1a70ee278a"
+      },
+      "src/cache.rs": {
+        "bytes": 10263,
+        "sha256": "aabbbd6f1cb4b1961d1df4e60545def916a2564183a9c6fdf51257713523cca0"
+      }
+    }
+  },
+  "original": {
+    "path": "trillionnium/crates/trnm-state-import/src/lib.rs",
+    "identity": {
+      "bytes": 185104,
+      "sha256": "39ed0221f01fe1444a2bff4b43dfc0759c1a0145b6e61f48661c56c9dff9a2dc"
+    }
+  },
+  "provider_abi": {
+    "path": "hia/platform/task_kernel/provider_abi.json",
+    "identity": {
+      "bytes": 8929,
+      "sha256": "1347b0964fc56f412323c3bf5ed73937c16091c86669ea05fbbb8c9dbacf8e7e"
+    }
+  },
+  "excerpts": [
+    {
+      "source": "sqlite",
+      "id": "connection-busy",
+      "start": "static int connectionIsBusy(sqlite3 *db){",
+      "end": "\n}"
+    },
+    {
+      "source": "sqlite",
+      "id": "close-return-paths",
+      "start": "static int sqlite3Close(sqlite3 *db, int forceZombie){",
+      "end": "\n}"
+    },
+    {
+      "source": "sqlite",
+      "id": "close",
+      "start": "SQLITE_API int sqlite3_close(sqlite3 *db){",
+      "end": "\n"
+    },
+    {
+      "source": "sqlite",
+      "id": "close-v2",
+      "start": "SQLITE_API int sqlite3_close_v2(sqlite3 *db){",
+      "end": "\n"
+    },
+    {
+      "source": "sqlite",
+      "id": "valid-state",
+      "start": "SQLITE_PRIVATE int sqlite3SafetyCheckSickOrOk(sqlite3 *db){",
+      "end": "\n}"
+    },
+    {
+      "source": "sqlite",
+      "id": "zombie-destruction",
+      "start": "SQLITE_PRIVATE void sqlite3LeaveMutexAndCloseZombie(sqlite3 *db){",
+      "end": "\n}"
+    },
+    {
+      "source": "rusqlite/src/lib.rs",
+      "id": "connection-destructor",
+      "start": "impl Drop for Connection {",
+      "end": "\n}"
+    },
+    {
+      "source": "rusqlite/src/lib.rs",
+      "id": "explicit-connection-close",
+      "start": "pub fn close(self) -> Result<(), (Self, Error)> {",
+      "end": "\n    }"
+    },
+    {
+      "source": "rusqlite/src/inner_connection.rs",
+      "id": "owned-connection-close",
+      "start": "pub fn close(&mut self) -> Result<()> {",
+      "end": "\n    }"
+    },
+    {
+      "source": "rusqlite/src/inner_connection.rs",
+      "id": "inner-connection-destructor",
+      "start": "impl Drop for InnerConnection {",
+      "end": "\n}"
+    },
+    {
+      "source": "rusqlite/src/transaction.rs",
+      "id": "transaction-default-rollback",
+      "start": "pub fn new_unchecked(",
+      "end": "\n    }"
+    },
+    {
+      "source": "rusqlite/src/transaction.rs",
+      "id": "transaction-commit",
+      "start": "fn commit_(&mut self) -> Result<()> {",
+      "end": "\n    }"
+    },
+    {
+      "source": "rusqlite/src/transaction.rs",
+      "id": "transaction-finish",
+      "start": "fn finish_(&mut self) -> Result<()> {",
+      "end": "\n    }"
+    },
+    {
+      "source": "rusqlite/src/transaction.rs",
+      "id": "transaction-destructor",
+      "start": "impl Drop for Transaction<'_> {",
+      "end": "\n}"
+    },
+    {
+      "source": "rusqlite/src/statement.rs",
+      "id": "statement-finalize",
+      "start": "fn finalize_(&mut self) -> Result<()> {",
+      "end": "\n    }"
+    },
+    {
+      "source": "rusqlite/src/statement.rs",
+      "id": "statement-destructor",
+      "start": "impl Drop for Statement<'_> {",
+      "end": "\n}"
+    },
+    {
+      "source": "rusqlite/src/raw_statement.rs",
+      "id": "raw-statement-finalize",
+      "start": "fn finalize_(&mut self) -> c_int {",
+      "end": "\n    }"
+    },
+    {
+      "source": "rusqlite/src/raw_statement.rs",
+      "id": "raw-statement-destructor",
+      "start": "impl Drop for RawStatement {",
+      "end": "\n}"
+    },
+    {
+      "source": "rusqlite/src/cache.rs",
+      "id": "cache-destructor-flush",
+      "start": "fn flush(&self) {",
+      "end": "\n    }"
+    },
+    {
+      "source": "original",
+      "id": "snapshot-read-commit",
+      "start": "fn read_snapshot_v0(",
+      "end": "\n    }"
+    }
+  ],
+  "return_paths": [
+    {
+      "condition": "db is NULL",
+      "api": "both",
+      "result": "SQLITE_OK",
+      "selected_late_cases": false
+    },
+    {
+      "condition": "non-null live address has an inadmissible SQLite connection state",
+      "api": "both",
+      "result": "SQLITE_MISUSE",
+      "selected_late_cases": false,
+      "reason": "No invalid, stale or fabricated handle is constructed"
+    },
+    {
+      "condition": "forceZombie is false and a statement or backup is still active",
+      "api": "sqlite3_close",
+      "result": "SQLITE_BUSY",
+      "selected_late_cases": false,
+      "reason": "Actual statement counts are zero at CLOSE; admitted closed-schema provider exposes no backup/blob handle"
+    },
+    {
+      "condition": "all earlier checks passed",
+      "api": "both",
+      "result": "SQLITE_OK",
+      "selected_late_cases": true,
+      "reason": "Zombie destruction/rollback is invoked; this function does not propagate a lower VFS-close result"
+    }
+  ],
+  "preconditions": [
+    "Every selected connection originates in observed successful sqlite3_open_v2 and remains exclusively owned",
+    "No observer inspects a successfully closed connection or finalized statement",
+    "Opaque native provider operations and exact captured source/object identities are unchanged",
+    "Normal CLOSE follows actual SELECT and COMMIT finalization with zero live statements",
+    "Error reset really finalizes retained statements, then calls sqlite3_close_v2 with zero live statements",
+    "No incremental blob, backup, virtual table or extension ownership is introduced by the closed-schema fixture",
+    "Progress and authorizer fixtures are disabled immediately after the actual call; callbacks do not modify their connection"
+  ],
+  "original_semantics": [
+    "read_snapshot_v0 builds and validates every row before transaction.commit() and publishes only after commit succeeds",
+    "The unchanged transaction defaults to rollback; failed commit leaves Drop to execute finish_ and a real ROLLBACK",
+    "Statement and RawStatement destruction finalizes real SQLite statements; destructor errors are not returned by Drop",
+    "Connection Drop clears its prepared-statement cache; owned InnerConnection Drop calls sqlite3_close and ignores the returned Rust Result",
+    "An explicit Connection::close API would expose its Result, but the unchanged snapshot method uses scope destruction"
+  ],
+  "mandatory_observed_boundaries": [
+    "passive-original-and-native-complete-six-rows",
+    "actual-commit-prepare-SQLITE_AUTH",
+    "actual-commit-step-SQLITE_INTERRUPT",
+    "actual-commit-finalize-SQLITE_INTERRUPT",
+    "successful-select-finalize-before-COMMIT",
+    "actual-normal-and-error-cleanup-CLOSE"
+  ],
+  "unobserved_boundaries": [
+    "independent-CLOSE-error",
+    "independent-post-scan-SELECT-FINALIZE-error"
+  ],
+  "full_snapshot_qualification": false
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_component_partition",
+    "scripts.ci.test_hia_workflow_bootstrap",
+    "scripts.ci.test_project_boundary",
+    "scripts.ci.test_ci_source_integrity",
+    "hia.tests.test_migration_inventory"
+  ],
+  "exit_code": 1,
+  "scope": "complete five-module source/bootstrap/partition/boundary/inventory control gate",
+  "seconds": 199.53807314200094,
+  "source_inputs": 4826,
+  "source_set_sha256": "6c0c671800c6956c0009d0fc184f35aea75bc939f1a476e9bbfea8eb1e43ed87",
+  "source_unchanged": true
+}

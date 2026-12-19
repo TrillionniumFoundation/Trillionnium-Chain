@@ -1,0 +1,94 @@
+{
+  "config/hia-migration-additions-v2.json": {
+    "bytes": 112317,
+    "sha256": "139e7edc27f0e6a08e1d38fc6a6aa51b15f83b0b92dca5060e469843045f9202"
+  },
+  "hia/components.json": {
+    "bytes": 1058505,
+    "sha256": "b6a2145e85bca608cca36fab1303ed3e49957d8e3bc3d87b09d5f28b4d211392"
+  },
+  "hia/platform/generation_witness_constructor_v17/link_readback.py": {
+    "bytes": 4150,
+    "sha256": "197b297878de535041bf6bb0fc131d7b1309973e39fe1afc802a8a4331effef7"
+  },
+  "hia/platform/generation_witness_linux_io_v26/README.md": {
+    "bytes": 4519,
+    "sha256": "0b6539c56b29ec3abf854e0c0577033db909462c994795e6dfeaa099517efdd7"
+  },
+  "hia/platform/generation_witness_linux_io_v26/api.h": {
+    "bytes": 1603,
+    "sha256": "ab5fb07653d7a3b0c412ed1c34975e952052592327c1e95beeaf6d29651c52e2"
+  },
+  "hia/platform/generation_witness_linux_io_v26/authoring/generate.py": {
+    "bytes": 4037,
+    "sha256": "7b5a589de4593c4b9e66105fe328d9f58422dd2c803076f0d971f79923dc4084"
+  },
+  "hia/platform/generation_witness_linux_io_v26/build.py": {
+    "bytes": 7954,
+    "sha256": "a937aebf35eb174808ec7fdcd0bfd6fffde3c979e674b69e1609ab7048fea877"
+  },
+  "hia/platform/generation_witness_linux_io_v26/component-fragment.json": {
+    "bytes": 70,
+    "sha256": "416fa214435fb4a7e4c9388d588a4cf34ce4f9ea9445dda65427dd3d6fa04706"
+  },
+  "hia/platform/generation_witness_linux_io_v26/emit_host.py": {
+    "bytes": 2976,
+    "sha256": "c3f521d450ccc99e492f0f22b6647b82e3a07918b9c2458ab45e9ed300595f8d"
+  },
+  "hia/platform/generation_witness_linux_io_v26/exports.map": {
+    "bytes": 216,
+    "sha256": "95b9d4373a8bb8421eed1c4fff12a806a3e965f406e0cc179b2c4085a10553ce"
+  },
+  "hia/platform/generation_witness_linux_io_v26/foundation-fragment.json": {
+    "bytes": 1551,
+    "sha256": "0246292562122198cb2441a1adfa07ddb5d2a568727cdf5844ddea19104ff65b"
+  },
+  "hia/platform/generation_witness_linux_io_v26/io_emitter.hepta": {
+    "bytes": 47101,
+    "sha256": "4c1f0111c361e3086e9bc442290d3e1621ffbf76a0803d701d3b81062b9f84da"
+  },
+  "hia/platform/generation_witness_linux_io_v26/qualify.py": {
+    "bytes": 4580,
+    "sha256": "3b7970d43a7c0aecf8fc255d414b5573d76def883503b2de78c4687912c893ef"
+  },
+  "hia/platform/generation_witness_linux_io_v26/readback.py": {
+    "bytes": 6755,
+    "sha256": "4f478cee0970f7feff88577fc4dfabef60c9e17df180873ebd7294fe7e53ab7f"
+  },
+  "hia/platform/generation_witness_linux_io_v26/unix_linux_x64.S": {
+    "bytes": 10209,
+    "sha256": "85e9dc0e697eb4a060b98333f6e625765170611469c583b628112fa83be37bdb"
+  },
+  "hia/platform/generation_witness_linux_io_v26/worker.py": {
+    "bytes": 12949,
+    "sha256": "d916a5816ff3fa3e8f70bb0ceefc704133d39548da4f34f98c9710de4c38e85d"
+  },
+  "hia/platform/generation_witness_physical_result_v23/api.h": {
+    "bytes": 2467,
+    "sha256": "5c7e6b157613e337f1d4aa16b361de81e7297d49de7823d861765322360cf41b"
+  },
+  "hia/platform/model_state_owner/authoring/structured_ssa.py": {
+    "bytes": 12447,
+    "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+  },
+  "hia/toolchain.lock.json": {
+    "bytes": 221,
+    "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+  },
+  "hia/tools/toolchain.py": {
+    "bytes": 14370,
+    "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+  },
+  "scripts/ci/project_boundary.py": {
+    "bytes": 12796,
+    "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+  },
+  "scripts/ci/run_generation_witness_linux_io_v26.py": {
+    "bytes": 777,
+    "sha256": "5a9120687ab55da08e729f24dcc9d760fbd2ee46dc8278b2b2a33c6b224a9ca2"
+  },
+  "scripts/project-preflight.sh": {
+    "bytes": 242,
+    "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+  }
+}

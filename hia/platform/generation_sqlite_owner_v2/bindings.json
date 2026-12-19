@@ -1,0 +1,19 @@
+{
+  "schema": "trnm.hia.generation-owner-bindings.v2",
+  "bindings": [
+    {
+      "source": "src/service_settlement/generation_replay_dispatch_v2.hepta",
+      "entry": "f0",
+      "delegate": "platform/generation_sqlite_owner_v2/dispatch_binding.hepta",
+      "function": "gpo_dispatch",
+      "body_sha256": "b3210337aa24161cadb9277dd8541e20a7213276bdf530dbcba0d5153c60871a"
+    },
+    {
+      "source": "src/service_settlement/generation_journal_append_v2.hepta",
+      "entry": "f0",
+      "delegate": "platform/generation_sqlite_owner_v2/append_binding.hepta",
+      "function": "gpo_canonical_append",
+      "body_sha256": "f0fbcb63dc89078d046cfc761d5f735ba758e736175d043fcfe8951d6f55ce27"
+    }
+  ]
+}

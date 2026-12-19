@@ -1,0 +1,572 @@
+{
+  "actual_set_pause": [
+    {
+      "action": "CONTINUE",
+      "arguments": [
+        36,
+        1969843,
+        0,
+        0,
+        0,
+        0
+      ],
+      "blocked_worker": {
+        "address": 137201956458472,
+        "expected": 5,
+        "operation": 137,
+        "stat_raw_hex": "3139363938343520285468726561642d312028696e766f6b2920532031393639313835203139363931373120313936393137312030202d31203431393433363820352030203020302030203020302030203230203020313820302033393037343738383420313332313032393633322035333330203138343436373434303733373039353531363135203433333335363820383032343036352031343037323331373532393138373220302030203020302031363738313331322038313934203120302030202d3120323920302030203020302030203131303338313336203131363732343536203435383433363630382031343037323331373532393932363920313430373233313735323939373033203134303732333137353239393730332031343037323331373533303130393220300a",
+        "state": "S",
+        "syscall_raw": "202 0x7cc8d1e08fe8 0x89 0x5 0x0 0x0 0xffffffff 0x7cc8d15516b8 0x7cc8d3934c0d\n",
+        "tid": 1969845
+      },
+      "errno": 0,
+      "initializer_tid": 1969860,
+      "request_hex": "f9d73412e4297726c40e1e00000000009d0000003e0000c0be0ddbd1c87c00002400000000000000b30e1e00000000000000000000000000000000000000000000000000000000000000000000000000",
+      "response_hex": "f9d73412e429772600000000000000000000000001000000",
+      "syscall": 157
+    }
+  ],
+  "after_fds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "backend": "original",
+  "before_fds": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "business_outcomes_supplied_by_host": false,
+  "external_operation_timeout_seconds": 20,
+  "fork": null,
+  "initial_filter_hex": "2000000000000000150000059d00000020000000100000001500000324000000200000001800000015000001b30e1e00060000000000c07f060000000000ff7f",
+  "kernel_success_injected": false,
+  "mapping": null,
+  "owned_result_lifetimes_checked": false,
+  "phases": [
+    {
+      "name": "contended",
+      "rows": [
+        {
+          "fault_hex": "200000000000000015000001b2010000060000000d000500060000000000ff7f",
+          "index": 0,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 13,
+            "failed": 1,
+            "ordinal": 15,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 6,
+            "wait_return": -4096
+          },
+          "raw": "contended-00.raw",
+          "tid": 1969845
+        },
+        {
+          "fault_hex": null,
+          "index": 1,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 2,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-01.raw",
+          "tid": 1969846
+        },
+        {
+          "fault_hex": null,
+          "index": 2,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 3,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-02.raw",
+          "tid": 1969847
+        },
+        {
+          "fault_hex": null,
+          "index": 3,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 11,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-03.raw",
+          "tid": 1969848
+        },
+        {
+          "fault_hex": null,
+          "index": 4,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 12,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-04.raw",
+          "tid": 1969849
+        },
+        {
+          "fault_hex": null,
+          "index": 5,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 16,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-05.raw",
+          "tid": 1969850
+        },
+        {
+          "fault_hex": null,
+          "index": 6,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 13,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-06.raw",
+          "tid": 1969851
+        },
+        {
+          "fault_hex": null,
+          "index": 7,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 10,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-07.raw",
+          "tid": 1969852
+        },
+        {
+          "fault_hex": null,
+          "index": 8,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 4,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-08.raw",
+          "tid": 1969853
+        },
+        {
+          "fault_hex": null,
+          "index": 9,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 6,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-09.raw",
+          "tid": 1969854
+        },
+        {
+          "fault_hex": null,
+          "index": 10,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 7,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-10.raw",
+          "tid": 1969855
+        },
+        {
+          "fault_hex": null,
+          "index": 11,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 5,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-11.raw",
+          "tid": 1969856
+        },
+        {
+          "fault_hex": null,
+          "index": 12,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 14,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-12.raw",
+          "tid": 1969857
+        },
+        {
+          "fault_hex": null,
+          "index": 13,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 8,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-13.raw",
+          "tid": 1969858
+        },
+        {
+          "fault_hex": null,
+          "index": 14,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 9,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-14.raw",
+          "tid": 1969859
+        },
+        {
+          "fault_hex": null,
+          "index": 15,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 1,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "contended-15.raw",
+          "tid": 1969860
+        }
+      ]
+    },
+    {
+      "name": "fresh-unfiltered-callers",
+      "rows": [
+        {
+          "fault_hex": null,
+          "index": 0,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 20,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "fresh-unfiltered-callers-00.raw",
+          "tid": 1969861
+        },
+        {
+          "fault_hex": null,
+          "index": 1,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 21,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "fresh-unfiltered-callers-01.raw",
+          "tid": 1969862
+        },
+        {
+          "fault_hex": null,
+          "index": 2,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 23,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "fresh-unfiltered-callers-02.raw",
+          "tid": 1969863
+        },
+        {
+          "fault_hex": null,
+          "index": 3,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 22,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "fresh-unfiltered-callers-03.raw",
+          "tid": 1969864
+        },
+        {
+          "fault_hex": null,
+          "index": 4,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 19,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "fresh-unfiltered-callers-04.raw",
+          "tid": 1969865
+        },
+        {
+          "fault_hex": null,
+          "index": 5,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 24,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "fresh-unfiltered-callers-05.raw",
+          "tid": 1969866
+        },
+        {
+          "fault_hex": null,
+          "index": 6,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 18,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "fresh-unfiltered-callers-06.raw",
+          "tid": 1969867
+        },
+        {
+          "fault_hex": null,
+          "index": 7,
+          "lifetime": null,
+          "observation": {
+            "actual_once_waits": 0,
+            "cache": 1,
+            "cache_errno": 0,
+            "detail": 0,
+            "failed": 0,
+            "ordinal": 17,
+            "property": 1,
+            "reader_detail": 0,
+            "reader_kind": 0,
+            "set_attempts": 1,
+            "stage": 8,
+            "wait_return": -10
+          },
+          "raw": "fresh-unfiltered-callers-07.raw",
+          "tid": 1969868
+        }
+      ]
+    }
+  ],
+  "pid": 1969843,
+  "scenario": "thread-pidfd-fault",
+  "status": "PASS"
+}

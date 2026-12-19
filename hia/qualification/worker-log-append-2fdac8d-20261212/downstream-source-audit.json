@@ -1,0 +1,75 @@
+{
+  "calls": [
+    {
+      "line": 242,
+      "path": "scripts/ci/worker_live_attempt_diagnostic.py",
+      "source": "prepare(root, head)"
+    },
+    {
+      "line": 118,
+      "path": "scripts/ci/worker_live_flush_shadow_diagnostic.py",
+      "source": "prepared(root, False, old_original, head)"
+    },
+    {
+      "line": 125,
+      "path": "scripts/ci/worker_live_flush_shadow_diagnostic.py",
+      "source": "prepared(root, True, old_original, head)"
+    },
+    {
+      "line": 121,
+      "path": "scripts/ci/worker_owner_live_diagnostic.py",
+      "source": "overlay(root, head)"
+    },
+    {
+      "line": 188,
+      "path": "scripts/ci/worker_owner_native_lockstep.py",
+      "source": "prior.overlay(root, head)"
+    }
+  ],
+  "definitions": [
+    {
+      "args": [
+        "root",
+        "head"
+      ],
+      "line": 74,
+      "name": "prepare",
+      "path": "scripts/ci/worker_live_attempt_diagnostic.py"
+    },
+    {
+      "args": [
+        "root",
+        "is_candidate",
+        "original",
+        "head"
+      ],
+      "line": 75,
+      "name": "prepared",
+      "path": "scripts/ci/worker_live_flush_shadow_diagnostic.py"
+    },
+    {
+      "args": [
+        "directory",
+        "head"
+      ],
+      "line": 33,
+      "name": "overlay",
+      "path": "scripts/ci/worker_owner_live_diagnostic.py"
+    }
+  ],
+  "head": "8fb3d5061bf340658e500b7bdf239e3948d4255e",
+  "imports": [
+    {
+      "line": 10,
+      "path": "scripts/ci/worker_live_attempt_diagnostic.py",
+      "source": "import worker_owner_live_diagnostic as prior"
+    },
+    {
+      "line": 11,
+      "path": "scripts/ci/worker_owner_native_lockstep.py",
+      "source": "import worker_owner_live_diagnostic as prior"
+    }
+  ],
+  "read_only": true,
+  "tracked_python_paths_inspected": 3624
+}

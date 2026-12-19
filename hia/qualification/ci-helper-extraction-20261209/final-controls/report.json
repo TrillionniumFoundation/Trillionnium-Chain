@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "scripts.ci.test_hia_workflow_bootstrap"
+  ],
+  "base_commit": "8ae74a6ba03376abc89160db74d7d7eddefe2e21",
+  "cwd": "/workspace/scratch/38614996936d/chain-work",
+  "exit_code": 0,
+  "github_hosted_execution": false,
+  "schema": "trnm.hia-exact-ci-extraction-controls.v1",
+  "scope": "Exact applied workflow/test/helper bytes; all23 mandatory bootstrap and orchestration refusal controls. Native business code, full workflow runtime and hosted execution are outside this run.",
+  "seconds": 74.11240238300161,
+  "source_after": {
+    "bytes": 70044,
+    "sha256": "8f4edeca5ab8c20e3d2966bc82a9a7d46a5f926d48098350c65e27cf146d4afa"
+  },
+  "source_before": {
+    "bytes": 70044,
+    "sha256": "8f4edeca5ab8c20e3d2966bc82a9a7d46a5f926d48098350c65e27cf146d4afa"
+  },
+  "source_unchanged": true,
+  "status": "PASS",
+  "stderr": {
+    "bytes": 4406,
+    "sha256": "a188cbffe7dcb46e148a740662bb2f526f53a678f525427a68930f3a8d7c5262"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "timeout_seconds": 300,
+  "unittest_seconds": 73.726,
+  "unittest_tests": 23,
+  "watched_sources": 456,
+  "whole_ci": false
+}

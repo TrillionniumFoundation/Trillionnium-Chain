@@ -1,0 +1,9 @@
+test_actual_fairness_eintr_and_error_order (hia.tests.test_worker_pipe_drain.WorkerPipeDrainTests.test_actual_fairness_eintr_and_error_order) ... ok
+test_complete_original_real_pipe_bytes_and_exact_shared_limit (hia.tests.test_worker_pipe_drain.WorkerPipeDrainTests.test_complete_original_real_pipe_bytes_and_exact_shared_limit) ... ok
+test_complete_readback_rejects_omission_and_coincidentally_wrong_bytes (hia.tests.test_worker_pipe_drain.WorkerPipeDrainTests.test_complete_readback_rejects_omission_and_coincidentally_wrong_bytes) ... ok
+test_native_c_abi_owned_release_protocol_and_emitter (hia.tests.test_worker_pipe_drain.WorkerPipeDrainTests.test_native_c_abi_owned_release_protocol_and_emitter) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 10.912s
+
+OK

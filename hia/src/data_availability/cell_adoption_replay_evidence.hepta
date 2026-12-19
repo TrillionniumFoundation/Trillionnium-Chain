@@ -1,0 +1,151 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_adoption_replay_evidence_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  min:usize = const() {"value":8}
+  max:usize = const() {"value":2120}
+  a:bool = compare.le(min,n)
+  b:bool = compare.le(n,max)
+  extent:bool = bool.and(a,b)
+  branch extent shape(input,n) bad()
+block shape(f:readbuf,total:usize)
+  iz:usize = const() {"value":0}
+  io:usize = const() {"value":1}
+  it:usize = const() {"value":2}
+  ih:usize = const() {"value":3}
+  i4:usize = const() {"value":4}
+  i5:usize = const() {"value":5}
+  i6:usize = const() {"value":6}
+  i7:usize = const() {"value":7}
+  v0:u8 = buffer.load(f,iz)
+  v1:u8 = buffer.load(f,io)
+  v2:u8 = buffer.load(f,it)
+  v3:u8 = buffer.load(f,ih)
+  v4:u8 = buffer.load(f,i4)
+  v5:u8 = buffer.load(f,i5)
+  v6:u8 = buffer.load(f,i6)
+  v7:u8 = buffer.load(f,i7)
+  magic_r:u8 = const() {"value":82}
+  magic_a:u8 = const() {"value":65}
+  e:u8 = const() {"value":69}
+  one:u8 = const() {"value":49}
+  zero:u8 = const() {"value":0}
+  a0:bool = compare.eq(v0,magic_r)
+  a1:bool = compare.eq(v1,magic_a)
+  a2:bool = compare.eq(v2,e)
+  a3:bool = compare.eq(v3,one)
+  a7:bool = compare.eq(v7,zero)
+  ab:bool = bool.and(a0,a1)
+  cd:bool = bool.and(a2,a3)
+  ef:bool = bool.and(ab,cd)
+  tag:bool = bool.and(ef,a7)
+  lo:u64 = int.cast(v4) {"mode":"wrap"}
+  hi:u64 = int.cast(v5) {"mode":"wrap"}
+  byte:u64 = const() {"value":256}
+  high:u64 = int.mul.wrap(hi,byte)
+  len:u64 = int.add.wrap(lo,high)
+  count:u64 = int.cast(v6) {"mode":"wrap"}
+  limit:u64 = const() {"value":16}
+  end_limit:u64 = const() {"value":1088}
+  allowed_count:bool = compare.le(count,limit)
+  allowed_length:bool = compare.le(len,end_limit)
+  caps:bool = bool.and(allowed_count,allowed_length)
+  word:u64 = const() {"value":64}
+  held:u64 = int.mul.wrap(count,word)
+  base:u64 = const() {"value":8}
+  start:u64 = int.add.wrap(base,len)
+  end:u64 = int.add.wrap(start,held)
+  actual:u64 = int.cast(total) {"mode":"wrap"}
+  same:bool = compare.eq(end,actual)
+  acceptable:bool = bool.and(tag,caps)
+  physical:bool = bool.and(acceptable,same)
+  branch physical count_check(f,len,start,end) bad()
+block count_check(g:readbuf,encoded_len:u64,from:u64,to:u64)
+  unit:u64 = const() {"value":64}
+  cap:u64 = const() {"value":1024}
+  z:u64 = const() {"value":0}
+  min_ok:bool = compare.le(unit,encoded_len)
+  max_ok:bool = compare.le(encoded_len,cap)
+  rem:u64 = int.rem.checked(encoded_len,unit)
+  multiple:bool = compare.eq(rem,z)
+  bounds:bool = bool.and(min_ok,max_ok)
+  good:bool = bool.and(bounds,multiple)
+  next:u64 = int.add.wrap(from,unit)
+  branch good sort_loop(g,from,next,to,from) count_failure()
+block sort_loop(s:readbuf,prior:u64,current:u64,end_:u64,beg:u64)
+  more:bool = compare.lt(current,end_)
+  branch more sort_pair(s,prior,current,end_,beg) start_scan(s,beg,end_)
+block sort_pair(q:readbuf,p:u64,curr:u64,finish:u64,first:u64)
+  cmp:u32 = call(q,p,curr) {"function":"cae_compare"}
+  lt:u32 = const() {"value":0}
+  ordered:bool = compare.eq(cmp,lt)
+  w:u64 = const() {"value":64}
+  after:u64 = int.add.wrap(curr,w)
+  branch ordered sort_loop(q,curr,after,finish,first) bad()
+block start_scan(st:readbuf,begin:u64,final:u64)
+  offset:u64 = const() {"value":8}
+  jump scan(st,offset,begin,begin,final)
+block scan(r:readbuf,t:u64,h:u64,evid_end:u64,held_end:u64)
+  done:bool = compare.eq(t,evid_end)
+  branch done ok() present(r,t,h,evid_end,held_end)
+block present(v:readbuf,wanted:u64,pos:u64,limit_e:u64,limit_h:u64)
+  remaining:bool = compare.lt(pos,limit_h)
+  branch remaining compare_member(v,wanted,pos,limit_e,limit_h) membership_failure()
+block compare_member(d:readbuf,key:u64,held_at:u64,stop_e:u64,stop_h:u64)
+  order:u32 = call(d,held_at,key) {"function":"cae_compare"}
+  greater:u32 = const() {"value":2}
+  less:u32 = const() {"value":0}
+  absent:bool = compare.eq(order,greater)
+  lt_:bool = compare.eq(order,less)
+  step:u64 = const() {"value":64}
+  advance:u64 = int.add.wrap(held_at,step)
+  next_key:u64 = int.add.wrap(key,step)
+  branch absent membership_failure() select_progress(d,key,next_key,advance,stop_e,stop_h,lt_)
+block select_progress(k:readbuf,old:u64,new:u64,next_h:u64,end_e:u64,end_h:u64,skip:bool)
+  branch skip present(k,old,next_h,end_e,end_h) scan(k,new,next_h,end_e,end_h)
+block ok()
+  ok_code:u32 = const() {"value":0}
+  ret(ok_code)
+block count_failure()
+  count_code:u32 = const() {"value":10}
+  ret(count_code)
+block membership_failure()
+  membership_code:u32 = const() {"value":11}
+  ret(membership_code)
+block bad()
+  bad_code:u32 = const() {"value":256}
+  ret(bad_code)
+end
+
+fn cae_compare(source:readbuf,first:u64,second:u64) -> (u32) effects(read,trap) entry(entry)
+block entry(source:readbuf,first:u64,second:u64)
+  init:u64 = const() {"value":0}
+  jump read_pair(source,first,second,init)
+block read_pair(b:readbuf,l:u64,r:u64,i:u64)
+  lx:u64 = int.add.wrap(l,i)
+  rx:u64 = int.add.wrap(r,i)
+  la:usize = int.cast(lx) {"mode":"wrap"}
+  ra:usize = int.cast(rx) {"mode":"wrap"}
+  left:u8 = buffer.load(b,la)
+  right:u8 = buffer.load(b,ra)
+  same:bool = compare.eq(left,right)
+  branch same step(b,l,r,i) unequal(left,right)
+block step(c:readbuf,cp:u64,cq:u64,ci:u64)
+  increment:u64 = const() {"value":1}
+  bound:u64 = const() {"value":64}
+  next:u64 = int.add.wrap(ci,increment)
+  more:bool = compare.lt(next,bound)
+  branch more read_pair(c,cp,cq,next) equal()
+block unequal(ul:u8,ur:u8)
+  less:bool = compare.lt(ul,ur)
+  branch less is_less() is_greater()
+block is_less()
+  less_code:u32 = const() {"value":0}
+  ret(less_code)
+block equal()
+  equal_code:u32 = const() {"value":1}
+  ret(equal_code)
+block is_greater()
+  more_code:u32 = const() {"value":2}
+  ret(more_code)
+end

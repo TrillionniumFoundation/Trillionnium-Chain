@@ -1,0 +1,98 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_snapshot_admitted_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  capacity:usize = buffer.len(s)
+  required:usize = const() {"value":1048576}
+  fits:bool = compare.eq(capacity,required)
+  wcap:usize = buffer.len(w)
+  wneed:usize = const() {"value":1328}
+  wfits:bool = compare.ge(wcap,wneed)
+  all:bool = bool.and(fits,wfits)
+  branch all start(r,s,w) bad()
+block start(sr:readbuf,ss:mutbuf,sw:mutbuf)
+  zero:u64 = const() {"value":0}
+  phase:u64 = call(ss,zero) {"function":"cp_get"}
+  fresh:bool = compare.eq(phase,zero)
+  branch fresh init(sr,ss) response(sr,ss,sw,phase)
+block init(ir:readbuf,is:mutbuf)
+  n:usize = buffer.len(ir)
+  min:usize = const() {"value":33}
+  max:usize = const() {"value":544}
+  enough:bool = compare.ge(n,min)
+  bounded:bool = compare.le(n,max)
+  shape:bool = bool.and(enough,bounded)
+  branch shape open(ir,is,n) bad()
+block open(or0:readbuf,os:mutbuf,on:usize)
+  zero_open:u64 = const() {"value":0}
+  pin:u64 = const() {"value":64}
+  pin_n:u64 = const() {"value":32}
+  _pin:u64 = call(or0,zero_open,os,pin,pin_n) {"function":"cp_copy"}
+  n64:u64 = int.cast(on) {"mode":"wrap"}
+  path_n:u64 = int.sub.wrap(n64,pin_n)
+  flags:u64 = const() {"value":16777217}
+  flags_at:u64 = const() {"value":256}
+  len_at:u64 = const() {"value":264}
+  path_at:u64 = const() {"value":272}
+  _flags:u64 = call(os,flags_at,flags) {"function":"cp_put"}
+  _len:u64 = call(os,len_at,path_n) {"function":"cp_put"}
+  _path:u64 = call(or0,pin_n,os,path_at,path_n) {"function":"cp_copy"}
+  oh:u64 = const() {"value":16}
+  req_n:u64 = int.add.wrap(oh,path_n)
+  next:u64 = const() {"value":1}
+  op:u64 = const() {"value":2}
+  result:u32 = call(os,next,op,req_n) {"function":"gso_issue"}
+  ret(result)
+block response(rr:readbuf,rs:mutbuf,rw:mutbuf,rp:u64)
+  available:usize = buffer.len(rr)
+  header:usize = const() {"value":24}
+  present:bool = compare.ge(available,header)
+  branch present route(rr,rs,rw,rp,available) bad()
+block route(br:readbuf,bs:mutbuf,bw:mutbuf,bp:u64,bn:usize)
+  payload_phase:u64 = const() {"value":17}
+  needs_hash:bool = compare.eq(bp,payload_phase)
+  branch needs_hash check(br,bs,bw,bn) dispatch(br,bs,bp,bn)
+block check(cr:readbuf,cs:mutbuf,cw:mutbuf,cn:usize)
+  checked:u32 = call(cr,cs,cw,cn) {"function":"gsa_payload"}
+  ret(checked)
+block dispatch(dr:readbuf,ds:mutbuf,dp:u64,dn:usize)
+  response_code:u32 = call(dr,ds,dp,dn) {"function":"gss_response"}
+  ret(response_code)
+block bad()
+  reject:u32 = const() {"value":100}
+  ret(reject)
+end
+fn gsa_payload(r:readbuf,s:mutbuf,w:mutbuf,n:usize) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf,n:usize)
+  kind:u64 = const() {"value":4}
+  lower:u64 = const() {"value":1}
+  upper:u64 = const() {"value":16384}
+  valid:bool = call(r,n,kind,lower,upper) {"function":"gso_value"}
+  branch valid allocate(r,s,w,n) bad()
+block allocate(ar:readbuf,as0:mutbuf,aw:mutbuf,an:usize)
+  header:usize = const() {"value":24}
+  exact:usize = int.sub.wrap(an,header)
+  owner:buffer,ok:bool = buffer.try_new(exact)
+  branch ok project(ar,as0,aw,an,owner,header,exact) exhausted(owner)
+block project(pr:readbuf,ps:mutbuf,pw:mutbuf,pn:usize,po:buffer,ph:usize,px:usize)
+  zero:usize = const() {"value":0}
+  target:mutbuf = borrow.mut(po)
+  _ = buffer.copy_range(target,pr,zero,ph,px)
+  _ = loan.end(target)
+  candidate:readbuf = borrow.read(po)
+  decoded:u32,_s1:u64,_s2:u64 = call(candidate) {"function":"gev2_validate"}
+  _ = loan.end(candidate)
+  _ = owner.drop(po)
+  yes:u32 = const() {"value":0}
+  canonical:bool = compare.eq(decoded,yes)
+  branch canonical bind(pr,ps,pw,pn) bad()
+block bind(br:readbuf,bs:mutbuf,bw:mutbuf,bn:usize)
+  status:u32 = call(br,bs,bw,bn) {"function":"gsc_payload"}
+  ret(status)
+block exhausted(eo:buffer)
+  _ = owner.drop(eo)
+  full:u32 = const() {"value":102}
+  ret(full)
+block bad()
+  no:u32 = const() {"value":100}
+  ret(no)
+end

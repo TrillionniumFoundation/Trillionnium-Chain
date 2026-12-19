@@ -1,0 +1,176 @@
+{
+  "expected": {
+    "assumptions": [
+      "independent domain Bernoulli states with p=19/20",
+      "perfect reads from online domains",
+      "static placement and any four of six valid shards suffice",
+      "fixed missing set before unbiased distinct sampling",
+      "one observation instant, no lifetime or repair guarantee"
+    ],
+    "domain_dynamic_program_vs_enumeration_checks": 4,
+    "hundred_stripes_disjoint_domains": {
+      "decimal": 0.7999281599962311,
+      "denominator": 414951556888099295851240786369116115101244623224243689999565732969065281141290814639970704894710379428819788661130078918239515107541177530788687483411396368706118180340150952368537600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      "numerator": 331931435389068707629844671580111083774487880338443051803863966702476899656358049480689857525757015547541053472269100392578044498458889049448908575155712686236680692705265058270304049859215583801935013886687645083261160724270112644102320277729142387278605552969932408957792746253932067030836675013632879659562231572556328901223521523194562617661541502733565872377484869614092602201949878606585281021791960636067198611608505609204057918946167188791265485228748722768597202622980416935966325605676012655697284727014740955635931681660607580084347083249266413168104816671386943340779014807910868178418349345659218778552534396564008903798869830260913571351936868961600852984938761632001
+    },
+    "placements": [
+      {
+        "complete_4_of_6": {
+          "decimal": 0.99777015625,
+          "denominator": 6400000,
+          "numerator": 6385729
+        },
+        "shards_per_domain": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "complete_4_of_6": {
+          "decimal": 0.99275,
+          "denominator": 4000,
+          "numerator": 3971
+        },
+        "shards_per_domain": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "complete_4_of_6": {
+          "decimal": 0.9025,
+          "denominator": 400,
+          "numerator": 361
+        },
+        "shards_per_domain": [
+          3,
+          3
+        ]
+      },
+      {
+        "complete_4_of_6": {
+          "decimal": 0.95,
+          "denominator": 20,
+          "numerator": 19
+        },
+        "shards_per_domain": [
+          6
+        ]
+      }
+    ],
+    "qualification": {
+      "independence_measured": false,
+      "long_term_availability": false,
+      "model_quality": false,
+      "network_executed": false,
+      "production_activation": false
+    },
+    "sampling": [
+      {
+        "chunks": 4096,
+        "confidence": {
+          "decimal": 0.99,
+          "denominator": 100,
+          "numerator": 99
+        },
+        "minimum_distinct_samples": 4056,
+        "withheld": 1
+      },
+      {
+        "chunks": 4096,
+        "confidence": {
+          "decimal": 0.999,
+          "denominator": 1000,
+          "numerator": 999
+        },
+        "minimum_distinct_samples": 4092,
+        "withheld": 1
+      },
+      {
+        "chunks": 4096,
+        "confidence": {
+          "decimal": 0.99,
+          "denominator": 100,
+          "numerator": 99
+        },
+        "minimum_distinct_samples": 2800,
+        "withheld": 4
+      },
+      {
+        "chunks": 4096,
+        "confidence": {
+          "decimal": 0.999,
+          "denominator": 1000,
+          "numerator": 999
+        },
+        "minimum_distinct_samples": 3367,
+        "withheld": 4
+      },
+      {
+        "chunks": 4096,
+        "confidence": {
+          "decimal": 0.99,
+          "denominator": 100,
+          "numerator": 99
+        },
+        "minimum_distinct_samples": 434,
+        "withheld": 41
+      },
+      {
+        "chunks": 4096,
+        "confidence": {
+          "decimal": 0.999,
+          "denominator": 1000,
+          "numerator": 999
+        },
+        "minimum_distinct_samples": 632,
+        "withheld": 41
+      },
+      {
+        "chunks": 4096,
+        "confidence": {
+          "decimal": 0.99,
+          "denominator": 100,
+          "numerator": 99
+        },
+        "minimum_distinct_samples": 44,
+        "withheld": 410
+      },
+      {
+        "chunks": 4096,
+        "confidence": {
+          "decimal": 0.999,
+          "denominator": 1000,
+          "numerator": 999
+        },
+        "minimum_distinct_samples": 65,
+        "withheld": 410
+      }
+    ],
+    "sampling_exact_checks": 284,
+    "schema": "trnm-cell-availability-conditional-reference-v1",
+    "two_stripe_disjoint_domains": {
+      "decimal": 0.9955452847031494,
+      "denominator": 40960000000000,
+      "numerator": 40777534861441
+    },
+    "two_stripe_shared_domains": {
+      "decimal": 0.99777015625,
+      "denominator": 6400000,
+      "numerator": 6385729
+    }
+  },
+  "expected_stable_sha256": "0ab3eb7f8f3888f7fdb9bc3543459accaa675f5e7fd0d4521d29504ffe3232eb",
+  "schema": "trnm.research.cell-availability-exact-expectations.v1",
+  "scope": "Conditional finite reference only. No network, independent domains, custody duration, model quality or production activation qualified.",
+  "source": {
+    "bytes": 6707,
+    "path": "scripts/pon_cell_availability_reference_v1.py",
+    "sha256": "5c3fb79ddad60da98f5c08bfc1d0587289ee0502c7d87753613886e0a6832575"
+  }
+}

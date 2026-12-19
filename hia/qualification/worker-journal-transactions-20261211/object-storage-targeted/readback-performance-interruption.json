@@ -1,0 +1,16 @@
+{
+  "archive_preserved": true,
+  "cmdline": [
+    "python3",
+    "-B",
+    "/home/qq/trnm-chain-c70609a5/journal-object-storage-patch-v1/seal_packet.py"
+  ],
+  "main_job": "1a265afae02-10ced-98c8",
+  "native_owner_executed": false,
+  "pid": 1464693,
+  "proc_stat_before": "1464693 (python3) R 1464692 1464693 1464693 0 -1 4194304 110564 2909 0 3 48172 262 0 0 20 0 1 0 402810510 421580800 98145 18446744073709551615 4333568 8024065 140722732949136 0 0 0 0 16781312 2 0 0 0 17 5 0 0 0 0 0 11038136 11672456 582221824 140722732957179 140722732957266 140722732957266 140722732957671 0\n",
+  "reason": "Retained archive has 42495 hardlinks; random-access LZMA link resolution repeatedly decompresses the same bytes. Stop only this static archive readback and replace it with one-pass readback.",
+  "schema": "trnm.object-storage.archive-readback-interruption.v1",
+  "signal": "SIGINT",
+  "unix_time": 1797002844.3635232
+}

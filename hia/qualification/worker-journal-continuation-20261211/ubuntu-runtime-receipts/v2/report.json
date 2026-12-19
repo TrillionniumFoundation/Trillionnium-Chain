@@ -1,0 +1,112 @@
+{
+  "campaign_budget_seconds": 1200,
+  "compiler_bootstrap_reexecuted": false,
+  "current_host_glibc243_parity_claimed": false,
+  "elapsed_seconds": 377.8938706549816,
+  "existing_pinned_compiler_used": true,
+  "failure": "RuntimeError('general-worker failed; exact streams retained')",
+  "head_after": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "head_before": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "hosted_ci_executed": false,
+  "qualification_status": "FAIL",
+  "runtime": {
+    "image": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+    "libc": "glibc 2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "uid": 1000
+  },
+  "schema": "trnm.current-general-worker.runtime-profile.v1",
+  "source_count": 4504,
+  "source_unchanged": true,
+  "stages": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.26465900987386703,
+      "exit_code": 0,
+      "name": "preflight",
+      "remaining_seconds": 1182.233856734354,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 157,
+        "sha256": "0a7cf0a1056a348b18b9695b4d9d6e8654656e209f928c181ccf639a07974a4f"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/ci/build_original_rust_component_policies.sh"
+      ],
+      "elapsed_seconds": 28.725242778658867,
+      "exit_code": 0,
+      "name": "original-policies",
+      "remaining_seconds": 1181.9685333403759,
+      "stderr": {
+        "bytes": 3266,
+        "sha256": "e91e47405ccbe4d8ed9de0461315638fe125e06b667ebd2acf9abfa34a1bde1d"
+      },
+      "stdout": {
+        "bytes": 97899,
+        "sha256": "7e56a936043c7db018750240b9e1560249de82b80d4a917d10752ce413eb2d43"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "hia/tools/qualify.py",
+        "--require-rust-oracle",
+        "--shard",
+        "general-worker",
+        "--output",
+        "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v2/qualification.json"
+      ],
+      "elapsed_seconds": 330.89331560535356,
+      "exit_code": 1,
+      "name": "general-worker",
+      "remaining_seconds": 1153.2400117660873,
+      "stderr": {
+        "bytes": 28442,
+        "sha256": "6473a0266453b5559deaa129e383ad2c8bb90d776ecca1eb90a00c378137d658"
+      },
+      "stdout": {
+        "bytes": 8552,
+        "sha256": "d635a8db537ecb1c57f7a8e90204efc5656fe1c27065585c8a6edc773c4299cf"
+      },
+      "timed_out": false
+    }
+  ],
+  "status": "FAIL",
+  "tests": {
+    "errors": [
+      [
+        "setUpClass (hia.tests.test_worker_journal_file.WorkerJournalFileTests)",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_file.py\", line 21, in setUpClass\n    cls.proof = qualify(cls.output)\n                ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_journal_file/qualify.py\", line 578, in qualify\n    check_environment(ROOT, os.environ)\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tools/ml_dsa_original.py\", line 55, in check_environment\n    raise ValueError(\"Unbound original compilation/runtime override: \" + key)\nValueError: Unbound original compilation/runtime override: RUSTC\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_read.WorkerJournalReadTests)",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_read.py\", line 26, in setUpClass\n    cls.proof = qualify(cls.directory)\n                ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_journal_read/qualify.py\", line 256, in qualify\n    check_environment(ROOT, os.environ)\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tools/ml_dsa_original.py\", line 55, in check_environment\n    raise ValueError(\"Unbound original compilation/runtime override: \" + key)\nValueError: Unbound original compilation/runtime override: RUSTC\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_pipe_drain.WorkerPipeDrainTests)",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_pipe_drain.py\", line 17, in setUpClass\n    cls.proof=qualify(cls.output)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_pipe_drain/qualify.py\", line 336, in qualify\n    binary, original = compile_original(out / \"original\",image.read_bytes())\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_pipe_drain/original.py\", line 100, in compile_original\n    guard=ml_dsa_original.check_environment(ROOT,os.environ)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tools/ml_dsa_original.py\", line 55, in check_environment\n    raise ValueError(\"Unbound original compilation/runtime override: \" + key)\nValueError: Unbound original compilation/runtime override: RUSTC\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests)",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_subreaper_shared.py\", line 16, in setUpClass\n    cls.proof=qualify(cls.output)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_subreaper_shared/qualify.py\", line 202, in qualify\n    original_out=out/'original';original_out.mkdir();artifacts,original=compile_original(original_out)\n                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_subreaper_shared/original.py\", line 45, in compile_original\n    directory=Path(directory);guard=ml_dsa_original.check_environment(ROOT,os.environ)\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tools/ml_dsa_original.py\", line 55, in check_environment\n    raise ValueError(\"Unbound original compilation/runtime override: \" + key)\nValueError: Unbound original compilation/runtime override: RUSTC\n"
+      ]
+    ],
+    "failures": [],
+    "run": 107,
+    "skipped": []
+  },
+  "whole_chain_native": false
+}

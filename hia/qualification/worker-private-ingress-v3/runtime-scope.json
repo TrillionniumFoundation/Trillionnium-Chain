@@ -1,0 +1,59 @@
+{
+  "actual_candidate": {
+    "clean_worktree": true,
+    "head": "b526c4a926495b57e513af9b50ad9e9ceef87f60",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v3/candidate-checkout",
+    "tree": "04eb5843cb20473651af421de6cccef1617cab54"
+  },
+  "actual_reference": {
+    "clean_worktree": true,
+    "head": "08b341421cbec84a97d08fef63ff46f592149793",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v3/reference-checkout",
+    "tree": "fae56486f10717e4317ace0757970295b48b6b94"
+  },
+  "all_actual_source_domains_unchanged": true,
+  "compressed_qualification": {
+    "bytes": 71940,
+    "sha256": "6735278b71e72416160b3b45297175bdc6d54a31c358486aa3dc703656ca5e89"
+  },
+  "earlier_failures_relabelled": false,
+  "evidence_commit_is_not_an_additional_runtime_candidate": true,
+  "fmt_and_strict_clippy": "PASS for both actual source roles",
+  "full_worker_accepted": true,
+  "native_globals": 75,
+  "native_objects": 30,
+  "production_activation": false,
+  "publication_receipt": {
+    "bytes": 1232,
+    "sha256": "0bc1537d80255d3eedacd59d1daceffa7c306634c7722b20854b2990282697b6"
+  },
+  "raw_qualification": {
+    "bytes": 915337,
+    "sha256": "9fe1fb4ff098c467172f5328fc56e126a611105293956b25617504ea90b80732"
+  },
+  "repository_markdown_gate": "OPEN: exact historical target materialization remains separate.",
+  "runtime_attributed_only_to_recorded_reference_candidate_pair": true,
+  "rust_packages_retired": 0,
+  "schema": "trnm.worker-composed-retained-runtime-evidence.v3",
+  "status": "PASS",
+  "suites": {
+    "candidate": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 418
+    },
+    "reference": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 390
+    }
+  },
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

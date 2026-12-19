@@ -1,0 +1,142 @@
+{
+  "comparison": {
+    "accepted_transitions": 8205,
+    "cases": 8309,
+    "current_checks": 18,
+    "full_history_renewals": 4096,
+    "full_history_unique": 4096,
+    "refused_transitions": 82,
+    "status": "PASS"
+  },
+  "evidence_directory": "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v2",
+  "fixture_counts": {
+    "accepted": 8205,
+    "accepts": 8287,
+    "actual_signatures": 8229,
+    "checks": 18,
+    "refused": 82,
+    "resets": 4,
+    "retained_content_renewals": 4096,
+    "rows": 8309,
+    "unique_history_accepts": 4096
+  },
+  "fixture_seconds": 362.39447500091046,
+  "full_original": {
+    "doctests": 2,
+    "report": {
+      "bytes": 184112,
+      "sha256": "b99a396b14568452cd46625c5774dd60b2242aff90752f85c31b0d1985d7df01"
+    },
+    "source_bound_reused": true,
+    "tests": 343
+  },
+  "image": {
+    "bytes": 1089976,
+    "sha256": "9a71ab9052492df11fa2d6b8355a6c2e7def1a8e43f8e57a85752900fb0d2e3c"
+  },
+  "independent_review_negative_v1": "/home/qq/trnm-hia-continuation-386149/pq-readback-mutants-v1/report.json",
+  "job_id": "1a25e0a5d3d-10ced-824",
+  "native_replay_seconds": 47.01322089973837,
+  "open_scope": {
+    "accept_bundle_ported": false,
+    "allocation_failure_equivalence_qualified": false,
+    "complete_release_authority": false,
+    "constant_time_qualified": false,
+    "durable_authority_ported": false,
+    "node_integration_complete": false,
+    "production_activation": false,
+    "recovery_ported": false,
+    "retirement_accepted": false,
+    "root_rotation_ported": false,
+    "whole_chain_native": false,
+    "whole_ci": false
+  },
+  "original_doctests": 0,
+  "original_seconds": 63.19205617485568,
+  "original_tests": 67,
+  "qualification_seconds": 451.5399264898151,
+  "readback_controls": {
+    "controls": 24,
+    "names": [
+      "missing-observer-executable",
+      "empty-original-stage-graph-library-rosters",
+      "failed-full-original-with-zero-tests",
+      "empty-emitter-roster",
+      "omitted-required-rlib",
+      "omitted-original-test-executable",
+      "forged-original-filtered-tests",
+      "forged-original-library-profile",
+      "omitted-original-observer-output",
+      "changed-emitter-output-bytes",
+      "changed-native-image-binding",
+      "changed-fixture-image-binding",
+      "changed-normal-image-binding",
+      "empty-normal-control-roster",
+      "incomplete-concurrent-owner-roster",
+      "missing-original-raw-stage-receipt",
+      "omitted-retained-inventory-entry",
+      "empty-native-stage-roster",
+      "duplicate-native-compiler-invocations",
+      "missing-native-symbol-stream",
+      "resealed-native-symbol-mismatch",
+      "changed-native-link-flags",
+      "missing-native-compiler-stdout",
+      "missing-initial-compiler-stream"
+    ],
+    "status": "PASS"
+  },
+  "readback_original_unchanged": true,
+  "report": {
+    "bytes": 429248,
+    "sha256": "5911c715794beca01bdec2e5bfe8fc6bec31cff73e3ec8d5682b0f50d86adc8e"
+  },
+  "retained_file_bytes": 1416223608,
+  "retained_files": 1839,
+  "retained_native_build": {
+    "compiler_invocations": 27,
+    "exports": 94,
+    "host_machine_emitter_used": false,
+    "layers": 3,
+    "recorded_stages": 29,
+    "status": "PASS",
+    "units": 8
+  },
+  "retained_native_controls": {
+    "concurrent_authorities": 32,
+    "emitter_controls": 10,
+    "normal_controls": 11,
+    "status": "PASS"
+  },
+  "retained_original_execution": {
+    "fresh_observer_cases": 8309,
+    "original_crypto_doctests": 2,
+    "original_crypto_tests": 343,
+    "original_release_doctests": 0,
+    "original_release_tests": 67,
+    "release_executables": 1,
+    "release_stages": 13,
+    "retained_libraries": 69,
+    "status": "PASS"
+  },
+  "schema": "trnm.pq-release-transition-published-observation.v1",
+  "source_after": {
+    "bytes": 46778,
+    "sha256": "7efc7d8eedd11d8bae6f05743803e35c11256009608a607be906aa1a623ee6f4"
+  },
+  "source_before": {
+    "bytes": 46778,
+    "sha256": "7efc7d8eedd11d8bae6f05743803e35c11256009608a607be906aa1a623ee6f4"
+  },
+  "source_inputs": 273,
+  "source_integrity_controls": {
+    "controls": 20,
+    "status": "PASS"
+  },
+  "status": "PASS",
+  "transfer_record": {
+    "bytes": 7501,
+    "sha256": "3fff0c6fad18d12dd0a362b5e3ad7a52b14b8887f8f257f9b82b0ea9ac8cdeda"
+  },
+  "wrapper_seconds": 463.84,
+  "wrapper_tests": 4
+}

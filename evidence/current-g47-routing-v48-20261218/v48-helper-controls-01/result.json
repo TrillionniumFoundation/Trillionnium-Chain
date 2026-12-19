@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_hia_current_profile_common_v48.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/f59f538fc358/Trillionnium-Chain",
+  "native_execution_qualified": false,
+  "returncode": 0,
+  "source_files": 5,
+  "source_interval_unchanged": true,
+  "status": "PASS",
+  "stderr_bytes": 4249,
+  "stdout_bytes": 0,
+  "tests": 22
+}

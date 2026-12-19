@@ -1,0 +1,10 @@
+{
+  global:
+    trnm_worker_journal_typed_read_ack_v1;
+    trnm_worker_journal_typed_read_ingress_v1;
+    trnm_worker_journal_typed_read_record_v1;
+    trnm_worker_journal_typed_read_release_v1;
+    trnm_worker_journal_typed_read_snapshot_v1;
+    trnm_worker_journal_typed_read_view_v1;
+  local: *;
+};

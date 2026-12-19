@@ -1,0 +1,29 @@
+{
+  "id": "service-settlement/generation-sqlite-readback-owned-witness-v18",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "The current-image gate requires all seven unchanged V11 readback cases and fourteen explicit backend/case V14 counterparts, plus matching CAS retries before service stop and Current through the actual V17 owned Witness/PQ and V16 request owner. Native crypto stays in the same image; only clock, entropy and transport are physical callbacks. Actual reentrant destructor probes cover read, request, both getters and close. The unchanged full Rust guard and V11 oracle run in a separate genuine original source root. The original cold-reopen protocol refuses historical CAS retries; complete rejection/error parity remains a separate qualification. Full inherited/late-receipt, constructor/error-domain reclamation, new durable successor creation, original mutation/database creation retirement, current default Node activation and whole-chain retirement remain unqualified.",
+  "sources": [
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/frame.hepta",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/carrier_emitter.hepta"
+  ],
+  "tests": [
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/api.h",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/authoring/frame.dsl.py",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/authoring/generate_carrier.py",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/authoring/generate_frame.py",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/binding.py",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/build.py",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/carrier_linux_x64.S",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/component-fragment.json",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/emit_host.py",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/exports.json",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/exports.map",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/observation.py",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/predecessor-case-map.json",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/qualify.py",
+    "hia/platform/generation_sqlite_readback_owned_witness_v18/source-inputs.json",
+    "hia/tests/rust_generation_sqlite_readback_owned_witness_v18_reference.rs",
+    "hia/tests/test_settlement_generation_sqlite_readback_owned_witness_v18.py"
+  ]
+}

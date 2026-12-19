@@ -1,0 +1,18 @@
+{
+  "archive_output_outside_repository": true,
+  "base_helper": {
+    "bytes": 18378,
+    "path": "/home/qq/trnm-chain-c70609a5/source/hia/qualification/worker-journal-typed-records-20261211/package_third_batch_ubuntu_evidence.py",
+    "sha256": "82cbfa4da31d0935b7788c98998ba2bec25d2bc5b2cf709bb33930ee98695639"
+  },
+  "derived_helper": {
+    "bytes": 18378,
+    "path": "package_fourth_batch_v8_evidence.py",
+    "sha256": "7709f735ca76b6e8006c932ddfb700f6aeb3d4a9f9d58c5a700b8977d09e0537"
+  },
+  "no_original_evidence_modified": true,
+  "no_source_exclusion_added": true,
+  "only_behavioral_change": "Replace four exact V6 live-fixture paths with the corresponding four exact V8 paths. Expected mode, size, owner proof SHA256, actual retained roster key, inode and all metadata guards remain mandatory. No declared retained payload is omitted.",
+  "schema": "trnm.fourth-batch-v8-packaging-provenance.v1",
+  "source_staging_outside_repository": true
+}

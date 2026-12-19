@@ -1,0 +1,125 @@
+{
+  "schema": "trnm.pristine-detached-encoder-independent-readback.v1",
+  "job_id": "1a26a0593d3-10ced-e75a",
+  "terminal": {
+    "at_unix_ms": 1797075312428,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a26a0593d3-10ced-e75a",
+    "launch_nonce": "402afffc389eb35c32aa69074f3a263c",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 4544,
+        "stored": 4544
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_before": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 420,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 420,
+    "path": "/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/source-before.json",
+    "sha256": "19914c806de5f4e1896f4ae945428a591eb396c4d51e2774aae3e3e4cc2cbee8",
+    "size": 613078,
+    "version": "66306:74712181:613078:1797075106507777915:1797075106507777915"
+  },
+  "source_after": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 420,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 420,
+    "path": "/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/source-after.json",
+    "sha256": "19914c806de5f4e1896f4ae945428a591eb396c4d51e2774aae3e3e4cc2cbee8",
+    "size": 613078,
+    "version": "66306:74738068:613078:1797075276066417860:1797075276066417860"
+  },
+  "files": [
+    {
+      "eof": true,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/receipt.json",
+      "sha256": "0c643ea3ab926ab2f3fa0822af33c0aebe78e2e2ebcdecfe4ca380bb05110bea",
+      "size": 3338,
+      "text": "{\n  \"actual_methods\": 21,\n  \"append_child_seconds\": 60,\n  \"budgets_changed\": false,\n  \"clean_after\": true,\n  \"commands\": [\n    {\n      \"argv\": [\n        \"python3\",\n        \"-B\",\n        \"scripts/ci/verify_ci_source.py\",\n        \"--kind\",\n        \"head\",\n        \"--expected-head\",\n        \"d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3\",\n        \"--output\",\n        \"/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/source-tree-before.json\"\n      ],\n      \"exit_code\": 0,\n      \"label\": \"source-tree-before\",\n      \"seconds\": 24.014351536985487,\n      \"stderr\": {\n        \"bytes\": 0,\n        \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n      },\n      \"stdout\": {\n        \"bytes\": 423,\n        \"sha256\": \"60a7061328f549993c0f381d7e96b09eab8474bf96dc5b93c875a2735e37761d\"\n      }\n    },\n    {\n      \"argv\": [\n        \"bash\",\n        \"scripts/project-preflight.sh\",\n        \"--audit\"\n      ],\n      \"exit_code\": 0,\n      \"label\": \"preflight\",\n      \"seconds\": 0.030655328184366226,\n      \"stderr\": {\n        \"bytes\": 0,\n        \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n      },\n      \"stdout\": {\n        \"bytes\": 133,\n        \"sha256\": \"0d1696def5ae78bf1355b7406fb83509591998c2bba4aff4535192b9671be0e7\"\n      }\n    },\n    {\n      \"argv\": [\n        \"python3\",\n        \"-B\",\n        \"-m\",\n        \"unittest\",\n        \"-v\",\n        \"hia.tests.test_worker_journal_ack_encode\",\n        \"hia.tests.test_worker_journal_log_encode\",\n        \"hia.tests.test_worker_journal_log_append\",\n        \"hia.tests.test_worker_journal_string_runs\"\n      ],\n      \"exit_code\": 0,\n      \"label\": \"unittest\",\n      \"seconds\": 168.41836261702701,\n      \"stderr\": {\n        \"bytes\": 4090,\n        \"sha256\": \"0bc65dfa84dbc366412c2b7a2daac4a3941ac88c04907833b7915fafbd4591b0\"\n      },\n      \"stdout\": {\n        \"bytes\": 0,\n        \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n      }\n    },\n    {\n      \"argv\": [\n        \"python3\",\n        \"-B\",\n        \"scripts/ci/verify_ci_source.py\",\n        \"--kind\",\n        \"head\",\n        \"--expected-head\",\n        \"d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3\",\n        \"--output\",\n        \"/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/source-tree-after.json\"\n      ],\n      \"exit_code\": 0,\n      \"label\": \"source-tree-after\",\n      \"seconds\": 36.20704346196726,\n      \"stderr\": {\n        \"bytes\": 0,\n        \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n      },\n      \"stdout\": {\n        \"bytes\": 423,\n        \"sha256\": \"60a7061328f549993c0f381d7e96b09eab8474bf96dc5b93c875a2735e37761d\"\n      }\n    }\n  ],\n  \"control_child_seconds\": 60,\n  \"detached\": true,\n  \"encoder_observer_seconds\": 240,\n  \"expected_methods\": 21,\n  \"failure\": null,\n  \"head\": \"d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3\",\n  \"outer_timeout_seconds\": 1200,\n  \"process_seconds\": 231.1405261941254,\n  \"production_activation\": false,\n  \"root\": \"/home/qq/work/trnm-hia-a73dad-20261212/chain-encoder-detached-d6-v1\",\n  \"schema\": \"trnm.pristine-detached-encoder-qualification.v1\",\n  \"selected_methods\": 21,\n  \"source_inputs\": 4877,\n  \"source_unchanged\": true,\n  \"status\": \"PASS\",\n  \"tree\": \"484f7e69194c8ab4167e61a3f38666b439ad4da4\",\n  \"unittest_seconds\": 168.162,\n  \"whole_worker_native\": false\n}\n",
+      "version": "66306:74738073:3338:1797075312343213505:1797075312343213505"
+    },
+    {
+      "eof": true,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/source-tree-before.json",
+      "sha256": "60a7061328f549993c0f381d7e96b09eab8474bf96dc5b93c875a2735e37761d",
+      "size": 423,
+      "text": "{\n  \"base\": null,\n  \"candidate\": \"d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3\",\n  \"kind\": \"head\",\n  \"prospective_merge\": null,\n  \"schema\": \"trnm-ci-source-v1\",\n  \"tested_commit\": \"d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3\",\n  \"tested_tree\": \"484f7e69194c8ab4167e61a3f38666b439ad4da4\",\n  \"tests_executed_by_identity_check\": false,\n  \"tracked_bytes\": 7737048892,\n  \"tracked_entries\": 47374,\n  \"tracked_worktree_verified\": true\n}\n",
+      "version": "66306:74712176:423:1797075106063755569:1797075106063755569"
+    },
+    {
+      "eof": true,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/source-tree-after.json",
+      "sha256": "60a7061328f549993c0f381d7e96b09eab8474bf96dc5b93c875a2735e37761d",
+      "size": 423,
+      "text": "{\n  \"base\": null,\n  \"candidate\": \"d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3\",\n  \"kind\": \"head\",\n  \"prospective_merge\": null,\n  \"schema\": \"trnm-ci-source-v1\",\n  \"tested_commit\": \"d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3\",\n  \"tested_tree\": \"484f7e69194c8ab4167e61a3f38666b439ad4da4\",\n  \"tests_executed_by_identity_check\": false,\n  \"tracked_bytes\": 7737048892,\n  \"tracked_entries\": 47374,\n  \"tracked_worktree_verified\": true\n}\n",
+      "version": "66306:74738071:423:1797075312266109639:1797075312266109639"
+    },
+    {
+      "eof": true,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/unittest.stderr",
+      "sha256": "0bc65dfa84dbc366412c2b7a2daac4a3941ac88c04907833b7915fafbd4591b0",
+      "size": 4090,
+      "text": "test_actual_native_decoder_to_serializer_composition (hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_actual_native_decoder_to_serializer_composition) ... ok\ntest_complete_provenance_and_independent_readback (hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_complete_provenance_and_independent_readback) ... ok\ntest_full_width_integers_strings_options_and_arena_orders (hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_full_width_integers_strings_options_and_arena_orders) ... ok\ntest_live_capacity_refusals_and_full_output_domain (hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_live_capacity_refusals_and_full_output_domain) ... ok\ntest_original_serialization_matches_actual_direct_and_selfhost (hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_original_serialization_matches_actual_direct_and_selfhost) ... ok\ntest_all_original_derived_types_match_actual_direct_and_selfhost (hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_all_original_derived_types_match_actual_direct_and_selfhost) ... ok\ntest_all_string_fields_and_physical_arena_orders (hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_all_string_fields_and_physical_arena_orders) ... ok\ntest_complete_provenance_and_independent_readback (hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_complete_provenance_and_independent_readback) ... ok\ntest_full_outputs_preserve_serialization_before_append_order (hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_full_outputs_preserve_serialization_before_append_order) ... ok\ntest_full_u128_u64_signed_i32_and_optional_nonce (hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_full_u128_u64_signed_i32_and_optional_nonce) ... ok\ntest_short_live_buffers_and_private_refusal_precedence (hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_short_live_buffers_and_private_refusal_precedence) ... ok\ntest_actual_c11_cpp17_clients_at_both_optimization_levels (hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_actual_c11_cpp17_clients_at_both_optimization_levels) ... ok\ntest_complete_filesystem_errors_and_lock_ownership (hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_complete_filesystem_errors_and_lock_ownership) ... ok\ntest_complete_original_event_progress_and_persistent_recovery (hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_complete_original_event_progress_and_persistent_recovery) ... ok\ntest_private_admission_precedes_all_filesystem_effects (hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_private_admission_precedes_all_filesystem_effects) ... ok\ntest_real_full_capacity_and_serialize_before_append_order (hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_real_full_capacity_and_serialize_before_append_order) ... ok\ntest_retained_complete_source_and_observations_read_back (hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_retained_complete_source_and_observations_read_back) ... ok\ntest_canonical_generator_changes_only_the_pinned_string_function (hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_canonical_generator_changes_only_the_pinned_string_function) ... ok\ntest_literal_runs_all_escapes_unicode_and_complete_private_buffers (hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_literal_runs_all_escapes_unicode_and_complete_private_buffers) ... ok\ntest_measurement_overflow_and_sticky_errors_match_all_scratch_bytes (hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_measurement_overflow_and_sticky_errors_match_all_scratch_bytes) ... ok\ntest_public_ack_and_three_log_types_preserve_output_and_scratch (hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_public_ack_and_three_log_types_preserve_output_and_scratch) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 168.162s\n\nOK\n",
+      "version": "66306:74712185:4090:1797075274877505212:1797075274877505212"
+    },
+    {
+      "eof": true,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/selected-tests.json",
+      "sha256": "612d16a58701b3a1f61c0a3ecc84695d9bc7471b70fbb8fb5247f0a10ce81e45",
+      "size": 2699,
+      "text": "[\n  \"hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_actual_native_decoder_to_serializer_composition\",\n  \"hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_complete_provenance_and_independent_readback\",\n  \"hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_full_width_integers_strings_options_and_arena_orders\",\n  \"hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_live_capacity_refusals_and_full_output_domain\",\n  \"hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode.test_original_serialization_matches_actual_direct_and_selfhost\",\n  \"hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_all_original_derived_types_match_actual_direct_and_selfhost\",\n  \"hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_all_string_fields_and_physical_arena_orders\",\n  \"hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_complete_provenance_and_independent_readback\",\n  \"hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_full_outputs_preserve_serialization_before_append_order\",\n  \"hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_full_u128_u64_signed_i32_and_optional_nonce\",\n  \"hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode.test_short_live_buffers_and_private_refusal_precedence\",\n  \"hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_actual_c11_cpp17_clients_at_both_optimization_levels\",\n  \"hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_complete_filesystem_errors_and_lock_ownership\",\n  \"hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_complete_original_event_progress_and_persistent_recovery\",\n  \"hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_private_admission_precedes_all_filesystem_effects\",\n  \"hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_real_full_capacity_and_serialize_before_append_order\",\n  \"hia.tests.test_worker_journal_log_append.WorkerJournalLogAppendTests.test_retained_complete_source_and_observations_read_back\",\n  \"hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_canonical_generator_changes_only_the_pinned_string_function\",\n  \"hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_literal_runs_all_escapes_unicode_and_complete_private_buffers\",\n  \"hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_measurement_overflow_and_sticky_errors_match_all_scratch_bytes\",\n  \"hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_public_ack_and_three_log_types_preserve_output_and_scratch\"\n]\n",
+      "version": "66306:74712182:2699:1797075106595633016:1797075106595633016"
+    },
+    {
+      "eof": true,
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/encoder-detached-d6-full-v1/preflight.stdout",
+      "sha256": "0d1696def5ae78bf1355b7406fb83509591998c2bba4aff4535192b9671be0e7",
+      "size": 133,
+      "text": "{\"result\": \"PASS\", \"mode\": \"--audit\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"\", \"remote_policy_mutated\": false}\n",
+      "version": "66306:74712178:133:1797075106098246173:1797075106098246173"
+    }
+  ]
+}

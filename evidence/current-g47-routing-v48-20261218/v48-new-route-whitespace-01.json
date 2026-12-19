@@ -1,0 +1,99 @@
+{
+  "schema": "trnm.v48-new-route-whitespace-check.v1",
+  "files": [
+    ".github/workflow-history/current-routing-v48/.github/workflows/generation-current-consumers-v42.yml",
+    ".github/workflow-history/current-routing-v48/.github/workflows/generation-recovery-digests-v47.yml",
+    ".github/workflow-history/current-routing-v48/.github/workflows/hia-current-profiles-v42.yml",
+    ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_adapters_v42.json",
+    ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_v42.py",
+    ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profiles_v42.json",
+    ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_workflow_v42.py",
+    ".github/workflow-history/current-routing-v48/scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+    ".github/workflow-history/current-routing-v48/scripts/ci/test_hia_current_profiles_v42.py",
+    ".github/workflow-history/current-routing-v48/scripts/ci/test_hia_workflow_source_scope_v42.py",
+    ".github/workflow-history/current-routing-v48/manifest.json",
+    "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+    "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py"
+  ],
+  "status": "FAIL",
+  "failures": [
+    {
+      "file": ".github/workflow-history/current-routing-v48/.github/workflows/generation-current-consumers-v42.yml",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/.github/workflows/generation-recovery-digests-v47.yml",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/.github/workflows/hia-current-profiles-v42.yml",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_adapters_v42.json",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_v42.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profiles_v42.json",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_workflow_v42.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/test_hia_current_profiles_v42.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/scripts/ci/test_hia_workflow_source_scope_v42.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": ".github/workflow-history/current-routing-v48/manifest.json",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "file": "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+test_assume_unchanged_index_cannot_hide_source_change (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_assume_unchanged_index_cannot_hide_source_change) ... ok
+test_default_prepare_still_refuses_changed_workspace (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_default_prepare_still_refuses_changed_workspace) ... ok
+test_exact_review_keeps_frozen_oracle_and_current_candidate_distinct (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_exact_review_keeps_frozen_oracle_and_current_candidate_distinct) ... ok
+test_explicit_frozen_mode_cannot_swap_the_old_oracle_pin (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_explicit_frozen_mode_cannot_swap_the_old_oracle_pin) ... ok
+test_review_cannot_admit_changed_original_business_source (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_review_cannot_admit_changed_original_business_source) ... ok
+test_review_cannot_admit_unlisted_worker_addition (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_review_cannot_admit_unlisted_worker_addition) ... ok
+test_review_cannot_replace_the_immutable_original_pin (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_review_cannot_replace_the_immutable_original_pin) ... ok
+test_skip_worktree_index_cannot_hide_source_change (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_skip_worktree_index_cannot_hide_source_change) ... ok
+test_staged_original_change_refuses (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_staged_original_change_refuses) ... ok
+test_unreviewed_clean_native_source_change_refuses (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_unreviewed_clean_native_source_change_refuses) ... ok
+test_unstaged_original_change_refuses (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_unstaged_original_change_refuses) ... ok
+test_wrong_exact_candidate_head_refuses (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_wrong_exact_candidate_head_refuses) ... ok
+test_wrong_per_file_digest_refuses_even_with_correct_candidate_tree (hia.tests.test_worker_frozen_original.FrozenWorkerSourceBindingTests.test_wrong_per_file_digest_refuses_even_with_correct_candidate_tree) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 9.673s
+
+OK

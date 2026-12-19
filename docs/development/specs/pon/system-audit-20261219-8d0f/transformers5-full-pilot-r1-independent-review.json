@@ -1,0 +1,35 @@
+{
+  "all_nonledger_changes_exactly_two_declared_prefix_rules": true,
+  "changed_cell_kind": "only events.payload JSON host value",
+  "delivery_manifest_sha256": "1b64f0056a18d9706af8b1db6c39ac441a7aa793df926ae22226e86d85dc9480",
+  "every_original_and_public_member_rehashed": true,
+  "existing_record_reader_exit_code": 0,
+  "logical_cells_compared": 165,
+  "logical_changed_cells": 1,
+  "logical_database_replay_or_redacted_hash_chain_qualification": false,
+  "logical_event_rows": 27,
+  "logical_policy_rows": 1,
+  "logical_tables": [
+    "events",
+    "policy"
+  ],
+  "native_model_rerun": false,
+  "original_archive_after_sha256": "db20dfcc889383f847e366e3d36fc7f6184174bd88d184446edd86662113c89f",
+  "original_archive_sha256": "db20dfcc889383f847e366e3d36fc7f6184174bd88d184446edd86662113c89f",
+  "original_event_root_previous_unchanged": true,
+  "original_members": 101,
+  "outer_files_with_delivery_manifest": 9,
+  "outer_payload_files": 8,
+  "production_qualified": false,
+  "public_archive_sha256": "26cea41ec4e6151fe7f70649ac09da06632138e7e04839acb8deb9b78712fdb1",
+  "public_members_with_manifest": 102,
+  "public_reader_rerun": false,
+  "repository_modified": false,
+  "representation_counts": {
+    "directory-prefix-rebased": 15,
+    "exact-bytes": 85,
+    "sqlite-complete-logical-rows-one-host-redacted": 1
+  },
+  "representation_manifest_sha256": "3206b5249ca4530ceaf6c44837efc5870f404ec7b5488d312a8a3d49044848fe",
+  "schema": "full-pilot-public-r4-independent-presentation-review-v1"
+}

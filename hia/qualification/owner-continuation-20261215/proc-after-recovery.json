@@ -1,0 +1,11 @@
+{
+  "schema": "trnm.worker-proc-observation.after-recovery.v1",
+  "kernel": "6.18.64",
+  "pid": 5,
+  "stat_before_exists": true,
+  "children_exists": false,
+  "errno": 2,
+  "error_type": "FileNotFoundError",
+  "stat_after_exists": true,
+  "scope": "read-only capability observation; no Worker suite rerun"
+}

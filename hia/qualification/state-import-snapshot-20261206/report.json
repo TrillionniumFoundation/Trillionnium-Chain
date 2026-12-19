@@ -1,0 +1,238 @@
+{
+  "application_root_recomputed": false,
+  "archive": {
+    "bytes": 23578924,
+    "git_blob_sha1": "c202170ab2e5a56b6cdc46fa1d913e06d77bb4d8",
+    "hardlink_members": 2380,
+    "independent_readback": "archive-independent-readback.json",
+    "logical_bytes_including_symlink_text": 378327800,
+    "member_payloads_and_modes_verified": true,
+    "members": "members.json",
+    "members_total": 3088,
+    "omitted_cargo_target_bytes": 188056366,
+    "omitted_cargo_target_files": 614,
+    "parts": 3,
+    "parts_manifest": "archive-parts.json",
+    "regular_members": 706,
+    "regular_payload_bytes": 163573885,
+    "sha256": "ed2555bcc69c2174bf1de535a949d12e319c416a3dc23a47fc8b5c1aa63794d7",
+    "symlink_members": 2,
+    "symlinks_followed_during_verification": false,
+    "whole_gzip_crc_verified": true
+  },
+  "archive_status": "COMPLETE_LOSSLESS_ARCHIVE_INDEPENDENT_READBACK_PASS",
+  "base_published_head": "c945dc4efd03c496c8cc91d14fc55803efd2658e",
+  "exact_report_copies": {
+    "canonical-source-freeze.json": {
+      "bytes": 4930,
+      "sha256": "61ed2343603607786817034649d1c607b0befeefb4dc3767a9df4521e21dd202"
+    },
+    "held-wal-v1-report.json": {
+      "bytes": 1675,
+      "sha256": "36f983c81762531987aa0a815ce94e99e4c6ff65afba094799db9e559a9669c0"
+    },
+    "held-wal-v2-independent-readback.json": {
+      "bytes": 805,
+      "sha256": "82eb6052ef5726a1d4b38296144dd702286e067eaecc55b431f68571d9cafeec"
+    },
+    "held-wal-v2-native-build.json": {
+      "bytes": 111157,
+      "sha256": "1e984c765c514bf69f354a5655221c3bd02285a3ac005c27b2ef47e153fdb8a7"
+    },
+    "held-wal-v2-report.json": {
+      "bytes": 115262,
+      "sha256": "0bac9b072f27b28a9f2d9674305f91ec846241df05d619a7d2cb7233ab70bfa8"
+    },
+    "ordinary-v1-report.json": {
+      "bytes": 32953,
+      "sha256": "7ff1d9c972435ecbbefde783124b28561fe5552470510e2fea9267acff885283"
+    },
+    "ordinary-v2-report.json": {
+      "bytes": 214401,
+      "sha256": "56028be6e6da3958db45d98ff6166b41c1ef6d8db2ab2f7f144dac9b2d131cdb"
+    },
+    "ordinary-v3-independent-readback.json": {
+      "bytes": 1219,
+      "sha256": "01e82a5335d6fd97d1fab44a3c46e8f1b701f94ad83e4b7f40d40e8bc9630f20"
+    },
+    "ordinary-v3-native-build.json": {
+      "bytes": 149229,
+      "sha256": "616c73b3e0c5f3caa3e0c4dda51d5723c8660c2cbb46e62ec1a4529681c48a87"
+    },
+    "ordinary-v3-original-reference.json": {
+      "bytes": 7603,
+      "sha256": "a2217a427f86e07e30a0b8320f7ee5327ad3ec036446cb377ec478adb7681274"
+    },
+    "ordinary-v3-report.json": {
+      "bytes": 214401,
+      "sha256": "b0b324a11759604d65c182826e77161842cb3dd3f0b30d3218eadd944a6fb84e"
+    },
+    "verify-wal-sql-literals.py": {
+      "bytes": 4130,
+      "sha256": "1b6d23790005c42ea4974ff9870050f24ba686e6b62d1c70d907a7ce347c8e4d"
+    },
+    "wal-sql-static-check.json": {
+      "bytes": 9965,
+      "sha256": "30376494450a679f60a1aa8424ba24d8c5461cac62abca20015cbe7318b6033e"
+    }
+  },
+  "existing_stream_full_gate_replaced": false,
+  "full_100m_capacity_executed": false,
+  "full_snapshot_qualification": false,
+  "held_wal": {
+    "independent_readback": "held-wal-v2-independent-readback.json",
+    "native_public_calls": 15,
+    "original_calls": 5,
+    "owned_group_absent": true,
+    "predecessor_complete_rows": 6,
+    "production_objects_reused_exactly": {
+      "coordinator-named.o": {
+        "bytes": 287448,
+        "sha256": "536e31013745b9c74d58fb295a9b44cabe964eab84bf2213a04d9b2ad7f91527"
+      },
+      "rows-named.o": {
+        "bytes": 331360,
+        "sha256": "dfba74076c653238a061050df946e0ba608247b8a6641ef56f388bda282a9777"
+      },
+      "snapshot-driver-public.o": {
+        "bytes": 5496,
+        "sha256": "6866ac237485cf158c7baff5998626d8d0487dd61d428df75f48ee701b25a6dc"
+      }
+    },
+    "provider_calls": 610,
+    "qualification_only_observer": true,
+    "report": "held-wal-v2-report.json",
+    "source_equal": true,
+    "status": "HELD_WAL_PASS",
+    "successor_complete_rows": 5,
+    "worker_exit_code": 0
+  },
+  "history": [
+    {
+      "cause_observed": "cc1 was terminated by Killed signal; Cargo exit 101. The host cause was not established.",
+      "name": "ordinary-v1",
+      "native_business_executed": false,
+      "phase": "Original Cargo build",
+      "record": "ordinary-v1-report.json",
+      "source_after": "PASS",
+      "status": "FAIL"
+    },
+    {
+      "independent_readback": "ordinary-v2-independent-readback.json",
+      "name": "ordinary-v2",
+      "note": "Earlier helper/document source identity; retained without transferring acceptance after the observer source correction.",
+      "record": "ordinary-v2-report.json",
+      "status": "SEMANTIC_PASS"
+    },
+    {
+      "cause_observed": "Non-anchored SQL-length variable regex also matched identifier suffixes. Failed before observer assembly and worker/native interleave.",
+      "name": "held-wal-v1",
+      "record": "held-wal-v1-report.json",
+      "status": "FAIL",
+      "worker_executed": false
+    },
+    {
+      "name": "ordinary-v3",
+      "note": "Fresh unchanged-parameter canonical run after exact-identifier parser fix and historical driver-document wording correction.",
+      "record": "ordinary-v3-report.json",
+      "status": "SEMANTIC_PASS"
+    },
+    {
+      "name": "held-wal-v2",
+      "note": "Fresh independent normal concurrency observation with the reviewed final helper; actual original writer and complete predecessor/successor readback.",
+      "record": "held-wal-v2-report.json",
+      "status": "HELD_WAL_PASS"
+    }
+  ],
+  "independent_readback_scope": "Actual retained wires, byte identities, whole rows/row hashes, real provider STEP/FINALIZE order and same-worker monotonic event order. The reader does not perform native calls or independently establish opaque pointer identity/post-destruction memory reads.",
+  "integration_checks": {
+    "ci_partition_and_migration_inventory": {
+      "elapsed_seconds": 37.892,
+      "record": "ci-inventory.txt",
+      "status": "PASS",
+      "tests": 53
+    },
+    "repository_check_record": "repository-check.json"
+  },
+  "missing_strict_controls": [
+    "native-arena-relocation",
+    "native-allocation-failure",
+    "late-sqlite-failure",
+    "guarded-carrier-lifetimes",
+    "negative-source-integrity",
+    "existing-stream-full-gate"
+  ],
+  "native_library": {
+    "bytes": 635520,
+    "sha256": "3b602677fbe63a8a1a0e9df9b5e7c6321f3fbe63a44f7d5e26ffdab4ad2a998a"
+  },
+  "ordinary": {
+    "artifact_fence_status": "PASS",
+    "controls": 12,
+    "elapsed_ns": 34697517514,
+    "independent_readback": "ordinary-v3-independent-readback.json",
+    "native_public_calls": 132,
+    "original_calls": 21,
+    "report": "ordinary-v3-report.json",
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "status": "SEMANTIC_PASS"
+  },
+  "physical_qualified": false,
+  "production_node_qualified": false,
+  "provider_library": {
+    "bytes": 1881920,
+    "sha256": "13433e5cb10e21991ae365666f24a7f91ee27f2f9aa77dc2941d22149cadd887"
+  },
+  "provider_provenance": "Retained actual native HIA provider was reused only after complete source/native/witness/object readback; original Rust and both business HIA images were rebuilt in each successful canonical ordinary run.",
+  "recorded_scoped_control_coverage": [
+    {
+      "id": "public-custody",
+      "observed_in_retained_scoped_runs": "PASS",
+      "source_report": "ordinary-v3-report.json"
+    },
+    {
+      "id": "held-wal-interleave",
+      "observed_in_retained_scoped_runs": "PASS",
+      "source_report": "held-wal-v2-report.json"
+    },
+    {
+      "id": "native-arena-relocation",
+      "observed_in_retained_scoped_runs": "NOT_EXECUTED",
+      "source_report": null
+    },
+    {
+      "id": "native-allocation-failure",
+      "observed_in_retained_scoped_runs": "NOT_EXECUTED",
+      "source_report": null
+    },
+    {
+      "id": "late-sqlite-failure",
+      "observed_in_retained_scoped_runs": "NOT_EXECUTED",
+      "source_report": null
+    },
+    {
+      "id": "guarded-carrier-lifetimes",
+      "observed_in_retained_scoped_runs": "NOT_EXECUTED",
+      "source_report": null
+    },
+    {
+      "id": "negative-source-integrity",
+      "observed_in_retained_scoped_runs": "NOT_EXECUTED",
+      "source_report": null
+    },
+    {
+      "id": "existing-stream-full-gate",
+      "observed_in_retained_scoped_runs": "NOT_EXECUTED",
+      "source_report": null
+    }
+  ],
+  "rust_retirement_authorized": false,
+  "schema": "trnm.hia.state-import-single-process-snapshot-checkpoint.v1",
+  "source_finality_verified": false,
+  "source_state": "dirty-candidate captured by exact file manifests; no later-head qualification transfer",
+  "status": "SCOPED_FUNCTIONAL_AND_HELD_WAL_PASS",
+  "strict_snapshot_qualification": "FAIL"
+}

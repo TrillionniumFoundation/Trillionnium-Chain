@@ -1,0 +1,1662 @@
+{
+  "c_abi_controls": [
+    {
+      "artifact": {
+        "bytes": 16632,
+        "sha256": "2600510de80a5ceaefd83a19c0fa0857f6bd9a9e2724b90d0ea8af18e2844020"
+      },
+      "language": "c11",
+      "result": {
+        "controls": 22,
+        "native_context_acquired": false,
+        "rust_clock_called": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 16632,
+        "sha256": "2600510de80a5ceaefd83a19c0fa0857f6bd9a9e2724b90d0ea8af18e2844020"
+      },
+      "language": "cxx17",
+      "result": {
+        "controls": 22,
+        "native_context_acquired": false,
+        "rust_clock_called": false,
+        "status": "PASS"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-15",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "/home/qq/chain-90ce-manual-continuation-v4/hia/platform/worker_private_manual_continuation_v4/abi_client.c",
+        "-I",
+        "/home/qq/chain-90ce-manual-continuation-v4/hia/platform/worker_private_manual_continuation_v4",
+        "-L",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/native",
+        "-ltrnm_worker_private_manual_continuation_v4",
+        "-Wl,-rpath,/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/native",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/abi-c11"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "c11-build/command.json",
+      "seconds": 0.18561827577650547,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/abi-c11",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/c11-files/prepared.log"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "c11-run/command.json",
+      "seconds": 0.0687808939255774,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 90,
+        "sha256": "a11f1ce589520482713377d4939a9b2f52c4907309d1192c275815751991acec"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-15",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "-fPIC",
+        "-shared",
+        "/home/qq/chain-90ce-manual-continuation-v4/hia/platform/worker_clock/qualification/clock_fixture.c",
+        "/home/qq/chain-90ce-manual-continuation-v4/hia/platform/worker_private_automatic_continuation_v3/fault_fixture.c",
+        "-Wl,-soname,libtrnm_manual_continuation_fixture.so",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/libtrnm_manual_continuation_fixture.so"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "clock-fixture-build/command.json",
+      "seconds": 0.13279912993311882,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-g++-15",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-O2",
+        "/home/qq/chain-90ce-manual-continuation-v4/hia/platform/worker_private_manual_continuation_v4/abi_client.c",
+        "-I",
+        "/home/qq/chain-90ce-manual-continuation-v4/hia/platform/worker_private_manual_continuation_v4",
+        "-L",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/native",
+        "-ltrnm_worker_private_manual_continuation_v4",
+        "-Wl,-rpath,/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/native",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/abi-cxx17"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "cxx17-build/command.json",
+      "seconds": 0.23260957328602672,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/abi-cxx17",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/cxx17-files/prepared.log"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "cxx17-run/command.json",
+      "seconds": 0.07534894393756986,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 90,
+        "sha256": "a11f1ce589520482713377d4939a9b2f52c4907309d1192c275815751991acec"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--lib",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/facade-lint/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/original/project/target",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "facade-clippy/command.json",
+      "seconds": 4.189305475912988,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1112,
+        "sha256": "4b13615082480e47a3b6cec91d4194999f80a992205de7b9286b6264d6e36bc7"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "head/command.json",
+      "seconds": 0.07447583600878716,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "5119c62dd86e3784f506c55ecce22cd586d52256dce78e14898d3ffe2ab232cb"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--check",
+        "/home/qq/chain-90ce-manual-continuation-v4/hia/platform/worker_private_manual_continuation_v4/rust_boundary.rs",
+        "/home/qq/chain-90ce-manual-continuation-v4/hia/platform/worker_private_manual_continuation_v4/qualification.rs",
+        "/home/qq/chain-90ce-manual-continuation-v4/hia/platform/worker_private_manual_continuation_v4/poison_observation.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "new-rust-format/command.json",
+      "seconds": 0.10536970105022192,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "rustc",
+        "--offline",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/observer-project/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/original/project/target",
+        "--bin",
+        "continuation_observer",
+        "--",
+        "-Dwarnings",
+        "-L",
+        "native=/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification",
+        "-l",
+        "dylib=trnm_manual_continuation_fixture",
+        "-L",
+        "native=/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/native",
+        "-l",
+        "dylib=trnm_worker_private_manual_continuation_v4",
+        "-C",
+        "link-arg=-Wl,-rpath,/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification",
+        "-C",
+        "link-arg=-Wl,-rpath,/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/native"
+      ],
+      "cwd": "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/observer-project",
+      "exit_code": 0,
+      "path": "observer-build/command.json",
+      "seconds": 1.5850881109945476,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 239,
+        "sha256": "403dc4343b30bcc62931369e4776e4db1e8a9821221dad3c26d177bfb29f1559"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/borrow-release.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/borrow-release.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/borrow-release/command.json",
+      "seconds": 0.22571717482060194,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1896,
+        "sha256": "d4fb30c9ac40d24666f88e47d84b7ac2d05fdb412d1480f3264d3de17275a693"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/clone.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/clone.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/clone/command.json",
+      "seconds": 0.1839697859250009,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1421,
+        "sha256": "2c0d9ff967bf0820ab032f4f2773238c9d34e3560e4515a483d516a0e0cc521e"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/failure-send.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/failure-send.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/failure-send/command.json",
+      "seconds": 0.18462042231112719,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 6042,
+        "sha256": "fb2a8379c57d6f2d59d9b9483a39590310308aace0ce1deebe5134aa9949e6b9"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/failure-sync.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/failure-sync.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/failure-sync/command.json",
+      "seconds": 0.18569919327273965,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 6120,
+        "sha256": "4266bbbb651f731514e4dff3e7c93d231a9c2e77b03e11e9e93d700b50048db8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/file-borrow-release.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/file-borrow-release.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/file-borrow-release/command.json",
+      "seconds": 0.18089370802044868,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1845,
+        "sha256": "18b3d1b88cca84d85d76b5ab844e07ab81c38796db17ce3f8a15854df4d6e373"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/forge-failure.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/forge-failure.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/forge-failure/command.json",
+      "seconds": 0.18092383723706007,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1286,
+        "sha256": "904d12a83ae6f73a7318a59bb7054ca9158e0efa81dcc679e79ca959794eaaaa"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/forge-poison.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/forge-poison.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/forge-poison/command.json",
+      "seconds": 0.18479782529175282,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1250,
+        "sha256": "0aad2dc7d47d51687d63e32f65ec017c2b5e3fe2e3c88387f9d6fdf0606b4f6f"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/poison-borrow-release.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/poison-borrow-release.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/poison-borrow-release/command.json",
+      "seconds": 0.18003536900505424,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1908,
+        "sha256": "8df0c8bb257ffdaeebcad239267a80ea11abe7464fcf9999c794701c347229a9"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/poison-send.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/poison-send.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/poison-send/command.json",
+      "seconds": 0.18661654042080045,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 5972,
+        "sha256": "def0f5cdfb9b3cc611d049b1d1e1877f6991446ac2e6dbc34161aa204f89c918"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/poison-sync.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/poison-sync.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/poison-sync/command.json",
+      "seconds": 0.18417351925745606,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 6023,
+        "sha256": "bd3154be34f845d52aabb78c3d94ebbc47ddd9ccdca3669bdd707ed6b53895d3"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/private-token.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/private-token.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/private-token/command.json",
+      "seconds": 0.1813272819854319,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 908,
+        "sha256": "e25aaa259f5050de3b63b51ab7b9c4084c3e96cb4e6b82b82d07813949940eae"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/reconstruct-owner.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/reconstruct-owner.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/reconstruct-owner/command.json",
+      "seconds": 0.180486383382231,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 4889,
+        "sha256": "91bbcee96bf9f9f18e72dad050798fa9f2b5e759c38e07fb5243fb38a8029eb5"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/reuse-consumed-clock.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/reuse-consumed-clock.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/reuse-consumed-clock/command.json",
+      "seconds": 0.1838385509327054,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 1498,
+        "sha256": "383d9579090c9c7f5194a1e00051de10ebd5557db9f45c5cbfd592e0a6db7656"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "ownership_control",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "-o",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/send.rmeta",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/ownership/send.rs"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 1,
+      "path": "ownership/send/command.json",
+      "seconds": 0.3369267717935145,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 6108,
+        "sha256": "68f56c3fdcb18ac409095f07d3251ea92cc552aa5f58d8d7e2ea70d5b9d4f13a"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/poison-guard-observer",
+        "native",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/poison-allocator-native-files"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "poison-allocator-native/command.json",
+      "seconds": 0.07660319795832038,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 320,
+        "sha256": "3edddb8abf15e4c649ef1dbab4c90e4d9a3ae827c19b9f53b5579a9717e4433b"
+      },
+      "stdout": {
+        "bytes": 858,
+        "sha256": "18be2da9ea73036d7e436b189c88c175385b1624f285146c84bcbd60fa7ce487"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/poison-guard-observer",
+        "original",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/poison-allocator-original-files"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "poison-allocator-original/command.json",
+      "seconds": 0.07163604907691479,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 320,
+        "sha256": "a75e3c6d9c14abdd98430fd561d3ee86ff0282c891b75d60f1f3b7e08110fbd6"
+      },
+      "stdout": {
+        "bytes": 1526,
+        "sha256": "14eaffdaaf5678df20393015b7e25e73eb532f82cbb938804f5fabceeb2356a3"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "rustc",
+        "--offline",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/observer-project/Cargo.toml",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/original/project/target",
+        "--bin",
+        "poison_guard_observer",
+        "--",
+        "-Dwarnings",
+        "-L",
+        "native=/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification",
+        "-l",
+        "dylib=trnm_manual_continuation_fixture",
+        "-L",
+        "native=/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/native",
+        "-l",
+        "dylib=trnm_worker_private_manual_continuation_v4",
+        "-C",
+        "link-arg=-Wl,-rpath,/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification",
+        "-C",
+        "link-arg=-Wl,-rpath,/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence/qualification/native"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "poison-observer-build/command.json",
+      "seconds": 1.1327561307698488,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 239,
+        "sha256": "fe68ef040dc2126ba838f793a9b3c9c1201c4ace00b8dce78af6d27df62bc035"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "preflight/command.json",
+      "seconds": 0.09399283491075039,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 157,
+        "sha256": "73decd916b9dac332c870743850689c7977ac01a298ef70b39bbe758a0583a82"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/qq/chain-90ce-manual-continuation-v4",
+      "exit_code": 0,
+      "path": "rust-version/command.json",
+      "seconds": 0.07084930827841163,
+      "source_unchanged": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    }
+  ],
+  "complete_original_function_pairs": 52,
+  "fresh_processes": 86,
+  "frozen_automatic_poison_factory_timing_closed": false,
+  "genuine_hia_text": {
+    "wms_encode_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [],
+      "bytes": 83051,
+      "linked_text_sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980",
+      "original_text_sha256": "4df0fe387e98b44b58962f5c0bd8832e891f53bde4ff661760851c788b518980"
+    },
+    "wms_prepare_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [],
+      "bytes": 17494,
+      "linked_text_sha256": "037e7dea4907436dddd24372823579666686a288acd21a3c4c8004b4e29d1886",
+      "original_text_sha256": "037e7dea4907436dddd24372823579666686a288acd21a3c4c8004b4e29d1886"
+    },
+    "wms_record_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [],
+      "bytes": 19781,
+      "linked_text_sha256": "021a1b7fab71aefc2daf8ed1317e8063a8d1ec4e1cf922deaa81b34b3fd074e1",
+      "original_text_sha256": "021a1b7fab71aefc2daf8ed1317e8063a8d1ec4e1cf922deaa81b34b3fd074e1"
+    },
+    "wms_template_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [],
+      "bytes": 28283,
+      "linked_text_sha256": "dc9856da142ad9388a9c3ba95917e078fcca4a89b6523786fffe98ee3233ee92",
+      "original_text_sha256": "dc9856da142ad9388a9c3ba95917e078fcca4a89b6523786fffe98ee3233ee92"
+    },
+    "wnow_millis_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [],
+      "bytes": 6709,
+      "linked_text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a",
+      "original_text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+    },
+    "wpa_commitment_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [],
+      "bytes": 92868,
+      "linked_text_sha256": "6ebd11b70b93abea323b453b809391e7ca85d873935ae371f26dfd7094d1b422",
+      "original_text_sha256": "6ebd11b70b93abea323b453b809391e7ca85d873935ae371f26dfd7094d1b422"
+    },
+    "wpa_policy_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [],
+      "bytes": 11521,
+      "linked_text_sha256": "a6649db2cbe2f11b2e383e893a9f4de8ec5c9e90e37055dbf01b19ce329420e2",
+      "original_text_sha256": "a6649db2cbe2f11b2e383e893a9f4de8ec5c9e90e37055dbf01b19ce329420e2"
+    },
+    "wpa_record_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [
+        {
+          "addend": -4,
+          "offset": 522,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 1628,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 1688,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 6239,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 6716,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 9714,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 9735,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 9779,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 9840,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 9861,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 11214,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 13771,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 13931,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 14489,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 15794,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 15838,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 16520,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 17965,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 18009,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 19159,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 24847,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 24891,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 25173,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 25952,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 26328,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 28612,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 28656,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 28717,
+          "symbol": "free",
+          "target": 4112
+        }
+      ],
+      "bytes": 219491,
+      "linked_text_sha256": "48dd6bbd11b7aede2772f97bfa760bd7eacd9f85cf086493d948cff20c67c3b6",
+      "original_text_sha256": "03bc1967e1e4baf818aa11b4b29e359fb994afd2201487f19c64161f6b4aed05"
+    },
+    "wpa_replay_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [
+        {
+          "addend": -4,
+          "offset": 735,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 1900,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 1960,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 13240,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 14080,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 14124,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 14430,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 15073,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 16888,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 16909,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 16953,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 17014,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 17035,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 26683,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 27542,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 30230,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 30251,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 30295,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 30356,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 30377,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 30707,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 31240,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 35480,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 35501,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 35545,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 35606,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 35627,
+          "symbol": "free",
+          "target": 4112
+        }
+      ],
+      "bytes": 417253,
+      "linked_text_sha256": "72aaec3851dca5da08fb4400ac2b164ad4fdfd435ac5cba7d0de8850076a3f3c",
+      "original_text_sha256": "0f14f6505060180c6b1408b869dfdfe3b348d3d316ded8576100986f9537d254"
+    },
+    "wpav2_replay_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [
+        {
+          "addend": -4,
+          "offset": 851,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 2044,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 2104,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 14367,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 15291,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 15335,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 15669,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 16368,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 19222,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 19243,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 19287,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 19348,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 19369,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 29017,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 29876,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 32564,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 32585,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 32629,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 32690,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 32711,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 33041,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 33574,
+          "symbol": "calloc",
+          "target": 4160
+        },
+        {
+          "addend": -4,
+          "offset": 37814,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 37835,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 37879,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 37940,
+          "symbol": "free",
+          "target": 4112
+        },
+        {
+          "addend": -4,
+          "offset": 37961,
+          "symbol": "free",
+          "target": 4112
+        }
+      ],
+      "bytes": 423327,
+      "linked_text_sha256": "ff9ebdbe4b2d8866810fe380005f11924406f9bd8399cc88eb7e7965aa99737a",
+      "original_text_sha256": "2af01bf0537fbdb8f8f0222ad682a8b14563e63844fa6972263b5feb44ecd6b1"
+    },
+    "wpm_policy_hia": {
+      "all_code_bytes_compared": true,
+      "allocation_relocations": [],
+      "bytes": 10155,
+      "linked_text_sha256": "b504cc169ec5b1b7d2c9bbc8e3c52f10a5c39630f47535ac688eac9775bf0c70",
+      "original_text_sha256": "b504cc169ec5b1b7d2c9bbc8e3c52f10a5c39630f47535ac688eac9775bf0c70"
+    }
+  },
+  "head": "fe3c47f0979d2b1a0f0c1c643464d387ca905438",
+  "legacy_entries_use_rust_custodian": false,
+  "native": {
+    "bytes": 1397952,
+    "sha256": "676226a6498e15007a3886e7d627a45df1eb6e7df64939a6e7c96c732b2838ff"
+  },
+  "ownership_controls": 14,
+  "paired_histories": 43,
+  "poison_allocation_observation": {
+    "all_allocation_sequences_equal": false,
+    "compiler": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "frozen_automatic_error_allocation_guard_equal": false,
+    "observations": {
+      "native": {
+        "lock_states": {
+          "0": "Uninitialized",
+          "1": "Available",
+          "2": "Held",
+          "3": "PoisonedAvailable"
+        },
+        "observations": [
+          {
+            "clock_calls": 0,
+            "error": "submission owner lock poisoned",
+            "events": [
+              {
+                "bytes": 1,
+                "lock_state": 2,
+                "poisoned": true
+              },
+              {
+                "bytes": 72,
+                "lock_state": 2,
+                "poisoned": true
+              }
+            ],
+            "journal_exists": false,
+            "operation": "raw",
+            "owner_poisoned_after": true
+          },
+          {
+            "clock_calls": 1,
+            "error": "submission owner lock poisoned",
+            "events": [
+              {
+                "bytes": 255,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 72,
+                "lock_state": 2,
+                "poisoned": true
+              }
+            ],
+            "journal_exists": false,
+            "operation": "typed",
+            "owner_poisoned_after": true
+          },
+          {
+            "clock_calls": 0,
+            "error": "submission owner lock poisoned",
+            "events": [
+              {
+                "bytes": 191,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 72,
+                "lock_state": 3,
+                "poisoned": true
+              }
+            ],
+            "journal_exists": false,
+            "operation": "automatic",
+            "owner_poisoned_after": true
+          }
+        ],
+        "original_body_modified": false,
+        "ptrace": false,
+        "role": "native"
+      },
+      "original": {
+        "lock_states": {
+          "0": "Uninitialized",
+          "1": "Available",
+          "2": "Held",
+          "3": "PoisonedAvailable"
+        },
+        "observations": [
+          {
+            "clock_calls": 0,
+            "error": "submission owner lock poisoned",
+            "events": [
+              {
+                "bytes": 1,
+                "lock_state": 2,
+                "poisoned": true
+              },
+              {
+                "bytes": 72,
+                "lock_state": 2,
+                "poisoned": true
+              }
+            ],
+            "journal_exists": false,
+            "operation": "raw",
+            "owner_poisoned_after": true
+          },
+          {
+            "clock_calls": 1,
+            "error": "submission owner lock poisoned",
+            "events": [
+              {
+                "bytes": 15,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 64,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 60,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 120,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 64,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 64,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 58,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 116,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 232,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 15,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 64,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 64,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 64,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 128,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 256,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 512,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 1024,
+                "lock_state": 3,
+                "poisoned": true
+              },
+              {
+                "bytes": 72,
+                "lock_state": 2,
+                "poisoned": true
+              }
+            ],
+            "journal_exists": false,
+            "operation": "typed",
+            "owner_poisoned_after": true
+          },
+          {
+            "clock_calls": 0,
+            "error": "submission owner lock poisoned",
+            "events": [
+              {
+                "bytes": 72,
+                "lock_state": 2,
+                "poisoned": true
+              }
+            ],
+            "journal_exists": false,
+            "operation": "automatic",
+            "owner_poisoned_after": true
+          }
+        ],
+        "original_body_modified": false,
+        "ptrace": false,
+        "role": "original"
+      }
+    },
+    "observer": {
+      "bytes": 799200,
+      "sha256": "6dcb89df7b282045fc64cf92409acef3b4013fd7d7c604fb89689e1998a21cf4"
+    },
+    "raw_typed_genuine_error_allocation_guard_equal": true,
+    "source": {
+      "bytes": 29582,
+      "sha256": "f6cec77125ed2a2260a6a86b18939c3e2ac243a87fd4bbec80f1d4ed4094fb03"
+    },
+    "status": "OBSERVED"
+  },
+  "production_activation": false,
+  "result": {
+    "bytes": 644098,
+    "mode": 384,
+    "sha256": "242602a859a46db1807884103bbf8083fb231bbb736220c8a6bb1a2751483c9e"
+  },
+  "source_inputs": 404,
+  "source_manifest_sha256": "f170676d6fe2e4518f628324111714f7db0aaef9bb7c4732bcfc908725ee7c65",
+  "source_unchanged": true,
+  "status": "PASS",
+  "unittest_stderr": {
+    "bytes": 319,
+    "mode": 384,
+    "sha256": "8a1ad4e1d639a9881d98ff5a365009df42802feb806e43c93865b15ddbbc218f"
+  },
+  "whole_worker_native": false,
+  "wrapper": {
+    "evidence": "/home/qq/chain-90ce-work/validation/manual-continuation-unittest-v1/evidence",
+    "exit_code": 0,
+    "seconds": 49.93015347979963
+  }
+}

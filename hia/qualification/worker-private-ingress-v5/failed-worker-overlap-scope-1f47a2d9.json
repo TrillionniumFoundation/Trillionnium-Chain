@@ -1,0 +1,115 @@
+{
+  "actual_candidate": {
+    "clean_worktree": true,
+    "head": "9d54bc119c8008e159113c19f0db7a28b4a40386",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v5/candidate-checkout",
+    "tree": "b24a7515d846db73d54450a1f7a3f80790d1e97e"
+  },
+  "actual_reference": {
+    "clean_worktree": true,
+    "head": "1f47a2d927dfecb032ffe678369b21a5a8eaa36a",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v5/reference-checkout",
+    "tree": "725e1ee3ff35436d9d0a9c2543570888eea8d032"
+  },
+  "actual_terminal": {
+    "at_unix_ms": 1797238911373,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a273bfb179-10ced-17923",
+    "launch_nonce": "e7ebe877d7368d15241c18c9d9913aff",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 584,
+        "stored": 584
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "after_build": {
+    "bytes": 23845,
+    "sha256": "78a50dfb72c812d29d9490864097fbe4fbbb22a29a3f8c4f11b4efe828df0a51"
+  },
+  "all_actual_source_domains_unchanged": true,
+  "before_build": {
+    "bytes": 23801,
+    "sha256": "9dacc03c9136d30cbd86945fc02aeae54a16a6336091e1364431d472b00fa779"
+  },
+  "candidate_worker_accepted": false,
+  "correction": "Derive the required overlap from the seven-entry ORIGINALS roster; retain all seven original source identities.",
+  "failure": "Actual composed build expected six original overlaps while the source transform correctly supplied seven.",
+  "failure_relabelled": false,
+  "frozen_native_capsule_changed": false,
+  "native_package_globals": 91,
+  "native_package_objects": 38,
+  "production_activation": false,
+  "raw_command": {
+    "bytes": 1287,
+    "sha256": "b3d6e60d6aaf9538403048da3ac96a91d4a874ce5d2824d7cbda5958baac1683"
+  },
+  "raw_failed_result": {
+    "bytes": 691262,
+    "sha256": "c2fefde3955d8f48e7d4376513146c96009246a0188306e060f6c6b70a03b228"
+  },
+  "raw_stderr": {
+    "bytes": 113537,
+    "sha256": "9244c09fb32cda2e5037eb2ae40a9408a84f37b95f6e050c57bbc43633278111"
+  },
+  "raw_stdout": {
+    "bytes": 73017,
+    "sha256": "68a32c371e31ae62be9c6a4389c71874265b0be678981c78686e64363c81f1e2"
+  },
+  "reference_suites": {
+    "flush_bounded_runtime": 5,
+    "private_submit_stdio": 5,
+    "trnm-worker-agent": 390
+  },
+  "retained_artifacts": {
+    "failed-full-worker-result-1f47a2d9.json.xz": {
+      "bytes": 65764,
+      "sha256": "792b8165611d83e3a3385ff5e3d1b9a304509cc1868a9d08decada9fb1549c0f"
+    },
+    "failed-worker-build-1f47a2d9.command.json": {
+      "bytes": 1287,
+      "sha256": "b3d6e60d6aaf9538403048da3ac96a91d4a874ce5d2824d7cbda5958baac1683"
+    },
+    "failed-worker-build-1f47a2d9.stderr.xz": {
+      "bytes": 5152,
+      "sha256": "45826527a888b2e7ea1bcef08c8275d5d430d710addf04f08d0618b7911c6569"
+    },
+    "failed-worker-build-1f47a2d9.stdout.xz": {
+      "bytes": 4832,
+      "sha256": "f23ee766fd22c543731a155814972a6d81f06e5cfda0b480968ed725749ef999"
+    }
+  },
+  "schema": "trnm.worker-six-owner-actual-overlap-failure.v1",
+  "status": "FAIL"
+}

@@ -1,0 +1,121 @@
+{
+  "actual_native_decoder_serializer_pairs": 137,
+  "all_failure_attempts_retained": true,
+  "append_io_replaced": false,
+  "archive": {
+    "bytes": 32172096,
+    "sha256": "7d724d799b398973a6d9d9088aa8f376df30375085633559723be79b84ed7391"
+  },
+  "clock_acquisition_replaced": false,
+  "differences": 0,
+  "direct_original_pairs": 2044,
+  "excluded": [],
+  "full_independent_readbacks": 2,
+  "full_output_bytes": [
+    67108863,
+    67108864,
+    67108865
+  ],
+  "handoff": {
+    "bytes": 12046,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ack-encode-handoff-v1/handoff.json",
+    "sha256": "6712accaac8327d9de0c6157ae295ddec3d60afaa5a8099e659fab557d6eceae"
+  },
+  "historical_held_gates_changed": false,
+  "independent_dynamic_loader_gate_closed": false,
+  "internal_hardlinks": 254,
+  "logical_members": 1061,
+  "logical_regular_bytes": 264857714,
+  "manifest": {
+    "bytes": 2413,
+    "path": "worker-ack-encode-complete-v1.manifest.json",
+    "sha256": "f6c73c56bdf7ee96961141732b9667fab2c2f234dd680ef1cb64a818c628755c"
+  },
+  "member_manifest": {
+    "bytes": 30316,
+    "path": "worker-ack-encode-complete-v1.members.json.xz",
+    "sha256": "766dd3e05ba3292c5bd5ab4974c184502d9f165a89157df383084d6ccfd0cc83"
+  },
+  "offline_receipt_controls": 9,
+  "ordinary_private_capacity_cases": 14,
+  "packaging_job": "1a265e516c2-10ced-9b4b",
+  "packaging_runtime": {
+    "child.json": {
+      "bytes": 118,
+      "sha256": "2eb32d17e664e7dc50e4268c810e5f387c82ba531074f911d8ff6a21232ffb16"
+    },
+    "exit.json": {
+      "bytes": 501,
+      "sha256": "0b027c840c14eaa85de657d236a6b37ed804189900280a0b29ddd029fd6eb8c3"
+    },
+    "exit.witness.json": {
+      "bytes": 208,
+      "sha256": "d2c56cc6554c55d4ab3efab49fde4610a0425ec3b89bda6cf2bd0041230a7bf1"
+    },
+    "launch.json": {
+      "bytes": 97,
+      "sha256": "ad6832a96fb21d3eb88180bba08b7325935875dd568303cb57fa576d477a75bb"
+    },
+    "launch.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owner-intent.json": {
+      "bytes": 333,
+      "sha256": "2a7aa110ba35a4fbd106501dba1b27f5ffdefa1403eb4fe34f88acc4cb5f7708"
+    },
+    "owner.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "request.json": {
+      "bytes": 1318,
+      "sha256": "1f3d298629cbaee2e4ecccc8a5af28467962e24e54df5799b0da3bfe803fbd08"
+    },
+    "runner.py": {
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "started.json": {
+      "bytes": 333,
+      "sha256": "2a7aa110ba35a4fbd106501dba1b27f5ffdefa1403eb4fe34f88acc4cb5f7708"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 1013,
+      "sha256": "8bb6e8c52b93dfe7b4e2c7713aee571438ed006f30df2b7154633e37f7014ac0"
+    }
+  },
+  "parts": [
+    {
+      "bytes": 32172096,
+      "path": "worker-ack-encode-complete-v1.tar.xz.part-00",
+      "sha256": "7d724d799b398973a6d9d9088aa8f376df30375085633559723be79b84ed7391"
+    }
+  ],
+  "production_activation": false,
+  "qualification": {
+    "bytes": 148163,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ack-encode-full-tests-v2/qualification/qualification.json",
+    "sha256": "d6cdb290d33129cb89da0cfaea9d439d7a4c4d72582e86bcf726e3a2aa358638"
+  },
+  "readback": {
+    "bytes": 1133,
+    "path": "readback.json",
+    "sha256": "c1a1ec9a9da11b84b1e99b730a3f4d14c04ed2477faef99626706d4bb3da42e6"
+  },
+  "rust_retired": false,
+  "schema": "trnm.complete-ack-record-encode-sealed-handoff.v1",
+  "selfhost_original_pairs": 2050,
+  "source_changes_in_shared_tree": false,
+  "source_files": 78,
+  "sources_unchanged": true,
+  "status": "PASS",
+  "tests": 5,
+  "unique_regular_payloads": 576,
+  "unobserved_launches": [],
+  "whole_worker_native": false
+}

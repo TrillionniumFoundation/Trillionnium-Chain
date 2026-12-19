@@ -1,0 +1,587 @@
+{
+  "anchor": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "cache_bytes": 36992,
+  "cache_pointer_offset": 3328,
+  "cache_slot_capacity": 80,
+  "component_declarations": {
+    "src/crypto/keccak_stream.hepta": [],
+    "src/crypto/ml_dsa.hepta": [
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_update",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      }
+    ],
+    "src/crypto/ml_dsa_keygen.hepta": [
+      {
+        "functions": [
+          "md_reply",
+          "md_read64",
+          "md_copy",
+          "md_absorb_work",
+          "md_xof_byte",
+          "md_squeeze_work",
+          "md_div"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      }
+    ],
+    "src/crypto/ml_dsa_poly.hepta": [],
+    "src/crypto/pq_frame.hepta": [
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "md_reply",
+          "md_read64",
+          "md_copy"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "mk_copy_between"
+        ],
+        "source": "src/crypto/ml_dsa_keygen.hepta"
+      },
+      {
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_update_limit",
+          "tr_sha_update_full",
+          "tr_sha_update_work_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_feed_limit",
+          "tr_sha_final_limit",
+          "tr_sha_final_full",
+          "tr_sha_rotr",
+          "tr_sha_compress",
+          "tr_get",
+          "tr_put"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "sha512_rotr64",
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "functions": [
+          "s512_init",
+          "s512_valid",
+          "s512_prepare",
+          "s512_update",
+          "s512_update_work",
+          "s512_feed",
+          "s512_block",
+          "s512_final"
+        ],
+        "source": "src/crypto/sha512_stream.hepta"
+      }
+    ],
+    "src/crypto/sha256_stream.hepta": [],
+    "src/crypto/sha512_arena.hepta": [],
+    "src/crypto/sha512_stream.hepta": [
+      {
+        "functions": [
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64",
+          "sha512_rotr64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      }
+    ],
+    "src/release_bundle/artifact_header.hepta": [],
+    "src/release_bundle/bundle_binding.hepta": [
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "es_copy_field",
+          "es_hash_at",
+          "es_hash_prefix",
+          "es_nonzero",
+          "es_validate_at",
+          "es_validate_prefix"
+        ],
+        "source": "src/release_bundle/exact_source.hepta"
+      }
+    ],
+    "src/release_bundle/exact_source.hepta": [
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      }
+    ],
+    "src/release_bundle/pq_bundle_callback_quorum.hepta": [
+      {
+        "functions": [
+          "rq_run",
+          "rq_scope",
+          "rq_key_row",
+          "rq_sorted_keys",
+          "rq_signature_row",
+          "rq_find_key",
+          "rq_pin_matches",
+          "rq_selected_at",
+          "rq_seen",
+          "rq_preflight",
+          "rq_verify"
+        ],
+        "source": "src/release_bundle/pq_quorum.hepta"
+      },
+      {
+        "functions": [
+          "md_reply",
+          "md_read64",
+          "md_bits",
+          "md_copy",
+          "md_absorb_work",
+          "md_xof_byte",
+          "md_squeeze_work",
+          "md_mu",
+          "md_hint_decode",
+          "md_z_decode",
+          "md_challenge",
+          "md_sample_a",
+          "md_matrix_row",
+          "md_t1_row",
+          "md_high_bits",
+          "md_hint_high",
+          "md_reconstruct_row",
+          "md_verify",
+          "md_div"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      },
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_update",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "pf_be64",
+          "pf_key_id",
+          "pf_literal",
+          "pf_spki_byte"
+        ],
+        "source": "src/crypto/pq_frame.hepta"
+      },
+      {
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_update_limit",
+          "tr_sha_update_full",
+          "tr_sha_update_work_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_feed_limit",
+          "tr_sha_final_limit",
+          "tr_sha_final_full",
+          "tr_sha_rotr",
+          "tr_sha_compress",
+          "tr_get",
+          "tr_put"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "rac_nonzero_digest",
+          "rac_read_le"
+        ],
+        "source": "src/release_bundle/artifact_header.hepta"
+      },
+      {
+        "functions": [
+          "rb_le16"
+        ],
+        "source": "src/release_bundle/bundle_binding.hepta"
+      },
+      {
+        "functions": [
+          "sb_compare"
+        ],
+        "source": "src/release_bundle/sbom_digest.hepta"
+      }
+    ],
+    "src/release_bundle/pq_quorum.hepta": [
+      {
+        "functions": [
+          "md_reply",
+          "md_read64",
+          "md_bits",
+          "md_copy",
+          "md_absorb_work",
+          "md_xof_byte",
+          "md_squeeze_work",
+          "md_mu",
+          "md_hint_decode",
+          "md_z_decode",
+          "md_challenge",
+          "md_sample_a",
+          "md_matrix_row",
+          "md_t1_row",
+          "md_high_bits",
+          "md_hint_high",
+          "md_reconstruct_row",
+          "md_verify",
+          "md_div"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "mp_load_mut",
+          "mp_store",
+          "mp_add",
+          "mp_mul",
+          "mp_sub",
+          "mp_twiddle",
+          "mp_forward",
+          "mp_inverse"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      },
+      {
+        "functions": [
+          "kf_load64",
+          "kf_store64",
+          "kf_rate",
+          "kf_digest_size",
+          "keccak_clear",
+          "keccak_init",
+          "kf_valid",
+          "keccak_update",
+          "keccak_finalize",
+          "kf_rc",
+          "kf_permute",
+          "kf_round"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "pf_be64",
+          "pf_key_id",
+          "pf_literal",
+          "pf_spki_byte"
+        ],
+        "source": "src/crypto/pq_frame.hepta"
+      },
+      {
+        "functions": [
+          "tr_sha_init",
+          "tr_sha_update_limit",
+          "tr_sha_update_full",
+          "tr_sha_update_work_limit",
+          "tr_sha_update_work_full",
+          "tr_sha_feed_limit",
+          "tr_sha_final_limit",
+          "tr_sha_final_full",
+          "tr_sha_rotr",
+          "tr_sha_compress",
+          "tr_get",
+          "tr_put"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "rac_nonzero_digest",
+          "rac_read_le"
+        ],
+        "source": "src/release_bundle/artifact_header.hepta"
+      },
+      {
+        "functions": [
+          "rb_le16"
+        ],
+        "source": "src/release_bundle/bundle_binding.hepta"
+      },
+      {
+        "functions": [
+          "sb_compare"
+        ],
+        "source": "src/release_bundle/sbom_digest.hepta"
+      }
+    ],
+    "src/release_bundle/sbom_digest.hepta": [
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "es_copy_field"
+        ],
+        "source": "src/release_bundle/exact_source.hepta"
+      },
+      {
+        "functions": [
+          "rb_le16",
+          "rb_part",
+          "rb_text"
+        ],
+        "source": "src/release_bundle/bundle_binding.hepta"
+      }
+    ]
+  },
+  "generation_offset": 3296,
+  "inputs": {
+    "hia/platform/pq_release_bundle_v1/owner_bridge.c": {
+      "bytes": 15170,
+      "sha256": "46b7ad70748dcbb82d382e67df74155cc5f9d039f484fa55a81b48bbdba83bea"
+    },
+    "hia/platform/pq_release_owner/owner_linux_x64.S": {
+      "bytes": 24341,
+      "sha256": "2f9bf8cff7bfd50e35bae3957a653dcf20cc6c653a9d67235729f1567f677d79"
+    },
+    "hia/platform/pq_release_rotation/owner_linux_x64.S": {
+      "bytes": 27382,
+      "sha256": "f5e5ded3b70344973eef5db15a62095e784adb2ac24086db93081ee25b0f6ea3"
+    },
+    "hia/platform/pq_release_transition/owner_linux_x64.S": {
+      "bytes": 20366,
+      "sha256": "910ddd89122bc85c8c0b566291359044ad9ec36beafe53c1c48e8b27599191b8"
+    },
+    "hia/src/crypto/keccak_stream.hepta": {
+      "bytes": 58424,
+      "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+    },
+    "hia/src/crypto/ml_dsa.hepta": {
+      "bytes": 61970,
+      "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+    },
+    "hia/src/crypto/ml_dsa_keygen.hepta": {
+      "bytes": 31245,
+      "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+    },
+    "hia/src/crypto/ml_dsa_poly.hepta": {
+      "bytes": 23302,
+      "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+    },
+    "hia/src/crypto/pq_frame.hepta": {
+      "bytes": 52081,
+      "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/crypto/sha512_arena.hepta": {
+      "bytes": 33204,
+      "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+    },
+    "hia/src/crypto/sha512_stream.hepta": {
+      "bytes": 19160,
+      "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+    },
+    "hia/src/release_bundle/artifact_header.hepta": {
+      "bytes": 9770,
+      "sha256": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9"
+    },
+    "hia/src/release_bundle/bundle_binding.hepta": {
+      "bytes": 11472,
+      "sha256": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f"
+    },
+    "hia/src/release_bundle/exact_source.hepta": {
+      "bytes": 8982,
+      "sha256": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340"
+    },
+    "hia/src/release_bundle/pq_bundle_callback_quorum.hepta": {
+      "bytes": 354,
+      "sha256": "6ae91a29da91d12c2d0b7b4b7246e6a9e05f0034ea0aacb01bf4359c108b5b25"
+    },
+    "hia/src/release_bundle/pq_quorum.hepta": {
+      "bytes": 17305,
+      "sha256": "8c3f530062e0bca5a0294edefff49606574282ade41e1b53c4921213a17f77b6"
+    },
+    "hia/src/release_bundle/sbom_digest.hepta": {
+      "bytes": 18482,
+      "sha256": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d"
+    }
+  },
+  "map_bytes": 3968,
+  "objects": {
+    "initial": {
+      "bytes": 14184,
+      "sha256": "57cc31829d885a0bf063f56f64857200946699571cb88fbaf0dbc646331f28e4"
+    },
+    "rotation": {
+      "bytes": 17136,
+      "sha256": "3f4b515fc882e1796410da0a33459aeca61727e33cb5e6b4cda2bdd2f41ef2d7"
+    },
+    "transition": {
+      "bytes": 12544,
+      "sha256": "abfb0d6a039a680faaac7ffa82a14056124e2b2c2cb41786af5f238e99d332de"
+    }
+  },
+  "outputs": {
+    "bundle_bridge.c": {
+      "bytes": 15350,
+      "sha256": "c5429c523fa02f5b9d037da0282f8e89eecb129f190e2ff7ce1efab89b420d2a"
+    },
+    "bundle_selection.hepta": {
+      "bytes": 142137,
+      "sha256": "e7a62451b994c517282524de56d7ecae526d82c4d0b0e367abb97f991c493ec0"
+    },
+    "initial_emitter.hepta": {
+      "bytes": 218096,
+      "sha256": "6fdeb7501b117f35836d53b7a8ab60337b6e4ebaf339a43ac167ac923e670803"
+    },
+    "initial_owner.S": {
+      "bytes": 24806,
+      "sha256": "debbdc6b7013c713f7d9b27aad3bc51ad1aada8495b7ba88561e99e973706ec5"
+    },
+    "rotation_emitter.hepta": {
+      "bytes": 259977,
+      "sha256": "78f788ad2de6616e5c2fbaceddd39a77d10eab6cd51959b7071a1709a4f83680"
+    },
+    "rotation_owner.S": {
+      "bytes": 27675,
+      "sha256": "a9fe23fd1c7344799b0e8ed37fa8d797b420095eadef232bc475ff1a5b1ebf56"
+    },
+    "transition_emitter.hepta": {
+      "bytes": 189419,
+      "sha256": "f869f2eb479e73c2b681382f0464c10c91ae7eb6dcb02b55e8c88d4b34bd1122"
+    },
+    "transition_owner.S": {
+      "bytes": 20249,
+      "sha256": "b06f7792a3cb7efa23e89e2e950bf0421733ca8871477dca0b147d4c40af084a"
+    }
+  },
+  "private_lifetime_language": "C17-and-platform-ISA",
+  "pure_hia_owner": false,
+  "schema": "trnm.pq-prepared-owner-source-binding.v1"
+}

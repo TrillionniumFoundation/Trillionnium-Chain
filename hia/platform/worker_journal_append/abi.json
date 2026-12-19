@@ -1,0 +1,97 @@
+{
+  "schema": "trnm.worker-journal-append-abi.v1",
+  "platform": "GNU/Linux x86-64 SysV",
+  "public_symbol": "trnm_worker_journal_append_v1",
+  "arguments": [
+    {
+      "name": "path",
+      "kind": "borrowed raw Unix bytes"
+    },
+    {
+      "name": "path_length",
+      "kind": "u64 <= INT64_MAX"
+    },
+    {
+      "name": "line",
+      "kind": "borrowed UTF-8 bytes"
+    },
+    {
+      "name": "line_length",
+      "kind": "u64 <= INT64_MAX; no early 64 MiB cap"
+    },
+    {
+      "name": "result",
+      "kind": "live disjoint writable 64-byte structure"
+    }
+  ],
+  "result_words": [
+    "magic WJAPP01\\0",
+    "json_line",
+    "json_column",
+    "json_category",
+    "json_code",
+    "json_phase",
+    "utf8_valid_up_to",
+    "utf8_error_len"
+  ],
+  "status": {
+    "success": 0,
+    "category_high32": {
+      "1": "std::io errno, 65536 WriteZero",
+      "2": "rustix errno",
+      "3": "semantic",
+      "4": "ABI/private invariant",
+      "5": "native allocation",
+      "6": "reader UTF-8 detail",
+      "9": "JSON reason 1..23"
+    },
+    "semantic_low32": {
+      "8": "64 MiB byte cap",
+      "9": "incomplete history LF",
+      "10": "record cap",
+      "11": "proposed line has CR/LF",
+      "12": "checked length overflow"
+    },
+    "json_phase": {
+      "1": "proposed line",
+      "2": "history"
+    }
+  },
+  "ordinary_request_words": [
+    "1",
+    "path length",
+    "line length",
+    "0"
+  ],
+  "ordinary_response_words": [
+    "WJAPN01\\0",
+    "status",
+    "result[0..8]"
+  ],
+  "limits": {
+    "history_bytes": 67108864,
+    "reader_records": 100000,
+    "append_prior_records_less_than": 100000,
+    "per_child_timeout_seconds": 60
+  },
+  "image_ownership": "same qualified embedded reader/file image and statx cache throughout append",
+  "hia_policy": "hia/src/worker_agent/journal_append_policy.hepta",
+  "hia_value": "hia/src/worker_agent/journal_value_validate.hepta",
+  "platform_orchestration": "source-owned x86-64 adapter emitted by actual HIA constructor",
+  "original_serde_json": "1.0.149 default std, no arbitrary_precision or float_roundtrip",
+  "qualification": {
+    "transaction_pairs": 60,
+    "ordinary_protocol_pairs": 38,
+    "persistent_stream_requests": 6,
+    "consumer_executions": 4,
+    "consumer_calls": 20
+  },
+  "claims": {
+    "genuine_hia_value_admission": true,
+    "complete_callable_append": true,
+    "whole_worker_native": false,
+    "production_activation": false,
+    "historical_loader_hold_resolved": false,
+    "allocator_panic_unwind_equivalence": false
+  }
+}

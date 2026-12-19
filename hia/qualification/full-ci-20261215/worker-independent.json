@@ -1,0 +1,541 @@
+{
+  "status": "INDEPENDENT_RETAINED_WORKER_RECEIPTS_VERIFIED",
+  "run_id": 49585018312,
+  "job_id": 152686497169,
+  "artifact_id": 16903420769,
+  "head": "7cc6ca99a3a15c457722d7d09e6ad77621267e02",
+  "full_worker_accepted": true,
+  "phases": {
+    "reference": {
+      "context": {
+        "clean_worktree": true,
+        "head": "7cc6ca99a3a15c457722d7d09e6ad77621267e02",
+        "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+        "reference_is_original_rust_commit": false,
+        "role": "reference",
+        "root": "/home/runner/work/_temp/worker-current-graph-v10-49585018312-1/worker/qualification/reference-checkout",
+        "tree": "4f718ad1ebb75bec887488132deaf0670e00ee91"
+      },
+      "suites": {
+        "trnm-worker-agent": {
+          "tests": 390,
+          "listed_declared_executed_equal": true,
+          "unfiltered": true,
+          "stdout": {
+            "bytes": 91095,
+            "sha256": "e0f72261f8fdd314c59337033f88025dcb5b8dcaad5cca2bc4a7c98f50676dab"
+          }
+        },
+        "flush_bounded_runtime": {
+          "tests": 5,
+          "listed_declared_executed_equal": true,
+          "unfiltered": true,
+          "stdout": {
+            "bytes": 749,
+            "sha256": "c27597d64628aae55102e1a0bed66182dc5f0229c41d09cc36c5d68fc04e8d49"
+          }
+        },
+        "private_submit_stdio": {
+          "tests": 5,
+          "listed_declared_executed_equal": true,
+          "unfiltered": true,
+          "stdout": {
+            "bytes": 883,
+            "sha256": "53231ead91b341b73dfa6d672478cca4ced3ec5470662be9da92d8d4921177eb"
+          }
+        }
+      },
+      "total_tests": 400,
+      "commands": 14,
+      "formatting": "PASS",
+      "strict_clippy": "PASS",
+      "locked_registry_count": 157
+    },
+    "candidate": {
+      "context": {
+        "clean_worktree": true,
+        "head": "2358ef4c14fe31f08b8898599950d9a5d7be79f1",
+        "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+        "reference_is_original_rust_commit": null,
+        "role": "candidate",
+        "root": "/home/runner/work/_temp/worker-current-graph-v10-49585018312-1/worker/qualification/candidate-checkout",
+        "tree": "10617fd82a4c18a7996ce783d39253842624c16c"
+      },
+      "suites": {
+        "trnm-worker-agent": {
+          "tests": 458,
+          "listed_declared_executed_equal": true,
+          "unfiltered": true,
+          "stdout": {
+            "bytes": 108951,
+            "sha256": "d7612b0247c9ab7c4d0927e062ee7a56c75d6b2fd60d7521bc651650526a64e5"
+          }
+        },
+        "flush_bounded_runtime": {
+          "tests": 5,
+          "listed_declared_executed_equal": true,
+          "unfiltered": true,
+          "stdout": {
+            "bytes": 749,
+            "sha256": "c27597d64628aae55102e1a0bed66182dc5f0229c41d09cc36c5d68fc04e8d49"
+          }
+        },
+        "private_submit_stdio": {
+          "tests": 5,
+          "listed_declared_executed_equal": true,
+          "unfiltered": true,
+          "stdout": {
+            "bytes": 883,
+            "sha256": "53231ead91b341b73dfa6d672478cca4ced3ec5470662be9da92d8d4921177eb"
+          }
+        }
+      },
+      "total_tests": 468,
+      "commands": 17,
+      "formatting": "PASS",
+      "strict_clippy": "PASS",
+      "locked_registry_count": 157
+    }
+  },
+  "added_tests": {
+    "flush_bounded_runtime": [],
+    "private_submit_stdio": [],
+    "trnm-worker-agent": [
+      "flush_submission::native_ack_append::authentic_error_tests::concurrent_safe_ack_calls_share_one_native_cache_gate",
+      "flush_submission::native_ack_append::authentic_error_tests::independent_failure_owners_release_without_crossing_views",
+      "flush_submission::native_ack_append::authentic_error_tests::same_read_json_error_keeps_whitespace_after_unlink",
+      "flush_submission::native_ack_append::authentic_error_tests::same_read_utf8_error_survives_replaced_path",
+      "flush_submission::native_ack_append::consumer_tests::actual_flush_ack_deadline_preserves_history_and_releases_outer_lock",
+      "flush_submission::native_ack_append::consumer_tests::actual_flush_followup_failure_retains_the_completed_native_ack",
+      "flush_submission::native_ack_append::consumer_tests::actual_flush_writes_complete_native_ack_before_followup_effects",
+      "flush_submission::native_ack_append::error_tests::nul_path_error_preserves_all_original_standard_observations",
+      "flush_submission::native_ingress_flush_update::tests::native_ingress_all_terminal_transitions_match_original_errors",
+      "flush_submission::native_ingress_flush_update::tests::native_ingress_first_state_error_and_long_display_are_exact",
+      "flush_submission::native_ingress_flush_update::tests::native_ingress_flush_keeps_durable_ack_before_state_failure",
+      "flush_submission::native_ingress_flush_update::tests::native_ingress_no_match_leaves_snapshot_and_digest_unchanged",
+      "flush_submission::native_ingress_flush_update::tests::native_ingress_none_and_empty_fields_remain_distinct",
+      "flush_submission::native_ingress_flush_update::tests::native_ingress_preserves_all_fields_and_provenance_options",
+      "flush_submission::native_log_append::authentic_error_tests::concurrent_ack_event_progress_calls_share_one_native_cache_gate",
+      "flush_submission::native_log_append::authentic_error_tests::event_same_read_json_error_survives_unlinked_path",
+      "flush_submission::native_log_append::authentic_error_tests::mixed_ack_log_failure_owners_keep_independent_views",
+      "flush_submission::native_log_append::authentic_error_tests::progress_same_read_utf8_error_survives_replaced_path",
+      "flush_submission::native_task_lock::tests::actual_flush_consumer_observes_original_lock_contention",
+      "flush_submission::native_task_lock::tests::actual_flush_error_drops_native_guard_before_return",
+      "flush_submission::native_task_lock::tests::native_and_original_owners_share_one_inode_lock",
+      "flush_submission::native_task_lock::tests::native_failure_preserves_original_io_and_domain_errors",
+      "flush_submission::native_task_lock::tests::native_guard_releases_during_caller_unwind",
+      "ingress_replace_consumer_v2::regression_tests::native_ingress_save_capacity_refuses_before_sidecar_creation",
+      "ingress_replace_consumer_v2::regression_tests::native_ingress_save_concurrent_original_and_native_cas",
+      "ingress_replace_consumer_v2::regression_tests::native_ingress_save_hashes_raw_bytes_without_typed_decoding",
+      "ingress_replace_consumer_v2::regression_tests::native_ingress_save_marshals_all_fields_and_options",
+      "ingress_replace_consumer_v2::regression_tests::native_ingress_save_preserves_failure_after_rename",
+      "ingress_replace_consumer_v2::regression_tests::native_ingress_save_preserves_original_errors_and_precedence",
+      "ingress_replace_consumer_v2::regression_tests::native_ingress_save_preserves_stale_digest_and_input",
+      "ingress_replace_consumer_v2::regression_tests::native_ingress_save_utf8_error_owns_same_read_after_path_change",
+      "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_keeps_raw_digest_missing_history_and_unix_path",
+      "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_owns_values_after_source_change_and_native_release",
+      "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_parallel_calls_keep_each_original_snapshot",
+      "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_preserves_all_fields_and_optional_values",
+      "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_preserves_existing_snapshot_save_and_stale_cas",
+      "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_preserves_original_errors_and_failure_precedence",
+      "native_ack_lookup_v2::authentic_tests::accepted_projection_preserves_exact_status_and_unsigned_ids",
+      "native_ack_lookup_v2::authentic_tests::actual_flush_lock_after_query_observes_new_accepted_ack",
+      "native_ack_lookup_v2::authentic_tests::concurrent_load_and_direct_queries_share_lookup_image_gate",
+      "native_ack_lookup_v2::authentic_tests::direct_membership_rereads_and_rejects_late_malformed_records",
+      "native_ack_lookup_v2::authentic_tests::interleaved_set_and_failure_owners_keep_independent_views",
+      "native_ack_lookup_v2::authentic_tests::ordinary_reader_errors_preserve_original_types_and_context",
+      "native_ack_lookup_v2::authentic_tests::same_read_typed_errors_survive_unlinked_original_path",
+      "native_ack_lookup_v2::authentic_tests::same_read_utf8_error_survives_replaced_original_path",
+      "native_ack_lookup_v2::persisted::authentic_tests::concurrent_resolution_keeps_independent_owners_and_workspace",
+      "native_ack_lookup_v2::persisted::authentic_tests::dynamic_lengths_exceed_the_old_fixed_span_domains",
+      "native_ack_lookup_v2::persisted::authentic_tests::measurement_ignores_unrelated_fields_and_other_tasks",
+      "native_ack_lookup_v2::persisted::authentic_tests::missing_empty_and_ordinary_read_errors_match_original",
+      "native_ack_lookup_v2::persisted::authentic_tests::owned_results_survive_the_actual_input_owner_release",
+      "native_ack_lookup_v2::persisted::authentic_tests::reverse_independent_slots_match_the_original_resolver",
+      "native_ack_lookup_v2::persisted::authentic_tests::unicode_receipts_and_full_opaque_values_match_original",
+      "native_ack_lookup_v2::records::authentic_tests::actual_failed_read_errors_survive_path_change_and_owner_release",
+      "native_ack_lookup_v2::records::authentic_tests::complete_fields_options_and_original_record_order_match",
+      "native_ack_lookup_v2::records::authentic_tests::concurrent_complete_reads_share_the_existing_lookup_image_gate",
+      "native_ack_lookup_v2::records::authentic_tests::full_original_limits_allow_a_decoded_view_larger_than_raw_limit",
+      "native_ack_lookup_v2::records::authentic_tests::late_typed_failure_precedes_complete_persisted_hash_resolution",
+      "native_ack_lookup_v2::records::authentic_tests::original_sequence_unknown_and_line_domains_have_no_fixture_caps",
+      "native_ack_lookup_v2::records::authentic_tests::persisted_reverse_resolution_matches_the_independent_original",
+      "native_ack_lookup_v2::records::authentic_tests::record_set_and_failure_owners_keep_independent_lifetimes",
+      "private_submission_consumer_tests::private_consumer_automatic_dispatch_retains_the_original_owned_salt_and_bytes",
+      "private_submission_consumer_tests::private_consumer_automatic_keeps_the_real_serde_error_and_decoded_string",
+      "private_submission_consumer_tests::private_consumer_automatic_rejects_arguments_before_creating_a_parent",
+      "private_submission_consumer_tests::private_consumer_raw_rejects_line_breaks_before_creating_a_parent",
+      "private_submission_consumer_tests::private_consumer_raw_typed_and_automatic_share_one_complete_journal",
+      "private_submission_consumer_tests::private_consumer_success_remains_available_after_a_genuine_operation_error",
+      "private_submission_consumer_tests::private_consumer_three_entry_calls_retain_one_actual_custodian_identity",
+      "private_submission_consumer_tests::private_consumer_typed_dispatch_preserves_complete_record_and_original_clock"
+    ]
+  },
+  "raw_commands_verified": 31,
+  "source_intervals_verified": 31,
+  "commands": [
+    {
+      "role": "reference",
+      "name": "rust-toolchain",
+      "directory": "000-rust-toolchain",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "rust-toolchain",
+      "directory": "001-rust-toolchain",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "rust-toolchain",
+      "directory": "002-rust-toolchain",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "locked-workspace-metadata",
+      "directory": "003-locked-workspace-metadata",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "ordinary-worker-build",
+      "directory": "004-ordinary-worker-build",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "complete-tests-build",
+      "directory": "005-complete-tests-build",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "reference-trnm-worker-agent-list",
+      "directory": "006-reference-trnm-worker-agent-list",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "trnm-worker-agent-complete-suite",
+      "directory": "007-trnm-worker-agent-complete-suite",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "reference-flush_bounded_runtime-list",
+      "directory": "008-reference-flush_bounded_runtime-list",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "flush_bounded_runtime-complete-suite",
+      "directory": "009-flush_bounded_runtime-complete-suite",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "reference-private_submit_stdio-list",
+      "directory": "010-reference-private_submit_stdio-list",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "private_submit_stdio-complete-suite",
+      "directory": "011-private_submit_stdio-complete-suite",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "workspace-rustfmt",
+      "directory": "012-workspace-rustfmt",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "reference",
+      "name": "strict-worker-clippy",
+      "directory": "013-strict-worker-clippy",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "rust-toolchain",
+      "directory": "000-rust-toolchain",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "rust-toolchain",
+      "directory": "001-rust-toolchain",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "rust-toolchain",
+      "directory": "002-rust-toolchain",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "locked-workspace-metadata",
+      "directory": "003-locked-workspace-metadata",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "ordinary-worker-build",
+      "directory": "004-ordinary-worker-build",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "genuine-donor-native-inspection",
+      "directory": "005-genuine-donor-native-inspection",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "complete-tests-build",
+      "directory": "006-complete-tests-build",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "genuine-donor-native-inspection",
+      "directory": "007-genuine-donor-native-inspection",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "genuine-donor-native-inspection",
+      "directory": "008-genuine-donor-native-inspection",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "candidate-trnm-worker-agent-list",
+      "directory": "009-candidate-trnm-worker-agent-list",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "trnm-worker-agent-complete-suite",
+      "directory": "010-trnm-worker-agent-complete-suite",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "candidate-flush_bounded_runtime-list",
+      "directory": "011-candidate-flush_bounded_runtime-list",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "flush_bounded_runtime-complete-suite",
+      "directory": "012-flush_bounded_runtime-complete-suite",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "candidate-private_submit_stdio-list",
+      "directory": "013-candidate-private_submit_stdio-list",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "private_submit_stdio-complete-suite",
+      "directory": "014-private_submit_stdio-complete-suite",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "workspace-rustfmt",
+      "directory": "015-workspace-rustfmt",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "role": "candidate",
+      "name": "strict-worker-clippy",
+      "directory": "016-strict-worker-clippy",
+      "raw_stream_hashes_verified": true,
+      "source_interval_byte_identical": true,
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "native_inspections": [
+    {
+      "kind": "worker",
+      "artifact": {
+        "bytes": 10015728,
+        "sha256": "34ed235f5e0e07f011f9582a8e1b78b3c6c77a68ec2c93a5be25fa6b2e342d7a"
+      },
+      "native_objects": 49,
+      "native_globals": 116,
+      "donor_source_unchanged": true,
+      "donor_context": {
+        "clean_worktree": true,
+        "head": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+        "reference_is_original_rust_commit": false,
+        "role": "reference",
+        "root": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/worker-hia-donor",
+        "tree": "b21a7b4984c743c12e86e3e56e97cae988480f73"
+      }
+    },
+    {
+      "kind": "worker-test-profile",
+      "artifact": {
+        "bytes": 9967024,
+        "sha256": "30b5e0cb0977a3f69952ed70fdf43306a834f18c7c2848493fff5d10e71cd056"
+      },
+      "native_objects": 49,
+      "native_globals": 116,
+      "donor_source_unchanged": true,
+      "donor_context": {
+        "clean_worktree": true,
+        "head": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+        "reference_is_original_rust_commit": false,
+        "role": "reference",
+        "root": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/worker-hia-donor",
+        "tree": "b21a7b4984c743c12e86e3e56e97cae988480f73"
+      }
+    },
+    {
+      "kind": "unit-test",
+      "artifact": {
+        "bytes": 11485216,
+        "sha256": "7a440d281afc66af36dd7c96c6acb776ec345beb4a82ffd1b86a5119e2c17eac"
+      },
+      "native_objects": 49,
+      "native_globals": 116,
+      "donor_source_unchanged": true,
+      "donor_context": {
+        "clean_worktree": true,
+        "head": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+        "reference_is_original_rust_commit": false,
+        "role": "reference",
+        "root": "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/worker-hia-donor",
+        "tree": "b21a7b4984c743c12e86e3e56e97cae988480f73"
+      }
+    }
+  ],
+  "child_test_stdout_layout": [
+    {
+      "role": "reference",
+      "test": "tests_journal_security::task_lock_is_recoverable_after_process_exit",
+      "exact_nested_child_header_followed_by_parent_success": true
+    },
+    {
+      "role": "candidate",
+      "test": "tests_journal_security::task_lock_is_recoverable_after_process_exit",
+      "exact_nested_child_header_followed_by_parent_success": true
+    }
+  ],
+  "initial_audit_parser_refusal": "Initial single-line-only parser correctly refused one known nested-process output per phase; the exact retained child header and parent success are now verified explicitly.",
+  "result": {
+    "bytes": 4200,
+    "sha256": "1754caf5be59c2cd2de29b6a9523ce9afb0c8211cd8c1d7579666d1ca675e446"
+  },
+  "qualification": {
+    "bytes": 2168448,
+    "sha256": "14da29f3c6aafd50b08ab8ece507aa950312f29039cc247086fb3f6231f95942"
+  },
+  "whole_worker_native": false,
+  "whole_chain_native": false,
+  "rust_packages_retired": 0,
+  "production_activation": false
+}

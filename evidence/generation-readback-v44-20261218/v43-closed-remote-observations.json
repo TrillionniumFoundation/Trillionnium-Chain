@@ -1,0 +1,359 @@
+{
+  "schema": "trnm.v43.ai395.closed-validation-local-proof.v1",
+  "old_job": {
+    "id": "1a288eb0c83-774e-51d6",
+    "terminal": {
+      "at_unix_ms": 1797595304453,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a288eb0c83-774e-51d6",
+      "launch_nonce": "74feb0ff8218112910817371c982fba3",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 671,
+          "stored": 671
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "fixed_job": {
+    "id": "1a28912282d-774e-53cb",
+    "terminal": {
+      "at_unix_ms": 1797596235091,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a28912282d-774e-53cb",
+      "launch_nonce": "df22de3dd2b600eeaa8f4fd8bff8d7a0",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 32025,
+          "stored": 32025
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "observation": {
+    "fix_25476": {
+      "expected_head": "25476c5d84bd085b6c7c042a102a196c9ad4a2ef",
+      "intervals": {
+        "compiled-inputs": {
+          "after": {
+            "bytes": 5484,
+            "path": "/home/qq/g43fix-f735-p2/m12-12/compiled-inputs-after.json",
+            "sha256": "bb0e1abaa6c1579105104ecf25ae84e948974750d7231fc1b146a3fe5eb0d2c1"
+          },
+          "before": {
+            "bytes": 5484,
+            "path": "/home/qq/g43fix-f735-p2/m12-12/compiled-inputs-before.json",
+            "sha256": "bb0e1abaa6c1579105104ecf25ae84e948974750d7231fc1b146a3fe5eb0d2c1"
+          },
+          "equal": true
+        },
+        "registry": {
+          "after": {
+            "bytes": 2467302,
+            "path": "/home/qq/g43fix-f735-p2/m12-12/registry-after.json",
+            "sha256": "235763029be634186b6417c59361f4da55e3ac8b4d18ce0d56aa9e51aac21d5e"
+          },
+          "before": {
+            "bytes": 2467302,
+            "path": "/home/qq/g43fix-f735-p2/m12-12/registry-before.json",
+            "sha256": "235763029be634186b6417c59361f4da55e3ac8b4d18ce0d56aa9e51aac21d5e"
+          },
+          "equal": true
+        },
+        "source": {
+          "after": {
+            "bytes": 3842190,
+            "path": "/home/qq/g43fix-f735-p2/m12-12/source-after.json",
+            "sha256": "9d561d2d1b654847a4532193c31834252445fd34887e7ef9ae5e15733caeb443"
+          },
+          "before": {
+            "bytes": 3842190,
+            "path": "/home/qq/g43fix-f735-p2/m12-12/source-before.json",
+            "sha256": "9d561d2d1b654847a4532193c31834252445fd34887e7ef9ae5e15733caeb443"
+          },
+          "equal": true
+        }
+      },
+      "result": {
+        "bytes": 75441,
+        "path": "/home/qq/g43fix-f735-p2/m12-12/result.json",
+        "sha256": "b314634a9bd1300bb248394b3593240b9e44bf4656a94f1f3e3a2256b500cd8f"
+      },
+      "source_and_registry_intervals_unchanged": true,
+      "status": "M12_DEFAULT_AND_SELFHOST_PAYMENT_PASS_NOT_NODE_OR_FULL_MATRIX",
+      "strict_clippy": {
+        "default": {
+          "command": {
+            "bytes": 1079,
+            "path": "/home/qq/g43fix-f735-p2/m12-12/default/commands/actual-pinned-m12-strict-clippy/command.json",
+            "sha256": "d1b56f5d8bbdd012a2fff255721cc11cbf2bacdf871cab7ce183f251007860ad"
+          },
+          "exit_code": 0
+        },
+        "payment": {
+          "command": {
+            "bytes": 1134,
+            "path": "/home/qq/g43fix-f735-p2/m12-12/s04/commands/actual-pinned-m12-strict-clippy/command.json",
+            "sha256": "616cb4263475d0d07f7163afc426e310e0f38925a5c7e0dc2045654b7f2706da"
+          },
+          "exit_code": 0
+        }
+      },
+      "suites": {
+        "default": {
+          "executable": "/home/qq/g43fix-f735-p2/m12-12/default/target/debug/deps/trnm_service_settlement-930b60ee9845c759",
+          "failed": 0,
+          "filtered": 0,
+          "identity": {
+            "bytes": 41132768,
+            "sha256": "c2427921867ce99efb293d65d3e3765a0f1bdd607878d02b072d732a06b75675"
+          },
+          "ignored": 1,
+          "ignored_tests_qualified": false,
+          "original_test_profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "passed": 136,
+          "registered": 137
+        },
+        "selfhost-payment": {
+          "executable": "/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/deps/trnm_service_settlement-556a469df9eb8534",
+          "failed": 0,
+          "filtered": 0,
+          "identity": {
+            "bytes": 52016744,
+            "sha256": "64f1a53ac490ec547f8788450ed77d8f1fd5db426e6f6214c5cfa0da79809c60"
+          },
+          "ignored": 1,
+          "ignored_tests_qualified": false,
+          "original_test_profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "passed": 178,
+          "registered": 179
+        }
+      }
+    },
+    "fresh_resources": {
+      "MemAvailable": 33345744896,
+      "MemTotal": 131738578944,
+      "SwapFree": 71980601344,
+      "disk_free": 324512813056
+    },
+    "known_runtime_tool_identities": {
+      "HIA_NATIVE_COMPILER": {
+        "bytes": 673903,
+        "path": "/home/qq/g43fix-f735-p2/inputs/compiler/E3.elf",
+        "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+      },
+      "TRNM_HIA_RUSTC": {
+        "bytes": 644784,
+        "path": "/home/qq/g43fix-f735-r2/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      }
+    },
+    "known_tools": {
+      "CARGO_HOME": "/home/qq/g43fix-f735-r2/cargo-home",
+      "HIA_NATIVE_COMPILER": "/home/qq/g43fix-f735-p2/inputs/compiler/E3.elf",
+      "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "HIA_TOOLCHAIN_ROOT": "/home/qq/trnm-hia-v40-f735ee76b68c-20261218/hia-toolchain",
+      "RUSTC": "/home/qq/g43fix-f735-r2/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "RUSTUP_HOME": "/home/qq/g43fix-f735-r2/rustup-home",
+      "TRNM_HIA_RUSTC": "/home/qq/g43fix-f735-r2/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+    },
+    "observed_unix": 1797597300.8856313,
+    "old_1d8": {
+      "default_source_interval_unchanged": true,
+      "default_suites": {
+        "m12": {
+          "executable": "/home/qq/g43-f735-p1/current/default/target/debug/deps/trnm_service_settlement-930b60ee9845c759",
+          "failed": 0,
+          "filtered": 0,
+          "identity": {
+            "bytes": 41131792,
+            "sha256": "49121aca737999954f887dd6d4a3c6cf058526816fc0241aa423f9aac86c05c5"
+          },
+          "ignored": 1,
+          "ignored_tests_qualified": false,
+          "original_test_profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "passed": 136,
+          "registered": 137
+        },
+        "node": {
+          "executable": "/home/qq/g43-f735-p1/current/default/target/debug/deps/trnm_pon_node-e166789a9b42f82e",
+          "failed": 0,
+          "filtered": 0,
+          "identity": {
+            "bytes": 654210720,
+            "sha256": "cc6018e5fa7e01258e08128107da459bfdb18d84d950846b68c4fc17fab99b37"
+          },
+          "ignored": 43,
+          "ignored_tests_qualified": false,
+          "original_test_profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "3",
+            "overflow_checks": true,
+            "test": true
+          },
+          "passed": 1534,
+          "registered": 1577
+        }
+      },
+      "expected_head": "1d8ec67df6d32436f0c003ec31e1c61aac6e496a",
+      "failure": "ValueError('Retained command failed: /home/qq/g43-f735-p1/current/s04/commands/complete-consumer-strict-clippy')",
+      "intervals": {
+        "compiled-inputs": {
+          "after": {
+            "bytes": 5484,
+            "path": "/home/qq/g43-f735-p1/current/compiled-inputs-after.json",
+            "sha256": "bb0e1abaa6c1579105104ecf25ae84e948974750d7231fc1b146a3fe5eb0d2c1"
+          },
+          "before": {
+            "bytes": 5484,
+            "path": "/home/qq/g43-f735-p1/current/compiled-inputs-before.json",
+            "sha256": "bb0e1abaa6c1579105104ecf25ae84e948974750d7231fc1b146a3fe5eb0d2c1"
+          },
+          "equal": true
+        },
+        "registry": {
+          "after": {
+            "bytes": 2466323,
+            "path": "/home/qq/g43-f735-p1/current/registry-after.json",
+            "sha256": "fe296871e93f0e1bab82d8abad8aa6803e8e7c781f031e81664110d3fb4d0715"
+          },
+          "before": {
+            "bytes": 2466323,
+            "path": "/home/qq/g43-f735-p1/current/registry-before.json",
+            "sha256": "fe296871e93f0e1bab82d8abad8aa6803e8e7c781f031e81664110d3fb4d0715"
+          },
+          "equal": true
+        },
+        "source": {
+          "after": {
+            "bytes": 3842189,
+            "path": "/home/qq/g43-f735-p1/current/source-after.json",
+            "sha256": "ae992a794a44df4dc970a905b0f5b0febb1be0dfd1da8cca3dd4a02464e7bf23"
+          },
+          "before": {
+            "bytes": 3842189,
+            "path": "/home/qq/g43-f735-p1/current/source-before.json",
+            "sha256": "ae992a794a44df4dc970a905b0f5b0febb1be0dfd1da8cca3dd4a02464e7bf23"
+          },
+          "equal": true
+        }
+      },
+      "result": {
+        "bytes": 645943,
+        "path": "/home/qq/g43-f735-p1/current/result.json",
+        "sha256": "317ade149fc90546a5236d17fe90d0753e91dd32884f7844b5da7acd18a6aab9"
+      },
+      "selected_payment_failure": {
+        "bytes": 5587,
+        "path": "/home/qq/g43-f735-p1/current/s04/commands/complete-consumer-strict-clippy/stderr.raw",
+        "sha256": "50b6e89e903f0fc6932aedd99bcfd59bd84656580366b14c4239f16154c6e6f0"
+      },
+      "status": "FAIL"
+    },
+    "remote_ref_mutation": false,
+    "schema": "trnm.v43.ai395.closed-validation-observations.v1"
+  },
+  "old_selected_failure": {
+    "atomic_snapshot": false,
+    "encoding": "utf-8",
+    "files": [
+      {
+        "eof": true,
+        "path": "/home/qq/g43-f735-p1/current/default/commands/node-execute/command.json",
+        "sha256": "113f7a0db7fc55bfb150c5f2a52e34ab14679822ce8aceb91a7d9604bbef1fba",
+        "size": 863,
+        "text": "{\n  \"argv\": [\n    \"/home/qq/g43-f735-p1/current/default/target/debug/deps/trnm_pon_node-e166789a9b42f82e\",\n    \"--test-threads=1\",\n    \"--format\",\n    \"pretty\"\n  ],\n  \"cwd\": \"/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-pon-node\",\n  \"exit_code\": 0,\n  \"seconds\": 1306.6020011417568,\n  \"stderr\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"stdout\": {\n    \"bytes\": 193626,\n    \"sha256\": \"338b66c9410f6cf92320cadd28a9cdc3f43fa569b5ecba60ae4a8249ce0b7029\"\n  },\n  \"timed_out\": false,\n  \"timeout_seconds\": 2400,\n  \"tool_after\": {\n    \"bytes\": 654210720,\n    \"sha256\": \"cc6018e5fa7e01258e08128107da459bfdb18d84d950846b68c4fc17fab99b37\"\n  },\n  \"tool_before\": {\n    \"bytes\": 654210720,\n    \"sha256\": \"cc6018e5fa7e01258e08128107da459bfdb18d84d950846b68c4fc17fab99b37\"\n  }\n}\n",
+        "version": "66306:91384159:863:1797595249471660543:1797595249471660543"
+      },
+      {
+        "eof": true,
+        "path": "/home/qq/g43-f735-p1/current/s04/commands/complete-consumer-strict-clippy/command.json",
+        "sha256": "edca3db53066539b36774e4cbf8db23f0d4c6b26943bfa69e541d62a98d155b1",
+        "size": 1156,
+        "text": "{\n  \"argv\": [\n    \"/home/qq/g43-f735-r1/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo\",\n    \"clippy\",\n    \"--locked\",\n    \"--offline\",\n    \"--manifest-path\",\n    \"/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/Cargo.toml\",\n    \"--no-default-features\",\n    \"-p\",\n    \"trnm-service-settlement\",\n    \"-p\",\n    \"trnm-pon-node\",\n    \"--features\",\n    \"hia-generation-payment-native\",\n    \"--all-targets\",\n    \"--\",\n    \"-D\",\n    \"warnings\"\n  ],\n  \"cwd\": \"/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium\",\n  \"exit_code\": 101,\n  \"seconds\": 34.44162356201559,\n  \"stderr\": {\n    \"bytes\": 5587,\n    \"sha256\": \"50b6e89e903f0fc6932aedd99bcfd59bd84656580366b14c4239f16154c6e6f0\"\n  },\n  \"stdout\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"timed_out\": false,\n  \"timeout_seconds\": 2400,\n  \"tool_after\": {\n    \"bytes\": 42185192,\n    \"sha256\": \"841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66\"\n  },\n  \"tool_before\": {\n    \"bytes\": 42185192,\n    \"sha256\": \"841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66\"\n  }\n}\n",
+        "version": "66306:91262623:1156:1797595300965786435:1797595300965786435"
+      },
+      {
+        "eof": true,
+        "path": "/home/qq/g43-f735-p1/current/s04/commands/complete-consumer-strict-clippy/stderr.raw",
+        "sha256": "50b6e89e903f0fc6932aedd99bcfd59bd84656580366b14c4239f16154c6e6f0",
+        "size": 5587,
+        "text": "    Checking typenum v1.20.1\n   Compiling version_check v0.9.5\n   Compiling generic-array v0.14.7\n   Compiling proc-macro2 v1.0.106\n   Compiling find-msvc-tools v0.1.9\n   Compiling quote v1.0.45\n   Compiling unicode-ident v1.0.24\n   Compiling shlex v1.3.0\n   Compiling cc v1.2.59\n    Checking cfg-if v1.0.4\n    Checking cmov v0.5.4\n    Checking ctutils v0.4.6\n    Checking zeroize v1.9.1\n    Checking hybrid-array v0.4.15\n   Compiling syn v3.0.9\n    Checking block-buffer v0.12.1\n    Checking crypto-common v0.2.2\n    Checking digest v0.11.3\n   Compiling syn v2.0.117\n   Compiling serde_core v1.0.229\n   Compiling sha2-asm v0.6.4\n   Compiling vcpkg v0.2.15\n   Compiling semver v1.0.27\n   Compiling pkg-config v0.3.32\n   Compiling rustc_version v0.4.1\n   Compiling libsqlite3-sys v0.39.1\n    Checking block-buffer v0.10.4\n    Checking crypto-common v0.1.7\n    Checking bitflags v2.11.0\n   Compiling zmij v1.0.21\n   Compiling cfg_aliases v0.2.2\n    Checking digest v0.10.7\n   Compiling curve25519-dalek v5.1.0\n    Checking signature v3.0.0\n   Compiling winnow v1.0.4\n   Compiling equivalent v1.0.2\n   Compiling serde_json v1.0.149\n   Compiling hashbrown v0.16.1\n    Checking cpufeatures v0.2.17\n    Checking foldhash v0.2.0\n   Compiling libc v0.2.184\n    Checking cpufeatures v0.3.1\n    Checking hashbrown v0.17.1\n    Checking sha2 v0.10.9\n   Compiling indexmap v2.13.1\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling curve25519-dalek-derive v0.1.1\n    Checking subtle v2.6.1\n   Compiling autocfg v1.5.1\n    Checking itoa v1.0.18\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n    Checking memchr v2.8.0\n   Compiling toml_edit v0.25.13+spec-1.1.0\n   Compiling num-traits v0.2.19\n    Checking hashlink v0.12.2\n    Checking sha2 v0.11.1\n    Checking ed25519 v3.0.0\n   Compiling serde v1.0.229\n    Checking fallible-streaming-iterator v0.1.9\n    Checking smallvec v1.15.1\n    Checking fallible-iterator v0.3.0\n    Checking rusqlite v0.41.1\n    Checking ed25519-dalek v3.0.0\n   Compiling proc-macro-crate v3.5.0\n   Compiling borsh v1.8.1\n   Compiling serde_derive v1.0.229\n   Compiling thiserror v1.0.69\n   Compiling once_cell v1.21.4\n   Compiling borsh-derive v1.8.1\n   Compiling thiserror-impl v1.0.69\n    Checking keccak v0.2.2\n    Checking sponge-cursor v0.1.0\n   Compiling anyhow v1.0.103\n    Checking shake v0.1.0\n    Checking module-lattice v0.2.3\n   Compiling rustix v1.1.6\n    Checking hex v0.4.3\n    Checking trnm-protocol v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-protocol)\n    Checking ml-dsa v0.1.1\n   Compiling trnm-generation-prepare-boundary v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-generation-prepare-boundary)\n    Checking linux-raw-sys v0.12.1\n   Compiling getrandom v0.4.2\n    Checking trnm-crypto-primitives v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-crypto-primitives)\n   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-sqlite-io-boundary)\n    Checking trnm-task-kernel v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-task-kernel)\n   Compiling nix v0.30.1\n    Checking fastrand v2.3.0\n    Checking tempfile v3.27.0\n    Checking getrandom v0.2.17\n    Checking fs2 v0.4.3\n    Checking trnm-verification-profiles v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-verification-profiles)\n    Checking trnm-mvcc-fee v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-mvcc-fee)\n    Checking trnm-data-availability v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-data-availability)\n    Checking trnm-service-settlement v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-service-settlement)\n    Checking trnm-release-bundle v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-release-bundle)\n    Checking trnm-mempool v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-mempool)\n    Checking trnm-transport v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-transport)\n    Checking trnm-pon-node v0.1.0 (/home/qq/trnm-hia-v43-f735ee76b68c-20261218/chain-public/trillionnium/crates/trnm-pon-node)\nerror[E0599]: no variant or associated item named `Commit` found for enum `rusqlite::hooks::TransactionOperation` in the current scope\n   --> crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_reobserve_v43.rs:398:70\n    |\n398 | ...                   operation: TransactionOperation::Commit\n    |                                                        ^^^^^^ variant or associated item not found in `rusqlite::hooks::TransactionOperation`\n\nerror[E0599]: no variant or associated item named `Commit` found for enum `rusqlite::hooks::TransactionOperation` in the current scope\n   --> crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_reobserve_v43.rs:455:54\n    |\n455 |                     operation: TransactionOperation::Commit,\n    |                                                      ^^^^^^ variant or associated item not found in `rusqlite::hooks::TransactionOperation`\n\nFor more information about this error, try `rustc --explain E0599`.\nerror: could not compile `trnm-service-settlement` (lib test) due to 2 previous errors\nwarning: build failed, waiting for other jobs to finish...\n",
+        "version": "66306:91262622:5587:1797595300944958671:1797595300944958671"
+      }
+    ],
+    "snapshot_scope": "independent_file",
+    "truncated": false
+  },
+  "fixed_complete_stdout": "{\"event\": \"actual-pinned-m12-clippy\", \"context\": \"default\"}\n{\"context\": \"default\", \"event\": \"complete-m12-library-finished\", \"executable\": \"/home/qq/g43fix-f735-p2/m12-12/default/target/debug/deps/trnm_service_settlement-930b60ee9845c759\", \"executed\": {\"failed\": 0, \"filtered\": 0, \"ignored\": 1, \"ignored_tests_qualified\": false, \"passed\": 136, \"preexisting_current_ignored\": {\"store::snapshot_tests::process_death_child_fixture\": \"ignored, child fixture explicitly executed by process_death_preserves_fail_closed_and_exact_retry\"}, \"registered\": 137, \"tests\": [\"native_budget::evidence::tests::evidence_export_rechecks_live_journal_instead_of_trusting_a_cached_report\", \"native_budget::evidence::tests::evidence_snapshot_preserves_binding_and_checks_exact_prefix\", \"native_budget::task_operation_v2::tests::checkpoints_detect_local_rollback_and_owner_fence_still_blocks_redispatch\", \"native_budget::task_operation_v2::tests::exact_binding_and_fresh_namespace_reject_old_journals\", \"native_budget::task_operation_v2::tests::payment_readback_enforces_the_latest_persisted_anchor_across_tasks\", \"native_budget::task_operation_v2::tests::payment_readback_obeys_other_claim_anchor_after_reopen\", \"native_budget::task_operation_v2::tests::payment_readback_refuses_a_concurrent_journal_append_during_owner_observation\", \"native_budget::task_operation_v2::tests::payment_readback_rejects_same_generation_anchor_changes_without_rewriting_no_gain_fee\", \"native_budget::task_operation_v2::tests::second_journal_and_lost_owner_acknowledgement_never_receive_a_second_new\", \"native_budget::task_operation_v2::tests::stale_native_anchor_capacity_and_resource_overrun_fail_closed\", \"native_budget::task_operation_v2::tests::task_operation_regular_wal_reopen_keeps_checkpoint_and_one_time_begin\", \"native_budget::task_operation_v2::tests::unknown_output_is_bound_once_after_durable_intent_costs_and_actual_delivery\", \"native_budget::tests::all_six_lanes_bind_actual_row_shapes_and_payment_stays_an_owner_proof\", \"native_budget::tests::an_in_window_anchor_cannot_override_its_cancelled_native_funding_row\", \"native_budget::tests::closed_source_and_unknown_cost_cannot_be_reallocated_after_reorg\", \"native_budget::tests::completed_effect_readback_rejects_new_generation_append_and_preserves_unknown\", \"native_budget::tests::completed_effect_readback_rejects_same_generation_append_from_second_connection\", \"native_budget::tests::completed_effect_readback_rejects_stale_or_changed_owner_after_restart\", \"native_budget::tests::completed_effect_readback_requires_exact_history_and_original_chain\", \"native_budget::tests::completed_no_gain_service_cannot_record_payment_without_resource_outcome\", \"native_budget::tests::composition_preflight_checks_late_funding_failure_without_changing_the_journal\", \"native_budget::tests::composition_preflight_is_not_authority_and_exact_recovery_keeps_original_context\", \"native_budget::tests::effect_window_refusal_does_not_consume_an_intent_or_change_its_exact_binding\", \"native_budget::tests::effect_window_replay_survives_reorg_and_restart_only_for_reconciliation\", \"native_budget::tests::expiry_charges_unknown_jobs_without_removing_pending_target_intents\", \"native_budget::tests::global_operation_binding_cannot_be_reused_for_another_claim\", \"native_budget::tests::journal_damage_foreign_store_and_policy_repin_are_fail_closed\", \"native_budget::tests::journal_namespace_and_length_framing_have_an_exact_independent_vector\", \"native_budget::tests::journal_replay_rechecks_the_recorded_window_against_its_own_anchor\", \"native_budget::tests::journal_write_fence_committed_readback_requires_exact_prefix_and_allows_valid_append\", \"native_budget::tests::journal_write_fence_does_not_hide_user_objects_behind_sql_like_underscore\", \"native_budget::tests::journal_write_fence_rechecks_live_namespace_for_same_id_replay_and_report\", \"native_budget::tests::journal_write_fence_refuses_successful_statements_that_rewind_the_intent\", \"native_budget::tests::journal_write_fence_refuses_suppressed_intent_before_new_dispatch\", \"native_budget::tests::journal_write_fence_same_id_replay_never_uses_an_old_memory_state\", \"native_budget::tests::native_budget_regular_wal_reopen_keeps_pending_money_and_unknown_cost\", \"native_budget::tests::native_payment_readback_rechecks_exact_current_owner_and_never_changes_history\", \"native_budget::tests::native_payment_readback_rejects_new_generation_append_and_preserves_unknown\", \"native_budget::tests::native_payment_readback_rejects_same_generation_append_from_second_connection\", \"native_budget::tests::native_quota_payment_preserves_zero_credit_when_actual_fee_consumes_gross\", \"native_budget::tests::native_reward_budget_and_claim_cannot_invent_fractional_maturation\", \"native_budget::tests::native_reward_payment_requires_original_reward_identity_and_entire_amount\", \"native_budget::tests::native_store_path_controls::native_openers_propagate_sidecar_inspection_error_before_creating_database\", \"native_budget::tests::native_store_path_controls::native_openers_refuse_nonregular_sidecars_before_creating_database\", \"native_budget::tests::native_store_path_controls::native_openers_refuse_symlink_sidecars_before_creating_or_touching_files\", \"native_budget::tests::native_task_and_quota_cannot_reserve_an_impossible_zero_output\", \"native_budget::tests::no_gain_cannot_unlock_rewards_or_reclassify_failed_contracts\", \"native_budget::tests::no_gain_contract_fee_requires_completed_effect_and_exact_native_payment\", \"native_budget::tests::old_owner_generation_and_context_cannot_authorize_new_jobs\", \"native_budget::tests::payment_requires_exact_source_beneficiary_operation_and_real_fee_split\", \"native_budget::tests::release_claim_is_rechecked_before_the_first_external_intent\", \"native_budget::tests::reorg_and_restart_preserve_pending_and_completed_effects_without_redispatch\", \"native_budget::tests::reports_read_one_snapshot_while_another_handle_appends\", \"native_budget::tests::reward_same_id_with_changed_sibling_fees_cannot_fund_new_physical_work\", \"native_budget::tests::source_is_rechecked_before_each_new_effect_and_cannot_be_reassigned_across_lanes\", \"native_budget::tests::task_existing_receipt_must_bind_subject_before_reservation_and_intent\", \"native_budget::tests::two_store_handles_cannot_double_reserve_the_same_native_funds\", \"native_budget::tests::unknown_cost_is_full_and_repair_dimensions_are_independently_bounded\", \"native_generation_budget_v2::tests::a_second_generation_journal_cannot_claim_the_same_task_or_reset_its_deadline\", \"native_generation_budget_v2::tests::actual_resource_overrun_is_retained_without_clipping_or_positive\", \"native_generation_budget_v2::tests::cancel_after_verified_preserves_cost_and_cancel_after_settlement_intent_is_too_late\", \"native_generation_budget_v2::tests::cancel_before_dispatch_is_terminal_after_cold_reopen_without_repinning_funds\", \"native_generation_budget_v2::tests::cancellation_committed_while_verifier_runs_is_sticky_and_blocks_settlement\", \"native_generation_budget_v2::tests::committed_intent_after_cold_restart_never_reissues_new_even_without_funding\", \"native_generation_budget_v2::tests::generation_namespace_refuses_v1_without_migration_or_writes\", \"native_generation_budget_v2::tests::generation_prepare_rejects_full_journal_before_claiming_a_fresh_task\", \"native_generation_budget_v2::tests::generation_prepare_rejects_invalid_or_stale_anchor_before_claiming_a_fresh_task\", \"native_generation_budget_v2::tests::generation_prepare_write_failure_keeps_original_claim_for_same_journal_retry\", \"native_generation_budget_v2::tests::generation_regular_wal_reopen_keeps_original_identity_and_pending_dispatch\", \"native_generation_budget_v2::tests::historical_payment_survives_reorg_and_reobservation_never_mints_a_replacement\", \"native_generation_budget_v2::tests::one_of_two_handles_gets_new_and_unknown_consumes_the_original_reservation\", \"native_generation_budget_v2::tests::original_deadline_and_clock_domain_never_renew_on_replay\", \"native_generation_budget_v2::tests::payment_readback_rejects_new_generation_append_and_retains_unknown_after_reopen\", \"native_generation_budget_v2::tests::payment_readback_rejects_same_generation_append_from_second_connection\", \"native_generation_budget_v2::tests::provider_identity_and_ack_never_substitute_for_full_verifier\", \"native_generation_budget_v2::tests::restored_fixed_size_blobs_refuse_before_owner_callbacks_and_cold_reopen\", \"store::snapshot_tests::concurrent_writers_serialize_exact_retry_and_stale_parent\", \"store::snapshot_tests::invalid_fresh_height_preserves_missing_path_and_corrected_retry\", \"store::snapshot_tests::later_empty_successor_does_not_report_a_permanent_fence\", \"store::snapshot_tests::leading_double_slash_path_remains_readable_after_create_and_commit\", \"store::snapshot_tests::legacy_unfinishable_rollup_journal_reopens_and_replays_without_repair\", \"store::snapshot_tests::legacy_zero_block_successor_reopens_and_replays_without_repair\", \"store::snapshot_tests::legal_writer_during_preview_is_stale_not_tampering\", \"store::snapshot_tests::maximum_fresh_height_is_representable\", \"store::snapshot_tests::mixed_empty_and_command_writers_preserve_marker_kind_and_history\", \"store::snapshot_tests::overlapping_empty_retry_can_require_a_fresh_retry_after_cas\", \"store::snapshot_tests::preview_readback_preserves_tamper_and_fence_errors\", \"store::snapshot_tests::preview_rejects_historical_block_id_reuse_without_mutation\", \"store::snapshot_tests::preview_sqlite_sequence_bounds_cover_empty_and_multi_command_batches\", \"store::snapshot_tests::process_death_preserves_fail_closed_and_exact_retry\", \"store::snapshot_tests::read_only_uri_preserves_path_escapes_without_authority\", \"store::snapshot_tests::read_snapshot_blocks_fence_commit_until_release\", \"store::snapshot_tests::wal_header_is_rejected_without_creating_sidecars\", \"tests::bilateral_authority_fields_and_signature_domains_reject_atomically\", \"tests::canonical_command_bytes_reject_trailing_and_truncation\", \"tests::command_after_empty_block_is_rejected_without_changing_recoverable_head\", \"tests::commit_uncertainty_reopens_to_exact_source_target_or_permanent_fence\", \"tests::committed_block_journal_covers_empty_same_block_and_tamper_boundaries\", \"tests::committed_block_marker_replay_fails_closed_at_row_bound\", \"tests::create_open_rejects_dangling_store_symlink\", \"tests::dangling_sqlite_sidecar_symlink_is_rejected\", \"tests::duplicate_price_resource_keys_are_rejected_before_store_creation\", \"tests::duplicate_usage_resource_keys_preserve_state_and_allow_valid_retry\", \"tests::empty_retry_requires_exact_parent_and_empty_successor_marker\", \"tests::execution_preview_accepts_last_sqlite_height_and_matches_commit\", \"tests::execution_preview_checks_bilateral_receipt_and_preserves_durable_rows\", \"tests::execution_preview_rejects_oversized_command_batches_before_allocation\", \"tests::execution_preview_rejects_unrepresentable_height_without_changing_cold_state\", \"tests::exhausted_settlement_counters_preserve_preview_retry_and_cold_state\", \"tests::first_command_at_genesis_anchor_remains_recoverable\", \"tests::full_width_equivalent_fee_ratios_conserve_and_reopen\", \"tests::genuinely_signed_foreign_context_and_identity_bodies_reject_atomically\", \"tests::last_representable_rollup_successor_settles_and_reopens\", \"tests::last_settlement_counter_successor_settles_replays_and_reopens\", \"tests::maximum_charge_fee_conserves_full_u128_escrow_and_reopens\", \"tests::new_rollup_requires_representable_settlement_successor\", \"tests::open_existing_requires_precreated_regular_nonsymlink_store\", \"tests::oversized_operation_field_fails_before_replay_decode\", \"tests::oversized_operation_identity_fails_before_replay_decode\", \"tests::permanent_fence_blocks_confirmation_from_preexisting_handle\", \"tests::proportional_fee_matches_independent_big_integer_vectors\", \"tests::readback_rejects_store_path_replaced_by_symlink\", \"tests::receipt_rollup_and_settlement_are_bilateral_gap_free_and_conserved\", \"tests::receipt_signatures_sequence_prices_and_cumulative_roots_fail_closed\", \"tests::rollup_requires_complete_exact_unassigned_receipt_interval\", \"tests::schema_sidecar_row_and_self_consistent_state_substitution_fail_closed\", \"tests::settlement_destination_overflow_preserves_all_durable_value_and_retry_state\", \"tests::settlement_maturity_versions_replay_and_one_shot_are_exact\", \"tests::sqlite_sidecar_inspection_error_refuses_before_database_creation\", \"tests::sqlite_sidecar_objects_refuse_creation_and_reopen_without_file_effects\", \"tests::state_reads_reject_a_durable_fence_on_all_existing_handles\", \"tests::usage_key_uniqueness_distinguishes_units_and_checks_nonadjacent_entries\", \"tests::vector_inventory_matches_candidate_assertions\", \"tests::zero_block_successor_command_rejects_atomically_like_preview\", \"tests::zero_block_successor_empty_rejects_atomically_like_preview\", \"tests::zero_genesis_block_retains_same_block_command_and_cold_replay\"]}, \"identity\": {\"bytes\": 41132768, \"sha256\": \"c2427921867ce99efb293d65d3e3765a0f1bdd607878d02b072d732a06b75675\"}, \"original_test_profile\": {\"debug_assertions\": true, \"debuginfo\": 2, \"opt_level\": \"0\", \"overflow_checks\": true, \"test\": true}}\n{\"event\": \"actual-pinned-m12-clippy\", \"context\": \"selfhost-payment\"}\n{\"context\": \"selfhost-payment\", \"event\": \"complete-m12-library-finished\", \"executable\": \"/home/qq/g43fix-f735-p2/m12-12/s04/target/debug/deps/trnm_service_settlement-556a469df9eb8534\", \"executed\": {\"failed\": 0, \"filtered\": 0, \"ignored\": 1, \"ignored_tests_qualified\": false, \"passed\": 178, \"preexisting_current_ignored\": {\"store::snapshot_tests::process_death_child_fixture\": \"ignored, child fixture explicitly executed by process_death_preserves_fail_closed_and_exact_retry\"}, \"registered\": 179, \"tests\": [\"native_budget::evidence::tests::evidence_export_rechecks_live_journal_instead_of_trusting_a_cached_report\", \"native_budget::evidence::tests::evidence_snapshot_preserves_binding_and_checks_exact_prefix\", \"native_budget::task_operation_v2::tests::checkpoints_detect_local_rollback_and_owner_fence_still_blocks_redispatch\", \"native_budget::task_operation_v2::tests::exact_binding_and_fresh_namespace_reject_old_journals\", \"native_budget::task_operation_v2::tests::payment_readback_enforces_the_latest_persisted_anchor_across_tasks\", \"native_budget::task_operation_v2::tests::payment_readback_obeys_other_claim_anchor_after_reopen\", \"native_budget::task_operation_v2::tests::payment_readback_refuses_a_concurrent_journal_append_during_owner_observation\", \"native_budget::task_operation_v2::tests::payment_readback_rejects_same_generation_anchor_changes_without_rewriting_no_gain_fee\", \"native_budget::task_operation_v2::tests::second_journal_and_lost_owner_acknowledgement_never_receive_a_second_new\", \"native_budget::task_operation_v2::tests::stale_native_anchor_capacity_and_resource_overrun_fail_closed\", \"native_budget::task_operation_v2::tests::task_operation_regular_wal_reopen_keeps_checkpoint_and_one_time_begin\", \"native_budget::task_operation_v2::tests::unknown_output_is_bound_once_after_durable_intent_costs_and_actual_delivery\", \"native_budget::tests::all_six_lanes_bind_actual_row_shapes_and_payment_stays_an_owner_proof\", \"native_budget::tests::an_in_window_anchor_cannot_override_its_cancelled_native_funding_row\", \"native_budget::tests::closed_source_and_unknown_cost_cannot_be_reallocated_after_reorg\", \"native_budget::tests::completed_effect_readback_rejects_new_generation_append_and_preserves_unknown\", \"native_budget::tests::completed_effect_readback_rejects_same_generation_append_from_second_connection\", \"native_budget::tests::completed_effect_readback_rejects_stale_or_changed_owner_after_restart\", \"native_budget::tests::completed_effect_readback_requires_exact_history_and_original_chain\", \"native_budget::tests::completed_no_gain_service_cannot_record_payment_without_resource_outcome\", \"native_budget::tests::composition_preflight_checks_late_funding_failure_without_changing_the_journal\", \"native_budget::tests::composition_preflight_is_not_authority_and_exact_recovery_keeps_original_context\", \"native_budget::tests::effect_window_refusal_does_not_consume_an_intent_or_change_its_exact_binding\", \"native_budget::tests::effect_window_replay_survives_reorg_and_restart_only_for_reconciliation\", \"native_budget::tests::expiry_charges_unknown_jobs_without_removing_pending_target_intents\", \"native_budget::tests::global_operation_binding_cannot_be_reused_for_another_claim\", \"native_budget::tests::journal_damage_foreign_store_and_policy_repin_are_fail_closed\", \"native_budget::tests::journal_namespace_and_length_framing_have_an_exact_independent_vector\", \"native_budget::tests::journal_replay_rechecks_the_recorded_window_against_its_own_anchor\", \"native_budget::tests::journal_write_fence_committed_readback_requires_exact_prefix_and_allows_valid_append\", \"native_budget::tests::journal_write_fence_does_not_hide_user_objects_behind_sql_like_underscore\", \"native_budget::tests::journal_write_fence_rechecks_live_namespace_for_same_id_replay_and_report\", \"native_budget::tests::journal_write_fence_refuses_successful_statements_that_rewind_the_intent\", \"native_budget::tests::journal_write_fence_refuses_suppressed_intent_before_new_dispatch\", \"native_budget::tests::journal_write_fence_same_id_replay_never_uses_an_old_memory_state\", \"native_budget::tests::native_budget_regular_wal_reopen_keeps_pending_money_and_unknown_cost\", \"native_budget::tests::native_payment_readback_rechecks_exact_current_owner_and_never_changes_history\", \"native_budget::tests::native_payment_readback_rejects_new_generation_append_and_preserves_unknown\", \"native_budget::tests::native_payment_readback_rejects_same_generation_append_from_second_connection\", \"native_budget::tests::native_quota_payment_preserves_zero_credit_when_actual_fee_consumes_gross\", \"native_budget::tests::native_reward_budget_and_claim_cannot_invent_fractional_maturation\", \"native_budget::tests::native_reward_payment_requires_original_reward_identity_and_entire_amount\", \"native_budget::tests::native_store_path_controls::native_openers_propagate_sidecar_inspection_error_before_creating_database\", \"native_budget::tests::native_store_path_controls::native_openers_refuse_nonregular_sidecars_before_creating_database\", \"native_budget::tests::native_store_path_controls::native_openers_refuse_symlink_sidecars_before_creating_or_touching_files\", \"native_budget::tests::native_task_and_quota_cannot_reserve_an_impossible_zero_output\", \"native_budget::tests::no_gain_cannot_unlock_rewards_or_reclassify_failed_contracts\", \"native_budget::tests::no_gain_contract_fee_requires_completed_effect_and_exact_native_payment\", \"native_budget::tests::old_owner_generation_and_context_cannot_authorize_new_jobs\", \"native_budget::tests::payment_requires_exact_source_beneficiary_operation_and_real_fee_split\", \"native_budget::tests::release_claim_is_rechecked_before_the_first_external_intent\", \"native_budget::tests::reorg_and_restart_preserve_pending_and_completed_effects_without_redispatch\", \"native_budget::tests::reports_read_one_snapshot_while_another_handle_appends\", \"native_budget::tests::reward_same_id_with_changed_sibling_fees_cannot_fund_new_physical_work\", \"native_budget::tests::source_is_rechecked_before_each_new_effect_and_cannot_be_reassigned_across_lanes\", \"native_budget::tests::task_existing_receipt_must_bind_subject_before_reservation_and_intent\", \"native_budget::tests::two_store_handles_cannot_double_reserve_the_same_native_funds\", \"native_budget::tests::unknown_cost_is_full_and_repair_dimensions_are_independently_bounded\", \"native_generation_budget_v2::native_error_v32::tests::v32_callback_invalid_store_and_io_are_not_coerced_to_owner_strings\", \"native_generation_budget_v2::native_error_v32::tests::v32_callback_moves_the_original_owner_string_allocation_once\", \"native_generation_budget_v2::native_error_v32::tests::v32_commit_uncertainty_remains_an_error_without_a_checkpoint\", \"native_generation_budget_v2::native_error_v32::tests::v32_every_native_invalid_reason_keeps_the_original_public_cause\", \"native_generation_budget_v2::native_error_v32::tests::v32_io_preserves_raw_errno_and_the_original_owned_custom_cause\", \"native_generation_budget_v2::native_error_v32::tests::v32_malformed_or_unrelated_tokens_do_not_consume_the_original_cause\", \"native_generation_budget_v2::native_error_v32::tests::v32_native_codec_factory_matches_actual_borsh_short_trailing_enum_and_option_errors\", \"native_generation_budget_v2::native_error_v32::tests::v32_native_codec_factory_matches_actual_borsh_string_utf8_error_payloads\", \"native_generation_budget_v2::native_error_v32::tests::v32_normal_failed_rollback_is_not_retried_after_original_primary\", \"native_generation_budget_v2::native_error_v32::tests::v32_real_sqlite_errors_keep_the_exact_variant_code_column_and_message\", \"native_generation_budget_v2::native_error_v32::tests::v32_store_conversion_failure_retains_its_original_boxed_source\", \"native_generation_budget_v2::tests::a_second_generation_journal_cannot_claim_the_same_task_or_reset_its_deadline\", \"native_generation_budget_v2::tests::actual_resource_overrun_is_retained_without_clipping_or_positive\", \"native_generation_budget_v2::tests::cancel_after_verified_preserves_cost_and_cancel_after_settlement_intent_is_too_late\", \"native_generation_budget_v2::tests::cancel_before_dispatch_is_terminal_after_cold_reopen_without_repinning_funds\", \"native_generation_budget_v2::tests::cancellation_committed_while_verifier_runs_is_sticky_and_blocks_settlement\", \"native_generation_budget_v2::tests::committed_intent_after_cold_restart_never_reissues_new_even_without_funding\", \"native_generation_budget_v2::tests::generation_namespace_refuses_v1_without_migration_or_writes\", \"native_generation_budget_v2::tests::generation_prepare_rejects_full_journal_before_claiming_a_fresh_task\", \"native_generation_budget_v2::tests::generation_prepare_rejects_invalid_or_stale_anchor_before_claiming_a_fresh_task\", \"native_generation_budget_v2::tests::generation_prepare_write_failure_keeps_original_claim_for_same_journal_retry\", \"native_generation_budget_v2::tests::generation_regular_wal_reopen_keeps_original_identity_and_pending_dispatch\", \"native_generation_budget_v2::tests::historical_payment_survives_reorg_and_reobservation_never_mints_a_replacement\", \"native_generation_budget_v2::tests::native_local_v33::native_v33_full_original_record_operation_and_history_domain_replays\", \"native_generation_budget_v2::tests::native_local_v33::native_v33_held_writer_fence_rejects_a_real_suffix_before_local_append\", \"native_generation_budget_v2::tests::native_local_v33::native_v33_long_input_path_and_cold_local_replays_preserve_full_values\", \"native_generation_budget_v2::tests::native_local_v33::native_v33_original_codec_failure_precedes_all_argument_decisions\", \"native_generation_budget_v2::tests::native_local_v33::native_v33_original_local_results_and_physical_journals_match\", \"native_generation_budget_v2::tests::native_local_v33::native_v33_postcommit_store_error_retains_each_original_invocation_checkpoint\", \"native_generation_budget_v2::tests::native_local_v33::native_v33_semantic_primary_survives_one_failed_rollback_without_retry\", \"native_generation_budget_v2::tests::native_local_v33::native_v33_store_primary_survives_one_failed_rollback_without_retry\", \"native_generation_budget_v2::tests::native_payment_v41::native_v41_callback_error_objects_move_once_without_retry_or_append\", \"native_generation_budget_v2::tests::native_payment_v41::native_v41_commit_refusal_rolls_back_and_retry_records_one_payment\", \"native_generation_budget_v2::tests::native_payment_v41::native_v41_original_results_queries_error_precedence_and_complete_journals_match\", \"native_generation_budget_v2::tests::native_payment_v41::native_v41_payment_crosses_the_first_record_bank_without_truncating_the_journal\", \"native_generation_budget_v2::tests::native_payment_v41::native_v41_physical_sql_refusals_preserve_callback_order_error_type_and_rollback\", \"native_generation_budget_v2::tests::native_payment_v41::native_v41_postcommit_failure_preserves_actual_head_and_cold_owner_free_replay\", \"native_generation_budget_v2::tests::native_payment_v41::native_v41_stale_recovery_fence_refuses_before_the_owner_observation\", \"native_generation_budget_v2::tests::native_prepare_v32::native_v32_borrows_original_connection_and_retains_the_long_path_domain\", \"native_generation_budget_v2::tests::native_prepare_v32::native_v32_callback_error_objects_move_once_without_owner_retries\", \"native_generation_budget_v2::tests::native_prepare_v32::native_v32_cleanup_secondary_error_does_not_replace_the_original_primary\", \"native_generation_budget_v2::tests::native_prepare_v32::native_v32_full_original_record_operation_and_history_domain_replays\", \"native_generation_budget_v2::tests::native_prepare_v32::native_v32_held_writer_fence_rejects_a_real_head_change_before_all_callbacks\", \"native_generation_budget_v2::tests::native_prepare_v32::native_v32_original_codec_error_and_root_before_codec_precedence_match\", \"native_generation_budget_v2::tests::native_prepare_v32::native_v32_original_error_precedence_callbacks_and_physical_journal_match\", \"native_generation_budget_v2::tests::native_prepare_v32::native_v32_postcommit_store_error_keeps_the_original_invocation_checkpoint\", \"native_generation_budget_v2::tests::native_reobserve_v43::native_v43_actual_first_write_checkpoint_takes_precedence_without_read_checkpoint_update\", \"native_generation_budget_v2::tests::native_reobserve_v43::native_v43_original_results_queries_error_precedence_and_unchanged_journals_match\", \"native_generation_budget_v2::tests::native_reobserve_v43::native_v43_owned_callback_errors_move_once_without_retry_or_checkpoint\", \"native_generation_budget_v2::tests::native_reobserve_v43::native_v43_physical_read_begin_and_commit_refusals_preserve_order_and_retry\", \"native_generation_budget_v2::tests::native_reobserve_v43::native_v43_same_connection_owner_transactions_survive_callback_and_second_begin_errors\", \"native_generation_budget_v2::tests::native_reobserve_v43::native_v43_second_connection_append_refuses_current_and_fenced_heads_after_owner\", \"native_generation_budget_v2::tests::native_reobserve_v43::native_v43_shared_readonly_connection_ends_both_snapshots_without_write_attempts\", \"native_generation_budget_v2::tests::native_reobserve_v43::native_v43_two_complete_snapshots_replay_across_the_first_private_record_bank\", \"native_generation_budget_v2::tests::one_of_two_handles_gets_new_and_unknown_consumes_the_original_reservation\", \"native_generation_budget_v2::tests::original_deadline_and_clock_domain_never_renew_on_replay\", \"native_generation_budget_v2::tests::payment_readback_rejects_new_generation_append_and_retains_unknown_after_reopen\", \"native_generation_budget_v2::tests::payment_readback_rejects_same_generation_append_from_second_connection\", \"native_generation_budget_v2::tests::provider_identity_and_ack_never_substitute_for_full_verifier\", \"native_generation_budget_v2::tests::restored_fixed_size_blobs_refuse_before_owner_callbacks_and_cold_reopen\", \"store::snapshot_tests::concurrent_writers_serialize_exact_retry_and_stale_parent\", \"store::snapshot_tests::invalid_fresh_height_preserves_missing_path_and_corrected_retry\", \"store::snapshot_tests::later_empty_successor_does_not_report_a_permanent_fence\", \"store::snapshot_tests::leading_double_slash_path_remains_readable_after_create_and_commit\", \"store::snapshot_tests::legacy_unfinishable_rollup_journal_reopens_and_replays_without_repair\", \"store::snapshot_tests::legacy_zero_block_successor_reopens_and_replays_without_repair\", \"store::snapshot_tests::legal_writer_during_preview_is_stale_not_tampering\", \"store::snapshot_tests::maximum_fresh_height_is_representable\", \"store::snapshot_tests::mixed_empty_and_command_writers_preserve_marker_kind_and_history\", \"store::snapshot_tests::overlapping_empty_retry_can_require_a_fresh_retry_after_cas\", \"store::snapshot_tests::preview_readback_preserves_tamper_and_fence_errors\", \"store::snapshot_tests::preview_rejects_historical_block_id_reuse_without_mutation\", \"store::snapshot_tests::preview_sqlite_sequence_bounds_cover_empty_and_multi_command_batches\", \"store::snapshot_tests::process_death_preserves_fail_closed_and_exact_retry\", \"store::snapshot_tests::read_only_uri_preserves_path_escapes_without_authority\", \"store::snapshot_tests::read_snapshot_blocks_fence_commit_until_release\", \"store::snapshot_tests::wal_header_is_rejected_without_creating_sidecars\", \"tests::bilateral_authority_fields_and_signature_domains_reject_atomically\", \"tests::canonical_command_bytes_reject_trailing_and_truncation\", \"tests::command_after_empty_block_is_rejected_without_changing_recoverable_head\", \"tests::commit_uncertainty_reopens_to_exact_source_target_or_permanent_fence\", \"tests::committed_block_journal_covers_empty_same_block_and_tamper_boundaries\", \"tests::committed_block_marker_replay_fails_closed_at_row_bound\", \"tests::create_open_rejects_dangling_store_symlink\", \"tests::dangling_sqlite_sidecar_symlink_is_rejected\", \"tests::duplicate_price_resource_keys_are_rejected_before_store_creation\", \"tests::duplicate_usage_resource_keys_preserve_state_and_allow_valid_retry\", \"tests::empty_retry_requires_exact_parent_and_empty_successor_marker\", \"tests::execution_preview_accepts_last_sqlite_height_and_matches_commit\", \"tests::execution_preview_checks_bilateral_receipt_and_preserves_durable_rows\", \"tests::execution_preview_rejects_oversized_command_batches_before_allocation\", \"tests::execution_preview_rejects_unrepresentable_height_without_changing_cold_state\", \"tests::exhausted_settlement_counters_preserve_preview_retry_and_cold_state\", \"tests::first_command_at_genesis_anchor_remains_recoverable\", \"tests::full_width_equivalent_fee_ratios_conserve_and_reopen\", \"tests::genuinely_signed_foreign_context_and_identity_bodies_reject_atomically\", \"tests::last_representable_rollup_successor_settles_and_reopens\", \"tests::last_settlement_counter_successor_settles_replays_and_reopens\", \"tests::maximum_charge_fee_conserves_full_u128_escrow_and_reopens\", \"tests::new_rollup_requires_representable_settlement_successor\", \"tests::open_existing_requires_precreated_regular_nonsymlink_store\", \"tests::oversized_operation_field_fails_before_replay_decode\", \"tests::oversized_operation_identity_fails_before_replay_decode\", \"tests::permanent_fence_blocks_confirmation_from_preexisting_handle\", \"tests::proportional_fee_matches_independent_big_integer_vectors\", \"tests::readback_rejects_store_path_replaced_by_symlink\", \"tests::receipt_rollup_and_settlement_are_bilateral_gap_free_and_conserved\", \"tests::receipt_signatures_sequence_prices_and_cumulative_roots_fail_closed\", \"tests::rollup_requires_complete_exact_unassigned_receipt_interval\", \"tests::schema_sidecar_row_and_self_consistent_state_substitution_fail_closed\", \"tests::settlement_destination_overflow_preserves_all_durable_value_and_retry_state\", \"tests::settlement_maturity_versions_replay_and_one_shot_are_exact\", \"tests::sqlite_sidecar_inspection_error_refuses_before_database_creation\", \"tests::sqlite_sidecar_objects_refuse_creation_and_reopen_without_file_effects\", \"tests::state_reads_reject_a_durable_fence_on_all_existing_handles\", \"tests::usage_key_uniqueness_distinguishes_units_and_checks_nonadjacent_entries\", \"tests::vector_inventory_matches_candidate_assertions\", \"tests::zero_block_successor_command_rejects_atomically_like_preview\", \"tests::zero_block_successor_empty_rejects_atomically_like_preview\", \"tests::zero_genesis_block_retains_same_block_command_and_cold_replay\"]}, \"identity\": {\"bytes\": 52016744, \"sha256\": \"64f1a53ac490ec547f8788450ed77d8f1fd5db426e6f6214c5cfa0da79809c60\"}, \"original_test_profile\": {\"debug_assertions\": true, \"debuginfo\": 2, \"opt_level\": \"0\", \"overflow_checks\": true, \"test\": true}}\n{\"expected_head\": \"25476c5d84bd085b6c7c042a102a196c9ad4a2ef\", \"schema\": \"trnm.v43.sqlite-hook-api-fix-m12-observation.v1\", \"source_and_registry_intervals_unchanged\": true, \"status\": \"M12_DEFAULT_AND_SELFHOST_PAYMENT_PASS_NOT_NODE_OR_FULL_MATRIX\"}\n",
+  "fixed_full_result_local": "/workspace/scratch/f735ee76b68c/native-validation/reobserve-v43-ai395/hook-fix-25476-full-m12-result.json"
+}

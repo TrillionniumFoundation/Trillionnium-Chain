@@ -1,0 +1,44 @@
+{
+  "scope": "Actual declared Python entry loading only; --help does not execute Worker suites",
+  "rows": [
+    {
+      "phase": "worker",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_ingress_graph_v11.worker",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "9e577eb374c0835f93a9cc6e5fcb46e9dee805696732cb2fa7297c01cb24e3d2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "phase": "package",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_ingress_graph_v11.package",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ff35d12262ade424f55d37c12306eb4fb3e06568282ca94265a29019615edac8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "phase": "qualify",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_ingress_graph_v11.qualify",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a748cb328e73f5e6e3bd119333c8c6e70e6b5611c94555ee0c084c7a3379805b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

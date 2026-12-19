@@ -1,0 +1,486 @@
+{
+  "actual_original_packages": {
+    "libsqlite3_sys": {
+      "features": [
+        "bundled",
+        "bundled_bindings",
+        "cc",
+        "default",
+        "min_sqlite_version_3_45_3",
+        "pkg-config",
+        "vcpkg"
+      ],
+      "filenames": [
+        "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/target/debug/deps/liblibsqlite3_sys-ec880f923a3aae4a.rlib",
+        "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/target/debug/deps/liblibsqlite3_sys-ec880f923a3aae4a.rmeta"
+      ],
+      "manifest_path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/Cargo.toml",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#libsqlite3-sys@0.39.1",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "libsqlite3_sys",
+        "src_path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "rusqlite": {
+      "features": [
+        "bundled",
+        "cache",
+        "default",
+        "fallible_uint",
+        "ffi-sqlite-wasm-rs",
+        "hashlink",
+        "modern_sqlite"
+      ],
+      "filenames": [
+        "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/target/debug/deps/librusqlite-0338c8a281508042.rlib",
+        "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/target/debug/deps/librusqlite-0338c8a281508042.rmeta"
+      ],
+      "manifest_path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/Cargo.toml",
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#rusqlite@0.41.1",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2024",
+        "kind": [
+          "lib"
+        ],
+        "name": "rusqlite",
+        "src_path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/lib.rs",
+        "test": true
+      }
+    },
+    "trnm_state_import": {
+      "features": [],
+      "filenames": [
+        "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/target/debug/libtrnm_state_import.rlib",
+        "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/target/debug/deps/libtrnm_state_import-c9c0913c97514c31.rmeta"
+      ],
+      "manifest_path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/trillionnium/crates/trnm-state-import/Cargo.toml",
+      "package_id": "path+file:///home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/trillionnium/crates/trnm-state-import#0.1.0",
+      "target": {
+        "crate_types": [
+          "lib"
+        ],
+        "doc": true,
+        "doctest": true,
+        "edition": "2021",
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_state_import",
+        "src_path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/trillionnium/crates/trnm-state-import/src/lib.rs",
+        "test": true
+      }
+    }
+  },
+  "actual_provider_library": {
+    "bytes": 1972088,
+    "sha256": "34ff9eef20e123dc3870231a70136bf47092e24d086c4871fb62c91f8b3514c7"
+  },
+  "actual_provider_objects": {
+    "provider.o": {
+      "bytes": 15464,
+      "sha256": "07022f3e9db25cec3667f4349b41200d476fbf7ebc5aca320e8ee6d9559516b6"
+    },
+    "sqlite.o": {
+      "bytes": 3217392,
+      "sha256": "5e0219330050b233bccb25c33700a2f5806097109917bbbc3a4f857e7ef15b5f"
+    },
+    "witness.o": {
+      "bytes": 2520,
+      "sha256": "aefd87df014bb55af5df02e884e70d223d377dbdc9c7c9e5123a9e506121add1"
+    }
+  },
+  "full_snapshot_qualification": false,
+  "independent_close_failure_observed": false,
+  "mandatory_observed_boundaries": [
+    "passive-original-and-native-complete-six-rows",
+    "actual-commit-prepare-SQLITE_AUTH",
+    "actual-commit-step-SQLITE_INTERRUPT",
+    "actual-commit-finalize-SQLITE_INTERRUPT",
+    "successful-select-finalize-before-COMMIT",
+    "actual-normal-and-error-cleanup-CLOSE"
+  ],
+  "original_cargo_log": {
+    "bytes": 25852,
+    "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/snapshot-build-4.stdout.raw",
+    "sha256": "4bec1d325150d05f248c1482dd65afaaf87f4418978eb341211b878185c3bfe4"
+  },
+  "original_semantics": [
+    "read_snapshot_v0 builds and validates every row before transaction.commit() and publishes only after commit succeeds",
+    "The unchanged transaction defaults to rollback; failed commit leaves Drop to execute finish_ and a real ROLLBACK",
+    "Statement and RawStatement destruction finalizes real SQLite statements; destructor errors are not returned by Drop",
+    "Connection Drop clears its prepared-statement cache; owned InnerConnection Drop calls sqlite3_close and ignores the returned Rust Result",
+    "An explicit Connection::close API would expose its Result, but the unchanged snapshot method uses scope destruction"
+  ],
+  "preconditions": [
+    "Every selected connection originates in observed successful sqlite3_open_v2 and remains exclusively owned",
+    "No observer inspects a successfully closed connection or finalized statement",
+    "Opaque native provider operations and exact captured source/object identities are unchanged",
+    "Normal CLOSE follows actual SELECT and COMMIT finalization with zero live statements",
+    "Error reset really finalizes retained statements, then calls sqlite3_close_v2 with zero live statements",
+    "No incremental blob, backup, virtual table or extension ownership is introduced by the closed-schema fixture",
+    "Progress and authorizer fixtures are disabled immediately after the actual call; callbacks do not modify their connection"
+  ],
+  "production_node_qualified": false,
+  "return_paths": [
+    {
+      "api": "both",
+      "condition": "db is NULL",
+      "result": "SQLITE_OK",
+      "selected_late_cases": false
+    },
+    {
+      "api": "both",
+      "condition": "non-null live address has an inadmissible SQLite connection state",
+      "reason": "No invalid, stale or fabricated handle is constructed",
+      "result": "SQLITE_MISUSE",
+      "selected_late_cases": false
+    },
+    {
+      "api": "sqlite3_close",
+      "condition": "forceZombie is false and a statement or backup is still active",
+      "reason": "Actual statement counts are zero at CLOSE; admitted closed-schema provider exposes no backup/blob handle",
+      "result": "SQLITE_BUSY",
+      "selected_late_cases": false
+    },
+    {
+      "api": "both",
+      "condition": "all earlier checks passed",
+      "reason": "Zombie destruction/rollback is invoked; this function does not propagate a lower VFS-close result",
+      "result": "SQLITE_OK",
+      "selected_late_cases": true
+    }
+  ],
+  "rust_retirement_authorized": false,
+  "schema": "trnm.hia.snapshot-sqlite-close-source-proof.v1",
+  "source_after": {
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c": {
+      "bytes": 9582521,
+      "sha256": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/Cargo.toml": {
+      "bytes": 7544,
+      "sha256": "8a18d2cfc64f75140c5d23633bbd2bbbc77d719a0c3d844f8929cd6bc319f9ed"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/cache.rs": {
+      "bytes": 10263,
+      "sha256": "aabbbd6f1cb4b1961d1df4e60545def916a2564183a9c6fdf51257713523cca0"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/inner_connection.rs": {
+      "bytes": 14565,
+      "sha256": "dbe6cb6561ffcd7a35bd4210648cfdadc0e500829b46363bf34ddec311b99e42"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/lib.rs": {
+      "bytes": 88111,
+      "sha256": "9eaedb45cb295a96c31c5dfeb82542fba472d3438ed69fb8b88d1f7c18bd0001"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/raw_statement.rs": {
+      "bytes": 8551,
+      "sha256": "3ef19352ae332c93d53f5a86043b4c64b91514826c1f440a5fcbc7b6ebea806e"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/statement.rs": {
+      "bytes": 48677,
+      "sha256": "d92783eb909ec4eae6deb8b5df240861e1785325024b6754310fcd6023b0bbb2"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/transaction.rs": {
+      "bytes": 27024,
+      "sha256": "090ba0b99f970ac5845a6bb7f41758ec7775720ac5ff1c9b71dfeb1a70ee278a"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original-reference.json": {
+      "bytes": 8204,
+      "sha256": "0e0752b51860c4faa3aae0cb72e02a4647385d7a42ad8f116122da701f7736af"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/snapshot-build-4.stdout.raw": {
+      "bytes": 25852,
+      "sha256": "4bec1d325150d05f248c1482dd65afaaf87f4418978eb341211b878185c3bfe4"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/provider/build.json": {
+      "bytes": 41028,
+      "sha256": "dfe781cba5e1e674a0df936fcc7c8cc5f57a52b2b1a1928c1207c97f0c793c97"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/hia/platform/state_import_snapshot/qualification/sqlite_source.py": {
+      "bytes": 6069,
+      "sha256": "46f04302f825a806086b403f2f0b35f1cd2c696afe2c58a5d45faa742ff012ce"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/hia/platform/task_kernel/provider_abi.json": {
+      "bytes": 8929,
+      "sha256": "1347b0964fc56f412323c3bf5ed73937c16091c86669ea05fbbb8c9dbacf8e7e"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/hia/tests/snapshot_sqlite_close_return_contract.json": {
+      "bytes": 8877,
+      "sha256": "4642be9b78981e8a38aa096a2a13b7a029dc211936a02983e7c22c5eed502d70"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/trillionnium/crates/trnm-state-import/src/lib.rs": {
+      "bytes": 185104,
+      "sha256": "39ed0221f01fe1444a2bff4b43dfc0759c1a0145b6e61f48661c56c9dff9a2dc"
+    }
+  },
+  "source_before": {
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c": {
+      "bytes": 9582521,
+      "sha256": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/Cargo.toml": {
+      "bytes": 7544,
+      "sha256": "8a18d2cfc64f75140c5d23633bbd2bbbc77d719a0c3d844f8929cd6bc319f9ed"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/cache.rs": {
+      "bytes": 10263,
+      "sha256": "aabbbd6f1cb4b1961d1df4e60545def916a2564183a9c6fdf51257713523cca0"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/inner_connection.rs": {
+      "bytes": 14565,
+      "sha256": "dbe6cb6561ffcd7a35bd4210648cfdadc0e500829b46363bf34ddec311b99e42"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/lib.rs": {
+      "bytes": 88111,
+      "sha256": "9eaedb45cb295a96c31c5dfeb82542fba472d3438ed69fb8b88d1f7c18bd0001"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/raw_statement.rs": {
+      "bytes": 8551,
+      "sha256": "3ef19352ae332c93d53f5a86043b4c64b91514826c1f440a5fcbc7b6ebea806e"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/statement.rs": {
+      "bytes": 48677,
+      "sha256": "d92783eb909ec4eae6deb8b5df240861e1785325024b6754310fcd6023b0bbb2"
+    },
+    "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/transaction.rs": {
+      "bytes": 27024,
+      "sha256": "090ba0b99f970ac5845a6bb7f41758ec7775720ac5ff1c9b71dfeb1a70ee278a"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original-reference.json": {
+      "bytes": 8204,
+      "sha256": "0e0752b51860c4faa3aae0cb72e02a4647385d7a42ad8f116122da701f7736af"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/snapshot-build-4.stdout.raw": {
+      "bytes": 25852,
+      "sha256": "4bec1d325150d05f248c1482dd65afaaf87f4418978eb341211b878185c3bfe4"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/provider/build.json": {
+      "bytes": 41028,
+      "sha256": "dfe781cba5e1e674a0df936fcc7c8cc5f57a52b2b1a1928c1207c97f0c793c97"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/hia/platform/state_import_snapshot/qualification/sqlite_source.py": {
+      "bytes": 6069,
+      "sha256": "46f04302f825a806086b403f2f0b35f1cd2c696afe2c58a5d45faa742ff012ce"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/hia/platform/task_kernel/provider_abi.json": {
+      "bytes": 8929,
+      "sha256": "1347b0964fc56f412323c3bf5ed73937c16091c86669ea05fbbb8c9dbacf8e7e"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/hia/tests/snapshot_sqlite_close_return_contract.json": {
+      "bytes": 8877,
+      "sha256": "4642be9b78981e8a38aa096a2a13b7a029dc211936a02983e7c22c5eed502d70"
+    },
+    "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/trillionnium/crates/trnm-state-import/src/lib.rs": {
+      "bytes": 185104,
+      "sha256": "39ed0221f01fe1444a2bff4b43dfc0759c1a0145b6e61f48661c56c9dff9a2dc"
+    }
+  },
+  "source_excerpts": [
+    {
+      "end": "\n}",
+      "id": "connection-busy",
+      "line": 189624,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c",
+      "source": "sqlite",
+      "start": "static int connectionIsBusy(sqlite3 *db){",
+      "text": "static int connectionIsBusy(sqlite3 *db){\n  int j;\n  assert( sqlite3_mutex_held(db->mutex) );\n  if( db->pVdbe ) return 1;\n  for(j=0; j<db->nDb; j++){\n    Btree *pBt = db->aDb[j].pBt;\n    if( pBt && sqlite3BtreeIsInBackup(pBt) ) return 1;\n  }\n  return 0;\n}"
+    },
+    {
+      "end": "\n}",
+      "id": "close-return-paths",
+      "line": 189638,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c",
+      "source": "sqlite",
+      "start": "static int sqlite3Close(sqlite3 *db, int forceZombie){",
+      "text": "static int sqlite3Close(sqlite3 *db, int forceZombie){\n  if( !db ){\n    /* EVIDENCE-OF: R-63257-11740 Calling sqlite3_close() or\n    ** sqlite3_close_v2() with a NULL pointer argument is a harmless no-op. */\n    return SQLITE_OK;\n  }\n  if( !sqlite3SafetyCheckSickOrOk(db) ){\n    return SQLITE_MISUSE_BKPT;\n  }\n  sqlite3_mutex_enter(db->mutex);\n  if( db->mTrace & SQLITE_TRACE_CLOSE ){\n    db->trace.xV2(SQLITE_TRACE_CLOSE, db->pTraceArg, db, 0);\n  }\n\n  /* Force xDisconnect calls on all virtual tables */\n  disconnectAllVtab(db);\n\n  /* If a transaction is open, the disconnectAllVtab() call above\n  ** will not have called the xDisconnect() method on any virtual\n  ** tables in the db->aVTrans[] array. The following sqlite3VtabRollback()\n  ** call will do so. We need to do this before the check for active\n  ** SQL statements below, as the v-table implementation may be storing\n  ** some prepared statements internally.\n  */\n  sqlite3VtabRollback(db);\n\n  /* Legacy behavior (sqlite3_close() behavior) is to return\n  ** SQLITE_BUSY if the connection can not be closed immediately.\n  */\n  if( !forceZombie && connectionIsBusy(db) ){\n    sqlite3ErrorWithMsg(db, SQLITE_BUSY, \"unable to close due to unfinalized \"\n       \"statements or unfinished backups\");\n    sqlite3_mutex_leave(db->mutex);\n    return SQLITE_BUSY;\n  }\n\n#ifdef SQLITE_ENABLE_SQLLOG\n  if( sqlite3GlobalConfig.xSqllog ){\n    /* Closing the handle. Fourth parameter is passed the value 2. */\n    sqlite3GlobalConfig.xSqllog(sqlite3GlobalConfig.pSqllogArg, db, 0, 2);\n  }\n#endif\n\n  while( db->pDbData ){\n    DbClientData *p = db->pDbData;\n    db->pDbData = p->pNext;\n    assert( p->pData!=0 );\n    if( p->xDestructor ) p->xDestructor(p->pData);\n    sqlite3_free(p);\n  }\n\n  /* Convert the connection into a zombie and then close it.\n  */\n  db->eOpenState = SQLITE_STATE_ZOMBIE;\n  sqlite3LeaveMutexAndCloseZombie(db);\n  return SQLITE_OK;\n}"
+    },
+    {
+      "end": "\n",
+      "id": "close",
+      "line": 189735,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c",
+      "source": "sqlite",
+      "start": "SQLITE_API int sqlite3_close(sqlite3 *db){",
+      "text": "SQLITE_API int sqlite3_close(sqlite3 *db){ return sqlite3Close(db,0); }\n"
+    },
+    {
+      "end": "\n",
+      "id": "close-v2",
+      "line": 189736,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c",
+      "source": "sqlite",
+      "start": "SQLITE_API int sqlite3_close_v2(sqlite3 *db){",
+      "text": "SQLITE_API int sqlite3_close_v2(sqlite3 *db){ return sqlite3Close(db,1); }\n"
+    },
+    {
+      "end": "\n}",
+      "id": "valid-state",
+      "line": 38766,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c",
+      "source": "sqlite",
+      "start": "SQLITE_PRIVATE int sqlite3SafetyCheckSickOrOk(sqlite3 *db){",
+      "text": "SQLITE_PRIVATE int sqlite3SafetyCheckSickOrOk(sqlite3 *db){\n  u8 eOpenState;\n  eOpenState = db->eOpenState;\n  if( eOpenState!=SQLITE_STATE_SICK &&\n      eOpenState!=SQLITE_STATE_OPEN &&\n      eOpenState!=SQLITE_STATE_BUSY ){\n    testcase( sqlite3GlobalConfig.xLog!=0 );\n    logBadConnection(\"invalid\");\n    return 0;\n  }else{\n    return 1;\n  }\n}"
+    },
+    {
+      "end": "\n}",
+      "id": "zombie-destruction",
+      "line": 189747,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c",
+      "source": "sqlite",
+      "start": "SQLITE_PRIVATE void sqlite3LeaveMutexAndCloseZombie(sqlite3 *db){",
+      "text": "SQLITE_PRIVATE void sqlite3LeaveMutexAndCloseZombie(sqlite3 *db){\n  HashElem *i;                    /* Hash table iterator */\n  int j;\n\n  /* If there are outstanding sqlite3_stmt or sqlite3_backup objects\n  ** or if the connection has not yet been closed by sqlite3_close_v2(),\n  ** then just leave the mutex and return.\n  */\n  if( db->eOpenState!=SQLITE_STATE_ZOMBIE || connectionIsBusy(db) ){\n    sqlite3_mutex_leave(db->mutex);\n    return;\n  }\n\n  /* If we reach this point, it means that the database connection has\n  ** closed all sqlite3_stmt and sqlite3_backup objects and has been\n  ** passed to sqlite3_close (meaning that it is a zombie).  Therefore,\n  ** go ahead and free all resources.\n  */\n\n  /* If a transaction is open, roll it back. This also ensures that if\n  ** any database schemas have been modified by an uncommitted transaction\n  ** they are reset. And that the required b-tree mutex is held to make\n  ** the pager rollback and schema reset an atomic operation. */\n  sqlite3RollbackAll(db, SQLITE_OK);\n\n  /* Free any outstanding Savepoint structures. */\n  sqlite3CloseSavepoints(db);\n\n  /* Close all database connections */\n  for(j=0; j<db->nDb; j++){\n    struct Db *pDb = &db->aDb[j];\n    if( pDb->pBt ){\n      sqlite3BtreeClose(pDb->pBt);\n      pDb->pBt = 0;\n      if( j!=1 ){\n        pDb->pSchema = 0;\n      }\n    }\n  }\n  /* Clear the TEMP schema separately and last */\n  if( db->aDb[1].pSchema ){\n    sqlite3SchemaClear(db->aDb[1].pSchema);\n    assert( db->aDb[1].pSchema->trigHash.count==0 );\n  }\n  sqlite3VtabUnlockList(db);\n\n  /* Free up the array of auxiliary databases */\n  sqlite3CollapseDatabaseArray(db);\n  assert( db->nDb<=2 );\n  assert( db->aDb==db->aDbStatic );\n\n  /* Tell the code in notify.c that the connection no longer holds any\n  ** locks and does not require any further unlock-notify callbacks.\n  */\n  sqlite3ConnectionClosed(db);\n\n  for(i=sqliteHashFirst(&db->aFunc); i; i=sqliteHashNext(i)){\n    FuncDef *pNext, *p;\n    p = sqliteHashData(i);\n    do{\n      functionDestroy(db, p);\n      pNext = p->pNext;\n      sqlite3DbFree(db, p);\n      p = pNext;\n    }while( p );\n  }\n  sqlite3HashClear(&db->aFunc);\n  for(i=sqliteHashFirst(&db->aCollSeq); i; i=sqliteHashNext(i)){\n    CollSeq *pColl = (CollSeq *)sqliteHashData(i);\n    /* Invoke any destructors registered for collation sequence user data. */\n    for(j=0; j<3; j++){\n      if( pColl[j].xDel ){\n        pColl[j].xDel(pColl[j].pUser);\n      }\n    }\n    sqlite3DbFree(db, pColl);\n  }\n  sqlite3HashClear(&db->aCollSeq);\n#ifndef SQLITE_OMIT_VIRTUALTABLE\n  for(i=sqliteHashFirst(&db->aModule); i; i=sqliteHashNext(i)){\n    Module *pMod = (Module *)sqliteHashData(i);\n    sqlite3VtabEponymousTableClear(db, pMod);\n    sqlite3VtabModuleUnref(db, pMod);\n  }\n  sqlite3HashClear(&db->aModule);\n#endif\n\n  sqlite3Error(db, SQLITE_OK); /* Deallocates any cached error strings. */\n  sqlite3ValueFree(db->pErr);\n  sqlite3CloseExtensions(db);\n\n  db->eOpenState = SQLITE_STATE_ERROR;\n\n  /* The temp-database schema is allocated differently from the other schema\n  ** objects (using sqliteMalloc() directly, instead of sqlite3BtreeSchema()).\n  ** So it needs to be freed here. Todo: Why not roll the temp schema into\n  ** the same sqliteMalloc() as the one that allocates the database\n  ** structure?\n  */\n  sqlite3DbFree(db, db->aDb[1].pSchema);\n  if( db->xAutovacDestr ){\n    db->xAutovacDestr(db->pAutovacPagesArg);\n  }\n  sqlite3_mutex_leave(db->mutex);\n  db->eOpenState = SQLITE_STATE_CLOSED;\n  sqlite3_mutex_free(db->mutex);\n  assert( sqlite3LookasideUsed(db,0)==0 );\n  if( db->lookaside.bMalloced ){\n    sqlite3_free(db->lookaside.pStart);\n  }\n  sqlite3_free(db);\n}"
+    },
+    {
+      "end": "\n}",
+      "id": "connection-destructor",
+      "line": 373,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/lib.rs",
+      "source": "rusqlite/src/lib.rs",
+      "start": "impl Drop for Connection {",
+      "text": "impl Drop for Connection {\n    #[inline]\n    fn drop(&mut self) {\n        #[cfg(feature = \"cache\")]\n        self.flush_prepared_statement_cache();\n    }\n}"
+    },
+    {
+      "end": "\n    }",
+      "id": "explicit-connection-close",
+      "line": 820,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/lib.rs",
+      "source": "rusqlite/src/lib.rs",
+      "start": "pub fn close(self) -> Result<(), (Self, Error)> {",
+      "text": "pub fn close(self) -> Result<(), (Self, Error)> {\n        #[cfg(feature = \"cache\")]\n        self.flush_prepared_statement_cache();\n        let r = self.db.borrow_mut().close();\n        r.map_err(move |err| (self, err))\n    }"
+    },
+    {
+      "end": "\n    }",
+      "id": "owned-connection-close",
+      "line": 111,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/inner_connection.rs",
+      "source": "rusqlite/src/inner_connection.rs",
+      "start": "pub fn close(&mut self) -> Result<()> {",
+      "text": "pub fn close(&mut self) -> Result<()> {\n        if self.db.is_null() {\n            return Ok(());\n        }\n        let mut shared_handle = self.interrupt_lock.lock().unwrap();\n        assert!(\n            !self.owned || !shared_handle.is_null(),\n            \"Bug: Somehow interrupt_lock was cleared before the DB was closed\"\n        );\n        if !self.owned {\n            self.db = ptr::null_mut();\n            return Ok(());\n        }\n        unsafe {\n            let r = ffi::sqlite3_close(self.db);\n            // Need to use _raw because _guard has a reference out, and\n            // decode_result takes &mut self.\n            let r = decode_result_raw(self.db, r);\n            if r.is_ok() {\n                *shared_handle = ptr::null_mut();\n                self.db = ptr::null_mut();\n            }\n            r\n        }\n    }"
+    },
+    {
+      "end": "\n}",
+      "id": "inner-connection-destructor",
+      "line": 401,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/inner_connection.rs",
+      "source": "rusqlite/src/inner_connection.rs",
+      "start": "impl Drop for InnerConnection {",
+      "text": "impl Drop for InnerConnection {\n    #[expect(unused_must_use)]\n    #[inline]\n    fn drop(&mut self) {\n        self.close();\n    }\n}"
+    },
+    {
+      "end": "\n    }",
+      "id": "transaction-default-rollback",
+      "line": 117,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/transaction.rs",
+      "source": "rusqlite/src/transaction.rs",
+      "start": "pub fn new_unchecked(",
+      "text": "pub fn new_unchecked(\n        conn: &Connection,\n        behavior: TransactionBehavior,\n    ) -> Result<Transaction<'_>> {\n        let query = match behavior {\n            TransactionBehavior::Deferred => \"BEGIN DEFERRED\",\n            TransactionBehavior::Immediate => \"BEGIN IMMEDIATE\",\n            TransactionBehavior::Exclusive => \"BEGIN EXCLUSIVE\",\n        };\n        conn.execute_batch(query).map(move |()| Transaction {\n            conn,\n            drop_behavior: DropBehavior::Rollback,\n        })\n    }"
+    },
+    {
+      "end": "\n    }",
+      "id": "transaction-commit",
+      "line": 192,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/transaction.rs",
+      "source": "rusqlite/src/transaction.rs",
+      "start": "fn commit_(&mut self) -> Result<()> {",
+      "text": "fn commit_(&mut self) -> Result<()> {\n        self.conn.execute_batch(\"COMMIT\")?;\n        Ok(())\n    }"
+    },
+    {
+      "end": "\n    }",
+      "id": "transaction-finish",
+      "line": 220,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/transaction.rs",
+      "source": "rusqlite/src/transaction.rs",
+      "start": "fn finish_(&mut self) -> Result<()> {",
+      "text": "fn finish_(&mut self) -> Result<()> {\n        if self.conn.is_autocommit() {\n            return Ok(());\n        }\n        match self.drop_behavior() {\n            DropBehavior::Commit => self.commit_().or_else(|_| self.rollback_()),\n            DropBehavior::Rollback => self.rollback_(),\n            DropBehavior::Ignore => Ok(()),\n            DropBehavior::Panic => panic!(\"Transaction dropped unexpectedly.\"),\n        }\n    }"
+    },
+    {
+      "end": "\n}",
+      "id": "transaction-destructor",
+      "line": 243,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/transaction.rs",
+      "source": "rusqlite/src/transaction.rs",
+      "start": "impl Drop for Transaction<'_> {",
+      "text": "impl Drop for Transaction<'_> {\n    #[inline]\n    fn drop(&mut self) {\n        self.finish_();\n    }\n}"
+    },
+    {
+      "end": "\n    }",
+      "id": "statement-finalize",
+      "line": 706,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/statement.rs",
+      "source": "rusqlite/src/statement.rs",
+      "start": "fn finalize_(&mut self) -> Result<()> {",
+      "text": "fn finalize_(&mut self) -> Result<()> {\n        let mut stmt = unsafe { RawStatement::new(ptr::null_mut()) };\n        mem::swap(&mut stmt, &mut self.stmt);\n        self.conn.decode_result(stmt.finalize())\n    }"
+    },
+    {
+      "end": "\n}",
+      "id": "statement-destructor",
+      "line": 799,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/statement.rs",
+      "source": "rusqlite/src/statement.rs",
+      "start": "impl Drop for Statement<'_> {",
+      "text": "impl Drop for Statement<'_> {\n    #[expect(unused_must_use)]\n    #[inline]\n    fn drop(&mut self) {\n        self.finalize_();\n    }\n}"
+    },
+    {
+      "end": "\n    }",
+      "id": "raw-statement-finalize",
+      "line": 236,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/raw_statement.rs",
+      "source": "rusqlite/src/raw_statement.rs",
+      "start": "fn finalize_(&mut self) -> c_int {",
+      "text": "fn finalize_(&mut self) -> c_int {\n        let r = unsafe { ffi::sqlite3_finalize(self.ptr) };\n        self.ptr = ptr::null_mut();\n        r\n    }"
+    },
+    {
+      "end": "\n}",
+      "id": "raw-statement-destructor",
+      "line": 280,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/raw_statement.rs",
+      "source": "rusqlite/src/raw_statement.rs",
+      "start": "impl Drop for RawStatement {",
+      "text": "impl Drop for RawStatement {\n    fn drop(&mut self) {\n        self.finalize_();\n    }\n}"
+    },
+    {
+      "end": "\n    }",
+      "id": "cache-destructor-flush",
+      "line": 171,
+      "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/cache.rs",
+      "source": "rusqlite/src/cache.rs",
+      "start": "fn flush(&self) {",
+      "text": "fn flush(&self) {\n        let mut cache = self.0.borrow_mut();\n        cache.clear();\n    }"
+    },
+    {
+      "end": "\n    }",
+      "id": "snapshot-read-commit",
+      "line": 1359,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/trillionnium/crates/trnm-state-import/src/lib.rs",
+      "source": "original",
+      "start": "fn read_snapshot_v0(",
+      "text": "fn read_snapshot_v0(\n        &self,\n    ) -> Result<(DurableDeltaReadbackV0, Vec<TargetRowV0>), DurableDeltaStoreErrorV0> {\n        let mut connection = self.open_connection()?;\n        let transaction = connection\n            .transaction_with_behavior(TransactionBehavior::Deferred)\n            .map_err(|error| DurableDeltaStoreErrorV0::Sqlite(error.to_string()))?;\n        let metadata = transaction\n            .query_row(\n                \"SELECT plan_digest,schema_digest,source_context_digest,target_context_digest,rows_digest,state_root,row_count,generation,last_delta_digest FROM migration_delta_meta_v0 WHERE singleton=1\",\n                [],\n                |row| {\n                    Ok((\n                        row.get::<_, Vec<u8>>(0)?, row.get::<_, Vec<u8>>(1)?,\n                        row.get::<_, Vec<u8>>(2)?, row.get::<_, Vec<u8>>(3)?,\n                        row.get::<_, Vec<u8>>(4)?, row.get::<_, Vec<u8>>(5)?,\n                        row.get::<_, i64>(6)?, row.get::<_, i64>(7)?, row.get::<_, Vec<u8>>(8)?,\n                    ))\n                },\n            )\n            .optional()\n            .map_err(|error| DurableDeltaStoreErrorV0::Sqlite(error.to_string()))?\n            .ok_or(DurableDeltaStoreErrorV0::Protocol(MigrationErrorV0::StoreSchemaMismatch))?;\n        let decode = |bytes: Vec<u8>| -> Result<Digest32V0, DurableDeltaStoreErrorV0> {\n            <[u8; 32]>::try_from(bytes.as_slice())\n                .map(Digest32V0)\n                .map_err(|_| {\n                    DurableDeltaStoreErrorV0::Protocol(MigrationErrorV0::StoreSchemaMismatch)\n                })\n        };\n        let plan = decode(metadata.0)?;\n        let schema = decode(metadata.1)?;\n        let source_context_digest = decode(metadata.2)?;\n        let target_context_digest = decode(metadata.3)?;\n        if plan != self.plan_digest\n            || schema != self.target_schema_digest\n            || source_context_digest == Digest32V0([0; 32])\n            || target_context_digest == Digest32V0([0; 32])\n            || metadata.6 < 0\n            || metadata.7 < 0\n        {\n            return Err(DurableDeltaStoreErrorV0::Protocol(\n                MigrationErrorV0::DurableStoreMismatch,\n            ));\n        }\n        #[cfg(test)]\n        test_pause_after_snapshot_metadata_v0();\n        let rows = read_rows_from_connection_v0(&transaction)?;\n        let rows_digest = target_rows_digest_v0(&rows);\n        let readback = DurableDeltaReadbackV0 {\n            plan_digest: plan,\n            target_schema_digest: schema,\n            rows_digest,\n            state_root: decode(metadata.5)?,\n            source_context_digest,\n            target_context_digest,\n            row_count: metadata.6 as u64,\n            generation: metadata.7 as u64,\n            last_delta_digest: decode(metadata.8)?,\n        };\n        if readback.row_count != rows.len() as u64 || readback.rows_digest != decode(metadata.4)? {\n            return Err(DurableDeltaStoreErrorV0::Protocol(\n                MigrationErrorV0::DurableReadbackMismatch,\n            ));\n        }\n        transaction\n            .commit()\n            .map_err(|error| DurableDeltaStoreErrorV0::Sqlite(error.to_string()))?;\n        Ok((readback, rows))\n    }"
+    }
+  ],
+  "sqlite_source_id": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+  "sqlite_version": "3.54.1",
+  "sqlite_version_number": 3054001,
+  "status": "SOURCE_BINDING_PASS",
+  "strict_control_admitted": false,
+  "strict_requirement_unchanged": "Actual permitted failure after hidden row seal, including FINALIZE/COMMIT/CLOSE boundaries, never publishes the candidate and preserves real cleanup evidence",
+  "unobserved_boundaries": [
+    "independent-CLOSE-error",
+    "independent-post-scan-SELECT-FINALIZE-error"
+  ]
+}

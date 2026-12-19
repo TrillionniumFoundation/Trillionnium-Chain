@@ -1,0 +1,155 @@
+{
+  "schema": "trnm.exact-fixed-tile-noise-review.v1",
+  "base_commit": "4656e52f9a6cdabf169508ea0ceaea3c5f902346",
+  "source_git_blob": "5826a6e9a62154af9746b67ccc1a9dd6de041066",
+  "production_noise_source_unchanged": true,
+  "theorem_domain": "Independent uniform square r by r factors over finite field Fq, q prime power, r>=1.",
+  "q_ge_3_exact_tv": "phi_r(q)*(1-phi_r(q))",
+  "q2_exact_tv": "phi*(1-phi)+2*(1-2^(-r))*phi*max(0,1-3*phi)",
+  "rank_s_relative_density": "sum(k=s..r) GaussianBinomial(r-s,k-s;q)*product(i=0..k-1)(1-q^(i-r))",
+  "current_parameters": {
+    "q": 4294967291,
+    "r": 8,
+    "exact_tv": "871264688110248229991166952550242073217801982829357948666457574557824173988433188523402737692084978599007759184555828032973428021941547871716090566419372716579347063862064753897589475518802316472440377166117424457334020772517777303295346807964398088963033746773780757778834416514961725357705467048327841805783115902845938259007049742846758865570263251222142016714517656713138769945169653887987666209496117105797871085076100378133269920731086311835860385514329994304750288556517239034940164376065762179876126808147873923334954608603974287205828505793582333040030833314880108480082252537042061913071405657510804580659903411759646978733488051061125642778475859796883024424164352000000000/3742053337236832750108421516894177763674201554625077403525762107744653316961593835368161399612848709961417600259723592161490698963421067848995852448801375445670470141095492244597293540945859981029939831550765971160466695723396451150481831273041498726128618501279918513298285865552083326812243550020882316910038524328612366626135783742070717212146528221773550186210230229287046345025860349022116163496267346770230933988217809403787402031685894218102932985336808607438431763000053034793062888991527315631497887391927648563689087768429017738117608237611719697529056000217937864998350664975147803508645448213589907345167647854660329785216066793103897492941562445723539561905291153505086036512224481",
+    "decimal_approximation": "2.328306439249201723179269218994367172602443451074556002837813786130860660113011059185076094670029025E-10"
+  },
+  "independent_arithmetic": {
+    "field_orders": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11
+    ],
+    "dimensions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "grid_cases": 96,
+    "current_large_prime_case_checked_separately": true,
+    "normalization_and_rank_monotonicity": true
+  },
+  "second_independent_rank_method": {
+    "field_orders": [
+      2,
+      3,
+      5,
+      7,
+      4294967291
+    ],
+    "dimensions": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      12
+    ],
+    "grid_cases": 30,
+    "q_ge_3_cases": 24,
+    "q_ge_3_counterexamples": [],
+    "actual_q_r8_exact_difference": "0"
+  },
+  "standalone_port": {
+    "source": "scripts/pon_finite_noise_rank_reference_v1.py",
+    "source_sha256": "7306c03f4e858da41627be9669ffad7f5290967ccd5b316c4d8747fcbb0f786c",
+    "all_30_case_objects_equal": true,
+    "mathematical_projection_sha256": "7c373cebdfb1c5cae43d4dbaf9b69505bc3354624ff87b8fd53337445ac2fe7f",
+    "same_method_not_a_third_independent_implementation": true
+  },
+  "original_enumeration": {
+    "matrix_pairs": 659624,
+    "cases": 7,
+    "output_sha256": "c6f1f930b420b135e0cd13672ee4c8a7b7726da48f30403900d289b6e619c2cb",
+    "preserved_without_rerun": true
+  },
+  "evidence_files": [
+    {
+      "path": "independent_proof.md",
+      "bytes": 5207,
+      "sha256": "dd93d1034ab78d54aa47ddf1653b5d0c66b9afb1a321751ad46b239baa5dda43"
+    },
+    {
+      "path": "independent_arithmetic.py",
+      "bytes": 6822,
+      "sha256": "bd273f7c8dd2b6f35dfe3046b135c5aee53f1b231faaa571e9634c3f7b31accd"
+    },
+    {
+      "path": "independent_proof.json",
+      "bytes": 11720,
+      "sha256": "263c241dcfebf72f4381c21d59eb27f7cd4d5bf12e12be5db1e539e1c3fc73fe"
+    },
+    {
+      "path": "independent_execution_receipt.json",
+      "bytes": 1936,
+      "sha256": "6a28e1103965188cae8e6d706ed9fbbb6abb2d106d88625531678eaad2e28e4e"
+    },
+    {
+      "path": "storage_rank_density_check.py",
+      "bytes": 6959,
+      "sha256": "17691803ba73e42ff287df36bf8de3887df76cf53a25841140454257c50175c0"
+    },
+    {
+      "path": "storage_rank_density_results.json",
+      "bytes": 167814,
+      "sha256": "c473cc1e1b388fe89fbd8e9eac9c7799e707fc28bec2e73f729edfffff630127"
+    },
+    {
+      "path": "storage_rank_density_receipt.json",
+      "bytes": 1038,
+      "sha256": "ba803636a1709c85ee673a4de14962cb38ed75ae88825667b772ba3db898f31a"
+    },
+    {
+      "path": "storage_rank_reference_standalone.py",
+      "bytes": 9952,
+      "sha256": "7306c03f4e858da41627be9669ffad7f5290967ccd5b316c4d8747fcbb0f786c"
+    },
+    {
+      "path": "storage_rank_standalone_results.json",
+      "bytes": 168097,
+      "sha256": "bae56bfe8f2e6f84479bfa4ab6edc087189f84c97d30b42992c18a3b36f75bfa"
+    },
+    {
+      "path": "storage_rank_standalone_receipt.json",
+      "bytes": 1006,
+      "sha256": "d7e063a292b99f0bcff38cbc2530d590812f6f564794eb43ec6b1142ef6ea954"
+    },
+    {
+      "path": "storage_standalone_equivalence.json",
+      "bytes": 1697,
+      "sha256": "b10d48f6b60037cb3637a9441ee0f6ad92f394b37651cd86210e11cf72abccb0"
+    },
+    {
+      "path": "storage_exact_tv_proof.md",
+      "bytes": 5038,
+      "sha256": "d52042e1629614fb7d129f527a786de06e69310cd02afb9ce5097fbb84b125d4"
+    },
+    {
+      "path": "storage_exact_tv_proof_review.json",
+      "bytes": 5667,
+      "sha256": "e6cc8883e7c9daf56b07563fc4b3e9b43b3382d347fca0073b568bb84d4bf37a"
+    }
+  ],
+  "limitations": [
+    "Fixed tile/challenge independent of noise, ideal fresh domain-separated random oracle, successful canonical rejection sampling; no rank/nonce/noise-dependent extra conditioning.",
+    "The equality gives the exact distance for this marginal only, not a joint, adaptive, oracle-view or full-protocol reduction-error bound.",
+    "Shared factors prevent a claim of independent tiles. No deterministic SHA-256 information-theoretic uniformity is established."
+  ],
+  "whole_chain_qualified": false,
+  "work_hardness_qualified": false,
+  "is_security_bits_estimate": false,
+  "production_activation": false
+}

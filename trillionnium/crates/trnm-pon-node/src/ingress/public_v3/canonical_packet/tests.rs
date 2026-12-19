@@ -240,6 +240,118 @@ fn chunked_lower_hex_matches_original_for_every_byte_and_vector_boundary() {
 }
 
 #[test]
+fn canonical_word_decode_keeps_every_byte_tail_and_unaligned_body() {
+    let corpus: Vec<u8> = (0..=u8::MAX).collect();
+    for length in (0..=259).chain([4095, 4096, 4097, MAX_PACKET - 1, MAX_PACKET]) {
+        let raw: Vec<u8> = corpus.iter().copied().cycle().take(length).collect();
+        let raw_body = body(&raw);
+        let witness = CanonicalPacketText::from_body(&raw_body).unwrap();
+        assert_eq!(witness.decode_bytes(), raw, "length {length}");
+        assert_eq!(witness.decode_bytes(), hex::decode(witness.text).unwrap());
+        if length <= 259 {
+            for offset in 0..8 {
+                let mut unaligned = vec![0; offset];
+                unaligned.extend_from_slice(&raw_body);
+                assert_eq!(
+                    CanonicalPacketText::from_body(&unaligned[offset..])
+                        .unwrap()
+                        .decode_bytes(),
+                    raw,
+                    "length {length}, alignment {offset}"
+                );
+            }
+        }
+    }
+    // Exhaust every adjacent output byte pair, including all possible nibble
+    // carries, in each position of one complete four-byte conversion group.
+    // The independent hex codec supplies the oracle; no packed-word arithmetic
+    // or transport witness implementation is reused to compute expectations.
+    for value in 0..=u16::MAX {
+        let pair = value.to_le_bytes();
+        for offset in 0..4 {
+            let mut raw = [0x10, 0xfe, 0x83, 0x59, 0xab];
+            raw[offset..offset + 2].copy_from_slice(&pair);
+            let raw_body = body(&raw);
+            let witness = CanonicalPacketText::from_body(&raw_body).unwrap();
+            assert_eq!(witness.decode_bytes(), hex::decode(witness.text).unwrap());
+        }
+    }
+}
+
+/// Same-binary complete Packet codec comparison against the exact prior pair
+/// conversion. It changes no original service/profile/resource qualification.
+#[test]
+#[ignore = "explicit complete Packet codec ABBA; no service qualification"]
+fn canonical_word_packet_decode_abba_retains_every_trial() {
+    fn prior(witness: &CanonicalPacketText<'_>) -> Result<crate::Packet> {
+        let raw: Vec<u8> = witness
+            .text
+            .as_bytes()
+            .chunks_exact(2)
+            .map(|pair| {
+                let high = (pair[0] & 15) + 9 * (pair[0] >> 6);
+                let low = (pair[1] & 15) + 9 * (pair[1] >> 6);
+                (high << 4) | low
+            })
+            .collect();
+        crate::Packet::decode(&raw)
+    }
+    let (_directory, _settings, packet) = fixture();
+    let raw = packet.encode().unwrap();
+    let mut bad_header = raw.clone();
+    bad_header[0] ^= 0xff;
+    let mut bad_count = raw.clone();
+    bad_count[crate::HEADER_BYTES..crate::HEADER_BYTES + 2].copy_from_slice(&257u16.to_le_bytes());
+    let fixtures = [
+        ("native-complete", raw.clone()),
+        ("bad-header", bad_header),
+        ("bad-count", bad_count),
+        ("truncated-proof", raw[..raw.len() - 1].to_vec()),
+    ];
+    let mut trials = 0;
+    for (name, raw) in fixtures {
+        let raw_body = body(&raw);
+        let witness = CanonicalPacketText::from_body(&raw_body).unwrap();
+        let expected = round_trip(prior(&witness));
+        assert_eq!(round_trip(witness.decode()), expected);
+        for block in 0..16 {
+            for (slot, packed) in [false, true, true, false].into_iter().enumerate() {
+                let wall = Instant::now();
+                let cpu = ThreadCpuStamp::start().expect("actual thread CPU clock");
+                for _ in 0..64 {
+                    let value = if packed {
+                        std::hint::black_box(&witness).decode()
+                    } else {
+                        prior(std::hint::black_box(&witness))
+                    };
+                    drop(std::hint::black_box(value));
+                }
+                let thread_cpu_ns = cpu.finish().expect("same thread CPU clock");
+                let wall_ns = wall.elapsed().as_nanos();
+                println!(
+                    "{}",
+                    serde_json::json!({
+                        "schema": "public-v3-canonical-word-packet-abba-v1",
+                        "fixture": name,
+                        "packet_bytes": raw.len(),
+                        "block": block,
+                        "slot": slot,
+                        "variant": if packed { "word" } else { "prior-pair" },
+                        "iterations": 64,
+                        "thread_cpu_ns": thread_cpu_ns,
+                        "wall_ns": wall_ns,
+                        "same_codec_outcome": true,
+                        "service_qualification": false,
+                    })
+                );
+                trials += 1;
+            }
+        }
+    }
+    assert_eq!(trials, 256);
+}
+
+#[test]
 fn borrowed_complete_packet_codec_matches_owned_for_valid_and_malformed_boundaries() {
     let (_directory, settings, packet) = fixture();
     let raw = packet.encode().unwrap();

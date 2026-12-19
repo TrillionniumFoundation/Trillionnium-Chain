@@ -1,0 +1,276 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_audit_metadata_normalize_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  head:usize = const() {"value":3}
+  maximum:usize = const() {"value":4099}
+  short:bool = compare.lt(n,head)
+  tall:bool = compare.gt(n,maximum)
+  bad:bool = bool.or(short,tall)
+  branch bad malformed() header(input,output,n)
+block header(hi:readbuf,ho:mutbuf,hn:usize)
+  z:usize = const() {"value":0}
+  p:usize = const() {"value":1}
+  q:usize = const() {"value":2}
+  mode:u8 = buffer.load(hi,z)
+  tag:u8 = buffer.load(hi,p)
+  cap:u8 = buffer.load(hi,q)
+  v0:u8 = const() {"value":0}
+  v1:u8 = const() {"value":1}
+  v64:u8 = const() {"value":64}
+  v128:u8 = const() {"value":128}
+  profile:bool = compare.eq(mode,v1)
+  mode_ok:bool = compare.le(mode,v1)
+  tag_ok:bool = compare.le(tag,v1)
+  absent:bool = compare.eq(tag,v0)
+  profile_cap:bool = compare.eq(cap,v64)
+  provenance_cap:bool = compare.le(cap,v128)
+  cap_ok:bool = select(profile,profile_cap,provenance_cap)
+  head_at:usize = const() {"value":3}
+  no_payload:bool = compare.eq(hn,head_at)
+  has_value:bool = bool.not(absent)
+  payload_ok:bool = bool.or(has_value,no_payload)
+  a:bool = bool.and(mode_ok,tag_ok)
+  b:bool = bool.and(cap_ok,payload_ok)
+  valid:bool = bool.and(a,b)
+  branch valid trim(hi,ho,hn,head_at,cap,profile) malformed()
+block trim(ti:readbuf,to:mutbuf,tn:usize,ts:usize,tc:u8,tp:bool)
+  empty:bool = compare.eq(ts,tn)
+  branch empty none() leading(ti,to,tn,ts,tc,tp)
+block leading(li:readbuf,lo:mutbuf,ln:usize,ls:usize,lc:u8,lp:bool)
+  ws:usize = call(li,ls,ln) {"function":"am_space"}
+  zero:usize = const() {"value":0}
+  skip:bool = compare.ne(ws,zero)
+  ls_next:usize = int.add.wrap(ls,ws)
+  branch skip trim(li,lo,ln,ls_next,lc,lp) trailing(li,lo,ln,ls,lc,lp)
+block trailing(ri:readbuf,ro:mutbuf,rn:usize,rs:usize,rc:u8,rp:bool)
+  span:usize = int.sub.wrap(rn,rs)
+  one:usize = const() {"value":1}
+  start:usize = int.sub.wrap(rn,one)
+  jump suffix(ri,ro,rn,rs,rc,rp,span,start,one)
+block suffix(si:readbuf,so:mutbuf,sn:usize,ss:usize,sc:u8,sp:bool,span_s:usize,at:usize,width:usize)
+  suffix_ws:usize = call(si,at,sn) {"function":"am_space"}
+  matches:bool = compare.eq(suffix_ws,width)
+  branch matches trailing(si,so,at,ss,sc,sp) suffix_next(si,so,sn,ss,sc,sp,span_s,at,width)
+block suffix_next(xi:readbuf,xo:mutbuf,xn:usize,xs:usize,xc:u8,xp:bool,xspan:usize,xa:usize,xw:usize)
+  three:usize = const() {"value":3}
+  room1:bool = compare.lt(xw,three)
+  room2:bool = compare.lt(xw,xspan)
+  room:bool = bool.and(room1,room2)
+  step:usize = const() {"value":1}
+  prev:usize = int.sub.wrap(xa,step)
+  wider:usize = int.add.wrap(xw,step)
+  branch room suffix(xi,xo,xn,xs,xc,xp,xspan,prev,wider) start_validate(xi,xo,xn,xs,xc,xp,xspan)
+block start_validate(vi:readbuf,vo:mutbuf,vn:usize,vs:usize,vc:u8,vp:bool,vspan:usize)
+  limit:usize = int.cast(vc) {"mode":"wrap"}
+  fits:bool = compare.le(vspan,limit)
+  never:bool = const() {"value":false}
+  branch fits validate(vi,vo,vn,vs,vp,vs,never,never) none()
+block validate(ai:readbuf,ao:mutbuf,an:usize,as:usize,ap:bool,aa:usize,aprev:bool,aseen:bool)
+  raw:u8 = buffer.load(ai,aa)
+  min:u8 = const() {"value":32}
+  max:u8 = const() {"value":126}
+  low:bool = compare.ge(raw,min)
+  high:bool = compare.le(raw,max)
+  printable:bool = bool.and(low,high)
+  branch printable classify(ai,ao,an,as,ap,aa,aprev,aseen) none()
+block classify(ci:readbuf,co:mutbuf,cn:usize,cs:usize,cp:bool,ca:usize,cprev:bool,cseen:bool)
+  one_c:usize = const() {"value":1}
+  next:usize = int.add.wrap(ca,one_c)
+  last:bool = compare.eq(next,cn)
+  first:bool = compare.eq(ca,cs)
+  norm:u8 = call(ci,ca) {"function":"am_norm"}
+  hyphen:u8 = const() {"value":45}
+  sep:bool = compare.eq(norm,hyphen)
+  a0:u8 = const() {"value":97}
+  a1:u8 = const() {"value":122}
+  d0:u8 = const() {"value":48}
+  d1:u8 = const() {"value":57}
+  a_ge:bool = compare.ge(norm,a0)
+  a_le:bool = compare.le(norm,a1)
+  d_ge:bool = compare.ge(norm,d0)
+  d_le:bool = compare.le(norm,d1)
+  alpha:bool = bool.and(a_ge,a_le)
+  digit:bool = bool.and(d_ge,d_le)
+  alnum:bool = bool.or(alpha,digit)
+  allowed:bool = bool.or(alnum,sep)
+  no_first:bool = bool.not(first)
+  first_ok:bool = bool.or(alpha,no_first)
+  no_last:bool = bool.not(last)
+  last_ok:bool = bool.or(alnum,no_last)
+  adjacency:bool = bool.and(sep,cprev)
+  no_adj:bool = bool.not(adjacency)
+  seen:bool = bool.or(sep,cseen)
+  sep_ok:bool = bool.or(seen,no_last)
+  ok1:bool = bool.and(allowed,first_ok)
+  ok2:bool = bool.and(last_ok,no_adj)
+  ok3:bool = bool.and(ok1,ok2)
+  ok4:bool = bool.and(ok3,sep_ok)
+  provenance:bool = bool.not(cp)
+  ok:bool = bool.or(ok4,provenance)
+  branch ok valid_byte(ci,co,cn,cs,cp,next,sep,seen,last) none()
+block valid_byte(bi:readbuf,bo:mutbuf,bn:usize,bs:usize,bp:bool,bnext:usize,bsep:bool,bseen:bool,blast:bool)
+  branch blast capacity(bi,bo,bn,bs,bp) validate(bi,bo,bn,bs,bp,bnext,bsep,bseen)
+block capacity(ki:readbuf,ko:mutbuf,kn:usize,ks:usize,kp:bool)
+  span_k:usize = int.sub.wrap(kn,ks)
+  len:usize = buffer.len(ko)
+  enough:bool = compare.ge(len,span_k)
+  zero_k:usize = const() {"value":0}
+  branch enough write(ki,ko,kn,ks,kp,zero_k) short_output()
+block write(wi:readbuf,wo:mutbuf,wn:usize,wa:usize,wp:bool,wb:usize)
+  source:u8 = buffer.load(wi,wa)
+  normalized:u8 = call(wi,wa) {"function":"am_norm"}
+  byte:u8 = select(wp,normalized,source)
+  _ = buffer.store(wo,wb,byte)
+  step_w:usize = const() {"value":1}
+  next_a:usize = int.add.wrap(wa,step_w)
+  next_b:usize = int.add.wrap(wb,step_w)
+  done:bool = compare.eq(next_a,wn)
+  branch done complete(next_b) write(wi,wo,wn,next_a,wp,next_b)
+block complete(count:usize)
+  written:u32 = int.cast(count) {"mode":"wrap"}
+  ret(written)
+block none()
+  absent_code:u32 = const() {"value":0}
+  ret(absent_code)
+block malformed()
+  error_shape:u32 = const() {"value":256}
+  ret(error_shape)
+block short_output()
+  error_capacity:u32 = const() {"value":257}
+  ret(error_capacity)
+end
+
+fn am_norm(r:readbuf,p:usize) -> (u8) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize)
+  raw:u8 = buffer.load(r,p)
+  upper0:u8 = const() {"value":65}
+  upper1:u8 = const() {"value":90}
+  shift:u8 = const() {"value":32}
+  underscore:u8 = const() {"value":95}
+  dot:u8 = const() {"value":46}
+  slash:u8 = const() {"value":47}
+  backslash:u8 = const() {"value":92}
+  dash:u8 = const() {"value":45}
+  up0:bool = compare.ge(raw,upper0)
+  up1:bool = compare.le(raw,upper1)
+  upper:bool = bool.and(up0,up1)
+  down:u8 = int.add.wrap(raw,shift)
+  case:u8 = select(upper,down,raw)
+  is_space:bool = compare.eq(raw,shift)
+  is_under:bool = compare.eq(raw,underscore)
+  is_dot:bool = compare.eq(raw,dot)
+  is_slash:bool = compare.eq(raw,slash)
+  is_back:bool = compare.eq(raw,backslash)
+  sep1:bool = bool.or(is_space,is_under)
+  sep2:bool = bool.or(is_dot,is_slash)
+  sep3:bool = bool.or(sep1,sep2)
+  sep4:bool = bool.or(sep3,is_back)
+  out:u8 = select(sep4,dash,case)
+  ret(out)
+end
+
+fn am_space(r:readbuf,at:usize,end:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize,end:usize)
+  b:u8 = buffer.load(r,at)
+  tab:u8 = const() {"value":9}
+  cr:u8 = const() {"value":13}
+  space:u8 = const() {"value":32}
+  lo:bool = compare.ge(b,tab)
+  hi:bool = compare.le(b,cr)
+  ctl:bool = bool.and(lo,hi)
+  ascii_sp:bool = compare.eq(b,space)
+  ws:bool = bool.or(ctl,ascii_sp)
+  branch ws one() more(r,at,end,b)
+block more(mr:readbuf,ma:usize,me:usize,mb:u8)
+  c2:u8 = const() {"value":194}
+  two:bool = compare.eq(mb,c2)
+  minimum:usize = const() {"value":2}
+  remain:usize = int.sub.wrap(me,ma)
+  room2:bool = compare.ge(remain,minimum)
+  read2:bool = bool.and(room2,two)
+  branch read2 bytes2(mr,ma) maybe3(mr,ma,mb,remain)
+block bytes2(r2:readbuf,a2:usize)
+  i2:usize = const() {"value":1}
+  at2:usize = int.add.wrap(a2,i2)
+  b2:u8 = buffer.load(r2,at2)
+  nel:u8 = const() {"value":133}
+  s2:u8 = const() {"value":160}
+  is_nel:bool = compare.eq(b2,nel)
+  is_nbsp:bool = compare.eq(b2,s2)
+  any2:bool = bool.or(is_nel,is_nbsp)
+  branch any2 width2() zero()
+block maybe3(r3:readbuf,a3:usize,b3:u8,remain3:usize)
+  e1:u8 = const() {"value":225}
+  e3:u8 = const() {"value":227}
+  mn3:usize = const() {"value":3}
+  pf1:bool = compare.ge(b3,e1)
+  pf3:bool = compare.le(b3,e3)
+  pf_ok:bool = bool.and(pf1,pf3)
+  room3:bool = compare.ge(remain3,mn3)
+  read3:bool = bool.and(pf_ok,room3)
+  branch read3 bytes3(r3,a3,b3) zero()
+block bytes3(rr:readbuf,aa:usize,bb:u8)
+  off1:usize = const() {"value":1}
+  off2:usize = const() {"value":2}
+  p1:usize = int.add.wrap(aa,off1)
+  p2:usize = int.add.wrap(aa,off2)
+  x:u8 = buffer.load(rr,p1)
+  y:u8 = buffer.load(rr,p2)
+  c1:u8 = const() {"value":225}
+  cp1:bool = compare.eq(bb,c1)
+  branch cp1 tail1(x,y) tails23(bb,x,y)
+block tail1(x1:u8,y1:u8)
+  m1:u8 = const() {"value":154}
+  e_t1:u8 = const() {"value":128}
+  t1x:bool = compare.eq(x1,m1)
+  t1y:bool = compare.eq(y1,e_t1)
+  t1:bool = bool.and(t1x,t1y)
+  branch t1 width3() zero()
+block tails23(p23:u8,x23:u8,y23:u8)
+  c3:u8 = const() {"value":227}
+  cp3:bool = compare.eq(p23,c3)
+  branch cp3 tail3(x23,y23) tail2(x23,y23)
+block tail3(x3:u8,y3:u8)
+  e_t3:u8 = const() {"value":128}
+  t3x:bool = compare.eq(x3,e_t3)
+  t3y:bool = compare.eq(y3,e_t3)
+  t3:bool = bool.and(t3x,t3y)
+  branch t3 width3() zero()
+block tail2(tx:u8,ty:u8)
+  m20:u8 = const() {"value":128}
+  m21:u8 = const() {"value":129}
+  end20:u8 = const() {"value":138}
+  a8:u8 = const() {"value":168}
+  a9:u8 = const() {"value":169}
+  af:u8 = const() {"value":175}
+  b9:u8 = const() {"value":159}
+  q0:bool = compare.eq(tx,m20)
+  q1:bool = compare.eq(tx,m21)
+  h0:bool = compare.ge(ty,m20)
+  h1:bool = compare.le(ty,end20)
+  run:bool = bool.and(h0,h1)
+  p8:bool = compare.eq(ty,a8)
+  p9:bool = compare.eq(ty,a9)
+  pf:bool = compare.eq(ty,af)
+  pb:bool = compare.eq(ty,b9)
+  v8:bool = bool.or(p8,p9)
+  vf:bool = bool.or(v8,pf)
+  v0:bool = bool.or(vf,run)
+  same:bool = bool.and(q0,v0)
+  math:bool = bool.and(q1,pb)
+  yes:bool = bool.or(same,math)
+  branch yes width3() zero()
+block one()
+  n1:usize = const() {"value":1}
+  ret(n1)
+block width2()
+  n2:usize = const() {"value":2}
+  ret(n2)
+block width3()
+  n3:usize = const() {"value":3}
+  ret(n3)
+block zero()
+  n0:usize = const() {"value":0}
+  ret(n0)
+end

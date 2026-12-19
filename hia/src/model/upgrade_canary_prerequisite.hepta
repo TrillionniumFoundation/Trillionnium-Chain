@@ -1,0 +1,318 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_upgrade_canary_prerequisite
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(i)
+  base:usize = const() {"value":368}
+  enough:bool = compare.le(base,n)
+  branch enough header(i,o,n) malformed()
+block header(h:readbuf,ho:mutbuf,hn:usize)
+  zero:u64 = const() {"value":0}
+  at_count:u64 = const() {"value":72}
+  magic:u64 = const() {"value":3544386019401093205}
+  actual:u64 = call(h,zero) {"function":"cost_read64"}
+  count:u64 = call(h,at_count) {"function":"cost_read64"}
+  count_max:u64 = const() {"value":1024}
+  disposition_tag:u64 = const() {"value":3544421225298350165}
+  facts:bool = compare.eq(actual,magic)
+  disposition:bool = compare.eq(actual,disposition_tag)
+  tag_ok:bool = bool.or(facts,disposition)
+  count_ok:bool = compare.le(count,count_max)
+  header_ok:bool = bool.and(tag_ok,count_ok)
+  branch header_ok extent(h,ho,hn,count,disposition) malformed()
+block extent(e:readbuf,eo:mutbuf,en:usize,ec:u64,ed:bool)
+  basis:u64 = const() {"value":368}
+  stride:u64 = const() {"value":32}
+  body:u64 = int.mul.wrap(ec,stride)
+  appended_at:u64 = int.add.wrap(basis,body)
+  signed_len:u64 = const() {"value":288}
+  no_tail:u64 = const() {"value":0}
+  tail:u64 = select(ed,signed_len,no_tail)
+  expected:u64 = int.add.wrap(appended_at,tail)
+  n64:u64 = int.cast(en) {"mode":"wrap"}
+  same_len:bool = compare.eq(expected,n64)
+  branch same_len mode_header(e,eo,ec,ed,appended_at) malformed()
+block mode_header(hi:readbuf,hio:mutbuf,hic:u64,hid:bool,his:u64)
+  branch hid receipt_header(hi,hio,hic,his) times(hi,hio,hic)
+block receipt_header(ri:readbuf,rio:mutbuf,ric:u64,ris:u64)
+  tag_signed:u64 = const() {"value":3544423372866932821}
+  tag_observed:u64 = call(ri,ris) {"function":"cost_read64"}
+  receipt_shape:bool = compare.eq(tag_signed,tag_observed)
+  branch receipt_shape times(ri,rio,ric) malformed()
+block times(t:readbuf,to:mutbuf,tc:u64)
+  ev_at:u64 = const() {"value":8}
+  end_at:u64 = const() {"value":16}
+  record_at:u64 = const() {"value":24}
+  observed_at:u64 = const() {"value":32}
+  evaluated:u64 = call(t,ev_at) {"function":"cost_read64"}
+  deadline:u64 = call(t,end_at) {"function":"cost_read64"}
+  recorded:u64 = call(t,record_at) {"function":"cost_read64"}
+  seen:u64 = call(t,observed_at) {"function":"cost_read64"}
+  max_h:u64 = const() {"value":9223372036854775807}
+  eval_b:bool = compare.lt(evaluated,seen)
+  seen_b:bool = compare.le(seen,recorded)
+  record_b:bool = compare.le(recorded,deadline)
+  height_b:bool = compare.le(deadline,max_h)
+  time1:bool = bool.and(eval_b,seen_b)
+  time2:bool = bool.and(record_b,height_b)
+  time_ok:bool = bool.and(time1,time2)
+  branch time_ok identities(t,to,tc) time_bad()
+block identities(b:readbuf,bo:mutbuf,bc:u64)
+  frozen_candidate:u64 = const() {"value":80}
+  seen_candidate:u64 = const() {"value":112}
+  frozen_window:u64 = const() {"value":144}
+  seen_window:u64 = const() {"value":176}
+  candidate_ok:bool = call(b,frozen_candidate,seen_candidate) {"function":"equal_digest"}
+  window_ok:bool = call(b,frozen_window,seen_window) {"function":"equal_digest"}
+  bound_ok:bool = bool.and(candidate_ok,window_ok)
+  branch bound_ok measurements(b,bo,bc) identity_bad()
+block measurements(m:readbuf,mo:mutbuf,mc:u64)
+  use_at:u64 = const() {"value":40}
+  failures_at:u64 = const() {"value":48}
+  gain_at:u64 = const() {"value":56}
+  den_at:u64 = const() {"value":64}
+  uses:u64 = call(m,use_at) {"function":"cost_read64"}
+  failures:u64 = call(m,failures_at) {"function":"cost_read64"}
+  bits:u64 = call(m,gain_at) {"function":"cost_read64"}
+  denominator:u64 = call(m,den_at) {"function":"cost_read64"}
+  numerator:i64 = int.cast(bits) {"mode":"wrap"}
+  count_cap:u64 = const() {"value":1000000}
+  uses_ok:bool = compare.le(uses,count_cap)
+  failure_ok:bool = compare.le(failures,count_cap)
+  counts:bool = bool.and(uses_ok,failure_ok)
+  branch counts ratio(m,mo,mc,uses,failures,numerator,denominator) measurements_bad()
+block ratio(r:readbuf,ro:mutbuf,rc:u64,ru:u64,rf:u64,rn:i64,rd:u64)
+  low:i64 = const() {"value":-1000000000}
+  high:i64 = const() {"value":1000000000}
+  den_max:u64 = const() {"value":1000000000}
+  zero_r:u64 = const() {"value":0}
+  num_min:bool = compare.le(low,rn)
+  num_max:bool = compare.le(rn,high)
+  den_min:bool = compare.lt(zero_r,rd)
+  den_ok:bool = compare.le(rd,den_max)
+  nums:bool = bool.and(num_min,num_max)
+  dens:bool = bool.and(den_min,den_ok)
+  rationals:bool = bool.and(nums,dens)
+  branch rationals gcd_check(r,ro,rc,ru,rf,rn,rd) measurements_bad()
+block gcd_check(g:readbuf,go:mutbuf,gc:u64,gu:u64,gf:u64,gn:i64,gd:u64)
+  gz:i64 = const() {"value":0}
+  negative:bool = compare.lt(gn,gz)
+  reverse:i64 = int.sub.checked(gz,gn)
+  major:i64 = select(negative,reverse,gn)
+  abs_n:u64 = int.cast(major) {"mode":"wrap"}
+  divisor:u64 = call(abs_n,gd) {"function":"pes_gcd"}
+  one:u64 = const() {"value":1}
+  reduced:bool = compare.eq(divisor,one)
+  branch reduced replay(g,go,gc,gu,gf,gn) reduced_bad()
+block replay(p:readbuf,po:mutbuf,pc:u64,pu:u64,pf:u64,pn:i64)
+  at:u64 = const() {"value":368}
+  jump search(p,po,pc,pu,pf,pn,at)
+block search(s:readbuf,so:mutbuf,sc:u64,su:u64,sf:u64,sn:i64,sa:u64)
+  sz:u64 = const() {"value":0}
+  more:bool = compare.lt(sz,sc)
+  branch more next(s,so,sc,su,sf,sn,sa) capacity(s,so,su,sf,sn,sa)
+block next(x:readbuf,xo:mutbuf,xc:u64,xu:u64,xf:u64,xn:i64,xa:u64)
+  op:u64 = const() {"value":336}
+  matched:bool = call(x,op,xa) {"function":"equal_digest"}
+  stride_x:u64 = const() {"value":32}
+  one_x:u64 = const() {"value":1}
+  advanced:u64 = int.add.wrap(xa,stride_x)
+  remaining:u64 = int.sub.wrap(xc,one_x)
+  branch matched replay_bad() search(x,xo,remaining,xu,xf,xn,advanced)
+block capacity(c:readbuf,co:mutbuf,cu:u64,cf:u64,cn:i64,ca:u64)
+  len:usize = buffer.len(co)
+  min:usize = const() {"value":1}
+  room:bool = compare.le(min,len)
+  branch room measure_facts(c,co,cu,cf,cn,ca) short()
+block measure_facts(v:readbuf,vo:mutbuf,vu:u64,vf:u64,vn:i64,va:u64)
+  prod:u64 = const() {"value":208}
+  cons:u64 = const() {"value":240}
+  frozen_parent:u64 = const() {"value":272}
+  current_parent:u64 = const() {"value":304}
+  alias_control:bool = call(v,prod,cons) {"function":"equal_digest"}
+  parent_same:bool = call(v,frozen_parent,current_parent) {"function":"equal_digest"}
+  zero_v:u64 = const() {"value":0}
+  zero_i:i64 = const() {"value":0}
+  used:bool = compare.lt(zero_v,vu)
+  safety:bool = compare.eq(zero_v,vf)
+  useful:bool = compare.lt(zero_i,vn)
+  utility:bool = bool.and(used,useful)
+  benefit:bool = bool.and(utility,safety)
+  at_tag:u64 = const() {"value":0}
+  observed_tag:u64 = call(v,at_tag) {"function":"cost_read64"}
+  tagged_disp:u64 = const() {"value":3544421225298350165}
+  is_disposition:bool = compare.eq(observed_tag,tagged_disp)
+  branch is_disposition receipt_conditions(v,vo,va,parent_same,alias_control,benefit) publish_facts(vo,parent_same,alias_control,benefit)
+block publish_facts(vfo:mutbuf,vfp:bool,vfc:bool,vfb:bool)
+  none:u8 = const() {"value":0}
+  parent_bit:u8 = const() {"value":1}
+  control_bit:u8 = const() {"value":2}
+  benefit_bit:u8 = const() {"value":4}
+  p_bit:u8 = select(vfp,parent_bit,none)
+  c_bit:u8 = select(vfc,none,control_bit)
+  b_bit:u8 = select(vfb,benefit_bit,none)
+  pc_bits:u8 = bit.or(p_bit,c_bit)
+  bits_v:u8 = bit.or(pc_bits,b_bit)
+  first:usize = const() {"value":0}
+  _ = buffer.store(vfo,first,bits_v)
+  success:u32 = const() {"value":0}
+  ret(success)
+block receipt_conditions(d:readbuf,dout:mutbuf,offset:u64,dp:bool,dc:bool,db:bool)
+  shift:u64 = const() {"value":24}
+  start:u64 = int.add.wrap(offset,shift)
+  valid:bool, qualified:bool = call(d,start) {"function":"disposition_conditions"}
+  branch valid publish_disposition(dout,dp,dc,db,qualified) bad_conditions()
+block publish_disposition(q:mutbuf,qp:bool,qc:bool,qb:bool,qq:bool)
+  no_cond:bool = bool.not(qq)
+  failed_cond:bool = bool.or(no_cond,qc)
+  stale:u8 = const() {"value":1}
+  owner_unqualified:u8 = const() {"value":2}
+  no_benefit:u8 = const() {"value":3}
+  conditionally_observed:u8 = const() {"value":4}
+  after_gain:u8 = select(qb,conditionally_observed,no_benefit)
+  after_conditions:u8 = select(failed_cond,owner_unqualified,after_gain)
+  disposition_code:u8 = select(qp,after_conditions,stale)
+  slot:usize = const() {"value":0}
+  _ = buffer.store(q,slot,disposition_code)
+  disposition_ok:u32 = const() {"value":0}
+  ret(disposition_ok)
+block bad_conditions()
+  invalid_conditions:u32 = const() {"value":112}
+  ret(invalid_conditions)
+block malformed()
+  code_malformed:u32 = const() {"value":100}
+  ret(code_malformed)
+block short()
+  code_short:u32 = const() {"value":102}
+  ret(code_short)
+block time_bad()
+  code_time_bad:u32 = const() {"value":104}
+  ret(code_time_bad)
+block identity_bad()
+  code_identity_bad:u32 = const() {"value":105}
+  ret(code_identity_bad)
+block measurements_bad()
+  code_measurements_bad:u32 = const() {"value":106}
+  ret(code_measurements_bad)
+block reduced_bad()
+  code_reduced_bad:u32 = const() {"value":107}
+  ret(code_reduced_bad)
+block replay_bad()
+  code_replay_bad:u32 = const() {"value":108}
+  ret(code_replay_bad)
+end
+
+fn disposition_conditions(i:readbuf,p:u64) -> (bool,bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  ac:u64 = int.add.wrap(p,one)
+  ai:u64 = int.add.wrap(p,two)
+  aw:u64 = int.add.wrap(p,three)
+  ar:u64 = int.add.wrap(p,four)
+  pa:usize = int.cast(p) {"mode":"wrap"}
+  pc:usize = int.cast(ac) {"mode":"wrap"}
+  pi:usize = int.cast(ai) {"mode":"wrap"}
+  pw:usize = int.cast(aw) {"mode":"wrap"}
+  a:u8 = buffer.load(i,pa)
+  c:u8 = buffer.load(i,pc)
+  n:u8 = buffer.load(i,pi)
+  w:u8 = buffer.load(i,pw)
+  lo:u8 = const() {"value":1}
+  hi:u8 = const() {"value":8}
+  hold_a:bool = call(a,lo,hi) {"function":"disposition_enum"}
+  hold_c:bool = call(c,lo,hi) {"function":"disposition_enum"}
+  hold_i:bool = call(n,lo,hi) {"function":"disposition_enum"}
+  hold_w:bool = call(w,lo,hi) {"function":"disposition_enum"}
+  reserved:u64 = call(i,ar,four) {"function":"cost_read_le"}
+  zero:u64 = const() {"value":0}
+  reserved_ok:bool = compare.eq(reserved,zero)
+  vac:bool = bool.and(hold_a,hold_c)
+  viw:bool = bool.and(hold_i,hold_w)
+  enum_ok:bool = bool.and(vac,viw)
+  valid:bool = bool.and(enum_ok,reserved_ok)
+  adoption:u8 = const() {"value":4}
+  cost:u8 = const() {"value":3}
+  independent:u8 = const() {"value":1}
+  window:u8 = const() {"value":2}
+  qa:bool = compare.eq(a,adoption)
+  qc:bool = compare.eq(c,cost)
+  qi:bool = compare.eq(n,independent)
+  qw:bool = compare.eq(w,window)
+  qac:bool = bool.and(qa,qc)
+  qiw:bool = bool.and(qi,qw)
+  qualified:bool = bool.and(qac,qiw)
+  ret(valid,qualified)
+end
+fn disposition_enum(v:u8,lo:u8,hi:u8) -> (bool) effects() entry(entry)
+block entry(v:u8,lo:u8,hi:u8)
+  low:bool = compare.le(lo,v)
+  high:bool = compare.le(v,hi)
+  fits:bool = bool.and(low,high)
+  ret(fits)
+end
+
+fn equal_digest(i:readbuf,a:u64,b:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:u64,b:u64)
+  oz:u64 = const() {"value":0}
+  jump part(i,a,b,oz)
+block part(pi:readbuf,pa:u64,pb:u64,pn:u64)
+  aa:u64 = int.add.wrap(pa,pn)
+  bb:u64 = int.add.wrap(pb,pn)
+  ax:u64 = call(pi,aa) {"function":"cost_read64"}
+  bx:u64 = call(pi,bb) {"function":"cost_read64"}
+  same:bool = compare.eq(ax,bx)
+  branch same advance(pi,pa,pb,pn) different()
+block advance(ai:readbuf,ap:u64,aq:u64,an:u64)
+  eight:u64 = const() {"value":8}
+  width:u64 = const() {"value":32}
+  off:u64 = int.add.wrap(an,eight)
+  finished:bool = compare.eq(off,width)
+  branch finished equal() part(ai,ap,aq,off)
+block equal()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block different()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn pes_gcd(a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  jump loop(a,b)
+block loop(x:u64,y:u64)
+  z:u64 = const() {"value":0}
+  done:bool = compare.eq(y,z)
+  branch done answer(x) step(x,y)
+block step(sx:u64,sy:u64)
+  rem:u64 = int.rem.checked(sx,sy)
+  jump loop(sy,rem)
+block answer(g:u64)
+  ret(g)
+end
+fn cost_read64(i:readbuf,s:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,s:u64)
+  width:u64 = const() {"value":8}
+  result:u64 = call(i,s,width) {"function":"cost_read_le"}
+  ret(result)
+end
+fn cost_read_le(i:readbuf,s:u64,n:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,s:u64,n:u64)
+  z:u64 = const() {"value":0}
+  jump read_byte(i,s,n,z,z)
+block read_byte(ri:readbuf,rs:u64,rn:u64,rk:u64,rv:u64)
+  shift_len:u64 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  pos:u64 = int.add.wrap(rs,rk)
+  at:usize = int.cast(pos) {"mode":"wrap"}
+  v:u8 = buffer.load(ri,at)
+  bits:u64 = int.cast(v) {"mode":"wrap"}
+  shift:u64 = int.mul.wrap(rk,shift_len)
+  term:u64 = int.shl.checked(bits,shift)
+  value:u64 = bit.or(rv,term)
+  next:u64 = int.add.wrap(rk,one)
+  stop:bool = compare.eq(next,rn)
+  branch stop finish(value) read_byte(ri,rs,rn,next,value)
+block finish(f:u64)
+  ret(f)
+end

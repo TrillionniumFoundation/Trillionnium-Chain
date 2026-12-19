@@ -1,0 +1,24 @@
+{
+  "job_id": "1a26974fef9-10ced-d95f",
+  "status": "FAIL",
+  "selected_methods": 8,
+  "executed_passed": 5,
+  "unstarted": 3,
+  "seconds": 151.20805666875094,
+  "source_inputs": 4799,
+  "source_unchanged": true,
+  "failure": "Observed file-owner dynamic imports omitted compiler-provided __snprintf_chk",
+  "raw_output": "finality-v1-output.raw",
+  "raw_output_bytes": 3145,
+  "raw_output_sha256": "bbb86ad6ddce834776861a96a15e4889fd988f9aac1cfdd0bc4a7f0c0a71dd7a",
+  "corrected_original_files_gate": "pending",
+  "verbatim_output_encoding": {
+    "path": "finality-v1-output.raw.gz",
+    "encoding": "gzip",
+    "raw_bytes": 3145,
+    "raw_sha256": "bbb86ad6ddce834776861a96a15e4889fd988f9aac1cfdd0bc4a7f0c0a71dd7a",
+    "bytes": 1083,
+    "sha256": "a1f92088b13a310c89284c79963c69b8f2557508d2d6a22f534dff577e1c98c1",
+    "reason": "Preserve exact original stdout including blank EOF while satisfying repository whitespace checks."
+  }
+}

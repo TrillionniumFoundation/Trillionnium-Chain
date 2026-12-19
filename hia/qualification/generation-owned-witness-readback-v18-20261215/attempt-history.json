@@ -1,0 +1,230 @@
+{
+  "attempt01_correction": {
+    "cause": "new observer incorrectly required a historical CAS retry after original cold reopen cleared retry_from",
+    "change": "move third matching retry to still-live warm prestop owner; record public call outcomes before assertions",
+    "deadline_or_predecessor_roster_relaxed": false,
+    "independent_public_returncode_retained": false,
+    "native_audit_terminal_status": 114,
+    "native_implementation_or_original_protocol_changed": false,
+    "physical_transport_error": "PQ_WITNESS_EOF"
+  },
+  "attempt02_correction": {
+    "cause": "new Python checker conflated complete GRB8 publication framing with WitnessPoint",
+    "change": "invoke unchanged original wire.publication over actual closed SQLite snapshots; authenticate Witness independently",
+    "native_implementation_or_rust_observer_changed": false,
+    "retained_validator_replay_fresh_native_calls": 0,
+    "retained_validator_replay_was_full_gate": false
+  },
+  "attempt03_fresh_images_and_full_gate": true,
+  "attempts": {
+    "attempt01": {
+      "actual_original_source_interval_unchanged": true,
+      "actual_source_interval_unchanged": true,
+      "all_raw_attempt_files_retained_in_archive": true,
+      "command_count": 11,
+      "execution": {
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "hia.tests.test_settlement_generation_sqlite_readback_owned_witness_v18"
+        ],
+        "elapsed_seconds": 99.23018197249621,
+        "evidence": "/var/tmp/c010-v18-remote03-attempt01/qualification",
+        "returncode": 1,
+        "root": "/home/qq/work/trnm-hia-c010-v18-current-447-remote-03",
+        "schema": "trnm.v18.actual-remote03-run.v1",
+        "source_freeze": {
+          "bytes": 5756,
+          "sha256": "6089f5597020c3508bfb7ef62a4b89f1a41668d53c7d485b2fb470f663f7e195"
+        },
+        "stderr": {
+          "bytes": 2446,
+          "sha256": "8e9539c014bc4a90296c21c888ea6bee05f487a0875d51bcbcf9823ff13f0392"
+        },
+        "stdout": {
+          "bytes": 1342,
+          "sha256": "1b7ab600d9a112a1f33d3f42687b781c094066976f072c86b95e518855fc8f96"
+        }
+      },
+      "execution_receipt": {
+        "bytes": 763,
+        "sha256": "c500c59a819da6782a8db63eb0e2c753aec36ce2496df077977426874ed819fe"
+      },
+      "qualified_git": [
+        "44741f8fbd3315f1a2abdc567d715149cbdac898",
+        "a09c067f232d65725f62540f9a27dfdb67ad3504",
+        "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+      ],
+      "reported_error": "CalledProcessError(1, ['/var/tmp/c010-v18-remote03-attempt01/qualification/original-reference/qualified-original-node-reference', '--native', '/var/tmp/c010-v18-remote03-attempt01/qualification/native-selfhost/generation-owned-witness-v18.so', '6bcf74e1982ab106a677814040bfd763d1152bf2784c398fa7b0598254a748a3', '/var/tmp/c010-v18-remote03-attempt01/qualification/normal-inputs', '/var/tmp/c010-v18-remote03-attempt01/qualification/selfhost-normal'], b'', b'Error: Custom { kind: Other, error: \"actual native normal result/input\" }\\n')",
+      "result": {
+        "bytes": 5149242,
+        "sha256": "7edaa3d5a2726dd31fff29235606f7b0c1a4131e7465033d12be5ecc1f87828d"
+      },
+      "root": "/var/tmp/c010-v18-remote03-attempt01",
+      "runtime_job_id": "1a27b49eeee-10ced-1e690",
+      "source_commit_matches_entire_worktree": false,
+      "source_freeze": {
+        "bytes": 5756,
+        "sha256": "6089f5597020c3508bfb7ef62a4b89f1a41668d53c7d485b2fb470f663f7e195"
+      },
+      "status": "FAIL",
+      "stderr": {
+        "bytes": 2446,
+        "sha256": "8e9539c014bc4a90296c21c888ea6bee05f487a0875d51bcbcf9823ff13f0392"
+      },
+      "stdout": {
+        "bytes": 1342,
+        "sha256": "1b7ab600d9a112a1f33d3f42687b781c094066976f072c86b95e518855fc8f96"
+      },
+      "unittest_seconds": 99.05,
+      "unittest_tests": 1
+    },
+    "attempt02": {
+      "actual_original_source_interval_unchanged": true,
+      "actual_source_interval_unchanged": true,
+      "all_raw_attempt_files_retained_in_archive": true,
+      "command_count": 11,
+      "execution": {
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "hia.tests.test_settlement_generation_sqlite_readback_owned_witness_v18"
+        ],
+        "elapsed_seconds": 94.4659239249304,
+        "evidence": "/var/tmp/c010-v18-remote03-attempt02/qualification",
+        "returncode": 1,
+        "root": "/home/qq/work/trnm-hia-c010-v18-current-447-remote-03",
+        "schema": "trnm.v18.actual-remote03-run.v1",
+        "source_freeze": {
+          "bytes": 5175,
+          "sha256": "ff41644d7eb9e90d2fb669ca5d5d5ad101f6205182ad69a0287d283334d0a1b1"
+        },
+        "stderr": {
+          "bytes": 2447,
+          "sha256": "49ca4bb6f999afd82af154e6ff5a89f3ae4340ed0d6abf3bed0250bc2ca65666"
+        },
+        "stdout": {
+          "bytes": 858,
+          "sha256": "660a04fe1aeff51e48192ccaab614579ff998da828ecdc054a1d3702cf6551d2"
+        }
+      },
+      "execution_receipt": {
+        "bytes": 761,
+        "sha256": "85c14316b3f30e5427a9c869bc2bf89a3e0dff429caa7a06b5ce9631845fd001"
+      },
+      "qualified_git": [
+        "44741f8fbd3315f1a2abdc567d715149cbdac898",
+        "a09c067f232d65725f62540f9a27dfdb67ad3504",
+        "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+      ],
+      "reported_error": "ValueError('Complete native GRB8 publication differs')",
+      "result": {
+        "bytes": 5148825,
+        "sha256": "47e934a8f0c8d7c2d9cafbd31e562539bcf61730fe8f7535b47995d9f48b68cd"
+      },
+      "root": "/var/tmp/c010-v18-remote03-attempt02",
+      "runtime_job_id": "1a27b568738-10ced-1e71e",
+      "source_commit_matches_entire_worktree": false,
+      "source_freeze": {
+        "bytes": 5175,
+        "sha256": "ff41644d7eb9e90d2fb669ca5d5d5ad101f6205182ad69a0287d283334d0a1b1"
+      },
+      "status": "FAIL",
+      "stderr": {
+        "bytes": 2447,
+        "sha256": "49ca4bb6f999afd82af154e6ff5a89f3ae4340ed0d6abf3bed0250bc2ca65666"
+      },
+      "stdout": {
+        "bytes": 858,
+        "sha256": "660a04fe1aeff51e48192ccaab614579ff998da828ecdc054a1d3702cf6551d2"
+      },
+      "unittest_seconds": 94.247,
+      "unittest_tests": 1
+    },
+    "attempt03": {
+      "actual_original_source_interval_unchanged": true,
+      "actual_source_interval_unchanged": true,
+      "all_raw_attempt_files_retained_in_archive": true,
+      "command_count": 13,
+      "execution": {
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "hia.tests.test_settlement_generation_sqlite_readback_owned_witness_v18"
+        ],
+        "elapsed_seconds": 122.58415133878589,
+        "evidence": "/var/tmp/c010-v18-remote03-attempt03/qualification",
+        "returncode": 0,
+        "root": "/home/qq/work/trnm-hia-c010-v18-current-447-remote-03",
+        "schema": "trnm.v18.actual-remote03-run.v1",
+        "source_freeze": {
+          "bytes": 5175,
+          "sha256": "5f15c24d67c9422280e6f5835f855585ae92cd8b7a62ab4a93699420ae758cd5"
+        },
+        "stderr": {
+          "bytes": 405,
+          "sha256": "d3c6c9da3aca2a821cded35670f3bbe3e3ba99c562f154504240d3162bf6f1a2"
+        },
+        "stdout": {
+          "bytes": 1764,
+          "sha256": "4cf738869d32a748c736e05d78d7e8887c75ee75315f6df73bc8138addca20fe"
+        }
+      },
+      "execution_receipt": {
+        "bytes": 763,
+        "sha256": "ecc93a1e906e79ffc7f62f646446a934232bc6f7f0e5e8375c572a5f88a99d1c"
+      },
+      "qualified_git": [
+        "44741f8fbd3315f1a2abdc567d715149cbdac898",
+        "a09c067f232d65725f62540f9a27dfdb67ad3504",
+        "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+      ],
+      "reported_error": null,
+      "result": {
+        "bytes": 6521525,
+        "sha256": "f12cb48942bb335ced6cd89d731e6cd5cf5cb569ad247a855e112179461274e9"
+      },
+      "root": "/var/tmp/c010-v18-remote03-attempt03",
+      "runtime_job_id": "1a27b5c8876-10ced-1e755",
+      "source_commit_matches_entire_worktree": false,
+      "source_freeze": {
+        "bytes": 5175,
+        "sha256": "5f15c24d67c9422280e6f5835f855585ae92cd8b7a62ab4a93699420ae758cd5"
+      },
+      "status": "NORMAL_DOMAIN_PASS",
+      "stderr": {
+        "bytes": 405,
+        "sha256": "d3c6c9da3aca2a821cded35670f3bbe3e3ba99c562f154504240d3162bf6f1a2"
+      },
+      "stdout": {
+        "bytes": 1764,
+        "sha256": "4cf738869d32a748c736e05d78d7e8887c75ee75315f6df73bc8138addca20fe"
+      },
+      "unittest_seconds": 122.38,
+      "unittest_tests": 1
+    }
+  },
+  "exact_qualified_source_archive": {
+    "bytes": 60563,
+    "sha256": "e2235d485bac0c405f52ff0913921983f8df249a383a11f6f295f0a13ae43268"
+  },
+  "exact_qualified_source_manifest": {
+    "bytes": 9123,
+    "sha256": "6b1e904c7e6df9e6c92f4a78a5274f51e1aca249a8407c6da5310bbc752290ab"
+  },
+  "later_publication_parent": "e352c90fd737a5655da617579fa1f68e58d583cb",
+  "native_gate_rerun_on_later_publication_parent": false,
+  "prior_failures_relabelled": false,
+  "qualified_source_is_explicit_overlay_on_genuine447": true,
+  "schema": "trnm.v18.actual-attempt-history.v1",
+  "whole_chain_complete": false
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "archive": {
+    "bytes": 133972,
+    "sha256": "5c366f60a6da7357bec518790a1178c3416895c8ff5c832ddb47c7ceceb9234c"
+  },
+  "payloads": 625,
+  "members": 626,
+  "payload_bytes": 11990700,
+  "all_payload_bytes_modes_sha256_reverified": true,
+  "complete_archive_proof": {
+    "all_member_bytes_modes_and_links_verified": true,
+    "archive": "/home/qq/chain-90ce-work/validation/manual-continuation-handoff-v2/manual-continuation-v4-complete-evidence.tar.xz",
+    "bytes": 33699628,
+    "hardlinks": 4,
+    "manifest_sha256": "75cf7a5709896864194b5676faba39fc3b32d682156ce94634b1b78c1037ca44",
+    "members": 7162,
+    "omitted_reproducible_directories": [
+      "target",
+      "__pycache__"
+    ],
+    "raw_file_bytes": 1827196653,
+    "sha256": "afcb6ddfbb0227a9e9393bb7825ef325a6fd5821213a1852b93c13e945e59f9a",
+    "source_inputs_unchanged": true,
+    "symlinks": 4
+  }
+}

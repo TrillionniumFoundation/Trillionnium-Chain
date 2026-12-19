@@ -1,0 +1,138 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_adapter_error_truncate
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  size:usize = buffer.len(r)
+  n:u64 = int.cast(size) {"mode":"wrap"}
+  base:u64 = const() {"value":16}
+  cap:u64 = const() {"value":65552}
+  low:bool = compare.le(base,n)
+  high:bool = compare.le(n,cap)
+  fit:bool = bool.and(low,high)
+  branch fit shape(r,o,n,base) bad()
+block shape(sr:readbuf,so:mutbuf,sn:u64,sbase:u64)
+  sz:u64 = const() {"value":0}
+  index:u64 = const() {"value":8}
+  tag:u64 = call(sr,sz) {"function":"tr_read"}
+  mag:u64 = const() {"value":3544385890267972951}
+  good:bool = compare.eq(tag,mag)
+  span:u64 = int.sub.wrap(sn,sbase)
+  branch good validate(sr,so,sn,sbase,index,span) bad()
+block validate(vr:readbuf,vo:mutbuf,vn:u64,vbase:u64,vi:u64,span_len:u64)
+  valid:u64 = call(vr,vbase,span_len) {"function":"value_utf8"}
+  okay:u64 = const() {"value":1}
+  pass:bool = compare.eq(valid,okay)
+  branch pass begin(vr,vo,vn,vbase,vi) bad()
+block begin(br:readbuf,bo:mutbuf,bn:u64,bbase:u64,bi:u64)
+  limit:u64 = call(br,bi) {"function":"tr_read"}
+  count:u64 = const() {"value":0}
+  jump scan(br,bo,bn,bbase,limit,count,bbase)
+block scan(lr:readbuf,lo:mutbuf,ln:u64,lp:u64,ll:u64,lc:u64,lf:u64)
+  end:bool = compare.eq(ln,lp)
+  branch end measure(lr,lo,ln,ll,lc,lf) byte(lr,lo,ln,lp,ll,lc,lf)
+block byte(xr:readbuf,xo:mutbuf,xn:u64,xp:u64,xl:u64,xc:u64,xf:u64)
+  at:usize = int.cast(xp) {"mode":"wrap"}
+  octet:u8 = buffer.load(xr,at)
+  k128:u8 = const() {"value":128}
+  k192:u8 = const() {"value":192}
+  below:bool = compare.lt(octet,k128)
+  above:bool = compare.ge(octet,k192)
+  leading:bool = bool.or(below,above)
+  nexts:bool = compare.eq(xl,xc)
+  boundary:bool = bool.and(leading,nexts)
+  head:u64 = select(boundary,xp,xf)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  inc:u64 = select(leading,one,zero)
+  next_count:u64 = int.add.wrap(xc,inc)
+  next_byte:u64 = int.add.wrap(xp,one)
+  jump scan(xr,xo,xn,next_byte,xl,next_count,head)
+block measure(mr:readbuf,mo:mutbuf,mn:u64,ml:u64,mc:u64,mf:u64)
+  mbase:u64 = const() {"value":16}
+  cutting:bool = compare.gt(mc,ml)
+  stop:u64 = select(cutting,mf,mn)
+  prefix:u64 = int.sub.wrap(stop,mbase)
+  mz:u64 = const() {"value":0}
+  ten:u64 = const() {"value":10}
+  hundred:u64 = const() {"value":100}
+  thousand:u64 = const() {"value":1000}
+  ten_thousand:u64 = const() {"value":10000}
+  one_digit:u64 = const() {"value":1}
+  two_digits:u64 = const() {"value":2}
+  three_digits:u64 = const() {"value":3}
+  four_digits:u64 = const() {"value":4}
+  five_digits:u64 = const() {"value":5}
+  at_least_two:bool = compare.ge(mc,ten)
+  at_least_three:bool = compare.ge(mc,hundred)
+  at_least_four:bool = compare.ge(mc,thousand)
+  at_least_five:bool = compare.ge(mc,ten_thousand)
+  a12:u64 = select(at_least_two,two_digits,one_digit)
+  a3:u64 = select(at_least_three,three_digits,a12)
+  a4:u64 = select(at_least_four,four_digits,a3)
+  dg:u64 = select(at_least_five,five_digits,a4)
+  fixed:u64 = const() {"value":28}
+  suffix:u64 = int.add.wrap(dg,fixed)
+  extra:u64 = select(cutting,suffix,mz)
+  total:u64 = int.add.wrap(prefix,extra)
+  hdr:u64 = const() {"value":8}
+  need:u64 = int.add.wrap(total,hdr)
+  raw_cap:usize = buffer.len(mo)
+  cap64:u64 = int.cast(raw_cap) {"mode":"wrap"}
+  enough:bool = compare.le(need,cap64)
+  branch enough emit(mr,mo,mc,prefix,total,cutting,dg) short()
+block emit(er:readbuf,eo:mutbuf,ec:u64,ep:u64,et:u64,ef:bool,eld:u64)
+  ez:u64 = const() {"value":0}
+  es:u64 = const() {"value":16}
+  eh:u64 = const() {"value":8}
+  _header:u64 = call(eo,ez,et) {"function":"tr_put"}
+  _copy:u64 = call(er,es,eo,eh,ep) {"function":"cp_copy"}
+  off:u64 = int.add.wrap(eh,ep)
+  branch ef suffix_bytes(eo,off,ec,eld) success()
+block suffix_bytes(yo:mutbuf,ya:u64,yc:u64,yd:u64)
+  yw8:u64 = const() {"value":8}
+  yw7:u64 = const() {"value":7}
+  yw5:u64 = const() {"value":5}
+  yv0:u64 = const() {"value":7959393759670993122}
+  yv1:u64 = const() {"value":9056008965218659}
+  yv2:u64 = const() {"value":8367815042752078624}
+  yv3:u64 = const() {"value":177911985263}
+  _a:u64 = call(yo,ya,yw8,yv0) {"function":"value_word"}
+  ya1:u64 = int.add.wrap(ya,yw8)
+  _b:u64 = call(yo,ya1,yw7,yv1) {"function":"value_word"}
+  ya2:u64 = int.add.wrap(ya1,yw7)
+  ya3:u64 = call(yo,ya2,yc,yd) {"function":"wet_write_count"}
+  _c:u64 = call(yo,ya3,yw8,yv2) {"function":"value_word"}
+  ya4:u64 = int.add.wrap(ya3,yw8)
+  _d:u64 = call(yo,ya4,yw5,yv3) {"function":"value_word"}
+  jump success()
+block success()
+  done:u32 = const() {"value":0}
+  ret(done)
+block bad()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+block short()
+  small:u32 = const() {"value":102}
+  ret(small)
+end
+
+fn wet_write_count(out:mutbuf,at:u64,count:u64,digits:u64) -> (u64) effects(write,trap) entry(entry)
+block entry(out:mutbuf,at:u64,count:u64,digits:u64)
+  end_at:u64 = int.add.wrap(at,digits)
+  jump write_digit(out,at,end_at,count,end_at)
+block write_digit(wo:mutbuf,ws:u64,wp:u64,wn:u64,we:u64)
+  base:u64 = const() {"value":10}
+  quotient:u64 = int.div.checked(wn,base)
+  scaled:u64 = int.mul.wrap(quotient,base)
+  digit:u64 = int.sub.wrap(wn,scaled)
+  ascii_zero:u64 = const() {"value":48}
+  ascii:u64 = int.add.wrap(digit,ascii_zero)
+  byte:u8 = int.cast(ascii) {"mode":"wrap"}
+  one_step:u64 = const() {"value":1}
+  previous:u64 = int.sub.wrap(wp,one_step)
+  index:usize = int.cast(previous) {"mode":"wrap"}
+  _ = buffer.store(wo,index,byte)
+  done:bool = compare.eq(ws,previous)
+  branch done finish(we) write_digit(wo,ws,previous,quotient,we)
+block finish(fe:u64)
+  ret(fe)
+end

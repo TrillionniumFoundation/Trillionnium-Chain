@@ -57,3 +57,16 @@ evidence/pon-client-confirmation-v1/**/*.log -text -whitespace
 /evidence/pon-problem-one-20261108/metering/fixed_packet_identity_probe.py -text -whitespace
 /evidence/pon-problem-one-20261108/metering/metering-final.diff -text -whitespace
 /evidence/pon-problem-one-20261108/validation/native/pon-work-retained.stdout -text -whitespace
+
+# Preserve the original process-output bytes for the native value ports.
+/hia/qualification/native-value-ports-20261207/*.log.txt -text -whitespace
+/hia/qualification/native-owner-bindings-20261207/*.log.txt -text -whitespace
+/hia/qualification/native-content-history-20261207/*.log.txt -text -whitespace
+
+# Preserve exact original libtest stdout/stderr, including terminal blank lines.
+/evidence/generation-recovery-digests-v47-20261218/*.raw -text -whitespace
+/evidence/generation-recovery-digests-v47-20261218/*.stdout -text -whitespace
+/evidence/generation-recovery-digests-v47-20261218/*.stderr -text -whitespace
+
+# Preserve exact V48 command observations, including original failures.
+/evidence/current-g47-routing-v48-20261218/**/*.raw -text -whitespace

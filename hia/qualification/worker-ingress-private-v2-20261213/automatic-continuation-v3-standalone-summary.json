@@ -1,0 +1,158 @@
+{
+  "actual_error_factories_precede_native_cleanup": true,
+  "arbitrary_allocation_panic_equivalence": false,
+  "c_abi_controls": [
+    {
+      "artifact": {
+        "bytes": 16808,
+        "sha256": "82204861a7cdbfcc4356ffae780591e4fa9c63734b87f960863a3d5a0706af7e"
+      },
+      "language": "c11",
+      "result": {
+        "controls": 15,
+        "native_context_acquired": false,
+        "rust_clock_called": false,
+        "status": "PASS"
+      }
+    },
+    {
+      "artifact": {
+        "bytes": 16824,
+        "sha256": "132f6f5acc141e2593c511d20f3b3912363011ed88006fba293dac7862eff4b5"
+      },
+      "language": "cxx17",
+      "result": {
+        "controls": 15,
+        "native_context_acquired": false,
+        "rust_clock_called": false,
+        "status": "PASS"
+      }
+    }
+  ],
+  "clock_replayed": false,
+  "complete_raw_typed_v3_operations": false,
+  "fresh_processes": 52,
+  "full_chain_debug_checked": true,
+  "genuine_hia_replay_hash_record_append_executed": true,
+  "head": "fe3c47f0979d2b1a0f0c1c643464d387ca905438",
+  "legacy_entries_use_rust_custodian": false,
+  "native": {
+    "bytes": 1390760,
+    "sha256": "a429402ccb25edc317d48abd300a05bd995711c67ddefedb07b60e29b21e37bc"
+  },
+  "ordinary_complete_automatic_pairs": 26,
+  "original": {
+    "bytes": 671976,
+    "sha256": "99792dc7fe089fcdbe290c9b315798ca0228f938ebe468e9d07fade34fbd14e1"
+  },
+  "original_body_modified": false,
+  "original_clock_u128_preserved": true,
+  "ownership_compile_fail_controls": [
+    {
+      "case": "clone",
+      "diagnostic": "E0599",
+      "rejected": true,
+      "source": {
+        "bytes": 562,
+        "sha256": "ab62524910523c0a584bad2f4ef784ae6b8c6138a4ca9d408ad5618691fa7890"
+      }
+    },
+    {
+      "case": "send",
+      "diagnostic": "E0277",
+      "rejected": true,
+      "source": {
+        "bytes": 594,
+        "sha256": "1465eb8dd015b80e9dd0d28a5800ae9c4802281e24f27dc1002e1c8092057313"
+      }
+    },
+    {
+      "case": "failure-send",
+      "diagnostic": "E0277",
+      "rejected": true,
+      "source": {
+        "bytes": 609,
+        "sha256": "ed344ffdd501fe56cabe3e385b4566e213c52a22e190f8f2d47383277fc6b18d"
+      }
+    },
+    {
+      "case": "failure-sync",
+      "diagnostic": "E0277",
+      "rejected": true,
+      "source": {
+        "bytes": 609,
+        "sha256": "1df0e8ed11d040a0001f6d65084b78eba344e62264fada2036b3aa0f0fc07a7b"
+      }
+    },
+    {
+      "case": "borrow-release",
+      "diagnostic": "E0505",
+      "rejected": true,
+      "source": {
+        "bytes": 604,
+        "sha256": "8097d1a3c35656cfd4220881da1c8d715168b73b306542f1644d08df175c9155"
+      }
+    },
+    {
+      "case": "file-borrow-release",
+      "diagnostic": "E0505",
+      "rejected": true,
+      "source": {
+        "bytes": 622,
+        "sha256": "0840d2f79f7189658d74a911cdfac3a09cdc56662394fdd96d376c156bfe9f1c"
+      }
+    },
+    {
+      "case": "forge-failure",
+      "diagnostic": "E0451",
+      "rejected": true,
+      "source": {
+        "bytes": 588,
+        "sha256": "e44e5f3e7bf2c7930de5cda6aa85c8d5f0dfb4e7b74c8f090982fd36aa8e5197"
+      }
+    },
+    {
+      "case": "reconstruct-owner",
+      "diagnostic": "E0509",
+      "rejected": true,
+      "source": {
+        "bytes": 566,
+        "sha256": "8187aa020e5ef18666507c8349f6585ab032cce11afb0b40b6087078005fb817"
+      }
+    },
+    {
+      "case": "private-raw-token",
+      "diagnostic": "E0616",
+      "rejected": true,
+      "source": {
+        "bytes": 558,
+        "sha256": "e8c6579a86847dd54f7d821dfdc6406e462930ab4eb33de4cccd78db9e83a855"
+      }
+    },
+    {
+      "case": "reuse-consumed-clock",
+      "diagnostic": "E0382",
+      "rejected": true,
+      "source": {
+        "bytes": 592,
+        "sha256": "f4e56d2b02dd3170d1f615829a54bbfdd42210ca744d4950970ad75c598104c6"
+      }
+    }
+  ],
+  "poisoned_raw_typed_followups_are_resource_prerequisites": true,
+  "production_activation": false,
+  "ptrace_used": false,
+  "retained_gate_result": {
+    "bytes": 364858,
+    "path": "/home/qq/chain-90ce-work/validation/automatic-continuation-unittest-v4/evidence/qualification/result.json",
+    "sha256": "eb751e779c8b32c20442b60224ceaf95d187c9200274d64be4ed7e52daec2178"
+  },
+  "retained_success_uses_zero_clock": true,
+  "schema": "trnm.worker-private-automatic-continuation-qualification.v3",
+  "scope": "Source-bound automatic suspension/resumption with actual Rust clock and live error factories",
+  "source_entries": 388,
+  "source_unchanged": true,
+  "status": "PASS",
+  "whole_worker_native": false,
+  "wrapper_stderr": "test_complete_automatic_continuation_with_live_error_custody (hia.tests.test_worker_private_automatic_continuation_v3.WorkerPrivateAutomaticContinuationV3Tests.test_complete_automatic_continuation_with_live_error_custody) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 41.180s\n\nOK\n"
+}

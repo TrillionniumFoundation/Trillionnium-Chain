@@ -1,0 +1,115 @@
+{
+  "all_failure_attempts_retained": true,
+  "archive": {
+    "bytes": 38444548,
+    "sha256": "c2dfdc1d8ac3a40a80ca39187dbf31a42ebbb78eadc837c53da9b92feb03f981"
+  },
+  "differences": 0,
+  "direct_original_pairs": 16824,
+  "excluded": [],
+  "full_independent_readbacks": 2,
+  "handoff": {
+    "bytes": 10570,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ack-handoff-v2/handoff.json",
+    "sha256": "1392dd71c8e6e807e36fe2453d84147b221dbc931a04d76681932a277e937df6"
+  },
+  "historical_held_gates_changed": false,
+  "independent_dynamic_loader_gate_closed": false,
+  "internal_hardlinks": 492,
+  "logical_members": 1501,
+  "logical_regular_bytes": 383753930,
+  "manifest": {
+    "bytes": 2416,
+    "path": "worker-ack-record-complete-v1.manifest.json",
+    "sha256": "815f4266bdf3dd84a2bae454dbb3d3d72d5d198d8de100c1e62fd8d858eac0c9"
+  },
+  "member_manifest": {
+    "bytes": 33952,
+    "path": "worker-ack-record-complete-v1.members.json.xz",
+    "sha256": "5979cd9b6fa0a65afc10e57fec86c0bf47717d70669fc2b8083625ba5000d259"
+  },
+  "offline_receipt_controls": 8,
+  "ordinary_capacity_calls": 24,
+  "packaging_job": "1a265afeb6e-10ced-98ca",
+  "packaging_runtime": {
+    "child.json": {
+      "bytes": 118,
+      "sha256": "246f29719fa873e3246f9c055422293937f7742081fe142bc1f8d8ce0c71f76d"
+    },
+    "exit.json": {
+      "bytes": 501,
+      "sha256": "311d80a3d06368c2ce39ddfbee0bc2b85ff7a46bad96f3e4ea3f9e6d60c691eb"
+    },
+    "exit.witness.json": {
+      "bytes": 208,
+      "sha256": "c95f100166966b3ea380b203976d93efe0994fc666fd1074162a4c71e035d1c0"
+    },
+    "launch.json": {
+      "bytes": 97,
+      "sha256": "35f3b1b248c6cda5ca6d69eeac813494ec79a3eab6521d55019312e7dc11f8d9"
+    },
+    "launch.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owner-intent.json": {
+      "bytes": 333,
+      "sha256": "7b887f3e82a4cf6dfda94d4b437753bb45ca2a6e53d396bf80b854f541412b97"
+    },
+    "owner.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "request.json": {
+      "bytes": 1310,
+      "sha256": "bccaa04b8ca0a141ff22e8d26eef938a93154bf241afb95da266da6a48f49de3"
+    },
+    "runner.py": {
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "started.json": {
+      "bytes": 333,
+      "sha256": "7b887f3e82a4cf6dfda94d4b437753bb45ca2a6e53d396bf80b854f541412b97"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 1037,
+      "sha256": "6daf760062d736827d9b4e47c54aa2acebfaf3392bf5a0ade711d0a1e00be5dd"
+    }
+  },
+  "parts": [
+    {
+      "bytes": 38444548,
+      "path": "worker-ack-record-complete-v1.tar.xz.part-00",
+      "sha256": "c2dfdc1d8ac3a40a80ca39187dbf31a42ebbb78eadc837c53da9b92feb03f981"
+    }
+  ],
+  "production_activation": false,
+  "qualification": {
+    "bytes": 140992,
+    "path": "/home/qq/trnm-chain-c70609a5/journal-ack-full-tests-v3/qualification/qualification.json",
+    "sha256": "4bfb6ddef8707b3063f80de6b58874156c1be50a6418ba9e12b62f0cfa096c29"
+  },
+  "readback": {
+    "bytes": 1157,
+    "path": "readback.json",
+    "sha256": "27b43f24228c7a8435705abdc0734a479f7a1665ee3fb12f5f10239a95da8014"
+  },
+  "rust_retired": false,
+  "schema": "trnm.complete-ack-record-sealed-handoff.v1",
+  "selfhost_original_pairs": 16832,
+  "source_changes_in_shared_tree": false,
+  "source_files": 72,
+  "sources_unchanged": true,
+  "status": "PASS",
+  "tests": 4,
+  "unique_regular_payloads": 628,
+  "unknown_future_original_launch_fenced": true,
+  "unknown_launch_historical_outcome": "unknown",
+  "whole_journal_read_composition": false,
+  "whole_worker_native": false
+}

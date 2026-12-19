@@ -1,0 +1,109 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_upgrade_canary_event_value
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  extent:usize = buffer.len(i)
+  size:usize = const() {"value":88}
+  exact:bool = compare.eq(extent,size)
+  branch exact shape(i,o) malformed()
+block shape(h:readbuf,ho:mutbuf)
+  at_tag:u64 = const() {"value":0}
+  tag:u64 = call(h,at_tag) {"function":"cost_read64"}
+  expected:u64 = const() {"value":3544425602172145749}
+  tagged:bool = compare.eq(tag,expected)
+  branch tagged times(h,ho) malformed()
+block times(t:readbuf,to:mutbuf)
+  observed_at:u64 = const() {"value":8}
+  recorded_at:u64 = const() {"value":16}
+  observed:u64 = call(t,observed_at) {"function":"cost_read64"}
+  recorded:u64 = call(t,recorded_at) {"function":"cost_read64"}
+  integer_max:u64 = const() {"value":9223372036854775807}
+  in_order:bool = compare.le(observed,recorded)
+  in_range:bool = compare.le(recorded,integer_max)
+  time_ok:bool = bool.and(in_order,in_range)
+  branch time_ok capacity(t,to,observed,recorded) bad_time()
+block capacity(c:readbuf,co:mutbuf,cu:u64,cv:u64)
+  len:usize = buffer.len(co)
+  full:usize = const() {"value":235}
+  room:bool = compare.le(full,len)
+  branch room build(c,co,cu,cv) short()
+block build(b:readbuf,bo:mutbuf,bu:u64,bv:u64)
+  start:usize = const() {"value":8}
+  first_hash:usize = const() {"value":24}
+  second_hash:usize = const() {"value":56}
+  e0:usize = call(bo,start) {"function":"event_0"}
+  e1:usize = call(b,bo,e0,first_hash) {"function":"hex_digest"}
+  e2:usize = call(bo,e1) {"function":"event_1"}
+  e3:usize = call(bo,e2,bu) {"function":"decimal_unsigned"}
+  e4:usize = call(bo,e3) {"function":"event_2"}
+  e5:usize = call(b,bo,e4,second_hash) {"function":"hex_digest"}
+  e6:usize = call(bo,e5) {"function":"event_3"}
+  e7:usize = call(bo,e6,bv) {"function":"decimal_unsigned"}
+  e8:usize = call(bo,e7) {"function":"event_4"}
+  actual:usize = int.sub.checked(e8,start)
+  length64:u64 = int.cast(actual) {"mode":"wrap"}
+  zero:usize = const() {"value":0}
+  len_end:usize = call(bo,zero,length64,start) {"function":"emit_le"}
+  done:u32 = const() {"value":0}
+  ret(done)
+block malformed()
+  code_malformed:u32 = const() {"value":100}
+  ret(code_malformed)
+block short()
+  code_short:u32 = const() {"value":102}
+  ret(code_short)
+block bad_time()
+  code_bad_time:u32 = const() {"value":111}
+  ret(code_bad_time)
+end
+
+fn event_0(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":8534995790067606139}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":2466321603649696865}
+  width_8:usize = const() {"value":8}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn event_1(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":8243121559580060706}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":4189038564969047414}
+  width_8:usize = const() {"value":8}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn event_2(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":8100116882380694060}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":574235252}
+  width_8:usize = const() {"value":4}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn event_3(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":8245918730096356386}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":4189038564969047396}
+  width_8:usize = const() {"value":8}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn event_4(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":125}
+  width_0:usize = const() {"value":1}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  ret(p_0)
+end

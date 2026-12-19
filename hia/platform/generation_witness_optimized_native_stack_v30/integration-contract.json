@@ -1,0 +1,33 @@
+{
+  "schema": "trnm.optimized-native-witness-composition.v30",
+  "authority_source": "hia/platform/pq_sign_optimized_v28/auth.hepta",
+  "authority_source_sha256": "01f68e2248d7323e7656000e3750ce631ef145f0f985864aaff4a95d0ddacb51",
+  "authority_core": {
+    "functions": 127,
+    "blocks": 1408,
+    "operations": 7596,
+    "max_blocks_per_function": 114
+  },
+  "unchanged_hia_sources": true,
+  "new_hia_source_ownership": [],
+  "frozen_dependencies": [
+    "hia/platform/generation_witness_owned_transport_v25",
+    "hia/platform/pq_sign_matrix_cache_v24",
+    "hia/platform/generation_witness_linux_io_v26"
+  ],
+  "replaced_private_object": {
+    "previous": "cached-auth-private.o",
+    "current": "optimized-auth-private.o"
+  },
+  "final_native_objects": 13,
+  "public_exports": 68,
+  "original_exchange_budget_ns": 250000000,
+  "ordinary_scenarios": "Frozen V27 complete scenario corpus, unchanged except observer metadata labels",
+  "error_scenarios": 14,
+  "original_retained_libraries": 11,
+  "default_node_integration": false,
+  "persistent_mutation_integration": false,
+  "whole_chain_native": false,
+  "deadline_performance_closed": false,
+  "production_activation": false
+}

@@ -1,0 +1,489 @@
+{
+  "base_head": "eeab38922e87e4de533e42e08cfa81282ad81961",
+  "ci_artifact_layout": {
+    "actual_runtime_reexecuted": false,
+    "all_original_bytes_preserved": true,
+    "corrected_layout_readback": "PASS",
+    "current_commit_qualified": false,
+    "groups": 28,
+    "historical_head": "23c92dd4f7d7d393ffe77760c2d024ff4341350a",
+    "moved_cli_files": [
+      {
+        "bytes": 958,
+        "name": "worker-cli-display.json",
+        "sha256": "335127660fd01a359e5412cf6569a01df63cdb272e96086b7388277bfe5f47f4"
+      },
+      {
+        "bytes": 0,
+        "name": "worker-cli-display.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 961,
+        "name": "worker-cli-pull-task.json",
+        "sha256": "f8748d521320798b44988bea35aac75a957c35601df986944d511df4c0206da3"
+      },
+      {
+        "bytes": 0,
+        "name": "worker-cli-pull-task.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "original_ci_conclusion": "failure",
+    "original_failure_reproduced": true,
+    "original_job": 144818015133,
+    "original_run": 47263099821,
+    "original_source_files_verified": 3375,
+    "reader_code_changed": false,
+    "schema": "trnm-component-artifact-layout-diagnostic-v1",
+    "source_unchanged": true,
+    "tests": 1400
+  },
+  "compiler": {
+    "revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "date": "2026-12-04 America/New_York",
+  "evidence_archives": [
+    {
+      "bytes": 61276,
+      "complete_qualification_archive": false,
+      "path": "hia/qualification/state-handoff-evidence/root-state-development-v4.tar.xz",
+      "selected_members": 25,
+      "sha256": "326cdc47e07f919414b6c970472eaa6e5b48ba315db00017cd18e3281ff6c5e8"
+    },
+    {
+      "bytes": 946546,
+      "complete_qualification_archive": false,
+      "path": "hia/qualification/state-handoff-evidence/handoff-rog-frozen-v1.json.gz",
+      "sha256": "2c528e6060898c1b52806516a782bdcfd783723f5ccb098d5e66ebdd54497c90"
+    },
+    {
+      "bytes": 190412,
+      "complete_qualification_archive": false,
+      "path": "hia/qualification/state-handoff-evidence/integration-observations-v1.tar.xz",
+      "selected_members": 74,
+      "sha256": "eccaaf2f426e0a4066205c9bee48659854a4a95a616d9af02c44c12cd30f0a1e"
+    },
+    {
+      "bytes": 321288,
+      "complete_qualification_archive": false,
+      "path": "hia/qualification/state-handoff-evidence/component-layout-diagnostic-v1.tar.xz",
+      "selected_members": 25,
+      "sha256": "27f8ca222647154565cac1a6a8f95e42cf9a4ff7f661b3a8683bd89fb1b7d3d8"
+    }
+  ],
+  "fresh_ed25519_provenance_and_execution": {
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "dirty_candidate": true,
+    "host": "89a0dc6f5a80",
+    "inputs_unchanged": 32,
+    "records": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "name": "preflight",
+        "returncode": 0,
+        "seconds": 0.11733422099950985
+      },
+      {
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-crypto-primitives",
+          "--lib",
+          "--target-dir",
+          "/workspace/scratch/64f3701d1f86-recovery/crypto-fresh-local-v4/target"
+        ],
+        "name": "cargo-build",
+        "returncode": 0,
+        "seconds": 17.80136761599988
+      },
+      {
+        "argv": [
+          "/workspace/scratch/64f3701d1f86-recovery/rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "--edition=2021",
+          "-O",
+          "hia/tests/rust_crypto_reference.rs",
+          "--extern",
+          "trnm_crypto_primitives=/workspace/scratch/64f3701d1f86-recovery/crypto-fresh-local-v4/target/debug/libtrnm_crypto_primitives.rlib",
+          "-L",
+          "dependency=/workspace/scratch/64f3701d1f86-recovery/crypto-fresh-local-v4/target/debug/deps",
+          "-o",
+          "/workspace/scratch/64f3701d1f86-recovery/crypto-fresh-local-v4/original-crypto"
+        ],
+        "name": "rust-adapter",
+        "returncode": 0,
+        "seconds": 0.2655375169997569
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "hia.tests.test_ed25519",
+          "hia.tests.test_ed25519_adversarial",
+          "hia.tests.test_ed25519_field_words",
+          "hia.tests.test_ed25519_word_io",
+          "-v"
+        ],
+        "name": "crypto-17",
+        "returncode": 0,
+        "seconds": 52.785421698999926
+      }
+    ],
+    "source_head": "eeab38922e87e4de533e42e08cfa81282ad81961",
+    "source_tree": "48c8bff51e0b9d3070a9f3501da74eb9e5b4232b",
+    "status": "PASS",
+    "unittest": {
+      "methods": 17,
+      "seconds": 52.584,
+      "skipped": 0
+    }
+  },
+  "handoff_local": {
+    "actual_commit_ioerr": 4,
+    "actual_fsync_ebadf": 8,
+    "blocked_writers": 4,
+    "cases": {
+      "accepted": 23,
+      "actual_sigkill": 16,
+      "refused": 381
+    },
+    "compiled_original_adapter": {
+      "bytes": 16197,
+      "sha256": "3f01aaf97c4739f412442d79163a680fb3964d5e2609c42e900533cb37617899"
+    },
+    "complete_local_jsonl": {
+      "bytes": 2771407,
+      "sha256": "ce91327c378bd294c3de52a8a4a804da5ab1de36331b76c1587ddc12af7ccc70"
+    },
+    "controller_descriptor_counts": {
+      "after_cases": 4,
+      "before_cases": 4
+    },
+    "cutover_signatures_verified": false,
+    "elapsed_ns": 51736536997,
+    "external_install_owner_issued": false,
+    "native_artifact_sha256": "f7ddf48dd632c9f7fae5a446d4c58c502fcaec33e211e266b97e65b5e762a9ff",
+    "native_cases": 420,
+    "original_calls": 443,
+    "original_executable": {
+      "bytes": 11126696,
+      "sha256": "5205204c03732c5efc92e1087246008bd985b558cd1029f426ff68eed08fd0d2"
+    },
+    "provider_artifact_sha256": "13433e5cb10e21991ae365666f24a7f91ee27f2f9aa77dc2941d22149cadd887",
+    "readiness_authority_verified": false,
+    "report": {
+      "bytes": 4777528,
+      "sha256": "e5f845b6de0829da186b493bdaad76b3cca633d0d0f8acd9de4d6bc87ecda403"
+    },
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "source_finality_verified": false,
+    "source_set_sha256": "17a0df41a9158d1f912af8c8d39429a6058a114a5a858256cad2e23f31bb4a9e",
+    "status": "PASS",
+    "writers_after_commit": 4
+  },
+  "handoff_rog": {
+    "base_head": "23c92dd4f7d7d393ffe77760c2d024ff4341350a",
+    "compiled_original_adapter": {
+      "bytes": 16197,
+      "sha256": "3f01aaf97c4739f412442d79163a680fb3964d5e2609c42e900533cb37617899"
+    },
+    "controller_descriptor_counts": {
+      "after_cases": 5,
+      "before_cases": 5
+    },
+    "cutover_signatures_verified": false,
+    "elapsed_ns": 38709570734,
+    "external_install_owner_issued": false,
+    "job_id": "1a23f56843b-e37d-7a7e",
+    "native_artifact_sha256": "f7ddf48dd632c9f7fae5a446d4c58c502fcaec33e211e266b97e65b5e762a9ff",
+    "native_cases": 420,
+    "original_executable": {
+      "bytes": 11464168,
+      "sha256": "dd5e3bb179b24627674887688d823f263af0dd9a8ede0f288c9f3b314248340e"
+    },
+    "provider_artifact_sha256": "34ff9eef20e123dc3870231a70136bf47092e24d086c4871fb62c91f8b3514c7",
+    "readiness_authority_verified": false,
+    "report": {
+      "bytes": 4595445,
+      "sha256": "51324ddd2a8de2a96211896c88592858f2f560b9b477edc4d389ed3af524d697"
+    },
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "source_finality_verified": false,
+    "source_set_sha256": "2d0b21738c456fd6e6c6f7b9bf9bc51a52f0d8392d3ac733c05b0514a8b3f0b1",
+    "status": "PASS"
+  },
+  "hosted_observations": {
+    "current_commit_hosted_pass_claim": false,
+    "current_original_w1_four_second_gate": "FAIL on x64 and arm64",
+    "current_original_w1_run": 47269721129,
+    "failed_run_reclassified": false,
+    "fix_scope": "canonical fixture dependency plus the same actual build_provenance capture in all four standalone fixture builds",
+    "general_b_failed_job": 144825844642,
+    "general_b_failure": "generated fixture dependency was src/ed25519_group.hepta instead of canonical src/crypto/ed25519_group.hepta",
+    "jobs_failed": 1,
+    "jobs_success": 90,
+    "native_algorithm_changed": false,
+    "reader_failure": "four Worker CLI sidecars were in strict six-file component artifact",
+    "reader_job": 144818015133,
+    "reader_or_roster_weakened": false,
+    "run_23c92": 47263099821,
+    "run_eeab": 47268748588
+  },
+  "integration_inventory_ci": {
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "dirty_candidate": true,
+    "host": "89a0dc6f5a80",
+    "inputs_unchanged": 11,
+    "records": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "name": "preflight",
+        "returncode": 0,
+        "seconds": 0.11480406900045637
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "hia/tools/check_migration.py"
+        ],
+        "name": "migration",
+        "returncode": 0,
+        "seconds": 0.715947980999772
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "hia.tests.test_migration_inventory",
+          "hia.tests.test_component_partition",
+          "scripts.ci.test_hia_workflow_bootstrap",
+          "-v"
+        ],
+        "name": "controls-66",
+        "returncode": 0,
+        "seconds": 56.7598710960001
+      }
+    ],
+    "source_head": "eeab38922e87e4de533e42e08cfa81282ad81961",
+    "source_tree": "48c8bff51e0b9d3070a9f3501da74eb9e5b4232b",
+    "status": "PASS",
+    "unittest": {
+      "methods": 66,
+      "seconds": 56.539,
+      "skipped": 0
+    }
+  },
+  "integration_native": {
+    "base_head": "eeab38922e87e4de533e42e08cfa81282ad81961",
+    "dirty_candidate": true,
+    "input_count": 92,
+    "inputs_unchanged": true,
+    "records": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "name": "preflight",
+        "returncode": 0,
+        "seconds": 0.06422604699946532
+      },
+      {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "hia.tests.test_root_state_codec",
+          "hia.tests.test_state_import_sqlite_handoff_transition",
+          "-v"
+        ],
+        "name": "native-original",
+        "returncode": 0,
+        "seconds": 112.89951496499998
+      }
+    ],
+    "status": "PASS",
+    "unittest": {
+      "methods": 2,
+      "seconds": 112.76,
+      "skipped": 0
+    }
+  },
+  "integration_native_later_ci_only_changes": [
+    ".github/workflows/hia-native-migration.yml",
+    "hia/tests/test_component_partition.py"
+  ],
+  "inventory": {
+    "hia_source_files": 761,
+    "kernels": 438,
+    "native_foundations": 114,
+    "open_whole_project_gates": 9,
+    "retained_original_packages": 26,
+    "retired_packages": 0
+  },
+  "limits_relaxed": false,
+  "old_stack_can_be_removed": false,
+  "production_activation": false,
+  "remaining": [
+    "real RootV3 roster/budget/signature authority and authenticated state apply",
+    "complete delta custody and streaming merge",
+    "verified source/finality and application-state-root ownership",
+    "full Node durable integration and original system IO contracts",
+    "original four-second W1 service acceptance",
+    "cross-target, model loop, consensus/research and accepted retirement witnesses"
+  ],
+  "retained_failed_observations": [
+    "RootState first harness requested 120 seconds against unchanged NativeModule maximum 60; corrected the caller to 60.",
+    "RootState unsorted-input negative allocated less output than requested window; corrected test allocation, native production source unchanged.",
+    "RootState preflight caught stale copied current-source pin; retained separate from actual execution.",
+    "Handoff initial controller SQLite context managers retained descriptors and hit EMFILE; explicit close fixed leak without raising the FD limit.",
+    "Handoff truncated op6 payload consumed path prefix; new private u64 span is checked by HIA before copying or path preflight.",
+    "Historical component reader original run stays FAIL; 28 immutable archives and 3375 original source inputs reproduced its failure before a byte-preserving layout-only diagnostic.",
+    "Historical reader snapshot first omitted one import-only support file; original setup failure retained; exact original test_project_boundary.py restored before replay.",
+    "eeab General B actual provenance failure retained; standalone prior native passes did not qualify the failed whole group."
+  ],
+  "reviewed_source_inputs": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 487352,
+      "sha256": "47c8b65c12dcc6101a99dd8c372d1b26073c9b4a69a30b3c0fd9788e9eed8b0d"
+    },
+    "config/hia-migration-v1.json": {
+      "bytes": 404026,
+      "sha256": "d1a473af07881316bc0d5ff0a3dc6a7be92c9fde07380c0484c24397785c72d8"
+    },
+    "hia/components.json": {
+      "bytes": 763125,
+      "sha256": "e7a75d835393902d89ba1b8e191573e4b116c596391100ce20c183bbc93d4c2e"
+    },
+    "hia/platform/state_import_sqlite/HANDOFF_TRANSITIONS.md": {
+      "bytes": 8397,
+      "sha256": "006e387fdc4c38a7b64d2898c526021ba00a895a2feba44563027ffb57a5275e"
+    },
+    "hia/platform/state_import_sqlite/handoff_transition.hepta": {
+      "bytes": 33104,
+      "sha256": "b8839ff3fd63d8760108e57a3962fd9fafd72a406aca7fc910d8c4a4f8ed689f"
+    },
+    "hia/platform/state_import_sqlite/handoff_transition_host.py": {
+      "bytes": 10874,
+      "sha256": "cbdb7c4466f7db8c1d2b53a9e5a4d6d21e5783eb6889d45b14f8a54d5caf829a"
+    },
+    "hia/src/release_bundle/ROOT_STATE_CODEC_V3.md": {
+      "bytes": 8446,
+      "sha256": "15cf935297bd81a7262df8f6d99c6001bde8295b90d63808d9fafd41b8e4c09b"
+    },
+    "hia/src/release_bundle/root_state_codec_v3.hepta": {
+      "bytes": 31522,
+      "sha256": "2f06489fa45b260338e8b922de74d84e904346b028a3398eb44451581825bec9"
+    },
+    "hia/tests/rust_root_state_codec_reference.rs": {
+      "bytes": 15415,
+      "sha256": "94874da83f101b21975eb5e893fab4459b41bff9589c1d91ce664f59ebb80442"
+    },
+    "hia/tests/rust_state_import_handoff_transition_reference.rs": {
+      "bytes": 3653,
+      "sha256": "4f6ecab860fd2a922908751e09e2ffdcf154a7075c9d9a4ca816ed61d7999b3f"
+    },
+    "hia/tests/test_component_partition.py": {
+      "bytes": 113096,
+      "sha256": "841cbe9f64008e77889268c71053de28d463a8e4fb4268b1544d0a101c7d2f74"
+    },
+    "hia/tests/test_ed25519_word_io.py": {
+      "bytes": 13892,
+      "sha256": "a608bea9b5066b1254cdce86e589dd841087646c407dcb1fe120242fa4d32c3d"
+    },
+    "hia/tests/test_root_state_codec.py": {
+      "bytes": 11356,
+      "sha256": "1867feccb579bc3aa5d473d18575b54ec4e7ab3aac5848723820220ca0ea5c08"
+    },
+    "hia/tests/test_state_import_sqlite_handoff_transition.py": {
+      "bytes": 27968,
+      "sha256": "06a9675a1e447e9f9524a0c559f67c46e02f4a0a740f557d0d80aa0e01a01134"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 27270,
+      "sha256": "ee7e2668f9e7a02aa80fe5ab3ffa0121cfc8f9ab1f5ce177dd59934a341a2f0f"
+    },
+    "scripts/ci/qualify_original_worker_display_cli.sh": {
+      "bytes": 1084,
+      "sha256": "fb0fec0b3a0938d8ecd24cce5f2abc65ef6f1cb03489004516ac20949a99c078"
+    }
+  },
+  "root_state": {
+    "direct_excludes_seven_wide_cases_because_unchanged_transport_cap": true,
+    "direct_original_cases": 75,
+    "direct_private_controls": 10,
+    "full_state_hashed_before_bounded_output": true,
+    "independent_development": {
+      "input_count": 68,
+      "inputs_unchanged": true,
+      "log": "/workspace/scratch/64f3701d1f86-recovery/protocol-state-development-4/run.log",
+      "log_sha256": "af6094ccebae55df83175e8acf28f5dad6104bcb7ec8fa933385345f42e8c84e",
+      "returncode": 0,
+      "seconds": 59.09375838100004
+    },
+    "independent_review": {
+      "bytes": 7429,
+      "sha256": "fa19ebd9f621dca76e016e80d91f9d25231bd5e2286a5e003b51f8b8ced8ebc1"
+    },
+    "independent_unittest_seconds": 58.974,
+    "maximum_complete_state_bytes": 2189443,
+    "maximum_output_window_bytes": 1000000,
+    "native_calls": 179,
+    "native_observation": {
+      "maximum_complete_state_bytes": 2189443,
+      "native": {
+        "direct": {
+          "artifact_sha256": "4eaf283aa65e19cc7b6b644b89186d033d9473a6ef0dbab3dff5917cd2b67e67",
+          "original_observations": 75,
+          "private_controls": 10,
+          "wide_original_observations": 0
+        },
+        "selfhost": {
+          "artifact_sha256": "d4cb694710e03871fdb4fbdc5e445bf8204b64611c8d5e0f1dd53763f428f92c",
+          "original_observations": 82,
+          "private_controls": 12,
+          "wide_original_observations": 7
+        }
+      },
+      "original_observations": 82,
+      "original_successes": 28,
+      "scope": "untrusted canonical value projection; no authorization owner"
+    },
+    "origin": "fresh reconstruction; no lost-source identity or old PASS reused",
+    "original_collection_cap_each": 128,
+    "original_has_public_decoder": false,
+    "original_observations": 82,
+    "original_successes": 28,
+    "scope": "untrusted canonical value projection, no production authorization or restore owner",
+    "selfhost_original_cases": 82,
+    "selfhost_private_controls": 12,
+    "selfhost_wide_original_cases": 7
+  },
+  "schema": "trnm.state-handoff-integration-development.v1",
+  "status": "PASS finite development checks; hosted and whole-project qualification remain separate",
+  "whole_chain_native": false
+}

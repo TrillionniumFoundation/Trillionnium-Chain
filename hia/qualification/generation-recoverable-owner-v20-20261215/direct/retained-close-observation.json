@@ -1,0 +1,96 @@
+{
+  "actual_native_pq_and_nested_owners": true,
+  "all_error_domains_qualified": false,
+  "cases": [
+    {
+      "caller_buffers_unchanged": true,
+      "case": "repeated_busy_then_release",
+      "close_statuses": [
+        107,
+        0
+      ],
+      "constructor_error": 117,
+      "constructor_status": 119,
+      "destructor_reentry": [
+        107,
+        107,
+        107,
+        107,
+        107,
+        107
+      ],
+      "nested_close_calls": 3,
+      "ordinary_api_statuses": [
+        119,
+        119,
+        119,
+        119
+      ],
+      "physical_releases": 1
+    },
+    {
+      "caller_buffers_unchanged": true,
+      "case": "unexpected_retained_status",
+      "close_statuses": [
+        0
+      ],
+      "constructor_error": 117,
+      "constructor_status": 119,
+      "destructor_reentry": [
+        107,
+        107,
+        107,
+        107,
+        107,
+        107
+      ],
+      "nested_close_calls": 2,
+      "ordinary_api_statuses": [
+        119,
+        119,
+        119,
+        119
+      ],
+      "physical_releases": 1
+    },
+    {
+      "caller_buffers_unchanged": true,
+      "case": "consuming_close_error",
+      "close_statuses": [
+        118
+      ],
+      "constructor_error": 117,
+      "constructor_status": 119,
+      "destructor_reentry": [
+        107,
+        107,
+        107,
+        107,
+        107,
+        107
+      ],
+      "nested_close_calls": 2,
+      "ordinary_api_statuses": [
+        119,
+        119,
+        119,
+        119
+      ],
+      "physical_releases": 1
+    },
+    {
+      "case": "constructor_consumed_close_error",
+      "nested_close_calls": 1,
+      "physical_releases": 1,
+      "retained_owner": false,
+      "status": 117
+    }
+  ],
+  "fault_injection": true,
+  "image_sha256": "e416fd605b614b12443bbfd5d75147e27a065a5ee05f00e163359f9aeec74051",
+  "request_or_readback_service_qualified": false,
+  "schema": "trnm.generation-recoverable-owner-probe.v20",
+  "sealed_native_image": true,
+  "status": "PASS",
+  "whole_chain_native": false
+}

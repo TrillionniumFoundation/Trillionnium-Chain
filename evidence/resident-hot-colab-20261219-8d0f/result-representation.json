@@ -1,0 +1,45 @@
+{
+  "build_publication_commit": "7d76632f4eb9c729498749f4b5cd447d4b34e5d2",
+  "independent_operator_availability": false,
+  "model_quality_qualified": false,
+  "native_command_exit_code": 0,
+  "native_measurement_completed": true,
+  "native_timed_out": false,
+  "ordinary_hepta_final_use": false,
+  "original_archive": {
+    "all_original_members_retained": true,
+    "archive_rewritten": false,
+    "bytes": 3636383,
+    "inner_build_members": 56,
+    "outer_members": 15,
+    "path": "colab-result-original.tgz",
+    "sha256": "4f8ca94085c169fa31558d6a160017a40d9fcd41d8e8028c48698d8c402f12c4"
+  },
+  "original_observations": {
+    "bytes": 133933,
+    "cases": 6,
+    "checked_computations": 30,
+    "later_same_handle_reuses": 24,
+    "records": 50,
+    "sha256": "663396e754a00272fb22207dee6d735bb54455db86538d8a138da05a55476598"
+  },
+  "phase_cpu_attribution": false,
+  "population_tail_guarantee": false,
+  "production_activation": false,
+  "reviews": [
+    {
+      "bytes": 11033,
+      "path": "root-data-review.json",
+      "sha256": "4baab393680e981eb632f3aba0380d7990d2203df31a5b2faffa809e84e4b59a"
+    },
+    {
+      "bytes": 3141,
+      "path": "root-archive-review.json",
+      "sha256": "f2ceef68e78984a4687d39b17c05eb7e4338209d815e79a2b2cd761ac9a0bf2a"
+    }
+  ],
+  "sample_independence_assumed": false,
+  "schema": "trnm-resident-hot-complete-colab-result-representation-v1",
+  "source_commit": "358568c4b1c409bb6aea861235f0a465dca8cc5d",
+  "wan_benchmark": false
+}

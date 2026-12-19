@@ -1,0 +1,123 @@
+{
+  "base": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+  "candidate_dirty": true,
+  "tests": [
+    {
+      "script": "test_pq_lifetime_current_v2.py",
+      "command": [
+        "python3",
+        "scripts/ci/test_pq_lifetime_current_v2.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.29863255600048433,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7e3c4dd059326d7fa5a2234079dcbb642cfb46af74cbae6f99cdc1a4a408f1c3",
+      "passed": 25,
+      "observation": "retained exact 6c source-map validation; not rerun in CI feature lane"
+    },
+    {
+      "script": "test_pq_lifetime_composition.py",
+      "command": [
+        "python3",
+        "scripts/ci/test_pq_lifetime_composition.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.9852909669998553,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "999c0de6ae90138a17a00da8aeaa2d9ffc7381c9fd2725fc7d5d97949432a971",
+      "passed": 60,
+      "observation": "retained exact 6c source-map validation; not rerun in CI feature lane"
+    },
+    {
+      "script": "test_hash_use_contract.py",
+      "command": [
+        "python3",
+        "scripts/ci/test_hash_use_contract.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.3042830459999095,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "39bcad1a7f2a76490c99fa3a38a8b16e1d559f0160fb5e4028bf4f75bf191717",
+      "passed": 33,
+      "observation": "retained exact 6c source-map validation; not rerun in CI feature lane"
+    },
+    {
+      "script": "test_pq_authority_effect_register.py",
+      "command": [
+        "python3",
+        "scripts/ci/test_pq_authority_effect_register.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.6005066230000011,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6e99c39f229dde2de7c0e37293ac396fc34bb99f8d271123ed91c87a58f6b961",
+      "passed": 18,
+      "observation": "retained exact 6c source-map validation; not rerun in CI feature lane"
+    },
+    {
+      "script": "test_pq_chain_claim_guard.py",
+      "command": [
+        "python3",
+        "scripts/ci/test_pq_chain_claim_guard.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.72320897300051,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b1065d4482ab309be3ac40438ca1660237a471759f60208f59f4047a527e37f4",
+      "passed": 57,
+      "observation": "retained exact 6c source-map validation; not rerun in CI feature lane"
+    },
+    {
+      "script": "test_pq_root_dependency_register.py",
+      "command": [
+        "python3",
+        "scripts/ci/test_pq_root_dependency_register.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.5789465779998864,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1da1ab8c100acd199de23b358351f6ea6077be7ac479d19d5cf0a57ee3c6ef94",
+      "passed": 55,
+      "observation": "retained exact 6c source-map validation; not rerun in CI feature lane"
+    },
+    {
+      "script": "test_authenticated_suite_count.py",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_authenticated_suite_count.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 3783876234,
+      "script_sha256": "860f8326cd44c4fc90e3ff0503c7caf861fa38180760aec017a9103250cad0e2",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "43abc12dabb7e121fbccd1947018a73d75d455fc340c97c166e1bac827d6c6b5",
+      "passed": 20
+    },
+    {
+      "script": "test_prepare_hia_component_environment.py",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_prepare_hia_component_environment.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "elapsed_ns": 165565865,
+      "script_sha256": "5cb29da30b5fc4b0e5e7df4bd8e0a513c0ea97f89b0560f82dd18b47f1273b33",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "feee6f3d9ff2c8137188002756a237279a72a96d0aa3c45ffc0b98d2177c38c1",
+      "passed": 11
+    }
+  ],
+  "total_passed": 279,
+  "scope": "current source guards, rejection semantics, feature contract and helper boundaries; not network or whole-chain security",
+  "prior_61e9_observation_retained": true
+}

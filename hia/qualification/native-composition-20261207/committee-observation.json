@@ -1,0 +1,33 @@
+{
+  "schema": "trnm.hia.finality-committee-development-observation.v1",
+  "scope": "typed original Release Finality V2 committee validation and identity; not whole-chain qualification",
+  "source": "hia/src/consensus/release_finality_committee.hepta",
+  "source_sha256": "24ea5001262056e30f70cc8e71aad95ba41442e499783efbdc4e630b4061dc33",
+  "test_log": "/tmp/finality-committee-tests.log",
+  "test_log_sha256": "df22919d1c804859bee594a8401672770e9a9c9a6cd4e0d9882522574e9fcdb7",
+  "observed": {
+    "tests": 1,
+    "elapsed_seconds": 22.732,
+    "original_comparisons_per_backend": 252,
+    "abi_controls_per_backend": 13,
+    "native_calls_total": 530,
+    "backends": [
+      "selfhost",
+      "direct"
+    ],
+    "result": "PASS"
+  },
+  "previous_observations": [
+    {
+      "phase": "first Core admission",
+      "result": "FAIL",
+      "diagnostic": "E_HIA_SSA: SSA value okay is defined more than once",
+      "repair": "Renamed the final success SSA variable before the successful fresh native builds."
+    }
+  ],
+  "format_check": {
+    "status": "NOT_RUN",
+    "reason": "rustfmt absent from current PATH; parent notified to install exact component"
+  },
+  "git_diff_check": "PASS"
+}

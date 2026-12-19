@@ -1,0 +1,122 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_recovery_match_v3
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  total:usize = buffer.len(input)
+  frame:usize = const() {"value":244}
+  exact:bool = compare.eq(total,frame)
+  branch exact capacity(input,output,work) bad()
+block capacity(ci:readbuf,co:mutbuf,cw:mutbuf)
+  outlen:usize = buffer.len(co)
+  worklen:usize = buffer.len(cw)
+  outmin:usize = const() {"value":72}
+  workmin:usize = const() {"value":133120}
+  out_ok:bool = compare.ge(outlen,outmin)
+  work_ok:bool = compare.ge(worklen,workmin)
+  enough:bool = bool.and(out_ok,work_ok)
+  begin:usize = const() {"value":132}
+  zero:u64 = const() {"value":0}
+  branch enough count(ci,co,cw,begin,zero) short()
+block count(ni:readbuf,no0:mutbuf,nw:mutbuf,at:usize,sum:u64)
+  x:u8 = buffer.load(ni,at)
+  x64:u64 = int.cast(x) {"mode":"wrap"}
+  shift:u64 = const() {"value":8}
+  up:u64 = int.shl.checked(sum,shift)
+  acc:u64 = bit.or(up,x64)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(at,one)
+  limit:usize = const() {"value":140}
+  stop:bool = compare.eq(next,limit)
+  branch stop increment(ni,no0,nw,acc) count(ni,no0,nw,next,acc)
+block increment(ii:readbuf,io:mutbuf,iw:mutbuf,events:u64)
+  highest:u64 = const() {"value":18446744073709551615}
+  one_u:u64 = const() {"value":1}
+  checked:bool = compare.ne(events,highest)
+  seq:u64 = int.add.wrap(events,one_u)
+  branch checked context(ii,io,iw,seq) overflow()
+block context(ki:readbuf,ko:mutbuf,kw:mutbuf,ks:u64)
+  rc:u32 = call(ki,kw) {"function":"generation_recovery_hash_context"}
+  good:u32 = const() {"value":64}
+  context_ok:bool = compare.eq(rc,good)
+  branch context_ok transcript(ki,ko,kw,ks) internal()
+block transcript(ti:readbuf,to:mutbuf,tw:mutbuf,ts:u64)
+  digest_at:usize = const() {"value":131168}
+  context_at:usize = const() {"value":48}
+  context_size:usize = const() {"value":64}
+  _ = buffer.move_within(tw,context_at,digest_at,context_size)
+  _p:u64 = call(tw) {"function":"generation_recovery_checkpoint_prefix"}
+  root_at:usize = const() {"value":120}
+  input_root:usize = const() {"value":140}
+  root_size:usize = const() {"value":32}
+  _ = buffer.copy_range(tw,ti,root_at,input_root,root_size)
+  end_seq:usize = const() {"value":119}
+  start_seq:usize = const() {"value":112}
+  jump sequence(ti,to,tw,ts,end_seq,start_seq)
+block sequence(si:readbuf,so:mutbuf,sw:mutbuf,sv:u64,sa:usize,sl:usize)
+  b:u8 = int.cast(sv) {"mode":"wrap"}
+  _ = buffer.store(sw,sa,b)
+  eight:u64 = const() {"value":8}
+  less:u64 = int.shr.checked(sv,eight)
+  one_s:usize = const() {"value":1}
+  prev:usize = int.sub.wrap(sa,one_s)
+  last:bool = compare.eq(sa,sl)
+  branch last hash(si,so,sw) sequence(si,so,sw,less,prev,sl)
+block hash(hi:readbuf,ho:mutbuf,hw:mutbuf)
+  message:usize = const() {"value":152}
+  rc_h:u32 = call(hw,message) {"function":"sha512_arena"}
+  good_h:u32 = const() {"value":64}
+  hashed:bool = compare.eq(rc_h,good_h)
+  zero_h:usize = const() {"value":0}
+  branch hashed match(hi,ho,hw,zero_h) internal()
+block match(mi:readbuf,mo:mutbuf,mw:mutbuf,mp:usize)
+  seq_base:usize = const() {"value":112}
+  digest_less:usize = const() {"value":131160}
+  want_at:usize = const() {"value":172}
+  seq_limit:usize = const() {"value":8}
+  is_seq:bool = compare.lt(mp,seq_limit)
+  cur_base:usize = select(is_seq,seq_base,digest_less)
+  cur_at:usize = int.add.wrap(cur_base,mp)
+  reference:usize = int.add.wrap(want_at,mp)
+  actual:u8 = buffer.load(mw,cur_at)
+  expected:u8 = buffer.load(mi,reference)
+  same:bool = compare.eq(actual,expected)
+  branch same advance(mi,mo,mw,mp) wrong()
+block advance(ai:readbuf,ao:mutbuf,aw:mutbuf,ap:usize)
+  step:usize = const() {"value":1}
+  end_out:usize = const() {"value":72}
+  after:usize = int.add.wrap(ap,step)
+  done:bool = compare.eq(after,end_out)
+  zero_a:usize = const() {"value":0}
+  branch done publish(ao,aw,zero_a) match(ai,ao,aw,after)
+block publish(po:mutbuf,pw:mutbuf,pp:usize)
+  seq_base_p:usize = const() {"value":112}
+  digest_less_p:usize = const() {"value":131160}
+  seq_limit_p:usize = const() {"value":8}
+  is_seq_p:bool = compare.lt(pp,seq_limit_p)
+  cur_base_p:usize = select(is_seq_p,seq_base_p,digest_less_p)
+  cur_at_p:usize = int.add.wrap(cur_base_p,pp)
+  cur_byte:u8 = buffer.load(pw,cur_at_p)
+  _ = buffer.store(po,pp,cur_byte)
+  one_p:usize = const() {"value":1}
+  next_p:usize = int.add.wrap(pp,one_p)
+  limit_p:usize = const() {"value":72}
+  done_p:bool = compare.eq(next_p,limit_p)
+  branch done_p success() publish(po,pw,next_p)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block wrong()
+  rc_wrong:u32 = const() {"value":2}
+  ret(rc_wrong)
+block overflow()
+  rc_overflow:u32 = const() {"value":1}
+  ret(rc_overflow)
+block bad()
+  rc_bad:u32 = const() {"value":101}
+  ret(rc_bad)
+block short()
+  rc_short:u32 = const() {"value":102}
+  ret(rc_short)
+block internal()
+  rc_internal:u32 = const() {"value":103}
+  ret(rc_internal)
+end

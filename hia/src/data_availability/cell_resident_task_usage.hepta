@@ -1,0 +1,192 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_resident_task_usage_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  extent:usize = buffer.len(input)
+  start:usize = const() {"value":22}
+  has_header:bool = compare.ge(extent,start)
+  branch has_header shape(input,output,scratch,extent) malformed()
+block shape(i:readbuf,o:mutbuf,w:mutbuf,n:usize)
+  z:usize = const() {"value":0}
+  four:usize = const() {"value":4}
+  magic:u64 = call(i,z,four) {"function":"cru_le"}
+  tag:u64 = const() {"value":827675203}
+  known:bool = compare.eq(magic,tag)
+  first_pos:usize = const() {"value":20}
+  second_pos:usize = const() {"value":21}
+  a0:u8 = buffer.load(i,first_pos)
+  b0:u8 = buffer.load(i,second_pos)
+  a:usize = int.cast(a0) {"mode":"wrap"}
+  b:usize = int.cast(b0) {"mode":"wrap"}
+  total:usize = int.add.wrap(a,b)
+  max:usize = const() {"value":128}
+  st:usize = const() {"value":22}
+  cell:usize = const() {"value":9}
+  count_ok:bool = compare.le(total,max)
+  not_empty:bool = compare.gt(a,z)
+  dimensions:bool = bool.and(count_ok,not_empty)
+  payload:usize = int.mul.wrap(total,cell)
+  end:usize = int.add.wrap(st,payload)
+  fits:bool = compare.eq(n,end)
+  p1:bool = bool.and(known,dimensions)
+  valid:bool = bool.and(p1,fits)
+  branch valid verify(i,o,w,a,b,st,end) malformed()
+block verify(vi:readbuf,vo:mutbuf,vw:mutbuf,va:usize,vb:usize,at:usize,stop:usize)
+  done:bool = compare.eq(at,stop)
+  branch done capacity(vi,vo,vw,va,vb) verify_row(vi,vo,vw,va,vb,at,stop)
+block verify_row(qi:readbuf,qo:mutbuf,qw:mutbuf,qa:usize,qb:usize,qat:usize,qstop:usize)
+  token:u8 = buffer.load(qi,qat)
+  qz:u8 = const() {"value":0}
+  bound:u8 = const() {"value":128}
+  ql:bool = compare.gt(token,qz)
+  qh:bool = compare.le(token,bound)
+  token_ok:bool = bool.and(ql,qh)
+  qone:usize = const() {"value":1}
+  size_at:usize = int.add.wrap(qat,qone)
+  q8:usize = const() {"value":8}
+  size:u64 = call(qi,size_at,q8) {"function":"cru_le"}
+  qz64:u64 = const() {"value":0}
+  nonempty:bool = compare.gt(size,qz64)
+  row_ok:bool = bool.and(token_ok,nonempty)
+  q9:usize = const() {"value":9}
+  next:usize = int.add.wrap(qat,q9)
+  branch row_ok verify(qi,qo,qw,qa,qb,next,qstop) malformed()
+block capacity(ci:readbuf,co:mutbuf,cw:mutbuf,ca:usize,cb:usize)
+  os:usize = buffer.len(co)
+  ws:usize = buffer.len(cw)
+  o_need:usize = const() {"value":32}
+  w_need:usize = const() {"value":128}
+  o_ok:bool = compare.ge(os,o_need)
+  w_ok:bool = compare.ge(ws,w_need)
+  c_ok:bool = bool.and(o_ok,w_ok)
+  cz:usize = const() {"value":0}
+  branch c_ok clear(ci,co,cw,ca,cb,cz) short_io()
+block clear(ki:readbuf,ko:mutbuf,kw:mutbuf,ka:usize,kb:usize,kpos:usize)
+  kmax:usize = const() {"value":128}
+  clean:bool = compare.eq(kpos,kmax)
+  branch clean initial(ki,ko,kw,ka,kb) clear_byte(ki,ko,kw,ka,kb,kpos)
+block clear_byte(di:readbuf,doo:mutbuf,dw:mutbuf,da:usize,db:usize,dpos:usize)
+  dz:u8 = const() {"value":0}
+  _ = buffer.store(dw,dpos,dz)
+  d1:usize = const() {"value":1}
+  dnext:usize = int.add.wrap(dpos,d1)
+  jump clear(di,doo,dw,da,db,dnext)
+block initial(ui:readbuf,uo:mutbuf,uw:mutbuf,ua:usize,ub:usize)
+  ref_pos:usize = const() {"value":4}
+  byte_pos:usize = const() {"value":12}
+  u8n:usize = const() {"value":8}
+  ref_limit:u64 = call(ui,ref_pos,u8n) {"function":"cru_le"}
+  byte_limit:u64 = call(ui,byte_pos,u8n) {"function":"cru_le"}
+  first_at:usize = const() {"value":22}
+  uz:u64 = const() {"value":0}
+  first_group:u64 = const() {"value":1}
+  jump closure(ui,uo,uw,ua,ub,first_at,ref_limit,byte_limit,uz,uz,uz,first_group)
+block closure(gi:readbuf,go:mutbuf,gw:mutbuf,ga:usize,gb:usize,gat:usize,grmax:u64,gbmax:u64,grefs:u64,gbytes:u64,gunique:u64,groups:u64)
+  rows:u64 = int.cast(ga) {"mode":"wrap"}
+  cumulative:u64 = int.add.wrap(grefs,rows)
+  reference_ok:bool = compare.le(cumulative,grmax)
+  branch reference_ok scan(gi,go,gw,ga,gb,gat,grmax,gbmax,cumulative,gbytes,gunique,groups) reference_refused()
+block scan(si:readbuf,so:mutbuf,sw:mutbuf,left:usize,second:usize,sat:usize,srmax:u64,sbmax:u64,srefs:u64,sbytes:u64,sunique:u64,sgroups:u64)
+  sz:usize = const() {"value":0}
+  finished:bool = compare.eq(left,sz)
+  branch finished advance(si,so,sw,second,sat,srmax,sbmax,srefs,sbytes,sunique,sgroups) observe(si,so,sw,left,second,sat,srmax,sbmax,srefs,sbytes,sunique,sgroups)
+block observe(oi:readbuf,oo:mutbuf,ow:mutbuf,oleft:usize,osecond:usize,oat:usize,ormax:u64,obmax:u64,orefs:u64,obytes:u64,ounique:u64,ogroups:u64)
+  ot:u8 = buffer.load(oi,oat)
+  wide:usize = int.cast(ot) {"mode":"wrap"}
+  step:usize = const() {"value":1}
+  slot:usize = int.sub.wrap(wide,step)
+  seen:u8 = buffer.load(ow,slot)
+  zero:u8 = const() {"value":0}
+  is_new:bool = compare.eq(seen,zero)
+  width:usize = const() {"value":9}
+  oat_next:usize = int.add.wrap(oat,width)
+  oleft_next:usize = int.sub.wrap(oleft,step)
+  extent_pos:usize = int.add.wrap(oat,step)
+  branch is_new charge(oi,oo,ow,oleft_next,osecond,oat_next,ormax,obmax,orefs,obytes,ounique,ogroups,slot,extent_pos) scan(oi,oo,ow,oleft_next,osecond,oat_next,ormax,obmax,orefs,obytes,ounique,ogroups)
+block charge(hi:readbuf,ho:mutbuf,hw:mutbuf,hleft:usize,hsecond:usize,hat:usize,hrmax:u64,hbmax:u64,hrefs:u64,hbytes:u64,hunique:u64,hgroups:u64,hslot:usize,hpos:usize)
+  h8:usize = const() {"value":8}
+  amount:u64 = call(hi,hpos,h8) {"function":"cru_le"}
+  sum:u64 = int.add.wrap(hbytes,amount)
+  no_wrap:bool = compare.ge(sum,hbytes)
+  under:bool = compare.le(sum,hbmax)
+  accepted:bool = bool.and(no_wrap,under)
+  branch accepted mark(hi,ho,hw,hleft,hsecond,hat,hrmax,hbmax,hrefs,sum,hunique,hgroups,hslot) bytes_refused()
+block mark(mi:readbuf,mo:mutbuf,mw:mutbuf,mleft:usize,msecond:usize,mat:usize,mrmax:u64,mbmax:u64,mrefs:u64,mbytes:u64,munique:u64,mgroups:u64,mslot:usize)
+  yes:u8 = const() {"value":1}
+  _ = buffer.store(mw,mslot,yes)
+  mone:u64 = const() {"value":1}
+  newer:u64 = int.add.wrap(munique,mone)
+  jump scan(mi,mo,mw,mleft,msecond,mat,mrmax,mbmax,mrefs,mbytes,newer,mgroups)
+block advance(ai:readbuf,ao:mutbuf,aw:mutbuf,asecond:usize,aat:usize,armax:u64,abmax:u64,arefs:u64,abytes:u64,aunique:u64,agroups:u64)
+  az:usize = const() {"value":0}
+  last:bool = compare.eq(asecond,az)
+  two:u64 = const() {"value":2}
+  branch last publish(ao,abytes,arefs,aunique,agroups) closure(ai,ao,aw,asecond,az,aat,armax,abmax,arefs,abytes,aunique,two)
+block publish(po:mutbuf,pbytes:u64,prefs:u64,punique:u64,pgroups:u64)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  written_0:u64 = call(po,p0,pbytes) {"function":"cru_write"}
+  written_1:u64 = call(po,p8,prefs) {"function":"cru_write"}
+  written_2:u64 = call(po,p16,punique) {"function":"cru_write"}
+  written_3:u64 = call(po,p24,pgroups) {"function":"cru_write"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block malformed()
+  invalid:u32 = const() {"value":256}
+  ret(invalid)
+block short_io()
+  too_short:u32 = const() {"value":102}
+  ret(too_short)
+block reference_refused()
+  ref_code:u32 = const() {"value":10}
+  ret(ref_code)
+block bytes_refused()
+  bytes_code:u32 = const() {"value":11}
+  ret(bytes_code)
+end
+
+fn cru_le(i:readbuf,a:usize,n:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:usize,n:usize)
+  start:u64 = const() {"value":0}
+  jump loop(i,a,n,start,start)
+block loop(li:readbuf,la:usize,ln:usize,shift:u64,acc:u64)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(ln,zero)
+  branch done exit(acc) byte(li,la,ln,shift,acc)
+block byte(bi:readbuf,ba:usize,bn:usize,bshift:u64,bacc:u64)
+  raw:u8 = buffer.load(bi,ba)
+  wide:u64 = int.cast(raw) {"mode":"wrap"}
+  value:u64 = int.shl.checked(wide,bshift)
+  next_acc:u64 = bit.or(bacc,value)
+  eight:u64 = const() {"value":8}
+  next_shift:u64 = int.add.wrap(bshift,eight)
+  one:usize = const() {"value":1}
+  next_at:usize = int.add.wrap(ba,one)
+  left:usize = int.sub.wrap(bn,one)
+  jump loop(bi,next_at,left,next_shift,next_acc)
+block exit(x:u64)
+  ret(x)
+end
+
+fn cru_write(o:mutbuf,a:usize,v:u64) -> (u64) effects(write,trap) entry(entry)
+block entry(o:mutbuf,a:usize,v:u64)
+  count:usize = const() {"value":8}
+  jump loop(o,a,v,count)
+block loop(lo:mutbuf,la:usize,lv:u64,ln:usize)
+  zero:usize = const() {"value":0}
+  done:bool = compare.eq(ln,zero)
+  branch done exit() byte(lo,la,lv,ln)
+block byte(bo:mutbuf,ba:usize,bv:u64,bn:usize)
+  raw:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,raw)
+  eight:u64 = const() {"value":8}
+  next_v:u64 = int.shr.checked(bv,eight)
+  one:usize = const() {"value":1}
+  next_a:usize = int.add.wrap(ba,one)
+  left:usize = int.sub.wrap(bn,one)
+  jump loop(bo,next_a,next_v,left)
+block exit()
+  status:u64 = const() {"value":0}
+  ret(status)
+end

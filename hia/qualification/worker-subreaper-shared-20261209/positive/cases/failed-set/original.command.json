@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/python3.14",
+    "-m",
+    "hia.platform.worker_subreaper_shared.controls",
+    "--backend",
+    "original",
+    "--artifact",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/shared-reference.so",
+    "--original-sha256",
+    "46d3d7e0703bbf1ef9428854c87a7710e2b4326917d742e8b207c61170c09a9a",
+    "--scenario",
+    "failed-set",
+    "--output",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/cases/failed-set/original"
+  ],
+  "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+  "exit_code": 0,
+  "seconds": 0.09738153219223022,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b09b3dd82a86c620242eb4add40df0cf82c4f14cbc0ad860e8f2217cc4d37a83",
+  "timed_out": false,
+  "timeout_seconds": 25
+}

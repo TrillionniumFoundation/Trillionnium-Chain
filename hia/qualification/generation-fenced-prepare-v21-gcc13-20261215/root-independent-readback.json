@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "scope": "independent-readback-of-actual-GCC13-relinked-V21-execution",
+  "profiles": {
+    "selfhost": {
+      "normal_calls": 8,
+      "refusal_calls": 7,
+      "native_history_reads": 8,
+      "actual_node_callbacks": 14,
+      "image_sha256": "ba22f83fb0a72bc43214b2eefe6b76e92cb7feb7f29fddd8617e5348f01bfe6e",
+      "complete_linked_observer_rechecked": true,
+      "physical_trace_count": 8,
+      "physical_callback_prefixes": 14
+    },
+    "direct": {
+      "normal_calls": 8,
+      "refusal_calls": 7,
+      "native_history_reads": 8,
+      "actual_node_callbacks": 14,
+      "image_sha256": "77d085976007b52d00ac26ec7fee8f097e306f7402612f5fa7576331b856f2cd",
+      "complete_linked_observer_rechecked": true,
+      "physical_trace_count": 8,
+      "physical_callback_prefixes": 14
+    }
+  },
+  "actual_native_calls": 46,
+  "actual_node_callbacks": 28,
+  "new_native_calls_in_this_readback": 0,
+  "retained_objects_relinked": true,
+  "fresh_full_ci_execution_claimed": false,
+  "original_public_failure_preserved": true
+}

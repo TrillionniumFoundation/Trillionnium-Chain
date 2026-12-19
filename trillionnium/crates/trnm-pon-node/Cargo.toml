@@ -14,6 +14,20 @@ consensus_authority = false
 
 [features]
 default = []
+# Compile-time ordinary M12 prepare consumer; preserves the existing V3 owner.
+hia-generation-prepare-native = ["trnm-service-settlement/hia-generation-prepare-native"]
+# Separately selected ordinary bind_job/fail/cancel consumers; V3 ownership stays in place.
+hia-generation-local-mutation-native = ["trnm-service-settlement/hia-generation-local-mutation-native"]
+# Explicit combined prepare/local profile using the checked-copy HIA fold.
+hia-generation-checked-bulk-fold-native = ["hia-generation-prepare-native", "hia-generation-local-mutation-native", "trnm-service-settlement/hia-generation-checked-bulk-fold-native"]
+# Ordinary verify dispatch retains the trusted original verifier callback.
+hia-generation-verify-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-verify-native"]
+# Ordinary begin dispatch retains the original Node-owned funding and claim calls.
+hia-generation-dispatch-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-dispatch-native"]
+hia-generation-payment-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-payment-native"]
+hia-generation-settlement-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-settlement-native"]
+# Explicit development HIA verifier bridge; no production activation.
+hia-classical-auth-native = []
 pq-root-v3 = ["pq-native-openssl", "trnm-release-bundle/pq-root-v3"]
 # Explicit fresh native network-owner namespace and separately selected
 # PQG1/QTX1 transfer-only account import. This is not whole-chain PQ activation.

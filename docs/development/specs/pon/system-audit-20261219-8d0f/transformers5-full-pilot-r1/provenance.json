@@ -1,0 +1,34 @@
+{
+  "binary_ledger_preserved_in_public": false,
+  "directory_rebased_members": 15,
+  "exact_byte_members": 85,
+  "logical_ledger_members": 1,
+  "native_reexecution": false,
+  "original_42_compatibility_state": "41_PASS_1_FAIL_RETAINED",
+  "original_archive": {
+    "bytes": 74840,
+    "members": 101,
+    "sha256": "db20dfcc889383f847e366e3d36fc7f6184174bd88d184446edd86662113c89f"
+  },
+  "original_assessment_sha256": "922bec9b58912e05fc58c237dff76700367429dcc2cd5e3ab5059361def97298",
+  "original_binary_ledger_retained_privately": true,
+  "original_controller_r3_sha256": "2e339907f889d2c4cd942e08999c6b97167f39c4ec4e72b59af032e5d2c83dcc",
+  "original_result_sha256": "30ec1f3943d70db259188c845f725bd402e86a270b75ec1a219c4ee21e152fb9",
+  "original_source_manifest_sha256": "a89c082c4cc0455c084efc16f2d17cb854d8dcb6819358985e2729a7dda65111",
+  "original_terminal_state": "COMPLETE_ORIGINAL_FULL_PILOT_UNQUALIFIED",
+  "production_qualified": false,
+  "public_archive": {
+    "bytes": 84780,
+    "filename": "original-records.tar.xz",
+    "members": 102,
+    "sha256": "26cea41ec4e6151fe7f70649ac09da06632138e7e04839acb8deb9b78712fdb1"
+  },
+  "public_controllers_executed": false,
+  "public_lock_installed": false,
+  "public_logical_ledger_replayable": false,
+  "public_representation_manifest_sha256": "3206b5249ca4530ceaf6c44837efc5870f404ec7b5488d312a8a3d49044848fe",
+  "redacted_payload_hash_chain_revalidated": false,
+  "schema": "trnm-full-pilot-public-provenance-v1",
+  "scope": "Exact source experiment retained. Public representations remove declared private path prefixes and one ledger hostname; the complete logical ledger representation is not the original database or a replayable replacement. No new qualification is granted.",
+  "scores_regenerated": false
+}

@@ -1,0 +1,336 @@
+{
+  "actual_status": "RESOURCE_FAILURE_PASS",
+  "elapsed_seconds": 45.76891570072621,
+  "failure": null,
+  "kernel_confirmations": {
+    "heap": {
+      "actual_kernel_failure": [
+        "mremap(0x7f2f8b06c000, 262144, 33554432, MREMAP_MAYMOVE) = -1 ENOMEM (Cannot allocate memory)"
+      ],
+      "actual_limit_restore": "prlimit64(0, RLIMIT_AS, {rlim_cur=RLIM64_INFINITY, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+      "actual_limit_set": "prlimit64(0, RLIMIT_AS, {rlim_cur=95048*1024, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+      "actual_mapping_release": [
+        {
+          "actual_lines": [
+            "munmap(0x7f2f8b06c000, 262144)          = 0"
+          ],
+          "address": 139842172665856,
+          "bytes": 262144,
+          "region": "heap"
+        },
+        {
+          "actual_lines": [
+            "munmap(0x7f2f8cf34000, 4096)            = 0"
+          ],
+          "address": 139842204942336,
+          "bytes": 4096,
+          "region": "output"
+        }
+      ],
+      "syscall_return_injection": false,
+      "trace": {
+        "bytes": 55083,
+        "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-resource-v9-first-probe/resources/heap/syscalls.3436834",
+        "sha256": "6b3429846a8714575761a9c4a82bc80c575367700363dab18c7b2af4b3243f71"
+      }
+    },
+    "output": {
+      "actual_kernel_failure": [
+        "mremap(0x78898acca000, 4096, 33554432, MREMAP_MAYMOVE) = -1 ENOMEM (Cannot allocate memory)"
+      ],
+      "actual_limit_restore": "prlimit64(0, RLIMIT_AS, {rlim_cur=RLIM64_INFINITY, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+      "actual_limit_set": "prlimit64(0, RLIMIT_AS, {rlim_cur=128440*1024, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+      "actual_mapping_release": [
+        {
+          "actual_lines": [
+            "munmap(0x788986e00000, 33554432)        = 0"
+          ],
+          "address": 132532068679680,
+          "bytes": 33554432,
+          "region": "heap"
+        },
+        {
+          "actual_lines": [
+            "munmap(0x78898acca000, 4096)            = 0"
+          ],
+          "address": 132532134518784,
+          "bytes": 4096,
+          "region": "output"
+        }
+      ],
+      "syscall_return_injection": false,
+      "trace": {
+        "bytes": 56214,
+        "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-resource-v9-first-probe/resources/output/syscalls.3442869",
+        "sha256": "bcf9fe05f8d6632df6f1a5a51906d4d1aea89881e4434f434885bf1a508e9efb"
+      }
+    },
+    "result": {
+      "actual_kernel_failure": [
+        "mmap(NULL, 16781312, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = -1 ENOMEM (Cannot allocate memory)",
+        "mmap(NULL, 16912384, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = -1 ENOMEM (Cannot allocate memory)"
+      ],
+      "actual_limit_restore": "prlimit64(0, RLIMIT_AS, {rlim_cur=RLIM64_INFINITY, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+      "actual_limit_set": "prlimit64(0, RLIMIT_AS, {rlim_cur=144692*1024, rlim_max=RLIM64_INFINITY}, NULL) = 0",
+      "actual_mapping_release": [
+        {
+          "actual_lines": [
+            "munmap(0x7ca57ee00000, 33554432)        = 0"
+          ],
+          "address": 137050240057344,
+          "bytes": 33554432,
+          "region": "heap"
+        },
+        {
+          "actual_lines": [
+            "munmap(0x7ca57ce00000, 33554432)        = 0"
+          ],
+          "address": 137050206502912,
+          "bytes": 33554432,
+          "region": "output"
+        }
+      ],
+      "syscall_return_injection": false,
+      "trace": {
+        "bytes": 56880,
+        "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-resource-v9-first-probe/resources/result/syscalls.3451140",
+        "sha256": "09941c16c55456a07e588321f588415ef2d730ce6ee9f33b6212a19e2635383f"
+      }
+    }
+  },
+  "native_objects_identical_to_v7": {
+    "coordinator-named.o": {
+      "bytes": 290896,
+      "sha256": "52642c858780d26abdd54a0a4c57f594f5cb38a97c163f6ea88420276ec7a6d2"
+    },
+    "provider.so": {
+      "bytes": 1972088,
+      "sha256": "34ff9eef20e123dc3870231a70136bf47092e24d086c4871fb62c91f8b3514c7"
+    },
+    "rows-named.o": {
+      "bytes": 331360,
+      "sha256": "dfba74076c653238a061050df946e0ba608247b8a6641ef56f388bda282a9777"
+    },
+    "snapshot-driver-public.o": {
+      "bytes": 5496,
+      "sha256": "6866ac237485cf158c7baff5998626d8d0487dd61d428df75f48ee701b25a6dc"
+    },
+    "state-import-snapshot.so": {
+      "bytes": 639624,
+      "sha256": "57bc079dfac6be7796970093f11a4f3b1cabeb14691cc752feb32378bf91426e"
+    }
+  },
+  "parent": "180da966de2f875953e57f05a47f9fd222135657",
+  "source_count": 4461,
+  "source_equal": true,
+  "status": "PASS",
+  "strict_control_admitted": false,
+  "workers": {
+    "heap": {
+      "actual_call_counts": {
+        "coordinator": 62,
+        "malloc": 18,
+        "mremap": 3,
+        "provider": 45,
+        "provider_reset": 1,
+        "rows": 19
+      },
+      "actual_fault": {
+        "actual_errno": 12,
+        "actual_return": 18446744073709551615,
+        "arguments": [
+          139842172665856,
+          262144,
+          33554432,
+          1,
+          11671496,
+          2
+        ],
+        "captured_command": {
+          "bytes": 106,
+          "sha256": "9e9a245cc3b4630817300ddae6bb5ec1796eb4a3d4c36e208b78cae2fb52f92a"
+        },
+        "completed": true,
+        "event": 4,
+        "headroom_bytes": 65536,
+        "limit_before": [
+          -1,
+          -1
+        ],
+        "limit_during": [
+          97329152,
+          -1
+        ],
+        "limit_restored": [
+          -1,
+          -1
+        ],
+        "limit_restored_ns": 3932217376674303,
+        "limit_started_ns": 3932217376616975,
+        "name": "mremap",
+        "native_row_dispatch": 2,
+        "new_bytes": 33554432,
+        "no_retry_requested_after_failure": true,
+        "old_address": 139842172665856,
+        "old_bytes": 262144,
+        "only_own_process_modified": true,
+        "region": "heap",
+        "retained_old_mapping": {
+          "bytes": 262144,
+          "sha256": "d01cced094003fea5c6734030dddb1fe0872286d84a72812463b4b911b80b5e3"
+        },
+        "return_or_errno_replaced": false,
+        "virtual_bytes_before": 97263616
+      },
+      "actual_provider_resets": [
+        {
+          "actual_released_resources": 2,
+          "completed_ns": 3932217380935703,
+          "provider": 258046320
+        }
+      ],
+      "destructor_executed": true,
+      "failure": null,
+      "mode": "heap",
+      "native_public_calls": 3,
+      "observer_errors": [],
+      "source_equal": true,
+      "status": "RESOURCE_FAILURE_PASS",
+      "worker_pid": 3436834
+    },
+    "output": {
+      "actual_call_counts": {
+        "coordinator": 841,
+        "malloc": 280,
+        "mremap": 4,
+        "provider": 563,
+        "provider_reset": 1,
+        "rows": 280
+      },
+      "actual_fault": {
+        "actual_errno": 12,
+        "actual_return": 18446744073709551615,
+        "arguments": [
+          132532134518784,
+          4096,
+          33554432,
+          1,
+          11671496,
+          2
+        ],
+        "captured_command": {
+          "bytes": 64,
+          "sha256": "28f1391d8902486692d92a5321b71c105750a9fdec3b86a840c4f81215a4aad0"
+        },
+        "completed": true,
+        "event": 4,
+        "headroom_bytes": 65536,
+        "limit_before": [
+          -1,
+          -1
+        ],
+        "limit_during": [
+          131522560,
+          -1
+        ],
+        "limit_restored": [
+          -1,
+          -1
+        ],
+        "limit_restored_ns": 3932232617157249,
+        "limit_started_ns": 3932232617098871,
+        "name": "mremap",
+        "native_row_dispatch": 3,
+        "new_bytes": 33554432,
+        "no_retry_requested_after_failure": true,
+        "old_address": 132532134518784,
+        "old_bytes": 4096,
+        "only_own_process_modified": true,
+        "region": "output",
+        "retained_old_mapping": {
+          "bytes": 4096,
+          "sha256": "a41ecf698b3145fcbd9b82397848c7280559c92a7765d31400018ffb5f74d9a7"
+        },
+        "return_or_errno_replaced": false,
+        "virtual_bytes_before": 131457024
+      },
+      "actual_provider_resets": [
+        {
+          "actual_released_resources": 0,
+          "completed_ns": 3932232618318858,
+          "provider": 48744848
+        }
+      ],
+      "destructor_executed": true,
+      "failure": null,
+      "mode": "output",
+      "native_public_calls": 4,
+      "observer_errors": [],
+      "source_equal": true,
+      "status": "RESOURCE_FAILURE_PASS",
+      "worker_pid": 3442869
+    },
+    "result": {
+      "actual_call_counts": {
+        "coordinator": 842,
+        "malloc": 281,
+        "mremap": 4,
+        "provider": 563,
+        "provider_reset": 1,
+        "rows": 281
+      },
+      "actual_fault": {
+        "actual_errno": 12,
+        "actual_return": 0,
+        "arguments": [
+          16777362,
+          140735156102288,
+          16777354,
+          33554432,
+          11671496,
+          2
+        ],
+        "completed": true,
+        "event": 5,
+        "headroom_bytes": 65536,
+        "limit_before": [
+          -1,
+          -1
+        ],
+        "limit_during": [
+          148164608,
+          -1
+        ],
+        "limit_restored": [
+          -1,
+          -1
+        ],
+        "limit_restored_ns": 3932248551780557,
+        "limit_started_ns": 3932248551667971,
+        "name": "malloc",
+        "native_publish_length": 16777354,
+        "native_publish_offset": 0,
+        "native_publish_source": 1,
+        "only_own_process_modified": true,
+        "requested_bytes": 16777362,
+        "return_or_errno_replaced": false,
+        "virtual_bytes_before": 148099072
+      },
+      "actual_provider_resets": [
+        {
+          "actual_released_resources": 0,
+          "completed_ns": 3932248551839615,
+          "provider": 514046352
+        }
+      ],
+      "destructor_executed": true,
+      "failure": null,
+      "mode": "result",
+      "native_public_calls": 4,
+      "observer_errors": [],
+      "source_equal": true,
+      "status": "RESOURCE_FAILURE_PASS",
+      "worker_pid": 3451140
+    }
+  }
+}

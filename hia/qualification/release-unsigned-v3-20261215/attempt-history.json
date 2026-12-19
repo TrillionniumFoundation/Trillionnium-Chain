@@ -1,0 +1,140 @@
+{
+  "attempt_01": {
+    "audit_recorded": true,
+    "authority_scope": "current_fence_only",
+    "automatic_retry": false,
+    "business_effects_reverted": false,
+    "created_unix_ms": 1797358981257,
+    "current_process_quiescence_verified": false,
+    "directory_identity": {
+      "device": 66306,
+      "inode": 115754530,
+      "uid": 1000
+    },
+    "fence_bytes": 823,
+    "fence_sha256": "c9e0ef952a75e51e248345b6d917f1044c2640674a949d827d0d876dba5e1d2b",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "historical_output_available": false,
+    "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a27af07ecc-10ced-1e391",
+    "job_id": "1a27af07ecc-10ced-1e391",
+    "launch_lock_identity": {
+      "device": 66306,
+      "inode": 115754531,
+      "uid": 1000
+    },
+    "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+    "original_request_must_not_be_replayed": true,
+    "outcome": "historical_unknown",
+    "output_complete": false,
+    "request_digest": "301ba2c4254eb9eab9198a8e280b4afb7a05739b69d2c077b52978f9fcdb9670",
+    "retirement_observed_unix_ms": 1797364654352,
+    "retirement_publication_confirmed": false,
+    "reused_retirement": true,
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "state": "retired_unobserved",
+    "status_authoritative": true,
+    "unit": "hepta-runtime-job-1a27af07ecc-10ced-1e391"
+  },
+  "attempt_02": {
+    "failure": "Original historical source export ended at a genuinely missing Git blob before original Rust execution.",
+    "failure_retained_in_archive": true,
+    "gate": "/var/tmp/c010-release-v3-gate-02",
+    "runtime_status": {
+      "at_unix_ms": 1797359054486,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a27af2216c-10ced-1e3aa",
+      "launch_nonce": "8589fbc7531f59f89f988736d0dcd0c8",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 970,
+          "stored": 970
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "attempt_03": {
+    "actual_current": "641bfa435ce98cb0a859f8724180205d7e4fe274",
+    "actual_result": {
+      "bytes": 62230,
+      "sha256": "e41314a329161b5273997461a0a79b424d7e6def6439e0624268a380c3f5552a"
+    },
+    "runtime_status": {
+      "at_unix_ms": 1797362112371,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a27b1e7feb-10ced-1e547",
+      "launch_nonce": "acfaa29c27adfb0baa2e9fa3be170dee",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 2309,
+          "stored": 2309
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "exact_recovery": {
+    "all_historical_git_objects_claimed_complete": false,
+    "corpus_blob": "0351a476a923f28a0ac827cd6d03415b36ae3133",
+    "corpus_bytes": 525351,
+    "corpus_sha256": "dbc418e833f959a1edd40c0d8a343d4646aa585e7e101ecf6593ecb25b346610",
+    "historical_config_blob": "e3ed505f54cb5304044a1df955777a5787dc6ee8",
+    "historical_config_bytes": 41985,
+    "historical_config_sha256": "17e91e08d245873ce34a9d50c2d94146fd63fbbc13fc9bf1bdd5af7b87f478b3",
+    "original_commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+    "original_source_exporter_modified": false,
+    "outside_export_historical_plan_blob_warning_retained": "fa8b48909333d3b4355b0c531929bd7016d05023",
+    "required_original_crate_and_pon_exports_complete": true
+  },
+  "old_failure_erased_or_relabelled": false,
+  "schema": "trnm.release-v3-retained-attempt-history.v1"
+}

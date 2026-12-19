@@ -1,0 +1,25 @@
+{
+  "budget_seconds": 1200,
+  "container_exit_code": 0,
+  "declared_source_count": 4774,
+  "declared_sources_unchanged": true,
+  "elapsed_seconds": 814.5369822611101,
+  "head_after": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "head_before": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "hosted_ci_executed": false,
+  "image": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+  "outer_timeout": false,
+  "qualification_report": "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v8/report.json",
+  "source_count": 4769,
+  "source_unchanged": true,
+  "status": "PASS",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 2801,
+    "sha256": "ff5d769b8016a5e35084c8b26dcc9ab13be2264f9d7111be180fd68b85d2f5bf"
+  },
+  "whole_chain_native": false
+}

@@ -1,0 +1,121 @@
+{
+  "after_sha256": "6c3e1d8a805ae3aa786b76c3a5fd73fe268532d0e955d728bb81c5fe13a1affc",
+  "before_sha256": "f4d1ee6043a333fef0ebcb06bf227fef9439abb39ef1df524d1c0d4b77a666a9",
+  "compiler_modified": false,
+  "effect_and_call_order_preserved_by_exact_expansion": true,
+  "native_execution_qualified": false,
+  "schema": "trnm.v39.exact-tail-expansion.v1",
+  "unrelated_function_asts_equal": true,
+  "wrappers": [
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_hash_continue",
+      "original_body": "return g39v_hash_more(c)",
+      "tail_call_sites": 1
+    },
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_hash_ready",
+      "original_body": "return g39v_hash_finished(c)",
+      "tail_call_sites": 1
+    },
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_codec_factory",
+      "original_body": "return g39v_fault(c, 48)",
+      "tail_call_sites": 1
+    },
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_query_dropped",
+      "original_body": "return g39v_load_continue(c, s)",
+      "tail_call_sites": 1
+    },
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_scan_started",
+      "original_body": "return g39v_scan_next(c)",
+      "tail_call_sites": 1
+    },
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_after_begin",
+      "original_body": "cp_put(c, 88, 1)\ncp_put(c, 80, 0)\nreturn g39v_load(c, s)",
+      "tail_call_sites": 1
+    },
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_initial_read_committed",
+      "original_body": "cp_put(c, 88, 0)\nreturn g39v_lookup(c)",
+      "tail_call_sites": 1
+    },
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_write_started",
+      "original_body": "cp_put(c, 88, 1)\ncp_put(c, 80, 0)\nreturn g39v_load(c, s)",
+      "tail_call_sites": 1
+    },
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_read_started",
+      "original_body": "cp_put(c, 88, 1)\nreturn g39v_load(c, s)",
+      "tail_call_sites": 1
+    },
+    {
+      "arguments": [
+        "r",
+        "c",
+        "s"
+      ],
+      "caller": "f0",
+      "name": "g39v_write_prepared",
+      "original_body": "cp_put(c, 320, 1)\nreturn g39v_write_bind(c)",
+      "tail_call_sites": 1
+    }
+  ]
+}

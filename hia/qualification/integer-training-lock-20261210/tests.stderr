@@ -1,0 +1,13 @@
+test_frozen_original_complete_train_projection_and_atomic_outputs (hia.tests.test_integer_training_backward.IntegerTrainingBackward.test_frozen_original_complete_train_projection_and_atomic_outputs) ... ok
+test_ambiguous_missing_and_conflicting_transitive_dependencies_refuse (hia.tests.test_integer_training_backward.LockedTrainingGraphTests.test_ambiguous_missing_and_conflicting_transitive_dependencies_refuse) ... ok
+test_exact_original_graph_preserves_both_fixture_roots (hia.tests.test_integer_training_backward.LockedTrainingGraphTests.test_exact_original_graph_preserves_both_fixture_roots) ... ok
+test_lock_mutations_and_unpinned_direct_dependencies_refuse (hia.tests.test_integer_training_backward.LockedTrainingGraphTests.test_lock_mutations_and_unpinned_direct_dependencies_refuse) ... ok
+test_nonregistry_checksum_and_unsupported_graph_forms_refuse (hia.tests.test_integer_training_backward.LockedTrainingGraphTests.test_nonregistry_checksum_and_unsupported_graph_forms_refuse) ... ok
+test_frozen_original_full_batch_outputs_and_shared_helper (hia.tests.test_integer_training_batch_update.IntegerTrainingBatchUpdate.test_frozen_original_full_batch_outputs_and_shared_helper) ... ok
+test_full_train_from_one_immutable_frame (hia.tests.test_integer_training_fused.IntegerTrainingFusedTests.test_full_train_from_one_immutable_frame) ... ok
+test_physical_bound_and_failure_priority (hia.tests.test_integer_training_fused.IntegerTrainingFusedTests.test_physical_bound_and_failure_priority) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 18.005s
+
+OK

@@ -1,0 +1,244 @@
+{
+  "schema": "trnm.current-qrom-source-control-followup.v1",
+  "repair_base": "04d074b70d66b9aa1d350e584f8443c2a1480e97",
+  "classification": {
+    "current_integration_drift": [
+      "implementation local-path pins: host lock 74379 to 74944 bytes; workspace lock 42397 to 42586; workspace Cargo.toml 2280 to 2325",
+      "current lifetime selected-source workspace lock pin",
+      "current semantics host-lock provenance pin and retained current report selection",
+      "downstream selected-source map pins and profile descriptor contain the map hash"
+    ],
+    "environment": "GHA checkout/preflight/source-before/source-after passed; a Node20 deprecation warning was not the failing cause. Local sparse missing fixtures were restored only from exact HEAD Git blobs. The Mac fallback failed on Python tomllib, then a bounded Git inventory timeout, before creating a worktree or applying a patch.",
+    "historical_checks": "Both fixed historical CI jobs succeeded; each current lane also retained the expected original reader refusal. Their positive replay and negative identity checks remain separate.",
+    "not_a_global_size_limit_failure": "Readers use the independently reviewed row.bytes as an exact per-file bound before SHA checking; valid regular files grew beyond stale row.bytes. MAX_BYTES remains 2 MiB.",
+    "preexisting_source_inputs": "The three source input bytes are already identical at e343c402, 61e9e731, 6cdea8ee, 4656e52f and 04d074b7; no Rust/lock source change was introduced by this repair.",
+    "qualification": "Current source reproduction is an observation only. RISC Zero current-use withdrawal and all production/consensus/PQ restrictions remain unchanged."
+  },
+  "validation_by_original_command": [
+    {
+      "command": "w1_qrom_current_ci.py named",
+      "exit_code": 0,
+      "named_roster_unchanged": true,
+      "per_module_counts": [
+        28,
+        13,
+        18,
+        7,
+        13
+      ],
+      "raw_directory": "source-tests-v1/implementation-named",
+      "test_count": 79
+    },
+    {
+      "command": "w1_qrom_closure_current_controls.py run",
+      "exit_code": 0,
+      "named_roster_unchanged": true,
+      "per_module_counts": [
+        14,
+        16,
+        10,
+        22,
+        9,
+        8,
+        31
+      ],
+      "raw_directory": "source-tests-v1/closure-named",
+      "test_count": 110
+    },
+    {
+      "command": "test_pq_proof_profile_binding.py",
+      "exit_code": 0,
+      "final_log": "proof-profile-binding-tests-after-descriptor.stderr",
+      "initial_attempt": "source-tests-v1/proof-profile-binding-tests.stderr",
+      "initial_result": "1 failure and 1 error in 39 tests, retained; independent descriptor pin corrected",
+      "test_count": 39
+    },
+    {
+      "command": "test_w1_upstream_security.py",
+      "exit_code": 0,
+      "log": "source-tests-v1/upstream-security-tests.stderr",
+      "test_count": 14
+    },
+    {
+      "command": "test_w1_stark_route_audit.py",
+      "exit_code": 0,
+      "log": "source-tests-v1/stark-route-tests.stderr",
+      "test_count": 28
+    },
+    {
+      "command": "check_ci_contract.py",
+      "exit_code": 0,
+      "log": "ci-contract-after-descriptor.stdout",
+      "tests_executed": false
+    }
+  ],
+  "other_original_cli_results": [
+    {
+      "exit_code": 0,
+      "name": "implementation-drift"
+    },
+    {
+      "exit_code": 0,
+      "name": "implementation-report"
+    },
+    {
+      "exit_code": 0,
+      "name": "closure-check"
+    },
+    {
+      "exit_code": 0,
+      "name": "semantics-correspondence"
+    },
+    {
+      "exit_code": 0,
+      "name": "lifetime-current-report"
+    }
+  ],
+  "hash_use": {
+    "schema": "trnm.current-hash-use-source-map-review.v1",
+    "semantic_sha256_unchanged": "29189f8e96a255472577479d46204b2b403a1f8e27806da6aa616e417ced0b5b",
+    "source_map_sha256": "9e21875c94491c8b20deffd98db915dff9c72feeb983c0d1d024af4bbae5438c",
+    "source_pin_changes": 1,
+    "steps": [
+      {
+        "name": "tests",
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts/ci",
+          "-p",
+          "test_hash_use_contract.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "elapsed_ns": 394538781,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "7f33797226879956d4f07f3cabb69e6353bfb3da9aa7b76beb09b4d42118af3d"
+      },
+      {
+        "name": "reader",
+        "command": [
+          "python3",
+          "-B",
+          "scripts/ci/hash_use_contract.py"
+        ],
+        "exit_code": 0,
+        "elapsed_ns": 54989472,
+        "stdout_sha256": "bc2ea8ef7e7bb43c4e7835b7d2b34e769ef50e23faa9a316c604c0576b5ea363",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "test_counts_are_not_disjoint": true,
+  "native_capsule_identity": {
+    "all_16_bytes_match": true,
+    "capsule_sha256": "d35d24f2a12202e274c0fd916e059d63b59a77e0f19c9ca651aaf49e1a7201f0",
+    "files": [
+      {
+        "bytes": 31762,
+        "path": ".github/workflows/pon-legacy-reorg-cost-20261104.yml",
+        "sha256": "3aae6512ee6fca1e4e89330074584bc96786a8b0236bd34f7d7ba89bf06df96a"
+      },
+      {
+        "bytes": 31054,
+        "path": ".github/workflows/pon-original-workspace-large-state-cpu.yml",
+        "sha256": "178a5452edec6bfc942a542a2d0ddb1428c5e475700cfcb705b8504a533ac493"
+      },
+      {
+        "bytes": 11730,
+        "path": ".github/workflows/pon-throughput-evidence.yml",
+        "sha256": "e6917bb083e1a7d4f778ba8f33218f4332a57b6fef669c90fcbfd8c31bdc9f7b"
+      },
+      {
+        "bytes": 8301,
+        "path": "scripts/ci/prepare_hia_component_environment.py",
+        "sha256": "f22f2f85b6f7e9aabfe2bf30170d82bc1cb15baa4db2b1b7f40b689d86f6b01e"
+      },
+      {
+        "bytes": 32344,
+        "path": "scripts/ci/test_authenticated_suite_count.py",
+        "sha256": "860f8326cd44c4fc90e3ff0503c7caf861fa38180760aec017a9103250cad0e2"
+      },
+      {
+        "bytes": 11825,
+        "path": "scripts/ci/test_prepare_hia_component_environment.py",
+        "sha256": "5cb29da30b5fc4b0e5e7df4bd8e0a513c0ea97f89b0560f82dd18b47f1273b33"
+      },
+      {
+        "bytes": 16077,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+        "sha256": "19b52fd2ef2e08cdfb461276965e3a22d8b1282780625a2cd147898644d2e3e1"
+      },
+      {
+        "bytes": 40314,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs",
+        "sha256": "c5bccbae49cd1e56e1d4365ecdabb10a60f7c03230c577a3bdcec0eeadfefc2e"
+      },
+      {
+        "bytes": 11203,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs",
+        "sha256": "7016344b38fc51bc6ec7c8d271da2a8ca29b135f371c2433b6df63a43b1b8a52"
+      },
+      {
+        "bytes": 12549,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs",
+        "sha256": "104ff63ded054e577564d754a1990c126e2aec7157f535bd2d804de46e1c124e"
+      },
+      {
+        "bytes": 12606,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/storage_tests.rs",
+        "sha256": "3f886446df9d48ce17e62035e1865154d7302956be9adac6862939755790c1f6"
+      },
+      {
+        "bytes": 15630,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+        "sha256": "46303930c6dbcf03102c2c882abf14cb1b77f90dc25c24ee7c26100c8e2bae43"
+      },
+      {
+        "bytes": 21743,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs",
+        "sha256": "43ef48a31e61a04fc11065f6f6e443fbd871c3128df638c47ee2f0449dd7fbe1"
+      },
+      {
+        "bytes": 10849,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/dht.rs",
+        "sha256": "9602d2f3396de7bdd1f53ca27f7d9686febde258fb0101da82959335e08c9867"
+      },
+      {
+        "bytes": 17976,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+        "sha256": "19c99bf14fdf7bb4b21f99961ccede1c5cffb8c90f70f3cc3d5b5c50d1238d16"
+      },
+      {
+        "bytes": 12404,
+        "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/bounded_source.rs",
+        "sha256": "d22d4d5a58c7752a61958c7cc4bbc2cc35547433f72a3099b3a115ea1287a799"
+      }
+    ]
+  },
+  "preserved_scope": {
+    "bounds_relaxed": false,
+    "closure_roster_names_unchanged": true,
+    "current_impl_roster_names_unchanged": true,
+    "default16_executions": 0,
+    "qrom_15_obligations_unchanged": true,
+    "qrom_qualification_unchanged": true,
+    "qrom_unknown_lifetime_budget_unchanged": true,
+    "remote_ci_cancellations": 0,
+    "remote_ci_dispatches": 0,
+    "remote_ci_reruns": 0
+  },
+  "raw_evidence_retained_separately": {
+    "review": "final-review.json",
+    "review_sha256": "4810875e0fe519c4be0b1f4a4a20f9a18c8b2222e986e2e8532366fb759e27dd",
+    "manifest": "final-repair-manifest.json",
+    "manifest_sha256": "b5add62456e0fcdd0d08de7a758271f13a852b38f089eabfea5444791b8e5f87"
+  },
+  "remote_CI_after_repair_observed": false,
+  "qualification_changed": false,
+  "failed_ci_head": "4656e52f9a6cdabf169508ea0ceaea3c5f902346"
+}

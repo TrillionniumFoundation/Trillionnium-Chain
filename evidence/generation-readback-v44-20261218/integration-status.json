@@ -1,0 +1,62 @@
+{
+  "actual_143_native_inputs_unchanged_from_executed_1136": true,
+  "actual_actions_execution_claimed": false,
+  "all_31_contexts_qualified": false,
+  "changed_ci_source_controls_passed": 84,
+  "files": {
+    "current-format-result.json": {
+      "bytes": 1524,
+      "sha256": "bd561abade89911e78b0ed087277f35234722bfef4dcc78459b9bd22a1820948"
+    },
+    "integrated-current-source-controls.json": {
+      "bytes": 2775,
+      "sha256": "982d0b9a4250a50d588b9d22f66c20d1b7ab62e29acff0a755eb979e8fc6435b"
+    },
+    "integrated-native-source-binding.json": {
+      "bytes": 244,
+      "sha256": "e14884d14cb17d5ab6cd56ed17e06ab12f87b00ed3ac1db7a722ce14cc96ae84"
+    },
+    "runtime-env-independent-review.json": {
+      "bytes": 488,
+      "sha256": "97b197b7c8d59b07b74f6f55ffac9ffa8fa5448e0c0a42cb75592d68303bbb09"
+    },
+    "v43-closed-remote-observations.json": {
+      "bytes": 53355,
+      "sha256": "33e3e4cf9f838357b63540d1d6cd1625f8399eda22912bf058297eb46e93659f"
+    },
+    "v43-complete-m12-result.json": {
+      "bytes": 75441,
+      "sha256": "b314634a9bd1300bb248394b3593240b9e44bf4656a94f1f3e3a2256b500cd8f"
+    },
+    "v43-machine-readback-result.json": {
+      "bytes": 12428,
+      "sha256": "b0670679380d11153377f0e3a5aafefad8b648e66fd7e4374d413628af87d8bc"
+    },
+    "worker-current-guard-refusals.json": {
+      "bytes": 2594,
+      "sha256": "46584bd5d597049c95c0496a800e1e0a360ceda10343049abbe433b227c59801"
+    }
+  },
+  "historical_witness_and_current_v3_fix": "663bbcf9b8653a12c0ff957d4e545aa6c2324b1b",
+  "known_worker_current_graph_blocker": {
+    "actual_unchanged_guards_refuse": [
+      "Complete original Worker or its retained tests changed",
+      "Original Cargo lock changed"
+    ],
+    "old_namespace": "worker_ingress_current_graph_v42",
+    "repair": "A separate current V12 adapter is in progress; original V10/V11/V42 guards and sources remain unchanged."
+  },
+  "new_v44_full_m12_execution": false,
+  "new_v44_node_execution": false,
+  "original_ci_contract_passed": true,
+  "original_packages_remaining": 26,
+  "preserved_public_head": "8eafe632e77abc78cd74b3a7b92bc56de27a3c82",
+  "retired_original_packages": 0,
+  "runtime_environment_fix": "a54051628cfe372e09b0265bece4c71133e44546",
+  "schema": "trnm.v44.integrated-development-observation.v1",
+  "source_head": "21b09953ad6eb2cb68564afc72e57b79ad86e3fa",
+  "source_tree": "4e28e81df0423c8c35d49497749706390118da39",
+  "whole_chain_gates_open": 9,
+  "whole_chain_native": false,
+  "whole_workspace_format_passed": true
+}

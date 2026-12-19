@@ -1,0 +1,1720 @@
+{
+  "schema": "trnm.worker-private-main-split-exact-summary.v1",
+  "status": "PASS",
+  "producer_head": "364551244e173a088b867ac3507b441b5e8c41ad",
+  "producer_tree": "b686a7072a3e7a6b89827df5bbc509e4cce33398",
+  "actual_reference": {
+    "clean_worktree": true,
+    "head": "364551244e173a088b867ac3507b441b5e8c41ad",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout",
+    "tree": "b686a7072a3e7a6b89827df5bbc509e4cce33398"
+  },
+  "actual_candidate": {
+    "clean_worktree": true,
+    "head": "8518b24da8e3696ba5560d48e87bfd0521ca3358",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout",
+    "tree": "b50d698847703b2c42c265fc004d12d9546d4b6a"
+  },
+  "all_actual_source_domains_unchanged": true,
+  "actual_worker_phases": {
+    "reference": {
+      "all_rosters_executed": true,
+      "locked_registry_count": 157,
+      "native_selection": false,
+      "ptrace_invoked": false,
+      "registry_sources_unchanged": true,
+      "role": "reference",
+      "runtime_error_poisoning_equivalence": false,
+      "schema": "trnm.worker-private-split-default-worker.v2",
+      "source_unchanged": true,
+      "status": "PASS",
+      "suites": {
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 390,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "390",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 390
+        },
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        }
+      },
+      "commands": [
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "-Vv"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout",
+          "directory": "000-rust-toolchain",
+          "exit_code": 0,
+          "name": "rust-toolchain",
+          "seconds": 0.6397976661100984,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          },
+          "timed_out": false,
+          "timeout_seconds": 10,
+          "tool_after": {
+            "bytes": 644784,
+            "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+          },
+          "tool_before": {
+            "bytes": 644784,
+            "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "--print",
+            "sysroot"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout",
+          "directory": "001-rust-toolchain",
+          "exit_code": 0,
+          "name": "rust-toolchain",
+          "seconds": 0.09591782605275512,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 65,
+            "sha256": "1487047a34753d4eafa78aa97693d98ab5ea8d9e428839bfbf10dc9f40926223"
+          },
+          "timed_out": false,
+          "timeout_seconds": 10,
+          "tool_after": {
+            "bytes": 644784,
+            "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+          },
+          "tool_before": {
+            "bytes": 644784,
+            "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "--version"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout",
+          "directory": "002-rust-toolchain",
+          "exit_code": 0,
+          "name": "rust-toolchain",
+          "seconds": 0.008947381749749184,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 36,
+            "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+          },
+          "timed_out": false,
+          "timeout_seconds": 10,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/usr/bin/git",
+            "--no-replace-objects",
+            "rev-parse",
+            "906e6320803fc3218f0f3b87de4d1c714873b2c4:trillionnium"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout",
+          "directory": "003-frozen-tree",
+          "exit_code": 0,
+          "name": "frozen-tree",
+          "seconds": 0.00399941997602582,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 41,
+            "sha256": "d22a3a7f2ed0ef6d7fb457a99dd83880c4cf52b9b34498a5e320d00370cd82b6"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 4066232,
+            "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+          },
+          "tool_before": {
+            "bytes": 4066232,
+            "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+          }
+        },
+        {
+          "argv": [
+            "/usr/bin/git",
+            "--no-replace-objects",
+            "ls-tree",
+            "-r",
+            "-z",
+            "906e6320803fc3218f0f3b87de4d1c714873b2c4",
+            "--",
+            "trillionnium/crates/trnm-worker-agent",
+            "trillionnium/crates/trnm-types",
+            "trillionnium/Cargo.toml",
+            "trillionnium/Cargo.lock"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout",
+          "directory": "004-frozen-sources",
+          "exit_code": 0,
+          "name": "frozen-sources",
+          "seconds": 0.004261329770088196,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 39073,
+            "sha256": "3725d5b1871b54c05718ea28d77b191e0b8155346b61e090845f64db955eba55"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 4066232,
+            "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+          },
+          "tool_before": {
+            "bytes": 4066232,
+            "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "metadata",
+            "--locked",
+            "--offline",
+            "--format-version=1",
+            "--manifest-path",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/Cargo.toml"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium",
+          "directory": "005-locked-workspace-metadata",
+          "exit_code": 0,
+          "name": "locked-workspace-metadata",
+          "seconds": 0.568853234872222,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 923708,
+            "sha256": "11af76efa43adf9c0e084350c51ad2055e9cd6f577f342fda5f721b56731906a"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "build",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/Cargo.toml",
+            "-p",
+            "trnm-worker-agent",
+            "--target-dir",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/reference",
+            "--message-format=json",
+            "--bin",
+            "trnm-worker-agent"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium",
+          "directory": "006-default-build",
+          "exit_code": 0,
+          "name": "default-build",
+          "seconds": 29.338440828956664,
+          "stderr": {
+            "bytes": 2195,
+            "sha256": "32f11f3aa9d61312c55aa475b3fd00e6daade21a6871ab15c37b70b4d6ca090a"
+          },
+          "stdout": {
+            "bytes": 77845,
+            "sha256": "95bd7030162cd4d203be82937e9e4f68fbd27b88f2c4d7fa2b562151a4c00d77"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/Cargo.toml",
+            "-p",
+            "trnm-worker-agent",
+            "--target-dir",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/reference",
+            "--message-format=json",
+            "--no-run"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium",
+          "directory": "007-default-tests-build",
+          "exit_code": 0,
+          "name": "default-tests-build",
+          "seconds": 13.922363070771098,
+          "stderr": {
+            "bytes": 601,
+            "sha256": "96b6267b68c64587aaf28b6e69d273874e46323f2f8210fd53d8ccaf1ea57341"
+          },
+          "stdout": {
+            "bytes": 84201,
+            "sha256": "60a3f9631a3d4520b6bdb51ca4ed81420e0ea45504ca98cb60fa1e604559a2ee"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/reference/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+            "--list",
+            "--format",
+            "terse"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "008-reference-trnm-worker-agent-list",
+          "exit_code": 0,
+          "name": "reference-trnm-worker-agent-list",
+          "seconds": 0.002854847814887762,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 38835,
+            "sha256": "33207bccf61309f081ddf0ecaf728e24f22ff33c54a4f7b4e820311ef6c440b5"
+          },
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "tool_after": {
+            "bytes": 5766928,
+            "sha256": "6f867333e90611e4eab80fab908015f0ae0952b095a9bb8d723340a63b0de2a9"
+          },
+          "tool_before": {
+            "bytes": 5766928,
+            "sha256": "6f867333e90611e4eab80fab908015f0ae0952b095a9bb8d723340a63b0de2a9"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/reference/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+            "--test-threads=1",
+            "--format=pretty"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "009-reference-trnm-worker-agent-run",
+          "exit_code": 0,
+          "name": "reference-trnm-worker-agent-run",
+          "seconds": 7.376657283399254,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 41308,
+            "sha256": "8886f03e6cf1ee11df4ee9558716c9be5ad040690f38da40bd448ddb5ebeee6c"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 5766928,
+            "sha256": "6f867333e90611e4eab80fab908015f0ae0952b095a9bb8d723340a63b0de2a9"
+          },
+          "tool_before": {
+            "bytes": 5766928,
+            "sha256": "6f867333e90611e4eab80fab908015f0ae0952b095a9bb8d723340a63b0de2a9"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/reference/debug/deps/flush_bounded_runtime-aa245a1c21e1c062",
+            "--list",
+            "--format",
+            "terse"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "010-reference-flush_bounded_runtime-list",
+          "exit_code": 0,
+          "name": "reference-flush_bounded_runtime-list",
+          "seconds": 0.002617916092276573,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 296,
+            "sha256": "80c8903bad6b99b0b640f30bb58af6222b5121bd99f2005e43f821776cf24c19"
+          },
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "tool_after": {
+            "bytes": 1318488,
+            "sha256": "6ec3dcb5823a178ad2b136d26ed8137d416a84ac88e3f6a9374eb7a88c5ea8ef"
+          },
+          "tool_before": {
+            "bytes": 1318488,
+            "sha256": "6ec3dcb5823a178ad2b136d26ed8137d416a84ac88e3f6a9374eb7a88c5ea8ef"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/reference/debug/deps/flush_bounded_runtime-aa245a1c21e1c062",
+            "--test-threads=1",
+            "--format=pretty"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "011-reference-flush_bounded_runtime-run",
+          "exit_code": 0,
+          "name": "reference-flush_bounded_runtime-run",
+          "seconds": 0.8358304621651769,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 439,
+            "sha256": "d7de9563b11b1ee6bfe43f199962311bb11adff340957db1618b12a171646af8"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 1318488,
+            "sha256": "6ec3dcb5823a178ad2b136d26ed8137d416a84ac88e3f6a9374eb7a88c5ea8ef"
+          },
+          "tool_before": {
+            "bytes": 1318488,
+            "sha256": "6ec3dcb5823a178ad2b136d26ed8137d416a84ac88e3f6a9374eb7a88c5ea8ef"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/reference/debug/deps/private_submit_stdio-13e4cac9c0f505f2",
+            "--list",
+            "--format",
+            "terse"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "012-reference-private_submit_stdio-list",
+          "exit_code": 0,
+          "name": "reference-private_submit_stdio-list",
+          "seconds": 0.002263030968606472,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 363,
+            "sha256": "a98a9bdeb506f35e0530848a4495f8382109ec1ecc22c02322c80408387c3f2f"
+          },
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "tool_after": {
+            "bytes": 1636312,
+            "sha256": "aa4324dc4577d717ea35533485a5604fdc7fb7f66789dc96a66bbaa8905ab93a"
+          },
+          "tool_before": {
+            "bytes": 1636312,
+            "sha256": "aa4324dc4577d717ea35533485a5604fdc7fb7f66789dc96a66bbaa8905ab93a"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/reference/debug/deps/private_submit_stdio-13e4cac9c0f505f2",
+            "--test-threads=1",
+            "--format=pretty"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "013-reference-private_submit_stdio-run",
+          "exit_code": 0,
+          "name": "reference-private_submit_stdio-run",
+          "seconds": 0.1873134570196271,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 506,
+            "sha256": "3c4743311a0a29f1de0f5a40b990e14a8cf392a6de6df87ba0ebd5b39f5a3482"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 1636312,
+            "sha256": "aa4324dc4577d717ea35533485a5604fdc7fb7f66789dc96a66bbaa8905ab93a"
+          },
+          "tool_before": {
+            "bytes": 1636312,
+            "sha256": "aa4324dc4577d717ea35533485a5604fdc7fb7f66789dc96a66bbaa8905ab93a"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "fmt",
+            "--all",
+            "--check"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium",
+          "directory": "014-workspace-rustfmt",
+          "exit_code": 0,
+          "name": "workspace-rustfmt",
+          "seconds": 24.753361483104527,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium/Cargo.toml",
+            "-p",
+            "trnm-worker-agent",
+            "--all-targets",
+            "--target-dir",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/reference",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/reference-checkout/trillionnium",
+          "directory": "015-strict-default-worker-clippy",
+          "exit_code": 0,
+          "name": "strict-default-worker-clippy",
+          "seconds": 15.781920510809869,
+          "stderr": {
+            "bytes": 1907,
+            "sha256": "23d71f6e5e58b5f6b77277fea4126a815f1826388dfc05c78a9bcc24f76f02fb"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "all_rosters_executed": true,
+      "locked_registry_count": 157,
+      "native_selection": false,
+      "ptrace_invoked": false,
+      "registry_sources_unchanged": true,
+      "role": "candidate",
+      "runtime_error_poisoning_equivalence": false,
+      "schema": "trnm.worker-private-split-default-worker.v2",
+      "source_unchanged": true,
+      "status": "PASS",
+      "unchanged_native_profile_refuses_candidate": true,
+      "suites": {
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 390,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "390",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 390
+        },
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        }
+      },
+      "commands": [
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "-Vv"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout",
+          "directory": "000-rust-toolchain",
+          "exit_code": 0,
+          "name": "rust-toolchain",
+          "seconds": 0.013197945896536112,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 196,
+            "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+          },
+          "timed_out": false,
+          "timeout_seconds": 10,
+          "tool_after": {
+            "bytes": 644784,
+            "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+          },
+          "tool_before": {
+            "bytes": 644784,
+            "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+            "--print",
+            "sysroot"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout",
+          "directory": "001-rust-toolchain",
+          "exit_code": 0,
+          "name": "rust-toolchain",
+          "seconds": 0.017356777098029852,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 65,
+            "sha256": "1487047a34753d4eafa78aa97693d98ab5ea8d9e428839bfbf10dc9f40926223"
+          },
+          "timed_out": false,
+          "timeout_seconds": 10,
+          "tool_after": {
+            "bytes": 644784,
+            "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+          },
+          "tool_before": {
+            "bytes": 644784,
+            "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "--version"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout",
+          "directory": "002-rust-toolchain",
+          "exit_code": 0,
+          "name": "rust-toolchain",
+          "seconds": 0.006921858061105013,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 36,
+            "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+          },
+          "timed_out": false,
+          "timeout_seconds": 10,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "metadata",
+            "--locked",
+            "--offline",
+            "--format-version=1",
+            "--manifest-path",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/Cargo.toml"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium",
+          "directory": "003-locked-workspace-metadata",
+          "exit_code": 0,
+          "name": "locked-workspace-metadata",
+          "seconds": 0.21867985697463155,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 923708,
+            "sha256": "17c78d70d810623549df337af5a640f91662ce4bada9299d155881bdfd4a4b66"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "build",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/Cargo.toml",
+            "-p",
+            "trnm-worker-agent",
+            "--target-dir",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate",
+            "--message-format=json",
+            "--bin",
+            "trnm-worker-agent"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium",
+          "directory": "004-default-build",
+          "exit_code": 0,
+          "name": "default-build",
+          "seconds": 27.1111915493384,
+          "stderr": {
+            "bytes": 2195,
+            "sha256": "53b16f66faa941625b9a88ea10c8382e32b99d422f9fa35edc2bb67c5ad782af"
+          },
+          "stdout": {
+            "bytes": 77845,
+            "sha256": "d6f3a24d848f266d48544fd777c79ad33406d0184e55de17c037681b309d20b7"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/Cargo.toml",
+            "-p",
+            "trnm-worker-agent",
+            "--target-dir",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate",
+            "--message-format=json",
+            "--no-run"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium",
+          "directory": "005-default-tests-build",
+          "exit_code": 0,
+          "name": "default-tests-build",
+          "seconds": 12.494707790669054,
+          "stderr": {
+            "bytes": 601,
+            "sha256": "aadbfdc5bc2d859397fbf9a8da4b380593b17050caebb9603765ee0456ef2689"
+          },
+          "stdout": {
+            "bytes": 84201,
+            "sha256": "ad7cc1efd4f9ba62ae4af82cc840f7330d888278f20aadb2c19bd235a6aff453"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+            "--list",
+            "--format",
+            "terse"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "006-candidate-trnm-worker-agent-list",
+          "exit_code": 0,
+          "name": "candidate-trnm-worker-agent-list",
+          "seconds": 0.003642437979578972,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 38835,
+            "sha256": "33207bccf61309f081ddf0ecaf728e24f22ff33c54a4f7b4e820311ef6c440b5"
+          },
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "tool_after": {
+            "bytes": 5766992,
+            "sha256": "9aa4f0c888aa37c4f4e71b3d23a5097781e2e99414abff171fc7c0ae7367e485"
+          },
+          "tool_before": {
+            "bytes": 5766992,
+            "sha256": "9aa4f0c888aa37c4f4e71b3d23a5097781e2e99414abff171fc7c0ae7367e485"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+            "--test-threads=1",
+            "--format=pretty"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "007-candidate-trnm-worker-agent-run",
+          "exit_code": 0,
+          "name": "candidate-trnm-worker-agent-run",
+          "seconds": 7.852430734783411,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 41308,
+            "sha256": "0d51b5a62de0d64435749ec5249383eb40cba7d34415d26b1c1292ad83b38940"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 5766992,
+            "sha256": "9aa4f0c888aa37c4f4e71b3d23a5097781e2e99414abff171fc7c0ae7367e485"
+          },
+          "tool_before": {
+            "bytes": 5766992,
+            "sha256": "9aa4f0c888aa37c4f4e71b3d23a5097781e2e99414abff171fc7c0ae7367e485"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate/debug/deps/flush_bounded_runtime-aa245a1c21e1c062",
+            "--list",
+            "--format",
+            "terse"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "008-candidate-flush_bounded_runtime-list",
+          "exit_code": 0,
+          "name": "candidate-flush_bounded_runtime-list",
+          "seconds": 0.002413674723356962,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 296,
+            "sha256": "80c8903bad6b99b0b640f30bb58af6222b5121bd99f2005e43f821776cf24c19"
+          },
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "tool_after": {
+            "bytes": 1318488,
+            "sha256": "6056944350990db8b120de9cf5532fa4f541278f42b3fe4437cf1088a8c1700c"
+          },
+          "tool_before": {
+            "bytes": 1318488,
+            "sha256": "6056944350990db8b120de9cf5532fa4f541278f42b3fe4437cf1088a8c1700c"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate/debug/deps/flush_bounded_runtime-aa245a1c21e1c062",
+            "--test-threads=1",
+            "--format=pretty"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "009-candidate-flush_bounded_runtime-run",
+          "exit_code": 0,
+          "name": "candidate-flush_bounded_runtime-run",
+          "seconds": 0.8996182498522103,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 439,
+            "sha256": "4f19459f09fd622869a213f13d0baa27ba424add9411c319456dd9d66c78f845"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 1318488,
+            "sha256": "6056944350990db8b120de9cf5532fa4f541278f42b3fe4437cf1088a8c1700c"
+          },
+          "tool_before": {
+            "bytes": 1318488,
+            "sha256": "6056944350990db8b120de9cf5532fa4f541278f42b3fe4437cf1088a8c1700c"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate/debug/deps/private_submit_stdio-13e4cac9c0f505f2",
+            "--list",
+            "--format",
+            "terse"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "010-candidate-private_submit_stdio-list",
+          "exit_code": 0,
+          "name": "candidate-private_submit_stdio-list",
+          "seconds": 0.0024049771018326283,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 363,
+            "sha256": "a98a9bdeb506f35e0530848a4495f8382109ec1ecc22c02322c80408387c3f2f"
+          },
+          "timed_out": false,
+          "timeout_seconds": 30,
+          "tool_after": {
+            "bytes": 1636312,
+            "sha256": "fcc35a25e837093cbaf0dd0466b34997372be77173a66916d854bbf4bf4d7743"
+          },
+          "tool_before": {
+            "bytes": 1636312,
+            "sha256": "fcc35a25e837093cbaf0dd0466b34997372be77173a66916d854bbf4bf4d7743"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate/debug/deps/private_submit_stdio-13e4cac9c0f505f2",
+            "--test-threads=1",
+            "--format=pretty"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/crates/trnm-worker-agent",
+          "directory": "011-candidate-private_submit_stdio-run",
+          "exit_code": 0,
+          "name": "candidate-private_submit_stdio-run",
+          "seconds": 0.7561857290565968,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 506,
+            "sha256": "29c6c8a74bc3ee50988c901a32ce26c81b16fb3e13296684390acc5f50c2cb32"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 1636312,
+            "sha256": "fcc35a25e837093cbaf0dd0466b34997372be77173a66916d854bbf4bf4d7743"
+          },
+          "tool_before": {
+            "bytes": 1636312,
+            "sha256": "fcc35a25e837093cbaf0dd0466b34997372be77173a66916d854bbf4bf4d7743"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "fmt",
+            "--all",
+            "--check"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium",
+          "directory": "012-workspace-rustfmt",
+          "exit_code": 0,
+          "name": "workspace-rustfmt",
+          "seconds": 24.180556445848197,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "clippy",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/Cargo.toml",
+            "-p",
+            "trnm-worker-agent",
+            "--all-targets",
+            "--target-dir",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium",
+          "directory": "013-strict-default-worker-clippy",
+          "exit_code": 0,
+          "name": "strict-default-worker-clippy",
+          "seconds": 14.948776552919298,
+          "stderr": {
+            "bytes": 1907,
+            "sha256": "4d86b00b79ef9d9c3b584af08b9e19a94fbfa2e821c910962f9120b97950572d"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        },
+        {
+          "argv": [
+            "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+            "build",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium/Cargo.toml",
+            "-p",
+            "trnm-worker-agent",
+            "--target-dir",
+            "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/tmp/trnm-private-main-split-targets-knc0yor4/candidate",
+            "--message-format=json",
+            "--bin",
+            "trnm-worker-agent",
+            "--features",
+            "worker-task-lock-candidate"
+          ],
+          "cwd": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/candidate-checkout/trillionnium",
+          "directory": "014-unchanged-native-profile-refuses-actual-split",
+          "exit_code": 101,
+          "name": "unchanged-native-profile-refuses-actual-split",
+          "seconds": 2.9068186739459634,
+          "stderr": {
+            "bytes": 19896,
+            "sha256": "3850d79cbf1fa7645cf2a8e2ebd272d5ed41e7401913ceb5de3e5acd59d49334"
+          },
+          "stdout": {
+            "bytes": 83419,
+            "sha256": "278f0298732dfd00307bd818e99574d27fb94c52a251942f4797c4e57b687fbb"
+          },
+          "timed_out": false,
+          "timeout_seconds": 240,
+          "tool_after": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          },
+          "tool_before": {
+            "bytes": 42185192,
+            "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+          }
+        }
+      ]
+    }
+  },
+  "reference_static_reproduction": {
+    "actual_archive_readback": true,
+    "archive": {
+      "bytes": 1381714,
+      "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+    },
+    "dynamic_reference": {
+      "bytes": 1378752,
+      "sha256": "67b553e01c9b106bbe979de71f081fbf550db9ea2c6775a4edc88f799b9e784b"
+    },
+    "genuine_hia_objects": 11,
+    "member_count": 16,
+    "public": [
+      "trnm_worker_private_automatic_diagnostic_release_v2",
+      "trnm_worker_private_automatic_submission_v1",
+      "trnm_worker_private_automatic_submission_v2",
+      "trnm_worker_private_manual_append_v1",
+      "trnm_worker_private_manual_submission_v1",
+      "trnm_worker_private_owner_context_v1"
+    ],
+    "runtime_imports": [
+      "__errno_location",
+      "calloc",
+      "clock_gettime",
+      "free"
+    ],
+    "semantic_qualification_reexecuted": false,
+    "source_count": 360,
+    "static_manifest": {
+      "bytes": 89766,
+      "sha256": "97bbe60034e81662c39ee5da1515b30c618682a09a670f6e2fbd64fbd1ba6d23"
+    },
+    "unchanged_builder": true
+  },
+  "negative_controls": {
+    "candidate-prefix": {
+      "actual_error": "Candidate main is not the exact reviewed include splice",
+      "control": "candidate-prefix",
+      "detail": {
+        "candidate": {
+          "bytes": 70047,
+          "sha256": "9471af40b21e3a576101f12ed9f4981dadc40c2ecb5840582bbbadeb2d3c9f44"
+        },
+        "entry": {
+          "bytes": 813,
+          "sha256": "29ed41ed7d2095f4204432471d2e030ef84615335e7b38a33214935accbb5689"
+        },
+        "reference": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        }
+      },
+      "expected_error_fragment": "reviewed include splice",
+      "status": "REJECTED"
+    },
+    "candidate-source-drift": {
+      "actual_error": "candidate source drift",
+      "control": "candidate-source-drift",
+      "detail": {
+        "actual_domain_modified": false,
+        "after": {
+          "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+            "bytes": 70047,
+            "sha256": "9471af40b21e3a576101f12ed9f4981dadc40c2ecb5840582bbbadeb2d3c9f44"
+          }
+        },
+        "before": {
+          "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+            "bytes": 70047,
+            "sha256": "436ef24b676d7655b3b3604245c4f0243adc75f6ed096ac2f4d87ffb6774d103"
+          }
+        },
+        "mutated_copy": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/controls/candidate-physical-copy/trillionnium/crates/trnm-worker-agent/src/main.rs"
+      },
+      "expected_error_fragment": "candidate source drift",
+      "status": "REJECTED"
+    },
+    "candidate-suffix": {
+      "actual_error": "Candidate main is not the exact reviewed include splice",
+      "control": "candidate-suffix",
+      "detail": {
+        "candidate": {
+          "bytes": 70047,
+          "sha256": "e77859d34abf7bb3728f0658353851c867e59b57c675bf2feb2fe4bd4ee4f807"
+        },
+        "entry": {
+          "bytes": 813,
+          "sha256": "29ed41ed7d2095f4204432471d2e030ef84615335e7b38a33214935accbb5689"
+        },
+        "reference": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        }
+      },
+      "expected_error_fragment": "reviewed include splice",
+      "status": "REJECTED"
+    },
+    "duplicate-include": {
+      "actual_error": "Candidate main is not the exact reviewed include splice",
+      "control": "duplicate-include",
+      "detail": {
+        "candidate": {
+          "bytes": 70088,
+          "sha256": "d49100ff54cf17c665df52e11fbe70a84b60fff26c9c8484801ddcac714fb41a"
+        },
+        "entry": {
+          "bytes": 813,
+          "sha256": "29ed41ed7d2095f4204432471d2e030ef84615335e7b38a33214935accbb5689"
+        },
+        "reference": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        }
+      },
+      "expected_error_fragment": "reviewed include splice",
+      "status": "REJECTED"
+    },
+    "entry-body": {
+      "actual_error": "Candidate extracted function changed",
+      "control": "entry-body",
+      "detail": {
+        "candidate": {
+          "bytes": 70047,
+          "sha256": "436ef24b676d7655b3b3604245c4f0243adc75f6ed096ac2f4d87ffb6774d103"
+        },
+        "entry": {
+          "bytes": 813,
+          "sha256": "abc60204587046be9dd85545f6ece87bf87e8f0b3db3f69805b88fdd360752df"
+        },
+        "reference": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        }
+      },
+      "expected_error_fragment": "extracted function changed",
+      "status": "REJECTED"
+    },
+    "identity-inverse-refuses-split": {
+      "actual_error": "Only the identity main inverse is admitted",
+      "control": "identity-inverse-refuses-split",
+      "detail": null,
+      "expected_error_fragment": "Only the identity main inverse is admitted",
+      "status": "REJECTED"
+    },
+    "include-path": {
+      "actual_error": "Candidate main is not the exact reviewed include splice",
+      "control": "include-path",
+      "detail": {
+        "candidate": {
+          "bytes": 70030,
+          "sha256": "01e8032b780bec466b0874e00cb9af4c4003fff8e8a462fc163b33f0768e056e"
+        },
+        "entry": {
+          "bytes": 813,
+          "sha256": "29ed41ed7d2095f4204432471d2e030ef84615335e7b38a33214935accbb5689"
+        },
+        "reference": {
+          "bytes": 70819,
+          "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+        }
+      },
+      "expected_error_fragment": "reviewed include splice",
+      "status": "REJECTED"
+    },
+    "reference-body": {
+      "actual_error": "Inverse does not reconstruct the actual original reference bytes",
+      "control": "reference-body",
+      "detail": {
+        "candidate": {
+          "bytes": 70047,
+          "sha256": "436ef24b676d7655b3b3604245c4f0243adc75f6ed096ac2f4d87ffb6774d103"
+        },
+        "entry": {
+          "bytes": 813,
+          "sha256": "29ed41ed7d2095f4204432471d2e030ef84615335e7b38a33214935accbb5689"
+        },
+        "reference": {
+          "bytes": 70819,
+          "sha256": "ae97d174108c62913233f92ba141f598cf08aae00731e723f365823a2ccf54fd"
+        }
+      },
+      "expected_error_fragment": "actual original reference bytes",
+      "status": "REJECTED"
+    },
+    "reference-source-drift": {
+      "actual_error": "reference source drift",
+      "control": "reference-source-drift",
+      "detail": {
+        "actual_domain_modified": false,
+        "after": {
+          "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+            "bytes": 70819,
+            "sha256": "af0feb84a7b5816d10ec60a569f6267f8f1860de46336752d133a4ca76df5182"
+          }
+        },
+        "before": {
+          "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+            "bytes": 70819,
+            "sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+          }
+        },
+        "mutated_copy": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/controls/reference-physical-copy/trillionnium/crates/trnm-worker-agent/src/main.rs"
+      },
+      "expected_error_fragment": "reference source drift",
+      "status": "REJECTED"
+    }
+  },
+  "scope": {
+    "actual_candidate_main_differs": true,
+    "debug_source_locations_equivalent": false,
+    "default_worker_compiled_and_executed_in_both_domains": true,
+    "legacy_raw_gate_accepts_projection": false,
+    "legacy_raw_gates_changed": false,
+    "native_consumer_source_routing_implemented": false,
+    "native_worker_profile_accepted": false,
+    "production_activation": false,
+    "production_dispatch_changed": false,
+    "ptrace_invoked": false,
+    "real_candidate_and_reference_git": true,
+    "runtime_error_poisoning_equivalence": false
+  },
+  "historical_union_count": 231,
+  "historical_gate_count": 16,
+  "unchanged_raw_gate_refuses_actual_candidate": true,
+  "source_contract": {
+    "bytes": 7279748,
+    "sha256": "5c6c70ffd576425a0db1312de1a9ee5d7b50608a9756a339109de3700eaee3f5"
+  },
+  "genuine_candidate_bundle": {
+    "bytes": 1175,
+    "sha256": "dedad7ecff58b19a9e42ba8e47c6c7642be4f4ab6b499ab820949f724bb8fdd4"
+  },
+  "outer_commands": [
+    {
+      "name": "preflight-before-update",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.16540634306147695,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 164,
+        "sha256": "16a3c57b188a6c927adbf3ea5a9e6a48c0b6eb644ca755ff2410df8d43b12d53"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "old-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.008350539021193981,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "0897459714329132fb90f7f01d1cfb0cc67c6e6f99da081af248b7c5cbd6f741"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "old-clean",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.3655987707898021,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "bundle-verify",
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "/home/qian-qi/chain-90ce-work/36455124-source.bundle"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.008789250627160072,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 190,
+        "sha256": "18c7947c070689d2371189f16d254e28ce9854a85f9695475658505ffb634dec"
+      },
+      "stderr": {
+        "bytes": 61,
+        "sha256": "e67fde5009cfc76e3fa01bfe9adb5e8cc85df7fd8016b2555d651cb03ae58f9e"
+      }
+    },
+    {
+      "name": "bundle-fetch",
+      "argv": [
+        "git",
+        "fetch",
+        "/home/qian-qi/chain-90ce-work/36455124-source.bundle",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.41513685788959265,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 108,
+        "sha256": "2d6aec0139e9f18b8810b8277bc10eebab90b8761d529cae5342b8f7d6c5da43"
+      }
+    },
+    {
+      "name": "source-fast-forward",
+      "argv": [
+        "git",
+        "merge",
+        "--ff-only",
+        "364551244e173a088b867ac3507b441b5e8c41ad"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.31513415928930044,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 1943,
+        "sha256": "d63393bf79a64edd60f69e6572a9542c466087523f5c57b1352722df9a1e3083"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "exact-head-tree",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.004261399153620005,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 82,
+        "sha256": "c093274fa87fb910b5d35ed214bed073c5d28d6baa94a48ebd2138c76ea8d125"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-clean-before",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.11474229907616973,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "actual-preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.1646594093181193,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 164,
+        "sha256": "16a3c57b188a6c927adbf3ea5a9e6a48c0b6eb644ca755ff2410df8d43b12d53"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "full-split-wrapper",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_main_split_v2_qualification"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 800.6593195870519,
+      "timeout_seconds": 1200,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 316,
+        "sha256": "4c45d0e0ed3ccabdde09f3f5005360813f92c13524f9fe97e12ed8b0f6f7f9d5"
+      }
+    },
+    {
+      "name": "source-clean-after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.11765204695984721,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-head-after",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qian-qi/chain-90ce-exact-main-split-v2",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.004266108851879835,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 82,
+        "sha256": "c093274fa87fb910b5d35ed214bed073c5d28d6baa94a48ebd2138c76ea8d125"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "all_outer_and_domain_command_streams_reverified": true,
+  "raw_summary": {
+    "path": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/summary.json",
+    "bytes": 240658,
+    "sha256": "22e82f10eff9f26e5fdc3b000c5e69d82e66b4b9f0552962c7b05974147c5a79"
+  },
+  "raw_qualification": {
+    "path": "/home/qian-qi/chain-90ce-work/36455124-main-split-v1/split/qualification/result.json",
+    "bytes": 225960,
+    "sha256": "d88f89d8a1a65f58fac0814a450e1269700cf285f1eea0401c569b8bae59cd60"
+  },
+  "whole_chain_native": false,
+  "production_activation": false
+}

@@ -1,0 +1,59 @@
+{
+  "actual_stderr": "",
+  "actual_stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"feature/chain-hia-c70609a5\", \"remote_policy_mutated\": false}\nGENERAL_WORKER_FAIL {\"bytes\": 46940548, \"sha256\": \"db456eb0d261d201796a38ba041c51175eff84ee042d68f5b2f5732621d56875\", \"members\": 141782, \"regular_bytes\": 37906210082, \"stored_parts\": [{\"path\": \"general-worker-failed-evidence.tar.xz.part-00\", \"bytes\": 46940548, \"sha256\": \"db456eb0d261d201796a38ba041c51175eff84ee042d68f5b2f5732621d56875\"}], \"elapsed_seconds\": 76.29295289423317, \"actual_run_status\": \"FAIL\", \"excluded\": [{\"absent_from_owner_retained_files\": true, \"bytes\": 21, \"device\": 66306, \"gid\": 1000, \"inode\": 73849545, \"kind\": \"regular-live-refusal-fixture\", \"mode\": 0, \"owner_qualification\": \"worker-journal-file/qualification/qualification.json\", \"path\": \"general-worker-v1/worker-journal-file/qualification/cases/open-mode000/original/journal\", \"reason\": \"Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.\", \"sha256\": null, \"uid\": 1000, \"mtime_ns\": 1796990690265612397, \"ctime_ns\": 1796990690266147068}, {\"absent_from_owner_retained_files\": true, \"bytes\": 21, \"device\": 66306, \"gid\": 1000, \"inode\": 73849552, \"kind\": \"regular-live-refusal-fixture\", \"mode\": 0, \"owner_qualification\": \"worker-journal-file/qualification/qualification.json\", \"path\": \"general-worker-v1/worker-journal-file/qualification/cases/open-mode000/native/journal\", \"reason\": \"Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.\", \"sha256\": null, \"uid\": 1000, \"mtime_ns\": 1796990690315604786, \"ctime_ns\": 1796990690316613599}]}\nOnly temporary source-copy staging removed after complete archive readbacks\n",
+  "actual_terminal_receipt": {
+    "at_unix_ms": 1796992240921,
+    "cancelled": true,
+    "exit_code": -15,
+    "job_id": "1a265145a57-10ced-909a",
+    "launch_nonce": "f14d8fedee091773df8fa95819f614fd",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1823,
+        "stored": 1823
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "affected_ubuntu_candidate_status": "INVALID_CANDIDATE_STAGING",
+  "canonical_repair": "The packaging cleanup had completed before cancellation. No move occurred. Original4504 source hashes and948 HIA inventory were independently restored and verified before Ubuntu restart.",
+  "cause": "Generated source-copy staging inside ROOT was captured by the generic HIA source glob. Qualification directory exclusion did not cover these .hepta copies.",
+  "cleanup_completion_message_present": true,
+  "expected_canonical_source_inputs": 4504,
+  "external_staging_present_at_record": false,
+  "extra_captured_hepta_copies": 948,
+  "observed_candidate_source_inputs": 5452,
+  "packaging_job": "1a265145a57-10ced-909a",
+  "production_source_files_changed_by_packaging_agent": [],
+  "qualifier_exclusions_added": false,
+  "reconciliation_receipt": {
+    "bytes": 1441,
+    "path": "staging-source-reconciliation.json",
+    "sha256": "31f74cdacaeae0760283d5064b3cef6d644098c7ebac9099804f605e6a2842f9"
+  },
+  "schema": "trnm.qualification-staging-incident.v1",
+  "staging_move_performed_by_packaging_agent": false,
+  "staging_present_at_record": false,
+  "status": "CANONICAL_SOURCE_RESTORED_AND_VERIFIED",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "869602143f68a260348f4462ba35ea48f7f19132daa9e222495609d9036a806f"
+}

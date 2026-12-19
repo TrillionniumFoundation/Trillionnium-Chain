@@ -25,17 +25,28 @@ use super::{
 
 mod bencode;
 mod dht;
+mod nonblocking;
 mod release;
 pub use dht::{
-    lookup_cell_bep52_dht_peers, query_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1,
-    CellBep52DhtHintsV1, CellBep52DhtLookupReportV1, CellBep52DhtLookupStopV1,
+    lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers, query_cell_bep52_dht_peers,
+    query_cell_bep52_storage_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtHintsV1,
+    CellBep52DhtLookupReportV1, CellBep52DhtLookupRequestV1, CellBep52DhtLookupStopV1,
     CellBep52DhtNodeHintV1, MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1,
+};
+#[cfg(unix)]
+pub(super) use nonblocking::read_available;
+pub(super) use nonblocking::{IncomingFrame, OutgoingFrame};
+pub use release::{
+    CellBep52PartialMemberV1, CellBep52ReleasePartialSourceSessionV1,
+    CELL_BEP52_RELEASE_PARTIAL_SOURCE_PROFILE_V1,
 };
 pub use release::{
     CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2, CellBep52ReleaseReadUsageV2,
     CellBep52ReleaseSessionV2, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
     MAX_CELL_BEP52_RELEASE_PAYLOAD_V2,
 };
+pub use release::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
+pub use release::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
 #[cfg(test)]
 mod tests;
 
@@ -146,7 +157,9 @@ impl CellBep52PeerSessionV1 {
     pub fn cancellation_handle(&self) -> Arc<AtomicBool> {
         Arc::clone(&self.cancelled)
     }
-    /// At most eight original failure descriptions, each capped at 256 chars.
+    /// Original failure descriptions are bounded by the constructor-admitted
+    /// connection reservation (eight in V1, the declared complete-release
+    /// reservation in V2). Each description is capped at 256 chars.
     /// A refusal includes transport or local-store failure, not a fraud verdict.
     pub fn refusals(&self) -> &[(SocketAddr, String)] {
         &self.refusals
@@ -196,6 +209,10 @@ impl CellBep52PeerSessionV1 {
         Ok((Instant::now() + self.limits.request_timeout).min(self.limits.deadline))
     }
 
+    pub(super) fn has_connection_allowance(&self) -> bool {
+        self.usage.connection_attempts + self.usage.dht_query_attempts < self.limits.max_connections
+    }
+
     pub(super) fn connection(&mut self) -> CellResultV1<()> {
         self.check(self.limits.deadline)?;
         require(
@@ -203,11 +220,7 @@ impl CellBep52PeerSessionV1 {
                 && self.usage.sent_bytes < self.limits.max_sent_bytes,
             "BEP52 connection byte reservation",
         )?;
-        require(
-            self.usage.connection_attempts + self.usage.dht_query_attempts
-                < self.limits.max_connections,
-            "BEP52 connection budget",
-        )?;
+        require(self.has_connection_allowance(), "BEP52 connection budget")?;
         self.usage.connection_attempts += 1;
         Ok(())
     }

@@ -1,0 +1,250 @@
+{
+  "actual_working_function_observation": "The real hia.tools.qualify.sources() was first invoked before the repair: both helpers absent; it produced the same two false membership values as this exact old-source replay.",
+  "admission_roster": {
+    "native-additional-owners": 1,
+    "native-batch-physical": 1,
+    "native-batch-semantic": 1,
+    "native-checkpoint-store": 1,
+    "native-components": 1,
+    "native-components-bench": 1,
+    "native-components-crypto-types": 1,
+    "native-components-general-b": 1,
+    "native-components-general-c": 1,
+    "native-components-general-cell-model": 1,
+    "native-components-general-cell-values": 1,
+    "native-components-general-checkpoint-activation": 1,
+    "native-components-general-checkpoint-values": 1,
+    "native-components-general-da": 1,
+    "native-components-general-da-bep52": 1,
+    "native-components-general-da-cell": 1,
+    "native-components-general-da-cell-cache": 1,
+    "native-components-general-da-tensor": 1,
+    "native-components-general-da-tensor-readback": 1,
+    "native-components-general-model-node-values": 1,
+    "native-components-general-node-history": 1,
+    "native-components-general-node-history-owner": 1,
+    "native-components-general-release-finality-owners": 1,
+    "native-components-general-release-finality-raw": 1,
+    "native-components-general-release-finality-values": 1,
+    "native-components-general-release-sqlite": 1,
+    "native-components-general-settlement": 1,
+    "native-components-general-settlement-held-replay": 1,
+    "native-components-general-sqlite-cold-node": 1,
+    "native-components-general-sqlite-held-node": 1,
+    "native-components-general-state-import": 1,
+    "native-components-general-worker": 1,
+    "native-components-ml-dsa": 1,
+    "native-components-oracle": 1,
+    "native-components-pq-release": 1,
+    "native-components-pq-release-rotation": 1,
+    "native-components-pq-tuf": 1,
+    "native-components-research": 1,
+    "native-components-root-v3": 1,
+    "native-components-state-root": 1,
+    "native-continuity": 1,
+    "native-continuity-capacity": 1,
+    "native-execution-application": 1,
+    "native-execution-state": 1,
+    "native-executor": 1,
+    "native-genesis-corruption": 1,
+    "native-genesis-crash": 1,
+    "native-genesis-namespace": 1,
+    "native-genesis-prefix": 1,
+    "native-genesis-semantic": 1,
+    "native-host": 1,
+    "native-host-resource": 1,
+    "native-mempool-typed": 1,
+    "native-node-authenticated-ingress-compare": 1,
+    "native-node-authenticated-ingress-default": 1,
+    "native-node-authenticated-ingress-native": 1,
+    "native-node-authenticated-ingress-original": 1,
+    "native-node-commitment": 1,
+    "native-node-delta": 1,
+    "native-node-pool-boundaries": 1,
+    "native-node-pool-capacity": 1,
+    "native-node-pool-cross": 1,
+    "native-node-pool-node": 1,
+    "native-node-pool-smoke": 1,
+    "native-node-settings": 1,
+    "native-paid-cpu": 1,
+    "native-peer-lease-store": 1,
+    "native-platform": 1,
+    "native-prefix-0": 1,
+    "native-prefix-1": 1,
+    "native-prefix-2": 1,
+    "native-prefix-3": 1,
+    "native-prefix-scoped": 1,
+    "native-prepare-physical": 1,
+    "native-prepare-semantic": 1,
+    "native-response": 1,
+    "native-rs46-original": 1,
+    "native-thread-cpu": 1,
+    "native-transport": 1,
+    "native-typed-store": 1,
+    "native-typed-store-bounds": 1,
+    "native-typed-store-cold": 1,
+    "native-typed-store-produce": 1,
+    "native-work-owner": 1
+  },
+  "base_commit": "8ae74a6ba03376abc89160db74d7d7eddefe2e21",
+  "call_sites": [
+    {
+      "exact_body": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      },
+      "helper": "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
+      "job": "native-node-pool-smoke",
+      "name": "Bootstrap and self-reproduce the native HIA compiler",
+      "step_index": 3
+    },
+    {
+      "exact_body": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      },
+      "helper": "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
+      "job": "native-node-pool-boundaries",
+      "name": "Bootstrap and self-reproduce the native HIA compiler",
+      "step_index": 3
+    },
+    {
+      "exact_body": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      },
+      "helper": "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
+      "job": "native-node-pool-capacity",
+      "name": "Bootstrap and self-reproduce the native HIA compiler",
+      "step_index": 3
+    },
+    {
+      "exact_body": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      },
+      "helper": "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
+      "job": "native-node-pool-node",
+      "name": "Bootstrap and self-reproduce the native HIA compiler",
+      "step_index": 3
+    },
+    {
+      "exact_body": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      },
+      "helper": "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
+      "job": "native-node-pool-cross",
+      "name": "Bootstrap and self-reproduce the native HIA compiler",
+      "step_index": 3
+    },
+    {
+      "exact_body": {
+        "bytes": 636,
+        "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+      },
+      "helper": "scripts/ci/install_original_linux_rust_1_95.sh",
+      "job": "native-node-pool-original-m05",
+      "name": "Install the explicitly selected original Rust compiler",
+      "step_index": 8
+    },
+    {
+      "exact_body": {
+        "bytes": 636,
+        "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+      },
+      "helper": "scripts/ci/install_original_linux_rust_1_95.sh",
+      "job": "native-node-pool-original-node",
+      "name": "Install the explicitly selected original Rust compiler",
+      "step_index": 4
+    },
+    {
+      "exact_body": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      },
+      "helper": "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
+      "job": "native-node-commitment",
+      "name": "Bootstrap and self-reproduce the native HIA compiler",
+      "step_index": 3
+    },
+    {
+      "exact_body": {
+        "bytes": 636,
+        "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+      },
+      "helper": "scripts/ci/install_original_linux_rust_1_95.sh",
+      "job": "native-node-commitment",
+      "name": "Install the explicitly selected original Rust compiler",
+      "step_index": 6
+    },
+    {
+      "exact_body": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      },
+      "helper": "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
+      "job": "native-peer-lease-store",
+      "name": "Bootstrap and self-reproduce the native HIA compiler",
+      "step_index": 3
+    },
+    {
+      "exact_body": {
+        "bytes": 636,
+        "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+      },
+      "helper": "scripts/ci/install_original_linux_rust_1_95.sh",
+      "job": "native-peer-lease-store",
+      "name": "Install the explicitly selected original Rust compiler",
+      "step_index": 4
+    }
+  ],
+  "current_bootstrap_admissions": 84,
+  "exact_expansion_equals_entire_original_yaml": true,
+  "helper_semantics": "PASS",
+  "old_generic_source_function": {
+    "bytes": 59496,
+    "sha256": "e71db8a06e54e06e9be4274ba78088623dfd4373a05f37fa9f26b942ebbf9b88"
+  },
+  "old_generic_source_omissions": {
+    "scripts/ci/bootstrap_native_hia_pool_compiler.sh": {
+      "captured": false,
+      "expected": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      }
+    },
+    "scripts/ci/install_original_linux_rust_1_95.sh": {
+      "captured": false,
+      "expected": {
+        "bytes": 636,
+        "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+      }
+    }
+  },
+  "original_bootstrap_admissions": 84,
+  "per_job_admissions_identical": true,
+  "preserved_review_driver_error": "review-driver-v1-failure.json; initial driver assumed ubuntu-latest, corrected to observed ubuntu-24.04 plus explicit bash/chain defaults. No implementation source changed.",
+  "qualification_scope": "Source/byte/actual source-function review only; no new native or hosted workflow qualification.",
+  "reviewed_candidate_test": {
+    "bytes": 76267,
+    "sha256": "25f19887a0fb5e67ea09710c29c41d0a374a8efbbfd6660c6c8a7924c440d505"
+  },
+  "schema": "trnm.hia-ci-extraction-independent-review.v1",
+  "shell_reasoning": [
+    "All eleven replacements are sole top-level source commands in the original Ubuntu bash steps; no conditional or subshell changes errexit behavior.",
+    "Both helpers begin with the identical set -euo pipefail body; bootstrap command failures and invalid receipts exit the step.",
+    "The compiler admission still appends the two exact values to GITHUB_ENV only after PASS, pinned SHA and nonempty path checks.",
+    "The Rust installer still writes GITHUB_PATH and GITHUB_ENV and exports PATH/RUSTUP_TOOLCHAIN in the same shell before verifying executable selection and versions.",
+    "Full YAML equality after exact body expansion preserves step order, conditions, job graph, working directories, timeouts, profiles and artifact policies."
+  ],
+  "status": "REQUIRES_SOURCE_BINDING_REPAIR",
+  "workflow_after": {
+    "bytes": 480444,
+    "sha256": "dde265cbf87f3a785fff0e5a1f22bf65fd19b8a432c01c133f238f4523d42e2b"
+  },
+  "workflow_before": {
+    "bytes": 489375,
+    "sha256": "9a7ef85c3d39aa7d271d936b04a9298a2526bc53219388d8fe573d1aff6ddfba"
+  }
+}

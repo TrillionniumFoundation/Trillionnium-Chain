@@ -1,0 +1,174 @@
+{
+  "actual_current_root": "/home/qq/work/trnm-hia-c010-v17-current-447-01",
+  "actual_original_root": "/home/qq/work/trnm-hia-c010-v17-original-8ea-01",
+  "borrowed_original_object_store": "/home/qq/work/trnm-hia-c010-v16-integrated-exec-03/.git/objects",
+  "current_after_overlay_status": [
+    " M config/hia-migration-additions-v2.json",
+    " M hia/components.json",
+    "?? .github/workflows/generation-witness-constructor-v17.yml",
+    "?? hia/platform/generation_witness_constructor_v17/README.md",
+    "?? hia/platform/generation_witness_constructor_v17/admission.hepta",
+    "?? hia/platform/generation_witness_constructor_v17/api.h",
+    "?? hia/platform/generation_witness_constructor_v17/authoring/admission.dsl.py",
+    "?? hia/platform/generation_witness_constructor_v17/authoring/generate_admission.py",
+    "?? hia/platform/generation_witness_constructor_v17/authoring/generate_carrier.py",
+    "?? hia/platform/generation_witness_constructor_v17/binding.py",
+    "?? hia/platform/generation_witness_constructor_v17/build.py",
+    "?? hia/platform/generation_witness_constructor_v17/carrier_emitter.hepta",
+    "?? hia/platform/generation_witness_constructor_v17/carrier_linux_x64.S",
+    "?? hia/platform/generation_witness_constructor_v17/component-fragment.json",
+    "?? hia/platform/generation_witness_constructor_v17/emit_host.py",
+    "?? hia/platform/generation_witness_constructor_v17/exports.json",
+    "?? hia/platform/generation_witness_constructor_v17/exports.map",
+    "?? hia/platform/generation_witness_constructor_v17/foundation-fragment.json",
+    "?? hia/platform/generation_witness_constructor_v17/frozen-inputs.json",
+    "?? hia/platform/generation_witness_constructor_v17/link_readback.py",
+    "?? hia/platform/generation_witness_constructor_v17/observation.py",
+    "?? hia/platform/generation_witness_constructor_v17/qualify.py",
+    "?? hia/tests/rust_generation_witness_constructor_v17_reference.rs",
+    "?? hia/tests/test_settlement_generation_witness_constructor_v17.py",
+    "?? hia/tools/generation_original_reference.py",
+    "?? scripts/ci/run_generation_witness_constructor_v17.py"
+  ],
+  "current_git": [
+    "44741f8fbd3315f1a2abdc567d715149cbdac898",
+    "a09c067f232d65725f62540f9a27dfdb67ad3504",
+    "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+  ],
+  "current_overlay_commit_claimed": false,
+  "current_overlay_files": {
+    ".github/workflows/generation-witness-constructor-v17.yml": {
+      "bytes": 6346,
+      "mode": 420,
+      "sha256": "92e67713181ac6caea9f6e64a16f654eb16ac1aac368f4dc5065230f87955bb3"
+    },
+    "hia/platform/generation_witness_constructor_v17/README.md": {
+      "bytes": 8678,
+      "mode": 420,
+      "sha256": "f60fad307521e6042e266015df9ebcec8b082caf91dd30a75d4a2cc0197e68d1"
+    },
+    "hia/platform/generation_witness_constructor_v17/admission.hepta": {
+      "bytes": 10224,
+      "mode": 420,
+      "sha256": "498715123822de98f92772c0d3a2b6b63c2aae050255f9bd1499c4e9f8c62502"
+    },
+    "hia/platform/generation_witness_constructor_v17/api.h": {
+      "bytes": 3227,
+      "mode": 420,
+      "sha256": "c8ba6f83488d730fbd6594b09da685b7fc99260ab8bcbacc787837736a465de2"
+    },
+    "hia/platform/generation_witness_constructor_v17/authoring/admission.dsl.py": {
+      "bytes": 1501,
+      "mode": 420,
+      "sha256": "c6ab2100114b1f6e4748e5d3c238911e5d827a3ef200f2884853123577f2a927"
+    },
+    "hia/platform/generation_witness_constructor_v17/authoring/generate_admission.py": {
+      "bytes": 1693,
+      "mode": 420,
+      "sha256": "92451aebc7175c63b28c8b37c7b54ab2cbe9b2922da3e7f911fa0e2159c6c509"
+    },
+    "hia/platform/generation_witness_constructor_v17/authoring/generate_carrier.py": {
+      "bytes": 4227,
+      "mode": 420,
+      "sha256": "47d270fc0bfa68d7917afeb3c333b4670dc79bcd6859197dd6a3d21707013a17"
+    },
+    "hia/platform/generation_witness_constructor_v17/binding.py": {
+      "bytes": 3589,
+      "mode": 420,
+      "sha256": "c27173bec2f907e5b0c45713f7b4715bb0e98c2f50092aff6e565d398a5041dd"
+    },
+    "hia/platform/generation_witness_constructor_v17/build.py": {
+      "bytes": 15119,
+      "mode": 420,
+      "sha256": "c9473a9af84c528311c2e362b0cfe19bc73c3c38f54eab615db23dec3d485636"
+    },
+    "hia/platform/generation_witness_constructor_v17/carrier_emitter.hepta": {
+      "bytes": 86392,
+      "mode": 420,
+      "sha256": "60c3cae782d7923ff8789a7a1f02ffe29111b73c55ee857fabfb5899b4c151ed"
+    },
+    "hia/platform/generation_witness_constructor_v17/carrier_linux_x64.S": {
+      "bytes": 11245,
+      "mode": 420,
+      "sha256": "264e645a70241122672e8ddc9be16a66132fe3c562b2419114f122bd97b52237"
+    },
+    "hia/platform/generation_witness_constructor_v17/component-fragment.json": {
+      "bytes": 147,
+      "mode": 420,
+      "sha256": "6389fd575a56fd889e0e92dfda7034a2525ae1d3a1225e4c229cecdc771c7bdd"
+    },
+    "hia/platform/generation_witness_constructor_v17/emit_host.py": {
+      "bytes": 2979,
+      "mode": 420,
+      "sha256": "639faa267c9758e468e228643e2c0f5c825feb37c954c64c8e1a338e4478e465"
+    },
+    "hia/platform/generation_witness_constructor_v17/exports.json": {
+      "bytes": 2129,
+      "mode": 420,
+      "sha256": "16305e45a5e80326720699868765ca867ecb7e480d0c4b43cf815167b2a9fd10"
+    },
+    "hia/platform/generation_witness_constructor_v17/exports.map": {
+      "bytes": 1987,
+      "mode": 420,
+      "sha256": "93babb7ccea3f600be1c87ab26ec1f3c2e9fd735ea0871d8f898f83024ad0e00"
+    },
+    "hia/platform/generation_witness_constructor_v17/foundation-fragment.json": {
+      "bytes": 2725,
+      "mode": 420,
+      "sha256": "a5a6e447a972d258a285f77530801907aa6e0de7f3cba5216e71d9b5a7327e72"
+    },
+    "hia/platform/generation_witness_constructor_v17/frozen-inputs.json": {
+      "bytes": 13423,
+      "mode": 420,
+      "sha256": "0aef0823d4f41c7af978c6bc2cbbbce5acea13c106807b00f21289ae8b4b516c"
+    },
+    "hia/platform/generation_witness_constructor_v17/link_readback.py": {
+      "bytes": 4150,
+      "mode": 420,
+      "sha256": "197b297878de535041bf6bb0fc131d7b1309973e39fe1afc802a8a4331effef7"
+    },
+    "hia/platform/generation_witness_constructor_v17/observation.py": {
+      "bytes": 7496,
+      "mode": 420,
+      "sha256": "f95b86620015527541c8096aa8de1622e8906254684ab7b9c25cb8904f46ec1a"
+    },
+    "hia/platform/generation_witness_constructor_v17/qualify.py": {
+      "bytes": 16159,
+      "mode": 420,
+      "sha256": "ddd73d5e62c3fa4dbb97e3f55902401381c3efc2e0aceff0a0cd25f39c064df1"
+    },
+    "hia/tests/rust_generation_witness_constructor_v17_reference.rs": {
+      "bytes": 34548,
+      "mode": 420,
+      "sha256": "8a3abcb1acd0f0799362ef5f485ed8eb2051fc562448a6f1f8630e348c5cb327"
+    },
+    "hia/tests/test_settlement_generation_witness_constructor_v17.py": {
+      "bytes": 3088,
+      "mode": 420,
+      "sha256": "c050f0f4081eab52c0157bd863b7c2df5c840ce6e4928d824c4f82178d1ff609"
+    },
+    "hia/tools/generation_original_reference.py": {
+      "bytes": 7258,
+      "mode": 420,
+      "sha256": "9c6b8df50931cca080b391faa8b4277fe263a5955b6984b017b8bda27f1b3797"
+    },
+    "scripts/ci/run_generation_witness_constructor_v17.py": {
+      "bytes": 8448,
+      "mode": 420,
+      "sha256": "2226bfd732460b4944ccf9f5264412f8b806f6133361db2804cfdaa88fc0edd6"
+    }
+  },
+  "current_pre_overlay_clean": true,
+  "donor_unchanged": true,
+  "original_clean": true,
+  "original_git": [
+    "8ea9306294c7afead9f3e34ea0ead65d10cb2ea6",
+    "daeb69bfe85ef207755c62d0b7eb4ec7a2233633",
+    "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+  ],
+  "required_base_trees_verified": 5115,
+  "schema": "trnm.v17-source-pair-materialized.v1",
+  "status": "PASS",
+  "verified_delta_object_store": "/home/qq/work/trnm-hia-c010-v17-source-pair-01/objects",
+  "verified_delta_objects": 87
+}

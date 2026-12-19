@@ -1,0 +1,16 @@
+{
+  "head": "a54051628cfe372e09b0265bece4c71133e44546",
+  "native_execution_performed": false,
+  "observations": {
+    "original_worker_binding": {
+      "status": "REFUSED",
+      "error": "ValueError('Complete original Worker or its retained tests changed')",
+      "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<string>\", line 2, in <lambda>\n  File \"/workspace/scratch/f735ee76b68c/chain-v40-current-ci-recovery/hia/platform/worker_private_consumer_v3_qualification/contract.py\", line 209, in bind_original_worker\n    require(expected and actual == expected, \"Complete original Worker or its retained tests changed\")\n  File \"/workspace/scratch/f735ee76b68c/chain-v40-current-ci-recovery/hia/platform/worker_private_consumer_source_v2/contract.py\", line 81, in require\n    raise ValueError(message)\nValueError: Complete original Worker or its retained tests changed\n"
+    },
+    "original_donor_transform_on_current": {
+      "status": "REFUSED",
+      "error": "ValueError('Original Cargo lock changed')",
+      "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"<string>\", line 2, in <lambda>\n  File \"/workspace/scratch/f735ee76b68c/chain-v40-current-ci-recovery/hia/platform/worker_ingress_consumer_v9/transform.py\", line 87, in preview\n    original = previous.originals(root)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f735ee76b68c/chain-v40-current-ci-recovery/hia/platform/worker_ingress_consumer_v5/transform.py\", line 43, in originals\n    result = task_lock.originals(root)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f735ee76b68c/chain-v40-current-ci-recovery/hia/platform/worker_ingress_consumer_v4/transform.py\", line 34, in originals\n    result = flush.originals(root)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f735ee76b68c/chain-v40-current-ci-recovery/hia/platform/worker_ingress_consumer_v3/transform.py\", line 34, in originals\n    result = private._admit_originals(root)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f735ee76b68c/chain-v40-current-ci-recovery/hia/platform/worker_private_consumer_v3/transform.py\", line 105, in _admit_originals\n    require(identity(read(root, \"trillionnium/Cargo.lock\"))\n  File \"/workspace/scratch/f735ee76b68c/chain-v40-current-ci-recovery/hia/platform/worker_private_consumer_v3/transform.py\", line 78, in require\n    raise ValueError(message)\nValueError: Original Cargo lock changed\n"
+    }
+  }
+}

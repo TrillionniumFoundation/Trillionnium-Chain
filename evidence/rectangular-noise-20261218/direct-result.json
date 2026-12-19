@@ -1,0 +1,486 @@
+{
+  "schema": "abstract-rectangular-product-noise-enumeration-v1",
+  "method": "direct factor-pair enumeration; Gaussian elimination ranks; exact rational TV",
+  "source_sha256": "f4d46fca94b4cf9dbe7eecf1803339dc6637e4238864cf1f578ae46418d7c6a2",
+  "cases": [
+    {
+      "q": 2,
+      "m": 1,
+      "n": 1,
+      "r": 0,
+      "factor_pairs": 1,
+      "ambient_matrices": 2,
+      "observed_support": 1,
+      "support_by_rank": {
+        "0": 1
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          1
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 2,
+        "denominator": 1
+      },
+      "total_variation_direct": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "uniform_support_complement": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    },
+    {
+      "q": 2,
+      "m": 1,
+      "n": 1,
+      "r": 1,
+      "factor_pairs": 4,
+      "ambient_matrices": 2,
+      "observed_support": 2,
+      "support_by_rank": {
+        "0": 1,
+        "1": 1
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          3
+        ],
+        "1": [
+          1
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "total_variation_direct": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "uniform_support_complement": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "sharp_equality_condition": false,
+      "checks_passed": true
+    },
+    {
+      "q": 2,
+      "m": 2,
+      "n": 2,
+      "r": 1,
+      "factor_pairs": 16,
+      "ambient_matrices": 16,
+      "observed_support": 10,
+      "support_by_rank": {
+        "0": 1,
+        "1": 9
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          7
+        ],
+        "1": [
+          1
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "total_variation_direct": {
+        "numerator": 3,
+        "denominator": 8
+      },
+      "uniform_support_complement": {
+        "numerator": 3,
+        "denominator": 8
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    },
+    {
+      "q": 2,
+      "m": 2,
+      "n": 2,
+      "r": 2,
+      "factor_pairs": 256,
+      "ambient_matrices": 16,
+      "observed_support": 16,
+      "support_by_rank": {
+        "0": 1,
+        "1": 9,
+        "2": 6
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          58
+        ],
+        "1": [
+          18
+        ],
+        "2": [
+          6
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 3,
+        "denominator": 8
+      },
+      "total_variation_direct": {
+        "numerator": 15,
+        "denominator": 64
+      },
+      "uniform_support_complement": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "sharp_equality_condition": false,
+      "checks_passed": true
+    },
+    {
+      "q": 2,
+      "m": 3,
+      "n": 3,
+      "r": 1,
+      "factor_pairs": 64,
+      "ambient_matrices": 512,
+      "observed_support": 50,
+      "support_by_rank": {
+        "0": 1,
+        "1": 49
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          15
+        ],
+        "1": [
+          1
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 8,
+        "denominator": 1
+      },
+      "total_variation_direct": {
+        "numerator": 231,
+        "denominator": 256
+      },
+      "uniform_support_complement": {
+        "numerator": 231,
+        "denominator": 256
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    },
+    {
+      "q": 2,
+      "m": 3,
+      "n": 3,
+      "r": 2,
+      "factor_pairs": 4096,
+      "ambient_matrices": 512,
+      "observed_support": 344,
+      "support_by_rank": {
+        "0": 1,
+        "1": 49,
+        "2": 294
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          274
+        ],
+        "1": [
+          42
+        ],
+        "2": [
+          6
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "total_variation_direct": {
+        "numerator": 483,
+        "denominator": 1024
+      },
+      "uniform_support_complement": {
+        "numerator": 21,
+        "denominator": 64
+      },
+      "sharp_equality_condition": false,
+      "checks_passed": true
+    },
+    {
+      "q": 2,
+      "m": 4,
+      "n": 4,
+      "r": 2,
+      "factor_pairs": 65536,
+      "ambient_matrices": 65536,
+      "observed_support": 7576,
+      "support_by_rank": {
+        "0": 1,
+        "1": 225,
+        "2": 7350
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          1186
+        ],
+        "1": [
+          90
+        ],
+        "2": [
+          6
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 6,
+        "denominator": 1
+      },
+      "total_variation_direct": {
+        "numerator": 7245,
+        "denominator": 8192
+      },
+      "uniform_support_complement": {
+        "numerator": 7245,
+        "denominator": 8192
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    },
+    {
+      "q": 2,
+      "m": 2,
+      "n": 3,
+      "r": 1,
+      "factor_pairs": 32,
+      "ambient_matrices": 64,
+      "observed_support": 22,
+      "support_by_rank": {
+        "0": 1,
+        "1": 21
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          11
+        ],
+        "1": [
+          1
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 2,
+        "denominator": 1
+      },
+      "total_variation_direct": {
+        "numerator": 21,
+        "denominator": 32
+      },
+      "uniform_support_complement": {
+        "numerator": 21,
+        "denominator": 32
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    },
+    {
+      "q": 2,
+      "m": 3,
+      "n": 4,
+      "r": 2,
+      "factor_pairs": 16384,
+      "ambient_matrices": 4096,
+      "observed_support": 1576,
+      "support_by_rank": {
+        "0": 1,
+        "1": 105,
+        "2": 1470
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          634
+        ],
+        "1": [
+          66
+        ],
+        "2": [
+          6
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 3,
+        "denominator": 2
+      },
+      "total_variation_direct": {
+        "numerator": 315,
+        "denominator": 512
+      },
+      "uniform_support_complement": {
+        "numerator": 315,
+        "denominator": 512
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    },
+    {
+      "q": 3,
+      "m": 2,
+      "n": 2,
+      "r": 1,
+      "factor_pairs": 81,
+      "ambient_matrices": 81,
+      "observed_support": 33,
+      "support_by_rank": {
+        "0": 1,
+        "1": 32
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          17
+        ],
+        "1": [
+          2
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 2,
+        "denominator": 1
+      },
+      "total_variation_direct": {
+        "numerator": 16,
+        "denominator": 27
+      },
+      "uniform_support_complement": {
+        "numerator": 16,
+        "denominator": 27
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    },
+    {
+      "q": 3,
+      "m": 3,
+      "n": 3,
+      "r": 1,
+      "factor_pairs": 729,
+      "ambient_matrices": 19683,
+      "observed_support": 339,
+      "support_by_rank": {
+        "0": 1,
+        "1": 338
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          53
+        ],
+        "1": [
+          2
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 54,
+        "denominator": 1
+      },
+      "total_variation_direct": {
+        "numerator": 6448,
+        "denominator": 6561
+      },
+      "uniform_support_complement": {
+        "numerator": 6448,
+        "denominator": 6561
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    },
+    {
+      "q": 3,
+      "m": 3,
+      "n": 3,
+      "r": 2,
+      "factor_pairs": 531441,
+      "ambient_matrices": 19683,
+      "observed_support": 8451,
+      "support_by_rank": {
+        "0": 1,
+        "1": 338,
+        "2": 8112
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          4161
+        ],
+        "1": [
+          408
+        ],
+        "2": [
+          48
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 16,
+        "denominator": 9
+      },
+      "total_variation_direct": {
+        "numerator": 416,
+        "denominator": 729
+      },
+      "uniform_support_complement": {
+        "numerator": 416,
+        "denominator": 729
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    },
+    {
+      "q": 5,
+      "m": 2,
+      "n": 2,
+      "r": 1,
+      "factor_pairs": 625,
+      "ambient_matrices": 625,
+      "observed_support": 145,
+      "support_by_rank": {
+        "0": 1,
+        "1": 144
+      },
+      "factor_counts_by_rank": {
+        "0": [
+          49
+        ],
+        "1": [
+          4
+        ]
+      },
+      "min_density_ratio": {
+        "numerator": 4,
+        "denominator": 1
+      },
+      "total_variation_direct": {
+        "numerator": 96,
+        "denominator": 125
+      },
+      "uniform_support_complement": {
+        "numerator": 96,
+        "denominator": 125
+      },
+      "sharp_equality_condition": true,
+      "checks_passed": true
+    }
+  ],
+  "case_count": 13,
+  "total_factor_pairs": 619265,
+  "wall_seconds": 23.39505026200004,
+  "protocol_inputs_generated": false,
+  "protocol_execution": false,
+  "adversarial_work_cost_bound": false,
+  "quantum_security_claim": false,
+  "scope": "independent uniform factors over the stated small prime fields only"
+}

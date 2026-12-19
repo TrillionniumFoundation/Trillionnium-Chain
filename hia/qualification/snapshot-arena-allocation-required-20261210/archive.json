@@ -1,0 +1,81 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "bytes": 21954804,
+  "elapsed_seconds": 30.376024946104735,
+  "encoding": "tar internal hardlinks for byte-identical regular files; xz -T2 -6",
+  "excluded": [
+    {
+      "path": "snapshot-arena-v9-full-ten-v1/hia-state-import-snapshot/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-full-ten-v1/hia-state-import-snapshot/negative-stream-gate-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-full-ten-v1/hia-state-import-snapshot/negative-arena-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-full-ten-v1/hia-state-import-snapshot/negative-arena-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-full-ten-v1/hia-state-import-snapshot/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-full-ten-v1/hia-state-import-snapshot/negative-held-wal-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-full-ten-v1/hia-state-import-snapshot/negative-allocation-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-full-ten-v1/hia-state-import-snapshot/negative-allocation-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-final-cli/hia-state-import-snapshot/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-final-cli/hia-state-import-snapshot/negative-stream-gate-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-final-cli/hia-state-import-snapshot/negative-arena-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-final-cli/hia-state-import-snapshot/negative-arena-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-final-cli/hia-state-import-snapshot/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-final-cli/hia-state-import-snapshot/negative-held-wal-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-final-cli/hia-state-import-snapshot/negative-allocation-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-arena-v9-final-cli/hia-state-import-snapshot/negative-allocation-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    }
+  ],
+  "hardlink_members": 23882,
+  "members": 25819,
+  "readback_method": "Forward-only: every distinct stored payload decoded and hashed, every internal link checked against its earlier verified payload and the independent original-file hash for that logical member.",
+  "regular_bytes": 5189209806,
+  "sha256": "3224c06e25c8106c28d536dfa76c00da9d67ebbdfadaf478380580563aa730f8",
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "unique_regular_payloads": 1927,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

@@ -1,0 +1,19 @@
+{
+  "changed_paths": [
+    "hia/platform/pq_release_rotation/contract.py",
+    "hia/platform/pq_release_rotation/source-pins.json"
+  ],
+  "crypto_doctests": 2,
+  "crypto_report": {
+    "bytes": 186805,
+    "sha256": "9387e8d42b0228d0389dd1174ff4b2e9781486e209d9bee6dddcce61c9cc893c"
+  },
+  "crypto_seconds": 78.0513170119957,
+  "crypto_strict_current_source_readback": "PASS",
+  "crypto_tests": 343,
+  "old_chain_head_unchanged": "9c310a57a83ded743daa58be57de1aa1f1e11dc1",
+  "own_v1_preserved": true,
+  "owned_paths": 28,
+  "rotation_head": "a52e61554eb19a0b28df0bf1db9d40d2c12e6c2c",
+  "status": "PASS"
+}

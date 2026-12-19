@@ -1,0 +1,64 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 7908296,
+    "sha256": "15117105ce42227a7cfe2aaea3f240ba77f6dd956f3f9482bc5a8a7e26fcb341"
+  },
+  "bytes": 7908296,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/ingress-serializer-evidence-package-v1/ingress-serializer-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 10.02651793928817,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 255,
+  "maximum_part_bytes": 67108864,
+  "members": 670,
+  "members_manifest": {
+    "bytes": 14796,
+    "path": "ingress-serializer-complete-evidence.members.json.xz",
+    "sha256": "042f767add07994ccca399afc7e266bb6612a306923f9eb1b993ec7750c0f15f"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 739165717,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "15117105ce42227a7cfe2aaea3f240ba77f6dd956f3f9482bc5a8a7e26fcb341",
+  "source_roots": [
+    "ingress-serializer-authoring-v1",
+    "ingress-serializer-handoff-v1",
+    "ingress-serializer-isolation-v2.json",
+    "ingress-serializer-object-v1",
+    "ingress-serializer-smoke-v1",
+    "ingress-serializer-tests-v1",
+    "ingress-serializer-tests-v2"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 7908296,
+      "path": "ingress-serializer-complete-evidence.tar.xz.part-00",
+      "sha256": "15117105ce42227a7cfe2aaea3f240ba77f6dd956f3f9482bc5a8a7e26fcb341"
+    }
+  ],
+  "unique_regular_payloads": 269,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

@@ -1,0 +1,42 @@
+{
+  "archives": [
+    {
+      "archive": {
+        "bytes": 1075889472,
+        "sha256": "1ec84199d33db26edc75634a7e41054a3bcdb9ec567b4642624b65d49ccb963f"
+      },
+      "host": "ai395",
+      "id": "prior",
+      "logical_members": 63344,
+      "path": "/home/qq/trnm-hia-continuation-81b89/ci-reference-prior-evidence-v1/raw-evidence.tar.xz",
+      "payload_in_git_selected_package": false,
+      "public_download_or_sha_alone_proves_retrieval_claimed": false,
+      "retrieval_requires_connected_operator_host": true
+    },
+    {
+      "archive": {
+        "bytes": 103002416,
+        "sha256": "e2a9a3f64a70a3852d81593eb3ebf062caae435a5bc6999279fd3518058299f1"
+      },
+      "host": "ai395",
+      "id": "final",
+      "logical_members": 14142,
+      "path": "/home/qq/trnm-hia-continuation-81b89/ci-reference-final-evidence-v1/raw-evidence.tar.xz",
+      "payload_in_git_selected_package": false,
+      "public_download_or_sha_alone_proves_retrieval_claimed": false,
+      "retrieval_requires_connected_operator_host": true
+    }
+  ],
+  "complete_qualification_tree_rehydration_claimed": false,
+  "new_selected_packaging_members": [
+    "ci-reference-observations-v1/archive-scope.json",
+    "ci-reference-observations-v1/parent-server-readback.json",
+    "ci-reference-observations-v1/preflight.stderr.raw",
+    "ci-reference-observations-v1/preflight.stdout.raw",
+    "ci-reference-observations-v1/sources-before.json",
+    "packaging/ci-reference-observations-package-v1.py"
+  ],
+  "omitted_compiled_payloads_identically_bound": 734,
+  "selected_original_members_identical_to_complete_archive_members": 76740,
+  "standalone_production_reader_replay_claimed": false
+}

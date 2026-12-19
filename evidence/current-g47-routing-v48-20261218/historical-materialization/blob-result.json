@@ -1,0 +1,22 @@
+{
+  "paths": 94,
+  "missing_unique_blobs": 6,
+  "command": [
+    "git",
+    "-c",
+    "http.sslCAInfo=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem",
+    "fetch",
+    "--filter=blob:none",
+    "--no-tags",
+    "--no-write-fetch-head",
+    "origin",
+    "22438d19c4e556abb84bcf675efc40909717d6da",
+    "3c41e1c96389606f4cfe6b9c072d3c0528405669",
+    "a28ce8db01de0471b643bf172993e4588bbf5fe7",
+    "ae7fe5cff9122db3a81586ab885005c6021ab664",
+    "afc4ecfb5e608c6b5a9b0f6477d6c81d352fadc5",
+    "e0b3ab778b478ac3bdba2b717f3ebafb1ca3e0e8"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 5.138
+}

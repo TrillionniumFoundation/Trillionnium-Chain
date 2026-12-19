@@ -1,0 +1,453 @@
+{
+  "schema": "trnm.git-bundle-private-ref-transport.v1",
+  "status": "IMPORTED_AND_VERIFIED",
+  "source_host": "ai395",
+  "source_path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+  "source_version": "66306:107284718:672957:1797329684318570543:1797329684318570543",
+  "destination_host": "main",
+  "destination_path": "/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-v7-90d7679ef03b.bundle",
+  "initial_destination_version": "16777233:708549086:0:1797329777890531968:1797329777890531968",
+  "bundle": {
+    "bytes": 672957,
+    "sha256": "ea69222007c5691b96816de05a3b78ac3969ad22c81f889e31fe306c84cdea77"
+  },
+  "upload_id": "trnm-hia-8163ac-sqlite-v7-d-main-01",
+  "chunk_count": 11,
+  "chunks": [
+    {
+      "offset": 0,
+      "read_receipt_metadata": {
+        "chunk_sha256": "5c21a48eb7d8585e2bd70b735423f137a4f3602aa13e27cecaba20fb577e159a",
+        "eof": false,
+        "next_offset": 65536,
+        "offset": 0,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":65536,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 65536,
+      "read_receipt_metadata": {
+        "chunk_sha256": "01f4d386f7663cbe5809c18ef249c99557b9d0abd2c58aec56143275c2b07140",
+        "eof": false,
+        "next_offset": 131072,
+        "offset": 65536,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":131072,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 131072,
+      "read_receipt_metadata": {
+        "chunk_sha256": "09e6c436dd0f47ac45485b86ce662a440de8fcebf0a875a2baac605613b2c25f",
+        "eof": false,
+        "next_offset": 196608,
+        "offset": 131072,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":196608,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 196608,
+      "read_receipt_metadata": {
+        "chunk_sha256": "7d960be01c153d14606c20747553971c51b655c518c13a348de2e94c74dc19fe",
+        "eof": false,
+        "next_offset": 262144,
+        "offset": 196608,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":262144,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 262144,
+      "read_receipt_metadata": {
+        "chunk_sha256": "5be04f4edaa615a5586aebb935c84e93d03dd3b337348579eb95ded0ca44e30d",
+        "eof": false,
+        "next_offset": 327680,
+        "offset": 262144,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":327680,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 327680,
+      "read_receipt_metadata": {
+        "chunk_sha256": "85ef06bb0fbc9bba443c0727a3494f9c84bb30951b18371b0472c18f5c5c93ec",
+        "eof": false,
+        "next_offset": 393216,
+        "offset": 327680,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":393216,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 393216,
+      "read_receipt_metadata": {
+        "chunk_sha256": "672f4609b4a604569cd83197cc1b00fb4a9401c2857db5a5ddafb80a3c1030f4",
+        "eof": false,
+        "next_offset": 458752,
+        "offset": 393216,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":458752,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 458752,
+      "read_receipt_metadata": {
+        "chunk_sha256": "b41c7bf5cfa3b843309c12f0266fe0b5b835bcd279359e08130535309f9cbc62",
+        "eof": false,
+        "next_offset": 524288,
+        "offset": 458752,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":524288,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 524288,
+      "read_receipt_metadata": {
+        "chunk_sha256": "432647cd839455f997a48081392d7e967dec8e67aae8d479ef6372d9294252cf",
+        "eof": false,
+        "next_offset": 589824,
+        "offset": 524288,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":589824,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 589824,
+      "read_receipt_metadata": {
+        "chunk_sha256": "13936219b30b721846bae773db6634cce4aeae63de8dfeec3548ea81f7cb129a",
+        "eof": false,
+        "next_offset": 655360,
+        "offset": 589824,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":655360,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "offset": 655360,
+      "read_receipt_metadata": {
+        "chunk_sha256": "1e1f9fb4df1873df32065abf0811f45225755e900614b3d08a4680e460ea75ab",
+        "eof": true,
+        "next_offset": 672957,
+        "offset": 655360,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-v7-90d7679ef03b09b810e04f5b1e547e1fe48c65ce.bundle",
+        "size": 672957,
+        "version": "66306:107284718:672957:1797329684318570543:1797329684318570543"
+      },
+      "upload_tool_receipt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"next_offset\":672957,\"upload_id\":\"trnm-hia-8163ac-sqlite-v7-d-main-01\",\"visible\":false}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "commit_tool_receipt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"committed\":true,\"mode\":384,\"reused\":false,\"sha256\":\"ea69222007c5691b96816de05a3b78ac3969ad22c81f889e31fe306c84cdea77\",\"size\":672957,\"version\":\"16777233:708552503:672957:1797330100850753737:1797330123521720363\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "destination_readback_tool_receipt": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":0,\"link_count\":1,\"metadata_platform\":\"darwin\",\"mode\":384,\"uid\":501,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-v7-90d7679ef03b.bundle\",\"sha256\":\"ea69222007c5691b96816de05a3b78ac3969ad22c81f889e31fe306c84cdea77\",\"size\":672957,\"version\":\"16777233:708552503:672957:1797330100850753737:1797330123521720363\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "git_checks": {
+    "list_heads": {
+      "start": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"bundle\",\n      \"list-heads\",\n      \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-v7-90d7679ef03b.bundle\"\n    ],\n    \"created_unix_ms\": 1797330174492,\n    \"cwd\": \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/checkout\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/git\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a2793a021c-10ced-1d11c\",\n    \"idempotency_key\": \"chain-hia-8163ac-sqlite-v7-d-bundle-heads-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2793a021c-10ced-1d11c\",\n    \"request_digest\": \"972eea97af98f6d492528169bd0fdd300896702def4aec52215657045a759012\",\n    \"request_fingerprint\": 10893902485862807252,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2793a021c-10ced-1d11c\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 4817,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2793a021c-10ced-1d11c\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      "status": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797330174765,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2793a021c-10ced-1d11c\",\n  \"launch_nonce\": \"03b6193034df1cd0ee60a3e143daa159\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 46,\n      \"stored\": 46\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      "logs": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2793a021c-10ced-1d11c\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"3930643736373965663033623039623831306530346635623165353437653166653438633635636520484541440a\",\n    \"eof\": true,\n    \"next_offset\": 46,\n    \"offset\": 0,\n    \"size\": 46,\n    \"text\": \"90d7679ef03b09b810e04f5b1e547e1fe48c65ce HEAD\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    "verify": {
+      "start": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"bundle\",\n      \"verify\",\n      \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-v7-90d7679ef03b.bundle\"\n    ],\n    \"created_unix_ms\": 1797330170327,\n    \"cwd\": \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/checkout\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/git\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a27939f1d7-10ced-1d11a\",\n    \"idempotency_key\": \"chain-hia-8163ac-sqlite-v7-d-bundle-verify-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a27939f1d7-10ced-1d11a\",\n    \"request_digest\": \"c4b63ff414efcfeed93e87ebdde079120e07f670dbda28fc8de5f437a41428de\",\n    \"request_fingerprint\": 14174587194751045614,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a27939f1d7-10ced-1d11a\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 4746,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a27939f1d7-10ced-1d11a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      "status": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797330170564,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a27939f1d7-10ced-1d11a\",\n  \"launch_nonce\": \"f5cef5c073909e249c6f5a73e7754e0d\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 74,\n      \"stored\": 74\n    },\n    \"stdout\": {\n      \"seen\": 190,\n      \"stored\": 190\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      "logs": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a27939f1d7-10ced-1d11a\",\n  \"stderr\": {\n    \"bytes_hex\": \"2f707269766174652f746d702f74726e6d2d6869612d3831363361632e566a336263512f73716c6974652d76372d3930643736373965663033622e62756e646c65206973206f6b61790a\",\n    \"eof\": true,\n    \"next_offset\": 74,\n    \"offset\": 0,\n    \"size\": 74,\n    \"text\": \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-v7-90d7679ef03b.bundle is okay\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"5468652062756e646c6520636f6e7461696e732074686973207265663a0a3930643736373965663033623039623831306530346635623165353437653166653438633635636520484541440a5468652062756e646c652072657175697265732074686973207265663a0a37323139353063393034626538323236353563353937323933666364633335356136653063373563200a5468652062756e646c6520757365732074686973206861736820616c676f726974686d3a20736861310a\",\n    \"eof\": true,\n    \"next_offset\": 190,\n    \"offset\": 0,\n    \"size\": 190,\n    \"text\": \"The bundle contains this ref:\\n90d7679ef03b09b810e04f5b1e547e1fe48c65ce HEAD\\nThe bundle requires this ref:\\n721950c904be822655c597293fcdc355a6e0c75c \\nThe bundle uses this hash algorithm: sha1\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    "fetch": {
+      "start": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"fetch\",\n      \"--no-tags\",\n      \"--no-write-fetch-head\",\n      \"--no-auto-maintenance\",\n      \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-v7-90d7679ef03b.bundle\",\n      \"HEAD:refs/trnm-transport/D\"\n    ],\n    \"created_unix_ms\": 1797330222302,\n    \"cwd\": \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/checkout\",\n    \"env_keys\": [\n      \"GIT_TERMINAL_PROMPT\"\n    ],\n    \"executable\": \"/usr/bin/git\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a2793abcde-10ced-1d125\",\n    \"idempotency_key\": \"chain-hia-8163ac-sqlite-v7-d-local-import-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2793abcde-10ced-1d125\",\n    \"request_digest\": \"5a6e0b0d3ac4c90c37714e055e8eed713c16d633ced35bdcf56f8e014d2517cf\",\n    \"request_fingerprint\": 6516157862300141836,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2793abcde-10ced-1d125\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 6114,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2793abcde-10ced-1d125\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797330222624,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2793abcde-10ced-1d125\",\n  \"launch_nonce\": \"5b115d829cb314090b32ee7a537b4914\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 128,\n      \"stored\": 128\n    },\n    \"stdout\": {\n      \"seen\": 0,\n      \"stored\": 0\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      "logs": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2793abcde-10ced-1d125\",\n  \"stderr\": {\n    \"bytes_hex\": \"46726f6d202f707269766174652f746d702f74726e6d2d6869612d3831363361632e566a336263512f73716c6974652d76372d3930643736373965663033622e62756e646c650a202a205b6e6577207265665d20202020202020202048454144202020202020202d3e20726566732f74726e6d2d7472616e73706f72742f440a\",\n    \"eof\": true,\n    \"next_offset\": 128,\n    \"offset\": 0,\n    \"size\": 128,\n    \"text\": \"From /private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-v7-90d7679ef03b.bundle\\n * [new ref]         HEAD       -> refs/trnm-transport/D\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    },
+    "identities": {
+      "start": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"show\",\n      \"--no-patch\",\n      \"--format=%H%n%T%n%P\",\n      \"refs/trnm-transport/D\"\n    ],\n    \"created_unix_ms\": 1797330263690,\n    \"cwd\": \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/checkout\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/git\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a2793b5e8a-10ced-1d130\",\n    \"idempotency_key\": \"chain-hia-8163ac-sqlite-v7-d-imported-identities-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a2793b5e8a-10ced-1d130\",\n    \"request_digest\": \"544b7c15930f1fa6796aff48c2b392caa1def99d17f513bd7ccd794d7d05d2fd\",\n    \"request_fingerprint\": 6074084954542645158,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2793b5e8a-10ced-1d130\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 7009,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a2793b5e8a-10ced-1d130\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "status": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"at_unix_ms\": 1797330263930,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2793b5e8a-10ced-1d130\",\n  \"launch_nonce\": \"caa6d9c4e488db6d094ed5c7932ba136\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 123,\n      \"stored\": 123\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      "logs": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2793b5e8a-10ced-1d130\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"393064373637396566303362303962383130653034663562316535343765316665343863363563650a656330306139643130326135323262663435306131653364326237343666353763306539366132380a373231393530633930346265383232363535633539373239336663646333353561366530633735630a\",\n    \"eof\": true,\n    \"next_offset\": 123,\n    \"offset\": 0,\n    \"size\": 123,\n    \"text\": \"90d7679ef03b09b810e04f5b1e547e1fe48c65ce\\nec00a9d102a522bf450a1e3d2b746f57c0e96a28\\n721950c904be822655c597293fcdc355a6e0c75c\\n\"\n  }\n}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      }
+    }
+  },
+  "repository": "/private/tmp/trnm-hia-8163ac.Vj3bcQ/checkout",
+  "ref": "refs/trnm-transport/D",
+  "commit": "90d7679ef03b09b810e04f5b1e547e1fe48c65ce",
+  "tree": "ec00a9d102a522bf450a1e3d2b746f57c0e96a28",
+  "parents": [
+    "721950c904be822655c597293fcdc355a6e0c75c"
+  ],
+  "remote_push_performed": false,
+  "checkout_commands_run": false,
+  "source_qualification_claimed": false
+}

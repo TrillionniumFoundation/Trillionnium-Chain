@@ -1,0 +1,24 @@
+{
+  "schema": "root-cell-retention-conditional-proof-review-v1",
+  "document": "deliverables/Cell_Retention_Repair_Contract_20261219_ZH.md",
+  "document_sha256": "acfbbf2a17cc5c2382a0ca352ed75ec568583e88fd45b98d8cf4c90d9c0db6ce",
+  "document_bytes": 10973,
+  "reviewed_obligations": [
+    "distinct-index failure episode accounting; correlated domain losses weighted by newly unavailable indices",
+    "closed-window injection proof retains deadline equality at the first violation",
+    "finite-prefix service precondition avoids assuming perpetual recoverability",
+    "complete verified and reserviced responsibility; FIFO or bounded reordering; packetization included",
+    "zero initial backlog and no uncharged time-zero arrivals",
+    "rate-latency horizontal deviation D=L+b/R with rho<=R",
+    "integer-count sufficient condition b+rho*(L+b/R)<n-k+1",
+    "strict algebra with positive denominator and explicit zero/overload cases",
+    "shared resource quotas cannot be duplicated across codewords",
+    "finite-horizon closure and dependent-risk union bound"
+  ],
+  "status": "CONDITIONAL_DERIVATION_REVIEWED",
+  "new_general_queueing_theorem_claimed": false,
+  "physical_network_parameters_measured": false,
+  "new_repair_implementation": false,
+  "long_term_DA_blocker_closed": false,
+  "production_qualified": false
+}

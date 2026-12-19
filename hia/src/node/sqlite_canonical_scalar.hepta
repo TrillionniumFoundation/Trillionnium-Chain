@@ -1,0 +1,191 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_sqlite_scalar_json_v1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  len:usize = buffer.len(i)
+  max:usize = const() {"value":4096}
+  in_scope:bool = compare.le(len,max)
+  branch in_scope capacity(i,o,len) malformed()
+block capacity(ci:readbuf,co:mutbuf,cn:usize)
+  available:usize = buffer.len(co)
+  nine:usize = const() {"value":9}
+  fit:bool = compare.ge(available,nine)
+  branch fit limit(ci,co,cn) insufficient()
+block limit(li:readbuf,lo:mutbuf,ln:usize)
+  twenty:usize = const() {"value":20}
+  nonempty:usize = const() {"value":0}
+  small:bool = compare.le(ln,twenty)
+  positive:bool = compare.gt(ln,nonempty)
+  candidate:bool = bool.and(small,positive)
+  branch candidate literal(li,lo,ln) unsupported(lo)
+block literal(yi:readbuf,yo:mutbuf,yn:usize)
+  four:usize = const() {"value":4}
+  is_four:bool = compare.eq(yn,four)
+  branch is_four try_null(yi,yo,yn) literal_five(yi,yo,yn)
+block literal_five(zi:readbuf,zo:mutbuf,zn:usize)
+  five:usize = const() {"value":5}
+  is_five:bool = compare.eq(zn,five)
+  branch is_five try_false(zi,zo,zn) number(zi,zo,zn)
+block try_null(ni:readbuf,no:mutbuf,nn:usize)
+  n_at0:usize = const() {"value":0}
+  n_expected0:u8 = const() {"value":110}
+  n_got0:u8 = buffer.load(ni,n_at0)
+  n_same0:bool = compare.eq(n_got0,n_expected0)
+  n_at1:usize = const() {"value":1}
+  n_expected1:u8 = const() {"value":117}
+  n_got1:u8 = buffer.load(ni,n_at1)
+  n_same1:bool = compare.eq(n_got1,n_expected1)
+  n_acc1:bool = bool.and(n_same0,n_same1)
+  n_at2:usize = const() {"value":2}
+  n_expected2:u8 = const() {"value":108}
+  n_got2:u8 = buffer.load(ni,n_at2)
+  n_same2:bool = compare.eq(n_got2,n_expected2)
+  n_acc2:bool = bool.and(n_acc1,n_same2)
+  n_at3:usize = const() {"value":3}
+  n_expected3:u8 = const() {"value":108}
+  n_got3:u8 = buffer.load(ni,n_at3)
+  n_same3:bool = compare.eq(n_got3,n_expected3)
+  n_acc3:bool = bool.and(n_acc2,n_same3)
+  n_literal:u8 = const() {"value":1}
+  n_none:u64 = const() {"value":0}
+  branch n_acc3 emit(no,n_literal,n_none) try_true(ni,no,nn)
+block try_true(ti:readbuf,to:mutbuf,tn:usize)
+  t_at0:usize = const() {"value":0}
+  t_expected0:u8 = const() {"value":116}
+  t_got0:u8 = buffer.load(ti,t_at0)
+  t_same0:bool = compare.eq(t_got0,t_expected0)
+  t_at1:usize = const() {"value":1}
+  t_expected1:u8 = const() {"value":114}
+  t_got1:u8 = buffer.load(ti,t_at1)
+  t_same1:bool = compare.eq(t_got1,t_expected1)
+  t_acc1:bool = bool.and(t_same0,t_same1)
+  t_at2:usize = const() {"value":2}
+  t_expected2:u8 = const() {"value":117}
+  t_got2:u8 = buffer.load(ti,t_at2)
+  t_same2:bool = compare.eq(t_got2,t_expected2)
+  t_acc2:bool = bool.and(t_acc1,t_same2)
+  t_at3:usize = const() {"value":3}
+  t_expected3:u8 = const() {"value":101}
+  t_got3:u8 = buffer.load(ti,t_at3)
+  t_same3:bool = compare.eq(t_got3,t_expected3)
+  t_acc3:bool = bool.and(t_acc2,t_same3)
+  t_literal:u8 = const() {"value":3}
+  t_none:u64 = const() {"value":0}
+  branch t_acc3 emit(to,t_literal,t_none) number(ti,to,tn)
+block try_false(fi:readbuf,fo:mutbuf,fnn:usize)
+  f_at0:usize = const() {"value":0}
+  f_expected0:u8 = const() {"value":102}
+  f_got0:u8 = buffer.load(fi,f_at0)
+  f_same0:bool = compare.eq(f_got0,f_expected0)
+  f_at1:usize = const() {"value":1}
+  f_expected1:u8 = const() {"value":97}
+  f_got1:u8 = buffer.load(fi,f_at1)
+  f_same1:bool = compare.eq(f_got1,f_expected1)
+  f_acc1:bool = bool.and(f_same0,f_same1)
+  f_at2:usize = const() {"value":2}
+  f_expected2:u8 = const() {"value":108}
+  f_got2:u8 = buffer.load(fi,f_at2)
+  f_same2:bool = compare.eq(f_got2,f_expected2)
+  f_acc2:bool = bool.and(f_acc1,f_same2)
+  f_at3:usize = const() {"value":3}
+  f_expected3:u8 = const() {"value":115}
+  f_got3:u8 = buffer.load(fi,f_at3)
+  f_same3:bool = compare.eq(f_got3,f_expected3)
+  f_acc3:bool = bool.and(f_acc2,f_same3)
+  f_at4:usize = const() {"value":4}
+  f_expected4:u8 = const() {"value":101}
+  f_got4:u8 = buffer.load(fi,f_at4)
+  f_same4:bool = compare.eq(f_got4,f_expected4)
+  f_acc4:bool = bool.and(f_acc3,f_same4)
+  f_literal:u8 = const() {"value":2}
+  f_none:u64 = const() {"value":0}
+  branch f_acc4 emit(fo,f_literal,f_none) number(fi,fo,fnn)
+block number(gi:readbuf,go:mutbuf,gn:usize)
+  initial:usize = const() {"value":0}
+  ch:u8 = buffer.load(gi,initial)
+  dash:u8 = const() {"value":45}
+  neg:bool = compare.eq(ch,dash)
+  step_g:usize = const() {"value":1}
+  longer:bool = compare.gt(gn,step_g)
+  branch neg negative(gi,go,gn,step_g,longer) pre_digit(gi,go,gn,initial,neg)
+block negative(neg_i:readbuf,neg_o:mutbuf,nn2:usize,np:usize,room:bool)
+  neg_true:bool = const() {"value":true}
+  branch room pre_digit(neg_i,neg_o,nn2,np,neg_true) unsupported(neg_o)
+block pre_digit(pi:readbuf,po:mutbuf,pn:usize,pp:usize,pneg:bool)
+  digit_first:u8 = buffer.load(pi,pp)
+  zero_chr:u8 = const() {"value":48}
+  is_zero:bool = compare.eq(digit_first,zero_chr)
+  single:usize = const() {"value":1}
+  only:bool = compare.eq(pn,single)
+  accepted_zero:bool = bool.and(is_zero,only)
+  absent_zero:bool = bool.not(is_zero)
+  permitted:bool = bool.or(accepted_zero,absent_zero)
+  q_unsigned:u64 = const() {"value":1844674407370955161}
+  q_signed:u64 = const() {"value":922337203685477580}
+  r_unsigned:u64 = const() {"value":5}
+  r_signed:u64 = const() {"value":8}
+  qlim:u64 = select(pneg,q_signed,q_unsigned)
+  rlim:u64 = select(pneg,r_signed,r_unsigned)
+  acc0:u64 = const() {"value":0}
+  branch permitted parse(pi,po,pn,pp,pneg,acc0,qlim,rlim) unsupported(po)
+block parse(ai:readbuf,ao:mutbuf,an:usize,ap:usize,asign:bool,av:u64,aq:u64,ar:u64)
+  raw:u8 = buffer.load(ai,ap)
+  low:u8 = const() {"value":48}
+  high:u8 = const() {"value":57}
+  gl:bool = compare.ge(raw,low)
+  lh:bool = compare.le(raw,high)
+  digit_ok:bool = bool.and(gl,lh)
+  branch digit_ok bounds(ai,ao,an,ap,asign,av,aq,ar,raw,low) unsupported(ao)
+block bounds(bi:readbuf,bo:mutbuf,bn:usize,bp:usize,bsign:bool,bv:u64,bq:u64,br:u64,bd:u8,bl:u8)
+  small_byte:u8 = int.sub.wrap(bd,bl)
+  decimal:u64 = int.cast(small_byte) {"mode":"wrap"}
+  beyond:bool = compare.gt(bv,bq)
+  on_edge:bool = compare.eq(bv,bq)
+  digit_over:bool = compare.gt(decimal,br)
+  at_over:bool = bool.and(on_edge,digit_over)
+  overflow:bool = bool.or(beyond,at_over)
+  branch overflow unsupported(bo) accumulate(bi,bo,bn,bp,bsign,bv,bq,br,decimal)
+block accumulate(ui:readbuf,uo:mutbuf,un:usize,up:usize,usign:bool,uv:u64,uq:u64,ur:u64,ud:u64)
+  base10:u64 = const() {"value":10}
+  scaled:u64 = int.mul.wrap(uv,base10)
+  appended:u64 = int.add.wrap(scaled,ud)
+  step_u:usize = const() {"value":1}
+  next_u:usize = int.add.wrap(up,step_u)
+  done_u:bool = compare.eq(next_u,un)
+  branch done_u signed(uo,usign,appended) parse(ui,uo,un,next_u,usign,appended,uq,ur)
+block signed(so:mutbuf,ss:bool,sv:u64)
+  zero:u64 = const() {"value":0}
+  positive_bits:u8 = const() {"value":4}
+  negative_bits:u8 = const() {"value":5}
+  negated:u64 = int.sub.wrap(zero,sv)
+  out_tag:u8 = select(ss,negative_bits,positive_bits)
+  out_val:u64 = select(ss,negated,sv)
+  jump emit(so,out_tag,out_val)
+block unsupported(fo2:mutbuf)
+  unsupported_tag:u8 = const() {"value":0}
+  unsupported_payload:u64 = const() {"value":0}
+  jump emit(fo2,unsupported_tag,unsupported_payload)
+block emit(eo:mutbuf,et:u8,ev:u64)
+  slot:usize = const() {"value":0}
+  first:usize = const() {"value":1}
+  _ = buffer.store(eo,slot,et)
+  jump put(eo,first,ev)
+block put(wo:mutbuf,wp:usize,wv:u64)
+  out:u8 = int.cast(wv) {"mode":"wrap"}
+  _ = buffer.store(wo,wp,out)
+  stride:usize = const() {"value":1}
+  width:usize = const() {"value":9}
+  shift:u64 = const() {"value":8}
+  next_w:usize = int.add.wrap(wp,stride)
+  rest:u64 = int.shr.checked(wv,shift)
+  sent:bool = compare.eq(next_w,width)
+  branch sent complete() put(wo,next_w,rest)
+block complete()
+  rc:u32 = const() {"value":0}
+  ret(rc)
+block malformed()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+block insufficient()
+  short:u32 = const() {"value":2}
+  ret(short)
+end

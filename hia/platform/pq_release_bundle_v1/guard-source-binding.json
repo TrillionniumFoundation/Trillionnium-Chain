@@ -1,0 +1,88 @@
+{
+  "actual_signed_execution_qualified": false,
+  "added_functions": [
+    "f0",
+    "gb_equal",
+    "gb_outer",
+    "gb_callback",
+    "gb_locator",
+    "gb_consume"
+  ],
+  "external_quorum_token": false,
+  "inputs": {
+    "hia/components.json": {
+      "bytes": 1016868,
+      "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/release_bundle/artifact_header.hepta": {
+      "bytes": 9770,
+      "sha256": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9"
+    },
+    "hia/src/release_bundle/artifact_set_digest.hepta": {
+      "bytes": 20241,
+      "sha256": "5afb8ad0517b18d82c66426a51ff08c99874f1b21e38345dcfaf6e23bbbc2833"
+    },
+    "hia/src/release_bundle/builder_provenance.hepta": {
+      "bytes": 17832,
+      "sha256": "1fe1afb96102835609a12c8ced8b27382179394e775af7b822dcddae55e9bcea"
+    },
+    "hia/src/release_bundle/bundle_binding.hepta": {
+      "bytes": 11472,
+      "sha256": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f"
+    },
+    "hia/src/release_bundle/exact_source.hepta": {
+      "bytes": 8982,
+      "sha256": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340"
+    },
+    "hia/src/release_bundle/ordered_release_digest_256.hepta": {
+      "bytes": 12820,
+      "sha256": "4d5da03d6735fe546fb1b5df53836cd188a7cb5027e5a1bcc40198eba499e9cf"
+    },
+    "hia/src/release_bundle/sbom_admission.hepta": {
+      "bytes": 11289,
+      "sha256": "2041349f0d9d5347125b5d0c443b50cedc584569432c7ee28129f4e99d377939"
+    },
+    "hia/src/release_bundle/sbom_digest.hepta": {
+      "bytes": 18482,
+      "sha256": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d"
+    },
+    "hia/src/release_bundle/unsigned_candidate.hepta": {
+      "bytes": 14060,
+      "sha256": "c17c248cd0ac713467b65988d14df1bb273c10d70a41510c4c98e6be7aef7a5a"
+    },
+    "hia/src/release_bundle/unsigned_candidate_128.hepta": {
+      "bytes": 26949,
+      "sha256": "fdc04164b4e8220f657842c380dd14fd05427de994981957c9d6115534faf1da"
+    },
+    "hia/src/release_bundle/unsigned_candidate_256.hepta": {
+      "bytes": 22724,
+      "sha256": "f974c394f429269ce71c95ab933b8e673788e86c525e49b7611ee672ea2f6ea5"
+    },
+    "hia/src/release_bundle/unsigned_prefix.hepta": {
+      "bytes": 11107,
+      "sha256": "2eea4cff4228500e0d8d0d9653276ecc3b24bf4103219e43d5903645e5602a6a"
+    }
+  },
+  "old_sources_modified": false,
+  "private_same_call_projection_only": true,
+  "production_activation": false,
+  "schema": "trnm.pq-bundle-private-guard-source.v1",
+  "source": {
+    "bytes": 13358,
+    "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+  },
+  "unchanged_function_bodies": {
+    "sb_compare": {
+      "bytes": 1606,
+      "sha256": "2f3a7cb8a830ff4371e0e6a9724a921ae6fbf1f5fd24cd2853b38b7709ee519b"
+    },
+    "tr_read": {
+      "bytes": 761,
+      "sha256": "60304e6933ce07e85f6bba361db21f148d52d0597518f07c33a34c8f406d3382"
+    }
+  }
+}

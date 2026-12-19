@@ -1,0 +1,61 @@
+{
+  "ordinary_worker_runtime_accepted": false,
+  "production_activation": false,
+  "records": {
+    "ack-v2-final-static-composition": {
+      "actual_status": "PASS",
+      "compressed_identity": {
+        "bytes": 13552,
+        "sha256": "8fd1004558d16b134f57ec32d963abb419a8ea4dbeb06c39ab93dcafe8a16404"
+      },
+      "identity": {
+        "bytes": 314033,
+        "sha256": "f3f416abd98789c2c4c2b7ba190bd83ebf535e03dfe5e1c571009b58d500305a"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-v2-static-qualification-v2/qualification/result.json",
+      "scope": "Exact previously measured component source interval; ordinary Worker runtime is qualified separately for the current real source pair."
+    },
+    "ack-v2-original-comparison": {
+      "actual_status": "PASS",
+      "compressed_identity": {
+        "bytes": 22484,
+        "sha256": "5b8e7c27d46a40a8fe991f0a3b3bf32c59a71f04391009039ae7707106468c69"
+      },
+      "identity": {
+        "bytes": 659525,
+        "sha256": "b256804d00a8ffce6b265b456a951012a39b6ff7a47fc6ace2086cfa8d32a46e"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-v2-qualification-v1/qualification/qualification.json",
+      "scope": "Exact previously measured component source interval; ordinary Worker runtime is qualified separately for the current real source pair."
+    },
+    "append-v2-original-comparison": {
+      "actual_status": "PASS",
+      "compressed_identity": {
+        "bytes": 16876,
+        "sha256": "4e490057fd41fa958f4a40f12971490c8c147352ab06d4d74046a88e2ce7c0ff"
+      },
+      "identity": {
+        "bytes": 133660,
+        "sha256": "e6e739a3ca6ffc4a316b5c4624b749ee507bd90a1b360404ee585049f47fcbb7"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/append-v2-qualification-v1/qualification/qualification.json",
+      "scope": "Exact previously measured component source interval; ordinary Worker runtime is qualified separately for the current real source pair."
+    },
+    "initial-rust-draft-observation": {
+      "identity": {
+        "bytes": 963,
+        "sha256": "b808bb8e51d12520bb1cb7bc45b4da4f9dee5b48051cb52813d532e1952dbda2"
+      },
+      "scope": "Draft formatting and Rust metadata admission only; all native runtime claims remain separate."
+    },
+    "six-owner-draft-format-observation": {
+      "identity": {
+        "bytes": 1223,
+        "sha256": "7e0bf46fc0e65ed630d643f61410010b46ebbe6157b089b9394162c922f3afea"
+      },
+      "scope": "Draft formatting and Rust metadata admission only; all native runtime claims remain separate."
+    }
+  },
+  "schema": "trnm.worker-private-ingress-flush-task-lock-ack-component-preparation.v5",
+  "whole_chain_native": false
+}

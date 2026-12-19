@@ -1,0 +1,33 @@
+{
+  "changed_original_members": [
+    "collection_source.py",
+    "derivation_and_execution_contract_v1_zh.md",
+    "execution-v1.json",
+    "independent-static-review-r1.json",
+    "preexecution-intent-v1.json",
+    "run-attempt1.stdout.txt"
+  ],
+  "files": [
+    {
+      "bytes": 8430,
+      "path": "README.md",
+      "sha256": "93e25098651a531dddf0548bd443f54271fee4d44a289e0eee764d059ad03082"
+    },
+    {
+      "bytes": 10707,
+      "path": "PUBLIC_REPRESENTATION_MANIFEST.json",
+      "sha256": "43a8019b77face7af309d9260c7791553a612d43fd672c2b6c2a668ab80562f6"
+    },
+    {
+      "bytes": 146499,
+      "path": "reference-public-v1.tar.gz",
+      "sha256": "adfb5c9abd579cfa52971d628d1027e10eb5055a1f2498f201df9a6f01e1fdb0"
+    }
+  ],
+  "original_member_mapping_count": 23,
+  "proposed_repository_directory": "evidence/cell-msr32-optimal-access-20261219-8d0f",
+  "public_archive_member_count": 24,
+  "schema": "cell-msr32-publication-file-list-v1",
+  "source_sha256": "d8a7f98734b9bf8f7312dfe0c196c62c19d442e067159a5c02b40ca9bcef7927",
+  "status": "PREPARED_NOT_PUBLISHED_REQUIRES_ROOT_REVIEW"
+}

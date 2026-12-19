@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "head": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+  "tree": "607d3e27a76c37020dd12953eb83198727f1a377",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_worker_private_automatic_owner_static_v2",
+    "-v"
+  ],
+  "exit_code": 0,
+  "seconds": 27.34590741500142,
+  "stdout_sha256": "36a463b49436afc82ce8e47ee24921105f9e51cff99c0bcf96768e3c66a6f843",
+  "stderr_sha256": "c38ffe694b1c1174b2a5ee8fb690837e6db951908539f106b9039fad218470e8",
+  "test_output": "test_complete_static_owner_and_ordinary_consumers (hia.tests.test_worker_private_automatic_owner_static_v2.WorkerPrivateAutomaticOwnerStaticV2.test_complete_static_owner_and_ordinary_consumers) ... ok\ntest_retained_readback_without_native_execution (hia.tests.test_worker_private_automatic_owner_static_v2.WorkerPrivateAutomaticOwnerStaticV2.test_retained_readback_without_native_execution) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 26.978s\n\nOK\n"
+}

@@ -1,0 +1,30 @@
+======================================================================
+ERROR: test_linked_shadow_and_prelinked_context_inherit_default_extent (hia.tests.test_native_support.PrelinkedNativeExtentTests.test_linked_shadow_and_prelinked_context_inherit_default_extent) (owner='LinkedShadow')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77729e81c62e/chain-hia/hia/tests/test_native_support.py", line 36, in test_linked_shadow_and_prelinked_context_inherit_default_extent
+    shim.call(entry, [bytes(n) for n in lengths], timeout=1)
+  File "/workspace/scratch/77729e81c62e/chain-hia/hia/tests/native_support.py", line 103, in call
+    return self.call_many([(function, arguments)], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/77729e81c62e/chain-hia/hia/tests/native_support.py", line 113, in _run_cases
+    from hepta.hia_program import scalar_value_valid
+ModuleNotFoundError: No module named 'hepta'
+
+======================================================================
+ERROR: test_linked_shadow_and_prelinked_context_inherit_default_extent (hia.tests.test_native_support.PrelinkedNativeExtentTests.test_linked_shadow_and_prelinked_context_inherit_default_extent) (owner='NativeModule')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/77729e81c62e/chain-hia/hia/tests/test_native_support.py", line 36, in test_linked_shadow_and_prelinked_context_inherit_default_extent
+    shim.call(entry, [bytes(n) for n in lengths], timeout=1)
+  File "/workspace/scratch/77729e81c62e/chain-hia/hia/tests/native_support.py", line 103, in call
+    return self.call_many([(function, arguments)], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/77729e81c62e/chain-hia/hia/tests/native_support.py", line 113, in _run_cases
+    from hepta.hia_program import scalar_value_valid
+ModuleNotFoundError: No module named 'hepta'
+
+----------------------------------------------------------------------
+Ran 58 tests in 62.496s
+
+FAILED (errors=2)

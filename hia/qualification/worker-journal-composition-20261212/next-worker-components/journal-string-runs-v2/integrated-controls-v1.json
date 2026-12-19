@@ -1,0 +1,24 @@
+{
+  "schema": "trnm.journal-string-runs-integrated-controls.v1",
+  "status": "PASS",
+  "base": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_component_partition.ComponentPartitions.test_all_partitions_execute_every_fixture_exactly_once",
+    "hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines",
+    "hia.tests.test_component_partition.ComponentPartitions.test_native_owner_linker_and_build_metadata_are_source_bound",
+    "hia.tests.test_component_partition.ComponentReadback.test_new_owner_source_and_test_bytes_are_mandatory",
+    "hia.tests.test_component_partition.ComponentPartitions.test_worker_journal_transactions_keep_ci_ownership_and_evidence"
+  ],
+  "selected_methods": 5,
+  "exit_code": 0,
+  "seconds": 1.7766407980016083,
+  "source_count": 4877,
+  "source_unchanged": true,
+  "source_sha256": "de4dbeeb32dcbab627ccb9132fbf8dd683751c2733d2eb35c6be86d70ad3c4fe",
+  "scope": "five actual discovery/workflow/source gates; separate encoder21 and whole Worker receipts remain authoritative"
+}

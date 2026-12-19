@@ -297,7 +297,7 @@ fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
 
 pub(crate) fn next_task_id(path: &Path) -> Result<u64> {
     let _guard = lock_snapshot(path)?;
-    let mut state = match open_regular(path, false, false) {
+    let state = match open_regular(path, false, false) {
         Ok(mut file) => {
             ensure!(
                 file.metadata()?.len() <= 4096,
@@ -318,12 +318,29 @@ pub(crate) fn next_task_id(path: &Path) -> Result<u64> {
         }
         Err(error) => return Err(error),
     };
-    state.last_task_id = state
-        .last_task_id
-        .checked_add(1)
-        .ok_or_else(|| anyhow!("worker task identity exhausted"))?;
-    let mut bytes = serde_json::to_vec_pretty(&state)?;
-    bytes.push(b'\n');
-    atomic_write(path, &bytes)?;
-    Ok(state.last_task_id)
+    #[cfg(worker_task_state_hia)]
+    {
+        use trnm_worker_task_state_boundary::AdvanceError;
+
+        let advanced = trnm_worker_task_state_boundary::advance(state.last_task_id)
+            .ok_or_else(|| anyhow!("native worker task state profile unavailable"))?
+            .map_err(|error| match error {
+                AdvanceError::Exhausted => anyhow!("worker task identity exhausted"),
+                AdvanceError::InvalidResponse => anyhow!("invalid native worker task state output"),
+            })?;
+        atomic_write(path, advanced.json())?;
+        Ok(advanced.identity())
+    }
+    #[cfg(not(worker_task_state_hia))]
+    {
+        let mut state = state;
+        state.last_task_id = state
+            .last_task_id
+            .checked_add(1)
+            .ok_or_else(|| anyhow!("worker task identity exhausted"))?;
+        let mut bytes = serde_json::to_vec_pretty(&state)?;
+        bytes.push(b'\n');
+        atomic_write(path, &bytes)?;
+        Ok(state.last_task_id)
+    }
 }

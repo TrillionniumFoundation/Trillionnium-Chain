@@ -65,6 +65,23 @@ jobs:
       id: pq_provider
       shell: bash
       run: bash scripts/ci/prepare_pq_provider.sh
+    - name: Recover the pinned HIA compiler for original all-features builds
+      id: hia_compiler
+      shell: bash
+      run: |
+        set -euo pipefail
+        hia_source="$RUNNER_TEMP/original-workspace-hia-toolchain-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+        test ! -e "$hia_source"
+        {
+          git init --quiet "$hia_source"
+          git -C "$hia_source" remote add origin https://github.com/TrillionniumFoundation/Hepta.git
+          git -C "$hia_source" sparse-checkout set --cone hepta tools examples/hia_bootstrap docs
+          git -C "$hia_source" fetch --no-tags --depth=1 --filter=blob:none origin f33d8da316de8fdf27b504371f1a5310997ff548
+          git -C "$hia_source" checkout --detach FETCH_HEAD
+        } > "$TRNM_CI_RECEIPT_DIR/hia-fetch.stdout" 2> "$TRNM_CI_RECEIPT_DIR/hia-fetch.stderr"
+        python3 -B scripts/ci/prepare_hia_component_environment.py \
+          --toolchain "$hia_source" --output "$TRNM_CI_RECEIPT_DIR/hia-compiler" \
+          --github-env "$GITHUB_ENV"
     - name: Build the original complete workspace in the unchanged test profile
       id: build
       shell: bash
@@ -145,7 +162,7 @@ jobs:
         finished = [row for row in rows if row.get("reason") == "build-finished"]
         assert len(finished) == 1 and finished[0]["success"] is True
         expected_features = {
-            "trnm-pon-node": ["default", "pq-native-openssl", "pq-root-v3"],
+            "trnm-pon-node": ["default", "hia-classical-auth-native", "hia-generation-checked-bulk-fold-native", "hia-generation-dispatch-native", "hia-generation-local-mutation-native", "hia-generation-payment-native", "hia-generation-prepare-native", "hia-generation-settlement-native", "hia-generation-verify-native", "pq-native-openssl", "pq-root-v3"],
             "trnm-mvcc-fee": ["default", "pq-native-openssl"],
         }
         selected = {}

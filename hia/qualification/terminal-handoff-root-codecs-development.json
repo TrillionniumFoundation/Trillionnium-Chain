@@ -1,0 +1,130 @@
+{
+  "schema": "trnm.hia-terminal-handoff-root-codecs-development.v1",
+  "scope": "Finite development observations for original root values/codecs and disposable SQLite held handoff read/fence transactions; not whole-chain qualification or production authority.",
+  "integration_base_commit": "ba62a930cd40143008f9163767bff7db8e581ad1",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "current_cargo_lock_sha256": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+  "source_binding": {
+    "handoff_original_run_selected_inputs": 16,
+    "original_run_inputs_unchanged": true,
+    "component_manifest_at_integration_base_matches_original_run": true,
+    "existing_include_entries_unchanged_after_envelope_registration": true,
+    "all_other_handoff_selected_inputs_match_integration_candidate": true,
+    "fence_all_29_original_run_inputs_match_integration_candidate": true,
+    "existing_include_entries_unchanged_after_fence_registration": true
+  },
+  "observations": [
+    {
+      "name": "terminal-handoff-held-read",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_state_import_sqlite_handoff_read",
+        "-v"
+      ],
+      "exit_code": 0,
+      "unittest_wall_seconds": 130.516,
+      "wrapper_wall_seconds": 130.7756148519993,
+      "scope": "Six phases and fences from all six; real held SQLite/WAL observations and recanonicalized corruption controls.",
+      "raw_log": "terminal-handoff-root-codecs-development/handoff-read.log",
+      "raw_log_sha256": "5f7c038e4f69614325d3057d23d8c127ffa0d026bd2f7d72f8f78b3507e7d840"
+    },
+    {
+      "name": "root-policy-intent-statement",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_root_recovery_checkpoint",
+        "hia.tests.test_root_release_intent",
+        "hia.tests.test_root_successor_identity",
+        "-v"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 449.113,
+      "original_observations": {
+        "recovery": 23,
+        "intent": 17,
+        "statement": 98
+      },
+      "statement_success_identities": 18,
+      "statement_private_controls_per_backend": 9,
+      "backends": [
+        "Direct",
+        "Selfhost"
+      ],
+      "raw_log": null,
+      "log_retention": "Tool transcript only; raw local log was not persisted. No retrospective log or log hash is invented."
+    },
+    {
+      "name": "root-envelope",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_root_envelope",
+        "-v"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 164.24,
+      "original_observations": 117,
+      "canonical_successes": 52,
+      "private_controls_per_backend": 9,
+      "backends": [
+        "Direct",
+        "Selfhost"
+      ],
+      "raw_log": null,
+      "log_retention": "Tool transcript only; raw local log was not persisted. No retrospective log or log hash is invented."
+    },
+    {
+      "name": "handoff-fence-transaction",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "hia.tests.test_state_import_sqlite_handoff_fence",
+        "-v"
+      ],
+      "exit_code": 0,
+      "unittest_wall_seconds": 124.995,
+      "wrapper_wall_seconds": 125.49451844499981,
+      "cases": 23,
+      "backend": "Selfhost",
+      "raw_log": "terminal-handoff-root-codecs-development/fence-unittest.log",
+      "raw_log_sha256": "742e0d582fe8aef9b7dc49ec736d4fe99fdfaa367a3c4cb0e9877a7e40d7b6a4",
+      "native_image_sha256": "dff7816780efe8aed171b1286bbd3ae038679d6af053923fea85bdc460ee3a1e",
+      "provider_sha256": "13433e5cb10e21991ae365666f24a7f91ee27f2f9aa77dc2941d22149cadd887",
+      "scope": "Real six-phase and re-fence original SQLite differential, held readers and competing writers, actual COMMIT SQLITE_IOERR, real file/parent fsync EBADF and four SIGKILL cuts; no physical power-loss proof."
+    }
+  ],
+  "source_sha256": {
+    "hia/platform/state_import_sqlite/handoff_read.hepta": "761fc965a9b72e070a8c15e361a6a655492277a1b6881437fa9b0c7ed7544e06",
+    "hia/platform/state_import_sqlite/qualification_host.py": "1b06651d3d757b92ae8e38d84a9e23370b7225f6235dfc262dcde8d58a0de219",
+    "hia/platform/state_import_sqlite/README.md": "693b3e50a670b34625a20ce33247a9d8db2cb1675dd32294ec5576f827a6d48e",
+    "hia/tests/rust_state_import_handoff_read_reference.rs": "35853bb3c812f26ebdb2bd31f4f25bf28c5eeea486e87af210706a37b90211ab",
+    "hia/tests/test_state_import_sqlite_handoff_read.py": "38ac67be357518111fef34a6ba833e78e7f0d1b2cbf969f575e2f46c28a56a7c",
+    "hia/src/release_bundle/root_successor_identity_v3.hepta": "9f89a2eaf5ca4bae9a3b7f7f336f8bb7f7b82e9c88d143f92deb8f5aa5b511ad",
+    "hia/src/release_bundle/ROOT_SUCCESSOR_IDENTITY_V3.md": "6f23583de09aa865b6e493ead520026be4dee336f1d4f5379816d362dc5b6a0a",
+    "hia/tests/rust_root_successor_identity_reference.rs": "e5ef82c49f4fb99b4ecd5275f29007e89394ce8cec321863390aee3edea24d1d",
+    "hia/tests/test_root_successor_identity.py": "c5758e92559f5b86241a5c61496f6b7167870da93074df1166e04edf7a67eb76",
+    "hia/src/release_bundle/root_envelope_v3.hepta": "945ffa58a7517f14ef10bd75709fca0d6bb930951bca1f196ff0846e8df0457e",
+    "hia/src/release_bundle/ROOT_ENVELOPE_V3.md": "6ea6c54e88c24d7b8888893a27dd1650327d47c91b34ec92d2f18774d597a9cd",
+    "hia/tests/rust_root_envelope_reference.rs": "37621261ca9702ccde90ecd8e948736fceb1d1343687e7cf72a00e017b64383f",
+    "hia/tests/test_root_envelope.py": "ce68a9a06a8063da4ac6d94979a23834c2328193ccbac8ffdc08e74b72f3960d",
+    "hia/platform/state_import_sqlite/handoff_fence.hepta": "33fa1cac5181d6dceb9498864f5ca9f54ff670b56eecce56c89186632810749f",
+    "hia/platform/state_import_sqlite/handoff_fence_host.py": "9ec80090031742067ae70f31d0e5275d2d4cf3f0c4e2d1474d109b2b9a193885",
+    "hia/platform/state_import_sqlite/HANDOFF_FENCE.md": "7386ab5acf91577deed7a7be4b9a271acdc59a58c76f535bb62b342fb8ea19c0",
+    "hia/tests/rust_state_import_handoff_fence_reference.rs": "30b67ee26e6ea3743ada154ed96b093b3d703993d02c4b5c125a4c7387e90bbf",
+    "hia/tests/test_state_import_sqlite_handoff_fence.py": "2f703159d92817cdddd56f1f8df62e8b4275070c4e7451d1fe444fe75fc8803e"
+  },
+  "whole_chain_native": false,
+  "old_stack_can_be_removed": false,
+  "production_activation": false,
+  "fresh_hosted_qualification": "Pending for the published candidate; these development results are not substituted for it."
+}

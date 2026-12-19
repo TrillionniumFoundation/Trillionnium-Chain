@@ -1,0 +1,123 @@
+{
+  "arithmetic": "Exact rational coefficients and Python integers; hypothetical finite domain",
+  "domain": {
+    "M": [
+      1,
+      2,
+      3,
+      8,
+      32,
+      128
+    ],
+    "b": [
+      "0/1",
+      "1/64",
+      "1/4",
+      "2/1"
+    ],
+    "c0": [
+      "1/4",
+      "1/1",
+      "16/1"
+    ],
+    "c1": [
+      "0/1",
+      "1/4",
+      "4/1"
+    ],
+    "c2": [
+      "0/1",
+      "1/16",
+      "1/1"
+    ],
+    "g": [
+      "1/16",
+      "1/4",
+      "1/1",
+      "4/1"
+    ]
+  },
+  "expected": {
+    "canonical_rows": {
+      "bytes": 185224,
+      "framing": "compact JSON LF; case_id,g,b,c0,c1,c2,M,positive_cap,selected,maximizers,lower_utility,cost,ratio,search_calls; fractions numerator/denominator",
+      "sha256": "86b9b829c64a668a9f60890bad0b4660b20c055d4d9d1b6b4b5757400276b000"
+    },
+    "examples": {
+      "bounded_interaction": [
+        165,
+        "1/16",
+        "1/64",
+        "1/4",
+        "0/1",
+        "0/1",
+        8,
+        8,
+        4,
+        [
+          4,
+          5
+        ],
+        "5/32",
+        "1/4",
+        "5/8",
+        4
+      ],
+      "quadratic_cost_only": [
+        8,
+        "1/16",
+        "0/1",
+        "1/4",
+        "0/1",
+        "1/16",
+        3,
+        3,
+        2,
+        [
+          2
+        ],
+        "1/8",
+        "1/2",
+        "1/4",
+        2
+      ],
+      "smallest_batch_tie": [
+        165,
+        "1/16",
+        "1/64",
+        "1/4",
+        "0/1",
+        "0/1",
+        8,
+        8,
+        4,
+        [
+          4,
+          5
+        ],
+        "5/32",
+        "1/4",
+        "5/8",
+        4
+      ]
+    },
+    "stats": {
+      "adjacent_identities": 32859,
+      "adjacent_identity_mismatches": 0,
+      "cases": 2592,
+      "feasible_integer_batches": 35451,
+      "max_adjacent_search_evaluations": 8,
+      "nonmaximal_selected_batches": 1075,
+      "positive_cap_mismatches": 0,
+      "selection_mismatches": 0,
+      "tied_optimum_cases": 65
+    }
+  },
+  "schema": "trnm.research.cell-batch-exact-expectations.v1",
+  "selection_rule": "Maximize L(m)/K(m) over positive integer m <= M with L(m)>0; choose the smallest maximizer",
+  "source": {
+    "bytes": 6577,
+    "path": "scripts/pon_cell_batch_reference.py",
+    "sha256": "48830263e2dfc89dec73a9a4e99e8bfbd0a2ac43fe601de17114d268e9211a05"
+  }
+}

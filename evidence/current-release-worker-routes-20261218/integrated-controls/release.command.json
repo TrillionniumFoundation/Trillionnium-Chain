@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_release_unsigned_current_v6.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "expected_tests": 17,
+  "observed_count": 17,
+  "seconds": 2.577818161000323
+}

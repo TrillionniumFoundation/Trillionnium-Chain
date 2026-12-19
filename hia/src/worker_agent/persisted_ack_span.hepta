@@ -1,0 +1,110 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_persisted_ack_span_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  o:usize = buffer.len(output)
+  limit:usize = const() {"value":8192}
+  required:usize = const() {"value":4}
+  bounded:bool = compare.le(n,limit)
+  room:bool = compare.ge(o,required)
+  ok:bool = bool.and(bounded,room)
+  branch ok utf8(input,output,n) refused()
+block utf8(ui:readbuf,uo:mutbuf,un:usize)
+  zero:u64 = const() {"value":0}
+  extent:u64 = int.cast(un) {"mode":"wrap"}
+  checked:u64 = call(ui,zero,extent) {"function":"value_utf8"}
+  one:u64 = const() {"value":1}
+  valid:bool = compare.eq(checked,one)
+  branch valid scan(ui,uo,extent,zero,extent,zero) refused()
+block scan(si:readbuf,so:mutbuf,sn:u64,sp:u64,ss:u64,se:u64)
+  left:bool = compare.lt(sp,sn)
+  branch left classify(si,so,sn,sp,ss,se) peel(si,so,ss,se)
+block classify(ci:readbuf,co:mutbuf,cn:u64,cp:u64,cs:u64,ce:u64)
+  scalar:u64,next:u64 = call(ci,cp) {"function":"wr_char"}
+  ws:bool = call(scalar) {"function":"wr_space"}
+  control:bool = call(scalar) {"function":"wr_control"}
+  filler:bool = call(scalar) {"function":"wr_filler"}
+  wsc:bool = bool.or(ws,control)
+  skip:bool = bool.or(wsc,filler)
+  first_start:bool = compare.eq(cs,cn)
+  candidate:u64 = select(first_start,cp,cs)
+  new_start:u64 = select(skip,cs,candidate)
+  new_end:u64 = select(skip,ce,next)
+  jump scan(ci,co,cn,next,new_start,new_end)
+block peel(pi:readbuf,po:mutbuf,ps:u64,pe:u64)
+  nonempty:bool = compare.lt(ps,pe)
+  branch nonempty open(pi,po,ps,pe) absent()
+block open(fi:readbuf,fo:mutbuf,fs:u64,fe:u64)
+  fst:u64 = call(fi,fs) {"function":"wr_input"}
+  slash:u64 = const() {"value":92}
+  after_slash:u64 = const() {"value":1}
+  start_quote:u64 = int.add.wrap(fs,after_slash)
+  slash_start:bool = compare.eq(fst,slash)
+  quote_exists:bool = compare.lt(start_quote,fe)
+  prefix:bool = bool.and(slash_start,quote_exists)
+  branch prefix left_quote(fi,fo,fs,fe,start_quote) emit(fo,fs,fe)
+block left_quote(li:readbuf,lo:mutbuf,ls:u64,le:u64,lq:u64)
+  lc:u64,inner_start:u64 = call(li,lq) {"function":"wr_char"}
+  early_quote:bool = call(lc) {"function":"wr_quote"}
+  branch early_quote right_quote(li,lo,ls,le,inner_start) emit(lo,ls,le)
+block right_quote(ri:readbuf,ro:mutbuf,rs:u64,re:u64,rt:u64)
+  rpos:u64 = call(ri,re) {"function":"ack_prev_lead"}
+  rc:u64,rnext:u64 = call(ri,rpos) {"function":"wr_char"}
+  late_quote:bool = call(rc) {"function":"wr_quote"}
+  preceding:bool = compare.gt(rpos,rs)
+  suffix:bool = bool.and(late_quote,preceding)
+  branch suffix pair(ri,ro,rs,re,rt,rpos) emit(ro,rs,re)
+block pair(ai:readbuf,ao:mutbuf,as_:u64,ae:u64,at:u64,ap:u64)
+  back:u64 = const() {"value":1}
+  inner_end:u64 = int.sub.wrap(ap,back)
+  escaped:u64 = call(ai,inner_end) {"function":"wr_input"}
+  escape:u64 = const() {"value":92}
+  pair_ok:bool = compare.eq(escaped,escape)
+  branch pair_ok nonoverlap(ai,ao,at,inner_end) emit(ao,as_,ae)
+block nonoverlap(vi:readbuf,vo:mutbuf,vs:u64,ve:u64)
+  aligned:bool = compare.le(vs,ve)
+  branch aligned peel(vi,vo,vs,ve) refused()
+block emit(eo:mutbuf,es:u64,ee:u64)
+  width:u64 = int.sub.wrap(ee,es)
+  z:usize = const() {"value":0}
+  t:usize = const() {"value":2}
+  _a:u64 = call(eo,z,es) {"function":"ack_store_u16"}
+  _b:u64 = call(eo,t,width) {"function":"ack_store_u16"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block absent()
+  missing:u32 = const() {"value":1}
+  ret(missing)
+block refused()
+  decline:u32 = const() {"value":2}
+  ret(decline)
+end
+
+fn ack_prev_lead(input:readbuf,end_at:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf,end_at:u64)
+  jump prev(input,end_at)
+block prev(ib:readbuf,ie:u64)
+  decrement:u64 = const() {"value":1}
+  at:u64 = int.sub.wrap(ie,decrement)
+  b:u64 = call(ib,at) {"function":"wr_input"}
+  mask:u64 = const() {"value":192}
+  prefix:u64 = bit.and(b,mask)
+  continuation:u64 = const() {"value":128}
+  more:bool = compare.eq(prefix,continuation)
+  branch more prev(ib,at) finish(at)
+block finish(pos:u64)
+  ret(pos)
+end
+
+fn ack_store_u16(output:mutbuf,offset:usize,word:u64) -> (u64) effects(write,trap) entry(entry)
+block entry(output:mutbuf,offset:usize,word:u64)
+  low:u8 = int.cast(word) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  hi_word:u64 = int.shr.checked(word,eight)
+  hi:u8 = int.cast(hi_word) {"mode":"wrap"}
+  one:usize = const() {"value":1}
+  hi_pos:usize = int.add.wrap(offset,one)
+  _ = buffer.store(output,offset,low)
+  _ = buffer.store(output,hi_pos,hi)
+  ret(word)
+end

@@ -1,0 +1,18 @@
+test_both_bridge_formatting_modules_are_required (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_both_bridge_formatting_modules_are_required) ... ok
+test_changed_construction_binding_is_refused (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_changed_construction_binding_is_refused) ... ok
+test_complete_binding_matches_the_actual_package_generator (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_complete_binding_matches_the_actual_package_generator) ... ok
+test_composed_reference_and_unchanged_candidate_inputs_are_bound (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_composed_reference_and_unchanged_candidate_inputs_are_bound) ... ok
+test_exact_seventeen_paths_and_two_separate_archives (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_exact_seventeen_paths_and_two_separate_archives) ... ok
+test_fake_artifact_bytes_cannot_complete_a_valid_metadata_roster (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_fake_artifact_bytes_cannot_complete_a_valid_metadata_roster) ... ok
+test_frozen_and_composed_source_domains_remain_distinct (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_frozen_and_composed_source_domains_remain_distinct) ... ok
+test_inventory_retains_original_and_adds_every_composed_input (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_inventory_retains_original_and_adds_every_composed_input) ... ok
+test_missing_or_changed_new_generated_sources_are_refused (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_missing_or_changed_new_generated_sources_are_refused) ... ok
+test_old_private_manifest_is_refused_before_any_extraction (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_old_private_manifest_is_refused_before_any_extraction) ... ok
+test_package_source_roles_component_rosters_and_policy_cannot_change (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_package_source_roles_component_rosters_and_policy_cannot_change) ... ok
+test_real_commit_tree_and_roles_are_verified (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_real_commit_tree_and_roles_are_verified) ... ok
+test_source_only_control_cannot_grant_missing_artifact_acceptance (hia.tests.test_worker_composed_consumer_source_pack_v1.ComposedSourceCarrierV1.test_source_only_control_cannot_grant_missing_artifact_acceptance) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 17.985s
+
+OK

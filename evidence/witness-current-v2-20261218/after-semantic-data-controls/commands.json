@@ -1,0 +1,30 @@
+[
+  {
+    "script": "test_hia_generation_current_consumers_v41.py",
+    "exit_code": 0,
+    "seconds": 0.4838129489999119,
+    "stderr_sha256": "c83bbd884d017363cfdf37d116e54145bce74d7e7e78e238e1b6415ce7e7d0e3",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 32 tests in 0.183s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "script": "test_hia_dispatch_qualification_inputs_v40.py",
+    "exit_code": 1,
+    "seconds": 0.9363360409988672,
+    "stderr_sha256": "2a7f32179b051636b48db9ac063871be03102f8c3a319e1d32093149bd26f65a",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 5 tests in 0.032s",
+      "",
+      "FAILED (errors=3)"
+    ]
+  }
+]

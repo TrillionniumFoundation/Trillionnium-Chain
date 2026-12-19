@@ -1,0 +1,96 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_integer_linear_checked_compare_v1
+
+fn f0(private_results:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(private_results:readbuf,output:mutbuf,scratch:mutbuf)
+  v1:usize = buffer.len(private_results)
+  v2:u64 = int.cast(v1) {"mode":"wrap"}
+  v3:u64 = const() {"value":18000}
+  v4:bool = compare.eq(v2,v3)
+  branch v4 next_1(private_results,output) error_100()
+block next_1(v5:readbuf,v6:mutbuf)
+  v7:usize = buffer.len(v6)
+  v8:u64 = int.cast(v7) {"mode":"wrap"}
+  v9:u64 = const() {"value":1}
+  v10:bool = compare.ge(v8,v9)
+  branch v10 next_2(v5,v6) error_102()
+block next_2(v11:readbuf,v12:mutbuf)
+  v13:u64 = const() {"value":0}
+  jump magic(v11,v12,v13)
+block magic(v14:readbuf,v15:mutbuf,v16:u64)
+  v17:usize = int.cast(v16) {"mode":"wrap"}
+  v18:u8 = buffer.load(v14,v17)
+  v19:u64 = int.cast(v18) {"mode":"wrap"}
+  v20:u64 = const() {"value":9000}
+  v21:u64 = int.add.wrap(v20,v16)
+  v22:usize = int.cast(v21) {"mode":"wrap"}
+  v23:u8 = buffer.load(v14,v22)
+  v24:u64 = int.cast(v23) {"mode":"wrap"}
+  v25:u64 = const() {"value":23737696662211657}
+  v26:u64 = const() {"value":8}
+  v27:u64 = int.mul.wrap(v16,v26)
+  v28:u64 = int.shr.checked(v25,v27)
+  v29:u64 = const() {"value":255}
+  v30:u64 = bit.and(v28,v29)
+  v31:bool = compare.eq(v19,v30)
+  v32:bool = compare.eq(v24,v30)
+  v33:bool = bool.and(v31,v32)
+  branch v33 next_3(v14,v15,v16) error_100()
+block next_3(v34:readbuf,v35:mutbuf,v36:u64)
+  v37:u64 = const() {"value":1}
+  v38:u64 = int.add.wrap(v36,v37)
+  v39:u64 = const() {"value":8}
+  v40:bool = compare.eq(v38,v39)
+  v41:u64 = const() {"value":32}
+  branch v40 context(v34,v35,v41) magic(v34,v35,v38)
+block context(v42:readbuf,v43:mutbuf,v44:u64)
+  v45:usize = int.cast(v44) {"mode":"wrap"}
+  v46:u8 = buffer.load(v42,v45)
+  v47:u64 = const() {"value":9000}
+  v48:u64 = int.add.wrap(v47,v44)
+  v49:usize = int.cast(v48) {"mode":"wrap"}
+  v50:u8 = buffer.load(v42,v49)
+  v51:bool = compare.eq(v46,v50)
+  branch v51 context_next(v42,v43,v44) different(v43)
+block context_next(v52:readbuf,v53:mutbuf,v54:u64)
+  v55:u64 = const() {"value":1}
+  v56:u64 = int.add.wrap(v54,v55)
+  v57:u64 = const() {"value":104}
+  v58:bool = compare.eq(v56,v57)
+  v59:u64 = const() {"value":200}
+  branch v58 coordinates(v52,v53,v59) context(v52,v53,v56)
+block coordinates(v60:readbuf,v61:mutbuf,v62:u64)
+  v63:usize = int.cast(v62) {"mode":"wrap"}
+  v64:u8 = buffer.load(v60,v63)
+  v65:u64 = const() {"value":9000}
+  v66:u64 = int.add.wrap(v65,v62)
+  v67:usize = int.cast(v66) {"mode":"wrap"}
+  v68:u8 = buffer.load(v60,v67)
+  v69:bool = compare.eq(v64,v68)
+  branch v69 coordinate_next(v60,v61,v62) different(v61)
+block coordinate_next(v70:readbuf,v71:mutbuf,v72:u64)
+  v73:u64 = const() {"value":1}
+  v74:u64 = int.add.wrap(v72,v73)
+  v75:u64 = const() {"value":3284}
+  v76:bool = compare.eq(v74,v75)
+  branch v76 same(v71) coordinates(v70,v71,v74)
+block different(v77:mutbuf)
+  v78:u64 = const() {"value":0}
+  v79:u8 = const() {"value":0}
+  v80:usize = int.cast(v78) {"mode":"wrap"}
+  _ = buffer.store(v77,v80,v79)
+  v81:u32 = const() {"value":0}
+  ret(v81)
+block same(v82:mutbuf)
+  v83:u64 = const() {"value":0}
+  v84:u8 = const() {"value":1}
+  v85:usize = int.cast(v83) {"mode":"wrap"}
+  _ = buffer.store(v82,v85,v84)
+  v86:u32 = const() {"value":0}
+  ret(v86)
+block error_100()
+  v87:u32 = const() {"value":100}
+  ret(v87)
+block error_102()
+  v88:u32 = const() {"value":102}
+  ret(v88)
+end

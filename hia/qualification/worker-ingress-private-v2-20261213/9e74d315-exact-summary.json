@@ -1,0 +1,580 @@
+{
+  "schema": "trnm.hia.exact-commit-qualification-summary.v2",
+  "status": "PASS",
+  "head": "9e74d315af33e120e95149b4ba2c16da1be2366f",
+  "tree": "4de29751ddf1337f4baf5474b1e130f19b71c56c",
+  "global_source": {
+    "base": null,
+    "candidate": "9e74d315af33e120e95149b4ba2c16da1be2366f",
+    "kind": "head",
+    "prospective_merge": null,
+    "schema": "trnm-ci-source-v1",
+    "tested_commit": "9e74d315af33e120e95149b4ba2c16da1be2366f",
+    "tested_tree": "4de29751ddf1337f4baf5474b1e130f19b71c56c",
+    "tests_executed_by_identity_check": false,
+    "tracked_bytes": 7801072903,
+    "tracked_entries": 47720,
+    "tracked_worktree_verified": true
+  },
+  "cargo_graphs": {
+    "all-features": {
+      "dependency_edges": 327,
+      "dependency_nodes": 142,
+      "filter_platform": "x86_64-unknown-linux-gnu",
+      "workspace_packages": 28
+    },
+    "default": {
+      "dependency_edges": 307,
+      "dependency_nodes": 137,
+      "filter_platform": "x86_64-unknown-linux-gnu",
+      "workspace_packages": 28
+    }
+  },
+  "lockfile_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+  "native_commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "preflight",
+      "seconds": 0.03170555783435702,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 163,
+        "sha256": "c36978ab9baa08f1ebe6a5778bade4195021e094558adfd9816fcb1b8bc6e83b"
+      },
+      "timeout_seconds": 240
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "source-head",
+      "seconds": 0.0013615889474749565,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "sha256": "0bcc97da72162a37c7af594e3dfdc64d95f84dad0d544b78e636aed8b791e060"
+      },
+      "timeout_seconds": 240
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "source-clean-before",
+      "seconds": 1.4157766490243375,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 240
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "private-owner-ci",
+      "seconds": 28.150319991167635,
+      "stderr": {
+        "bytes": 299,
+        "sha256": "0b634bdf686987c1d827d948167f91f136c973d7f4d0f54bb0fe67d3850a20e5"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 900
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_consumer_source_v2_qualification"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "private-source-v2",
+      "seconds": 19.440439713187516,
+      "stderr": {
+        "bytes": 331,
+        "sha256": "7e9a6bf61f22a2d2c8fb0a5e6569344746131fa4699ee6682a97d32efb99aa25"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 300
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_error_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "private-live-json-errors",
+      "seconds": 102.14990546926856,
+      "stderr": {
+        "bytes": 275,
+        "sha256": "200f1760ef9a535ee8b0127a214d0208b1dc8b42c8514bd1decfc93dc0fbae04"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 900
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_io_error_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "private-io-errors",
+      "seconds": 20.78877273434773,
+      "stderr": {
+        "bytes": 293,
+        "sha256": "dbda89a447e9cd6541fc06f28bbfe8abb122b455191aaa9a3fc8900a16f79bba"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 900
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.tests.check_worker_ack_source_pack",
+        "--with-log",
+        "--with-ingress",
+        "--output",
+        "/home/qq/chain-90ce-work/9e74d315-native-v1/sourcepack",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/9e74d315-native-v1/sourcepack-target"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "distributed-source-pack",
+      "seconds": 18.58555453782901,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 188,
+        "sha256": "d8d6a821c698221d1bf75797b5a98687b23c309db2f702d15efc9c943c0e91d3"
+      },
+      "timeout_seconds": 240
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384/trillionnium",
+      "exit_code": 0,
+      "failure": null,
+      "name": "cargo-graph-default",
+      "seconds": 0.16434508888050914,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 695776,
+        "sha256": "2133365b19b44bf98d0ca2e395b4a81fc94b2556042085820c671b6ab0a15a39"
+      },
+      "timeout_seconds": 240
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu",
+        "--all-features"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384/trillionnium",
+      "exit_code": 0,
+      "failure": null,
+      "name": "cargo-graph-all-features",
+      "seconds": 0.16400198871269822,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 711888,
+        "sha256": "5b4c1a11ebb985bcd8faaf4234df2657d6656568ce7e680b38dfd18403c7c386"
+      },
+      "timeout_seconds": 240
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384/trillionnium",
+      "exit_code": 0,
+      "failure": null,
+      "name": "workspace-fmt",
+      "seconds": 7.373054726049304,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 240
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--target-dir",
+        "/home/qq/chain-90ce-work/9e74d315-native-v1/tmp/trnm-private-owner-bridge-target-bpiq8pch",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384/trillionnium",
+      "exit_code": 0,
+      "failure": null,
+      "name": "workspace-clippy",
+      "seconds": 67.31034970888868,
+      "stderr": {
+        "bytes": 7086,
+        "sha256": "98b393eaabf8080065da522eb0cda4cac0b40e3b8b9d5eca71e8b923d0b630ec"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 240
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "source-clean-after",
+      "seconds": 0.5152694168500602,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 240
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "name": "source-head-after",
+      "seconds": 0.0016824440099298954,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 82,
+        "sha256": "0bcc97da72162a37c7af594e3dfdc64d95f84dad0d544b78e636aed8b791e060"
+      },
+      "timeout_seconds": 240
+    }
+  ],
+  "global_summary": {
+    "path": "/home/qq/chain-90ce-work/9e74d315-global-v1/summary.json",
+    "bytes": 7817,
+    "sha256": "d8cee4b3d7e9aa3afeefbb3387416d1756c97ccbcd8b189d73d864287aaf2cca"
+  },
+  "native_original_aggregation": {
+    "path": "/home/qq/chain-90ce-work/9e74d315-native-v1/summary.json",
+    "bytes": 9462,
+    "sha256": "5a29a038e6fe98342fdada4829b3be2011635de938c86459f8dd9a813606928e"
+  },
+  "native_original_aggregation_status": "FAIL",
+  "native_original_aggregation_failure": "FileNotFoundError(2, 'No such file or directory')",
+  "native_summary_readback": {
+    "path": "/home/qq/chain-90ce-work/9e74d315-native-v1/summary-readback-v3.json",
+    "bytes": 4130560,
+    "sha256": "b509a1da4f1d413a63f5975c5e17ca1549c8bbaaccb50ff082c45e08449e0c9f"
+  },
+  "original_aggregation_failure_retained": true,
+  "summary_repair_reran_tests": false,
+  "all_original_command_streams_reverified": true,
+  "summary_v2_command_count_assertion_failed": true,
+  "summary_v3_required_exact_command_names_verified": true,
+  "bridge": {
+    "status": "PASS",
+    "execution": {
+      "complete_roster_executed": true,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_names": [],
+      "passed": 8,
+      "status": "PASS",
+      "summary": [
+        [
+          "ok",
+          "8",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "timed_out": false
+    },
+    "command_count": 22,
+    "source_unchanged": true,
+    "genuine_hia_texts": 11
+  },
+  "live_json": {
+    "status": "PASS",
+    "execution": {
+      "complete_roster_executed": true,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_names": [],
+      "passed": 10,
+      "status": "PASS",
+      "summary": [
+        [
+          "ok",
+          "10",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "timed_out": false
+    },
+    "command_count": 14,
+    "source_unchanged": true,
+    "coverage": {
+      "all_corpus_rows_accounted": true,
+      "all_reachable_original_json_codes": true,
+      "codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "explicit_scope_exclusions": 7452,
+      "live_owned_json_pairs": 17298,
+      "original_complete_function_used": true,
+      "original_corpus_cases": 24750
+    },
+    "copied_diagnostic_controls": 28,
+    "lifetime_cases": 3,
+    "genuine_hia_texts": 11
+  },
+  "io_error": {
+    "status": "PASS",
+    "execution": {
+      "complete_roster_executed": true,
+      "exit_code": 0,
+      "failed": 0,
+      "failed_names": [],
+      "passed": 5,
+      "status": "PASS",
+      "summary": [
+        [
+          "ok",
+          "5",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "timed_out": false
+    },
+    "command_count": 14,
+    "source_unchanged": true,
+    "complete_owner_pairs": 48,
+    "observation_keys": [
+      "actual_unrelated_refusals",
+      "categories",
+      "complete_owner_pairs",
+      "copied_status_refusals",
+      "owned_error_lifetime",
+      "raw_observations",
+      "same_text_distinct_types",
+      "standard_specials"
+    ]
+  },
+  "source_domains": {
+    "status": "PASS",
+    "candidate_commit": "9e74d315af33e120e95149b4ba2c16da1be2366f",
+    "reference_commit": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+    "candidate_source_count": 9783,
+    "reference_source_count": 9752,
+    "historical_source_union_count": 231,
+    "candidate_reference_both_unchanged": true,
+    "reference_reproduction": {
+      "actual_archive_readback": true,
+      "archive": {
+        "bytes": 1381714,
+        "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+      },
+      "dynamic_reference": {
+        "bytes": 1378752,
+        "sha256": "67b553e01c9b106bbe979de71f081fbf550db9ea2c6775a4edc88f799b9e784b"
+      },
+      "genuine_hia_objects": 11,
+      "member_count": 16,
+      "public": [
+        "trnm_worker_private_automatic_diagnostic_release_v2",
+        "trnm_worker_private_automatic_submission_v1",
+        "trnm_worker_private_automatic_submission_v2",
+        "trnm_worker_private_manual_append_v1",
+        "trnm_worker_private_manual_submission_v1",
+        "trnm_worker_private_owner_context_v1"
+      ],
+      "runtime_imports": [
+        "__errno_location",
+        "calloc",
+        "clock_gettime",
+        "free"
+      ],
+      "semantic_qualification_reexecuted": false,
+      "source_count": 360,
+      "static_manifest": {
+        "bytes": 89766,
+        "sha256": "9dece51f441d87b9cdb01e8ec395dabf5e52e43010c972c513cb715748bfd6eb"
+      },
+      "unchanged_builder": true
+    },
+    "scope": {
+      "candidate_source_is_actual_raw": true,
+      "clock_unwind_poisoning_equivalence": false,
+      "historical_raw_bindings_unchanged": true,
+      "identity_inverse_only": true,
+      "original_full_test_suite_executed": false,
+      "production_activation": false,
+      "ptrace_invoked": false,
+      "reference_source_is_actual_raw": true,
+      "worker_error_abi_equivalence": false,
+      "worker_runtime_selection": false
+    }
+  },
+  "source_pack": {
+    "status": "PASS",
+    "files": 2118,
+    "bytes": 42423676,
+    "actual_include_bytes_extraction": true
+  },
+  "raw_observations_retained_on_original_host": true,
+  "raw_archive_saved": false,
+  "worker_consumer_selected": false,
+  "whole_chain_native": false,
+  "production_activation": false
+}

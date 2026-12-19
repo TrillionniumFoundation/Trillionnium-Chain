@@ -1,0 +1,48 @@
+{
+  "schema": "cell-static-portable-wrapper-v1",
+  "status": "PASS",
+  "wrapper_sha256": "1404ea66814698c10bf177e99fa2923c52aebc15367b47d8dddabe256497a444",
+  "frozen_source_sha256": {
+    "static_capacity_reference.py": "3e42ea6051f9fb41d7c30d2cadf5420d85e84620e452c5cbb3390c9021145608",
+    "run_static_campaign.py": "ed9c1c367bbd6b76fe58a6ed6c3f1e4400b7888c420e68998db100ee21c391b7",
+    "preregistration.json": "d13261e11cd3f7551ed1dc51e0e29e38d782dd04e50430f1627977a8b8463506"
+  },
+  "original_result_sha256": "a1ed479bc72df0247560da6ea2ab2e41eeebbf299386a5f7a2f7731ba85912e5",
+  "prior_published_artifact_sha256": {
+    "formal/cell-deadline-capacity-v1/cell_deadline_flow_v1.py": "e541a76f82ff7cca83f7f38a9a236823417f5ca23f986ed3dd4baee1ff9e790f",
+    "docs/development/specs/pon/CELL_DEADLINE_CAPACITY_V1.md": "fd7ce1dc8b52d4e7d7366ef43bd1a3e9921e5b74e7cdea1d926d229d3b61c99e",
+    "evidence/cell-deadline-capacity-audit-20261217/local-reference-result.json": "80b3545ec9ff938d55c97c8cff08c3cac183ac74a575b2997969e3f7d7337b01",
+    "evidence/cell-deadline-capacity-audit-20261217/independent-math-result.json": "dd81a35be759450e92f0da749d9417fb7d103b4f2e55c87dccf2c20fabb8721f"
+  },
+  "adaptation": {
+    "output_directory": "/tmp/chain-static-publication-verification-cd98-20261217/run",
+    "preservation_paths": [
+      "formal/cell-deadline-capacity-v1/cell_deadline_flow_v1.py",
+      "docs/development/specs/pon/CELL_DEADLINE_CAPACITY_V1.md",
+      "evidence/cell-deadline-capacity-audit-20261217/local-reference-result.json",
+      "evidence/cell-deadline-capacity-audit-20261217/independent-math-result.json"
+    ],
+    "algorithm_or_instance_changes": false
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "original_execution_source_rewritten": false,
+  "network_executed": false,
+  "production_data_availability": false,
+  "adaptive_online_scheduler_implemented": false,
+  "counts": {
+    "instances": 68864,
+    "candidate_plan_evaluations": 1469664,
+    "valid_plan_evaluations": 436764,
+    "static_feasible_instances": 8054,
+    "offline_conditioned_feasible_instances": 8409,
+    "quantifier_gap_instances": 355,
+    "exact_f_equals_zero_checks": 18496
+  },
+  "sequential_records_sha256": "247919365ad123bff3e97abf6afdfba47970bb7a1775eb2825eeadb633ee417a",
+  "compressed_records_sha256": "de43fd9d70fbb05d1ae0f2c9852001ac5c72ef76a29bb8be3fc92a4666dd94cf",
+  "rerun_result_sha256": "9833134b843ecf4a9fba08d34200d50dc8d717c65db4d3198fbe66123370fd7c",
+  "original_comparison_bytes_reproduced": true,
+  "previous_study_unchanged": true,
+  "frozen_sources_unchanged": true,
+  "wrapper_wall_seconds": 9.52266956299718
+}

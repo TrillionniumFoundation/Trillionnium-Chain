@@ -1,0 +1,116 @@
+{
+  "additional_workflow_dispatch": false,
+  "commit_runs": {
+    "content": [
+      {
+        "text": "Action completed.",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "workflow_runs": [
+        {
+          "conclusion": null,
+          "id": 49066766542,
+          "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49066766542/jobs",
+          "logs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49066766542/logs",
+          "name": "hia-bench-corrected-evidence",
+          "run_number": 1535,
+          "status": "pending",
+          "workflow_id": 428782824
+        },
+        {
+          "conclusion": null,
+          "id": 49066766724,
+          "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49066766724/jobs",
+          "logs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49066766724/logs",
+          "name": "hia-native-migration",
+          "run_number": 1794,
+          "status": "pending",
+          "workflow_id": 419297254
+        },
+        {
+          "conclusion": null,
+          "id": 49066766590,
+          "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49066766590/jobs",
+          "logs_url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49066766590/logs",
+          "name": "hia-control-guard-cli",
+          "run_number": 119,
+          "status": "pending",
+          "workflow_id": 441074127
+        }
+      ]
+    }
+  },
+  "retrieved_after": "96982fce827a465000c7daa7412c026d2e7cb9b4 ordinary publication",
+  "schema": "trnm.hosted-workflow-observations.v1",
+  "snapshot_is_not_a_live_status_guarantee": true,
+  "snapshots": [
+    {
+      "label": "8fb-owner",
+      "result": {
+        "content": [
+          {
+            "text": "Action completed.",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "jobs": [
+            {
+              "conclusion": null,
+              "id": 150908064411,
+              "logs_url": null,
+              "name": "diagnostic",
+              "run_id": 49059687440,
+              "status": "queued",
+              "steps": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "2fd-owner",
+      "result": {
+        "content": [
+          {
+            "text": "Action completed.",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "jobs": [
+            {
+              "conclusion": null,
+              "id": 150912985442,
+              "logs_url": null,
+              "name": "diagnostic",
+              "run_id": 49061210067,
+              "status": "queued",
+              "steps": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "96982-native",
+      "result": {
+        "content": [
+          {
+            "text": "Action completed.",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "jobs": []
+        }
+      }
+    }
+  ]
+}

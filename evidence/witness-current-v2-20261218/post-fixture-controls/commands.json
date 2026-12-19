@@ -1,0 +1,85 @@
+[
+  {
+    "script": "test_hia_generation_current_consumers_v41.py",
+    "exit_code": 1,
+    "seconds": 0.8350445109990687,
+    "stderr_sha256": "270dc1678edd5708decd9418b23b12739b98e54709c338cf5e591a1644f30952",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 32 tests in 0.185s",
+      "",
+      "FAILED (errors=1)"
+    ]
+  },
+  {
+    "script": "test_hia_generation_current_join_v41.py",
+    "exit_code": 1,
+    "seconds": 1.0000878860009834,
+    "stderr_sha256": "1c24e1eb22250b1fc4348347d5b9a1d579acdc52d5a1f849f134d483a023b674",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 20 tests in 0.261s",
+      "",
+      "FAILED (errors=1)"
+    ]
+  },
+  {
+    "script": "test_hia_generation_current_observation_v41.py",
+    "exit_code": 0,
+    "seconds": 0.714874659999623,
+    "stderr_sha256": "5deac30870ecff6d882cd4a5328e3cab76b4c7ab0e47a3062d6b32759d078eba",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 5 tests in 0.267s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "script": "test_hia_generation_dispatch_consumer_v40.py",
+    "exit_code": 0,
+    "seconds": 0.2697592140011693,
+    "stderr_sha256": "c73508a9ca67c0d908d37ce447b6e9b4e96a5fe84169f07861306ccb596b0ea1",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 27 tests in 0.020s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "script": "test_hia_dispatch_qualification_inputs_v40.py",
+    "exit_code": 1,
+    "seconds": 0.2491879629997129,
+    "stderr_sha256": "0e63dcf81e80a8c164d825b0b9b780d2eab6dc4addf69acf974b6b282eb44c23",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "Traceback (most recent call last):",
+      "  File \"/tmp/chain-audit-16de6d-source/scripts/ci/test_hia_dispatch_qualification_inputs_v40.py\", line 17, in <module>",
+      "    from hia.platform.generation_streaming_dispatch_v40 import qualify",
+      "ModuleNotFoundError: No module named 'hia'"
+    ]
+  },
+  {
+    "script": "test_hia_registry_source_snapshot.py",
+    "exit_code": 0,
+    "seconds": 0.30049698100083333,
+    "stderr_sha256": "366108796c38b482a8fe1eb1f7033395f584b5285ce932ee8b9e788ac1e1a0f9",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 15 tests in 0.082s",
+      "",
+      "OK"
+    ]
+  }
+]

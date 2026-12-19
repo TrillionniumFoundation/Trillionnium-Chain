@@ -1,0 +1,351 @@
+{
+  "actual_bytes_hashed": 866087519,
+  "actual_cases": {
+    "artifacts-4096": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost"
+      ],
+      "sha256": "5f59b8f232de7a5daeac19448da0c6fc5ff2c81ade20cecd3e05dadf63f8a216",
+      "wire_bytes_retained": false
+    },
+    "combined-max": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost"
+      ],
+      "sha256": "dc42adf29489eecf343a0ca12edb2d820e5f48868320978281e32ff711f38385",
+      "wire_bytes_retained": false
+    },
+    "inputs-100000": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost"
+      ],
+      "sha256": "6c86fde39a2e1c8438f16205a21beecbd6f4c07d701f46e9f2de91a6589b5f3a",
+      "wire_bytes_retained": false
+    },
+    "inputs-65536": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost"
+      ],
+      "sha256": "ea1ce579253172217c3ae54a739ead25a5d2d21be92496bfd278fe4b62f8255e",
+      "wire_bytes_retained": false
+    },
+    "no-required": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost",
+        "direct"
+      ],
+      "sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+      "wire_bytes_retained": false
+    },
+    "one": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost",
+        "direct"
+      ],
+      "sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+      "wire_bytes_retained": false
+    },
+    "packages-100000": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost"
+      ],
+      "sha256": "3d8ad3422598f40ee8eb467de6f8cdec975e41666b8629b476051716bf0fcdff",
+      "wire_bytes_retained": false
+    },
+    "packages-65536": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost"
+      ],
+      "sha256": "38d681cb30f3b22fa49f4924f4c476108ede902699987b764f78377521f6c697",
+      "wire_bytes_retained": false
+    },
+    "required-100001": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost"
+      ],
+      "sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+      "wire_bytes_retained": false
+    },
+    "seventeen-long": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost",
+        "direct"
+      ],
+      "sha256": "c3145be17f18731b2204ecde7968d96698079055309a58bea66cc2d39339dbb4",
+      "wire_bytes_retained": false
+    },
+    "two": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost",
+        "direct"
+      ],
+      "sha256": "a19b3ebb7cb44804d332f37b79680ea8d1ee979d06f15f296df67f1256456776",
+      "wire_bytes_retained": false
+    },
+    "two-fifty-seven": {
+      "actual_current_equal": true,
+      "bytes": 168,
+      "native_backends": [
+        "selfhost",
+        "direct"
+      ],
+      "sha256": "8f2c05b639ee6a54fb889b8f4ff48d4472c4c631f16e4a9552896647e7b0e18d",
+      "wire_bytes_retained": false
+    }
+  },
+  "actual_f33_source_files": 1083,
+  "actual_files_hashed": 31701,
+  "actual_registry_source_files": 10975,
+  "actual_source_roots": {
+    "current": {
+      "actual_files": 10120,
+      "head": "641bfa435ce98cb0a859f8724180205d7e4fe274",
+      "tree": "cba50ab107b848bdc25205468f243b5b1b77ce7a"
+    },
+    "donor": {
+      "actual_files": 7296,
+      "head": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+      "tree": "b21a7b4984c743c12e86e3e56e97cae988480f73"
+    }
+  },
+  "audit_history": {
+    "attempt01": {
+      "bytes": 1193,
+      "path": "/home/qq/work/trnm-hia-c010-release-v3-independent-audit-01/verification.json",
+      "receipt": {
+        "actual_bytes_hashed": 532606372,
+        "actual_files_hashed": 20564,
+        "audit_scope": "completed-attempt03-only",
+        "error": "ValueError('locked/resolved registry')",
+        "evidence_root": "/var/tmp/c010-release-v3-gate-03",
+        "execution_rerun": false,
+        "gate_result": {
+          "bytes": 62230,
+          "sha256": "e41314a329161b5273997461a0a79b424d7e6def6439e0624268a380c3f5552a"
+        },
+        "prior_attempts_reclassified": false,
+        "producer_modified": false,
+        "schema": "trnm.release-v3-independent-retained-audit.v1",
+        "seconds": 3.659962149336934,
+        "status": "FAIL",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/qq/work/trnm-hia-c010-release-v3-independent-audit-01/audit.py\", line 116, in <module>\n    need(len(registry)==162 and len(resolved)==157 and all(registry[n]==v for n,v in resolved.items()),'locked/resolved registry')\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/work/trnm-hia-c010-release-v3-independent-audit-01/audit.py\", line 7, in need\n    if not ok:raise ValueError(why)\n              ^^^^^^^^^^^^^^^^^^^^^\nValueError: locked/resolved registry\n"
+      },
+      "runtime_job": "1a27b4fea8e-10ced-1e6d2",
+      "sha256": "174b6c6e64877ade2877ebd93a061c72e629fc39fdfe6fdde9adcc55247591b9"
+    },
+    "auditor_schema_error_is_not_runtime_failure": true,
+    "correction": "The auditor initially treated registry-before.json as the package map. It is a wrapper: all_locked_archives is the 162-entry filename.crate to bytes/SHA256 map, and resolved_registry_sources is the 157-package archive/source-file map. Audit02 compares the latter exactly with the separately captured resolved snapshot, verifies all162 retained archives, and hashes all157 actual resolved package file bodies. No runtime implementation, gate, expected result, source map or deadline changed.",
+    "correction_diff": {
+      "bytes": 3149,
+      "path": "/home/qq/work/trnm-hia-c010-release-v3-independent-audit-02/auditor-schema-correction.diff",
+      "sha256": "3b12f434109694fc559eb400a5a34620d25811c8bf7343be96a4e33c01357d63"
+    },
+    "prior_failure_preserved": true
+  },
+  "audit_scope": "completed-attempt03-only",
+  "auditor_source": {
+    "bytes": 12200,
+    "path": "/home/qq/work/trnm-hia-c010-release-v3-independent-audit-02/audit.py",
+    "sha256": "d74f1007f9e36bd0bdd445faa7797204d2c0ba095b3369200c8e8ff8955334dd"
+  },
+  "complete_test_roster": [
+    "content_v1::tests::complete_artifact_and_all_metadata_enter_the_strong_commitment",
+    "content_v1::tests::retained_file_reads_exact_bytes_and_refuses_partial_offset",
+    "content_v1::tests::short_long_wrong_locator_and_old_digest_wrapper_are_refused",
+    "pq_release::tests::activation_after_root_rotation_requires_current_manifest_quorum",
+    "pq_release::tests::activation_has_distinct_quorum_and_requires_current_published_manifest",
+    "pq_release::tests::activation_requires_live_current_generation_manifest",
+    "pq_release::tests::actual_mldsa_quorum_advances_only_verified_role",
+    "pq_release::tests::bootstrap_requires_out_of_band_pin_threshold_and_separate_keys",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_failed_or_missing_callback_never_retains_an_observation",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_public_accept_verification_and_one_checkpoint_advance",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_signature_failure_before_owner_time_failure",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_v0_content_and_exact_signed_message_binding",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_observation_is_bound_to_root_role_message_and_signature_bytes",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_still_checks_current_owner_state_after_valid_signature",
+    "pq_release::tests::current_tests::current_activation_rechecks_publication_expiry_and_replacement",
+    "pq_release::tests::current_tests::current_bundle_check_requires_exact_role_content_and_independent_checkpoint",
+    "pq_release::tests::current_tests::current_check_after_rotation_and_recovery_requires_current_publisher_quorum",
+    "pq_release::tests::current_tests::current_check_rejects_replaced_content_and_rolled_back_owner_against_future_frontier",
+    "pq_release::tests::current_tests::current_check_uses_live_expiry_and_committed_clock_floor_without_mutating_it",
+    "pq_release::tests::duplicates_corruption_and_cross_role_signatures_never_count_as_quorum",
+    "pq_release::tests::existing_release_bundle_path_uses_real_pq_quorum_and_provenance_checks",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_binds_every_root_field_and_independent_pin",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_creates_independent_empty_state_and_fresh_time",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_keeps_historical_expiry_separate_from_current_use",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_never_reuses_a_quorum_or_signature_result",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_preserves_full_preparation_limits_and_error_order",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_rotation_still_requires_both_quorums_and_retirement",
+    "pq_release::tests::live_event_quota_bounds_recovery_and_failed_updates_do_not_spend_it",
+    "pq_release::tests::old_content_requires_new_signed_rollback_and_versions_never_decrease",
+    "pq_release::tests::old_software_bundle_can_be_reapproved_after_root_rotation_only_by_current_quorum",
+    "pq_release::tests::quorum_preflight_tests::release_counts_lengths_and_bad_extra_signatures_still_fail_closed",
+    "pq_release::tests::quorum_preflight_tests::release_preflights_late_cache_pin_faults_before_invalid_first_signature",
+    "pq_release::tests::quorum_preflight_tests::release_preflights_late_duplicate_before_invalid_first_signature",
+    "pq_release::tests::quorum_preflight_tests::release_preflights_late_unknown_before_invalid_first_signature",
+    "pq_release::tests::quorum_preflight_tests::rotation_preflights_successor_counts_before_old_signature_math",
+    "pq_release::tests::quorum_preflight_tests::rotation_preflights_successor_duplicate_before_old_signature_math",
+    "pq_release::tests::quorum_preflight_tests::rotation_preflights_successor_unknown_before_old_signature_math",
+    "pq_release::tests::quorum_preflight_tests::rotation_still_verifies_every_extra_old_and_new_signature",
+    "pq_release::tests::quorum_preflight_tests::successful_release_rotation_and_recovery_preserve_complete_authority_state",
+    "pq_release::tests::recovery_requires_complete_ordered_history_and_bound_observation_times",
+    "pq_release::tests::recovery_retains_key_retirement_and_expired_root_cannot_authorize_content",
+    "pq_release::tests::retained_verifier_tests::retained_verifiers_recheck_each_actual_message_and_signature",
+    "pq_release::tests::retained_verifier_tests::retained_verifiers_recovery_rechecks_signatures_and_current_generation",
+    "pq_release::tests::retained_verifier_tests::retained_verifiers_require_current_role_membership_and_exact_spki",
+    "pq_release::tests::retained_verifier_tests::retained_verifiers_rotation_replaces_keys_only_after_both_quorums",
+    "pq_release::tests::retired_keys_cannot_be_reintroduced_even_with_valid_root_signatures",
+    "pq_release::tests::root_rotation_preserves_content_versions_and_refuses_skipped_generation",
+    "pq_release::tests::root_rotation_requires_old_and_new_quorums_not_candidate_self_authority",
+    "pq_release::tests::signed_message_binds_role_network_expiry_content_and_full_checkpoint",
+    "pq_release::tests::validated_root_tests::validated_root_keeps_public_encoding_and_owner_time_distinct",
+    "pq_release::tests::validated_root_tests::validated_root_rotation_keeps_clock_key_and_sequence_rejection_order",
+    "pq_release::tests::validated_root_tests::validated_root_rotation_retains_both_quorums_and_exact_checkpoint_message",
+    "pq_release::tests::validated_root_tests::validated_root_still_checks_all_keys_roles_and_original_error_precedence",
+    "tests::exact_bundle_and_sbom_are_verified",
+    "tests::independent_build_comparison_uses_outputs_not_builder_identity"
+  ],
+  "current_calls": 12,
+  "current_stdout_stderr_pairs": 12,
+  "direct_full_domain_qualified": false,
+  "direct_matches": 5,
+  "direct_not_run": 7,
+  "evidence_root": "/var/tmp/c010-release-v3-gate-03",
+  "execution_rerun": false,
+  "gate_result": {
+    "bytes": 62230,
+    "sha256": "e41314a329161b5273997461a0a79b424d7e6def6439e0624268a380c3f5552a"
+  },
+  "intervals": {
+    "hia-donor": {
+      "bytes": 2385620,
+      "sha256": "26e9b058c238009dafd4d46712c51d61ef8132f1c56a84af8e16ddecdf821b6e"
+    },
+    "include-admission": {
+      "bytes": 58683,
+      "sha256": "aa22516d817e2eed3445ea917d9e676712386a525b6aeb991e79c4acbd57195f"
+    },
+    "native": {
+      "bytes": 1125,
+      "sha256": "66a584b7d8dcdc00c4484221d1dc49c5e6055e2ed3b17130367bbd5bfe3c2c08"
+    },
+    "producer": {
+      "bytes": 3618211,
+      "sha256": "ccb624c8c33a5846f1bb9778c066be5871808b6310150a16f76b315b28bae12c"
+    },
+    "reference": {
+      "bytes": 1427,
+      "sha256": "34fe9b71872154efe3baf4ba43b273cab8a5f7925e42d6e9f862c64c33d18e3e"
+    },
+    "registry": {
+      "bytes": 1297606,
+      "sha256": "bca8afac52440436e60b571d8dc4cedc0f684bd102afd677d32996afcedaa53a"
+    },
+    "suite": {
+      "bytes": 2755,
+      "sha256": "ef1d78858bccef54ba96e1e142d816f1f34fa62119640e3210ce6dffb58c1fb5"
+    },
+    "tools": {
+      "bytes": 277683,
+      "sha256": "528698a76ca3878ac303a7766f0f99f512688852861ebd2e88619de50b477373"
+    }
+  },
+  "large_original_wire_bodies_retained": false,
+  "locked_registry_packages": 162,
+  "native_images": {
+    "direct": {
+      "bytes": 193440,
+      "sha256": "cef92626e5604029699c9cef7f704c65a5a7082a85caca770d6182b1b9d936e0"
+    },
+    "selfhost": {
+      "bytes": 181096,
+      "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+    }
+  },
+  "original_commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+  "original_exported_files": 1830,
+  "original_native_stdout_stderr_pairs": 29,
+  "prior_attempts_reclassified": false,
+  "producer_modified": false,
+  "production_activation": false,
+  "raw_verification_receipt": {
+    "bytes": 13229,
+    "path": "/home/qq/work/trnm-hia-c010-release-v3-independent-audit-02/verification.raw.json",
+    "runtime_job": "1a27b52a459-10ced-1e6f4",
+    "sha256": "7baa26a9e847748064b153ae3dd089080d11b2dcc81b592d1dac41809dfdf1e0"
+  },
+  "receipt_scope": "Independent review of retained completed V3 attempt03; history metadata added after preserving the exact successful raw review receipt.",
+  "resolved_registry_packages": 157,
+  "schema": "trnm.release-v3-independent-retained-audit.v1",
+  "seconds": 4.926285017281771,
+  "selfhost_matches": 12,
+  "separate_current_build": true,
+  "signature_authority_qualified": false,
+  "status": "PASS",
+  "suites": {
+    "current": {
+      "doctests": 0,
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 0,
+      "measured": 0,
+      "roster": {
+        "bytes": 5785,
+        "sha256": "294664d89959bce452392a035c7a1be12dab9253c15f4b3144182bc8382aa61c"
+      },
+      "test_binary": {
+        "bytes": 3193248,
+        "path": "/var/tmp/c010-release-v3-gate-03/current-crate/target/debug/deps/trnm_release_bundle-95b709405f1a5141",
+        "sha256": "0fcd138f2e71b38d4f076328e88fcce3d8c97d9385c6c865c293634840c0c06b"
+      },
+      "unit_tests": 55
+    },
+    "original": {
+      "doctests": 0,
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 0,
+      "measured": 0,
+      "roster": {
+        "bytes": 5785,
+        "sha256": "294664d89959bce452392a035c7a1be12dab9253c15f4b3144182bc8382aa61c"
+      },
+      "test_binary": {
+        "bytes": 3193248,
+        "path": "/var/tmp/c010-release-v3-gate-03/reference/target/debug/deps/trnm_release_bundle-95b709405f1a5141",
+        "sha256": "0fcd138f2e71b38d4f076328e88fcce3d8c97d9385c6c865c293634840c0c06b"
+      },
+      "unit_tests": 55
+    }
+  },
+  "tested_current_commit": "641bfa435ce98cb0a859f8724180205d7e4fe274",
+  "tools": 14,
+  "verified_file_identities": {
+    "bytes": 7493044,
+    "path": "/home/qq/work/trnm-hia-c010-release-v3-independent-audit-02/verified-file-identities.json",
+    "sha256": "24c9db4d013a47e991980f67c5a44e63a4d5d58466195e400727493906bc6220"
+  },
+  "whole_chain_complete": false
+}

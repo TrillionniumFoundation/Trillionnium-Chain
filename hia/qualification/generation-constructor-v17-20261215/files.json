@@ -1,0 +1,42 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 2517,
+      "sha256": "1e46e9637fa4fd951292fac60f2cc3a6060813204123ca6e7f709eabaa9b0af4"
+    },
+    "independent-readback.json": {
+      "bytes": 2932,
+      "sha256": "ee59537e86e08dcc11fabcfad46aff8bd1fa3e9d01ab139526add67b0ae372ae"
+    },
+    "independent-verification.json": {
+      "bytes": 2980,
+      "sha256": "63bdba54d0ee4b52dfd357fdc1104ce0dce6f776418c5ed9fb8a8dae22656334"
+    },
+    "integrated-service-receipts.tar.xz": {
+      "bytes": 5909636,
+      "sha256": "e63f6dc61936a8b70c7af11106fbcfd889643af8a62d48fe5865dbcf39709086"
+    },
+    "original-source-pair.json": {
+      "bytes": 7743,
+      "sha256": "e68d0a136b96290f3e7f5e03b7f83b48742f26f772d40c06f778b7be3449a85d"
+    },
+    "post-gate-plan-update.json": {
+      "bytes": 875,
+      "sha256": "474ec512ab1b0a35cb1058244663b78ec284a9655382b28eb0db4c2d7d77b436"
+    },
+    "production-source-manifest.json": {
+      "bytes": 6431,
+      "sha256": "0935a0e7b86e4fe4c190918c3fbc61f8ab70d3226ca8eddbaafc642193e49ad0"
+    },
+    "runtime-output.json": {
+      "bytes": 3588,
+      "sha256": "834f8e6d8256e4b077c3146e9fcc81463eada380938eb5bd2aaf09b1302ae817"
+    },
+    "runtime-status.json": {
+      "bytes": 734,
+      "sha256": "767df7a18aa592b61907ec223742522c4caf29623542aa3298121ca1447e14e9"
+    }
+  },
+  "runtime_lock_sidecars_are_not_repository_inputs": true,
+  "schema": "trnm.v17-qualification-files.v1"
+}

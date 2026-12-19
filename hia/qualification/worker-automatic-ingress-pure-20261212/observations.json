@@ -1,0 +1,194 @@
+{
+  "additional_ptrace_execution": false,
+  "allocation_panic_unwind_qualified": false,
+  "archives": [
+    {
+      "bytes": 9818052,
+      "complete_runtime_filesystem": false,
+      "entries": 577,
+      "name": "automatic-v2-a7f7409-observations.tar.xz",
+      "sha256": "c2c8ccd45d447f42aa9372c8d0d179b5811382f005dc5fff3a71fbcb1356c75b"
+    },
+    {
+      "bytes": 5025168,
+      "complete_runtime_filesystem": false,
+      "entries": 2224,
+      "name": "ingress-96982fc-observations.tar.xz",
+      "sha256": "49193daa0e8fb807f3d7af41b0efeada5cf7415a9a8440598a58e8e920270004"
+    },
+    {
+      "bytes": 7624,
+      "complete_runtime_filesystem": false,
+      "entries": 89,
+      "name": "publication-observations.tar.xz",
+      "sha256": "86271e16a261aa33242990f9fbeb00c67b52306e1a8b497ca60db367b0dd2839"
+    },
+    {
+      "bytes": 9065416,
+      "complete_runtime_filesystem": false,
+      "entries": 3886,
+      "name": "parent-ingress-observations.tar.xz",
+      "sha256": "98e76d49dd1bb2296d04b801dd6050133ce4ba19ac13233067f2cf2c9f16bec0"
+    }
+  ],
+  "automatic": {
+    "cases": 24750,
+    "controls": 342,
+    "durable_job": "1a26d9b3f35-10ced-113c5",
+    "full_report_sha256": "fa4ba5ee985166748172b88dbe62b0a3d403cfa679f183c1e18f936b8f6d7550",
+    "publication_report_sha256": "96a3d82f0d3b86488e9d174d9454ce64ed4cb12d38c1cd40e07a146853d654b1",
+    "rust_factory_tests": 6
+  },
+  "evidence_parent": "96982fce827a465000c7daa7412c026d2e7cb9b4",
+  "global_migration_gates": "OPEN",
+  "historical_observations": [
+    {
+      "bytes": 1332,
+      "observation": {
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "large_64mib_gate_executed": null,
+        "status": "FAIL",
+        "typed_original_cases": null
+      },
+      "path": "/workspace/scratch/d0bb6b996b60/ingress-update-differential-v1/result.json",
+      "scope": "initial-source",
+      "sha256": "5c85ae583f9889c12aaef6a94413e43cc066f6e37aac14c2d882c50d278412c2"
+    },
+    {
+      "bytes": 53009,
+      "observation": {
+        "error": null,
+        "large_64mib_gate_executed": false,
+        "status": "PASS",
+        "typed_original_cases": 4105
+      },
+      "path": "/workspace/scratch/d0bb6b996b60/ingress-update-differential-v2/result.json",
+      "scope": "initial-regular-only",
+      "sha256": "250078375ac18c002061d58dddaf314e649770486d9c3c89f144eeaef89a9f42"
+    },
+    {
+      "bytes": 1007,
+      "observation": {
+        "error": "ValueError('Large native JSON bytes differ from actual original')",
+        "large_64mib_gate_executed": null,
+        "status": "FAIL",
+        "typed_original_cases": null
+      },
+      "path": "/workspace/scratch/d0bb6b996b60/ingress-update-final-dcba-v1/gate/result.json",
+      "scope": "unfixed-dcba",
+      "sha256": "9e375e54e0d7815e3dd948322bd2d2b7928fb7cfbd31a862b0af1668c1ccbb4d"
+    },
+    {
+      "bytes": 714,
+      "observation": {
+        "authoritative_exit_or_timeout_observed": false,
+        "candidate": "32250ac5d4acbec5bc95c06dfdd5b1a8dc1d754d",
+        "completed_original_commands": [
+          {
+            "command": "version",
+            "exit_code": 0,
+            "receipt_sha256": "1ba15932ba9b97a056bf9887be3f8eab59ae0008de7620b4333493c93d915195"
+          },
+          {
+            "command": "metadata",
+            "exit_code": 0,
+            "receipt_sha256": "63062d179f1e139b3509cb861ffca9436b83f1088731515dc119ce0894084e1f"
+          }
+        ],
+        "full_gate_success_claimed": false,
+        "prior_dcba_failure_preserved": true,
+        "raw_files_preserved": true,
+        "reason": "Local executor disconnected; original unified exec session could not be resumed",
+        "session_id": 33482,
+        "status": "INCOMPLETE"
+      },
+      "path": "/workspace/scratch/d0bb6b996b60/ingress-update-final-32250ac-v1/interrupted-observation.json",
+      "scope": "interrupted-32250ac",
+      "sha256": "2be76af78f1dccef2d8ce0d55bc55c7913e014cae34c026555c24b628e619dab"
+    }
+  ],
+  "implementation_commits": [
+    "a7f740965137951afff97e1e795a84433f6cc76f",
+    "96982fce827a465000c7daa7412c026d2e7cb9b4"
+  ],
+  "ingress": {
+    "capacity_controls": 12223,
+    "durable_job": "1a26da3bdc7-10ced-114ae",
+    "encoder_comparisons": 1285,
+    "full_report_sha256": "04d0f760853fed42ae5eaded4374c8db0faaf940b3ed728a4dd807f7615fa490",
+    "inner_timeout_seconds": 60,
+    "large_cases": 8,
+    "large_commands": 17,
+    "original_status_tests": 7,
+    "outer_timeout_seconds": 900,
+    "private_refusals": 2708,
+    "publication_report_sha256": "9bb41fdfb7076339c5deb6af0fd8121f4ac40ea5a1cd9f9c281e9d44d5069923",
+    "regular_commands": 462,
+    "typed_cases": 4105,
+    "workspace_controls": 1032
+  },
+  "original_rust_packages": 26,
+  "os_owners_qualified": false,
+  "production_qualified": false,
+  "pure_component_gates": {
+    "automatic_replay_diagnostic_v2": "PASS",
+    "typed_ingress_update": "PASS"
+  },
+  "retired_original_rust_packages": 0,
+  "rust_tree": "fe587bf877c2ef4cde40d7470fce4eea0964fcda",
+  "schema": "trnm.automatic-ingress-pure-qualification.v1",
+  "supporting_files": [
+    {
+      "bytes": 13801,
+      "path": "README.md",
+      "sha256": "be9ab9d50bf82555f2f35a2b70fce6993ed0ade3f4fcd235cf467f44c2af6e01"
+    },
+    {
+      "bytes": 4179,
+      "path": "archival-observations.json",
+      "sha256": "48e665dabf4f0a2da7c29f64995602f5d214b9eea49ccb089c74bbd2cb968dca"
+    },
+    {
+      "bytes": 1635,
+      "path": "automatic-independent-final-readback.json",
+      "sha256": "f8ae63488f9afe2739b298973f499ce8a6fee6bda3acfca6398d5a8b9a858e38"
+    },
+    {
+      "bytes": 9818052,
+      "path": "automatic-v2-a7f7409-observations.tar.xz",
+      "sha256": "c2c8ccd45d447f42aa9372c8d0d179b5811382f005dc5fff3a71fbcb1356c75b"
+    },
+    {
+      "bytes": 5101,
+      "path": "checkout-runtime-observations.json",
+      "sha256": "422a099f26d822fc2a7b8e99259836cb6829f078bc150a35c2d11bd467e31f82"
+    },
+    {
+      "bytes": 3271,
+      "path": "hosted-observations.json",
+      "sha256": "a56060485b674bf7c32be3cd064f48012ac733d349f1f9cd7ef87048f1dc4843"
+    },
+    {
+      "bytes": 5025168,
+      "path": "ingress-96982fc-observations.tar.xz",
+      "sha256": "49193daa0e8fb807f3d7af41b0efeada5cf7415a9a8440598a58e8e920270004"
+    },
+    {
+      "bytes": 4340,
+      "path": "ingress-independent-final-readback.json",
+      "sha256": "920d110a95c06656d1a271bf8298b44cf77f167b67f5fbf775debf5a7175ba8f"
+    },
+    {
+      "bytes": 9065416,
+      "path": "parent-ingress-observations.tar.xz",
+      "sha256": "98e76d49dd1bb2296d04b801dd6050133ce4ba19ac13233067f2cf2c9f16bec0"
+    },
+    {
+      "bytes": 7624,
+      "path": "publication-observations.tar.xz",
+      "sha256": "86271e16a261aa33242990f9fbeb00c67b52306e1a8b497ca60db367b0dd2839"
+    }
+  ],
+  "unpublished_snapshot_factory_included": false,
+  "whole_worker_native": false
+}

@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/proc/self/fd/4"
+  ],
+  "cleanup": null,
+  "cleanup_limit_seconds": 3,
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/pinned-native/compile-provider-emitter",
+  "end_monotonic_ns": 4354389138094981,
+  "environment": {
+    "PATH": ""
+  },
+  "executable_bytes": 673903,
+  "executable_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "exit_code": 0,
+  "input_bytes": 284700,
+  "input_sha256": "f0d9f66a19a51e495c56bf648675780d4ef2af55bac38061b79cdd815fbc76a4",
+  "output_bytes": 245696,
+  "output_sha256": "4a715a230b3b10ed7b795de09c101642b86aff90b726f82f8ef4de544f9358c4",
+  "stage": "compile-provider-emitter",
+  "start_monotonic_ns": 4354388962917847,
+  "stderr_hex": "",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timed_out": false,
+  "wall_limit_seconds": 30
+}

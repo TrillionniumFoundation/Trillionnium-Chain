@@ -1,0 +1,138 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_journal_append_v2
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  n:usize = buffer.len(input)
+  minimum:usize = const() {"value":76}
+  maximum:usize = const() {"value":16460}
+  lower:bool = compare.ge(n,minimum)
+  upper:bool = compare.le(n,maximum)
+  framed:bool = bool.and(lower,upper)
+  branch framed capacity(input,output,work,n) bad_shape()
+block capacity(ci:readbuf,co:mutbuf,cw:mutbuf,cn:usize)
+  out_len:usize = buffer.len(co)
+  work_len:usize = buffer.len(cw)
+  out_min:usize = const() {"value":80}
+  work_min:usize = const() {"value":1328}
+  out_ok:bool = compare.ge(out_len,out_min)
+  work_ok:bool = compare.ge(work_len,work_min)
+  enough:bool = bool.and(out_ok,work_ok)
+  branch enough check(ci,co,cw,cn) short()
+block check(ar:readbuf,ao:mutbuf,aw:mutbuf,an:usize)
+  old_at:u64 = const() {"value":64}
+  old:u64 = call(ar,old_at) {"function":"tr_read"}
+  max:u64 = const() {"value":18446744073709551615}
+  possible:bool = compare.ne(old,max)
+  branch possible journal_limit(ar,ao,aw,an,old) arithmetic()
+block journal_limit(lr:readbuf,lo:mutbuf,lw:mutbuf,ln:usize,ls:u64)
+  cap_at:usize = const() {"value":72}
+  cap:u64 = call(lr,cap_at) {"function":"gev2_read_u32"}
+  per_record:u64 = const() {"value":12}
+  bound_j:u64 = int.mul.wrap(cap,per_record)
+  one_j:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(ls,one_j)
+  within_j:bool = compare.le(next,bound_j)
+  branch within_j initialize(lr,lo,lw,ln,next) limit()
+block arithmetic()
+  rc_arith:u32 = const() {"value":1}
+  ret(rc_arith)
+block limit()
+  rc_limit:u32 = const() {"value":2}
+  ret(rc_limit)
+block initialize(ii:readbuf,io:mutbuf,iw:mutbuf,in_len:usize,in_seq:u64)
+  rc:u64 = call(iw) {"function":"tr_sha_init"}
+  zero:u64 = const() {"value":0}
+  okay:bool = compare.eq(rc,zero)
+  branch okay prefix(ii,io,iw,in_len,in_seq) internal()
+block prefix(pi:readbuf,po:mutbuf,pw:mutbuf,pn:usize,pseq:u64)
+  position0:u64 = const() {"value":1208}
+  word0:u64 = const() {"value":7598805597117378416}
+  _p0:u64 = call(pw,position0,word0) {"function":"tr_put"}
+  position1:u64 = const() {"value":1216}
+  word1:u64 = const() {"value":8243116152216970614}
+  _p1:u64 = call(pw,position1,word1) {"function":"tr_put"}
+  position2:u64 = const() {"value":1224}
+  word2:u64 = const() {"value":7308890739083147053}
+  _p2:u64 = call(pw,position2,word2) {"function":"tr_put"}
+  position3:u64 = const() {"value":1232}
+  word3:u64 = const() {"value":7074432014458577266}
+  _p3:u64 = call(pw,position3,word3) {"function":"tr_put"}
+  position4:u64 = const() {"value":1240}
+  word4:u64 = const() {"value":3636143727088985205}
+  _p4:u64 = call(pw,position4,word4) {"function":"tr_put"}
+  n64:u64 = int.cast(pn) {"mode":"wrap"}
+  hlen:u64 = const() {"value":76}
+  payload_len:u64 = int.sub.wrap(n64,hlen)
+  seq_pos:u64 = const() {"value":1312}
+  _seq:u64 = call(pw,seq_pos,pseq) {"function":"tr_put"}
+  len_pos:u64 = const() {"value":1320}
+  _length:u64 = call(pw,len_pos,payload_len) {"function":"tr_put"}
+  first:u64 = const() {"value":0}
+  jump copy_header(pi,po,pw,payload_len,first)
+block copy_header(hi:readbuf,ho:mutbuf,hw:mutbuf,hl:u64,ha:u64)
+  dest:u64 = const() {"value":1248}
+  address:u64 = int.add.wrap(dest,ha)
+  value:u64 = call(hi,ha) {"function":"tr_read"}
+  _copy:u64 = call(hw,address,value) {"function":"tr_put"}
+  stride:u64 = const() {"value":8}
+  hbytes:u64 = const() {"value":64}
+  ahead:u64 = int.add.wrap(ha,stride)
+  done:bool = compare.eq(ahead,hbytes)
+  branch done frame_hash(hi,ho,hw,hl) copy_header(hi,ho,hw,hl,ahead)
+block frame_hash(fi:readbuf,fo:mutbuf,fw:mutbuf,fl:u64)
+  basef:u64 = const() {"value":1208}
+  widthf:u64 = const() {"value":120}
+  rcf:u64 = call(fw,basef,widthf) {"function":"tr_sha_update_work"}
+  zerof:u64 = const() {"value":0}
+  okf:bool = compare.eq(rcf,zerof)
+  branch okf payload(fi,fo,fw,fl) internal()
+block payload(yi:readbuf,yo:mutbuf,yw:mutbuf,yl:u64)
+  at_payload:u64 = const() {"value":76}
+  rc_y:u64 = call(yi,at_payload,yl,yw) {"function":"tr_sha_update"}
+  zero_y:u64 = const() {"value":0}
+  okay_y:bool = compare.eq(rc_y,zero_y)
+  branch okay_y final_hash(yi,yo,yw) internal()
+block final_hash(zr:readbuf,zo:mutbuf,zw:mutbuf)
+  rc_z:u64 = call(zw) {"function":"tr_sha_final"}
+  zero_z:u64 = const() {"value":0}
+  first_z:usize = const() {"value":0}
+  okay_z:bool = compare.eq(rc_z,zero_z)
+  branch okay_z emit_head(zr,zo,zw,first_z) internal()
+block emit_head(hr:readbuf,hout:mutbuf,hwork:mutbuf,hidx:usize)
+  old_at_h:u64 = const() {"value":64}
+  old_h:u64 = call(hr,old_at_h) {"function":"tr_read"}
+  old_out:u64 = const() {"value":0}
+  _oldh:u64 = call(hout,old_out,old_h) {"function":"tr_put"}
+  old_root_at:usize = const() {"value":32}
+  old_root_out:usize = const() {"value":8}
+  root_size:usize = const() {"value":32}
+  _oldroot:usize = call(hr,hout,old_root_at,old_root_out,root_size) {"function":"gri_copy"}
+  new_at_h:u64 = const() {"value":1312}
+  new_h:u64 = call(hwork,new_at_h) {"function":"tr_get"}
+  new_out:u64 = const() {"value":40}
+  _newh:u64 = call(hout,new_out,new_h) {"function":"tr_put"}
+  jump emit(hout,hwork,hidx)
+block emit(eo:mutbuf,ew:mutbuf,i:usize)
+  digest_at:usize = const() {"value":1168}
+  position:usize = int.add.wrap(digest_at,i)
+  value_e:u8 = buffer.load(ew,position)
+  root_out_at:usize = const() {"value":48}
+  root_dst:usize = int.add.wrap(i,root_out_at)
+  _ = buffer.store(eo,root_dst,value_e)
+  step:usize = const() {"value":1}
+  width_e:usize = const() {"value":32}
+  next_e:usize = int.add.wrap(i,step)
+  finished:bool = compare.eq(next_e,width_e)
+  branch finished success() emit(eo,ew,next_e)
+block success()
+  success_rc:u32 = const() {"value":0}
+  ret(success_rc)
+block bad_shape()
+  shape_rc:u32 = const() {"value":101}
+  ret(shape_rc)
+block short()
+  short_rc:u32 = const() {"value":102}
+  ret(short_rc)
+block internal()
+  hash_rc:u32 = const() {"value":103}
+  ret(hash_rc)
+end

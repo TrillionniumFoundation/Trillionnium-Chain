@@ -1,0 +1,117 @@
+{
+  ".github/workflows/generation-witness-request-v16.yml": {
+    "bytes": 5292,
+    "mode": 420,
+    "sha256": "a219cb74f49f2f8ce9d2a19252698d2b85cd7cc62d6b8f3db7ed93920933ae62"
+  },
+  "hia/platform/generation_witness_request_v16/README.md": {
+    "bytes": 5071,
+    "mode": 420,
+    "sha256": "f956526c6ca260df4822035de24769c7bda4c97c0b762e354051e83ba818a7ca"
+  },
+  "hia/platform/generation_witness_request_v16/api.h": {
+    "bytes": 2820,
+    "mode": 420,
+    "sha256": "03d9752c73fc130b7d8550fa7ed7eb4bc1e4ad4e6486e80f75c06b5023824690"
+  },
+  "hia/platform/generation_witness_request_v16/authoring/generate_carrier.py": {
+    "bytes": 4767,
+    "mode": 420,
+    "sha256": "28d18dbc63a63ed49fb3beedcb3a10e0445f5c42fe1255ae6fa15a38793e0636"
+  },
+  "hia/platform/generation_witness_request_v16/authoring/generate_owner.py": {
+    "bytes": 2664,
+    "mode": 420,
+    "sha256": "d82565aa51e62be019b895777de7be020d65cdf06360847fb97d84643df53a99"
+  },
+  "hia/platform/generation_witness_request_v16/authoring/request.dsl.py": {
+    "bytes": 8027,
+    "mode": 420,
+    "sha256": "4330e970e6d445e8efe1542b2058b77d74e1b2deb7dc423b5b77c7a7785938b3"
+  },
+  "hia/platform/generation_witness_request_v16/binding.py": {
+    "bytes": 1725,
+    "mode": 420,
+    "sha256": "fa06bcbee51f60031e49ac75073a344c8b2b582d010c167574df4504451c2c26"
+  },
+  "hia/platform/generation_witness_request_v16/build.py": {
+    "bytes": 9125,
+    "mode": 420,
+    "sha256": "c343139b66ce0e1bcfc9997148a8fb3ff72826cf25ea67754dbd5a24345116af"
+  },
+  "hia/platform/generation_witness_request_v16/carrier_emitter.hepta": {
+    "bytes": 51102,
+    "mode": 420,
+    "sha256": "9a580e14b2a1965a335b8dc242dbb70df97583d3607049d32dd861b1cb0fde45"
+  },
+  "hia/platform/generation_witness_request_v16/carrier_linux_x64.S": {
+    "bytes": 8048,
+    "mode": 420,
+    "sha256": "bf4c951fae71a307346849a0d2ef4feeeaf51738d2668a535c122aae6357a825"
+  },
+  "hia/platform/generation_witness_request_v16/component-fragment.json": {
+    "bytes": 316,
+    "mode": 420,
+    "sha256": "c0ca9ed80b7e147c43ca31470c52e3885e2a641f0e58144c7273f31c256edcb5"
+  },
+  "hia/platform/generation_witness_request_v16/emission.py": {
+    "bytes": 4988,
+    "mode": 420,
+    "sha256": "2631129369c3ff46dfec894975a1a19fb08f0c7692ed67bb414e9f47a96ca28b"
+  },
+  "hia/platform/generation_witness_request_v16/emit_host.py": {
+    "bytes": 2561,
+    "mode": 420,
+    "sha256": "87072595581cc95eb8625a41f87d1bf39e237a1b34e857c89909a0e44b0b223b"
+  },
+  "hia/platform/generation_witness_request_v16/exports.map": {
+    "bytes": 160,
+    "mode": 420,
+    "sha256": "251292b7a07b6c405d437bd9f5f7e13033e99efa8ee6c3d0d052c646fd095fcb"
+  },
+  "hia/platform/generation_witness_request_v16/foundation-fragment.json": {
+    "bytes": 2214,
+    "mode": 420,
+    "sha256": "1743f91416828c0b4c5a07c62fc6d5803783aa871771fe71f0e7b8027aabf24c"
+  },
+  "hia/platform/generation_witness_request_v16/frozen-inputs.json": {
+    "bytes": 2674,
+    "mode": 420,
+    "sha256": "25caed613c09b3348bb4e73f79ca8cb4548a0aa31fbb66150a6e0f53435711d7"
+  },
+  "hia/platform/generation_witness_request_v16/link_readback.py": {
+    "bytes": 4616,
+    "mode": 420,
+    "sha256": "54949030ac4116ae6d1c68deb52987b2c292a440d42dc83c8d34cdd6548a76ed"
+  },
+  "hia/platform/generation_witness_request_v16/owner.hepta": {
+    "bytes": 75727,
+    "mode": 420,
+    "sha256": "fc01db009267dd15ee52f6fe9acdb21194fa485f5d774b066f94ef54c2002ca0"
+  },
+  "hia/platform/generation_witness_request_v16/qualify.py": {
+    "bytes": 19344,
+    "sha256": "4b0682fa57c72a191193fd0f2453133ab959241d4ce3958b61c65c2967a8c844",
+    "mode": 420
+  },
+  "hia/tests/rust_generation_witness_request_v16_oracle.rs": {
+    "bytes": 14739,
+    "mode": 420,
+    "sha256": "c9bd97bedeef4f7712ed7683fdb9b663508d84a44b7ece42d56afbc609a3c343"
+  },
+  "hia/tests/rust_generation_witness_request_v16_reference.rs": {
+    "bytes": 28118,
+    "mode": 420,
+    "sha256": "4cb2a6ddc3a0010c3bd4a468254f6f71aacfa1a3d677c9631b14d57d71263f26"
+  },
+  "hia/tests/test_settlement_generation_witness_request_v16.py": {
+    "bytes": 1810,
+    "mode": 420,
+    "sha256": "8279698bf898883e0088d21887d853acdb88b5ba418d982a4b939dcccd231b58"
+  },
+  "scripts/ci/run_generation_witness_request_v16.py": {
+    "bytes": 7886,
+    "mode": 493,
+    "sha256": "3103aadb674949a21d347299cb0dd3f65e9e17dc0ec8216ade1596a467a86fd2"
+  }
+}

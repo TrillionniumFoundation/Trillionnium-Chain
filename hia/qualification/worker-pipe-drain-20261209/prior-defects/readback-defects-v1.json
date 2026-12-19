@@ -1,0 +1,50 @@
+{
+  "accepted_mutants": 7,
+  "baseline": "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v2/qualification",
+  "baseline_sha256": "c8fe142982751df45d36cdbc209fa354974295354de5016edfb28dca4423d8a7",
+  "baseline_unchanged": true,
+  "baseline_valid": true,
+  "image_sha256": "de69612f21d7e2513a28c3650da7ee288d4192073c7f16c1a18a5b15b1b076ec",
+  "reader_sources": {
+    "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/worker_pipe_drain/contract.py": "2b21f2a38b65963d6ade728b9b9aa45e5fc1ad886e7f13f3a77587fcff1494e9",
+    "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/worker_pipe_drain/controls.py": "c5839cd5c5780add4d759cddf122f855ed058d036714fc0923f2ce32ad78496e",
+    "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/worker_pipe_drain/original.py": "328035fcaaa3d9d3f9501631bda6d891dc9fb2d511ea2d90ca096085e3a2fae6",
+    "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/worker_pipe_drain/qualify.py": "b2843b1ada723837877f282d2b19c8eaf2bed4197e8b12b90a398fe5491e1193"
+  },
+  "reader_sources_unchanged": true,
+  "rows": [
+    {
+      "accepted": true,
+      "name": "empty-original-compiler-command"
+    },
+    {
+      "accepted": true,
+      "name": "false-original-rustc-version"
+    },
+    {
+      "accepted": true,
+      "name": "missing-original-compiler-raw-logs"
+    },
+    {
+      "accepted": true,
+      "name": "false-original-case-command"
+    },
+    {
+      "accepted": true,
+      "name": "missing-actual-dependency-rlib",
+      "omitted_dependency": "dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib",
+      "remaining_input_count": 6
+    },
+    {
+      "accepted": true,
+      "name": "arbitrary-callable-roster"
+    },
+    {
+      "accepted": true,
+      "name": "failed-callable-row"
+    }
+  ],
+  "schema": "trnm.worker-pipe-independent-readback-audit.v1",
+  "seconds": 1.509671595878899,
+  "status": "COMPLETE"
+}

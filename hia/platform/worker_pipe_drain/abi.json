@@ -1,0 +1,28 @@
+{
+  "borrowed_nonblocking_fd_range": [
+    0,
+    2147483647
+  ],
+  "entries": {
+    "adopt": 1200,
+    "both": 3248,
+    "nonblocking": 1712,
+    "prepare": 1968,
+    "release": 4016,
+    "snapshot": 3760,
+    "step": 2480,
+    "view": 3504
+  },
+  "image_bytes": 8192,
+  "image_sha256": "7de9e319232bee5e08fff2c22f5c394dc2c3886fdf73165b1b73e8ca0f70fc53",
+  "output_limit": 8388608,
+  "owner_bytes": 16781312,
+  "production_activation": false,
+  "read_attempts": 8,
+  "read_bytes": 8192,
+  "runtime_host_business_proxy": false,
+  "schema": "trnm.worker-pipe-drain-abi.v1",
+  "snapshot_bytes": 80,
+  "target": "x86_64-linux",
+  "whole_worker_native": false
+}

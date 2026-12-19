@@ -1,0 +1,26 @@
+{
+  "authority_sha256": "dbc11eb4b03f0f099f5ad18b471954898e690b6babbbba3b20a966cd9ff2d624",
+  "counter_bytes": 32,
+  "counter_offset": 162056,
+  "diagnostic_only": true,
+  "frozen_composed_sha256": "1864c90c1872a3d96cf565ae23bda2a6e5f34e30c5d88c6565bcb6f0eed2ab17",
+  "functions": 84,
+  "private_work_bytes": 162056,
+  "probe_sha256": "9de7536d4263352daa2a58396550e12cc19c68cf36367eb891fffbdd50191584",
+  "probe_work_bytes": 162088,
+  "production_api": false,
+  "schema": "trnm.pq-sign-matrix-cache.v24.cached-probe-inputs",
+  "source_inputs": {
+    "hia/src/crypto/keccak_stream.hepta": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea",
+    "hia/src/crypto/ml_dsa.hepta": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358",
+    "hia/src/crypto/ml_dsa_keygen.hepta": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea",
+    "hia/src/crypto/ml_dsa_owner.hepta": "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05",
+    "hia/src/crypto/ml_dsa_poly.hepta": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2",
+    "hia/src/crypto/ml_dsa_sign.hepta": "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93",
+    "hia/src/crypto/pq_auth_owner.hepta": "f32a87be2c8f6aee783cdde4975b1b1e15e39525dd0d791a4d10507dbdb6f32c",
+    "hia/src/crypto/pq_frame.hepta": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e",
+    "hia/src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+    "hia/src/crypto/sha512_arena.hepta": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02",
+    "hia/src/crypto/sha512_stream.hepta": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+  }
+}

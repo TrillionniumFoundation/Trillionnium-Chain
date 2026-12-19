@@ -1,0 +1,139 @@
+{
+  "all_full_scope_flags_false": true,
+  "candidate_four_inputs_unchanged": true,
+  "final_committable_source_map_equal": true,
+  "held_denial": {
+    "elapsed_ns": 28484683194,
+    "existing_stream_status": "NOT_EXECUTED",
+    "failure": "RuntimeError('held-WAL execution explicitly denied by negative gate test')",
+    "held_wal_status": "FAIL",
+    "semantic_status": "PASS",
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "status": "FAIL"
+  },
+  "no_snapshot_physical_transfer": true,
+  "normal": {
+    "elapsed_ns": 67681018519,
+    "existing_stream_status": "PASS",
+    "failure": null,
+    "held_wal_status": "PASS",
+    "physical_status": "SNAPSHOT_RESOURCE_CONTROLS_NOT_EXECUTED",
+    "schema": "trnm.snapshot-private-custody-qualification.v3",
+    "semantic_status": "PASS",
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "status": "SCOPED_CONTROLS_PASS"
+  },
+  "only_function_sources_and_provider_shared": true,
+  "row_images": {
+    "snapshot_rows_object": {
+      "bytes": 331336,
+      "sha256": "4a459aa5c933593a67a7a5d39b43442cb907d22804c195e092fe80843f15a80d"
+    },
+    "stream_owner_image": {
+      "bytes": 330753,
+      "sha256": "7dfa7d95b8565cf41fe3ad4c5af9a84d73bcc95742c24f00d1d1a986b94ae669"
+    }
+  },
+  "row_images_byte_identical": false,
+  "status": "ACTUAL_CUSTODY_WAL_AND_COMPLETE_STREAM_PASS_NEGATIVE_GATES_REFUSED",
+  "stream": {
+    "all_57_sources_rechecked": true,
+    "all_three_sqlite_provider_ids_match": true,
+    "controls": [
+      {
+        "name": "captured-native-owner-original-rust-and-real-provider",
+        "status": "PASS"
+      },
+      {
+        "name": "empty-binary-boundaries-seal-clone-drop-and-native-growth",
+        "status": "PASS"
+      },
+      {
+        "name": "pending-invisibility-offset-ticket-replay-cancel-and-recovery",
+        "status": "PASS"
+      },
+      {
+        "name": "exact-new-framing-and-unchanged-source-row-lifecycle",
+        "status": "PASS"
+      },
+      {
+        "name": "interleaved-custody-drop-and-close-zero-entire-native-arena",
+        "status": "PASS"
+      },
+      {
+        "name": "original-invalid-row-prefix-order-and-full-count-admission",
+        "status": "PASS"
+      },
+      {
+        "name": "actual-sqlite-full-16mib-cold-held-wal-and-successor-private-rows",
+        "status": "PASS"
+      },
+      {
+        "name": "private-nonwrapping-transfer-ticket-and-guarded-zero-release",
+        "status": "PASS"
+      },
+      {
+        "name": "actual-kernel-mremap-growth",
+        "status": "PASS"
+      },
+      {
+        "name": "actual-kernel-allocation-refusal",
+        "status": "PASS"
+      }
+    ],
+    "controls_total": 10,
+    "native_images_rechecked": {
+      "linux_emitter.image": {
+        "bytes": 36767,
+        "sha256": "d67c3ceeca9724c0453128c950da07a5262bfda233ab6c8b6d4ce36b7d7c39ce"
+      },
+      "owner.elf": {
+        "bytes": 405008,
+        "sha256": "5a5724b5e807dddaca8efbda99bb1820605f4f6b59b054d9227288ae8af1dd97"
+      },
+      "owner.image": {
+        "bytes": 330753,
+        "sha256": "7dfa7d95b8565cf41fe3ad4c5af9a84d73bcc95742c24f00d1d1a986b94ae669"
+      },
+      "root.image": {
+        "bytes": 72695,
+        "sha256": "6de62aca4f056a662830ab20d408ce7804c8410b98a6337e91115389bb2fcbbd"
+      }
+    },
+    "original_oracles": 22,
+    "physical_status": "PASS",
+    "provider": {
+      "bytes": 1972088,
+      "sha256": "34ff9eef20e123dc3870231a70136bf47092e24d086c4871fb62c91f8b3514c7"
+    },
+    "semantic_status": "PASS",
+    "source_inputs": 57,
+    "sqlite_cases": 3,
+    "status": "PASS"
+  },
+  "stream_denial": {
+    "elapsed_ns": 39029205434,
+    "existing_stream_status": "FAIL",
+    "failure": "RuntimeError('full streamed-row execution explicitly denied by negative gate test')",
+    "held_wal_status": "PASS",
+    "semantic_status": "PASS",
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "status": "FAIL"
+  },
+  "strict_missing": [
+    "native-arena-relocation",
+    "native-allocation-failure",
+    "late-sqlite-failure",
+    "guarded-carrier-lifetimes",
+    "negative-source-integrity"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "bytes": 11312464,
+  "elapsed_seconds": 97.1167285433039,
+  "encoding": "tar internal hardlinks for byte-identical regular files; xz preset 6",
+  "excluded": [
+    {
+      "path": "snapshot-shard-v8-cli-v1/original-rust-values",
+      "reason": "Unchanged shared policy build cache; actual preparation logs and executable identities retained"
+    },
+    {
+      "bytes": 49793584,
+      "path": "snapshot-shard-v8-cli-v1/trnm-rust-state",
+      "reason": "Unchanged shared policy binary; actual compile log and executable fences retained",
+      "sha256": "ab97f5a2d57841e88baca565fe5aa3da515d5e44bc05830be419f121d9b24447"
+    },
+    {
+      "bytes": 7359136,
+      "path": "snapshot-shard-v8-cli-v1/trnm-rust-original-tests",
+      "reason": "Unchanged shared policy binary; actual compile log and executable fences retained",
+      "sha256": "34eb0a6714a597a7474b045e33d4b03da1f47bcc9b07a3c349b3682ae7b23362"
+    },
+    {
+      "bytes": 8424104,
+      "path": "snapshot-shard-v8-cli-v1/trnm-rust-protocol",
+      "reason": "Unchanged shared policy binary; actual compile log and executable fences retained",
+      "sha256": "ab9e21accef2ea0f22b9a2b7fab75979fff515dfafba504e96a6b81d7d8e7e88"
+    },
+    {
+      "bytes": 21410688,
+      "path": "snapshot-shard-v8-cli-v1/trnm-rust-crypto",
+      "reason": "Unchanged shared policy binary; actual compile log and executable fences retained",
+      "sha256": "9f94404622cdc21df035feda754902845d6e7c8570f5db30c01a798806e18d7a"
+    },
+    {
+      "bytes": 4790824,
+      "path": "snapshot-shard-v8-cli-v1/trnm-rust-checkpoint",
+      "reason": "Unchanged shared policy binary; actual compile log and executable fences retained",
+      "sha256": "c4b8dae3b55bed646ebad43d84231a1406d1782e4b75d5095ba935fa54da6b6e"
+    },
+    {
+      "path": "snapshot-shard-v8-cli-v1/snapshot/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-shard-v8-cli-v2/hia-state-import-snapshot/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-shard-v8-cli-v3/hia-state-import-snapshot/original/target",
+      "reason": "Cargo/Python intermediate"
+    }
+  ],
+  "hardlink_members": 1427,
+  "members": 1832,
+  "previous_encoding": {
+    "bytes": 44042296,
+    "sha256": "4b3db173aa01efdd53a723c64a648fee1bd1b749f00bdc6a28c7b798c91eeb03"
+  },
+  "regular_bytes": 334721414,
+  "sha256": "32f698a9ceb2a3e31784f90b4b9f42410b86e8a7052f8dbe6bc69af8782510b7",
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "unique_regular_payloads": 403
+}

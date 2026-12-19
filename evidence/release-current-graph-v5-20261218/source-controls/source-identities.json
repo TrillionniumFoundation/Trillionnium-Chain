@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "path": "hia/platform/release_unsigned_current_graph_v5/__init__.py",
+      "bytes": 61,
+      "sha256": "a7ae5baece81472dbca765d47207a2bfe1e599dd0688bbd69c8af26511d0e4ca"
+    },
+    {
+      "path": "hia/platform/release_unsigned_current_graph_v5/contract.py",
+      "bytes": 9632,
+      "sha256": "845214f43883891b571de0cb2030b444c0744fec500f1c1aae69eb7232ecb2c7"
+    },
+    {
+      "path": "hia/platform/release_unsigned_current_graph_v5/current.py",
+      "bytes": 159,
+      "sha256": "b01f13ce53462ce11e65fc2d9ac1ef7fa6734e44d03800b4b718f675ed753f0a"
+    },
+    {
+      "path": "hia/platform/release_unsigned_current_graph_v5/README.md",
+      "bytes": 3237,
+      "sha256": "8dd12247c6b1608ff5074d537a6e67e05424bdffaf4273adeed1e59da1ce79b9"
+    },
+    {
+      "path": "scripts/ci/hia_release_unsigned_full_v5.py",
+      "bytes": 366,
+      "sha256": "31b88cde3846bf23d1581d6dae58e14a5687e9142a62b47a0c117533f41d1b6e"
+    },
+    {
+      "path": "scripts/ci/test_hia_release_unsigned_full_v5.py",
+      "bytes": 7958,
+      "sha256": "1589d113da8c68c521c0a3a0df65bb575cef8fab4a97b6e20a4fa29acdb0b171"
+    },
+    {
+      "path": ".github/workflows/release-unsigned-current-graph-v5.yml",
+      "bytes": 8640,
+      "sha256": "f7c8e336a29ec496ec8b2bc9224aec199d8ea00a75413c9250a816ba74ab376a"
+    }
+  ],
+  "source_controls_only": true,
+  "native_release_qualified": false
+}

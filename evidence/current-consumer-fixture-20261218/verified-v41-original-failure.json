@@ -1,0 +1,179 @@
+{
+  "head": "9677fd9e5ace9b533ae5e026f7563248e0e71157",
+  "run_id": 50274370711,
+  "original_artifacts": [
+    {
+      "group": "singletons",
+      "artifact_id": 17219323208,
+      "zip_sha256": "05b579ebd1563b0e4982623b0a8653a4cdf7e001378bf147e0a8e9a2ed782757",
+      "zip_bytes": 54773279,
+      "contexts": {},
+      "requested_contexts": [
+        "current-default",
+        "direct-verify",
+        "selfhost-verify",
+        "direct-dispatch",
+        "selfhost-dispatch",
+        "direct-payment",
+        "selfhost-payment"
+      ],
+      "status": "FAIL",
+      "failure": "ValueError('Retained command failed: /tmp/gc41-50274370711-1-s/current/commands/current-observation-controls')",
+      "qualification_flags": {
+        "current_complete_active_libraries_qualified": false,
+        "current_verify_dispatch_payment_composition_qualified": false,
+        "historical_pq_profile_qualified": false,
+        "ignored_tests_qualified": false,
+        "requested_contexts_qualified": false
+      },
+      "all_retained_command_stream_identities_match": true,
+      "commands": [
+        {
+          "label": "current-consumer-controls",
+          "exit_code": 0,
+          "seconds": 0.287495277000005,
+          "timed_out": false,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 5745,
+            "sha256": "67fdf586a9d95011db54701c65db8c0894309bef5877bab426d18cd695a176ea"
+          }
+        },
+        {
+          "label": "current-join-controls",
+          "exit_code": 0,
+          "seconds": 0.24372605899999655,
+          "timed_out": false,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 3655,
+            "sha256": "e19ecb78af00be822b38b3a5c2f02fb4331924c1f666f4363c2e59c2f0404451"
+          }
+        },
+        {
+          "label": "current-observation-controls",
+          "exit_code": 1,
+          "seconds": 0.12935681900000873,
+          "timed_out": false,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 6458,
+            "sha256": "0252d98d31f13dd26f03007d4872deae98bc4b55e54b40fc0ca01ec0509f9182"
+          }
+        },
+        {
+          "label": "format",
+          "exit_code": 0,
+          "seconds": 14.285253310999991,
+          "timed_out": false,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    },
+    {
+      "group": "combinations",
+      "artifact_id": 17221471083,
+      "zip_sha256": "890002b6ccf447f446501b4fb4f7d3d1e3a700c523c6257fe82005da21b06959",
+      "zip_bytes": 54773121,
+      "contexts": {},
+      "requested_contexts": [
+        "current-default",
+        "direct-verify-dispatch",
+        "selfhost-verify-dispatch",
+        "direct-verify-payment",
+        "selfhost-verify-payment",
+        "direct-dispatch-payment",
+        "selfhost-dispatch-payment",
+        "direct-verify-dispatch-payment",
+        "selfhost-verify-dispatch-payment"
+      ],
+      "status": "FAIL",
+      "failure": "ValueError('Retained command failed: /tmp/gc41-50274370711-1-c/current/commands/current-observation-controls')",
+      "qualification_flags": {
+        "current_complete_active_libraries_qualified": false,
+        "current_verify_dispatch_payment_composition_qualified": false,
+        "historical_pq_profile_qualified": false,
+        "ignored_tests_qualified": false,
+        "requested_contexts_qualified": false
+      },
+      "all_retained_command_stream_identities_match": true,
+      "commands": [
+        {
+          "label": "current-consumer-controls",
+          "exit_code": 0,
+          "seconds": 0.30074782199997685,
+          "timed_out": false,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 5745,
+            "sha256": "6e394cd9c3da9d8a21ef9b7013e6c763961b17b2595e8899efb99d34ab9a6bd2"
+          }
+        },
+        {
+          "label": "current-join-controls",
+          "exit_code": 0,
+          "seconds": 0.2710756650000121,
+          "timed_out": false,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 3655,
+            "sha256": "6a642b2076733fd5ea63fc29460f0547cd6ed2ea4cb59c6acb63c9695f5a3bae"
+          }
+        },
+        {
+          "label": "current-observation-controls",
+          "exit_code": 1,
+          "seconds": 0.13603616799997553,
+          "timed_out": false,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 6458,
+            "sha256": "3d9c97e62b473ecaf34d39b78b0754db18b16525828ebb18b51508a73243b28a"
+          }
+        },
+        {
+          "label": "format",
+          "exit_code": 0,
+          "seconds": 15.959690295999991,
+          "timed_out": false,
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ]
+    }
+  ],
+  "repair_scope": "Only Linux socket-control test fixture root; all original 15 test method ASTs unchanged; no production path budget or native qualification changed",
+  "current_consumers_closed": false,
+  "runtime_contexts_executed_in_this_ci_attempt": 0
+}

@@ -1,0 +1,449 @@
+{
+  "schema": "trnm.exact-committed-quality-readback.v1",
+  "job_status": {
+    "at_unix_ms": 1797071830581,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a269d2e1a8-10ced-e3a1",
+    "launch_nonce": "bacf60019e60ac88e60630a927215ab7",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 6073,
+        "stored": 6073
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "head": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+  "tree": "388b300687a515c4581d72c5fefb728b9bd83088",
+  "all_13_commands_passed": true,
+  "push_ref_update": "refs/heads/feature/chain-hia-a73dad-8a42849 8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a refs/heads/feature/chain-hia-native 5d0d6c8cb2e8d28830589b4c065ee043abd93e64\n",
+  "scope": "Exact full-source and Cargo quality. The separate manual/new-record rebase suite is required for this candidate. Prior full Worker timeout remains failed. No whole-Worker or SQLite activation claim.",
+  "files": [
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/receipt.json",
+      "bytes": 8888,
+      "sha256": "4b28c84cc4cb7cceef6a010040fceab6e7cb6000279a6958940fcd6ccd3cb18d",
+      "json": {
+        "cargo_build_cache": "/home/qq/work/trnm-hia-a73dad-20261212/exact-71e0de9-v1-quality/cargo-target",
+        "cargo_lock_after": {
+          "bytes": 42397,
+          "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+        },
+        "cargo_lock_before": {
+          "bytes": 42397,
+          "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+        },
+        "cargo_lock_unchanged": true,
+        "commands": [
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "scripts/ci/verify_ci_source.py",
+              "--kind",
+              "head",
+              "--expected-head",
+              "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+              "--output",
+              "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/source-before.json"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "source-before",
+            "seconds": 16.58108955156058,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 423,
+              "sha256": "aeb2ec63833e3f7314868a02c4627586686a5889d8ae16e1d2ed75048ccca0f5"
+            }
+          },
+          {
+            "argv": [
+              "bash",
+              "scripts/project-preflight.sh",
+              "--audit"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "preflight",
+            "seconds": 0.03456821199506521,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 165,
+              "sha256": "5e22dfe783bb90d2fdb2a7b4eea37d3f23874473d5ab197822da68a2c1cbce64"
+            }
+          },
+          {
+            "argv": [
+              "rustc",
+              "-Vv"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "rustc-version",
+            "seconds": 0.012568993028253317,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 196,
+              "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+            }
+          },
+          {
+            "argv": [
+              "cargo",
+              "-Vv"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "cargo-version",
+            "seconds": 0.015489619225263596,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 339,
+              "sha256": "c034ed37e1ee0ec102326f27e9b3b8fe6a481f8c8ad28df58a2e117b241c0f0e"
+            }
+          },
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "scripts/ci/check_repository.py"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "repository",
+            "seconds": 7.754555171821266,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 308,
+              "sha256": "7894ea2a33270364daa8ec9edaeb2b35bdb63fa5a716e5fbf4d3d025a438d835"
+            }
+          },
+          {
+            "argv": [
+              "cargo",
+              "fmt",
+              "--manifest-path",
+              "trillionnium/Cargo.toml",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "fmt",
+            "seconds": 7.3270707302726805,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          {
+            "argv": [
+              "cargo",
+              "metadata",
+              "--locked",
+              "--manifest-path",
+              "trillionnium/Cargo.toml",
+              "--format-version",
+              "1"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "cargo-metadata-default",
+            "seconds": 0.1480061300098896,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 893476,
+              "sha256": "d5d15aafea3ad0218df7a814d56cb3f912bdba599392714ec1be4f9ce89ab00d"
+            }
+          },
+          {
+            "argv": [
+              "cargo",
+              "metadata",
+              "--locked",
+              "--manifest-path",
+              "trillionnium/Cargo.toml",
+              "--all-features",
+              "--format-version",
+              "1"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "cargo-metadata-all-features",
+            "seconds": 0.07886567199602723,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 909609,
+              "sha256": "74ba70bb5beda4d8b629579eaff6f581b001b708812416e005324d8fd344910e"
+            }
+          },
+          {
+            "argv": [
+              "cargo",
+              "clippy",
+              "--locked",
+              "--manifest-path",
+              "trillionnium/Cargo.toml",
+              "--workspace",
+              "--all-targets",
+              "--all-features",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "clippy",
+            "seconds": 26.61526417825371,
+            "stderr": {
+              "bytes": 295,
+              "sha256": "12b12fec8cafee6ecc09e8c4f9ec00f47565c277283844d259905d80a810ef92"
+            },
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          {
+            "argv": [
+              "cargo",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "trillionnium/Cargo.toml",
+              "-p",
+              "trnm-worker-agent",
+              "--all-targets",
+              "--all-features",
+              "--target-dir",
+              "/home/qq/work/trnm-hia-a73dad-20261212/exact-71e0de9-v1-quality/cargo-target"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "retained-worker-tests",
+            "seconds": 4.758711653761566,
+            "stderr": {
+              "bytes": 577,
+              "sha256": "8f6fc244354a5f6ef7dc974e66daea520731a39f1d3d40363e709aa8d6023701"
+            },
+            "stdout": {
+              "bytes": 41400,
+              "sha256": "d38fb34854301d86dcf7c73c7d9022455651e7023829741a7ddb3bbb7e60791a"
+            }
+          },
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "scripts/ci/test_ci_source_integrity.py"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "negative-source-integrity",
+            "seconds": 1.9313245280645788,
+            "stderr": {
+              "bytes": 6414,
+              "sha256": "fc5c9c15a9036dbeed4b3ecd029fe29f8c22c4c305164ed0de11090c2a987143"
+            },
+            "stdout": {
+              "bytes": 862,
+              "sha256": "f734338d9fb9d64a0a1149c2d19f0a4cfaa5fc488f055c9f7360eec7fd6a28fb"
+            }
+          },
+          {
+            "argv": [
+              "bash",
+              "scripts/project-preflight.sh",
+              "--push",
+              "origin",
+              "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "push-preflight",
+            "seconds": 0.39881112426519394,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 164,
+              "sha256": "86e193a5a9f3fdb813f68c6d7551ec64bab9962788f8a67b812df293b7758fa7"
+            }
+          },
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "scripts/ci/verify_ci_source.py",
+              "--kind",
+              "head",
+              "--expected-head",
+              "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+              "--output",
+              "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/source-after.json"
+            ],
+            "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-final",
+            "exit_code": 0,
+            "label": "source-after",
+            "seconds": 6.224280857946724,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 423,
+              "sha256": "aeb2ec63833e3f7314868a02c4627586686a5889d8ae16e1d2ed75048ccca0f5"
+            }
+          }
+        ],
+        "failure": null,
+        "head": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+        "historical_loader_hold_resolved": false,
+        "phase": "quality",
+        "production_activation": false,
+        "schema": "trnm.exact-candidate-validation-processes.v1",
+        "status": "PASS",
+        "tree": "388b300687a515c4581d72c5fefb728b9bd83088",
+        "whole_worker_native": false
+      }
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/source-before.json",
+      "bytes": 423,
+      "sha256": "aeb2ec63833e3f7314868a02c4627586686a5889d8ae16e1d2ed75048ccca0f5",
+      "json": {
+        "base": null,
+        "candidate": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+        "tested_tree": "388b300687a515c4581d72c5fefb728b9bd83088",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 7736076446,
+        "tracked_entries": 47348,
+        "tracked_worktree_verified": true
+      }
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/source-after.json",
+      "bytes": 423,
+      "sha256": "aeb2ec63833e3f7314868a02c4627586686a5889d8ae16e1d2ed75048ccca0f5",
+      "json": {
+        "base": null,
+        "candidate": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+        "kind": "head",
+        "prospective_merge": null,
+        "schema": "trnm-ci-source-v1",
+        "tested_commit": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+        "tested_tree": "388b300687a515c4581d72c5fefb728b9bd83088",
+        "tests_executed_by_identity_check": false,
+        "tracked_bytes": 7736076446,
+        "tracked_entries": 47348,
+        "tracked_worktree_verified": true
+      }
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/repository.stdout",
+      "bytes": 308,
+      "sha256": "7894ea2a33270364daa8ec9edaeb2b35bdb63fa5a716e5fbf4d3d025a438d835",
+      "text": "{\"activation\": false, \"head\": \"8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a\", \"local_links\": 10472, \"normal_dependency_edges\": 29, \"result\": \"PASS\", \"runtime_implemented\": false, \"rust_files\": 1628, \"source_state\": \"committed-clean\", \"tree\": \"388b300687a515c4581d72c5fefb728b9bd83088\", \"workspace_packages\": 28}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/push-preflight.stdout",
+      "bytes": 164,
+      "sha256": "86e193a5a9f3fdb813f68c6d7551ec64bab9962788f8a67b812df293b7758fa7",
+      "text": "{\"result\": \"PASS\", \"mode\": \"--push\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"feature/chain-hia-a73dad-8a42849\", \"remote_policy_mutated\": false}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/retained-worker-tests.stdout",
+      "bytes": 41400,
+      "sha256": "d38fb34854301d86dcf7c73c7d9022455651e7023829741a7ddb3bbb7e60791a",
+      "summary_lines": [
+        "running 383 tests",
+        "test result: ok. 383 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.00s",
+        "running 5 tests",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s",
+        "running 5 tests",
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+      ],
+      "complete_stdout_retained_remotely": true
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/negative-source-integrity.stderr",
+      "bytes": 6414,
+      "sha256": "fc5c9c15a9036dbeed4b3ecd029fe29f8c22c4c305164ed0de11090c2a987143",
+      "text": "test_actual_bytes_are_checked_even_if_status_reports_clean (__main__.TrackedSourceTests.test_actual_bytes_are_checked_even_if_status_reports_clean) ... ok\ntest_assume_unchanged_cannot_hide_modified_source (__main__.TrackedSourceTests.test_assume_unchanged_cannot_hide_modified_source) ... ok\ntest_executable_mode_checked_even_when_git_ignores_filemode (__main__.TrackedSourceTests.test_executable_mode_checked_even_when_git_ignores_filemode) ... ok\ntest_graft_file_is_rejected (__main__.TrackedSourceTests.test_graft_file_is_rejected) ... ok\ntest_hidden_index_flag_is_rejected_even_without_changes (__main__.TrackedSourceTests.test_hidden_index_flag_is_rejected_even_without_changes) ... ok\ntest_intermediate_directory_symlink_rejected (__main__.TrackedSourceTests.test_intermediate_directory_symlink_rejected) ... ok\ntest_new_native_c_bytes_are_verified_without_an_extension_allowlist (__main__.TrackedSourceTests.test_new_native_c_bytes_are_verified_without_an_extension_allowlist) ... ok\ntest_nonregular_file_rejected_without_waiting_for_fifo (__main__.TrackedSourceTests.test_nonregular_file_rejected_without_waiting_for_fifo) ... ok\ntest_prospective_merge_accepts_exact_ancestor_candidate_tree (__main__.TrackedSourceTests.test_prospective_merge_accepts_exact_ancestor_candidate_tree) ... ok\ntest_prospective_merge_accepts_exact_diverged_combination (__main__.TrackedSourceTests.test_prospective_merge_accepts_exact_diverged_combination) ... ok\ntest_prospective_merge_ignores_environment_merge_driver (__main__.TrackedSourceTests.test_prospective_merge_ignores_environment_merge_driver) ... ok\ntest_prospective_merge_ignores_local_union_attributes (__main__.TrackedSourceTests.test_prospective_merge_ignores_local_union_attributes) ... ok\ntest_prospective_merge_local_binary_attributes_cannot_reject_valid_tree (__main__.TrackedSourceTests.test_prospective_merge_local_binary_attributes_cannot_reject_valid_tree) ... ok\ntest_prospective_merge_never_executes_local_merge_driver (__main__.TrackedSourceTests.test_prospective_merge_never_executes_local_merge_driver) ... ok\ntest_prospective_merge_rejects_injected_committed_source (__main__.TrackedSourceTests.test_prospective_merge_rejects_injected_committed_source) ... ok\ntest_prospective_merge_rejects_omitted_base_change (__main__.TrackedSourceTests.test_prospective_merge_rejects_omitted_base_change) ... ok\ntest_prospective_merge_rejects_unreviewed_conflict_resolution (__main__.TrackedSourceTests.test_prospective_merge_rejects_unreviewed_conflict_resolution) ... ok\ntest_receipt_reuses_raw_source_guard (__main__.TrackedSourceTests.test_receipt_reuses_raw_source_guard) ... ok\ntest_regular_file_symlink_substitution_rejected (__main__.TrackedSourceTests.test_regular_file_symlink_substitution_rejected) ... ok\ntest_replacement_commit_cannot_relabel_different_source (__main__.TrackedSourceTests.test_replacement_commit_cannot_relabel_different_source) ... ok\ntest_same_size_stat_cached_change_is_rejected (__main__.TrackedSourceTests.test_same_size_stat_cached_change_is_rejected) ... ok\ntest_skip_worktree_cannot_hide_modified_source (__main__.TrackedSourceTests.test_skip_worktree_cannot_hide_modified_source) ... ok\ntest_source_fence_checked_retains_actual_failed_observation (__main__.TrackedSourceTests.test_source_fence_checked_retains_actual_failed_observation) ... ok\ntest_source_fence_clean_child_keeps_actual_success_and_bytes (__main__.TrackedSourceTests.test_source_fence_clean_child_keeps_actual_success_and_bytes) ... ok\ntest_source_fence_clean_commit_switch_during_command_is_rejected (__main__.TrackedSourceTests.test_source_fence_clean_commit_switch_during_command_is_rejected) ... ok\ntest_source_fence_clean_wrong_head_cannot_start_child (__main__.TrackedSourceTests.test_source_fence_clean_wrong_head_cannot_start_child) ... ok\ntest_source_fence_dirty_before_command_cannot_start_child (__main__.TrackedSourceTests.test_source_fence_dirty_before_command_cannot_start_child) ... ok\ntest_source_fence_dirty_source_preserves_primary_failure (__main__.TrackedSourceTests.test_source_fence_dirty_source_preserves_primary_failure) ... ok\ntest_source_fence_existing_fuzz_and_supply_callers_pin_every_command (__main__.TrackedSourceTests.test_source_fence_existing_fuzz_and_supply_callers_pin_every_command) ... ok\ntest_source_fence_finish_clean_other_commit_cannot_borrow_pass (__main__.TrackedSourceTests.test_source_fence_finish_clean_other_commit_cannot_borrow_pass) ... ok\ntest_source_fence_finish_dirty_source_cannot_write_pass (__main__.TrackedSourceTests.test_source_fence_finish_dirty_source_cannot_write_pass) ... ok\ntest_source_fence_finish_requires_initial_pin (__main__.TrackedSourceTests.test_source_fence_finish_requires_initial_pin) ... ok\ntest_source_fence_finish_valid_source_never_upgrades_existing_failure (__main__.TrackedSourceTests.test_source_fence_finish_valid_source_never_upgrades_existing_failure) ... ok\ntest_source_fence_index_hidden_child_mutation_still_refuses (__main__.TrackedSourceTests.test_source_fence_index_hidden_child_mutation_still_refuses) ... ok\ntest_source_fence_keeps_nonzero_primary_error_and_drift (__main__.TrackedSourceTests.test_source_fence_keeps_nonzero_primary_error_and_drift) ... ok\ntest_source_fence_pin_is_clean_and_does_not_follow_later_changes (__main__.TrackedSourceTests.test_source_fence_pin_is_clean_and_does_not_follow_later_changes) ... ok\ntest_source_fence_timeout_and_source_failure_preserve_both (__main__.TrackedSourceTests.test_source_fence_timeout_and_source_failure_preserve_both) ... ok\ntest_source_fence_zero_exit_with_real_dirty_source_is_not_success (__main__.TrackedSourceTests.test_source_fence_zero_exit_with_real_dirty_source_is_not_success) ... ok\ntest_staged_change_is_rejected (__main__.TrackedSourceTests.test_staged_change_is_rejected) ... ok\ntest_subdirectory_is_not_a_complete_source_root (__main__.TrackedSourceTests.test_subdirectory_is_not_a_complete_source_root) ... ok\ntest_tracked_symlink_target_change_rejected (__main__.TrackedSourceTests.test_tracked_symlink_target_change_rejected) ... ok\ntest_untracked_configuration_cannot_hide_new_source (__main__.TrackedSourceTests.test_untracked_configuration_cannot_hide_new_source) ... ok\ntest_valid_raw_files_modes_and_symlink (__main__.TrackedSourceTests.test_valid_raw_files_modes_and_symlink) ... ok\n\n----------------------------------------------------------------------\nRan 43 tests in 1.877s\n\nOK\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/clippy.stderr",
+      "bytes": 295,
+      "sha256": "12b12fec8cafee6ecc09e8c4f9ec00f47565c277283844d259905d80a810ef92",
+      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: RUSTC must be absolute\n    Checking trnm-pon-node v0.1.0 (/home/qq/work/trnm-hia-a73dad-20261212/chain-final/trillionnium/crates/trnm-pon-node)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 26.48s\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/rustc-version.stdout",
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+      "text": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/exact-8a42849-v1-quality/cargo-version.stdout",
+      "bytes": 339,
+      "sha256": "c034ed37e1ee0ec102326f27e9b3b8fe6a481f8c8ad28df58a2e117b241c0f0e",
+      "text": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\nrelease: 1.95.0\ncommit-hash: f2d3ce0bd7f24a49f8f72d9000448f8838c4e850\ncommit-date: 2026-03-21\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.2 (sys:0.20.4 vendored)\nlibcurl: 8.15.0-DEV (sys:0.4.83+curl-8.15.0 vendored ssl:OpenSSL/3.5.4)\nssl: OpenSSL 3.5.4 30 Sep 2025\nos: Ubuntu 26.4.0 (resolute) [64-bit]\n"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "boundaries": {
+    "all_project_gates_closed": false,
+    "node_activation": false,
+    "rust_retirement": false,
+    "whole_chain_native": false
+  },
+  "branch": "refs/heads/feature/chain-hia-native",
+  "channel": "HeptaRuntime main / ProfHepta / normal Git push",
+  "expected_commit": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+  "expected_parent": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "expected_tree": "440f9dbfd7adb6d48543ff84595f88cc25841f86",
+  "independent_commit_readback": {
+    "author": {
+      "date": "2026-12-15T08:18:13Z",
+      "email": "codex@openai.com",
+      "name": "Codex"
+    },
+    "committer": {
+      "date": "2026-12-15T08:18:13Z",
+      "email": "codex@openai.com",
+      "name": "Codex"
+    },
+    "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+    "message": "Add HIA prepared release and SQLite initialization owners\n\nBind prepared ML-DSA caches to actual release verifier-map lifetimes and\njoin SQLite initialization with the held first-event append connection.\nRetain exact normal receipts, the complete original-crate unsigned\ndifferential, and independent existing Worker v9 CI readback.\n\nPreserve local failures, frozen source identities and all project gates.",
+    "node_id": "C_kwDOTty1_doAKDE5ZTJkNzcwNTc2YjBjZDRmZTlkOTA2MGI0YTY0OTNjODhmOTI2Njc",
+    "parents": [
+      {
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "sha": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/d7624f818394c5d365f5d610dbd125396aa3cf7d"
+      }
+    ],
+    "sha": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+    "tree": {
+      "sha": "440f9dbfd7adb6d48543ff84595f88cc25841f86",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/440f9dbfd7adb6d48543ff84595f88cc25841f86"
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+    "verification": {
+      "payload": null,
+      "reason": "unsigned",
+      "signature": null,
+      "verified": false,
+      "verified_at": null
+    }
+  },
+  "independent_ref_readback": {
+    "node_id": "REF_kwDOTty1_doAI3JlZnMvaGVhZHMvZmVhdHVyZS9jaGFpbi1oaWEtbmF0aXZl",
+    "object": {
+      "sha": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+      "type": "commit",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/19e2d770576b0cd4fe9d9060b4a6493c88f92667"
+    },
+    "ref": "refs/heads/feature/chain-hia-native",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/refs/heads/feature/chain-hia-native"
+  },
+  "prior_direct_connector_blob_uploads": {
+    "actor": "ProfHepta",
+    "actor_id": "102159240",
+    "reason": "During H channel nonresponse, same-account immutable blobs were uploaded; final branch update used restored HeptaRuntime channel.",
+    "remote_refs_updated": false,
+    "unique_blobs_confirmed": 43
+  },
+  "push_audit": {
+    "branch": "refs/heads/feature/chain-hia-native",
+    "commit-parent": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 41
+    },
+    "commit-tree": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 41
+    },
+    "expected_commit": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+    "expected_parent": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+    "expected_tree": "440f9dbfd7adb6d48543ff84595f88cc25841f86",
+    "finished_utc": "2026-12-15T08:58:34.098759+00:00",
+    "force": false,
+    "identity": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 191
+    },
+    "ls-remote-before": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 77
+    },
+    "observed_head": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+    "operation": "publish-exact-qualified-commit",
+    "origin": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 65
+    },
+    "preflight_basis": "Original staged and exact pre-push gates passed on this exact commit before cloud VM restart; this checkout is Git object transport only.",
+    "push": {
+      "exit_code": 0,
+      "stderr_bytes": 286,
+      "stdout_bytes": 169
+    },
+    "push_stdout": "To https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n \t19e2d770576b0cd4fe9d9060b4a6493c88f92667:refs/heads/feature/chain-hia-native\td7624f8..19e2d77\nDone\n",
+    "started_utc": "2026-12-15T08:57:27.261119+00:00",
+    "status": "GIT_PUSH_EXIT_ZERO",
+    "verified_identity": {
+      "id": "U_kgDOBhbTiA",
+      "login": "ProfHepta"
+    },
+    "verified_permission": "ADMIN"
+  },
+  "push_job_id": "1a278ebc45a-10ced-1cd8f",
+  "push_status": {
+    "at_unix_ms": 1797325114116,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a278ebc45a-10ced-1cd8f",
+    "launch_nonce": "12ec47f9bef93ad690be82ba7d08e4ac",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1376,
+        "stored": 1376
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "push_stderr": {
+    "bytes": 286,
+    "compressed_bytes": 248,
+    "compressed_sha256": "a347863f1e094d386d7ea8a7eb43f7118c4692dfab36480766a9faa9f3815001",
+    "compression": "xz",
+    "path": "publication-19e2d770-push.stderr.xz",
+    "sha256": "fe80031ea8af30cbdd6e92878e36224784e587a6e63f5ef9251d391c93404ac6"
+  },
+  "schema": "trnm-hia-owner-publication-v1",
+  "scope": "Exact first qualified owner continuation; remote publication only, not whole-project acceptance",
+  "verified_actor": {
+    "id": "U_kgDOBhbTiA",
+    "login": "ProfHepta"
+  },
+  "verified_permission": "ADMIN"
+}

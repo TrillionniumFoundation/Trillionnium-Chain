@@ -234,6 +234,10 @@ pub(crate) fn execute_payload(payload: &str, _task_id: u64) -> Result<(String, S
     let mut h = Sha256::new();
     h.update(payload.as_bytes());
     let result_hash = hex::encode(h.finalize());
+    result_with_fresh_salt(result_hash)
+}
+
+pub(crate) fn result_with_fresh_salt(result_hash: String) -> Result<(String, String)> {
     // The old salt was the public task ID. Use OS CSPRNG; never fall back to
     // timestamps, public identities or predictable process counters on failure.
     let mut salt = [0_u8; 32];

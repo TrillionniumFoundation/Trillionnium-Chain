@@ -1,0 +1,396 @@
+{
+  "accept_bundle_owner_qualified": false,
+  "artifact_policy": "Retain the entire output on every outcome; source maps and all commands are part of the result",
+  "bound_environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_HOME": "/var/tmp/trnm-hia-8163ac.7orqat23/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "HIA_NATIVE_COMPILER": "/var/tmp/trnm-hia-8163ac.7orqat23/compiler/E3.elf",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/var/tmp/trnm-hia-8163ac.7orqat23/Hepta-toolchain",
+    "PATH": "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin:/usr/bin:/bin",
+    "RUSTC": "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+    "TMPDIR": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/unsigned-v2-qualification-H01/tmp",
+    "TRNM_HIA_RUSTC": "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc"
+  },
+  "complete_original_crate_reference_built": true,
+  "completed_stages": [
+    "producer-preflight",
+    "donor-preflight",
+    "exact-rust-identity",
+    "complete-locked-metadata",
+    "generator-check-historical-donor",
+    "native-direct",
+    "native-selfhost",
+    "complete-original-reference",
+    "original-crate-tests-build",
+    "original-crate-tests-list",
+    "original-crate-tests",
+    "original-crate-doctests",
+    "full-original-rust-differential"
+  ],
+  "contract": {
+    "bytes": 21051,
+    "sha256": "c5656302ee4710ad5b83514d45f34b6a599647d08c0e10d18b68c6ea240241fc"
+  },
+  "crate_suite": {
+    "cargo_artifact": {
+      "bytes": 1218,
+      "sha256": "18f38a8d20bf59d55d10ad1641c31c87179558555c820a2a1116d0688b79005a"
+    },
+    "command_receipts": {
+      "commands/original-crate-doctests/command.json": {
+        "bytes": 1200,
+        "sha256": "46faba663f801928aa1b518c4b7c53f54c34c597f11af941f4c0292e84714466"
+      },
+      "commands/original-crate-doctests/stderr.raw": {
+        "bytes": 264,
+        "sha256": "884c64c1c7e6305607c3cb213bd45e216027c038df11e30dbf6a5c82e44c5da7"
+      },
+      "commands/original-crate-doctests/stdout.raw": {
+        "bytes": 113,
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "commands/original-crate-tests-build/command.json": {
+        "bytes": 1213,
+        "sha256": "7e2e9fbb352d0df6b610fa0f6595f0cab5f829209bc4d0e1f925879cc578b654"
+      },
+      "commands/original-crate-tests-build/stderr.raw": {
+        "bytes": 689,
+        "sha256": "8d061833ca7a63e9ce5e3708d6597b3b88d79e5d2351b5e0550c0a36437e33e6"
+      },
+      "commands/original-crate-tests-build/stdout.raw": {
+        "bytes": 67895,
+        "sha256": "25736dabbe54f55afbe8f1937de0fb9c0bbf9743868dbafb5acb3ae5ba9a96c3"
+      },
+      "commands/original-crate-tests-list/command.json": {
+        "bytes": 901,
+        "sha256": "c790f330a557fa9d702d8ee342df14077dc76c0fd6f2e0b05b245fac7f0253db"
+      },
+      "commands/original-crate-tests-list/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "commands/original-crate-tests-list/stdout.raw": {
+        "bytes": 5861,
+        "sha256": "8f83a21b6e33af1a1b12ef9fcd846b2cf3d9cb7efcba4259f53283a2b784885c"
+      },
+      "commands/original-crate-tests/command.json": {
+        "bytes": 905,
+        "sha256": "7768da2ba213bfdb43f4a1844fc1dc847a58f784c8517202c73fb3527353ff1b"
+      },
+      "commands/original-crate-tests/stderr.raw": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "commands/original-crate-tests/stdout.raw": {
+        "bytes": 6283,
+        "sha256": "9175b5349c1c21f7abf928bef54e75350d4d8c3f99c65caaa985a28379d8a810"
+      }
+    },
+    "doctest_summary": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "report": {
+      "bytes": 3379,
+      "sha256": "49761e9baa77ab54ef1c70e749a2a66ea30dc4e64c9fe798226920fe6bac7f87"
+    },
+    "test_binary": {
+      "bytes": 3193248,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/unsigned-v2-qualification-H01/reference/target/debug/deps/trnm_release_bundle-95b709405f1a5141",
+      "sha256": "0fcd138f2e71b38d4f076328e88fcce3d8c97d9385c6c865c293634840c0c06b"
+    },
+    "test_roster": {
+      "bytes": 5785,
+      "sha256": "294664d89959bce452392a035c7a1be12dab9253c15f4b3144182bc8382aa61c"
+    },
+    "unit_summary": [
+      55,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unit_tests": 55
+  },
+  "crate_test_suite_executed": true,
+  "differential": {
+    "case_count": 12,
+    "direct": 5,
+    "direct_not_run": 7,
+    "report": {
+      "bytes": 49816,
+      "sha256": "5376db410c8282dd92dbcc92ffa23c5cfbc8db90a9d7d50012aebd8f4ec62bf0"
+    },
+    "selfhost": 12
+  },
+  "direct_full_domain_qualified": false,
+  "driver": {
+    "bytes": 25810,
+    "sha256": "9b17a0cc71b9ed2b958e11b9cad6cb649fc6e4d081a47b7ce05edf40e1e5173f"
+  },
+  "exact_tools_rebuilt_this_driver": false,
+  "expected_head": "c7e2f81f332cc40c4294729cb1529bc71ab85b97",
+  "final_checks": {
+    "caller-environment-restoration": {
+      "observation": {
+        "restored": true
+      },
+      "status": "PASS"
+    },
+    "complete-original-crate-suite": {
+      "observation": {
+        "cargo_artifact": {
+          "bytes": 1218,
+          "sha256": "18f38a8d20bf59d55d10ad1641c31c87179558555c820a2a1116d0688b79005a"
+        },
+        "command_receipts": {
+          "commands/original-crate-doctests/command.json": {
+            "bytes": 1200,
+            "sha256": "46faba663f801928aa1b518c4b7c53f54c34c597f11af941f4c0292e84714466"
+          },
+          "commands/original-crate-doctests/stderr.raw": {
+            "bytes": 264,
+            "sha256": "884c64c1c7e6305607c3cb213bd45e216027c038df11e30dbf6a5c82e44c5da7"
+          },
+          "commands/original-crate-doctests/stdout.raw": {
+            "bytes": 113,
+            "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+          },
+          "commands/original-crate-tests-build/command.json": {
+            "bytes": 1213,
+            "sha256": "7e2e9fbb352d0df6b610fa0f6595f0cab5f829209bc4d0e1f925879cc578b654"
+          },
+          "commands/original-crate-tests-build/stderr.raw": {
+            "bytes": 689,
+            "sha256": "8d061833ca7a63e9ce5e3708d6597b3b88d79e5d2351b5e0550c0a36437e33e6"
+          },
+          "commands/original-crate-tests-build/stdout.raw": {
+            "bytes": 67895,
+            "sha256": "25736dabbe54f55afbe8f1937de0fb9c0bbf9743868dbafb5acb3ae5ba9a96c3"
+          },
+          "commands/original-crate-tests-list/command.json": {
+            "bytes": 901,
+            "sha256": "c790f330a557fa9d702d8ee342df14077dc76c0fd6f2e0b05b245fac7f0253db"
+          },
+          "commands/original-crate-tests-list/stderr.raw": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "commands/original-crate-tests-list/stdout.raw": {
+            "bytes": 5861,
+            "sha256": "8f83a21b6e33af1a1b12ef9fcd846b2cf3d9cb7efcba4259f53283a2b784885c"
+          },
+          "commands/original-crate-tests/command.json": {
+            "bytes": 905,
+            "sha256": "7768da2ba213bfdb43f4a1844fc1dc847a58f784c8517202c73fb3527353ff1b"
+          },
+          "commands/original-crate-tests/stderr.raw": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "commands/original-crate-tests/stdout.raw": {
+            "bytes": 6283,
+            "sha256": "9175b5349c1c21f7abf928bef54e75350d4d8c3f99c65caaa985a28379d8a810"
+          }
+        },
+        "doctest_summary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "report": {
+          "bytes": 3379,
+          "sha256": "49761e9baa77ab54ef1c70e749a2a66ea30dc4e64c9fe798226920fe6bac7f87"
+        },
+        "test_binary": {
+          "bytes": 3193248,
+          "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/unsigned-v2-qualification-H01/reference/target/debug/deps/trnm_release_bundle-95b709405f1a5141",
+          "sha256": "0fcd138f2e71b38d4f076328e88fcce3d8c97d9385c6c865c293634840c0c06b"
+        },
+        "test_roster": {
+          "bytes": 5785,
+          "sha256": "294664d89959bce452392a035c7a1be12dab9253c15f4b3144182bc8382aa61c"
+        },
+        "unit_summary": [
+          55,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unit_tests": 55
+      },
+      "status": "PASS"
+    },
+    "complete-original-reference": {
+      "observation": {
+        "adapter": {
+          "bytes": 7825,
+          "sha256": "fb559a59371126fe286542bc8b006659978910e63fbbf27a31fc8e46056e49b1"
+        },
+        "binary": {
+          "bytes": 5039408,
+          "sha256": "07d1639133827ab26135a74c97a6d3d38156ff1a652b0205908b61ede0a2ea9e"
+        },
+        "cargo": {
+          "bytes": 42185192,
+          "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+        },
+        "library": {
+          "bytes": 2039088,
+          "sha256": "7b818dc3ef221f352f61acd7be4b1f61fa298ad010aba8d4b31b65a215b5119b"
+        },
+        "locked_registry_packages": 157,
+        "metadata": {
+          "bytes": 915325,
+          "sha256": "5ca9c9ce061204f69bfe5ff77ec5c95a020ad63d99e4195258031f565d73b9d1"
+        },
+        "registry": {
+          "bytes": 1250391,
+          "sha256": "793c4afaeab43953a8ecf48ccafc0493beed3f786e82a2fb56424288c7810b86"
+        },
+        "registry_after": {
+          "bytes": 1250391,
+          "sha256": "793c4afaeab43953a8ecf48ccafc0493beed3f786e82a2fb56424288c7810b86"
+        },
+        "registry_before": {
+          "bytes": 1250391,
+          "sha256": "793c4afaeab43953a8ecf48ccafc0493beed3f786e82a2fb56424288c7810b86"
+        },
+        "report": {
+          "bytes": 2820,
+          "sha256": "b83a8cd20a466188d035b621e40ec8ad3e8d88a58b1d0badf7da914bb2239de2"
+        },
+        "rustc": {
+          "bytes": 644784,
+          "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+        },
+        "source_files": 1830,
+        "source_inventory": {
+          "bytes": 296491,
+          "sha256": "870457e2caee479cf235eaaec96ef10716ee4ee315b3ae58292a75cb95695c62"
+        }
+      },
+      "status": "PASS"
+    },
+    "exact-tools": {
+      "observation": {
+        "bytes": 265327,
+        "sha256": "db8c3fe0d5d8d1e136968060cbef5c45346bfb12c14d165761214f5a4c62b2ae"
+      },
+      "status": "PASS"
+    },
+    "locked-registry": {
+      "observation": {
+        "identity": {
+          "bytes": 1297606,
+          "sha256": "bca8afac52440436e60b571d8dc4cedc0f684bd102afd677d32996afcedaa53a"
+        },
+        "packages": 162,
+        "resolved_packages": 157
+      },
+      "status": "PASS"
+    },
+    "native-direct": {
+      "observation": {
+        "backend": "direct",
+        "library": {
+          "bytes": 193440,
+          "sha256": "cef92626e5604029699c9cef7f704c65a5a7082a85caca770d6182b1b9d936e0"
+        },
+        "object": {
+          "bytes": 193888,
+          "sha256": "bbcee49ea19936d170c6a69b6aba8c49e1ad27af6cf4e9a42ed80c5e9c743f31"
+        },
+        "report": {
+          "bytes": 22099,
+          "sha256": "938d0b45e56db4e12163f63e287f4b219c296e74e64be81351e42606648148cf"
+        },
+        "source": {
+          "bytes": 205890,
+          "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+        }
+      },
+      "status": "PASS"
+    },
+    "native-selfhost": {
+      "observation": {
+        "backend": "selfhost",
+        "library": {
+          "bytes": 181096,
+          "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+        },
+        "object": {
+          "bytes": 169216,
+          "sha256": "ae68df9d9e5b7a103b6b5374717191e4f8fb427a8ef1d2adf42da2717b9c78d5"
+        },
+        "report": {
+          "bytes": 15359,
+          "sha256": "81fe402229fb38d692298da31769dfdd541d44b45891b10029c5aa07835d3161"
+        },
+        "source": {
+          "bytes": 205890,
+          "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+        }
+      },
+      "status": "PASS"
+    },
+    "original-include-closure": {
+      "observation": {
+        "bytes": 36186,
+        "sha256": "fdfc7ef03ff1cd4cec777435ede60bdbd20e7670da56918b946d96a2f71235cd"
+      },
+      "status": "PASS"
+    },
+    "three-source-domains": {
+      "observation": {
+        "bytes": 55250,
+        "path": "source-domains-after.json",
+        "sha256": "cf9b1da0ef385379457bfad55027cc58371fefbfa296a08821054faf4abc0dc8"
+      },
+      "status": "PASS"
+    }
+  },
+  "hia_donor_commit": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "hia_donor_root": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-unsigned-v2-donor",
+  "input_mode": "explicit-existing-exact-tools",
+  "legacy_generator_builder_checker_modified": false,
+  "locked_registry_packages": 162,
+  "old_a_failure_superseded": false,
+  "old_pass_relabelled": false,
+  "old_qualification_modified": false,
+  "optional_features_tested": false,
+  "original_reference_commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+  "original_rust_crate_suite_passed": true,
+  "original_rust_normal_differential_passed": true,
+  "prepared_inputs": null,
+  "producer_graph_replaced": false,
+  "production_activation": false,
+  "resolved_registry_packages": 157,
+  "retirement_accepted": false,
+  "same_call_signature_authority_qualified": false,
+  "schema": "trnm.release-unsigned-full-ci.v2",
+  "seconds": 123.12301909085363,
+  "service_budget_qualified": false,
+  "source_dependency_interval_verified": true,
+  "source_domains_before": {
+    "bytes": 55252,
+    "path": "source-domains-before.json",
+    "sha256": "a9e5ee91ce6c8f7f5124b113163db93f12c63a1b1d255c34fa42850fb395cd0e"
+  },
+  "source_root": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-unsigned-v2-producer-H",
+  "stage": "full-original-rust-differential",
+  "status": "PASS",
+  "whole_chain_complete": false,
+  "whole_crate_qualified": false,
+  "whole_workspace_tested": false
+}

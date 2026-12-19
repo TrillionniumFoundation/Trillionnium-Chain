@@ -1,0 +1,304 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_held_snapshot_v3
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  size:usize = buffer.len(s)
+  workspace:usize = buffer.len(w)
+  exact:usize = const() {"value":1048576}
+  minimum:usize = const() {"value":1328}
+  sized:bool = compare.eq(size,exact)
+  enough:bool = compare.ge(workspace,minimum)
+  capacity:bool = bool.and(sized,enough)
+  branch capacity route(r,s,w) bad()
+block route(rr:readbuf,rs:mutbuf,rw:mutbuf)
+  zero:u64 = const() {"value":0}
+  phase:u64 = call(rs,zero) {"function":"cp_get"}
+  finalize:u64 = const() {"value":19}
+  boundary:bool = compare.eq(phase,finalize)
+  branch boundary finish(rr,rs,rw) held(rr,rs,rw,phase)
+block finish(fr:readbuf,fs:mutbuf,fw:mutbuf)
+  result:u32 = call(fr,fs,fw) {"function":"gsh_boundary"}
+  ret(result)
+block held(hr:readbuf,hs:mutbuf,hw:mutbuf,hp:u64)
+  stopped:u64 = const() {"value":24}
+  terminal:bool = compare.eq(hp,stopped)
+  branch terminal command(hr,hs) allowed(hr,hs,hw,hp)
+block command(cr:readbuf,cs:mutbuf)
+  resumed:u32 = call(cr,cs) {"function":"gsh_command"}
+  ret(resumed)
+block allowed(ar:readbuf,as0:mutbuf,aw:mutbuf,ap:u64)
+  commit_first:u64 = const() {"value":20}
+  commit_last:u64 = const() {"value":23}
+  lower:bool = compare.ge(ap,commit_first)
+  upper:bool = compare.le(ap,commit_last)
+  closing:bool = bool.and(lower,upper)
+  branch closing read_mode(ar,as0,aw) delegate(ar,as0,aw)
+block read_mode(mr:readbuf,ms:mutbuf,mw:mutbuf)
+  mode_at:u64 = const() {"value":224}
+  mode:u64 = call(ms,mode_at) {"function":"cp_get"}
+  one:u64 = const() {"value":1}
+  reader:bool = compare.eq(mode,one)
+  branch reader delegate(mr,ms,mw) bad()
+block delegate(dr:readbuf,ds:mutbuf,dw:mutbuf)
+  result_d:u32 = call(dr,ds,dw) {"function":"gsh_fenced_step"}
+  tuned:u32 = call(ds,result_d) {"function":"gsh_tune"}
+  ret(tuned)
+block bad()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end
+
+fn gsh_tune(s:mutbuf,c:u32) -> (u32) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,c:u32)
+  pending:u32 = const() {"value":198}
+  requested:bool = compare.eq(c,pending)
+  branch requested request(s,c) terminal(s,c)
+block request(rs:mutbuf,rc:u32)
+  phase_slot:u64 = const() {"value":0}
+  phase:u64 = call(rs,phase_slot) {"function":"cp_get"}
+  open_phase:u64 = const() {"value":1}
+  opening:bool = compare.eq(phase,open_phase)
+  branch opening write_open(rs,rc) begin_check(rs,rc,phase)
+block write_open(os:mutbuf,oc:u32)
+  flags_at:u64 = const() {"value":256}
+  flags:u64 = const() {"value":16777218}
+  _open:u64 = call(os,flags_at,flags) {"function":"cp_put"}
+  ret(oc)
+block begin_check(bs:mutbuf,bc:u32,bp:u64)
+  prepare_phase:u64 = const() {"value":5}
+  begins:bool = compare.eq(bp,prepare_phase)
+  mode_at:u64 = const() {"value":224}
+  mode:u64 = call(bs,mode_at) {"function":"cp_get"}
+  zero:u64 = const() {"value":0}
+  writer:bool = compare.eq(mode,zero)
+  immediate:bool = bool.and(begins,writer)
+  branch immediate write_begin(bs,bc) done(bc)
+block write_begin(ws:mutbuf,wc:u32)
+  length_at:u64 = const() {"value":264}
+  length:u64 = const() {"value":15}
+  first_at:u64 = const() {"value":272}
+  second_at:u64 = const() {"value":280}
+  first:u64 = const() {"value":5569017934829274434}
+  second:u64 = const() {"value":19514412771853645}
+  request_at:u64 = const() {"value":16}
+  request_size:u64 = const() {"value":31}
+  _length:u64 = call(ws,length_at,length) {"function":"cp_put"}
+  _first:u64 = call(ws,first_at,first) {"function":"cp_put"}
+  _second:u64 = call(ws,second_at,second) {"function":"cp_put"}
+  _request:u64 = call(ws,request_at,request_size) {"function":"cp_put"}
+  ret(wc)
+block terminal(ts:mutbuf,tc:u32)
+  success:u32 = const() {"value":0}
+  accepted:bool = compare.eq(tc,success)
+  branch accepted closed(ts,tc) done(tc)
+block closed(cs:mutbuf,cc:u32)
+  phase_at:u64 = const() {"value":0}
+  closed_mode_at:u64 = const() {"value":224}
+  closed_value:u64 = call(cs,phase_at) {"function":"cp_get"}
+  closed_mode:u64 = call(cs,closed_mode_at) {"function":"cp_get"}
+  closed_phase:u64 = const() {"value":23}
+  read_mode:u64 = const() {"value":1}
+  final:bool = compare.eq(closed_value,closed_phase)
+  reading:bool = compare.eq(closed_mode,read_mode)
+  valid:bool = bool.and(final,reading)
+  branch valid release(cs,cc) bad()
+block release(ds:mutbuf,dc:u32)
+  zero_d:u64 = const() {"value":0}
+  database:u64 = const() {"value":32}
+  statement:u64 = const() {"value":40}
+  _database:u64 = call(ds,database,zero_d) {"function":"cp_put"}
+  _statement:u64 = call(ds,statement,zero_d) {"function":"cp_put"}
+  ret(dc)
+block done(code:u32)
+  ret(code)
+block bad()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end
+
+fn gsh_boundary(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  length:usize = buffer.len(r)
+  exact:usize = const() {"value":24}
+  sized:bool = compare.eq(length,exact)
+  branch sized status(r,s,w,length) bad()
+block status(sr:readbuf,ss:mutbuf,sw:mutbuf,sn:usize)
+  zero:u64 = const() {"value":0}
+  valid:bool = call(sr,sn,zero) {"function":"gso_status"}
+  branch valid state(sr,ss,sw) bad()
+block state(tr:readbuf,ts:mutbuf,tw:mutbuf)
+  op_at:u64 = const() {"value":8}
+  request_at:u64 = const() {"value":16}
+  publication_at:u64 = const() {"value":24}
+  database_at:u64 = const() {"value":32}
+  statement_at:u64 = const() {"value":40}
+  pending_at:u64 = const() {"value":56}
+  op:u64 = call(ts,op_at) {"function":"cp_get"}
+  request:u64 = call(ts,request_at) {"function":"cp_get"}
+  publication:u64 = call(ts,publication_at) {"function":"cp_get"}
+  database:u64 = call(ts,database_at) {"function":"cp_get"}
+  statement:u64 = call(ts,statement_at) {"function":"cp_get"}
+  extent:u64 = call(ts,pending_at) {"function":"cp_get"}
+  finalize_op:u64 = const() {"value":9}
+  eight:u64 = const() {"value":8}
+  zero_s:u64 = const() {"value":0}
+  min:u64 = const() {"value":172}
+  max:u64 = const() {"value":1044480}
+  correct_op:bool = compare.eq(op,finalize_op)
+  correct_size:bool = compare.eq(request,eight)
+  unpublished:bool = compare.eq(publication,zero_s)
+  has_database:bool = compare.gt(database,zero_s)
+  has_statement:bool = compare.gt(statement,zero_s)
+  low:bool = compare.ge(extent,min)
+  high:bool = compare.le(extent,max)
+  a:bool = bool.and(correct_op,correct_size)
+  b:bool = bool.and(unpublished,has_database)
+  c:bool = bool.and(has_statement,low)
+  d:bool = bool.and(a,b)
+  e:bool = bool.and(c,high)
+  admitted:bool = bool.and(d,e)
+  branch admitted expected(tr,ts,tw,extent) bad()
+block expected(er:readbuf,es:mutbuf,ew:mutbuf,en:u64)
+  enabled_at:u64 = const() {"value":216}
+  enabled:u64 = call(es,enabled_at) {"function":"cp_get"}
+  zero_e:u64 = const() {"value":0}
+  initial:bool = compare.eq(enabled,zero_e)
+  branch initial finish(er,es,ew,en) compare(er,es,ew,en,enabled)
+block compare(cr:readbuf,cs:mutbuf,cw:mutbuf,cn:u64,ce:u64)
+  one:u64 = const() {"value":1}
+  enabled_check:bool = compare.eq(ce,one)
+  branch enabled_check mode(cr,cs,cw,cn) bad()
+block mode(mr:readbuf,ms:mutbuf,mw:mutbuf,mn:u64)
+  mode_at_m:u64 = const() {"value":224}
+  mode_value:u64 = call(ms,mode_at_m) {"function":"cp_get"}
+  zero_m:u64 = const() {"value":0}
+  writer:bool = compare.eq(mode_value,zero_m)
+  branch writer exact_head(mr,ms,mw,mn) read_identity(mr,ms,mw,mn,mode_value)
+block exact_head(xr:readbuf,xs:mutbuf,xw:mutbuf,xn:u64)
+  expected_at:usize = const() {"value":2048}
+  actual_at:usize = const() {"value":4096}
+  header:usize = const() {"value":172}
+  regular:bool = const() {"value":false}
+  same:bool = call(xs,expected_at,actual_at,header,regular) {"function":"gss_compare"}
+  branch same finish(xr,xs,xw,xn) bad()
+block read_identity(ir:readbuf,is:mutbuf,iw:mutbuf,in0:u64,im:u64)
+  reading:u64 = const() {"value":1}
+  correct_mode:bool = compare.eq(im,reading)
+  expected_i:usize = const() {"value":2048}
+  actual_i:usize = const() {"value":4096}
+  identity_n:usize = const() {"value":132}
+  normal_i:bool = const() {"value":false}
+  same_i:bool = call(is,expected_i,actual_i,identity_n,normal_i) {"function":"gss_compare"}
+  expected_count_at:u64 = const() {"value":2180}
+  actual_count_at:u64 = const() {"value":4228}
+  wanted:u64 = call(is,expected_count_at) {"function":"cp_get"}
+  observed:u64 = call(is,actual_count_at) {"function":"cp_get"}
+  complete_prefix:bool = compare.ge(observed,wanted)
+  pair_i:bool = bool.and(correct_mode,same_i)
+  valid_i:bool = bool.and(pair_i,complete_prefix)
+  branch valid_i finish(ir,is,iw,in0) bad()
+block finish(fr:readbuf,fs:mutbuf,fw:mutbuf,fn0:u64)
+  mode_at:u64 = const() {"value":224}
+  mode:u64 = call(fs,mode_at) {"function":"cp_get"}
+  zero_f:u64 = const() {"value":0}
+  hold:bool = compare.eq(mode,zero_f)
+  branch hold retain(fs,fn0) read_commit(fr,fs,fw,mode)
+block retain(rs:mutbuf,rn:u64)
+  phase_at:u64 = const() {"value":0}
+  op_at_r:u64 = const() {"value":8}
+  request_at_r:u64 = const() {"value":16}
+  published_at:u64 = const() {"value":24}
+  statement_at_r:u64 = const() {"value":40}
+  held:u64 = const() {"value":24}
+  zero_r:u64 = const() {"value":0}
+  _phase:u64 = call(rs,phase_at,held) {"function":"cp_put"}
+  _op:u64 = call(rs,op_at_r,zero_r) {"function":"cp_put"}
+  _request:u64 = call(rs,request_at_r,zero_r) {"function":"cp_put"}
+  _published:u64 = call(rs,published_at,rn) {"function":"cp_put"}
+  _statement:u64 = call(rs,statement_at_r,zero_r) {"function":"cp_put"}
+  accepted:u32 = const() {"value":0}
+  ret(accepted)
+block read_commit(rr:readbuf,rs0:mutbuf,rw:mutbuf,rm:u64)
+  reading_mode:u64 = const() {"value":1}
+  mode_ok:bool = compare.eq(rm,reading_mode)
+  branch mode_ok delegate(rr,rs0,rw) bad()
+block delegate(dr:readbuf,ds:mutbuf,dw:mutbuf)
+  continued:u32 = call(dr,ds,dw) {"function":"gsh_fenced_step"}
+  ret(continued)
+block bad()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end
+
+fn gsh_command(r:readbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf)
+  size:usize = buffer.len(r)
+  exact:usize = const() {"value":188}
+  sized:bool = compare.eq(size,exact)
+  branch sized frame(r,s) bad()
+block frame(fr:readbuf,fs:mutbuf)
+  magic_at:u64 = const() {"value":0}
+  mode_at:u64 = const() {"value":8}
+  magic:u64 = call(fr,magic_at) {"function":"tr_read"}
+  mode:u64 = call(fr,mode_at) {"function":"tr_read"}
+  expected_magic:u64 = const() {"value":2401632815273953351}
+  max_mode:u64 = const() {"value":1}
+  pinned:bool = compare.eq(magic,expected_magic)
+  bounded:bool = compare.le(mode,max_mode)
+  valid:bool = bool.and(pinned,bounded)
+  branch valid retained(fr,fs,mode) bad()
+block retained(rr:readbuf,rs:mutbuf,rm:u64)
+  expected_from:usize = const() {"value":16}
+  actual_from:usize = const() {"value":4096}
+  identity_width:usize = const() {"value":132}
+  identity:bool = call(rr,rs,expected_from,actual_from,identity_width) {"function":"gso_same"}
+  op_at:u64 = const() {"value":8}
+  request_at:u64 = const() {"value":16}
+  database_at:u64 = const() {"value":32}
+  statement_at:u64 = const() {"value":40}
+  op:u64 = call(rs,op_at) {"function":"cp_get"}
+  request:u64 = call(rs,request_at) {"function":"cp_get"}
+  database:u64 = call(rs,database_at) {"function":"cp_get"}
+  statement:u64 = call(rs,statement_at) {"function":"cp_get"}
+  zero:u64 = const() {"value":0}
+  op_clear:bool = compare.eq(op,zero)
+  request_clear:bool = compare.eq(request,zero)
+  retained_db:bool = compare.gt(database,zero)
+  statement_clear:bool = compare.eq(statement,zero)
+  a:bool = bool.and(identity,op_clear)
+  b:bool = bool.and(request_clear,retained_db)
+  c:bool = bool.and(a,b)
+  ready:bool = bool.and(c,statement_clear)
+  branch ready capture(rr,rs,rm) bad()
+block capture(cr:readbuf,cs:mutbuf,cm:u64)
+  from:u64 = const() {"value":16}
+  into:u64 = const() {"value":2048}
+  width:u64 = const() {"value":172}
+  _expected:u64 = call(cr,from,cs,into,width) {"function":"cp_copy"}
+  enabled_at:u64 = const() {"value":216}
+  mode_at_c:u64 = const() {"value":224}
+  one:u64 = const() {"value":1}
+  zero_c:u64 = const() {"value":0}
+  publication_at:u64 = const() {"value":24}
+  pending_at:u64 = const() {"value":56}
+  cursor_at:u64 = const() {"value":96}
+  seen_at:u64 = const() {"value":104}
+  previous_at:u64 = const() {"value":112}
+  _enabled:u64 = call(cs,enabled_at,one) {"function":"cp_put"}
+  _mode:u64 = call(cs,mode_at_c,cm) {"function":"cp_put"}
+  _publication:u64 = call(cs,publication_at,zero_c) {"function":"cp_put"}
+  _pending:u64 = call(cs,pending_at,zero_c) {"function":"cp_put"}
+  _cursor:u64 = call(cs,cursor_at,zero_c) {"function":"cp_put"}
+  _seen:u64 = call(cs,seen_at,zero_c) {"function":"cp_put"}
+  _previous:u64 = call(cs,previous_at,zero_c) {"function":"cp_put"}
+  held_write:bool = compare.eq(cm,zero_c)
+  branch held_write rescan(cr,cs) begin_read(cs)
+block rescan(sr:readbuf,ss:mutbuf)
+  queried:u32 = call(sr,ss) {"function":"gss_begin_end"}
+  ret(queried)
+block begin_read(bs:mutbuf)
+  begun:u32 = call(bs) {"function":"gso_prepare_begin"}
+  ret(begun)
+block bad()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end

@@ -1,0 +1,38 @@
+{
+  "all_failed_attempts_retained": true,
+  "excluded": [],
+  "handoff": {
+    "bytes": 12743,
+    "sha256": "66f73ac8668929e3df31afba542f4df1f9a37f5ca437dfc8c613a00f2ba95f43"
+  },
+  "hardlink_members": 234,
+  "manifest": {
+    "bytes": 2399,
+    "sha256": "8af35e79cb192204a00ff3677b68f3bea2a065d74067210d094ecb76ab8bc438"
+  },
+  "members": 1000,
+  "parts": [
+    {
+      "bytes": 34386424,
+      "path": "worker-log-encode-complete-v1.tar.xz.part-00",
+      "sha256": "2f1da369e879855f0191ee04035fb0bc4d3a40691f4d947443d2fd9c6b1d341a"
+    }
+  ],
+  "qualified_source_files": 71,
+  "regular_bytes": 262249287,
+  "rust_retired": false,
+  "schema": "trnm.complete-worker-log-record-encode-evidence-readback.v1",
+  "second_independent_readback": {
+    "all_logical_members_independently_read_back": true,
+    "all_parts_reread_and_ordered_stream_sha256_verified": true,
+    "hardlink_members": 234,
+    "members": 1000,
+    "unique_regular_payloads": 543,
+    "xz_integrity_test_passed": true
+  },
+  "sources_unchanged": true,
+  "status": "PASS",
+  "unique_regular_payloads": 543,
+  "unobserved_launches": [],
+  "whole_worker_native": false
+}

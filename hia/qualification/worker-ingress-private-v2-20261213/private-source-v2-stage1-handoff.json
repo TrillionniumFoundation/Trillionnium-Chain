@@ -1,0 +1,115 @@
+{
+  "archive": {
+    "bytes": 8515796,
+    "path": "/home/agent/chain-90ce-source-v2-work/private-consumer-source-v2-observations.tar.xz",
+    "payload_bytes": 182900191,
+    "reference_checkouts_excluded": true,
+    "reference_checkouts_still_present": true,
+    "regular_files": 3802,
+    "sha256": "f3d5a15c6a9cd1af289982f2d0f10f26ea5fccddf10cf3af675c2f38e47f4703"
+  },
+  "base_commit": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+  "bundle": {
+    "bytes": 37334,
+    "path": "/workspace/scratch/90ceee212355/source-v2-checkpoint/commit-r2/private-source-v2-c4c62560885b.bundle",
+    "sha256": "eaa3fc68c3999487b75cc4eff8798772e2dab458348e5a75637cb7350f2a14e4",
+    "verified": true
+  },
+  "candidate_reference_unchanged": true,
+  "candidate_sources": 9760,
+  "dynamic_image": {
+    "bytes": 1378752,
+    "sha256": "67b553e01c9b106bbe979de71f081fbf550db9ea2c6775a4edc88f799b9e784b"
+  },
+  "earlier_r1": "retained; passed before explicit16-gate roster refinement",
+  "extra_actual_reference_imports_beyond_static360": [
+    "hia/platform/worker_journal_ack_decode/build.py",
+    "hia/platform/worker_journal_ack_decode/original.py",
+    "hia/platform/worker_journal_read/original.py",
+    "hia/platform/worker_subreaper_install/libc_profile.py",
+    "hia/tests/__init__.py",
+    "hia/tests/test_worker_proc_identity.py"
+  ],
+  "flags": {
+    "candidate_source_is_actual_raw": true,
+    "clock_unwind_poisoning_equivalence": false,
+    "historical_raw_bindings_unchanged": true,
+    "identity_inverse_only": true,
+    "original_full_test_suite_executed": false,
+    "production_activation": false,
+    "ptrace_invoked": false,
+    "reference_source_is_actual_raw": true,
+    "worker_error_abi_equivalence": false,
+    "worker_runtime_selection": false
+  },
+  "git_changes": [
+    "A\thia/platform/worker_private_consumer_source_v2/README.md",
+    "A\thia/platform/worker_private_consumer_source_v2/contract.py",
+    "A\thia/platform/worker_private_consumer_source_v2/controls.py",
+    "A\thia/platform/worker_private_consumer_source_v2/original_main.rs",
+    "A\thia/platform/worker_private_consumer_source_v2/qualify.py",
+    "A\thia/platform/worker_private_consumer_source_v2/reference_probe.py",
+    "A\thia/platform/worker_private_consumer_source_v2/snapshot.py",
+    "A\thia/tests/test_worker_private_consumer_source_v2.py"
+  ],
+  "head": "c4c62560885bcc6d37fe42188880db2c2b22cc36",
+  "historical_source_rosters": {
+    "ack_append": 138,
+    "log_append": 167,
+    "task_lock": 109
+  },
+  "historical_source_union": 231,
+  "independent_review": "hia_core_port read-only review completed with no blocking defect",
+  "negative_controls": 20,
+  "patch": {
+    "bytes": 144362,
+    "path": "/workspace/scratch/90ceee212355/source-v2-checkpoint/private-source-v2-final.patch",
+    "sha256": "0fcf1d863c96b599e50e6ce81abce0809b06741e7d3b50d01eef2a4e6b01a60c"
+  },
+  "persistent_evidence": {
+    "current_version_number": 0,
+    "directory_id": "personal-root:v1",
+    "external_connectors_accessed": false,
+    "file_id": "file_00000000bc14821283d0b3c15f44953a",
+    "file_name": "private-consumer-source-v2-observations.tar.xz",
+    "file_size_bytes": 8515796,
+    "library_artifact_type": "other",
+    "library_file_id": "libfile_fde3_f-d5d3f03d4edc819193637104ce43db28_8da960a3c0b48191a74898256d846263",
+    "mime_type": "application/x-tar",
+    "operation": "create_library_file",
+    "path": "/private-consumer-source-v2-observations.tar.xz",
+    "restored_from_version_number": null,
+    "status": "succeeded",
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ]
+  },
+  "qualification_archive_excludes_reference_checkout": "real reference checkout retained separately; its published commit/tree and complete active raw maps are included; no repo duplicate in evidence archive",
+  "qualification_result": {
+    "bytes": 21797,
+    "path": "/home/agent/chain-90ce-source-v2-work/qualification-r2/result.json",
+    "sha256": "932d413e133abfbb7218ebc866d865f75f5b6364c04cc09121abe3099dd74381"
+  },
+  "raw_legacy_gates": 16,
+  "readback": {
+    "archive": {
+      "bytes": 1381714,
+      "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+    },
+    "controls": 20,
+    "seconds": 0.7174536699967575,
+    "status": "PASS",
+    "subprocess_execution_disabled": true
+  },
+  "reference_root": "/home/agent/chain-90ce-source-v2-work/qualification-r2/reference-checkout",
+  "reference_sources": 9752,
+  "root": "/home/agent/chain-90ce-source-v2",
+  "source_scope": "eight new files only; no preexisting source edited",
+  "static_builder_sources": 360,
+  "status": "PASS",
+  "tree": "5a149741fbc3e6148130ca7ec9104392f09445a2",
+  "unit_tests": 24
+}

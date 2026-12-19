@@ -1,0 +1,200 @@
+{
+  "actual_pins": {
+    "compiler": {
+      "bytes": 673903,
+      "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+    },
+    "components": {
+      "ack": {
+        "composed_sha256": "d6b4f731bb348691679780ade39f9eab2243401168a851efb25b5c8835015146",
+        "core_sha256": "ad47a4b69dcfb3f6a98c312efbdab534fb0942f1fdc827c1d743ccfa63ab3a7d",
+        "entry_bytes": 78,
+        "export": "f0",
+        "imports": [],
+        "object_bytes": 259432,
+        "object_sha256": "5fab97a6ec03855ae0065fd3e0846d356a0b17318eb6038e1abc752f4c1b4bf2",
+        "relocations": [],
+        "source": "src/worker_agent/journal_ack_record_decode.hepta",
+        "source_sha256": "b41135f5f0b7f95e807df2a6492d82f5191d21c5dc7af771e7a886761922bde1",
+        "text_bytes": 258853,
+        "text_sha256": "9f63fa88c33c6923ab1aca69de2e6805eb24cb3299cb2dc0d5aabdf8a4e3427c",
+        "wire_sha256": "54d6b4ea95de6370cc4e2802775f37893ac09723b16e38f333187a61057fb4fa"
+      },
+      "ingress": {
+        "composed_sha256": "e08391d29251ff5af8c2c29be86b95366d16e85e93f551a7cffaf729906bf8de",
+        "core_sha256": "8059087dfae376da938c7b918022203be61d026b1fe5c87094007e2bb9cc91bf",
+        "entry_bytes": 78,
+        "export": "f0",
+        "imports": [],
+        "object_bytes": 406464,
+        "object_sha256": "f800d83452d141a88cd27cdf4dec54ad70a14085d2596aedaf91e4e7308efd77",
+        "relocations": [],
+        "source": "src/worker_agent/journal_ingress_record_decode.hepta",
+        "source_sha256": "b38b44d071ca78d6a015b07cdd67c6d9c8cb10a8298d5dea025c5e1ed849ca14",
+        "text_bytes": 405887,
+        "text_sha256": "742631605bf1a16403128eefbba6030db598881c5c08d3a569a9a1e349a56fbd",
+        "wire_sha256": "7163a7288cdae2cd3fc76cc5a50483c22700ed9761b74e6659fbab9964529d3e"
+      },
+      "state": {
+        "composed_sha256": "92a957b87efcee6828a31b4e530fd6e5cbf4ad6e3016451ff63dc905bf250077",
+        "core_sha256": "6f345d1bf15e0472af3a902c56c6496938101683bab74cc003af330fbb45ee4d",
+        "entry_bytes": 78,
+        "export": "f0",
+        "imports": [],
+        "object_bytes": 210296,
+        "object_sha256": "2147f599784f258251c8efc0ede60e2f80d4848ab50f35733e53edc5888d2f95",
+        "relocations": [],
+        "renamed_sha256": "2154746445a82d712e15c3a99895b36e13c1bbb627222a396a846292e2140cf3",
+        "source": "src/worker_agent/journal_state_parse.hepta",
+        "source_sha256": "feeb6d7672c7ab19be299a0362752d695d0009c299569a8bd83f0d531557b53d",
+        "text_bytes": 209716,
+        "text_sha256": "fc24cc01cf906e1c2e5c0dbc97b9a1fb49cbc7dabe7348ec113512085b2073fc",
+        "wire_sha256": "dad3a902b7e8a63ab5731eafeab5e54d8cfb77288190e17b88a5db3790527562"
+      },
+      "submission": {
+        "composed_sha256": "19e720f35589dde20478638844116e6e528e8a87bcebf5cbf91f019956f19e02",
+        "core_sha256": "394a52f9aada68b8dcab7548ec74a0d07acdf3b9d145f62160156689cbf84d7c",
+        "entry_bytes": 78,
+        "export": "f0",
+        "imports": [],
+        "object_bytes": 277904,
+        "object_sha256": "af3a12c49c624f97c82c92b9b8c6137e618aa050f9a97ccc73a1320a3e47ab8c",
+        "relocations": [],
+        "source": "src/worker_agent/journal_submission_record_decode.hepta",
+        "source_sha256": "b1c64e7dd21eb16626680384843ee697d03d58c99e15d517c94a69f83fc97cad",
+        "text_bytes": 277322,
+        "text_sha256": "232b0f09c7af195e1eba9fe2d3863e5c8b391174f75a827d6895d6f7ea51b804",
+        "wire_sha256": "adeeaa419556fdfa38e09ca9f9497f5d6e2d3adf913e65a91be733cedfdd7731"
+      }
+    },
+    "full_product_checks": "must execute strict updated builders next",
+    "objcopy": {
+      "bytes": 159568,
+      "sha256": "403f90bbd5d26c8ab9a2ad51f56255b812e8858a83aa8740ee71791071ddb580"
+    },
+    "status": "DERIVED_FROM_ACTUAL_OUTPUTS"
+  },
+  "actual_readonly_candidate_helper_methods": 12,
+  "actual_readonly_native_calls": 18020,
+  "actual_readonly_native_pairs": 9010,
+  "actual_readonly_unittest_seconds": 39.037,
+  "actual_strict_product_builds": {
+    "scope": "construction and actual complete fixed-output/linked-instruction readback; original-consumer execution remains separate",
+    "status": "PASS",
+    "strict_product_builds": [
+      {
+        "component": "state",
+        "product": "/tmp/trnm-a73dad-combined-builds-v2/state/owner.elf",
+        "seconds": 8.049293914998998,
+        "status": "PASS"
+      },
+      {
+        "component": "ack",
+        "product": "/tmp/trnm-a73dad-combined-builds-v2/ack/owner.so",
+        "seconds": 3.317185513002187,
+        "status": "PASS"
+      },
+      {
+        "component": "ingress",
+        "product": "/tmp/trnm-a73dad-combined-builds-v2/ingress/owner.so",
+        "seconds": 5.681884072000685,
+        "status": "PASS"
+      },
+      {
+        "component": "submission",
+        "product": "/tmp/trnm-a73dad-combined-builds-v2/submission/owner.so",
+        "seconds": 3.913693301001331,
+        "status": "PASS"
+      }
+    ]
+  },
+  "archive": {
+    "bytes": 68021,
+    "sha256": "b191e1b41d34601649aa51081e0a4eddf87b52e807a24c2602bf8eb3700c1efd"
+  },
+  "changed_hia_functions": [
+    "sp_string",
+    "sp_utf8"
+  ],
+  "changes_since_v1": [
+    "hia/tests/test_worker_journal_string_decode_runs.py",
+    "hia/tests/test_worker_journal_utf8_runs.py"
+  ],
+  "child_budgets_changed": false,
+  "files": {
+    "hia/platform/worker_journal_ack_decode/build.py": {
+      "bytes": 15173,
+      "sha256": "17dee6662d3a34b5c35f37c403e3095bd510576c5a373f0d6ce0c642830fc0cb"
+    },
+    "hia/platform/worker_journal_ingress_decode/build.py": {
+      "bytes": 15726,
+      "sha256": "2d699559d5e73f04fb5e0b2b2afa137614f91a7c5c96d787addf37a0a17b9847"
+    },
+    "hia/platform/worker_journal_next_task/abi.json": {
+      "bytes": 4348,
+      "sha256": "b6f9196211898868448bdc6a1aa4f23a1f16ea6b18e87ad2b9d83669ecc6964f"
+    },
+    "hia/platform/worker_journal_next_task/authoring/generate_state_parser.py": {
+      "bytes": 40366,
+      "sha256": "d4780a833f96708a99431be9aca6b7cd4271160d254350aa44021223f377f280"
+    },
+    "hia/platform/worker_journal_next_task/contract.py": {
+      "bytes": 12834,
+      "sha256": "b0d4d0c9de7697b2c99b6d3d1e406193880458e22e8177ab2edd3aa1aeb458a4"
+    },
+    "hia/platform/worker_journal_next_task/qualification/legacy_string.hepta.txt": {
+      "bytes": 14391,
+      "sha256": "8b5a75e4b2cdf020607de0803bfd224aaa7bd6b4b73c25e1b9dead653238f307"
+    },
+    "hia/platform/worker_journal_next_task/qualification/legacy_utf8.hepta.txt": {
+      "bytes": 6680,
+      "sha256": "42888832b27eaecd3bc0f7749d8aa5687fc83a538a0a0cd30d657ad1e1acec20"
+    },
+    "hia/platform/worker_journal_next_task/qualification/string_runs.md": {
+      "bytes": 4233,
+      "sha256": "3254afdd5811e5b2d0293d6df1b4313862f0ce369f51746e41c53725e8cb0523"
+    },
+    "hia/platform/worker_journal_next_task/qualification/utf8_runs.md": {
+      "bytes": 1903,
+      "sha256": "c97f0136d5cd60c6dfb100c1011a1269c765b2d09f15b557562f5a06989b8e2f"
+    },
+    "hia/platform/worker_journal_next_task/state_parser.py": {
+      "bytes": 11982,
+      "sha256": "15b7bbff92f01cd2b09682db72622d0728c0d89f985403971456731123f24eb2"
+    },
+    "hia/platform/worker_journal_submission_decode/build.py": {
+      "bytes": 16181,
+      "sha256": "28ddc78fe74238612724dc4bed141a3aeb2e52f3ded09cbd4d387716080bffb9"
+    },
+    "hia/src/worker_agent/journal_state_parse.hepta": {
+      "bytes": 126609,
+      "sha256": "feeb6d7672c7ab19be299a0362752d695d0009c299569a8bd83f0d531557b53d"
+    },
+    "hia/tests/test_worker_journal_string_decode_runs.py": {
+      "bytes": 20548,
+      "sha256": "54596104db2357083a62077f12b03da923df2edffbbfb6fcf91de00b60ccbbee"
+    },
+    "hia/tests/test_worker_journal_utf8_runs.py": {
+      "bytes": 9540,
+      "sha256": "355f063c962509e6e41a140b4ac9933f8fad16ec64aca28eda6f8955b71f359f"
+    }
+  },
+  "full_original_qualification": "pending",
+  "integration_base": "d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3",
+  "prepared_checkout_head": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+  "qualification_wrapper_change": "existing read-only --audit preflight supports detached HEAD",
+  "required_control_modules": [
+    "hia.tests.test_worker_journal_utf8_runs",
+    "hia.tests.test_worker_journal_string_decode_runs"
+  ],
+  "required_original_modules": [
+    "hia.tests.test_worker_journal_next_task",
+    "hia.tests.test_worker_journal_next_task_consumers",
+    "hia.tests.test_worker_journal_ack_decode",
+    "hia.tests.test_worker_journal_ingress_decode",
+    "hia.tests.test_worker_journal_submission_decode",
+    "hia.tests.test_worker_journal_ingress_snapshot"
+  ],
+  "root": "/tmp/trnm-a73dad-parser-runs-v1",
+  "schema": "trnm.combined-journal-parser-runs-frozen.v1"
+}

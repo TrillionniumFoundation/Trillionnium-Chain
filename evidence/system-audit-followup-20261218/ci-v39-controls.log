@@ -1,0 +1,17 @@
+test_full_graph_observation_must_equal_actual_selected_graph (__main__.ReceiptDomainControls.test_full_graph_observation_must_equal_actual_selected_graph) ... ok
+test_matching_v5_header_reaches_but_does_not_pass_actual_source_gate (__main__.ReceiptDomainControls.test_matching_v5_header_reaches_but_does_not_pass_actual_source_gate) ... ok
+test_old_receipts_cannot_relabel_identical_lock_and_member_count (__main__.ReceiptDomainControls.test_old_receipts_cannot_relabel_identical_lock_and_member_count) ... ok
+test_original_v1_header_still_requires_28_and_no_new_graph (__main__.ReceiptDomainControls.test_original_v1_header_still_requires_28_and_no_new_graph) ... ok
+test_other_head_root_failure_or_member_count_is_rejected (__main__.ReceiptDomainControls.test_other_head_root_failure_or_member_count_is_rejected) ... ok
+test_schema_label_alone_cannot_relabel_old_producer_graph (__main__.ReceiptDomainControls.test_schema_label_alone_cannot_relabel_old_producer_graph) ... ok
+test_unchanged_older_domains_reach_their_own_source_gate (__main__.ReceiptDomainControls.test_unchanged_older_domains_reach_their_own_source_gate) ... ok
+test_exact_schema_dispatch_rejects_unknown_domains (__main__.DispatchCompatibilityControls.test_exact_schema_dispatch_rejects_unknown_domains) ... ok
+test_legacy_and_parent_graph_authorities_are_byte_frozen (__main__.DispatchCompatibilityControls.test_legacy_and_parent_graph_authorities_are_byte_frozen) ... ok
+test_three_retained_consumers_accept_only_reviewed_exact_pairs (__main__.DispatchCompatibilityControls.test_three_retained_consumers_accept_only_reviewed_exact_pairs) ... ok
+test_v37_consumer_accepts_only_its_reviewed_v4_and_v5_pairs (__main__.DispatchCompatibilityControls.test_v37_consumer_accepts_only_its_reviewed_v4_and_v5_pairs) ... ok
+test_v39_declaration_selects_its_own_authority_without_enabling_features (__main__.DispatchCompatibilityControls.test_v39_declaration_selects_its_own_authority_without_enabling_features) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.269s
+
+OK

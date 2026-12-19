@@ -1,0 +1,63 @@
+{
+  "byte_limit": null,
+  "callable_arguments": [
+    "const_u8_ptr_path",
+    "u64_path_length",
+    "const_u8_ptr_bytes",
+    "u64_bytes_length"
+  ],
+  "dynamic_platform_boundary": true,
+  "entropy_backend": "linux_android_with_fallback GNU x86_64",
+  "entropy_bytes": 16,
+  "entropy_crate": "getrandom",
+  "entropy_internal": {
+    "errno_not_positive": 65537,
+    "unexpected": 65538
+  },
+  "entropy_version": "0.4.2",
+  "entry": "trnm_worker_journal_atomic_write_v1",
+  "file_composition_entries": {
+    "checked_close": 6632,
+    "metadata": 5608,
+    "ordinary_init": 7400,
+    "ordinary_stdin_read": 7912,
+    "ordinary_stdout_write": 6120
+  },
+  "file_image_sha256": "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6",
+  "object_bytes": 22032,
+  "object_sha256": "4fa0d28a48e8d564c47dc2bc80bf0c52ac0e6b26361a7059f67e2139bc3f4e49",
+  "platform_imports": [
+    "__errno_location",
+    "__libc_start_main",
+    "abort",
+    "close",
+    "dlsym",
+    "open",
+    "poll",
+    "read",
+    "syscall"
+  ],
+  "production_activation": false,
+  "protocol_magic": "WJWRITE1",
+  "protocol_request_header_bytes": 32,
+  "protocol_response_bytes": 32,
+  "runtime_host_business_proxy": false,
+  "schema": "trnm.worker-journal-write-abi.v1",
+  "semantic_reasons": {
+    "filename_required": 11,
+    "inode_replaced": 4,
+    "named_not_regular": 3,
+    "path_nul_invalid_input": 6,
+    "write_zero": 12
+  },
+  "status_categories": {
+    "invalid_abi": 4,
+    "native_allocation_errno": 5,
+    "original_semantic": 3,
+    "stdio_errno": 1,
+    "wrapped_entropy_internal": 8,
+    "wrapped_entropy_os_errno": 7
+  },
+  "target": "x86_64-linux-gnu",
+  "whole_worker_native": false
+}

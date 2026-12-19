@@ -1,0 +1,49 @@
+"""Invoke the one opaque native owner only on a disposable private fixture."""
+import ctypes
+import json
+import os
+from pathlib import Path
+import struct
+import sys
+
+from hia.platform.generation_sqlite_owner_v2.build import ENTRY
+from hia.platform.state_import_sqlite.qualification_host import bind, sealed_library
+
+
+def frame(identity, configuration, event, path):
+    wire_path = os.fsencode(path)
+    return (b"GPO2" + identity + configuration + struct.pack("<II", len(event), len(wire_path))
+            + event + wire_path)
+
+
+def main():
+    message = json.load(sys.stdin)
+    directory, database = Path(message["directory"]), Path(message["database"])
+    if (directory.resolve(strict=True) != directory or directory.stat().st_mode & 0o077
+            or not directory.name.startswith("m12-sqlite-owner-") or database.parent != directory
+            or not database.is_absolute() or ".." in database.parts):
+        raise ValueError("Expected a canonical private disposable owner fixture")
+    raw = bytes.fromhex(message["input"])
+    path = os.fsencode(database)
+    # Confine this qualification process to one owned fixture. Malformed magic,
+    # identity, config, event extent and bytes still reach native admission.
+    if len(raw) < 144 or raw[140:144] != struct.pack("<I", len(path)) or not raw.endswith(path):
+        raise ValueError("Fixture input does not retain its owned path")
+    incoming = ctypes.create_string_buffer(raw)
+    outgoing = ctypes.create_string_buffer(b"\xa5" * 64, 64)
+    capacity = message.get("capacity", 64)
+    if type(capacity) is not int or not 0 <= capacity <= 64:
+        raise ValueError("Invalid private output capacity")
+    with sealed_library(*message["image"]) as image:
+        entry = bind(image, ENTRY, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_uint64,
+                     ctypes.c_void_p, ctypes.c_uint64)
+        status = entry(incoming, len(raw), outgoing, capacity)
+    if incoming.raw[:len(raw)] != raw or outgoing.raw[40:] != b"\xa5" * 24:
+        raise ValueError("Native owner changed its external input or output suffix")
+    if status and outgoing.raw != b"\xa5" * 64:
+        raise ValueError("Refused native owner published output")
+    json.dump({"status": status, "output": outgoing.raw.hex()}, sys.stdout)
+
+
+if __name__ == "__main__":
+    main()

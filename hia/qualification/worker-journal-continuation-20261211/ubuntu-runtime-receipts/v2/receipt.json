@@ -1,0 +1,23 @@
+{
+  "budget_seconds": 1200,
+  "container_exit_code": 1,
+  "elapsed_seconds": 378.359516791068,
+  "head_after": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "head_before": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "hosted_ci_executed": false,
+  "image": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+  "outer_timeout": false,
+  "qualification_report": "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v2/report.json",
+  "source_count": 4504,
+  "source_unchanged": true,
+  "status": "FAIL",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 2226,
+    "sha256": "546339e8773e23e0f3968979a13b9019590124d639d858bf01403c6b2622d2e9"
+  },
+  "whole_chain_native": false
+}

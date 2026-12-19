@@ -1,0 +1,69 @@
+{
+  "actual_candidate": {
+    "clean_worktree": true,
+    "head": "13efbd384f83d02e62e9be275eda8fac37bedc2c",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/home/qq/chain-hia-acc7-v7-run01/candidate-checkout",
+    "tree": "1536fb004f2e27db1980b4b7c9c36ce64aef9e14"
+  },
+  "actual_reference": {
+    "clean_worktree": true,
+    "head": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/home/qq/chain-hia-acc7-v7-run01/reference-checkout",
+    "tree": "5f92251522d01a28cc48f6c369cfdc8ef25a7170"
+  },
+  "all_actual_source_domains_unchanged": true,
+  "archive": {
+    "bytes": 2522596,
+    "files": 187,
+    "path": "complete-reports.tar.xz",
+    "sha256": "87a309b11e60f7f6eb66cefac0e8d88fa345dd36609b02c1a723d992601b1677"
+  },
+  "full_worker_accepted": true,
+  "historical_failures_relabelled": false,
+  "native_globals": 114,
+  "native_objects": 47,
+  "older_source_pair_results_reused": false,
+  "production_activation": false,
+  "rust_packages_retired": 0,
+  "schema": "trnm.worker-ingress-v7.runtime-observation.v1",
+  "status": "PASS",
+  "suites": {
+    "flush_bounded_runtime": {
+      "added_tests_passed": true,
+      "both_complete_suites_passed": true,
+      "candidate_count": 5,
+      "candidate_failed_names": [],
+      "complete_rosters_executed": true,
+      "original_count": 5,
+      "original_failed_names": [],
+      "original_outcomes_equal": true
+    },
+    "private_submit_stdio": {
+      "added_tests_passed": true,
+      "both_complete_suites_passed": true,
+      "candidate_count": 5,
+      "candidate_failed_names": [],
+      "complete_rosters_executed": true,
+      "original_count": 5,
+      "original_failed_names": [],
+      "original_outcomes_equal": true
+    },
+    "trnm-worker-agent": {
+      "added_tests_passed": true,
+      "both_complete_suites_passed": true,
+      "candidate_count": 443,
+      "candidate_failed_names": [],
+      "complete_rosters_executed": true,
+      "original_count": 390,
+      "original_failed_names": [],
+      "original_outcomes_equal": true
+    }
+  },
+  "whole_chain_native": false
+}

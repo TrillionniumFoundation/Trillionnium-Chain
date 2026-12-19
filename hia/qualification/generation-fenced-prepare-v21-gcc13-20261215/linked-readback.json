@@ -1,0 +1,250 @@
+{
+  "selfhost": {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "-shared",
+      "-Wl,-z,defs,-z,relro,-z,now,-z,noexecstack,--build-id=none,--gc-sections,--no-relax",
+      "-Wl,--version-script=/workspace/scratch/ceb08145d1de/Trillionnium-Chain-v21-integration/hia/platform/generation_sqlite_fenced_prepare_v21/exports.map",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/selfhost-observed/carrier.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/selfhost-observed/frame-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/selfhost-observed/fence-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/selfhost-observed/step-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/selfhost-observed/replay_commit-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/selfhost-observed/owner-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/selfhost-observed/snapshot-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/selfhost-observed/append-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-gcc13-observer-review-r1/observer.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/provider/sqlite.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/provider/witness.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/provider/provider.o",
+      "-lm",
+      "-ldl",
+      "-lpthread",
+      "-o",
+      "/workspace/scratch/ceb08145d1de/v21-gcc13-observer-review-r1/selfhost.so"
+    ],
+    "image_sha256": "ba22f83fb0a72bc43214b2eefe6b76e92cb7feb7f29fddd8617e5348f01bfe6e",
+    "observer": {
+      "text_bytes": 597,
+      "object_text_sha256": "90f54de2f1e9f145848f0198d3565d16fc2af576a9f4b7553ebd2f2a75f87087",
+      "linked_text_sha256": "567a0928469d223bf219c95d26e26d228251a523ecfda587b8c67bef754ca828",
+      "complete_text_equal_after_exact_relocations": true,
+      "calls": [
+        {
+          "offset": 21,
+          "target": "getenv"
+        },
+        {
+          "offset": 81,
+          "target": "strtoul"
+        },
+        {
+          "offset": 108,
+          "target": "_exit"
+        },
+        {
+          "offset": 117,
+          "target": "__stack_chk_fail"
+        },
+        {
+          "offset": 393,
+          "target": "__errno_location"
+        },
+        {
+          "offset": 413,
+          "target": "read"
+        },
+        {
+          "offset": 445,
+          "target": "_exit"
+        },
+        {
+          "offset": 496,
+          "target": "write"
+        },
+        {
+          "offset": 506,
+          "target": "__errno_location"
+        },
+        {
+          "offset": 521,
+          "target": "_exit"
+        },
+        {
+          "offset": 552,
+          "target": "getpid"
+        },
+        {
+          "offset": 564,
+          "target": "kill"
+        },
+        {
+          "offset": 578,
+          "target": "_exit"
+        },
+        {
+          "offset": 588,
+          "target": "_exit"
+        },
+        {
+          "offset": 593,
+          "target": "__stack_chk_fail"
+        }
+      ],
+      "option_strings": [
+        "TRNM_GHO_GATE_ACTION",
+        "TRNM_GHO_GATE_FD",
+        "TRNM_GHO_GATE_PHASE",
+        "TRNM_GHO_KILL_ACTION",
+        "TRNM_GHO_KILL_PHASE",
+        "TRNM_GHO_TRACE_FD"
+      ],
+      "compiler_profile": {
+        "name": "gcc13-linux-x86_64-fs28-two-functions-v1",
+        "stack_guard_import": true,
+        "guarded_text_sha256": "90f54de2f1e9f145848f0198d3565d16fc2af576a9f4b7553ebd2f2a75f87087",
+        "functions": [
+          {
+            "function": "option",
+            "stack_slot": 8,
+            "load_offset": 4,
+            "compare_offset": 45,
+            "failure_call_offset": 116
+          },
+          {
+            "function": "trnm_generation_owner_v3_observe",
+            "stack_slot": 56,
+            "load_offset": 155,
+            "compare_offset": 298,
+            "failure_call_offset": 592
+          }
+        ]
+      },
+      "test_observer_only": true
+    }
+  },
+  "direct": {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "-shared",
+      "-Wl,-z,defs,-z,relro,-z,now,-z,noexecstack,--build-id=none,--gc-sections,--no-relax",
+      "-Wl,--version-script=/workspace/scratch/ceb08145d1de/Trillionnium-Chain-v21-integration/hia/platform/generation_sqlite_fenced_prepare_v21/exports.map",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/direct-observed/carrier.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/direct-observed/frame-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/direct-observed/fence-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/direct-observed/step-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/direct-observed/replay_commit-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/direct-observed/owner-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/direct-observed/snapshot-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/direct-observed/append-private.o",
+      "/workspace/scratch/ceb08145d1de/v21-gcc13-observer-review-r1/observer.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/provider/sqlite.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/provider/witness.o",
+      "/workspace/scratch/ceb08145d1de/v21-qualification-r1/provider/provider.o",
+      "-lm",
+      "-ldl",
+      "-lpthread",
+      "-o",
+      "/workspace/scratch/ceb08145d1de/v21-gcc13-observer-review-r1/direct.so"
+    ],
+    "image_sha256": "77d085976007b52d00ac26ec7fee8f097e306f7402612f5fa7576331b856f2cd",
+    "observer": {
+      "text_bytes": 597,
+      "object_text_sha256": "90f54de2f1e9f145848f0198d3565d16fc2af576a9f4b7553ebd2f2a75f87087",
+      "linked_text_sha256": "ccd6bca5c506f469eedf6749ef6c0ff7ae45c5a64f47879ab79786e2867de8b4",
+      "complete_text_equal_after_exact_relocations": true,
+      "calls": [
+        {
+          "offset": 21,
+          "target": "getenv"
+        },
+        {
+          "offset": 81,
+          "target": "strtoul"
+        },
+        {
+          "offset": 108,
+          "target": "_exit"
+        },
+        {
+          "offset": 117,
+          "target": "__stack_chk_fail"
+        },
+        {
+          "offset": 393,
+          "target": "__errno_location"
+        },
+        {
+          "offset": 413,
+          "target": "read"
+        },
+        {
+          "offset": 445,
+          "target": "_exit"
+        },
+        {
+          "offset": 496,
+          "target": "write"
+        },
+        {
+          "offset": 506,
+          "target": "__errno_location"
+        },
+        {
+          "offset": 521,
+          "target": "_exit"
+        },
+        {
+          "offset": 552,
+          "target": "getpid"
+        },
+        {
+          "offset": 564,
+          "target": "kill"
+        },
+        {
+          "offset": 578,
+          "target": "_exit"
+        },
+        {
+          "offset": 588,
+          "target": "_exit"
+        },
+        {
+          "offset": 593,
+          "target": "__stack_chk_fail"
+        }
+      ],
+      "option_strings": [
+        "TRNM_GHO_GATE_ACTION",
+        "TRNM_GHO_GATE_FD",
+        "TRNM_GHO_GATE_PHASE",
+        "TRNM_GHO_KILL_ACTION",
+        "TRNM_GHO_KILL_PHASE",
+        "TRNM_GHO_TRACE_FD"
+      ],
+      "compiler_profile": {
+        "name": "gcc13-linux-x86_64-fs28-two-functions-v1",
+        "stack_guard_import": true,
+        "guarded_text_sha256": "90f54de2f1e9f145848f0198d3565d16fc2af576a9f4b7553ebd2f2a75f87087",
+        "functions": [
+          {
+            "function": "option",
+            "stack_slot": 8,
+            "load_offset": 4,
+            "compare_offset": 45,
+            "failure_call_offset": 116
+          },
+          {
+            "function": "trnm_generation_owner_v3_observe",
+            "stack_slot": 56,
+            "load_offset": 155,
+            "compare_offset": 298,
+            "failure_call_offset": 592
+          }
+        ]
+      },
+      "test_observer_only": true
+    }
+  }
+}

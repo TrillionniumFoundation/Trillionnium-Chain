@@ -1,0 +1,15 @@
+{
+  "evidence_recovery_pending": true,
+  "failure_overridden": false,
+  "observed_completed_work": "selfhost native build and link completed before the first worker failed",
+  "observed_failure": "Python socket.socket(AF_UNIX, SOCK_DGRAM) raised PermissionError EPERM (errno 1) before native transport",
+  "observed_process_returncode": 1,
+  "original_host": "ChatGPT execution environment",
+  "original_output": "/home/agent/trnm-hia-229737/v26-qualification-r1",
+  "raw_log_contents_reconstructed": false,
+  "raw_logs_in_this_archive": false,
+  "raw_logs_unavailable_reason": "Original execution environment is offline during sealing",
+  "remote_pass_is_separate_actual_execution": true,
+  "schema": "trnm.witness-linux-io-prior-local-failure.v26",
+  "status": "OBSERVED_FAILURE_RAW_IMPORT_PENDING"
+}

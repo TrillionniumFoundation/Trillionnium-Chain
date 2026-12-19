@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "expected_tests": 15,
+  "observed_count": 15,
+  "seconds": 1.0658520239994687
+}

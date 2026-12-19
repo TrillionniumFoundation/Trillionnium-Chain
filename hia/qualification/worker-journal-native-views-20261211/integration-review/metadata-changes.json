@@ -1,0 +1,72 @@
+{
+  ".github/workflows/hia-native-migration.yml": {
+    "before": {
+      "bytes": 486394,
+      "sha256": "b720107bf6886039c9d298a5ce1a82ef0f46082a9ea2560d589ce7df2d9858e2"
+    },
+    "candidate": {
+      "bytes": 487168,
+      "sha256": "8814aad2c6379d0537aaef358f23f9b0d8f303273a424f543e9d9cd3ac31b1f8"
+    }
+  },
+  "config/hia-migration-v1.json": {
+    "before": {
+      "bytes": 571150,
+      "sha256": "18a3fd5abb77f2bc6e518287c6759eee96fe5f8cb408e13f2599e808caa81b0d"
+    },
+    "candidate": {
+      "bytes": 577378,
+      "sha256": "36fb0a6e4dc8c4710949fdc4a25b936b2f5daaf44be7227df1ad83c107475f12"
+    }
+  },
+  "config/pon/pq-cross-branch-corpus-v1.json": {
+    "before": {
+      "bytes": 525351,
+      "sha256": "af298e1f0be231110d2f293837c457aa58873fd899a9e03df6ef5ba208613b17"
+    },
+    "candidate": {
+      "bytes": 525351,
+      "sha256": "541b75623e0863743b0f43c61e5fad43f0d16a5f8af8d792ca4fd905313d33c8"
+    }
+  },
+  "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+    "before": {
+      "bytes": 1492018,
+      "sha256": "c80e1e9219af01ddd4da54f64b1706855358612ce212ef05a1ef7b886ddafe87"
+    },
+    "candidate": {
+      "bytes": 1493961,
+      "sha256": "546370bad4b8cef0e5637632b26bed508abb257978482fbfbe3f19b0a818ba0c"
+    }
+  },
+  "hia/AUDIT.md": {
+    "before": {
+      "bytes": 121693,
+      "sha256": "3225ee23d4e8853d927a9b333711803ca787b9781de93b641fabfbf5c224fec4"
+    },
+    "candidate": {
+      "bytes": 123646,
+      "sha256": "75514af64baf5e74458ff446aaa12cd1bdfcd78434031b185c09ed5b4c4bd73b"
+    }
+  },
+  "hia/README.md": {
+    "before": {
+      "bytes": 85307,
+      "sha256": "bbbadf14c7a42635dfbe4aa66388964019be992b3a19f8e9bf21c9e1686d8c80"
+    },
+    "candidate": {
+      "bytes": 87260,
+      "sha256": "6c9b0a5abc0a5bf8b00c663a7d0c2db37beb43073f51c494971a74f207cae8cf"
+    }
+  },
+  "hia/tests/test_component_partition.py": {
+    "before": {
+      "bytes": 222712,
+      "sha256": "da1d6076770efd5d72ff62d195a74445bf4b36ef9b2c134be745577bc5259198"
+    },
+    "candidate": {
+      "bytes": 224303,
+      "sha256": "773e09af97dacc678d9c506d6370f8b6a2d65ae412c87ab794375941262f3735"
+    }
+  }
+}

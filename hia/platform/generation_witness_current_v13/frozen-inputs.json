@@ -1,0 +1,31 @@
+{
+  "anchor": "f26884ed65c3cc80163e36230ae949d92dedd395",
+  "files": {
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "bytes": 12447,
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/tests/rust_generation_sqlite_readback_current_v11_reference.rs": {
+      "bytes": 32167,
+      "sha256": "239ac2a6b9c8573e99902326c1cfa6dc37d4c2dbfaabc4cdf761a24f28b76e42"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": {
+      "bytes": 12902,
+      "sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": {
+      "bytes": 40278,
+      "sha256": "18684092d5a701e4a11587361b0181d2ce80e8ec194e3092b7e6276b9a81a561"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_frame.rs": {
+      "bytes": 13891,
+      "sha256": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429"
+    }
+  },
+  "rust_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c",
+  "schema": "trnm.generation-witness-current-frozen-inputs.v13"
+}

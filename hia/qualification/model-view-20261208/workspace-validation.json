@@ -1,0 +1,37 @@
+{
+  "clippy_workspace_all_targets_all_features_deny_warnings": "PASS",
+  "files": {
+    "workspace-clippy.stderr.raw": {
+      "bytes": 6314,
+      "sha256": "71ea9c5140ff67ab4a17395c29b69d32293b94b23d511cc92f16d118ed427c5e"
+    },
+    "workspace-clippy.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workspace-format.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workspace-format.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workspace-full-metadata.json": {
+      "bytes": 913679,
+      "sha256": "27cbd76b5d0febe707f9abc93a0c1fee4aaa36eedd5c416f2aec85fb984c9101"
+    }
+  },
+  "format_all_check": "PASS",
+  "metadata_locked_all_features": "PASS",
+  "original_m06_retained": {
+    "failed": 0,
+    "ignored": 10,
+    "passed": 195,
+    "report": "/workspace/scratch/231cf62c87de/original-m06-retained-tests/report.json"
+  },
+  "rustc": "1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm.workspace-local-validation.v1",
+  "target": "x86_64-unknown-linux-gnu",
+  "workspace_packages": 28
+}

@@ -1,0 +1,109 @@
+{
+  "hia/platform/worker_journal_lock/README.md": null,
+  "hia/platform/worker_journal_lock/abi.json": null,
+  "hia/platform/worker_journal_lock/adapter_linux_x64.S": null,
+  "hia/platform/worker_journal_lock/authoring/generate_emitter.py": null,
+  "hia/platform/worker_journal_lock/authoring/path_parts_source.json": null,
+  "hia/platform/worker_journal_lock/build.py": null,
+  "hia/platform/worker_journal_lock/contract.py": null,
+  "hia/platform/worker_journal_lock/emitter.hepta": null,
+  "hia/platform/worker_journal_lock/observe.py": null,
+  "hia/platform/worker_journal_lock/original.py": null,
+  "hia/platform/worker_journal_lock/qualify.py": null,
+  "hia/platform/worker_journal_lock/rust_reference.rs": null,
+  "hia/platform/worker_journal_lock/verification.py": null,
+  "hia/platform/worker_journal_lock/worker_journal_lock.h": null,
+  "hia/platform/worker_journal_next_task/README.md": null,
+  "hia/platform/worker_journal_next_task/abi.json": null,
+  "hia/platform/worker_journal_next_task/adapter_linux_x64.S": null,
+  "hia/platform/worker_journal_next_task/authoring/generate_emitter.py": null,
+  "hia/platform/worker_journal_next_task/authoring/parser_sources.json": null,
+  "hia/platform/worker_journal_next_task/build.py": null,
+  "hia/platform/worker_journal_next_task/contract.py": null,
+  "hia/platform/worker_journal_next_task/emitter.hepta": null,
+  "hia/platform/worker_journal_next_task/native_profile.json": null,
+  "hia/platform/worker_journal_next_task/observe.py": null,
+  "hia/platform/worker_journal_next_task/ordinary_consumers.py": null,
+  "hia/platform/worker_journal_next_task/original.py": null,
+  "hia/platform/worker_journal_next_task/owned.map": null,
+  "hia/platform/worker_journal_next_task/owner_sections.ld": null,
+  "hia/platform/worker_journal_next_task/pow10_linux_x64.S": null,
+  "hia/platform/worker_journal_next_task/qualification/ordinary_consumer.c": null,
+  "hia/platform/worker_journal_next_task/qualification/parser_cases.py": null,
+  "hia/platform/worker_journal_next_task/qualification/state_cases.json": null,
+  "hia/platform/worker_journal_next_task/qualify.py": null,
+  "hia/platform/worker_journal_next_task/rust_reference.rs": null,
+  "hia/platform/worker_journal_next_task/state_parser_linux_x64.S": null,
+  "hia/platform/worker_journal_next_task/verification.py": null,
+  "hia/platform/worker_journal_next_task/worker_journal_next_task.h": null,
+  "hia/platform/worker_journal_read/README.md": {
+    "bytes": 12749,
+    "sha256": "83db731a1f6172630573d6e901c3dde4e1e095c1b5d453a2a97718bc0e432996"
+  },
+  "hia/platform/worker_journal_read/abi.json": {
+    "bytes": 2000,
+    "sha256": "8940e8bad87b1d30419348ea8311466b3065bdfdb030523ae3f714b60166f452"
+  },
+  "hia/platform/worker_journal_read/adapter_linux_x64.S": {
+    "bytes": 16990,
+    "sha256": "f17b566452d42f367509d02315b7027bebdbf66fcf70d97fca672395db8a16ad"
+  },
+  "hia/platform/worker_journal_read/authoring/generate_emitter.py": {
+    "bytes": 5568,
+    "sha256": "b88a6f7b424c0d09056f8f4c5fb0abb5b8de7fc5ed09afcf32ddda04973e833a"
+  },
+  "hia/platform/worker_journal_read/build.py": {
+    "bytes": 13751,
+    "sha256": "5e4786bf7bd3982a85be1b5e322d3e0979c5dc1bf42674001b58fbb6e7de609a"
+  },
+  "hia/platform/worker_journal_read/contract.py": {
+    "bytes": 3865,
+    "sha256": "a33080121491aebef029340df279933aeed88294ef2721a0e8622797d0274068"
+  },
+  "hia/platform/worker_journal_read/emitter.hepta": {
+    "bytes": 165511,
+    "sha256": "9232165f08bef1e2a8acf4f3f95cccf9fc210f4042e0ae4d7bfce91dbbcc557d"
+  },
+  "hia/platform/worker_journal_read/qualify.py": {
+    "bytes": 16840,
+    "sha256": "e2aedc661f317fc3dfc9c418c2091fdc05f819ef28ea9cc165280f94f6abfab0"
+  },
+  "hia/platform/worker_journal_read/validator.py": null,
+  "hia/platform/worker_journal_read/verification.py": {
+    "bytes": 26290,
+    "sha256": "700aeb8c84d2a97928fd888602b8391bf054833df626c6d5af5607a4d7201f93"
+  },
+  "hia/platform/worker_journal_read/worker_journal_read.h": {
+    "bytes": 4450,
+    "sha256": "96f49fac370da0449797f5bf5cba9aa4fe7783949b452f723baa267b349e9edc"
+  },
+  "hia/platform/worker_journal_write/README.md": null,
+  "hia/platform/worker_journal_write/abi.json": null,
+  "hia/platform/worker_journal_write/adapter_linux_x64.S": null,
+  "hia/platform/worker_journal_write/authoring/generate_emitter.py": null,
+  "hia/platform/worker_journal_write/build.py": null,
+  "hia/platform/worker_journal_write/contract.py": null,
+  "hia/platform/worker_journal_write/emitter.hepta": null,
+  "hia/platform/worker_journal_write/observe.py": null,
+  "hia/platform/worker_journal_write/original.py": null,
+  "hia/platform/worker_journal_write/owned.map": null,
+  "hia/platform/worker_journal_write/owner_sections.ld": null,
+  "hia/platform/worker_journal_write/qualification/build_provider.py": null,
+  "hia/platform/worker_journal_write/qualification/caller.c": null,
+  "hia/platform/worker_journal_write/qualification/entropy_provider.c": null,
+  "hia/platform/worker_journal_write/qualify.py": null,
+  "hia/platform/worker_journal_write/rust_reference.rs": null,
+  "hia/platform/worker_journal_write/verification.py": null,
+  "hia/platform/worker_journal_write/worker_journal_write.h": null,
+  "hia/src/worker_agent/journal_value_validate.hepta": null,
+  "hia/src/worker_agent/journal_value_validate.md": null,
+  "hia/tests/test_worker_journal_lock.py": null,
+  "hia/tests/test_worker_journal_next_task.py": null,
+  "hia/tests/test_worker_journal_next_task_consumers.py": null,
+  "hia/tests/test_worker_journal_read.py": {
+    "bytes": 3806,
+    "sha256": "ea773268d229afdcae2cfa9062c2891d6e33472888f00afdec0191d0d4874b66"
+  },
+  "hia/tests/test_worker_journal_value_validate.py": null,
+  "hia/tests/test_worker_journal_write.py": null
+}

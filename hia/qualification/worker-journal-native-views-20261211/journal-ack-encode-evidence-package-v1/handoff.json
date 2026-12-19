@@ -1,0 +1,375 @@
+{
+  "abi": {
+    "bytes": 4966,
+    "sha256": "4be89f3f3f5b5cf40b0024ebf23e5276976a6e1edddb684b50bf8dfd2794885a"
+  },
+  "ack_decoder_handoff": "/home/qq/trnm-chain-c70609a5/journal-ack-handoff-v2/handoff.json",
+  "ack_decoder_handoff_identity": {
+    "bytes": 10570,
+    "sha256": "1392dd71c8e6e807e36fe2453d84147b221dbc931a04d76681932a277e937df6"
+  },
+  "added_files": 13,
+  "all_business_semantics_genuine_hia": true,
+  "append_io_replaced": false,
+  "baseline_head": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "baseline_root": "/home/qq/trnm-chain-c70609a5/journal-ack-decode-source",
+  "change_count": 14,
+  "changes": [
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 5306,
+        "sha256": "3e39cb52e12c52dcaa8c89aa22b9ac54675fd3942d04858a5ecb2f00569705b2"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/README.md",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 4966,
+        "sha256": "4be89f3f3f5b5cf40b0024ebf23e5276976a6e1edddb684b50bf8dfd2794885a"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/abi.md",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 13768,
+        "sha256": "e159509167ac2a8252f36630aff515691210145d9c88a329a3d5b4ac0edb3bb5"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/authoring/generate_encoder.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 15045,
+        "sha256": "7b5425f7fd554d6edc47bbccbca93ab85b1507dba2dd6d1312a9e1a792803eff"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/build.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 11915,
+        "sha256": "f890aa2064ecfb3f331d3402002cb56ab13e0cf94d98b4dabb11f1ed347d2059"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/original.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 31,
+        "sha256": "9454191fa24c877e48304eba68d81040f59882ad75a0fa9a124d86f659be3188"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/owned.map",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 6757,
+        "sha256": "8e7ba9314ced030b7ac2bfd7293991b55580fb08a5d7ae9730f9ae906455ddf1"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/qualification/cases.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 6114,
+        "sha256": "24e2ce2a88185f9a51cba5a5a393adc266fdc4eed38ff0013566af7c56fd613d"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/qualification/observe.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 2303,
+        "sha256": "2f93d488736fa276e29b1f201b83107bba7553fdcc12cc5311167e3634399520"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/qualification/oracle.rs",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 26069,
+        "sha256": "e38186f6cd0e4dac5f53860f1f820ff5015d648b68ebb84b05855a92a4e33351"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/qualify.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 946,
+        "sha256": "a3db84ba86488743a8dc1c3a1757de9c2780c79282adbed0db778d42a8faea16"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_encode/worker_journal_ack_encode.h",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 35983,
+        "sha256": "33612fd1e2a379d8ac7776771d6fc356d3856d943d60927c2649e6ab7f17c790"
+      },
+      "old": null,
+      "path": "hia/src/worker_agent/journal_ack_record_encode.hepta",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 3697,
+        "sha256": "f50e38037841d878ebd6faf77bb69acafd44e1811b78c1da28caceac75d39d6d"
+      },
+      "old": null,
+      "path": "hia/tests/test_worker_journal_ack_encode.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "merge_component_declaration",
+      "container": "includes",
+      "key": "src/worker_agent/journal_ack_record_encode.hepta",
+      "merge_only_this_key": true,
+      "new": {
+        "bytes": 1002787,
+        "sha256": "cb2ab51ef1ee276b2bd4d87177da17f9062e46cef0fceb632f8d7c3083b96c78"
+      },
+      "old": {
+        "bytes": 1002441,
+        "sha256": "46f846dcb1083d739ffb46f103e2b34b3bdc49de59cc545f4829c7e1e36f64a6"
+      },
+      "path": "hia/components.json"
+    }
+  ],
+  "clock_acquisition_replaced": false,
+  "comparisons": {
+    "direct": {
+      "cases": 2044,
+      "differences": 0,
+      "full_domain": [],
+      "statuses": {
+        "0": 1678,
+        "100": 5,
+        "101": 4,
+        "102": 357
+      }
+    },
+    "pipeline": {
+      "cases": 137,
+      "differences": 0,
+      "full_domain": [],
+      "statuses": {
+        "0": 137
+      }
+    },
+    "selfhost": {
+      "cases": 2050,
+      "differences": 0,
+      "full_domain": [
+        {
+          "json_bytes": 67108863,
+          "json_sha256": "83798d7bdc2ea51d2266ad980a5c0c5bd61c6dbf6fedc9ee1c7215f47f31ef7e",
+          "name": "full-output-67108863",
+          "status": 0
+        },
+        {
+          "json_bytes": 67108864,
+          "json_sha256": "0d015fd0de3bcc906027a9fb6c27b5f0696c3c3e5eee811d5f0ec355c85527bf",
+          "name": "full-output-67108864",
+          "status": 0
+        },
+        {
+          "json_bytes": 67108865,
+          "json_sha256": "c03e83f42c26e1ce8bb7063e903ab6d1ba59faadbad0b81cf5e0326a36673a05",
+          "name": "full-output-67108865",
+          "status": 0
+        }
+      ],
+      "statuses": {
+        "0": 1684,
+        "100": 5,
+        "101": 4,
+        "102": 357
+      }
+    }
+  },
+  "component_key_merge_only": true,
+  "corpus": {
+    "cases": 2050,
+    "decoder_pipeline_cases": 137,
+    "groups": {
+      "arena-order": 121,
+      "capacity": 14,
+      "full-domain": 3,
+      "integers": 935,
+      "options": 81,
+      "private-refusal": 357,
+      "strings": 280,
+      "varied": 256,
+      "wide": 3
+    },
+    "identity": {
+      "bytes": 1519358,
+      "sha256": "e190a44f814a63f5bdfe32caa5ccc9cfb9c800135bde49d63eb3846620f0329c"
+    },
+    "largest_input": 67109004
+  },
+  "decoder_object": {
+    "bytes": 255872,
+    "sha256": "70df8b1da372e00495117e8648c37cdf8159069081cfe25d14bbc3763c96ef00"
+  },
+  "deleted_files": [],
+  "dependencies": {
+    "bytes": 9954,
+    "sha256": "e3b530d510fed3a0ec81c76118e181ae6d01ea06f97a5234d202d9fb9107a94e"
+  },
+  "direct_span_limit": 1048576,
+  "exact_original_type_sha256": "8b7e04f980a8b952b64f17918e2a9c90184ceb09cabac4837e53b8da45b67f67",
+  "exact_serialization_callsite_sha256": "e0a8f07f07098ef4bec31d39fa4e2b21fc5c499bfbf63e2be6f7580a084b6a8a",
+  "existing_files_overwritten": [],
+  "fresh_evidence_environment": "HIA_WORKER_JOURNAL_ACK_ENCODE_EVIDENCE",
+  "fresh_original_locked_graph": true,
+  "fresh_primary_source_archive_admission": true,
+  "historical_held_gates_changed": false,
+  "independent_dynamic_loader_gate_closed": false,
+  "input_magic": "WJACKR01",
+  "integration": "Copy only 13 new files after absence checks, merge the one includes key without replacing the full manifest. Existing Ack decoder is a separately pinned qualification composition dependency, not a product fallback. Parent owns inventory/CI/global docs.",
+  "native_encoder_calls_decoder": false,
+  "native_libraries": {
+    "decoder": {
+      "bytes": 267112,
+      "sha256": "36957dbdbcf14d5895414019e995a247e824ccec019cfa8961af0d9273015f0c"
+    },
+    "direct": {
+      "bytes": 75696,
+      "sha256": "d96d0af4d6341857b273ca3be10b29c81a9452d8b2e05565f7d9d80e18be26d8"
+    },
+    "original": {
+      "bytes": 6119824,
+      "sha256": "a0ff803c81ffbe7307b8d6c8ea6057b0358d16b88eeae5e9dba7b61a2ecf2212"
+    },
+    "selfhost": {
+      "bytes": 70504,
+      "sha256": "c29bab453498c57f36e687d417571185f918dc70f17488f568c8d0d11dad3f31"
+    }
+  },
+  "newline_emitted": false,
+  "offline_controls": 9,
+  "ordinary_private_capacity_cases": 14,
+  "output_magic": "WJACKJ01",
+  "patch": {
+    "bytes": 139293,
+    "sha256": "a5a17b0b2c6eb17d9de41260e6b2bffe49ccb5de536578c87a50b736ca38b0fe"
+  },
+  "patch_apply_check": {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/home/qq/trnm-chain-c70609a5/journal-ack-encode-handoff-v1/changes.patch"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/journal-ack-decode-source",
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "production_activation": false,
+  "qualification": "/home/qq/trnm-chain-c70609a5/journal-ack-encode-full-tests-v2/qualification",
+  "qualification_identity": {
+    "bytes": 148163,
+    "sha256": "d6cdb290d33129cb89da0cfaea9d439d7a4c4d72582e86bcf726e3a2aa358638"
+  },
+  "qualification_uses_fresh_complete_ack_decoder": true,
+  "qualified_source_files": 78,
+  "qualified_source_is_uncommitted_candidate": true,
+  "qualified_sources": {
+    "bytes": 12262,
+    "sha256": "b20216dfa117253741207a113d7fb52290354c69ebfa73efd19ed5dd4fa23ce3"
+  },
+  "report": {
+    "bytes": 1259,
+    "sha256": "50d3c05b1bb7cb29223d7af1a4eb172ea6178cc4b7fab98b4ad76330e05a2053"
+  },
+  "requires_genuine_worker_state_authoring_helper": true,
+  "retained_failures_deleted": false,
+  "retained_history": [
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ack-encode-bootstrap-v1",
+      "scope": "Actual pinned Core, Direct-independent fixed Selfhost compilation and native object inspection.",
+      "status": "PASS"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ack-encode-differential-development-v1",
+      "scope": "2047 original/Selfhost development pairs and 137 actual native decoder-to-serializer compositions; reused earlier qualified original dependencies and decoder object.",
+      "status": "PASS"
+    },
+    {
+      "cause": "Shell executable name python was unavailable in the admitted PATH; exit 127 before wrapper or qualification execution.",
+      "fix": "Fresh v2 output using the available python3 executable. Product and qualification source unchanged.",
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ack-encode-full-tests-v1",
+      "status": "FAIL"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ack-encode-full-tests-v2",
+      "scope": "Fresh locked original graph, actual Direct/Selfhost serializer and fresh native decoder; full-domain output calls and independent readback.",
+      "status": "PASS"
+    }
+  ],
+  "runtime_host_business_proxy": false,
+  "runtime_records": "/home/qq/trnm-chain-c70609a5/journal-ack-encode-runtime-records-v1",
+  "rust_retired": false,
+  "schema": "trnm.complete-ack-record-encode-handoff.v1",
+  "selfhost_object": {
+    "bytes": 60920,
+    "sha256": "df49b9baf223028e102856d726bfc78c77918e16a9b31c9be70db067270ab6fc"
+  },
+  "selfhost_semantic_input_limit": null,
+  "selfhost_semantic_output_limit": null,
+  "serialization_operation": "serde_json::to_string(&rec)",
+  "source_root": "/home/qq/trnm-chain-c70609a5/journal-ack-encode-source",
+  "source_unchanged_after_handoff_capture": true,
+  "status": "QUALIFIED_FROZEN_SOURCE",
+  "test_seconds": 138.347,
+  "tests": 5,
+  "whole_worker_native": false,
+  "wrapper_seconds": 138.51379482634366
+}

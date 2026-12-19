@@ -1,0 +1,32 @@
+{
+  "schema": "trnm.hia.raw-finality-committee-development-observation.v1",
+  "scope": "one native raw canonical committee input through parsing, original typed verification and identity; not full Node activation",
+  "source": "hia/src/consensus/release_finality_committee_wire.hepta",
+  "source_sha256": "8f317233f730bc20760832e85fc39feae97b3c944a9b769e3b8018a4eb20189a",
+  "test_log": "/tmp/finality-committee-wire-tests.log",
+  "test_log_sha256": "f0bda28dd39a3c58e9f2b2d4da9c1350572c510d2788338cc705ac1bb3737ac1",
+  "observed": {
+    "tests": 1,
+    "elapsed_seconds": 35.878,
+    "original_comparisons_per_backend": 1269,
+    "abi_controls_per_backend": 4,
+    "selfhost_original_size_controls": 2,
+    "native_calls_total": 2548,
+    "result": "PASS"
+  },
+  "accepted_count_per_backend": 136,
+  "original_error_counts": {
+    "Canonical": 523,
+    "Committee": 150,
+    "Digest": 350,
+    "Integer": 50,
+    "Shape": 60
+  },
+  "artifacts": {
+    "selfhost": "6342863c18f0d83a4a9d1b89b61d49e46bc091c61daa2f47c6a3562a021624f1",
+    "direct": "1a352f140302131756ce0cfcd39f53c094ce00510cb71304618b5177cf4cbd70"
+  },
+  "implementation_note": "Superseded initial private grammar after concurrent upstream rcr_parse became visible; final observed source reuses that single canonical parser without a duplicate grammar.",
+  "rustfmt_1_95_check": "PASS",
+  "git_diff_check": "PASS"
+}

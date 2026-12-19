@@ -1,0 +1,34 @@
+{
+  "all_other_elf_bytes_unchanged": true,
+  "auth_work_bytes_after": 162056,
+  "auth_work_bytes_before": 131328,
+  "capacity_immediate_file_offset": 1055,
+  "capacity_instruction_text_offset": 989,
+  "changed_object_byte_offsets": [
+    1055,
+    1056
+  ],
+  "derived_literal_object": {
+    "bytes": 24296,
+    "sha256": "67d49b06c7bb9875029fabfbb4e1b595799ca0d3f3c69e1baebcfc076799c706"
+  },
+  "derived_source": {
+    "bytes": 372991,
+    "sha256": "ac4fd7400bba92840ac7a8540f2a320671b090094caa353764673561b0bb577c"
+  },
+  "frozen_literal_object_sha256": "f2ce7390aa8bdefaac79f57b9a232235d1f17975847fccd1154d4fc3d37a3f5e",
+  "frozen_source": {
+    "bytes": 372983,
+    "path": "hia/platform/pq_auth/owned_emitter.hepta",
+    "sha256": "010490633124b499d356c4ea50edc387a0ee3486bc65eb8d5e97e026f3b06960"
+  },
+  "production_emission_requires_actual_hia_execution": true,
+  "profile_state_tail_offset_unchanged": 131328,
+  "profile_work_bytes_unchanged": 131360,
+  "resource_lifecycle_executed": false,
+  "runtime_business_decisions_changed": false,
+  "schema": "trnm.pq-sign-matrix-cache-owned-source.v24",
+  "text_file_offset": 64,
+  "verify_work_bytes_unchanged": 32768,
+  "whole_chain_native": false
+}

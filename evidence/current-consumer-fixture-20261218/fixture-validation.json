@@ -1,0 +1,34 @@
+{
+  "source_head": "9677fd9e5ace9b533ae5e026f7563248e0e71157",
+  "test_methods_unchanged": 15,
+  "runs": [
+    {
+      "context": "ordinary",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_generation_current_observation_v40.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.28338866800004325,
+      "tmpdir": "/tmp",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "05400821d7577fa63733479fb6ad857bc5e86fba2fa3df1be574abce2be33b8d"
+    },
+    {
+      "context": "long-tmpdir",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_generation_current_observation_v40.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5060600299984799,
+      "tmpdir": "/tmp/cc-r2-long-93i22krg/runtime-inputs-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "89c822a7422e500a241fc739bbd91b902a809cb2be98ca2b19fe6e2d20cddad9"
+    }
+  ]
+}

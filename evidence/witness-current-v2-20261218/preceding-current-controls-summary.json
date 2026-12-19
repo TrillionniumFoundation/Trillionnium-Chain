@@ -1,0 +1,108 @@
+{
+  "head": "9677fd9e5ace9b533ae5e026f7563248e0e71157",
+  "source_delta": "one explicit short fixture root only",
+  "original_controls_passed": 119,
+  "additional_same_original_tests_under_long_tmpdir": 15,
+  "runtime_feature_contexts_qualified": false,
+  "runs": {
+    "test_hia_generation_current_consumers_v41.py": {
+      "script": "test_hia_generation_current_consumers_v41.py",
+      "exit_code": 0,
+      "seconds": 0.4838129489999119,
+      "stderr_sha256": "c83bbd884d017363cfdf37d116e54145bce74d7e7e78e238e1b6415ce7e7d0e3",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 32 tests in 0.183s",
+        "",
+        "OK"
+      ],
+      "evidence": "after-semantic-data-controls/commands.json",
+      "tests": 32
+    },
+    "test_hia_generation_current_join_v41.py": {
+      "script": "test_hia_generation_current_join_v41.py",
+      "exit_code": 0,
+      "seconds": 0.4717634120006551,
+      "stderr_sha256": "005d1383fcdbba2e513697eef59004c663029c57165f79384395ef3b9350e034",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 20 tests in 0.167s",
+        "",
+        "OK"
+      ],
+      "evidence": "after-hydration-controls/commands.json",
+      "tests": 20
+    },
+    "test_hia_generation_current_observation_v41.py": {
+      "script": "test_hia_generation_current_observation_v41.py",
+      "exit_code": 0,
+      "seconds": 0.714874659999623,
+      "stderr_sha256": "5deac30870ecff6d882cd4a5328e3cab76b4c7ab0e47a3062d6b32759d078eba",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 5 tests in 0.267s",
+        "",
+        "OK"
+      ],
+      "evidence": "post-fixture-controls/commands.json",
+      "tests": 5
+    },
+    "test_hia_generation_dispatch_consumer_v40.py": {
+      "script": "test_hia_generation_dispatch_consumer_v40.py",
+      "exit_code": 0,
+      "seconds": 0.2697592140011693,
+      "stderr_sha256": "c73508a9ca67c0d908d37ce447b6e9b4e96a5fe84169f07861306ccb596b0ea1",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 27 tests in 0.020s",
+        "",
+        "OK"
+      ],
+      "evidence": "post-fixture-controls/commands.json",
+      "tests": 27
+    },
+    "test_hia_dispatch_qualification_inputs_v40.py": {
+      "script": "test_hia_dispatch_qualification_inputs_v40.py",
+      "exit_code": 0,
+      "seconds": 0.3070745259992691,
+      "stderr_sha256": "8514aa65ed7e2442f7f370589b91f973be45804ac098f13c17f4cc425c9b2e5f",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evidence": "after-complete-data-controls/command.json",
+      "tests": 5
+    },
+    "test_hia_registry_source_snapshot.py": {
+      "script": "test_hia_registry_source_snapshot.py",
+      "exit_code": 0,
+      "seconds": 0.30049698100083333,
+      "stderr_sha256": "366108796c38b482a8fe1eb1f7033395f584b5285ce932ee8b9e788ac1e1a0f9",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": [
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 15 tests in 0.082s",
+        "",
+        "OK"
+      ],
+      "evidence": "post-fixture-controls/commands.json",
+      "tests": 15
+    },
+    "test_hia_generation_current_observation_v40.py": {
+      "script": "test_hia_generation_current_observation_v40.py",
+      "exit_code": 0,
+      "evidence": "fixture-validation.json",
+      "tests": 15,
+      "original_test_methods_unchanged": true,
+      "long_tmpdir_additional_exit_code": 0
+    }
+  },
+  "failed_attempts_retained": true,
+  "original_ci_artifacts_verified": true
+}

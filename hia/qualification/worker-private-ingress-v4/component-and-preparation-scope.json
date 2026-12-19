@@ -1,0 +1,44 @@
+{
+  "ordinary_worker_runtime_accepted": false,
+  "production_activation": false,
+  "records": {
+    "independent_review": {
+      "identity": {
+        "bytes": 1125,
+        "sha256": "979a3336c04c6a1b1389223ac8d6a90b2a1a08f2f556bd0e6539b5c7488b90a4"
+      },
+      "scope": "Independent source controls, exact transformation inverse and pinned format; full Worker runtime is qualified separately.",
+      "source_head": "08b341421cbec84a97d08fef63ff46f592149793",
+      "status": "PASS"
+    },
+    "initial_draft_format": {
+      "identity": {
+        "bytes": 476,
+        "sha256": "559d9145f55de5b88dc15e63d3559bbf7ed05ccd32ea7b088890c4ba3eb838dd"
+      },
+      "initial_failure_preserved": true,
+      "path": "/tmp/trnm-chain-hia-b95d52bd/v4-draft-format-v1/result.json",
+      "scope": "Draft-only formatting before committed qualification; template and generated import now match pinned rustfmt."
+    },
+    "tasklock-original-comparison": {
+      "actual_status": "PASS",
+      "identity": {
+        "bytes": 409049,
+        "sha256": "620a2b1fe6cce6ca250b5812978391075f7094668fa3af50f5c2a5f6485229fd"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/tasklock-original-qualification-v2/qualification/report.json",
+      "scope": "Actual original component comparisons; this is not a replacement for the unchanged full Worker suites."
+    },
+    "tasklock-static-component": {
+      "actual_status": "PASS",
+      "identity": {
+        "bytes": 260194,
+        "sha256": "5694678ec084f007444ee1290570474e49ebd74ec37848d1d1706ad76a0b093b"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/tasklock-static-qualification-v1/qualification/result.json",
+      "scope": "Complete standalone five-owner static composition with ordinary TaskLock lifetime; no ordinary Worker runtime attributed."
+    }
+  },
+  "schema": "trnm.worker-private-ingress-flush-task-lock-component-preparation.v4",
+  "whole_chain_native": false
+}

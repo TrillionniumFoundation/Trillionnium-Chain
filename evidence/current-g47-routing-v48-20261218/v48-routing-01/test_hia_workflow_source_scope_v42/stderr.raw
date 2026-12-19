@@ -1,0 +1,77 @@
+test_all_29_workflows_and_31_jobs_have_complete_current_coverage (__main__.CompleteSourceScope.test_all_29_workflows_and_31_jobs_have_complete_current_coverage) ... ok
+test_all_original_historical_native_commands_and_deadlines_are_byte_preserved (__main__.CompleteSourceScope.test_all_original_historical_native_commands_and_deadlines_are_byte_preserved) ... ok
+test_all_three_current_routes_cover_the_entire_former_trigger_union (__main__.CompleteSourceScope.test_all_three_current_routes_cover_the_entire_former_trigger_union) ... ok
+test_archive_bytes_equal_their_actual_fixed_git_source (__main__.CompleteSourceScope.test_archive_bytes_equal_their_actual_fixed_git_source) ... ERROR
+test_current_donor_reference_and_compiler_checkouts_are_unchanged (__main__.CompleteSourceScope.test_current_donor_reference_and_compiler_checkouts_are_unchanged) ... ok
+test_current_jobs_keep_every_original_command_argument_and_deadline (__main__.CompleteSourceScope.test_current_jobs_keep_every_original_command_argument_and_deadline) ... ok
+test_current_source_gate_preserves_the_original_complete_repository_gate (__main__.CompleteSourceScope.test_current_source_gate_preserves_the_original_complete_repository_gate) ... ok
+test_every_actual_adapter_input_includes_the_new_scope_authority (__main__.CompleteSourceScope.test_every_actual_adapter_input_includes_the_new_scope_authority) ... ok
+test_full_31_context_commands_and_groups_keep_only_explicit_v48_routes_and_evidence (__main__.CompleteSourceScope.test_full_31_context_commands_and_groups_keep_only_explicit_v48_routes_and_evidence) ... ok
+test_historical_v41_join_uses_only_its_historical_group_artifacts (__main__.CompleteSourceScope.test_historical_v41_join_uses_only_its_historical_group_artifacts) ... ok
+test_historical_wrappers_are_manual_and_bind_every_genuine_job (__main__.CompleteSourceScope.test_historical_wrappers_are_manual_and_bind_every_genuine_job) ... ok
+test_published_previous_current_routes_are_exact_git_bytes_and_source_only (__main__.CompleteSourceScope.test_published_previous_current_routes_are_exact_git_bytes_and_source_only) ... ok
+test_the_three_current_release_jobs_remain_separate (__main__.CompleteSourceScope.test_the_three_current_release_jobs_remain_separate) ... ok
+test_third_current_route_preserves_both_jobs_all_groups_deadlines_and_failures (__main__.CompleteSourceScope.test_third_current_route_preserves_both_jobs_all_groups_deadlines_and_failures) ... ok
+test_third_route_and_history_mutations_are_refused (__main__.CompleteSourceScope.test_third_route_and_history_mutations_are_refused) ... ok
+test_v2_release_uses_the_original_rust_tree_without_changing_worker_v10 (__main__.CompleteSourceScope.test_v2_release_uses_the_original_rust_tree_without_changing_worker_v10) ... ERROR
+test_v39_extra_native_obligations_remain_a_separate_current_job (__main__.CompleteSourceScope.test_v39_extra_native_obligations_remain_a_separate_current_job) ... ok
+test_actual_current_and_historical_readers_refuse_illegal_job_env_context (__main__.RuntimeEnvironmentControls.test_actual_current_and_historical_readers_refuse_illegal_job_env_context) ... ok
+test_all_runtime_paths_are_bound_in_steps_after_runner_allocation (__main__.RuntimeEnvironmentControls.test_all_runtime_paths_are_bound_in_steps_after_runner_allocation) ... ok
+test_allowed_job_contexts_and_runner_step_contexts_remain_distinct (__main__.RuntimeEnvironmentControls.test_allowed_job_contexts_and_runner_step_contexts_remain_distinct) ... ok
+test_missing_or_late_runtime_binding_cannot_pass_exact_workflow_admission (__main__.RuntimeEnvironmentControls.test_missing_or_late_runtime_binding_cannot_pass_exact_workflow_admission) ... ok
+test_runtime_binding_steps_execute_with_space_containing_runner_paths (__main__.RuntimeEnvironmentControls.test_runtime_binding_steps_execute_with_space_containing_runner_paths) ... ok
+test_unavailable_job_env_contexts_and_special_functions_are_refused (__main__.RuntimeEnvironmentControls.test_unavailable_job_env_contexts_and_special_functions_are_refused) ... ok
+test_automatic_historical_wrapper_or_current_head_projection_is_refused (__main__.ScopeRefusals.test_automatic_historical_wrapper_or_current_head_projection_is_refused) ... ok
+test_changed_archive_and_same_length_replacement_are_refused (__main__.ScopeRefusals.test_changed_archive_and_same_length_replacement_are_refused) ... ok
+test_changed_v2_archive_is_refused (__main__.ScopeRefusals.test_changed_v2_archive_is_refused) ... ok
+test_consumer_profile_cannot_describe_an_older_or_scoped_route (__main__.ScopeRefusals.test_consumer_profile_cannot_describe_an_older_or_scoped_route) ... ok
+test_current_snapshot_refuses_foreign_root_and_uncommitted_projection (__main__.ScopeRefusals.test_current_snapshot_refuses_foreign_root_and_uncommitted_projection) ... ok
+test_even_another_genuine_anchor_cannot_relabel_a_fixed_source (__main__.ScopeRefusals.test_even_another_genuine_anchor_cannot_relabel_a_fixed_source) ... ok
+test_missing_or_projected_v2_per_job_source_is_refused (__main__.ScopeRefusals.test_missing_or_projected_v2_per_job_source_is_refused) ... ok
+test_missing_relabelled_or_extra_current_profile_is_refused (__main__.ScopeRefusals.test_missing_relabelled_or_extra_current_profile_is_refused) ... ok
+test_missing_reordered_or_duplicated_original_workflow_is_refused (__main__.ScopeRefusals.test_missing_reordered_or_duplicated_original_workflow_is_refused) ... ok
+test_omitted_native_command_profile_deadline_or_failure_archive_is_refused (__main__.ScopeRefusals.test_omitted_native_command_profile_deadline_or_failure_archive_is_refused) ... ok
+test_scoped_consumer_or_narrow_trigger_cannot_replace_full_current_coverage (__main__.ScopeRefusals.test_scoped_consumer_or_narrow_trigger_cannot_replace_full_current_coverage) ... ok
+test_source_intervals_refuse_missing_failed_promoted_and_coerced_receipts (__main__.ScopeRefusals.test_source_intervals_refuse_missing_failed_promoted_and_coerced_receipts) ... ok
+
+======================================================================
+ERROR: test_archive_bytes_equal_their_actual_fixed_git_source (__main__.CompleteSourceScope.test_archive_bytes_equal_their_actual_fixed_git_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f59f538fc358/Trillionnium-Chain/scripts/ci/test_hia_workflow_source_scope_v42.py", line 66, in test_archive_bytes_equal_their_actual_fixed_git_source
+    observed = current.validate(ROOT, actual_git=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f59f538fc358/Trillionnium-Chain/scripts/ci/hia_current_workflow_v42.py", line 595, in validate
+    require(historical.git(root, "show", selected["historical_head"] + ":" + row["path"]) == original,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f59f538fc358/Trillionnium-Chain/scripts/ci/hia_workflow_source_scope_v42.py", line 248, in git
+    return subprocess.check_output(["/usr/bin/git", "--no-replace-objects", *args], cwd=root,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/git', '--no-replace-objects', 'show', '523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b:.github/workflows/generation-checked-bulk-consumer-v37.yml']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_v2_release_uses_the_original_rust_tree_without_changing_worker_v10 (__main__.CompleteSourceScope.test_v2_release_uses_the_original_rust_tree_without_changing_worker_v10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/f59f538fc358/Trillionnium-Chain/scripts/ci/test_hia_workflow_source_scope_v42.py", line 123, in test_v2_release_uses_the_original_rust_tree_without_changing_worker_v10
+    self.assertEqual(historical.git(ROOT, "rev-parse", selected["historical_head"] + ":trillionnium").decode().strip(),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/f59f538fc358/Trillionnium-Chain/scripts/ci/hia_workflow_source_scope_v42.py", line 248, in git
+    return subprocess.check_output(["/usr/bin/git", "--no-replace-objects", *args], cwd=root,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/git', '--no-replace-objects', 'rev-parse', 'c7e2f81f332cc40c4294729cb1529bc71ab85b97:trillionnium']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 35 tests in 8.358s
+
+FAILED (errors=2)

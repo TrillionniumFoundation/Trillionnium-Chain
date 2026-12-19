@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_release_unsigned_current_v6.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 2.296,
+  "test_source_unchanged": true,
+  "source_identity": {
+    "bytes": 14986,
+    "sha256": "22dba92db32f9bbba85ee4da866b04d7ecf600f95e1d7adf7ee9c6407d851f5c"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 3056,
+    "sha256": "0bce942bea1e362aa576e0a7e11aa0dbaea7d945c2dd1cad4c751e99b889a598"
+  },
+  "native_execution_performed": false
+}

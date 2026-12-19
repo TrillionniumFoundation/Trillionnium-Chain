@@ -1,0 +1,41 @@
+{
+  "files": {
+    "hia/platform/generation_sqlite_readback_current_v11/binding.py": {
+      "bytes": 1754,
+      "sha256": "a0368f920daf8b91dee95f8772aa0d2a45529ca168164ecaccec7a980a168d8b"
+    },
+    "hia/platform/generation_sqlite_readback_current_v11/build.py": {
+      "bytes": 13446,
+      "sha256": "80547dedbb5125bdd53e5ef63be88ae4a6b84080f7546361961b9c07e0ae331c"
+    },
+    "hia/platform/generation_sqlite_readback_current_v11/carrier_linux_x64.S": {
+      "bytes": 11986,
+      "sha256": "88caf0d0f2afde99a886d5b4bbbf74725e1c8e8fe91ee7f5e5c00ff8d2befbb8"
+    },
+    "hia/platform/generation_sqlite_readback_current_v11/owner.hepta": {
+      "bytes": 46179,
+      "sha256": "df8ea5d3e2bf1d000fbeeedaea54b022aac6981f4c06cb7619b49d283d94a269"
+    },
+    "hia/platform/generation_sqlite_readback_v8/core.hepta": {
+      "bytes": 50665,
+      "sha256": "3331d2d60e601077d8d57074ab7bb9f21d6ffd54df6fadaced21d9c1af36598b"
+    },
+    "hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta": {
+      "bytes": 7182,
+      "sha256": "3575ceea8811b3a8234fa6bb5f5bcdf22218cc12339dcc0c688bdb98cc45199a"
+    },
+    "hia/src/crypto/sha512_arena.hepta": {
+      "bytes": 33204,
+      "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+    },
+    "hia/src/service_settlement/generation_recovery_checkpoint_v3.hepta": {
+      "bytes": 6257,
+      "sha256": "e6a0abde3d13699feae44e1595340aea6aa84f31f45ece5c81dd33f642d63412"
+    },
+    "hia/src/service_settlement/generation_recovery_context_v3.hepta": {
+      "bytes": 3303,
+      "sha256": "58da77d865ccce74199214e9a5336a4c078801327a0c7f64617bf77d6069bc18"
+    }
+  },
+  "schema": "trnm.generation-checkpoint-frozen-inputs.v22"
+}

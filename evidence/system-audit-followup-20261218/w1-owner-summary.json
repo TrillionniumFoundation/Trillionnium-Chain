@@ -1,0 +1,133 @@
+{
+  "affected_selected_package_records": 15,
+  "all_fixed_inputs_match_after": true,
+  "command": {
+    "argv": [
+      "python3",
+      "scripts/ci/w1_upstream_security.py",
+      "--require-current"
+    ],
+    "cwd": "/tmp/chain-audit-16de6d-source",
+    "display": "python3 scripts/ci/w1_upstream_security.py --require-current",
+    "duration_ns": 109694190,
+    "exit_code": 2,
+    "finished_at": {
+      "america_new_york": "2026-12-18T03:39:55.761593-05:00",
+      "utc": "2026-12-18T08:39:55.761593+00:00"
+    },
+    "local_git_no_lazy_fetch": true,
+    "started_at": {
+      "america_new_york": "2026-12-18T03:39:55.651918-05:00",
+      "utc": "2026-12-18T08:39:55.651918+00:00"
+    },
+    "stderr": {
+      "bytes": 210,
+      "path": "007-prepared-static-owner-require-current.stderr",
+      "sha256": "b808ecc9224ffcf5b160b4c50be63b8524c70c4e0f4609180ed6d7bf254d8ffa"
+    },
+    "stdout": {
+      "bytes": 15323,
+      "path": "007-prepared-static-owner-require-current.stdout",
+      "sha256": "ab1fb3a948650ccd04ebcc9a25601b9a05c125c2bb6c22283d5082f19cae8741"
+    },
+    "tls_verification_disabled": false
+  },
+  "completed_at": {
+    "america_new_york": "2026-12-18T03:39:55.803044-05:00",
+    "utc": "2026-12-18T08:39:55.803044+00:00"
+  },
+  "current_use_attempts": 1,
+  "existing_inputs_unchanged": true,
+  "fixed_input_count": 25,
+  "fresh_proof_verification_performed": false,
+  "head": "427c6f17805d72400f48baff87752f987c125086",
+  "head_after": "427c6f17805d72400f48baff87752f987c125086",
+  "head_after_command": {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/tmp/chain-audit-16de6d-source",
+    "display": "git rev-parse HEAD",
+    "duration_ns": 4299305,
+    "exit_code": 0,
+    "finished_at": {
+      "america_new_york": "2026-12-18T03:40:56.614485-05:00",
+      "utc": "2026-12-18T08:40:56.614485+00:00"
+    },
+    "local_git_no_lazy_fetch": true,
+    "started_at": {
+      "america_new_york": "2026-12-18T03:40:56.610006-05:00",
+      "utc": "2026-12-18T08:40:56.610006+00:00"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "008-head-after-static-owner.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "path": "008-head-after-static-owner.stdout",
+      "sha256": "058f605bcbaaeaabbcbfe838f760d96f4eecc241fa4b06d4e90ccabcf893e10d"
+    },
+    "tls_verification_disabled": false
+  },
+  "initial_missing_inputs": [
+    {
+      "bytes": 198014,
+      "directory_entry_exists": false,
+      "group": "saved_v2_files",
+      "matches_fixed_pin": false,
+      "path": "evidence/pon-w1-full-v2-20261105/proof-result.json",
+      "read_status": "UNAVAILABLE_OR_INVALID",
+      "reason": "missing source: evidence/pon-w1-full-v2-20261105/proof-result.json",
+      "sha256": "a2bbd9ed141b87823ea6d50322c0d65f706e32aca028d1b5ab19f1327c1194cc"
+    },
+    {
+      "bytes": 69332,
+      "directory_entry_exists": false,
+      "group": "upstream_snapshot",
+      "matches_fixed_pin": false,
+      "path": "evidence/pon-w1-qrom-implementation-20261107/upstream-sources.json.gz",
+      "read_status": "UNAVAILABLE_OR_INVALID",
+      "reason": "missing source: evidence/pon-w1-qrom-implementation-20261107/upstream-sources.json.gz",
+      "sha256": "f6be3667106df6843f5f29c0954cdce8e2617da36c9c91a7a5198665675e0253"
+    }
+  ],
+  "initial_observed_at": {
+    "america_new_york": "2026-12-18T03:38:07.561019-05:00",
+    "utc": "2026-12-18T08:38:07.561019+00:00"
+  },
+  "interpretation": "Restored fixed historical bytes only. The existing static owner now determines eligibility using its original policy; a refusal is retained as refusal, not rewritten as a pass.",
+  "owner_blockers": [
+    "UPSTREAM_AFFECTED_LOCKED_PACKAGES",
+    "NO_REVIEWED_MIGRATED_PROFILE",
+    "REGENERATED_PROOF_AND_VERIFIER_BINDING_REQUIRED",
+    "HISTORICAL_IDENTITY_REQUIRES_MIGRATION_REVIEW"
+  ],
+  "owner_selected_inputs_before_after_equal": true,
+  "owner_status": "KNOWN_AFFECTED_SELECTED_PROFILE",
+  "previous_167_files_all_match": true,
+  "previous_167_manifest_unchanged": true,
+  "previous_evidence_integrity": {
+    "manifest_files": 167,
+    "manifest_sha256": "7ebb133bdac890e851fe5692788c271b8ce42265988a1d6b41157f78d23246e5",
+    "mismatches": []
+  },
+  "proof_backend_executed": false,
+  "qualification_granted": false,
+  "reader_sources_unchanged": true,
+  "refusal": {
+    "current_proof_use_eligible": false,
+    "reason": "selected proof profile is not eligible for current use",
+    "schema": "trnm-w1-upstream-security-result-v1",
+    "status": "REFUSE",
+    "whole_chain_pq_qualified": false
+  },
+  "restoration_limit_bytes": 67108864,
+  "restored_bytes": 267346,
+  "schema": "trnm-w1-current-owner-static-observation-v1",
+  "source_budgets_changed": false,
+  "tls_verification_disabled": false
+}

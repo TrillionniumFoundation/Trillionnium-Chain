@@ -1,0 +1,25 @@
+{
+  "schema": "trnm.generation-fenced-prepare-gcc13-readback.v21",
+  "status": "PASS",
+  "failed_public_run": 49707619594,
+  "failed_public_job": 153120043179,
+  "failed_producer": "b2f1a3cbc9fa10c843239175f0d11c17fd96bcf5",
+  "failed_artifact": 16957423895,
+  "failed_zip_sha256": "bce66b1bd7d5ef1abb6f124c020e49e42cc9e2677178cf8c10f0464ea5b773df",
+  "failed_inner_tar_sha256": "b38b6726fbeb91bc310b9757e0fa69573296066a3230f160eb9ea9b5e8d991f3",
+  "actual_relink_archive": {
+    "path": "actual-relink.tar.xz",
+    "bytes": 862184,
+    "sha256": "048a266b972df00b9e317a6f9df861defdb091cdf060375af1a2430cb93d704b",
+    "files": 585
+  },
+  "actual_native_calls": 46,
+  "actual_node_callbacks": 28,
+  "focused_test_methods": 4,
+  "negative_controls": 611,
+  "fresh_full_ci_claimed": false,
+  "native_business_sources_changed": false,
+  "original_observer_c_changed": false,
+  "old_v7_checker_changed": false,
+  "compiler_hardening_relaxed": false
+}

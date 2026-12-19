@@ -1,0 +1,4054 @@
+{
+  "all_invariants_passed": true,
+  "all_stored_placements_checked": 174813,
+  "exact_f_average_identity_checks": 1080798,
+  "explicit_counterexamples_and_witnesses": {
+    "all_shards_required_optimum_6": {
+      "D": 3,
+      "all_labels_stored": true,
+      "average_loss": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "average_necessary_condition_met": true,
+      "domain_shard_sets": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "f": 1,
+      "failure_sets": [
+        {
+          "domain_mask": 1,
+          "lost_distinct_shards": 0,
+          "surviving_distinct_shards": 3
+        },
+        {
+          "domain_mask": 2,
+          "lost_distinct_shards": 0,
+          "surviving_distinct_shards": 3
+        },
+        {
+          "domain_mask": 4,
+          "lost_distinct_shards": 0,
+          "surviving_distinct_shards": 3
+        }
+      ],
+      "incidence_lower_bound": 5,
+      "incidences": 6,
+      "k": 3,
+      "n": 3,
+      "replication_degrees": [
+        2,
+        2,
+        2
+      ],
+      "robust": true,
+      "support_domains": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "support_masks": [
+        3,
+        6,
+        5
+      ],
+      "worst_lost_distinct_shards": 0,
+      "worst_surviving_distinct_shards": 3
+    },
+    "cyclic_rs6_4_optimum_12": {
+      "D": 3,
+      "all_labels_stored": true,
+      "average_loss": {
+        "denominator": 1,
+        "numerator": 2
+      },
+      "average_necessary_condition_met": true,
+      "domain_shard_sets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          4,
+          5
+        ]
+      ],
+      "f": 2,
+      "failure_sets": [
+        {
+          "domain_mask": 3,
+          "lost_distinct_shards": 2,
+          "surviving_distinct_shards": 4
+        },
+        {
+          "domain_mask": 5,
+          "lost_distinct_shards": 2,
+          "surviving_distinct_shards": 4
+        },
+        {
+          "domain_mask": 6,
+          "lost_distinct_shards": 2,
+          "surviving_distinct_shards": 4
+        }
+      ],
+      "incidence_lower_bound": 12,
+      "incidences": 12,
+      "k": 4,
+      "n": 6,
+      "replication_degrees": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "robust": true,
+      "support_domains": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "support_masks": [
+        5,
+        5,
+        3,
+        3,
+        6,
+        6
+      ],
+      "worst_lost_distinct_shards": 2,
+      "worst_surviving_distinct_shards": 4
+    },
+    "empty_support_extension_not_all_stored": {
+      "D": 3,
+      "all_labels_stored": false,
+      "average_loss": {
+        "denominator": 1,
+        "numerator": 2
+      },
+      "average_necessary_condition_met": true,
+      "domain_shard_sets": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "f": 1,
+      "failure_sets": [
+        {
+          "domain_mask": 1,
+          "lost_distinct_shards": 2,
+          "surviving_distinct_shards": 1
+        },
+        {
+          "domain_mask": 2,
+          "lost_distinct_shards": 2,
+          "surviving_distinct_shards": 1
+        },
+        {
+          "domain_mask": 4,
+          "lost_distinct_shards": 2,
+          "surviving_distinct_shards": 1
+        }
+      ],
+      "incidence_lower_bound": 2,
+      "incidences": 2,
+      "k": 1,
+      "n": 3,
+      "replication_degrees": [
+        2,
+        0,
+        0
+      ],
+      "robust": true,
+      "support_domains": [
+        [
+          0,
+          1
+        ],
+        [],
+        []
+      ],
+      "support_masks": [
+        3,
+        0,
+        0
+      ],
+      "worst_lost_distinct_shards": 2,
+      "worst_surviving_distinct_shards": 1
+    },
+    "mean_bound_5_not_attainable": {
+      "D": 3,
+      "all_labels_stored": true,
+      "average_loss": {
+        "denominator": 3,
+        "numerator": 1
+      },
+      "average_necessary_condition_met": false,
+      "domain_shard_sets": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        []
+      ],
+      "f": 1,
+      "failure_sets": [
+        {
+          "domain_mask": 1,
+          "lost_distinct_shards": 1,
+          "surviving_distinct_shards": 2
+        },
+        {
+          "domain_mask": 2,
+          "lost_distinct_shards": 0,
+          "surviving_distinct_shards": 3
+        },
+        {
+          "domain_mask": 4,
+          "lost_distinct_shards": 0,
+          "surviving_distinct_shards": 3
+        }
+      ],
+      "incidence_lower_bound": 5,
+      "incidences": 5,
+      "k": 3,
+      "n": 3,
+      "replication_degrees": [
+        2,
+        2,
+        1
+      ],
+      "robust": false,
+      "support_domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "support_masks": [
+        3,
+        3,
+        1
+      ],
+      "worst_lost_distinct_shards": 1,
+      "worst_surviving_distinct_shards": 2
+    },
+    "same_degrees_and_average_but_colocated_fails": {
+      "D": 3,
+      "all_labels_stored": true,
+      "average_loss": {
+        "denominator": 1,
+        "numerator": 2
+      },
+      "average_necessary_condition_met": true,
+      "domain_shard_sets": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        []
+      ],
+      "f": 2,
+      "failure_sets": [
+        {
+          "domain_mask": 3,
+          "lost_distinct_shards": 6,
+          "surviving_distinct_shards": 0
+        },
+        {
+          "domain_mask": 5,
+          "lost_distinct_shards": 0,
+          "surviving_distinct_shards": 6
+        },
+        {
+          "domain_mask": 6,
+          "lost_distinct_shards": 0,
+          "surviving_distinct_shards": 6
+        }
+      ],
+      "incidence_lower_bound": 12,
+      "incidences": 12,
+      "k": 4,
+      "n": 6,
+      "replication_degrees": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "robust": false,
+      "support_domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "support_masks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "worst_lost_distinct_shards": 6,
+      "worst_surviving_distinct_shards": 0
+    }
+  },
+  "grid_count": 17,
+  "grid_results": [
+    {
+      "D": 1,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 1,
+      "exact_f_average_identity_checks": 2,
+      "labelled_placements_checked": 2,
+      "n": 1,
+      "profile_dual_cut_checks": 2,
+      "profiles": [
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 1,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1
+          ],
+          "minimum_all_stored_incidences": 1,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 1,
+          "n": 1,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 1
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 4
+    },
+    {
+      "D": 1,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 1,
+      "exact_f_average_identity_checks": 4,
+      "labelled_placements_checked": 4,
+      "n": 2,
+      "profile_dual_cut_checks": 8,
+      "profiles": [
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 2,
+          "n": 2,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 3,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 1,
+          "n": 2,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 2
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 8
+    },
+    {
+      "D": 1,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 1,
+      "exact_f_average_identity_checks": 8,
+      "labelled_placements_checked": 8,
+      "n": 3,
+      "profile_dual_cut_checks": 24,
+      "profiles": [
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 3,
+          "n": 3,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 7,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 3,
+          "n": 3,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 4,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 1,
+          "n": 3,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 3
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 16
+    },
+    {
+      "D": 1,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 1,
+      "exact_f_average_identity_checks": 16,
+      "labelled_placements_checked": 16,
+      "n": 4,
+      "profile_dual_cut_checks": 64,
+      "profiles": [
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 4,
+          "n": 4,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 15,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 6,
+          "n": 4,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 11,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 4,
+          "n": 4,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 5,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 1,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 1,
+          "n": 4,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 4
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 32
+    },
+    {
+      "D": 2,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 3,
+      "exact_f_average_identity_checks": 8,
+      "labelled_placements_checked": 4,
+      "n": 1,
+      "profile_dual_cut_checks": 8,
+      "profiles": [
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 1,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1
+          ],
+          "minimum_all_stored_incidences": 1,
+          "minimum_all_stored_placement_count": 2,
+          "minimum_example_support_masks": [
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 2,
+          "n": 1,
+          "robust_all_stored_placements": 3,
+          "robust_placements": 3,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            3
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 1,
+          "n": 1,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 2
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 16
+    },
+    {
+      "D": 2,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 9,
+      "exact_f_average_identity_checks": 32,
+      "labelled_placements_checked": 16,
+      "n": 2,
+      "profile_dual_cut_checks": 64,
+      "profiles": [
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 4,
+          "minimum_example_support_masks": [
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 4,
+          "n": 2,
+          "robust_all_stored_placements": 9,
+          "robust_placements": 15,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 2,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 4,
+          "minimum_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 4,
+          "n": 2,
+          "robust_all_stored_placements": 9,
+          "robust_placements": 9,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 2,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 2,
+          "both_bounds_met_but_not_robust": 2,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 2,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 2,
+          "minimum_example_support_masks": [
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 4,
+          "n": 2,
+          "robust_all_stored_placements": 7,
+          "robust_placements": 9,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            3,
+            3
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 1,
+          "n": 2,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 4
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 64
+    },
+    {
+      "D": 2,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 27,
+      "exact_f_average_identity_checks": 128,
+      "labelled_placements_checked": 64,
+      "n": 3,
+      "profile_dual_cut_checks": 384,
+      "profiles": [
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 8,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 6,
+          "n": 3,
+          "robust_all_stored_placements": 27,
+          "robust_placements": 63,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 3,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 8,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 12,
+          "n": 3,
+          "robust_all_stored_placements": 27,
+          "robust_placements": 54,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 15,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 8,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 8,
+          "n": 3,
+          "robust_all_stored_placements": 27,
+          "robust_placements": 27,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 2,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 8,
+          "both_bounds_met_but_not_robust": 8,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 8,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 6,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 9,
+          "n": 3,
+          "robust_all_stored_placements": 25,
+          "robust_placements": 49,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 6,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 6,
+          "both_bounds_met_but_not_robust": 6,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 6,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            3
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 6,
+          "minimum_example_support_masks": [
+            0,
+            3,
+            3
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 9,
+          "n": 3,
+          "robust_all_stored_placements": 13,
+          "robust_placements": 16,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            3,
+            3,
+            3
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 1,
+          "n": 3,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 6
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 256
+    },
+    {
+      "D": 2,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 81,
+      "exact_f_average_identity_checks": 512,
+      "labelled_placements_checked": 256,
+      "n": 4,
+      "profile_dual_cut_checks": 2048,
+      "profiles": [
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 16,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 8,
+          "n": 4,
+          "robust_all_stored_placements": 81,
+          "robust_placements": 255,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 4,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 16,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 24,
+          "n": 4,
+          "robust_all_stored_placements": 81,
+          "robust_placements": 243,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 30,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 16,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 32,
+          "n": 4,
+          "robust_all_stored_placements": 81,
+          "robust_placements": 189,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 82,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 16,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 16,
+          "n": 4,
+          "robust_all_stored_placements": 81,
+          "robust_placements": 81,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 2,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 22,
+          "both_bounds_met_but_not_robust": 22,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 22,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 14,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 16,
+          "n": 4,
+          "robust_all_stored_placements": 79,
+          "robust_placements": 225,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 18,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 42,
+          "both_bounds_met_but_not_robust": 42,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 42,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 6,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            3,
+            3
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 36,
+          "n": 4,
+          "robust_all_stored_placements": 63,
+          "robust_placements": 121,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 12,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 12,
+          "both_bounds_met_but_not_robust": 12,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 12,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 12,
+          "minimum_example_support_masks": [
+            0,
+            3,
+            3,
+            3
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 16,
+          "n": 4,
+          "robust_all_stored_placements": 21,
+          "robust_placements": 25,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 2,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 8,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 8,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "minimum_incidences": 8,
+          "minimum_placement_count": 1,
+          "n": 4,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 8
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 1024
+    },
+    {
+      "D": 3,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 7,
+      "exact_f_average_identity_checks": 24,
+      "labelled_placements_checked": 8,
+      "n": 1,
+      "profile_dual_cut_checks": 24,
+      "profiles": [
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 1,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1
+          ],
+          "minimum_all_stored_incidences": 1,
+          "minimum_all_stored_placement_count": 3,
+          "minimum_example_support_masks": [
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 3,
+          "n": 1,
+          "robust_all_stored_placements": 7,
+          "robust_placements": 7,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            3
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 3,
+          "minimum_example_support_masks": [
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 3,
+          "n": 1,
+          "robust_all_stored_placements": 4,
+          "robust_placements": 4,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            7
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            7
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 1,
+          "n": 1,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 3
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 64
+    },
+    {
+      "D": 3,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 49,
+      "exact_f_average_identity_checks": 192,
+      "labelled_placements_checked": 64,
+      "n": 2,
+      "profile_dual_cut_checks": 384,
+      "profiles": [
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 9,
+          "minimum_example_support_masks": [
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 6,
+          "n": 2,
+          "robust_all_stored_placements": 49,
+          "robust_placements": 63,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 8,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 9,
+          "minimum_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 9,
+          "n": 2,
+          "robust_all_stored_placements": 49,
+          "robust_placements": 49,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 3,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 3,
+          "both_bounds_met_but_not_robust": 3,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 3,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 6,
+          "minimum_example_support_masks": [
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 12,
+          "n": 2,
+          "robust_all_stored_placements": 46,
+          "robust_placements": 54,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 26,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 9,
+          "minimum_example_support_masks": [
+            3,
+            3
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 9,
+          "n": 2,
+          "robust_all_stored_placements": 16,
+          "robust_placements": 16,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 15,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 15,
+          "both_bounds_met_but_not_robust": 15,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 15,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            6
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 6,
+          "minimum_example_support_masks": [
+            0,
+            7
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 8,
+          "n": 2,
+          "robust_all_stored_placements": 25,
+          "robust_placements": 27,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            7,
+            7
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 1,
+          "n": 2,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 6
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 512
+    },
+    {
+      "D": 3,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 343,
+      "exact_f_average_identity_checks": 1536,
+      "labelled_placements_checked": 512,
+      "n": 3,
+      "profile_dual_cut_checks": 4608,
+      "profiles": [
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 27,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 9,
+          "n": 3,
+          "robust_all_stored_placements": 343,
+          "robust_placements": 511,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 12,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 27,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 27,
+          "n": 3,
+          "robust_all_stored_placements": 343,
+          "robust_placements": 490,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 123,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 27,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 27,
+          "n": 3,
+          "robust_all_stored_placements": 343,
+          "robust_placements": 343,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 3,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 12,
+          "both_bounds_met_but_not_robust": 12,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 12,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 24,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 27,
+          "n": 3,
+          "robust_all_stored_placements": 340,
+          "robust_placements": 490,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 57,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 57,
+          "both_bounds_met_but_not_robust": 57,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 132,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            4
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 6,
+          "minimum_example_support_masks": [
+            1,
+            2,
+            4
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 6,
+          "n": 3,
+          "robust_all_stored_placements": 286,
+          "robust_placements": 334,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 5,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 192,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 27,
+          "minimum_example_support_masks": [
+            3,
+            3,
+            3
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 27,
+          "n": 3,
+          "robust_all_stored_placements": 64,
+          "robust_placements": 64,
+          "survivor_incidence_lower_bound": 5
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 78,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 123,
+          "both_bounds_met_but_not_robust": 123,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 123,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            4
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 6,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            7
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 27,
+          "n": 3,
+          "robust_all_stored_placements": 265,
+          "robust_placements": 343,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 66,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 66,
+          "both_bounds_met_but_not_robust": 66,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 66,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            6,
+            7
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 24,
+          "minimum_example_support_masks": [
+            0,
+            7,
+            7
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 27,
+          "n": 3,
+          "robust_all_stored_placements": 61,
+          "robust_placements": 64,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 9,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            7,
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 9,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            7,
+            7,
+            7
+          ],
+          "minimum_incidences": 9,
+          "minimum_placement_count": 1,
+          "n": 3,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 9
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 4096
+    },
+    {
+      "D": 3,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 2401,
+      "exact_f_average_identity_checks": 12288,
+      "labelled_placements_checked": 4096,
+      "n": 4,
+      "profile_dual_cut_checks": 49152,
+      "profiles": [
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 81,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 12,
+          "n": 4,
+          "robust_all_stored_placements": 2401,
+          "robust_placements": 4095,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 16,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 81,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 54,
+          "n": 4,
+          "robust_all_stored_placements": 2401,
+          "robust_placements": 4067,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 244,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 81,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 108,
+          "n": 4,
+          "robust_all_stored_placements": 2401,
+          "robust_placements": 3773,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 1396,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 81,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 81,
+          "n": 4,
+          "robust_all_stored_placements": 2401,
+          "robust_placements": 2401,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 3,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 33,
+          "both_bounds_met_but_not_robust": 33,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 33,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 78,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 48,
+          "n": 4,
+          "robust_all_stored_placements": 2398,
+          "robust_placements": 4050,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 75,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 303,
+          "both_bounds_met_but_not_robust": 303,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 451,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 54,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 24,
+          "n": 4,
+          "robust_all_stored_placements": 2326,
+          "robust_placements": 3566,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 624,
+          "all_stored_combined_lower_bound": 5,
+          "average_loss_bound_met_but_not_robust": 624,
+          "both_bounds_met_but_not_robust": 624,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 1350,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "minimum_all_stored_incidences": 5,
+          "minimum_all_stored_placement_count": 72,
+          "minimum_example_support_masks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "minimum_incidences": 5,
+          "minimum_placement_count": 72,
+          "n": 4,
+          "robust_all_stored_placements": 1696,
+          "robust_placements": 1952,
+          "survivor_incidence_lower_bound": 5
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 2254,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 8,
+          "minimum_all_stored_placement_count": 81,
+          "minimum_example_support_masks": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "minimum_incidences": 8,
+          "minimum_placement_count": 81,
+          "n": 4,
+          "robust_all_stored_placements": 256,
+          "robust_placements": 256,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 240,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 642,
+          "both_bounds_met_but_not_robust": 642,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 642,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2,
+            4
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 36,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            7
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 64,
+          "n": 4,
+          "robust_all_stored_placements": 2161,
+          "robust_placements": 3375,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 915,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 1179,
+          "both_bounds_met_but_not_robust": 1179,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 1179,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            6,
+            6
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 114,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            7,
+            7
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 216,
+          "n": 4,
+          "robust_all_stored_placements": 1081,
+          "robust_placements": 1331,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 174,
+          "all_stored_combined_lower_bound": 9,
+          "average_loss_bound_met_but_not_robust": 174,
+          "both_bounds_met_but_not_robust": 174,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 174,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            6,
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 9,
+          "minimum_all_stored_placement_count": 60,
+          "minimum_example_support_masks": [
+            0,
+            7,
+            7,
+            7
+          ],
+          "minimum_incidences": 9,
+          "minimum_placement_count": 64,
+          "n": 4,
+          "robust_all_stored_placements": 121,
+          "robust_placements": 125,
+          "survivor_incidence_lower_bound": 9
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 12,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 12,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "minimum_incidences": 12,
+          "minimum_placement_count": 1,
+          "n": 4,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 12
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 32768
+    },
+    {
+      "D": 4,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 15,
+      "exact_f_average_identity_checks": 64,
+      "labelled_placements_checked": 16,
+      "n": 1,
+      "profile_dual_cut_checks": 64,
+      "profiles": [
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 1,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1
+          ],
+          "minimum_all_stored_incidences": 1,
+          "minimum_all_stored_placement_count": 4,
+          "minimum_example_support_masks": [
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 4,
+          "n": 1,
+          "robust_all_stored_placements": 15,
+          "robust_placements": 15,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            3
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 6,
+          "minimum_example_support_masks": [
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 6,
+          "n": 1,
+          "robust_all_stored_placements": 11,
+          "robust_placements": 11,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 6,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            7
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 4,
+          "minimum_example_support_masks": [
+            7
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 4,
+          "n": 1,
+          "robust_all_stored_placements": 5,
+          "robust_placements": 5,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            15
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            15
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 1,
+          "n": 1,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 4
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 256
+    },
+    {
+      "D": 4,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 225,
+      "exact_f_average_identity_checks": 1024,
+      "labelled_placements_checked": 256,
+      "n": 2,
+      "profile_dual_cut_checks": 2048,
+      "profiles": [
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 16,
+          "minimum_example_support_masks": [
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 8,
+          "n": 2,
+          "robust_all_stored_placements": 225,
+          "robust_placements": 255,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 22,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 16,
+          "minimum_example_support_masks": [
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 16,
+          "n": 2,
+          "robust_all_stored_placements": 225,
+          "robust_placements": 225,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 4,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 4,
+          "both_bounds_met_but_not_robust": 4,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 4,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 2,
+          "minimum_all_stored_placement_count": 12,
+          "minimum_example_support_masks": [
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 24,
+          "n": 2,
+          "robust_all_stored_placements": 221,
+          "robust_placements": 243,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 98,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 36,
+          "minimum_example_support_masks": [
+            3,
+            3
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 36,
+          "n": 2,
+          "robust_all_stored_placements": 121,
+          "robust_placements": 121,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 46,
+          "all_stored_combined_lower_bound": 2,
+          "average_loss_bound_met_but_not_robust": 46,
+          "both_bounds_met_but_not_robust": 46,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 58,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            6
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 24,
+          "minimum_example_support_masks": [
+            0,
+            7
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 32,
+          "n": 2,
+          "robust_all_stored_placements": 179,
+          "robust_placements": 189,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 138,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 16,
+          "minimum_example_support_masks": [
+            7,
+            7
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 16,
+          "n": 2,
+          "robust_all_stored_placements": 25,
+          "robust_placements": 25,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 82,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 82,
+          "both_bounds_met_but_not_robust": 82,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 82,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            14
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 14,
+          "minimum_example_support_masks": [
+            0,
+            15
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 16,
+          "n": 2,
+          "robust_all_stored_placements": 79,
+          "robust_placements": 81,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 8,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            15,
+            15
+          ],
+          "minimum_all_stored_incidences": 8,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            15,
+            15
+          ],
+          "minimum_incidences": 8,
+          "minimum_placement_count": 1,
+          "n": 2,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 8
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 4096
+    },
+    {
+      "D": 4,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 3375,
+      "exact_f_average_identity_checks": 16384,
+      "labelled_placements_checked": 4096,
+      "n": 3,
+      "profile_dual_cut_checks": 49152,
+      "profiles": [
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 64,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 12,
+          "n": 3,
+          "robust_all_stored_placements": 3375,
+          "robust_placements": 4095,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 33,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 64,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 48,
+          "n": 3,
+          "robust_all_stored_placements": 3375,
+          "robust_placements": 4050,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 642,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 64,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 64,
+          "n": 3,
+          "robust_all_stored_placements": 3375,
+          "robust_placements": 3375,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 4,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 16,
+          "both_bounds_met_but_not_robust": 16,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 16,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 60,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 54,
+          "n": 3,
+          "robust_all_stored_placements": 3371,
+          "robust_placements": 4067,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 172,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 172,
+          "both_bounds_met_but_not_robust": 172,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 451,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            4
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 24,
+          "minimum_example_support_masks": [
+            1,
+            2,
+            4
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 24,
+          "n": 3,
+          "robust_all_stored_placements": 3203,
+          "robust_placements": 3566,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 2466,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 216,
+          "minimum_example_support_masks": [
+            3,
+            3,
+            3
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 216,
+          "n": 3,
+          "robust_all_stored_placements": 1331,
+          "robust_placements": 1331,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 154,
+          "all_stored_combined_lower_bound": 3,
+          "average_loss_bound_met_but_not_robust": 292,
+          "both_bounds_met_but_not_robust": 292,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 310,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            4
+          ],
+          "minimum_all_stored_incidences": 3,
+          "minimum_all_stored_placement_count": 24,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            7
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 108,
+          "n": 3,
+          "robust_all_stored_placements": 3221,
+          "robust_placements": 3773,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 1146,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 1146,
+          "both_bounds_met_but_not_robust": 1146,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 1845,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            6,
+            10
+          ],
+          "minimum_all_stored_incidences": 5,
+          "minimum_all_stored_placement_count": 72,
+          "minimum_example_support_masks": [
+            1,
+            6,
+            10
+          ],
+          "minimum_incidences": 5,
+          "minimum_placement_count": 72,
+          "n": 3,
+          "robust_all_stored_placements": 1877,
+          "robust_placements": 1952,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 2385,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            7,
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 9,
+          "minimum_all_stored_placement_count": 64,
+          "minimum_example_support_masks": [
+            7,
+            7,
+            7
+          ],
+          "minimum_incidences": 9,
+          "minimum_placement_count": 64,
+          "n": 3,
+          "robust_all_stored_placements": 125,
+          "robust_placements": 125,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 1150,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 1396,
+          "both_bounds_met_but_not_robust": 1396,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 1396,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            12
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 36,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            15
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 81,
+          "n": 3,
+          "robust_all_stored_placements": 2161,
+          "robust_placements": 2401,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 538,
+          "all_stored_combined_lower_bound": 8,
+          "average_loss_bound_met_but_not_robust": 538,
+          "both_bounds_met_but_not_robust": 538,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 538,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            14,
+            15
+          ],
+          "minimum_all_stored_incidences": 8,
+          "minimum_all_stored_placement_count": 78,
+          "minimum_example_support_masks": [
+            0,
+            15,
+            15
+          ],
+          "minimum_incidences": 8,
+          "minimum_placement_count": 81,
+          "n": 3,
+          "robust_all_stored_placements": 253,
+          "robust_placements": 256,
+          "survivor_incidence_lower_bound": 8
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 12,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            15,
+            15,
+            15
+          ],
+          "minimum_all_stored_incidences": 12,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            15,
+            15,
+            15
+          ],
+          "minimum_incidences": 12,
+          "minimum_placement_count": 1,
+          "n": 3,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 12
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 65536
+    },
+    {
+      "D": 4,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 50625,
+      "exact_f_average_identity_checks": 262144,
+      "labelled_placements_checked": 65536,
+      "n": 4,
+      "profile_dual_cut_checks": 1048576,
+      "profiles": [
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 256,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 16,
+          "n": 4,
+          "robust_all_stored_placements": 50625,
+          "robust_placements": 65535,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 44,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 256,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 96,
+          "n": 4,
+          "robust_all_stored_placements": 50625,
+          "robust_placements": 65475,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 1274,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 256,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 256,
+          "n": 4,
+          "robust_all_stored_placements": 50625,
+          "robust_placements": 64125,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 14214,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 256,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 256,
+          "n": 4,
+          "robust_all_stored_placements": 50625,
+          "robust_placements": 50625,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 4,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 44,
+          "both_bounds_met_but_not_robust": 44,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 44,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 252,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 96,
+          "n": 4,
+          "robust_all_stored_placements": 50621,
+          "robust_placements": 65475,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 228,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 916,
+          "both_bounds_met_but_not_robust": 916,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 1464,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 204,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 96,
+          "n": 4,
+          "robust_all_stored_placements": 50397,
+          "robust_placements": 63935,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 4896,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 4896,
+          "both_bounds_met_but_not_robust": 4896,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 13786,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 24,
+          "minimum_example_support_masks": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 24,
+          "n": 4,
+          "robust_all_stored_placements": 45729,
+          "robust_placements": 51053,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 44010,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 8,
+          "minimum_all_stored_placement_count": 1296,
+          "minimum_example_support_masks": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "minimum_incidences": 8,
+          "minimum_placement_count": 1296,
+          "n": 4,
+          "robust_all_stored_placements": 14641,
+          "robust_placements": 14641,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 478,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 1370,
+          "both_bounds_met_but_not_robust": 1370,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 1394,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2,
+            4
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 168,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            7
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 256,
+          "n": 4,
+          "robust_all_stored_placements": 50147,
+          "robust_placements": 64125,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 7230,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 11814,
+          "both_bounds_met_but_not_robust": 11814,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 13786,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 24,
+          "minimum_example_support_masks": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 24,
+          "n": 4,
+          "robust_all_stored_placements": 43395,
+          "robust_placements": 51053,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 20316,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 20316,
+          "both_bounds_met_but_not_robust": 20316,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 40130,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            6,
+            10,
+            12
+          ],
+          "minimum_all_stored_incidences": 7,
+          "minimum_all_stored_placement_count": 96,
+          "minimum_example_support_masks": [
+            1,
+            6,
+            10,
+            12
+          ],
+          "minimum_incidences": 7,
+          "minimum_placement_count": 96,
+          "n": 4,
+          "robust_all_stored_placements": 18021,
+          "robust_placements": 18521,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 8,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 38578,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 12,
+          "minimum_all_stored_placement_count": 256,
+          "minimum_example_support_masks": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "minimum_incidences": 12,
+          "minimum_placement_count": 256,
+          "n": 4,
+          "robust_all_stored_placements": 625,
+          "robust_placements": 625,
+          "survivor_incidence_lower_bound": 8
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 9122,
+          "all_stored_combined_lower_bound": 4,
+          "average_loss_bound_met_but_not_robust": 14214,
+          "both_bounds_met_but_not_robust": 14214,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 14214,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "minimum_all_stored_incidences": 4,
+          "minimum_all_stored_placement_count": 24,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            15
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 256,
+          "n": 4,
+          "robust_all_stored_placements": 41503,
+          "robust_placements": 50625,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 22410,
+          "all_stored_combined_lower_bound": 8,
+          "average_loss_bound_met_but_not_robust": 24562,
+          "both_bounds_met_but_not_robust": 24562,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 24562,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "minimum_all_stored_incidences": 8,
+          "minimum_all_stored_placement_count": 978,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            15,
+            15
+          ],
+          "minimum_incidences": 8,
+          "minimum_placement_count": 1296,
+          "n": 4,
+          "robust_all_stored_placements": 13623,
+          "robust_placements": 14641,
+          "survivor_incidence_lower_bound": 8
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 1892,
+          "all_stored_combined_lower_bound": 12,
+          "average_loss_bound_met_but_not_robust": 1892,
+          "both_bounds_met_but_not_robust": 1892,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 1892,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            14,
+            15,
+            15
+          ],
+          "minimum_all_stored_incidences": 12,
+          "minimum_all_stored_placement_count": 252,
+          "minimum_example_support_masks": [
+            0,
+            15,
+            15,
+            15
+          ],
+          "minimum_incidences": 12,
+          "minimum_placement_count": 256,
+          "n": 4,
+          "robust_all_stored_placements": 621,
+          "robust_placements": 625,
+          "survivor_incidence_lower_bound": 12
+        },
+        {
+          "D": 4,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 16,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 3,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "minimum_all_stored_incidences": 16,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "minimum_incidences": 16,
+          "minimum_placement_count": 1,
+          "n": 4,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 16
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 1048576
+    },
+    {
+      "D": 3,
+      "all_checks_passed": true,
+      "all_stored_placements_checked": 117649,
+      "exact_f_average_identity_checks": 786432,
+      "labelled_placements_checked": 262144,
+      "n": 6,
+      "profile_dual_cut_checks": 4718592,
+      "profiles": [
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 729,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "minimum_incidences": 1,
+          "minimum_placement_count": 18,
+          "n": 6,
+          "robust_all_stored_placements": 117649,
+          "robust_placements": 262143,
+          "survivor_incidence_lower_bound": 1
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 24,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 729,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 135,
+          "n": 6,
+          "robust_all_stored_placements": 117649,
+          "robust_placements": 262101,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 606,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 729,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 540,
+          "n": 6,
+          "robust_all_stored_placements": 117649,
+          "robust_placements": 261366,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 6650,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 729,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 4,
+          "minimum_placement_count": 1215,
+          "n": 6,
+          "robust_all_stored_placements": 117649,
+          "robust_placements": 254506,
+          "survivor_incidence_lower_bound": 4
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 39605,
+          "k": 5,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 729,
+          "minimum_example_support_masks": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 5,
+          "minimum_placement_count": 1458,
+          "n": 6,
+          "robust_all_stored_placements": 117649,
+          "robust_placements": 218491,
+          "survivor_incidence_lower_bound": 5
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 0,
+          "incidence_bound_met_but_not_robust": 131879,
+          "k": 6,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 729,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 729,
+          "n": 6,
+          "robust_all_stored_placements": 117649,
+          "robust_placements": 117649,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 3,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 171,
+          "both_bounds_met_but_not_robust": 171,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 171,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 726,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "minimum_incidences": 2,
+          "minimum_placement_count": 108,
+          "n": 6,
+          "robust_all_stored_placements": 117646,
+          "robust_placements": 261954,
+          "survivor_incidence_lower_bound": 2
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 111,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 2934,
+          "both_bounds_met_but_not_robust": 2934,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 3300,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 690,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            1,
+            2,
+            4
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 120,
+          "n": 6,
+          "robust_all_stored_placements": 117538,
+          "robust_placements": 258672,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 1731,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 18129,
+          "both_bounds_met_but_not_robust": 18129,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 21654,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 510,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "minimum_incidences": 5,
+          "minimum_placement_count": 1620,
+          "n": 6,
+          "robust_all_stored_placements": 115918,
+          "robust_placements": 236442,
+          "survivor_incidence_lower_bound": 5
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 14631,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 46311,
+          "both_bounds_met_but_not_robust": 46311,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 84686,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2,
+            2,
+            4,
+            4
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 90,
+          "minimum_example_support_masks": [
+            1,
+            1,
+            2,
+            2,
+            4,
+            4
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 90,
+          "n": 6,
+          "robust_all_stored_placements": 103018,
+          "robust_placements": 164842,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 38400,
+          "all_stored_combined_lower_bound": 8,
+          "average_loss_bound_met_but_not_robust": 38400,
+          "both_bounds_met_but_not_robust": 38400,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 139748,
+          "k": 5,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            4
+          ],
+          "minimum_all_stored_incidences": 9,
+          "minimum_all_stored_placement_count": 3240,
+          "minimum_example_support_masks": [
+            1,
+            2,
+            3,
+            3,
+            3,
+            4
+          ],
+          "minimum_incidences": 9,
+          "minimum_placement_count": 3240,
+          "n": 6,
+          "robust_all_stored_placements": 53248,
+          "robust_placements": 59392,
+          "survivor_incidence_lower_bound": 8
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 9,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 1,
+          "incidence_bound_met_but_not_robust": 151286,
+          "k": 6,
+          "minimum_all_stored_example_support_masks": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "minimum_all_stored_incidences": 12,
+          "minimum_all_stored_placement_count": 729,
+          "minimum_example_support_masks": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "minimum_incidences": 12,
+          "minimum_placement_count": 729,
+          "n": 6,
+          "robust_all_stored_placements": 4096,
+          "robust_placements": 4096,
+          "survivor_incidence_lower_bound": 9
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 2184,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 11925,
+          "both_bounds_met_but_not_robust": 11925,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 11925,
+          "k": 1,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            4
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 540,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ],
+          "minimum_incidences": 3,
+          "minimum_placement_count": 216,
+          "n": 6,
+          "robust_all_stored_placements": 115465,
+          "robust_placements": 250047,
+          "survivor_incidence_lower_bound": 3
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 19212,
+          "all_stored_combined_lower_bound": 6,
+          "average_loss_bound_met_but_not_robust": 64335,
+          "both_bounds_met_but_not_robust": 64335,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 64335,
+          "k": 2,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            2,
+            2,
+            4,
+            4
+          ],
+          "minimum_all_stored_incidences": 6,
+          "minimum_all_stored_placement_count": 90,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            0,
+            7,
+            7
+          ],
+          "minimum_incidences": 6,
+          "minimum_placement_count": 3375,
+          "n": 6,
+          "robust_all_stored_placements": 98437,
+          "robust_placements": 185193,
+          "survivor_incidence_lower_bound": 6
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 48786,
+          "all_stored_combined_lower_bound": 9,
+          "average_loss_bound_met_but_not_robust": 81294,
+          "both_bounds_met_but_not_robust": 81294,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 81294,
+          "k": 3,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            1,
+            6,
+            6,
+            6
+          ],
+          "minimum_all_stored_incidences": 9,
+          "minimum_all_stored_placement_count": 2940,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            0,
+            7,
+            7,
+            7
+          ],
+          "minimum_incidences": 9,
+          "minimum_placement_count": 8000,
+          "n": 6,
+          "robust_all_stored_placements": 51367,
+          "robust_placements": 74088,
+          "survivor_incidence_lower_bound": 9
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 18372,
+          "all_stored_combined_lower_bound": 12,
+          "average_loss_bound_met_but_not_robust": 20532,
+          "both_bounds_met_but_not_robust": 20532,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 20532,
+          "k": 4,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            1,
+            6,
+            6,
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 12,
+          "minimum_all_stored_placement_count": 2640,
+          "minimum_example_support_masks": [
+            0,
+            0,
+            7,
+            7,
+            7,
+            7
+          ],
+          "minimum_incidences": 12,
+          "minimum_placement_count": 3375,
+          "n": 6,
+          "robust_all_stored_placements": 9367,
+          "robust_placements": 10648,
+          "survivor_incidence_lower_bound": 12
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 645,
+          "all_stored_combined_lower_bound": 15,
+          "average_loss_bound_met_but_not_robust": 645,
+          "both_bounds_met_but_not_robust": 645,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 645,
+          "k": 5,
+          "minimum_all_stored_example_support_masks": [
+            1,
+            6,
+            7,
+            7,
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 15,
+          "minimum_all_stored_placement_count": 210,
+          "minimum_example_support_masks": [
+            0,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "minimum_incidences": 15,
+          "minimum_placement_count": 216,
+          "n": 6,
+          "robust_all_stored_placements": 337,
+          "robust_placements": 343,
+          "survivor_incidence_lower_bound": 15
+        },
+        {
+          "D": 3,
+          "all_stored_both_bounds_met_but_not_robust": 0,
+          "all_stored_combined_lower_bound": 18,
+          "average_loss_bound_met_but_not_robust": 0,
+          "both_bounds_met_but_not_robust": 0,
+          "f": 2,
+          "incidence_bound_met_but_not_robust": 0,
+          "k": 6,
+          "minimum_all_stored_example_support_masks": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "minimum_all_stored_incidences": 18,
+          "minimum_all_stored_placement_count": 1,
+          "minimum_example_support_masks": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "minimum_incidences": 18,
+          "minimum_placement_count": 1,
+          "n": 6,
+          "robust_all_stored_placements": 1,
+          "robust_placements": 1,
+          "survivor_incidence_lower_bound": 18
+        }
+      ],
+      "union_containment_fault_checks_including_all_D_failed": 2097152
+    }
+  ],
+  "joint_probability_example": {
+    "assumption": "Independent domain Bernoulli availability p=19/20, every available domain serves every assigned complete authenticated shard. This is an illustrative law, not a measured probability.",
+    "incorrect_independence_product_for_shared_domains": {
+      "denominator": 64000000,
+      "numerator": 63984001
+    },
+    "single_stripe_availability": {
+      "denominator": 8000,
+      "numerator": 7999
+    },
+    "two_stripes_same_three_domains_joint": {
+      "denominator": 8000,
+      "numerator": 7999
+    },
+    "two_stripes_six_disjoint_independent_domains_joint": {
+      "denominator": 64000000,
+      "numerator": 63984001
+    }
+  },
+  "labelled_placements_checked": 337098,
+  "manifest_sha256": "a3ffd4c30633da23b1db1cd254476b20042123d34a9eca13186db765b678bc0d",
+  "method": "Complete labelled support-tuple enumeration, with independent domain-row union, dual label-cut and exact average-loss identities; no stochastic trials.",
+  "profile_count": 118,
+  "profile_dual_cut_checks": 5875202,
+  "qualification": {
+    "deployment_verified": false,
+    "failure_domains_independent_in_real_system": false,
+    "multi_version_model_execution_verified": false,
+    "production_activation": false,
+    "retention_verified": false,
+    "time_bounded_fetch_verified": false
+  },
+  "schema": "trnm.replicated-domain-bounds.exact-finite-results.v1",
+  "source_sha256": "d7479fd9855104222657ec2bfa7ba655042cbb65ac1b3f9fa9f59580c7856df3",
+  "union_containment_fault_checks_including_all_D_failed": 3254476
+}

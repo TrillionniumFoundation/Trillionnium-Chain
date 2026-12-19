@@ -1,0 +1,628 @@
+{
+  "artifacts": {
+    "authoring-v6-source-raw.tar.xz": {
+      "bytes": 3408928,
+      "index": "authoring-v6-members.json",
+      "regular_members": 831,
+      "sha256": "e8a72fb12fa30cb3a16de35a846759df1e7b0b92847cd4b0eef0408d4ffbdaae"
+    },
+    "merged-source-raw.tar.xz": {
+      "bytes": 3049600,
+      "index": "merged-source-members.json",
+      "regular_members": 732,
+      "sha256": "d76d448b1cafc06d453321b1017883792c2b8d01038de0af01258130663684a8"
+    }
+  },
+  "base_commit": "f0fbe485d8fcb8385d419605f4cd77efcf1bdfb9",
+  "full_large_executables": [
+    {
+      "bytes": 577087960,
+      "included_in_compact_archive": false,
+      "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-original-042/qualification/bundle/node-tests",
+      "profile": "original",
+      "reason": "complete producer executable remains in the recorded bundle; raw artifact manifest binds its exact identity",
+      "sha256": "27ddb35cced3e00956fd7062fe4a07ef6d8d931cd81eadccb69eb299ec9477ef"
+    },
+    {
+      "bytes": 577151624,
+      "included_in_compact_archive": false,
+      "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-default-044/qualification/bundle/node-tests",
+      "profile": "default",
+      "reason": "complete producer executable remains in the recorded bundle; raw artifact manifest binds its exact identity",
+      "sha256": "0ff98a3eae0397c2b1cb34d19309e5aaf450312622e0fc40714bcf6fbad5a08f"
+    },
+    {
+      "bytes": 631677960,
+      "included_in_compact_archive": false,
+      "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-native-045/qualification/bundle/node-tests",
+      "profile": "native",
+      "reason": "complete producer executable remains in the recorded bundle; raw artifact manifest binds its exact identity",
+      "sha256": "8b4de24e1e4a0e351bdac1802f85d3b53d5b59c503ebc009dba7d2f7e522628b"
+    }
+  ],
+  "historical_failures_preserved": [
+    "frozen-v6-authoring failures in separate authoring archive",
+    "039 actual staged EOF-whitespace refusal, corrected in 040 with complete Python AST equality"
+  ],
+  "hosted_ci": {
+    "local_runs_are_not_hosted_runs": true,
+    "required_four_stage_workflow_present": true,
+    "status": "NO_HOSTED_PASS_ASSERTED"
+  },
+  "normalization": {
+    "current_owned14_sha256": "cc330251798a11a483ffd74b2a673622d76f34d34b2522759a607c9789fdf726",
+    "failed_039_retained": true,
+    "format": "PASS",
+    "frozen_authoring_owned14_sha256": "64faa8dc633a5e091c7be9597c9a8068450c89d3374f14c3c44f48524f12aa6d",
+    "normalization": [
+      {
+        "after_bytes": 17692,
+        "after_sha256": "11acdfea6eb487af82e755ce3450781e447d5786213d44c75e4dd9c22abc1052",
+        "before_bytes": 17693,
+        "before_sha256": "f3dcaaa803a9a44d943312aedee860c1e0cb117dad7e23b83ea00c3bb081540a",
+        "change": "remove only extra terminal newline(s)",
+        "path": "hia/platform/node_authenticated_ingress/README.md"
+      },
+      {
+        "after_bytes": 58360,
+        "after_sha256": "e559c5bf6f7fef24479a4b0d45635666dbaeef4e8fe436cb079b27894164f2ff",
+        "before_bytes": 58361,
+        "before_sha256": "2adc28aa03e64feb49cc75f794faa28cba4fe49d3a7d85b068908d6e404a9619",
+        "change": "remove only extra terminal newline(s)",
+        "complete_python_ast_equal": true,
+        "path": "hia/platform/node_authenticated_ingress/qualify.py"
+      },
+      {
+        "after_bytes": 1394,
+        "after_sha256": "2988282d8c99b0ed3cfd0fb5d345882aad6bdd35a77f32f32fe86b7856a16776",
+        "before_bytes": 1395,
+        "before_sha256": "bc2488866e5d5ff560415dfeeb938aed8e7d3859ddce6f26eade876c271ef41b",
+        "change": "remove only extra terminal newline(s)",
+        "path": "hia/qualification/node-ingress-integration-20261208/README.md"
+      }
+    ],
+    "other_12_owned_files_unchanged": true,
+    "reviewed_pin_changes": [
+      {
+        "after": "988daa8b0bd45ac0f62d120c7b09e36e7ebfc522",
+        "before": "1d20e8fdf3f68900e9f77b895d57ec28c37cc8d7",
+        "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+      },
+      {
+        "after": "927395914b35717156bd80e9dd4a134ad89e7a06",
+        "before": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+        "path": "trillionnium/crates/trnm-pon-node/Cargo.toml"
+      },
+      {
+        "after": "8c028bdfc7bffa230aba70540b3233dd4bef336c",
+        "before": "d8a0c307ce78b0a1ae1269bfbb820c38fe96b70f",
+        "path": "trillionnium/crates/trnm-pon-node/examples/support/distributed_source_inventory.rs"
+      },
+      {
+        "after": "a7418e255f7f5625092bd0c6d47381f1ff207d2d",
+        "before": "a9aef9689af378bd115a54c25a076941ef2cbb96",
+        "path": "trillionnium/crates/trnm-pon-node/src/ingress.rs"
+      }
+    ],
+    "source_inputs": 4152,
+    "source_set_sha256": "59e2e39c793bcb6484add23aef4dd2d3f43a10f892d54235fddb7aab2b4b65e7",
+    "staged_diff_check": "PASS",
+    "staged_preflight": "PASS",
+    "status": "SOURCE_FIXED_NOT_RUNTIME_QUALIFIED"
+  },
+  "original_reference": "a7d586f371f160b55bd31c90f03f67294acf6a5f",
+  "producer_bundles": {
+    "default": {
+      "binary": {
+        "bytes": 577151624,
+        "sha256": "0ff98a3eae0397c2b1cb34d19309e5aaf450312622e0fc40714bcf6fbad5a08f"
+      },
+      "files": 55,
+      "manifest": {
+        "bytes": 9666,
+        "sha256": "09b00523fcf1fd866c2c04d77394297d78e607db6451ad4740912b2224c791b4"
+      },
+      "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-default-044/qualification/bundle",
+      "source_set_sha256": "015a12c47fba2f2de084252aaa9b73c59ec85e0684d9c1f029af3ebf819e2c89"
+    },
+    "native": {
+      "binary": {
+        "bytes": 631677960,
+        "sha256": "8b4de24e1e4a0e351bdac1802f85d3b53d5b59c503ebc009dba7d2f7e522628b"
+      },
+      "files": 55,
+      "manifest": {
+        "bytes": 9659,
+        "sha256": "370a8aacc6cd0bc419b30a5dc3edd37b8801f6f4fc19a1ba0e9d0c135d1ebff1"
+      },
+      "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-native-045/qualification/bundle",
+      "source_set_sha256": "015a12c47fba2f2de084252aaa9b73c59ec85e0684d9c1f029af3ebf819e2c89"
+    },
+    "original": {
+      "binary": {
+        "bytes": 577087960,
+        "sha256": "27ddb35cced3e00956fd7062fe4a07ef6d8d931cd81eadccb69eb299ec9477ef"
+      },
+      "files": 55,
+      "manifest": {
+        "bytes": 9671,
+        "sha256": "1581a0a88032eddf999dd33a8cc6c5ecebe1fb342201657f1a78808e040da461"
+      },
+      "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-original-042/qualification/bundle",
+      "source_set_sha256": "015a12c47fba2f2de084252aaa9b73c59ec85e0684d9c1f029af3ebf819e2c89"
+    }
+  },
+  "producers": {
+    "default": {
+      "artifact_fresh": false,
+      "available_test_names": 1578,
+      "binary": {
+        "bytes": 577151624,
+        "sha256": "0ff98a3eae0397c2b1cb34d19309e5aaf450312622e0fc40714bcf6fbad5a08f"
+      },
+      "compiled_source_root": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-default-044/qualification/current-source",
+      "elapsed_seconds": 596.5382006806321,
+      "profile": "default",
+      "source_materialization": {
+        "compiled_manifest_sha256": "5960ab7f1c2193fa1ff69d57147ec2629ca0bcca6f1b4e8dc8ccab36735bebc7",
+        "independent_reconstruction": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-default-044/qualification/current-source",
+        "kind": "fresh_independent_snapshot"
+      },
+      "source_unchanged": true,
+      "status": "BUILT_RUNTIME_NOT_RUN"
+    },
+    "native": {
+      "actual_dynamic_needed": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]"
+      ],
+      "actual_provider_version": "3.5.9",
+      "artifact_fresh": false,
+      "available_test_names": 1685,
+      "binary": {
+        "bytes": 631677960,
+        "sha256": "8b4de24e1e4a0e351bdac1802f85d3b53d5b59c503ebc009dba7d2f7e522628b"
+      },
+      "compiled_source_root": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-native-045/qualification/current-source",
+      "elapsed_seconds": 605.8427832829766,
+      "no_dynamic_openssl_dependency": true,
+      "profile": "native",
+      "provider_inputs_unchanged": true,
+      "source_materialization": {
+        "compiled_manifest_sha256": "5960ab7f1c2193fa1ff69d57147ec2629ca0bcca6f1b4e8dc8ccab36735bebc7",
+        "independent_reconstruction": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-native-045/qualification/current-source",
+        "kind": "fresh_independent_snapshot"
+      },
+      "source_unchanged": true,
+      "status": "BUILT_RUNTIME_NOT_RUN"
+    },
+    "original": {
+      "artifact_fresh": true,
+      "available_test_names": 1578,
+      "binary": {
+        "bytes": 577087960,
+        "sha256": "27ddb35cced3e00956fd7062fe4a07ef6d8d931cd81eadccb69eb299ec9477ef"
+      },
+      "compiled_source_root": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/native-node-ingress/qualification-v5-original/original-source",
+      "elapsed_seconds": 5.83510178187862,
+      "profile": "original",
+      "source_materialization": {
+        "compiled_manifest_sha256": "dd3de6c9b9d54e56df49a7b1a46e893b3d4e1489fa5432a5243ae2fa2588ee96",
+        "independent_reconstruction": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-producer-original-042/qualification/original-source",
+        "kind": "verified_readonly_source_cache"
+      },
+      "source_unchanged": true,
+      "status": "BUILT_RUNTIME_NOT_RUN"
+    }
+  },
+  "provider": {
+    "actual_provider_receipt": {
+      "backend_exported": true,
+      "build_directory": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-provider-043/runner-temp/trnm-pq-provider-3.5.9.kkV0UhDb",
+      "cli_executable": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-provider-043/runner-temp/trnm-pq-provider-3.5.9.kkV0UhDb/install/bin/openssl",
+      "cli_sha256": "d19815324d012f1f145c0745538d55a9916b0bd7e87867adcb6cc7ca90c0ae76",
+      "cli_version_output": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+      "elapsed_wall_seconds": 192,
+      "exit_code": 0,
+      "github_actions_reported": false,
+      "independent_cryptographic_implementation_claim": false,
+      "install_prefix": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-provider-043/runner-temp/trnm-pq-provider-3.5.9.kkV0UhDb/install",
+      "last_stage": "complete",
+      "ml_dsa_65_sign_verify_and_wrong_message_rejection": true,
+      "native_backend_inputs": [
+        {
+          "bytes": 8985944,
+          "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-provider-043/runner-temp/trnm-pq-provider-3.5.9.kkV0UhDb/install/bin/openssl",
+          "sha256": "d19815324d012f1f145c0745538d55a9916b0bd7e87867adcb6cc7ca90c0ae76"
+        },
+        {
+          "bytes": 3449,
+          "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-provider-043/runner-temp/trnm-pq-provider-3.5.9.kkV0UhDb/install/include/openssl/opensslv.h",
+          "sha256": "9647fc99758cf83e3bcf11ae310894fd4911ad62bff22d8213a614df89cfedda"
+        },
+        {
+          "bytes": 4729,
+          "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-provider-043/runner-temp/trnm-pq-provider-3.5.9.kkV0UhDb/install/include/openssl/configuration.h",
+          "sha256": "406c26f93511299b264062f9f3faf0760e7a0506e91a61717c491f3c92e1a996"
+        },
+        {
+          "bytes": 12442696,
+          "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-provider-043/runner-temp/trnm-pq-provider-3.5.9.kkV0UhDb/install/lib/libcrypto.a",
+          "sha256": "5f8f1514ba180bbd3dd48b572714f74403468ffd2b4da41ec579458b17dc545e"
+        },
+        {
+          "bytes": 2149026,
+          "path": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-provider-043/runner-temp/trnm-pq-provider-3.5.9.kkV0UhDb/install/lib/libssl.a",
+          "sha256": "d7cddef12614789118f792fb4b07748c9a413d241895c1501fe12e3998658d90"
+        }
+      ],
+      "native_rust_pq_tests_run_by_preparation": false,
+      "openssl_conf": "/dev/null",
+      "openssl_modules": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-provider-043/runner-temp/trnm-pq-provider-3.5.9.kkV0UhDb/install/lib/ossl-modules",
+      "preparation_script_sha256": "ccdcf7e8bb9871607c73adc78624a607b616c227b7fe581b96c48761a3805bfa",
+      "production_activation": false,
+      "result": "PREPARED_AND_SMOKE_VERIFIED",
+      "runner_environment_reported": null,
+      "schema": "trnm-ci-pq-provider-v3",
+      "source_archive_sha256_expected": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+      "source_digest_verified": true,
+      "source_transport": "download",
+      "source_url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz",
+      "static_build": true,
+      "upstream_full_tests_run": false,
+      "version": "3.5.9",
+      "whole_chain_quantum_security_qualified": false
+    },
+    "elapsed_seconds": 192.55629869410768,
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  "qualified_source_inputs": 4152,
+  "qualified_source_set_sha256": "59e2e39c793bcb6484add23aef4dd2d3f43a10f892d54235fddb7aab2b4b65e7",
+  "runtime": {
+    "bundle_integrity_controls": 4,
+    "cargo_configuration_controls": 5,
+    "elapsed_seconds": 99.25679129781201,
+    "environment_controls": 21,
+    "fault_methods": 7,
+    "native_worker_count": 100,
+    "observations_per_profile": {
+      "default": {
+        "authentication": 85,
+        "recovery": 3,
+        "sockets": 11
+      },
+      "native": {
+        "authentication": 85,
+        "recovery": 3,
+        "sockets": 11
+      },
+      "original": {
+        "authentication": 85,
+        "recovery": 3,
+        "sockets": 11
+      }
+    },
+    "qualification": {
+      "bytes": 7255882,
+      "sha256": "6febcb9b5ba545811a9396c5ef0079b7f57cb81a2d555ec80d6b5d924cdcbebc"
+    },
+    "retained_execution_controls": 2,
+    "retained_invocations": 36,
+    "source_unchanged": true,
+    "status": "PASS",
+    "unique_native_worker_pids": 100,
+    "worker_images": {
+      "1173": 4,
+      "437": 8,
+      "450102": 88
+    }
+  },
+  "schema": "trnm.node-ingress-merged-source-qualification.v1",
+  "scope": {
+    "Node_PQ_transport_qualified": false,
+    "classical_request_authentication_actual_Node_hook": true,
+    "default_feature_enabled": false,
+    "old_stack_removal": false,
+    "original_packages": 26,
+    "original_socket_SQLite_replay_dispatch_signing_retained": true,
+    "outbound_response_verifier_V7": false,
+    "production_activation": false,
+    "retired_packages": 0,
+    "whole_chain_gates_open": 9,
+    "whole_chain_native": false,
+    "whole_native_Node": false
+  },
+  "source_guards": {
+    "actual_tests": 144,
+    "new_tests": 15,
+    "removed_tests": 0,
+    "report": {
+      "additional_retained_test_source_sha256": "69717cf5e55737a7e911ef84352d8fcac17d4063c61482dd4b7ddb19fe432efc",
+      "rows": [
+        {
+          "argv": [
+            "bash",
+            "scripts/project-preflight.sh"
+          ],
+          "exception": null,
+          "exit_code": 0,
+          "seconds": 0.03240636736154556,
+          "stage": "preflight",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 177,
+            "sha256": "df62ad9e9ba03528001c0471219ee1cd430ef81f8a6be7ae6fdecad9860be856"
+          }
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "hia/tools/check_migration.py"
+          ],
+          "exception": null,
+          "exit_code": 0,
+          "seconds": 0.31414375035092235,
+          "stage": "inventory",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 685,
+            "sha256": "f49c40c8765868cfde7757e1c82bb3151e45884367c1148bcd98e8c0ac0eb5af"
+          }
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "-m",
+            "unittest",
+            "-v",
+            "hia.tests.test_native_support",
+            "hia.tests.test_component_partition",
+            "hia.tests.test_migration_inventory",
+            "scripts.ci.test_hia_workflow_bootstrap",
+            "scripts.ci.test_release_pq_hosted_evidence",
+            "hia.platform.model_state_owner.test_integrity",
+            "scripts.ci.test_project_boundary",
+            "scripts.ci.test_node_authenticated_ingress_ci"
+          ],
+          "exception": null,
+          "exit_code": 0,
+          "seconds": 53.24104945361614,
+          "stage": "unit-guards",
+          "stderr": {
+            "bytes": 26654,
+            "sha256": "1c7cfde600bcdd92f77953e9ba7d164921a8f883aecd422262853c770bd028f2"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exception": null,
+          "exit_code": 0,
+          "seconds": 0.016349692828953266,
+          "stage": "diff-check",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "source_inputs": 4152,
+      "source_set_sha256": "59e2e39c793bcb6484add23aef4dd2d3f43a10f892d54235fddb7aab2b4b65e7",
+      "source_unchanged": true,
+      "status": "PASS"
+    },
+    "retained_from_predecessor": 129
+  },
+  "status": "PASS_QUALIFIED_LOCAL_SCOPE",
+  "workspace_quality": {
+    "profile_overrides": false,
+    "retained_test_scope": "six existing package libraries; Node actual runtime comparison is independently required",
+    "retained_test_summaries": [
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "measured": 0,
+        "passed": 231
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 10,
+        "measured": 0,
+        "passed": 195
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 2,
+        "measured": 0,
+        "passed": 114
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "measured": 0,
+        "passed": 55
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "measured": 0,
+        "passed": 214
+      },
+      {
+        "failed": 0,
+        "filtered_out": 0,
+        "ignored": 0,
+        "measured": 0,
+        "passed": 5
+      }
+    ],
+    "retained_test_totals": {
+      "failed": 0,
+      "filtered_out": 0,
+      "ignored": 12,
+      "measured": 0,
+      "passed": 814
+    },
+    "rows": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-ingress-v6-checkout",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 0.06454397179186344,
+        "stage": "preflight",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 177,
+          "sha256": "df62ad9e9ba03528001c0471219ee1cd430ef81f8a6be7ae6fdecad9860be856"
+        },
+        "timeout_seconds": 60
+      },
+      {
+        "argv": [
+          "cargo",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--format-version=1"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-ingress-v6-checkout/trillionnium",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 0.21398145472630858,
+        "stage": "metadata",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 929182,
+          "sha256": "7f96f7e8cac67d22d288f137e0b6876e2abbca270005bbbb6adb4c181c58f946"
+        },
+        "timeout_seconds": 180
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-ingress-v6-checkout/trillionnium",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 122.64024961879477,
+        "stage": "clippy",
+        "stderr": {
+          "bytes": 4909,
+          "sha256": "183f4aef6d1cde906854de2125df8e2379bd91b453af7ea4b0b145c143fe3cf1"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timeout_seconds": 900
+      },
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--check"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-ingress-v6-checkout/trillionnium",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 7.625423631630838,
+        "stage": "format",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timeout_seconds": 180
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-types",
+          "-p",
+          "trnm-verification-profiles",
+          "-p",
+          "trnm-mvcc-fee",
+          "-p",
+          "trnm-crypto-primitives",
+          "-p",
+          "trnm-protocol",
+          "-p",
+          "trnm-release-bundle",
+          "--lib"
+        ],
+        "cwd": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/work/integration/node-ingress-v6-checkout/trillionnium",
+        "exception": null,
+        "exit_code": 0,
+        "seconds": 173.21700174128637,
+        "stage": "retained",
+        "stderr": {
+          "bytes": 2057,
+          "sha256": "fb703cee4549aac687d5fdbd10575acfca559702c92a4899b80503d4dc52a7f4"
+        },
+        "stdout": {
+          "bytes": 88367,
+          "sha256": "552b2cbab48fafdef0206907058049effe698c77b1218389ed83cb4e0f762834"
+        },
+        "timeout_seconds": 900
+      }
+    ],
+    "source_set_sha256": "59e2e39c793bcb6484add23aef4dd2d3f43a10f892d54235fddb7aab2b4b65e7",
+    "source_unchanged": true,
+    "status": "PASS",
+    "strict_clippy_scope": "workspace/all-targets/all-features"
+  }
+}

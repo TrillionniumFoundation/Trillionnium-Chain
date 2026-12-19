@@ -1,0 +1,42 @@
+{
+  "private_owner_bridge_source.json": {
+    "before": {
+      "bytes": 160442,
+      "sha256": "215437d6f2e40f84046fa365c7e4c3709cfda27a36e359adb795e75e1268ba4e"
+    },
+    "after": {
+      "bytes": 160442,
+      "sha256": "5055d8b7635049fbd2ff2d71757ea9664a349ade9b8617dfc52c1c03e37f13be"
+    }
+  },
+  "private_owner_bridge_binding.rs": {
+    "before": {
+      "bytes": 51558,
+      "sha256": "02b69bfb379a822b3d491764d67ccf5b358603e48565777ed8461d4880ed4cd4"
+    },
+    "after": {
+      "bytes": 51558,
+      "sha256": "99eababc6a3c0125a25819e852b15f6f65b21e9013d25569dc060b26a00c9340"
+    }
+  },
+  "private_owner_bridge_selfhost.hex": {
+    "before": {
+      "bytes": 2785018,
+      "sha256": "250257f753f3b6710ce7ab1f7188b13d1c521193d3053f4c11d1695a988385c8"
+    },
+    "after": {
+      "bytes": 2785018,
+      "sha256": "250257f753f3b6710ce7ab1f7188b13d1c521193d3053f4c11d1695a988385c8"
+    }
+  },
+  "private_owner_bridge_sections.ld": {
+    "before": {
+      "bytes": 438,
+      "sha256": "ba9a82f18df0a81ce8c3072dff1b560b1c14c704779dc6a39f395366387e0894"
+    },
+    "after": {
+      "bytes": 438,
+      "sha256": "ba9a82f18df0a81ce8c3072dff1b560b1c14c704779dc6a39f395366387e0894"
+    }
+  }
+}

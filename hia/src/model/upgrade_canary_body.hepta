@@ -1,0 +1,364 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_upgrade_canary_body
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  size:usize = buffer.len(i)
+  exact:usize = const() {"value":176}
+  shape:bool = compare.eq(size,exact)
+  branch shape values(i,o,w) malformed()
+block values(a:readbuf,ao:mutbuf,aw:mutbuf)
+  at_tag:u64 = const() {"value":0}
+  at_h:u64 = const() {"value":8}
+  at_n:u64 = const() {"value":16}
+  at_d:u64 = const() {"value":24}
+  at_safe:u64 = const() {"value":32}
+  at_uses:u64 = const() {"value":40}
+  tag:u64 = call(a,at_tag) {"function":"cost_read64"}
+  expected:u64 = const() {"value":3544431056662974549}
+  tag_ok:bool = compare.eq(tag,expected)
+  h:u64 = call(a,at_h) {"function":"cost_read64"}
+  n_bits:u64 = call(a,at_n) {"function":"cost_read64"}
+  n:i64 = int.cast(n_bits) {"mode":"wrap"}
+  d:u64 = call(a,at_d) {"function":"cost_read64"}
+  s:u64 = call(a,at_safe) {"function":"cost_read64"}
+  u:u64 = call(a,at_uses) {"function":"cost_read64"}
+  branch tag_ok policy(a,ao,aw,h,n,d,s,u) malformed()
+block policy(b:readbuf,bo:mutbuf,bw:mutbuf,bh:u64,bn:i64,bd:u64,bs:u64,bu:u64)
+  max_h:u64 = const() {"value":9223372036854775807}
+  max_counts:u64 = const() {"value":1000000}
+  max_gain:i64 = const() {"value":1000000000}
+  min_gain:i64 = const() {"value":-1000000000}
+  max_den:u64 = const() {"value":1000000000}
+  one:u64 = const() {"value":1}
+  height_ok:bool = compare.le(bh,max_h)
+  uses_ok:bool = compare.le(bu,max_counts)
+  safety_ok:bool = compare.le(bs,max_counts)
+  numerator_lo:bool = compare.le(min_gain,bn)
+  numerator_hi:bool = compare.le(bn,max_gain)
+  denominator_lo:bool = compare.le(one,bd)
+  denominator_hi:bool = compare.le(bd,max_den)
+  counts_ok:bool = bool.and(uses_ok,safety_ok)
+  numerator_ok:bool = bool.and(numerator_lo,numerator_hi)
+  denominator_ok:bool = bool.and(denominator_lo,denominator_hi)
+  rational_ok:bool = bool.and(numerator_ok,denominator_ok)
+  heights_counts:bool = bool.and(height_ok,counts_ok)
+  domain_ok:bool = bool.and(heights_counts,rational_ok)
+  branch domain_ok reduce(b,bo,bw,bh,bn,bd,bs,bu) measurements_bad()
+block reduce(c:readbuf,co:mutbuf,cw:mutbuf,ch:u64,cn:i64,cd:u64,cs:u64,cu:u64)
+  i_zero:i64 = const() {"value":0}
+  negative:bool = compare.lt(cn,i_zero)
+  flipped:i64 = int.sub.checked(i_zero,cn)
+  magnitude:i64 = select(negative,flipped,cn)
+  abs_n:u64 = int.cast(magnitude) {"mode":"wrap"}
+  g:u64 = call(abs_n,cd) {"function":"pes_gcd"}
+  one_c:u64 = const() {"value":1}
+  reduced:bool = compare.eq(g,one_c)
+  branch reduced capacity(c,co,cw,ch,abs_n,cd,cs,cu,negative) measurements_bad()
+block capacity(k:readbuf,ko:mutbuf,kw:mutbuf,kh:u64,kn:u64,kd:u64,ks:u64,ku:u64,kneg:bool)
+  olen:usize = buffer.len(ko)
+  wlen:usize = buffer.len(kw)
+  max_package:usize = const() {"value":467}
+  arena:usize = const() {"value":132256}
+  enough_o:bool = compare.le(max_package,olen)
+  enough_w:bool = compare.le(arena,wlen)
+  room:bool = bool.and(enough_o,enough_w)
+  branch room build(k,ko,kw,kh,kn,kd,ks,ku,kneg) short()
+block build(j:readbuf,jo:mutbuf,jw:mutbuf,jh:u64,jn:u64,jd:u64,js:u64,ju:u64,jneg:bool)
+  first:usize = const() {"value":0}
+  head_end:usize = call(jw,first) {"function":"literal_header"}
+  body_start:usize = const() {"value":42}
+  cand_at:usize = const() {"value":48}
+  consumer_at:usize = const() {"value":80}
+  operation_at:usize = const() {"value":112}
+  window_at:usize = const() {"value":144}
+  p0:usize = call(jw,body_start) {"function":"literal_0"}
+  p1:usize = call(j,jw,p0,cand_at) {"function":"hex_digest"}
+  p2:usize = call(jw,p1) {"function":"literal_1"}
+  p3:usize = call(j,jw,p2,consumer_at) {"function":"hex_digest"}
+  p4:usize = call(jw,p3) {"function":"literal_2"}
+  p5:usize = call(jw,p4,jh) {"function":"decimal_unsigned"}
+  p6:usize = call(jw,p5) {"function":"literal_3"}
+  p7:usize = call(jw,p6,jneg) {"function":"maybe_minus"}
+  p8:usize = call(jw,p7,jn) {"function":"decimal_unsigned"}
+  p9:usize = call(jw,p8) {"function":"literal_4"}
+  p10:usize = call(jw,p9,jd) {"function":"decimal_unsigned"}
+  p11:usize = call(jw,p10) {"function":"literal_5"}
+  p12:usize = call(j,jw,p11,operation_at) {"function":"hex_digest"}
+  p13:usize = call(jw,p12) {"function":"literal_6"}
+  p14:usize = call(jw,p13,js) {"function":"decimal_unsigned"}
+  p15:usize = call(jw,p14) {"function":"literal_7"}
+  p16:usize = call(jw,p15,ju) {"function":"decimal_unsigned"}
+  p17:usize = call(jw,p16) {"function":"literal_8"}
+  p18:usize = call(j,jw,p17,window_at) {"function":"hex_digest"}
+  p19:usize = call(jw,p18) {"function":"literal_9"}
+  json_size:usize = int.sub.checked(p19,body_start)
+  json_len:u64 = int.cast(json_size) {"mode":"wrap"}
+  len_at:usize = const() {"value":38}
+  width:usize = const() {"value":4}
+  len_end:usize = call(jw,len_at,json_len,width) {"function":"emit_le"}
+  hash_code:u32 = call(jw,p19) {"function":"sha256_arena"}
+  hash_ok_code:u32 = const() {"value":32}
+  hashed:bool = compare.eq(hash_code,hash_ok_code)
+  branch hashed publish(jo,jw,json_size,json_len) hash_bad()
+block publish(out:mutbuf,work:mutbuf,size_p:usize,len_u:u64)
+  start_p:usize = const() {"value":0}
+  len_width:usize = const() {"value":8}
+  digest_start:usize = const() {"value":131136}
+  digest_size:usize = const() {"value":32}
+  body_out:usize = const() {"value":40}
+  body_offset:usize = const() {"value":42}
+  out_len_end:usize = call(out,start_p,len_u,len_width) {"function":"emit_le"}
+  _ = call(work,out,digest_start,len_width,digest_size) {"function":"loan_copy"}
+  _ = call(work,out,body_offset,body_out,size_p) {"function":"loan_copy"}
+  done:u32 = const() {"value":0}
+  ret(done)
+block malformed()
+  code_malformed:u32 = const() {"value":100}
+  ret(code_malformed)
+block short()
+  code_short:u32 = const() {"value":102}
+  ret(code_short)
+block measurements_bad()
+  code_measurements_bad:u32 = const() {"value":106}
+  ret(code_measurements_bad)
+block hash_bad()
+  code_hash_bad:u32 = const() {"value":109}
+  ret(code_hash_bad)
+end
+
+fn literal_header(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":5642817013619249748}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":8389765626831962161}
+  width_8:usize = const() {"value":8}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  word_16:u64 = const() {"value":8443531824607882857}
+  width_16:usize = const() {"value":8}
+  p_16:usize = call(w,p_8,word_16,width_16) {"function":"emit_le"}
+  word_24:u64 = const() {"value":7074422071474939760}
+  width_24:usize = const() {"value":8}
+  p_24:usize = call(w,p_16,word_24,width_24) {"function":"emit_le"}
+  word_32:u64 = const() {"value":54383638832239}
+  width_32:usize = const() {"value":6}
+  p_32:usize = call(w,p_24,word_32,width_32) {"function":"emit_le"}
+  ret(p_32)
+end
+
+fn literal_0(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":7235424701590479483}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":37633080521825}
+  width_8:usize = const() {"value":6}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn literal_1(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":8463229549442903074}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":8389765628431590765}
+  width_8:usize = const() {"value":8}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  word_16:u64 = const() {"value":37633080979314}
+  width_16:usize = const() {"value":6}
+  p_16:usize = call(w,p_8,word_16,width_16) {"function":"emit_le"}
+  ret(p_16)
+end
+
+fn literal_2(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":7523097586805386274}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":3809908}
+  width_8:usize = const() {"value":3}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn literal_3(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":7018683497802768940}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":391817358953}
+  width_8:usize = const() {"value":5}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn literal_4(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":44}
+  width_0:usize = const() {"value":1}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  ret(p_0)
+end
+
+fn literal_5(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":7021786302599277661}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":9634068764256628}
+  width_8:usize = const() {"value":7}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn literal_6(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":8387222449776897058}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":8247617492460396409}
+  width_8:usize = const() {"value":8}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  word_16:u64 = const() {"value":975336293}
+  width_16:usize = const() {"value":4}
+  p_16:usize = call(w,p_8,word_16,width_16) {"function":"emit_le"}
+  ret(p_16)
+end
+
+fn literal_7(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":4189037482973930028}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  ret(p_0)
+end
+
+fn literal_8(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":8606207838306902572}
+  width_0:usize = const() {"value":8}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  word_8:u64 = const() {"value":2243106}
+  width_8:usize = const() {"value":3}
+  p_8:usize = call(w,p_0,word_8,width_8) {"function":"emit_le"}
+  ret(p_8)
+end
+
+fn literal_9(w:mutbuf,p:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize)
+  word_0:u64 = const() {"value":32034}
+  width_0:usize = const() {"value":2}
+  p_0:usize = call(w,p,word_0,width_0) {"function":"emit_le"}
+  ret(p_0)
+end
+
+fn emit_le(w:mutbuf,p:usize,v:u64,n:usize) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize,v:u64,n:usize)
+  zero:usize = const() {"value":0}
+  jump loop(w,p,v,n,zero)
+block loop(a:mutbuf,ap:usize,av:u64,an:usize,ak:usize)
+  at:usize = int.add.wrap(ap,ak)
+  lower:u8 = int.cast(av) {"mode":"wrap"}
+  _ = buffer.store(a,at,lower)
+  one:usize = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  next:usize = int.add.wrap(ak,one)
+  shifted:u64 = int.shr.checked(av,eight)
+  done:bool = compare.eq(next,an)
+  branch done result(ap,next) loop(a,ap,shifted,an,next)
+block result(base:usize,size:usize)
+  pos:usize = int.add.wrap(base,size)
+  ret(pos)
+end
+fn hex_digest(i:readbuf,w:mutbuf,out:usize,off:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,w:mutbuf,out:usize,off:usize)
+  z:usize = const() {"value":0}
+  jump loop(i,w,out,off,z)
+block loop(h:readbuf,hw:mutbuf,ho:usize,hf:usize,hk:usize)
+  four:u8 = const() {"value":4}
+  low_mask:u8 = const() {"value":15}
+  at:usize = int.add.wrap(hf,hk)
+  b:u8 = buffer.load(h,at)
+  hi:u8 = int.shr.checked(b,four)
+  lo:u8 = bit.and(b,low_mask)
+  h1:u8 = call(hi) {"function":"ascii_hex"}
+  h2:u8 = call(lo) {"function":"ascii_hex"}
+  one:usize = const() {"value":1}
+  two:usize = const() {"value":2}
+  second:usize = int.add.wrap(ho,one)
+  _ = buffer.store(hw,ho,h1)
+  _ = buffer.store(hw,second,h2)
+  next_o:usize = int.add.wrap(ho,two)
+  next_k:usize = int.add.wrap(hk,one)
+  thirty_two:usize = const() {"value":32}
+  done:bool = compare.eq(next_k,thirty_two)
+  branch done finish(next_o) loop(h,hw,next_o,hf,next_k)
+block finish(end_pos:usize)
+  ret(end_pos)
+end
+fn ascii_hex(d:u8) -> (u8) effects() entry(entry)
+block entry(d:u8)
+  ten:u8 = const() {"value":10}
+  digit:u8 = const() {"value":48}
+  letter_minus_ten:u8 = const() {"value":87}
+  small:bool = compare.lt(d,ten)
+  start:u8 = select(small,digit,letter_minus_ten)
+  ascii:u8 = int.add.wrap(start,d)
+  ret(ascii)
+end
+fn maybe_minus(w:mutbuf,p:usize,neg:bool) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize,neg:bool)
+  branch neg minus(w,p) same(p)
+block minus(mw:mutbuf,mp:usize)
+  sign:u8 = const() {"value":45}
+  one:usize = const() {"value":1}
+  _ = buffer.store(mw,mp,sign)
+  advanced:usize = int.add.wrap(mp,one)
+  ret(advanced)
+block same(sp:usize)
+  ret(sp)
+end
+fn decimal_unsigned(w:mutbuf,p:usize,n:u64) -> (usize) effects(write,trap) entry(entry)
+block entry(w:mutbuf,p:usize,n:u64)
+  one:u64 = const() {"value":1}
+  jump scale(w,p,n,one)
+block scale(s:mutbuf,sp:usize,sn:u64,sd:u64)
+  ten:u64 = const() {"value":10}
+  q:u64 = int.div.checked(sn,sd)
+  grown:u64 = int.mul.wrap(sd,ten)
+  carry:bool = compare.le(ten,q)
+  branch carry scale(s,sp,sn,grown) digit(s,sp,sn,sd)
+block digit(d:mutbuf,dp:usize,dn:u64,dd:u64)
+  dq:u64 = int.div.checked(dn,dd)
+  dr:u64 = int.rem.checked(dn,dd)
+  ten_d:u64 = const() {"value":10}
+  ascii_z:u8 = const() {"value":48}
+  val:u8 = int.cast(dq) {"mode":"wrap"}
+  ascii_v:u8 = int.add.wrap(val,ascii_z)
+  _ = buffer.store(d,dp,ascii_v)
+  one_d:usize = const() {"value":1}
+  dp2:usize = int.add.wrap(dp,one_d)
+  smaller:u64 = int.div.checked(dd,ten_d)
+  last:bool = compare.lt(dd,ten_d)
+  branch last finish(dp2) digit(d,dp2,dr,smaller)
+block finish(fd:usize)
+  ret(fd)
+end
+fn loan_copy(src:mutbuf,dst:mutbuf,off:usize,out:usize,n:usize) -> () effects(read,write,trap) entry(entry)
+block entry(src:mutbuf,dst:mutbuf,off:usize,out:usize,n:usize)
+  zero:usize = const() {"value":0}
+  jump test(src,dst,off,out,n,zero)
+block test(s:mutbuf,d:mutbuf,so:usize,do_:usize,ln:usize,k:usize)
+  more:bool = compare.lt(k,ln)
+  branch more step(s,d,so,do_,ln,k) finish()
+block step(ss:mutbuf,ds:mutbuf,sos:usize,dos:usize,ls:usize,ks:usize)
+  from_at:usize = int.add.wrap(sos,ks)
+  dest_at:usize = int.add.wrap(dos,ks)
+  byt:u8 = buffer.load(ss,from_at)
+  _ = buffer.store(ds,dest_at,byt)
+  one_c:usize = const() {"value":1}
+  advance:usize = int.add.wrap(ks,one_c)
+  jump test(ss,ds,sos,dos,ls,advance)
+block finish()
+  ret()
+end

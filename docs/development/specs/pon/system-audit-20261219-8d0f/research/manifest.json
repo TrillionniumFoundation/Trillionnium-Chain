@@ -1,0 +1,69 @@
+{
+  "all_copied_inputs_stable_and_byte_identical": true,
+  "baseline_chain_commit": "358568c4b1c409bb6aea861235f0a465dca8cc5d",
+  "created_utc": "2026-12-19T07:36:03.639635+00:00",
+  "historical_review_hashes_preserved": true,
+  "joint_obligations_closed": false,
+  "members": [
+    {
+      "bytes": 14036,
+      "copied_unchanged_from_review_source": true,
+      "path": "conditional_target_credit_lemma.md",
+      "sha256": "2e34762a3372db5a0e6b35b8995544e8ffa05f104b6c5ff9790e4943e87140dd"
+    },
+    {
+      "bytes": 4291,
+      "copied_unchanged_from_review_source": true,
+      "path": "finite_height_target_envelope.json",
+      "sha256": "dc59b753b94ff710eba10dceba8fec4f94e6530b888b91b14c44fc7f0bf4261e"
+    },
+    {
+      "bytes": 3520,
+      "copied_unchanged_from_review_source": true,
+      "path": "cell_failure_domain_derivation.md",
+      "sha256": "298f009a8ee1bafbcbb42b7f26380e7f5c8ba820a6c54ffb5ffaaf3f858cbd4e"
+    },
+    {
+      "bytes": 1888,
+      "copied_unchanged_from_review_source": true,
+      "path": "cell_failure_domain_derivation.json",
+      "sha256": "df51847cc644d81d3acbfbe2b6d8fdcb899f7278d4e8740ec18cb7bb35df7640"
+    },
+    {
+      "bytes": 2779,
+      "copied_unchanged_from_review_source": true,
+      "path": "cell_failure_domain_independent_check.json",
+      "sha256": "93f203f647e3028a59df56114e669125a1dd8f61e731b7896f29e74f90ec4513"
+    },
+    {
+      "bytes": 9746,
+      "copied_unchanged_from_review_source": true,
+      "path": "hepta_prequential_adoption_lemma.md",
+      "sha256": "bc423553499a0d58d98c9a3135fceca8465851b9dcc3110084aec3f03486a371"
+    },
+    {
+      "bytes": 839,
+      "copied_unchanged_from_review_source": true,
+      "path": "hepta_prequential_adoption_lemma.json",
+      "sha256": "419f5258b1f0a72243d8699de3ff221009d7b82f7a7486af1027b1af2d0ff9ad"
+    },
+    {
+      "bytes": 2866,
+      "copied_unchanged_from_review_source": true,
+      "path": "conditional_derivations_followup_review.md",
+      "sha256": "892c70a0f37b0262c807c0fadfe87c69197da7cab6ae8e5c61e06b18a9e22dd7"
+    },
+    {
+      "bytes": 2786,
+      "copied_unchanged_from_review_source": false,
+      "path": "README.md",
+      "sha256": "0a86477b66a4c3ed249a500f816ec914fe44252603045f815b47a12a392be780"
+    }
+  ],
+  "native_or_network_experiment_executed_by_package": false,
+  "private_hepta_source_included": false,
+  "production_qualified": false,
+  "schema": "trnm-conditional-research-public-package-v1",
+  "scope": "conditional research and arithmetic only",
+  "unknown_parameters_filled": false
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "trnm.root-exact-public-binding-verification.v15",
+  "status": "PASS",
+  "head": "8ea9306294c7afead9f3e34ea0ead65d10cb2ea6",
+  "tree": "daeb69bfe85ef207755c62d0b7eb4ec7a2233633",
+  "run": 49598354932,
+  "job": 152734454673,
+  "artifact": 16907863499,
+  "artifact_zip": {
+    "bytes": 67096108,
+    "sha256": "fcfdc6e09716efa3b756e40f335b5348e6a4d0b443cbe90423b108899ae95608"
+  },
+  "verified_indexed_members": 468,
+  "verified_producer_files": 10070,
+  "verified_native_source_records": 1933,
+  "verified_compiler_source_records": 1040,
+  "command_stream_pairs": 22,
+  "native_calls": 54,
+  "original_cases": 27,
+  "persisted_original_canonical_rows": 8,
+  "actual_original_owned_constructors": 4,
+  "whole_output_comparisons": 54,
+  "native_images": {
+    "direct": {
+      "bytes": 187480,
+      "sha256": "f3e464ea7c4ae1b959127f4e908400c35b5c09355682250c51c6904c789348ad"
+    },
+    "selfhost": {
+      "bytes": 177000,
+      "sha256": "bc08dd822e502e25f3d5c1b63bab34fa911d5367d31e0703bdec88e837ca354e"
+    }
+  },
+  "actual_seconds": 79.003227281,
+  "exact_final_source_matches_committed_git": true,
+  "source_intervals_unchanged": true,
+  "whole_chain_native": false,
+  "full_constructor_retired": false,
+  "production_activation": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "trnm.pq-release-rotation-abi.v1",
+  "target": "x86_64-linux-gnu",
+  "calling_convention": "SysV",
+  "result": ["u64 status", "owned opaque pointer or null"],
+  "view": ["borrowed immutable byte pointer", "u64 size"],
+  "abi_statuses": {"0": "inspect owned result kind", "103": "allocation refusal", "104": "typed argument refusal", "105": "internal native refusal"},
+  "kinds": {"1": "authority", "2": "independent checkpoint", "3": "error display", "255": "original business error"},
+  "event_kinds": {"1": "root rotation", "2": "release acceptance"},
+  "event_bytes": 56,
+  "event_fields": [
+    [0, 8, "kind"], [8, 8, "recorded observation time"],
+    [16, 8, "borrowed typed root or metadata pointer"],
+    [24, 8, "borrowed first signature span pointer"], [32, 8, "first signature count"],
+    [40, 8, "borrowed second signature span pointer"], [48, 8, "second signature count"]
+  ],
+  "event_transport_scope": "Canonical local representation of original typed PqReleaseEventV1 values. Release events require second pointer NULL and second count zero. This is not a network or persistence encoding.",
+  "signature_row": [[0, 32, "key ID"], [32, 8, "stable borrowed signature pointer"], [40, 8, "signature byte length"]],
+  "limits": {"signatures_per_quorum": 16, "signature_bytes": 3309, "retired_key_ids": 4096, "accepted_events": 8192},
+  "business_error_codes_in_order": ["InvalidThreshold", "InvalidKey", "InvalidRoot", "MissingRole", "CrossRoleKey", "RootPin", "RootSequence", "RetiredKey", "ClockRollback", "Expired", "WrongAuthority", "CheckpointConflict", "NotCurrent", "VersionRollback", "InvalidContent", "RollbackApproval", "UnpublishedActivation", "HistoryFull", "InsufficientSignatures", "DuplicateSigner", "UnknownSigner", "SignatureRejected", "BundleBinding", "InvalidBundle"],
+  "owned_wrapper": {"allocation_bytes": 131136, "header_bytes": 64, "retired_id_bytes": 32, "retired_capacity": 4096, "inner_native_transition_allocation_bytes": 164352},
+  "ownership": "The wrapper exclusively owns a genuine native transition authority and bounded retired-ID history. Rotation and acceptance require exclusive custody. Root, metadata, events and signatures are live borrowed inputs for their calls. Root checkpoints and error displays are independently allocated. Acceptance and check results retain the frozen transition owner's type and drop API. Borrowed views expire at mutation or drop. Stale pointers, foreign state and racing mutation/destruction are outside the C contract.",
+  "recovery": "Reject excessive event count before bootstrap, authenticate the initial independent root pin, replay every typed event at its recorded time through genuine native operations, then require the independently supplied final checkpoint. A failed replay destroys its transient owner. No current-time expiry policy is added to historical replay.",
+  "open": ["accept_bundle callback path", "durable event storage and freshness authority", "Node integration", "allocation failure equivalence", "constant time", "production activation"]
+}

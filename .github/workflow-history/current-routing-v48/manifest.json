@@ -1,0 +1,67 @@
+{
+  "files": {
+    ".github/workflows/generation-current-consumers-v42.yml": {
+      "archive": ".github/workflow-history/current-routing-v48/.github/workflows/generation-current-consumers-v42.yml",
+      "bytes": 11424,
+      "git_blob": "629662014ed3d41a706855ad077685f06edbf8e1",
+      "sha256": "eb7e9a77dbbf6aa66ad951442ec270c957ed7d8d6af856c628fe0b0801b90a4f"
+    },
+    ".github/workflows/generation-recovery-digests-v47.yml": {
+      "archive": ".github/workflow-history/current-routing-v48/.github/workflows/generation-recovery-digests-v47.yml",
+      "bytes": 11388,
+      "git_blob": "a4c2cd425066ce7209300b338d0af0f21b3c019c",
+      "sha256": "5bdc3a6bc2dae3836f4bd6c2c0bc1afbde00bc517a7bdeb27d496c1fe4f62855"
+    },
+    ".github/workflows/hia-current-profiles-v42.yml": {
+      "archive": ".github/workflow-history/current-routing-v48/.github/workflows/hia-current-profiles-v42.yml",
+      "bytes": 168390,
+      "git_blob": "228cf11e5c643a104834c0b961e9ae1ecd43e8ba",
+      "sha256": "71467a66392367e83e2f17b778d87ff0423b1e0e16248ec123ccbf8d7bdcfa70"
+    },
+    "scripts/ci/hia_current_profile_adapters_v42.json": {
+      "archive": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_adapters_v42.json",
+      "bytes": 167188,
+      "git_blob": "affc75d16493b6cb4cf7c2402b9cdc0e4d2688fd",
+      "sha256": "4f3751e6c84ae5934d1f8313e605f4d337f15527d3791d211767108f4f2e557d"
+    },
+    "scripts/ci/hia_current_profile_v42.py": {
+      "archive": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profile_v42.py",
+      "bytes": 17424,
+      "git_blob": "74d4d85262f4e64e0aa0d283fe3478fc120321de",
+      "sha256": "eaa688168bef51969831cf07883dbf009275563c576742745ad41a79ab1d43f7"
+    },
+    "scripts/ci/hia_current_profiles_v42.json": {
+      "archive": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_profiles_v42.json",
+      "bytes": 34157,
+      "git_blob": "3a88df57d5eef8b226f807d66761a36524956cb2",
+      "sha256": "1a71e10facf556892b5b8135799cb3bfbf842b535b0e4d708c6e02471dbb788a"
+    },
+    "scripts/ci/hia_current_workflow_v42.py": {
+      "archive": ".github/workflow-history/current-routing-v48/scripts/ci/hia_current_workflow_v42.py",
+      "bytes": 37065,
+      "git_blob": "9368aa63c4ff5ea1ddf06ea06e9205401870ff72",
+      "sha256": "5a770562ebc9c81a173feac51255de5a1751afb4fdfa70cb6a5e20c7904538cd"
+    },
+    "scripts/ci/test_generation_witness_owned_transport_current_v3.py": {
+      "archive": ".github/workflow-history/current-routing-v48/scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+      "bytes": 16420,
+      "git_blob": "2530dcba7e3e96093a6cbf93aaf6d05aad19af49",
+      "sha256": "a189336740a6ff788d9088c8322f13c528acb73159951bd9477ecb859b333f16"
+    },
+    "scripts/ci/test_hia_current_profiles_v42.py": {
+      "archive": ".github/workflow-history/current-routing-v48/scripts/ci/test_hia_current_profiles_v42.py",
+      "bytes": 16683,
+      "git_blob": "e3a55d8c00afc1e41a7dae39f6a239a927f726f3",
+      "sha256": "6c0fc1f82895581abcfa2f1c6ebd0039e6fdac74c5d9f06ea93eebff55e8b432"
+    },
+    "scripts/ci/test_hia_workflow_source_scope_v42.py": {
+      "archive": ".github/workflow-history/current-routing-v48/scripts/ci/test_hia_workflow_source_scope_v42.py",
+      "bytes": 32748,
+      "git_blob": "61801ffe2b772f83073fe843cf437871c12d72ba",
+      "sha256": "f279e5e83bf83821f65ea4d7017269f6c05e5bf665d5362d42f0e1df03543a33"
+    }
+  },
+  "historical_execution_qualifies_current": false,
+  "historical_head": "5be21c02d969765a145caaab166ee73652d455fa",
+  "schema": "trnm.hia-current-routing-history.v48"
+}

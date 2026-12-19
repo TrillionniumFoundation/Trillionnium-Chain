@@ -1,0 +1,78 @@
+{
+  "frozen_source_copy_bytes_match": true,
+  "generator_check": "SOURCE_BYTES_MATCH",
+  "markdown_links": [
+    {
+      "source": "hia/platform/pq_release_bundle_prepared_v1/README.md",
+      "target": "../../qualification/ml-dsa65-prepared-v1/runtime-acc7/README.md"
+    },
+    {
+      "source": "hia/platform/pq_release_bundle_prepared_v1/README.md",
+      "target": "CACHE_DESIGN.md"
+    },
+    {
+      "source": "hia/qualification/ml-dsa65-prepared-v1/runtime-acc7/README.md",
+      "target": "native-and-normal.tar.gz"
+    },
+    {
+      "source": "hia/qualification/ml-dsa65-prepared-v1/runtime-acc7/README.md",
+      "target": "archive-manifest.json"
+    },
+    {
+      "source": "hia/qualification/ml-dsa65-prepared-v1/runtime-acc7/README.md",
+      "target": "archive-readback.json"
+    },
+    {
+      "source": "hia/qualification/ml-dsa65-prepared-v1/runtime-acc7/README.md",
+      "target": "handoff.json"
+    },
+    {
+      "source": "hia/qualification/ml-dsa65-prepared-v1/runtime-acc7/README.md",
+      "target": "original-message-binding.json"
+    },
+    {
+      "source": "hia/qualification/ml-dsa65-prepared-v1/runtime-acc7/README.md",
+      "target": "../../pq-release-bundle-v1/original-api-acc7/README.md"
+    },
+    {
+      "source": "hia/qualification/ml-dsa65-prepared-v1/runtime-acc7/README.md",
+      "target": "compare_original_messages.py"
+    }
+  ],
+  "migration_source_gate": {
+    "all_hia_source_files": 1012,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 199,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "python_ast": [
+    "hia/tools/generate_ml_dsa65_prepared_v1.py",
+    "hia/platform/pq_release_bundle_prepared_v1/build_cache.py",
+    "hia/platform/pq_release_bundle_prepared_v1/observe_cache_normal.py",
+    "hia/qualification/ml-dsa65-prepared-v1/runtime-acc7/compare_original_messages.py"
+  ],
+  "runtime_rerun_by_source_checks": false,
+  "status": "PASS"
+}

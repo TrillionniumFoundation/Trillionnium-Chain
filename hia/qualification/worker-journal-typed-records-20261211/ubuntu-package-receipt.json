@@ -1,0 +1,44 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "archive": {
+    "bytes": 272921848,
+    "sha256": "6092de1b50cebf49c68b358419de822a832a7b7a2fc036587850a128fc906304"
+  },
+  "declared_source_count": 4700,
+  "excluded_live_fixtures": 4,
+  "global_source_count": 4696,
+  "head_unchanged": true,
+  "members": 283462,
+  "output": "/home/qq/trnm-chain-c70609a5/third-batch-ubuntu-evidence-package-v1",
+  "parts": [
+    {
+      "bytes": 67108864,
+      "path": "third-batch-ubuntu-general-worker-complete-evidence.tar.xz.part-00",
+      "sha256": "983ad1d9a3391207b928d5d5842e4b3707204559299cf37e0df9b5e96d77eae8"
+    },
+    {
+      "bytes": 67108864,
+      "path": "third-batch-ubuntu-general-worker-complete-evidence.tar.xz.part-01",
+      "sha256": "0951d554e8764d23b75d2032e68e4092b63823afd041fac52048fa1734f7505b"
+    },
+    {
+      "bytes": 67108864,
+      "path": "third-batch-ubuntu-general-worker-complete-evidence.tar.xz.part-02",
+      "sha256": "01c2f821da4280857a46dfbfec50fa5b04d90511bf6fcc31670291b4ef71df3e"
+    },
+    {
+      "bytes": 67108864,
+      "path": "third-batch-ubuntu-general-worker-complete-evidence.tar.xz.part-03",
+      "sha256": "5f3683b50a7250413bdc7f0a79d692d9fdd37626459c72dcf9e8ed817624e8b4"
+    },
+    {
+      "bytes": 4486392,
+      "path": "third-batch-ubuntu-general-worker-complete-evidence.tar.xz.part-04",
+      "sha256": "1752315652b8c1f7bfdaac2190513b1dc86f7a546edc69a65608f2f44a973ba4"
+    }
+  ],
+  "schema": "trnm.third-batch-ubuntu-prepublication.v1",
+  "source_staging": "/home/qq/trnm-chain-c70609a5/third-batch-ubuntu-evidence-staging-v1",
+  "sources_unchanged": true,
+  "status": "PACKAGED_PENDING_SEPARATE_READBACK"
+}

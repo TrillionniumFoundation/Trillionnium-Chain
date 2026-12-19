@@ -1,0 +1,197 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_task_operation_binding_v2
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  validation:u32 = call(input) {"function":"tbv2_validate"}
+  no_error:u32 = const() {"value":0}
+  valid:bool = compare.eq(validation,no_error)
+  branch valid capacity(input,output,work) rejected(validation)
+block rejected(error:u32)
+  ret(error)
+block capacity(cs:readbuf,co:mutbuf,cw:mutbuf)
+  output_length:usize = buffer.len(co)
+  output_need:usize = const() {"value":249}
+  output_room:bool = compare.ge(output_length,output_need)
+  branch output_room workspace(cs,co,cw) short_output()
+block short_output()
+  output_error:u32 = const() {"value":100}
+  ret(output_error)
+block workspace(ws:readbuf,wo:mutbuf,ww:mutbuf)
+  work_length:usize = buffer.len(ww)
+  work_need:usize = const() {"value":4096}
+  work_room:bool = compare.ge(work_length,work_need)
+  branch work_room hash(ws,wo,ww) short_work()
+block short_work()
+  work_error:u32 = const() {"value":101}
+  ret(work_error)
+block hash(hs:readbuf,ho:mutbuf,hw:mutbuf)
+  result:u32 = call(hs,ho,hw) {"function":"tbv2_hash"}
+  ret(result)
+end
+fn tbv2_nonzero(input:readbuf,start:usize,count:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(input:readbuf,start:usize,count:usize)
+  zero:usize = const() {"value":0}
+  empty:u8 = const() {"value":0}
+  jump scan(input,start,count,zero,empty)
+block scan(s:readbuf,p:usize,n:usize,index:usize,acc:u8)
+  more:bool = compare.lt(index,n)
+  branch more read(s,p,n,index,acc) finish(acc)
+block read(rs:readbuf,rp:usize,rn:usize,ri:usize,ra:u8)
+  at:usize = int.add.wrap(rp,ri)
+  byte:u8 = buffer.load(rs,at)
+  combined:u8 = bit.or(ra,byte)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ri,one)
+  jump scan(rs,rp,rn,next,combined)
+block finish(value:u8)
+  none:u8 = const() {"value":0}
+  nonzero:bool = compare.ne(value,none)
+  ret(nonzero)
+end
+fn tbv2_validate(input:readbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf)
+  length:usize = buffer.len(input)
+  maximum:usize = const() {"value":512}
+  oversized:bool = compare.gt(length,maximum)
+  branch oversized invalid() minimum(input,length)
+block minimum(ms:readbuf,mn:usize)
+  tag_end:usize = const() {"value":193}
+  too_short:bool = compare.lt(mn,tag_end)
+  branch too_short truncated() tag(ms,mn)
+block tag(ts:readbuf,tn:usize)
+  tag_offset:usize = const() {"value":192}
+  variant:u8 = buffer.load(ts,tag_offset)
+  last_variant:u8 = const() {"value":5}
+  known:bool = compare.le(variant,last_variant)
+  branch known extent(ts,tn,variant) unknown(variant)
+block unknown(unknown_tag:u8)
+  tag_word:u32 = int.cast(unknown_tag) {"mode":"wrap"}
+  error_base:u32 = const() {"value":1000}
+  variant_error:u32 = int.add.wrap(error_base,tag_word)
+  ret(variant_error)
+block extent(es:readbuf,en:usize,et:u8)
+  repair:u8 = const() {"value":4}
+  is_repair:bool = compare.eq(et,repair)
+  repair_length:usize = const() {"value":225}
+  ordinary_length:usize = const() {"value":209}
+  wanted:usize = select(is_repair,repair_length,ordinary_length)
+  truncated_input:bool = compare.lt(en,wanted)
+  branch truncated_input truncated() exact(es,en,et,wanted)
+block exact(xs:readbuf,xn:usize,xt:u8,xwanted:usize)
+  trailing_input:bool = compare.gt(xn,xwanted)
+  branch trailing_input trailing() lane(xs,xt)
+block lane(ls:readbuf,lt:u8)
+  contribution:u8 = const() {"value":1}
+  evaluation:u8 = const() {"value":2}
+  training:bool = compare.eq(lt,contribution)
+  evaluate:bool = compare.eq(lt,evaluation)
+  admitted:bool = bool.or(training,evaluate)
+  first:usize = const() {"value":0}
+  branch admitted hashes(ls,first) invalid()
+block hashes(hs:readbuf,hi:usize)
+  hash_count:usize = const() {"value":6}
+  more_hashes:bool = compare.lt(hi,hash_count)
+  branch more_hashes hash_value(hs,hi) resources(hs)
+block hash_value(vs:readbuf,vi:usize)
+  width:usize = const() {"value":32}
+  begin:usize = int.mul.wrap(vi,width)
+  present:bool = call(vs,begin,width) {"function":"tbv2_nonzero"}
+  increment:usize = const() {"value":1}
+  next_hash:usize = int.add.wrap(vi,increment)
+  branch present hashes(vs,next_hash) invalid()
+block resources(bs:readbuf)
+  resource_start:usize = const() {"value":193}
+  resource_bytes:usize = const() {"value":16}
+  any_resource:bool = call(bs,resource_start,resource_bytes) {"function":"tbv2_nonzero"}
+  branch any_resource success() invalid()
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block invalid()
+  binding_error:u32 = const() {"value":1}
+  ret(binding_error)
+block truncated()
+  short_error:u32 = const() {"value":2}
+  ret(short_error)
+block trailing()
+  trailing_error:u32 = const() {"value":3}
+  ret(trailing_error)
+end
+fn tbv2_hash(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  prefix_at_0:u64 = const() {"value":2048}
+  prefix_word_0:u64 = const() {"value":7598805597117378416}
+  prefix_written_0:u64 = call(work,prefix_at_0,prefix_word_0) {"function":"tr_put"}
+  prefix_at_8:u64 = const() {"value":2056}
+  prefix_word_8:u64 = const() {"value":3272836416612951414}
+  prefix_written_8:u64 = call(work,prefix_at_8,prefix_word_8) {"function":"tr_put"}
+  prefix_at_16:u64 = const() {"value":2064}
+  prefix_word_16:u64 = const() {"value":8028075772644520047}
+  prefix_written_16:u64 = call(work,prefix_at_16,prefix_word_16) {"function":"tr_put"}
+  prefix_at_24:u64 = const() {"value":2072}
+  prefix_word_24:u64 = const() {"value":30911376750}
+  prefix_written_24:u64 = call(work,prefix_at_24,prefix_word_24) {"function":"tr_put"}
+  prefix_at_32:u64 = const() {"value":2080}
+  prefix_word_32:u64 = const() {"value":7236837520858677248}
+  prefix_written_32:u64 = call(work,prefix_at_32,prefix_word_32) {"function":"tr_put"}
+  prefix_at_40:u64 = const() {"value":2088}
+  prefix_word_40:u64 = const() {"value":3513216617}
+  prefix_written_40:u64 = call(work,prefix_at_40,prefix_word_40) {"function":"tr_put"}
+  prefix_at_48:usize = const() {"value":2096}
+  prefix_byte_48:u8 = const() {"value":0}
+  _ = buffer.store(work,prefix_at_48,prefix_byte_48)
+  prefix_at_49:usize = const() {"value":2097}
+  prefix_byte_49:u8 = const() {"value":0}
+  _ = buffer.store(work,prefix_at_49,prefix_byte_49)
+  prefix_at_50:usize = const() {"value":2098}
+  prefix_byte_50:u8 = const() {"value":0}
+  _ = buffer.store(work,prefix_at_50,prefix_byte_50)
+  message_at:usize = const() {"value":2099}
+  input_start:usize = const() {"value":0}
+  wire_length:usize = const() {"value":209}
+  _ = buffer.copy_range(work,input,message_at,input_start,wire_length)
+  initialized:u64 = call(work) {"function":"tr_sha_init"}
+  zero:u64 = const() {"value":0}
+  initialize_ok:bool = compare.eq(initialized,zero)
+  branch initialize_ok update(input,output,work) hash_error()
+block update(us:readbuf,uo:mutbuf,uw:mutbuf)
+  hash_at:u64 = const() {"value":2048}
+  hash_length:u64 = const() {"value":260}
+  updated:u64 = call(uw,hash_at,hash_length) {"function":"tr_sha_update_work_full"}
+  no_error:u64 = const() {"value":0}
+  update_ok:bool = compare.eq(updated,no_error)
+  branch update_ok finalize(us,uo,uw) hash_error()
+block finalize(fs:readbuf,fo:mutbuf,fw:mutbuf)
+  finalized:u64 = call(fw) {"function":"tr_sha_final_full"}
+  expected:u64 = const() {"value":0}
+  final_ok:bool = compare.eq(finalized,expected)
+  branch final_ok publish(fs,fo,fw) hash_error()
+block publish(ps:readbuf,po:mutbuf,pw:mutbuf)
+  size_offset:u64 = const() {"value":0}
+  size_value:u64 = const() {"value":209}
+  size_written:u64 = call(po,size_offset,size_value) {"function":"tr_put"}
+  digest_source_0:u64 = const() {"value":1168}
+  digest_word_0:u64 = call(pw,digest_source_0) {"function":"tr_get"}
+  digest_destination_0:u64 = const() {"value":8}
+  digest_written_0:u64 = call(po,digest_destination_0,digest_word_0) {"function":"tr_put"}
+  digest_source_1:u64 = const() {"value":1176}
+  digest_word_1:u64 = call(pw,digest_source_1) {"function":"tr_get"}
+  digest_destination_1:u64 = const() {"value":16}
+  digest_written_1:u64 = call(po,digest_destination_1,digest_word_1) {"function":"tr_put"}
+  digest_source_2:u64 = const() {"value":1184}
+  digest_word_2:u64 = call(pw,digest_source_2) {"function":"tr_get"}
+  digest_destination_2:u64 = const() {"value":24}
+  digest_written_2:u64 = call(po,digest_destination_2,digest_word_2) {"function":"tr_put"}
+  digest_source_3:u64 = const() {"value":1192}
+  digest_word_3:u64 = call(pw,digest_source_3) {"function":"tr_get"}
+  digest_destination_3:u64 = const() {"value":32}
+  digest_written_3:u64 = call(po,digest_destination_3,digest_word_3) {"function":"tr_put"}
+  wire_destination:usize = const() {"value":40}
+  wire_source:usize = const() {"value":0}
+  wire_size:usize = const() {"value":209}
+  _ = buffer.copy_range(po,ps,wire_destination,wire_source,wire_size)
+  success:u32 = const() {"value":0}
+  ret(success)
+block hash_error()
+  error:u32 = const() {"value":102}
+  ret(error)
+end

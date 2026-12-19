@@ -2,6 +2,19 @@
 //! clock are explicit fixtures. The two directories share one physical host;
 //! these tests establish neither independent custody nor live provider effects.
 use super::*;
+
+#[cfg(feature = "hia-generation-dispatch-native")]
+mod native_dispatch_v40;
+#[cfg(feature = "hia-generation-local-mutation-native")]
+mod native_local_v33;
+#[cfg(feature = "hia-generation-payment-native")]
+mod native_payment_v41;
+#[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+mod native_readback_v44;
+#[cfg(feature = "hia-generation-payment-native")]
+mod native_reobserve_v43;
+#[cfg(feature = "hia-generation-settlement-native")]
+mod native_settlement_v42;
 use crate::ingress::pq_network::canonical_tests::key;
 use crate::pq_rollback_witness::{
     Checkpoint, DurableWitness, WitnessBinding, WitnessClient, WitnessTransport,
@@ -619,3 +632,9 @@ fn reorg_unknown_and_cancel_preserve_operation_cap_and_do_not_dispatch_or_pay() 
     drop(owner);
     assert_eq!(runtime.terminal_calls, 1);
 }
+
+#[cfg(feature = "hia-generation-prepare-native")]
+mod native_prepare_v32;
+
+#[cfg(feature = "hia-generation-verify-native")]
+mod native_verify_v39;

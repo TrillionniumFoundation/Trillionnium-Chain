@@ -1,0 +1,36 @@
+{
+  "actual_fixture_native_product_and_raw_outputs_retained": true,
+  "archive": {
+    "bytes": 351156,
+    "sha256": "096cab8f3c007a1592b9ed0a5909d4714e3e93bc8b457cb740b5a1a117ffc819"
+  },
+  "ci_groups": 37,
+  "excluded": [],
+  "fresh_ubuntu_whole_group_pending": true,
+  "handoff": {
+    "bytes": 2568,
+    "path": "/home/qq/trnm-chain-c70609a5/worker-parallel-handoff-v2/handoff.json",
+    "sha256": "776f5124bc1fab1e2731fb920774ee526be704729c1d373094f14cc592a2b89b"
+  },
+  "manifest": {
+    "bytes": 2410,
+    "path": "/home/qq/trnm-chain-c70609a5/worker-parallel-evidence-package-v1/worker-suite-processes-complete-evidence.manifest.json",
+    "sha256": "77c1eca42527163f35850e5add2b91cc5f1e1bc2394109ee06ff2bff95dda873"
+  },
+  "members": 292,
+  "outer_budget_seconds": 1200,
+  "prior_clone_failure_and_first_test_observations_retained": true,
+  "production_activation": false,
+  "readback": {
+    "all_logical_members_independently_read_back": true,
+    "all_parts_reread_and_ordered_stream_sha256_verified": true,
+    "hardlink_members": 72,
+    "members": 292,
+    "unique_regular_payloads": 145,
+    "xz_integrity_test_passed": true
+  },
+  "rust_retired": false,
+  "status": "ALL_EVIDENCE_ARCHIVED_AND_INDEPENDENTLY_READ_BACK",
+  "tests": 5,
+  "whole_chain_native": false
+}

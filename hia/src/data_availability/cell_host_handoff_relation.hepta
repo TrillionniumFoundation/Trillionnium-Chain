@@ -1,0 +1,233 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_host_handoff_relation_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  nx:usize = buffer.len(input)
+  n:u64 = int.cast(nx) {"mode":"wrap"}
+  min:u64 = const() {"value":487}
+  max:u64 = const() {"value":1298}
+  lower:bool = compare.ge(n,min)
+  upper:bool = compare.le(n,max)
+  bounded:bool = bool.and(lower,upper)
+  branch bounded header(input,n) bad()
+block header(i:readbuf,hm:u64)
+  p0:u64 = const() {"value":0}
+  p1:u64 = const() {"value":1}
+  op:u8 = call(i,p0) {"function":"hr_get"}
+  wire:u64 = call(i,p1) {"function":"hr_be16"}
+  first:u64 = const() {"value":3}
+  upper_w:u64 = const() {"value":1023}
+  lower_w:u64 = const() {"value":452}
+  within:bool = compare.le(wire,upper_w)
+  enough:bool = compare.ge(wire,lower_w)
+  end:u64 = int.add.wrap(wire,first)
+  fit:bool = compare.le(end,hm)
+  a:bool = bool.and(within,enough)
+  b:bool = bool.and(a,fit)
+  branch b magic(i,hm,op,end,first) bad()
+block magic(mi:readbuf,mn:u64,mop:u8,me:u64,mf:u64)
+  c5:u64 = const() {"value":5}
+  ch:u64 = call(mi,mf) {"function":"hr_be16"}
+  b1:u64 = call(mi,c5) {"function":"hr_be16"}
+  constch:u64 = const() {"value":17224}
+  constb1:u64 = const() {"value":16945}
+  mch:bool = compare.eq(ch,constch)
+  mb1:bool = compare.eq(b1,constb1)
+  mat:bool = bool.and(mch,mb1)
+  branch mat phase(mi,mn,mop,me) bad()
+block phase(pi:readbuf,pn:u64,pop:u8,pe:u64)
+  v:u8 = const() {"value":1}
+  t:u8 = const() {"value":2}
+  isv:bool = compare.eq(pop,v)
+  ist:bool = compare.eq(pop,t)
+  branch isv pins_shape(pi,pn,pe) after_v(pi,pn,pop,pe,ist)
+block after_v(ai:readbuf,an:u64,aop:u8,ae:u64,at:bool)
+  branch at context_shape(ai,an,ae) digest_shape(ai,an,aop,ae)
+block pins_shape(vi:readbuf,vn:u64,ve:u64)
+  width:u64 = const() {"value":272}
+  actual:u64 = int.sub.wrap(vn,ve)
+  valid:bool = compare.eq(actual,width)
+  branch valid pins(vi,ve) bad()
+block pins(qi:readbuf,qe:u64)
+  ok:bool = call(qi,qe) {"function":"hr_pins"}
+  branch ok good() mismatch()
+block context_shape(ci:readbuf,cn:u64,ce:u64)
+  count:u64 = int.sub.wrap(cn,ce)
+  lo:u64 = const() {"value":162}
+  hi:u64 = const() {"value":225}
+  lower_c:bool = compare.ge(count,lo)
+  upper_c:bool = compare.le(count,hi)
+  fit_c:bool = bool.and(lower_c,upper_c)
+  branch fit_c context_width(ci,ce,count) bad()
+block context_width(wi:readbuf,we:u64,wcount:u64)
+  n_fixed:u64 = const() {"value":161}
+  input_name:u64 = int.sub.wrap(wcount,n_fixed)
+  worker_count_at:u64 = const() {"value":255}
+  worker_count:u8 = call(wi,worker_count_at) {"function":"hr_get"}
+  model_count:u8 = call(wi,we) {"function":"hr_get"}
+  wc:u64 = int.cast(worker_count) {"mode":"wrap"}
+  mc:u64 = int.cast(model_count) {"mode":"wrap"}
+  model_matches:bool = compare.eq(mc,input_name)
+  lo_w:u64 = const() {"value":1}
+  hi_w:u64 = const() {"value":64}
+  worker_lower:bool = compare.ge(wc,lo_w)
+  worker_upper:bool = compare.le(wc,hi_w)
+  both_w:bool = bool.and(worker_lower,worker_upper)
+  framed:bool = bool.and(both_w,model_matches)
+  branch framed context_match(wi,we,wc,mc) bad()
+block context_match(xi:readbuf,xe:u64,xwc:u64,xmc:u64)
+  same_width:bool = compare.eq(xwc,xmc)
+  branch same_width context_body(xi,xe,xwc) mismatch()
+block context_body(yi:readbuf,ye:u64,yl:u64)
+  ok_y:bool = call(yi,ye,yl) {"function":"hr_context"}
+  branch ok_y good() mismatch()
+block digest_shape(di:readbuf,dn:u64,dop:u8,de:u64)
+  three:u8 = const() {"value":3}
+  four:u8 = const() {"value":4}
+  worker_d:bool = compare.eq(dop,three)
+  snapshot_d:bool = compare.eq(dop,four)
+  valid_d:bool = bool.or(worker_d,snapshot_d)
+  width_d:u64 = const() {"value":32}
+  diff:u64 = int.sub.wrap(dn,de)
+  exact_d:bool = compare.eq(diff,width_d)
+  valid_frame:bool = bool.and(valid_d,exact_d)
+  branch valid_frame digest_select(di,de,width_d,worker_d) bad()
+block digest_select(si:readbuf,se:u64,sl:u64,sw:bool)
+  branch sw worker_runtime(si,se,sl) snapshot_digest(si,se,sl)
+block worker_runtime(ui:readbuf,ue:u64,ul:u64)
+  size_at:u64 = const() {"value":255}
+  base:u64 = const() {"value":384}
+  raw_n:u8 = call(ui,size_at) {"function":"hr_get"}
+  raw_w:u64 = int.cast(raw_n) {"mode":"wrap"}
+  lo_c:u64 = const() {"value":1}
+  hi_c:u64 = const() {"value":64}
+  fit_l:bool = compare.ge(raw_w,lo_c)
+  fit_u:bool = compare.le(raw_w,hi_c)
+  offset:u64 = int.add.wrap(base,raw_w)
+  bound:u64 = int.add.wrap(offset,ul)
+  fits:bool = compare.le(bound,ue)
+  a_c:bool = bool.and(fit_l,fit_u)
+  good_c:bool = bool.and(a_c,fits)
+  branch good_c digest_cmp(ui,ue,offset,ul) bad()
+block snapshot_digest(zi:readbuf,ze:u64,zl:u64)
+  snapshot_at:u64 = int.sub.wrap(ze,zl)
+  jump digest_cmp(zi,ze,snapshot_at,zl)
+block digest_cmp(gi:readbuf,ge:u64,ga:u64,gl:u64)
+  eq:bool = call(gi,ge,ga,gl) {"function":"hr_equal"}
+  branch eq good() mismatch()
+block good()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block mismatch()
+  no:u32 = const() {"value":1}
+  ret(no)
+block bad()
+  err:u32 = const() {"value":2}
+  ret(err)
+end
+
+fn hr_context(i:readbuf,e:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,e:u64,n:u64)
+  worker:u64 = const() {"value":256}
+  one:u64 = const() {"value":1}
+  model:u64 = int.add.wrap(e,one)
+  shared:u64 = const() {"value":128}
+  name_plus_common:u64 = int.add.wrap(n,shared)
+  same_identity:bool = call(i,worker,model,name_plus_common) {"function":"hr_equal"}
+  closure:u64 = const() {"value":207}
+  runtime:u64 = int.add.wrap(model,name_plus_common)
+  width:u64 = const() {"value":32}
+  model_env:bool = call(i,closure,runtime,width) {"function":"hr_equal"}
+  both:bool = bool.and(same_identity,model_env)
+  ret(both)
+end
+
+fn hr_pins(i:readbuf,e:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,e:u64)
+  src0:u64 = const() {"value":47}
+  pos0:u64 = const() {"value":0}
+  cnt0:u64 = const() {"value":64}
+  observed0:u64 = int.add.wrap(e,pos0)
+  known0:bool = call(i,src0,observed0,cnt0) {"function":"hr_equal"}
+  src1:u64 = const() {"value":47}
+  pos1:u64 = const() {"value":64}
+  cnt1:u64 = const() {"value":64}
+  observed1:u64 = int.add.wrap(e,pos1)
+  known1:bool = call(i,src1,observed1,cnt1) {"function":"hr_equal"}
+  src2:u64 = const() {"value":111}
+  pos2:u64 = const() {"value":128}
+  cnt2:u64 = const() {"value":64}
+  observed2:u64 = int.add.wrap(e,pos2)
+  known2:bool = call(i,src2,observed2,cnt2) {"function":"hr_equal"}
+  src3:u64 = const() {"value":175}
+  pos3:u64 = const() {"value":192}
+  cnt3:u64 = const() {"value":32}
+  observed3:u64 = int.add.wrap(e,pos3)
+  known3:bool = call(i,src3,observed3,cnt3) {"function":"hr_equal"}
+  src4:u64 = const() {"value":207}
+  pos4:u64 = const() {"value":224}
+  cnt4:u64 = const() {"value":32}
+  observed4:u64 = int.add.wrap(e,pos4)
+  known4:bool = call(i,src4,observed4,cnt4) {"function":"hr_equal"}
+  src5:u64 = const() {"value":239}
+  pos5:u64 = const() {"value":256}
+  cnt5:u64 = const() {"value":8}
+  observed5:u64 = int.add.wrap(e,pos5)
+  known5:bool = call(i,src5,observed5,cnt5) {"function":"hr_equal"}
+  src6:u64 = const() {"value":247}
+  pos6:u64 = const() {"value":264}
+  cnt6:u64 = const() {"value":8}
+  observed6:u64 = int.add.wrap(e,pos6)
+  known6:bool = call(i,src6,observed6,cnt6) {"function":"hr_equal"}
+  pair0:bool = bool.and(known0,known1)
+  pair1:bool = bool.and(pair0,known2)
+  pair2:bool = bool.and(pair1,known3)
+  pair3:bool = bool.and(pair2,known4)
+  pair4:bool = bool.and(pair3,known5)
+  pair5:bool = bool.and(pair4,known6)
+  ret(pair5)
+end
+
+fn hr_get(i:readbuf,p:u64) -> (u8) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64)
+  at:usize = int.cast(p) {"mode":"wrap"}
+  b:u8 = buffer.load(i,at)
+  ret(b)
+end
+
+fn hr_be16(i:readbuf,p:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64)
+  one:u64 = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  q:u64 = int.add.wrap(p,one)
+  a:u8 = call(i,p) {"function":"hr_get"}
+  b:u8 = call(i,q) {"function":"hr_get"}
+  wa:u64 = int.cast(a) {"mode":"wrap"}
+  wb:u64 = int.cast(b) {"mode":"wrap"}
+  top:u64 = int.shl.checked(wa,eight)
+  out:u64 = bit.or(top,wb)
+  ret(out)
+end
+
+fn hr_equal(i:readbuf,l:u64,r:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,l:u64,r:u64,n:u64)
+  jump loop(i,l,r,n)
+block loop(loop_i:readbuf,loop_l:u64,loop_r:u64,loop_n:u64)
+  z:u64 = const() {"value":0}
+  empty:bool = compare.eq(loop_n,z)
+  branch empty yes() same(loop_i,loop_l,loop_r,loop_n)
+block same(si:readbuf,sl:u64,sr:u64,sn:u64)
+  left:u8 = call(si,sl) {"function":"hr_get"}
+  right:u8 = call(si,sr) {"function":"hr_get"}
+  eq:bool = compare.eq(left,right)
+  one:u64 = const() {"value":1}
+  nl:u64 = int.add.wrap(sl,one)
+  nr:u64 = int.add.wrap(sr,one)
+  nn:u64 = int.sub.wrap(sn,one)
+  branch eq loop(si,nl,nr,nn) no()
+block yes()
+  y:bool = const() {"value":true}
+  ret(y)
+block no()
+  v:bool = const() {"value":false}
+  ret(v)
+end

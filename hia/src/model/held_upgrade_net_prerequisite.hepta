@@ -1,0 +1,361 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_held_upgrade_net_prerequisite
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  il:usize = buffer.len(i)
+  ol:usize = buffer.len(o)
+  n:u64 = int.cast(il) {"mode":"wrap"}
+  base:u64 = const() {"value":216}
+  room:bool = compare.le(base,n)
+  branch room header(i,o,n,ol) bad()
+block header(hi:readbuf,ho:mutbuf,hn:u64,hw:usize)
+  hz:u64 = const() {"value":0}
+  h8:u64 = const() {"value":8}
+  tag:u64 = const() {"value":3544386045238726741}
+  got:u64 = call(hi,hz) {"function":"cost_read64"}
+  rows:u64 = call(hi,h8) {"function":"cost_read64"}
+  n_lo:u64 = const() {"value":20}
+  n_hi:u64 = const() {"value":64}
+  n0:bool = compare.le(n_lo,rows)
+  n1:bool = compare.le(rows,n_hi)
+  counts:bool = bool.and(n0,n1)
+  identified:bool = compare.eq(tag,got)
+  proceed:bool = bool.and(counts,identified)
+  branch proceed shape(hi,ho,hn,hw,rows) bad()
+block shape(si:readbuf,so:mutbuf,sn:u64,sw:usize,sr:u64)
+  base_s:u64 = const() {"value":216}
+  row_s:u64 = const() {"value":298}
+  ext:u64 = int.mul.wrap(sr,row_s)
+  len:u64 = int.add.wrap(base_s,ext)
+  good:bool = compare.eq(len,sn)
+  branch good policy(si,so,sw,sr) bad()
+block policy(pi:readbuf,po:mutbuf,pw:usize,pr:u64)
+  q16:u64 = const() {"value":16}
+  q24:u64 = const() {"value":24}
+  q32:u64 = const() {"value":32}
+  q40:u64 = const() {"value":40}
+  q48:u64 = const() {"value":48}
+  cn:u64 = call(pi,q16) {"function":"cost_read64"}
+  cd:u64 = call(pi,q24) {"function":"cost_read64"}
+  mn:u64 = call(pi,q32) {"function":"cost_read64"}
+  md:u64 = call(pi,q40) {"function":"cost_read64"}
+  cap:u64 = call(pi,q48) {"function":"cost_read64"}
+  zero:u64 = const() {"value":0}
+  max_parts:u64 = const() {"value":1000000000000}
+  caplo:bool = compare.lt(zero,cap)
+  caphi:bool = compare.le(cap,max_parts)
+  capa:bool = bool.and(caplo,caphi)
+  cr:bool = call(cn,cd) {"function":"cost_ratio"}
+  mr:bool = call(mn,md) {"function":"cost_ratio"}
+  cp:bool = compare.lt(zero,cn)
+  ratios:bool = bool.and(cr,mr)
+  limits:bool = bool.and(cp,capa)
+  approved:bool = bool.and(ratios,limits)
+  branch approved capacity(pi,po,pw,pr,cn,cd,mn,md,cap) bad()
+block capacity(ci:readbuf,co:mutbuf,cw:usize,cr_:u64,cn_:u64,cd_:u64,cmn:u64,cmd:u64,cc:u64)
+  required:usize = const() {"value":80}
+  enough:bool = compare.le(required,cw)
+  branch enough model0(ci,co,cr_,cn_,cd_,cmn,cmd,cc) short()
+block model0(zi:readbuf,zo:mutbuf,zr:u64,zn:u64,zd:u64,zmn:u64,zmd:u64,zc:u64)
+  idx0:u64 = const() {"value":0}
+  nv0:i64, ok0:bool = call(zi,zr,idx0,zn,zd,zc) {"function":"model_net"}
+  branch ok0 model1(zi,zo,zr,zn,zd,zmn,zmd,zc,nv0) sample_bad()
+block model1(ai:readbuf,ao:mutbuf,ar:u64,an:u64,ad:u64,amn:u64,amd:u64,ac:u64,a0:i64)
+  idx1:u64 = const() {"value":1}
+  nv1:i64, ok1:bool = call(ai,ar,idx1,an,ad,ac) {"function":"model_net"}
+  branch ok1 model2(ai,ao,ar,an,ad,amn,amd,ac,a0,nv1) sample_bad()
+block model2(bi:readbuf,bo:mutbuf,br:u64,bn:u64,bd:u64,bmn:u64,bmd:u64,bc:u64,b0:i64,b1:i64)
+  idx2:u64 = const() {"value":2}
+  nv2:i64, ok2:bool = call(bi,br,idx2,bn,bd,bc) {"function":"model_net"}
+  branch ok2 model3(bi,bo,br,bn,bd,bmn,bmd,bc,b0,b1,nv2) sample_bad()
+block model3(di:readbuf,do_:mutbuf,dr:u64,dn:u64,dd:u64,dmn:u64,dmd:u64,dc:u64,d0:i64,d1:i64,d2:i64)
+  idx3:u64 = const() {"value":3}
+  nv3:i64, ok3:bool = call(di,dr,idx3,dn,dd,dc) {"function":"model_net"}
+  branch ok3 model4(di,do_,dr,dn,dd,dmn,dmd,dc,d0,d1,d2,nv3) sample_bad()
+block model4(ei:readbuf,eo:mutbuf,er:u64,en:u64,ed:u64,emn:u64,emd:u64,ec:u64,e0:i64,e1:i64,e2:i64,e3:i64)
+  idx4:u64 = const() {"value":4}
+  nv4:i64, ok4:bool = call(ei,er,idx4,en,ed,ec) {"function":"model_net"}
+  branch ok4 publish(eo,er,ed,emn,emd,e0,e1,e2,e3,nv4) sample_bad()
+block publish(oo:mutbuf,orr:u64,odd:u64,omn:u64,omd:u64,o0:i64,o1:i64,o2:i64,o3:i64,o4:i64)
+  first:u64 = const() {"value":0}
+  den_at:u64 = const() {"value":8}
+  current_at:u64 = const() {"value":16}
+  single_at:u64 = const() {"value":32}
+  mean_at:u64 = const() {"value":48}
+  pooled_at:u64 = const() {"value":64}
+  times_rows:u64 = int.mul.checked(omn,orr)
+  threshold:u64 = int.mul.checked(times_rows,odd)
+  _ = call(oo,first,orr) {"function":"pes_store"}
+  _ = call(oo,den_at,odd) {"function":"pes_store"}
+  _ = call(oo,current_at,o0,o1,omd,threshold) {"function":"publish_control"}
+  _ = call(oo,single_at,o0,o2,omd,threshold) {"function":"publish_control"}
+  _ = call(oo,mean_at,o0,o3,omd,threshold) {"function":"publish_control"}
+  _ = call(oo,pooled_at,o0,o4,omd,threshold) {"function":"publish_control"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  frame_bad:u32 = const() {"value":100}
+  ret(frame_bad)
+block short()
+  short_out:u32 = const() {"value":102}
+  ret(short_out)
+block sample_bad()
+  sample_code:u32 = const() {"value":103}
+  ret(sample_code)
+end
+
+fn cost_ratio(n:u64,d:u64) -> (bool) effects(trap) entry(entry)
+block entry(n:u64,d:u64)
+  limit:u64 = const() {"value":16}
+  one:u64 = const() {"value":1}
+  lo:bool = compare.le(one,d)
+  nx:bool = compare.le(n,limit)
+  dx:bool = compare.le(d,limit)
+  upper:bool = bool.and(nx,dx)
+  domain:bool = bool.and(lo,upper)
+  branch domain canonical(n,d) reject()
+block canonical(cn:u64,cd:u64)
+  one_c:u64 = const() {"value":1}
+  divisor:u64 = call(cn,cd) {"function":"pes_gcd"}
+  reduced:bool = compare.eq(divisor,one_c)
+  ret(reduced)
+block reject()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn model_net(i:readbuf,rows:u64,model:u64,conv:u64,divisor:u64,cap:u64) -> (i64,bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,rows:u64,model:u64,conv:u64,divisor:u64,cap:u64)
+  h0:u64 = const() {"value":56}
+  fixed_width:u64 = const() {"value":32}
+  record_width:u64 = const() {"value":58}
+  base:u64 = const() {"value":216}
+  zero:u64 = const() {"value":0}
+  extent:u64 = int.mul.wrap(model,fixed_width)
+  start:u64 = int.add.wrap(h0,extent)
+  delta:u64 = int.mul.wrap(model,record_width)
+  overhead:u64, okay:bool = call(i,start) {"function":"cost_buckets"}
+  branch okay scan(i,rows,delta,conv,divisor,cap,base,zero,overhead) reject()
+block scan(si:readbuf,sn:u64,sd:u64,sc:u64,sv:u64,sx:u64,sa:u64,su:u64,st:u64)
+  rwidth:u64 = const() {"value":298}
+  label_size:u64 = const() {"value":8}
+  report_size:u64 = const() {"value":26}
+  label:u64 = call(si,sa) {"function":"cost_read64"}
+  lab_max:u64 = const() {"value":2}
+  label_ok:bool = compare.le(label,lab_max)
+  next:u64 = int.add.wrap(sa,rwidth)
+  start_scan:u64 = int.add.wrap(sa,label_size)
+  record:u64 = int.add.wrap(start_scan,sd)
+  costs_at:u64 = int.add.wrap(record,report_size)
+  at:usize = int.cast(record) {"mode":"wrap"}
+  rec_ok:bool = call(si,at) {"function":"record_valid"}
+  billed:u64, complete:bool = call(si,costs_at) {"function":"cost_buckets"}
+  under:bool = compare.le(billed,sx)
+  check0:bool = bool.and(label_ok,rec_ok)
+  check1:bool = bool.and(under,complete)
+  valid:bool = bool.and(check0,check1)
+  branch valid utility(si,sn,sd,sc,sv,sx,next,su,st,record,label,billed) reject()
+block utility(ui:readbuf,un:u64,ud:u64,uc:u64,uv:u64,ux:u64,ua:u64,uu:u64,ut:u64,ur:u64,ul:u64,ub:u64)
+  one:u64 = const() {"value":1}
+  zero_u:u64 = const() {"value":0}
+  class_offset:u64 = const() {"value":25}
+  where:u64 = int.add.wrap(ur,class_offset)
+  up:usize = int.cast(where) {"mode":"wrap"}
+  p:u8 = buffer.load(ui,up)
+  prediction:u64 = int.cast(p) {"mode":"wrap"}
+  correct:bool = compare.eq(prediction,ul)
+  gain:u64 = select(correct,one,zero_u)
+  hits:u64 = int.add.checked(uu,gain)
+  total:u64 = int.add.checked(ut,ub)
+  left:u64 = int.sub.wrap(un,one)
+  last:bool = compare.eq(un,one)
+  branch last conclude(uc,uv,hits,total) scan(ui,left,ud,uc,uv,ux,ua,hits,total)
+block conclude(cc:u64,cv:u64,ch:u64,ct:u64)
+  gross:u64 = int.mul.checked(ch,cv)
+  costs:u64 = int.mul.checked(ct,cc)
+  a:i64 = int.cast(gross) {"mode":"wrap"}
+  b:i64 = int.cast(costs) {"mode":"wrap"}
+  net:i64 = int.sub.checked(a,b)
+  arrived:bool = const() {"value":true}
+  ret(net,arrived)
+block reject()
+  z:i64 = const() {"value":0}
+  no:bool = const() {"value":false}
+  ret(z,no)
+end
+
+fn cost_buckets(i:readbuf,at:u64) -> (u64,bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:u64)
+  limit:u64 = const() {"value":1000000000000}
+  p8:u64 = const() {"value":8}
+  p16:u64 = const() {"value":16}
+  p24:u64 = const() {"value":24}
+  p1:u64 = int.add.wrap(at,p8)
+  p2:u64 = int.add.wrap(at,p16)
+  p3:u64 = int.add.wrap(at,p24)
+  a:u64 = call(i,at) {"function":"cost_read64"}
+  b:u64 = call(i,p1) {"function":"cost_read64"}
+  c:u64 = call(i,p2) {"function":"cost_read64"}
+  d:u64 = call(i,p3) {"function":"cost_read64"}
+  ca:bool = compare.le(a,limit)
+  cb:bool = compare.le(b,limit)
+  cc:bool = compare.le(c,limit)
+  cd:bool = compare.le(d,limit)
+  ab:bool = bool.and(ca,cb)
+  cg:bool = bool.and(cc,cd)
+  all:bool = bool.and(ab,cg)
+  branch all add(a,b,c,d) reject()
+block add(aa:u64,ab_:u64,ac:u64,ad:u64)
+  s0:u64 = int.add.checked(aa,ab_)
+  s1:u64 = int.add.checked(ac,ad)
+  total:u64 = int.add.checked(s0,s1)
+  yes:bool = const() {"value":true}
+  ret(total,yes)
+block reject()
+  z:u64 = const() {"value":0}
+  no:bool = const() {"value":false}
+  ret(z,no)
+end
+
+fn publish_control(o:mutbuf,p:u64,a:i64,b:i64,m:u64,t:u64) -> () effects(write,trap) entry(entry)
+block entry(o:mutbuf,p:u64,a:i64,b:i64,m:u64,t:u64)
+  delta:i64 = int.sub.checked(a,b)
+  m_signed:i64 = int.cast(m) {"mode":"wrap"}
+  t_signed:i64 = int.cast(t) {"mode":"wrap"}
+  scaled:i64 = int.mul.checked(delta,m_signed)
+  greater:bool = compare.lt(t_signed,scaled)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  eight:u64 = const() {"value":8}
+  bit_value:u64 = select(greater,one,zero)
+  bits:u64 = int.cast(delta) {"mode":"wrap"}
+  second:u64 = int.add.wrap(p,eight)
+  _ = call(o,p,bits) {"function":"pes_store"}
+  _ = call(o,second,bit_value) {"function":"pes_store"}
+  ret()
+end
+fn pes_gcd(a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  jump loop(a,b)
+block loop(x:u64,y:u64)
+  z:u64 = const() {"value":0}
+  done:bool = compare.eq(y,z)
+  branch done answer(x) step(x,y)
+block step(sx:u64,sy:u64)
+  rem:u64 = int.rem.checked(sx,sy)
+  jump loop(sy,rem)
+block answer(g:u64)
+  ret(g)
+end
+fn pes_store(o:mutbuf,at:u64,v:u64) -> () effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:u64,v:u64)
+  size:u64 = const() {"value":8}
+  end:u64 = int.add.wrap(at,size)
+  jump loop(o,at,end,v)
+block loop(lo:mutbuf,la:u64,le:u64,lv:u64)
+  done:bool = compare.eq(la,le)
+  branch done finish() byte(lo,la,le,lv)
+block byte(bo:mutbuf,ba:u64,be:u64,bv:u64)
+  place:usize = int.cast(ba) {"mode":"wrap"}
+  low:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,place,low)
+  one:u64 = const() {"value":1}
+  at_next:u64 = int.add.wrap(ba,one)
+  eight:u64 = const() {"value":8}
+  high:u64 = int.shr.checked(bv,eight)
+  jump loop(bo,at_next,be,high)
+block finish()
+  ret()
+end
+fn record_valid(i:readbuf,s:usize) -> (bool) effects(read,trap) entry(check)
+block check(i:readbuf,s:usize)
+  eight:usize = const() {"value":8}
+  sixteen:usize = const() {"value":16}
+  rp:usize = const() {"value":24}
+  pp:usize = const() {"value":25}
+  s1:usize = int.add.wrap(s,eight)
+  s2:usize = int.add.wrap(s,sixteen)
+  sr:usize = int.add.wrap(s,rp)
+  sp:usize = int.add.wrap(s,pp)
+  v0:i64 = call(i,s) {"function":"read_logit"}
+  v1:i64 = call(i,s1) {"function":"read_logit"}
+  v2:i64 = call(i,s2) {"function":"read_logit"}
+  route:u8 = buffer.load(i,sr)
+  expected:u8 = buffer.load(i,sp)
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  two:u8 = const() {"value":2}
+  lo:i64 = const() {"value":-134737904}
+  hi:i64 = const() {"value":134737904}
+  l0:bool = compare.le(lo,v0)
+  l1:bool = compare.le(lo,v1)
+  l2:bool = compare.le(lo,v2)
+  h0:bool = compare.le(v0,hi)
+  h1:bool = compare.le(v1,hi)
+  h2:bool = compare.le(v2,hi)
+  ok0:bool = bool.and(l0,h0)
+  ok1:bool = bool.and(l1,h1)
+  ok2:bool = bool.and(l2,h2)
+  router:bool = compare.le(route,two)
+  best1:bool = compare.lt(v0,v1)
+  b01:i64 = select(best1,v1,v0)
+  id01:u8 = select(best1,one,zero)
+  best2:bool = compare.lt(b01,v2)
+  id:u8 = select(best2,two,id01)
+  prediction:bool = compare.eq(id,expected)
+  ok01:bool = bool.and(ok0,ok1)
+  okv:bool = bool.and(ok01,ok2)
+  okrp:bool = bool.and(router,prediction)
+  valid:bool = bool.and(okv,okrp)
+  ret(valid)
+end
+fn read_logit(i:readbuf,s:usize) -> (i64) effects(read,trap) entry(start)
+block start(i:readbuf,s:usize)
+  z:usize = const() {"value":0}
+  low:u64 = const() {"value":0}
+  jump collect(i,s,z,low)
+block collect(ci:readbuf,cs:usize,ck:usize,cv:u64)
+  max:usize = const() {"value":8}
+  more:bool = compare.lt(ck,max)
+  branch more fold(ci,cs,ck,cv) done(cv)
+block fold(fi:readbuf,fs:usize,fk:usize,fv:u64)
+  one:usize = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  at:usize = int.add.wrap(fs,fk)
+  byte:u8 = buffer.load(fi,at)
+  bits:u64 = int.cast(byte) {"mode":"wrap"}
+  is:u64 = int.cast(fk) {"mode":"wrap"}
+  shift:u64 = int.mul.wrap(is,eight)
+  n:u64 = int.shl.checked(bits,shift)
+  value:u64 = bit.or(fv,n)
+  next:usize = int.add.wrap(fk,one)
+  jump collect(fi,fs,next,value)
+block done(d:u64)
+  decoded:i64 = int.cast(d) {"mode":"wrap"}
+  ret(decoded)
+end
+fn cost_read64(i:readbuf,s:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,s:u64)
+  width:u64 = const() {"value":8}
+  result:u64 = call(i,s,width) {"function":"cost_read_le"}
+  ret(result)
+end
+fn cost_read_le(i:readbuf,s:u64,n:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,s:u64,n:u64)
+  z:u64 = const() {"value":0}
+  jump read_byte(i,s,n,z,z)
+block read_byte(ri:readbuf,rs:u64,rn:u64,rk:u64,rv:u64)
+  shift_len:u64 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  pos:u64 = int.add.wrap(rs,rk)
+  at:usize = int.cast(pos) {"mode":"wrap"}
+  v:u8 = buffer.load(ri,at)
+  bits:u64 = int.cast(v) {"mode":"wrap"}
+  shift:u64 = int.mul.wrap(rk,shift_len)
+  term:u64 = int.shl.checked(bits,shift)
+  value:u64 = bit.or(rv,term)
+  next:u64 = int.add.wrap(rk,one)
+  stop:bool = compare.eq(next,rn)
+  branch stop finish(value) read_byte(ri,rs,rn,next,value)
+block finish(f:u64)
+  ret(f)
+end

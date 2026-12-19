@@ -1,0 +1,182 @@
+{
+  "artifacts": 16,
+  "build_identity": {
+    "bytes": 26586,
+    "sha256": "38ef8382a4f97f2a19b91f8e5d117e14ccbd464e309dbe3de28271d57632b20c"
+  },
+  "candidate_test_additions": 45,
+  "current_source_uncommitted": true,
+  "draft_source_identities": {
+    "hia/platform/worker_ingress_consumer_v6/README.md": {
+      "bytes": 4207,
+      "sha256": "5670934cc1741b571e497a2c7d27b756318cc48ecbae71035a3d4927cdcff673"
+    },
+    "hia/platform/worker_ingress_consumer_v6/build.rs": {
+      "bytes": 26586,
+      "sha256": "38ef8382a4f97f2a19b91f8e5d117e14ccbd464e309dbe3de28271d57632b20c"
+    },
+    "hia/platform/worker_ingress_consumer_v6/contract.py": {
+      "bytes": 13615,
+      "sha256": "a2ec2e1fbebf992c3b9b1858179d72d523d636ae7e86ab3d54aa87f30432cd29"
+    },
+    "hia/platform/worker_ingress_consumer_v6/native.py": {
+      "bytes": 16581,
+      "sha256": "3d221fbb74299e190bf6b624a135d8ca7357326514e28af3d3c60b437b22b65e"
+    },
+    "hia/platform/worker_ingress_consumer_v6/package.py": {
+      "bytes": 20677,
+      "sha256": "92fa476630433887aaf099883cb124306849bdedf292cf19b1e3abefe92aa234"
+    },
+    "hia/platform/worker_ingress_consumer_v6/qualify.py": {
+      "bytes": 11745,
+      "sha256": "c80af579c1ab3d544c2b8362b8cfdc91b18f10c5648a1b50c4f4ed7a75085f7d"
+    },
+    "hia/platform/worker_ingress_consumer_v6/transform.py": {
+      "bytes": 7705,
+      "sha256": "129535ca7917ec6467cfe7bc9fc412193180961913662eaad64683305beab1bc"
+    },
+    "hia/platform/worker_ingress_consumer_v6/worker.py": {
+      "bytes": 14177,
+      "sha256": "25a7a7eaf5a357ff8e2c118e2f73cdd05871a033492420f7ce542b8c6e5e3ce7"
+    },
+    "hia/platform/worker_journal_log_append_static_v2/README.md": {
+      "bytes": 2232,
+      "sha256": "80e583a9c3bf86f27e10b6a89beca33daee36e0ea1c618f47c4da4f5b0663b96"
+    },
+    "hia/platform/worker_journal_log_append_static_v2/__init__.py": {
+      "bytes": 74,
+      "sha256": "555558190c31209df2645c822592a29464a61570308510836cd6bb2484e6b375"
+    },
+    "hia/platform/worker_journal_log_append_static_v2/build.py": {
+      "bytes": 14471,
+      "sha256": "2f46f7aafed1e7783d3158c8153d4a220eca2286d8cb9f0857725eddab1c8837"
+    },
+    "hia/platform/worker_journal_log_append_static_v2/owner_sections.ld": {
+      "bytes": 173,
+      "sha256": "cd69d2f7113b6026c59ca741e909e981568b3abc619199484073f15cd6b967bc"
+    },
+    "hia/platform/worker_journal_log_append_static_v2/qualify.py": {
+      "bytes": 10075,
+      "sha256": "5db928730ba94dfd5717973bc8153c0b351ecf4a305ba36bf4e7e5a90c8759f4"
+    },
+    "hia/platform/worker_journal_log_append_v2/README.md": {
+      "bytes": 2314,
+      "sha256": "72a53f9f84d2f38b5168c7fa24c7858f97865a516e38eff4e926f55577a16921"
+    },
+    "hia/platform/worker_journal_log_append_v2/__init__.py": {
+      "bytes": 82,
+      "sha256": "afd85278f93936dc3e08773fdf5f5319552c4b4e631c0cd5f2f9fbb5c9bf0e60"
+    },
+    "hia/platform/worker_journal_log_append_v2/adapter_linux_x64.S": {
+      "bytes": 8586,
+      "sha256": "1958ebc0bedf73ccae5329c512fd3c2b8437b292257fa276d4e97923d1ce9973"
+    },
+    "hia/platform/worker_journal_log_append_v2/authoring/__init__.py": {
+      "bytes": 73,
+      "sha256": "c883b4ea9f0747507ae0b4399677ee7f9c34b27c7468c692af5490bd7081af67"
+    },
+    "hia/platform/worker_journal_log_append_v2/authoring/generate_emitter.py": {
+      "bytes": 4007,
+      "sha256": "f885ac9962f6c13ba47c62ed2b4fa76a3a97851cbd084564d65afff1da7c7c4d"
+    },
+    "hia/platform/worker_journal_log_append_v2/build.py": {
+      "bytes": 12797,
+      "sha256": "bc566f15a241c75fcde1a29d42b20b3d1c7efcba6987f328653dcf6d8f7dab01"
+    },
+    "hia/platform/worker_journal_log_append_v2/compose_adapter.py": {
+      "bytes": 2625,
+      "sha256": "a2f3072819884a0ada331a52dd57e15fa7fa1e86017fddf40c6919f5874a4b28"
+    },
+    "hia/platform/worker_journal_log_append_v2/contract.py": {
+      "bytes": 600,
+      "sha256": "2da449a1cec6f1bbc1f0d401186d22e4670270d40b6cc8cddb8eece8147c98bb"
+    },
+    "hia/platform/worker_journal_log_append_v2/emitter.hepta": {
+      "bytes": 94006,
+      "sha256": "4bde3730ed558d9cf958da04fa82629539d98d994ea6317f51b5ba63edf77a57"
+    },
+    "hia/platform/worker_journal_log_append_v2/frozen_v1.json": {
+      "bytes": 19211,
+      "sha256": "59994e3e84e91b5bcf5ecf4eb78eba02539a5e433d1c7eee60434906bbee7ff9"
+    },
+    "hia/platform/worker_journal_log_append_v2/observer.c": {
+      "bytes": 4104,
+      "sha256": "e8dcd0e31c1a70c26a1a8c753e11e963b4eab9f286fa73ece9afb9fdbd2dd2b1"
+    },
+    "hia/platform/worker_journal_log_append_v2/ownership_consumer.c": {
+      "bytes": 8163,
+      "sha256": "a4558168364c25adaece2033ba4db759ba1c9e2fe3979888db36c420c3444fe1"
+    },
+    "hia/platform/worker_journal_log_append_v2/qualify.py": {
+      "bytes": 14056,
+      "sha256": "77b364e506701a5448003e29c33226efc81e514304df9d87d3b3f51961bdd819"
+    },
+    "hia/platform/worker_journal_log_append_v2/rust_boundary.rs": {
+      "bytes": 9349,
+      "sha256": "4c94279bdc36cc754095674a73241184ea96e356a4847dc1b2b29214770b1989"
+    },
+    "hia/platform/worker_journal_log_append_v2/worker_adapter.rs": {
+      "bytes": 28693,
+      "sha256": "7c572be8424895b37cb5b240ce809273c42df225a1549d5ee38280fca3f40228"
+    },
+    "hia/platform/worker_journal_log_append_v2/worker_journal_log_append_v2.h": {
+      "bytes": 2555,
+      "sha256": "df58c7ba47ee377ca938f0356d99c5d3e09eca9ab2f155061357e08fc66fd3fa"
+    },
+    "hia/tests/test_worker_ingress_consumer_v6.py": {
+      "bytes": 19242,
+      "sha256": "5a96af8dc4c470ea0c74ffa2f7c7c759a2fbbc2671fb671ddd472a269adae8ea"
+    },
+    "hia/tests/test_worker_journal_log_append_static_v2.py": {
+      "bytes": 1373,
+      "sha256": "f2e72ef921b7adc9e340d6b12623b863b2eff689509c2fd6974239dcdee4e3fc"
+    },
+    "hia/tests/test_worker_journal_log_append_v2.py": {
+      "bytes": 989,
+      "sha256": "8bcd657baa946a4b40ce48f974472218802a6062f453a8195ad1ad40c61f327d"
+    }
+  },
+  "draft_source_paths": [
+    "hia/platform/worker_ingress_consumer_v6/README.md",
+    "hia/platform/worker_ingress_consumer_v6/build.rs",
+    "hia/platform/worker_ingress_consumer_v6/contract.py",
+    "hia/platform/worker_ingress_consumer_v6/native.py",
+    "hia/platform/worker_ingress_consumer_v6/package.py",
+    "hia/platform/worker_ingress_consumer_v6/qualify.py",
+    "hia/platform/worker_ingress_consumer_v6/transform.py",
+    "hia/platform/worker_ingress_consumer_v6/worker.py",
+    "hia/platform/worker_journal_log_append_static_v2/README.md",
+    "hia/platform/worker_journal_log_append_static_v2/__init__.py",
+    "hia/platform/worker_journal_log_append_static_v2/build.py",
+    "hia/platform/worker_journal_log_append_static_v2/owner_sections.ld",
+    "hia/platform/worker_journal_log_append_static_v2/qualify.py",
+    "hia/platform/worker_journal_log_append_v2/README.md",
+    "hia/platform/worker_journal_log_append_v2/__init__.py",
+    "hia/platform/worker_journal_log_append_v2/adapter_linux_x64.S",
+    "hia/platform/worker_journal_log_append_v2/authoring/__init__.py",
+    "hia/platform/worker_journal_log_append_v2/authoring/generate_emitter.py",
+    "hia/platform/worker_journal_log_append_v2/build.py",
+    "hia/platform/worker_journal_log_append_v2/compose_adapter.py",
+    "hia/platform/worker_journal_log_append_v2/contract.py",
+    "hia/platform/worker_journal_log_append_v2/emitter.hepta",
+    "hia/platform/worker_journal_log_append_v2/frozen_v1.json",
+    "hia/platform/worker_journal_log_append_v2/observer.c",
+    "hia/platform/worker_journal_log_append_v2/ownership_consumer.c",
+    "hia/platform/worker_journal_log_append_v2/qualify.py",
+    "hia/platform/worker_journal_log_append_v2/rust_boundary.rs",
+    "hia/platform/worker_journal_log_append_v2/worker_adapter.rs",
+    "hia/platform/worker_journal_log_append_v2/worker_journal_log_append_v2.h",
+    "hia/tests/test_worker_ingress_consumer_v6.py",
+    "hia/tests/test_worker_journal_log_append_static_v2.py",
+    "hia/tests/test_worker_journal_log_append_v2.py"
+  ],
+  "effective_sources": 19,
+  "inventory_and_full_runtime_pending": true,
+  "native_capsule_unchanged": true,
+  "ordinary_worker_runtime_accepted": false,
+  "original_files": 7,
+  "parent": "d9cff48de6245f95ccaa989b6d8b74ee2b2b3921",
+  "source": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+  "source_controls": 13,
+  "status": "PASS"
+}

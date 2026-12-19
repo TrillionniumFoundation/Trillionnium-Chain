@@ -1,0 +1,13 @@
+{
+  "original_path": "evidence/generation-checkpoint-v45-20261218/direct-scoped-04/execute.stdout",
+  "encoded_path": "evidence/generation-checkpoint-v45-20261218/direct-scoped-04/execute.stdout.base64.json",
+  "bytes": 4938,
+  "sha256": "5458b41186ab67944744ae9aa0715df348d9ec0b4a2330d761a8fdd7c0103260",
+  "decoded_byte_equality": true,
+  "raw_observation_normalized": false,
+  "first_failed_gate": {
+    "bytes": 103,
+    "sha256": "ad1b3020848776308f79085ac04389b2fa6f1c2757d88395ce02174a5e42f1f9"
+  },
+  "first_failed_gate_stdout": "evidence/generation-checkpoint-v45-20261218/direct-scoped-04/execute.stdout:38: new blank line at EOF.\n"
+}

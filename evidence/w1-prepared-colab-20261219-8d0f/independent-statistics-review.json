@@ -1,0 +1,508 @@
+{
+  "all_material_headers_reconstructed": true,
+  "cohort_lifecycle_costs": [
+    {
+      "cohort": 1,
+      "lifecycle": {
+        "generic": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 3695757.0,
+            "calls": 8,
+            "generation_sum_ns": 29485073,
+            "proof_drop_sum_ns": 80983,
+            "setup_ns": 0,
+            "teardown_ns": 0,
+            "total_ns": 29566056
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 3697253.375,
+            "calls": 8,
+            "generation_sum_ns": 29540509,
+            "proof_drop_sum_ns": 37518,
+            "setup_ns": 0,
+            "teardown_ns": 0,
+            "total_ns": 29578027
+          }
+        },
+        "legal_full_limb": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 1494086.75,
+            "calls": 8,
+            "generation_sum_ns": 11183571,
+            "proof_drop_sum_ns": 127572,
+            "setup_ns": 640652,
+            "teardown_ns": 899,
+            "total_ns": 11952694
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 1498416.5,
+            "calls": 8,
+            "generation_sum_ns": 11192736,
+            "proof_drop_sum_ns": 124031,
+            "setup_ns": 670012,
+            "teardown_ns": 553,
+            "total_ns": 11987332
+          }
+        },
+        "prepared": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 1613305.5,
+            "calls": 8,
+            "generation_sum_ns": 12234521,
+            "proof_drop_sum_ns": 110331,
+            "setup_ns": 542657,
+            "teardown_ns": 18935,
+            "total_ns": 12906444
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 1618206.5,
+            "calls": 8,
+            "generation_sum_ns": 12280194,
+            "proof_drop_sum_ns": 107299,
+            "setup_ns": 540111,
+            "teardown_ns": 18048,
+            "total_ns": 12945652
+          }
+        }
+      },
+      "shared_material_and_task_id": {
+        "material_generation": {
+          "thread_cpu_ns": 7150507,
+          "wall_ns": 7291551
+        },
+        "task_id": {
+          "thread_cpu_ns": 191522,
+          "wall_ns": 191036
+        }
+      },
+      "shared_material_teardown": {
+        "thread_cpu_ns": 558,
+        "wall_ns": 189
+      },
+      "task": "f2cf22f1e11350725ade3d162581654c4ddf90643a7a55674b9bfebb0f7035dd"
+    },
+    {
+      "cohort": 2,
+      "lifecycle": {
+        "generic": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 3730961.5,
+            "calls": 8,
+            "generation_sum_ns": 29822733,
+            "proof_drop_sum_ns": 24959,
+            "setup_ns": 0,
+            "teardown_ns": 0,
+            "total_ns": 29847692
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 3734378.875,
+            "calls": 8,
+            "generation_sum_ns": 29853742,
+            "proof_drop_sum_ns": 21289,
+            "setup_ns": 0,
+            "teardown_ns": 0,
+            "total_ns": 29875031
+          }
+        },
+        "legal_full_limb": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 1505967.375,
+            "calls": 8,
+            "generation_sum_ns": 11315553,
+            "proof_drop_sum_ns": 150833,
+            "setup_ns": 570013,
+            "teardown_ns": 11340,
+            "total_ns": 12047739
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 1504108.125,
+            "calls": 8,
+            "generation_sum_ns": 11306061,
+            "proof_drop_sum_ns": 147283,
+            "setup_ns": 569307,
+            "teardown_ns": 10214,
+            "total_ns": 12032865
+          }
+        },
+        "prepared": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 1665031.0,
+            "calls": 8,
+            "generation_sum_ns": 12676124,
+            "proof_drop_sum_ns": 109229,
+            "setup_ns": 532058,
+            "teardown_ns": 2837,
+            "total_ns": 13320248
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 1670793.875,
+            "calls": 8,
+            "generation_sum_ns": 12726134,
+            "proof_drop_sum_ns": 106205,
+            "setup_ns": 531645,
+            "teardown_ns": 2367,
+            "total_ns": 13366351
+          }
+        }
+      },
+      "shared_material_and_task_id": {
+        "material_generation": {
+          "thread_cpu_ns": 6313619,
+          "wall_ns": 6312517
+        },
+        "task_id": {
+          "thread_cpu_ns": 193226,
+          "wall_ns": 192669
+        }
+      },
+      "shared_material_teardown": {
+        "thread_cpu_ns": 695,
+        "wall_ns": 327
+      },
+      "task": "7e5fe6f9ea73dcc54fcf88c477cd726838cd87543f5cf139895382c813dbc1b7"
+    },
+    {
+      "cohort": 3,
+      "lifecycle": {
+        "generic": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 3639289.875,
+            "calls": 8,
+            "generation_sum_ns": 29031911,
+            "proof_drop_sum_ns": 82408,
+            "setup_ns": 0,
+            "teardown_ns": 0,
+            "total_ns": 29114319
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 3643127.125,
+            "calls": 8,
+            "generation_sum_ns": 29065598,
+            "proof_drop_sum_ns": 79419,
+            "setup_ns": 0,
+            "teardown_ns": 0,
+            "total_ns": 29145017
+          }
+        },
+        "legal_full_limb": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 1439678.125,
+            "calls": 8,
+            "generation_sum_ns": 10897974,
+            "proof_drop_sum_ns": 80742,
+            "setup_ns": 531940,
+            "teardown_ns": 6769,
+            "total_ns": 11517425
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 1438154.125,
+            "calls": 8,
+            "generation_sum_ns": 10891296,
+            "proof_drop_sum_ns": 76864,
+            "setup_ns": 531020,
+            "teardown_ns": 6053,
+            "total_ns": 11505233
+          }
+        },
+        "prepared": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 1484090.875,
+            "calls": 8,
+            "generation_sum_ns": 11265167,
+            "proof_drop_sum_ns": 42289,
+            "setup_ns": 541896,
+            "teardown_ns": 23375,
+            "total_ns": 11872727
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 1482879.375,
+            "calls": 8,
+            "generation_sum_ns": 11259680,
+            "proof_drop_sum_ns": 39536,
+            "setup_ns": 541393,
+            "teardown_ns": 22426,
+            "total_ns": 11863035
+          }
+        }
+      },
+      "shared_material_and_task_id": {
+        "material_generation": {
+          "thread_cpu_ns": 6381963,
+          "wall_ns": 6375575
+        },
+        "task_id": {
+          "thread_cpu_ns": 186541,
+          "wall_ns": 186046
+        }
+      },
+      "shared_material_teardown": {
+        "thread_cpu_ns": 674,
+        "wall_ns": 303
+      },
+      "task": "916ce8e5955ef8817683b03501964fa95003bfb8821cbfdd0b6fae10dde45a8d"
+    },
+    {
+      "cohort": 4,
+      "lifecycle": {
+        "generic": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 3576558.125,
+            "calls": 8,
+            "generation_sum_ns": 28539819,
+            "proof_drop_sum_ns": 72646,
+            "setup_ns": 0,
+            "teardown_ns": 0,
+            "total_ns": 28612465
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 3577777.125,
+            "calls": 8,
+            "generation_sum_ns": 28552357,
+            "proof_drop_sum_ns": 69860,
+            "setup_ns": 0,
+            "teardown_ns": 0,
+            "total_ns": 28622217
+          }
+        },
+        "legal_full_limb": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 1375514.375,
+            "calls": 8,
+            "generation_sum_ns": 10395972,
+            "proof_drop_sum_ns": 46561,
+            "setup_ns": 539076,
+            "teardown_ns": 22506,
+            "total_ns": 11004115
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 1374404.875,
+            "calls": 8,
+            "generation_sum_ns": 10391544,
+            "proof_drop_sum_ns": 43420,
+            "setup_ns": 538542,
+            "teardown_ns": 21733,
+            "total_ns": 10995239
+          }
+        },
+        "prepared": {
+          "thread_cpu_ns": {
+            "amortized_ns_per_proof": 1469516.125,
+            "calls": 8,
+            "generation_sum_ns": 11154586,
+            "proof_drop_sum_ns": 61013,
+            "setup_ns": 539626,
+            "teardown_ns": 904,
+            "total_ns": 11756129
+          },
+          "wall_ns": {
+            "amortized_ns_per_proof": 1467685.875,
+            "calls": 8,
+            "generation_sum_ns": 11144247,
+            "proof_drop_sum_ns": 57832,
+            "setup_ns": 538976,
+            "teardown_ns": 432,
+            "total_ns": 11741487
+          }
+        }
+      },
+      "shared_material_and_task_id": {
+        "material_generation": {
+          "thread_cpu_ns": 6429866,
+          "wall_ns": 6428898
+        },
+        "task_id": {
+          "thread_cpu_ns": 299035,
+          "wall_ns": 298370
+        }
+      },
+      "shared_material_teardown": {
+        "thread_cpu_ns": 761,
+        "wall_ns": 391
+      },
+      "task": "3f177c97569c30106cac50474695d6cb77586cfb9d01fd1cb5b6982ab5d1e377"
+    }
+  ],
+  "generation_statistics": {
+    "generic": {
+      "thread_cpu_ns": {
+        "max_ns": 4293300.0,
+        "median_ns": 3583717.0,
+        "min_ns": 3477676.0,
+        "n": 32,
+        "sample_p95_ns": 3920258.0
+      },
+      "wall_ns": {
+        "max_ns": 4289977.0,
+        "median_ns": 3582153.5,
+        "min_ns": 3477016.0,
+        "n": 32,
+        "sample_p95_ns": 3960741.0
+      }
+    },
+    "generic_proof_drop": {
+      "thread_cpu_ns": {
+        "max_ns": 51850.0,
+        "median_ns": 530.0,
+        "min_ns": 394.0,
+        "n": 32,
+        "sample_p95_ns": 32259.0
+      },
+      "wall_ns": {
+        "max_ns": 31739.0,
+        "median_ns": 182.5,
+        "min_ns": 97.0,
+        "n": 32,
+        "sample_p95_ns": 25855.0
+      }
+    },
+    "header_challenge": {
+      "thread_cpu_ns": {
+        "max_ns": 3889.0,
+        "median_ns": 3030.5,
+        "min_ns": 2814.0,
+        "n": 32,
+        "sample_p95_ns": 3545.0
+      },
+      "wall_ns": {
+        "max_ns": 3345.0,
+        "median_ns": 2653.5,
+        "min_ns": 2466.0,
+        "n": 32,
+        "sample_p95_ns": 3181.0
+      }
+    },
+    "header_construction": {
+      "thread_cpu_ns": {
+        "max_ns": 6757.0,
+        "median_ns": 1686.0,
+        "min_ns": 1320.0,
+        "n": 32,
+        "sample_p95_ns": 2732.0
+      },
+      "wall_ns": {
+        "max_ns": 4163.0,
+        "median_ns": 1155.5,
+        "min_ns": 885.0,
+        "n": 32,
+        "sample_p95_ns": 1611.0
+      }
+    },
+    "legal_full_limb": {
+      "thread_cpu_ns": {
+        "max_ns": 1875819.0,
+        "median_ns": 1345979.5,
+        "min_ns": 1270409.0,
+        "n": 32,
+        "sample_p95_ns": 1556629.0
+      },
+      "wall_ns": {
+        "max_ns": 1873504.0,
+        "median_ns": 1344964.5,
+        "min_ns": 1269922.0,
+        "n": 32,
+        "sample_p95_ns": 1554218.0
+      }
+    },
+    "legal_full_limb_proof_drop": {
+      "thread_cpu_ns": {
+        "max_ns": 44428.0,
+        "median_ns": 974.0,
+        "min_ns": 395.0,
+        "n": 32,
+        "sample_p95_ns": 37988.0
+      },
+      "wall_ns": {
+        "max_ns": 43930.0,
+        "median_ns": 561.0,
+        "min_ns": 97.0,
+        "n": 32,
+        "sample_p95_ns": 37475.0
+      }
+    },
+    "prepared": {
+      "thread_cpu_ns": {
+        "max_ns": 1933156.0,
+        "median_ns": 1443265.0,
+        "min_ns": 1338341.0,
+        "n": 32,
+        "sample_p95_ns": 1863005.0
+      },
+      "wall_ns": {
+        "max_ns": 1931511.0,
+        "median_ns": 1442396.0,
+        "min_ns": 1337869.0,
+        "n": 32,
+        "sample_p95_ns": 1889853.0
+      }
+    },
+    "prepared_proof_drop": {
+      "thread_cpu_ns": {
+        "max_ns": 46612.0,
+        "median_ns": 561.0,
+        "min_ns": 370.0,
+        "n": 32,
+        "sample_p95_ns": 44783.0
+      },
+      "wall_ns": {
+        "max_ns": 46085.0,
+        "median_ns": 231.5,
+        "min_ns": 80.0,
+        "n": 32,
+        "sample_p95_ns": 44374.0
+      }
+    },
+    "production_full_verify": {
+      "thread_cpu_ns": {
+        "max_ns": 1889687.0,
+        "median_ns": 1737550.5,
+        "min_ns": 1665702.0,
+        "n": 32,
+        "sample_p95_ns": 1865541.0
+      },
+      "wall_ns": {
+        "max_ns": 1911745.0,
+        "median_ns": 1736495.0,
+        "min_ns": 1665125.0,
+        "n": 32,
+        "sample_p95_ns": 1876690.0
+      }
+    },
+    "verified_result_drop": {
+      "thread_cpu_ns": {
+        "max_ns": 17910.0,
+        "median_ns": 859.5,
+        "min_ns": 560.0,
+        "n": 32,
+        "sample_p95_ns": 14874.0
+      },
+      "wall_ns": {
+        "max_ns": 17385.0,
+        "median_ns": 302.0,
+        "min_ns": 133.0,
+        "n": 32,
+        "sample_p95_ns": 14260.0
+      }
+    }
+  },
+  "hardness_accepted": false,
+  "limitations": [
+    "Four measured A/B cohorts; 32 calls are not assumed independent",
+    "Exact byte equality and native verification are source-bound observations, not rerun by this reviewer",
+    "Calling-thread CPU is not whole-process CPU",
+    "Legal FullLimb includes its own ticket computation",
+    "Shared inputs, verification/result drop and audit overhead are outside the reported producer lifecycle cost",
+    "Eight-call amortization is not free preparation or unlimited reuse",
+    "No nonce search, all-algorithm minimum, network service rate, quantum or production qualification"
+  ],
+  "measured_calls": 32,
+  "measured_cohorts": 4,
+  "native_generated_proofs_including_warmup": 120,
+  "native_verified_sets_including_warmup": 40,
+  "pass": true,
+  "production_qualified": false,
+  "samples_bytes": 416458,
+  "samples_sha256": "fecfd93acabd87b21f8e28ab8849a363d3fd3449775e976a1b1fa6af527983c4",
+  "schema": "trnm-independent-w1-prepared-review-v1",
+  "source_commit": "358568c4b1c409bb6aea861235f0a465dca8cc5d",
+  "warmup_cohorts_excluded": 1
+}

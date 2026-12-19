@@ -1,0 +1,1043 @@
+{
+  "actual_diagnostic_allocation_released": true,
+  "actual_native_error_bytes_unchanged": true,
+  "actual_original_serde_pairs": 3133,
+  "allocator_failure_equivalent": false,
+  "backtrace_source_positions_equal": false,
+  "cleanup_failure_equivalent": false,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "label": "preflight",
+      "seconds": 0.0707381809997969,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 171,
+        "sha256": "57b64bea49b102d0add48b95a59a685e6982b60b12213cd8f08e48cada3c8f96"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_journal_ingress_snapshot_v2"
+      ],
+      "exit_code": 0,
+      "label": "fresh-native-qualification",
+      "seconds": 51.64742602899969,
+      "stderr": {
+        "bytes": 636,
+        "sha256": "fb6db0aa3105d68e9cd16d8a8f8a49fa3d060022bc0452340dc933e4ba726755"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "rustc-version",
+      "seconds": 0.019060924999848794,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "-Dwarnings",
+        "--check-cfg=cfg(worker_task_state_hia)",
+        "--check-cfg=cfg(test)",
+        "-L",
+        "dependency=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps",
+        "--extern",
+        "anyhow=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libanyhow-ccb9393a3e3665fe.rlib",
+        "--extern",
+        "serde=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libserde-db32861da94ebb3d.rlib",
+        "--extern",
+        "serde_json=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libserde_json-467078e690314fee.rlib",
+        "--extern",
+        "rustix=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/librustix-e4e126f953b625d5.rlib",
+        "--extern",
+        "sha2=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libsha2-ddfc8f5477a1e390.rlib",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/consumer.rs",
+        "-Copt-level=1",
+        "-Cdebuginfo=0",
+        "-C",
+        "link-arg=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/native/owner.so",
+        "-C",
+        "link-arg=-Wl,-z,relro,-z,now,-z,noexecstack",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/consumer-tests"
+      ],
+      "exit_code": 0,
+      "label": "rust-consumer-build",
+      "seconds": 2.4027415740001743,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/consumer-tests",
+        "--list",
+        "--format=terse"
+      ],
+      "exit_code": 0,
+      "label": "rust-consumer-list",
+      "seconds": 0.002375146999838762,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 355,
+        "sha256": "4db6dde008bd07ecb481f950f20fa5d3f4bb1ea9c2c79c4a85fd95ceabec1b20"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/consumer-tests",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "label": "rust-consumer-execute",
+      "seconds": 2.5059521299999687,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 498,
+        "sha256": "c5195ad21aa412e396ceef61b6b9153a1d0a1fe802eb4d148e8606c830fbb6fa"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/clippy-driver",
+        "--edition=2021",
+        "--test",
+        "-Dwarnings",
+        "--check-cfg=cfg(worker_task_state_hia)",
+        "--check-cfg=cfg(test)",
+        "-L",
+        "dependency=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps",
+        "--extern",
+        "anyhow=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libanyhow-ccb9393a3e3665fe.rlib",
+        "--extern",
+        "serde=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libserde-db32861da94ebb3d.rlib",
+        "--extern",
+        "serde_json=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libserde_json-467078e690314fee.rlib",
+        "--extern",
+        "rustix=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/librustix-e4e126f953b625d5.rlib",
+        "--extern",
+        "sha2=/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification/original/project/target/release/deps/libsha2-ddfc8f5477a1e390.rlib",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/consumer.rs",
+        "--emit=metadata",
+        "-Dclippy::all",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/consumer.rmeta"
+      ],
+      "exit_code": 0,
+      "label": "strict-clippy",
+      "seconds": 0.6578159039995626,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustfmt",
+        "--edition=2021",
+        "--check",
+        "--config",
+        "skip_children=true",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary.rs",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v2/serde_error.rs",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-diagnostics/hia/platform/worker_journal_ingress_snapshot_v2/rust_boundary_tests.rs"
+      ],
+      "exit_code": 0,
+      "label": "rustfmt",
+      "seconds": 0.025417255999855115,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_drop.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_drop.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_drop",
+      "seconds": 0.09755005500028346,
+      "stderr": {
+        "bytes": 2550,
+        "sha256": "4fce68fd845f8e1a144586ecab16eb9b3e0d9f086962ab0daf5694d3e493ad85"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_release.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_release.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_release",
+      "seconds": 0.08943523000016285,
+      "stderr": {
+        "bytes": 728,
+        "sha256": "3c6292a12cdd78ebea64d912aca6dd373c9b403d1ad32e3a1a604a02f69a239c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_send.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_send.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_send",
+      "seconds": 0.10265945999981341,
+      "stderr": {
+        "bytes": 3742,
+        "sha256": "4fd08bc6a6474fcf2fe551e45842f30d81e3fe24f023c683bc5ca9aeee9714b4"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_clone.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_clone.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_clone",
+      "seconds": 0.11273141399988162,
+      "stderr": {
+        "bytes": 966,
+        "sha256": "86abe2626dfc9c900995fa3551f802f8ce61c1aa65446fa6194989548cacd995"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_forge.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/diagnostic_forge.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "diagnostic_forge",
+      "seconds": 0.07850821700003507,
+      "stderr": {
+        "bytes": 1001,
+        "sha256": "b293d8806f9fc06ed3682b22384831b2c52362b606e3e267c2ba3c700f6e069d"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/snapshot_release.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/snapshot_release.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "snapshot_release",
+      "seconds": 0.155343706000167,
+      "stderr": {
+        "bytes": 707,
+        "sha256": "260f5a8f2d3911804b1a04290495cfeb5537488c6d1bf0ad94c5e19f1a15b705"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/snapshot_sync.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/snapshot_sync.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "snapshot_sync",
+      "seconds": 0.1629380169997603,
+      "stderr": {
+        "bytes": 2730,
+        "sha256": "74faeb9cd33a1ac16bbe247f9905a67b16c72822b9da9c4e84bfd55163488e8f"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/workspace/scratch/3b21bf8fc6f8/deps/rust-1.95.0/bin/rustc",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--emit=metadata",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/snapshot_forge.rs",
+        "-o",
+        "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/ownership/snapshot_forge.rmeta"
+      ],
+      "exit_code": 1,
+      "label": "snapshot_forge",
+      "seconds": 0.2917532329997812,
+      "stderr": {
+        "bytes": 648,
+        "sha256": "56baa0b90be7bcdddf2b6df68f950071d520a20e9c222ec2b6bc133d5946b064"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60
+    }
+  ],
+  "copied_original_module_clippy_suppressed": true,
+  "corpus": {
+    "artifact": {
+      "bytes": 2132613,
+      "sha256": "b59d4388eb2ddce9778fd14ac18dc11400d7e7a1abc46318596090688fa0f73a"
+    },
+    "cases": 3451,
+    "excluded": [
+      {
+        "name": "basic-0",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "basic-1",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "basic-2",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "field-type-0-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-0-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-1-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-1-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-2-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-2-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-3-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-3-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-4-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-4-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-5-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-5-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-6-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-6-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-7-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-7-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-8-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-8-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-9-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-9-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-10-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-10-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-11-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-11-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-12-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-12-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-13-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-13-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-14-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-14-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-15-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-15-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-16-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-16-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-17-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-17-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-18-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-18-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-19-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-19-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-20-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-20-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-21-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "field-type-21-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-0-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-0-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-1-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-1-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-2-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-2-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-3-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-3-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-4-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "nested-type-4-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "ignored-main-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "ignored-nested-45",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "ignored-main-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "ignored-nested-47",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "trailing-2",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "trailing-9",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "full-truncated-0",
+        "reason": "one nonblank physical parser row required"
+      },
+      {
+        "name": "bad-main-key-0",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "bad-nested-key-0",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "bad-main-key-1",
+        "reason": "raw UTF-8 owner remains separate"
+      },
+      {
+        "name": "bad-nested-key-1",
+        "reason": "raw UTF-8 owner remains separate"
+      }
+    ],
+    "full_64mib_payload_run": false,
+    "valid_order_option_depth_products_not_repeated": true
+  },
+  "cross_target_qualified": false,
+  "diagnostic_codes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "executable": {
+    "bytes": 7399968,
+    "sha256": "ff6427887858652aa4ecc630abb56d722117b9234278dcd64f7a12a61649554b"
+  },
+  "fixed_native_error_inline_size_lint_exception": true,
+  "full_64mib_diagnostic_payload_qualified": false,
+  "full_original_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+  "genuine_owned_serde_error_factory_qualified": true,
+  "lifetime_histories": 5,
+  "native_artifact": {
+    "bytes": 839736,
+    "sha256": "dd39097fe0a85b4852b621c629113e09ba5311bc4e19f8ee49bb8c6cdb79dd17"
+  },
+  "native_evidence": "/workspace/scratch/3b21bf8fc6f8/ingress-v2-rust-qualification-r1/native-qualification",
+  "native_image_rebuilt_by_this_gate": true,
+  "native_qualification": {
+    "bytes": 31274,
+    "sha256": "04a794b508517f0d6cf9661d54fdd359258181924247f1c918ce6fb492b27c2e"
+  },
+  "ordinary_worker_selected": false,
+  "original_declarations_sha256": "1ff66c5e40ee992b2fb57647b55a266d176aac80314879058da1972e318619bf",
+  "original_locked_features": {
+    "anyhow": [
+      "default",
+      "std"
+    ],
+    "bitflags": [
+      "std"
+    ],
+    "block-buffer": [],
+    "cc": [],
+    "cfg-if": [],
+    "cpufeatures": [],
+    "crypto-common": [
+      "std"
+    ],
+    "digest": [
+      "alloc",
+      "block-buffer",
+      "core-api",
+      "default",
+      "std"
+    ],
+    "equivalent": [],
+    "errno": [
+      "std"
+    ],
+    "find-msvc-tools": [],
+    "foldhash": [],
+    "generic-array": [
+      "more_lengths"
+    ],
+    "getrandom": [
+      "sys_rng"
+    ],
+    "hashbrown": [],
+    "heck": [],
+    "hex": [
+      "alloc",
+      "default",
+      "std"
+    ],
+    "id-arena": [
+      "default",
+      "std"
+    ],
+    "indexmap": [
+      "default",
+      "serde",
+      "std"
+    ],
+    "itoa": [],
+    "leb128fmt": [],
+    "libc": [
+      "std"
+    ],
+    "linux-raw-sys": [
+      "auxvec",
+      "elf",
+      "errno",
+      "general",
+      "if_ether",
+      "ioctl",
+      "net",
+      "netlink",
+      "no_std",
+      "prctl",
+      "xdp"
+    ],
+    "log": [],
+    "memchr": [
+      "alloc",
+      "std"
+    ],
+    "prettyplease": [],
+    "proc-macro2": [
+      "default",
+      "proc-macro"
+    ],
+    "quote": [
+      "default",
+      "proc-macro"
+    ],
+    "r-efi": [],
+    "rand_core": [],
+    "rustix": [
+      "alloc",
+      "default",
+      "event",
+      "fs",
+      "net",
+      "process",
+      "rand",
+      "std",
+      "time"
+    ],
+    "semver": [],
+    "serde": [
+      "alloc",
+      "default",
+      "derive",
+      "serde_derive",
+      "std"
+    ],
+    "serde_core": [
+      "alloc",
+      "result",
+      "std"
+    ],
+    "serde_derive": [
+      "default"
+    ],
+    "serde_json": [
+      "default",
+      "std"
+    ],
+    "sha2": [
+      "asm",
+      "default",
+      "sha2-asm",
+      "std"
+    ],
+    "sha2-asm": [],
+    "shlex": [
+      "default",
+      "std"
+    ],
+    "syn": [
+      "clone-impls",
+      "derive",
+      "parsing",
+      "printing",
+      "proc-macro"
+    ],
+    "trnm-worker-journal-ingress-snapshot-original": [],
+    "typenum": [],
+    "unicode-ident": [],
+    "unicode-xid": [
+      "default"
+    ],
+    "version_check": [],
+    "wasip2": [],
+    "wasip3": [],
+    "wasm-encoder": [
+      "component-model",
+      "std",
+      "wasmparser"
+    ],
+    "wasm-metadata": [],
+    "wasmparser": [
+      "component-model",
+      "features",
+      "hash-collections",
+      "simd",
+      "std",
+      "validate"
+    ],
+    "windows-link": [],
+    "windows-sys": [
+      "Win32",
+      "Win32_Foundation",
+      "Win32_Networking",
+      "Win32_Networking_WinSock",
+      "Win32_System",
+      "Win32_System_Diagnostics",
+      "Win32_System_Diagnostics_Debug",
+      "default"
+    ],
+    "windows-targets": [],
+    "windows_aarch64_gnullvm": [],
+    "windows_aarch64_msvc": [],
+    "windows_i686_gnu": [],
+    "windows_i686_gnullvm": [],
+    "windows_i686_msvc": [],
+    "windows_x86_64_gnu": [],
+    "windows_x86_64_gnullvm": [],
+    "windows_x86_64_msvc": [],
+    "wit-bindgen": [
+      "async",
+      "std"
+    ],
+    "wit-bindgen-core": [],
+    "wit-bindgen-rust": [],
+    "wit-bindgen-rust-macro": [
+      "async"
+    ],
+    "wit-component": [],
+    "wit-parser": [
+      "decoding",
+      "default",
+      "serde",
+      "serde_json"
+    ],
+    "zmij": []
+  },
+  "original_success_pairs": 318,
+  "owned_errors_survive_native_release": true,
+  "ownership_compile_refusals": [
+    {
+      "expected_error": "E0505",
+      "name": "diagnostic_drop",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 396,
+        "sha256": "cbf4d35c98f297c05634951898067f84d81b8f4e740f7c9815c539639c7139d4"
+      }
+    },
+    {
+      "expected_error": "E0502",
+      "name": "diagnostic_release",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 410,
+        "sha256": "de7f88b8d10bcc4acec7ffd9f2033f924ef0fb7e0859721b5b5488ad6eca0208"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "diagnostic_send",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 423,
+        "sha256": "1d5d0c1cf5a3bc6d57e5dc6a39f0d09ec2fa3348cf1ccda8f5e609685721f910"
+      }
+    },
+    {
+      "expected_error": "E0599",
+      "name": "diagnostic_clone",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 382,
+        "sha256": "2ad5b3f1c1cb07fddd51bbf4a50aac0a530cc4548dee4adcf230d07ee5b645db"
+      }
+    },
+    {
+      "expected_error": "E0451",
+      "name": "diagnostic_forge",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 411,
+        "sha256": "caf00146ad33c3a815be39c78061fe4bf3d3615791faf6733129510e0bc845af"
+      }
+    },
+    {
+      "expected_error": "E0502",
+      "name": "snapshot_release",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 405,
+        "sha256": "edbc200dc1896943d9a1d1eb7b4095701fc2238084c5bdf67762a424e9e601ad"
+      }
+    },
+    {
+      "expected_error": "E0277",
+      "name": "snapshot_sync",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 374,
+        "sha256": "193d57cf3fa47bf87bc41274f6768a0fc94d3887dd7c2b006cf769c90b0fec3d"
+      }
+    },
+    {
+      "expected_error": "E0451",
+      "name": "snapshot_forge",
+      "native_operation_executed": false,
+      "refused": true,
+      "source": {
+        "bytes": 255,
+        "sha256": "1d5f8061603ff1bfb13b93b5563d3fd8c1ce997d61127b97f97f542d4da1b310"
+      }
+    }
+  ],
+  "reader_utf8_error_bytes_retained": false,
+  "retirement_accepted": false,
+  "runtime_original_journal_redecode": false,
+  "rust_test_roster": [
+    "tests::complete_original_serde_errors_from_live_native_failures",
+    "tests::genuine_errors_survive_source_removal_native_release_and_reuse",
+    "tests::raw_utf8_and_reader_refusals_remain_explicitly_unmapped",
+    "tests::safe_parallel_reads_share_the_native_cache_gate",
+    "tests::snapshot_borrows_and_copied_metadata_digest_survive_source_change"
+  ],
+  "safe_parallel_reads": 64,
+  "schema": "trnm.ingress-snapshot-v2-rust-boundary.v1",
+  "source_file_removed_before_factory": true,
+  "source_unchanged": true,
+  "status": "PASS",
+  "strict_changed_rust_clippy": true
+}

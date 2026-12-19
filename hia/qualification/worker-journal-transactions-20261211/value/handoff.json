@@ -1,0 +1,274 @@
+{
+  "schema": "trnm.worker-journal-value-handoff.v1",
+  "source_root": "/home/qq/trnm-chain-c70609a5/journal-append-source",
+  "files": {
+    "hia/src/worker_agent/journal_value_validate.hepta": {
+      "bytes": 40368,
+      "sha256": "6d7f53095b3b467ce36cd2f3d4ac1fddb73b7dc706772a3b1dffd149f326c61f"
+    },
+    "hia/src/worker_agent/journal_value_validate.md": {
+      "bytes": 6619,
+      "sha256": "58fd7785688ac0899436ca8889014c84c0410173c0151734dcb9bfbfca004fdf"
+    },
+    "hia/tests/test_worker_journal_value_validate.py": {
+      "bytes": 18898,
+      "sha256": "5f84722637d7ac0ea3c1057bbb5c04dffecb84e0e3a2d1d37069473dd247336d"
+    }
+  },
+  "component_include": [
+    {
+      "source": "src/codec/json_number.hepta",
+      "functions": [
+        "jn_peek",
+        "jn_pow10",
+        "jn_parts",
+        "jn_parse",
+        "jf_format64",
+        "jf_odd",
+        "jf_power",
+        "jf_pow10_m",
+        "jf_pow10_hi",
+        "jf_pow10_lo",
+        "jf_fixup"
+      ]
+    },
+    {
+      "functions": [
+        "tr_get",
+        "tr_put",
+        "tr_read"
+      ],
+      "source": "src/crypto/sha256_stream.hepta"
+    },
+    {
+      "functions": [
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_exponent",
+        "fp64_pack",
+        "fp64_from_u64",
+        "fp64_product_low",
+        "fp64_product_high",
+        "fp64_mul",
+        "fp64_div"
+      ],
+      "source": "src/math/binary64.hepta"
+    },
+    {
+      "functions": [
+        "value_integer_size",
+        "value_integer_write",
+        "value_utf8"
+      ],
+      "source": "src/codec/json_primitives.hepta"
+    }
+  ],
+  "qualification": "/home/qq/trnm-chain-c70609a5/journal-value-tests-v3",
+  "tests": 6,
+  "paired_observations": 5246,
+  "counts": [
+    {
+      "test": "test_depth_duplicates_and_first_error",
+      "backend": "direct",
+      "cases": 138
+    },
+    {
+      "test": "test_depth_duplicates_and_first_error",
+      "backend": "selfhost",
+      "cases": 138
+    },
+    {
+      "test": "test_number_range_rounding_and_lexical_precedence",
+      "backend": "direct",
+      "cases": 758
+    },
+    {
+      "test": "test_number_range_rounding_and_lexical_precedence",
+      "backend": "selfhost",
+      "cases": 758
+    },
+    {
+      "test": "test_one_call_selfhost_input_above_journal_capacity",
+      "backend": "selfhost",
+      "cases": 6
+    },
+    {
+      "test": "test_private_workspace_and_short_buffer_contract",
+      "backend": "direct",
+      "cases": 3
+    },
+    {
+      "test": "test_private_workspace_and_short_buffer_contract",
+      "backend": "selfhost",
+      "cases": 3
+    },
+    {
+      "test": "test_scalar_container_grammar_and_positions",
+      "backend": "direct",
+      "cases": 994
+    },
+    {
+      "test": "test_scalar_container_grammar_and_positions",
+      "backend": "selfhost",
+      "cases": 994
+    },
+    {
+      "test": "test_strings_utf8_surrogates_and_error_order",
+      "backend": "direct",
+      "cases": 727
+    },
+    {
+      "test": "test_strings_utf8_surrogates_and_error_order",
+      "backend": "selfhost",
+      "cases": 727
+    }
+  ],
+  "large": [
+    {
+      "test": "test_one_call_selfhost_input_above_journal_capacity",
+      "backend": "selfhost",
+      "fixture": {
+        "prefix": "Ig==",
+        "unit": "YQ==",
+        "repeat": 67108864,
+        "suffix": "Ig=="
+      },
+      "status": 0,
+      "result": [
+        3544404689742613079,
+        67108866,
+        0,
+        0,
+        67108866,
+        0,
+        0,
+        0
+      ],
+      "size": 67108866,
+      "sha256": "46f906dd38bc2a0a56e0dbe63cb94b2a9c341e4f3c576832947233644dc9f169",
+      "seconds": 0.7213491359725595
+    },
+    {
+      "test": "test_one_call_selfhost_input_above_journal_capacity",
+      "backend": "selfhost",
+      "fixture": {
+        "prefix": "Ig==",
+        "unit": "YQ==",
+        "repeat": 67108864,
+        "suffix": "XHgi"
+      },
+      "status": 11,
+      "result": [
+        3544404689742613079,
+        67108868,
+        11,
+        1,
+        67108867,
+        1,
+        67108867,
+        0
+      ],
+      "size": 67108868,
+      "sha256": "bb6010c98404de62f165edf8e7752a8dc957bf84b5e801f9fd63ae814d52ca77",
+      "seconds": 0.7159784669056535
+    },
+    {
+      "test": "test_one_call_selfhost_input_above_journal_capacity",
+      "backend": "selfhost",
+      "fixture": {
+        "prefix": "IA==",
+        "unit": "IA==",
+        "repeat": 67108864,
+        "suffix": "bnVsbA=="
+      },
+      "status": 0,
+      "result": [
+        3544404689742613079,
+        67108869,
+        0,
+        0,
+        67108869,
+        0,
+        0,
+        0
+      ],
+      "size": 67108869,
+      "sha256": "3ee4ddf684339115354022914da4ee9f79741779f76617ec84bc4bee09540e1c",
+      "seconds": 0.41855470603331923
+    },
+    {
+      "test": "test_one_call_selfhost_input_above_journal_capacity",
+      "backend": "selfhost",
+      "fixture": {
+        "prefix": "MC4=",
+        "unit": "MA==",
+        "repeat": 67108864,
+        "suffix": ""
+      },
+      "status": 0,
+      "result": [
+        3544404689742613079,
+        67108866,
+        0,
+        0,
+        67108866,
+        0,
+        0,
+        0
+      ],
+      "size": 67108866,
+      "sha256": "331f1d1e6eb12671d9b80b55fe28445cc5569db7334f82605c19ad2943b5bb94",
+      "seconds": 2.342825312167406
+    },
+    {
+      "test": "test_one_call_selfhost_input_above_journal_capacity",
+      "backend": "selfhost",
+      "fixture": {
+        "prefix": "MWUt",
+        "unit": "OQ==",
+        "repeat": 67108864,
+        "suffix": ""
+      },
+      "status": 0,
+      "result": [
+        3544404689742613079,
+        67108867,
+        0,
+        0,
+        67108867,
+        0,
+        0,
+        0
+      ],
+      "size": 67108867,
+      "sha256": "ee5d71c387ed5056f1577ff1b93bc016731dda106920d8eaf77a64808222aefa",
+      "seconds": 0.36811242904514074
+    },
+    {
+      "test": "test_one_call_selfhost_input_above_journal_capacity",
+      "backend": "selfhost",
+      "fixture": {
+        "prefix": "MGU=",
+        "unit": "OQ==",
+        "repeat": 67108864,
+        "suffix": ""
+      },
+      "status": 0,
+      "result": [
+        3544404689742613079,
+        67108866,
+        0,
+        0,
+        67108866,
+        0,
+        0,
+        0
+      ],
+      "size": 67108866,
+      "sha256": "21a9b6f81a108c25775ef6995e23e30534c13ddaf0497fabc161c8d58adc9974",
+      "seconds": 0.3673836621455848
+    }
+  ],
+  "scope": "Value admission only; complete append integration pending",
+  "shared_source_mutated": false
+}

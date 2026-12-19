@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "python3",
+    "scripts/ci/w1_upstream_security.py",
+    "--require-current"
+  ],
+  "cwd": "/tmp/chain-audit-16de6d-source",
+  "display": "python3 scripts/ci/w1_upstream_security.py --require-current",
+  "duration_ns": 109694190,
+  "exit_code": 2,
+  "finished_at": {
+    "america_new_york": "2026-12-18T03:39:55.761593-05:00",
+    "utc": "2026-12-18T08:39:55.761593+00:00"
+  },
+  "local_git_no_lazy_fetch": true,
+  "started_at": {
+    "america_new_york": "2026-12-18T03:39:55.651918-05:00",
+    "utc": "2026-12-18T08:39:55.651918+00:00"
+  },
+  "stderr": {
+    "bytes": 210,
+    "path": "007-prepared-static-owner-require-current.stderr",
+    "sha256": "b808ecc9224ffcf5b160b4c50be63b8524c70c4e0f4609180ed6d7bf254d8ffa"
+  },
+  "stdout": {
+    "bytes": 15323,
+    "path": "007-prepared-static-owner-require-current.stdout",
+    "sha256": "ab1fb3a948650ccd04ebcc9a25601b9a05c125c2bb6c22283d5082f19cae8741"
+  },
+  "tls_verification_disabled": false
+}

@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "40-word diagnostic and 32-word Ack decoder layout",
+    "16-word immutable same-read context",
+    "64-byte TWJALK2 owner header and align4096(80+8*input_records)",
+    "set token+64 and raw token+4096+offset",
+    "factory-only token admission, RAII before validation",
+    "explicit release refusal retains token; Drop single attempt",
+    "lookup image cache serialized only during complete synchronous factory call",
+    "independent views contain/release do not use File cache",
+    "non-Send/non-Sync tokens and original AckRecord/UTF8 concrete error recovery"
+  ],
+  "defects_found": [],
+  "reviewer": "ingress_static_link",
+  "rust_boundary": {
+    "bytes": 20866,
+    "sha256": "6ffe6c8fd8dfff37d516f5528147c37a3cb6287e0ab385dc8904ca2e05a330a4"
+  },
+  "scope": "read-only ABI and lifetime review of source draft, not actual Worker runtime",
+  "status": "PASS",
+  "worker_adapter": {
+    "bytes": 20328,
+    "sha256": "4f1599748d96807a7ceec6dd6056b53d611887dd59409e2c5a7cbaffe31ba8e8"
+  }
+}

@@ -1,0 +1,256 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_committee_roster_order_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  available:usize = buffer.len(output)
+  size:usize = const() {"value":64}
+  enough:bool = compare.ge(available,size)
+  branch enough workspace(input,output,scratch) output_short()
+block workspace(wr:readbuf,wo:mutbuf,ww:mutbuf)
+  available_work:usize = buffer.len(ww)
+  work_size:usize = const() {"value":17088}
+  enough_work:bool = compare.ge(available_work,work_size)
+  branch enough_work allocate(wr,wo,ww) work_short()
+block allocate(ar:readbuf,ao:mutbuf,aw:mutbuf)
+  room:usize = const() {"value":24}
+  temporary:buffer,got:bool = buffer.try_new(room)
+  branch got load(ar,ao,aw,temporary) no_memory(temporary)
+block load(lr:readbuf,lo:mutbuf,lw:mutbuf,stage:buffer)
+  loaded:mutbuf = borrow.mut(stage)
+  load_code:u32 = call(lr,loaded,lw) {"function":"rlo_load_three"}
+  _ = loan.end(loaded)
+  _ = owner.drop(stage)
+  zero:u32 = const() {"value":0}
+  load_ok:bool = compare.eq(load_code,zero)
+  branch load_ok committee_buffer(lr,lo,lw) refused(load_code)
+block committee_buffer(br:readbuf,bo:mutbuf,bw:mutbuf)
+  b_at:u64 = const() {"value":8}
+  m_at:u64 = const() {"value":16}
+  b_len:u64 = call(br,b_at) {"function":"tr_read"}
+  m_len:u64 = call(br,m_at) {"function":"tr_read"}
+  header:u64 = const() {"value":32}
+  start64:u64 = int.add.checked(header,b_len)
+  start:usize = int.cast(start64) {"mode":"wrap"}
+  length:usize = int.cast(m_len) {"mode":"wrap"}
+  m_owner:buffer,m_got:bool = buffer.try_new(length)
+  branch m_got committee_copy(br,bo,bw,start,length,m_owner) no_memory(m_owner)
+block committee_copy(cr:readbuf,co:mutbuf,cw:mutbuf,cs:usize,cl:usize,cm:buffer)
+  target:mutbuf = borrow.mut(cm)
+  first:usize = const() {"value":0}
+  _ = buffer.copy_range(target,cr,first,cs,cl)
+  _ = loan.end(target)
+  committee:readbuf = borrow.read(cm)
+  status:u32 = call(committee,cw) {"function":"rcm_admit"}
+  _ = loan.end(committee)
+  _ = owner.drop(cm)
+  okay:u32 = const() {"value":0}
+  passed:bool = compare.eq(status,okay)
+  branch passed publish(co,cw,first) refused(status)
+block publish(po:mutbuf,pw:mutbuf,at:usize)
+  source_start:u64 = const() {"value":16512}
+  at64:u64 = int.cast(at) {"mode":"wrap"}
+  source:u64 = int.add.checked(source_start,at64)
+  word:u64 = call(pw,source) {"function":"tr_get"}
+  wrote:u64 = call(po,at64,word) {"function":"tr_put"}
+  step:usize = const() {"value":8}
+  next:usize = int.add.checked(at,step)
+  limit:usize = const() {"value":64}
+  done:bool = compare.eq(next,limit)
+  branch done success() publish(po,pw,next)
+block no_memory(owner:buffer)
+  _ = owner.drop(owner)
+  exhausted:u32 = const() {"value":4}
+  ret(exhausted)
+block output_short()
+  short_out:u32 = const() {"value":2}
+  ret(short_out)
+block work_short()
+  short_work:u32 = const() {"value":3}
+  ret(short_work)
+block success()
+  accepted:u32 = const() {"value":0}
+  ret(accepted)
+block refused(code:u32)
+  ret(code)
+end
+
+fn rcm_admit(raw:readbuf,work:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(raw:readbuf,work:mutbuf)
+  header:u32 = call(raw,work) {"function":"rch_validate"}
+  zero:u32 = const() {"value":0}
+  header_ok:bool = compare.eq(header,zero)
+  branch header_ok roster(raw,work) failed(header)
+block roster(rr:readbuf,rw:mutbuf)
+  members_at:u64 = const() {"value":16440}
+  begin:usize,end:usize = call(rw,members_at) {"function":"rch_span"}
+  opener:u8 = buffer.load(rr,begin)
+  array:u8 = const() {"value":91}
+  is_array:bool = compare.eq(opener,array)
+  branch is_array array_open(rr,rw,begin,end) committee_error()
+block array_open(ar:readbuf,aw:mutbuf,a0:usize,an:usize)
+  one:usize = const() {"value":1}
+  after:usize = int.add.checked(a0,one)
+  last:usize = int.sub.checked(an,one)
+  nonempty:bool = compare.lt(after,last)
+  zero_n:u64 = const() {"value":0}
+  branch nonempty scan(ar,aw,after,last,zero_n) committee_error()
+block scan(sr:readbuf,sw:mutbuf,s0:usize,sn:usize,s_count:u64)
+  max:u64 = const() {"value":32}
+  below_max:bool = compare.lt(s_count,max)
+  branch below_max read_span(sr,sw,s0,sn,s_count) committee_error()
+block read_span(pr:readbuf,pw:mutbuf,p0:usize,pn:usize,p_count:u64)
+  start64:u64 = int.cast(p0) {"mode":"wrap"}
+  end64:u64 = int.cast(pn) {"mode":"wrap"}
+  temp:u64 = const() {"value":0}
+  after64:u64 = call(pr,start64,end64,pw,temp) {"function":"jv_parse"}
+  valid1:bool = compare.le(after64,end64)
+  valid2:bool = compare.gt(after64,start64)
+  valid:bool = bool.and(valid1,valid2)
+  branch valid record(pr,pw,pn,p_count,start64,after64) internal_error()
+block record(dr:readbuf,dw:mutbuf,dn:usize,d_count:u64,d0:u64,d_after:u64)
+  width:u64 = const() {"value":16}
+  base:u64 = const() {"value":16576}
+  offset:u64 = int.mul.checked(d_count,width)
+  spot:u64 = int.add.checked(base,offset)
+  eight:u64 = const() {"value":8}
+  last_spot:u64 = int.add.checked(spot,eight)
+  length:u64 = int.sub.checked(d_after,d0)
+  a:u64 = call(dw,spot,d0) {"function":"tr_put"}
+  b:u64 = call(dw,last_spot,length) {"function":"tr_put"}
+  one_n:u64 = const() {"value":1}
+  count:u64 = int.add.checked(d_count,one_n)
+  recorded_end:usize = int.cast(d_after) {"mode":"wrap"}
+  done:bool = compare.eq(recorded_end,dn)
+  branch done ed_allocate(dr,dw,count) next_span(dr,dw,recorded_end,dn,count)
+block next_span(nr:readbuf,nw:mutbuf,n_after:usize,nn:usize,n_count:u64)
+  byte:u8 = buffer.load(nr,n_after)
+  comma:u8 = const() {"value":44}
+  correct:bool = compare.eq(byte,comma)
+  step:usize = const() {"value":1}
+  next:usize = int.add.checked(n_after,step)
+  branch correct scan(nr,nw,next,nn,n_count) internal_error()
+block ed_allocate(kr:readbuf,kw:mutbuf,kn:u64)
+  cap:usize = const() {"value":140800}
+  ed_owner:buffer,obtained:bool = buffer.try_new(cap)
+  branch obtained keys(kr,kw,kn,ed_owner) allocation_error(ed_owner)
+block keys(vr:readbuf,vw:mutbuf,vc:u64,vo:buffer)
+  ed_scratch:mutbuf = borrow.mut(vo)
+  key_result:u32 = call(vr,vw,ed_scratch,vc) {"function":"rcm_keys"}
+  _ = loan.end(ed_scratch)
+  _ = owner.drop(vo)
+  zero_k:u32 = const() {"value":0}
+  keys_ok:bool = compare.eq(key_result,zero_k)
+  branch keys_ok policy(vw,vc) failed(key_result)
+block policy(qw:mutbuf,qn:u64)
+  fault_at:u64 = const() {"value":16552}
+  bound:u64 = call(qw,fault_at) {"function":"tr_get"}
+  maximum:u64 = const() {"value":10}
+  bounded:bool = compare.le(bound,maximum)
+  branch bounded quorum(qw,qn,bound) committee_error()
+block quorum(pw2:mutbuf,count2:u64,fault:u64)
+  quorum_at:u64 = const() {"value":16560}
+  q:u64 = call(pw2,quorum_at) {"function":"tr_get"}
+  three:u64 = const() {"value":3}
+  three_f:u64 = int.mul.checked(fault,three)
+  n_safe:bool = compare.gt(count2,three_f)
+  branch n_safe policy_rest(pw2,count2,fault,q) committee_error()
+block policy_rest(pw3:mutbuf,count3:u64,fault3:u64,q3:u64)
+  two:u64 = const() {"value":2}
+  doubled:u64 = int.mul.checked(q3,two)
+  plus:u64 = int.add.checked(count3,fault3)
+  minus:u64 = int.sub.checked(count3,fault3)
+  intersection:bool = compare.gt(doubled,plus)
+  availability:bool = compare.le(q3,minus)
+  valid_policy:bool = bool.and(intersection,availability)
+  branch valid_policy accept(pw3,count3) committee_error()
+block accept(aw2:mutbuf,ac:u64)
+  count_at:u64 = const() {"value":16568}
+  stored:u64 = call(aw2,count_at,ac) {"function":"tr_put"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block failed(status:u32)
+  ret(status)
+block committee_error()
+  bad:u32 = const() {"value":17}
+  ret(bad)
+block internal_error()
+  invariant:u32 = const() {"value":5}
+  ret(invariant)
+block allocation_error(owner:buffer)
+  _ = owner.drop(owner)
+  no_memory:u32 = const() {"value":4}
+  ret(no_memory)
+end
+
+fn rcm_keys(raw:readbuf,work:mutbuf,ed:mutbuf,count:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,work:mutbuf,ed:mutbuf,count:u64)
+  initialized:u32 = call(ed) {"function":"ed_init"}
+  zero:u64 = const() {"value":0}
+  first:usize = const() {"value":0}
+  jump digest(raw,work,ed,count,zero,first)
+block digest(dr:readbuf,dw:mutbuf,de:mutbuf,dn:u64,di:u64,d_previous:usize)
+  base:u64 = const() {"value":16576}
+  span_bytes:u64 = const() {"value":16}
+  offset:u64 = int.mul.checked(di,span_bytes)
+  address:u64 = int.add.checked(base,offset)
+  start:usize,end:usize = call(dw,address) {"function":"rch_span"}
+  key_at:usize = const() {"value":140160}
+  parsed:bool,after:usize = call(dr,de,start,end,key_at) {"function":"rfsj_hash"}
+  exact:bool = compare.eq(after,end)
+  accepted:bool = bool.and(parsed,exact)
+  branch accepted decompress(dr,dw,de,dn,di,d_previous,start,key_at) digest_error()
+block decompress(kr:readbuf,kw:mutbuf,ke:mutbuf,kn:u64,ki:u64,kp:usize,ks:usize,ka:usize)
+  point:usize = const() {"value":134400}
+  status:u32 = call(ke,point,ka) {"function":"ed_point_decode"}
+  success:u32 = const() {"value":0}
+  decoded:bool = compare.eq(status,success)
+  branch decoded weak(kr,kw,ke,kn,ki,kp,ks,point) committee_error()
+block weak(wr:readbuf,ww:mutbuf,we:mutbuf,wn:u64,wi:u64,wp:usize,ws:usize,wpoint:usize)
+  weak_key:bool = call(we,wpoint) {"function":"ed_is_weak"}
+  branch weak_key committee_error() order_dispatch(wr,ww,we,wn,wi,wp,ws)
+block order_dispatch(orr:readbuf,orw:mutbuf,ore:mutbuf,orn:u64,ori:u64,orp:usize,ors:usize)
+  zero_i:u64 = const() {"value":0}
+  has_previous:bool = compare.gt(ori,zero_i)
+  branch has_previous order(orr,orw,ore,orn,ori,orp,ors) next(orr,orw,ore,orn,ori,ors)
+block order(o_r:readbuf,o_w:mutbuf,o_e:mutbuf,o_n:u64,o_i:u64,o_p:usize,o_s:usize)
+  ordered:bool = call(o_r,o_p,o_s) {"function":"rcm_text_less"}
+  branch ordered next(o_r,o_w,o_e,o_n,o_i,o_s) committee_error()
+block next(nr:readbuf,nw:mutbuf,ne:mutbuf,nn:u64,ni:u64,ns:usize)
+  one:u64 = const() {"value":1}
+  index:u64 = int.add.checked(ni,one)
+  more:bool = compare.lt(index,nn)
+  branch more digest(nr,nw,ne,nn,index,ns) accept()
+block accept()
+  okay:u32 = const() {"value":0}
+  ret(okay)
+block digest_error()
+  bad_digest:u32 = const() {"value":26}
+  ret(bad_digest)
+block committee_error()
+  bad_key:u32 = const() {"value":17}
+  ret(bad_key)
+end
+
+fn rcm_text_less(raw:readbuf,previous:usize,current:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(raw:readbuf,previous:usize,current:usize)
+  first:usize = const() {"value":1}
+  jump compare_bytes(raw,previous,current,first)
+block compare_bytes(r:readbuf,a:usize,b:usize,i:usize)
+  ax:usize = int.add.checked(a,i)
+  bx:usize = int.add.checked(b,i)
+  av:u8 = buffer.load(r,ax)
+  bv:u8 = buffer.load(r,bx)
+  same:bool = compare.eq(av,bv)
+  branch same next(r,a,b,i) different(av,bv)
+block next(nr:readbuf,na:usize,nb:usize,ni:usize)
+  one:usize = const() {"value":1}
+  successor:usize = int.add.checked(ni,one)
+  last:usize = const() {"value":64}
+  more:bool = compare.le(successor,last)
+  branch more compare_bytes(nr,na,nb,successor) equal()
+block different(da:u8,db:u8)
+  less:bool = compare.lt(da,db)
+  ret(less)
+block equal()
+  no:bool = const() {"value":false}
+  ret(no)
+end

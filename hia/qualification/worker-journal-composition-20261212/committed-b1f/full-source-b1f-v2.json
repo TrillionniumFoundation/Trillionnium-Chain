@@ -1,0 +1,48 @@
+{
+  "schema": "trnm.full-source-admission-remote-readback.v1",
+  "host": "ai395",
+  "job_id": "1a2698642c0-10ced-dac4",
+  "terminal_state": "succeeded",
+  "exit_code": 0,
+  "timed_out": false,
+  "retained_preparation_failure": "/home/qq/work/trnm-hia-a73dad-20261212/full-source-b1f-v1",
+  "scope": "Full committed b1 source and repository admission only; the earlier full Worker runtime failure is retained and is not reclassified.",
+  "source_records": [
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/full-source-b1f-v2/receipt.json",
+      "bytes": 2661,
+      "sha256": "ca1b0bfe18763315283a0a1417261269d0afbb36e90c9211f5650189eb888002",
+      "text": "{\n  \"commit\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"schema\": \"trnm.full-source-admission.v1\",\n  \"status\": \"PASS\",\n  \"steps\": [\n    {\n      \"argv\": [\n        \"bash\",\n        \"scripts/project-preflight.sh\",\n        \"--audit\"\n      ],\n      \"exit_code\": 0,\n      \"name\": \"preflight-setup\",\n      \"seconds\": 0.03170165792107582\n    },\n    {\n      \"argv\": [\n        \"git\",\n        \"fetch\",\n        \"/home/qq/work/trnm-hia-a73dad-20261212/worker-composition-c52fafe.bundle\",\n        \"c52fafe1540fc3ac0d788fa0a2ee7c011265f6dd\"\n      ],\n      \"exit_code\": 0,\n      \"name\": \"fetch-c52fafe\",\n      \"seconds\": 0.015486863907426596\n    },\n    {\n      \"argv\": [\n        \"git\",\n        \"fetch\",\n        \"/home/qq/work/trnm-hia-a73dad-20261212/worker-retained-raw-followup.bundle\",\n        \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\"\n      ],\n      \"exit_code\": 0,\n      \"name\": \"fetch-b1f4373\",\n      \"seconds\": 0.007439197972416878\n    },\n    {\n      \"argv\": [\n        \"git\",\n        \"config\",\n        \"core.sparseCheckout\",\n        \"false\"\n      ],\n      \"exit_code\": 0,\n      \"name\": \"disable-sparse\",\n      \"seconds\": 0.001385444775223732\n    },\n    {\n      \"argv\": [\n        \"git\",\n        \"switch\",\n        \"-c\",\n        \"feature/chain-hia-a73dad-final\",\n        \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\"\n      ],\n      \"exit_code\": 0,\n      \"name\": \"checkout\",\n      \"seconds\": 41.28570126276463\n    },\n    {\n      \"argv\": [\n        \"bash\",\n        \"scripts/project-preflight.sh\",\n        \"--audit\"\n      ],\n      \"exit_code\": 0,\n      \"name\": \"preflight\",\n      \"seconds\": 0.06479710713028908\n    },\n    {\n      \"argv\": [\n        \"python3\",\n        \"-B\",\n        \"scripts/ci/verify_ci_source.py\",\n        \"--kind\",\n        \"head\",\n        \"--expected-head\",\n        \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n        \"--output\",\n        \"/home/qq/work/trnm-hia-a73dad-20261212/full-source-b1f-v2/source-before.json\"\n      ],\n      \"exit_code\": 0,\n      \"name\": \"verify-source-before\",\n      \"seconds\": 43.93906064098701\n    },\n    {\n      \"argv\": [\n        \"python3\",\n        \"-B\",\n        \"scripts/ci/check_repository.py\"\n      ],\n      \"exit_code\": 0,\n      \"name\": \"repository\",\n      \"seconds\": 16.773060456849635\n    },\n    {\n      \"argv\": [\n        \"python3\",\n        \"-B\",\n        \"scripts/ci/verify_ci_source.py\",\n        \"--kind\",\n        \"head\",\n        \"--expected-head\",\n        \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n        \"--output\",\n        \"/home/qq/work/trnm-hia-a73dad-20261212/full-source-b1f-v2/source-after.json\"\n      ],\n      \"exit_code\": 0,\n      \"name\": \"verify-source-after\",\n      \"seconds\": 16.091058305930346\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/full-source-b1f-v2/source-before.json",
+      "bytes": 423,
+      "sha256": "27a9571ebd99fbf41604358e17fd7f60d709167e4571030fbe5e4f849d0113d7",
+      "text": "{\n  \"base\": null,\n  \"candidate\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"kind\": \"head\",\n  \"prospective_merge\": null,\n  \"schema\": \"trnm-ci-source-v1\",\n  \"tested_commit\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"tested_tree\": \"a29cffc24c3588b31cfa1bc847ac11dbb8034bf6\",\n  \"tests_executed_by_identity_check\": false,\n  \"tracked_bytes\": 7730777530,\n  \"tracked_entries\": 47218,\n  \"tracked_worktree_verified\": true\n}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/full-source-b1f-v2/source-after.json",
+      "bytes": 423,
+      "sha256": "27a9571ebd99fbf41604358e17fd7f60d709167e4571030fbe5e4f849d0113d7",
+      "text": "{\n  \"base\": null,\n  \"candidate\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"kind\": \"head\",\n  \"prospective_merge\": null,\n  \"schema\": \"trnm-ci-source-v1\",\n  \"tested_commit\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"tested_tree\": \"a29cffc24c3588b31cfa1bc847ac11dbb8034bf6\",\n  \"tests_executed_by_identity_check\": false,\n  \"tracked_bytes\": 7730777530,\n  \"tracked_entries\": 47218,\n  \"tracked_worktree_verified\": true\n}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/full-source-b1f-v2/source-map-equivalence.json",
+      "bytes": 686,
+      "sha256": "45e6237099b258192e07aa8cd75c08aef4ca596cb04127eaaf98f826628c4693",
+      "text": "{\n  \"schema\": \"trnm.worker-scoped-to-full-source-equivalence.v1\",\n  \"commit\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\",\n  \"full_checkout_inputs\": 4798,\n  \"scoped_worker_inputs\": 4798,\n  \"source_inputs_identical\": true,\n  \"full_source_set_sha256\": \"afe5179caac992c1bd655b592c0108937e8cc1fd948d6f11cb388b5086e55cb2\",\n  \"scoped_source_set_sha256\": \"afe5179caac992c1bd655b592c0108937e8cc1fd948d6f11cb388b5086e55cb2\",\n  \"prior_qualification_sha256\": \"998b6df04e2c7e9b7c38f06a3a6161c9d1afd1ac6b15bd2365669e71518b03c2\",\n  \"added\": [],\n  \"removed\": [],\n  \"changed\": [],\n  \"worker_outcome_remains\": \"FAIL: 219 passed methods; 7 unstarted from two retained setup errors; no reinterpretation\"\n}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/full-source-b1f-v2/repository.stdout",
+      "bytes": 308,
+      "sha256": "6bff5c62bd29767488dff0fbaa157a850d26803614af88b658c92bb86ccad6b6",
+      "text": "{\"activation\": false, \"head\": \"b1f437345c9ea1fa965b97e5a5ef83303ac8869e\", \"local_links\": 10398, \"normal_dependency_edges\": 29, \"result\": \"PASS\", \"runtime_implemented\": false, \"rust_files\": 1628, \"source_state\": \"committed-clean\", \"tree\": \"a29cffc24c3588b31cfa1bc847ac11dbb8034bf6\", \"workspace_packages\": 28}\n"
+    },
+    {
+      "path": "/home/qq/work/trnm-hia-a73dad-20261212/full-source-b1f-v2/repository.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    }
+  ]
+}

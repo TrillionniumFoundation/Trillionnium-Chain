@@ -1,0 +1,50 @@
+{
+  "qualification_result": {
+    "path": "/workspace/scratch/ceb08145d1de/v23-unit-qualification-r1/result.json",
+    "sha256": "142baf5e107d2c0e482edd870a53460f8f18970d0c8677610954913e6d7ae42a"
+  },
+  "schema": "trnm.v23.delivery.v1",
+  "scope": "independent typed physical-result HIA unit; owned adapter not integrated",
+  "source_files": {
+    "hia/platform/generation_witness_physical_result_v23/README.md": {
+      "bytes": 8806,
+      "sha256": "0895b16b20594811fba41e9309a90de9509f9a158da4d0351b41d37a809abf00"
+    },
+    "hia/platform/generation_witness_physical_result_v23/api.h": {
+      "bytes": 2467,
+      "sha256": "5c7e6b157613e337f1d4aa16b361de81e7297d49de7823d861765322360cf41b"
+    },
+    "hia/platform/generation_witness_physical_result_v23/authoring/decision.dsl.py": {
+      "bytes": 6335,
+      "sha256": "3e1627b7d99e7f143071abd342cd7e9cfbba8a7fffaeb3ddeb9e9c4d6d53406b"
+    },
+    "hia/platform/generation_witness_physical_result_v23/authoring/generate.py": {
+      "bytes": 1884,
+      "sha256": "51da9ee22f4bba9088aca6e490644897a85516da7f2fe9b492b0d6296c535a37"
+    },
+    "hia/platform/generation_witness_physical_result_v23/component-fragment.json": {
+      "bytes": 75,
+      "sha256": "3869ea8f39ef29c8c57fdd7c39715c444504bd774579669e11ef5282c57cc65b"
+    },
+    "hia/platform/generation_witness_physical_result_v23/decision.hepta": {
+      "bytes": 47734,
+      "sha256": "9af7364dea98a2e27b1b13694bfd44ec62a288c93f9367f820b6bcf4a4c450aa"
+    },
+    "hia/platform/generation_witness_physical_result_v23/foundation-fragment.json": {
+      "bytes": 1454,
+      "sha256": "ce6b9127f33dbbbbfdf5d2b89b60ddc8c1a68462cc57e6c9927374fdc2841326"
+    },
+    "hia/platform/generation_witness_physical_result_v23/qualify.py": {
+      "bytes": 8342,
+      "sha256": "8826f3c9856d3b226611af618cdcddd468df34436bcbdd9d914b40be27b0480f"
+    },
+    "hia/platform/generation_witness_physical_result_v23/source-inputs.json": {
+      "bytes": 760,
+      "sha256": "a3ceeb9415c65c303c67072ba442803080eff2aaeb33e7cfd85faaca529e6405"
+    },
+    "hia/tests/test_settlement_generation_witness_physical_result_v23.py": {
+      "bytes": 12164,
+      "sha256": "2eb36e458960dfb5c371ed4e89ea379d4851c6b3d02c21757e6bb531678e6140"
+    }
+  }
+}

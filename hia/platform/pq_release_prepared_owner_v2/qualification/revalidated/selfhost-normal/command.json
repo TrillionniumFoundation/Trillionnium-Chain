@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/tmp/chain-hia-8163ac-pq-v2-source/observe_normal.py",
+    "--library",
+    "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost/pq-prepared-owner-v2.so",
+    "--corpus",
+    "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/retained-inputs/corpus.json",
+    "--original-observations",
+    "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/retained-inputs/original",
+    "--output",
+    "/dev/shm/chain-hia-8163ac-pq-v2-revalidation/selfhost-normal"
+  ],
+  "cwd": "/tmp/chain-hia-8163ac/Trillionnium-Chain",
+  "driver": {
+    "bytes": 6163,
+    "sha256": "0fd68dedcdd8e169b1c482e841dc6f52d1b82b1c0419850b85bda9701dabf11b"
+  },
+  "exit_code": 0,
+  "phase": "selfhost-normal",
+  "seconds": 1.0528274329990381,
+  "status": "COMPLETED"
+}

@@ -251,3 +251,65 @@ all thirteen obligations open and all sixteen classical/quantum cost points
 unproved. The development parameters, native semantic contract, null failure
 bounds, `HOLD_NO_GO`, and false activation, finality and execution-authority
 flags are unchanged. No Rust runtime source is edited in F2.
+
+
+## 9. Explicit current listed-source selection — 2026-12-16
+
+The default reader and `joint-consensus-qualification-v1.json` retain their
+frozen identities. On the source reviewed at
+`3bbb35ac64f7eafb75ea36313c372bae075e0ce1`, the default check refuses the
+changed Node Cargo manifest with `SOURCE_DIGEST_MISMATCH` and exit 2. This
+original observation is not converted into a qualification refusal or a pass.
+
+The source-review context was subsequently checked at
+`38d70ae2c253fcc42db52f05d316fb16ab99b3b6`. Its 23 listed inputs and frozen base
+are byte-identical to the preceding review. The new V24 signing component is
+outside this listed-source map. This context refresh does not relabel any
+earlier CI execution or establish a new runtime qualification.
+
+The additive `--current-source` option selects
+`config/pon/joint-consensus-current-source-v1.json` explicitly. It uses the same
+23-file roster and the same semantic, development-policy, obligation and
+fixed-probability checks. Its independent canonical map digest is
+`96a09b2952e2b7a206916dc5e367aa1e678369ff401a89798fcdee64a11dee02`.
+The only changed source pin is `trillionnium/crates/trnm-pon-node/Cargo.toml`,
+from `9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012`
+to `784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be`.
+The frozen base manifest is independently checked and reread against
+`abe5c09b3db2ef60ea6b23a7adfc92d492d41a15c83a71eb6c6c13c87567d3f5`.
+There is no automatic source selection, fallback or repinning.
+
+The reviewed Cargo delta adds the default-off `hia-classical-auth-native`
+feature. Its explicit Linux x86-64 branch enters
+`src/ingress/hia_classical_auth.rs`; worker failure returns an error without a
+Rust-success fallback. The private verified-request handoff still checks the
+canonical request and all returned identity/digest metadata. The embedded
+`authenticated_request.elf` bytes observed at the review source have length
+450102, Git blob `37d1ec814bc2acf6f07eceb0e4beb44b6837802e`, and SHA-256
+`e6fe02777eb822389bbba499c90fc8bef3fe2a6978e119ba1499b758a9457dd7`, matching
+the adapter constant. This static review and byte comparison do not establish
+binary reproducibility, native execution, whole-build closure, public-network
+qualification or post-quantum authentication. The 23-file map does not cover
+that whole optional feature's source or compiler dependency graph.
+
+The required repository-truth lane selects current source explicitly for both
+the reader and the retained 35 semantic test methods. Five additional local
+contract tests check distinct map identities, default refusal, current
+qualification refusal, frozen-base preservation and no fallback. These tests
+only inspect or change declarative local fixtures; they perform no native or
+network execution. Their success is separate from execution of the complete
+repository lane, source inventory and hosted build gates.
+
+```bash
+python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --current-source --check
+python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py --current-source
+python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --current-source --require-qualified
+```
+
+A consistent current-source check returns exit 0 with `HOLD_NO_GO`; the last
+command still returns exit 3 and `REFUSED_UNPROVED_JOINT_CONSENSUS`. All thirteen
+obligations remain open, eighteen environment parameters and sixteen cost
+points remain unknown, and all security-risk bounds remain null. Production,
+finality and execution authority remain false. The historical native revision
+anchor is unchanged; the recorded review commit is context, not an ancestry
+or source-origin assertion made by this reader.

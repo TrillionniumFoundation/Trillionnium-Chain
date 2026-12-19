@@ -1,0 +1,44 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-"
+    ],
+    "created_unix_ms": 1797327911764,
+    "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+    "env_keys": [
+      "CARGO_BUILD_JOBS",
+      "CARGO_HOME",
+      "HIA_NATIVE_COMPILER",
+      "HIA_NATIVE_COMPILER_SHA256",
+      "HIA_TOOLCHAIN_ROOT",
+      "LC_ALL",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "TMPDIR",
+      "TRNM_HIA_CARGO",
+      "TRNM_HIA_RUSTC"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "ai395",
+    "id": "1a279177b54-10ced-1cf3c",
+    "idempotency_key": "trnm-8163ac-v7-observer-diagnose-001",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a279177b54-10ced-1cf3c",
+    "request_digest": "b93b9ba7d5f3aa341fffeaaea9c238fc9037f860e1c98f2ebf1b161e73f8d6c4",
+    "request_fingerprint": 13347433065793956404,
+    "ssh_target": "ai395-lan",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a279177b54-10ced-1cf3c"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a279177b54-10ced-1cf3c"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "trnm.current-libtest-observation-fixture.v40",
+  "original_head": "a40aa2cd14292eae8c47154a53d81cb5b54d7a63",
+  "host": "ai395",
+  "original_outcome": "FAILED: 135 passed; 1 failed; 1 ignored; Unix-socket path exceeded SUN_LEN",
+  "files": {
+    "ai395-a40-m12-default.stdout.raw": {
+      "bytes": 14563,
+      "sha256": "8a63b6576ac060aa34f00e97946f9e92ad46534ab9d586d904003b76ecea7267"
+    },
+    "ai395-a40-m12-registry.stdout.raw": {
+      "bytes": 12798,
+      "sha256": "60727f1a88c5c3bf141cda5e571c1437f5a7feb778c6e586981b2f72414ee69d"
+    },
+    "ai395-a40-m12-ignored-registry.stdout.raw": {
+      "bytes": 57,
+      "sha256": "1d845a420987fc1857837c6c32626a99f4f19f64484de2820be62f5259d6d993"
+    },
+    "ai395-a40-short-m12-default.stdout.raw": {
+      "bytes": 13864,
+      "sha256": "dd5e1dcd4ea3a343c5e4be0c6cd9fb60efdc2b246f31973860a3523acd9477ca"
+    }
+  },
+  "control_tests_execute_native_code": false,
+  "failed_observation_is_a_success_fixture": false,
+  "short_path_library_outcome": "136 passed; 0 failed; 1 ignored; 0 filtered; actual original profile",
+  "short_path_original_driver_outcome": "FAIL: unchanged a40 single-line parser refused the interrupted parent result",
+  "new_parser_control_relabels_original_driver_result": false
+}

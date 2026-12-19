@@ -1,0 +1,129 @@
+{
+  "base_commit": "90d7679ef03b09b810e04f5b1e547e1fe48c65ce",
+  "central_changes": {
+    "partition": {
+      "after": {
+        "bytes": 35820,
+        "sha256": "04e79e711a49f800b27b473ecd2beae6a71be0deb65bf65029d6e202bb83e687"
+      },
+      "before": {
+        "bytes": 35754,
+        "sha256": "1334559abe9f4504c2d6ddfae3cdb4452b5e236fa6f95ab494f3391b36f8689c"
+      },
+      "only_added_module": "test_pq_release_prepared_owner_v2",
+      "plan": "split-state-import-snapshot-margin-v1",
+      "shard": "pq-release"
+    },
+    "workflow": {
+      "after": {
+        "bytes": 489946,
+        "sha256": "48351c6d2f2cbc767a7773bb15a28f7cdd597d4be90bf87c2129b664a9cece42"
+      },
+      "before": {
+        "bytes": 489946,
+        "sha256": "48351c6d2f2cbc767a7773bb15a28f7cdd597d4be90bf87c2129b664a9cece42"
+      },
+      "bytes_limit": 490000,
+      "existing_artifact_directory": true,
+      "timeout_minutes": 20,
+      "unchanged": true
+    }
+  },
+  "initial_attempt": {
+    "excess_bytes": 56,
+    "existing_limit": 490000,
+    "records": "pq-ci-wiring-attempt01.tar.xz",
+    "status": "ORIGINAL_STAGED_CHECK_REJECTED",
+    "workflow_bytes": 490056
+  },
+  "integration_candidate": "43e89841128c0a1f4db93e508c40a1c4ca0aa663",
+  "integration_patch": {
+    "hia/platform/pq_release_prepared_owner_v2/REGRESSION.md": {
+      "after": {
+        "bytes": 4251,
+        "sha256": "434aaec93df9e86a083590e4cda771975aeff4e8583225dab78bdae82aa6cb1c"
+      },
+      "before": {
+        "bytes": 4105,
+        "sha256": "e14450217bf0bfd5398234c1ce07462d6686721e31924b8a3d98014ce6dc0323"
+      }
+    },
+    "hia/platform/pq_release_prepared_owner_v2/regression-entry-fragment.json": {
+      "after": {
+        "bytes": 1071,
+        "sha256": "f19a77978dd2e9985c7ea0bda1edefac770f6d3d2c2746960dd23b92d2abe9c5"
+      },
+      "before": {
+        "bytes": 955,
+        "sha256": "510c3dc53a6a4605c581543f6f1dca5519f58e981c5a5b29010ac2056eefacde"
+      }
+    },
+    "hia/tests/test_pq_release_prepared_owner_v2.py": {
+      "after": {
+        "bytes": 4554,
+        "sha256": "23d080b9f682db1e27d1ed9ff9d1f64c31c1b508749ed27b75bffa90643393e4"
+      },
+      "before": {
+        "bytes": 4397,
+        "sha256": "f7723491b849159c04489f08474e16dadd3c7fa41a5e5cad2cb8e6bf820e60dd"
+      }
+    }
+  },
+  "members_checked": {
+    "hia/platform/pq_release_prepared_owner_v2/REGRESSION.md": {
+      "bytes": 4105,
+      "sha256": "e14450217bf0bfd5398234c1ce07462d6686721e31924b8a3d98014ce6dc0323"
+    },
+    "hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/README.md": {
+      "bytes": 2304,
+      "sha256": "77f30b0c55a09ce113f5bc6f9f55d76168ebbd064267352abce317396381493d"
+    },
+    "hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/complete-native-normal-evidence.zip": {
+      "bytes": 9834215,
+      "sha256": "c57cd3181c2f4ccf52e9b8b029629568441a342cee1a080b5650abd606a76027"
+    },
+    "hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/summary.json": {
+      "bytes": 15515,
+      "sha256": "ae23371fa8106e46168a0e22d1b228ecdcdc732bc5b1544385b09db470e458f5"
+    },
+    "hia/platform/pq_release_prepared_owner_v2/qualify.py": {
+      "bytes": 16054,
+      "sha256": "c5f063ddd4c38ca619474fb605d860efe16bdf7ae4a133c818e5909f700247cf"
+    },
+    "hia/platform/pq_release_prepared_owner_v2/regression-entry-fragment.json": {
+      "bytes": 955,
+      "sha256": "510c3dc53a6a4605c581543f6f1dca5519f58e981c5a5b29010ac2056eefacde"
+    },
+    "hia/tests/test_pq_release_prepared_owner_v2.py": {
+      "bytes": 4397,
+      "sha256": "f7723491b849159c04489f08474e16dadd3c7fa41a5e5cad2cb8e6bf820e60dd"
+    }
+  },
+  "new_runtime_execution_performed_by_transfer": false,
+  "original_candidate_source_controls": "FAIL_86_OF_88",
+  "original_standalone_gate": {
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "job_id": "1a2792b50a3-10ced-1d057",
+    "passed": 4,
+    "seconds": 49.589,
+    "skips": 0
+  },
+  "package": {
+    "bytes": 8979254,
+    "sha256": "72970d94704c2b6b612d557b4078154797db78c7ce48d091a3357495a153c0ee"
+  },
+  "retirement_accepted": false,
+  "runtime_sources_modified": false,
+  "schema": "trnm.pq-prepared-owner-ci-transfer.v1",
+  "subsequent_routing_correction": "pq-default-routing.json",
+  "test_evidence_selection": {
+    "default_ci_child": "hia-observations/pq-prepared-owner-v2",
+    "existing_runner_environment": "RUNNER_TEMP",
+    "explicit_override": "HIA_PQ_RELEASE_PREPARED_OWNER_V2_EVIDENCE",
+    "native_execution_after_patch_pending": true,
+    "original_four_methods_unchanged": true
+  },
+  "whole_chain_native": false
+}

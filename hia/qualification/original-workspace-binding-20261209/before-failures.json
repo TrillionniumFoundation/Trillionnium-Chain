@@ -1,0 +1,19 @@
+{
+  "adoption": {
+    "status": "failed",
+    "type": "ValueError",
+    "message": "retained Rust workspace differs",
+    "created_files": 0
+  },
+  "chb1": {
+    "status": "failed",
+    "type": "ValueError",
+    "message": "Wrong frozen original Rust workspace",
+    "created_files": 0
+  },
+  "m15": {
+    "status": "failed",
+    "type": "ValueError",
+    "message": "Original immutable Rust tree or lock changed"
+  }
+}

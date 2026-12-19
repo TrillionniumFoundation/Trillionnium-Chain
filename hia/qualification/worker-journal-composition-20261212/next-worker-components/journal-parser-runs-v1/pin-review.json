@@ -1,0 +1,18 @@
+{
+  "hia/platform/worker_journal_next_task/state_parser.py": {
+    "before_sha256": "9eeb4799ae5de9a90c82af665a684bbbb738a7ab99bcc11e0727b0a178e0c39d",
+    "after_sha256": "15b7bbff92f01cd2b09682db72622d0728c0d89f985403971456731123f24eb2"
+  },
+  "hia/platform/worker_journal_ack_decode/build.py": {
+    "before_sha256": "cd64565c4f3e7f1f6d6ad8cbb16d952d2c8688e768511b73870cd74ceaeb1506",
+    "after_sha256": "17dee6662d3a34b5c35f37c403e3095bd510576c5a373f0d6ce0c642830fc0cb"
+  },
+  "hia/platform/worker_journal_ingress_decode/build.py": {
+    "before_sha256": "f08be59da669a4d6fe2c2988dad72c8e715ec8aa9395826f02c5c5044f55bdb3",
+    "after_sha256": "2d699559d5e73f04fb5e0b2b2afa137614f91a7c5c96d787addf37a0a17b9847"
+  },
+  "hia/platform/worker_journal_submission_decode/build.py": {
+    "before_sha256": "13a6c1639982db27307876978a737171ac185373ddbac9aef509530e23f4151d",
+    "after_sha256": "28ddc78fe74238612724dc4bed141a3aeb2e52f3ded09cbd4d387716080bffb9"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source_head": "9677fd9e5ace9b533ae5e026f7563248e0e71157",
+  "baseline": {
+    "bytes": 9564,
+    "sha256": "cb74ba5749f41814199c2c761ed720a9e36fb90f6bbc93cd73c3082b6ded040c"
+  },
+  "modified": {
+    "bytes": 9726,
+    "sha256": "19a3382254be470520574c3c274155356e320f6607073202544eaa9e3efe1461"
+  },
+  "all_original_test_method_asts_unchanged": 15,
+  "only_fixture_temporary_root_changed": true,
+  "initial_snapshot_assertion": "FAILED: scratch saved fetched payload has an extra trailing newline; exact Git blob used for authoritative before/after comparison",
+  "snapshot_extra_trailing_newline": true
+}

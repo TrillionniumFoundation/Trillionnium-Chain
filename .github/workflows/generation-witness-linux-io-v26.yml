@@ -1,0 +1,187 @@
+# Explicit historical execution only. Current obligations run in the V42 routes.
+# The original bytes and their immutable historical digest are preserved separately.
+name: Historical source / Native Witness Linux physical I/O
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: historical-generation-witness-linux-io-v26-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  historical-native-linux-io-v26:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c
+      ROUTING_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Bind historical scope after runner allocation
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          printf 'HISTORICAL_SCOPE=%s/historical-scope-%s-%s-native-linux-io-v26\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - name: Checkout the triggering routing authority
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.ROUTING_HEAD }}
+          path: routing
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /scripts/ci/hia_current_profile_v42.py
+            /scripts/ci/hia_current_profiles_v42.json
+            /scripts/ci/hia_workflow_source_scope_v42.py
+      - name: Initialize fresh evidence before checkout
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          export EVIDENCE="$RUNNER_TEMP/generation-witness-linux-io-v26-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export INPUT_RUNTIME="$RUNNER_TEMP/generation-witness-linux-io-v26-inputs-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$EVIDENCE"
+          test ! -L "$EVIDENCE"
+          mkdir -m 700 "$EVIDENCE"
+          {
+            printf 'EVIDENCE=%s\n' "$EVIDENCE"
+            printf 'INPUT_RUNTIME=%s\n' "$INPUT_RUNTIME"
+          } >> "$GITHUB_ENV"
+          python3 -B - <<'PY'
+          import datetime
+          import json
+          import os
+          from pathlib import Path
+          record = {
+              'schema': 'trnm.witness-linux-io-workflow-initialization.v26',
+              'status': 'INITIALIZED_UNQUALIFIED',
+              'created_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'expected_head': os.environ['EXPECTED_HEAD'],
+              'repository': os.environ['GITHUB_REPOSITORY'],
+              'ref': os.environ['GITHUB_REF'],
+              'run_id': os.environ['GITHUB_RUN_ID'],
+              'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'evidence': os.environ['EVIDENCE'],
+              'input_runtime': os.environ['INPUT_RUNTIME'],
+              'source_checkout_performed': False,
+              'production_activation': False,
+          }
+          with (Path(os.environ['EVIDENCE']) / 'workflow-initialization.json').open('x') as stream:
+              json.dump(record, stream, sort_keys=True, indent=2)
+              stream.write('\n')
+          PY
+      - name: Checkout exact current native producer source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json
+            /formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Bind the exact producer and retain preflight streams
+        run: |
+          set -euo pipefail
+          {
+            test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+            test -z "$(git status --porcelain)"
+            producer_tree="$(git rev-parse 'HEAD^{tree}')"
+            git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+            test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+            test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+            test -z "$(git status --porcelain)"
+            bash scripts/project-preflight.sh --dev
+          } > "$EVIDENCE/producer-bind-preflight.stdout.raw" 2> "$EVIDENCE/producer-bind-preflight.stderr.raw"
+      - name: Checkout genuine public pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Admit genuine historical source scope
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-witness-linux-io-v26.yml \
+            --job native-linux-io-v26 \
+            --phase before --output "$HISTORICAL_SCOPE/historical-source-scope-before.json"
+      - name: Prepare pinned toolchain and ordinary compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Execute both fresh native backends, all physical cases and reader controls
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_generation_witness_linux_io_v26.py \
+            --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
+            --output "$EVIDENCE/linux-io"
+      - name: Recheck historical source scope without current qualification
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-witness-linux-io-v26.yml \
+            --job native-linux-io-v26 \
+            --phase after --output "$HISTORICAL_SCOPE/historical-source-scope-after.json"
+      - name: Package every retained success and failure observation
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs.py archive --output "$EVIDENCE"
+      - name: Retain complete exact-source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-generation-witness-linux-io-v26-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+            ${{ env.EVIDENCE }}/workflow-initialization.json
+            ${{ env.EVIDENCE }}/producer-bind-preflight.stdout.raw
+            ${{ env.EVIDENCE }}/producer-bind-preflight.stderr.raw
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Retain explicit historical source scope
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-source-scope-native-linux-io-v26-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.HISTORICAL_SCOPE }}
+          if-no-files-found: error
+          retention-days: 14

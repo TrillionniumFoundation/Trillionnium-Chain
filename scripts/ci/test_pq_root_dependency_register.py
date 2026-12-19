@@ -58,8 +58,41 @@ PREVIOUS_SOURCE_PINS = {
 }
 
 
+# Root workspace manifest as reviewed before the optional Worker boundary.
+# Prior snapshot reconstructions must not inherit the new live manifest.
+PRE_WORKER_WORKSPACE_MANIFEST_SHA256 = (
+    "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b"
+)
+
+
+# Exact 1309b9fd declared snapshot before the later default-off HIA bindings.
+# Preserve its identity; historical reconstructions must not inherit live manifests.
+PRE_GENERATION_SOURCE_PINS = {
+    "trillionnium/Cargo.lock":
+        "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "trillionnium/Cargo.toml":
+        "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd",
+    "trillionnium/crates/trnm-pon-node/Cargo.toml":
+        "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012",
+}
+PRE_GENERATION_SOURCE_SNAPSHOT_SHA256 = (
+    "493fce2ade11a1b64d420e3b557726d47012e417df8a1cea1a61b918fb98922b"
+)
+
+
+# Independently reviewed e343 snapshot before the V37 checked bulk-fold feature.
+PRE_BULK_FOLD_NODE_MANIFEST_SHA256 = (
+    "54777337d6fb839fc705b5f66229ab2f898a373eaf60dd6b5a26485cbfc09226"
+)
+PRE_BULK_FOLD_SOURCE_SNAPSHOT_SHA256 = (
+    "876d050daebf7511e72a88f2929e4f0adda1ef93195045b735db89153ffe4cbc"
+)
+
+
 # Exact preceding 975af9eb values; preserve its 45-input canonical identity.
 PREVIOUS_CURRENT_SOURCE_PINS = {
+    "trillionnium/Cargo.lock":
+        "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e",
     "trillionnium/crates/trnm-crypto-primitives/Cargo.toml":
         "ab2554b1c8ec1010735fa55ed1b16d45376f4936885dc3cc6f0121917250256d",
     "trillionnium/crates/trnm-crypto-primitives/src/pq_root_v3.rs":
@@ -71,6 +104,35 @@ PREVIOUS_CURRENT_SOURCE_PINS = {
     "trillionnium/crates/trnm-pon-node/src/lib.rs":
         "dc673c063229c4a2ce66174199d07f885f28203167b34410d1d0463e2cf99910",
 }
+
+
+# Exact preceding source review before the ordinary HIA verify feature.
+# Historical canonical identities retain their original review base. The live
+# validator remains pinned to its own current base and cannot accept these maps.
+PRE_NATIVE_VERIFY_REVIEW_BASE = "5c04c60e463462d9df8884786e0d5bb32af08a64"
+PRE_NATIVE_VERIFY_NODE_MANIFEST_SHA256 = (
+    "67f9d436b06ee14a31e63158ceba15c273e4a78d3b4e477fc909d63845f08384"
+)
+PRE_NATIVE_VERIFY_SOURCE_SNAPSHOT_SHA256 = (
+    "224558c246c8af9fc820200a0b9565a2592ed66d63a514d2481cb45e48a632c5"
+)
+
+# Preserve the genuine V39 review separately from the current V40 source map.
+PRE_NATIVE_DISPATCH_REVIEW_BASE = "f4a34f1522368faf2e1f06c2eeb7c351ed0433ac"
+PRE_NATIVE_DISPATCH_NODE_MANIFEST_SHA256 = (
+    "21f31a2cfa5c2f4a3a17e1eb0a28818d4e834521096aaed9207abebf59c1a9b0"
+)
+PRE_NATIVE_DISPATCH_SOURCE_SNAPSHOT_SHA256 = (
+    "eabf79a48c7a7a56a6700b121c16df55176d0f2de2de7ce02e672cade213ee85"
+)
+
+
+def historical_source_snapshot_digest(files):
+    canonical = json.dumps({
+        "review_base_revision": PRE_NATIVE_VERIFY_REVIEW_BASE,
+        "source_files_sha256": files,
+    }, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(canonical).hexdigest()
 
 
 def manifest():
@@ -531,9 +593,9 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(report["source_files_sha256"], self.data["source_files_sha256"])
         self.assertIn(NATIVE_CRYPTO, report["source_files_sha256"])
         self.assertEqual(len(report["source_files_sha256"]), 46)
-        self.assertEqual(report["review_base_revision"], "5c04c60e463462d9df8884786e0d5bb32af08a64")
+        self.assertEqual(report["review_base_revision"], "822b973426c3c40d6aab11c74ef7ee69f60257c3")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "c6366414d2ecc0bc598a2a4143be69ceb5091555a70dd50dfb94a04b35fb69ec")
+                         "7858f121ad6fda2a4c242739fa4a1f9ecc8d86cbf21fcc1eba297f4a98cd8cad")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
@@ -543,6 +605,25 @@ class ReviewedSourceTests(ContractCase):
         path.write_bytes(path.read_bytes() + b"\n// adversarial changed source\n")
         self.inspect_refuses("source hash mismatch")
 
+    def test_pre_dispatch_review_keeps_its_identity_and_remains_refused(self):
+        previous = deepcopy(self.data)
+        previous["review_base_revision"] = PRE_NATIVE_DISPATCH_REVIEW_BASE
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            PRE_NATIVE_DISPATCH_NODE_MANIFEST_SHA256
+        )
+        canonical = json.dumps({
+            "review_base_revision": previous["review_base_revision"],
+            "source_files_sha256": previous["source_files_sha256"],
+        }, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(),
+                         PRE_NATIVE_DISPATCH_SOURCE_SNAPSHOT_SHA256)
+        self.data = previous
+        self.write()
+        self.inspect_refuses("review_base_revision")
+        previous["review_base_revision"] = register.REVIEW_BASE
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
+
     def test_rewriting_source_and_its_manifest_hash_cannot_silently_regenerate_review(self):
         path = self.root / NATIVE_CRYPTO
         path.write_bytes(path.read_bytes() + b"\n// unreviewed candidate\n")
@@ -551,11 +632,35 @@ class ReviewedSourceTests(ContractCase):
         self.inspect_refuses("frozen reviewed snapshot")
 
 
+    def test_pre_generation_snapshot_keeps_its_identity_but_is_refused(self):
+        previous = deepcopy(self.data)
+        previous["source_files_sha256"].update(PRE_GENERATION_SOURCE_PINS)
+        self.assertEqual(historical_source_snapshot_digest(previous["source_files_sha256"]),
+                         PRE_GENERATION_SOURCE_SNAPSHOT_SHA256)
+        self.data = previous
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
+
+    def test_e343_snapshot_keeps_its_identity_but_latest_refuses_it(self):
+        previous = deepcopy(self.data)
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            PRE_BULK_FOLD_NODE_MANIFEST_SHA256
+        )
+        self.assertEqual(historical_source_snapshot_digest(previous["source_files_sha256"]),
+                         PRE_BULK_FOLD_SOURCE_SNAPSHOT_SHA256)
+        self.data = previous
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
+
     def test_preceding_forty_five_input_snapshot_keeps_its_original_identity(self):
         previous = deepcopy(self.data)
         previous["review_base_revision"] = "975af9eb4a7f15b405de602552fa05021a176c11"
         previous["source_files_sha256"].pop(COST_EXAMPLE)
         previous["source_files_sha256"].update(PREVIOUS_CURRENT_SOURCE_PINS)
+        previous["source_files_sha256"]["trillionnium/Cargo.toml"] = PRE_WORKER_WORKSPACE_MANIFEST_SHA256
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            PRE_GENERATION_SOURCE_PINS["trillionnium/crates/trnm-pon-node/Cargo.toml"]
+        )
         canonical = json.dumps({
             "review_base_revision": previous["review_base_revision"],
             "source_files_sha256": previous["source_files_sha256"],
@@ -566,6 +671,22 @@ class ReviewedSourceTests(ContractCase):
         self.data = previous
         self.write()
         self.inspect_refuses("review_base_revision")
+
+    def test_preceding_lock_snapshot_keeps_its_identity_but_is_refused(self):
+        previous = deepcopy(self.data)
+        previous["source_files_sha256"]["trillionnium/Cargo.lock"] = (
+            "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+        )
+        previous["source_files_sha256"]["trillionnium/Cargo.toml"] = PRE_WORKER_WORKSPACE_MANIFEST_SHA256
+        previous["source_files_sha256"]["trillionnium/crates/trnm-crypto-primitives/Cargo.toml"] = "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            PRE_GENERATION_SOURCE_PINS["trillionnium/crates/trnm-pon-node/Cargo.toml"]
+        )
+        self.assertEqual(historical_source_snapshot_digest(previous["source_files_sha256"]),
+                         "c6366414d2ecc0bc598a2a4143be69ceb5091555a70dd50dfb94a04b35fb69ec")
+        self.data = previous
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
 
     def test_cost_observation_source_is_required_and_cannot_repin_its_own_review(self):
         path = self.root / COST_EXAMPLE
@@ -604,12 +725,35 @@ class ReviewedSourceTests(ContractCase):
         self.write()
         self.inspect_refuses("frozen reviewed snapshot")
 
+    def test_reverted_curve_dependency_cannot_repin_its_own_review(self):
+        relative = "trillionnium/Cargo.lock"
+        path = self.root / relative
+        raw = path.read_bytes()
+        current = (b'name = "curve25519-dalek"\nversion = "5.1.0"\n'
+                   b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                   b'checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"')
+        previous = (b'name = "curve25519-dalek"\nversion = "5.0.0"\n'
+                    b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                    b'checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"')
+        self.assertEqual(raw.count(current), 1)
+        path.write_bytes(raw.replace(current, previous, 1))
+        previous_sha256 = hashlib.sha256(path.read_bytes()).hexdigest()
+        # The historical lock is pinned separately above; this mutation uses
+        # the actual current lock, including the optional Worker and HIA prepare entries.
+        self.assertEqual(previous_sha256,
+                         "54dc3f78c0def3fcddaf712670a71957d8fab9e1927e7bf88ac3baebdb1ed2e1")
+        self.inspect_refuses("source hash mismatch: trillionnium/Cargo.lock")
+        self.data["source_files_sha256"][relative] = previous_sha256
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
+
     def test_previous_review_identity_is_preserved_as_a_refused_input(self):
         previous = deepcopy(self.data)
         previous["review_base_revision"] = PREVIOUS_REVIEW_BASE
         # The separately added cost example was absent from the original review.
         previous["source_files_sha256"].pop(COST_EXAMPLE)
         previous["source_files_sha256"].update(PREVIOUS_SOURCE_PINS)
+        previous["source_files_sha256"]["trillionnium/Cargo.toml"] = PRE_WORKER_WORKSPACE_MANIFEST_SHA256
         canonical = json.dumps({
             "review_base_revision": previous["review_base_revision"],
             "source_files_sha256": previous["source_files_sha256"],
@@ -622,7 +766,25 @@ class ReviewedSourceTests(ContractCase):
 
     def test_each_superseded_source_pin_is_refused_under_the_current_review(self):
         current = deepcopy(self.data)
+        previous = deepcopy(current)
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            PRE_NATIVE_VERIFY_NODE_MANIFEST_SHA256
+        )
+        self.assertEqual(historical_source_snapshot_digest(previous["source_files_sha256"]),
+                         PRE_NATIVE_VERIFY_SOURCE_SNAPSHOT_SHA256)
+        previous["review_base_revision"] = PRE_NATIVE_VERIFY_REVIEW_BASE
+        self.data = previous
+        self.write()
+        self.inspect_refuses("review_base_revision")
         superseded = list(PREVIOUS_SOURCE_PINS.items())
+        superseded.append((
+            "trillionnium/crates/trnm-pon-node/Cargo.toml",
+            PRE_NATIVE_VERIFY_NODE_MANIFEST_SHA256,
+        ))
+        superseded.append((
+            "trillionnium/crates/trnm-pon-node/Cargo.toml",
+            PRE_NATIVE_DISPATCH_NODE_MANIFEST_SHA256,
+        ))
         superseded.append((
             "trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
             "4dc3fd4c60ee7548adb5b50f8658a8ff9529dcbbeae98bb590f03458a707f0a6",

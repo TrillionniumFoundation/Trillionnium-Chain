@@ -1,0 +1,41 @@
+{
+  "files": 1843,
+  "final_worker": {
+    "artifact": {
+      "bytes": 5364856,
+      "sha256": "ef46f7585cc55264ca9bb40412c6d7df41d8b0fce92b8bc7d31f9d07c3332729"
+    },
+    "elf_type": 3,
+    "exact_hia_path_instructions": true,
+    "exact_lock_image": true,
+    "lock_rw_bytes": 4096,
+    "lock_rx_bytes": 16384,
+    "relro": true,
+    "rwx": false,
+    "single_embedded_statx_cache": true,
+    "stack_executable": false
+  },
+  "native_inputs": 109,
+  "native_sources_unchanged": true,
+  "production_activation": false,
+  "retained_old_static_inputs": [
+    "hia/src/crypto/sha256_stream.hepta",
+    "hia/src/worker_agent/execute_payload_digest.hepta",
+    "hia/src/worker_agent/task_state_advance.hepta",
+    "hia/toolchain.lock.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/payload_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/selfhost.hex"
+  ],
+  "schema": "trnm.worker-task-lock-embedded-source-pack.v1",
+  "source_pack": "/workspace/scratch/d0bb6b996b60/worker-task-lock-source-pack-v1/source-pack",
+  "source_pack_unchanged": true,
+  "source_pack_worker_build": true,
+  "static_binding_files": [
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_sections.ld"
+  ],
+  "status": "PASS",
+  "whole_worker_native": false
+}

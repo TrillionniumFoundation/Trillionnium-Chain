@@ -1,0 +1,27 @@
+{
+  "actual_builds": 6,
+  "actual_log_checked_by_production_reader": true,
+  "all_actual_build_provenance_valid": true,
+  "all_five_original_oracles_fenced": true,
+  "backends": {
+    "direct": 2,
+    "selfhost": 4
+  },
+  "linked_builds": 0,
+  "native_calls_through_shared_runner": [
+    {
+      "backend": "direct",
+      "count": 4,
+      "outcome": "returned"
+    },
+    {
+      "backend": "selfhost",
+      "count": 4,
+      "outcome": "returned"
+    }
+  ],
+  "pinned_cold_compiler": true,
+  "scope": "Build and raw-log acceptance conditions on actual local output. Full hosted lineage and the other 36 actual jobs remain NOT_EXECUTED.",
+  "selfhost_builds": 4,
+  "status": "PASS"
+}

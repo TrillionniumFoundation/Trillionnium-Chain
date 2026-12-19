@@ -1,0 +1,134 @@
+{
+  "schema": "trnm.original-frozen-git-materialization.v1",
+  "status": "PASS",
+  "revision": "f7dc1ba73ad1354af5aa776a4a715b1ac343eb24",
+  "expected_subtree": "563bb7e471b3db278d50feceb3cbac7de4ab281a",
+  "blob_count": 1700,
+  "git_worktree_before": {
+    "head": "90d7679ef03b09b810e04f5b1e547e1fe48c65ce",
+    "status": "M  config/hia-migration-additions-v2.json\nM  config/pon/pq-cross-branch-corpus-v1.json\nM  docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md\nA  hia/platform/pq_release_prepared_owner_v2/REGRESSION.md\nA  hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/README.md\nA  hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/complete-native-normal-evidence.zip\nA  hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/summary.json\nA  hia/platform/pq_release_prepared_owner_v2/qualify.py\nA  hia/platform/pq_release_prepared_owner_v2/regression-entry-fragment.json\nM  hia/qualification/owner-carriers-20261215/README.md\nM  hia/qualification/owner-carriers-20261215/files.json\nA  hia/qualification/owner-carriers-20261215/integration-90d7679.tar.xz\nA  hia/qualification/owner-carriers-20261215/pq-ci-wiring-attempt01.tar.xz\nA  hia/qualification/owner-carriers-20261215/pq-v2-ci-source-transfer.json\nA  hia/qualification/owner-carriers-20261215/publication-90d7679-push.stderr.xz\nA  hia/qualification/owner-carriers-20261215/publication-90d7679.json\nA  hia/qualification/owner-carriers-20261215/source-controls-90d7679.tar.xz\nA  hia/qualification/owner-carriers-20261215/transport-90d7679.json\nA  hia/tests/test_pq_release_prepared_owner_v2.py\nM  hia/tools/component_partition.py\n"
+  },
+  "git_worktree_after": {
+    "head": "90d7679ef03b09b810e04f5b1e547e1fe48c65ce",
+    "status": "M  config/hia-migration-additions-v2.json\nM  config/pon/pq-cross-branch-corpus-v1.json\nM  docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md\nA  hia/platform/pq_release_prepared_owner_v2/REGRESSION.md\nA  hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/README.md\nA  hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/complete-native-normal-evidence.zip\nA  hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/summary.json\nA  hia/platform/pq_release_prepared_owner_v2/qualify.py\nA  hia/platform/pq_release_prepared_owner_v2/regression-entry-fragment.json\nM  hia/qualification/owner-carriers-20261215/README.md\nM  hia/qualification/owner-carriers-20261215/files.json\nA  hia/qualification/owner-carriers-20261215/integration-90d7679.tar.xz\nA  hia/qualification/owner-carriers-20261215/pq-ci-wiring-attempt01.tar.xz\nA  hia/qualification/owner-carriers-20261215/pq-v2-ci-source-transfer.json\nA  hia/qualification/owner-carriers-20261215/publication-90d7679-push.stderr.xz\nA  hia/qualification/owner-carriers-20261215/publication-90d7679.json\nA  hia/qualification/owner-carriers-20261215/source-controls-90d7679.tar.xz\nA  hia/qualification/owner-carriers-20261215/transport-90d7679.json\nA  hia/tests/test_pq_release_prepared_owner_v2.py\nM  hia/tools/component_partition.py\n"
+  },
+  "tracked_sources_modified": false,
+  "original_test_lazy_fetch_disabled": true,
+  "preparation_uses_normal_git_object_fetch": true,
+  "archive_retained": {
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/receipts/pq-v2-ci-frozen-inputs01/frozen-tree-archive.stdout.tar",
+    "bytes": 30351360,
+    "sha256": "ff6259217316e63fa5329a255a1ee5de3253eab7f9b453a9af6d945d5d9dcaf6"
+  },
+  "commands": [
+    {
+      "label": "preflight-before",
+      "argv": [
+        "/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03669182397425175,
+      "stdout": {
+        "bytes": 167,
+        "sha256": "deb82f2275fda07f8d65d570c6d5274178daa54dacb0b67cc8844860c5b5579b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "frozen-tree-identity",
+      "argv": [
+        "/usr/bin/git",
+        "--no-replace-objects",
+        "-C",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+        "rev-parse",
+        "f7dc1ba73ad1354af5aa776a4a715b1ac343eb24:trillionnium"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0024379175156354904,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "891b328724fe2e96fb296e11f13593c8b96f642b6312783ddcdb38adcf6dd1c7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "frozen-tree-list",
+      "argv": [
+        "/usr/bin/git",
+        "--no-replace-objects",
+        "-C",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+        "ls-tree",
+        "-r",
+        "-z",
+        "563bb7e471b3db278d50feceb3cbac7de4ab281a"
+      ],
+      "exit_code": 0,
+      "seconds": 0.003375209867954254,
+      "stdout": {
+        "bytes": 194238,
+        "sha256": "384b146d43bf197a7825c22e860786d5cef5f53298d49a2f2b5c75e4d601e532"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "frozen-tree-archive",
+      "argv": [
+        "/usr/bin/git",
+        "--no-replace-objects",
+        "-C",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+        "-c",
+        "tar.umask=0022",
+        "archive",
+        "--prefix=trillionnium/",
+        "563bb7e471b3db278d50feceb3cbac7de4ab281a"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1262012179940939,
+      "stdout": {
+        "bytes": 30351360,
+        "sha256": "ff6259217316e63fa5329a255a1ee5de3253eab7f9b453a9af6d945d5d9dcaf6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "original-workflow-bootstrap",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "scripts.ci.test_hia_workflow_bootstrap"
+      ],
+      "exit_code": 0,
+      "seconds": 19.11173626035452,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 5816,
+        "sha256": "45aad14e2c4f39be21f11233a59b8789f0284385e7ccfec45c15518ebb7d63c2"
+      }
+    }
+  ],
+  "original_bootstrap_tests": 30,
+  "original_tests_modified": false
+}

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "compact_archive": {
+    "bytes": 84356,
+    "sha256": "332f88b394759a9a4ea8b7bd950f5bc4e3820c1fc5593cb0df926280a3041f03"
+  },
+  "exact_compact_files": 35,
+  "exact_current_sources": 300,
+  "source_manifest_sha256": "82fc0fd92ad1422ed5fcb86376c4784d2b004b01432ff96157c040cd7e19706d",
+  "qualification_report": {
+    "bytes": 622385,
+    "sha256": "0a757d62fe0a5dd75692d26cc06403f2bea2ac378b6dfecb537d155811a21b10"
+  },
+  "tests": 4,
+  "test_seconds": 399.653,
+  "wrapper_seconds": 399.83775998902274,
+  "native_image": {
+    "bytes": 1104552,
+    "sha256": "4d2deeda04d7c3e552911cbd368d78fb4bac406750016b9794ad652a5e749549"
+  },
+  "comparison": {
+    "accepted_releases": 8145,
+    "accepted_root_rotations": 56,
+    "cases": 8266,
+    "current_checks": 9,
+    "full_replayed_events": 8192,
+    "natural_retired_keys": 4096,
+    "recoveries": 13,
+    "refusals": 54,
+    "status": "PASS",
+    "successful_recoveries": 4
+  },
+  "independent_mutants_replayed": 36,
+  "independent_seconds": 55.970376692013815,
+  "full_positive_retained_files": 2705,
+  "full_positive_retained_bytes": 1631408423,
+  "whole_ci": false,
+  "whole_chain_native": false,
+  "production_activation": false,
+  "rust_retired": false,
+  "prior_root_review_attempt": "Root initially searched stdout for unittest summary; actual unittest output is in retained stderr. That assertion refused before copying evidence or changing source. Corrected review validates both raw stream identities and the actual stderr summary."
+}

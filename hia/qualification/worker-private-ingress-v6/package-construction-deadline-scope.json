@@ -1,0 +1,84 @@
+{
+  "actual_original_construction_seconds": 300.1090563889593,
+  "actual_reference": {
+    "clean_worktree": true,
+    "head": "09ccb027ee87796bbfc6048369a13a5beaf7db0c",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v6/reference-checkout",
+    "tree": "a6d39b3f5441ba3acfe032555a2a6a775e81c5e2"
+  },
+  "after_qualifier": {
+    "bytes": 11745,
+    "sha256": "28f35c3b4b3243fb83bc08497ca4f2a9973318b682cc47789ca2ed6c93e82120"
+  },
+  "before_qualifier": {
+    "bytes": 11745,
+    "sha256": "c80af579c1ab3d544c2b8362b8cfdc91b18f10c5648a1b50c4f4ed7a75085f7d"
+  },
+  "compressed_failed_result": {
+    "bytes": 32052,
+    "sha256": "af60f11bbeac537d1500574adcef8edc4af0a5040f3f8c1f79700a9b8f9d49ba"
+  },
+  "failed_source_pair_relabelled": false,
+  "four_second_service_budget_changed": false,
+  "new_construction_seconds": 900,
+  "old_construction_seconds": 300,
+  "ordinary_worker_runtime_accepted": false,
+  "original_command": {
+    "bytes": 941,
+    "sha256": "1421e90ddc1d63458dfc19cbe279a1851e0ca6618ee65ab21e7dd2a7fa613a1e"
+  },
+  "original_worker_deadlines": {
+    "flush_bounded_runtime": 60,
+    "private_submit_stdio": 60,
+    "trnm-worker-agent": 1200
+  },
+  "raw_failed_result": {
+    "bytes": 149384,
+    "sha256": "95d71902825ca190ae6a85c96f8a4754b8488d49f227c61e86fb2901201272e7"
+  },
+  "reason": "The seven-role cold package includes a separately source-bound Log shared-Ack construction. Its offline build budget is independent of Worker test and service-runtime deadlines.",
+  "schema": "trnm.worker-seven-owner-package-construction-timeout.v1",
+  "status": "FAIL",
+  "terminal": {
+    "at_unix_ms": 1797240209385,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a273d7723d-10ced-17af7",
+    "launch_nonce": "dc467088c8d8f69eb3b3d3a2e13ec701",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 588,
+        "stored": 588
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "worker_runtime_started_by_failed_attempt": false,
+  "worker_test_deadlines_changed": false
+}

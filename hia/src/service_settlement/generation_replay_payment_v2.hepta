@@ -1,0 +1,150 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_replay_payment_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"grpay_payment"}
+  ret(status)
+end
+
+fn grpay_payment(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  length:usize = buffer.len(r)
+  frame_size:usize = const() {"value":764}
+  exact:bool = compare.eq(length,frame_size)
+  branch exact header(r,o) bad()
+block header(hr:readbuf,ho:mutbuf)
+  tag_at:usize = const() {"value":0}
+  type_at:usize = const() {"value":209}
+  prior_at:usize = const() {"value":450}
+  tag:u8 = buffer.load(hr,tag_at)
+  source_type:u8 = buffer.load(hr,type_at)
+  has_prior:u8 = buffer.load(hr,prior_at)
+  event_tag:u8 = const() {"value":7}
+  kind_max:u8 = const() {"value":3}
+  one:u8 = const() {"value":1}
+  payment:bool = compare.eq(tag,event_tag)
+  source_known:bool = compare.le(source_type,kind_max)
+  prior_known:bool = compare.le(has_prior,one)
+  with_prior:bool = compare.eq(has_prior,one)
+  a:bool = bool.and(payment,source_known)
+  good:bool = bool.and(a,prior_known)
+  branch good capacity(hr,ho,with_prior,source_type) bad()
+block capacity(cr:readbuf,co:mutbuf,cp:bool,ct:u8)
+  available:usize = buffer.len(co)
+  needed:usize = const() {"value":217}
+  fits:bool = compare.ge(available,needed)
+  branch fits context(cr,co,cp,ct) short()
+block context(xr:readbuf,xo:mutbuf,xp:bool,xt:u8)
+  same_config_left:usize = const() {"value":33}
+  same_config_right:usize = const() {"value":354}
+  same_config_width:usize = const() {"value":96}
+  same_config:bool = call(xr,same_config_left,same_config_right,same_config_width) {"function":"grl_equal"}
+  branch same_config prior(xr,xo,xp,xt) context_error()
+block prior(pr:readbuf,po:mutbuf,pp:bool,pt:u8)
+  branch pp compare_prior(pr,po,pt) record(pr,po,pt)
+block compare_prior(ar:readbuf,ao:mutbuf,at:u8)
+  next_gen_at:u64 = const() {"value":201}
+  next_gen:u64 = call(ar,next_gen_at) {"function":"tr_read"}
+  prev_gen_at:u64 = const() {"value":619}
+  prev_gen:u64 = call(ar,prev_gen_at) {"function":"tr_read"}
+  newer:bool = compare.gt(next_gen,prev_gen)
+  identical_left:usize = const() {"value":33}
+  identical_right:usize = const() {"value":451}
+  identical_width:usize = const() {"value":176}
+  identical:bool = call(ar,identical_left,identical_right,identical_width) {"function":"grl_equal"}
+  admissible:bool = bool.or(newer,identical)
+  branch admissible record(ar,ao,at) stale()
+block record(rr:readbuf,ro:mutbuf,rt:u8)
+  flag_at:usize = const() {"value":627}
+  flags:u8 = buffer.load(rr,flag_at)
+  present_bit:u8 = const() {"value":1}
+  bit0:u8 = bit.and(flags,present_bit)
+  present:bool = compare.eq(bit0,present_bit)
+  same_id_left:usize = const() {"value":1}
+  same_id_right:usize = const() {"value":628}
+  same_id_width:usize = const() {"value":32}
+  same_id:bool = call(rr,same_id_left,same_id_right,same_id_width) {"function":"grl_equal"}
+  found:bool = bool.and(same_id,present)
+  branch found fence(rr,ro,rt,flags) unknown()
+block fence(fr:readbuf,fo:mutbuf,ft:u8,ff:u8)
+  flags_mask:u8 = const() {"value":232}
+  need_mask:u8 = const() {"value":72}
+  snapshot:u8 = bit.and(ff,flags_mask)
+  state_ok:bool = compare.eq(snapshot,need_mask)
+  same_operation_left:usize = const() {"value":306}
+  same_operation_right:usize = const() {"value":724}
+  same_operation_width:usize = const() {"value":32}
+  same_operation:bool = call(fr,same_operation_left,same_operation_right,same_operation_width) {"function":"grl_equal"}
+  can_pay:bool = bool.and(state_ok,same_operation)
+  branch can_pay bind(fr,fo,ft,ff) fence_error()
+block bind(br:readbuf,bo:mutbuf,bt:u8,bf:u8)
+  task_discriminant:u8 = const() {"value":2}
+  kind_ok:bool = compare.eq(bt,task_discriminant)
+  same_task_left:usize = const() {"value":210}
+  same_task_right:usize = const() {"value":660}
+  same_task_width:usize = const() {"value":32}
+  same_task:bool = call(br,same_task_left,same_task_right,same_task_width) {"function":"grl_equal"}
+  same_subject_left:usize = const() {"value":242}
+  same_subject_right:usize = const() {"value":628}
+  same_subject_width:usize = const() {"value":32}
+  same_subject:bool = call(br,same_subject_left,same_subject_right,same_subject_width) {"function":"grl_equal"}
+  same_beneficiary_left:usize = const() {"value":274}
+  same_beneficiary_right:usize = const() {"value":692}
+  same_beneficiary_width:usize = const() {"value":32}
+  same_beneficiary:bool = call(br,same_beneficiary_left,same_beneficiary_right,same_beneficiary_width) {"function":"grl_equal"}
+  gross_at:u64 = const() {"value":338}
+  gross:u64 = call(br,gross_at) {"function":"tr_read"}
+  net_at:u64 = const() {"value":346}
+  net:u64 = call(br,net_at) {"function":"tr_read"}
+  whole_at:u64 = const() {"value":756}
+  whole:u64 = call(br,whole_at) {"function":"tr_read"}
+  gross_ok:bool = compare.eq(gross,whole)
+  credit_ok:bool = compare.eq(net,whole)
+  ab:bool = bool.and(kind_ok,same_task)
+  bb:bool = bool.and(same_subject,same_beneficiary)
+  cb:bool = bool.and(gross_ok,credit_ok)
+  proof:bool = bool.and(ab,bb)
+  bound:bool = bool.and(proof,cb)
+  branch bound publish(br,bo,bf) binding_error()
+block publish(yr:readbuf,yo:mutbuf,yf:u8)
+  payment_bit:u8 = const() {"value":128}
+  next_flags:u8 = bit.or(yf,payment_bit)
+  dst_flags:usize = const() {"value":0}
+  _ = buffer.store(yo,dst_flags,next_flags)
+  dst_anchor:usize = const() {"value":1}
+  in_anchor:usize = const() {"value":33}
+  anchor_len:usize = const() {"value":176}
+  _ = buffer.copy_range(yo,yr,dst_anchor,in_anchor,anchor_len)
+  dst_id:usize = const() {"value":177}
+  in_id:usize = const() {"value":1}
+  id_len:usize = const() {"value":32}
+  _ = buffer.copy_range(yo,yr,dst_id,in_id,id_len)
+  dst_select:usize = const() {"value":209}
+  dst_length:usize = const() {"value":213}
+  from:usize = const() {"value":33}
+  size:usize = const() {"value":321}
+  _off:usize = call(yo,dst_select,from) {"function":"grl_put32"}
+  _size:usize = call(yo,dst_length,size) {"function":"grl_put32"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block bad()
+  bad_rc:u32 = const() {"value":101}
+  ret(bad_rc)
+block short()
+  short_rc:u32 = const() {"value":102}
+  ret(short_rc)
+block context_error()
+  context_error_rc:u32 = const() {"value":1}
+  ret(context_error_rc)
+block stale()
+  stale_rc:u32 = const() {"value":2}
+  ret(stale_rc)
+block unknown()
+  unknown_rc:u32 = const() {"value":3}
+  ret(unknown_rc)
+block fence_error()
+  fence_error_rc:u32 = const() {"value":4}
+  ret(fence_error_rc)
+block binding_error()
+  binding_error_rc:u32 = const() {"value":5}
+  ret(binding_error_rc)
+end

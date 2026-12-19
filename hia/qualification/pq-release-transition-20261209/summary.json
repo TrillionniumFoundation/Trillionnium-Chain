@@ -1,0 +1,147 @@
+{
+  "comparison": {
+    "accepted_transitions": 8205,
+    "cases": 8309,
+    "current_checks": 18,
+    "full_history_renewals": 4096,
+    "full_history_unique": 4096,
+    "refused_transitions": 82,
+    "status": "PASS"
+  },
+  "counts": {
+    "accepted": 8205,
+    "accepts": 8287,
+    "actual_signatures": 8229,
+    "checks": 18,
+    "refused": 82,
+    "resets": 4,
+    "retained_content_renewals": 4096,
+    "rows": 8309,
+    "unique_history_accepts": 4096
+  },
+  "fixture_seconds": 378.85075494414195,
+  "full_evidence": "/home/qq/trnm-hia-continuation-386149/pq-transition-full-v3",
+  "full_original": {
+    "doctests": 2,
+    "report": {
+      "bytes": 184112,
+      "sha256": "b99a396b14568452cd46625c5774dd60b2242aff90752f85c31b0d1985d7df01"
+    },
+    "source_bound_reused": true,
+    "tests": 343
+  },
+  "image": {
+    "bytes": 1089976,
+    "sha256": "9a71ab9052492df11fa2d6b8355a6c2e7def1a8e43f8e57a85752900fb0d2e3c"
+  },
+  "job_id": "1a25e20ddbf-10ced-b7e",
+  "native_build": {
+    "compiler_invocations": 27,
+    "exports": 94,
+    "host_machine_emitter_used": false,
+    "layers": 3,
+    "recorded_stages": 29,
+    "status": "PASS",
+    "units": 8
+  },
+  "native_controls": {
+    "concurrent_authorities": 32,
+    "emitter_controls": 10,
+    "normal_controls": 11,
+    "status": "PASS"
+  },
+  "native_replay_seconds": 47.015478373039514,
+  "object": {
+    "bytes": 12672,
+    "sha256": "e2c1b000de8899ec1b4370f58b616fe139687e1a5cd31787017c55f92d7a1bc7"
+  },
+  "open_scope": {
+    "accept_bundle_ported": false,
+    "allocation_failure_equivalence_qualified": false,
+    "complete_release_authority": false,
+    "constant_time_qualified": false,
+    "durable_authority_ported": false,
+    "node_integration_complete": false,
+    "production_activation": false,
+    "recovery_ported": false,
+    "retirement_accepted": false,
+    "root_rotation_ported": false,
+    "whole_chain_native": false,
+    "whole_ci": false
+  },
+  "original_execution": {
+    "fresh_observer_cases": 8309,
+    "original_crypto_doctests": 2,
+    "original_crypto_tests": 343,
+    "original_release_doctests": 0,
+    "original_release_tests": 67,
+    "release_executables": 1,
+    "release_stages": 13,
+    "retained_libraries": 69,
+    "status": "PASS"
+  },
+  "original_public_observer_seconds": 6.924873884767294,
+  "original_public_seconds": 66.93041495000944,
+  "original_release_test_seconds": 54.504410210996866,
+  "prior_v2_preserved": true,
+  "qualification_seconds": 479.2065346860327,
+  "readback_controls": {
+    "controls": 24,
+    "names": [
+      "missing-observer-executable",
+      "empty-original-stage-graph-library-rosters",
+      "failed-full-original-with-zero-tests",
+      "empty-emitter-roster",
+      "omitted-required-rlib",
+      "omitted-original-test-executable",
+      "forged-original-filtered-tests",
+      "forged-original-library-profile",
+      "omitted-original-observer-output",
+      "changed-emitter-output-bytes",
+      "changed-native-image-binding",
+      "changed-fixture-image-binding",
+      "changed-normal-image-binding",
+      "empty-normal-control-roster",
+      "incomplete-concurrent-owner-roster",
+      "missing-original-raw-stage-receipt",
+      "omitted-retained-inventory-entry",
+      "empty-native-stage-roster",
+      "duplicate-native-compiler-invocations",
+      "missing-native-symbol-stream",
+      "resealed-native-symbol-mismatch",
+      "changed-native-link-flags",
+      "missing-native-compiler-stdout",
+      "missing-initial-compiler-stream"
+    ],
+    "status": "PASS"
+  },
+  "report": {
+    "bytes": 426750,
+    "sha256": "9d7c89f585fff4f804951d1c1dbaf28b9e6810f107232edac3476482b63846ba"
+  },
+  "retained_files": 1833,
+  "retained_total_bytes": 1416215047,
+  "run": "v3-clean-publishable-source",
+  "runtime_host_business_proxy": false,
+  "schema": "trnm.pq-release-transition-review-summary.v1",
+  "source_after": {
+    "bytes": 46193,
+    "sha256": "8c76ec590051ee79f42cbacc867d2b1e35b236025475893375e03ad49b5e1497"
+  },
+  "source_before": {
+    "bytes": 46193,
+    "sha256": "8c76ec590051ee79f42cbacc867d2b1e35b236025475893375e03ad49b5e1497"
+  },
+  "source_cleanup": {
+    "bytes": 2351,
+    "sha256": "8e2a1c8833184656f1e4b167b337d993023e01ecda1e62f5babe19d13932ac3b"
+  },
+  "source_inputs": 270,
+  "source_integrity_controls": {
+    "controls": 20,
+    "status": "PASS"
+  },
+  "status": "PASS",
+  "wrapper_seconds": 492.968,
+  "wrapper_tests": 4
+}

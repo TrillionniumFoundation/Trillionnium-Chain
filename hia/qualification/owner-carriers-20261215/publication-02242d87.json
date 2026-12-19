@@ -1,0 +1,498 @@
+{
+  "schema": "trnm.hia.confirmed-publication.v1",
+  "candidate": {
+    "schema": "trnm.hia.publication-candidate.v1",
+    "commit": "02242d87035de1b0bdb971821e99dad3074e55b6",
+    "tree": "15b3b688e52874f2d60317eabfd953360758269d",
+    "parent": "29062d0a67869a9d524c595e898cb8d4748604a2",
+    "branch": "feature/chain-hia-native",
+    "local_branch": "feature/chain-hia-8163ac-integration",
+    "bundle": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-prepare-v10-02242d87035de1b0bdb971821e99dad3074e55b6.bundle",
+      "bytes": 972996,
+      "sha256": "436a9b86aefc6406ba670c03d1857da0dd96386eb4e2f07a364c9dfd94b112a5"
+    },
+    "remote_refs_updated": false,
+    "source_controls_pending": true,
+    "whole_chain_native": false,
+    "retirement_accepted": false
+  },
+  "push": {
+    "operation": "publish-exact-qualified-commit",
+    "expected_commit": "02242d87035de1b0bdb971821e99dad3074e55b6",
+    "expected_tree": "15b3b688e52874f2d60317eabfd953360758269d",
+    "expected_parent": "29062d0a67869a9d524c595e898cb8d4748604a2",
+    "expected_remote_base": "29062d0a67869a9d524c595e898cb8d4748604a2",
+    "branch": "refs/heads/feature/chain-hia-native",
+    "force": false,
+    "started_utc": "2026-12-15T11:46:50.668895+00:00",
+    "preflight_basis": {
+      "source_controls": {
+        "status": "PASS",
+        "tests_run": 88,
+        "passed_rows": 88,
+        "source_unchanged": true,
+        "source_count": 6113,
+        "source_sha256": "04238eb933f2afd537a86c9055a85fd424d198f4baa650537bc9f9a68c608aaa",
+        "archive": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-prepare-v10-source-controls-02242d87035d.tar.xz",
+        "archive_bytes": 250608,
+        "archive_sha256": "9b41632732e55fb3d42b2adf4e405a36dc2d8e819edab94b9a00dbd288d1c914"
+      },
+      "exact_pre_push": {
+        "argv": [
+          "/bin/bash",
+          "scripts/project-preflight.sh",
+          "--push",
+          "origin",
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+        ],
+        "stdin": "refs/heads/feature/chain-hia-8163ac-integration 02242d87035de1b0bdb971821e99dad3074e55b6 refs/heads/feature/chain-hia-native 29062d0a67869a9d524c595e898cb8d4748604a2\n",
+        "exit_code": 0,
+        "stdout": "{\"result\": \"PASS\", \"mode\": \"--push\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"feature/chain-hia-8163ac-integration\", \"remote_policy_mutated\": false}\n",
+        "stderr": "",
+        "commit": "02242d87035de1b0bdb971821e99dad3074e55b6",
+        "working_tree_clean": true
+      },
+      "actual_native_gate": {
+        "schema": "trnm.prepare-v10-exact-commit-normal.v1",
+        "status": "PASS",
+        "expected_commit": "02242d87035de1b0bdb971821e99dad3074e55b6",
+        "checkout": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+        "runner_temp": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/prepare-v10-exact-native01-runner",
+        "special_evidence_env_set": false,
+        "whole_chain_native": false,
+        "retirement_accepted": false,
+        "commands": [
+          {
+            "label": "preflight",
+            "argv": [
+              "/bin/bash",
+              "scripts/project-preflight.sh",
+              "--dev"
+            ],
+            "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+            "exit_code": 0,
+            "seconds": 0.02708377782255411,
+            "stdout": {
+              "bytes": 167,
+              "sha256": "deb82f2275fda07f8d65d570c6d5274178daa54dacb0b67cc8844860c5b5579b"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          {
+            "label": "unittest",
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "-m",
+              "unittest",
+              "-v",
+              "hia.tests.test_settlement_generation_sqlite_prepare_v10"
+            ],
+            "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+            "exit_code": 0,
+            "seconds": 69.26289979554713,
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 490,
+              "sha256": "08b8d6f93001ad1ed85be96416e4e3f8e60477e0e3abf17b474d4f75ec0b3de2"
+            }
+          }
+        ],
+        "actual_native_calls": 76,
+        "original_public_prepare_calls": 16,
+        "actual_node_owner_calls": 28,
+        "source_count": 1847,
+        "source_unchanged": true,
+        "actual_head_before_after": [
+          "02242d87035de1b0bdb971821e99dad3074e55b6",
+          "15b3b688e52874f2d60317eabfd953360758269d"
+        ],
+        "gate_result": {
+          "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/prepare-v10-exact-native01-runner/hia-observations/generation-sqlite-prepare-v10/result.json",
+          "bytes": 755948,
+          "sha256": "2637cd2b4677526a5216a79b9dad6e82fc65f6b9fc367ad76edc8c036f5782b5"
+        },
+        "normal_seconds": 69.19211950618774,
+        "native_images": {
+          "direct": {
+            "make": {
+              "bytes": 354424,
+              "sha256": "7e453676f28803e41728a1b23a6ddf38e52e88eaa98a9a641e6bd4f4921ffd81"
+            },
+            "history": {
+              "bytes": 279312,
+              "sha256": "7a56c89c5ef5cd8d401eee3f088565cae18c69a3c2ce88c8a1dfa6bfaf1489ac"
+            }
+          },
+          "selfhost": {
+            "make": {
+              "bytes": 337232,
+              "sha256": "c5d5bd69eada90c959995eee720040b47ef683f39b01da413e1493daaa5c20fe"
+            },
+            "history": {
+              "bytes": 263504,
+              "sha256": "b19c7d969c2b8a6e393e8968a50153b728f9a46ced364ac8aeee88dc1f226e7a"
+            }
+          }
+        },
+        "runtime_sources_changed": false,
+        "complete_raw_archive": {
+          "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/prepare-v10-exact-native01-02242d87035d.tar.xz",
+          "bytes": 5047876,
+          "sha256": "2b439e6f7026145bb88422071493894028bd7d8c389f560c0c5be4b882dcf1b4"
+        }
+      },
+      "transport": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 0,
+          "link_count": 1,
+          "metadata_platform": "darwin",
+          "mode": 384,
+          "uid": 501,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-prepare-G-transport-audit.json",
+        "sha256": "228befd2e4aff73dc53b111d51eed88d61ed69aa5390621caa3889dd31efe52e",
+        "size": 42846,
+        "version": "16777233:708668773:42846:1797335071206545775:1797335071206945488"
+      }
+    },
+    "origin": {
+      "exit_code": 0,
+      "stdout_bytes": 65,
+      "stderr_bytes": 0
+    },
+    "commit-tree": {
+      "exit_code": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    "commit-parent": {
+      "exit_code": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    "fast-forward-proof": {
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    "identity": {
+      "exit_code": 0,
+      "stdout_bytes": 191,
+      "stderr_bytes": 0
+    },
+    "verified_identity": {
+      "login": "ProfHepta",
+      "id": "U_kgDOBhbTiA"
+    },
+    "verified_permission": "ADMIN",
+    "observed_head": "29062d0a67869a9d524c595e898cb8d4748604a2",
+    "ls-remote-before": {
+      "exit_code": 0,
+      "stdout_bytes": 77,
+      "stderr_bytes": 0
+    },
+    "push": {
+      "exit_code": 0,
+      "stdout_bytes": 169,
+      "stderr_bytes": 286
+    },
+    "status": "GIT_PUSH_EXIT_ZERO",
+    "push_stdout": "To https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n \t02242d87035de1b0bdb971821e99dad3074e55b6:refs/heads/feature/chain-hia-native\t29062d0..02242d8\nDone\n",
+    "finished_utc": "2026-12-15T11:47:18.433718+00:00"
+  },
+  "terminal": {
+    "at_unix_ms": 1797335238456,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a27986d9cd-10ced-1d4ad",
+    "launch_nonce": "fbc09f0007c39c74bd7df36c7ba79e86",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 5545,
+        "stored": 5545
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "github_ref": {
+    "ref": "refs/heads/feature/chain-hia-native",
+    "node_id": "REF_kwDOTty1_doAI3JlZnMvaGVhZHMvZmVhdHVyZS9jaGFpbi1oaWEtbmF0aXZl",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/refs/heads/feature/chain-hia-native",
+    "object": {
+      "sha": "02242d87035de1b0bdb971821e99dad3074e55b6",
+      "type": "commit",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/02242d87035de1b0bdb971821e99dad3074e55b6"
+    }
+  },
+  "github_commit": {
+    "sha": "02242d87035de1b0bdb971821e99dad3074e55b6",
+    "node_id": "C_kwDOTty1_doAKDAyMjQyZDg3MDM1ZGUxYjBiZGI5NzE4MjFlOTlkYWQzMDc0ZTU1YjY",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/02242d87035de1b0bdb971821e99dad3074e55b6",
+    "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/02242d87035de1b0bdb971821e99dad3074e55b6",
+    "author": {
+      "name": "Codex",
+      "email": "codex@openai.com",
+      "date": "2026-12-15T11:37:22Z"
+    },
+    "committer": {
+      "name": "Codex",
+      "email": "codex@openai.com",
+      "date": "2026-12-15T11:37:22Z"
+    },
+    "tree": {
+      "sha": "15b3b688e52874f2d60317eabfd953360758269d",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/15b3b688e52874f2d60317eabfd953360758269d"
+    },
+    "message": "Implement native Prepare/Replay make core and independent release qualification\n\nMove statement encoding, history-based selection, local admission and event/root construction into HIA with actual Node owner comparisons. Retain the original failed interface interval and formatting correction, preserve existing component entries, and add a separately reviewed three-domain unsigned-release qualifier without changing the original checks.",
+    "parents": [
+      {
+        "sha": "29062d0a67869a9d524c595e898cb8d4748604a2",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/29062d0a67869a9d524c595e898cb8d4748604a2",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/29062d0a67869a9d524c595e898cb8d4748604a2"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "source_controls": {
+    "status": "PASS",
+    "tests_run": 88,
+    "passed_rows": 88,
+    "source_unchanged": true,
+    "source_count": 6113,
+    "source_sha256": "04238eb933f2afd537a86c9055a85fd424d198f4baa650537bc9f9a68c608aaa",
+    "archive": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-prepare-v10-source-controls-02242d87035d.tar.xz",
+    "archive_bytes": 250608,
+    "archive_sha256": "9b41632732e55fb3d42b2adf4e405a36dc2d8e819edab94b9a00dbd288d1c914"
+  },
+  "exact_pre_push": {
+    "argv": [
+      "/bin/bash",
+      "scripts/project-preflight.sh",
+      "--push",
+      "origin",
+      "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+    ],
+    "stdin": "refs/heads/feature/chain-hia-8163ac-integration 02242d87035de1b0bdb971821e99dad3074e55b6 refs/heads/feature/chain-hia-native 29062d0a67869a9d524c595e898cb8d4748604a2\n",
+    "exit_code": 0,
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--push\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"feature/chain-hia-8163ac-integration\", \"remote_policy_mutated\": false}\n",
+    "stderr": "",
+    "commit": "02242d87035de1b0bdb971821e99dad3074e55b6",
+    "working_tree_clean": true
+  },
+  "exact_native": {
+    "schema": "trnm.prepare-v10-exact-commit-normal.v1",
+    "status": "PASS",
+    "expected_commit": "02242d87035de1b0bdb971821e99dad3074e55b6",
+    "checkout": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+    "runner_temp": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/prepare-v10-exact-native01-runner",
+    "special_evidence_env_set": false,
+    "whole_chain_native": false,
+    "retirement_accepted": false,
+    "commands": [
+      {
+        "label": "preflight",
+        "argv": [
+          "/bin/bash",
+          "scripts/project-preflight.sh",
+          "--dev"
+        ],
+        "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+        "exit_code": 0,
+        "seconds": 0.02708377782255411,
+        "stdout": {
+          "bytes": 167,
+          "sha256": "deb82f2275fda07f8d65d570c6d5274178daa54dacb0b67cc8844860c5b5579b"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "label": "unittest",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "hia.tests.test_settlement_generation_sqlite_prepare_v10"
+        ],
+        "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+        "exit_code": 0,
+        "seconds": 69.26289979554713,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 490,
+          "sha256": "08b8d6f93001ad1ed85be96416e4e3f8e60477e0e3abf17b474d4f75ec0b3de2"
+        }
+      }
+    ],
+    "actual_native_calls": 76,
+    "original_public_prepare_calls": 16,
+    "actual_node_owner_calls": 28,
+    "source_count": 1847,
+    "source_unchanged": true,
+    "actual_head_before_after": [
+      "02242d87035de1b0bdb971821e99dad3074e55b6",
+      "15b3b688e52874f2d60317eabfd953360758269d"
+    ],
+    "gate_result": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/prepare-v10-exact-native01-runner/hia-observations/generation-sqlite-prepare-v10/result.json",
+      "bytes": 755948,
+      "sha256": "2637cd2b4677526a5216a79b9dad6e82fc65f6b9fc367ad76edc8c036f5782b5"
+    },
+    "normal_seconds": 69.19211950618774,
+    "native_images": {
+      "direct": {
+        "make": {
+          "bytes": 354424,
+          "sha256": "7e453676f28803e41728a1b23a6ddf38e52e88eaa98a9a641e6bd4f4921ffd81"
+        },
+        "history": {
+          "bytes": 279312,
+          "sha256": "7a56c89c5ef5cd8d401eee3f088565cae18c69a3c2ce88c8a1dfa6bfaf1489ac"
+        }
+      },
+      "selfhost": {
+        "make": {
+          "bytes": 337232,
+          "sha256": "c5d5bd69eada90c959995eee720040b47ef683f39b01da413e1493daaa5c20fe"
+        },
+        "history": {
+          "bytes": 263504,
+          "sha256": "b19c7d969c2b8a6e393e8968a50153b728f9a46ced364ac8aeee88dc1f226e7a"
+        }
+      }
+    },
+    "runtime_sources_changed": false,
+    "complete_raw_archive": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/prepare-v10-exact-native01-02242d87035d.tar.xz",
+      "bytes": 5047876,
+      "sha256": "2b439e6f7026145bb88422071493894028bd7d8c389f560c0c5be4b882dcf1b4"
+    }
+  },
+  "transport": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 0,
+      "link_count": 1,
+      "metadata_platform": "darwin",
+      "mode": 384,
+      "uid": 501,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-prepare-G-transport-audit.json",
+    "sha256": "228befd2e4aff73dc53b111d51eed88d61ed69aa5390621caa3889dd31efe52e",
+    "size": 42846,
+    "version": "16777233:708668773:42846:1797335071206545775:1797335071206945488"
+  },
+  "previous_push_attempt_failure": {
+    "job": "1a27985b5d0-10ced-1d49e",
+    "output": {
+      "audit_recorded": true,
+      "job_id": "1a27985b5d0-10ced-1d49e",
+      "stderr": {
+        "bytes_hex": "54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f707269766174652f746d702f74726e6d2d6869612d3831363361632e566a336263512f7075626c6973682d65786163742d7175616c69666965642d3831363361632e7079222c206c696e652032342c20696e203c6d6f64756c653e0a20202020763d6a736f6e2e6c6f6164732872756e28276964656e74697479272c5b272f6f70742f686f6d65627265772f62696e2f6768272c27617069272c276772617068716c272c272d66272c2771756572793d272b71756572795d2c31303029295b2764617461275d0a20202020202020202020202020202020207e7e7e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f707269766174652f746d702f74726e6d2d6869612d3831363361632e566a336263512f7075626c6973682d65786163742d7175616c69666965642d3831363361632e7079222c206c696e652031362c20696e2072756e0a20202020696620722e72657475726e636f64653a2072616973652052756e74696d654572726f72286e616d652b27206578697420272b73747228722e72657475726e636f6465292b273a20272b722e7374646572722e6465636f6465286572726f72733d277265706c61636527295b3a333030305d290a2020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a52756e74696d654572726f723a206964656e74697479206578697420313a20506f7374202268747470733a2f2f6170692e6769746875622e636f6d2f6772617068716c223a206469616c207463702032302e3235302e3131392e37323a3434333a20692f6f2074696d656f75740a0a",
+        "eof": true,
+        "next_offset": 786,
+        "offset": 0,
+        "size": 786,
+        "text": "Traceback (most recent call last):\n  File \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/publish-exact-qualified-8163ac.py\", line 24, in <module>\n    v=json.loads(run('identity',['/opt/homebrew/bin/gh','api','graphql','-f','query='+query],100))['data']\n                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/publish-exact-qualified-8163ac.py\", line 16, in run\n    if r.returncode: raise RuntimeError(name+' exit '+str(r.returncode)+': '+r.stderr.decode(errors='replace')[:3000])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: identity exit 1: Post \"https://api.github.com/graphql\": dial tcp 20.250.119.72:443: i/o timeout\n\n"
+      },
+      "stdout": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      }
+    },
+    "terminal": {
+      "at_unix_ms": 1797335166021,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a27985b5d0-10ced-1d49e",
+      "launch_nonce": "9aaf8c48db2d19bc69d68264241fd58e",
+      "log_bytes": {
+        "stderr": {
+          "seen": 786,
+          "stored": 786
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "whole_chain_native": false,
+  "retirement_accepted": false
+}

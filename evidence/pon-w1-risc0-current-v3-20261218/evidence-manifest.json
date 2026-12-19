@@ -1,0 +1,325 @@
+{
+  "schema": "trnm-w1-current-v3-build-evidence-v1",
+  "scope": "Actual normal build, original relation tests, backend identity, and prior Colab failure; not a completed proof or migration approval",
+  "files": [
+    {
+      "path": "rog-build/observations/cargo-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations/cargo-version.stdout",
+      "bytes": 339,
+      "sha256": "c034ed37e1ee0ec102326f27e9b3b8fe6a481f8c8ad28df58a2e117b241c0f0e"
+    },
+    {
+      "path": "rog-build/observations/commands.json",
+      "bytes": 2396,
+      "sha256": "d9d5285da9bb722095ef72b5e0dbe8a2244a934d37c9a869b43911550ce5b30b"
+    },
+    {
+      "path": "rog-build/observations/current-profile-tests.stderr",
+      "bytes": 9077,
+      "sha256": "d8be23ad465a3b9a955ce49ce54746053032c7f2ed7f9323ca523da09139b660"
+    },
+    {
+      "path": "rog-build/observations/current-profile-tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations/fmt-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations/fmt-check.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations/rustc-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations/rustc-version.stdout",
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    {
+      "path": "rog-build/observations/source-after.json",
+      "bytes": 22174,
+      "sha256": "f43c7a50acfed1ffd1323741745abb31b4b791c3b0c98637591edb68f0a348a3"
+    },
+    {
+      "path": "rog-build/observations/source-before.json",
+      "bytes": 23644,
+      "sha256": "21c536e9a10a550244fe294f7025a1b1cce38e4fe9c328b59b1c4573aeab0519"
+    },
+    {
+      "path": "rog-build/observations-c2/cargo-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c2/cargo-version.stdout",
+      "bytes": 339,
+      "sha256": "c034ed37e1ee0ec102326f27e9b3b8fe6a481f8c8ad28df58a2e117b241c0f0e"
+    },
+    {
+      "path": "rog-build/observations-c2/commands.json",
+      "bytes": 3846,
+      "sha256": "5535ce796c617b001194def2130b967452a63527bc61e83676ee6375a95b0ee4"
+    },
+    {
+      "path": "rog-build/observations-c2/current-profile-tests.stderr",
+      "bytes": 6530,
+      "sha256": "c73dd1f145511efe9a9e46a1ede6b483f7e3e80ed538998c1b420717509dfc9e"
+    },
+    {
+      "path": "rog-build/observations-c2/current-profile-tests.stdout",
+      "bytes": 402,
+      "sha256": "8212745d5fc571c7abe16854221b338ab00fb7746d7ddf259b7360f533932e68"
+    },
+    {
+      "path": "rog-build/observations-c2/fmt-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c2/fmt-check.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c2/locked-resolved-metadata.stderr",
+      "bytes": 139,
+      "sha256": "56eb8b190d789a8eef303d7dc9bbc90af0179803d3bac82ee32c24a3507c9546"
+    },
+    {
+      "path": "rog-build/observations-c2/locked-resolved-metadata.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c2/original-relation-tests.stderr",
+      "bytes": 341,
+      "sha256": "44721349fed3bc72eda389daa539bda63c2f027a8499af46205a6a1400004b6e"
+    },
+    {
+      "path": "rog-build/observations-c2/original-relation-tests.stdout",
+      "bytes": 970,
+      "sha256": "c41c4e032f23811f73f8f76c1fbb913b08b1adab42ccf5c106116799ebeddf4d"
+    },
+    {
+      "path": "rog-build/observations-c2/rustc-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c2/rustc-version.stdout",
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    {
+      "path": "rog-build/observations-c2/source-after.json",
+      "bytes": 22174,
+      "sha256": "f43c7a50acfed1ffd1323741745abb31b4b791c3b0c98637591edb68f0a348a3"
+    },
+    {
+      "path": "rog-build/observations-c2/source-before.json",
+      "bytes": 23644,
+      "sha256": "21c536e9a10a550244fe294f7025a1b1cce38e4fe9c328b59b1c4573aeab0519"
+    },
+    {
+      "path": "rog-build/observations-c3/cargo-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c3/cargo-version.stdout",
+      "bytes": 339,
+      "sha256": "c034ed37e1ee0ec102326f27e9b3b8fe6a481f8c8ad28df58a2e117b241c0f0e"
+    },
+    {
+      "path": "rog-build/observations-c3/clippy.stderr",
+      "bytes": 5702,
+      "sha256": "7723a175771c76e0d4ff726a192ffcda2997a568205f046c4ed7185539fdb201"
+    },
+    {
+      "path": "rog-build/observations-c3/clippy.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c3/commands.json",
+      "bytes": 5361,
+      "sha256": "86c3598be245f212164e243a2bdf1db3e1e499763e2fdc7a0dce65744608c382"
+    },
+    {
+      "path": "rog-build/observations-c3/compiled-profile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c3/compiled-profile.stdout",
+      "bytes": 681,
+      "sha256": "f214c1850d985817f146ff5318dfac6de1fd622c2be7dceb375a16d9db2951e7"
+    },
+    {
+      "path": "rog-build/observations-c3/fmt-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c3/fmt-check.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c3/locked-resolved-metadata.stderr",
+      "bytes": 1515,
+      "sha256": "3b4e29b2cdcf7d8beabe8eb5baf4187157124c778c361f3582e4b2f7d8b7184c"
+    },
+    {
+      "path": "rog-build/observations-c3/locked-resolved-metadata.stdout",
+      "bytes": 1442985,
+      "sha256": "b7c7d51a52d594133856d1c155082d00d25d53b0615d4d96d9cd1238de6b6fd6"
+    },
+    {
+      "path": "rog-build/observations-c3/native-original-relation.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c3/native-original-relation.stdout",
+      "bytes": 405,
+      "sha256": "3395ebfec5032d85b8f59b5f7a31f6cddc77ac04b93f087abcf76cd5a03798ce"
+    },
+    {
+      "path": "rog-build/observations-c3/release-binary.stderr",
+      "bytes": 7490,
+      "sha256": "458883bbd4d5e1100cb805b64eb20954789ba5e7e90ed3c60928fc80c4054cd9"
+    },
+    {
+      "path": "rog-build/observations-c3/release-binary.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c3/rustc-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/observations-c3/rustc-version.stdout",
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    {
+      "path": "rog-build/observations-c3/source-after.json",
+      "bytes": 22174,
+      "sha256": "f43c7a50acfed1ffd1323741745abb31b4b791c3b0c98637591edb68f0a348a3"
+    },
+    {
+      "path": "rog-build/observations-c3/source-before.json",
+      "bytes": 23644,
+      "sha256": "21c536e9a10a550244fe294f7025a1b1cce38e4fe9c328b59b1c4573aeab0519"
+    },
+    {
+      "path": "rog-build/observations-c3/verifier-binary.json",
+      "bytes": 241,
+      "sha256": "51cdac4b4d232f45e5b21078186a600575a415ca5b9475618bc0fe8eba78145b"
+    },
+    {
+      "path": "rog-build/release-observation.json",
+      "bytes": 1149,
+      "sha256": "99f17c5669081dbb305b2cc99c9574dfc28786879fc2118c5ec194d24335936d"
+    },
+    {
+      "path": "rog-build/runtime-observations/cargo-risczero-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/runtime-observations/cargo-risczero-version.stdout",
+      "bytes": 21,
+      "sha256": "3032e062c914bdcb78d867d54c394c435e7615e3c55b0b6a3e201660f4c3708a"
+    },
+    {
+      "path": "rog-build/runtime-observations/platform.json",
+      "bytes": 415,
+      "sha256": "1b63cba9fa60053bf1662ed49d24394a1134e95ecfd5375e9cd8d4eec7b4e047"
+    },
+    {
+      "path": "rog-build/runtime-observations/proof-unit-resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "rog-build/runtime-observations/proof-unit-resources.stdout",
+      "bytes": 233,
+      "sha256": "85d4bdc54a7f2d40061c6e8860aa8cdaa558125eed00bbc38d042aaffed69b8f"
+    },
+    {
+      "path": "colab-attempt/commands.json",
+      "bytes": 1041,
+      "sha256": "151e2469e5ff6e7f530973d21574313075a80302544c9fb42bea524405735cc1"
+    },
+    {
+      "path": "colab-attempt/gpu-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "colab-attempt/gpu-before.stdout",
+      "bytes": 1689,
+      "sha256": "719db823164ce629c4064b96fb654ba2f92be1d52e9cbd24de59ca36e8908d66"
+    },
+    {
+      "path": "colab-attempt/install-isolated-toolchain.stderr",
+      "bytes": 255,
+      "sha256": "127775bf146af3b92e5a35e828a05df7a7e617985cf3bea972df30a44b02f8ad"
+    },
+    {
+      "path": "colab-attempt/install-isolated-toolchain.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "colab-attempt/platform.json",
+      "bytes": 173,
+      "sha256": "9fa9a0dc8f861c7bc11cf41f4d35b487e9ff23c7b81ae8b76c40d55703be8cab"
+    },
+    {
+      "path": "colab-attempt/result.json",
+      "bytes": 654,
+      "sha256": "a1e362e9677eabeafcd66bd3e51d9a9f2ecf72215b23c1159cc3c577d9cae568"
+    },
+    {
+      "path": "colab-attempt/rustup-release.json",
+      "bytes": 226,
+      "sha256": "6071f95ab4fc33e401abc569c4a513504399246997cb00c7a3234bf5608a1ae1"
+    },
+    {
+      "path": "colab-attempt/source-after.json",
+      "bytes": 22174,
+      "sha256": "f43c7a50acfed1ffd1323741745abb31b4b791c3b0c98637591edb68f0a348a3"
+    },
+    {
+      "path": "colab-attempt/source-before.json",
+      "bytes": 23644,
+      "sha256": "21c536e9a10a550244fe294f7025a1b1cce38e4fe9c328b59b1c4573aeab0519"
+    },
+    {
+      "path": "root-build-evidence-review.json",
+      "bytes": 4700,
+      "sha256": "4b0951adb0ca02c17ebae9f569274c782b63126287181ad8727cdfe23eec8e0f"
+    }
+  ],
+  "native_consumer_qualification": false,
+  "fresh_proof_result_in_this_bundle": false,
+  "migration_approved": false,
+  "post_quantum_soundness_qualified": false
+}

@@ -1,0 +1,23 @@
+{
+  "added_entries": [
+    "platform/generation_sqlite_prepare_v10/core.hepta",
+    "platform/generation_sqlite_prepare_v10/event_root_binding.hepta"
+  ],
+  "all_existing_entry_bytes_preserved": true,
+  "base": {
+    "bytes": 1032922,
+    "sha256": "e188844c23609ad7ad9071b59e965c3c7bdaec118ce64feeec84f752de9b036a"
+  },
+  "canonical_graph_unchanged_from_integration02": true,
+  "integrated": {
+    "bytes": 1037639,
+    "sha256": "6bb4f61cc742bf5bfc0651ea2fdfc54b02bc2cdba4a18fc3192795f61ce8afd1"
+  },
+  "native_execution": false,
+  "operation": "append two exact registrations without reordering any existing entry",
+  "schema": "trnm.prepare-v10-component-registration.v1",
+  "unpublished_sorted_candidate": {
+    "bytes": 1037639,
+    "sha256": "c138ad4c6cee15cb41496ee46b509b0559ab76666e2c554cd746ac39aaa55a32"
+  }
+}

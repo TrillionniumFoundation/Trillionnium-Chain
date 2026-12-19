@@ -1,0 +1,43 @@
+{
+  "scope": "actual three complete helper modules on detached HEAD; full original suites remain separate",
+  "exit_code": 0,
+  "seconds": 39.21525671899872,
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_worker_journal_string_runs",
+    "hia.tests.test_worker_journal_utf8_runs",
+    "hia.tests.test_worker_journal_string_decode_runs"
+  ],
+  "checkout_exit_code": 0,
+  "detached": true,
+  "audit_gate": 0,
+  "status": "PASS",
+  "selected_methods": 12,
+  "completed_methods": 12,
+  "unittest_seconds": 39.037,
+  "component_controls": {
+    "encoder": {
+      "source_count": 21,
+      "source_unchanged": true,
+      "pairs": 2326,
+      "source_sha256": "f87c44a6d2797e98f8e1de80229b2644e2a8193ac327e75ba4826f51680b9791"
+    },
+    "utf8": {
+      "source_count": 17,
+      "source_unchanged": true,
+      "pairs": 2778,
+      "source_sha256": "3870d3f2db9e198e474e67497b3d75fcb8af958a9898b9fe6bb8a6599d52b67f"
+    },
+    "string": {
+      "source_count": 9,
+      "source_unchanged": true,
+      "pairs": 3906,
+      "source_sha256": "2e26b623e1dafbe28b32ff9be414b117e590618e2a13ca4ac7c28a46c73532d4"
+    }
+  },
+  "qualified_scope": "detached candidate helper modes only; prior21 frozen sources stay historical; exact child full13 and21 remain separate"
+}

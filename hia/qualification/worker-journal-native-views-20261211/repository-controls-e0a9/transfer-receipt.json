@@ -1,0 +1,64 @@
+{
+  "destination": "/home/qq/trnm-chain-c70609a5/e0a9-exact-postcommit-evidence-transfer-v1",
+  "files": {
+    "e0a9-exact-repository-and-publication-evidence.manifest.json": {
+      "bytes": 2050,
+      "sha256": "d09910be701036f5e454241b57dd7bc365c9b448167023acf0e378fb987f6a2d"
+    },
+    "e0a9-exact-repository-and-publication-evidence.members.json.xz": {
+      "bytes": 3748,
+      "sha256": "208493341a7f806c1217b0b509cab37d19acb525c0786c3761d423c41d221ea7"
+    },
+    "e0a9-exact-repository-and-publication-evidence.tar.xz.part-00": {
+      "bytes": 3057860,
+      "sha256": "951e7fe6deefedae0ea38487fc1bfef589616df1b24fee9802403bde7c47deab"
+    },
+    "e0a9-exact-repository-and-publication-evidence.xz.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "independent-readback-runtime-terminal.json": {
+      "bytes": 731,
+      "sha256": "c8b836ea2603761c45b37d601caad6b5a3d70a3021681163324b2a82e4d288cf"
+    },
+    "independent-readback.json": {
+      "bytes": 234,
+      "sha256": "00487ca95d6b9cf6ab2185b549a633dffc8e7bcfe49022cac52c73ee67c31e33"
+    },
+    "package-e0a9-postcommit-controls-v1.py": {
+      "bytes": 5951,
+      "sha256": "e7e734a804bccebcd0fda0290095515f74c190c658610c2b267dfd63371266fb"
+    },
+    "package-e0a9-postcommit-controls-v2.py": {
+      "bytes": 5523,
+      "sha256": "189a26a4c8f61d9e0aa83aab4f185d4cea7035f621ae0953bba77452d38de04e"
+    },
+    "package_evidence.py": {
+      "bytes": 15293,
+      "sha256": "1a01151b4d4c251f9c1a62acc44dfe8ed466c517f482a113dbac3d02288a0ecf"
+    },
+    "producer-report.json": {
+      "bytes": 364,
+      "sha256": "126f622ebc9ce810ddb533e5c64aa655199e28a5c2051693a63e3812f82fa0de"
+    },
+    "runtime-path.json": {
+      "bytes": 501,
+      "sha256": "4406dc06ac8a58a1789e050760da689e3eef3c1c1a0aa3df7f701543057237a0"
+    },
+    "sealed.json": {
+      "bytes": 888,
+      "sha256": "f63076ae64d4dfacac6ef407f477b9e4f61db6971bdfa9deeffa9cff7f2cfbdc"
+    },
+    "xz-version.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "xz-version.stdout.raw": {
+      "bytes": 34,
+      "sha256": "6b11db44120a6b8d1b75f9becd565a2d4e86f3bd75d369e80a40f19a32ed1c88"
+    }
+  },
+  "shared_production_source_modified": false,
+  "source": "/Users/qianqi/chain-c70609a5-e0a9-postcommit-controls-package-v2",
+  "status": "PASS"
+}

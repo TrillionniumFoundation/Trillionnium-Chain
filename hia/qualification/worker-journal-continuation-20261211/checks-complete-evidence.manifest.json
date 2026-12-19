@@ -1,0 +1,75 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 76323036,
+    "sha256": "b21272d36cc15e77443af6f762dfa8c53a81e87a3ec49ea964d0331bc46d34bd"
+  },
+  "bytes": 76323036,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/source/hia/qualification/worker-journal-continuation-20261211/checks-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 56.748651226982474,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 254,
+  "maximum_part_bytes": 67108864,
+  "members": 5946,
+  "members_manifest": {
+    "bytes": 239596,
+    "path": "checks-complete-evidence.members.json.xz",
+    "sha256": "a890051961de4edab2146ca3219189dc52d7f4556b991641ee625914a8470c5f"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "qualification_statuses": {
+    "root-checks-v1": "FAIL",
+    "root-checks-v2": "PASS",
+    "stream-tests-v1": "PASS",
+    "worker-prereqs-v1": "PASS"
+  },
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 760999516,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "b21272d36cc15e77443af6f762dfa8c53a81e87a3ec49ea964d0331bc46d34bd",
+  "source_roots": [
+    "checks-source",
+    "packaging/checks-run-receipts.json",
+    "packaging/checks-source-manifest.json",
+    "packaging/package_evidence.py",
+    "root-checks-v1",
+    "root-checks-v2",
+    "stream-object-v1",
+    "stream-tests-v1",
+    "worker-prereqs-v1"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 67108864,
+      "path": "checks-complete-evidence.tar.xz.part-00",
+      "sha256": "5480a5728342be9da098d04bfea6675b2df215dca96d60c57b80c49c8fcccaea"
+    },
+    {
+      "bytes": 9214172,
+      "path": "checks-complete-evidence.tar.xz.part-01",
+      "sha256": "fc17a8f5da8c90b41e4e4650315eda138915ca346ab0d221e5b38081027c9972"
+    }
+  ],
+  "unique_regular_payloads": 5087,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

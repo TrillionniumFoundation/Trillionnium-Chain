@@ -1,0 +1,83 @@
+{
+  "base_commit": "844531f92cd1243bcb9aae4744c8106bca4b6602",
+  "component_graph_before": {
+    "bytes": 1024662,
+    "sha256": "a55cb804210dcfbf75120497cdc57960148f6e7223ffdabdfadfd95eb5c040c9"
+  },
+  "component_graph_qualified_and_integrated": {
+    "bytes": 1032922,
+    "sha256": "e188844c23609ad7ad9071b59e965c3c7bdaec118ce64feeec84f752de9b036a"
+  },
+  "native_execution_repeated_for_integration": false,
+  "new_foundations": [
+    "platform/generation-sqlite-readback-v8",
+    "platform/generation-sqlite-readback-owner-v9"
+  ],
+  "new_include_entries": [
+    "platform/generation_sqlite_readback_owner_v9/owner.hepta",
+    "platform/generation_sqlite_readback_v8/core.hepta",
+    "platform/generation_sqlite_readback_v8/row_binding.hepta"
+  ],
+  "new_tests_routed": {
+    "hia.tests.test_settlement_generation_sqlite_readback_owner_v9.GenerationSqliteReadbackOwnerV9NormalTests.test_physical_closed_history_and_complete_original_public_value": "general-settlement",
+    "hia.tests.test_settlement_generation_sqlite_readback_v8.GenerationSqliteReadbackV8Tests.test_complete_normal_public_readback_fields_on_both_native_backends": "general-settlement"
+  },
+  "old_include_entries_preserved": 684,
+  "packages": {
+    "v8": {
+      "actual_checkout_head": "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+      "copied_raw_records": 209,
+      "default_ci_retention_executed": true,
+      "members": 239,
+      "native_calls": 36,
+      "result": {
+        "bytes": 116001,
+        "sha256": "cf34ca2be2d5b669788cef82b0fec8f6fb0028e3fc7f1755c32ab2d1d932f8b5"
+      },
+      "result_path": "hia/platform/generation_sqlite_readback_v8/qualification/ci-retention01/normal/result.json",
+      "retained_external_artifacts": 44,
+      "roster": {
+        "bytes": 52046,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/sqlite-readback-v8-ci-ready-roster.json",
+        "sha256": "77f03d0fca1e107282146bf62241caabe1b7f635f96a202e6f9d942b2fa1b784"
+      },
+      "source_observations": 37,
+      "standalone_binary_distribution": false,
+      "zip": {
+        "bytes": 513703,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/sqlite-readback-v8-ci-ready.zip",
+        "sha256": "90e7e8afdae9075ae3acdc5b87bdf43620e5662cc019f71ee0a00858a30d21e0"
+      }
+    },
+    "v9": {
+      "actual_checkout_head": "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+      "copied_raw_records": 687,
+      "default_ci_retention_executed": true,
+      "members": 1464,
+      "native_calls": 76,
+      "result": {
+        "bytes": 455298,
+        "sha256": "cf18d444a2b9f8f25f37fd64a32571a5a33b3b96a25a2b4ccda6c21d1c732e32"
+      },
+      "result_path": "hia/platform/generation_sqlite_readback_owner_v9/qualification/ci-retention01/normal/normal.json",
+      "retained_external_artifacts": 194,
+      "roster": {
+        "bytes": 343181,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/sqlite-v9-ci-git-ready-roster.json",
+        "sha256": "44aa6a23989b316d2b8de0e23c76422eb87abf99366b5e31e65390acafc47337"
+      },
+      "source_observations": 76,
+      "standalone_binary_distribution": false,
+      "zip": {
+        "bytes": 4345181,
+        "path": "/var/tmp/trnm-hia-8163ac.7orqat23/sqlite-v9-ci-git-ready.zip",
+        "sha256": "89e6b990d2e59106536d56adf6cfbae1d81cf43cca9c888f80d1514ae3ed5939"
+      }
+    }
+  },
+  "retirement_accepted": false,
+  "runtime_sources_unchanged_since_actual_execution": true,
+  "schema": "trnm.hia.sqlite-v8-v9-source-transfer.v1",
+  "source_observations_revalidated": 113,
+  "whole_chain_native": false
+}

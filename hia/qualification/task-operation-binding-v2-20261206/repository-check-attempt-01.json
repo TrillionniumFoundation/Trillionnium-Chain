@@ -1,0 +1,8 @@
+{
+  "result": "FAIL",
+  "exit_code": 2,
+  "stderr": "Repository check failed: Expecting value: line 1 column 1 (char 0)\n",
+  "cause": "The command redirected stdout into repository-check.json before the repository checker scanned JSON files, leaving that file empty during its own validation.",
+  "runtime_execution_performed": false,
+  "correction": "Keep a valid explicit pending observation in the repository and redirect the actual checker output to an external path before copying its completed result."
+}

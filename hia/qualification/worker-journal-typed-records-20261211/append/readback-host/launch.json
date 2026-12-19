@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "/home/qq/trnm-chain-c70609a5/journal-append-handoff-v1/independent_readback.py",
+    "host"
+  ],
+  "exit_code": 0,
+  "seconds": 4.003321887925267,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 886,
+    "sha256": "1008d6fe6b0b4e3f250d81747451bfb39082291852053d67fc7e4c212e7bb413"
+  },
+  "timed_out": false,
+  "timeout_seconds": 120
+}

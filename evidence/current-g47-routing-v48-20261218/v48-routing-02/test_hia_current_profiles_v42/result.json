@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_current_profiles_v42.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 4.172,
+  "test_source_unchanged": true,
+  "source_identity": {
+    "bytes": 21737,
+    "sha256": "cc5a6e59191236726a7f9e451537e12d24557ab13202258083952b65f0127e82"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 3747,
+    "sha256": "78720b1e5f8030c0b6d3b4ae09fc3c00b4a14833faeb17886c4dafd7cbf99e5a"
+  },
+  "native_execution_performed": false
+}

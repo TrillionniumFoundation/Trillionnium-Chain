@@ -1,0 +1,140 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_reconcile_history_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  cap:usize = buffer.len(s)
+  required:usize = const() {"value":1048576}
+  fits:bool = compare.eq(cap,required)
+  wcap:usize = buffer.len(w)
+  wneed:usize = const() {"value":1328}
+  wfits:bool = compare.ge(wcap,wneed)
+  all:bool = bool.and(fits,wfits)
+  branch all route(r,s,w) refuse()
+block route(rr:readbuf,rs:mutbuf,rw:mutbuf)
+  zero:u64 = const() {"value":0}
+  p:u64 = call(rs,zero) {"function":"cp_get"}
+  fresh:bool = compare.eq(p,zero)
+  branch fresh input(rr,rs) receive(rr,rs,rw,p)
+block input(ir:readbuf,is:mutbuf)
+  n:usize = buffer.len(ir)
+  min:usize = const() {"value":173}
+  max:usize = const() {"value":684}
+  low:bool = compare.ge(n,min)
+  high:bool = compare.le(n,max)
+  bounds:bool = bool.and(low,high)
+  branch bounds sequence(ir,is,n) refuse()
+block sequence(qr:readbuf,qs:mutbuf,qn:usize)
+  at:u64 = const() {"value":132}
+  val:u64 = call(qr,at) {"function":"tr_read"}
+  max_i:u64 = const() {"value":9223372036854775807}
+  zero_i:u64 = const() {"value":0}
+  positive:bool = compare.gt(val,zero_i)
+  bounded:bool = compare.le(val,max_i)
+  valid:bool = bool.and(positive,bounded)
+  path_at:usize = const() {"value":172}
+  branch valid scan(qr,qs,qn,path_at) refuse()
+block scan(xr:readbuf,xs:mutbuf,xn:usize,xi:usize)
+  byte:u8 = buffer.load(xr,xi)
+  nul:u8 = const() {"value":0}
+  safe:bool = compare.ne(byte,nul)
+  branch safe advance(xr,xs,xn,xi) refuse()
+block advance(ar:readbuf,as0:mutbuf,an:usize,ai:usize)
+  one:usize = const() {"value":1}
+  next_at:usize = int.add.wrap(ai,one)
+  done:bool = compare.eq(next_at,an)
+  branch done open(ar,as0,an) scan(ar,as0,an,next_at)
+block open(or0:readbuf,os:mutbuf,on:usize)
+  origin:u64 = const() {"value":0}
+  pin_dest:u64 = const() {"value":64}
+  journal_n:u64 = const() {"value":32}
+  _journal:u64 = call(or0,origin,os,pin_dest,journal_n) {"function":"cp_copy"}
+  expected_at:u64 = const() {"value":2048}
+  prefix:u64 = const() {"value":172}
+  _expect:u64 = call(or0,origin,os,expected_at,prefix) {"function":"cp_copy"}
+  found_at:u64 = const() {"value":2224}
+  _found0:u64 = call(os,found_at,origin) {"function":"cp_put"}
+  size:u64 = int.cast(on) {"mode":"wrap"}
+  path_n:u64 = int.sub.wrap(size,prefix)
+  path_dest:u64 = const() {"value":272}
+  _path:u64 = call(or0,prefix,os,path_dest,path_n) {"function":"cp_copy"}
+  flags:u64 = const() {"value":16777217}
+  flags_at:u64 = const() {"value":256}
+  n_at:u64 = const() {"value":264}
+  _flags:u64 = call(os,flags_at,flags) {"function":"cp_put"}
+  _extent:u64 = call(os,n_at,path_n) {"function":"cp_put"}
+  header:u64 = const() {"value":16}
+  extent:u64 = int.add.wrap(header,path_n)
+  open_phase:u64 = const() {"value":1}
+  open_op:u64 = const() {"value":2}
+  pending:u32 = call(os,open_phase,open_op,extent) {"function":"gso_issue"}
+  ret(pending)
+block receive(cr:readbuf,cs:mutbuf,cw:mutbuf,cp:u64)
+  n_in:usize = buffer.len(cr)
+  min_in:usize = const() {"value":24}
+  enough:bool = compare.ge(n_in,min_in)
+  branch enough close_check(cr,cs,cw,cp,n_in) refuse()
+block close_check(kr:readbuf,ks:mutbuf,kw:mutbuf,kp:u64,kn:usize)
+  final:u64 = const() {"value":23}
+  closed:bool = compare.eq(kp,final)
+  branch closed confirm(kr,ks,kn) payload_check(kr,ks,kw,kp,kn)
+block payload_check(pr:readbuf,ps:mutbuf,pw:mutbuf,pp:u64,pn:usize)
+  at_payload:u64 = const() {"value":17}
+  is_payload:bool = compare.eq(pp,at_payload)
+  branch is_payload payload(pr,ps,pw,pn) callback(pr,ps,pp,pn)
+block callback(br:readbuf,bs:mutbuf,bp:u64,bn:usize)
+  status:u32 = call(br,bs,bp,bn) {"function":"gss_response"}
+  ret(status)
+block payload(dr:readbuf,ds:mutbuf,dw:mutbuf,dn:usize)
+  at_row:u64 = const() {"value":96}
+  row:u64 = call(ds,at_row) {"function":"cp_get"}
+  checked:u32 = call(dr,ds,dw,dn) {"function":"gsc_payload"}
+  pending_row:u32 = const() {"value":198}
+  ready:bool = compare.eq(checked,pending_row)
+  branch ready compare_row(ds,row,checked) result(checked)
+block compare_row(es:mutbuf,er:u64,ec:u32)
+  row_pos:usize = int.cast(er) {"mode":"wrap"}
+  expected_head:usize = const() {"value":2180}
+  row_n:usize = const() {"value":40}
+  no_zero:bool = const() {"value":false}
+  equal:bool = call(es,row_pos,expected_head,row_n,no_zero) {"function":"gss_compare"}
+  branch equal mark(es,ec) result(ec)
+block mark(fs:mutbuf,fc:u32)
+  found_at_f:u64 = const() {"value":2224}
+  present_f:u64 = const() {"value":1}
+  _found_f:u64 = call(fs,found_at_f,present_f) {"function":"cp_put"}
+  ret(fc)
+block result(rc:u32)
+  ret(rc)
+block confirm(hr:readbuf,hs:mutbuf,hn:usize)
+  zero_h:u64 = const() {"value":0}
+  closed_ok:bool = call(hr,hn,zero_h) {"function":"gso_status"}
+  branch closed_ok context(hs) refuse()
+block context(ms:mutbuf)
+  l:usize = const() {"value":4096}
+  r_at:usize = const() {"value":2048}
+  n_context:usize = const() {"value":132}
+  no_zero_m:bool = const() {"value":false}
+  pinned:bool = call(ms,l,r_at,n_context,no_zero_m) {"function":"gss_compare"}
+  branch pinned head(ms) refuse()
+block head(ts:mutbuf)
+  left:usize = const() {"value":4228}
+  right:usize = const() {"value":2180}
+  n_head:usize = const() {"value":40}
+  no_zero_t:bool = const() {"value":false}
+  present:bool = call(ts,left,right,n_head,no_zero_t) {"function":"gss_compare"}
+  branch present current() historical(ts)
+block current()
+  exact:u32 = const() {"value":0}
+  ret(exact)
+block historical(vs:mutbuf)
+  marker_at:u64 = const() {"value":2224}
+  marker:u64 = call(vs,marker_at) {"function":"cp_get"}
+  one_v:u64 = const() {"value":1}
+  seen:bool = compare.eq(marker,one_v)
+  prior:u32 = const() {"value":2}
+  mismatch:u32 = const() {"value":1}
+  answer:u32 = select(seen,prior,mismatch)
+  ret(answer)
+block refuse()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end

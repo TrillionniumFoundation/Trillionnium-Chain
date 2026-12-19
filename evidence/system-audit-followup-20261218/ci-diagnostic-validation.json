@@ -1,0 +1,77 @@
+{
+  "actual_subprocess_in_added_tests": "A local Python formatter-control process deliberately exits 7; it is not a Node test and its metadata is used only to verify diagnostic paths and recorded output identities.",
+  "earlier_formatting_attempt": {
+    "exit_code": 0,
+    "log": "test-controls-v37-before-bounds.log",
+    "source_stage": "before the final canonical-name/count/length and summary-output bounds; not final-source qualification",
+    "tests": 23
+  },
+  "final_candidate_runs": [
+    {
+      "chunk_id": "8b7763",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py",
+        "-v"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "exit_code": 0,
+      "original_token_count": 962,
+      "tests": 24,
+      "wall_time_seconds": 0.664860824
+    },
+    {
+      "chunk_id": "cb4feb",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_exact_ci_inputs_v39.py",
+        "-v"
+      ],
+      "cwd": "/tmp/chain-audit-16de6d-source",
+      "exit_code": 0,
+      "original_token_count": 520,
+      "tests": 12,
+      "wall_time_seconds": 0.725131563
+    }
+  ],
+  "final_checked_source_sha256": {
+    "scripts/ci/run_generation_checked_bulk_consumer_v37.py": "cbd935218ea466781237355b5c465650d378da4d5817e338a5f3d3535d2a7e30",
+    "scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py": "2ed156ade72ecccbe1a08bb290d93f414ab3c362c4c8dbdd1af7adcf2a8bb72c"
+  },
+  "historical_failed_test_identity": "unknown",
+  "historical_failure_context": "unknown",
+  "max_reported_failed_name_characters": 256,
+  "max_reported_failed_names": 32,
+  "name_source": "Only canonical actual-registry members matching captured stdout libtest FAILED status lines; absent/unsupported output is unknown.",
+  "node_runtime_failure_fixed": false,
+  "original_success_condition": "run.returncode == 0",
+  "raw_stdout_or_stderr_fragments_exposed_in_new_failure_text": false,
+  "scope": "Diagnostic formatting and existing Python source/feature/domain controls only; no original or candidate Rust suite executed.",
+  "source_contract_review": {
+    "all_original_module_ast_unchanged_after_removing_only_diagnostic_addition": true,
+    "baseline_runner_sha256": "1ed94f7a4ed3c26f7f3a25bd92d1b6b5463349324e8dd6359b2333f29debb4ac",
+    "current_source_sha256": {
+      "scripts/ci/run_generation_checked_bulk_consumer_v37.py": "cbd935218ea466781237355b5c465650d378da4d5817e338a5f3d3535d2a7e30",
+      "scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py": "2ed156ade72ecccbe1a08bb290d93f414ab3c362c4c8dbdd1af7adcf2a8bb72c"
+    },
+    "original_returncode_zero_requirement_preserved": true,
+    "scope": "Source comparison only; no Node, M12, Cargo or HIA suite executed.",
+    "status": "PASS"
+  },
+  "v25_full_deadline_performance_closed": false,
+  "whitespace_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "scripts/ci/run_generation_checked_bulk_consumer_v37.py",
+      "scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py"
+    ],
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 0
+  }
+}

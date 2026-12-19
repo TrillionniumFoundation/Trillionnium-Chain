@@ -1,0 +1,57 @@
+{
+  "all_passed": true,
+  "full_contexts_qualified": false,
+  "head": "416a308ee2f3af9fec801149482d5cf94b29522c",
+  "native_execution_claimed": false,
+  "results": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_current_execution_scope_v44.py"
+      ],
+      "exit_code": 0,
+      "script": "test_hia_current_execution_scope_v44.py",
+      "stderr_sha256": "b8dd49119da11918139ae83c17a73a35c9f5e4d53b44cb468c13c4397d6a4ef2",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "....................\n----------------------------------------------------------------------\nRan 20 tests in 0.407s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_generation_current_consumers_v42.py"
+      ],
+      "exit_code": 0,
+      "script": "test_hia_generation_current_consumers_v42.py",
+      "stderr_sha256": "8f55b3726c68cf190dcd7798d17f69402f492cdcbd49652fe10a5efddc3dda8f",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": ".......................................\n----------------------------------------------------------------------\nRan 39 tests in 0.384s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_generation_current_join_v42.py"
+      ],
+      "exit_code": 0,
+      "script": "test_hia_generation_current_join_v42.py",
+      "stderr_sha256": "a3af365fb7435cad54c8d9f5a37b485a96bff386357ed17509e90c557814e443",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": ".........................\n----------------------------------------------------------------------\nRan 25 tests in 1.179s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_current_profiles_v42.py"
+      ],
+      "exit_code": 0,
+      "script": "test_hia_current_profiles_v42.py",
+      "stderr_sha256": "228b63d58cbe0641ce38f73b5ee3e65df6af478a833812c2d3c29a1dc6b74145",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": ".................\n----------------------------------------------------------------------\nRan 17 tests in 1.060s\n\nOK\n"
+    }
+  ],
+  "schema": "trnm.v44.actual-integrated-source-controls.v1"
+}

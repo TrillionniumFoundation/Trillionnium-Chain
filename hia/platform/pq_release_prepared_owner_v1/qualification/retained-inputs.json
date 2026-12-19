@@ -1,0 +1,32 @@
+{
+  "anchor": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "archived_code_executed": false,
+  "archives": {
+    "hia/qualification/pq-release-bundle-v1/original-api-acc7/complete-observations.tar.gz": {
+      "bytes": 4013268,
+      "sha256": "d4dcec6735b0dcde90b75902c66f6067e5fc1db7fc5c49b88483e70ac736c9b9"
+    },
+    "hia/qualification/pq-release-bundle-v1/runtime-acc7/complete-native-and-normal.tar.gz": {
+      "bytes": 2012249,
+      "sha256": "3de6d056bfdef0c8f03ccc8e2bbcf645f0b125a501b0f4a64f1f99149fa20c35"
+    }
+  },
+  "files": {
+    "corpus.json": {
+      "bytes": 2037453,
+      "member": "observations/corpus.json",
+      "sha256": "f263391e60acb90719218f478fb072927274bf1d7a3a80e2e80ac83ce61a71b3"
+    },
+    "original/observations.json": {
+      "bytes": 13699,
+      "member": "original/observe-checkpoint/observations.json",
+      "sha256": "448b3bf8fa8f47b6f7917cfa3277eac605b6753286d7d0f002bcd7b84e548c82"
+    },
+    "original/receipt.json": {
+      "bytes": 6732,
+      "member": "original/observe-checkpoint/result.json",
+      "sha256": "f01c94e015a2fd570def2e19561ec4afcf14dab5562b055f6de372b0aff8e158"
+    }
+  },
+  "schema": "trnm.pq-prepared-owner-normal-inputs.v1"
+}

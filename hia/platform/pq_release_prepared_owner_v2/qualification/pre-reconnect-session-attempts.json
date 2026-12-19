@@ -1,0 +1,99 @@
+{
+  "schema": "trnm.pq-prepared-owner-session-attempts.v2",
+  "provenance": "Summary of actual tool results retained in the conversation; not reconstructed raw receipts.",
+  "raw_receipts_recovered": false,
+  "environment_lost_after_execution": true,
+  "source_checkpoint": {
+    "format": "tar+zlib",
+    "tar_bytes": 286720,
+    "compressed_bytes": 51552,
+    "tar_sha256": "d47e176346f24cd3a7d61af3b6eb3400f40acf6d6410632d9f2f4a181eb25626"
+  },
+  "attempts": [
+    {
+      "id": "authoring-01",
+      "exit_code": 1,
+      "status": "FAIL",
+      "reason": "The standalone source-root expression eagerly evaluated HERE.parents[2], causing IndexError before authoring. The expression was corrected before authoring-02.",
+      "raw_log_unavailable": true
+    },
+    {
+      "id": "authoring-02",
+      "exit_code": 0,
+      "status": "SOURCE_DERIVATION_CHECKED",
+      "object_sha256": {
+        "lifetime": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e",
+        "bundle_bridge": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad"
+      },
+      "raw_log_unavailable": true
+    },
+    {
+      "id": "selfhost-01",
+      "exit_code": 0,
+      "status": "LINKED_NOT_EXECUTED",
+      "image": {
+        "bytes": 1930408,
+        "sha256": "ee3c685efd5d527871a3b83685221390aeeec104911d6a6f22e906e5aace2ec4"
+      },
+      "raw_receipt_unavailable": true
+    },
+    {
+      "id": "direct-01",
+      "exit_code": 0,
+      "status": "LINKED_NOT_EXECUTED",
+      "image": {
+        "bytes": 2031112,
+        "sha256": "0cd4794f7cc00feb157868e425ad4f4bf1112941ee1f26ff0813ad13f6b337c5"
+      },
+      "raw_receipt_unavailable": true
+    },
+    {
+      "id": "selfhost-normal-01",
+      "exit_code": 1,
+      "status": "FAIL",
+      "reason": "The invocation passed original/observations.json where --original-observations expects its parent directory. The native calls completed; the subsequent retained reference read raised NotADirectoryError. Only the invocation was corrected.",
+      "raw_receipt_unavailable": true
+    },
+    {
+      "id": "selfhost-normal-02",
+      "exit_code": 0,
+      "status": "NORMAL_DOMAIN_PASS",
+      "same_call_accepted": 5,
+      "ordinary_accepted": 2,
+      "root_rotations": 1,
+      "original_native_recoveries": 1,
+      "public_states_compared": 10,
+      "public_return_projections_compared": 7,
+      "root_return_projections_compared": 1,
+      "shared_material_reference_observations": [
+        3,
+        2,
+        1
+      ],
+      "live_public_handles_remaining": 0,
+      "raw_receipt_unavailable": true
+    },
+    {
+      "id": "direct-normal-01",
+      "exit_code": 0,
+      "status": "NORMAL_DOMAIN_PASS",
+      "same_call_accepted": 5,
+      "ordinary_accepted": 2,
+      "root_rotations": 1,
+      "original_native_recoveries": 1,
+      "public_states_compared": 10,
+      "public_return_projections_compared": 7,
+      "root_return_projections_compared": 1,
+      "shared_material_reference_observations": [
+        3,
+        2,
+        1
+      ],
+      "live_public_handles_remaining": 0,
+      "raw_receipt_unavailable": true
+    }
+  ],
+  "fresh_original_rust_execution": false,
+  "complete_original_gate": false,
+  "whole_owner_gate": false
+}

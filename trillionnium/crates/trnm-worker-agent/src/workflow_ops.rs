@@ -16,8 +16,19 @@ pub(crate) fn compute_result_and_salt(
     task_id: u64,
     payload: &str,
 ) -> anyhow::Result<(String, String)> {
-    use crate::execute_payload;
-    execute_payload(payload, task_id)
+    #[cfg(worker_payload_digest_hia)]
+    {
+        let _ = task_id;
+        let digest = trnm_worker_task_state_boundary::payload_digest(payload.as_bytes())
+            .ok_or_else(|| anyhow::anyhow!("native Worker payload digest profile unavailable"))?
+            .map_err(|_| anyhow::anyhow!("invalid native Worker payload digest output"))?;
+        let result_hash = String::from(std::str::from_utf8(&digest)?);
+        crate::result_with_fresh_salt(result_hash)
+    }
+    #[cfg(not(worker_payload_digest_hia))]
+    {
+        crate::execute_payload(payload, task_id)
+    }
 }
 
 pub(crate) fn compute_commit_hash(

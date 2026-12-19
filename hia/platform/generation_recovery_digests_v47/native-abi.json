@@ -1,0 +1,120 @@
+{
+  "complete_actual_registry_captured_per_build_interval": true,
+  "component_fragment": {
+    "src/service_settlement/generation_recovery_checkpoint_v3.hepta": [
+      {
+        "functions": [
+          "sha512_arena",
+          "sha512_padding_byte",
+          "sha512_rotr64",
+          "sha512_work_load64",
+          "sha512_work_store64",
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      }
+    ],
+    "src/service_settlement/generation_recovery_context_v3.hepta": [
+      {
+        "functions": [
+          "sha512_arena",
+          "sha512_padding_byte",
+          "sha512_rotr64",
+          "sha512_work_load64",
+          "sha512_work_store64",
+          "sha512_state_init",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      }
+    ]
+  },
+  "full_current_consumer_qualified": false,
+  "new_hia_algorithm_or_schema_added": false,
+  "production_activation": false,
+  "roles": {
+    "checkpoint": {
+      "archive": "libtrnm_generation_recovery_checkpoint_v47.a",
+      "composed_identity": {
+        "bytes": 37205,
+        "sha256": "b54b174e7900e5ad014e68fb6d0b0fca6d1102ef888859fc71919c2b51a2f8b1"
+      },
+      "core_sha256": "647d82f08aec2688b5ca1ef60f4ed5c310a656875bf5a79c410c1e8faf8b802a",
+      "entry": "f0",
+      "functions": 11,
+      "input_bytes": 104,
+      "internal_error_code": 103,
+      "malformed_request_code": 101,
+      "minimum_output_bytes": 72,
+      "minimum_work_bytes": 133120,
+      "public": "trnm_g47_recovery_checkpoint",
+      "sequence_overflow_code": 1,
+      "short_buffers_code": 102,
+      "source": "hia/src/service_settlement/generation_recovery_checkpoint_v3.hepta",
+      "source_identity": {
+        "bytes": 6257,
+        "sha256": "e6a0abde3d13699feae44e1595340aea6aa84f31f45ece5c81dd33f642d63412"
+      },
+      "success_code": 0
+    },
+    "context": {
+      "archive": "libtrnm_generation_recovery_context_v47.a",
+      "composed_identity": {
+        "bytes": 34251,
+        "sha256": "24a58028ce0eaf7a653f27a7fb4ad7c8d3c7252ae0c0688b381c52beb3f4f081"
+      },
+      "core_sha256": "6639e64544708d8a3ed8c510c22c1dd761db3431b087e881c397cb6fa526651f",
+      "entry": "f0",
+      "functions": 11,
+      "input_bytes": 132,
+      "internal_error_code": 103,
+      "malformed_request_code": 101,
+      "minimum_output_bytes": 64,
+      "minimum_work_bytes": 133120,
+      "public": "trnm_g47_recovery_context",
+      "sequence_overflow_code": null,
+      "short_buffers_code": 102,
+      "source": "hia/src/service_settlement/generation_recovery_context_v3.hepta",
+      "source_identity": {
+        "bytes": 3303,
+        "sha256": "58da77d865ccce74199214e9a5336a4c078801327a0c7f64617bf77d6069bc18"
+      },
+      "success_code": 0
+    }
+  },
+  "schema": "trnm.hia.recovery-digests-native-authority.v47",
+  "source_inputs": {
+    "hia/platform/generation_streaming_prepare_v32/build_static.py": {
+      "bytes": 4519,
+      "sha256": "2e30a521e2696da87b18e2c3cdaf1f4021ad020092619ab79acc58d461a08a16"
+    },
+    "hia/src/crypto/sha512_arena.hepta": {
+      "bytes": 33204,
+      "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+    },
+    "hia/src/service_settlement/generation_recovery_checkpoint_v3.hepta": {
+      "bytes": 6257,
+      "sha256": "e6a0abde3d13699feae44e1595340aea6aa84f31f45ece5c81dd33f642d63412"
+    },
+    "hia/src/service_settlement/generation_recovery_context_v3.hepta": {
+      "bytes": 3303,
+      "sha256": "58da77d865ccce74199214e9a5336a4c078801327a0c7f64617bf77d6069bc18"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    }
+  },
+  "stored_domains_and_schemas_changed": false,
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "unrelated_component_registration_frozen": false
+}

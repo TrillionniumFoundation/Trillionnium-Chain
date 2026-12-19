@@ -1,0 +1,162 @@
+{
+  "base": "a5ddf8550c82248b027ba2ab20128adf86131e28",
+  "scope": "All tracked Cargo manifests under the retained trillionnium workspace and exact Cargo.lock; graph definitions unchanged. Native commands used --locked; no all-feature/platform execution is implied.",
+  "entries": [
+    {
+      "path": "trillionnium/Cargo.lock",
+      "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/Cargo.toml",
+      "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-audit-events/Cargo.toml",
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-bench/Cargo.toml",
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-checkpoint-types/Cargo.toml",
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-control-plane/Cargo.toml",
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "sha256": "9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-escrow-vault/Cargo.toml",
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-executor/Cargo.toml",
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml",
+      "sha256": "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-governance-guard/Cargo.toml",
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-mempool/Cargo.toml",
+      "sha256": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-oracle/Cargo.toml",
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-peer-lease/Cargo.toml",
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-protocol/Cargo.toml",
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-release-bundle/Cargo.toml",
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-research-protocol/Cargo.toml",
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml",
+      "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-state-import/Cargo.toml",
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-task-kernel/Cargo.toml",
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-transport/Cargo.toml",
+      "sha256": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-types/Cargo.toml",
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-verification-profiles/Cargo.toml",
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml",
+      "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "sha256": "59117dcaff39ed550f163603337efee31609af7d9cf17dc0f50b6401a70592a4",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
+      "sha256": "6a81729724f50ef941aec5cd6bddf701a33cbc01a25281ec2cb5ae9d7d529307",
+      "unchanged_from_base": true
+    }
+  ],
+  "all_unchanged": true
+}

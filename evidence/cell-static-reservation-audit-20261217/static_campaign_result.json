@@ -1,0 +1,112 @@
+{
+  "schema": "static-cell-reservation-campaign-v1",
+  "status": "PASS",
+  "counts": {
+    "instances": 68864,
+    "candidate_plan_evaluations": 1469664,
+    "valid_plan_evaluations": 436764,
+    "static_feasible_instances": 8054,
+    "offline_conditioned_feasible_instances": 8409,
+    "quantifier_gap_instances": 355,
+    "exact_f_equals_zero_checks": 18496
+  },
+  "families": [
+    {
+      "family": "two_cells_one_row_three_domains",
+      "rows": [
+        1,
+        1
+      ],
+      "domains": 3,
+      "maximum_capacity": 2,
+      "counts": {
+        "instances": 6912,
+        "candidate_plan_evaluations": 78732,
+        "valid_plan_evaluations": 37044,
+        "static_feasible_instances": 898,
+        "offline_conditioned_feasible_instances": 935,
+        "quantifier_gap_instances": 37,
+        "exact_f_equals_zero_checks": 1728
+      },
+      "wall_seconds": 0.8628725379967364
+    },
+    {
+      "family": "two_cells_two_rows_two_domains",
+      "rows": [
+        2,
+        2
+      ],
+      "domains": 2,
+      "maximum_capacity": 2,
+      "counts": {
+        "instances": 27648,
+        "candidate_plan_evaluations": 708588,
+        "valid_plan_evaluations": 221952,
+        "static_feasible_instances": 1974,
+        "offline_conditioned_feasible_instances": 1974,
+        "quantifier_gap_instances": 0,
+        "exact_f_equals_zero_checks": 9216
+      },
+      "wall_seconds": 3.513262950000353
+    },
+    {
+      "family": "one_cell_two_rows_three_domains",
+      "rows": [
+        2
+      ],
+      "domains": 3,
+      "maximum_capacity": 2,
+      "counts": {
+        "instances": 13824,
+        "candidate_plan_evaluations": 157464,
+        "valid_plan_evaluations": 74088,
+        "static_feasible_instances": 3490,
+        "offline_conditioned_feasible_instances": 3527,
+        "quantifier_gap_instances": 37,
+        "exact_f_equals_zero_checks": 3456
+      },
+      "wall_seconds": 1.4649427010008367
+    },
+    {
+      "family": "two_cells_one_row_four_domains",
+      "rows": [
+        1,
+        1
+      ],
+      "domains": 4,
+      "maximum_capacity": 1,
+      "counts": {
+        "instances": 20480,
+        "candidate_plan_evaluations": 524880,
+        "valid_plan_evaluations": 103680,
+        "static_feasible_instances": 1692,
+        "offline_conditioned_feasible_instances": 1973,
+        "quantifier_gap_instances": 281,
+        "exact_f_equals_zero_checks": 4096
+      },
+      "wall_seconds": 3.3102891669987002
+    }
+  ],
+  "negative_inputs_refused": 9,
+  "auxiliary_y_plan_comparisons": 230,
+  "sequential_records_sha256": "247919365ad123bff3e97abf6afdfba47970bb7a1775eb2825eeadb633ee417a",
+  "compressed_records_sha256": "de43fd9d70fbb05d1ae0f2c9852001ac5c72ef76a29bb8be3fc92a4666dd94cf",
+  "source_sha256": {
+    "static_capacity_reference.py": "3e42ea6051f9fb41d7c30d2cadf5420d85e84620e452c5cbb3390c9021145608",
+    "run_static_campaign.py": "ed9c1c367bbd6b76fe58a6ed6c3f1e4400b7888c420e68998db100ee21c391b7",
+    "preregistration.json": "d13261e11cd3f7551ed1dc51e0e29e38d782dd04e50430f1627977a8b8463506"
+  },
+  "preserved_artifact_sha256": {
+    "/workspace/scratch/cd98d30d8251/cell_deadline_experiment/cell_deadline_flow_v1.py": "e541a76f82ff7cca83f7f38a9a236823417f5ca23f986ed3dd4baee1ff9e790f",
+    "/workspace/scratch/cd98d30d8251/cell_deadline_independent_review/independent_deadline_review.md": "3aee17f593540f44f6dfae134440dc4a7ee0ed2faf8b7147739352d516bb499d",
+    "/workspace/scratch/cd98d30d8251/cell_deadline_independent_review/finite_check_result.json": "dd81a35be759450e92f0da749d9417fb7d103b4f2e55c87dccf2c20fabb8721f"
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "wall_seconds": 9.17518143900088,
+  "network_executed": false,
+  "physical_service_guarantees_validated": false,
+  "model_executed": false,
+  "adaptive_online_scheduler_implemented": false,
+  "production_data_availability": false
+}

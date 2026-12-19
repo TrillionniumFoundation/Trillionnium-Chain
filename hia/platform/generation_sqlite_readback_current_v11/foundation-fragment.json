@@ -1,0 +1,29 @@
+{
+  "id": "service-settlement/generation-sqlite-readback-current-v11",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Additive native HIA current readback: two independently closed physical SQLite snapshots, no-proposal full-history fold, original SHA512 context/checkpoint, exact authenticated Current checkpoint comparison before query, private persistent quarantine, and complete original nine-field projection. Real WitnessClient, authority provisioning, witness service/crypto and original fixture writers remain Rust. Normal real Node/ML-DSA/UnixStream/DurableWitness domain only; original V3 constructor/public API replacement, all errors, rollback qualification, independent deployment administration and production activation remain open.",
+  "sources": [
+    "hia/platform/generation_sqlite_readback_current_v11/owner.hepta",
+    "hia/platform/generation_sqlite_readback_current_v11/carrier_emitter.hepta"
+  ],
+  "tests": [
+    "hia/platform/generation_sqlite_readback_current_v11/qualify.py",
+    "hia/platform/generation_sqlite_readback_current_v11/binding.py",
+    "hia/platform/generation_sqlite_readback_current_v11/frozen-inputs.json",
+    "hia/platform/generation_sqlite_readback_current_v11/build.py",
+    "hia/platform/generation_sqlite_readback_current_v11/emission.py",
+    "hia/platform/generation_sqlite_readback_current_v11/emit_host.py",
+    "hia/platform/generation_sqlite_readback_current_v11/link_readback.py",
+    "hia/platform/generation_sqlite_readback_current_v11/api.h",
+    "hia/platform/generation_sqlite_readback_current_v11/carrier_linux_x64.S",
+    "hia/platform/generation_sqlite_readback_current_v11/exports.map",
+    "hia/platform/generation_sqlite_readback_current_v11/component-fragment.json",
+    "hia/platform/generation_sqlite_readback_current_v11/authoring/current.dsl.py",
+    "hia/platform/generation_sqlite_readback_current_v11/authoring/ownership.hepta.inc",
+    "hia/platform/generation_sqlite_readback_current_v11/authoring/generate_owner.py",
+    "hia/platform/generation_sqlite_readback_current_v11/authoring/generate_carrier.py",
+    "hia/tests/rust_generation_sqlite_readback_current_v11_reference.rs",
+    "hia/tests/test_settlement_generation_sqlite_readback_current_v11.py"
+  ]
+}

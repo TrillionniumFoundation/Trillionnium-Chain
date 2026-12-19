@@ -1,0 +1,204 @@
+{
+  "actual_candidate": {
+    "clean_worktree": true,
+    "head": "8bb52d48510ba852e642b3f6cafccc22ccfe4658",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v2/candidate-checkout",
+    "tree": "ac0ed400d5eaf34947bde185be424d1edd6b574d"
+  },
+  "actual_reference": {
+    "clean_worktree": true,
+    "head": "b97dae32d151646e61710595bd77a6164dc77be7",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v2/reference-checkout",
+    "tree": "8abdc22d5b403b3fba2b754954e3238556f84b82"
+  },
+  "failure": "An original/selected Worker gate failed or did not execute completely.",
+  "full_worker_accepted": false,
+  "new_source_runtime_acceptance": false,
+  "old_failure_relabelled": false,
+  "phases": {
+    "candidate": {
+      "fmt": {
+        "command_directory": "012-workspace-rustfmt",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "status": "FAIL",
+      "strict_clippy": {
+        "command_directory": "013-strict-worker-clippy",
+        "exit_code": 101,
+        "status": "FAIL",
+        "timed_out": false
+      },
+      "suites": {
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 412,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "412",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 412
+        }
+      }
+    },
+    "reference": {
+      "fmt": {
+        "command_directory": "012-workspace-rustfmt",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "status": "PASS",
+      "strict_clippy": {
+        "command_directory": "013-strict-worker-clippy",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "suites": {
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 390,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "390",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 390
+        }
+      }
+    }
+  },
+  "raw_result": {
+    "bytes": 893845,
+    "sha256": "1ce00ae5b38de8f0ac7660f41dfdafea8bf8f19c93c431580840c3041f132bb2"
+  },
+  "schema": "trnm.worker-private-ingress-cas-v2.failed-source-pair.v1",
+  "source_domains_unchanged": true,
+  "status": "FAIL",
+  "strict_clippy_stderr": {
+    "bytes": 822,
+    "sha256": "be1c2bd43b3cdaf396fc0258476a989cbf5f93033284129b29569417847d51c0"
+  },
+  "successor_scope": "Keep the original journal byte-identical; derive an inverse-checked module where only original encode, replace, and their Serialize import are conditional on test or non-native-CAS builds. No runtime test or strict lint is removed."
+}

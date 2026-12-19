@@ -1,0 +1,5 @@
+error: failed to select a version for the requirement `serde = "=1.0.229"`
+  version 1.0.229 is yanked
+location searched: crates.io index
+required by package `trnm-old-lock-reproduction v0.0.0 (/home/qq/trnm-hia-continuation-81b89/training-lock-full-three-v1/old-resolution)`
+As a reminder, you're using offline mode (--offline) which can sometimes cause surprising resolution failures, if this error is too confusing you may wish to retry without `--offline`.

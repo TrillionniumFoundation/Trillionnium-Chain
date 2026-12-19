@@ -1,0 +1,12 @@
+usage: qualify.py [-h] --output OUTPUT --target-dir TARGET_DIR --donor DONOR
+                  --expected-head EXPECTED_HEAD
+
+Qualify current Worker sources with unchanged owners built in a genuine frozen
+donor.
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT
+  --target-dir TARGET_DIR
+  --donor DONOR
+  --expected-head EXPECTED_HEAD

@@ -1,0 +1,48 @@
+{
+  "schema": "trnm.generation-native-current-frozen-inputs.v14",
+  "anchor": "b3289e0fd85d7c204b3c71bc12d4edb86ba0d72b",
+  "files": {
+    "hia/platform/generation_sqlite_readback_current_v11/build.py": {
+      "git_blob": "b3cadb2f1ccd549098e915093989aa2294b21842"
+    },
+    "hia/platform/generation_sqlite_readback_current_v11/binding.py": {
+      "git_blob": "99c18a78b93f86692b0f82e222be032af3f98359"
+    },
+    "hia/platform/generation_sqlite_readback_current_v11/api.h": {
+      "git_blob": "e3eaec75c7832adf3183f91bd078e5d4f79f796e"
+    },
+    "hia/platform/generation_sqlite_readback_current_v11/qualify.py": {
+      "git_blob": "63c550c15dc3d722b6ee9f68b9008a0380a0edc0"
+    },
+    "hia/tests/rust_generation_sqlite_readback_current_v11_reference.rs": {
+      "git_blob": "dc3d4e2f48ac58fb0e9a3970f1f380bc05db9d13"
+    },
+    "hia/platform/generation_witness_current_v13/build.py": {
+      "git_blob": "e50e7641055f401a7e1fda985071249fd66a5680"
+    },
+    "hia/platform/generation_witness_current_v13/binding.py": {
+      "git_blob": "f246dcb41000fe1d6420d87a339d55c0a435f68f"
+    },
+    "hia/platform/generation_witness_current_v13/api.h": {
+      "git_blob": "e562271a9a72087b005b9b334b965ed61ebd80f7"
+    },
+    "hia/platform/generation_witness_current_v13/qualify.py": {
+      "git_blob": "0daf47075616ac807ec6fe23c309b1f8f8704650"
+    },
+    "hia/tests/rust_generation_witness_current_v13_reference.rs": {
+      "git_blob": "7e1621ff6f88573cc36a112d1a5b50390ddb63bf"
+    },
+    "hia/platform/generation_witness_current_v13/authoring/generate_carrier.py": {
+      "git_blob": "719fccaa29968094563b71569fd41f49079a74d4"
+    },
+    "hia/platform/generation_witness_current_v13/emit_host.py": {
+      "git_blob": "15dfa97d39b015048017707acf6a9b0e164beb67"
+    },
+    "hia/platform/generation_witness_current_v13/emission.py": {
+      "git_blob": "1dcfb598d6ae69c8fa788f9a89ecd3e383dea5e2"
+    },
+    "hia/platform/generation_witness_current_v13/link_readback.py": {
+      "git_blob": "fa8a225613946dc429c99e690c7e3e31f2052852"
+    }
+  }
+}

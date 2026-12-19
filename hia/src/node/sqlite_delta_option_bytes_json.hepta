@@ -1,0 +1,103 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_delta_option_byte_json_v1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(i)
+  z:usize = const() {"value":0}
+  not_empty:bool = compare.gt(n,z)
+  branch not_empty tag(i,o,n,z) bad()
+block tag(ti:readbuf,to:mutbuf,tn:usize,tz:usize)
+  t:u8 = buffer.load(ti,tz)
+  zero:u8 = const() {"value":0}
+  absent:bool = compare.eq(t,zero)
+  branch absent none(to,tn) present(ti,to,tn,t)
+block none(no:mutbuf,nn:usize)
+  one_no:usize = const() {"value":1}
+  shape:bool = compare.eq(nn,one_no)
+  branch shape none_capacity(no) bad()
+block none_capacity(nco:mutbuf)
+  capacity:usize = buffer.len(nco)
+  four:usize = const() {"value":4}
+  fits:bool = compare.ge(capacity,four)
+  branch fits emit_none(nco) short()
+block emit_none(eno:mutbuf)
+  at_emit_none:u64 = const() {"value":0}
+  size:u64 = const() {"value":4}
+  null_word:u64 = const() {"value":1819047278}
+  wrote_none:u64 = call(eno,at_emit_none,size,null_word) {"function":"value_word"}
+  n_ok:u32 = const() {"value":4}
+  ret(n_ok)
+block present(pi:readbuf,po:mutbuf,pn:usize,pt:u8)
+  mode:u8 = const() {"value":1}
+  good_tag:bool = compare.eq(pt,mode)
+  branch good_tag sizes(pi,po,pn) bad()
+block sizes(si:readbuf,so:mutbuf,sn:usize)
+  cap:usize = const() {"value":4097}
+  within:bool = compare.le(sn,cap)
+  branch within begin(si,so,sn) needs_original()
+block begin(bi:readbuf,bo:mutbuf,bn:usize)
+  first:usize = const() {"value":1}
+  is_empty:bool = compare.eq(bn,first)
+  base:u64 = int.cast(bn) {"mode":"wrap"}
+  two:u64 = const() {"value":2}
+  minimum:u64 = select(is_empty,two,base)
+  jump measure(bi,bo,bn,first,minimum)
+block measure(mi:readbuf,mo:mutbuf,mn:usize,mp:usize,ms:u64)
+  ended:bool = compare.eq(mp,mn)
+  branch ended capacity(mi,mo,mn,ms) size_byte(mi,mo,mn,mp,ms)
+block size_byte(zi:readbuf,zo:mutbuf,zn:usize,zp:usize,zs:u64)
+  b_zb:u8 = buffer.load(zi,zp)
+  v_zb:u64 = int.cast(b_zb) {"mode":"wrap"}
+  sign_zb:u64 = const() {"value":0}
+  digits_zb:u64 = call(v_zb,sign_zb) {"function":"value_integer_size"}
+  next_size:u64 = int.add.wrap(zs,digits_zb)
+  max:u64 = const() {"value":4096}
+  fits_rule:bool = compare.le(next_size,max)
+  one_zb:usize = const() {"value":1}
+  next_byte:usize = int.add.wrap(zp,one_zb)
+  branch fits_rule measure(zi,zo,zn,next_byte,next_size) needs_original()
+block capacity(ci:readbuf,co:mutbuf,cn:usize,cs:u64)
+  capacity_n:usize = buffer.len(co)
+  needed:usize = int.cast(cs) {"mode":"wrap"}
+  fits_capacity:bool = compare.ge(capacity_n,needed)
+  branch fits_capacity begin_write(ci,co,cn,cs) short()
+block begin_write(wi:readbuf,wo:mutbuf,wn:usize,ws:u64)
+  p0:usize = const() {"value":0}
+  p1:usize = const() {"value":1}
+  out_1:u64 = const() {"value":1}
+  lbr:u8 = const() {"value":91}
+  _ = buffer.store(wo,p0,lbr)
+  repeat:bool = compare.lt(p1,wn)
+  branch repeat render(wi,wo,wn,ws,p1,out_1) end_write(wo,ws,out_1)
+block render(ri:readbuf,ro:mutbuf,rn:usize,rs:u64,rp:usize,rd:u64)
+  b_rb:u8 = buffer.load(ri,rp)
+  v_rb:u64 = int.cast(b_rb) {"mode":"wrap"}
+  sign_rb:u64 = const() {"value":0}
+  digits_rb:u64 = call(ro,rd,v_rb,sign_rb) {"function":"value_integer_write"}
+  next_out:u64 = int.add.wrap(rd,digits_rb)
+  one_rb:usize = const() {"value":1}
+  pos:usize = int.add.wrap(rp,one_rb)
+  last:bool = compare.eq(pos,rn)
+  branch last end_write(ro,rs,next_out) separator(ri,ro,rn,rs,pos,next_out)
+block separator(xi:readbuf,xo:mutbuf,xn:usize,xs:u64,xp:usize,xd:u64)
+  at_separator:usize = int.cast(xd) {"mode":"wrap"}
+  slash:u8 = const() {"value":44}
+  _ = buffer.store(xo,at_separator,slash)
+  one_sb:u64 = const() {"value":1}
+  p:u64 = int.add.wrap(xd,one_sb)
+  jump render(xi,xo,xn,xs,xp,p)
+block end_write(eo:mutbuf,es:u64,ed:u64)
+  at_end_write:usize = int.cast(ed) {"mode":"wrap"}
+  rbr:u8 = const() {"value":93}
+  _ = buffer.store(eo,at_end_write,rbr)
+  result:u32 = int.cast(es) {"mode":"wrap"}
+  ret(result)
+block bad()
+  status_bad:u32 = const() {"value":65001}
+  ret(status_bad)
+block needs_original()
+  status_policy:u32 = const() {"value":65002}
+  ret(status_policy)
+block short()
+  status_short:u32 = const() {"value":65003}
+  ret(status_short)
+end

@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "hia.platform.generation_sqlite_readback_owner_v9.fixture_host"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.07467137277126312,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "direct-observed-07-paid-history-prefix-6.stderr.raw",
+  "stdin": {
+    "bytes": 997,
+    "sha256": "515b77cdd8cbefb45193b83b70b9ff28d869bedf32542872503be8fac3108af7"
+  },
+  "stdin_path": "direct-observed-07-paid-history-prefix-6.stdin",
+  "stdout": {
+    "bytes": 12595,
+    "sha256": "3b7a4c93d5676c5dd0b0b19511783056c3f1e17184e0eb1210a19493dd7c74b9"
+  },
+  "stdout_path": "direct-observed-07-paid-history-prefix-6.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 45
+}

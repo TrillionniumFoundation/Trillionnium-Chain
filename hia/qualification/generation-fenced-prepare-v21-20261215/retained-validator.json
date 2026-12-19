@@ -1,0 +1,54 @@
+{
+  "files": {
+    ".github/workflows/generation-sqlite-fenced-prepare-v21.yml": {
+      "bytes": 4862,
+      "sha256": "e9fea75e2742ab088264b0e77f9e9c5c464cfbc02654e294f709f5873ad99971"
+    },
+    "scripts/ci/run_generation_sqlite_fenced_prepare_v21.py": {
+      "bytes": 24984,
+      "sha256": "36e99f17529e4d2b5e668c1b70b43adeedea282e612537c866034a23eab260d4"
+    }
+  },
+  "fresh_ci_execution_claimed": false,
+  "native_calls": 92,
+  "negative_evidence_cases": [
+    {
+      "case": "call_count",
+      "reason": "Actual native/original call census differs",
+      "refused": true
+    },
+    {
+      "case": "authenticated_claim",
+      "reason": "Physical fence qualification scope changed: caller_expected_is_authentication",
+      "refused": true
+    },
+    {
+      "case": "missing_profile",
+      "reason": "All four independent profiles required",
+      "refused": true
+    },
+    {
+      "case": "source_interval",
+      "reason": "Actual source interval changed",
+      "refused": true
+    },
+    {
+      "case": "original_fence",
+      "reason": "Missing physical fence observation: original_with_recovery_fence_v3",
+      "refused": true
+    },
+    {
+      "case": "extra_claim",
+      "reason": "Physical fence qualification schema keys differ",
+      "refused": true
+    }
+  ],
+  "profiles": [
+    "direct-observed",
+    "direct-plain",
+    "selfhost-observed",
+    "selfhost-plain"
+  ],
+  "status": "RETAINED_EVIDENCE_VALIDATOR_PASS",
+  "yaml_parsed": true
+}

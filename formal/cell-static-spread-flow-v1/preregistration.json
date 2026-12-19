@@ -1,0 +1,11 @@
+{
+  "schema": "cell-static-spread-flow-preregistration-v1",
+  "hypothesis": "Integral full flow is equivalent to the restricted one-row-per-Cell-per-domain construction and sufficient for the general static MDS model.",
+  "cases": "Two Cells with two distinct rows each; two domains; all 256 holder graphs; capacities 0..2 in each domain; needs 1..2 per Cell; f=0..2.",
+  "expected_instances": 27648,
+  "independent_oracle": "Enumerate row subsets and injective domain assignments, then shared domain capacity; do not use the flow network.",
+  "positive_control": "MDS(6,4), one unknown failed domain, five distinct rows reserved on five distinct domains.",
+  "strict_sufficiency_control": "MDS(4,2), two domains each holding two different rows, capacity 2 each and f=1; general static plan succeeds, restricted flow fails.",
+  "prior_reference_sha256": "e541a76f82ff7cca83f7f38a9a236823417f5ca23f986ed3dd4baee1ff9e790f",
+  "not_claimed": ["General static infeasibility on rejection", "Physical service guarantees", "Online adaptive strategy", "P2P or model execution", "Measured throughput"]
+}

@@ -1,0 +1,85 @@
+#!/usr/bin/python3
+"""Normal API compatibility only: random tiny Llama, real PEFT, no pretrained qualification."""
+import argparse, hashlib, importlib.metadata, json, os, platform, sys, traceback
+from datetime import datetime,timezone
+from pathlib import Path
+if sys.flags.optimize != 0:
+    raise SystemExit('Optimized Python mode is not an admitted validation environment')
+p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--lock',required=True);p.add_argument('--lock-sha256',required=True);a=p.parse_args()
+def sha(x):return hashlib.sha256(x).hexdigest()
+def now():return datetime.now(timezone.utc).isoformat()
+os.umask(0o077);out=Path(a.output);out.mkdir(exist_ok=False)
+r={'schema':'trnm-tiny-llama-peft-compatibility-v1','started_utc':now(),'pretrained_weights':False,'model':'random-initialized-tiny-Llama','smollm_qualification':False,'production_qualification':False,'source_repository_modified':False,'runner_sha256':sha(Path(__file__).read_bytes()),'python_executable':sys.executable,'python_version':sys.version,'python_optimize':sys.flags.optimize,'checks':{}}
+try:
+    assert sha(Path(a.lock).read_bytes())==a.lock_sha256,'lock identity'
+    r['lock']={'path':a.lock,'sha256':a.lock_sha256}
+    versions={n:importlib.metadata.version(n) for n in ['torch','transformers','peft','huggingface-hub','tokenizers','safetensors','accelerate','numpy']}
+    r['versions']=versions
+    expected={'torch':'2.13.0+cpu','transformers':'5.17.0','peft':'0.19.1','huggingface-hub':'1.5.0','tokenizers':'0.23.1','safetensors':'0.8.0','accelerate':'1.15.0','numpy':'1.26.4'}
+    assert versions==expected,'runtime version mismatch'
+    import torch
+    from transformers import GenerationConfig,LlamaConfig,LlamaForCausalLM
+    from safetensors.torch import save,load
+    from peft import LoraConfig,get_peft_model,PeftModel
+    assert torch.version.cuda is None and platform.machine()=='x86_64'
+    torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.use_deterministic_algorithms(True);torch.manual_seed(17)
+    config=LlamaConfig(vocab_size=128,hidden_size=64,intermediate_size=128,num_hidden_layers=2,num_attention_heads=4,num_key_value_heads=2,max_position_embeddings=128,rope_theta=100000,rms_norm_eps=1e-5,bos_token_id=1,eos_token_id=2,pad_token_id=2,tie_word_embeddings=True,attention_bias=False,mlp_bias=False,attention_dropout=0.0,hidden_act='silu')
+    config_dict=config.to_dict()
+    original=LlamaForCausalLM(config)
+    tensors={n:t.detach().to(torch.bfloat16).contiguous() for n,t in original.named_parameters()}
+    material=save(tensors);(out/'base.safetensors').write_bytes(material)
+    r['base_material']={'bytes':len(material),'sha256':sha(material),'tensor_count':len(tensors)}
+    def model_from_bytes():
+        state=load(material)
+        model,info=LlamaForCausalLM.from_pretrained(None,config=LlamaConfig.from_dict(config_dict),generation_config=GenerationConfig(bos_token_id=1,eos_token_id=2,pad_token_id=2),state_dict=state,local_files_only=True,trust_remote_code=False,use_safetensors=True,dtype=torch.float32,attn_implementation='eager',output_loading_info=True)
+        assert all(not info[k] for k in ['missing_keys','unexpected_keys','mismatched_keys','error_msgs']),info
+        assert model.lm_head.weight.data_ptr()==model.model.embed_tokens.weight.data_ptr()
+        for n,t in model.named_parameters():assert torch.equal(t,state[n].to(torch.float32))
+        model.eval();return model
+    def tb(t):return t.detach().cpu().contiguous().view(-1).view(torch.uint8).numpy().tobytes()
+    base=model_from_bytes();before={n:sha(tb(t)) for n,t in base.named_parameters()}
+    r['checks']['closed_none_path_bf16_to_fp32_loader']=True
+    ids=torch.tensor([[1,7,11,5,9,2]],dtype=torch.int64);mask=torch.ones_like(ids,dtype=torch.bool)
+    with torch.no_grad():initial=base(input_ids=ids,attention_mask=mask,use_cache=False).logits
+    assert initial.shape==(1,6,128) and torch.isfinite(initial).all()
+    r['checks']['actual_llama_forward']=True
+    torch.manual_seed(7)
+    model=get_peft_model(base,LoraConfig(r=4,lora_alpha=8,lora_dropout=0.0,target_modules=['q_proj','v_proj'],bias='none',use_rslora=False,use_dora=False))
+    trainable={n:t for n,t in model.named_parameters() if t.requires_grad}
+    assert sum(t.numel() for t in trainable.values())==1792
+    assert all('lora_' in n for n in trainable)
+    prior={n:sha(tb(t)) for n,t in trainable.items()}
+    r['checks']['actual_peft_injection']=True;r['trainable_parameters']=1792
+    model.train();optimizer=torch.optim.AdamW(trainable.values(),lr=0.001,weight_decay=0)
+    optimizer.zero_grad(set_to_none=True)
+    loss=model(input_ids=ids,attention_mask=mask,labels=ids,use_cache=False).loss
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert any(t.grad is not None and bool(t.grad.count_nonzero()) for t in trainable.values())
+    assert all(t.grad is None or bool(torch.isfinite(t.grad).all()) for t in trainable.values())
+    assert all(t.grad is None for n,t in model.named_parameters() if not t.requires_grad)
+    optimizer.step();model.eval()
+    assert any(sha(tb(t))!=prior[n] for n,t in trainable.items())
+    after={n.replace('.base_layer.','.'):sha(tb(t)) for n,t in model.get_base_model().named_parameters() if 'lora_' not in n}
+    assert after==before,'frozen backbone changed'
+    r['checks']['one_real_gradient_optimizer_step']=True;r['checks']['backbone_unchanged']=True;r['loss']=loss.item()
+    with torch.no_grad():trained=model(input_ids=ids,attention_mask=mask,use_cache=False).logits
+    assert torch.isfinite(trained).all()
+    adapter=out/'adapter'
+    model.save_pretrained(str(adapter),safe_serialization=True,save_embedding_layers=False)
+    assert (adapter/'adapter_model.safetensors').is_file()
+    assert not list(adapter.glob('*.bin'))
+    reload=PeftModel.from_pretrained(model_from_bytes(),str(adapter),is_trainable=False,local_files_only=True);reload.eval()
+    with torch.no_grad():actual=reload(input_ids=ids,attention_mask=mask,use_cache=False).logits
+    assert torch.equal(trained,actual),'logits differ after reload'
+    factors={n:sha(tb(t)) for n,t in model.named_parameters() if 'lora_' in n}
+    restored={n:sha(tb(t)) for n,t in reload.named_parameters() if 'lora_' in n}
+    assert factors==restored,'adapter factors differ after reload'
+    r['checks']['adapter_safe_save_reload_exact_factors']=True;r['checks']['reload_bitwise_equal_logits']=True
+    r['outputs']=[{'path':str(f.relative_to(out)),'bytes':f.stat().st_size,'sha256':sha(f.read_bytes())} for f in sorted(out.rglob('*')) if f.is_file()]
+    r['state']='PASS_API_COMPATIBILITY_ONLY'
+except Exception as e:
+    r['state']='FAILED';r['error']={'type':type(e).__name__,'message':str(e)};traceback.print_exc()
+finally:
+    r['finished_utc']=now();(out/'result.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n');print(json.dumps({'state':r['state'],'result':str(out/'result.json'),'sha256':sha((out/'result.json').read_bytes())}))
+if r['state']=='FAILED':sys.exit(1)

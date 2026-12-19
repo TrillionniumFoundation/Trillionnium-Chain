@@ -1,0 +1,210 @@
+{
+  "active_current_workflows": [
+    ".github/workflows/generation-current-consumers-v42.yml",
+    ".github/workflows/generation-recovery-digests-v47.yml",
+    ".github/workflows/hia-current-profiles-v42.yml"
+  ],
+  "base_commit": "5be21c02d969765a145caaab166ee73652d455fa",
+  "cargo_authority_entries_unchanged": 8,
+  "current_31_contexts_qualified": false,
+  "current_native_jobs": 27,
+  "current_native_profile_drivers": 25,
+  "current_native_profiles_qualified": false,
+  "historical_jobs": 31,
+  "historical_workflows": 29,
+  "history_copy_count": 10,
+  "history_manifest": ".github/workflow-history/current-routing-v48/manifest.json",
+  "initial_missing_historical_objects_failures_retained": "/workspace/scratch/f59f538fc358/validation/v48-routing-01",
+  "materialization_receipts": "/workspace/scratch/f59f538fc358/validation/v48-routing-history-materialization-01",
+  "native_execution_performed": false,
+  "old_v45_edit_prefix_counts": [
+    35,
+    38
+  ],
+  "original_24_job_digest": "664b692d172ae6f1a9586478aff68f5491d6782c5f933d3b8382d11f80358e2e",
+  "production_activation": false,
+  "production_source_entries_unchanged": 69,
+  "receipts": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+        "-v"
+      ],
+      "identity": {
+        "bytes": 611,
+        "sha256": "ad4815cd00dca8e2c00f6e3da8a180eedae77ff4c37aedcd2acbf16b4a0f4744"
+      },
+      "path": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_generation_witness_owned_transport_current_v3/result.json",
+      "test_count": 15
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_current_profiles_v42.py",
+        "-v"
+      ],
+      "identity": {
+        "bytes": 590,
+        "sha256": "9ce4a5e35ee9fc6c4789b6724ecd508751fa90791c8b82cd3fc7573e313344b1"
+      },
+      "path": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_hia_current_profiles_v42/result.json",
+      "test_count": 23
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_workflow_source_scope_v42.py",
+        "-v"
+      ],
+      "identity": {
+        "bytes": 595,
+        "sha256": "04669729b967cc0ec0f3948162c59108b934b8c65a9f51a8dd69e52a8170d99d"
+      },
+      "path": "/workspace/scratch/f59f538fc358/validation/v48-routing-02/test_hia_workflow_source_scope_v42/result.json",
+      "test_count": 35
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py",
+        "-v"
+      ],
+      "identity": {
+        "bytes": 619,
+        "sha256": "2000d8784b31203ca3e52d3a7159641120dc378b620b0593934cb5550dddae9e"
+      },
+      "path": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_generation_witness_optimized_native_stack_current_v42/result.json",
+      "test_count": 3
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_exact_ci_graph_v42.py",
+        "-v"
+      ],
+      "identity": {
+        "bytes": 590,
+        "sha256": "34e39bbfa07f070160194e72a8ec3e0e610beb9d51e8cf02f31a98daadbc05b1"
+      },
+      "path": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_exact_ci_graph_v42/result.json",
+      "test_count": 73
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_original_observer_inputs_current_v42.py",
+        "-v"
+      ],
+      "identity": {
+        "bytes": 606,
+        "sha256": "742b468ac0ed2605b1e30d5f1a461460326bb27421f5db09f020d2e735f3e5b0"
+      },
+      "path": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_original_observer_inputs_current_v42/result.json",
+      "test_count": 25
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_release_unsigned_current_v6.py",
+        "-v"
+      ],
+      "identity": {
+        "bytes": 597,
+        "sha256": "d00416ec63c2a84573e0a75a1bc7b7a5db6e28f9bfe4c241137e2f301cbaf529"
+      },
+      "path": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_release_unsigned_current_v6/result.json",
+      "test_count": 17
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_worker_current_graph_v42.py",
+        "-v"
+      ],
+      "identity": {
+        "bytes": 594,
+        "sha256": "962851ebcb779de2239d6998774258f2337aea6bbd192dd3185d845978f979c4"
+      },
+      "path": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_hia_worker_current_graph_v42/result.json",
+      "test_count": 36
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/ci/test_worker_current_graph_v12.py",
+        "-v"
+      ],
+      "identity": {
+        "bytes": 591,
+        "sha256": "6bb444d47ee2fe0e6cd5ba8188bb7e956521ad94ab9ffc27f573a7f779b9ca3a"
+      },
+      "path": "/workspace/scratch/f59f538fc358/validation/v48-routing-03/test_worker_current_graph_v12/result.json",
+      "test_count": 37
+    }
+  ],
+  "schema": "trnm.local-current-routing-source-controls.v48",
+  "separate_current_consumer_contexts": 31,
+  "source_files": {
+    ".github/workflows/generation-current-consumers-v42.yml": {
+      "bytes": 11423,
+      "sha256": "ece85f6542f0756a081ca8093eb2d2bb219c356e569bb44a12e7687063427f19"
+    },
+    ".github/workflows/generation-recovery-digests-v47.yml": {
+      "bytes": 12022,
+      "sha256": "ab5303392adbaf813fcbad06b8b927043e0526ecfcde2985da15077422b9e904"
+    },
+    ".github/workflows/hia-current-profiles-v42.yml": {
+      "bytes": 169240,
+      "sha256": "515601e1eeee9dbc39763bcced5573afbe66dfab8fd89dad31b3fdba55e7422d"
+    },
+    "scripts/ci/hia_current_profile_adapters_v42.json": {
+      "bytes": 179323,
+      "sha256": "4c584560942cf545252fe00af69c541d2a0556ed423c8005a2ae6a291114248a"
+    },
+    "scripts/ci/hia_current_profile_v42.py": {
+      "bytes": 21984,
+      "sha256": "75228031e5b26e9b2dbda20df97ea621f57627a93328c6d5cd44c27be71d1726"
+    },
+    "scripts/ci/hia_current_profiles_v42.json": {
+      "bytes": 35790,
+      "sha256": "6134cc2c9231b88a6b4c1b208f30191525a4dbf91514e373d6e2ef158561ad19"
+    },
+    "scripts/ci/hia_current_workflow_v42.py": {
+      "bytes": 42689,
+      "sha256": "60593b19fe057b537484ff0a5e3b406c1c2ee5eaa414cf57fb91fa13f6841362"
+    },
+    "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py": {
+      "bytes": 64946,
+      "sha256": "8ca179fac46771a563216cbc4b41d875a5dd0fabcbf3861f97da1d4302058400"
+    },
+    "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py": {
+      "bytes": 68142,
+      "sha256": "18ba65332fb3b947b9a8e082539a19eabef7ff912affc63b240867ab1e4a68a4"
+    },
+    "scripts/ci/test_generation_witness_owned_transport_current_v3.py": {
+      "bytes": 16884,
+      "sha256": "b7bdbebdd28f1089dcad69ca49dd07e88b3b1d163a65216727d3f9c910bd05e3"
+    },
+    "scripts/ci/test_hia_current_profiles_v42.py": {
+      "bytes": 21737,
+      "sha256": "cc5a6e59191236726a7f9e451537e12d24557ab13202258083952b65f0127e82"
+    },
+    "scripts/ci/test_hia_workflow_source_scope_v42.py": {
+      "bytes": 36490,
+      "sha256": "3cb909392c08f68e8dd7b3a9a3ebb0bc95ff0260a1c92abb773ca513e537b6fb"
+    }
+  },
+  "status": "SOURCE_CONTROLS_PASS_NOT_NATIVE_QUALIFICATION",
+  "test_count": 264,
+  "whole_chain_native": false
+}

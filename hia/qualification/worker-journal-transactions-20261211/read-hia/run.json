@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_worker_journal_read"
+  ],
+  "cwd": "/home/qq/trnm-chain-c70609a5/read-hia-composition-source",
+  "evidence_environment": {
+    "HIA_WORKER_JOURNAL_READ_EVIDENCE": "/home/qq/trnm-chain-c70609a5/read-hia-qualification-v1"
+  },
+  "exit_code": 0,
+  "seconds": 126.93918606638908,
+  "source_inputs": 86,
+  "source_unchanged": true,
+  "status": "PASS",
+  "stderr_sha256": "d24fd83869c4fed0c8acc5f295332f7c1f1bf78dad536db4721d3c6236b40f04",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timed_out": false,
+  "timeout_seconds": 600
+}

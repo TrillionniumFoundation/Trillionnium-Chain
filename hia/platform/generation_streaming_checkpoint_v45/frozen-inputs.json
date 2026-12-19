@@ -1,0 +1,21 @@
+{
+  "schema": "trnm.generation-streaming-checkpoint-frozen-inputs.v45",
+  "source_sha256": {
+    "hia/platform/generation_streaming_prepare_v32/authoring/prepare.dsl.py": "39e0f6d1c36297651c7f63e85b2ba01a511e3e5bbc840bdf8f80fcc8d74b3b2e",
+    "hia/platform/generation_streaming_prepare_v32/authoring/sql.dsl.py": "19ff8fdf6b8ff7d47599eeceed18151f24af5ffe95812ea73b81c1eecc1426f7",
+    "hia/platform/generation_streaming_prepare_v32/authoring/transaction.dsl.py": "92c2baa317a635c7cc0ac4d0a1f338ac4b87f671a9fb217ec289801a64e44cfd",
+    "hia/platform/generation_streaming_prepare_v32/authoring/state_equal.dsl.py": "1ef8e85d4e8eba8f811e2facd50d67702220b619ed394d73423c286059cfeb13",
+    "hia/platform/generation_streaming_prepare_v32/authoring/prepare_owned.hepta.inc": "7ca39d20d5ae8f0caf14c1cd7c0977a57d7f37ae14cc5a2d9c65ba0f8f2f9dab",
+    "hia/platform/generation_streaming_prepare_v32/authoring/generate_prepare.py": "93dae705f46074a75a429dbde4ce7134a52b7b00e387ba9e1b03d50ac989f7da",
+    "hia/platform/generation_streaming_prepare_v32/authoring/generate_fold.py": "6008e65ecd288acee7ab343e34c333a207efb5bb9f1ce7a08de2ccf2c6d2db6b",
+    "hia/platform/generation_streaming_prepare_v32/authoring/unique_ssa.py": "c11c9a272b9fd23b0b475c4761f7221d09c2625a18dc3285cda92a0d0d4986f1",
+    "hia/platform/generation_streaming_prepare_v32/prepare-component-fragment.json": "55d36ba1fca3b69b5613b8498ad8059f15b548275e1a6fea4633b5c2afe19a64",
+    "hia/platform/generation_streaming_prepare_v32/fold.hepta": "171a3d0bb5edaa17f7460f247d4a0e5df2c88ec2ca5da34293e7cba42936cf68",
+    "hia/platform/generation_streaming_prepare_v32/layout.json": "63fe018e4fd62a70112162d546c19b094f7171fc63439b3bf92e69faa2a8a863",
+    "hia/platform/generation_streaming_prepare_v32/component-fragment.json": "0c202707b28e85baaea31157fe70bc344c2007fae2f34b7acacddb992352e645",
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e",
+    "hia/platform/generation_streaming_local_mutation_v33/authoring/generate.py": "9809fdee9ece246410817f4b21ac0ce94cdd19595c1bec0b3f0ae9c69afcc8d8",
+    "hia/platform/generation_streaming_local_mutation_v33/authoring/mutate.dsl.py": "e6895b0c1ffb4b7a166a8b5abd2c4f08f2a1efab4006b7e7b3b11146c0f06d10",
+    "hia/platform/generation_streaming_local_mutation_v33/component-fragment.json": "0a60ccadb1f8ab2f0f9f78d9d97985667a0df0a2cdfb74a8107b272d117d6b81"
+  }
+}

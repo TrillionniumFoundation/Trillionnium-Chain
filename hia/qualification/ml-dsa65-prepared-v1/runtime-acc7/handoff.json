@@ -1,0 +1,137 @@
+{
+  "archive": {
+    "bytes": 1838453,
+    "path": "release_bundle_observations/prepared_cache_qualified01/native-and-normal.tar.gz",
+    "sha256": "bf023f444c8cbd1b497fe76d71662889d0dadc24acd6376e19f0071b5abc1286"
+  },
+  "archive_manifest": {
+    "bytes": 46781,
+    "path": "release_bundle_observations/prepared_cache_qualified01/archive-manifest.json",
+    "sha256": "c75c0d90a97fc443440270bba42a6bb2a1497c64f3f1ecb45b8ef93887669367"
+  },
+  "backends": [
+    {
+      "actual_cached_verify_calls": 28,
+      "actual_old_verify_calls": 28,
+      "actual_prepare_calls": 12,
+      "backend": "selfhost",
+      "build_report": {
+        "bytes": 19032,
+        "path": "release_bundle_observations/prepared_cache_native01/selfhost/build.json",
+        "sha256": "0e2d756be797ba5a6bff7cb9cb9e836cba3d22445a1de4bee14974b6c29c2d46"
+      },
+      "live_old_handles_after_drop": 0,
+      "native_library": {
+        "bytes": 271288,
+        "path": "release_bundle_observations/prepared_cache_native01/selfhost/ml-dsa65-prepared.so",
+        "sha256": "20a60d58b5d7b8e79db721ca37482a844ded49c2ef1aa2c0de4a017f1fc1277f"
+      },
+      "normal_report": {
+        "bytes": 150918,
+        "path": "release_bundle_observations/prepared_cache_normal01/selfhost/result.json",
+        "sha256": "9136d11643bb55fe3991ef7f2220e9e7e14cd344ee38c7169a312e985179eaa1"
+      },
+      "observed_timing": {
+        "cached_verify_seconds": 0.07801368799118791,
+        "elapsed_times_are_observations_not_service_budget_qualification": true,
+        "old_native_verify_seconds": 0.3148921719948703,
+        "prepare_seconds": 0.14716626999506843
+      },
+      "prepare_once_per_cache": true,
+      "source_unchanged": true
+    },
+    {
+      "actual_cached_verify_calls": 28,
+      "actual_old_verify_calls": 28,
+      "actual_prepare_calls": 12,
+      "backend": "direct",
+      "build_report": {
+        "bytes": 31805,
+        "path": "release_bundle_observations/prepared_cache_native01/direct/build.json",
+        "sha256": "bf221d3afb6a61240914d4a207f31cde34d4bcc11e0bdfc73150ca24b0e03f3d"
+      },
+      "live_old_handles_after_drop": 0,
+      "native_library": {
+        "bytes": 287728,
+        "path": "release_bundle_observations/prepared_cache_native01/direct/ml-dsa65-prepared.so",
+        "sha256": "f38edf383c0b86d73adcddec64b81edd8588763a55a69db9e7436ab072528d65"
+      },
+      "normal_report": {
+        "bytes": 150872,
+        "path": "release_bundle_observations/prepared_cache_normal01/direct/result.json",
+        "sha256": "511c5cd06b102348d55a0f18a373e94b309c25aa1d5d7a6d6e5e40a54a1c53a2"
+      },
+      "observed_timing": {
+        "cached_verify_seconds": 0.12115028500556946,
+        "elapsed_times_are_observations_not_service_budget_qualification": true,
+        "old_native_verify_seconds": 0.40779825700155925,
+        "prepare_seconds": 0.1740316899958998
+      },
+      "prepare_once_per_cache": true,
+      "source_unchanged": true
+    }
+  ],
+  "cache_bytes": 36992,
+  "cached_calls_bound_to_original_release_messages": 48,
+  "captured_original_release_inputs": 7,
+  "captured_original_release_signature_inputs": 12,
+  "direct_original_rust_differential_by_primitive_runner": false,
+  "existing_root_capacity_changed": false,
+  "files": {
+    "hia/platform/pq_release_bundle_prepared_v1/CACHE_DESIGN.md": {
+      "bytes": 11971,
+      "sha256": "55765966110b928df1411070159c841632fd4d9075441208f681291778126271"
+    },
+    "hia/platform/pq_release_bundle_prepared_v1/build_cache.py": {
+      "bytes": 8885,
+      "sha256": "92c982383879c5ed9a12e6a47d90978026caebee979f3946df2d4fb87d85093c"
+    },
+    "hia/platform/pq_release_bundle_prepared_v1/cache-source-binding.json": {
+      "bytes": 26790,
+      "sha256": "4d0f6898ffb9eb383670ab2547d1a4028ae5e5e58c466c162dc955b657214808"
+    },
+    "hia/platform/pq_release_bundle_prepared_v1/observe_cache_normal.py": {
+      "bytes": 38661,
+      "sha256": "015a8493816b18dfb0f5577e9fa2a472410463c0ef6c753b7852dfffdc03510c"
+    },
+    "hia/src/crypto/ml_dsa65_cached_verify_v1.hepta": {
+      "bytes": 99624,
+      "sha256": "b874f5862f8e71f64c57fdf46d5c97b4dd172f85759437e9d0d66cc2d667a6a5"
+    },
+    "hia/src/crypto/ml_dsa65_prepared_key_v1.hepta": {
+      "bytes": 193335,
+      "sha256": "163577cacf7ad13bb21092b051fd09fef2e0faad6b524f49577191fc5fd51a48"
+    },
+    "hia/tools/generate_ml_dsa65_prepared_v1.py": {
+      "bytes": 34589,
+      "sha256": "29c62a3be935cf07eb050f43ad213076558f02fa8cc836a1468ca62f707d5c05"
+    }
+  },
+  "frozen_original_five_unchanged": true,
+  "normal_supervisor": {
+    "bytes": 5897,
+    "path": "release_bundle_observations/prepared_cache_normal01/result.json",
+    "sha256": "ccfd65a5efe643ef33aba19484be7fc46c58c94d631498b38bb0986ba6c10c7e"
+  },
+  "original_message_comparison": {
+    "bytes": 21656,
+    "path": "release_bundle_observations/prepared_cache_qualified01/original-message-binding.json",
+    "sha256": "b1a6012ee4b1f1461902a97d65512244e674601c7412acb917c4ff9ef1b49c59"
+  },
+  "original_message_comparison_script": {
+    "bytes": 8615,
+    "path": "release_bundle_observations/prepared_cache_qualified01/compare_original_messages.py",
+    "sha256": "f38d1cb7e619a30a17f71f515e76c7d17a55b374dd845b41d3b8a99ccbddce5c"
+  },
+  "original_rotation_message_captured": false,
+  "owner_sidecar_integrated": false,
+  "production_activation": false,
+  "retirement_accepted": false,
+  "rotation_prepared_work_equivalent": false,
+  "schema": "trnm.prepared-cache-native-handoff.v1",
+  "service_budget_qualified": false,
+  "staging_root": "/workspace/scratch/acc7bb0c9f99/release_bundle_prepared_work",
+  "status": "NORMAL_PRIMITIVES_EXECUTED_AND_RETAINED",
+  "whole_owner_gate": false,
+  "workspace_bytes": 32768
+}

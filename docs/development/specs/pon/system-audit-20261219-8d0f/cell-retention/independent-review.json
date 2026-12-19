@@ -1,0 +1,29 @@
+{
+  "bytes": 10973,
+  "document": "/workspace/scratch/8d0f035593f2/deliverables/Cell_Retention_Repair_Contract_20261219_ZH.md",
+  "long_term_DA_qualified": false,
+  "native_experiment_run": false,
+  "new_general_theorem_claimed": false,
+  "primary_source": "https://leboudec.github.io/netcal/latex/netCalBook.pdf",
+  "production_changed": false,
+  "protocol_or_gate_changed": false,
+  "reviewer": "p2p_throughput",
+  "root_review_pending": true,
+  "schema": "cell-retention-repair-conditional-independent-review-v1",
+  "sha256": "acfbbf2a17cc5c2382a0ca352ed75ec568583e88fd45b98d8cf4c90d9c0db6ce",
+  "source_sections": [
+    "1.1",
+    "Theorem 1.4.2 and Figure 1.10",
+    "1.7"
+  ],
+  "substantive_gaps_closed_in_statement": [
+    "Global future-availability service implication replaced by finite-prefix guarantee",
+    "Only deadlines strictly before first violation are assumed completed",
+    "Closed-window endpoint and zero initial-state envelope clarified",
+    "Completion, verification, publication, packetization and bounded reordering included",
+    "Zero-parameter cases and strict integer threshold separated",
+    "Shared rates and failure-domain dependence not double-counted"
+  ],
+  "unknown_real_parameters_filled": false,
+  "verdict": "conditional counting and algebra valid with explicit prefix service, completed responsibility units and event conventions"
+}

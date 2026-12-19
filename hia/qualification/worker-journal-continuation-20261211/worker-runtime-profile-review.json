@@ -1,0 +1,275 @@
+{
+  "available_images": [
+    {
+      "Architecture": "amd64",
+      "Id": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+      "Os": "linux",
+      "RepoDigests": [
+        "ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391"
+      ],
+      "RepoTags": [
+        "ubuntu:24.04"
+      ],
+      "Size": 29802985,
+      "available": true,
+      "requested": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391"
+    },
+    {
+      "Architecture": "amd64",
+      "Id": "sha256:b0219e405fab599351e4009d44de98e23def7f8e1a4a03ae8544cb7d27faa3a2",
+      "Os": "linux",
+      "RepoDigests": [
+        "trnm-hia-worker-81b89-ubuntu2404@sha256:b0219e405fab599351e4009d44de98e23def7f8e1a4a03ae8544cb7d27faa3a2"
+      ],
+      "RepoTags": [
+        "trnm-hia-worker-81b89-ubuntu2404:v2"
+      ],
+      "Size": 168175994,
+      "available": true,
+      "requested": "sha256:b0219e405fab599351e4009d44de98e23def7f8e1a4a03ae8544cb7d27faa3a2"
+    },
+    {
+      "Architecture": "amd64",
+      "Id": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+      "Os": "linux",
+      "RepoDigests": [
+        "trnm-hia-ci-81b89-ubuntu2404@sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593"
+      ],
+      "RepoTags": [
+        "trnm-hia-ci-81b89-ubuntu2404:v3"
+      ],
+      "Size": 209543826,
+      "available": true,
+      "requested": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593"
+    }
+  ],
+  "conclusion": "Retained v2 compares the same original binaries under glibc2.43 and2.39; the original errno changes13 to5 for both components. Preserve native2.39 behavior and both failures. Fresh current-source qualification must identify the admitted runtime explicitly; no current-source2.39 pass is claimed by this read-only review.",
+  "current_runtime": {
+    "libc": "glibc 2.43",
+    "machine": "x86_64",
+    "os_release": {
+      "ID": "ubuntu",
+      "PRETTY_NAME": "Ubuntu 26.04.1 LTS",
+      "VERSION_ID": "26.04"
+    }
+  },
+  "native_source_modified": false,
+  "new_experiments_performed": false,
+  "original_source_identity_comparison": {
+    "worker-child-snapshot": {
+      "declarations_sha256": {
+        "after": {
+          "child_ids": "0d5cb1268dbd2f82bb2f970f78a244b0734cac9ef40133d72c4119f38201b6a1",
+          "maximum": "e43c42b75e03615e5543e02969da2d44aad625f46cdeb9c786829d9aa03b4d2e",
+          "read_bounded": "e7a1fa66e6ec7f47a377ed9394d77c5c0ab2d677f12fc8d1870185debe5a9723"
+        },
+        "before": {
+          "child_ids": "0d5cb1268dbd2f82bb2f970f78a244b0734cac9ef40133d72c4119f38201b6a1",
+          "maximum": "e43c42b75e03615e5543e02969da2d44aad625f46cdeb9c786829d9aa03b4d2e",
+          "read_bounded": "e7a1fa66e6ec7f47a377ed9394d77c5c0ab2d677f12fc8d1870185debe5a9723"
+        },
+        "equal": true
+      },
+      "driver_sha256": {
+        "after": "ef6e98d7669c312e57914fa0042e5d8df832bf3c81e30c58310bb5596bd048af",
+        "before": "ef6e98d7669c312e57914fa0042e5d8df832bf3c81e30c58310bb5596bd048af",
+        "equal": true
+      },
+      "embedded_actual_native_image_sha256": {
+        "after": "2b7520867358b4612247ae429d47b736c390b768e65902b21eaefa519629dc52",
+        "before": "2b7520867358b4612247ae429d47b736c390b768e65902b21eaefa519629dc52",
+        "equal": true
+      },
+      "original_source_sha256": {
+        "after": "c22179eee51a6d0bc5fd980c45eba7c02d554d2a8ff41ee51868c7bf69629040",
+        "before": "c22179eee51a6d0bc5fd980c45eba7c02d554d2a8ff41ee51868c7bf69629040",
+        "equal": true
+      },
+      "rustc_version": {
+        "after": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "before": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "equal": true
+      }
+    },
+    "worker-subreaper-install": {
+      "declarations_sha256": {
+        "after": {
+          "identity": "765916c481508d1ddcd84ada3981c71c1be5309d474782bfefff27be35ce0ef4",
+          "identity_type": "e3a52b89f09955dde29ea1c9d3b04228a3a65c5a0a9e16af6ce62a906c5a79fc",
+          "install": "5f18c9adfe0d0e69cb29b74eab1ae7c2d916d038d751214ff2773eae0487198f",
+          "installed": "f797b0cb6e8bb4289532061bd8f8d24f4fe5828e560318e3a90d04d661f360e2",
+          "maximum": "e43c42b75e03615e5543e02969da2d44aad625f46cdeb9c786829d9aa03b4d2e",
+          "parse_identity": "71935352ac8789632bee71d01838d09770094165e2d9acb08e2c62ea44784073",
+          "read_bounded": "e7a1fa66e6ec7f47a377ed9394d77c5c0ab2d677f12fc8d1870185debe5a9723"
+        },
+        "before": {
+          "identity": "765916c481508d1ddcd84ada3981c71c1be5309d474782bfefff27be35ce0ef4",
+          "identity_type": "e3a52b89f09955dde29ea1c9d3b04228a3a65c5a0a9e16af6ce62a906c5a79fc",
+          "install": "5f18c9adfe0d0e69cb29b74eab1ae7c2d916d038d751214ff2773eae0487198f",
+          "installed": "f797b0cb6e8bb4289532061bd8f8d24f4fe5828e560318e3a90d04d661f360e2",
+          "maximum": "e43c42b75e03615e5543e02969da2d44aad625f46cdeb9c786829d9aa03b4d2e",
+          "parse_identity": "71935352ac8789632bee71d01838d09770094165e2d9acb08e2c62ea44784073",
+          "read_bounded": "e7a1fa66e6ec7f47a377ed9394d77c5c0ab2d677f12fc8d1870185debe5a9723"
+        },
+        "equal": true
+      },
+      "driver_sha256": {
+        "after": "30df9ca46522df0c0302c36573b95a73bcad7902665b65b13ce09ec2d6d4a87a",
+        "before": "30df9ca46522df0c0302c36573b95a73bcad7902665b65b13ce09ec2d6d4a87a",
+        "equal": true
+      },
+      "original_source_sha256": {
+        "after": "c22179eee51a6d0bc5fd980c45eba7c02d554d2a8ff41ee51868c7bf69629040",
+        "before": "c22179eee51a6d0bc5fd980c45eba7c02d554d2a8ff41ee51868c7bf69629040",
+        "equal": true
+      },
+      "rustc_version": {
+        "after": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "before": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "equal": true
+      }
+    }
+  },
+  "prior_observations": {
+    "v1": {
+      "image": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+      "outcomes": [
+        {
+          "exit_code": 0,
+          "failed_stage_detail": null,
+          "name": "host-version",
+          "outcome_detail": null,
+          "stdout_bytes": null
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": null,
+          "name": "ubuntu2404-version",
+          "outcome_detail": null,
+          "stdout_bytes": null
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": null,
+          "name": "snapshot-host",
+          "outcome_detail": [
+            1,
+            13
+          ],
+          "stdout_bytes": 72
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": null,
+          "name": "snapshot-ubuntu2404",
+          "outcome_detail": null,
+          "stdout_bytes": 0
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": [
+            1,
+            5,
+            13
+          ],
+          "name": "install-host",
+          "outcome_detail": null,
+          "stdout_bytes": 64
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": null,
+          "name": "install-ubuntu2404",
+          "outcome_detail": null,
+          "stdout_bytes": 0
+        }
+      ],
+      "path": "/home/qq/trnm-hia-continuation-81b89/worker-opendir-platform-v1/report.json",
+      "prior_attempt": null,
+      "sha256": "541e577eaf8a578dd71d12c7ef44458525ba06e9899be0f3dfa678763d78e242",
+      "source_head": "cf35341120a150553eb33107bee5aa6028a4eb7e",
+      "status": "OBSERVED"
+    },
+    "v2": {
+      "image": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+      "outcomes": [
+        {
+          "exit_code": 0,
+          "failed_stage_detail": null,
+          "name": "host-version",
+          "outcome_detail": null,
+          "stdout_bytes": null
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": null,
+          "name": "ubuntu2404-version",
+          "outcome_detail": null,
+          "stdout_bytes": null
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": null,
+          "name": "snapshot-host",
+          "outcome_detail": [
+            1,
+            13
+          ],
+          "stdout_bytes": 72
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": null,
+          "name": "snapshot-ubuntu2404",
+          "outcome_detail": [
+            1,
+            5
+          ],
+          "stdout_bytes": 72
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": [
+            1,
+            5,
+            13
+          ],
+          "name": "install-host",
+          "outcome_detail": null,
+          "stdout_bytes": 64
+        },
+        {
+          "exit_code": 0,
+          "failed_stage_detail": [
+            1,
+            5,
+            5
+          ],
+          "name": "install-ubuntu2404",
+          "outcome_detail": null,
+          "stdout_bytes": 64
+        }
+      ],
+      "path": "/home/qq/trnm-hia-continuation-81b89/worker-opendir-platform-v2/report.json",
+      "prior_attempt": "v1 omitted docker -i; zero-byte container stdout is NOT a parity result",
+      "sha256": "fde603351e04176f4c442949aa94a879e996927b9cc179d43dcc0c5736ce08f7",
+      "source_head": "cf35341120a150553eb33107bee5aa6028a4eb7e",
+      "status": "OBSERVED"
+    }
+  },
+  "schema": "trnm.worker.reference-runtime-review.v1",
+  "source_head": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "status": "DIAGNOSED_PROFILE_DIFFERENCE",
+  "upstream_sources": [
+    {
+      "git_blob": "2a7585b73f2b23f76b0dc5cd526a17bc64600c8c",
+      "meaning": "close cleanup calls errno-setting __close_nocancel",
+      "url": "https://github.com/bminor/glibc/blob/glibc-2.39/sysdeps/unix/sysv/linux/not-cancel.h"
+    },
+    {
+      "git_blob": "b1df5ed022097c8de73170e34e73c101c76b9c0b",
+      "meaning": "close cleanup uses INTERNAL_SYSCALL_CALL without replacing prior errno",
+      "url": "https://github.com/bminor/glibc/blob/glibc-2.42/sysdeps/unix/sysv/linux/close_nocancel_nostatus.c"
+    }
+  ]
+}

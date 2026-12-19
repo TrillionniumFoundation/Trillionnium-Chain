@@ -1,0 +1,212 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_load_precedence_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  length:usize = buffer.len(r)
+  header:usize = const() {"value":32}
+  enough:bool = compare.ge(length,header)
+  branch enough frame(r,w,length,header) malformed()
+block frame(fr:readbuf,fw:mutbuf,fl:usize,fh:usize)
+  at0:usize = const() {"value":0}
+  at8:usize = const() {"value":8}
+  at16:usize = const() {"value":16}
+  at24:usize = const() {"value":24}
+  head:u64 = call(fr,at0) {"function":"rfload_u64"}
+  b:u64 = call(fr,at8) {"function":"rfload_u64"}
+  m:u64 = call(fr,at16) {"function":"rfload_u64"}
+  c:u64 = call(fr,at24) {"function":"rfload_u64"}
+  magic:u64 = const() {"value":3544385890837482578}
+  tag:bool = compare.eq(head,magic)
+  total:u64 = int.cast(fl) {"mode":"wrap"}
+  bg:bool = compare.le(b,total)
+  mg:bool = compare.le(m,total)
+  cg:bool = compare.le(c,total)
+  first_two:bool = bool.and(bg,mg)
+  all_sizes:bool = bool.and(first_two,cg)
+  recognized:bool = bool.and(tag,all_sizes)
+  branch recognized offsets(fr,fw,fl,fh,b,m,c) malformed()
+block offsets(orr:readbuf,orw:mutbuf,orl:usize,orh:usize,ob:u64,om:u64,oc:u64)
+  bn:usize = int.cast(ob) {"mode":"wrap"}
+  mn:usize = int.cast(om) {"mode":"wrap"}
+  cn:usize = int.cast(oc) {"mode":"wrap"}
+  ms:usize = int.add.checked(orh,bn)
+  cs:usize = int.add.checked(ms,mn)
+  es:usize = int.add.checked(cs,cn)
+  exact:bool = compare.eq(es,orl)
+  branch exact first(orr,orw,orh,ms,cs,es) malformed()
+block first(br:readbuf,bw:mutbuf,bs:usize,be:usize,ce:usize,ee:usize)
+  a:u32 = call(br,bw,bs,be) {"function":"rfload_one"}
+  z:u32 = const() {"value":0}
+  ab:bool = compare.eq(a,z)
+  branch ab second(br,bw,be,ce,ee) finish(a)
+block second(sr:readbuf,sw:mutbuf,ss:usize,se:usize,sf:usize)
+  s:u32 = call(sr,sw,ss,se) {"function":"rfload_one"}
+  sz:u32 = const() {"value":0}
+  sb:bool = compare.eq(s,sz)
+  branch sb third(sr,sw,se,sf) finish(s)
+block third(tr:readbuf,tw:mutbuf,ts:usize,te:usize)
+  t:u32 = call(tr,tw,ts,te) {"function":"rfload_one"}
+  ret(t)
+block finish(result:u32)
+  ret(result)
+block malformed()
+  invalid:u32 = const() {"value":4}
+  ret(invalid)
+end
+
+fn rfload_one(r:readbuf,w:mutbuf,start:usize,end_at:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,start:usize,end_at:usize)
+  l:usize = int.sub.checked(end_at,start)
+  maximum:usize = const() {"value":2097152}
+  over:bool = compare.gt(l,maximum)
+  branch over size() empty(r,w,l,start,end_at)
+block empty(er:readbuf,ew:mutbuf,el:usize,from:usize,to:usize)
+  zero:usize = const() {"value":0}
+  absent:bool = compare.eq(el,zero)
+  branch absent canonical() edges(er,ew,el,from,to)
+block edges(dr:readbuf,dw:mutbuf,dl:usize,ds:usize,dt:usize)
+  uno:usize = const() {"value":1}
+  last:usize = int.sub.checked(dt,uno)
+  start_byte:u8 = buffer.load(dr,ds)
+  end_byte:u8 = buffer.load(dr,last)
+  ws_first:bool = call(start_byte) {"function":"rfload_space"}
+  ws_last:bool = call(end_byte) {"function":"rfload_space"}
+  ws:bool = bool.or(ws_first,ws_last)
+  branch ws whitespace(dr,dl,dt,ds) subset(dr,dw,dt,ds)
+block whitespace(wr:readbuf,wl:usize,wt:usize,wp:usize)
+  small_max:usize = const() {"value":65536}
+  small:bool = compare.le(wl,small_max)
+  branch small canonical() spaces(wr,wt,wp)
+block spaces(xr:readbuf,xl:usize,xp:usize)
+  ended:bool = compare.eq(xp,xl)
+  branch ended canonical() one_space(xr,xl,xp)
+block one_space(yr:readbuf,yl:usize,yp:usize)
+  next_byte:u8 = buffer.load(yr,yp)
+  next_space:bool = call(next_byte) {"function":"rfload_space"}
+  stride:usize = const() {"value":1}
+  next_pos:usize = int.add.checked(yp,stride)
+  branch next_space spaces(yr,yl,next_pos) unknown()
+block subset(pr:readbuf,pw:mutbuf,pl:usize,pz:usize)
+  zero_digs:usize = const() {"value":0}
+  cap:usize = buffer.len(pw)
+  required:usize = const() {"value":8192}
+  fits:bool = compare.ge(cap,required)
+  quoted:bool = const() {"value":false}
+  branch fits scan(pr,pw,pl,pz,pz,zero_digs,quoted) unknown()
+block scan(sr:readbuf,sw:mutbuf,sl:usize,ss0:usize,sp:usize,sd:usize,sq:bool)
+  at_end:bool = compare.eq(sp,sl)
+  branch at_end parse(sr,sw,sl,ss0) inspect(sr,sw,sl,ss0,sp,sd,sq)
+block inspect(ir:readbuf,iw:mutbuf,il:usize,is0:usize,ip:usize,id:usize,iq:bool)
+  byte:u8 = buffer.load(ir,ip)
+  low:u8 = const() {"value":32}
+  high:u8 = const() {"value":127}
+  escape:u8 = const() {"value":92}
+  min:bool = compare.ge(byte,low)
+  max:bool = compare.le(byte,high)
+  noesc:bool = compare.ne(byte,escape)
+  ascii:bool = bool.and(min,max)
+  ok:bool = bool.and(ascii,noesc)
+  q:u8 = const() {"value":34}
+  isquote:bool = compare.eq(byte,q)
+  branch ok advance(ir,iw,il,is0,ip,id,iq,byte,isquote) unknown()
+block advance(ar:readbuf,aw:mutbuf,al:usize,as0:usize,ap:usize,ad:usize,aq:bool,by:u8,isq:bool)
+  notq:bool = bool.not(aq)
+  nquo:bool = select(isq,notq,aq)
+  zero_d:usize = const() {"value":0}
+  one:usize = const() {"value":1}
+  nx:usize = int.add.checked(ap,one)
+  union:bool = bool.or(aq,isq)
+  branch union scan(ar,aw,al,as0,nx,zero_d,nquo) simple(ar,aw,al,as0,nx,ad,nquo,by)
+block simple(ur:readbuf,uw:mutbuf,ul:usize,us0:usize,up:usize,ud:usize,uq:bool,ub:u8)
+  z:usize = const() {"value":0}
+  one_d:usize = const() {"value":1}
+  plus:u8 = const() {"value":43}
+  minus:u8 = const() {"value":45}
+  period:u8 = const() {"value":46}
+  e_upper:u8 = const() {"value":69}
+  e_lower:u8 = const() {"value":101}
+  prior:bool = compare.gt(ud,z)
+  eu:bool = compare.eq(ub,e_upper)
+  ee:bool = compare.eq(ub,e_lower)
+  ep:bool = bool.or(eu,ee)
+  exp:bool = bool.and(prior,ep)
+  ps:bool = compare.eq(ub,plus)
+  ms:bool = compare.eq(ub,minus)
+  dots:bool = compare.eq(ub,period)
+  signedness:bool = bool.or(ps,ms)
+  decimal:bool = bool.or(signedness,dots)
+  unsupported:bool = bool.or(decimal,exp)
+  digit0:u8 = const() {"value":48}
+  digit9:u8 = const() {"value":57}
+  dlo:bool = compare.ge(ub,digit0)
+  dhi:bool = compare.le(ub,digit9)
+  digit:bool = bool.and(dlo,dhi)
+  nd:usize = int.add.checked(ud,one_d)
+  run:usize = select(digit,nd,z)
+  max_run:usize = const() {"value":18}
+  long:bool = compare.gt(run,max_run)
+  uncertain:bool = bool.or(long,unsupported)
+  branch uncertain unknown() scan(ur,uw,ul,us0,up,run,uq)
+block parse(vr:readbuf,vw:mutbuf,vl:usize,vs0:usize)
+  begin:u64 = int.cast(vs0) {"mode":"wrap"}
+  limit:u64 = int.cast(vl) {"mode":"wrap"}
+  depth:u64 = const() {"value":0}
+  end:u64 = call(vr,begin,limit,vw,depth) {"function":"jv_parse"}
+  complete:bool = compare.eq(end,limit)
+  marker:u64 = const() {"value":64}
+  flag:u64 = call(vw,marker) {"function":"tr_get"}
+  truth:u64 = const() {"value":1}
+  verified:bool = compare.eq(flag,truth)
+  matched:bool = bool.and(complete,verified)
+  branch matched accepted() unknown()
+block accepted()
+  clean_result:u32 = const() {"value":0}
+  ret(clean_result)
+block size()
+  big:u32 = const() {"value":1}
+  ret(big)
+block canonical()
+  noncanonical:u32 = const() {"value":2}
+  ret(noncanonical)
+block unknown()
+  unproven:u32 = const() {"value":3}
+  ret(unproven)
+end
+
+fn rfload_space(b:u8) -> (bool) effects() entry(entry)
+block entry(b:u8)
+  space:u8 = const() {"value":32}
+  tab:u8 = const() {"value":9}
+  lf:u8 = const() {"value":10}
+  cr:u8 = const() {"value":13}
+  s:bool = compare.eq(b,space)
+  t:bool = compare.eq(b,tab)
+  l:bool = compare.eq(b,lf)
+  c:bool = compare.eq(b,cr)
+  a:bool = bool.or(s,t)
+  d:bool = bool.or(l,c)
+  result:bool = bool.or(a,d)
+  ret(result)
+end
+
+fn rfload_u64(r:readbuf,p:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize)
+  init:u64 = const() {"value":0}
+  i0:usize = const() {"value":0}
+  jump bytes(r,p,i0,init)
+block bytes(br:readbuf,bp:usize,bi:usize,bv:u64)
+  at:usize = int.add.checked(bp,bi)
+  byte:u8 = buffer.load(br,at)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  index:u64 = int.cast(bi) {"mode":"wrap"}
+  eight_bits:u64 = const() {"value":8}
+  shift:u64 = int.mul.checked(index,eight_bits)
+  value:u64 = int.shl.checked(wide,shift)
+  merged:u64 = bit.or(bv,value)
+  one:usize = const() {"value":1}
+  nxt:usize = int.add.checked(bi,one)
+  eight:usize = const() {"value":8}
+  finished:bool = compare.eq(nxt,eight)
+  branch finished done(merged) bytes(br,bp,nxt,merged)
+block done(result:u64)
+  ret(result)
+end

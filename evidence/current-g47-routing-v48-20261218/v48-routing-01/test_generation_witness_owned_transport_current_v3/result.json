@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 1.157,
+  "source_identity": {
+    "bytes": 16884,
+    "sha256": "b7bdbebdd28f1089dcad69ca49dd07e88b3b1d163a65216727d3f9c910bd05e3"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 6624,
+    "sha256": "b188103f76e41951d8dfd13640d6907f0abdeb6b358771a0038fa721bcdce6f1"
+  },
+  "native_execution_performed": false
+}

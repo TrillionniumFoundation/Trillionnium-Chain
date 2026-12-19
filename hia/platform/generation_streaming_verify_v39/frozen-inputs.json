@@ -1,0 +1,17 @@
+{
+  "original_commit": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+  "schema": "trnm.generation-streaming-verify-frozen-inputs.v39",
+  "source_sha256": {
+    "hia/platform/generation_streaming_prepare_v32/build_static.py": "2e30a521e2696da87b18e2c3cdaf1f4021ad020092619ab79acc58d461a08a16",
+    "hia/platform/generation_streaming_prepare_v32/dispatch-errors.json": "f8b3fe5caa88e6c82be5172cbefe92fcd13aeb595c346d2319eec4faf1916499",
+    "hia/platform/generation_streaming_prepare_v32/error-abi.json": "66cf937ebda556f806a809c2282848350840282e9e0ab7456e5ff7b112c1fc17",
+    "hia/platform/generation_streaming_prepare_v32/root_hash.hepta": "80cd38d65686bf17c679877f16b5946490896eb3faeb8d234276c4023e3a0445",
+    "hia/src/control_plane/core.hepta": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8",
+    "hia/src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+    "hia/src/crypto/sha512_arena.hepta": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02",
+    "hia/src/service_settlement/generation_recovery_checkpoint_v3.hepta": "e6a0abde3d13699feae44e1595340aea6aa84f31f45ece5c81dd33f642d63412",
+    "hia/src/service_settlement/generation_recovery_context_v3.hepta": "58da77d865ccce74199214e9a5336a4c078801327a0c7f64617bf77d6069bc18",
+    "hia/src/state_import/export_row_validate.hepta": "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8",
+    "hia/src/state_import/reserved_namespace.hepta": "2329f97f55c6ee004e5349387c44d182986fde5614ade8f0e9e98c39f7c65554"
+  }
+}

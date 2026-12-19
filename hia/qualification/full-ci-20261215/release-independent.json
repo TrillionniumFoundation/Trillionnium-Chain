@@ -1,0 +1,1497 @@
+{
+  "status": "INDEPENDENT_RETAINED_RECEIPTS_VERIFIED",
+  "artifact_id": 16900139826,
+  "run_id": 49585018312,
+  "zip": {
+    "bytes": 195841329,
+    "sha256": "7dd1dfe618042d7537b13fc9b6721e30fb6bc56eaf7c055180fb825984e0d422"
+  },
+  "inner_tar_gz": {
+    "bytes": 195840817,
+    "sha256": "dff264d198446b66ae081daa798e60853259e2ea1ea30f9e5352cf8261d429dc"
+  },
+  "producer_head": "7cc6ca99a3a15c457722d7d09e6ad77621267e02",
+  "original_reference_commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+  "result": {
+    "bytes": 14898,
+    "sha256": "ff525972b94b39afac52383ccfecb20f13d972e219c695d381728c049dedccab"
+  },
+  "unit_roster": [
+    "content_v1::tests::complete_artifact_and_all_metadata_enter_the_strong_commitment",
+    "content_v1::tests::retained_file_reads_exact_bytes_and_refuses_partial_offset",
+    "content_v1::tests::short_long_wrong_locator_and_old_digest_wrapper_are_refused",
+    "pq_release::tests::activation_after_root_rotation_requires_current_manifest_quorum",
+    "pq_release::tests::activation_has_distinct_quorum_and_requires_current_published_manifest",
+    "pq_release::tests::activation_requires_live_current_generation_manifest",
+    "pq_release::tests::actual_mldsa_quorum_advances_only_verified_role",
+    "pq_release::tests::bootstrap_requires_out_of_band_pin_threshold_and_separate_keys",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_failed_or_missing_callback_never_retains_an_observation",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_public_accept_verification_and_one_checkpoint_advance",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_signature_failure_before_owner_time_failure",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_keeps_v0_content_and_exact_signed_message_binding",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_observation_is_bound_to_root_role_message_and_signature_bytes",
+    "pq_release::tests::bundle_quorum_tests::bundle_quorum_still_checks_current_owner_state_after_valid_signature",
+    "pq_release::tests::current_tests::current_activation_rechecks_publication_expiry_and_replacement",
+    "pq_release::tests::current_tests::current_bundle_check_requires_exact_role_content_and_independent_checkpoint",
+    "pq_release::tests::current_tests::current_check_after_rotation_and_recovery_requires_current_publisher_quorum",
+    "pq_release::tests::current_tests::current_check_rejects_replaced_content_and_rolled_back_owner_against_future_frontier",
+    "pq_release::tests::current_tests::current_check_uses_live_expiry_and_committed_clock_floor_without_mutating_it",
+    "pq_release::tests::duplicates_corruption_and_cross_role_signatures_never_count_as_quorum",
+    "pq_release::tests::existing_release_bundle_path_uses_real_pq_quorum_and_provenance_checks",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_binds_every_root_field_and_independent_pin",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_creates_independent_empty_state_and_fresh_time",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_keeps_historical_expiry_separate_from_current_use",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_never_reuses_a_quorum_or_signature_result",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_preserves_full_preparation_limits_and_error_order",
+    "pq_release::tests::initial_root_material_tests::initial_root_material_rotation_still_requires_both_quorums_and_retirement",
+    "pq_release::tests::live_event_quota_bounds_recovery_and_failed_updates_do_not_spend_it",
+    "pq_release::tests::old_content_requires_new_signed_rollback_and_versions_never_decrease",
+    "pq_release::tests::old_software_bundle_can_be_reapproved_after_root_rotation_only_by_current_quorum",
+    "pq_release::tests::quorum_preflight_tests::release_counts_lengths_and_bad_extra_signatures_still_fail_closed",
+    "pq_release::tests::quorum_preflight_tests::release_preflights_late_cache_pin_faults_before_invalid_first_signature",
+    "pq_release::tests::quorum_preflight_tests::release_preflights_late_duplicate_before_invalid_first_signature",
+    "pq_release::tests::quorum_preflight_tests::release_preflights_late_unknown_before_invalid_first_signature",
+    "pq_release::tests::quorum_preflight_tests::rotation_preflights_successor_counts_before_old_signature_math",
+    "pq_release::tests::quorum_preflight_tests::rotation_preflights_successor_duplicate_before_old_signature_math",
+    "pq_release::tests::quorum_preflight_tests::rotation_preflights_successor_unknown_before_old_signature_math",
+    "pq_release::tests::quorum_preflight_tests::rotation_still_verifies_every_extra_old_and_new_signature",
+    "pq_release::tests::quorum_preflight_tests::successful_release_rotation_and_recovery_preserve_complete_authority_state",
+    "pq_release::tests::recovery_requires_complete_ordered_history_and_bound_observation_times",
+    "pq_release::tests::recovery_retains_key_retirement_and_expired_root_cannot_authorize_content",
+    "pq_release::tests::retained_verifier_tests::retained_verifiers_recheck_each_actual_message_and_signature",
+    "pq_release::tests::retained_verifier_tests::retained_verifiers_recovery_rechecks_signatures_and_current_generation",
+    "pq_release::tests::retained_verifier_tests::retained_verifiers_require_current_role_membership_and_exact_spki",
+    "pq_release::tests::retained_verifier_tests::retained_verifiers_rotation_replaces_keys_only_after_both_quorums",
+    "pq_release::tests::retired_keys_cannot_be_reintroduced_even_with_valid_root_signatures",
+    "pq_release::tests::root_rotation_preserves_content_versions_and_refuses_skipped_generation",
+    "pq_release::tests::root_rotation_requires_old_and_new_quorums_not_candidate_self_authority",
+    "pq_release::tests::signed_message_binds_role_network_expiry_content_and_full_checkpoint",
+    "pq_release::tests::validated_root_tests::validated_root_keeps_public_encoding_and_owner_time_distinct",
+    "pq_release::tests::validated_root_tests::validated_root_rotation_keeps_clock_key_and_sequence_rejection_order",
+    "pq_release::tests::validated_root_tests::validated_root_rotation_retains_both_quorums_and_exact_checkpoint_message",
+    "pq_release::tests::validated_root_tests::validated_root_still_checks_all_keys_roles_and_original_error_precedence",
+    "tests::exact_bundle_and_sbom_are_verified",
+    "tests::independent_build_comparison_uses_outputs_not_builder_identity"
+  ],
+  "unit_tests": 55,
+  "unit_summary": [
+    55,
+    0,
+    0,
+    0,
+    0
+  ],
+  "doctest_summary": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "doctest_command_executed": true,
+  "unit_roster_declared_listed_executed_exact_match": true,
+  "test_filter_used": false,
+  "tests_modified": false,
+  "crate_features": [],
+  "default_features": false,
+  "optional_features_tested": false,
+  "top_command_count": 13,
+  "case_command_count": 29,
+  "all_raw_command_hashes_verified": true,
+  "top_commands": [
+    {
+      "directory": "commands/producer-preflight",
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 133,
+        "sha256": "0d1696def5ae78bf1355b7406fb83509591998c2bba4aff4535192b9671be0e7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/donor-preflight",
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 133,
+        "sha256": "0d1696def5ae78bf1355b7406fb83509591998c2bba4aff4535192b9671be0e7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/exact-rust-identity",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-inputs-49585018312-1/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/complete-locked-metadata",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-inputs-49585018312-1/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--manifest-path",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/trillionnium/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 926117,
+        "sha256": "5b7cce6f6dcae51ee4ab4214b5021aa56aa15bd0b399360bbf8d80cd8e83dde9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/generator-check-historical-donor",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tools/generate_release_unsigned_full_v1.py",
+        "--hia-root",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/unsigned-hia-donor/hia",
+        "--output",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain",
+        "--check"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 125,
+        "sha256": "890a3063251e650deac83688f5b7668abbefc874995cee3c73923326b76ebbcd"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/native-direct",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/build.py",
+        "--repository",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/unsigned-hia-donor",
+        "--backend",
+        "direct",
+        "--output",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-direct"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 385,
+        "sha256": "2a776337d4918ff2d089d46bb009d769bbdac42296ac9232d9a50ea85f6543c7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/native-selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/build.py",
+        "--repository",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/unsigned-hia-donor",
+        "--backend",
+        "selfhost",
+        "--output",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost",
+        "--compiler",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/inputs/compiler/E3.elf"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 391,
+        "sha256": "8ab50b464f8b1011cbeb74938469c99806cb51a7ed5ff6c9c5786942d92758af"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/complete-original-reference",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/run_reference.py",
+        "--producer",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain",
+        "--commit",
+        "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+        "--output",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference",
+        "--rustc",
+        "/home/runner/work/_temp/release-unsigned-full-v2-inputs-49585018312-1/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--cargo-home",
+        "/home/runner/work/_temp/release-unsigned-full-v2-inputs-49585018312-1/cargo-home",
+        "--tmpdir",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference-tmp",
+        "--adapter",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/reference.rs"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 394,
+        "sha256": "535bfdace2329ca02b445b1142f7a390415f0ebe6c13038d1fcdf0c873da6015"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/original-crate-tests-build",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-inputs-49585018312-1/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "-p",
+        "trnm-release-bundle",
+        "--manifest-path",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/source/trillionnium/Cargo.toml",
+        "--target-dir",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/target",
+        "--lib",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 72575,
+        "sha256": "daf8a85f6fce2e34f61a3172c72d0584c8496c96c0b8817a10b8f733d2628ddb"
+      },
+      "stderr": {
+        "bytes": 689,
+        "sha256": "810604844d31ca5a53e817f4135c33b09ee4cec6eed3edf7ce97d76b366cb706"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/original-crate-tests-list",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/target/debug/deps/trnm_release_bundle-95b709405f1a5141",
+        "--list",
+        "--format=pretty"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 5861,
+        "sha256": "8f83a21b6e33af1a1b12ef9fcd846b2cf3d9cb7efcba4259f53283a2b784885c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/original-crate-tests",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/target/debug/deps/trnm_release_bundle-95b709405f1a5141",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 6283,
+        "sha256": "e5e519ce57fb79afb9e4801c1ab37f96163a6fc0023d70f86470458323670891"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/original-crate-doctests",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-inputs-49585018312-1/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "-p",
+        "trnm-release-bundle",
+        "--manifest-path",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/source/trillionnium/Cargo.toml",
+        "--target-dir",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/target",
+        "--doc",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 113,
+        "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+      },
+      "stderr": {
+        "bytes": 264,
+        "sha256": "3cbc76a07843470d843efbe6b9e31a55ebdd9a5568a6d2017eaaf9d3c8b07b0b"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "commands/full-original-rust-differential",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "observe",
+        "--reference",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference",
+        "--selfhost",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--direct",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-direct/unsigned.so",
+        "--output",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential",
+        "--full"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1124,
+        "sha256": "a4ec3670ae3137583ca1f99d0be1ad5327c8a62c135641a13b378193d6ab8c9b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    }
+  ],
+  "case_commands": [
+    {
+      "directory": "differential/artifacts-4096/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "5f59b8f232de7a5daeac19448da0c6fc5ff2c81ade20cecd3e05dadf63f8a216"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/artifacts-4096/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/artifacts-4096/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/artifacts-4096/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1086,
+        "sha256": "5912bc79e3a4569a0e0b2b1f050c0821c14326ece327e9738ee0fb375adef2d1"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/combined-max/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "dc42adf29489eecf343a0ca12edb2d820e5f48868320978281e32ff711f38385"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/combined-max/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/combined-max/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/combined-max/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1086,
+        "sha256": "66a1cda878ecfd476ef86c1e692aa5bd883ed0df54677a9f823efd116180f50a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/inputs-100000/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "6c86fde39a2e1c8438f16205a21beecbd6f4c07d701f46e9f2de91a6589b5f3a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/inputs-100000/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/inputs-100000/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/inputs-100000/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1086,
+        "sha256": "2900c98283b208753e49f3269d5323363cd0ff220eb33dba95ceb50914afe1a1"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/inputs-65536/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "ea1ce579253172217c3ae54a739ead25a5d2d21be92496bfd278fe4b62f8255e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/inputs-65536/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/inputs-65536/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/inputs-65536/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1086,
+        "sha256": "92d5493abba22534b572db37f267678f51315814ebe82339cdf81a6c6d2d8777"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/no-required/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/no-required/direct",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-direct/unsigned.so",
+        "--backend",
+        "direct",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/no-required/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/no-required/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1085,
+        "sha256": "5539a055511d1b1b30014d8bec5d0ecb1dd4565684d98730d001b64f5267def4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/no-required/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/no-required/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/no-required/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1087,
+        "sha256": "6de8af5458a636102a38ed42c3ab8aa6b04e19fae841d1b725306cb8f70c4e56"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/one/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/one/direct",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-direct/unsigned.so",
+        "--backend",
+        "direct",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/one/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/one/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1085,
+        "sha256": "3aff63203cc053734abc7a54293970efe6f8d5613cbb78bd6a49e71f9510e1bb"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/one/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/one/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/one/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1087,
+        "sha256": "6ae1396b393e2764abdd130973d00493f836c652df37b120e2baeb33577f9856"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/packages-100000/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "3d8ad3422598f40ee8eb467de6f8cdec975e41666b8629b476051716bf0fcdff"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/packages-100000/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/packages-100000/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/packages-100000/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1087,
+        "sha256": "d9b3f7c21a1ff038c6dd77c04450a8ae7281e466f4c95d84865abaa78c4d788e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/packages-65536/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "38d681cb30f3b22fa49f4924f4c476108ede902699987b764f78377521f6c697"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/packages-65536/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/packages-65536/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/packages-65536/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1086,
+        "sha256": "278ff7a38e0957fd61abcb2449a69cdd57e1d7deaf87bca40cf21beb9964d730"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/required-100001/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/required-100001/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/required-100001/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/required-100001/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1085,
+        "sha256": "0d93a435e38e9604434009e70bf0bfafda8fcecf6293ed5ec6478abca7c2e162"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/seventeen-long/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "c3145be17f18731b2204ecde7968d96698079055309a58bea66cc2d39339dbb4"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/seventeen-long/direct",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-direct/unsigned.so",
+        "--backend",
+        "direct",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/seventeen-long/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/seventeen-long/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1084,
+        "sha256": "1785789a21f06abccbc08ee616240d642889391e81ec16f62df79019fd9202a2"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/seventeen-long/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/seventeen-long/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/seventeen-long/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1086,
+        "sha256": "f74adc59de9e843ae06950211966be9ffd344689091d93f527c21c5710e36e05"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/two/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "a19b3ebb7cb44804d332f37b79680ea8d1ee979d06f15f296df67f1256456776"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/two/direct",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-direct/unsigned.so",
+        "--backend",
+        "direct",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/two/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/two/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1085,
+        "sha256": "e4c9531f7188876548b0959e1dc31de4eaa8ea31d8c0ecf6e6e275bafb256109"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/two/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/two/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/two/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1085,
+        "sha256": "0691331dcd255aa26df49c57b01dbea13fd38ae2de238e96c2368efbdd962d7b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/two-fifty-seven/original",
+      "argv": [
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/reference/original-reference"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 168,
+        "sha256": "8f2c05b639ee6a54fb889b8f4ff48d4472c4c631f16e4a9552896647e7b0e18d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/two-fifty-seven/direct",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-direct/unsigned.so",
+        "--backend",
+        "direct",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/two-fifty-seven/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/two-fifty-seven/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1084,
+        "sha256": "cfdb1bed9c6ee7c1b8e1f8673513445144adf833940b8b2a98b2d34f0254ebee"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    },
+    {
+      "directory": "differential/two-fifty-seven/selfhost",
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/release_unsigned_full_v1/observe.py",
+        "native",
+        "--library",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/native-selfhost/unsigned.so",
+        "--backend",
+        "selfhost",
+        "--wire",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/two-fifty-seven/input.wire",
+        "--specification",
+        "/home/runner/work/_temp/release-unsigned-full-v2-49585018312-1/release/differential/two-fifty-seven/fixture.json"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "stdout": {
+        "bytes": 1086,
+        "sha256": "808f610eecf58ad71bf591787b5376f66ddb93bec36c7351d9e1e58930de4bca"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_hashes_verified": true
+    }
+  ],
+  "case_count": 12,
+  "selfhost_cases": 12,
+  "direct_cases": 5,
+  "direct_not_run": 7,
+  "cases": [
+    {
+      "name": "artifacts-4096",
+      "fixture": {
+        "artifacts": 4096,
+        "inputs": 1,
+        "long_fields": false,
+        "name": "artifacts-4096",
+        "packages": 1,
+        "prior": 0,
+        "required": 1,
+        "reverse": true
+      },
+      "wire_bytes": 3596320,
+      "native_executed": [
+        "selfhost"
+      ],
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "output_sha256": "5f59b8f232de7a5daeac19448da0c6fc5ff2c81ade20cecd3e05dadf63f8a216",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "combined-max",
+      "fixture": {
+        "artifacts": 4096,
+        "inputs": 100000,
+        "long_fields": false,
+        "name": "combined-max",
+        "packages": 100000,
+        "prior": 0,
+        "required": 3,
+        "reverse": true
+      },
+      "wire_bytes": 196495935,
+      "native_executed": [
+        "selfhost"
+      ],
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "output_sha256": "dc42adf29489eecf343a0ca12edb2d820e5f48868320978281e32ff711f38385",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "inputs-100000",
+      "fixture": {
+        "artifacts": 1,
+        "inputs": 100000,
+        "long_fields": false,
+        "name": "inputs-100000",
+        "packages": 1,
+        "prior": 0,
+        "required": 1,
+        "reverse": true
+      },
+      "wire_bytes": 57804427,
+      "native_executed": [
+        "selfhost"
+      ],
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "output_sha256": "6c86fde39a2e1c8438f16205a21beecbd6f4c07d701f46e9f2de91a6589b5f3a",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "inputs-65536",
+      "fixture": {
+        "artifacts": 1,
+        "inputs": 65536,
+        "long_fields": false,
+        "name": "inputs-65536",
+        "packages": 1,
+        "prior": 0,
+        "required": 1,
+        "reverse": true
+      },
+      "wire_bytes": 37884235,
+      "native_executed": [
+        "selfhost"
+      ],
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "output_sha256": "ea1ce579253172217c3ae54a739ead25a5d2d21be92496bfd278fe4b62f8255e",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "no-required",
+      "fixture": {
+        "artifacts": 1,
+        "inputs": 1,
+        "long_fields": false,
+        "name": "no-required",
+        "packages": 1,
+        "prior": 0,
+        "required": 0,
+        "reverse": true
+      },
+      "wire_bytes": 4233,
+      "native_executed": [
+        "direct",
+        "selfhost"
+      ],
+      "not_run": {},
+      "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "one",
+      "fixture": {
+        "artifacts": 1,
+        "inputs": 1,
+        "long_fields": false,
+        "name": "one",
+        "packages": 1,
+        "prior": 0,
+        "required": 1,
+        "reverse": false
+      },
+      "wire_bytes": 5005,
+      "native_executed": [
+        "direct",
+        "selfhost"
+      ],
+      "not_run": {},
+      "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "packages-100000",
+      "fixture": {
+        "artifacts": 1,
+        "inputs": 1,
+        "long_fields": false,
+        "name": "packages-100000",
+        "packages": 100000,
+        "prior": 0,
+        "required": 3,
+        "reverse": true
+      },
+      "wire_bytes": 135105198,
+      "native_executed": [
+        "selfhost"
+      ],
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "output_sha256": "3d8ad3422598f40ee8eb467de6f8cdec975e41666b8629b476051716bf0fcdff",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "packages-65536",
+      "fixture": {
+        "artifacts": 1,
+        "inputs": 1,
+        "long_fields": false,
+        "name": "packages-65536",
+        "packages": 65536,
+        "prior": 0,
+        "required": 3,
+        "reverse": true
+      },
+      "wire_bytes": 88544334,
+      "native_executed": [
+        "selfhost"
+      ],
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "output_sha256": "38d681cb30f3b22fa49f4924f4c476108ede902699987b764f78377521f6c697",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "required-100001",
+      "fixture": {
+        "artifacts": 1,
+        "inputs": 1,
+        "long_fields": false,
+        "name": "required-100001",
+        "packages": 1,
+        "prior": 0,
+        "required": 100001,
+        "reverse": true
+      },
+      "wire_bytes": 77205005,
+      "native_executed": [
+        "selfhost"
+      ],
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "seventeen-long",
+      "fixture": {
+        "artifacts": 17,
+        "inputs": 17,
+        "long_fields": true,
+        "name": "seventeen-long",
+        "packages": 17,
+        "prior": 0,
+        "required": 17,
+        "reverse": true
+      },
+      "wire_bytes": 62253,
+      "native_executed": [
+        "direct",
+        "selfhost"
+      ],
+      "not_run": {},
+      "output_sha256": "c3145be17f18731b2204ecde7968d96698079055309a58bea66cc2d39339dbb4",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "two",
+      "fixture": {
+        "artifacts": 2,
+        "inputs": 2,
+        "long_fields": false,
+        "name": "two",
+        "packages": 2,
+        "prior": 29,
+        "required": 2,
+        "reverse": true
+      },
+      "wire_bytes": 8583,
+      "native_executed": [
+        "direct",
+        "selfhost"
+      ],
+      "not_run": {},
+      "output_sha256": "a19b3ebb7cb44804d332f37b79680ea8d1ee979d06f15f296df67f1256456776",
+      "all_raw_outputs_match": true
+    },
+    {
+      "name": "two-fifty-seven",
+      "fixture": {
+        "artifacts": 257,
+        "inputs": 257,
+        "long_fields": false,
+        "name": "two-fifty-seven",
+        "packages": 257,
+        "prior": 0,
+        "required": 257,
+        "reverse": true
+      },
+      "wire_bytes": 920973,
+      "native_executed": [
+        "direct",
+        "selfhost"
+      ],
+      "not_run": {},
+      "output_sha256": "8f2c05b639ee6a54fb889b8f4ff48d4472c4c631f16e4a9552896647e7b0e18d",
+      "all_raw_outputs_match": true
+    }
+  ],
+  "source_intervals": [
+    {
+      "domain": "producer",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 3595360,
+        "sha256": "1254623c9146675c7c7550fd98b0fadae1e335fcdd2874bcbf47724838d8d760"
+      }
+    },
+    {
+      "domain": "hia-donor",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 2385641,
+        "sha256": "0d7a131b41193d1731a09d94c6fcc02182e3959358d80546278edb27f6bf82d9"
+      }
+    },
+    {
+      "domain": "include-admission",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 56647,
+        "sha256": "4615bd37a0dc11eab3d5d817f529b10c294375d4dda65cd8a76ded89d920d46e"
+      }
+    },
+    {
+      "domain": "prepared-inputs",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 119249,
+        "sha256": "e0de53098aad2e46f19ceb84293bb59861dd1516da06c3056ff260af70aab422"
+      }
+    },
+    {
+      "domain": "registry",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 1297606,
+        "sha256": "bca8afac52440436e60b571d8dc4cedc0f684bd102afd677d32996afcedaa53a"
+      }
+    },
+    {
+      "domain": "native",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 1125,
+        "sha256": "a7e882f16c9e11fbfbc2d3473fc2ca7751c0a93a63895f8ee47fbcdd85588847"
+      }
+    },
+    {
+      "domain": "reference",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 1427,
+        "sha256": "81b6f6934ef5aac1a875d6e741ee52f149852558519d76d24b67872460122b07"
+      }
+    },
+    {
+      "domain": "suite",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 2793,
+        "sha256": "0a3b5bd65d83808027316654e24073f306c5102e98d3c8bd0870686b09c0ae65"
+      }
+    },
+    {
+      "domain": "tools",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 265837,
+        "sha256": "6782e915b43137677c449676baacd256ff111a5c17f56d68c97de262b53bd825"
+      }
+    },
+    {
+      "domain": "registry-tests-and-differential",
+      "byte_identical": true,
+      "identity": {
+        "bytes": 1250391,
+        "sha256": "793c4afaeab43953a8ecf48ccafc0493beed3f786e82a2fb56424288c7810b86"
+      }
+    }
+  ],
+  "source_domains_only_differ_in_snapshot_filenames": true,
+  "source_domains": {
+    "producer": {
+      "head": "7cc6ca99a3a15c457722d7d09e6ad77621267e02",
+      "tree": "4f718ad1ebb75bec887488132deaf0670e00ee91",
+      "clean_worktree": true,
+      "active_source_count": 10053,
+      "source_and_git_binding_counts_equal": true,
+      "complete_archive_payload_checkout_claimed": false
+    },
+    "hia-donor": {
+      "head": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+      "tree": "b21a7b4984c743c12e86e3e56e97cae988480f73",
+      "clean_worktree": true,
+      "active_source_count": 7296,
+      "source_and_git_binding_counts_equal": true,
+      "complete_archive_payload_checkout_claimed": false
+    }
+  },
+  "rust_domains": {
+    "donor": {
+      "config/pon": "2296efdb5bbf65e1b34f01ea708c43ab760af30a",
+      "trillionnium": "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+    },
+    "original": {
+      "config/pon": "00f3fa4911d2e27aa759361dc87c4533efd0963e",
+      "trillionnium": "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+    },
+    "producer": {
+      "config/pon": "77377e8ad810c42bb5beb48cf737ac387785cd36",
+      "trillionnium": "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+    }
+  },
+  "compiler_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "compiler_elf_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "scope_flags": {
+    "whole_crate_qualified": false,
+    "direct_full_domain_qualified": false,
+    "same_call_signature_authority_qualified": false,
+    "accept_bundle_owner_qualified": false,
+    "service_budget_qualified": false,
+    "whole_workspace_tested": false,
+    "retirement_accepted": false,
+    "whole_chain_complete": false,
+    "production_activation": false,
+    "exact_tools_rebuilt_this_driver": false,
+    "input_mode": "existing-original-ci-receipt",
+    "old_a_failure_superseded": false,
+    "old_pass_relabelled": false
+  }
+}

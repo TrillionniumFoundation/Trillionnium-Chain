@@ -1,0 +1,160 @@
+{
+  "actual_provider_trace_files": 38,
+  "bound_source_files": 76,
+  "complete_original_fields": 9,
+  "currentness_or_recovery_authority": false,
+  "native_invocations": 76,
+  "new_hia_functions": 21,
+  "new_hia_source_files": 3,
+  "normal_histories": 18,
+  "normal_receipt": {
+    "bytes": 447256,
+    "sha256": "c80be7753c3a762e1e753729495a823fd3b7d44a3298719915e6d050105c1a12"
+  },
+  "original_binaries": {
+    "borsh_library": {
+      "bytes": 755442,
+      "sha256": "2d66b32c1a746b5d902277bc71a8aeb52720f0f4c4c3c21b8661ba09a10960e6"
+    },
+    "reference": {
+      "bytes": 26647392,
+      "sha256": "d3d9723aa41a2c827e3af6a709ba1ea02602ab86284d2c6ae95e0e5da4ccd63b"
+    },
+    "serde_json_library": {
+      "bytes": 4444498,
+      "sha256": "923c7cf84b7fe43d7a22309a28bab780037174d1e1ef57ce95273aa4b2426ccd"
+    },
+    "settlement_library": {
+      "bytes": 23854260,
+      "sha256": "d33da942be3cb384b1fa6217d1165fed92e4eb26815313e0aa3e8916c019d7fc"
+    },
+    "sqlite_library": {
+      "bytes": 5933834,
+      "sha256": "bf7af6a592a8e743eba17eeadf2b60e4862fdad861830083e8b96ea26f196647"
+    },
+    "writer": {
+      "bytes": 26740400,
+      "sha256": "76aa9fb5c15b45dc7528e78f08d04766bbab4303deae481452cf9276fe96fb09"
+    }
+  },
+  "original_unknown_stderr": "Error: Custom { kind: Other, error: \"public readback: Invalid(\\\"GENERATION_UNKNOWN\\\")\" }\n",
+  "profiles": {
+    "direct-observed": {
+      "actual_native_carrier_emission": true,
+      "build_receipt": {
+        "bytes": 55416,
+        "sha256": "ce56a1ffef9152e78e23bbf36f15b4ab41a7e43b44cf66d84149a0458f1c9066"
+      },
+      "carrier_object_sha256": "694f785bef9f7544ed3995935b928a3777b14509fd371c8b5209f64c5ab3d1e5",
+      "complete_carrier_machine_readback": true,
+      "emitter_image_sha256": "4bda1ed2b01fe61ae2a627bc976146dbac45650f143fe2fee5d5789f8c63bbf7",
+      "image": {
+        "bytes": 2431960,
+        "sha256": "fc6e7a375998c3fc0f27f84af0ababa4cab81fd39b036d2ef2a1bd17cffa1716"
+      },
+      "source_state_machine_functions": {
+        "snapshot": 62,
+        "step": 83
+      },
+      "unit_text_sha256": {
+        "snapshot": "287fe01ec3c4857820a70a4ff793dbfd6e886412233a9bc1cd37de5388edfe3f",
+        "step": "be0d60d94e04357ffe029d43b3262fb806fc6191d088f5a0b124dcf73dc7fbdd"
+      }
+    },
+    "direct-plain": {
+      "actual_native_carrier_emission": true,
+      "build_receipt": {
+        "bytes": 52011,
+        "sha256": "648421c224a4c3f003883347ac6041a4fd38f20f472adca0ea3fb8946eddabc9"
+      },
+      "carrier_object_sha256": "ebe116bdcf16e0470dbb87891300fab049a96d0c200b08c95980052fa4b31368",
+      "complete_carrier_machine_readback": true,
+      "emitter_image_sha256": "fa2ec91f8611562be8b32f40b3dd26e10b6da2b114a002c645f38e8f981ca3e9",
+      "image": {
+        "bytes": 2431616,
+        "sha256": "92223ff60da3dc00c253e367d87f7dd638732a2921b7904b33263c45fe8deeb7"
+      },
+      "source_state_machine_functions": {
+        "snapshot": 62,
+        "step": 83
+      },
+      "unit_text_sha256": {
+        "snapshot": "287fe01ec3c4857820a70a4ff793dbfd6e886412233a9bc1cd37de5388edfe3f",
+        "step": "be0d60d94e04357ffe029d43b3262fb806fc6191d088f5a0b124dcf73dc7fbdd"
+      }
+    },
+    "selfhost-observed": {
+      "actual_native_carrier_emission": true,
+      "build_receipt": {
+        "bytes": 37989,
+        "sha256": "e9548874ba8e85bc79afab4f9e57a0cc2953fe6557b3ee1ac873fbb084c52c84"
+      },
+      "carrier_object_sha256": "694f785bef9f7544ed3995935b928a3777b14509fd371c8b5209f64c5ab3d1e5",
+      "complete_carrier_machine_readback": true,
+      "emitter_image_sha256": "83cddcc9d6f01dc37b16481a5eeb4f9c5edab7e8001b0eeb224ecf65d45532ab",
+      "image": {
+        "bytes": 2406168,
+        "sha256": "8193a075ba648e7589c02addf88eaff72dad0425ed558425526705040ed736de"
+      },
+      "source_state_machine_functions": {
+        "snapshot": 62,
+        "step": 83
+      },
+      "unit_text_sha256": {
+        "snapshot": "fea5c6447fd6a20a20530364e64815bbaed7a65135b5f3fcfbe0fcdf98fd9eac",
+        "step": "599ed04e07e658c601cc377c56b04e19138e62c7fe3c367da546b2bead5ac669"
+      }
+    },
+    "selfhost-plain": {
+      "actual_native_carrier_emission": true,
+      "build_receipt": {
+        "bytes": 34584,
+        "sha256": "aa7a03c832f400cf14ebdaeb6b3e323f17655b40bbe238ac3bc02a03e24180ff"
+      },
+      "carrier_object_sha256": "ebe116bdcf16e0470dbb87891300fab049a96d0c200b08c95980052fa4b31368",
+      "complete_carrier_machine_readback": true,
+      "emitter_image_sha256": "c422cb83ed817e6d275a87f444fd2a2b352102e1c42d95797bc69610fb015530",
+      "image": {
+        "bytes": 2405832,
+        "sha256": "f4d2ce6d6caedd3bb9638091c001d526faf57ba3ebe52a134c586f77da344841"
+      },
+      "source_state_machine_functions": {
+        "snapshot": 62,
+        "step": 83
+      },
+      "unit_text_sha256": {
+        "snapshot": "fea5c6447fd6a20a20530364e64815bbaed7a65135b5f3fcfbe0fcdf98fd9eac",
+        "step": "599ed04e07e658c601cc377c56b04e19138e62c7fe3c367da546b2bead5ac669"
+      }
+    }
+  },
+  "provider": {
+    "build_receipt": {
+      "bytes": 39493,
+      "sha256": "a56b21660f10cbdae8141eb737dcb77ed389b19f03c11c44dd0d7c4110748500"
+    },
+    "directory": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01/provider",
+    "image": {
+      "bytes": 1972088,
+      "sha256": "34ff9eef20e123dc3870231a70136bf47092e24d086c4871fb62c91f8b3514c7"
+    },
+    "origin": "fresh_build"
+  },
+  "rust_owner_retired": false,
+  "schema": "trnm.physical-readback-v9-retained-normal-summary.v1",
+  "seconds": 36.65191823244095,
+  "source_capsule": {
+    "bytes": 510158,
+    "sha256": "c13003b042622fb755eae256aa74b0b6d92b6369b62fb6e9618e1189a418784b",
+    "uncompressed": {
+      "bytes": 3033999,
+      "sha256": "b4a24d10a17ba05d6c890219f774d025c42b49bad17f393e2d7ee546c1419bc8"
+    }
+  },
+  "source_head": [
+    "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+    "e31a648c2927c4e340f62f37680ba40d2c104de5"
+  ],
+  "source_unchanged": true,
+  "status": "NORMAL_PHYSICAL_READBACK_PASS"
+}

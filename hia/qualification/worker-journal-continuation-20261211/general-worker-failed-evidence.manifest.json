@@ -1,0 +1,108 @@
+{
+  "actual_exit_code": 1,
+  "actual_run_status": "FAIL",
+  "actual_setup_errors": [
+    "setUpClass (hia.tests.test_worker_child_snapshot.WorkerChildSnapshotTests)",
+    "setUpClass (hia.tests.test_worker_subreaper_install.WorkerSubreaperInstallTests)"
+  ],
+  "actual_test_failures": 0,
+  "actual_test_methods": 116,
+  "actual_test_skips": 0,
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 46940548,
+    "sha256": "db456eb0d261d201796a38ba041c51175eff84ee042d68f5b2f5732621d56875"
+  },
+  "bytes": 46940548,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/source/hia/qualification/worker-journal-continuation-20261211/general-worker-failed-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 76.29295289423317,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1796990690266147068,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 73849545,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1796990690265612397,
+      "owner_qualification": "worker-journal-file/qualification/qualification.json",
+      "path": "general-worker-v1/worker-journal-file/qualification/cases/open-mode000/original/journal",
+      "reason": "Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.",
+      "sha256": null,
+      "uid": 1000
+    },
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1796990690316613599,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 73849552,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1796990690315604786,
+      "owner_qualification": "worker-journal-file/qualification/qualification.json",
+      "path": "general-worker-v1/worker-journal-file/qualification/cases/open-mode000/native/journal",
+      "reason": "Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.",
+      "sha256": null,
+      "uid": 1000
+    }
+  ],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 108565,
+  "maximum_part_bytes": 67108864,
+  "members": 141782,
+  "members_manifest": {
+    "bytes": 985304,
+    "path": "general-worker-failed-evidence.members.json.xz",
+    "sha256": "88de67698527f714dab18507540a4a17c33d889c15e73074c7ed1bb88c74d139"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 37906210082,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "db456eb0d261d201796a38ba041c51175eff84ee042d68f5b2f5732621d56875",
+  "source_inputs": 4504,
+  "source_roots": [
+    "general-worker-runtime-receipts",
+    "general-worker-source",
+    "general-worker-v1",
+    "packaging/checks-source-manifest.json",
+    "packaging/first-attempt",
+    "packaging/general-worker-run-receipt.json",
+    "packaging/general-worker-unreadable-fixtures.json",
+    "packaging/package_evidence_v2.py"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 46940548,
+      "path": "general-worker-failed-evidence.tar.xz.part-00",
+      "sha256": "db456eb0d261d201796a38ba041c51175eff84ee042d68f5b2f5732621d56875"
+    }
+  ],
+  "unique_regular_payloads": 8158,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

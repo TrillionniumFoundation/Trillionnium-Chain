@@ -1,0 +1,134 @@
+{
+  "archive": {
+    "bytes": 975328,
+    "file": "worker-proc-identity-evidence.tar.xz",
+    "members": 41,
+    "sha256": "40c04f1fd0697af8d5cc29c47c41bb1489a22d395db873d0389e545de79d7fb4"
+  },
+  "archive_member_manifest": {
+    "bytes": 5743,
+    "sha256": "0a9ed005c33e4a6473ca2ed3894b46ddba63472cea1746e70dda4f60cb16aa2b"
+  },
+  "archive_readback": "PASS",
+  "atomic_or_extent_controls": 15,
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "elapsed_ns": 1251485034,
+  "errors": 0,
+  "failures": 0,
+  "hosted_ci_qualification": false,
+  "native_artifacts": [
+    {
+      "backend": "direct",
+      "bytes": 34440,
+      "sha256": "da2945b062f7974127ae8c8594935939aa6660cc566117230d1a7c0336d6b5b3"
+    },
+    {
+      "backend": "selfhost",
+      "bytes": 33640,
+      "sha256": "93d0e847837886fdb12ef99cb3e9aa330707cffc48e37ac4a97260e61381447b"
+    },
+    {
+      "backend": "direct",
+      "bytes": 34440,
+      "sha256": "da2945b062f7974127ae8c8594935939aa6660cc566117230d1a7c0336d6b5b3"
+    },
+    {
+      "backend": "selfhost",
+      "bytes": 33640,
+      "sha256": "93d0e847837886fdb12ef99cb3e9aa330707cffc48e37ac4a97260e61381447b"
+    }
+  ],
+  "native_procfs_acquisition": false,
+  "original": [
+    {
+      "cases": 366,
+      "fixture_sha256": "d4eec4a6f97a66fc58be3078b896c61707f7046acd90cd9856e0ea86a2beaa1e",
+      "input_sha256": "f2f85591e6e8e019b821673482ce8629bd056cc55f0d637c4a7b83f2e7830ddb",
+      "native": {
+        "direct": {
+          "artifact_sha256": "da2945b062f7974127ae8c8594935939aa6660cc566117230d1a7c0336d6b5b3",
+          "source_closure": {
+            "backend": "direct",
+            "composed_source_sha256": "ff9e7c1e671f29aa5e116335a8acf94ac550ce25d2914819debf39ac21bd5183",
+            "core_sha256": "1a50575b10a901f9709ca97ec2022db3cb37f8163a85051f9ae55fad4dbe33c5",
+            "hosted_build_driver": true,
+            "inputs": [
+              {
+                "path": "src/worker_agent/proc_identity.hepta",
+                "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+              },
+              {
+                "path": "components.json",
+                "sha256": "cf554442218c2a31e123ba27a6b8a5468931953ae9b503014d34ecaa8c564b05"
+              },
+              {
+                "path": "src/codec/json_primitives.hepta",
+                "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+              },
+              {
+                "path": "src/worker_agent/audit_metadata_normalize.hepta",
+                "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+              }
+            ],
+            "source_sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+            "toolchain_repository": "TrillionniumFoundation/Hepta",
+            "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+            "whole_chain_native": false
+          }
+        },
+        "selfhost": {
+          "artifact_sha256": "93d0e847837886fdb12ef99cb3e9aa330707cffc48e37ac4a97260e61381447b",
+          "source_closure": {
+            "backend": "selfhost",
+            "composed_source_sha256": "ff9e7c1e671f29aa5e116335a8acf94ac550ce25d2914819debf39ac21bd5183",
+            "core_sha256": "1a50575b10a901f9709ca97ec2022db3cb37f8163a85051f9ae55fad4dbe33c5",
+            "hosted_build_driver": true,
+            "inputs": [
+              {
+                "path": "src/worker_agent/proc_identity.hepta",
+                "sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37"
+              },
+              {
+                "path": "components.json",
+                "sha256": "cf554442218c2a31e123ba27a6b8a5468931953ae9b503014d34ecaa8c564b05"
+              },
+              {
+                "path": "src/codec/json_primitives.hepta",
+                "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+              },
+              {
+                "path": "src/worker_agent/audit_metadata_normalize.hepta",
+                "sha256": "9d8068628c27a6f4f1a57558b78d2b396ad50a175f226332ac937a5986b234c9"
+              }
+            ],
+            "source_sha256": "557c603923fb97a31816a800d08c4bf001e4f7f6000ea4e62f63ed1ddccbfd37",
+            "toolchain_repository": "TrillionniumFoundation/Hepta",
+            "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+            "whole_chain_native": false
+          }
+        }
+      },
+      "original_declarations_sha256": "c29444c4fa8e101bb34b7fd1bd9fd0c6de65443a1d4468218823b49f14cb3ba1",
+      "original_executable_sha256": "3d383908aaeba8a9a5a3d365cbb9d9c026378b567a31ebdec9a981571d290f5d",
+      "original_source_sha256": "c22179eee51a6d0bc5fd980c45eba7c02d554d2a8ff41ee51868c7bf69629040",
+      "output_sha256": "2f27162660785b352861a626105a7e9adb67308a6300952ac94618cd98f56817",
+      "physical_proc_rows": 3
+    }
+  ],
+  "original_cases_per_backend": 366,
+  "original_comparisons": 732,
+  "package_retirement_accepted": false,
+  "partition_inventory_status": "PASS",
+  "partition_inventory_tests": 60,
+  "physical_proc_rows": 3,
+  "process_supervision_qualified": false,
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm.worker-proc-identity-development.v1",
+  "skipped": 0,
+  "source_commit": "0d089ed255d5881794044603634062ee7994cafd",
+  "source_tree": "9b0fdf51b2138b6ebffe0f74d8ffb330a974b2fe",
+  "source_unchanged": true,
+  "status": "PASS",
+  "tests": 2,
+  "whole_chain_native": false
+}

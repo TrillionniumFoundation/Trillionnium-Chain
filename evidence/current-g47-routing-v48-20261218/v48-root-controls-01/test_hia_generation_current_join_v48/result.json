@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_generation_current_join_v48.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 6.8257386684417725,
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 6510,
+    "sha256": "126c29e0c8297918a4203ddeb44a98b9733031ebc075a92f709974b50d801ace"
+  }
+}

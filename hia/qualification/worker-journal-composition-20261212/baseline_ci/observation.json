@@ -1,0 +1,146 @@
+{
+  "schema": "trnm.worker-baseline-ci-observation.v1",
+  "head": "529f8ebfef49fd0c82df925dd3e78c06f0a2b95e",
+  "run_id": 48856391015,
+  "job_id": 150251824353,
+  "artifact_id": 16563147992,
+  "artifact_bytes": 67859975,
+  "artifact_sha256": "fc6fbfa39e9bc103da7305c897e0e606669151bdb9a91b47247f0987120f075a",
+  "status": "FAIL",
+  "tests": {
+    "errors": [
+      [
+        "setUpClass (hia.tests.test_worker_journal_log_encode.WorkerJournalLogEncode)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_log_encode.py\", line 20, in setUpClass\n    cls.proof,cls.readback=qualify.qualify(cls.directory)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_log_encode/qualify.py\", line 373, in qualify\n    stdout,stderr,_=original.run(directory,\"preflight\",[\"bash\",\"scripts/project-preflight.sh\"],cwd=ROOT)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_log_encode/original.py\", line 95, in run\n    raise RuntimeError(\"Retained command failed: \"+label)\nRuntimeError: Retained command failed: preflight\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_submission_decode.WorkerJournalSubmissionDecode)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_submission_decode.py\", line 21, in setUpClass\n    cls.proof,cls.readback=qualify.qualify(cls.directory)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_submission_decode/qualify.py\", line 495, in qualify\n    stdout,stderr,_=original.run(directory,\"preflight\",[\"bash\",\"scripts/project-preflight.sh\"],cwd=ROOT)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_submission_decode/original.py\", line 89, in run\n    raise RuntimeError(\"Retained command failed: \"+label)\nRuntimeError: Retained command failed: preflight\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_typed_read.WorkerJournalTypedReadTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_typed_read.py\", line 17, in setUpClass\n    cls.proof=qualify(cls.output)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_typed_read/qualify.py\", line 126, in qualify\n    original_binary,original_proof=original.compile_original(out/\"original\")\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_typed_read/original.py\", line 46, in compile_original\n    _,graph_proof=ingress_original.compile_original(directory/\"locked-graph\")\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_ingress_decode/original.py\", line 100, in compile_original\n    raise ValueError(\"Exact original Rust 1.95.0 GNU compiler required\")\nValueError: Exact original Rust 1.95.0 GNU compiler required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_ack_encode.WorkerJournalAckEncode)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_ack_encode.py\", line 21, in setUpClass\n    cls.proof,cls.readback=qualify.qualify(cls.directory)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_ack_encode/qualify.py\", line 406, in qualify\n    stdout,stderr,_=original.run(directory,\"preflight\",[\"bash\",\"scripts/project-preflight.sh\"],cwd=ROOT)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_ack_encode/original.py\", line 80, in run\n    raise RuntimeError(\"Retained command failed: \"+label)\nRuntimeError: Retained command failed: preflight\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_append.WorkerJournalAppendTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_append.py\", line 18, in setUpClass\n    cls.proof = qualify(cls.output)\n                ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_append/qualify.py\", line 25, in qualify\n    original, original_proof = compile_original(out / \"original\")\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_append/original.py\", line 51, in compile_original\n    require(row[\"exit_code\"] == 0 and not stderr and b\"release: 1.95.0\\n\" in stdout\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_file/original.py\", line 25, in require\n    raise ValueError(message)\nValueError: Pinned Rust 1.95 GNU target required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_ingress_encode.WorkerJournalIngressEncode)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_ingress_encode.py\", line 242, in setUpClass\n    cls.original = compile_original(cls.directory)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_ingress_encode.py\", line 135, in compile_original\n    raise AssertionError(\"Pinned original Rust 1.95.0 required\")\nAssertionError: Pinned original Rust 1.95.0 required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_read.WorkerJournalReadTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_read.py\", line 26, in setUpClass\n    cls.proof = qualify(cls.directory)\n                ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_read/qualify.py\", line 292, in qualify\n    original_paths, original = compile_original(directory / 'original')\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_read/original.py\", line 58, in compile_original\n    require(receipt['exit_code'] == 0 and not receipt['timed_out'] and not stderr\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_file/original.py\", line 25, in require\n    raise ValueError(message)\nValueError: Exact original Rust compiler required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_replace.WorkerJournalReplace)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_replace.py\", line 90, in setUpClass\n    cls.original,cls.original_proof=compile_original(cls.directory/'original')\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_replace/original.py\", line 100, in compile_original\n    require(versions.startswith(b'rustc 1.95.0 ') and b'host: x86_64-unknown-linux-gnu\\n' in versions,\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_replace/original.py\", line 60, in require\n    raise ValueError(message)\nValueError: Pinned original GNU Rust1.95 required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_child_snapshot.WorkerChildSnapshotTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_child_snapshot.py\", line 33, in setUpClass\n    cls.proof = qualify(cls.directory / \"qualification\", prepared=cls.prepared)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_child_snapshot/qualify.py\", line 687, in qualify\n    session = Qualification(output, image, native_build)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_child_snapshot/qualify.py\", line 409, in __init__\n    reference, self.original_build = compile_original(output, image)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_child_snapshot/original.py\", line 67, in compile_original\n    require(version[:2] == [\"rustc\", pin], \"Exact retained Rust compiler required\")\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_child_snapshot/original.py\", line 28, in require\n    raise ValueError(message)\nValueError: Exact retained Rust compiler required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_ack_decode.WorkerJournalAckDecode)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_ack_decode.py\", line 21, in setUpClass\n    cls.proof,cls.readback=qualify.qualify(cls.directory)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_ack_decode/qualify.py\", line 372, in qualify\n    stdout,stderr,_=original.run(directory,\"preflight\",[\"bash\",\"scripts/project-preflight.sh\"],cwd=ROOT)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_ack_decode/original.py\", line 69, in run\n    raise RuntimeError(\"Retained command failed: \"+label)\nRuntimeError: Retained command failed: preflight\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_ack_set.WorkerJournalAckSet)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_ack_set.py\", line 254, in setUpClass\n    cls.original=compile_original(cls.directory)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_ack_set.py\", line 77, in compile_original\n    raise AssertionError('Pinned original standard-library toolchain required')\nAssertionError: Pinned original standard-library toolchain required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_descendant_reap.WorkerDescendantReapTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_descendant_reap.py\", line 30, in setUpClass\n    cls.proof = qualify(cls.directory / \"qualification\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_descendant_reap/qualify.py\", line 143, in qualify\n    executable, original = compile_original(oracle_directory, image)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_descendant_reap/original.py\", line 64, in compile_original\n    require(version[:2] == [\"rustc\", pin], \"Exact retained Rust compiler required\")\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_descendant_reap/original.py\", line 23, in require\n    raise ValueError(message)\nValueError: Exact retained Rust compiler required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_ingress_decode.WorkerJournalIngressDecode)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_ingress_decode.py\", line 18, in setUpClass\n    cls.proof,cls.readback=qualify.qualify(cls.directory)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_ingress_decode/qualify.py\", line 357, in qualify\n    stdout,stderr,_=original.run(directory,\"preflight\",[\"bash\",\"scripts/project-preflight.sh\"],cwd=ROOT)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_ingress_decode/original.py\", line 82, in run\n    raise RuntimeError(\"Retained command failed: \"+label)\nRuntimeError: Retained command failed: preflight\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_file.WorkerJournalFileTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_file.py\", line 21, in setUpClass\n    cls.proof = qualify(cls.output)\n                ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_file/qualify.py\", line 595, in qualify\n    originals, proof['original'] = compile_original(out / 'original')\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_file/original.py\", line 116, in compile_original\n    require(receipt['exit_code'] == 0 and not receipt['timed_out'] and not stderr\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_file/original.py\", line 25, in require\n    raise ValueError(message)\nValueError: Exact original Rust compiler required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_ingress_pack.WorkerJournalIngressPack)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_ingress_pack.py\", line 253, in setUpClass\n    cls.original=encode.compile_original(cls.directory)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_ingress_encode.py\", line 135, in compile_original\n    raise AssertionError(\"Pinned original Rust 1.95.0 required\")\nAssertionError: Pinned original Rust 1.95.0 required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_lines_plan.WorkerJournalLinesPlan)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_lines_plan.py\", line 101, in setUpClass\n    raise AssertionError('Pinned original Rust1.95 GNU toolchain required')\nAssertionError: Pinned original Rust1.95 GNU toolchain required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_lock.WorkerJournalLockTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_lock.py\", line 22, in setUpClass\n    cls.proof = qualify(cls.output)\n                ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_lock/qualify.py\", line 554, in qualify\n    originals, proof['original'] = compile_original(out / 'original')\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_lock/original.py\", line 124, in compile_original\n    require(receipt['exit_code'] == 0 and not receipt['timed_out'] and not stderr\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_lock/original.py\", line 33, in require\n    raise ValueError(message)\nValueError: Exact original Rust compiler required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_write.WorkerJournalWriteTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_write.py\", line 21, in setUpClass\n    cls.proof = qualify(cls.output)\n                ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_write/qualify.py\", line 606, in qualify\n    original, proof['original'] = compile_original(directory / 'original')\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_write/original.py\", line 126, in compile_original\n    require(versions['exit_code'] == 0 and not versions['timed_out'] and not stderr\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_file/original.py\", line 25, in require\n    raise ValueError(message)\nValueError: Exact original Rust compiler and GNU platform required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_pipe_drain.WorkerPipeDrainTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_pipe_drain.py\", line 17, in setUpClass\n    cls.proof=qualify(cls.output)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_pipe_drain/qualify.py\", line 336, in qualify\n    binary, original = compile_original(out / \"original\",image.read_bytes())\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_pipe_drain/original.py\", line 112, in compile_original\n    require(version[:2] == [\"rustc\", pin], \"Exact original Rust compiler required\")\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_pipe_drain/original.py\", line 22, in require\n    raise ValueError(message)\nValueError: Exact original Rust compiler required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_subreaper_shared.py\", line 16, in setUpClass\n    cls.proof=qualify(cls.output)\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_subreaper_shared/qualify.py\", line 202, in qualify\n    original_out=out/'original';original_out.mkdir();artifacts,original=compile_original(original_out)\n                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_subreaper_shared/original.py\", line 53, in compile_original\n    require(version['exit_code']==0 and not version['timed_out'] and not stderr and text.startswith('rustc '+pin+' ')\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_subreaper_shared/original.py\", line 22, in require\n    if not value:raise ValueError(message)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Exact original compiler required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_journal_next_task.WorkerJournalNextTaskOrdinaryTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_next_task.py\", line 23, in setUpClass\n    cls.proof = qualify(cls.base / \"qualification\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_next_task/qualify.py\", line 297, in qualify\n    original_paths, _ = compile_original(out / 'original')\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_next_task/original.py\", line 154, in compile_original\n    require(versions['exit_code'] == 0 and not versions['timed_out'] and not stderr\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_file/original.py\", line 25, in require\n    raise ValueError(message)\nValueError: Exact original Rust compiler and GNU platform required\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_subreaper_install.WorkerSubreaperInstallTests)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_subreaper_install.py\", line 30, in setUpClass\n    cls.proof = qualify(cls.directory / \"qualification\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_subreaper_install/qualify.py\", line 446, in qualify\n    session = Qualification(output)\n              ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_subreaper_install/qualify.py\", line 235, in __init__\n    reference, self.original_build = compile_original(output)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_subreaper_install/original.py\", line 186, in compile_original\n    require(version[:2] == [\"rustc\", pin], \"The exact retained Rust compiler is required\")\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_subreaper_install/original.py\", line 36, in require\n    raise ValueError(message)\nValueError: The exact retained Rust compiler is required\n"
+      ],
+      [
+        "test_original_native_public_consumers (hia.tests.test_worker_journal_next_task_consumers.WorkerJournalNextTaskPublicConsumerTests.test_original_native_public_consumers)",
+        "Traceback (most recent call last):\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/tests/test_worker_journal_next_task_consumers.py\", line 16, in test_original_native_public_consumers\n    result = qualify(base / \"qualification\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_next_task/ordinary_consumers.py\", line 173, in qualify\n    compile_original(directory / 'original')\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_next_task/original.py\", line 154, in compile_original\n    require(versions['exit_code'] == 0 and not versions['timed_out'] and not stderr\n  File \"/home/runner/work/Trillionnium-Chain/Trillionnium-Chain/chain/hia/platform/worker_journal_file/original.py\", line 25, in require\n    raise ValueError(message)\nValueError: Exact original Rust compiler and GNU platform required\n"
+      ]
+    ],
+    "failures": [],
+    "run": 111,
+    "skipped": []
+  },
+  "wall_seconds": 235.22790343499997,
+  "source_set_sha256": "590d4f569aa43cc883a1d5c8fff5403056228959bd1fc46df3e70617a885e140",
+  "source_unchanged_during_tests": true,
+  "retained_members": {
+    "preflight.command.json": {
+      "artifact_member": "hia-observations/worker-journal-log-encode/qualification/preflight.command.json",
+      "bytes": 473,
+      "sha256": "77ef1e5839544217c1d933cfae48f2816649e055c342d674a495105783cb310c"
+    },
+    "preflight.stderr.raw": {
+      "artifact_member": "hia-observations/worker-journal-log-encode/qualification/preflight.stderr.raw",
+      "bytes": 59,
+      "sha256": "1e85d4622435cd769c79fc3bdd3ac3cef3c643c135889988e8479a1ffc4e893e"
+    },
+    "preflight.stdout.raw": {
+      "artifact_member": "hia-observations/worker-journal-log-encode/qualification/preflight.stdout.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rustc-version.command.json": {
+      "artifact_member": "hia-observations/worker-journal-typed-read/original/locked-graph/rustc-version.command.json",
+      "bytes": 527,
+      "sha256": "ab1c649db60dd7e58a427f2d7c12cdcdd6910f70ce8fc53ea7a3281a749e6fa8"
+    },
+    "rustc-version.stderr.raw": {
+      "artifact_member": "hia-observations/worker-journal-typed-read/original/locked-graph/rustc-version.stderr.raw",
+      "bytes": 169,
+      "sha256": "a46e1e4d391b9cae3c098f6823cbfcee11b29891072b33fe749d329dd866956a"
+    },
+    "rustc-version.stdout.raw": {
+      "artifact_member": "hia-observations/worker-journal-typed-read/original/locked-graph/rustc-version.stdout.raw",
+      "bytes": 37,
+      "sha256": "c6bd0678779ddf0308a554f03abc3c9f28b9ed478e87a0aeee566c69e059f091"
+    }
+  },
+  "remediation": "Select exact existing Rust 1.95.0 binaries before reference builds; explicitly audit read-only qualifiers on detached source. No gate relaxation.",
+  "fixed_candidate_acceptance": false
+}

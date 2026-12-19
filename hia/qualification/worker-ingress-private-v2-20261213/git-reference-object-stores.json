@@ -1,0 +1,125 @@
+{
+  "actual_new_checkout": "/home/qq/chain-90ce-work/native-source-v2/materialize-r3/reference-checkout",
+  "actual_source": "/home/qq/chain-90ce-native-source-v2",
+  "direct_order": [
+    "/home/qq/chain-hia-d0bb-full-source/trillionnium-chain/.git/objects",
+    "/home/qq/chain-90ce-ffeeae9/.git/objects",
+    "/home/qq/chain-90ce-d2de7e4/.git/objects",
+    "/home/qq/chain-90ce-static384/.git/objects",
+    "/home/qq/chain-90ce-main-split-v2/.git/objects",
+    "/home/qq/chain-90ce-native-source-v2/.git/objects"
+  ],
+  "flattened_alternates": {
+    "bytes": 290,
+    "sha256": "d2b4fde0ee72cc682ffaa2dd6591d56b47a2c5fa9b488a8498352fad31081833"
+  },
+  "object_bytes_fabricated": false,
+  "original_alternates_absent": true,
+  "source_metadata_mutated": false,
+  "stores": {
+    "/home/qq/chain-90ce-d2de7e4/.git/objects": {
+      "alternates": {
+        "bytes": 41,
+        "sha256": "5336114906bbf0203e9ec41e1731f47a3487df79f4e67e4e1c731f8de948317d"
+      },
+      "lines": [
+        "/home/qq/chain-90ce-ffeeae9/.git/objects"
+      ],
+      "raw_hex": "2f686f6d652f71712f636861696e2d393063652d666665656165392f2e6769742f6f626a656374730a",
+      "version": {
+        "st_ctime_ns": 1797147220981786111,
+        "st_dev": 66306,
+        "st_ino": 67939445,
+        "st_mode": 33152,
+        "st_mtime_ns": 1797147220981786111,
+        "st_nlink": 1,
+        "st_size": 41
+      }
+    },
+    "/home/qq/chain-90ce-ffeeae9/.git/objects": {
+      "alternates": {
+        "bytes": 68,
+        "sha256": "073d92a77860fd23454ddeec75089d8d0c96341d9e00f095f488d38ff04315a6"
+      },
+      "lines": [
+        "/home/qq/chain-hia-d0bb-full-source/trillionnium-chain/.git/objects"
+      ],
+      "raw_hex": "2f686f6d652f71712f636861696e2d6869612d643062622d66756c6c2d736f757263652f7472696c6c696f6e6e69756d2d636861696e2f2e6769742f6f626a656374730a",
+      "version": {
+        "st_ctime_ns": 1797146831116751139,
+        "st_dev": 66306,
+        "st_ino": 50492581,
+        "st_mode": 33152,
+        "st_mtime_ns": 1797146831116751139,
+        "st_nlink": 1,
+        "st_size": 68
+      }
+    },
+    "/home/qq/chain-90ce-main-split-v2/.git/objects": {
+      "alternates": {
+        "bytes": 43,
+        "sha256": "ab4a35d6461e3887bfe2d0cf09ecfc3152e73107a40ce3f1903645a6858717ac"
+      },
+      "lines": [
+        "/home/qq/chain-90ce-static384/.git/objects"
+      ],
+      "raw_hex": "2f686f6d652f71712f636861696e2d393063652d7374617469633338342f2e6769742f6f626a656374730a",
+      "version": {
+        "st_ctime_ns": 1797156432598604844,
+        "st_dev": 66306,
+        "st_ino": 65990934,
+        "st_mode": 33152,
+        "st_mtime_ns": 1797156432598604844,
+        "st_nlink": 1,
+        "st_size": 43
+      }
+    },
+    "/home/qq/chain-90ce-native-source-v2/.git/objects": {
+      "alternates": {
+        "bytes": 47,
+        "sha256": "f9e2a66d4d86ee0d7f2f98ae2cdfc9c69701c26ef82d3a04fca73d0a822cc04e"
+      },
+      "lines": [
+        "/home/qq/chain-90ce-main-split-v2/.git/objects"
+      ],
+      "raw_hex": "2f686f6d652f71712f636861696e2d393063652d6d61696e2d73706c69742d76322f2e6769742f6f626a656374730a",
+      "version": {
+        "st_ctime_ns": 1797159755072396301,
+        "st_dev": 66306,
+        "st_ino": 79717978,
+        "st_mode": 33152,
+        "st_mtime_ns": 1797159755072396301,
+        "st_nlink": 1,
+        "st_size": 47
+      }
+    },
+    "/home/qq/chain-90ce-static384/.git/objects": {
+      "alternates": {
+        "bytes": 41,
+        "sha256": "26dab15be392bfcad3ed01c1cd596fd98af6137bbfa37c46ab2b02632b774d5f"
+      },
+      "lines": [
+        "/home/qq/chain-90ce-d2de7e4/.git/objects"
+      ],
+      "raw_hex": "2f686f6d652f71712f636861696e2d393063652d643264653765342f2e6769742f6f626a656374730a",
+      "version": {
+        "st_ctime_ns": 1797149721793396076,
+        "st_dev": 66306,
+        "st_ino": 74510300,
+        "st_mode": 33152,
+        "st_mtime_ns": 1797149721793396076,
+        "st_nlink": 1,
+        "st_size": 41
+      }
+    },
+    "/home/qq/chain-hia-d0bb-full-source/trillionnium-chain/.git/objects": {
+      "alternates": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lines": [],
+      "raw_hex": "",
+      "version": null
+    }
+  }
+}

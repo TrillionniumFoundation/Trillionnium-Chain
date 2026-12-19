@@ -1,0 +1,13 @@
+{
+  global:
+    trnm_worker_journal_ingress_snapshot_diagnostic_context_v2;
+    trnm_worker_journal_ingress_snapshot_diagnostic_release_v2;
+    trnm_worker_journal_ingress_snapshot_diagnostic_view_v2;
+    trnm_worker_journal_ingress_snapshot_digest_v2;
+    trnm_worker_journal_ingress_snapshot_metadata_v2;
+    trnm_worker_journal_ingress_snapshot_read_v2;
+    trnm_worker_journal_ingress_snapshot_record_v2;
+    trnm_worker_journal_ingress_snapshot_release_v2;
+    trnm_worker_journal_ingress_snapshot_view_v2;
+  local: *;
+};

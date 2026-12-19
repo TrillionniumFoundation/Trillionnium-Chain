@@ -1,0 +1,67 @@
+test_frozen_recursive_select_and_queue_matches_both_stock_artifacts (hia.tests.test_node_history_page_fold.HistoryHeldPageFold.test_frozen_recursive_select_and_queue_matches_both_stock_artifacts) ... ok
+test_private_wire_guards_and_physical_sizes_are_atomic (hia.tests.test_node_history_page_fold.HistoryHeldPageFold.test_private_wire_guards_and_physical_sizes_are_atomic) ... ok
+test_original_sqlite_graph_preserves_both_hashbrown_revisions (hia.tests.test_node_history_page_fold.HistoryOriginalLockTests.test_original_sqlite_graph_preserves_both_hashbrown_revisions) ... ok
+test_exact_recursive_select_continuation_to_original_final_cutoff (hia.tests.test_node_history_page_handoff.HistoryPageHandoff.test_exact_recursive_select_continuation_to_original_final_cutoff) ... ok
+test_atomic_two_batch_and_cutoff_against_frozen_original_both_emitters (hia.tests.test_node_history_page_two_batch.HistoryPageTwoBatch.test_atomic_two_batch_and_cutoff_against_frozen_original_both_emitters) ... ok
+test_full_fold_linked_at_same_owned_read_transaction (hia.tests.test_node_history_page_fold_held_link.HistoryHeldPageFoldStatic.test_full_fold_linked_at_same_owned_read_transaction) ... ok
+test_exact_static_two_batches_and_cutoff_before_read_transaction_releases (hia.tests.test_node_history_page_two_batch_held_link.HistoryTwoBatchHeldLink.test_exact_static_two_batches_and_cutoff_before_read_transaction_releases) ... ok
+test_actual_native_fixed_memory_cte_matches_frozen_sqlite (hia.tests.test_node_history_cte_acquire.HistoryCteAcquire.test_actual_native_fixed_memory_cte_matches_frozen_sqlite) ... ERROR
+test_actual_original_limit_64_and_shorter_in_both_stock_providers (hia.tests.test_node_history_cte_acquire_64.HistoryCteAcquire64.test_actual_original_limit_64_and_shorter_in_both_stock_providers) ... ERROR
+test_actual_locked_provider_and_retained_rust_fold (hia.tests.test_node_history_cte_held_fold_64.HeldHistoryCte.test_actual_locked_provider_and_retained_rust_fold) ... ERROR
+test_stock_fold_after_select_finalize_and_before_commit (hia.tests.test_node_history_cte_held_fold_64.HeldHistoryCte.test_stock_fold_after_select_finalize_and_before_commit) ... ok
+
+======================================================================
+ERROR: test_actual_native_fixed_memory_cte_matches_frozen_sqlite (hia.tests.test_node_history_cte_acquire.HistoryCteAcquire.test_actual_native_fixed_memory_cte_matches_frozen_sqlite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/tests/test_node_history_cte_acquire.py", line 52, in test_actual_native_fixed_memory_cte_matches_frozen_sqlite
+    provider=ProviderBuild(dependency,root/"provider").run()
+  File "/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/platform/task_kernel/build_provider.py", line 206, in run
+    before = {str(p): identity(p) for p in sources}
+                      ~~~~~~~~^^^
+  File "/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/platform/task_kernel/build_provider.py", line 85, in identity
+    with path.open("rb") as stream:
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/qualification/compiler-cold.json'
+
+======================================================================
+ERROR: test_actual_original_limit_64_and_shorter_in_both_stock_providers (hia.tests.test_node_history_cte_acquire_64.HistoryCteAcquire64.test_actual_original_limit_64_and_shorter_in_both_stock_providers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/tests/test_node_history_cte_acquire_64.py", line 52, in test_actual_original_limit_64_and_shorter_in_both_stock_providers
+    provider=ProviderBuild(dependency,root/"provider").run()
+  File "/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/platform/task_kernel/build_provider.py", line 206, in run
+    before = {str(p): identity(p) for p in sources}
+                      ~~~~~~~~^^^
+  File "/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/platform/task_kernel/build_provider.py", line 85, in identity
+    with path.open("rb") as stream:
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/qualification/compiler-cold.json'
+
+======================================================================
+ERROR: test_actual_locked_provider_and_retained_rust_fold (hia.tests.test_node_history_cte_held_fold_64.HeldHistoryCte.test_actual_locked_provider_and_retained_rust_fold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/tests/test_node_history_cte_held_fold_64.py", line 161, in test_actual_locked_provider_and_retained_rust_fold
+    provider = ProviderBuild(dependency, root / "provider").run()
+  File "/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/platform/task_kernel/build_provider.py", line 206, in run
+    before = {str(p): identity(p) for p in sources}
+                      ~~~~~~~~^^^
+  File "/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/platform/task_kernel/build_provider.py", line 85, in identity
+    with path.open("rb") as stream:
+         ~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-81b89/history-lock-v3-source/hia/qualification/compiler-cold.json'
+
+----------------------------------------------------------------------
+Ran 11 tests in 88.729s
+
+FAILED (errors=3)

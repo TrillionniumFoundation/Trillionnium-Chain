@@ -1,0 +1,91 @@
+{
+  "all_original_output_bytes": 296963966,
+  "all_original_output_file_count": 2983,
+  "all_original_output_retained_at": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/unsigned-v2-qualification-H01",
+  "archive": {
+    "bytes": 7875426,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/unsigned-v2-H01-qualification-audit.zip",
+    "sha256": "774de180c66d39ccc8fa8dc2cbb6d511c8588bb93b4992b9e536abea64c43e99"
+  },
+  "archive_scope": "Review copy of raw commands, receipts, native artifacts and all source interval maps. The separate complete_output_archive retains every original output file including original Rust source/target and registry archives.",
+  "complete_crate_suite_executed": true,
+  "complete_output_archive": {
+    "bytes": 148146146,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/unsigned-v2-H01-full-output.zip",
+    "sha256": "cfd2fa606d1c715a876bea1f44dd972133d37d63c5b10017c7e6555ca08e98d4"
+  },
+  "completed_stages": [
+    "producer-preflight",
+    "donor-preflight",
+    "exact-rust-identity",
+    "complete-locked-metadata",
+    "generator-check-historical-donor",
+    "native-direct",
+    "native-selfhost",
+    "complete-original-reference",
+    "original-crate-tests-build",
+    "original-crate-tests-list",
+    "original-crate-tests",
+    "original-crate-doctests",
+    "full-original-rust-differential"
+  ],
+  "differential": {
+    "case_count": 12,
+    "direct": 5,
+    "direct_not_run": 7,
+    "report": {
+      "bytes": 49816,
+      "sha256": "5376db410c8282dd92dbcc92ffa23c5cfbc8db90a9d7d50012aebd8f4ec62bf0"
+    },
+    "selfhost": 12
+  },
+  "differential_executed": true,
+  "doctest_summary": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "donor_commit": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "full_gate_result": {
+    "bytes": 14179,
+    "sha256": "a347360d04e2b77e2131b1989d5a10f14274a2736eb9f068688a1313e2913bdb"
+  },
+  "included_file_count": 210,
+  "original_rust_commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+  "producer_commit": "c7e2f81f332cc40c4294729cb1529bc71ab85b97",
+  "reason": null,
+  "schema": "trnm.release-unsigned-H01-qualification-audit.v1",
+  "scope": {
+    "direct_full_domain_qualified": false,
+    "old_a_failure_superseded": false,
+    "production_activation": false,
+    "retirement_accepted": false,
+    "same_call_signature_authority_qualified": false,
+    "whole_chain_complete": false,
+    "whole_crate_qualified": false,
+    "whole_workspace_tested": false
+  },
+  "seconds": 123.12301909085363,
+  "source_native_reference_registry_tools_final_checks": {
+    "caller-environment-restoration": "PASS",
+    "complete-original-crate-suite": "PASS",
+    "complete-original-reference": "PASS",
+    "exact-tools": "PASS",
+    "locked-registry": "PASS",
+    "native-direct": "PASS",
+    "native-selfhost": "PASS",
+    "original-include-closure": "PASS",
+    "three-source-domains": "PASS"
+  },
+  "stage": "full-original-rust-differential",
+  "status": "PASS",
+  "unit_summary": [
+    55,
+    0,
+    0,
+    0,
+    0
+  ]
+}

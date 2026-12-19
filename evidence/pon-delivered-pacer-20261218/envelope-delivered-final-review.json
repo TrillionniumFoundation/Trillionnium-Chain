@@ -1,0 +1,53 @@
+{
+  "adopted_clarifications": [
+    "Conditional probability at F_tau is explicitly defined",
+    "Unconditional probability takes expectation or a valid deterministic upper envelope",
+    "Global greedy ready-pacer process stays under original law",
+    "Frontier comparison uses only the prefix through first crossing",
+    "Shifted bound proved by next-completion inequality, not an unintroduced left-limit probability cut"
+  ],
+  "boundary_review": [
+    "rho=0 resource-only argument",
+    "rho=a equality of envelopes",
+    "b=0 constrained optimizer equality and exterior branch",
+    "Delta=0 strict same-timestamp exclusion",
+    "crossing inside the initial window has zero delivered pacer sum",
+    "rate/cap comparison requires independently justified cap and positive paid progress"
+  ],
+  "current_refinement_formulas_reviewed_against_first_review": true,
+  "earlier_independent_result": "envelope-independent-review-result.json",
+  "earlier_refinement_source_sha256": {
+    "PACER_RESOURCE_ENVELOPE_REFINEMENT_V1.md": "375d4bf83fdaec640ae9afab8d7646b099672f0420f2f8c8624d6f026dee81ce",
+    "pacer_resource_envelope_refinement_v1.py": "e9e5c46b057bf562b8586e401b68a7579a1f5eb1584b39ade5e11936d5ba96f7"
+  },
+  "native_qualified": false,
+  "nonblocking_wording_note": "DELIVERED section 3 should say K_b is the fixed anchor-to-parent margin, which lower-bounds the fork-cut margin S(C0)-S(a); the current prose calls this a lower bound on K_b, although the displayed formulas use the correct fixed margin.",
+  "physical_parameters_measured": false,
+  "production_activated": false,
+  "reran_candidate_scripts": false,
+  "reviewed_sources": {
+    "DELIVERED_PACER_BRIDGE_V1.md": {
+      "bytes": 9793,
+      "display_formula_count": 8,
+      "display_formulas_sha256": "5a4b9e2ae727b28f01590f012d10c3d801770bb7d13a3728293ec77955766a8b",
+      "sha256": "a90528d9596423367ed36af23cf68ec07c4e4580d15bc05a21a9f689e43c27be"
+    },
+    "PACER_RESOURCE_ENVELOPE_REFINEMENT_V1.md": {
+      "bytes": 7527,
+      "display_formula_count": 11,
+      "display_formulas_sha256": "f86ffe7e7890098d3cc6f61b78a3031b769a944a650ba1f4d48f46c0ce1a5b9c",
+      "sha256": "1faab5eae4dfb5eb6497c5b71ccc98a1421303cd50f532417ca693f3cfb2c174"
+    },
+    "delivered_pacer_bridge_v1.py": {
+      "bytes": 8034,
+      "sha256": "ef244202af3c7b44d201370933979ac1cf5ef7d778b0d613e1a9d1e56323a121"
+    },
+    "pacer_resource_envelope_refinement_v1.py": {
+      "bytes": 7732,
+      "sha256": "e9e5c46b057bf562b8586e401b68a7579a1f5eb1584b39ade5e11936d5ba96f7"
+    }
+  },
+  "reviewer_changed_candidate_files": false,
+  "schema": "trnm-envelope-delivered-independent-review-v1",
+  "status": "CONDITIONAL_MATHEMATICAL_COMPONENT_ACCEPTED"
+}

@@ -1,0 +1,182 @@
+{
+  "source_sha": "87fdbf870398c75ec85f081c39865ad70b335560",
+  "workflow_files_scanned": 68,
+  "workspace_manifests_scanned": 29,
+  "changed_workflows": 7,
+  "added_steps": 10,
+  "added_lines": 162,
+  "removed_lines": 0,
+  "native_execution": false,
+  "arm64_qualified": false,
+  "reviewed_v2_files_preserved_exactly": true,
+  "historical_inputs_or_digests_modified": false,
+  "full_patch_sha256": "c98473fde375f5544b32424af6a25812602666fc6f0824df8c542077428e1fde",
+  "incremental_patch_sha256": "0252c5455b924a70dd9a9f95627c586bf1df8ee5dc4af1bdac49cecbe3346cba",
+  "patch_checks": [
+    {
+      "snapshot": "ci_inputs",
+      "patch": "ci_native_environment_v3.patch",
+      "reverse": false,
+      "exit_code": 0
+    },
+    {
+      "snapshot": "ci_v2_apply_base",
+      "patch": "ci_native_environment_v2_to_v3.patch",
+      "reverse": false,
+      "exit_code": 0
+    },
+    {
+      "snapshot": "ci_candidate_v3",
+      "patch": "ci_native_environment_v3.patch",
+      "reverse": true,
+      "exit_code": 0
+    }
+  ],
+  "checks": [
+    {
+      "path": ".github/workflows/trnm-required-baseline.yml",
+      "source_sha256": "a93a36bf4a93f078b162403825ea45d92dc4a34989f678125bdbc928662da844",
+      "candidate_sha256": "1a48449aee7a667cb308af586e469706a52db98cd851993ebdabd3d8332a52e4",
+      "insertion_count": 4,
+      "additions": [
+        {
+          "job": "protocol-contract",
+          "if": null,
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        },
+        {
+          "job": "rust-baseline-shards",
+          "if": null,
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        },
+        {
+          "job": "prospective-rust-shards",
+          "if": null,
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        },
+        {
+          "job": "prospective-merge",
+          "if": "matrix.lane == 'protocol-contract'",
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        }
+      ],
+      "duplicate_yaml_keys_absent": true,
+      "all_original_bytes_preserved_after_removing_insertions": true,
+      "all_original_yaml_semantics_preserved_after_removing_insertions": true
+    },
+    {
+      "path": ".github/workflows/pon-recent-batch-acceptance.yml",
+      "source_sha256": "1b779ec937567eda42060477a664965602dbbfbcee0759614fb5369b569f5f65",
+      "candidate_sha256": "5931c2b70af67fd7f26669366d912e67880e420c5319a442e1ec3b396a52de35",
+      "insertion_count": 1,
+      "additions": [
+        {
+          "job": "recent",
+          "if": null,
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        }
+      ],
+      "duplicate_yaml_keys_absent": true,
+      "all_original_bytes_preserved_after_removing_insertions": true,
+      "all_original_yaml_semantics_preserved_after_removing_insertions": true
+    },
+    {
+      "path": ".github/workflows/cpq1-full-content.yml",
+      "source_sha256": "e4c3280253162f9d999845fe94632c7ab16b3dfbfdf74c74ea380cb52ee4488e",
+      "candidate_sha256": "eda09071667fb1cd8184b38c789a9d95428b66f7de9d07717857cfd03c27bb16",
+      "insertion_count": 1,
+      "additions": [
+        {
+          "job": "native-components",
+          "if": null,
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        }
+      ],
+      "duplicate_yaml_keys_absent": true,
+      "all_original_bytes_preserved_after_removing_insertions": true,
+      "all_original_yaml_semantics_preserved_after_removing_insertions": true
+    },
+    {
+      "path": ".github/workflows/pon-baseline-diagnostic-readback.yml",
+      "source_sha256": "b4df34292121c03dad051571ad14d09f2e4e7ad6d2b54d45ca905d2c4a7c0bdf",
+      "candidate_sha256": "199bc330a54af2732f87a9ba6417fd7485336c12784540880750fce2a33b6e31",
+      "insertion_count": 1,
+      "additions": [
+        {
+          "job": "native-boundary",
+          "if": "${{ !cancelled() && steps.source.outcome == 'success' && steps.tools.outcome == 'success' && steps.pq_provider.outcome == 'success' }}",
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        }
+      ],
+      "duplicate_yaml_keys_absent": true,
+      "all_original_bytes_preserved_after_removing_insertions": true,
+      "all_original_yaml_semantics_preserved_after_removing_insertions": true
+    },
+    {
+      "path": ".github/workflows/pon-branch-encoding-acceptance.yml",
+      "source_sha256": "11fa74a841c9db70ccfebd50f414a56a18585a6b1552d029a3c6f61b67542704",
+      "candidate_sha256": "db649d7854a6142a344ed11f55a51714f4051da88d02f8c6ba279ac6dcd03244",
+      "insertion_count": 1,
+      "additions": [
+        {
+          "job": "branch",
+          "if": null,
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        }
+      ],
+      "duplicate_yaml_keys_absent": true,
+      "all_original_bytes_preserved_after_removing_insertions": true,
+      "all_original_yaml_semantics_preserved_after_removing_insertions": true
+    },
+    {
+      "path": ".github/workflows/pon-pq-system-continuation.yml",
+      "source_sha256": "80fe3c87a0018e3df86236c1c2f997861b3a6a4c26bb6c7816fd114a8b2e0c32",
+      "candidate_sha256": "c80bbe3d77bea82cca3d297918dd56cf5a11568c942776fa7330ca9b2502e3b5",
+      "insertion_count": 1,
+      "additions": [
+        {
+          "job": "native",
+          "if": null,
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        }
+      ],
+      "duplicate_yaml_keys_absent": true,
+      "all_original_bytes_preserved_after_removing_insertions": true,
+      "all_original_yaml_semantics_preserved_after_removing_insertions": true
+    },
+    {
+      "path": ".github/workflows/pon-w1-work-security.yml",
+      "source_sha256": "d0aecad58f736b02a3a7225934ce385c75e1e2047bce12b8531b73d0797931df",
+      "candidate_sha256": "b78dbac12aaa350b134c85832eb77a83294428a6c0b84489694df5101e692887",
+      "insertion_count": 1,
+      "additions": [
+        {
+          "job": "legal-factorial",
+          "if": null,
+          "shell_syntax_valid": true,
+          "original_shell_equal_after_only_runtime_path_substitution": true
+        }
+      ],
+      "duplicate_yaml_keys_absent": true,
+      "all_original_bytes_preserved_after_removing_insertions": true,
+      "all_original_yaml_semantics_preserved_after_removing_insertions": true
+    }
+  ],
+  "existing_helper_control_tests": {
+    "command": "python3 -B scripts/ci/test_prepare_hia_component_environment.py -v",
+    "snapshot": "ci_candidate_v3",
+    "count": 11,
+    "exit_code": 0,
+    "native_execution": false,
+    "log": "ci_native_environment_v3_helper_controls.log"
+  }
+}

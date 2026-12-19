@@ -1,0 +1,16 @@
+test_frozen_recursive_select_and_queue_matches_both_stock_artifacts (hia.tests.test_node_history_page_fold.HistoryHeldPageFold.test_frozen_recursive_select_and_queue_matches_both_stock_artifacts) ... ok
+test_private_wire_guards_and_physical_sizes_are_atomic (hia.tests.test_node_history_page_fold.HistoryHeldPageFold.test_private_wire_guards_and_physical_sizes_are_atomic) ... ok
+test_original_sqlite_graph_preserves_both_hashbrown_revisions (hia.tests.test_node_history_page_fold.HistoryOriginalLockTests.test_original_sqlite_graph_preserves_both_hashbrown_revisions) ... ok
+test_exact_recursive_select_continuation_to_original_final_cutoff (hia.tests.test_node_history_page_handoff.HistoryPageHandoff.test_exact_recursive_select_continuation_to_original_final_cutoff) ... ok
+test_atomic_two_batch_and_cutoff_against_frozen_original_both_emitters (hia.tests.test_node_history_page_two_batch.HistoryPageTwoBatch.test_atomic_two_batch_and_cutoff_against_frozen_original_both_emitters) ... ok
+test_full_fold_linked_at_same_owned_read_transaction (hia.tests.test_node_history_page_fold_held_link.HistoryHeldPageFoldStatic.test_full_fold_linked_at_same_owned_read_transaction) ... ok
+test_exact_static_two_batches_and_cutoff_before_read_transaction_releases (hia.tests.test_node_history_page_two_batch_held_link.HistoryTwoBatchHeldLink.test_exact_static_two_batches_and_cutoff_before_read_transaction_releases) ... ok
+test_actual_native_fixed_memory_cte_matches_frozen_sqlite (hia.tests.test_node_history_cte_acquire.HistoryCteAcquire.test_actual_native_fixed_memory_cte_matches_frozen_sqlite) ... ok
+test_actual_original_limit_64_and_shorter_in_both_stock_providers (hia.tests.test_node_history_cte_acquire_64.HistoryCteAcquire64.test_actual_original_limit_64_and_shorter_in_both_stock_providers) ... ok
+test_actual_locked_provider_and_retained_rust_fold (hia.tests.test_node_history_cte_held_fold_64.HeldHistoryCte.test_actual_locked_provider_and_retained_rust_fold) ... ok
+test_stock_fold_after_select_finalize_and_before_commit (hia.tests.test_node_history_cte_held_fold_64.HeldHistoryCte.test_stock_fold_after_select_finalize_and_before_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 119.523s
+
+OK

@@ -1,0 +1,33 @@
+{
+  "ordinary_worker_runtime_accepted": false,
+  "production_activation": false,
+  "records": {
+    "flush_static_component": {
+      "identity": {
+        "bytes": 11387,
+        "sha256": "9e3507cc78056e9be1982d0aa16629cbee4a2949502162f780530c46f5503e30"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ingress-flush-static-qualification-v2/result.json",
+      "scope": "Standalone static component with four C/C++ callers; ordinary Worker runtime is qualified separately.",
+      "status": "PASS"
+    },
+    "initial-format-observation": {
+      "failure_preserved": true,
+      "identity": {
+        "bytes": 22852,
+        "sha256": "19f20d4be5126e71d9d9ad9ddd91d0e83d16efc2b5e84ff39853ee2d924d81c8"
+      },
+      "path": "/tmp/trnm-chain-hia-b95d52bd/v3-independent-review-observation-v1/result.json"
+    },
+    "initial-whitespace-observation": {
+      "failure_preserved": true,
+      "identity": {
+        "bytes": 4794,
+        "sha256": "f2903d1d94816472dd1c8742053b24a5130cfcf026c26d5e6bdcce3507267ad6"
+      },
+      "path": "/tmp/trnm-chain-hia-b95d52bd/v3-independent-review-v1/result.json"
+    }
+  },
+  "schema": "trnm.worker-private-ingress-flush-component-preparation.v3",
+  "whole_chain_native": false
+}

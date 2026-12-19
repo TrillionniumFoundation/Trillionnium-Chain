@@ -1,0 +1,70 @@
+{
+  "hosted_ci_accepted": false,
+  "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "passing_tests": 33,
+  "production_activation": false,
+  "published_parent": "01b2c6d53153d930898109c69c3ef55a80b0edb3",
+  "reviewed_source_pin": {
+    "after": "114822afae082c07a52c46459ee85ee3d0c6c20e",
+    "before": "2a4f285a2b673ac5b642b29c2782c9f3f69123bd",
+    "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  },
+  "runs": [
+    {
+      "directory": "hia/qualification/history-original-lock-20261210/regression",
+      "elapsed_seconds": 77.80342188896611,
+      "report_sha256": "e34ee7fc7d4dc36870aba0ae80d64c1c0ad93ff749054f3a78b4156e4f4d7ac6",
+      "returncode": 0,
+      "source_after_sha256": "efb3d3b3bdb17ad70d1fbec2ae37c0695e81a7e11f55424b740473e07d54711c",
+      "source_before_sha256": "efb3d3b3bdb17ad70d1fbec2ae37c0695e81a7e11f55424b740473e07d54711c",
+      "source_count": 6618,
+      "tests": 21,
+      "unittest_seconds": 77.54
+    },
+    {
+      "directory": "hia/qualification/history-original-lock-20261210/history-before-input-recovery",
+      "elapsed_seconds": 88.85592513717711,
+      "report_sha256": "853f4991c5a0a3fd8d5dc3337687a5386608bbb947be78acbdad46070418ba7e",
+      "returncode": 1,
+      "source_after_sha256": "efb3d3b3bdb17ad70d1fbec2ae37c0695e81a7e11f55424b740473e07d54711c",
+      "source_before_sha256": "efb3d3b3bdb17ad70d1fbec2ae37c0695e81a7e11f55424b740473e07d54711c",
+      "source_count": 6618,
+      "tests": 11,
+      "unittest_seconds": 88.729
+    },
+    {
+      "directory": "hia/qualification/history-original-lock-20261210/history",
+      "elapsed_seconds": 119.65713846916333,
+      "report_sha256": "352183836d578b66e31d8f22d4aac033bd216bdcfbd0f85b2fe157cfb1915483",
+      "returncode": 0,
+      "source_after_sha256": "a73425f45b5acacea9687242e49af550f2ca0028f696b4ef6e3beb300686a2a4",
+      "source_before_sha256": "a73425f45b5acacea9687242e49af550f2ca0028f696b4ef6e3beb300686a2a4",
+      "source_count": 6620,
+      "tests": 11,
+      "unittest_seconds": 119.523
+    },
+    {
+      "directory": "hia/qualification/history-original-lock-20261210/forward",
+      "elapsed_seconds": 84.59509974904358,
+      "report_sha256": "f48b5eefd18b121550ccb8154aafec41ab71c9ae81937d01750fb793fe822262",
+      "returncode": 0,
+      "source_after_sha256": "efb3d3b3bdb17ad70d1fbec2ae37c0695e81a7e11f55424b740473e07d54711c",
+      "source_before_sha256": "efb3d3b3bdb17ad70d1fbec2ae37c0695e81a7e11f55424b740473e07d54711c",
+      "source_count": 6618,
+      "tests": 1,
+      "unittest_seconds": 84.485
+    }
+  ],
+  "schema": "trnm.history-lock-publication.v1",
+  "tested_base": "7ec76b45e214432e257071fdf86f6c3c1904b776",
+  "tested_code_sha256": {
+    "hia/tests/cell_held_rows_original.py": "ee5d03e42e3adfee8c2ccac7e1a35cacf0d86f01239bd74f580b44ec858c31e7",
+    "hia/tests/history_page_fold_original.py": "3b495d1b05fe59f9e122be6624e7b0bc6b4caedaea1a542d2a9773d1c59b5916",
+    "hia/tests/original_locked_graph.py": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e",
+    "hia/tests/test_cell_held_rows.py": "31b4ac41b04f59c653406d82f3222615842d666447cf0b5389a47348bf9bec72",
+    "hia/tests/test_integer_training_backward.py": "2c31d2099fb2bc075c2ea3e24c6781251602a8e733d54888828e29f6ca4f6d8e",
+    "hia/tests/test_integer_training_batch_update.py": "5f2dbbb349c9a2d691eed2ae66ca4ffd01ec51c2a63648a2306d9575ab0217f2",
+    "hia/tests/test_node_history_page_fold.py": "32d62c9465a5dad17af6588d96c39927c9cfdce6cbdaa331f2e385f033afc8f9"
+  },
+  "whole_chain_native": false
+}

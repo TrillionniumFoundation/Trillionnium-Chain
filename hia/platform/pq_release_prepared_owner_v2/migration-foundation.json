@@ -1,0 +1,20 @@
+{
+  "id": "platform/pq-release-prepared-owner-v2",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "A separate Linux x86-64 prepared release-owner profile replaces both frozen v1 C17 runtime bridge roles with handwritten SysV ISA objects actually emitted by compiled HIA and byte-compared with independent GNU as objects. The complete map/cache lifetime and same-call continuation preserve the actual map, generation, verifier and slot binding, inherited atomic reference ownership, rotation preparation and recovery. No C runtime bridge is compiled or linked. Only the two new emitter sources, 21 HIA functions, are new inventory; genuine existing crypto, selection and owner sources are reused without recounting. Actual Selfhost and Direct normal signed observations compare five bundle accepts, two ordinary accepts, one root rotation, eight-event recovery, ten public states and seven returns against retained original Rust observations, not fresh Rust execution. A read-only diagnostic observes real shared-map references 3 to 2 to 1 with actual cache binding checks. Complete all-error/cleanup/concurrent lifetime equivalence, accepted-capacity budgets, constant-time qualification, cross-target execution, Node integration and retirement remain open.",
+  "sources": [
+    "hia/platform/pq_release_prepared_owner_v2/lifetime_emitter.hepta",
+    "hia/platform/pq_release_prepared_owner_v2/bundle_bridge_emitter.hepta"
+  ],
+  "tests": [
+    "hia/platform/pq_release_prepared_owner_v2/derive.py",
+    "hia/platform/pq_release_prepared_owner_v2/source-binding.json",
+    "hia/platform/pq_release_prepared_owner_v2/build.py",
+    "hia/platform/pq_release_prepared_owner_v2/emit.py",
+    "hia/platform/pq_release_prepared_owner_v2/lifetime_linux_x64.S",
+    "hia/platform/pq_release_prepared_owner_v2/bundle_bridge_linux_x64.S",
+    "hia/platform/pq_release_prepared_owner_v2/prepared_owner.h",
+    "hia/platform/pq_release_prepared_owner_v2/observe_normal.py"
+  ]
+}

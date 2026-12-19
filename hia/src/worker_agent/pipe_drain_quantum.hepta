@@ -1,0 +1,163 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_pipe_drain_quantum_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  il:usize = buffer.len(input)
+  ol:usize = buffer.len(output)
+  i_expected:usize = const() {"value":29}
+  o_expected:usize = const() {"value":8}
+  b1:bool = compare.eq(il,i_expected)
+  b2:bool = compare.ge(ol,o_expected)
+  valid:bool = bool.and(b1,b2)
+  branch valid decode(input,output) refuse()
+block decode(i:readbuf,o:mutbuf)
+  zero:usize = const() {"value":0}
+  starting:usize = const() {"value":1}
+  possession:u8 = buffer.load(i,zero)
+  allowed:u8 = const() {"value":1}
+  ownership_ok:bool = compare.le(possession,allowed)
+  budget:u32 = call(i,starting) {"function":"read32"}
+  maximum:u32 = const() {"value":8388608}
+  budget_ok:bool = compare.le(budget,maximum)
+  valid_in:bool = bool.and(ownership_ok,budget_ok)
+  branch valid_in check_active(i,o,possession,budget) refuse()
+block check_active(ai:readbuf,ao:mutbuf,owner:u8,initial:u32)
+  zero_byte:u8 = const() {"value":0}
+  zero_count:usize = const() {"value":0}
+  active:bool = compare.gt(owner,zero_byte)
+  branch active scan(ai,ao,zero_count,initial,zero_byte) publish(ao,initial,zero_byte,zero_byte,owner,zero_count)
+block scan(si:readbuf,so:mutbuf,k:usize,left:u32,seen:u8)
+  limit:usize = const() {"value":8}
+  live:u8 = const() {"value":1}
+  ok:u8 = const() {"value":0}
+  more:bool = compare.lt(k,limit)
+  branch more event(si,so,k,left,seen) publish(so,left,ok,seen,live,k)
+block event(ei:readbuf,eo:mutbuf,ek:usize,eb:u32,ep:u8)
+  three:usize = const() {"value":3}
+  header:usize = const() {"value":5}
+  plus1:usize = const() {"value":1}
+  plus2:usize = const() {"value":2}
+  index:usize = int.mul.wrap(ek,three)
+  at:usize = int.add.wrap(index,header)
+  next:usize = int.add.wrap(ek,plus1)
+  lo_at:usize = int.add.wrap(at,plus1)
+  hi_at:usize = int.add.wrap(at,plus2)
+  kind:u8 = buffer.load(ei,at)
+  lob:u8 = buffer.load(ei,lo_at)
+  hib:u8 = buffer.load(ei,hi_at)
+  lo:u32 = int.cast(lob) {"mode":"wrap"}
+  hi:u32 = int.cast(hib) {"mode":"wrap"}
+  eight:u32 = const() {"value":8}
+  hi_shift:u32 = int.shl.checked(hi,eight)
+  count:u32 = bit.or(lo,hi_shift)
+  data_tag:u8 = const() {"value":1}
+  is_data:bool = compare.eq(kind,data_tag)
+  branch is_data handle_data(ei,eo,next,eb,count) other(ei,eo,next,eb,ep,kind,count)
+block handle_data(di:readbuf,do_:mutbuf,dk:usize,db:u32,dn:u32)
+  min_read:u32 = const() {"value":1}
+  max_read:u32 = const() {"value":8192}
+  read_min:bool = compare.ge(dn,min_read)
+  read_max:bool = compare.le(dn,max_read)
+  observed_ok:bool = bool.and(read_min,read_max)
+  branch observed_ok charge(di,do_,dk,db,dn) refuse()
+block charge(ci:readbuf,co:mutbuf,ck:usize,cb:u32,cn:u32)
+  inside:bool = compare.le(cn,cb)
+  left_now:u32 = int.sub.wrap(cb,cn)
+  progressed:u8 = const() {"value":1}
+  zero_c:u8 = const() {"value":0}
+  overflow:u8 = const() {"value":1}
+  branch inside scan(ci,co,ck,left_now,progressed) publish(co,cb,overflow,zero_c,progressed,ck)
+block other(oi:readbuf,oo:mutbuf,ok_:usize,ob:u32,op:u8,ot:u8,on:u32)
+  z:u32 = const() {"value":0}
+  u4:u8 = const() {"value":4}
+  no_n:bool = compare.eq(on,z)
+  in_range:bool = compare.le(ot,u4)
+  canonical:bool = bool.and(no_n,in_range)
+  branch canonical classify(oi,oo,ok_,ob,op,ot) refuse()
+block classify(ki:readbuf,ko:mutbuf,kk:usize,kb:u32,kp:u8,kt:u8)
+  i_tag:u8 = const() {"value":3}
+  interrupted:bool = compare.eq(kt,i_tag)
+  branch interrupted scan(ki,ko,kk,kb,kp) stop(ko,kk,kb,kp,kt)
+block stop(so_:mutbuf,sk:usize,sb:u32,sp:u8,st:u8)
+  zero_d:u8 = const() {"value":0}
+  one_d:u8 = const() {"value":1}
+  two_d:u8 = const() {"value":2}
+  four_d:u8 = const() {"value":4}
+  eof:bool = compare.eq(st,zero_d)
+  fail:bool = compare.eq(st,four_d)
+  active_end:u8 = select(eof,zero_d,one_d)
+  end_status:u8 = select(fail,two_d,zero_d)
+  p_ok:u8 = select(eof,one_d,sp)
+  p_end:u8 = select(fail,zero_d,p_ok)
+  jump publish(so_,sb,end_status,p_end,active_end,sk)
+block publish(out:mutbuf,rest:u32,status:u8,progress:u8,open:u8,tries:usize)
+  j0:usize = const() {"value":0}
+  j1:usize = const() {"value":1}
+  j2:usize = const() {"value":2}
+  j3:usize = const() {"value":3}
+  j4:usize = const() {"value":4}
+  try_byte:u8 = int.cast(tries) {"mode":"wrap"}
+  _ = buffer.store(out,j0,status)
+  _ = buffer.store(out,j1,progress)
+  _ = buffer.store(out,j2,open)
+  _ = buffer.store(out,j3,try_byte)
+  stored:u32 = call(out,j4,rest) {"function":"write32"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block refuse()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end
+
+fn read32(input:readbuf,start:usize) -> (u32) effects(read,trap) entry(read_block)
+block read_block(input:readbuf,start:usize)
+  a1:usize = const() {"value":1}
+  a2:usize = const() {"value":2}
+  a3:usize = const() {"value":3}
+  p1:usize = int.add.wrap(start,a1)
+  p2:usize = int.add.wrap(start,a2)
+  p3:usize = int.add.wrap(start,a3)
+  b0:u8 = buffer.load(input,start)
+  b1:u8 = buffer.load(input,p1)
+  b2:u8 = buffer.load(input,p2)
+  b3:u8 = buffer.load(input,p3)
+  u0:u32 = int.cast(b0) {"mode":"wrap"}
+  u1:u32 = int.cast(b1) {"mode":"wrap"}
+  u2:u32 = int.cast(b2) {"mode":"wrap"}
+  u3:u32 = int.cast(b3) {"mode":"wrap"}
+  s1:u32 = const() {"value":8}
+  s2:u32 = const() {"value":16}
+  s3:u32 = const() {"value":24}
+  v1:u32 = int.shl.checked(u1,s1)
+  v2:u32 = int.shl.checked(u2,s2)
+  v3:u32 = int.shl.checked(u3,s3)
+  q0:u32 = bit.or(u0,v1)
+  q1:u32 = bit.or(v2,v3)
+  value:u32 = bit.or(q0,q1)
+  ret(value)
+end
+
+fn write32(output:mutbuf,start:usize,value:u32) -> (u32) effects(write,trap) entry(write_block)
+block write_block(output:mutbuf,start:usize,value:u32)
+  a1:usize = const() {"value":1}
+  a2:usize = const() {"value":2}
+  a3:usize = const() {"value":3}
+  p1:usize = int.add.wrap(start,a1)
+  p2:usize = int.add.wrap(start,a2)
+  p3:usize = int.add.wrap(start,a3)
+  s1:u32 = const() {"value":8}
+  s2:u32 = const() {"value":16}
+  s3:u32 = const() {"value":24}
+  q1:u32 = int.shr.checked(value,s1)
+  q2:u32 = int.shr.checked(value,s2)
+  q3:u32 = int.shr.checked(value,s3)
+  b0:u8 = int.cast(value) {"mode":"wrap"}
+  b1:u8 = int.cast(q1) {"mode":"wrap"}
+  b2:u8 = int.cast(q2) {"mode":"wrap"}
+  b3:u8 = int.cast(q3) {"mode":"wrap"}
+  _ = buffer.store(output,start,b0)
+  _ = buffer.store(output,p1,b1)
+  _ = buffer.store(output,p2,b2)
+  _ = buffer.store(output,p3,b3)
+  done:u32 = const() {"value":0}
+  ret(done)
+end

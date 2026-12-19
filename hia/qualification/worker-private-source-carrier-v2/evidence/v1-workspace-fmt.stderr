@@ -1,0 +1,7 @@
+error: couldn't read `/tmp/trnm-private-worker-r4-3b21bf8fc6f8/selected-source-pack-created-buildonly-b95-v1/round-trip/selected/trillionnium/crates/trnm-worker-agent/src/../../../../hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs`: No such file or directory (os error 2)
+   --> /tmp/trnm-private-worker-r4-3b21bf8fc6f8/selected-source-pack-created-buildonly-b95-v1/round-trip/selected/trillionnium/crates/trnm-worker-agent/src/../../../../hia/platform/worker_private_manual_pending_error_bridge/adapter.rs:179:1
+    |
+179 | mod tests;
+    | ^^^^^^^^^^
+
+Error writing files: failed to resolve mod `tests`: /tmp/trnm-private-worker-r4-3b21bf8fc6f8/selected-source-pack-created-buildonly-b95-v1/round-trip/selected/trillionnium/crates/trnm-worker-agent/src/../../../../hia/platform/worker_private_manual_pending_error_bridge/adapter_tests.rs does not exist

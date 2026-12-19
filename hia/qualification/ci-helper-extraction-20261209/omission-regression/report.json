@@ -1,0 +1,31 @@
+{
+  "status": "EXPECTED_REGRESSION_REPRODUCED",
+  "argv": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "scripts.ci.test_hia_workflow_bootstrap.BootstrapGuards.test_new_policy_helpers_preserve_the_exact_original_inline_bytes"
+  ],
+  "seconds": 1.047489164997387,
+  "exit_code": 1,
+  "timeout_seconds": 45,
+  "source_qualify_before": {
+    "bytes": 59496,
+    "sha256": "e71db8a06e54e06e9be4274ba78088623dfd4373a05f37fa9f26b942ebbf9b88"
+  },
+  "new_guard": {
+    "bytes": 76515,
+    "sha256": "c5b602aec0ac35088e4bec74209c254580fbdc6c63920197fd3ec41a2a422866"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 1075,
+    "sha256": "944b323f2dc0758dc84cbe89fbd8c19891b0366d401d912e4f390c43fee65897"
+  },
+  "reason": "The newly extended actual helper-source guard refuses the unchanged old source roster which omitted the extracted pool bootstrap and Rust installer."
+}

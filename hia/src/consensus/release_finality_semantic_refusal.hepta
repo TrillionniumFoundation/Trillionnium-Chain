@@ -1,0 +1,149 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_semantic_refusal_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  wn:usize = buffer.len(w)
+  min:usize = const() {"value":32}
+  max:usize = const() {"value":1048576}
+  wr:usize = const() {"value":140800}
+  lower:bool = compare.ge(n,min)
+  upper:bool = compare.le(n,max)
+  work:bool = compare.ge(wn,wr)
+  range:bool = bool.and(lower,upper)
+  ready:bool = bool.and(range,work)
+  branch ready header(r,w,n,min) unknown()
+block header(hr:readbuf,hw:mutbuf,hn:usize,hstart:usize)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  tag:u64 = call(hr,p0) {"function":"rfv_read64"}
+  b:u64 = call(hr,p8) {"function":"rfv_read64"}
+  m:u64 = call(hr,p16) {"function":"rfv_read64"}
+  c:u64 = call(hr,p24) {"function":"rfv_read64"}
+  magic:u64 = const() {"value":3544385890837482578}
+  good:bool = compare.eq(tag,magic)
+  limit:u64 = int.cast(hn) {"mode":"wrap"}
+  wb:bool = compare.le(b,limit)
+  wm:bool = compare.le(m,limit)
+  wc:bool = compare.le(c,limit)
+  gb:bool = bool.and(wb,wm)
+  gc:bool = bool.and(wc,good)
+  frame:bool = bool.and(gb,gc)
+  branch frame offsets(hr,hw,hn,hstart,b,m,c) unknown()
+block offsets(pr:readbuf,pw:mutbuf,pn:usize,ps:usize,pb:u64,pm:u64,pc:u64)
+  bl:usize = int.cast(pb) {"mode":"wrap"}
+  ml:usize = int.cast(pm) {"mode":"wrap"}
+  cl:usize = int.cast(pc) {"mode":"wrap"}
+  ms:usize = int.add.checked(ps,bl)
+  cs:usize = int.add.checked(ms,ml)
+  end:usize = int.add.checked(cs,cl)
+  exact:bool = compare.eq(end,pn)
+  branch exact allocate(pr,pw,bl,ms,ml,cs,cl) unknown()
+block allocate(ar:readbuf,aw:mutbuf,ab:usize,am:usize,aml:usize,ac:usize,acl:usize)
+  size:usize = const() {"value":2291}
+  arena:buffer,available:bool = buffer.try_new(size)
+  branch available run(ar,aw,ab,am,aml,ac,acl,arena) failed(arena)
+block run(rr:readbuf,rw:mutbuf,rb:usize,rm:usize,rml:usize,rc:usize,rcl:usize,ra:buffer)
+  inner:mutbuf = borrow.mut(ra)
+  code:u32 = call(rr,rw,inner,rb,rm,rml,rc,rcl) {"function":"rfsr_classify"}
+  _ = loan.end(inner)
+  _ = owner.drop(ra)
+  ret(code)
+block failed(fa:buffer)
+  _ = owner.drop(fa)
+  jump unknown()
+block unknown()
+  u:u32 = const() {"value":3}
+  ret(u)
+end
+
+fn rfsr_classify(r:readbuf,w:mutbuf,a:mutbuf,b:usize,m:usize,ml:usize,c:usize,cl:usize) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,a:mutbuf,b:usize,m:usize,ml:usize,c:usize,cl:usize)
+  jump step0(r,w,a,b,m,ml,c,cl)
+block step0(r0:readbuf, w0:mutbuf, a0:mutbuf, b0:usize, m0:usize, ml0:usize, c0:usize, cl0:usize)
+  d0:usize = const() {"value":32}
+  wanted0:usize = const() {"value":1096}
+  zero0:u32 = const() {"value":0}
+  operation0:u64 = const() {"value":1}
+  status0:u32 = call(r0,w0,a0,m0,ml0,d0,wanted0,operation0) {"function":"rprep_raw"}
+  okay0:bool = compare.eq(status0,zero0)
+  branch okay0 step1(r0,w0,a0,b0,m0,ml0,c0,cl0) unknown()
+block step1(r1:readbuf, w1:mutbuf, a1:mutbuf, b1:usize, m1:usize, ml1:usize, c1:usize, cl1:usize)
+  d1:usize = const() {"value":1128}
+  wanted1:usize = const() {"value":32}
+  zero1:u32 = const() {"value":0}
+  operation1:u64 = const() {"value":2}
+  status1:u32 = call(r1,w1,a1,m1,ml1,d1,wanted1,operation1) {"function":"rprep_raw"}
+  okay1:bool = compare.eq(status1,zero1)
+  branch okay1 step2(r1,w1,a1,b1,m1,ml1,c1,cl1) committee(status1)
+block step2(r2:readbuf, w2:mutbuf, a2:mutbuf, b2:usize, m2:usize, ml2:usize, c2:usize, cl2:usize)
+  d2:usize = const() {"value":1160}
+  wanted2:usize = const() {"value":145}
+  zero2:u32 = const() {"value":0}
+  operation2:u64 = const() {"value":3}
+  status2:u32 = call(r2,w2,a2,c2,cl2,d2,wanted2,operation2) {"function":"rprep_raw"}
+  okay2:bool = compare.eq(status2,zero2)
+  branch okay2 step3(r2,w2,a2,b2,m2,ml2,c2,cl2) unknown()
+block step3(r3:readbuf, w3:mutbuf, a3:mutbuf, b3:usize, m3:usize, ml3:usize, c3:usize, cl3:usize)
+  d3:usize = const() {"value":0}
+  wanted3:usize = const() {"value":32}
+  zero3:u32 = const() {"value":0}
+  operation3:u64 = const() {"value":0}
+  start3:usize = const() {"value":32}
+  status3:u32 = call(r3,w3,a3,start3,b3,d3,wanted3,operation3) {"function":"rprep_raw"}
+  okay3:bool = compare.eq(status3,zero3)
+  branch okay3 step4(r3,w3,a3,b3,m3,ml3,c3,cl3) unknown()
+block step4(r4:readbuf, w4:mutbuf, a4:mutbuf, b4:usize, m4:usize, ml4:usize, c4:usize, cl4:usize)
+  d4:usize = const() {"value":1305}
+  wanted4:usize = const() {"value":145}
+  zero4:u32 = const() {"value":0}
+  operation4:u64 = const() {"value":3}
+  span4:usize = const() {"value":16}
+  start4:usize,extent4:usize = call(a4,span4) {"function":"rprep_span"}
+  status4:u32 = call(r4,w4,a4,start4,extent4,d4,wanted4,operation4) {"function":"rprep_raw"}
+  okay4:bool = compare.eq(status4,zero4)
+  branch okay4 step5(r4,w4,a4,b4,m4,ml4,c4,cl4) unknown()
+block step5(r5:readbuf, w5:mutbuf, a5:mutbuf, b5:usize, m5:usize, ml5:usize, c5:usize, cl5:usize)
+  d5:usize = const() {"value":1450}
+  wanted5:usize = const() {"value":201}
+  zero5:u32 = const() {"value":0}
+  operation5:u64 = const() {"value":4}
+  span5:usize = const() {"value":24}
+  start5:usize,extent5:usize = call(a5,span5) {"function":"rprep_span"}
+  status5:u32 = call(r5,w5,a5,start5,extent5,d5,wanted5,operation5) {"function":"rprep_raw"}
+  okay5:bool = compare.eq(status5,zero5)
+  branch okay5 bind(w5,a5) unknown()
+block committee(committee_status:u32)
+  expected_committee:u32 = const() {"value":17}
+  definitely:bool = compare.eq(committee_status,expected_committee)
+  branch definitely committee_reject() unknown()
+block committee_reject()
+  no_committee:u32 = const() {"value":10}
+  ret(no_committee)
+block bind(bw:mutbuf,ba:mutbuf)
+  outcome:u32 = call(bw,ba) {"function":"rprep_binding"}
+  context_status:u32 = const() {"value":17}
+  no_context:bool = compare.eq(outcome,context_status)
+  branch no_context context_reject() statement(outcome)
+block statement(st_outcome:u32)
+  statement_status:u32 = const() {"value":18}
+  no_statement:bool = compare.eq(st_outcome,statement_status)
+  branch no_statement statement_reject() passed(st_outcome)
+block passed(p_outcome:u32)
+  success:u32 = const() {"value":0}
+  good:bool = compare.eq(p_outcome,success)
+  branch good no_classification() unknown()
+block no_classification()
+  prefix_only:u32 = const() {"value":0}
+  ret(prefix_only)
+block context_reject()
+  bad_context:u32 = const() {"value":11}
+  ret(bad_context)
+block statement_reject()
+  bad_statement:u32 = const() {"value":12}
+  ret(bad_statement)
+block unknown()
+  code_unknown:u32 = const() {"value":3}
+  ret(code_unknown)
+end

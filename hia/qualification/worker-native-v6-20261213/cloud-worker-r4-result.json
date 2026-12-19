@@ -1,0 +1,142 @@
+{
+  "all_400_original_outcomes_equal": true,
+  "baseline_failures_preserved": true,
+  "candidate_unit_tests": {
+    "failed": 40,
+    "filtered": 0,
+    "ignored": 0,
+    "passed": 358
+  },
+  "cargo_graph": {
+    "lock_bytes": 42397,
+    "lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "resolved_packages": 185,
+    "worker_targets": [
+      {
+        "doctest": false,
+        "kind": [
+          "lib"
+        ],
+        "name": "trnm_worker_private_submission_v6",
+        "test": false
+      },
+      {
+        "doctest": false,
+        "kind": [
+          "bin"
+        ],
+        "name": "trnm-worker-agent",
+        "test": true
+      },
+      {
+        "doctest": false,
+        "kind": [
+          "test"
+        ],
+        "name": "flush_bounded_runtime",
+        "test": true
+      },
+      {
+        "doctest": false,
+        "kind": [
+          "test"
+        ],
+        "name": "private_submit_stdio",
+        "test": true
+      },
+      {
+        "doctest": false,
+        "kind": [
+          "custom-build"
+        ],
+        "name": "build-script-build",
+        "test": false
+      }
+    ],
+    "workspace_members": 28
+  },
+  "clean_source_after": true,
+  "commands": [
+    {
+      "elapsed_seconds": 5.539548573000047,
+      "exit_code": 0,
+      "name": "focused",
+      "source_unchanged": true,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 6.38201664799999,
+      "exit_code": 0,
+      "name": "clippy",
+      "source_unchanged": true,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 49.74032618499996,
+      "exit_code": 101,
+      "name": "full-tests",
+      "source_unchanged": true,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 3.7297187019999,
+      "exit_code": 101,
+      "name": "flush_bounded_runtime",
+      "source_unchanged": true,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 0.30604834299992945,
+      "exit_code": 0,
+      "name": "private_submit_stdio",
+      "source_unchanged": true,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 31.35038969299967,
+      "exit_code": 0,
+      "name": "format",
+      "source_unchanged": true,
+      "timed_out": false
+    },
+    {
+      "elapsed_seconds": 0.3452215309998792,
+      "exit_code": 0,
+      "name": "metadata",
+      "source_unchanged": true,
+      "timed_out": false
+    }
+  ],
+  "effective_sources_and_artifacts_unchanged": 444,
+  "final_worker_and_unit_elf_inspection": "PASS",
+  "flush_bounded_runtime": {
+    "failed": 1,
+    "passed": 4
+  },
+  "focused_tests": {
+    "failed": 0,
+    "passed": 8
+  },
+  "full_worker_accepted": false,
+  "native_archive_sha256": "1ae3857c117013f3a3dfd2ba31494cd3060dfb497140d7d3df7d41882c589e2e",
+  "native_profile": "selfhost-v6",
+  "new_eight_pass": true,
+  "ordinary_rust_retired": false,
+  "original_unit_tests": {
+    "failed": 40,
+    "filtered": 0,
+    "ignored": 0,
+    "passed": 350
+  },
+  "prior_r3_failures_preserved": true,
+  "private_submit_stdio": {
+    "failed": 0,
+    "passed": 5
+  },
+  "production_activation": false,
+  "ptrace_invoked": false,
+  "schema": "trnm.worker-private-consumer-local-observation.r4",
+  "source_commit": "73515e91f678af2e34844b356b373f1a37999f41",
+  "source_controls_six": "PASS at author1bd37e4ad97de5b42ca42815b96382013c6b4015",
+  "status": "FAIL"
+}

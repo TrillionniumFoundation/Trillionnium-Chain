@@ -1,0 +1,930 @@
+{
+  "base_commit": "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+  "fresh_original_rust_execution": false,
+  "frozen_references_checked": 6,
+  "manifest": {
+    "bytes": 12476,
+    "sha256": "4b0a41bbcf7bb55057e57d4d8e629933448c0a20ae4e8175fb202c6e0fe15a73"
+  },
+  "new_execution_performed": false,
+  "retirement_accepted": false,
+  "runtime_intervals": [
+    {
+      "backend": "selfhost",
+      "build_receipt": {
+        "bytes": 168883,
+        "sha256": "ad719298fd23dd75727ddcf084347140da7e128091ad80c16288ff551be72dcb"
+      },
+      "mapped_inputs": {
+        "/tmp/chain-hia-8163ac-pq-v2-source/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/build.py",
+          "identity": {
+            "bytes": 15789,
+            "sha256": "dbc6ae06abd0b7d8039217cb388187462850b4b13fb31d0a4a3d350c52fe42a2"
+          }
+        },
+        "/tmp/chain-hia-8163ac-pq-v2-source/bundle_bridge_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/bundle_bridge_emitter.hepta",
+          "identity": {
+            "bytes": 107887,
+            "sha256": "e20f3f9ddf5643655f65da5d3d6a71436aeb4bc0c66755ee38c95552e4570421"
+          }
+        },
+        "/tmp/chain-hia-8163ac-pq-v2-source/bundle_bridge_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/bundle_bridge_linux_x64.S",
+          "identity": {
+            "bytes": 15937,
+            "sha256": "50515f082b9e6fa7a10d6fd7cea249647baf022eb5c9fa74d1bf238eb1d4bc9e"
+          }
+        },
+        "/tmp/chain-hia-8163ac-pq-v2-source/derive.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/derive.py",
+          "identity": {
+            "bytes": 5567,
+            "sha256": "4d596843724dd789f34472ffccb10f185524ab667d0d8a2c67c9d87ea1020e1d"
+          }
+        },
+        "/tmp/chain-hia-8163ac-pq-v2-source/emit.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/emit.py",
+          "identity": {
+            "bytes": 1691,
+            "sha256": "0da3628ccc9609eb5c1b154977271edd21736e9eb3f971174f6a7016cf42178b"
+          }
+        },
+        "/tmp/chain-hia-8163ac-pq-v2-source/lifetime_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/lifetime_emitter.hepta",
+          "identity": {
+            "bytes": 86226,
+            "sha256": "913fc709d06fd8157a798cc600311d18997786a257cc1f9ca04f2baa6d879cbe"
+          }
+        },
+        "/tmp/chain-hia-8163ac-pq-v2-source/lifetime_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/lifetime_linux_x64.S",
+          "identity": {
+            "bytes": 14339,
+            "sha256": "8e9700d86b2d4b4189303ad40b3d65da93e5a1a739663b04db2c2404a336b8f3"
+          }
+        },
+        "/tmp/chain-hia-8163ac-pq-v2-source/prepared_owner.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/prepared_owner.h",
+          "identity": {
+            "bytes": 1731,
+            "sha256": "3ed507d36f650f9bd5eec099c35c6fed9429e15850b1053ac36724bf48370fcf"
+          }
+        },
+        "/tmp/chain-hia-8163ac-pq-v2-source/source-binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/source-binding.json",
+          "identity": {
+            "bytes": 3971,
+            "sha256": "7866b5f55706f452ff541187dcbd5b127aac22a2e8cf5703d85bdfb08fce805f"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/model_state_owner/authoring/structured_ssa.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/model_state_owner/authoring/structured_ssa.py",
+          "identity": {
+            "bytes": 12447,
+            "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_auth/owned_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_auth/owned_emitter.hepta",
+          "identity": {
+            "bytes": 372983,
+            "sha256": "010490633124b499d356c4ea50edc387a0ee3486bc65eb8d5e97e026f3b06960"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_auth/pq_auth.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_auth/pq_auth.h",
+          "identity": {
+            "bytes": 5759,
+            "sha256": "d0451235920598027d16079721edc8b2b2678c10ae57a163a22419458b9f94d3"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_bundle_v1/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_bundle_v1/build.py",
+          "identity": {
+            "bytes": 20377,
+            "sha256": "6c66463e73592c7fc064fa5afd5e89643957e23f6b30a4527708163a58850282"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_bundle_v1/owner_bridge.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_bundle_v1/owner_bridge.c",
+          "identity": {
+            "bytes": 15170,
+            "sha256": "46b7ad70748dcbb82d382e67df74155cc5f9d039f484fa55a81b48bbdba83bea"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h",
+          "identity": {
+            "bytes": 2019,
+            "sha256": "9b944efb95c1cba277ebae589183f5df8d772271f8e375761a082d219aa0f99b"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_owner/owner_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_owner/owner_linux_x64.S",
+          "identity": {
+            "bytes": 24341,
+            "sha256": "2f9bf8cff7bfd50e35bae3957a653dcf20cc6c653a9d67235729f1567f677d79"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_owner/pq_release_owner.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_owner/pq_release_owner.h",
+          "identity": {
+            "bytes": 3341,
+            "sha256": "1148985794351ecbd85da43e5e33e5262bdd1933e2140d855af887e934c6d4d0"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/bundle_bridge.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/bundle_bridge.c",
+          "identity": {
+            "bytes": 15350,
+            "sha256": "c5429c523fa02f5b9d037da0282f8e89eecb129f190e2ff7ce1efab89b420d2a"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/bundle_selection.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/bundle_selection.hepta",
+          "identity": {
+            "bytes": 142137,
+            "sha256": "e7a62451b994c517282524de56d7ecae526d82c4d0b0e367abb97f991c493ec0"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/derive.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/derive.py",
+          "identity": {
+            "bytes": 14083,
+            "sha256": "abd177f6d3959fe47eee89e889c8ca6990d440a656aa1bb972ad25fb5fac1f07"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/initial_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/initial_emitter.hepta",
+          "identity": {
+            "bytes": 218096,
+            "sha256": "6fdeb7501b117f35836d53b7a8ab60337b6e4ebaf339a43ac167ac923e670803"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/initial_owner.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/initial_owner.S",
+          "identity": {
+            "bytes": 24806,
+            "sha256": "debbdc6b7013c713f7d9b27aad3bc51ad1aada8495b7ba88561e99e973706ec5"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/lifetime.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/lifetime.c",
+          "identity": {
+            "bytes": 10537,
+            "sha256": "4f96d74aa4a886a725f499eb0a70d0080e7bdb9ddbcbc587c0e626c7aab4cd27"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/prepared_owner.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/prepared_owner.h",
+          "identity": {
+            "bytes": 1269,
+            "sha256": "e559deeea7cf1489efbd4060f86cef1020eb9f6f5d73f4df83d5d9947512e576"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/rotation_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/rotation_emitter.hepta",
+          "identity": {
+            "bytes": 259977,
+            "sha256": "78f788ad2de6616e5c2fbaceddd39a77d10eab6cd51959b7071a1709a4f83680"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/rotation_owner.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/rotation_owner.S",
+          "identity": {
+            "bytes": 27675,
+            "sha256": "a9fe23fd1c7344799b0e8ed37fa8d797b420095eadef232bc475ff1a5b1ebf56"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/source-binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/source-binding.json",
+          "identity": {
+            "bytes": 15538,
+            "sha256": "4c46e6e001f4d0b3ced561c664fab0f4b8ca08efbdeeb3cf6a3395acd021d3b4"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/transition_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/transition_emitter.hepta",
+          "identity": {
+            "bytes": 189419,
+            "sha256": "f869f2eb479e73c2b681382f0464c10c91ae7eb6dcb02b55e8c88d4b34bd1122"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/transition_owner.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/transition_owner.S",
+          "identity": {
+            "bytes": 20249,
+            "sha256": "b06f7792a3cb7efa23e89e2e950bf0421733ca8871477dca0b147d4c40af084a"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_rotation/owned_exports.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_rotation/owned_exports.json",
+          "identity": {
+            "bytes": 4075,
+            "sha256": "5c9bed2cc4e3d2591dfe80ffe76959792349f2a77e05fc3dbe3e156d9e8e9fa1"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_rotation/owner_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_rotation/owner_linux_x64.S",
+          "identity": {
+            "bytes": 27382,
+            "sha256": "f5e5ded3b70344973eef5db15a62095e784adb2ac24086db93081ee25b0f6ea3"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_rotation/pq_release_rotation.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_rotation/pq_release_rotation.h",
+          "identity": {
+            "bytes": 3677,
+            "sha256": "cd3c00a572c91656f65ecb5d907a8c68c39b29986c4a0af96447a2fe9cd37366"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_transition/owner_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_transition/owner_linux_x64.S",
+          "identity": {
+            "bytes": 20366,
+            "sha256": "910ddd89122bc85c8c0b566291359044ad9ec36beafe53c1c48e8b27599191b8"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/platform/pq_release_transition/pq_release_transition.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_transition/pq_release_transition.h",
+          "identity": {
+            "bytes": 3268,
+            "sha256": "8a04a0206e8385e707f510e43bafad74404bea93b1894614eee1619f9df1d051"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/keccak_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/keccak_stream.hepta",
+          "identity": {
+            "bytes": 58424,
+            "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa.hepta",
+          "identity": {
+            "bytes": 61970,
+            "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa65_cached_verify_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa65_cached_verify_v1.hepta",
+          "identity": {
+            "bytes": 99624,
+            "sha256": "b874f5862f8e71f64c57fdf46d5c97b4dd172f85759437e9d0d66cc2d667a6a5"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa65_prepared_key_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa65_prepared_key_v1.hepta",
+          "identity": {
+            "bytes": 193335,
+            "sha256": "163577cacf7ad13bb21092b051fd09fef2e0faad6b524f49577191fc5fd51a48"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa_keygen.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa_keygen.hepta",
+          "identity": {
+            "bytes": 31245,
+            "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa_owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa_owner.hepta",
+          "identity": {
+            "bytes": 66246,
+            "sha256": "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa_poly.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa_poly.hepta",
+          "identity": {
+            "bytes": 23302,
+            "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/ml_dsa_sign.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa_sign.hepta",
+          "identity": {
+            "bytes": 57491,
+            "sha256": "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/pq_auth_owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/pq_auth_owner.hepta",
+          "identity": {
+            "bytes": 96026,
+            "sha256": "f32a87be2c8f6aee783cdde4975b1b1e15e39525dd0d791a4d10507dbdb6f32c"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/pq_auth_verify.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/pq_auth_verify.hepta",
+          "identity": {
+            "bytes": 9021,
+            "sha256": "999a20145a5aa4eef275283f4456395d37b0aebac3e6fb0191b092e7975f7f54"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/pq_frame.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/pq_frame.hepta",
+          "identity": {
+            "bytes": 52081,
+            "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/pq_profile_auth.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/pq_profile_auth.hepta",
+          "identity": {
+            "bytes": 212929,
+            "sha256": "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/sha256.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha256.hepta",
+          "identity": {
+            "bytes": 24447,
+            "sha256": "ca2e746e5e8ce4592cfbc2b593200617c4ec4fd6db82fc23ca2bfde847dbd6ff"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/sha256_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha256_stream.hepta",
+          "identity": {
+            "bytes": 115632,
+            "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/sha512_arena.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha512_arena.hepta",
+          "identity": {
+            "bytes": 33204,
+            "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/crypto/sha512_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha512_stream.hepta",
+          "identity": {
+            "bytes": 19160,
+            "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/artifact_header.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/artifact_header.hepta",
+          "identity": {
+            "bytes": 9770,
+            "sha256": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/bundle_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/bundle_binding.hepta",
+          "identity": {
+            "bytes": 11472,
+            "sha256": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/exact_source.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/exact_source.hepta",
+          "identity": {
+            "bytes": 8982,
+            "sha256": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_bundle_callback_quorum.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_bundle_callback_quorum.hepta",
+          "identity": {
+            "bytes": 354,
+            "sha256": "6ae91a29da91d12c2d0b7b4b7246e6a9e05f0034ea0aacb01bf4359c108b5b25"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_bundle_guard_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_bundle_guard_v1.hepta",
+          "identity": {
+            "bytes": 13358,
+            "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_bundle_owned_state_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_bundle_owned_state_v1.hepta",
+          "identity": {
+            "bytes": 136465,
+            "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_quorum.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_quorum.hepta",
+          "identity": {
+            "bytes": 17305,
+            "sha256": "8c3f530062e0bca5a0294edefff49606574282ade41e1b53c4921213a17f77b6"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_role_identity.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_role_identity.hepta",
+          "identity": {
+            "bytes": 3262,
+            "sha256": "548daf91cf9ff84282e697e104f87d46dab94d910bdb10569e7c364d544e3926"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_signature_set.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_signature_set.hepta",
+          "identity": {
+            "bytes": 10008,
+            "sha256": "d3c9ccedf81fedf92fdd3eff2182861e1fa1962fcae1f1b007cbbdefa5e2973c"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/pq_signing_message.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_signing_message.hepta",
+          "identity": {
+            "bytes": 3862,
+            "sha256": "cb5553b301169686e64755977869d49984251d038270fb9bcb3db8845d4ddd30"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/release_unsigned_full_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/release_unsigned_full_v1.hepta",
+          "identity": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          }
+        },
+        "/tmp/chain-hia-8163ac/Trillionnium-Chain/hia/src/release_bundle/sbom_digest.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/sbom_digest.hepta",
+          "identity": {
+            "bytes": 18482,
+            "sha256": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d"
+          }
+        }
+      },
+      "new_execution_performed_by_transfer": false,
+      "normal_receipt": {
+        "bytes": 34250,
+        "sha256": "e29ba3a8769d9cd090b8d37f41db3911947ae7864e88ae9a52b1f6a46f9585ba"
+      },
+      "normal_sources_equal": 5,
+      "retained_external_build_inputs": [
+        "/dev/shm/chain-hia-8163ac-compiler/E3.elf",
+        "/usr/bin/x86_64-linux-gnu-as",
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "/usr/bin/x86_64-linux-gnu-readelf"
+      ]
+    },
+    {
+      "backend": "direct",
+      "build_receipt": {
+        "bytes": 282225,
+        "sha256": "744f982a9410def664071516b21f6f81ad4848f06004636ef795f07a36a8dc9e"
+      },
+      "mapped_inputs": {
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/model_state_owner/authoring/structured_ssa.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/model_state_owner/authoring/structured_ssa.py",
+          "identity": {
+            "bytes": 12447,
+            "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_auth/owned_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_auth/owned_emitter.hepta",
+          "identity": {
+            "bytes": 372983,
+            "sha256": "010490633124b499d356c4ea50edc387a0ee3486bc65eb8d5e97e026f3b06960"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_auth/pq_auth.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_auth/pq_auth.h",
+          "identity": {
+            "bytes": 5759,
+            "sha256": "d0451235920598027d16079721edc8b2b2678c10ae57a163a22419458b9f94d3"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_bundle_v1/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_bundle_v1/build.py",
+          "identity": {
+            "bytes": 20377,
+            "sha256": "6c66463e73592c7fc064fa5afd5e89643957e23f6b30a4527708163a58850282"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_bundle_v1/owner_bridge.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_bundle_v1/owner_bridge.c",
+          "identity": {
+            "bytes": 15170,
+            "sha256": "46b7ad70748dcbb82d382e67df74155cc5f9d039f484fa55a81b48bbdba83bea"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_bundle_v1/pq_release_bundle_v1.h",
+          "identity": {
+            "bytes": 2019,
+            "sha256": "9b944efb95c1cba277ebae589183f5df8d772271f8e375761a082d219aa0f99b"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_owner/owner_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_owner/owner_linux_x64.S",
+          "identity": {
+            "bytes": 24341,
+            "sha256": "2f9bf8cff7bfd50e35bae3957a653dcf20cc6c653a9d67235729f1567f677d79"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_owner/pq_release_owner.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_owner/pq_release_owner.h",
+          "identity": {
+            "bytes": 3341,
+            "sha256": "1148985794351ecbd85da43e5e33e5262bdd1933e2140d855af887e934c6d4d0"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/bundle_bridge.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/bundle_bridge.c",
+          "identity": {
+            "bytes": 15350,
+            "sha256": "c5429c523fa02f5b9d037da0282f8e89eecb129f190e2ff7ce1efab89b420d2a"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/bundle_selection.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/bundle_selection.hepta",
+          "identity": {
+            "bytes": 142137,
+            "sha256": "e7a62451b994c517282524de56d7ecae526d82c4d0b0e367abb97f991c493ec0"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/derive.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/derive.py",
+          "identity": {
+            "bytes": 14083,
+            "sha256": "abd177f6d3959fe47eee89e889c8ca6990d440a656aa1bb972ad25fb5fac1f07"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/initial_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/initial_emitter.hepta",
+          "identity": {
+            "bytes": 218096,
+            "sha256": "6fdeb7501b117f35836d53b7a8ab60337b6e4ebaf339a43ac167ac923e670803"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/initial_owner.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/initial_owner.S",
+          "identity": {
+            "bytes": 24806,
+            "sha256": "debbdc6b7013c713f7d9b27aad3bc51ad1aada8495b7ba88561e99e973706ec5"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/lifetime.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/lifetime.c",
+          "identity": {
+            "bytes": 10537,
+            "sha256": "4f96d74aa4a886a725f499eb0a70d0080e7bdb9ddbcbc587c0e626c7aab4cd27"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/prepared_owner.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/prepared_owner.h",
+          "identity": {
+            "bytes": 1269,
+            "sha256": "e559deeea7cf1489efbd4060f86cef1020eb9f6f5d73f4df83d5d9947512e576"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/rotation_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/rotation_emitter.hepta",
+          "identity": {
+            "bytes": 259977,
+            "sha256": "78f788ad2de6616e5c2fbaceddd39a77d10eab6cd51959b7071a1709a4f83680"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/rotation_owner.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/rotation_owner.S",
+          "identity": {
+            "bytes": 27675,
+            "sha256": "a9fe23fd1c7344799b0e8ed37fa8d797b420095eadef232bc475ff1a5b1ebf56"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/source-binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/source-binding.json",
+          "identity": {
+            "bytes": 15538,
+            "sha256": "4c46e6e001f4d0b3ced561c664fab0f4b8ca08efbdeeb3cf6a3395acd021d3b4"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/transition_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/transition_emitter.hepta",
+          "identity": {
+            "bytes": 189419,
+            "sha256": "f869f2eb479e73c2b681382f0464c10c91ae7eb6dcb02b55e8c88d4b34bd1122"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_prepared_owner_v1/transition_owner.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v1/transition_owner.S",
+          "identity": {
+            "bytes": 20249,
+            "sha256": "b06f7792a3cb7efa23e89e2e950bf0421733ca8871477dca0b147d4c40af084a"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_rotation/owned_exports.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_rotation/owned_exports.json",
+          "identity": {
+            "bytes": 4075,
+            "sha256": "5c9bed2cc4e3d2591dfe80ffe76959792349f2a77e05fc3dbe3e156d9e8e9fa1"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_rotation/owner_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_rotation/owner_linux_x64.S",
+          "identity": {
+            "bytes": 27382,
+            "sha256": "f5e5ded3b70344973eef5db15a62095e784adb2ac24086db93081ee25b0f6ea3"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_rotation/pq_release_rotation.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_rotation/pq_release_rotation.h",
+          "identity": {
+            "bytes": 3677,
+            "sha256": "cd3c00a572c91656f65ecb5d907a8c68c39b29986c4a0af96447a2fe9cd37366"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_transition/owner_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_transition/owner_linux_x64.S",
+          "identity": {
+            "bytes": 20366,
+            "sha256": "910ddd89122bc85c8c0b566291359044ad9ec36beafe53c1c48e8b27599191b8"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/platform/pq_release_transition/pq_release_transition.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_transition/pq_release_transition.h",
+          "identity": {
+            "bytes": 3268,
+            "sha256": "8a04a0206e8385e707f510e43bafad74404bea93b1894614eee1619f9df1d051"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/keccak_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/keccak_stream.hepta",
+          "identity": {
+            "bytes": 58424,
+            "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/ml_dsa.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa.hepta",
+          "identity": {
+            "bytes": 61970,
+            "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/ml_dsa65_cached_verify_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa65_cached_verify_v1.hepta",
+          "identity": {
+            "bytes": 99624,
+            "sha256": "b874f5862f8e71f64c57fdf46d5c97b4dd172f85759437e9d0d66cc2d667a6a5"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/ml_dsa65_prepared_key_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa65_prepared_key_v1.hepta",
+          "identity": {
+            "bytes": 193335,
+            "sha256": "163577cacf7ad13bb21092b051fd09fef2e0faad6b524f49577191fc5fd51a48"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/ml_dsa_keygen.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa_keygen.hepta",
+          "identity": {
+            "bytes": 31245,
+            "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/ml_dsa_owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa_owner.hepta",
+          "identity": {
+            "bytes": 66246,
+            "sha256": "596b66b565ca27fc3479379ccb8440207adffc182a7fd796267ea8699cba2a05"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/ml_dsa_poly.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa_poly.hepta",
+          "identity": {
+            "bytes": 23302,
+            "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/ml_dsa_sign.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/ml_dsa_sign.hepta",
+          "identity": {
+            "bytes": 57491,
+            "sha256": "b0c514055262ff9943941d3abf44088f3ce6b1a3536c520523ba89e08b55ba93"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/pq_auth_owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/pq_auth_owner.hepta",
+          "identity": {
+            "bytes": 96026,
+            "sha256": "f32a87be2c8f6aee783cdde4975b1b1e15e39525dd0d791a4d10507dbdb6f32c"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/pq_auth_verify.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/pq_auth_verify.hepta",
+          "identity": {
+            "bytes": 9021,
+            "sha256": "999a20145a5aa4eef275283f4456395d37b0aebac3e6fb0191b092e7975f7f54"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/pq_frame.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/pq_frame.hepta",
+          "identity": {
+            "bytes": 52081,
+            "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/pq_profile_auth.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/pq_profile_auth.hepta",
+          "identity": {
+            "bytes": 212929,
+            "sha256": "f147599d981d051a6731aab01e47026f7aff978e033c9439376eeb24ea6124ff"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/sha256.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha256.hepta",
+          "identity": {
+            "bytes": 24447,
+            "sha256": "ca2e746e5e8ce4592cfbc2b593200617c4ec4fd6db82fc23ca2bfde847dbd6ff"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/sha256_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha256_stream.hepta",
+          "identity": {
+            "bytes": 115632,
+            "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/sha512_arena.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha512_arena.hepta",
+          "identity": {
+            "bytes": 33204,
+            "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/crypto/sha512_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha512_stream.hepta",
+          "identity": {
+            "bytes": 19160,
+            "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/artifact_header.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/artifact_header.hepta",
+          "identity": {
+            "bytes": 9770,
+            "sha256": "b0632a1cd5acdf14f22afb2fbfefbf7c2f1a7ca9ba7faa4a679f0d75ececdbe9"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/bundle_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/bundle_binding.hepta",
+          "identity": {
+            "bytes": 11472,
+            "sha256": "c700085c079914a7e4799e65002ff443b754a4eb3dc48984826af4bc9f8ded3f"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/exact_source.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/exact_source.hepta",
+          "identity": {
+            "bytes": 8982,
+            "sha256": "0842a24871ef2a9177b13db54cb8433b57a63af4300d5ffe860cfba5ead6d340"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/pq_bundle_callback_quorum.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_bundle_callback_quorum.hepta",
+          "identity": {
+            "bytes": 354,
+            "sha256": "6ae91a29da91d12c2d0b7b4b7246e6a9e05f0034ea0aacb01bf4359c108b5b25"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/pq_bundle_guard_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_bundle_guard_v1.hepta",
+          "identity": {
+            "bytes": 13358,
+            "sha256": "6ac49085e2127615f97bb3481109f4bbf4b9aac5dba597fd61e120ddbb9e3f0f"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/pq_bundle_owned_state_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_bundle_owned_state_v1.hepta",
+          "identity": {
+            "bytes": 136465,
+            "sha256": "c942a4d34420a0af132b09af283a5af98a53cc73e993fea17b4af82977866c84"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/pq_quorum.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_quorum.hepta",
+          "identity": {
+            "bytes": 17305,
+            "sha256": "8c3f530062e0bca5a0294edefff49606574282ade41e1b53c4921213a17f77b6"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/pq_role_identity.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_role_identity.hepta",
+          "identity": {
+            "bytes": 3262,
+            "sha256": "548daf91cf9ff84282e697e104f87d46dab94d910bdb10569e7c364d544e3926"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/pq_signature_set.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_signature_set.hepta",
+          "identity": {
+            "bytes": 10008,
+            "sha256": "d3c9ccedf81fedf92fdd3eff2182861e1fa1962fcae1f1b007cbbdefa5e2973c"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/pq_signing_message.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/pq_signing_message.hepta",
+          "identity": {
+            "bytes": 3862,
+            "sha256": "cb5553b301169686e64755977869d49984251d038270fb9bcb3db8845d4ddd30"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/release_unsigned_full_v1.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/release_unsigned_full_v1.hepta",
+          "identity": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain/hia/src/release_bundle/sbom_digest.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/release_bundle/sbom_digest.hepta",
+          "identity": {
+            "bytes": 18482,
+            "sha256": "acefb203f3b6f6995a34c5911ccb83e887f9cdfbd08ecd2656b86baa920daa3d"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/build.py",
+          "identity": {
+            "bytes": 15789,
+            "sha256": "dbc6ae06abd0b7d8039217cb388187462850b4b13fb31d0a4a3d350c52fe42a2"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/bundle_bridge_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/bundle_bridge_emitter.hepta",
+          "identity": {
+            "bytes": 107887,
+            "sha256": "e20f3f9ddf5643655f65da5d3d6a71436aeb4bc0c66755ee38c95552e4570421"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/bundle_bridge_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/bundle_bridge_linux_x64.S",
+          "identity": {
+            "bytes": 15937,
+            "sha256": "50515f082b9e6fa7a10d6fd7cea249647baf022eb5c9fa74d1bf238eb1d4bc9e"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/derive.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/derive.py",
+          "identity": {
+            "bytes": 5567,
+            "sha256": "4d596843724dd789f34472ffccb10f185524ab667d0d8a2c67c9d87ea1020e1d"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/emit.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/emit.py",
+          "identity": {
+            "bytes": 1691,
+            "sha256": "0da3628ccc9609eb5c1b154977271edd21736e9eb3f971174f6a7016cf42178b"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/lifetime_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/lifetime_emitter.hepta",
+          "identity": {
+            "bytes": 86226,
+            "sha256": "913fc709d06fd8157a798cc600311d18997786a257cc1f9ca04f2baa6d879cbe"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/lifetime_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/lifetime_linux_x64.S",
+          "identity": {
+            "bytes": 14339,
+            "sha256": "8e9700d86b2d4b4189303ad40b3d65da93e5a1a739663b04db2c2404a336b8f3"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/prepared_owner.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/prepared_owner.h",
+          "identity": {
+            "bytes": 1731,
+            "sha256": "3ed507d36f650f9bd5eec099c35c6fed9429e15850b1053ac36724bf48370fcf"
+          }
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2/source/source-binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/pq_release_prepared_owner_v2/source-binding.json",
+          "identity": {
+            "bytes": 3971,
+            "sha256": "7866b5f55706f452ff541187dcbd5b127aac22a2e8cf5703d85bdfb08fce805f"
+          }
+        }
+      },
+      "new_execution_performed_by_transfer": false,
+      "normal_receipt": {
+        "bytes": 34383,
+        "sha256": "e1e0ef59bece2764402657bd5745379432971b03f82603e052b01d9fe67842a6"
+      },
+      "normal_sources_equal": 5,
+      "retained_external_build_inputs": [
+        "/usr/bin/x86_64-linux-gnu-as",
+        "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "/usr/bin/x86_64-linux-gnu-objcopy",
+        "/usr/bin/x86_64-linux-gnu-readelf"
+      ]
+    }
+  ],
+  "schema": "trnm.pq-prepared-owner-source-transfer.v2",
+  "source_archive": {
+    "bytes": 209758,
+    "sha256": "1ec0b2e57dd8e2a3bec171e4c758bb741c332d5b5fb8834bb203b7ea7ebea2e9"
+  },
+  "whole_chain_native": false
+}

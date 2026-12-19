@@ -1,0 +1,17 @@
+{"error": "ValueError: Changed original compiler invocation", "name": "empty-original-compiler-command", "refused": true}
+{"error": "ValueError: Original compiler family/version changed", "name": "false-original-rustc-version", "refused": true}
+{"error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-independent-v5/missing-original-compiler-raw-logs/original/rustc.stdout.raw'", "name": "missing-original-compiler-raw-logs", "refused": true}
+{"error": "ValueError: Changed exact original/native case invocation: empty", "name": "false-original-case-command", "refused": true}
+{"error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-independent-v5/missing-actual-dependency-rlib/original/dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib'", "name": "missing-actual-dependency-rlib", "refused": true}
+{"error": "ValueError: Incomplete native callable controls", "name": "arbitrary-callable-roster", "refused": true}
+{"error": "ValueError: Incomplete native callable controls", "name": "failed-callable-row", "refused": true}
+{"error": "KeyError: 'schema'", "name": "missing-native-emitter-provenance", "refused": true}
+{"error": "ValueError: Mandatory native source closure omitted", "name": "empty-native-source-closure", "refused": true}
+{"error": "ValueError: Actual emitter invocation/refusal roster changed", "name": "arbitrary-emitter-refusal-roster", "refused": true}
+{"error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-independent-v5/missing-protocol-raw-evidence/protocol-controls/eof.stdin.raw'", "name": "missing-protocol-raw-evidence", "refused": true}
+{"error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-independent-v5/missing-c-caller-binaries-and-logs/c-callers/caller.c'", "name": "missing-c-caller-binaries-and-logs", "refused": true}
+{"error": "ValueError: Native protocol outcome changed", "name": "false-protocol-observations", "refused": true}
+{"error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-independent-v5/missing-cargo-execution-logs/original/dependency-0.stderr'", "name": "missing-cargo-execution-logs", "refused": true}
+{"error": "FileNotFoundError: [Errno 2] No such file or directory: '/home/qq/trnm-hia-continuation-386149/worker-pipe-independent-v5/missing-held-compiler-invocation/native/compiler-invocation.receipt.json'", "name": "missing-held-compiler-invocation", "refused": true}
+{"error": "ValueError: Ordinary actual pipe bytes/closure changed", "name": "changed-state-query-bytes", "refused": true}
+{"controls": 16, "report": "/home/qq/trnm-hia-continuation-386149/worker-pipe-independent-v5/report.json", "seconds": 4.88071995228529, "sha256": "9cbfe5cb08068a1c5b122a970bc11a0397a31aa6d5155713459564437db89290", "status": "PASS"}

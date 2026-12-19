@@ -1,0 +1,54 @@
+{
+  "actual_paired_observations": 452,
+  "c_callers": 2,
+  "emitter_calls": 8,
+  "formal_job_id": "1a25e7efe99-10ced-13b4",
+  "image": {
+    "bytes": 40960,
+    "elf": {
+      "code_flags": "RX",
+      "dynamic_linker": false,
+      "entry": 4194536,
+      "format": "ELF64LE",
+      "machine": "x86_64",
+      "stack_flags": "RW",
+      "state_flags": "RW",
+      "type": "ET_EXEC",
+      "writable_bytes": 4096,
+      "writable_offset": 36864
+    },
+    "sha256": "7ef4070718aa007b761d2fab5297c69fa7ff63b84513f5fe43a670f32b890b73"
+  },
+  "independent_additional_refusals": 3,
+  "independent_job_id": "1a25e81ea37-10ced-13fc",
+  "independent_seconds": 5.178876128979027,
+  "normal_routes": 14,
+  "original_artifacts": {
+    "bin": {
+      "bytes": 6300320,
+      "filename": "shared-reference",
+      "sha256": "c092b2c9bbcc254f9d8539d40630dc4659375caadfbde7ac30f625f601652403"
+    },
+    "cdylib": {
+      "bytes": 6249240,
+      "filename": "shared-reference.so",
+      "sha256": "46d3d7e0703bbf1ef9428854c87a7710e2b4326917d742e8b207c61170c09a9a"
+    }
+  },
+  "paired_scenarios": 9,
+  "positive_retained_bytes": 113136291,
+  "positive_retained_files": 895,
+  "production_activation": false,
+  "qualification": {
+    "bytes": 691263,
+    "sha256": "fee96d0dd295a9ae5a81448f9744c677541c758dfebbe31059280be260f4f9f8"
+  },
+  "rust_retired": false,
+  "source_count": 42,
+  "source_map_sha256": "3ad408bdc7081464c6436c0d6d58c50f8c90814744ecb30c171030c11e332448",
+  "source_owned_readback_refusals": 27,
+  "status": "PASS",
+  "test_seconds": 22.335,
+  "tests": 4,
+  "whole_worker_native": false
+}

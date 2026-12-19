@@ -1,0 +1,143 @@
+{
+  "artifact_build_succeeded": true,
+  "build_jsonl_sha256": "063cbd168516243ee84f37dc2b090055eef90c6df3a777a63d67eba564fbe696",
+  "result": "STALE_GUARD_REPRODUCED",
+  "scope": "actual retained Cargo feature-assertion replay only; no native binary execution",
+  "source_commit": "7f164fa54e46e382f321f8dacced8857af1bbbbe",
+  "workflows": [
+    {
+      "before_sha256": "4656a4ba72eb3187e5fef3d648532a12e95d2fc776e5980a0af70fdff39df3c0",
+      "expected_features": {
+        "trnm-mvcc-fee": [
+          "default",
+          "pq-native-openssl"
+        ],
+        "trnm-pon-node": [
+          "default",
+          "pq-native-openssl",
+          "pq-root-v3"
+        ]
+      },
+      "observations": [
+        {
+          "features": [
+            "default",
+            "pq-native-openssl"
+          ],
+          "kind": "library",
+          "result": "PASS",
+          "target": "trnm_mvcc_fee",
+          "test": false
+        },
+        {
+          "features": [
+            "default",
+            "hia-classical-auth-native",
+            "pq-native-openssl",
+            "pq-root-v3"
+          ],
+          "kind": "library",
+          "result": "REJECT",
+          "target": "trnm_pon_node",
+          "test": false
+        },
+        {
+          "features": [
+            "default",
+            "hia-classical-auth-native",
+            "pq-native-openssl",
+            "pq-root-v3"
+          ],
+          "kind": "library",
+          "result": "REJECT",
+          "target": "trnm_pon_node",
+          "test": true
+        },
+        {
+          "features": [
+            "default",
+            "pq-native-openssl"
+          ],
+          "kind": "library",
+          "result": "PASS",
+          "target": "trnm_mvcc_fee",
+          "test": true
+        }
+      ],
+      "workflow": "pon-original-workspace-large-state-cpu.yml"
+    },
+    {
+      "before_sha256": "ca241d78af9f5cf1c018db78b6688e1b5d57ed124e54b24b573ce17e8fc10469",
+      "expected_features": {
+        "trnm-mvcc-fee": [
+          "default",
+          "pq-native-openssl"
+        ],
+        "trnm-pon-node": [
+          "default",
+          "pq-native-openssl",
+          "pq-root-v3"
+        ]
+      },
+      "observations": [
+        {
+          "features": [
+            "default",
+            "pq-native-openssl"
+          ],
+          "kind": "library",
+          "result": "PASS",
+          "target": "trnm_mvcc_fee",
+          "test": false
+        },
+        {
+          "features": [
+            "default",
+            "hia-classical-auth-native",
+            "pq-native-openssl",
+            "pq-root-v3"
+          ],
+          "kind": "library",
+          "result": "REJECT",
+          "target": "trnm_pon_node",
+          "test": false
+        },
+        {
+          "features": [
+            "default",
+            "hia-classical-auth-native",
+            "pq-native-openssl",
+            "pq-root-v3"
+          ],
+          "kind": "ancestry",
+          "result": "REJECT",
+          "target": "ancestry_long_sync",
+          "test": true
+        },
+        {
+          "features": [
+            "default",
+            "hia-classical-auth-native",
+            "pq-native-openssl",
+            "pq-root-v3"
+          ],
+          "kind": "library",
+          "result": "REJECT",
+          "target": "trnm_pon_node",
+          "test": true
+        },
+        {
+          "features": [
+            "default",
+            "pq-native-openssl"
+          ],
+          "kind": "library",
+          "result": "PASS",
+          "target": "trnm_mvcc_fee",
+          "test": true
+        }
+      ],
+      "workflow": "pon-legacy-reorg-cost-20261104.yml"
+    }
+  ]
+}

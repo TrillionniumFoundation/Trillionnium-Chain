@@ -1,0 +1,16 @@
+{
+  "adapter_import": "task_lock_boundary::{self as task_lock, Error, TaskLock};\n\n",
+  "drafts_only": true,
+  "formatted_drafts": {
+    "build.rs": {
+      "bytes": 22403,
+      "sha256": "5da813182558f94a63aaf084822a21e4d6bc81c536d03e7561361693dd242bdd"
+    },
+    "native_task_lock.rs": {
+      "bytes": 9353,
+      "sha256": "5810543a8b17bb0eb070e705977522a4a2304570bdef0b56cdc69901d3ad7fa3"
+    }
+  },
+  "initial_format_exit": 1,
+  "repository_source_modified": false
+}

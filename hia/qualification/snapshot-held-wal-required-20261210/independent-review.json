@@ -1,0 +1,16 @@
+{
+  "consistency_followup": "Explicitly require held_wal.failure is None and process.timed_out is False; final parent-source runtime gates still required",
+  "final_qualifier": {
+    "bytes": 11524,
+    "sha256": "f2bedd2cc1957819617f401cc9b434d0057be2e901cda99c1521685243ce88e7"
+  },
+  "findings": {
+    "full_physical_node_retirement_remain_false": true,
+    "held_wal_failure_cannot_be_masked_by_public_semantics": true,
+    "six_strict_controls_remain_unexecuted": true,
+    "source_error_downgrades_prior_control_passes": true
+  },
+  "reviewed_qualifier_sha256": "0c2561fdc09779c8941ea7a0009bea43feb3c4e51e83fb7d766365e238520b10",
+  "reviewed_test_sha256": "f717055e2e1c37bd53f327188e4533d7803e4dcf6dde3b57b21e0681ddff7739",
+  "scope": "read-only review by /root/scope_audit"
+}

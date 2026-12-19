@@ -1,0 +1,145 @@
+{
+  "denial": {
+    "elapsed_ns": 27811868501,
+    "failure": "RuntimeError('held-WAL execution explicitly denied by negative gate test')",
+    "held_wal_status": "FAIL",
+    "semantic_status": "PASS",
+    "status": "FAIL",
+    "strict_missing": [
+      "held-wal-interleave",
+      "native-arena-relocation",
+      "native-allocation-failure",
+      "late-sqlite-failure",
+      "guarded-carrier-lifetimes",
+      "negative-source-integrity",
+      "existing-stream-full-gate"
+    ],
+    "target_files": 307,
+    "target_intermediate_bytes": 94247099
+  },
+  "normal": {
+    "elapsed_ns": 37711088314,
+    "held_wal": {
+      "exit_code": 0,
+      "native_public_calls": 15,
+      "original_calls": 5,
+      "owned_group_absent": true,
+      "predecessor_complete_rows": 6,
+      "source_equal": true,
+      "status": "HELD_WAL_PASS",
+      "successor_complete_rows": 5
+    },
+    "held_wal_status": "PASS",
+    "native_public_calls": 132,
+    "original_calls": 21,
+    "semantic_status": "PASS",
+    "status": "SCOPED_CONTROLS_PASS",
+    "strict": {
+      "contract": {
+        "bytes": 2509,
+        "sha256": "51b7eb90d962c486331177d8dbbd54ea24f90880a39482cfd049727a84057270"
+      },
+      "controls": [
+        {
+          "id": "public-custody",
+          "requirement": "Original Rust metadata and every retained native row, complete16MiB values, public framing, immutable state, independent owners, retained results and actual normal/abort cleanup",
+          "status": "PASS"
+        },
+        {
+          "id": "held-wal-interleave",
+          "requirement": "Actual original writer commits after this native reader has pinned metadata; reader returns complete predecessor rows and a new reader returns complete successor",
+          "status": "PASS"
+        },
+        {
+          "id": "native-arena-relocation",
+          "requirement": "Observe actual row mapping relocation with retained pending offsets, preserved SQL continuation and no consumed SQL retry",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "native-allocation-failure",
+          "requirement": "Actual permitted allocation failure during private arena/output/result allocation emits no successful result and releases or permanently invalidates all owned resources",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "late-sqlite-failure",
+          "requirement": "Actual permitted failure after hidden row seal, including FINALIZE/COMMIT/CLOSE boundaries, never publishes the candidate and preserves real cleanup evidence",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "guarded-carrier-lifetimes",
+          "requirement": "Guarded buffer extents, exact close erasure and independent result destruction across normal, rejected and interrupted lifetimes",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "negative-source-integrity",
+          "requirement": "Changed checked-entry body/import graph, native images, carrier code/relocations, private/public symbol binding and provider identities are actually rejected",
+          "status": "NOT_EXECUTED"
+        },
+        {
+          "id": "existing-stream-full-gate",
+          "requirement": "The unchanged StateImportRowStreamOwner ten-control full qualification passes on the final source; a scoped semantic result cannot replace it",
+          "status": "NOT_EXECUTED"
+        }
+      ],
+      "missing_required_controls": [
+        "native-arena-relocation",
+        "native-allocation-failure",
+        "late-sqlite-failure",
+        "guarded-carrier-lifetimes",
+        "negative-source-integrity",
+        "existing-stream-full-gate"
+      ],
+      "status": "FAIL"
+    }
+  },
+  "outer": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_state_import_snapshot_owner",
+      "hia.tests.test_state_import_sqlite_checked_digest",
+      "hia.tests.test_state_import_sqlite_commit_ack"
+    ],
+    "base": "68584154c15447250d49dd44b9b2e5ebfb05dbd3",
+    "candidate_sources": {
+      "hia/platform/state_import_snapshot/README.md": {
+        "bytes": 10010,
+        "sha256": "67657489c9603eb6fac380cdf7a975bd6ba066da1f905eca7b716c59e097cf10"
+      },
+      "hia/platform/state_import_snapshot/qualify.py": {
+        "bytes": 11445,
+        "sha256": "0c2561fdc09779c8941ea7a0009bea43feb3c4e51e83fb7d766365e238520b10"
+      },
+      "hia/platform/state_import_snapshot/strict_qualification.json": {
+        "bytes": 2509,
+        "sha256": "51b7eb90d962c486331177d8dbbd54ea24f90880a39482cfd049727a84057270"
+      },
+      "hia/tests/test_state_import_snapshot_owner.py": {
+        "bytes": 8697,
+        "sha256": "21d7087be65326038765fbf62d33422c6e63a13d9efd23ca3abc8b7868189d63"
+      }
+    },
+    "elapsed_seconds": 110.010450060945,
+    "environment": {
+      "CARGO_HOME": "/home/qq/.cargo",
+      "HIA_NATIVE_COMPILER": "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/native/native-compiler.elf",
+      "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "HIA_TOOLCHAIN_ROOT": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/Hepta-toolchain",
+      "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPYCACHEPREFIX": "/home/qq/trnm-hia-continuation-81b89/snapshot-wal-v6-full-six-unused-pycache",
+      "TRNM_HIA_CARGO": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "TRNM_HIA_RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "TRNM_HIA_STATE_IMPORT_SNAPSHOT_OUTPUT": "/home/qq/trnm-hia-continuation-81b89/snapshot-wal-v6-full-six/qualification"
+    },
+    "exit_code": 0,
+    "failure": null,
+    "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+    "source_count": 6620,
+    "source_equal": true,
+    "status": "PASS"
+  }
+}

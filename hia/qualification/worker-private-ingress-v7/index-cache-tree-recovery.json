@@ -1,0 +1,1494 @@
+{
+  "actual_metadata_head": "84b94f71e1efc0bfe65db8ebd42af0461e2eee73",
+  "all_historical_objects_available": false,
+  "cancelled_historical_object_recovery": {
+    "at_unix_ms": 1797246109676,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": true,
+    "exit_code": -15,
+    "job_id": "1a2742fb5e7-10ced-185a3",
+    "launch_nonce": "cd194ba714ec24950d02d9a449dc87db",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3745,
+        "stored": 3745
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "cancelled",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "correction": "Read the canonical HEAD tree and stage only reviewed changes before writing it. Restore a normal exact-file sparse checkout after committing; do not invalidate the whole cached tree by toggling every skip-worktree flag before write-tree.",
+  "exact_original_objects_recovered": [
+    {
+      "blob": {
+        "bytes": 4679,
+        "sha256": "68d79374c1bb8c9497c739ad96c8afd7b8e4064c8ffdb6d805d1e8a5b98a25bb"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "d608f829930ad06f7b1442d03bcfa40a37d59d519520fedec21adb40de4a93ee"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "3d20dbeadab95103f12ddbc3546fb4b60602291d7c6460fbda3f0728cee7e72e"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "d608f829930ad06f7b1442d03bcfa40a37d59d519520fedec21adb40de4a93ee"
+          }
+        }
+      ],
+      "oid": "95edd7b47129c124710365a5ea4adb267162749f",
+      "original_head_path": "evidence/authenticated-suite-count-20261106/127701926958.txt.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 4679,
+          "sha256": "68d79374c1bb8c9497c739ad96c8afd7b8e4064c8ffdb6d805d1e8a5b98a25bb"
+        },
+        "seconds": 2.01994000794366,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 4677,
+        "sha256": "f1e47cb852b1476d6db9ad101a9f282e634a37d54d68b2f884029da790200fb8"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "bcb68d89483226520f2b2738021b9f488fe7f5248a2c8089e8788c2dd1334cf9"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "639e3a2f2c37433d87edc2bc26d85b6532294b27e6b257c7c0383ccc9845dde7"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "bcb68d89483226520f2b2738021b9f488fe7f5248a2c8089e8788c2dd1334cf9"
+          }
+        }
+      ],
+      "oid": "3777444580a6718820443899c0c70b6038e6b943",
+      "original_head_path": "evidence/authenticated-suite-count-20261106/127701927002.txt.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 4677,
+          "sha256": "f1e47cb852b1476d6db9ad101a9f282e634a37d54d68b2f884029da790200fb8"
+        },
+        "seconds": 1.993948012124747,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 4697,
+        "sha256": "1efb3f66a4d589423193ef5135a7ef3f70bcd8d9fe04a129e0f76ce7b9189785"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "ff11fa513ffa855d2237c9f9e2ccfc55cff0096f09f67ee309ed5fc5c0399bf4"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "1267efe9bc0e51d4e71b067ace85f0fc31864cdfc0f8fd093c7d890dcfbaa73c"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "ff11fa513ffa855d2237c9f9e2ccfc55cff0096f09f67ee309ed5fc5c0399bf4"
+          }
+        }
+      ],
+      "oid": "e40b9f55870355aeeae425d0ed6f0b7a31840842",
+      "original_head_path": "evidence/authenticated-suite-count-20261106/127701927160.txt.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 4697,
+          "sha256": "1efb3f66a4d589423193ef5135a7ef3f70bcd8d9fe04a129e0f76ce7b9189785"
+        },
+        "seconds": 1.8123868871480227,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 4689,
+        "sha256": "7a5fa21d8437d7c466bd635e2c58c20d4a78b8e23686ae9d8314dcacf1f7e657"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "0cd0d57fc0be4961bbf2a91cd8941e90246b2f419e0d30dab779dea19ef49956"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "47655c94b5ec4118072c8af81ab544aa2082c6dfb0e0bb4ed6d16af77c960dbc"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "0cd0d57fc0be4961bbf2a91cd8941e90246b2f419e0d30dab779dea19ef49956"
+          }
+        }
+      ],
+      "oid": "89cc734ce6a621e641806873adc73cb796754fa5",
+      "original_head_path": "evidence/authenticated-suite-count-20261106/127701927200.txt.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 4689,
+          "sha256": "7a5fa21d8437d7c466bd635e2c58c20d4a78b8e23686ae9d8314dcacf1f7e657"
+        },
+        "seconds": 3.256558559834957,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 2170,
+        "sha256": "09b4a4f0dc315a0cb044080a3c7e9a148c9cbd9c32561b7a9d3e5bdd5f504150"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "7005025e11495ac447b29e5136f2382106c2a3ab4ae7c34aee36b2afd22a58c5"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "e7c05acff0b94bea52a8a7dc156d8c1fe7d061275d9b0110bb1d556776a86494"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "7005025e11495ac447b29e5136f2382106c2a3ab4ae7c34aee36b2afd22a58c5"
+          }
+        }
+      ],
+      "oid": "c0a71cff6841d1140c58993590cf86d9017b8cfe",
+      "original_head_path": "evidence/authenticated-suite-count-20261106/README.md",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 2170,
+          "sha256": "09b4a4f0dc315a0cb044080a3c7e9a148c9cbd9c32561b7a9d3e5bdd5f504150"
+        },
+        "seconds": 2.019906240981072,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 4837,
+        "sha256": "f664f864813e462acedf3bf1fc61457993435aed564d4cb6d9233ad9c4a9e65f"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "c0d04119506164511d56da2de2d8cd357832e950d8d6efac3dc63b9aad775d9c"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "74749d3308f7640450414fcb74574ce5083c034f8db3138e6c9398339875874c"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "c0d04119506164511d56da2de2d8cd357832e950d8d6efac3dc63b9aad775d9c"
+          }
+        }
+      ],
+      "oid": "9ca4270621a7a20dcb1dc79db26735baed79ed61",
+      "original_head_path": "evidence/branch-consolidation-20261113/README.md",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 4837,
+          "sha256": "f664f864813e462acedf3bf1fc61457993435aed564d4cb6d9233ad9c4a9e65f"
+        },
+        "seconds": 3.926015996839851,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 11504,
+        "sha256": "1a6564d54744e7f253353f1d594df0d5d50016ae47d0029467bb37095773c3fc"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "13d4be8dc41f91969334658ec7593f7fa5740e1fce933ece857d898732590e3d"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "1cfd1c32bbb6508627e76ffb3db4dfd489043d4e783875bb882016f106226401"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "13d4be8dc41f91969334658ec7593f7fa5740e1fce933ece857d898732590e3d"
+          }
+        }
+      ],
+      "oid": "dd51cda58829cfbf572b11c99690b48adae969b7",
+      "original_head_path": "evidence/branch-consolidation-20261113/raw-records-manifest.json",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 11504,
+          "sha256": "1a6564d54744e7f253353f1d594df0d5d50016ae47d0029467bb37095773c3fc"
+        },
+        "seconds": 3.4939241311512887,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 303,
+        "sha256": "a58b2d5e343f82326080912b4d48f6c18a5ccda98520349cbad4d4fb2112dcb9"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "1ddba71ce0b4f208ac956f2a921897d3be647da78a1611d6da1ed306f65f4cac"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "f89e48aec694f2b9417e91c0682ed75c2e759e0fe53089d3050a953973a5914a"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "1ddba71ce0b4f208ac956f2a921897d3be647da78a1611d6da1ed306f65f4cac"
+          }
+        }
+      ],
+      "oid": "cef4eb0a5aae12eb68cadaf54722b2847f3bef3d",
+      "original_head_path": "evidence/branch-consolidation-followup-20261114/native-collector-history-v1/historical-commit.raw",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 303,
+          "sha256": "a58b2d5e343f82326080912b4d48f6c18a5ccda98520349cbad4d4fb2112dcb9"
+        },
+        "seconds": 9.241522794123739,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 882,
+        "sha256": "94ea5f4c6381214b2491532cc4f3b43c2aa2c33f6a51b4584a72be59598142df"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "5aba76ecb0cd61c0f325bf068393d64cb91a1d1b7304774a08ef45531aa51ac0"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "9b9d88e9256c5030286c5a0ff5a17ca5061877584b83b5eb05e0cca602ea381a"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "5aba76ecb0cd61c0f325bf068393d64cb91a1d1b7304774a08ef45531aa51ac0"
+          }
+        }
+      ],
+      "oid": "da58f5e34d3c7f4e0c40505922ff717e0c71870c",
+      "original_head_path": "evidence/branch-consolidation-followup-20261114/native-collector-history-v1/tree-0-016ebf3deeac88d6d7a782edf563f2291ebe17f5.raw",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 882,
+          "sha256": "94ea5f4c6381214b2491532cc4f3b43c2aa2c33f6a51b4584a72be59598142df"
+        },
+        "seconds": 2.4210037738084793,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 230,
+        "sha256": "c2b3dff4d655057d608c9ae03400c82cc39264107ea03da21bed66fff6de3198"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "db1235745d196e58dbc2ef2f59cd95ec69b2646fd240f13dd1fd34ee77b320d9"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "fc6c24b80d366cadbf5369b40444a48bed7ee56c2af6573192aec95944c8d0fd"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "db1235745d196e58dbc2ef2f59cd95ec69b2646fd240f13dd1fd34ee77b320d9"
+          }
+        }
+      ],
+      "oid": "caf466cfabbcfb763dceaa3b01fd19bbbeb219d4",
+      "original_head_path": "evidence/branch-consolidation-followup-20261114/native-collector-history-v1/tree-1-bed92c9c2d2c71398a516ecbfea3ca272f703cec.raw",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 230,
+          "sha256": "c2b3dff4d655057d608c9ae03400c82cc39264107ea03da21bed66fff6de3198"
+        },
+        "seconds": 2.5326214390806854,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 476,
+        "sha256": "8771fdd6552e852861ccc5ae6614dc16131bf03cb309bffdc2e5227eb92947f9"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "af258be1949553d4fa3dcd049af89e10c0b040e8bafcaf88452896b74067e7d0"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "9c2370f1fb5dbb4670d2b98ea33699b7a3167f02f69fbd589980043eaf50b71e"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "af258be1949553d4fa3dcd049af89e10c0b040e8bafcaf88452896b74067e7d0"
+          }
+        }
+      ],
+      "oid": "d27a702527516a8c4b7e23bdc2ebe1d216685b1f",
+      "original_head_path": "evidence/branch-consolidation-followup-20261114/native-collector-history-v1/tree-2-520f3d47f1625e7894a8ce981739304308b47b46.raw",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 476,
+          "sha256": "8771fdd6552e852861ccc5ae6614dc16131bf03cb309bffdc2e5227eb92947f9"
+        },
+        "seconds": 10.471718683838844,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 1503,
+        "sha256": "d1212dd044f4ad0efca0ab2dde11c07224c48cef34490f7a0a8c07f7b1b98e20"
+      },
+      "local_probes": [
+        {
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "timed_out": true
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "3aea8ef216b8bee7dbc0f8631258344981db962111550eb8b73a44f7e381b78e"
+          }
+        },
+        {
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "timed_out": true
+        }
+      ],
+      "oid": "10c4429a6b07066627a441eae7329c7f55fffe6b",
+      "original_head_path": "evidence/branch-migration-count-20261106/127684791178.txt.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 1503,
+          "sha256": "d1212dd044f4ad0efca0ab2dde11c07224c48cef34490f7a0a8c07f7b1b98e20"
+        },
+        "seconds": 16.52146845171228,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 1502,
+        "sha256": "dcd36fef8e2648052b83008080da4050577c42d998dca9148952a1225fea23c8"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "10c761bf7087d2ffbf7ec2d4d4f263c643a360cc97e34264d7f34580ab63860e"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "f10dfee50a0e9b5463bc0cfee1e30943504a8ff630d67d9fd3095b83a631e110"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "10c761bf7087d2ffbf7ec2d4d4f263c643a360cc97e34264d7f34580ab63860e"
+          }
+        }
+      ],
+      "oid": "515b1f83f2505aee30baf9d1199aa3dbf9325c7a",
+      "original_head_path": "evidence/branch-migration-count-20261106/127684791288.txt.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 1502,
+          "sha256": "dcd36fef8e2648052b83008080da4050577c42d998dca9148952a1225fea23c8"
+        },
+        "seconds": 3.4645067816600204,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 1502,
+        "sha256": "bfab0e6c3ae3dbc7d791fc0a409d5c610640c55822ccae83bea10ab187d97718"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "7c70bbf7659901884afa542052f61fd2358a041dc38cc14900232db0dc19e6b6"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "8d607196b7567c0e189de28ecd6ff49209e0830697647edaa24608f71e13ddf1"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "7c70bbf7659901884afa542052f61fd2358a041dc38cc14900232db0dc19e6b6"
+          }
+        }
+      ],
+      "oid": "7042596d81050c1318f4b1de733d46ac10218fc9",
+      "original_head_path": "evidence/branch-migration-count-20261106/127684791333.txt.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 1502,
+          "sha256": "bfab0e6c3ae3dbc7d791fc0a409d5c610640c55822ccae83bea10ab187d97718"
+        },
+        "seconds": 7.798724959604442,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 1503,
+        "sha256": "9e8ab6358bc7ec65783dc69e114b6fc8e3fe37d9df759b39c8557df6175822ef"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "3f88791f7740cfeaeb47f29962af98a7f836cb7a8f3cc92f39b146ec54f076e6"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "c1960f1b18408653be022e98b967c59ece92c623abbad644c76740a0048685f5"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "3f88791f7740cfeaeb47f29962af98a7f836cb7a8f3cc92f39b146ec54f076e6"
+          }
+        }
+      ],
+      "oid": "f12448901490993b7c62de724b798204d72abeb8",
+      "original_head_path": "evidence/branch-migration-count-20261106/127684791498.txt.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 1503,
+          "sha256": "9e8ab6358bc7ec65783dc69e114b6fc8e3fe37d9df759b39c8557df6175822ef"
+        },
+        "seconds": 2.021006195805967,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 2069,
+        "sha256": "313bc1394140c90c1b4b8c343afca3eca574bdec04dd47b8c354da3853633b5c"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "11323ed6dbdb8f6d81b19675f1833dd6a50924dcd54f1376c5d5c96b91f4562c"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "63bcf20cefcccffbeeb99b8d43b5893fa32a42e48c315f875f068e9b39e18fb4"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "11323ed6dbdb8f6d81b19675f1833dd6a50924dcd54f1376c5d5c96b91f4562c"
+          }
+        }
+      ],
+      "oid": "32a5475d8f8cebf7dd21e5e3f451dd0148812d93",
+      "original_head_path": "evidence/branch-migration-count-20261106/README.md",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 2069,
+          "sha256": "313bc1394140c90c1b4b8c343afca3eca574bdec04dd47b8c354da3853633b5c"
+        },
+        "seconds": 4.929037599824369,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 5119,
+        "sha256": "7fef80686c2ee515936f2379af75140034ea7dd41ec8be6cdddaba069fb60421"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "29d0b36f2d7c62affe8a5fc37ef2f9b9ca1a710f7c03a221961313a1ba2df4cd"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "dd38cb8dac22073bbf1e7c0b8c979b1a08426bfb956657b08755c7b5b325de01"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "29d0b36f2d7c62affe8a5fc37ef2f9b9ca1a710f7c03a221961313a1ba2df4cd"
+          }
+        }
+      ],
+      "oid": "49ab41a43f978c281d04263d66919d939a16adc8",
+      "original_head_path": "evidence/cell-ack-deadline-20261104/committed-cell-native.log.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 5119,
+          "sha256": "7fef80686c2ee515936f2379af75140034ea7dd41ec8be6cdddaba069fb60421"
+        },
+        "seconds": 1.822672235313803,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 91,
+        "sha256": "9bfa304abcc75d2f46ee7847744ecb8f6fbaac5d585f16502d984d505540a27e"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "bec7b23b21d277cc652adb98d0ac89ee1854d703a6964224a8be23552e7513ec"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "198c1bc04c68cba2c6b18dba57763c8d2ffd3e1506627b8b849838a62eaa53ad"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "bec7b23b21d277cc652adb98d0ac89ee1854d703a6964224a8be23552e7513ec"
+          }
+        }
+      ],
+      "oid": "0d3b8fc6f31c9c5cac5e6c7c65838a295a8cdd1f",
+      "original_head_path": "evidence/cell-ack-deadline-20261104/committed-clippy.log.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 91,
+          "sha256": "9bfa304abcc75d2f46ee7847744ecb8f6fbaac5d585f16502d984d505540a27e"
+        },
+        "seconds": 3.019433170091361,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 1612,
+        "sha256": "ef349a298ba8c3e23109e7b05213ae111e8deda66abd9fce2365db82818d4fea"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "e3f966217b6c72bb76028b33642535dfc139bac8d6a999e58332864f7abb6159"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "2bb75966cb7627b5416b7da6b34fa565fb51234ba43b59a2f85694da5ca41228"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "e3f966217b6c72bb76028b33642535dfc139bac8d6a999e58332864f7abb6159"
+          }
+        }
+      ],
+      "oid": "1af47db832a25bc4aeff04b0ffd1964a8d0ce528",
+      "original_head_path": "evidence/cell-ack-deadline-20261104/green-retention.log.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 1612,
+          "sha256": "ef349a298ba8c3e23109e7b05213ae111e8deda66abd9fce2365db82818d4fea"
+        },
+        "seconds": 2.672730623278767,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 1853,
+        "sha256": "e754444bd821d4955f01502a5a387d8acbd89d75e4b27de7d0fd2e37ee0dcafb"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "f49c518bd2ecd26dc98a1d26122f4ade1c08f4f6c7463ef7fb841fbc20116842"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "4047e8bb7846f1b855c147fc071038fa58fe5d16c4b940e6cf8a4caea5cf73c6"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "f49c518bd2ecd26dc98a1d26122f4ade1c08f4f6c7463ef7fb841fbc20116842"
+          }
+        }
+      ],
+      "oid": "032b406e19e6d205b9d71a2b375bbe98e4ef6b95",
+      "original_head_path": "evidence/cell-ack-deadline-20261104/red-native.log.gz",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 1853,
+          "sha256": "e754444bd821d4955f01502a5a387d8acbd89d75e4b27de7d0fd2e37ee0dcafb"
+        },
+        "seconds": 8.270181369967759,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 2420,
+        "sha256": "c1a8c921ef33f54ce350a1a0f9fe3d4675fa4b5a509b5770be68b8bb53603ef1"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "ed7c1d945e87885384fa9f9705dced76ce1b7831b496a3632f3c62309c05b02f"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "a1233afce9c0eb3bd5faf769f925b9325d86f73922fbbfa4a18e0a2e0c3b31ec"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "ed7c1d945e87885384fa9f9705dced76ce1b7831b496a3632f3c62309c05b02f"
+          }
+        }
+      ],
+      "oid": "06c1afcfd57fca595ca99517a30303ddef762df0",
+      "original_head_path": "evidence/cell-adoption-20261108/control-correction/finality-receipt.json",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 2420,
+          "sha256": "c1a8c921ef33f54ce350a1a0f9fe3d4675fa4b5a509b5770be68b8bb53603ef1"
+        },
+        "seconds": 1.7701784446835518,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 18055,
+        "sha256": "9eaae53ce32f39a28a1be91c9010b9201a13752843650e078fad675704dc7dc4"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "e4ed232f4c2eacfee98f93620761152eca2df5e4da5b86833b140dd53e84fb88"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "88663ae49498274141446220148111c581f43c6a2fb364f72074ec3d87475613"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "e4ed232f4c2eacfee98f93620761152eca2df5e4da5b86833b140dd53e84fb88"
+          }
+        }
+      ],
+      "oid": "76d68489a7ca62c72fb7ec26d179ac85cf4d03de",
+      "original_head_path": "evidence/cell-adoption-20261108/control-correction/finality-tests.txt",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 18055,
+          "sha256": "9eaae53ce32f39a28a1be91c9010b9201a13752843650e078fad675704dc7dc4"
+        },
+        "seconds": 2.9233722859062254,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 1133,
+        "sha256": "b1d96977cdb48cc15b2fd36bc6fc12dc3c1f8aef93dc931831338e86a43e2e16"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "cb5e8f2abb9cb2da21346c081b94fb71ff533ad11bc85ae2a732e9cedcc96527"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "8ae2560bcc4ae5b0c5abb9f3818b5c930f26d707a3b64b5e67baadbbfd9379a8"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "cb5e8f2abb9cb2da21346c081b94fb71ff533ad11bc85ae2a732e9cedcc96527"
+          }
+        }
+      ],
+      "oid": "3baf1d5a8f18b7b7deec19ca7e66dd8145424c11",
+      "original_head_path": "evidence/cell-adoption-20261108/control-correction/manifest.json",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 1133,
+          "sha256": "b1d96977cdb48cc15b2fd36bc6fc12dc3c1f8aef93dc931831338e86a43e2e16"
+        },
+        "seconds": 3.875715211033821,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 423,
+        "sha256": "459cfbf1e0a0b10d4bd0d66df6fa828477e612ba9469d3f2c6e813f85e1306fe"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "328b44d747b241baa42d876e036ba20c0fc07b85d14b9cc27ac1903bccc06039"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "938f39db5e9a94e5ea0e3f9f94bbeb502ce4b8682982232052c3f1771dad6599"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "328b44d747b241baa42d876e036ba20c0fc07b85d14b9cc27ac1903bccc06039"
+          }
+        }
+      ],
+      "oid": "dff576bda530527dd3b76d1f621195a2cbd042ed",
+      "original_head_path": "evidence/cell-adoption-20261108/control-correction/source-after.json",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 423,
+          "sha256": "459cfbf1e0a0b10d4bd0d66df6fa828477e612ba9469d3f2c6e813f85e1306fe"
+        },
+        "seconds": 1.8220391809009016,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 2252,
+        "sha256": "7048f0b73ecaa8b9f49a43afd9569a167eefa6e5cc3849ac480a18b7d5dc354c"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "03912c15cfd285d8b7d9c0a41673003d3b823632559902a8ba4762b735f00387"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "c68ad98d02202fc0247b1c71d743a283c6cb6692b6fb856cf89b03fece9e4b5c"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "03912c15cfd285d8b7d9c0a41673003d3b823632559902a8ba4762b735f00387"
+          }
+        }
+      ],
+      "oid": "71498fd5b9b88280796c87aced6b281140b5d12d",
+      "original_head_path": "evidence/cell-adoption-20261108/control-correction/summary.json",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 2252,
+          "sha256": "7048f0b73ecaa8b9f49a43afd9569a167eefa6e5cc3849ac480a18b7d5dc354c"
+        },
+        "seconds": 2.722213906701654,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 2420,
+        "sha256": "57e6e98edff1c4dd72d2d5405a8cacb5aa5de4103be60fc6ed6702880809654f"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "1d59996bd0bec3b3324ae9c12572228f9543199a4cbed35a8142bdb56b9ff7cf"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "436cd54f69e4abcd937130617e0f79be2f85d6d5b51e92aaa021780cec5c7f08"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "1d59996bd0bec3b3324ae9c12572228f9543199a4cbed35a8142bdb56b9ff7cf"
+          }
+        }
+      ],
+      "oid": "516171818010d06ce32e5f5677e25f8446719243",
+      "original_head_path": "evidence/cell-adoption-20261108/control-stage1/committed-finality-receipt.json",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 2420,
+          "sha256": "57e6e98edff1c4dd72d2d5405a8cacb5aa5de4103be60fc6ed6702880809654f"
+        },
+        "seconds": 2.75007955217734,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 17454,
+        "sha256": "f2620a58b14d2e2bfbda37934c75a56f24d916e7d785ac08bc66ec4e6095b62a"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "8fcbf340cb8b7fc3783f5389fb159e20b95596fd5b4f40a0995615d5718df111"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "fe001f9b24cbd79160c58d73ae95a102211d2ff640115cd7c21e04709c3df52f"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "8fcbf340cb8b7fc3783f5389fb159e20b95596fd5b4f40a0995615d5718df111"
+          }
+        }
+      ],
+      "oid": "76ff3cc2427d3613ddba026e59c2f211753b2307",
+      "original_head_path": "evidence/cell-adoption-20261108/control-stage1/committed-finality-tests.txt",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 17454,
+          "sha256": "f2620a58b14d2e2bfbda37934c75a56f24d916e7d785ac08bc66ec4e6095b62a"
+        },
+        "seconds": 1.5771104958839715,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 1626,
+        "sha256": "dbf54fcf3ed1fdd809592bbc46a0333c0249d7634bd9dd085bf6309199eed4b0"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "23862a231758aa1a348fb9f760f6fe385a50643659825c1abac5295a524f84cc"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "f0fe794d7661112cfb05acf4f3d93be362ed0d563fc1f2584fc6a21aa1f142ea"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "23862a231758aa1a348fb9f760f6fe385a50643659825c1abac5295a524f84cc"
+          }
+        }
+      ],
+      "oid": "469e81c93811e08fc31c8fae9e5c092b4d7df4cf",
+      "original_head_path": "evidence/cell-adoption-20261108/control-stage1/manifest.json",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 1626,
+          "sha256": "dbf54fcf3ed1fdd809592bbc46a0333c0249d7634bd9dd085bf6309199eed4b0"
+        },
+        "seconds": 2.8730341820046306,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 105,
+        "sha256": "5a6abd032bd2e9e4fd4254ed96bd3f838e47a9b1717807f43f6efbd9a0004ba9"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "d007693118774dbb81581c2be3b110d7b1eee9cbc0eff21d834c2f55ec757042"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "4af49e2f03a158af956e0a8626c87c1544246cd0a867378a6335a98cf42ae3f3"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "d007693118774dbb81581c2be3b110d7b1eee9cbc0eff21d834c2f55ec757042"
+          }
+        }
+      ],
+      "oid": "bad8e6b69034440db69e7c29e243f9e324d18e7f",
+      "original_head_path": "evidence/cell-adoption-20261108/control-stage1/original-learning.txt",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 105,
+          "sha256": "5a6abd032bd2e9e4fd4254ed96bd3f838e47a9b1717807f43f6efbd9a0004ba9"
+        },
+        "seconds": 2.0695069171488285,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "blob": {
+        "bytes": 1821,
+        "sha256": "2c1fdbded2c8e1c64883206488f1d28074d6bb04f068d215e630f2ecf7a40a47"
+      },
+      "local_probes": [
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/composed-v6-producer",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "f90ff15c92faae1670a9f4c9f66bed13d87587cfd4a06599b4c082fac1c64550"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/current-plan-v6-metadata-source-v1",
+          "stderr": {
+            "bytes": 79,
+            "sha256": "c20a4701d1bec4e79b92d4c0cf6f8a8d3f7fd6f1e0fbe3af546c742785c116a0"
+          }
+        },
+        {
+          "exit_code": 128,
+          "root": "/tmp/trnm-chain-hia-b95d52bd/source",
+          "stderr": {
+            "bytes": 152,
+            "sha256": "f90ff15c92faae1670a9f4c9f66bed13d87587cfd4a06599b4c082fac1c64550"
+          }
+        }
+      ],
+      "oid": "e32d58c70d30652788e023a7ad3b8df1a1037c04",
+      "original_head_path": "evidence/cell-adoption-20261108/control-stage1/original-parent-tests.txt",
+      "source": {
+        "kind": "original_github_git_blob",
+        "response": {
+          "bytes": 1821,
+          "sha256": "2c1fdbded2c8e1c64883206488f1d28074d6bb04f068d215e630f2ecf7a40a47"
+        },
+        "seconds": 5.7801112798042595,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "failed_index_repair": {
+    "head": "84b94f71e1efc0bfe65db8ebd42af0461e2eee73",
+    "normal_write_tree_exit": 128,
+    "paths": [
+      "config/hia-migration-additions-v2.json",
+      "hia/platform/worker_ingress_consumer_v7/README.md",
+      "hia/platform/worker_ingress_consumer_v7/build.rs",
+      "hia/platform/worker_ingress_consumer_v7/contract.py",
+      "hia/platform/worker_ingress_consumer_v7/native.py",
+      "hia/platform/worker_ingress_consumer_v7/package.py",
+      "hia/platform/worker_ingress_consumer_v7/qualify.py",
+      "hia/platform/worker_ingress_consumer_v7/transform.py",
+      "hia/platform/worker_ingress_consumer_v7/worker.py",
+      "hia/platform/worker_journal_ack_lookup_static_v2/README.md",
+      "hia/platform/worker_journal_ack_lookup_static_v2/__init__.py",
+      "hia/platform/worker_journal_ack_lookup_static_v2/build.py",
+      "hia/platform/worker_journal_ack_lookup_static_v2/peers.py",
+      "hia/platform/worker_journal_ack_lookup_static_v2/qualify.py",
+      "hia/platform/worker_journal_ack_lookup_v2/README.md",
+      "hia/platform/worker_journal_ack_lookup_v2/__init__.py",
+      "hia/platform/worker_journal_ack_lookup_v2/adapter_linux_x64.S",
+      "hia/platform/worker_journal_ack_lookup_v2/authoring/__init__.py",
+      "hia/platform/worker_journal_ack_lookup_v2/authoring/derive_caller.py",
+      "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_emitter.py",
+      "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_typed.py",
+      "hia/platform/worker_journal_ack_lookup_v2/build.py",
+      "hia/platform/worker_journal_ack_lookup_v2/compose_adapter.py",
+      "hia/platform/worker_journal_ack_lookup_v2/compose_typed.py",
+      "hia/platform/worker_journal_ack_lookup_v2/contract.py",
+      "hia/platform/worker_journal_ack_lookup_v2/emitter.hepta",
+      "hia/platform/worker_journal_ack_lookup_v2/frozen_v1.json",
+      "hia/platform/worker_journal_ack_lookup_v2/inspection.py",
+      "hia/platform/worker_journal_ack_lookup_v2/observe.py",
+      "hia/platform/worker_journal_ack_lookup_v2/original.py",
+      "hia/platform/worker_journal_ack_lookup_v2/original_caller.c",
+      "hia/platform/worker_journal_ack_lookup_v2/owned.map",
+      "hia/platform/worker_journal_ack_lookup_v2/owner_sections.ld",
+      "hia/platform/worker_journal_ack_lookup_v2/ownership_consumer.c",
+      "hia/platform/worker_journal_ack_lookup_v2/qualify.py",
+      "hia/platform/worker_journal_ack_lookup_v2/rust_boundary.rs",
+      "hia/platform/worker_journal_ack_lookup_v2/typed_adapter_linux_x64.S",
+      "hia/platform/worker_journal_ack_lookup_v2/typed_emitter.hepta",
+      "hia/platform/worker_journal_ack_lookup_v2/worker_adapter.rs",
+      "hia/platform/worker_journal_ack_lookup_v2/worker_journal_ack_lookup_v2.h",
+      "hia/qualification/worker-private-ingress-v6/publication-receipt.json",
+      "hia/qualification/worker-private-ingress-v6/runtime-result.json.xz",
+      "hia/qualification/worker-private-ingress-v6/runtime-scope.json",
+      "hia/qualification/worker-private-ingress-v7/ack-lookup-final-native-build.json.xz",
+      "hia/qualification/worker-private-ingress-v7/ack-lookup-final-static-composition.json.xz",
+      "hia/qualification/worker-private-ingress-v7/ack-lookup-final-static-owner.json.xz",
+      "hia/qualification/worker-private-ingress-v7/ack-lookup-observed-native-build.json.xz",
+      "hia/qualification/worker-private-ingress-v7/ack-lookup-original-build.json.xz",
+      "hia/qualification/worker-private-ingress-v7/ack-lookup-rust-peer-review-scope.json",
+      "hia/qualification/worker-private-ingress-v7/complete-ack-lookup-original-comparison.json.xz",
+      "hia/qualification/worker-private-ingress-v7/component-and-peer-review-scope.json",
+      "hia/qualification/worker-private-ingress-v7/failed-format-setup.json",
+      "hia/qualification/worker-private-ingress-v7/failed-format-setup.txt",
+      "hia/qualification/worker-private-ingress-v7/failed-inventory-serialization.json",
+      "hia/qualification/worker-private-ingress-v7/failed-normal-index-write.json",
+      "hia/qualification/worker-private-ingress-v7/generated-rust-format-scope.json",
+      "hia/qualification/worker-private-ingress-v7/initial-ack-lookup-rust-draft.json",
+      "hia/qualification/worker-private-ingress-v7/migration-extension-proof.json",
+      "hia/qualification/worker-private-ingress-v7/native-component-capsule.json",
+      "hia/qualification/worker-private-ingress-v7/native-source-roster.json",
+      "hia/qualification/worker-private-ingress-v7/source-controls-scope.json",
+      "hia/tests/test_worker_ingress_consumer_v7.py",
+      "hia/tests/test_worker_journal_ack_lookup_static_v2.py",
+      "hia/tests/test_worker_journal_ack_lookup_v2.py"
+    ],
+    "restored_skip_flags": 41039,
+    "source_bytes_unchanged": true,
+    "status": "FAIL"
+  },
+  "historical_failures_relabelled": false,
+  "missing_object_checks_bypassed": false,
+  "original_project_tree_entries_preserved": true,
+  "schema": "trnm.worker-v7-index-cache-tree-recovery.v1",
+  "worker_runtime_accepted_by_index_repair": false
+}

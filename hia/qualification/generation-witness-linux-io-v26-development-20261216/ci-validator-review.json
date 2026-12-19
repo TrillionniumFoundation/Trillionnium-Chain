@@ -1,0 +1,28 @@
+{
+  "actual_formal_job_id": "1a27dafde11-10ced-20088",
+  "actual_formal_returncode": 0,
+  "actual_fresh_ci_entrypoint": "scripts/ci/run_generation_witness_linux_io_v26.py",
+  "all_archive_members_regular_and_relative": true,
+  "archive_members_verified_against_retained_identities": 139,
+  "readback_is_additional_native_execution": false,
+  "retained_evidence_readback_returncode": 0,
+  "review_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "review_stdout": {
+    "bytes": 481,
+    "sha256": "9f7a89014b82d066eed185f787be187084fca2ba46788f53ed458bb8752ee12c"
+  },
+  "schema": "trnm.witness-linux-io-ci-validator-review.v26",
+  "scope_limitations": [
+    "physical ordinary I/O only",
+    "owned authenticated request adapter not integrated",
+    "full original error and signal domain not qualified",
+    "full service deadline not closed",
+    "partial historical Git evidence object store",
+    "prior local EPERM raw logs awaiting original host recovery"
+  ],
+  "source_interval_match": true,
+  "status": "PASS"
+}

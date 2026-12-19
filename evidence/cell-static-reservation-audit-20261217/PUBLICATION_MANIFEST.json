@@ -1,0 +1,219 @@
+{
+  "schema": "cell-static-research-publication-manifest-v1",
+  "scope": "research_only",
+  "manifest_path": "evidence/cell-static-reservation-audit-20261217/PUBLICATION_MANIFEST.json",
+  "manifest_self_hash_excluded": true,
+  "listed_file_count": 19,
+  "publish_file_count_including_manifest": 20,
+  "publish_roots": [
+    "docs/development/specs/pon/CELL_STATIC_RESERVATION_V1.md",
+    "formal/cell-static-reservation-v1/",
+    "evidence/cell-static-reservation-audit-20261217/"
+  ],
+  "files": [
+    {
+      "path": "docs/development/specs/pon/CELL_STATIC_RESERVATION_V1.md",
+      "bytes": 15510,
+      "sha256": "123433f270ef9450718431c89e0b353270e105ddbadd82106e9a32353dee7340",
+      "kind": "original_report_with_appended_publication_instructions",
+      "original_report_sha256": "694004d423386717467028d3f58a27ceb73ddd789f10203edaf6b059601ef9c8",
+      "original_report_prefix_unchanged": true
+    },
+    {
+      "path": "formal/cell-static-reservation-v1/README.md",
+      "bytes": 3814,
+      "sha256": "ecd37db6ae2d1c98350c60938c899af97eabaf87a66706db7b62dc80228c6002",
+      "kind": "new_publication_wrapper_or_readme"
+    },
+    {
+      "path": "formal/cell-static-reservation-v1/preregistration.json",
+      "bytes": 2303,
+      "sha256": "d13261e11cd3f7551ed1dc51e0e29e38d782dd04e50430f1627977a8b8463506",
+      "kind": "original_experiment_bytes",
+      "original_name": "preregistration.json",
+      "original_sha256": "d13261e11cd3f7551ed1dc51e0e29e38d782dd04e50430f1627977a8b8463506",
+      "byte_identical": true
+    },
+    {
+      "path": "formal/cell-static-reservation-v1/run_portable_campaign.py",
+      "bytes": 5901,
+      "sha256": "1404ea66814698c10bf177e99fa2923c52aebc15367b47d8dddabe256497a444",
+      "kind": "new_publication_wrapper_or_readme"
+    },
+    {
+      "path": "formal/cell-static-reservation-v1/run_static_campaign.py",
+      "bytes": 10766,
+      "sha256": "ed9c1c367bbd6b76fe58a6ed6c3f1e4400b7888c420e68998db100ee21c391b7",
+      "kind": "original_experiment_bytes",
+      "original_name": "run_static_campaign.py",
+      "original_sha256": "ed9c1c367bbd6b76fe58a6ed6c3f1e4400b7888c420e68998db100ee21c391b7",
+      "byte_identical": true
+    },
+    {
+      "path": "formal/cell-static-reservation-v1/static_capacity_reference.py",
+      "bytes": 9121,
+      "sha256": "3e42ea6051f9fb41d7c30d2cadf5420d85e84620e452c5cbb3390c9021145608",
+      "kind": "original_experiment_bytes",
+      "original_name": "static_capacity_reference.py",
+      "original_sha256": "3e42ea6051f9fb41d7c30d2cadf5420d85e84620e452c5cbb3390c9021145608",
+      "byte_identical": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/README.md",
+      "bytes": 3096,
+      "sha256": "75363c4c51c54d2c36db57da3fb292f1352b87dbe62f06912d6f303bef89c82f",
+      "kind": "new_publication_wrapper_or_readme"
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/artifact_readback.json",
+      "bytes": 260,
+      "sha256": "7f2624a3d17fbc91a22bb9c4ad911e4ecb3b6c68b96157181916ed0f0239c84b",
+      "kind": "original_experiment_bytes",
+      "original_name": "artifact_readback.json",
+      "original_sha256": "7f2624a3d17fbc91a22bb9c4ad911e4ecb3b6c68b96157181916ed0f0239c84b",
+      "byte_identical": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/example_readback.json",
+      "bytes": 9255,
+      "sha256": "819312d2b8fb44435175b9eb0429181ba045ac7537301baed685bd9cfcfde834",
+      "kind": "original_experiment_bytes",
+      "original_name": "example_readback.json",
+      "original_sha256": "819312d2b8fb44435175b9eb0429181ba045ac7537301baed685bd9cfcfde834",
+      "byte_identical": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/independent_math_review.json",
+      "bytes": 1214,
+      "sha256": "c22cb233739306f970b43b40a0e1e44a46654c7503a61836fb866e7b2a7685c3",
+      "kind": "original_experiment_bytes",
+      "original_name": "independent_math_review.json",
+      "original_sha256": "c22cb233739306f970b43b40a0e1e44a46654c7503a61836fb866e7b2a7685c3",
+      "byte_identical": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/original-artifact-index.json",
+      "bytes": 1517,
+      "sha256": "b1ed9b3ddd2ac8fa3c951252511ab784514f36fa129f12dae76d5a3995f5ade5",
+      "kind": "original_experiment_bytes",
+      "original_name": "artifact_index.json",
+      "original_sha256": "b1ed9b3ddd2ac8fa3c951252511ab784514f36fa129f12dae76d5a3995f5ade5",
+      "byte_identical": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/original_static_reservation_theorem_ZH.md",
+      "bytes": 14103,
+      "sha256": "694004d423386717467028d3f58a27ceb73ddd789f10203edaf6b059601ef9c8",
+      "kind": "original_experiment_bytes",
+      "original_name": "static_reservation_theorem_ZH.md",
+      "original_sha256": "694004d423386717467028d3f58a27ceb73ddd789f10203edaf6b059601ef9c8",
+      "byte_identical": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/portable-wrapper-checkout-validation.json",
+      "bytes": 5597,
+      "sha256": "30cfd25b4dfe608326acdae67adec4a166b5a893227d5dad35d12cc8e603130d",
+      "kind": "new_portable_wrapper_validation",
+      "validation_name": "validation.json",
+      "byte_identical_to_validation": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/portable-wrapper-rerun-result.json",
+      "bytes": 4279,
+      "sha256": "9833134b843ecf4a9fba08d34200d50dc8d717c65db4d3198fbe66123370fd7c",
+      "kind": "new_portable_wrapper_validation",
+      "validation_name": "run/static_campaign_result.json",
+      "byte_identical_to_validation": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/portable-wrapper-validation-receipt.json",
+      "bytes": 2665,
+      "sha256": "bac464c46f9362f48a684954476ff6b3cc9c735929a13683da2ccfd3979ffbcd",
+      "kind": "new_portable_wrapper_validation",
+      "validation_name": "run/portable_wrapper_receipt.json",
+      "byte_identical_to_validation": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/portable-wrapper-validation-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "new_portable_wrapper_validation",
+      "validation_name": "wrapper_stderr.txt",
+      "byte_identical_to_validation": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/portable-wrapper-validation-stdout.txt",
+      "bytes": 5318,
+      "sha256": "df82d804ba133f4f40b2ecb88f4a15fd75dd42a8e6642689bfedf96e4f7ff7bf",
+      "kind": "new_portable_wrapper_validation",
+      "validation_name": "wrapper_stdout.txt",
+      "byte_identical_to_validation": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/static_campaign_result.json",
+      "bytes": 3943,
+      "sha256": "a1ed479bc72df0247560da6ea2ab2e41eeebbf299386a5f7a2f7731ba85912e5",
+      "kind": "original_experiment_bytes",
+      "original_name": "static_campaign_result.json",
+      "original_sha256": "a1ed479bc72df0247560da6ea2ab2e41eeebbf299386a5f7a2f7731ba85912e5",
+      "byte_identical": true
+    },
+    {
+      "path": "evidence/cell-static-reservation-audit-20261217/static_comparisons.jsonl.gz",
+      "bytes": 231108,
+      "sha256": "de43fd9d70fbb05d1ae0f2c9852001ac5c72ef76a29bb8be3fc92a4666dd94cf",
+      "kind": "original_experiment_bytes",
+      "original_name": "static_comparisons.jsonl.gz",
+      "original_sha256": "de43fd9d70fbb05d1ae0f2c9852001ac5c72ef76a29bb8be3fc92a4666dd94cf",
+      "byte_identical": true
+    }
+  ],
+  "original_execution_identity": {
+    "original_result_sha256": "a1ed479bc72df0247560da6ea2ab2e41eeebbf299386a5f7a2f7731ba85912e5",
+    "source_sha256": {
+      "static_capacity_reference.py": "3e42ea6051f9fb41d7c30d2cadf5420d85e84620e452c5cbb3390c9021145608",
+      "run_static_campaign.py": "ed9c1c367bbd6b76fe58a6ed6c3f1e4400b7888c420e68998db100ee21c391b7",
+      "preregistration.json": "d13261e11cd3f7551ed1dc51e0e29e38d782dd04e50430f1627977a8b8463506"
+    },
+    "sequential_records_sha256": "247919365ad123bff3e97abf6afdfba47970bb7a1775eb2825eeadb633ee417a",
+    "compressed_records_sha256": "de43fd9d70fbb05d1ae0f2c9852001ac5c72ef76a29bb8be3fc92a4666dd94cf",
+    "counts": {
+      "instances": 68864,
+      "candidate_plan_evaluations": 1469664,
+      "valid_plan_evaluations": 436764,
+      "static_feasible_instances": 8054,
+      "offline_conditioned_feasible_instances": 8409,
+      "quantifier_gap_instances": 355,
+      "exact_f_equals_zero_checks": 18496
+    }
+  },
+  "portability_validation": {
+    "status": "PASS",
+    "exit_code": 0,
+    "wrapper_sha256": "1404ea66814698c10bf177e99fa2923c52aebc15367b47d8dddabe256497a444",
+    "wrapper_wall_seconds": 9.52266956299718,
+    "original_comparison_bytes_reproduced": true,
+    "checkout_files_before_after_identical": 18,
+    "prior_published_artifact_sha256": {
+      "formal/cell-deadline-capacity-v1/cell_deadline_flow_v1.py": "e541a76f82ff7cca83f7f38a9a236823417f5ca23f986ed3dd4baee1ff9e790f",
+      "docs/development/specs/pon/CELL_DEADLINE_CAPACITY_V1.md": "fd7ce1dc8b52d4e7d7366ef43bd1a3e9921e5b74e7cdea1d926d229d3b61c99e",
+      "evidence/cell-deadline-capacity-audit-20261217/local-reference-result.json": "80b3545ec9ff938d55c97c8cff08c3cac183ac74a575b2997969e3f7d7337b01",
+      "evidence/cell-deadline-capacity-audit-20261217/independent-math-result.json": "dd81a35be759450e92f0da749d9417fb7d103b4f2e55c87dccf2c20fabb8721f"
+    },
+    "original_execution_source_rewritten": false
+  },
+  "no_changes_to": [
+    "existing maximum-flow study or evidence",
+    "unique development plan",
+    "workflows",
+    "production implementation",
+    "Cargo manifests or lockfiles",
+    "production qualification or activation"
+  ],
+  "actions_not_performed": [
+    "GitHub calls",
+    "git commit",
+    "git push"
+  ],
+  "review_only_root_file": "PUBLICATION_NOTES.md"
+}

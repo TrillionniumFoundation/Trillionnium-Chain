@@ -1,0 +1,103 @@
+test_actual_rope_and_rms_config_changes_are_refused (__main__.ActualBaseMaterialTests.test_actual_rope_and_rms_config_changes_are_refused) ... ERROR
+test_make_contract_uses_loaded_configuration_even_after_source_directory_removal (__main__.ActualBaseMaterialTests.test_make_contract_uses_loaded_configuration_even_after_source_directory_removal) ... ERROR
+test_real_bytes_loading_matches_original_path_loader_and_forward (__main__.ActualBaseMaterialTests.test_real_bytes_loading_matches_original_path_loader_and_forward) ... ERROR
+test_replaced_all_disk_members_cannot_change_captured_model_or_tokenizer (__main__.ActualBaseMaterialTests.test_replaced_all_disk_members_cannot_change_captured_model_or_tokenizer) ... ERROR
+test_unchanged_vocab_size_and_template_do_not_hide_loaded_tokenizer_change (__main__.ActualBaseMaterialTests.test_unchanged_vocab_size_and_template_do_not_hide_loaded_tokenizer_change) ... ERROR
+test_undeclared_adapter_template_index_and_pickle_files_are_never_discovered (__main__.ActualBaseMaterialTests.test_undeclared_adapter_template_index_and_pickle_files_are_never_discovered) ... ERROR
+test_wrong_bf16_inventory_and_nonfinite_refuse_before_model_constructor (__main__.ActualBaseMaterialTests.test_wrong_bf16_inventory_and_nonfinite_refuse_before_model_constructor) ... ERROR
+
+======================================================================
+ERROR: test_actual_rope_and_rms_config_changes_are_refused (__main__.ActualBaseMaterialTests.test_actual_rope_and_rms_config_changes_are_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/test_llm_base_material_torch.py", line 89, in setUp
+    self.shapes = runtime.contract_module().architecture_shapes(runtime.architecture(self.config))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 561, in architecture
+    require(type(config) is dict and all(name in config for name in
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 164, in require
+    raise ValueError(code)
+ValueError: RUNTIME_CONFIG_PROFILE
+
+======================================================================
+ERROR: test_make_contract_uses_loaded_configuration_even_after_source_directory_removal (__main__.ActualBaseMaterialTests.test_make_contract_uses_loaded_configuration_even_after_source_directory_removal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/test_llm_base_material_torch.py", line 89, in setUp
+    self.shapes = runtime.contract_module().architecture_shapes(runtime.architecture(self.config))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 561, in architecture
+    require(type(config) is dict and all(name in config for name in
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 164, in require
+    raise ValueError(code)
+ValueError: RUNTIME_CONFIG_PROFILE
+
+======================================================================
+ERROR: test_real_bytes_loading_matches_original_path_loader_and_forward (__main__.ActualBaseMaterialTests.test_real_bytes_loading_matches_original_path_loader_and_forward)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/test_llm_base_material_torch.py", line 89, in setUp
+    self.shapes = runtime.contract_module().architecture_shapes(runtime.architecture(self.config))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 561, in architecture
+    require(type(config) is dict and all(name in config for name in
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 164, in require
+    raise ValueError(code)
+ValueError: RUNTIME_CONFIG_PROFILE
+
+======================================================================
+ERROR: test_replaced_all_disk_members_cannot_change_captured_model_or_tokenizer (__main__.ActualBaseMaterialTests.test_replaced_all_disk_members_cannot_change_captured_model_or_tokenizer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/test_llm_base_material_torch.py", line 89, in setUp
+    self.shapes = runtime.contract_module().architecture_shapes(runtime.architecture(self.config))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 561, in architecture
+    require(type(config) is dict and all(name in config for name in
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 164, in require
+    raise ValueError(code)
+ValueError: RUNTIME_CONFIG_PROFILE
+
+======================================================================
+ERROR: test_unchanged_vocab_size_and_template_do_not_hide_loaded_tokenizer_change (__main__.ActualBaseMaterialTests.test_unchanged_vocab_size_and_template_do_not_hide_loaded_tokenizer_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/test_llm_base_material_torch.py", line 89, in setUp
+    self.shapes = runtime.contract_module().architecture_shapes(runtime.architecture(self.config))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 561, in architecture
+    require(type(config) is dict and all(name in config for name in
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 164, in require
+    raise ValueError(code)
+ValueError: RUNTIME_CONFIG_PROFILE
+
+======================================================================
+ERROR: test_undeclared_adapter_template_index_and_pickle_files_are_never_discovered (__main__.ActualBaseMaterialTests.test_undeclared_adapter_template_index_and_pickle_files_are_never_discovered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/test_llm_base_material_torch.py", line 89, in setUp
+    self.shapes = runtime.contract_module().architecture_shapes(runtime.architecture(self.config))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 561, in architecture
+    require(type(config) is dict and all(name in config for name in
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 164, in require
+    raise ValueError(code)
+ValueError: RUNTIME_CONFIG_PROFILE
+
+======================================================================
+ERROR: test_wrong_bf16_inventory_and_nonfinite_refuse_before_model_constructor (__main__.ActualBaseMaterialTests.test_wrong_bf16_inventory_and_nonfinite_refuse_before_model_constructor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/test_llm_base_material_torch.py", line 89, in setUp
+    self.shapes = runtime.contract_module().architecture_shapes(runtime.architecture(self.config))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 561, in architecture
+    require(type(config) is dict and all(name in config for name in
+  File "/audit/trnm-system-audit/transformers5-successor-r2/original-test-source-r2/scripts/llm_runtime_pilot.py", line 164, in require
+    raise ValueError(code)
+ValueError: RUNTIME_CONFIG_PROFILE
+
+----------------------------------------------------------------------
+Ran 7 tests in 13.139s
+
+FAILED (errors=7)

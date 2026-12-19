@@ -1,0 +1,12 @@
+{
+  "platform/generation_sqlite_readback_native_current_v14/callback.hepta": [
+    {
+      "functions": [
+        "cp_read",
+        "cp_put",
+        "cp_copy"
+      ],
+      "source": "src/control_plane/core.hepta"
+    }
+  ]
+}
