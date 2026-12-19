@@ -54,10 +54,7 @@ impl NativeGenerationStoreV2 {
         id: Hash,
     ) -> Result<DispatchDecisionV2> {
         // Keep the original update's ordering before borrowing its connection.
-        let context = self
-            .recovery_expected_v3
-            .map(|_| self.recovery_context_v3())
-            .transpose()?;
+        let recovery = self.prepare_recovery_checkpoint_v3()?;
         let configuration = wire::<100>(&self.configuration)?;
         let fence = self.recovery_expected_v3.map(|point| boundary::Fence {
             sequence: point.sequence,
@@ -77,14 +74,11 @@ impl NativeGenerationStoreV2 {
                 fence,
             },
         );
-        if let (Some(context), Some(committed)) = (context, execution.committed) {
+        if let (Some(recovery), Some(committed)) = (recovery, execution.committed) {
             // The real first COMMIT remains observed if subsequent readback
             // fails. A current physical head cannot substitute this observation.
-            self.recovery_committed_v3 = Some(recovery_checkpoint_v3::checkpoint_from_parts_v3(
-                context,
-                committed.event_count,
-                committed.event_root,
-            )?);
+            self.recovery_committed_v3 =
+                Some(recovery.complete(committed.event_count, committed.event_root)?);
         }
         match execution.result {
             Ok(result) => Ok(match result.decision {

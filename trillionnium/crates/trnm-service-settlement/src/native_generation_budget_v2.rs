@@ -34,6 +34,8 @@ mod native_payment_v41;
 mod native_prepare_v32;
 #[cfg(feature = "hia-generation-checked-bulk-fold-native")]
 mod native_readback_v44;
+#[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+mod native_recovery_digests_v47;
 #[cfg(feature = "hia-generation-payment-native")]
 mod native_reobserve_v43;
 #[cfg(feature = "hia-generation-settlement-native")]
@@ -43,6 +45,17 @@ mod native_verify_v39;
 mod recovery_checkpoint_v3;
 pub use recovery_checkpoint_v3::GenerationRecoveryCheckpointV3;
 const APP: i64 = 0x504e_4732;
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-local-mutation-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-payment-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 const MAX_EVENT: usize = 16_384;
 const META: &str = "CREATE TABLE native_generation_meta_v2(singleton INTEGER PRIMARY KEY CHECK(singleton=1),configuration BLOB NOT NULL,journal BLOB NOT NULL CHECK(length(journal)=32),sequence INTEGER NOT NULL,root BLOB NOT NULL CHECK(length(root)=32)) STRICT";
 const EVENTS: &str = "CREATE TABLE native_generation_events_v2(sequence INTEGER PRIMARY KEY,payload BLOB NOT NULL CHECK(length(payload) BETWEEN 1 AND 16384),root BLOB NOT NULL CHECK(length(root)=32)) STRICT";
@@ -567,6 +580,15 @@ fn check_payment(r: &Record, p: &NativePaymentObservationV1) -> Result<()> {
     )
 }
 
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 fn parse_hash(v: &serde_json::Value, name: &str) -> Result<Hash> {
     let text = v
         .get(name)
@@ -586,6 +608,15 @@ fn parse_hash(v: &serde_json::Value, name: &str) -> Result<Hash> {
     }
     Ok(bytes)
 }
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 fn observe_task(
     owner: &mut impl NativeGenerationOwnerV2,
     s: &GenerationStatementV2,
@@ -647,10 +678,32 @@ pub enum DispatchDecisionV2 {
     Pending,
     Done,
 }
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-local-mutation-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-payment-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 enum Update<T> {
     Replay(T),
     Append(Box<Event>, T),
 }
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-local-mutation-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-payment-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 impl<T> Update<T> {
     fn append(event: Event, value: T) -> Self {
         Self::Append(Box::new(event), value)
@@ -838,13 +891,26 @@ impl NativeGenerationStoreV2 {
     fn snapshot_with_head(&self) -> Result<(State, u64, Hash)> {
         let tx = self.connection.unchecked_transaction()?;
         let (s, sequence, root) = load(&tx, &self.configuration, self.journal_identity, None)?;
-        self.check_recovery_expected_v3(sequence, root)?;
+        self.check_recovery_expected_original_v3(sequence, root)?;
         tx.commit()?;
         Ok((s, sequence, root))
     }
+    #[cfg(any(
+        test,
+        not(all(
+            feature = "hia-generation-prepare-native",
+            feature = "hia-generation-local-mutation-native",
+            feature = "hia-generation-verify-native",
+            feature = "hia-generation-dispatch-native",
+            feature = "hia-generation-payment-native",
+            feature = "hia-generation-settlement-native"
+        ))
+    ))]
     fn update<T>(&mut self, make: impl FnOnce(&State) -> Result<Update<T>>) -> Result<T> {
         let expected = self.recovery_expected_v3;
-        let context = expected.map(|_| self.recovery_context_v3()).transpose()?;
+        let context = expected
+            .map(|_| self.recovery_context_original_v3())
+            .transpose()?;
         let tx = self
             .connection
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -853,7 +919,9 @@ impl NativeGenerationStoreV2 {
         if let (Some(expected), Some(context)) = (expected, context) {
             require(
                 expected
-                    == recovery_checkpoint_v3::checkpoint_from_parts_v3(context, sequence, root)?,
+                    == recovery_checkpoint_v3::checkpoint_from_parts_original_v3(
+                        context, sequence, root,
+                    )?,
                 "GENERATION_RECOVERY_TRANSACTION_HEAD",
             )?;
         }
@@ -893,9 +961,9 @@ impl NativeGenerationStoreV2 {
         )?;
         tx.commit()?;
         if let Some(context) = context {
-            self.recovery_committed_v3 = Some(recovery_checkpoint_v3::checkpoint_from_parts_v3(
-                context, sequence, root,
-            )?);
+            self.recovery_committed_v3 = Some(
+                recovery_checkpoint_v3::checkpoint_from_parts_original_v3(context, sequence, root)?,
+            );
         }
         // Failure after commit is uncertainty. Retrying finds Pending, never New.
         let read = self.connection.unchecked_transaction()?;

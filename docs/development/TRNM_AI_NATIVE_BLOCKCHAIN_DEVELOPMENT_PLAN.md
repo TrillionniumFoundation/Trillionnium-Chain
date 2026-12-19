@@ -1,3 +1,40 @@
+## 2026-12-18 — Native recovery digests and prepared completion V47
+
+The current checked-bulk-fold consumer now links the existing HIA recovery
+context and checkpoint programs through two distinct G47 entries. Their V3
+signed domains, serialized values and overflow semantics remain unchanged.
+The original Rust algorithm bodies remain independently callable for default
+behavior and native comparisons. See the [V47 implementation and exact Cargo
+image readback](../../hia/platform/generation_recovery_digests_v47/README.md).
+The [additive V47 current consumer route](../../scripts/ci/README-hia-current-execution-v47.md)
+keeps the original four feature axes and Cargo authorities, requires both G47
+entries in the actual library images, and executes the complete boundary suite
+alongside M12 and Node. The V45 historical route retains its original bytes.
+
+All six mutating adapters acquire the recovery context, private digest workspace
+and error payload before owner callbacks or durable mutation. After observing
+this invocation's actual COMMIT, digest completion reuses those resources and
+records its own committed head before handling the original operation result.
+It does not reread a newer physical head, allocate a second work arena or replace
+an error with a successful fallback. The default and separately selected
+prepare/local profiles retain their original algorithms.
+
+The added provider regression exercises retained scratch after a subsequent
+constructor refusal. The five M12 digest regressions cover independent original
+Rust comparison, complete input-bit and sequence boundaries, preservation of
+SQLite/fences, preallocation refusal across every selected mutation, and a
+prepared context that survives later preparation refusal. The refusal fixtures
+are explicit test-only injected failures, not observations of system-wide OOM.
+The final consumer reader reproduces both source/Core objects and deterministic
+archives and checks both complete text sections and relocations in the actual
+Rust executable. Source, producer, executable and execution observations remain
+separate records; a build or readback alone does not qualify a full library.
+
+Preserve the original full-suite results, ignored tests, Cargo profiles and all
+failed observations. Complete current feature combinations, Node execution,
+cross-target support, whole-chain Rust retirement and production activation
+remain their own acceptance gates. No original package is retired by this change.
+
 ## 2026-12-18 — Fresh current-v3 proof and independent verification
 
 The [new original proof evidence](../../evidence/pon-w1-risc0-current-v3-20261218/fresh-proof-c1/README.md)

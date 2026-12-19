@@ -33,6 +33,13 @@ pub use native::payment_v41::{execute_payment, PaymentOwner, PaymentRequest};
 pub use native::readback_v44::{execute_readback, ReadbackExecution, ReadbackRequest};
 
 #[cfg(feature = "checked-bulk-fold")]
+pub use native::recovery_digests_v47::{
+    execute_recovery_checkpoint_parts, execute_recovery_checkpoint_parts_with_scratch,
+    execute_recovery_context, execute_recovery_context_with_scratch, RecoveryDigestFailure,
+    RecoveryDigestScratch,
+};
+
+#[cfg(feature = "checked-bulk-fold")]
 pub use native::checkpoint_v45::{
     execute_checkpoint, CheckpointExecution, CheckpointRequest, CheckpointValue,
 };

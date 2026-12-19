@@ -15,6 +15,8 @@ mod build_local_v33;
 mod build_payment_v41;
 #[cfg(feature = "checked-bulk-fold")]
 mod build_readback_v44;
+#[cfg(feature = "checked-bulk-fold")]
+mod build_recovery_digests_v47;
 #[cfg(feature = "payment")]
 mod build_reobserve_v43;
 #[cfg(feature = "settlement")]
@@ -82,6 +84,8 @@ fn main() {
     build_readback_v44::build(root, &output);
     #[cfg(feature = "checked-bulk-fold")]
     build_checkpoint_v45::build(root, &output);
+    #[cfg(feature = "checked-bulk-fold")]
+    build_recovery_digests_v47::build(root, &output);
     #[cfg(feature = "payment")]
     build_reobserve_v43::build(root, &output);
     #[cfg(feature = "settlement")]

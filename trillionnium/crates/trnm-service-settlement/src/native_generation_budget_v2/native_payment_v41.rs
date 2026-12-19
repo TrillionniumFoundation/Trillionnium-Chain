@@ -51,10 +51,7 @@ impl NativeGenerationStoreV2 {
         owner: &mut impl NativeFundingOwnerV1,
         id: Hash,
     ) -> Result<()> {
-        let context = self
-            .recovery_expected_v3
-            .map(|_| self.recovery_context_v3())
-            .transpose()?;
+        let recovery = self.prepare_recovery_checkpoint_v3()?;
         let configuration = wire::<100>(&self.configuration)?;
         let fence = self.recovery_expected_v3.map(|point| boundary::Fence {
             sequence: point.sequence,
@@ -71,14 +68,11 @@ impl NativeGenerationStoreV2 {
                 fence,
             },
         );
-        if let (Some(context), Some(committed)) = (context, execution.committed) {
+        if let (Some(recovery), Some(committed)) = (recovery, execution.committed) {
             // Record the actual first COMMIT even when subsequent readback
             // fails. A later physical head cannot replace this observation.
-            self.recovery_committed_v3 = Some(recovery_checkpoint_v3::checkpoint_from_parts_v3(
-                context,
-                committed.event_count,
-                committed.event_root,
-            )?);
+            self.recovery_committed_v3 =
+                Some(recovery.complete(committed.event_count, committed.event_root)?);
         }
         match execution.result {
             Ok(_) => Ok(()),

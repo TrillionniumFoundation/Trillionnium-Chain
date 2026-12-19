@@ -118,7 +118,7 @@ components; none already implements a complete neural release-closure codec.
 The exact target messages, errors and codec compatibility rules live in the
 [Cell interface](../protocol/pon-nakamoto-v1/details/CELL_P2P_V1.md#pn3-release-closure-and-real-loader-interface),
 [discovery seam](../development/specs/pon/CELL_PROVIDER_DISCOVERY_DEV_V1.md#pn5-extension-seam--target-not-the-dev-v1-codec)
-and [retention duty](../development/specs/pon/CELL_RETENTION_V1.md#pn4pn5-release-wide-duty-interface--target).
+and [retention duty](../development/specs/pon/CELL_RETENTION_V1.md#local-complete-release-catalog-and-pn4pn5-qualification).
 Implement canonical vectors and negative cross-version refusal before plumbing
 the loader or network adapter. Unknown publication/repair outcomes permit only
 exact-target reconciliation; retries do not reset reservation or authorization.

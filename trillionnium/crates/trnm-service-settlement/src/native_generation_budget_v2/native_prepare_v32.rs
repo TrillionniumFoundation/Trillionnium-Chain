@@ -63,6 +63,7 @@ impl NativeGenerationStoreV2 {
     ) -> Result<Hash> {
         let statement_wire = wire::<569>(&statement)?;
         let configuration = wire::<100>(&self.configuration)?;
+        let recovery = self.prepare_recovery_checkpoint_v3()?;
         let mut borrowed = BorrowedOwner {
             owner,
             statement: &statement,
@@ -83,18 +84,11 @@ impl NativeGenerationStoreV2 {
                 fence,
             },
         );
-        if let Some(committed) = execution.committed {
-            if self.recovery_expected_v3.is_some() {
-                // Observed immediately after this invocation's real COMMIT,
-                // including when its later readback failed. This is never a
-                // newly read physical head or a substituted success result.
-                self.recovery_committed_v3 =
-                    Some(recovery_checkpoint_v3::checkpoint_from_parts_v3(
-                        self.recovery_context_v3()?,
-                        committed.event_count,
-                        committed.event_root,
-                    )?);
-            }
+        if let (Some(recovery), Some(committed)) = (recovery, execution.committed) {
+            // Preserve this invocation's actual COMMIT even after readback
+            // failure. Its digest workspace was acquired before any effect.
+            self.recovery_committed_v3 =
+                Some(recovery.complete(committed.event_count, committed.event_root)?);
         }
         match execution.result {
             Ok(committed) => Ok(committed.id),
