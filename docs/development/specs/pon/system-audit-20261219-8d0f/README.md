@@ -1,6 +1,6 @@
 # System audit and bounded acceptance record — 2026-12-19
 
-**Revision:** continuation after published `5428da399ff31a274d7fe6c60caac7040ef314c2`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
+**Revision:** continuation after published `dc704f9f5c0b6e0a27cf0b82e71293456cb406a8`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
 
 **Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The repaired V6 test and diagnostic-routing changes described below were committed later in the integration lineage through `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. Their execution records retain their exact source identities; they must not be attributed retrospectively to the baseline commit.
 
@@ -309,3 +309,14 @@ Complete fixed-model loading and a constrained decode through an explicitly
 bound v2 consumer remain the next separate research gate. No issuer, FinalUse,
 ordinary Hepta completion, quality improvement or production qualification is
 created by these fourteen controls.
+
+
+## 11. Explicit tokenizer v3 and a complete loaded-model consumer
+
+The v2 fourteen-test event above remains unchanged. A later inspection of the fixed complete SmolLM materials found partially specified AddedToken dictionaries in `special_tokens_map.json`; v2's full-attribute-only profile did not qualify that material. A separate v3 profile now treats each supplied field as an assertion against the complete captured backend and complete declared token metadata. Missing attributes are taken only from those matching captured representations. Unknown, conflicting, incomplete or incorrectly typed metadata is rejected. The old Transformers 5.17 result of 41 passing tests and one tokenizer-state failure remains historical; no old expected value or dependency default was changed.
+
+Eight new controls actually ran with zero failures, errors or skips. A separate source-bound consumer then used the same complete captured bytes to load all 272 source tensors and the v3 tokenizer, verify actual loaded parameter bytes, tied object/storage aliases, configuration, both RoPE buffers and the declared runtime closure, and execute two fixed prompts. It produced exactly 16 forward calls and 16 generated tokens under the explicit eight-step/no-EOS-stop research policy. The first and final loaded-state root were equal. The parameter root alone does not represent the full execution state. Source/environment/material and Git state remained identical across each event.
+
+The full runner process, including final collection and process exit, took 78.146852816 s inside the original registered 180 s wall limit. The two audited requests took 39.568512871 s; their 16 forward API intervals summed to 2.739642994 s and their 32 light checks to 20.182474987 s. These are nested scopes, not summable table alternatives or TPS. Light checks include tokenizer serialization and other module/config/alias/runtime checks, so their total cannot be attributed to tokenization alone. Whole-process CPU was 74.837260 s and peak RSS was 1,678,921,728 B; neither is allocated to individual phases.
+
+The [v3 implementation and result contract](../LLM_CAPTURED_BACKEND_LOADED_CONSUMER_V3.md) and [public evidence](../../../../../evidence/tokenizer-loaded-consumer-v3-20261219-8d0f/README.md) distinguish the exact frozen sources, original runtime evidence and presentation-only path changes. The new callable research consumer is not installed on the ordinary Hepta app-server path and does not create selection/CURRENT/owner configuration, an issuer or FinalUse. Quality improvement, ordinary Hepta, Cell admission and production qualifications remain false. A future checked-snapshot optimization must be separately reviewed and measured; none is counted as executed here.
