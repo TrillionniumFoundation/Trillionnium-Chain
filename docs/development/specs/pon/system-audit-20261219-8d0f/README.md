@@ -147,11 +147,18 @@ links the exact completed validation record and compressed complete evidence.
 The archive retains both attempts and all recorded source inventories without
 turning the failed first attempt into a successful observation. These files
 supplement the execution claim above; they do not alter any qualification flag.
+The [fresh restored-source receipt](../../../../../evidence/system-audit-20261219-8d0f/source-corpus-8043a32-restored.json)
+records the original checker actually passing on published `8043a3285820ebcd880194b116fdf75af4f90850`: 3,622 exact blobs, 3,526 required paths, exit 0, with HOLD/NO-GO and all qualification boundaries retained. The earlier interrupted cloud invocation remains unknown and was not reused as this result.
 The [W1 primitive build provenance](../../../../../evidence/w1-primitive-colab-20261219-8d0f/README.md) retains the complete
 52-member Desktop build packet, original observer, builder, source snapshots,
-resolved graph, and lockfile. It is compiled input for a planned 32-sample plus
-2-warmup Colab observation. Colab measurements, network TPS, work hardness, and
-production qualification remain unclaimed.
+resolved graph, and lockfile. The separate [completed Colab CPU observation](../../../../../evidence/w1-primitive-colab-20261219-8d0f/COLAB_RESULT.md)
+retains all 32 measured samples and 2 warmups in the complete original 13-member
+output packet. It measures the generic primitive API on one allocation;
+network TPS, fastest-prover cost, work hardness and production qualification
+remain unclaimed. The [prepared-path build input](../../../../../evidence/w1-prepared-colab-20261219-8d0f/README.md)
+retains a separate 40-member packet for a within-run comparison of three existing
+legal APIs with explicit setup and teardown. It is compiled input with no native
+measurement in that build record.
 
 The [conditional research materials](research/README.md) preserve the target-credit,
 RS failure-domain and prequential-adoption derivations, arithmetic and their
@@ -161,6 +168,9 @@ remain open. Historical review hashes retain their original scope.
 The [partial-release build provenance](../../../../../evidence/partial-release-colab-20261219-8d0f/README.md)
 provides the complete 49-member original Desktop build packet in one XZ
 representation. Its original tar bytes, source, raw logs, Cargo graph, lockfile
-and ELF are retained. This build packet contains no observer run or Colab
-measurement and grants no ordinary-model, independent-network or production
-qualification.
+and ELF are retained. The separate [completed partial-release CPU observation](../../../../../evidence/partial-release-colab-20261219-8d0f/COLAB_RESULT.md)
+retains all six cases and twelve phases in the original 15-member output packet.
+It measures same-process loopback suppliers, empty/warm consumer CAS and fresh
+admission on the public tensor fixture. Whole-process CPU/RSS are not assigned
+to phases, and frame-budget reservations are not completed-message counts.
+Ordinary-model, independent-network and production qualification remain unclaimed.

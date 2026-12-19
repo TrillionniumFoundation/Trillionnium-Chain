@@ -2,6 +2,8 @@
 
 This directory retains the complete [build packet](desktop-build-provenance.tar.xz) for the original partial-release observer and its [representation record](representation.json). It supplies a compiled input for a later Colab observation. This package records a build and source checks; it contains no observer run or Colab measurement.
 
+The separate [completed Colab CPU observation](COLAB_RESULT.md) preserves all six cases and twelve phases, raw output and whole-process resource observations. This page and its unchanged build-only flags retain the historical compilation scope.
+
 ## Original build
 
 - Baseline: `358568c4b1c409bb6aea861235f0a465dca8cc5d`.

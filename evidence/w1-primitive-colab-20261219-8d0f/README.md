@@ -2,6 +2,8 @@
 
 This directory preserves the complete [Desktop build packet](desktop-build-provenance.tgz) for the fixed W1 primitive observer. It provides a compiled input for a later Colab observation. No observer execution or Colab measurement is recorded by this build step.
 
+The separate [completed Colab CPU observation](COLAB_RESULT.md) now preserves all 32 measured samples and 2 warmups, together with the original output packet. This page and its build-only flags describe the historical compilation step; the execution has its own source-bound record and limited claim.
+
 ## Fixed build and retained evidence
 
 - Source baseline: `358568c4b1c409bb6aea861235f0a465dca8cc5d` ([workspace manifest](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/358568c4b1c409bb6aea861235f0a465dca8cc5d/trillionnium/Cargo.toml)).

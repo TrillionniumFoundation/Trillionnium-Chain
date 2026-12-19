@@ -1,0 +1,41 @@
+{
+  "schema": "trnm-w1-colab-result-archive-representation-v1",
+  "production_source_commit": "358568c4b1c409bb6aea861235f0a465dca8cc5d",
+  "build_packet_publication_commit": "4de183563d84fe4b47b3651031034b68d68f495c",
+  "published_archive": {
+    "path": "colab-result-original.tar.xz",
+    "bytes": 3946608,
+    "sha256": "178b1a1ab6fa08c926417eb3821b804412efe190a9a6225dda0753b85eaf4c90",
+    "format": "xz",
+    "preset": 6,
+    "check": "CRC64"
+  },
+  "retained_original_gzip": {
+    "bytes": 5407973,
+    "sha256": "ef927f023d3afc93e3e5d94d400197b1e1da617e1c398375a171277b0a96e226"
+  },
+  "identical_tar": {
+    "bytes": 7475200,
+    "sha256": "fd299b050c382bc397947a64265f2d10b29660c5ea9bed3c2089f23a28759ec8"
+  },
+  "all_original_members_preserved": true,
+  "outer_members": 13,
+  "outer_manifest_payload_members": 12,
+  "embedded_build_members": 52,
+  "embedded_build_manifest_payload_members": 51,
+  "complete_single_file": true,
+  "source_reader_limit_unchanged": true,
+  "native_relation_observation_passed": true,
+  "measured_samples": 32,
+  "retained_warmups": 2,
+  "native_verification_rerun_by_reviewer": false,
+  "private_scheduler_receipt_included": false,
+  "colab_compilation": false,
+  "nonce_search_cost_measured": false,
+  "network_benchmark": false,
+  "node_admission": false,
+  "gpu_kernel_used": false,
+  "hardness_accepted": false,
+  "post_quantum_security_accepted": false,
+  "production_qualified": false
+}
