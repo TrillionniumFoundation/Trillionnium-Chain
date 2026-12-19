@@ -1,8 +1,8 @@
 # System audit and bounded acceptance record — 2026-12-19
 
-**Revision:** reconstructed R2 candidate, authored from retained source and execution evidence while the earlier cloud workspace is offline. This revision has its own content identity and must be bound to the eventual publication commit.
+**Revision:** evidence update after published `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. This revision retains the original failed observations and adds completed, source-bound diagnostic and Colab records. Its exact content identity is bound to its publication commit.
 
-**Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The candidate test and diagnostic-routing changes described below are additional, uncommitted work at the time of reconstruction. They must not be attributed retrospectively to that baseline commit.
+**Source baseline:** `358568c4b1c409bb6aea861235f0a465dca8cc5d` on `feature/chain-hia-native`. The repaired V6 test and diagnostic-routing changes described below were committed later in the integration lineage through `81ebfd0edda1668a5bf80860e650b15ac3c1f05f`. Their execution records retain their exact source identities; they must not be attributed retrospectively to the baseline commit.
 
 **Authoritative development plan:** [TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md](../../../TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md). This note supplements the single plan; it does not create a second roadmap or change a production activation gate.
 
@@ -105,7 +105,11 @@ The companion receipts bind current producer and historical subject separately. 
 
 Observed wrapper/source controls are evidence about source routing and rejection behavior. They are not substitutes for CHB1 native/socket execution or actual hosted ARM64 program comparison. The ARM workflow's market-reputation lane continues to use the current checkout/current HEAD; it is not switched to the historical cache donor. The cache-specific ARM diagnostic and the whole-workspace selfhost compiler's ARM qualification are distinct gates.
 
-A later genuine-donor check exposed an error in the first ARM routing wrapper: it required `hia/__init__.py`, which is absent from the donor Git tree. The donor does contain `hia/tests/__init__.py` and `hia/tests/native_support.py`; both remain bound to their actual committed bytes. The v2 companion receipt now records and checks the top-level marker's absence in both Git and the physical tree, before and after execution. It rejects an added untracked marker, a tracked marker even if physically deleted, and a broken symlink. The original diagnostic, five input pins, compiler/architecture guards, corpus and scalar comparisons are unchanged. Seven static methods passed after this correction; genuine-source and hosted results keep their own execution records. The first incorrect support roster and its real refusal are retained in the private audit evidence.
+A later genuine-donor check exposed an error in the first ARM routing wrapper: it required `hia/__init__.py`, which is absent from the donor Git tree. The donor does contain `hia/tests/__init__.py` and `hia/tests/native_support.py`; both remain bound to their actual committed bytes. The v2 companion receipt now records and checks the top-level marker's absence in both Git and the physical tree, before and after execution. It rejects an added untracked marker, a tracked marker even if physically deleted, and a broken symlink. The original diagnostic, five input pins, compiler/architecture guards, diagnostic input corpus and scalar comparisons are unchanged. Seven static methods passed after this correction; genuine-source and hosted results keep their own execution records. The first incorrect support roster and its real refusal are retained in the private audit evidence.
+
+Subsequent hosted executions supplied bounded native observations for both historical diagnostics. The [ARM64 cache-capacity run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50461729190/job/155702624163) used current wrapper commit `4de183563d84fe4b47b3651031034b68d68f495c` and the `6be801e9` donor on an actual aarch64 host. Its 553 input rows and 1,106 scalar results were independently recomputed from the retained raw outputs; the retained object is an AArch64 ELF. This does not qualify the current whole-workspace selfhost compiler.
+
+The [CHB1 receiver run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/50463415466/job/155707944296) used current wrapper commit `8043a3285820ebcd880194b116fdf75af4f90850` and the `906e6320` donor. Its source-bound native receiver receipt records 3,575 frame bytes and four received descriptors. A separate selected current-head Rust control also passed. The artifact binds 22 current/donor source members and preserves identical tracked source before and after; executable/object identities in this artifact are runner-reported hashes, not a separate inspection of executable bytes. These are completed historical diagnostic observations; ordinary Hepta FinalUse, whole-Chain and full-current-Rust qualification remain false.
 
 The current-head CI review also distinguished genuine expected negative controls from arbitrary failures. In budget run `50433790926`, the three historical before jobs stopped at the identical-input guard with zero native control processes and zero matched expected failures. They did not reproduce their intended native counterexamples. Source-scope admission, queued jobs and incomplete consumer groups likewise cannot be counted as complete native acceptance.
 
@@ -133,7 +137,7 @@ Keep remaining migration scopes, key custody, hash/work assumptions and ordinary
 
 Preserve deterministic application, source-level reward and content-closure semantics while closing normal consumer paths. Measure qualified ledger goodput, useful computation, useful model improvement and model-weight access separately. Component microbenchmarks and short cold bursts do not establish sustained public-network throughput.
 
-Priority records are genuine-donor hosted diagnostics, full current consumer/profile completion, ordinary consumer integration, long-lived independent availability and real resource calibration for the 13 open consensus obligations. Each record must identify its source, exact command, assumptions, complete observations and before/after source inventories; retain failures alongside successes.
+Priority records now include full current consumer/profile completion, ordinary consumer integration, long-lived independent availability and real resource calibration for the 13 open consensus obligations. The completed historical donor diagnostics above retain their own narrower scope. Each record must identify its source, exact command, assumptions, complete observations and before/after source inventories; retain failures alongside successes.
 
 Bitcoin-NG, Prism, GHOSTDAG and parallel-chain fast difficulty adjustment are research comparison arms. BFT dissemination/order separation can inform scheduling, while importing committee assumptions changes the permissionless trust model. Compare complete backends under equal work, data, resources, sustained demand and confirmation-risk targets.
 
@@ -158,12 +162,25 @@ network TPS, fastest-prover cost, work hardness and production qualification
 remain unclaimed. The [prepared-path build input](../../../../../evidence/w1-prepared-colab-20261219-8d0f/README.md)
 retains a separate 40-member packet for a within-run comparison of three existing
 legal APIs with explicit setup and teardown. It is compiled input with no native
-measurement in that build record.
+measurement in that build record. Its separate [completed prepared-path observation](../../../../../evidence/w1-prepared-colab-20261219-8d0f/COLAB_RESULT.md)
+retains four measured material cohorts with eight challenges each and one warmup
+cohort. Setup, eight proof generations/drops and teardown are paid per cohort;
+the observed producer-lifecycle wall medians are 3.67019025 ms/proof for generic,
+1.5505429375 for PreparedTask and 1.4682853125 for legal FullLimb. Shared material,
+Header work and full verification are separate costs. These within-run data
+show that the generic path is not the only legal cost profile; they do not
+establish a fastest algorithm, nonce-search cost, network TPS or quantum hardness.
 
 The [conditional research materials](research/README.md) preserve the target-credit,
 RS failure-domain and prequential-adoption derivations, arithmetic and their
 explicit assumptions. The 13 open joint obligations and 18 unknown parameters
 remain open. Historical review hashes retain their original scope.
+The [resource-to-delivery interface](resource-delivery/README.md) adds the conditional
+common-responsibility service-curve derivation, its exact synthetic arithmetic
+and independent review. Zero initial backlog, ordering, complete dependencies,
+finite-window completion coverage and lifetime risk accounting are explicit
+assumptions. No actual minimum service constants or joint consensus parameters
+are established by that derivation.
 
 The [partial-release build provenance](../../../../../evidence/partial-release-colab-20261219-8d0f/README.md)
 provides the complete 49-member original Desktop build packet in one XZ

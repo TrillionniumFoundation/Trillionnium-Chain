@@ -1,0 +1,52 @@
+{
+  "actual_service_parameters_established": false,
+  "clarification_follow_up": "Independent review markdown final section binds current document and current arithmetic artifact; original review JSON is preserved unchanged.",
+  "current_derivation_sha256": "55302f20386f2ea8f3f33765444030bc86b46e74fe390754cad368c284932c96",
+  "current_exact_arithmetic_sha256": "0853bb32ac7376ab19b5020ecc5c30f4a11d25472d96a5f6007c993415886928",
+  "files": [
+    {
+      "bytes": 7615,
+      "path": "deliverables/PoN_Resource_Delivery_Interface_20261219_ZH.md",
+      "sha256": "55302f20386f2ea8f3f33765444030bc86b46e74fe390754cad368c284932c96",
+      "source_workspace_path": "deliverables/PoN_Resource_Delivery_Interface_20261219_ZH.md"
+    },
+    {
+      "bytes": 3707,
+      "path": "experiments/check_resource_delivery_calculus.py",
+      "sha256": "05ab15e66b0b12b7b8c9f5f4fe93993af60cfca2ca0d8d8c091496f94cd51997",
+      "source_workspace_path": "experiments/check_resource_delivery_calculus.py"
+    },
+    {
+      "bytes": 200063,
+      "path": "reviews/resource_delivery_calculus_exact_checks.json",
+      "sha256": "0853bb32ac7376ab19b5020ecc5c30f4a11d25472d96a5f6007c993415886928",
+      "source_workspace_path": "reviews/resource_delivery_calculus_exact_checks.json"
+    },
+    {
+      "bytes": 605,
+      "path": "reviews/resource_delivery_independent_review.json",
+      "sha256": "3665796220716c869111b8ee32e9a75fde70dda6ce511fcb9ce6ad9b292e5dd7",
+      "source_workspace_path": "reviews/resource_delivery_independent_review.json"
+    },
+    {
+      "bytes": 3563,
+      "path": "reviews/resource_delivery_independent_review.md",
+      "sha256": "db09a0d5a663b5f5e644fe9a7854bc47a73709dfea9697448d84f3639b9cb874",
+      "source_workspace_path": "reviews/resource_delivery_independent_review.md"
+    },
+    {
+      "bytes": 3793,
+      "path": "README.md",
+      "sha256": "1eb470d538dc58dcb41c7dcea33bceb4c635e8dc2210845559fe6d2debd5ca78",
+      "source_workspace_path": "staging/resource-delivery-public-README.md"
+    }
+  ],
+  "historical_independent_json_input_arithmetic_sha256": "745b36447c81cae5657e0d9a4c0cc5dd242cda7be5ae85bd416211f515473708",
+  "historical_independent_json_input_derivation_sha256": "94433f714f2ea2bb1dfe0098ff1e84898db6c6b0f573496e5feb6359e71d8779",
+  "independent_review_originals_unchanged": true,
+  "joint_parameters_filled": 0,
+  "native_execution": false,
+  "network_requests": 0,
+  "production_qualified": false,
+  "schema": "trnm-resource-delivery-public-source-manifest-v1"
+}

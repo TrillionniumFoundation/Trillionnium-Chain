@@ -2,6 +2,8 @@
 
 The [complete Desktop build packet](desktop-build-provenance.tgz) supplies a fixed executable input for a later Colab CPU comparison of three existing public W1 producer APIs. It preserves all 40 original members, including original source maps, Cargo.lock, resolved metadata, observer, builder, raw commands, ELF and compressed ELF. **This build packet contains no native measurement.**
 
+A later [completed Colab observation](COLAB_RESULT.md) retains the real four-cohort comparison and its complete original output packet. The original build-only flags in this provenance remain unchanged; the later execution has its own source-bound record.
+
 ## Fixed source and build
 
 - Production source: `358568c4b1c409bb6aea861235f0a465dca8cc5d`, tree `a24bc47085ff48e91d5d3ba107245a9053210aab`.
