@@ -28,8 +28,9 @@ PRODUCER_FILES = (
     "scripts/ci/test_hia_arm64_cache_capacity_source_pair.py",
     ".github/workflows/hia-arm64-cache-capacity.yml",
 )
-SUPPORT_FILES = ("hia/__init__.py", "hia/tests/__init__.py", "hia/tests/native_support.py")
-SCHEMA = "trnm-hia-arm64-cache-capacity-source-pair-v1"
+SUPPORT_FILES = ("hia/tests/__init__.py", "hia/tests/native_support.py")
+ABSENT_NAMESPACE_MARKERS = ("hia/__init__.py",)
+SCHEMA = "trnm-hia-arm64-cache-capacity-source-pair-v2"
 
 
 def require(condition, message):
@@ -78,6 +79,18 @@ def source_file(root, name, expected_sha256=None):
     return digest
 
 
+
+def absent_source(root, name):
+    # The genuine donor uses a namespace package at hia/. Do not manufacture
+    # an initializer or silently accept an untracked one in its place.
+    require(not git(root, "ls-tree", "-z", "HEAD", "--", name),
+            "namespace marker must be absent from committed tree: " + name)
+    path = root / name
+    require(not path.exists() and not any(p.is_symlink() for p in (path, *path.parents)),
+            "namespace marker must remain physically absent: " + name)
+    return {"committed": False, "physical": False}
+
+
 def snapshot(current, donor, expected_head):
     current, donor = Path(current).absolute(), Path(donor).absolute()
     require(current != donor and not current.is_relative_to(donor)
@@ -95,10 +108,12 @@ def snapshot(current, donor, expected_head):
             current, name, sha256 if name.startswith("hia/") else None)
     for name in SUPPORT_FILES:
         donor_files[name] = source_file(donor, name)
+    absent_markers = {name: absent_source(donor, name) for name in ABSENT_NAMESPACE_MARKERS}
     return {
         "schema": SCHEMA, "current_head": expected_head, "current_tree": current_tree,
         "original_head": DONOR, "original_tree": DONOR_TREE,
         "current_sha256": current_files, "original_sha256": donor_files,
+        "original_absent_namespace_markers": absent_markers,
         "hepta_pin": original.PIN, "target": original.TARGET,
         "current_rust_native_qualified": False, "whole_chain_gate": False,
     }

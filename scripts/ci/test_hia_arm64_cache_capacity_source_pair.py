@@ -48,6 +48,29 @@ class StaticSourceControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "committed regular file"):
             route.source_file(self.root, "other.txt")
 
+    def test_namespace_marker_absence_is_bound_to_git_and_filesystem(self):
+        name = "hia/__init__.py"
+        marker = self.root / name
+        self.assertEqual(route.absent_source(self.root, name),
+                         {"committed": False, "physical": False})
+        marker.parent.mkdir()
+        marker.write_bytes(b"# untracked initializer\n")
+        with self.assertRaisesRegex(ValueError, "physically absent"):
+            route.absent_source(self.root, name)
+        marker.unlink()
+        marker.symlink_to(self.root / "missing-initializer")
+        with self.assertRaisesRegex(ValueError, "physically absent"):
+            route.absent_source(self.root, name)
+        marker.unlink()
+        marker.write_bytes(b"# committed initializer\n")
+        route.git(self.root, "add", name)
+        route.git(self.root, "-c", "user.name=Source control", "-c",
+                  "user.email=source@example.invalid", "-c", "commit.gpgsign=false",
+                  "commit", "--quiet", "-m", "Tracked package initializer")
+        marker.unlink()
+        with self.assertRaisesRegex(ValueError, "absent from committed tree"):
+            route.absent_source(self.root, name)
+
     def test_current_cannot_be_its_own_or_nested_donor(self):
         for donor in (self.root, self.root / "nested"):
             with self.subTest(donor=donor), self.assertRaisesRegex(ValueError, "distinct non-nested"):
@@ -82,6 +105,8 @@ class GenuineDonorControls(unittest.TestCase):
             self.assertEqual(before["original_sha256"][name], expected)
         self.assertEqual(before["current_sha256"][route.original.SOURCE],
                          before["original_sha256"][route.original.SOURCE])
+        self.assertEqual(before["original_absent_namespace_markers"],
+                         {"hia/__init__.py": {"committed": False, "physical": False}})
         self.assertFalse(before["current_rust_native_qualified"])
         self.assertFalse(before["whole_chain_gate"])
         self.assertEqual(before, route.snapshot(route.ROOT, DONOR_ROOT, head))

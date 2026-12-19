@@ -105,6 +105,8 @@ The companion receipts bind current producer and historical subject separately. 
 
 Observed wrapper/source controls are evidence about source routing and rejection behavior. They are not substitutes for CHB1 native/socket execution or actual hosted ARM64 program comparison. The ARM workflow's market-reputation lane continues to use the current checkout/current HEAD; it is not switched to the historical cache donor. The cache-specific ARM diagnostic and the whole-workspace selfhost compiler's ARM qualification are distinct gates.
 
+A later genuine-donor check exposed an error in the first ARM routing wrapper: it required `hia/__init__.py`, which is absent from the donor Git tree. The donor does contain `hia/tests/__init__.py` and `hia/tests/native_support.py`; both remain bound to their actual committed bytes. The v2 companion receipt now records and checks the top-level marker's absence in both Git and the physical tree, before and after execution. It rejects an added untracked marker, a tracked marker even if physically deleted, and a broken symlink. The original diagnostic, five input pins, compiler/architecture guards, corpus and scalar comparisons are unchanged. Seven static methods passed after this correction; genuine-source and hosted results keep their own execution records. The first incorrect support roster and its real refusal are retained in the private audit evidence.
+
 The current-head CI review also distinguished genuine expected negative controls from arbitrary failures. In budget run `50433790926`, the three historical before jobs stopped at the identical-input guard with zero native control processes and zero matched expected failures. They did not reproduce their intended native counterexamples. Source-scope admission, queued jobs and incomplete consumer groups likewise cannot be counted as complete native acceptance.
 
 ## 6. Distributed model weights: retain existing paging, state exact limits
@@ -145,3 +147,8 @@ links the exact completed validation record and compressed complete evidence.
 The archive retains both attempts and all recorded source inventories without
 turning the failed first attempt into a successful observation. These files
 supplement the execution claim above; they do not alter any qualification flag.
+The [W1 primitive build provenance](../../../../../evidence/w1-primitive-colab-20261219-8d0f/README.md) retains the complete
+52-member Desktop build packet, original observer, builder, source snapshots,
+resolved graph, and lockfile. It is compiled input for a planned 32-sample plus
+2-warmup Colab observation. Colab measurements, network TPS, work hardness, and
+production qualification remain unclaimed.
