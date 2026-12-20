@@ -27,7 +27,7 @@ from hia.platform.worker_journal_write.contract import COMPILER_SHA256, elf
 
 SCHEMA = "trnm.worker-log-append-static-binding.v1"
 BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/native"
-ACK_MANIFEST_SHA256 = "027e723878c5f4bfa79ef6d76b0f3ffae4148ce903ac77e4efd6b689b39ae513"
+ACK_MANIFEST_SHA256 = "86c05e4906af260c6fcdd09984157dcdb59693113f23c825da645813e8508c7a"
 MEMBERS = (("log-adapter.o", "adapter.o"), ("log-encoder.o", "encoder.o"))
 TEXT_ENTRIES = {"log-adapter.o": "trnm_worker_journal_log_append_event_v1",
                 "log-encoder.o": "wjla_encode_hia"}
