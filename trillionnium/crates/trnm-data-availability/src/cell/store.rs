@@ -18,6 +18,13 @@ static OUTPUT_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 mod discard;
 
+#[path = "pack_file_batch.rs"]
+mod pack_file_batch;
+
+#[cfg(test)]
+#[path = "pack_file_batch_tests.rs"]
+mod pack_file_batch_tests;
+
 #[cfg(test)]
 #[path = "cache_manifest_chunk_batch_tests.rs"]
 mod manifest_chunk_batch_tests;

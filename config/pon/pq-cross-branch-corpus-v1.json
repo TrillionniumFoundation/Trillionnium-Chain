@@ -3294,6 +3294,8 @@
     "trillionnium/crates/trnm-data-availability/src/cell/network/persistent/tests.rs": "7db76c5f46476cc3b0f7d8eeec6a6f5e4b1d94a1",
     "trillionnium/crates/trnm-data-availability/src/cell/network/serving.rs": "ee37a45ca055dcbacdc3dffda3c8e95b7aa3d0c9",
     "trillionnium/crates/trnm-data-availability/src/cell/network/serving/tests.rs": "208d6d6030dd0a2314ebae43cb98d2c56da49fb2",
+    "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch.rs": "0ce9959fe924702422411cdbc4b8d87e423f990d",
+    "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch_tests.rs": "28233461f30ba878b6ff9ee0b21e97b4dcfa37bf",
     "trillionnium/crates/trnm-data-availability/src/cell/placement.rs": "395275c88b8abd96f4a2b8d5b8054a86e8261939",
     "trillionnium/crates/trnm-data-availability/src/cell/placement/tests.rs": "27720cddc02a0955b97bc0ebf1a75ec690a73396",
     "trillionnium/crates/trnm-data-availability/src/cell/pq.rs": "9739dbb7882da42af42bae5d103d73637feb3ad9",
@@ -3337,7 +3339,7 @@
     "trillionnium/crates/trnm-data-availability/src/cell/runtime_root_tests.rs": "405993e51b38dc8dd139d44a0b03086055c57fbc",
     "trillionnium/crates/trnm-data-availability/src/cell/snapshot_schedule.rs": "2a07c5ce5db4d67dc478a6b77e58d410f6fdb259",
     "trillionnium/crates/trnm-data-availability/src/cell/snapshot_schedule/tests.rs": "2c7b439ea0f093c56825f7bdd12e9540b531cc5a",
-    "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "eb18bccfc79019c6fe2a8231c7ad92f90991bfcd",
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "3a91c0cf61a9b1ff0af4459329cecfc2ce33fa8f",
     "trillionnium/crates/trnm-data-availability/src/cell/store/discard.rs": "50930a03e240f799dd53f9f9900d49b0b66e4cac",
     "trillionnium/crates/trnm-data-availability/src/cell/store/discard/tests.rs": "75e6c2d83c24e0ffc7bfe94835eb6a5c714a4ac0",
     "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs": "0b2c451b15782c196973c8627cdfb5eeb9c71d3c",
@@ -7592,7 +7594,9 @@
     "trillionnium/crates/trnm-types/tests/relay_auth_serde_bounds.rs",
     "trillionnium/crates/trnm-worker-agent/src/audit.rs",
     "trillionnium/crates/trnm-worker-agent/src/audit/artifact.rs",
-    "trillionnium/crates/trnm-worker-agent/src/tests.rs"
+    "trillionnium/crates/trnm-worker-agent/src/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/pack_file_batch_tests.rs"
   ],
   "schema": "trnm-pq-cross-branch-corpus-v1",
   "source_composition": {
