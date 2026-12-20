@@ -1,0 +1,116 @@
+{
+  "archive": {
+    "bytes": 955132,
+    "sha256": "a338098e6e99541577071f4a143dc127a5091abb8a24f4c7c7429f73b4de353d"
+  },
+  "clock_library": {
+    "bytes": 18040,
+    "sha256": "fcff3bffa852e35ba3418650649b25c09cacea2bde48e79ed90b771724284797"
+  },
+  "clock_runtime_or_abi_changed": false,
+  "elf_aliases": 17,
+  "historical_audit_refusal_replayed": "Read-only project audit preflight result differs",
+  "historical_intervals_are_final_qualification": false,
+  "historical_observation_paths": [
+    "/home/qian-qi/trnm-hia-3b9a74-clock-roster-unit-v1",
+    "/home/qian-qi/trnm-hia-3b9a74-clock-roster-native-v1",
+    "/home/qian-qi/trnm-hia-3b9a74-original-lock-compat-evidence-v1/result.json",
+    "/home/qian-qi/trnm-hia-3b9a74-original-lock-compat-evidence-v1/run.log",
+    "/home/qian-qi/trnm-hia-3b9a74-original-lock-compat-evidence-v1/clock/native/preflight"
+  ],
+  "immutable_clock_sources_unchanged": true,
+  "member_count": 693,
+  "native_calls": 682,
+  "native_shape": {
+    "genuine_hia_text_bytes": 6709,
+    "genuine_hia_text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a",
+    "imports": [
+      "__errno_location",
+      "clock_gettime"
+    ],
+    "profile": {
+      "claims": {
+        "backend_refinement_proven": false,
+        "binary_abi_observed": true,
+        "native_execution_proven": false,
+        "whole_language_memory_safety_proven": false
+      },
+      "dynamic_exports": [
+        "trnm_worker_now_ms_v1"
+      ],
+      "format": "ELF64",
+      "kind": "ET_DYN",
+      "machine": 62,
+      "schema": "hepta.elf-shared-abi.v1",
+      "source_exports_rechecked": true,
+      "unresolved_imports": [
+        "__errno_location",
+        "clock_gettime"
+      ]
+    }
+  },
+  "package_names": [
+    "trnm-audit-events",
+    "trnm-bench",
+    "trnm-checkpoint-store",
+    "trnm-checkpoint-types",
+    "trnm-control-plane",
+    "trnm-crypto-primitives",
+    "trnm-data-availability",
+    "trnm-escrow-vault",
+    "trnm-executor",
+    "trnm-generation-prepare-boundary",
+    "trnm-governance-guard",
+    "trnm-mempool",
+    "trnm-mvcc-fee",
+    "trnm-oracle",
+    "trnm-peer-lease",
+    "trnm-pon-node",
+    "trnm-protocol",
+    "trnm-release-bundle",
+    "trnm-research-protocol",
+    "trnm-service-settlement",
+    "trnm-sqlite-io-boundary",
+    "trnm-state-import",
+    "trnm-task-kernel",
+    "trnm-transport",
+    "trnm-types",
+    "trnm-verification-profiles",
+    "trnm-w1-tile-bridge",
+    "trnm-worker-agent",
+    "trnm-worker-task-state-boundary"
+  ],
+  "production_activation": false,
+  "schema": "trnm.worker-clock-named-audit-evidence.v1",
+  "source_count": 72,
+  "source_snapshots_are_complete_checkouts": false,
+  "source_unchanged": true,
+  "status": "PASS",
+  "test_rosters": {
+    "native": [
+      "test_exact_elf_profile_and_genuine_instruction_binding",
+      "test_full_signed_seconds_exact_u128_milliseconds_on_both_backends",
+      "test_ordinary_c_and_cpp_callers_clock_order_errno_and_real_time",
+      "test_original_source_guard_and_no_unreviewed_import",
+      "test_private_frames_capacity_precedence_and_preservation",
+      "test_unchanged_original_now_ms_with_actual_pinned_rust_and_clock_abi"
+    ],
+    "unit": [
+      "test_actual_read_only_audit_round_trip_and_old_reader_remains_strict",
+      "test_audit_count_type_project_mode_and_policy_are_not_substitutable",
+      "test_current_named_inventory_workspace_and_every_package_match",
+      "test_duplicate_json_keys_and_executing_or_historical_helper_changes_refuse",
+      "test_duplicate_missing_and_wrong_inventory_entries_are_refused",
+      "test_evidence_aliases_missing_snapshot_and_raw_duplicates_refuse",
+      "test_execution_deadline_kills_group_and_preserves_output",
+      "test_failure_receipts_timeouts_and_stderr_are_preserved",
+      "test_receipt_metadata_stream_binding_and_identity_types_are_strict",
+      "test_same_count_substitution_cannot_replace_a_versioned_named_member",
+      "test_source_drift_during_audit_is_retained_and_refused",
+      "test_source_files_parent_directories_and_root_aliases_are_refused",
+      "test_workspace_duplicate_exclusion_and_package_identity_are_refused"
+    ]
+  },
+  "unique_elf_count": 13,
+  "whole_worker_native": false
+}

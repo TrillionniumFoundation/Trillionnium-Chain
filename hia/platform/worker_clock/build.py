@@ -8,7 +8,7 @@ import shutil
 import subprocess
 
 from hia.platform.build import new_output
-from hia.platform.qualification_preflight import COMMAND, require_audit
+from .preflight import capture_roster, read_source, run_audit
 from hia.platform.worker_journal_next_task.contract import verify_renamed_object
 from hia.platform.worker_journal_write.contract import elf
 from hia.tests.native_support import NativeModule
@@ -46,8 +46,19 @@ def sources():
         "hia/platform/worker_journal_next_task/contract.py", "hia/platform/worker_journal_write/contract.py",
         "hia/platform/worker_proc_identity/authoring/generate_emitter.py", "hia/platform/elf_object_storage.py",
         "hia/platform/qualification_preflight.py", "hia/components.json", "hia/toolchain.lock.json",
-        "rust-toolchain.toml", "trillionnium/crates/trnm-worker-agent/src/main.rs"))
-    return {str(p.relative_to(ROOT)): identity(p) for p in sorted(paths)}
+        "rust-toolchain.toml", "trillionnium/crates/trnm-worker-agent/src/main.rs",
+        "hia/platform/build.py", "hia/tools/ml_dsa_original.py",
+        "hia/tests/test_worker_audit_active_scope.py",
+        "hia/tests/test_worker_clock_preflight.py", "hia/tests/worker_retry_main_original.py",
+        "hia/tests/worker_active_retry_original.py", "hia/tests/worker_error_truncate_main_original.py",
+        "hia/tests/worker_active_error_truncate_original.py"))
+    paths.update(ROOT / name for name in capture_roster(ROOT)["source"])
+    result = {}
+    for path in sorted(paths):
+        name = str(path.relative_to(ROOT))
+        raw = read_source(ROOT, name)
+        result[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    return result
 
 
 def inspect_product(library, converted):
@@ -75,16 +86,7 @@ def build(output):
         dst = out / "source" / name
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, dst)
-    pre = out / "preflight"
-    pre.mkdir()
-    proc = subprocess.run(COMMAND, cwd=ROOT, capture_output=True, timeout=30)
-    (pre / "stdout.raw").write_bytes(proc.stdout)
-    (pre / "stderr.raw").write_bytes(proc.stderr)
-    save(pre / "receipt.json", {"argv": COMMAND, "exit_code": proc.returncode,
-                               "timed_out": False, "timeout_seconds": 30,
-                               "stdout": identity(pre / "stdout.raw"),
-                               "stderr": identity(pre / "stderr.raw")})
-    require_audit(pre)
+    audit = run_audit(ROOT, out / "preflight")
     require(SOURCE.read_text() == conversion(), "Genuine conversion source differs")
     original = out / "conversion.o"
     receipt, core = build_native(SOURCE, original, byte_exports=("f0",), kind="object", backend="selfhost",
@@ -126,8 +128,8 @@ def build(output):
     after = sources()
     save(out / "source-after.json", after)
     require(before == after, "Clock source changed during actual build")
-    proof = {"schema": "trnm.worker-clock-build.v1", "status": "PASS", "source": before,
-             "constructor": observations, "renaming": rename, "library": identity(library),
+    proof = {"schema": "trnm.worker-clock-build.v2", "status": "PASS", "source": before,
+             "preflight": audit, "constructor": observations, "renaming": rename, "library": identity(library),
              "shape": shape, "genuine_object": identity(original), "link_argv": argv,
              "platform_isa_boundary": True, "whole_worker_native": False, "panic_unwind_equivalence": False}
     save(out / "build.json", proof)

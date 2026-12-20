@@ -40,3 +40,33 @@ attempts remain distinct from full Worker and cross-target acceptance.
 HIA_WORKER_CLOCK_EVIDENCE=/absolute/new/observations \
   python3 -B -m unittest -v hia.tests.test_worker_clock
 ```
+
+## Current workspace audit binding
+
+The clock builder uses a separate [named-roster audit](preflight.py) with the
+versioned [package roster](workspace-roster-v1.json). Its 29 package names,
+paths and versions were read from the current repository at the recorded source
+commit. Each entry must agree with the portability inventory, the workspace
+member list and its real Cargo package manifest. A changed same-size collection
+is refused. The audit output count is compared only after those named checks.
+The unchanged historical [audit reader](../qualification_preflight.py) retains
+its original 28-member acceptance contract for historical evidence.
+
+The real `bash scripts/project-preflight.sh --audit` command still has a
+30-second deadline. Its exit status, timeout, empty stderr, project identity and
+no-policy-mutation result must all pass. The named roster, every package
+manifest, inventory, workspace, project boundary, executing helper and audit
+scripts are copied with exact byte identities before execution and checked
+again afterward. Missing files, symbolic links, hard links, altered receipt
+streams and source drift fail closed. Failed command observations remain on
+disk; they are not converted to successful audit results.
+
+The [focused source and receipt controls](../../tests/test_worker_clock_preflight.py)
+exercise these refusals separately. The existing clock qualification command
+above still runs both genuine HIA backends, the actual owned ELF, ordinary
+C/C++ callers and the frozen Rust `now_ms` observer. This maintenance changes
+the qualification admission protocol only; the clock ABI, conversion, emitter,
+original function and their historical pins are unchanged.
+
+Build receipts carrying this named preflight use `trnm.worker-clock-build.v2`.
+Historical v1 build receipts retain their original schema and observations.

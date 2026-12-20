@@ -21356,3 +21356,9 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 四个既有原始实现对照构建器改为从固定历史 Git 树读取 Cargo.lock，并同时核验同树完整 main.rs。原锁文件、原始函数及完整文件标识、依赖图投影逻辑保持原值；当前依赖锁另行记录，构建前后均复核。缺失历史对象或存在来源覆盖时明确拒绝。
 
 工作流原文恢复器还核验完整的追加测试尾部，以保持既有修改拒绝断言。真实原始 Rust 对照、Direct/Selfhost 值比较以及早期失败记录见 [原始对照兼容验收](../../hia/qualification/worker-original-lock-20261219/report.json)。这一批完成对照重建兼容性修复，后续消费者继续使用相同原文与依赖基线。
+
+## 2026-12-19：Worker 时钟构建与当前工作区包清单对齐
+
+时钟构建预检使用独立版本的命名清单，逐项核对当前 29 个包的名称、路径、版本及 Cargo 工作区成员。既有 28 包预检保持原字节；新构建记录使用 trnm.worker-clock-build.v2。原时钟 ABI、HIA 转换内核、平台构造器和原始 now_ms 对照保持不变。
+
+13 项来源与预检控制、6 项原有原生测试及 682 次 Direct/Selfhost 调用的实际结果见 [时钟构建验收](../../hia/qualification/worker-clock-roster-20261219/report.json)，接口与构建说明见 [Worker 时钟](../../hia/platform/worker_clock/README.md)。
