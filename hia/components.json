@@ -1,5 +1,50 @@
 {
   "includes": {
+    "src/worker_agent/model_output_verify.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/oracle/values.hepta",
+        "functions": [
+          "or_character",
+          "or_char_size",
+          "or_space"
+        ]
+      }
+    ],
+    "src/worker_agent/assigned_eligibility.hepta": [
+      {
+        "source": "src/types/request_status.hepta",
+        "functions": [
+          "rs_read64",
+          "rs_write64",
+          "rs_literal_len",
+          "rs_literal_byte",
+          "rs_normal_byte",
+          "rs_matches"
+        ]
+      },
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/oracle/values.hepta",
+        "functions": [
+          "or_character",
+          "or_char_size",
+          "or_space",
+          "or_trim_start",
+          "or_trim_end"
+        ]
+      }
+    ],
     "platform/bench/main_emitter.hepta": [
       {
         "functions": [

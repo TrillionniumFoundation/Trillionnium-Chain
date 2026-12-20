@@ -1,4 +1,29 @@
 fn main() {
+    const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
+    println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");
+    if let Some(profile) = std::env::var_os(DECISIONS_PROFILE) {
+        assert!(
+            std::env::var_os("CARGO_FEATURE_WORKER_DECISIONS_CANDIDATE").is_some(),
+            "Worker decisions profile requires --features worker-decisions-candidate"
+        );
+        assert_eq!(
+            profile,
+            std::ffi::OsStr::new("selfhost"),
+            "unsupported Worker decisions profile"
+        );
+        assert!(
+            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+            "native Worker decisions require x86_64-unknown-linux-gnu host and target"
+        );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_DECISIONS").as_deref(),
+            Ok("selfhost"),
+            "verified native Worker decisions metadata is missing"
+        );
+        println!("cargo::rustc-cfg=worker_decisions_hia");
+    }
     const PRIVATE_BRIDGE_PROFILE: &str = "TRNM_WORKER_PRIVATE_OWNER_BRIDGE_PROFILE";
     println!("cargo::rerun-if-env-changed={PRIVATE_BRIDGE_PROFILE}");
     assert!(

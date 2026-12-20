@@ -207,6 +207,43 @@
   },
   "native_foundations": [
     {
+      "id": "worker_agent/model-output-verify-v1",
+      "sources": [
+        "hia/src/worker_agent/model_output_verify.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/model_output_verify.md",
+        "hia/tests/test_worker_model_output_verify.py",
+        "hia/tests/rust_worker_model_output_reference.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/README.md"
+      ],
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original Worker UTF-8 output classification in HIA, preserving Unicode trim, empty/filler priority, normalized scalar count, and original acceptance/reason strings. Direct and pinned Selfhost differential tests use exact retained Rust declarations. Explicit source-bound ordinary Worker consumer selects Selfhost for Standard and receipt adapter call paths; model output is borrowed without copying. This addition does not accept original package retirement, default activation, cross-target or whole-chain completion."
+    },
+    {
+      "id": "worker_agent/assigned-eligibility-v1",
+      "sources": [
+        "hia/src/worker_agent/assigned_eligibility.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/ASSIGNED_ELIGIBILITY.md",
+        "hia/tests/test_worker_assigned_eligibility.py",
+        "hia/tests/worker_assigned_original.py",
+        "hia/tests/rust_worker_assigned_reference.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/README.md"
+      ],
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Original assigned-task eligibility in HIA, preserving RequestStatus parsing, status-first priority, absent versus empty assignment, and exact UTF-8 worker equality. Genuine retained full Worker observer and Direct/Selfhost differential tests. Explicit ordinary Worker selection uses a checked owned input frame; allocation and performance parity remain independent qualifications. No package retirement, default activation, cross-target or whole-chain completion is accepted."
+    },
+    {
       "id": "platform/worker-journal-ingress-snapshot-v2",
       "node_integration_complete": false,
       "retirement_accepted": false,

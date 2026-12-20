@@ -9,6 +9,7 @@ use std::{
 
 const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
 mod ack_append_build;
+mod decisions_build;
 mod ingress_flush_update_build;
 mod log_append_build;
 mod private_owner_bridge_build;
@@ -45,6 +46,7 @@ fn main() {
     ack_append_build::configure();
     ingress_flush_update_build::configure();
     private_owner_bridge_build::configure();
+    decisions_build::configure();
 }
 
 fn select_task_state() {

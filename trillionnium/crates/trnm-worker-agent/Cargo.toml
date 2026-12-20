@@ -7,6 +7,10 @@ license.workspace = true
 authors.workspace = true
 
 [features]
+worker-decisions-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/decisions-candidate",
+]
 worker-task-state-candidate = ["dep:trnm-worker-task-state-boundary"]
 worker-task-lock-candidate = [
     "dep:trnm-worker-task-state-boundary",

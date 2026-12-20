@@ -8,6 +8,7 @@ authors.workspace = true
 links = "trnm_worker_task_state_boundary"
 
 [features]
+decisions-candidate = []
 task-lock-candidate = []
 
 [build-dependencies]

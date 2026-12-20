@@ -21314,3 +21314,16 @@ The corrected seven-test command, focused strict Clippy and format check passed 
 Historical CHB1 and ARM64 donors retain their own identities; wrapper controls confer no current native or whole-system qualification.
 Existing paging, the 16 GiB complete paged-union bound, new RISC Zero 3.2 evidence, remaining migration scopes and 13 open obligations/18 unknown parameters remain separately classified.
 See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/README.md) and retained complete command records for the acceptance boundaries.
+
+
+## 2026-12-19：普通 Worker 的 HIA 输出判定与任务资格接入
+
+本轮在既有 `feature/chain-hia-native` 整合基线上完成两个可执行 HIA 单元，并接入普通 `trnm-worker-agent` 的真实调用链。`StandardProofAdapter::verify` 使用借用原 UTF-8 的输出判定，TEE/ZK receipt 适配器沿用既有调用顺序与原因码；`assigned_skip_reason` 保持状态优先、`None` 与空 worker 的区别以及 UTF-8 字节精确匹配。显式 `worker-decisions-candidate` 与 `TRNM_WORKER_DECISIONS_PROFILE=selfhost` 共同选择固定编译器产出的两个无导入原生对象。
+
+本轮验证结果：模型输出判定 5 个测试、5,640 次原生调用通过；任务资格 Selfhost 8 个测试通过，Direct 7 个通过，唯一跳过项是既有 Direct 测试包装器的一 MiB 范围限制；实际完整原 Worker 的 4,091 案例对照与原始回归通过。普通 Worker 默认 390 个、选定 HIA 393 个单元测试全部通过，两种构建各 10 个集成测试通过，既有测试没有删除。两种构建的严格 Clippy、全工作区 rustfmt、七项真实构建脚本选择/拒绝检查，以及 28 项分支边界、43 项源码完整性测试通过。
+
+原生输出判定与任务资格代码分别为 15,678、35,601 字节，均在普通 Worker、测试配置 Worker 和单元测试 ELF 中进行完整代码段比对，并确认处于只读可执行加载段。来源清单覆盖实际 HIA 依赖、组件注册、固定工具链、归档和 Rust 调用方。历史基线及既有失败记录保持原样，当前源码指纹按实际暂存对象更新。
+
+本轮新增后 HIA 清单登记 1,096 个源文件、558 个既有内核单元与 238 个原生基础单元。M10 继续按部分迁移管理，26 个原 Rust 包均保留，退休接受数为零。任务资格封装目前复制三段文本到一次受检分配，分配失败和性能等价仍需单独验证；其他目标平台、旧 Worker 原生配置组合及默认启用沿用独立验收要求。
+
+实现与复现命令见 [Worker decisions 说明](../../hia/platform/worker_decisions/README.md)。本轮真实执行结果、源码与日志归档见 [验证报告](../../hia/qualification/worker-decisions-20261219/report.json)。下一项继续接入现有 adapter retry/backoff HIA 策略，以完整活动 Worker 为对照，保持零等待时不调用 sleeper 的真实行为。

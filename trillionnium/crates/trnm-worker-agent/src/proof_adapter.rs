@@ -1,5 +1,9 @@
 use crate::LlmAdapterResponse;
 
+// Retain the original main.rs oracle without selecting it for native calls.
+#[cfg(worker_decisions_hia)]
+const _: fn(&str, usize) -> (&'static str, &'static str) = crate::verify_model_output;
+
 pub trait ProofAdapter {
     fn verify(&self, output: &str, max_chars: usize) -> (bool, String);
     fn parse_response(&self, stdout: &str) -> Result<LlmAdapterResponse, String>;
@@ -341,8 +345,18 @@ fn parse_response_with_standard_rules(stdout: &str) -> Result<LlmAdapterResponse
 
 impl ProofAdapter for StandardProofAdapter {
     fn verify(&self, output: &str, max_chars: usize) -> (bool, String) {
-        let (status, code) = crate::verify_model_output(output, max_chars);
-        (status == "accepted", code.to_string())
+        #[cfg(worker_decisions_hia)]
+        {
+            let verdict =
+                trnm_worker_task_state_boundary::decisions::verify_model_output(output, max_chars)
+                    .expect("selected native Worker output verifier refused its borrowed ABI");
+            (verdict.accepted(), verdict.code().to_string())
+        }
+        #[cfg(not(worker_decisions_hia))]
+        {
+            let (status, code) = crate::verify_model_output(output, max_chars);
+            (status == "accepted", code.to_string())
+        }
     }
 
     fn parse_response(&self, stdout: &str) -> Result<LlmAdapterResponse, String> {
@@ -1590,6 +1604,81 @@ mod tests {
             let (ok, code) = adapter.verify("hello", 8);
             assert!(ok, "zk separator alias should verify: {label}");
             assert_eq!(code, "zk_receipt_ok", "zk alias code mismatch: {label}");
+        }
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_worker_decision_tests {
+    use super::{
+        ProofAdapter, StandardProofAdapter, TeeReceiptProofAdapter, ZkReceiptProofAdapter,
+    };
+
+    #[test]
+    fn native_model_output_matches_unchanged_original_and_receipt_adapters() {
+        let cases = [
+            "",
+            " ",
+            "\n\t\r",
+            "ok",
+            " ok \n",
+            "a b",
+            "a\t b",
+            "\u{0000} \u{0007}",
+            "\u{0007}ok\u{001b}",
+            "x \u{0000} ",
+            "\u{0085}x\u{00a0}",
+            "\u{1680}\u{2000}好\u{3000}",
+            "\u{200b}\u{200c}\u{200d}\u{feff}",
+            "\u{200b}ok\u{200d}",
+            "\u{2066}\u{2067}\u{2068}\u{2069}",
+            "\u{fe0e}\u{fe0f}",
+            "\u{061c}\u{2060}\u{2061}\u{2062}\u{2063}\u{2064}",
+            "o\u{034f}k",
+            "\u{180e}\u{00ad}",
+            "👨‍👩‍👧‍👦",
+            "a\u{0301}",
+            "\u{10ffff}",
+            "a\0b",
+            "x\u{2028}y\u{2029}",
+        ];
+        for text in cases {
+            for maximum in [0, 1, 2, 3, 4, 8, usize::MAX] {
+                let (status, code) = crate::verify_model_output(text, maximum);
+                let accepted = status == "accepted";
+                assert_eq!(
+                    StandardProofAdapter.verify(text, maximum),
+                    (accepted, code.to_string()),
+                    "{text:?}, maximum={maximum}"
+                );
+                assert_eq!(
+                    TeeReceiptProofAdapter.verify(text, maximum),
+                    (
+                        accepted,
+                        if accepted { "tee_receipt_ok" } else { code }.to_string()
+                    )
+                );
+                assert_eq!(
+                    ZkReceiptProofAdapter.verify(text, maximum),
+                    (
+                        accepted,
+                        if accepted { "zk_receipt_ok" } else { code }.to_string()
+                    )
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn native_model_output_borrows_more_than_one_mebibyte() {
+        let text = format!("\u{3000}{}\u{3000}", "好".repeat(400_000));
+        assert!(text.len() > 1 << 20);
+        for maximum in [399_999, 400_000, usize::MAX] {
+            let (status, code) = crate::verify_model_output(&text, maximum);
+            assert_eq!(
+                StandardProofAdapter.verify(&text, maximum),
+                (status == "accepted", code.to_string())
+            );
         }
     }
 }

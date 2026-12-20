@@ -1,0 +1,412 @@
+"""Execute complete default/selected Worker suites and retain actual evidence.
+
+Run after static_build --install, with TRNM_HIA_RUSTC and the pinned HIA
+environment configured. No Rust source, native publication or lock is changed.
+Existing caller-selected Cargo targets can be reused; their freshness is
+recorded, and actual linked/executed artifacts are independently inspected.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import struct
+import subprocess
+import sys
+import time
+import traceback
+
+from hia.platform.worker_journal_write.contract import elf
+from hia.tests import check_worker_task_lock_consumer as retained
+from . import static_build as native
+
+ROOT = native.ROOT
+WORKSPACE = ROOT / "trillionnium"
+AGENT = WORKSPACE / "crates/trnm-worker-agent"
+SCHEMA = "trnm.worker-decisions-consumer-qualification.v1"
+PROFILE = "TRNM_WORKER_DECISIONS_PROFILE"
+FEATURE = "worker-decisions-candidate"
+MODES = ("default", "selfhost")
+SUITES = ("trnm-worker-agent", "flush_bounded_runtime", "private_submit_stdio")
+PACKAGES = ("trnm-worker-agent", "trnm-worker-task-state-boundary", "trnm-types")
+ADDED_TESTS = frozenset({
+    "assigned::tests::native_assigned_decision_matches_original_precedence_and_exact_workers",
+    "proof_adapter::native_worker_decision_tests::native_model_output_matches_unchanged_original_and_receipt_adapters",
+    "proof_adapter::native_worker_decision_tests::native_model_output_borrows_more_than_one_mebibyte",
+})
+require, identity, save = native.require, native.identity, native.save
+
+
+def file_identity(path, *, source=False):
+    path = Path(path)
+    require(path.is_file() and not any(part.is_symlink() for part in (path, *path.parents))
+            and (not source or path.stat().st_nlink == 1),
+            "Missing or aliased qualification input: " + str(path))
+    return identity(path.read_bytes())
+
+
+def sources():
+    """Bind kernels, complete local Worker inputs, and the executing helpers."""
+    result = native.source_map()
+    paths = {ROOT / "rust-toolchain.toml", WORKSPACE / "Cargo.toml",
+             WORKSPACE / "Cargo.lock", Path(__file__),
+             ROOT / "scripts/project-preflight.sh", ROOT / "scripts/ci/project_boundary.py"}
+    paths.update((WORKSPACE / "crates").glob("*/Cargo.toml"))
+    for package in PACKAGES:
+        directory = WORKSPACE / "crates" / package
+        paths.add(directory / "Cargo.toml")
+        paths.update(directory.glob("*.rs"))
+        for child in ("src", "tests", "examples", "native"):
+            paths.update(path for path in (directory / child).rglob("*") if path.is_file())
+    paths.update(path for path in (ROOT / "config/pon").rglob("*") if path.is_file())
+    for name, module in tuple(sys.modules.items()):
+        filename = getattr(module, "__file__", None)
+        if name.startswith("hia.") and filename and filename.endswith(".py"):
+            path = Path(filename).absolute()
+            require(path.is_relative_to(ROOT), "Qualifier imported another Chain checkout")
+            paths.add(path)
+    for path in sorted(paths):
+        result[path.relative_to(ROOT).as_posix()] = file_identity(path, source=True)
+    return dict(sorted(result.items()))
+
+
+class Commands:
+    """Keep complete streams, including failed launches and deadline expiry."""
+
+    def __init__(self, output):
+        self.output = Path(output)
+        self.output.mkdir(parents=True, exist_ok=False)
+        self.records = []
+
+    def run(self, name, argv, *, env=None, cwd=ROOT, timeout=240,
+            succeeds=True, keep_timeout=False):
+        require(name and all(ch.isalnum() or ch in "-_" for ch in name),
+                "Noncanonical command evidence name")
+        folder = self.output / (f"{len(self.records):03}-" + name)
+        folder.mkdir()
+        environment = dict(os.environ if env is None else env)
+        environment.update(PYTHONDONTWRITEBYTECODE="1", GIT_OPTIONAL_LOCKS="0",
+                           GIT_NO_REPLACE_OBJECTS="1")
+        args = list(map(str, argv))
+        tool = Path(shutil.which(args[0], path=environment.get("PATH")) or args[0]).resolve(strict=True)
+        args[0] = str(tool)
+        row = {"name": name, "directory": folder.name, "argv": args,
+               "cwd": str(cwd), "timeout_seconds": timeout, "state": "STARTED",
+               "exit_code": None, "timed_out": False, "launch_error": None,
+               "tool_before": file_identity(tool)}
+        save(folder / "command.json", row)
+        started = time.monotonic()
+        process = None
+        with (folder / "stdout.raw").open("xb") as stdout, (folder / "stderr.raw").open("xb") as stderr:
+            try:
+                process = subprocess.Popen(args, cwd=cwd, env=environment, stdin=subprocess.DEVNULL,
+                                           stdout=stdout, stderr=stderr, start_new_session=True)
+                row["exit_code"] = process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                row["timed_out"] = True
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                row["exit_code"] = process.wait()
+            except OSError as error:
+                row["launch_error"] = repr(error)
+        out, err = (folder / "stdout.raw").read_bytes(), (folder / "stderr.raw").read_bytes()
+        row.update(state="FINISHED", seconds=time.monotonic() - started,
+                   stdout=identity(out), stderr=identity(err), tool_after=file_identity(tool))
+        self.records.append(row)
+        save(folder / "command.json", row)
+        save(self.output / "commands.json", self.records)
+        require(row["tool_before"] == row["tool_after"], "Actual command executable changed")
+        require(row["launch_error"] is None, "Command could not start: " + str(folder))
+        if succeeds:
+            require(row["exit_code"] == 0 and not row["timed_out"], "Command failed: " + str(folder))
+        else:
+            require(keep_timeout or not row["timed_out"], "Command timed out: " + str(folder))
+        return subprocess.CompletedProcess(args, row["exit_code"], out, err)
+
+
+def native_inputs(directory):
+    directory = Path(directory)
+    manifest = json.loads((directory / native.PUBLICATION[0]).read_bytes())
+    require(manifest["sources"] == native.source_map(), "Installed native source binding is stale")
+    names = (*native.PUBLICATION, "libtrnm_worker_decisions_hia.a",
+             *(row["object_name"] for row in manifest["objects"]))
+    observed = {name: file_identity(directory / name) for name in names}
+    for name in native.PUBLICATION:
+        require(observed[name] == file_identity(native.BOUNDARY / "native" / name),
+                "Installed Worker native publication differs: " + name)
+    require(observed["libtrnm_worker_decisions_hia.a"] == manifest["archive"],
+            "Native archive differs from the source-bound manifest")
+    return observed
+
+
+def inspect_image(binary, native_directory, selected):
+    raw = Path(binary).read_bytes()
+    header, _, symbols, _ = elf(raw)
+    require(header[1] in (2, 3), "Ordinary Worker artifact is not an executable ELF")
+    expected = {row[2] for row in native.ENTRIES}
+    defined = {row["name"] for row in symbols(".symtab") if row["section"]}
+    result = {"artifact": identity(raw), "selected": selected, "objects": []}
+    if not selected:
+        require(not expected & defined, "Default Worker contains a selected decision owner")
+        return result
+    observations = native.inspect_linked_text(raw, native_directory)
+    require({row["symbol"] for row in observations} == expected and len(observations) == 2,
+            "Ordinary Worker does not contain both exact native decisions")
+    phoff, phentsize, phnum = header[5], header[9], header[10]
+    require(phentsize == 56 and phnum > 0 and phoff + phnum * phentsize <= len(raw),
+            "Worker ELF program headers are incomplete")
+    segments = [struct.unpack_from("<IIQQQQQQ", raw, phoff + index * phentsize)
+                for index in range(phnum)]
+    for row in observations:
+        start, extent = row["text_address"], row["code"]["bytes"]
+        covering = [segment for segment in segments if segment[0] == 1
+                    and segment[3] <= start and start + extent <= segment[3] + segment[5]]
+        require(len(covering) == 1 and covering[0][1] == 5,
+                "Native decision text is not in one read-only executable load segment")
+        segment = covering[0]
+        require(segment[2] + segment[5] <= len(raw) and segment[5] <= segment[6],
+                "Native decision load segment is outside the ELF")
+        row["load_segment"] = {"address": segment[3], "file_offset": segment[2],
+                               "file_bytes": segment[5], "memory_bytes": segment[6], "flags": "R-X"}
+    result["objects"] = observations
+    return result
+
+
+def cargo_args(cargo, target, mode, *, tests=False):
+    args = [cargo, "test" if tests else "build", "--locked", "--offline",
+            "--manifest-path", WORKSPACE / "Cargo.toml", "-p", "trnm-worker-agent",
+            "--target-dir", target, "--message-format=json"]
+    args += ["--no-run"] if tests else ["--bin", "trnm-worker-agent"]
+    if mode == "selfhost":
+        args += ["--features", FEATURE]
+    return args
+
+
+def build_artifacts(commands, cargo, target, env, mode, *, tests=False):
+    retained.rust_tools.check_cargo_context(WORKSPACE, env)
+    label = mode + ("-complete-tests-build" if tests else "-ordinary-worker-build")
+    process = commands.run(label, cargo_args(cargo, target, mode, tests=tests),
+                           env=env, cwd=WORKSPACE)
+    retained.rust_tools.check_cargo_context(WORKSPACE, env)
+    events = [json.loads(line) for line in process.stdout.splitlines()]
+    require(events and events[-1] == {"reason": "build-finished", "success": True},
+            "Actual Cargo build did not finish successfully")
+    outputs, observations = {}, {}
+    for event in events:
+        if event.get("reason") != "compiler-artifact" or not event.get("executable"):
+            continue
+        if event["manifest_path"] != str(AGENT / "Cargo.toml") or event["profile"]["test"] != tests:
+            continue
+        name = event["target"]["name"]
+        binary = Path(event["executable"])
+        source = AGENT / ("src/main.rs" if name == "trnm-worker-agent" else "tests/" + name + ".rs")
+        require(name in SUITES and name not in outputs
+                and event["target"]["src_path"] == str(source)
+                and event["target"]["kind"] == (["bin"] if name == "trnm-worker-agent" else ["test"])
+                and event["features"] == ([FEATURE] if mode == "selfhost" else [])
+                and binary.resolve(strict=True).is_relative_to(target),
+                "Unexpected or misselected ordinary Worker artifact")
+        outputs[name], observations[name] = binary, event
+    require(set(outputs) == (set(SUITES) if tests else {"trnm-worker-agent"}),
+            "Complete ordinary Worker executable/test roster differs")
+    save(commands.output / (label + "-artifacts.json"), observations)
+    return outputs
+
+
+def command_gate(commands, name, argv, env, timeout=240):
+    retained.rust_tools.check_cargo_context(WORKSPACE, env)
+    process = commands.run(name, argv, env=env, cwd=WORKSPACE, timeout=timeout,
+                           succeeds=False, keep_timeout=True)
+    row = commands.records[-1]
+    return {"status": "PASS" if process.returncode == 0 and not row["timed_out"] else "FAIL",
+            "exit_code": process.returncode, "timed_out": row["timed_out"],
+            "command_directory": row["directory"]}
+
+
+def local_dependency_roster(metadata):
+    packages = {row["id"]: row for row in metadata["packages"]}
+    nodes = {row["id"]: row for row in metadata["resolve"]["nodes"]}
+    roots = [key for key, row in packages.items() if row["manifest_path"] == str(AGENT / "Cargo.toml")]
+    require(len(roots) == 1, "Locked metadata has no unique ordinary Worker")
+    pending, visited = list(roots), set()
+    while pending:
+        current = pending.pop()
+        if current in visited:
+            continue
+        visited.add(current)
+        pending.extend(nodes[current]["dependencies"])
+    local = sorted(packages[key]["name"] for key in visited if packages[key]["source"] is None)
+    require(set(local) <= set(PACKAGES) and "trnm-worker-agent" in local,
+            "Actual Worker acquired a local dependency outside the captured source domain")
+    for key in visited:
+        package = packages[key]
+        if package["source"] is None:
+            require(package["manifest_path"] == str(WORKSPACE / "crates" / package["name"] / "Cargo.toml"),
+                    "Local Worker dependency points outside its captured package")
+    return local
+
+
+def run_mode(commands, output, cargo, target, base_env, runtime, mode, native_directory):
+    env = {key: value for key, value in base_env.items()
+           if not (key.startswith("TRNM_") and key.endswith("_PROFILE"))}
+    env.update(CARGO_TARGET_DIR=str(target), CARGO_NET_OFFLINE="true",
+               RUSTDOC=str(cargo.parent / "rustdoc"), PATH=str(cargo.parent) + ":/usr/bin:/bin")
+    if mode == "selfhost":
+        env[PROFILE] = "selfhost"
+    profiles = {key: value for key, value in env.items()
+                if key.startswith("TRNM_") and key.endswith("_PROFILE")}
+    require(profiles == ({PROFILE: "selfhost"} if mode == "selfhost" else {}),
+            "Ordinary Worker selected an unrelated profile")
+    directory = output / mode
+    directory.mkdir()
+    artifacts = directory / "artifacts"
+    artifacts.mkdir()
+    keys = ("PATH", "CARGO_HOME", "CARGO_NET_OFFLINE", "CARGO_BUILD_JOBS", "CARGO_INCREMENTAL",
+            "CARGO_PROFILE_DEV_DEBUG", "CARGO_TARGET_DIR", "RUSTC", "RUSTDOC", "LD_LIBRARY_PATH", PROFILE)
+    save(directory / "build-environment.json", {key: env[key] for key in keys if key in env})
+    result = {"mode": mode, "selected_profiles": profiles, "suites": {}}
+    metadata_args = [cargo, "metadata", "--locked", "--offline", "--format-version=1",
+                     "--manifest-path", WORKSPACE / "Cargo.toml"]
+    if mode == "selfhost":
+        metadata_args += ["--features", "trnm-worker-agent/" + FEATURE]
+    retained.rust_tools.check_cargo_context(WORKSPACE, env)
+    metadata = json.loads(commands.run(mode + "-locked-metadata", metadata_args,
+                                      env=env, cwd=WORKSPACE, timeout=60).stdout)
+    require(metadata["workspace_root"] == str(WORKSPACE) and metadata.get("resolve"),
+            "Locked metadata does not describe the actual workspace")
+    result["locked_workspace_members"] = len(metadata["workspace_members"])
+    result["local_dependency_roster"] = local_dependency_roster(metadata)
+    worker = build_artifacts(commands, cargo, target, env, mode)["trnm-worker-agent"]
+    result["worker_dev"] = inspect_image(worker, native_directory, mode == "selfhost")
+    shutil.copyfile(worker, artifacts / "worker-dev")
+    tests = build_artifacts(commands, cargo, target, env, mode, tests=True)
+    result["worker_test_profile"] = inspect_image(worker, native_directory, mode == "selfhost")
+    shutil.copyfile(worker, artifacts / "worker-test-profile")
+    worker_before = file_identity(worker)
+    for name in SUITES:
+        binary = tests[name]
+        binary_before = file_identity(binary)
+        shutil.copyfile(binary, artifacts / name)
+        inspected = (inspect_image(binary, native_directory, mode == "selfhost")
+                     if name == "trnm-worker-agent" else
+                     {"artifact": binary_before, "role": "ordinary integration harness"})
+        roster = retained.test_roster(commands, mode + "-" + name, binary, runtime)
+        observed = commands.run(mode + "-" + name + "-full-suite",
+                                [binary, "--test-threads=1", "--format=pretty", "--show-output"],
+                                env=runtime, cwd=AGENT, timeout=240, succeeds=False, keep_timeout=True)
+        execution = retained.suite_observation(observed.stdout, roster, observed.returncode,
+                                               commands.records[-1]["timed_out"])
+        require(file_identity(binary) == binary_before and file_identity(worker) == worker_before,
+                "Actual Worker or test executable changed during its full suite")
+        result["suites"][name] = {"roster": roster, "execution": execution,
+                                  "inspection": inspected, "filtered": False}
+        save(directory / "suites.json", result["suites"])
+    clippy = [cargo, "clippy", "--locked", "--offline", "--manifest-path", WORKSPACE / "Cargo.toml",
+              "-p", "trnm-worker-agent", "--target-dir", target, "--all-targets"]
+    if mode == "selfhost":
+        clippy += ["--features", FEATURE]
+    result["strict_clippy"] = command_gate(commands, mode + "-strict-clippy", [*clippy, "--", "-D", "warnings"], env)
+    result["status"] = "PASS" if (result["strict_clippy"]["status"] == "PASS" and
+        all(row["execution"]["status"] == "PASS" for row in result["suites"].values())) else "FAIL"
+    save(directory / "result.json", result)
+    return result, env
+
+
+def compare_rosters(modes):
+    comparisons = {}
+    for suite in SUITES:
+        default = modes["default"]["suites"][suite]["roster"]
+        selected = modes["selfhost"]["suites"][suite]["roster"]
+        added = ADDED_TESTS if suite == "trnm-worker-agent" else frozenset()
+        require(not set(default) & added and set(selected) - set(default) == added
+                and set(default) - set(selected) == set(),
+                "Default/selected exact full test roster differs: " + suite)
+        comparisons[suite] = {"default_count": len(default), "selected_count": len(selected),
+                              "removed": [], "added": sorted(added), "exact_roster_relation": True}
+    return comparisons
+
+
+def qualify(output, target, native_directory, selected_target=None):
+    require(Path.cwd().resolve() == ROOT == retained.ROOT, "Run from the actual Chain checkout")
+    output, target, native_directory = (Path(value).absolute() for value in (output, target, native_directory))
+    selected_target = Path(selected_target).absolute() if selected_target else target
+    require(all(path.resolve() == path and not path.is_relative_to(ROOT)
+                for path in (output, target, selected_target, native_directory)),
+            "Use canonical external qualification paths")
+    require(not output.exists() and native_directory.is_dir()
+            and output not in (target, selected_target, native_directory)
+            and native_directory not in (target, selected_target),
+            "Evidence must be new and distinct from Cargo targets and the native build")
+    output.mkdir(parents=True)
+    cache_state = {str(path): path.exists() for path in {target, selected_target}}
+    for path in {target, selected_target}:
+        path.mkdir(parents=True, exist_ok=True)
+    commands = Commands(output / "commands")
+    result = {"schema": SCHEMA, "status": "FAIL", "source_unchanged": False,
+              "cargo_target_preexisting": cache_state, "whole_worker_native": False,
+              "production_activation": False, "package_retirement_accepted": False,
+              "runtime_failure_relabelled_as_pass": False}
+    before = native_before = None
+    try:
+        commands.run("project-preflight", ["bash", ROOT / "scripts/project-preflight.sh", "--dev"], timeout=60)
+        native.pinned_toolchain()
+        cargo, env, runtime = retained.fixed_toolchain(commands)
+        runtime.update(LC_ALL="C.UTF-8", LANG="C.UTF-8", LANGUAGE="C")
+        env.update(LC_ALL="C.UTF-8", LANG="C.UTF-8", LANGUAGE="C")
+        before, native_before = sources(), native_inputs(native_directory)
+        save(output / "source-before.json", before)
+        save(output / "native-before.json", native_before)
+        temporary = output / "tmp"
+        temporary.mkdir()
+        runtime["TMPDIR"] = str(temporary)
+        save(output / "runtime-locale.json", {key: runtime[key] for key in ("LC_ALL", "LANG", "LANGUAGE")})
+        modes = {}
+        for mode in MODES:
+            active_target = selected_target if mode == "selfhost" else target
+            modes[mode], last_env = run_mode(commands, output, cargo, active_target, env, runtime, mode, native_directory)
+            result["modes"] = modes
+            save(output / "result.json", result)
+        result["roster_comparison"] = compare_rosters(modes)
+        result["fmt"] = command_gate(commands, "workspace-rustfmt",
+            [cargo, "fmt", "--manifest-path", WORKSPACE / "Cargo.toml", "--all", "--", "--check"], last_env, 60)
+        require(all(mode["status"] == "PASS" for mode in modes.values()) and result["fmt"]["status"] == "PASS",
+                "A complete ordinary Worker suite or strict gate failed; original failure is retained")
+        require(all(row["exit_code"] == 0 and not row["timed_out"] for row in commands.records),
+                "Qualification contains an unsuccessful actual command")
+        result.update(status="PASS", all_six_full_suites_executed=True,
+                      selected_added_tests=sorted(ADDED_TESTS), locked_cargo_commands=True)
+    except Exception as error:
+        result.update(status="FAIL", failure=repr(error))
+        (output / "failure.txt").write_text(traceback.format_exc())
+    finally:
+        if before is not None:
+            try:
+                after, native_after = sources(), native_inputs(native_directory)
+                save(output / "source-after.json", after)
+                save(output / "native-after.json", native_after)
+                result["source_unchanged"] = before == after
+                result["native_artifacts_unchanged"] = native_before == native_after
+                require(before == after and native_before == native_after,
+                        "Actual Worker inputs or native artifacts changed during qualification")
+            except Exception as error:
+                result.update(status="FAIL", source_failure=repr(error))
+        result["commands"] = commands.records
+        save(output / "result.json", result)
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--target-dir", required=True, type=Path)
+    parser.add_argument("--selected-target", type=Path)
+    parser.add_argument("--native", required=True, type=Path)
+    args = parser.parse_args()
+    report = qualify(args.output, args.target_dir, args.native, args.selected_target)
+    print(json.dumps({key: report[key] for key in ("schema", "status", "source_unchanged")}, sort_keys=True))
+    raise SystemExit(0 if report["status"] == "PASS" else 1)
