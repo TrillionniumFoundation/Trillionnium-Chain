@@ -18218,3 +18218,186 @@ Keep these failures, both earlier failed matched native campaigns, and the
 initial uncommitted generic adapter validation separate. No original performance
 matrix is rerun or requalified here. Whole-chain and production qualification
 remain `HOLD_NO_GO`.
+
+## 2026-12-20: normal source CPU components and independent second-host control
+
+### Scope and current status
+
+The published storage base is `50ac96cddeb58521d411517573a1e55423b12999`
+(tree `9507b6bc26d9e5f58720d59bf7f1cbaaf8a3f192`). The two source-maintenance
+commits remain separate from the Linux-only diagnostic and documentation update
+below; its native observation used an uncommitted source snapshot. The diagnostic adds an explicitly ignored normal-input test
+under `trnm-data-availability`; it changes no production function, accepted
+content, source owner, deadline or original work ceiling.
+
+Current evidence establishes a normal component observation and two independent
+second-host local transfer completions. It does not qualify whole-chain
+throughput, WAN operation, distributed availability, real-model loading,
+production activation or autonomous evolution. Earlier failed Desktop transfer
+campaigns remain failed historical evidence.
+
+### Normal CPU diagnostic: first harness failure and corrected invocation
+
+The first diagnostic invocation failed before its first registration or CPU
+sample. The harness mistakenly supplied the release observer's nine-connection
+allowance to the generic transport constructor, whose original permitted range
+is `1..=8`. Cargo exited 101 and the retained JSONL has zero rows. This was a
+harness construction defect, not observed CPU exhaustion or a production defect.
+
+The corrected harness uses a tighter transport allowance of one while opening
+zero sockets and transferring zero network bytes. The production constructor,
+10-second cumulative source CPU ceiling, original load/read/hash reservations,
+three repetitions per payload and original absolute 500-second deadline are
+unchanged. One non-cloneable work owner remains live across all three
+repetitions for each payload. No owner is reset or replenished.
+
+The selected test
+`cell::bep52_storage::peer::tests::cpu_components::normal_cpu_components_preserve_original_work_owner`
+passed once with 997 other tests filtered out. It retained exactly ten JSONL rows:
+two registrations, six observations (8/32 MiB, three repetitions each) and two
+final-owner records. All six observations passed. Independent JavaScript
+recomputation checked 360 recorded facts with zero mismatches; it did not run the
+native diagnostic again.
+
+| Observed CPU scope | 8 MiB median ms | 32 MiB median ms |
+|---|---:|---:|
+| CAS read, allocation and integrity | 53.810599 | 204.052490 |
+| Ordered payload update | 45.318068 | 181.537614 |
+| Leaf/tree construction | 46.151435 | 183.767436 |
+| Finalize/mapping | 0.017333 | 0.021852 |
+| Separate actual `prepare_metered` invocation | 142.172808 | 567.942218 |
+| Actual serving chunk load/tree | 97.378657 | 386.470620 |
+| Piece encoding/checkpoints | 0.970738 | 4.067069 |
+| Metadata encoding | 0.005456 | 0.006161 |
+
+The first four rows segment one preparation invocation. The fifth row measures a
+separate invocation of the production preparation function; these must not be
+added together as one preparation. The CAS measurement includes mandatory
+integrity work, SQLite and allocation, with pages warm from fixture creation. It
+does not isolate physical disk cost. The medians are descriptive, n=3, without a
+statistical-confidence or causal before/after claim.
+
+For 32 MiB segmented preparation, CAS/read/integrity accounts for
+35.84-35.94% of measured segment CPU, ordered payload processing 31.86-31.88%, and
+leaf/tree work 32.19-32.28%. Encoding and the mapping tail are much smaller. The
+existing dependency graph already enables the `sha2 0.10.9` asm feature through
+`trnm-protocol`; no new algorithm or library optimization is established here.
+
+| Payload | Final source CPU ns | CPU scopes | Chunk loads | Read credits | Hash credits |
+|---|---:|---:|---:|---:|---:|
+| 8 MiB | 1190762059 | 3 | 18 | 150994944 | 352618752 |
+| 32 MiB | 4604849590 | 3 | 72 | 603979776 | 1410466944 |
+
+Both owners retained identity, cancellation handle and deadline, with no clock
+fault or refusal latch. Credits are reservations, not measured physical I/O.
+Components and the separate actual preparation share the same cumulative owner.
+
+The v1 failure remains in
+`/home/qian-qi/chain-storage-matched-20261220-120028cc/evidence-cpu-components-v1`
+(receipt SHA256
+`6f4c9bf413ab19ede530e73d906d7e5ee2a6d2e16c35c10952c5d931f20dd34f`).
+The corrected v2 is in sibling `evidence-cpu-components-v2`
+(receipt `8456cf30a2d490063dfd1747655e99ca9ba343702c0f2672c608fac25e3762d7`;
+raw 11391 bytes,
+`40fb1bb74bf5cc66efaf59d54f9cab6c534f3393fe6bafe68db24bb20f76b638`).
+Its diagnostic patch is
+`9e76556fba67fcfff6092b802c94aae5a1cb78381f396e2cb1b0ac25be86d56d`,
+observer source
+`302196d27ed93f679f4f72a455785d68d51e03bc9626617039bd6cec5042f34b`,
+and before/after measured-source manifest
+`3144a15f50e4e25b04bdb3287c3ef2f9b381afea30816a77e97effb4d86d644f`.
+
+The v2 native binary is 20789264 bytes,
+`8e51e37f3b4735b21b776642ea337d564a50efbff49f4d53c3403129d967931a`,
+observed after execution; no pre-execution binary hash was captured. Native job
+`1a294d2b6da-d253-76d` used Rust/Cargo 1.95.0, two build jobs, 200% CPU quota and
+8 GiB memory ceiling. Original preflight, locked/offline Cargo graph, workspace
+formatting and strict release Clippy passed. Test wall time was 11.61 seconds;
+the 208.381724837-second Cargo command includes compilation.
+
+Native runs were performed on an uncommitted patch; subsequent Git commits or
+documentation do not retroactively change their measured source snapshots.
+The new diagnostic has scoped source evidence, not complete-tree qualification.
+Production activation and whole-chain qualification remain false.
+
+### Published base complete-source evidence, separately retained
+
+An independent complete checkout on ai395 passed the original guard before and
+after exact `50ac96cd`: 46108 entries / 4069995383 bytes, both raw guard records
+SHA256 `065f9e2c4aa9e5d0b86955db3344f935a8644704b20b198e2d026feb6799e5fa`.
+The original repository checker passed 9205 Markdown links, 1691 Rust files and
+26 packages; three selected ordinary Git-source controls also passed. Aggregate
+receipt:
+`c3c61df8052c8f05f736528f4e1b7b792c5494d63ecd1425a60926256dbf395c`.
+
+This is new independent complete-checkout evidence for the published base.
+It closes that base's full-source/Markdown blocker without rewriting the
+Desktop materialization timeout, 42526 skip-worktree rejection, or failed native
+transfer results. It does not qualify the later uncommitted diagnostic.
+
+### Independent second-host original matched matrix
+
+Two fresh, complete, separate worktrees and targets on shared ai395 ran the
+unchanged `--matched-io-v2` observer once each: baseline
+`120028cc1ec2212e714c9db599973da88e0c73ef`, then candidate
+`50ac96cddeb58521d411517573a1e55423b12999`. Both builds finished before either
+native invocation. Both runs exited 0 and retained exactly 42 records, 36/36
+successful observations and 4/4 successful final source owners. Each original
+full-source guard and binary identity matched before and after execution.
+There were zero native retries.
+
+The original 8/32 MiB matrix, three modes, off/on arms, three repetitions,
+20 ms RTT proxy, 64-segment bounded queues, 500-second source deadline,
+5-second request bound, 9/3 source connections, cumulative 10-second CPU ceiling
+and all work credits are unchanged. Both peers remain on one physical host.
+N=2 has two per-peer windows and twice N=1's original-chunk staging reservation;
+aggregate capacity is not held constant.
+
+The candidate's wall-goodput median is lower in every one of the twelve n=3
+groups (-20.39% to -74.57%), while source-thread CPU is lower in every group
+(-12.15% to -22.12%). All samples and ranges are retained. The six 32 MiB
+group medians are:
+
+| Work arm | Mode | Baseline MiB/s | Candidate MiB/s | Baseline source CPU ms | Candidate source CPU ms |
+|---|---|---:|---:|---:|---:|
+| off | window_w64 | 27.483631 | 16.062526 | 130.081818 | 107.762254 |
+| off | parallel_1_w64 | 27.204696 | 19.543685 | 126.381822 | 103.583274 |
+| off | parallel_2_w64 | 47.251229 | 20.998268 | 188.704508 | 156.149186 |
+| on | window_w64 | 28.168366 | 17.668941 | 132.677237 | 108.516749 |
+| on | parallel_1_w64 | 27.359815 | 17.509620 | 130.733488 | 108.089515 |
+| on | parallel_2_w64 | 47.173412 | 19.979102 | 193.426296 | 163.467008 |
+
+These sequential shared-host observations establish local completion under the
+original bounds on this host. They do not establish an isolated causal or
+portable throughput improvement. They do not supersede the earlier Desktop
+failures. Global host load/free-space changes are context, not proof of a cause.
+
+Read-only review and arithmetic place almost all recorded timed elapsed work
+inside the native client fetch. Across 36 rows, the post-fetch proxy/source join
+tail totals only 0.466064 ms for baseline and 0.511119 ms for candidate. The
+extra observer assertion, temporary-CAS setup/cleanup and JSON flush occur
+outside the recorded transfer interval. The wrapper writes native stdout to an
+ordinary file and performs no per-row resource sampling. Existing records do
+not split native fetch time into proxy wakeup/backpressure, socket waiting,
+consumer no-progress polling, receiver SQLite durability or scheduler/throttle
+delay. No cause is asserted and no third matrix was run to replace the slowdown.
+
+The second-host artifact root is
+`/home/qq/chain-storage-second-host-20261220-120028cc-50ac96cd`.
+Its complete 197-member archive
+`storage-second-host-evidence-ai395-20261220.tar.xz` is 182460 bytes, SHA256
+`02f7d1e40ae5f52e408b55f0eda61da3c0920444f708cb59dcb2605d9c2da92a`.
+It retains all raw rows, stdout/stderr, exact source/binary and host identities,
+setup/build/native receipts, whole-program resources, replay code and all
+1682+1682 arithmetic checks. A further 108 cross-run pin/wire/reservation checks
+passed. These are recorded-data checks, not another benchmark.
+
+Baseline raw SHA256 is
+`97a55742a75678d42a9ca5ce1f63a6bd23569963e797ef91c4fbd3f4d306175e`,
+candidate raw
+`1a413ac32fe870e70f17b3a7374c20f4a84b76609e58632bf4ab666935491be1`.
+Baseline binary is
+`10beea0fedec8b41ba27b005d04758ab8313e74eae56e463b12c4bea93a3796c`,
+candidate binary
+`e3385ff4f08ec9e393d9c50e726300b44906d1d28122a8b2202f275ec8667919`.
+All whole-chain and production-activation qualification flags remain false.
