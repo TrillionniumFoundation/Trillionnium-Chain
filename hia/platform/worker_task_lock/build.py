@@ -7,7 +7,7 @@ import shutil
 import struct
 import subprocess
 from hia.platform.build import new_output
-from hia.platform.qualification_preflight import COMMAND, require_audit
+from hia.platform.worker_clock.preflight import capture_roster, run_audit
 from hia.platform.worker_journal_lock import build as lock_build, contract as lock_contract
 from hia.platform.worker_journal_next_task.contract import verify_renamed_object
 from hia.platform.worker_journal_write.contract import elf
@@ -63,6 +63,7 @@ def sources():
     test = "hia/tests/test_worker_task_lock.py"
     if (ROOT / test).exists():
         names.add(test)
+    names.update(capture_roster(ROOT)["source"])
     return {name: identity(ROOT / name) for name in sorted(names)}
 
 
@@ -120,15 +121,7 @@ def build(output):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, target)
     tools = {name: identity(path) for name, path in TOOLS.items()}
-    preflight = out / "preflight"
-    preflight.mkdir()
-    gate = subprocess.run(COMMAND, cwd=ROOT, capture_output=True, timeout=30)
-    (preflight / "stdout.raw").write_bytes(gate.stdout)
-    (preflight / "stderr.raw").write_bytes(gate.stderr)
-    save(preflight / "receipt.json", {"argv": COMMAND, "cwd": str(ROOT), "exit_code": gate.returncode,
-         "timed_out": False, "timeout_seconds": 30, "stdout": identity(preflight / "stdout.raw"),
-         "stderr": identity(preflight / "stderr.raw")})
-    require_audit(preflight)
+    run_audit(ROOT, out / "preflight")
     actual_lock, lock_proof = lock_build.build(out / "lock")
     lock_image = actual_lock.read_bytes()
     contract.lock_image(lock_image)
