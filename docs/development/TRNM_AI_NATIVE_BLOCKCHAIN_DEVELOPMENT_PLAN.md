@@ -21350,3 +21350,9 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 当前与此前完整 main 的两层逆换保持两个历史整文件标识不变；原生测试包括超过 1 MiB 的输入与输出，普通消费者增加三项两配置共享对照。完整测试、五段原生代码逐字节比对、构建配置检查和保留的失败历史见 [诊断截断验收记录](../../hia/qualification/worker-error-truncate-decisions-20261219/report.json)，调用契约见 [诊断截断说明](../../hia/platform/worker_decisions/ERROR_TRUNCATION.md)。
 
 迁移清单新增此版本化基础，既有包退役与全链原生完成门槛保持逐项验收。
+
+## 2026-12-19：恢复原始 Worker 对照的真实依赖快照
+
+四个既有原始实现对照构建器改为从固定历史 Git 树读取 Cargo.lock，并同时核验同树完整 main.rs。原锁文件、原始函数及完整文件标识、依赖图投影逻辑保持原值；当前依赖锁另行记录，构建前后均复核。缺失历史对象或存在来源覆盖时明确拒绝。
+
+工作流原文恢复器还核验完整的追加测试尾部，以保持既有修改拒绝断言。真实原始 Rust 对照、Direct/Selfhost 值比较以及早期失败记录见 [原始对照兼容验收](../../hia/qualification/worker-original-lock-20261219/report.json)。这一批完成对照重建兼容性修复，后续消费者继续使用相同原文与依赖基线。

@@ -26,6 +26,7 @@ if str(ROOT) not in sys.path:
 from hia.tests.worker_retry_main_original import read_original_main, original_main_binding
 from hia.tests.native_support import NativeModule
 from hia.tests.original_locked_graph import project_original_lock
+from hia.tests.worker_original_lock import read_original_worker_lock, original_worker_lock_binding
 from hia.tests.test_worker_audit_active_scope import active_block
 from hia.tools.generate_worker_commitment_hash import generate
 from hia.tools.ml_dsa_original import check_environment
@@ -178,6 +179,7 @@ def original_fixture(directory):
     directory.mkdir()
     guard = check_environment(ROOT, os.environ)
     main_binding = original_main_binding(ROOT)
+    lock_binding = original_worker_lock_binding(ROOT)
     main = read_original_main(ORIGINAL)
     if digest(main) != ORIGINAL_SHA256:
         raise AssertionError("Active original Worker main source changed")
@@ -215,7 +217,7 @@ fn main() -> io::Result<()> {
     (project / "src/main.rs").write_bytes(driver)
     (project / "Cargo.toml").write_text(MANIFEST)
     (directory / "original-main.rs").write_bytes(main)
-    lock = project_original_lock((ROOT / "trillionnium/Cargo.lock").read_bytes(), LOCK_SHA256,
+    lock = project_original_lock(read_original_worker_lock(ROOT), LOCK_SHA256,
                                  NAME, ("hex 0.4.3", "sha2 0.10.9"))
     (project / "Cargo.lock").write_bytes(lock)
     tools = {name: Path(shutil.which(name)).resolve(strict=True) for name in ("rustc", "cargo")}
@@ -246,13 +248,15 @@ fn main() -> io::Result<()> {
                  "--manifest-path", project / "Cargo.toml", "--", "-Dwarnings"], timeout=120, env=environment)
     artifact = project / "target/release" / NAME
     if (registry_inputs(metadata, lock, registry) != before
+            or original_worker_lock_binding(ROOT) != lock_binding
             or read_original_main(ORIGINAL) != main or original_main_binding(ROOT) != main_binding or (project / "Cargo.lock").read_bytes() != lock
             or (project / "Cargo.toml").read_text() != MANIFEST or (project / "src/main.rs").read_bytes() != driver
             or any(digest(path.read_bytes()) != tool_hashes[name] for name, path in tools.items())
             or not artifact.read_bytes().startswith(b"\x7fELF\x02\x01")):
         raise AssertionError("Original compilation source/tool interval changed")
     save(directory / "receipt.json", {"schema": "trnm.worker-commitment-original.v1", "status": "PASS",
-         "original_main_binding": main_binding, "main_sha256": ORIGINAL_SHA256, "unchanged_function_sha256": digest(body),
+         "original_main_binding": main_binding, "original_lock_binding": lock_binding,
+         "main_sha256": ORIGINAL_SHA256, "unchanged_function_sha256": digest(body),
          "unchanged_function_bytes": len(body), "driver_sha256": digest(driver),
          "full_lock_sha256": LOCK_SHA256, "projected_lock_sha256": digest(lock),
          "tool_sha256": tool_hashes, "environment_guard": guard, "features": features,

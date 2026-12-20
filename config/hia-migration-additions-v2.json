@@ -1,44 +1,17 @@
 {
-  "schema": "trnm.hia.migration.additions.v2",
   "base": {
-    "path": "config/hia-migration-v1.json",
     "bytes": 613313,
+    "path": "config/hia-migration-v1.json",
     "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
   },
   "caller_extensions": {
-    "platform/worker-private-automatic-diagnostics-v2": [
-      "hia/platform/worker_private_submission_static_v6/build.py",
-      "hia/platform/worker_private_submission_static_v6/derive.py",
-      "hia/platform/worker_private_submission_static_v6/package.py",
-      "hia/platform/worker_private_submission_static_v6/qualify.py",
-      "hia/platform/worker_private_consumer_v3/build.rs",
-      "hia/platform/worker_private_consumer_v3/consumer_tests.rs",
-      "hia/platform/worker_private_consumer_v3/dispatch.rs",
-      "hia/platform/worker_private_consumer_v3/transform.py",
-      "hia/tests/test_worker_private_submission_static_v6.py",
-      "hia/tests/test_worker_private_consumer_v3.py",
-      "hia/platform/worker_private_consumer_v3_qualification/contract.py",
-      "hia/platform/worker_private_consumer_v3_qualification/checkout.py",
-      "hia/platform/worker_private_consumer_v3_qualification/worker.py",
-      "hia/platform/worker_private_consumer_v3_qualification/qualify.py",
-      "hia/tests/test_worker_private_consumer_v3_qualification.py",
-      "hia/tests/test_worker_private_consumer_v3_qualification_contract.py",
-      "hia/platform/worker_ingress_consumer_v1/build.rs",
-      "hia/platform/worker_ingress_consumer_v1/contract.py",
-      "hia/platform/worker_ingress_consumer_v1/native.py",
-      "hia/platform/worker_ingress_consumer_v1/package.py",
-      "hia/platform/worker_ingress_consumer_v1/qualify.py",
-      "hia/platform/worker_ingress_consumer_v1/transform.py",
-      "hia/platform/worker_ingress_consumer_v1/worker.py",
-      "hia/tests/test_worker_ingress_consumer_v1.py",
-      "hia/platform/worker_ingress_consumer_v2/build.rs",
-      "hia/platform/worker_ingress_consumer_v2/contract.py",
-      "hia/platform/worker_ingress_consumer_v2/native.py",
-      "hia/platform/worker_ingress_consumer_v2/package.py",
-      "hia/platform/worker_ingress_consumer_v2/qualify.py",
-      "hia/platform/worker_ingress_consumer_v2/transform.py",
-      "hia/platform/worker_ingress_consumer_v2/worker.py",
-      "hia/tests/test_worker_ingress_consumer_v2.py",
+    "platform/worker-ingress-flush-update": [
+      "hia/platform/worker_ingress_flush_update_static_v1/build.py",
+      "hia/platform/worker_ingress_flush_update_static_v1/fixtures.py",
+      "hia/platform/worker_ingress_flush_update_static_v1/owner_sections.ld",
+      "hia/platform/worker_ingress_flush_update_static_v1/qualify.py",
+      "hia/platform/worker_ingress_flush_update_static_v1/qualification/client.c",
+      "hia/tests/test_worker_ingress_flush_update_static_v1.py",
       "hia/platform/worker_ingress_consumer_v3/build.rs",
       "hia/platform/worker_ingress_consumer_v3/contract.py",
       "hia/platform/worker_ingress_consumer_v3/native.py",
@@ -80,18 +53,77 @@
       "hia/platform/worker_ingress_consumer_v7/worker.py",
       "hia/tests/test_worker_ingress_consumer_v7.py"
     ],
+    "platform/worker-journal-ack-append": [
+      "hia/platform/worker_journal_ack_append_v2/authoring/generate_emitter.py",
+      "hia/platform/worker_journal_ack_append_v2/build.py",
+      "hia/platform/worker_journal_ack_append_v2/compose_adapter.py",
+      "hia/platform/worker_journal_ack_append_v2/original.py",
+      "hia/platform/worker_journal_ack_append_v2/qualify.py",
+      "hia/platform/worker_journal_ack_append_static_v2/build.py",
+      "hia/platform/worker_journal_ack_append_static_v2/qualify.py"
+    ],
+    "platform/worker-journal-ack-lookup": [
+      "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_emitter.py",
+      "hia/platform/worker_journal_ack_lookup_v2/build.py",
+      "hia/platform/worker_journal_ack_lookup_v2/compose_adapter.py",
+      "hia/platform/worker_journal_ack_lookup_v2/compose_typed.py",
+      "hia/platform/worker_journal_ack_lookup_v2/original.py",
+      "hia/platform/worker_journal_ack_lookup_v2/qualify.py",
+      "hia/platform/worker_journal_ack_lookup_static_v2/build.py",
+      "hia/platform/worker_journal_ack_lookup_static_v2/qualify.py"
+    ],
+    "platform/worker-journal-append": [
+      "hia/platform/worker_journal_append_v2/authoring/generate_emitter.py",
+      "hia/platform/worker_journal_append_v2/build.py",
+      "hia/platform/worker_journal_append_v2/compose_adapter.py",
+      "hia/platform/worker_journal_append_v2/qualify.py"
+    ],
+    "platform/worker-journal-log-append": [
+      "hia/platform/worker_journal_log_append_v2/authoring/generate_emitter.py",
+      "hia/platform/worker_journal_log_append_v2/build.py",
+      "hia/platform/worker_journal_log_append_v2/compose_adapter.py",
+      "hia/platform/worker_journal_log_append_v2/qualify.py",
+      "hia/platform/worker_journal_log_append_static_v2/build.py",
+      "hia/platform/worker_journal_log_append_static_v2/qualify.py"
+    ],
     "platform/worker-journal-replace": [
       "hia/platform/worker_journal_replace_v2/build.py",
       "hia/platform/worker_journal_replace_v2/qualify.py",
       "hia/platform/worker_journal_replace_static_v2/qualify.py"
     ],
-    "platform/worker-ingress-flush-update": [
-      "hia/platform/worker_ingress_flush_update_static_v1/build.py",
-      "hia/platform/worker_ingress_flush_update_static_v1/fixtures.py",
-      "hia/platform/worker_ingress_flush_update_static_v1/owner_sections.ld",
-      "hia/platform/worker_ingress_flush_update_static_v1/qualify.py",
-      "hia/platform/worker_ingress_flush_update_static_v1/qualification/client.c",
-      "hia/tests/test_worker_ingress_flush_update_static_v1.py",
+    "platform/worker-private-automatic-diagnostics-v2": [
+      "hia/platform/worker_private_submission_static_v6/build.py",
+      "hia/platform/worker_private_submission_static_v6/derive.py",
+      "hia/platform/worker_private_submission_static_v6/package.py",
+      "hia/platform/worker_private_submission_static_v6/qualify.py",
+      "hia/platform/worker_private_consumer_v3/build.rs",
+      "hia/platform/worker_private_consumer_v3/consumer_tests.rs",
+      "hia/platform/worker_private_consumer_v3/dispatch.rs",
+      "hia/platform/worker_private_consumer_v3/transform.py",
+      "hia/tests/test_worker_private_submission_static_v6.py",
+      "hia/tests/test_worker_private_consumer_v3.py",
+      "hia/platform/worker_private_consumer_v3_qualification/contract.py",
+      "hia/platform/worker_private_consumer_v3_qualification/checkout.py",
+      "hia/platform/worker_private_consumer_v3_qualification/worker.py",
+      "hia/platform/worker_private_consumer_v3_qualification/qualify.py",
+      "hia/tests/test_worker_private_consumer_v3_qualification.py",
+      "hia/tests/test_worker_private_consumer_v3_qualification_contract.py",
+      "hia/platform/worker_ingress_consumer_v1/build.rs",
+      "hia/platform/worker_ingress_consumer_v1/contract.py",
+      "hia/platform/worker_ingress_consumer_v1/native.py",
+      "hia/platform/worker_ingress_consumer_v1/package.py",
+      "hia/platform/worker_ingress_consumer_v1/qualify.py",
+      "hia/platform/worker_ingress_consumer_v1/transform.py",
+      "hia/platform/worker_ingress_consumer_v1/worker.py",
+      "hia/tests/test_worker_ingress_consumer_v1.py",
+      "hia/platform/worker_ingress_consumer_v2/build.rs",
+      "hia/platform/worker_ingress_consumer_v2/contract.py",
+      "hia/platform/worker_ingress_consumer_v2/native.py",
+      "hia/platform/worker_ingress_consumer_v2/package.py",
+      "hia/platform/worker_ingress_consumer_v2/qualify.py",
+      "hia/platform/worker_ingress_consumer_v2/transform.py",
+      "hia/platform/worker_ingress_consumer_v2/worker.py",
+      "hia/tests/test_worker_ingress_consumer_v2.py",
       "hia/platform/worker_ingress_consumer_v3/build.rs",
       "hia/platform/worker_ingress_consumer_v3/contract.py",
       "hia/platform/worker_ingress_consumer_v3/native.py",
@@ -171,39 +203,6 @@
       "hia/platform/worker_ingress_consumer_v7/worker.py",
       "hia/tests/test_worker_ingress_consumer_v7.py"
     ],
-    "platform/worker-journal-append": [
-      "hia/platform/worker_journal_append_v2/authoring/generate_emitter.py",
-      "hia/platform/worker_journal_append_v2/build.py",
-      "hia/platform/worker_journal_append_v2/compose_adapter.py",
-      "hia/platform/worker_journal_append_v2/qualify.py"
-    ],
-    "platform/worker-journal-ack-append": [
-      "hia/platform/worker_journal_ack_append_v2/authoring/generate_emitter.py",
-      "hia/platform/worker_journal_ack_append_v2/build.py",
-      "hia/platform/worker_journal_ack_append_v2/compose_adapter.py",
-      "hia/platform/worker_journal_ack_append_v2/original.py",
-      "hia/platform/worker_journal_ack_append_v2/qualify.py",
-      "hia/platform/worker_journal_ack_append_static_v2/build.py",
-      "hia/platform/worker_journal_ack_append_static_v2/qualify.py"
-    ],
-    "platform/worker-journal-log-append": [
-      "hia/platform/worker_journal_log_append_v2/authoring/generate_emitter.py",
-      "hia/platform/worker_journal_log_append_v2/build.py",
-      "hia/platform/worker_journal_log_append_v2/compose_adapter.py",
-      "hia/platform/worker_journal_log_append_v2/qualify.py",
-      "hia/platform/worker_journal_log_append_static_v2/build.py",
-      "hia/platform/worker_journal_log_append_static_v2/qualify.py"
-    ],
-    "platform/worker-journal-ack-lookup": [
-      "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_emitter.py",
-      "hia/platform/worker_journal_ack_lookup_v2/build.py",
-      "hia/platform/worker_journal_ack_lookup_v2/compose_adapter.py",
-      "hia/platform/worker_journal_ack_lookup_v2/compose_typed.py",
-      "hia/platform/worker_journal_ack_lookup_v2/original.py",
-      "hia/platform/worker_journal_ack_lookup_v2/qualify.py",
-      "hia/platform/worker_journal_ack_lookup_static_v2/build.py",
-      "hia/platform/worker_journal_ack_lookup_static_v2/qualify.py"
-    ],
     "worker-agent/adapter-retry-policy": [
       "hia/src/worker_agent/ACTIVE_RETRY.md",
       "hia/tests/test_worker_active_retry.py",
@@ -215,6 +214,22 @@
       "hia/platform/worker_decisions/README.md",
       "hia/tests/worker_retry_main_original.py",
       "hia/tests/test_worker_retry_main_original.py"
+    ],
+    "worker-agent/automatic-submission-record": [
+      "hia/tests/worker_original_lock.py",
+      "hia/tests/test_worker_original_lock.py"
+    ],
+    "worker-agent/automatic-submission-replay": [
+      "hia/tests/worker_original_lock.py",
+      "hia/tests/test_worker_original_lock.py"
+    ],
+    "worker-agent/commitment-hash": [
+      "hia/tests/worker_original_lock.py",
+      "hia/tests/test_worker_original_lock.py"
+    ],
+    "worker-agent/journal-ingress-encode": [
+      "hia/tests/worker_original_lock.py",
+      "hia/tests/test_worker_original_lock.py"
     ],
     "worker-agent/workflow-templates": [
       "hia/platform/worker_decisions/WORKFLOW_TEMPLATES.md",
@@ -228,6 +243,9 @@
   "native_foundations": [
     {
       "id": "worker_agent/model-output-verify-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original Worker UTF-8 output classification in HIA, preserving Unicode trim, empty/filler priority, normalized scalar count, and original acceptance/reason strings. Direct and pinned Selfhost differential tests use exact retained Rust declarations. Explicit source-bound ordinary Worker consumer selects Selfhost for Standard and receipt adapter call paths; model output is borrowed without copying. This addition does not accept original package retirement, default activation, cross-target or whole-chain completion.",
       "sources": [
         "hia/src/worker_agent/model_output_verify.hepta"
       ],
@@ -239,13 +257,13 @@
         "hia/platform/worker_decisions/qualify.py",
         "hia/platform/worker_decisions/check_profiles.py",
         "hia/platform/worker_decisions/README.md"
-      ],
-      "node_integration_complete": false,
-      "retirement_accepted": false,
-      "scope": "Complete original Worker UTF-8 output classification in HIA, preserving Unicode trim, empty/filler priority, normalized scalar count, and original acceptance/reason strings. Direct and pinned Selfhost differential tests use exact retained Rust declarations. Explicit source-bound ordinary Worker consumer selects Selfhost for Standard and receipt adapter call paths; model output is borrowed without copying. This addition does not accept original package retirement, default activation, cross-target or whole-chain completion."
+      ]
     },
     {
       "id": "worker_agent/assigned-eligibility-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Original assigned-task eligibility in HIA, preserving RequestStatus parsing, status-first priority, absent versus empty assignment, and exact UTF-8 worker equality. Genuine retained full Worker observer and Direct/Selfhost differential tests. Explicit ordinary Worker selection uses a checked owned input frame; allocation and performance parity remain independent qualifications. No package retirement, default activation, cross-target or whole-chain completion is accepted.",
       "sources": [
         "hia/src/worker_agent/assigned_eligibility.hepta"
       ],
@@ -258,10 +276,7 @@
         "hia/platform/worker_decisions/qualify.py",
         "hia/platform/worker_decisions/check_profiles.py",
         "hia/platform/worker_decisions/README.md"
-      ],
-      "node_integration_complete": false,
-      "retirement_accepted": false,
-      "scope": "Original assigned-task eligibility in HIA, preserving RequestStatus parsing, status-first priority, absent versus empty assignment, and exact UTF-8 worker equality. Genuine retained full Worker observer and Direct/Selfhost differential tests. Explicit ordinary Worker selection uses a checked owned input frame; allocation and performance parity remain independent qualifications. No package retirement, default activation, cross-target or whole-chain completion is accepted."
+      ]
     },
     {
       "id": "platform/worker-journal-ingress-snapshot-v2",
@@ -1764,6 +1779,9 @@
     },
     {
       "id": "worker_agent/adapter-error-truncate-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Versioned UTF-8 diagnostic truncation preserves original scalar limits, complete scalar count and exact suffix without the earlier policy byte ceiling or fixed decimal width. Direct and pinned Selfhost observations use the complete retained Worker. The fifth explicit ordinary Worker entry owns stdout/stderr diagnostic formatting; checked framing and allocation remain in the typed boundary. Original function bodies and both historical main identities remain frozen. Allocation/performance parity, default activation, cross-target and original-package retirement require separate qualification.",
       "sources": [
         "hia/src/worker_agent/adapter_error_truncate_v2.hepta"
       ],
@@ -1780,12 +1798,10 @@
         "hia/tests/worker_error_truncate_main_original.py",
         "hia/tests/worker_retry_main_original.py",
         "hia/platform/worker_decisions/check_profiles.py"
-      ],
-      "node_integration_complete": false,
-      "retirement_accepted": false,
-      "scope": "Versioned UTF-8 diagnostic truncation preserves original scalar limits, complete scalar count and exact suffix without the earlier policy byte ceiling or fixed decimal width. Direct and pinned Selfhost observations use the complete retained Worker. The fifth explicit ordinary Worker entry owns stdout/stderr diagnostic formatting; checked framing and allocation remain in the typed boundary. Original function bodies and both historical main identities remain frozen. Allocation/performance parity, default activation, cross-target and original-package retirement require separate qualification."
+      ]
     }
   ],
-  "whole_chain_native": false,
-  "production_activation": false
+  "production_activation": false,
+  "schema": "trnm.hia.migration.additions.v2",
+  "whole_chain_native": false
 }

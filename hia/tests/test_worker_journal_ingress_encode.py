@@ -114,12 +114,14 @@ def original_source():
 
 def compile_original(directory):
     from hia.tests.original_locked_graph import project_original_lock
+    from hia.tests.worker_original_lock import read_original_worker_lock, original_worker_lock_binding
     from hia.tools.ml_dsa_original import check_environment
     guard = check_environment(ROOT, os.environ)
     project = directory / "original"
     (project / "src").mkdir(parents=True)
     from hia.tests.worker_retry_main_original import original_main_binding
     main_binding = original_main_binding(ROOT)
+    lock_binding = original_worker_lock_binding(ROOT)
     driver, declarations = original_source()
     (project / "src/main.rs").write_bytes(driver)
     name = "trnm-worker-ingress-encode-original"
@@ -127,7 +129,7 @@ def compile_original(directory):
                 '[workspace]\n[dependencies]\nanyhow="=1.0.103"\n'
                 'serde={version="=1.0.229",features=["derive","alloc"]}\nserde_json="=1.0.149"\n')
     (project / "Cargo.toml").write_text(manifest)
-    lock = project_original_lock((ROOT / "trillionnium/Cargo.lock").read_bytes(), LOCK_SHA, name,
+    lock = project_original_lock(read_original_worker_lock(ROOT), LOCK_SHA, name,
                                  ("anyhow 1.0.103", "serde 1.0.229", "serde_json 1.0.149"))
     (project / "Cargo.lock").write_bytes(lock)
     tools = {name: Path(shutil.which(name)).resolve(strict=True) for name in ("rustc", "cargo")}
@@ -174,10 +176,12 @@ def compile_original(directory):
     artifact = project / "target/release" / name
     if not artifact.read_bytes().startswith(b"\x7fELF\x02\x01"):
         raise AssertionError("Original observer is not ELF64")
-    if original_source() != (driver, declarations) or original_main_binding(ROOT) != main_binding:
+    if (original_source() != (driver, declarations) or original_main_binding(ROOT) != main_binding
+            or original_worker_lock_binding(ROOT) != lock_binding):
         raise AssertionError("Original source changed during compilation")
     receipt = {"status": "PASS", "original_journal_sha256": ORIGINAL_SHA,
-               "original_main_binding": main_binding, "original_main_sha256": MAIN_SHA, "original_declarations": declarations,
+               "original_main_binding": main_binding, "original_lock_binding": lock_binding,
+               "original_main_sha256": MAIN_SHA, "original_declarations": declarations,
                "driver_sha256": sha(driver), "full_lock_sha256": LOCK_SHA,
                "projected_lock_sha256": sha(lock), "tools": tool_inputs, "commands": commands,
                "features": features, "environment_guard": guard,

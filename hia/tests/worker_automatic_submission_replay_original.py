@@ -15,6 +15,7 @@ import shutil
 import tomllib
 
 from hia.tests.original_locked_graph import project_original_lock
+from hia.tests.worker_original_lock import read_original_worker_lock, original_worker_lock_binding
 from hia.tests.test_worker_audit_active_scope import active_block
 from hia.tests.test_worker_commitment_hash import registry_inputs, run_retained, save
 from hia.tools.ml_dsa_original import check_environment
@@ -61,7 +62,10 @@ def fixture_source(root=ROOT):
         path = root / name
         require(path.is_file() and not any(part.is_symlink() for part in (path, *path.parents)),
                 "Original source is missing or linked: " + name)
-        raw = read_original_input(root, name)
+        try:
+            raw = read_original_input(root, name)
+        except ValueError as error:
+            raise ValueError("Exact active original source changed: " + name) from error
         require(digest(raw) == expected, "Exact active original source changed: " + name)
         captured[Path(name).name] = raw
     journal, main, workflow = (captured[name] for name in ("commit_salt.rs", "main.rs", "workflow_ops.rs"))
@@ -169,18 +173,22 @@ def compile_original(directory):
     guard = check_environment(ROOT, os.environ)
     workflow_binding = original_workflow_binding(ROOT)
     main_binding = original_main_binding(ROOT)
+    lock_binding = original_worker_lock_binding(ROOT)
     driver, declarations = fixture_source()
     project = directory / "project"
     (project / "src").mkdir(parents=True)
     (project / "src/main.rs").write_bytes(driver)
     (project / "Cargo.toml").write_text(MANIFEST)
     for name, expected in PINS.items():
-        raw = read_original_input(ROOT, name)
+        try:
+            raw = read_original_input(ROOT, name)
+        except ValueError as error:
+            raise ValueError("Original changed before capture") from error
         require(digest(raw) == expected, "Original changed before capture")
         (directory / ("original-" + Path(name).name)).write_bytes(raw)
     for name, raw in declarations.items():
         (directory / (name + ".rs.raw")).write_bytes(raw)
-    lock = project_original_lock((ROOT / "trillionnium/Cargo.lock").read_bytes(), LOCK_SHA256, NAME, PACKAGES)
+    lock = project_original_lock(read_original_worker_lock(ROOT), LOCK_SHA256, NAME, PACKAGES)
     (project / "Cargo.lock").write_bytes(lock)
     tools = {name: Path(shutil.which(name)).resolve(strict=True) for name in ("rustc", "cargo")}
     require(tools["rustc"].parent == tools["cargo"].parent, "Original toolchain families differ")
@@ -214,6 +222,7 @@ def compile_original(directory):
             and fixture_source() == (driver, declarations)
             and original_workflow_binding(ROOT) == workflow_binding
             and original_main_binding(ROOT) == main_binding
+            and original_worker_lock_binding(ROOT) == lock_binding
             and (project / "Cargo.lock").read_bytes() == lock
             and (project / "Cargo.toml").read_text() == MANIFEST
             and (project / "src/main.rs").read_bytes() == driver
@@ -221,7 +230,7 @@ def compile_original(directory):
             and artifact.read_bytes().startswith(b"\x7fELF\x02\x01"), "Original compilation source/tool interval changed")
     save(directory / "receipt.json", {"schema": "trnm.worker-automatic-replay-prefix-original.v1", "status": "PASS",
          "workflow_original_binding": workflow_binding,
-         "original_main_binding": main_binding,
+         "original_main_binding": main_binding, "original_lock_binding": lock_binding,
          "source_sha256": PINS, "declarations": {name: {"bytes": len(raw), "sha256": digest(raw)}
                                                   for name, raw in declarations.items()},
          "driver_sha256": digest(driver), "full_lock_sha256": LOCK_SHA256,

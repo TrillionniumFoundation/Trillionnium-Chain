@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs"
 ORIGINAL_SHA256 = "4f77f09be956af006e3d240297b34dabdf2a0a5131f22c72bc0e2bfb47cda2e5"
 MARKER = b"\n// BEGIN SELECTED WORKFLOW TEMPLATE CONSUMER V1\n"
+SELECTED_TEST_BYTES = 3106
+SELECTED_TEST_SHA256 = "6b1b4333f51dcd57ea440e2cefb147cb8b427b68aa443ee36ec7563475c5e697"
 DISPATCH_START = b"// BEGIN SELECTED WORKFLOW TEMPLATE DISPATCH V1\n"
 DISPATCH_END = b"// END SELECTED WORKFLOW TEMPLATE DISPATCH V1\n\n"
 DISPATCH_SHA256 = "ccef054779439a6f51e84fba6451e19497ac67b27c0c8ea5333544b2cd88a406"
@@ -35,6 +37,9 @@ def original_workflow_bytes(raw):
         retained, selected = raw.split(MARKER)
         require(selected.startswith(b"#[cfg(all(test, worker_decisions_hia))]\nmod native_workflow_template_tests {"),
                 "Selected workflow tests are absent")
+        require(len(selected) == SELECTED_TEST_BYTES
+                and sha256(selected).hexdigest() == SELECTED_TEST_SHA256,
+                "Selected workflow tests differ")
         require(raw.count(DISPATCH_START) == raw.count(DISPATCH_END) == 1,
                 "Selected workflow dispatch boundary differs")
         prefix, dispatch_tail = retained.split(DISPATCH_START)

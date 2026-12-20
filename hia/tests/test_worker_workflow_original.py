@@ -60,6 +60,15 @@ class WorkerWorkflowOriginal(unittest.TestCase):
             with self.subTest(size=len(changed)), self.assertRaises(ValueError):
                 original_workflow_bytes(changed)
 
+    def test_selected_test_tail_is_exactly_bound(self):
+        raw = (ROOT / WORKFLOW).read_bytes()
+        retained, selected = raw.split(MARKER)
+        altered = selected.replace(b"fn ", b"fn changed_", 1)
+        self.assertNotEqual(altered, selected)
+        for changed in (raw + b"\n", retained + MARKER + selected[:-1], retained + MARKER + altered):
+            with self.subTest(size=len(changed)), self.assertRaisesRegex(ValueError, "Selected workflow tests differ"):
+                original_workflow_bytes(changed)
+
 
 if __name__ == "__main__":
     unittest.main()
