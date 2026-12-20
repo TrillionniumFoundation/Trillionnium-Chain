@@ -3,6 +3,9 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 
 #[cfg(worker_decisions_hia)]
+pub mod adapter_retry;
+
+#[cfg(worker_decisions_hia)]
 pub mod decisions;
 
 #[cfg(worker_private_owner_bridge_hia)]

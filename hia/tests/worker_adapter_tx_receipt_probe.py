@@ -10,6 +10,7 @@ import subprocess
 import tarfile
 import tempfile
 
+from hia.tests.worker_retry_main_original import read_original_main
 from hia.tests.native_support import NativeModule
 from hia.tests.test_da_cell_adoption_transition import ROOT, RUST_TREE, run
 
@@ -55,7 +56,7 @@ def prepare(root, attempt_matrix=b"", *, ack_spans=False, frozen_candidate_head=
     if (sha256(main).hexdigest(), sha256(tests).hexdigest()) != (
         "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
         "aef3b81062ae91a50353b145fe9db0f7954e0f69b0332999ab67a4719940ecb8",
-    ) or (main,tests)!=((ROOT/MAIN).read_bytes(),(ROOT/TESTS).read_bytes()):
+    ) or (main,tests)!=(read_original_main(ROOT/MAIN),(ROOT/TESTS).read_bytes()):
         raise ValueError("not the active original Worker parser and tests")
     if main.count(ORIGINAL_SITE)!=1 or b"parse_tx_hash(&stdout).or_else(|| parse_tx_hash(&stderr))" not in main:
         raise ValueError("active old consumer/receipt parser changed")

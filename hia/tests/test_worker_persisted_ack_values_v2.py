@@ -66,7 +66,8 @@ def source_inputs():
 
 
 def original_source():
-    raw = MAIN.read_bytes()
+    from hia.tests.worker_retry_main_original import read_original_main
+    raw = read_original_main(MAIN)
     if sha(raw) != MAIN_SHA:
         raise AssertionError("Exact original worker main source changed")
     driver = (ROOT / OWN / "reference.rs").read_bytes()
@@ -82,6 +83,8 @@ def original_source():
 
 
 def compile_original(directory):
+    from hia.tests.worker_retry_main_original import original_main_binding
+    main_binding = original_main_binding(ROOT)
     driver, functions = original_source()
     path = directory / "original.rs"
     path.write_bytes(driver)
@@ -102,11 +105,11 @@ def compile_original(directory):
     (directory / "original-build.stderr.raw").write_bytes(p.stderr)
     if p.returncode or p.stdout or p.stderr or identity(rustc) != before:
         raise AssertionError("Unchanged original observer build failed: " + p.stderr.decode(errors="replace"))
-    if original_source() != (driver, functions):
+    if original_source() != (driver, functions) or original_main_binding(ROOT) != main_binding:
         raise AssertionError("Original source changed during build")
     save(directory / "original-build.json", {
         "argv": argv, "exit_code": p.returncode, "compiler": before, "artifact": identity(output),
-        "main_sha256": MAIN_SHA,
+        "original_main_binding": main_binding, "main_sha256": MAIN_SHA,
         "functions": {name: {"bytes": len(raw), "sha256": sha(raw)} for name, raw in functions.items()},
         "original_functions_unchanged": True, "preceding_read_boundary": "typed fixture",
         "whole_original_journal_recompiled": False, "panic_equivalence_claimed": False,

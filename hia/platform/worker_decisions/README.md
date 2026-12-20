@@ -1,21 +1,27 @@
 # Ordinary Worker HIA decisions
 
-This component connects two complete HIA value decisions to the ordinary
+This component connects three complete HIA value decisions to the ordinary
 `trnm-worker-agent` executable through an explicitly selected Selfhost archive.
-The actual `StandardProofAdapter::verify` and `assigned_skip_reason` callers
-select the native functions. TEE and ZK receipt adapters retain their existing
-receipt handling and reach the selected standard output classifier.
+The actual `StandardProofAdapter::verify`, `assigned_skip_reason`, transaction
+backoff, and LLM retry callers select the native functions. TEE and ZK receipt
+adapters retain their existing receipt handling and reach the selected standard
+output classifier.
 
 | Decision | Native entry | Preserved behavior |
 | --- | --- | --- |
 | Model output | `trnm_worker_model_output_hia_v1` | Original Unicode trim, empty-output precedence, control/filler exclusions, scalar limit, acceptance and reason strings |
 | Assigned eligibility | `trnm_worker_assigned_eligibility_hia_v1` | Canonical RequestStatus parsing, status-first priority, absent versus empty assignment, exact worker bytes |
+| Adapter retry | `trnm_worker_adapter_retry_policy_hia_v1` | Full-width saturating backoff, retriable/attempt priority, zero-delay no-sleep, unchanged terminal results and exact sleep ordering |
 
 The output classifier borrows the existing UTF-8 string without copying it.
 The eligibility boundary constructs one checked frame containing the three
 strings. That frame has no policy length ceiling, but it adds an allocation
 whose performance and allocation-failure parity require separate measurement.
-Both HIA objects are import-free and own no filesystem, process or network state.
+The retry boundary uses a 17-byte stack request and a 9-byte result, checks the
+unchanged output suffix and scratch, and rejects every nonzero native status or
+non-Boolean retry result. Its raw native return type is `u32`, and the six
+borrowed-buffer ABI arguments use `usize` extents on the admitted target. Every
+HIA object is import-free and owns no filesystem, process or network state.
 
 ## Build selection
 
@@ -34,7 +40,7 @@ reject unknown profiles, missing feature selection, a different target, missing
 verified dependency metadata, changed bound sources or changed archive bytes.
 A malformed native result is an explicit contract error in the selected caller.
 
-The archive contains two independently emitted objects from the repository's
+The archive contains three independently emitted objects from the repository's
 pinned Selfhost compiler. Only their public `f0` symbols are renamed; the build
 compares the complete original and renamed `.text` sections byte for byte.
 The source manifest binds each actual composition dependency, the component
@@ -54,6 +60,9 @@ python3 -B -m unittest hia.tests.test_worker_model_output_verify -v
 python3 -B -m unittest hia.tests.test_worker_assigned_eligibility -v
 TRNM_HIA_ASSIGNED_BACKEND=direct python3 -B -m unittest \
   hia.tests.test_worker_assigned_eligibility -v
+python3 -B -m unittest hia.tests.test_worker_active_retry -v
+TRNM_HIA_RETRY_BACKEND=direct python3 -B -m unittest \
+  hia.tests.test_worker_active_retry -v
 python3 -B -m hia.platform.worker_decisions.static_build \
   --output /tmp/trnm-worker-decisions-rebuild
 ```
@@ -67,7 +76,8 @@ those files.
 
 The ordinary consumer qualification runs complete default and selected Worker
 tests, compares their exact test rosters, checks the three additional native
-paired tests, and inspects both the executable and unit-test ELF. It verifies
+paired tests and the three retry comparisons present in both profiles, and
+inspects both the executable and unit-test ELF. It verifies
 the complete emitted HIA text, including internal helpers, rather than only a
 symbol name. Raw command output and exit codes remain in the qualification
 directory together with source snapshots and structured results.
@@ -97,14 +107,30 @@ native-profile variables, disables default features, and rejects accidental
 native selection at compile time. Source bytes are checked before and after
 observation.
 
-Both kernels execute against Direct and Selfhost. Their tests cover malformed
+The retry integration retains all four original declarations as `*_original`
+helpers. Default production calls these helpers; selected tests also retain
+them. The original transaction loop calls `backoff_delay_ms_original`, and the
+original LLM loop calls `exp_backoff_delay_ms_original`, which itself calls the
+original backoff. No retained reference loop reaches a selected wrapper. The
+source guard allows only these exact identifier changes before comparing the
+frozen original declaration hashes. The complete Worker observer still builds
+separate original and native-consumer copies.
+
+The integrated retry tests compare every returned field and the full operation
+and sleep trace with the original loop: 1,380 LLM cases and 2,049 transaction
+cases. They include terminal and execution failures, retry-budget exhaustion,
+zero-delay schedules, attempt 63/64 saturation, and full-width retry limits with
+early termination. Scalar checks cover both sides of every saturation threshold
+and compare the selected typed policy predicate at full-width attempt limits.
+
+The output and eligibility kernels execute against Direct and Selfhost. Their tests cover malformed
 UTF-8, frame/configuration truncation, full-width limits, result-capacity
 priority, unchanged caller buffers, Unicode boundary cases and large strings.
 Selfhost tests exercise actual spans above one MiB; the Direct foreign-buffer
 test wrapper retains its existing one-MiB extent limit. The eligibility suite
 declares that one Direct fixture limitation explicitly.
 
-## Qualified results — 2026-12-19
+## Retained two-core qualification — 2026-12-19
 
 | Check | Actual result |
 | --- | --- |
@@ -129,7 +155,27 @@ subsequent run. Inventory-reference and sparse-checkout setup failures are also
 retained with their corrections. Successful later results do not replace those
 earlier observations.
 
-The migration inventory registers both additions without accepting any original
+These retained results cover the output and eligibility integration before the
+retry entry was added. The retry increment has a separate three-object archive,
+full default/selected qualification and renewed build-profile checks, recorded
+in [the retry qualification report](../../qualification/worker-retry-decisions-20261219/report.json).
+The previous archive remains the evidence for the two-core baseline.
+
+The migration inventory registers the output and eligibility additions without accepting any original
 Rust package retirement. Whole-chain default activation, package retirement,
 cross-target equivalence and composition with the older independently bound
 Worker profiles retain their existing qualification requirements.
+
+## Retry source compatibility and fixture permissions
+
+The current complete Worker source is recorded independently from the retained
+original. `worker_retry_main_original.py` checks all four retained bodies,
+their original-only call graph, and the exact selected regions before reversing
+only the named integration edits. The complete recovered file must match the
+existing historical SHA256; existing original pins are unchanged. Eight controls
+check this recovery and reject unrelated changes.
+
+Run qualification with process-local `umask 077` so the existing private-file
+fixtures have owner-only creation permissions. The initial Mac SSH qualification
+inherited `umask 0002` and failed twelve existing permission checks in each mode.
+That failure remains in the evidence; product permission checks are unchanged.

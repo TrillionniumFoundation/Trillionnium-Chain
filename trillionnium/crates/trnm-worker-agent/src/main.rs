@@ -852,7 +852,22 @@ pub(crate) fn persisted_ack_hashes_for_task(
     Ok(hashes)
 }
 
+#[cfg(any(worker_decisions_hia, test))]
 fn backoff_delay_ms(base_ms: u64, attempt: u32) -> u64 {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::adapter_retry::policy(base_ms, attempt, 0, false)
+            .expect("selected native Worker retry policy refused its typed request")
+            .delay_ms
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        backoff_delay_ms_original(base_ms, attempt)
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn backoff_delay_ms_original(base_ms: u64, attempt: u32) -> u64 {
     if base_ms == 0 {
         return 0;
     }
@@ -895,6 +910,21 @@ fn parse_command_spec(spec: &str) -> Result<(String, Vec<String>)> {
     Ok((program, args))
 }
 
+#[cfg(not(worker_decisions_hia))]
+fn run_adapter_with_retry_inner<F, S>(
+    max_retries: u32,
+    backoff_ms: u64,
+    exec_attempt: F,
+    sleeper: S,
+) -> Result<AdapterExecResult>
+where
+    F: FnMut() -> Result<Output>,
+    S: FnMut(Duration),
+{
+    run_adapter_with_retry_inner_original(max_retries, backoff_ms, exec_attempt, sleeper)
+}
+
+#[cfg(worker_decisions_hia)]
 fn run_adapter_with_retry_inner<F, S>(
     max_retries: u32,
     backoff_ms: u64,
@@ -942,6 +972,68 @@ where
 
         if attempt < max_retries {
             let delay_ms = backoff_delay_ms(backoff_ms, attempt);
+            if delay_ms > 0 {
+                sleeper(Duration::from_millis(delay_ms));
+            }
+        }
+    }
+
+    Ok(AdapterExecResult {
+        ok: false,
+        rc: last_rc,
+        tx_hash: last_tx_hash,
+        terminal: false,
+    })
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn run_adapter_with_retry_inner_original<F, S>(
+    max_retries: u32,
+    backoff_ms: u64,
+    mut exec_attempt: F,
+    mut sleeper: S,
+) -> Result<AdapterExecResult>
+where
+    F: FnMut() -> Result<Output>,
+    S: FnMut(Duration),
+{
+    let mut last_rc = 1;
+    let mut last_tx_hash: Option<String> = None;
+
+    for attempt in 0..=max_retries {
+        let out = exec_attempt()?;
+        let rc = out.status.code().unwrap_or(1);
+        let stdout = String::from_utf8_lossy(&out.stdout);
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        let tx_hash = parse_tx_hash(&stdout).or_else(|| parse_tx_hash(&stderr));
+
+        if out.status.success() {
+            return Ok(AdapterExecResult {
+                ok: true,
+                rc: RC_OK,
+                tx_hash: tx_hash.or(last_tx_hash),
+                terminal: true,
+            });
+        }
+
+        last_rc = rc;
+        if tx_hash.is_some() {
+            last_tx_hash = tx_hash;
+        }
+
+        // deterministic terminal rejections (duplicate/nonce_rejected/slo_violation)
+        // should not retry.
+        if is_deterministic_rejection(rc) {
+            return Ok(AdapterExecResult {
+                ok: false,
+                rc,
+                tx_hash: last_tx_hash,
+                terminal: true,
+            });
+        }
+
+        if attempt < max_retries {
+            let delay_ms = backoff_delay_ms_original(backoff_ms, attempt);
             if delay_ms > 0 {
                 sleeper(Duration::from_millis(delay_ms));
             }
@@ -1139,8 +1231,14 @@ pub(crate) struct AdapterError {
     pub(crate) context: String,
 }
 
+#[cfg(test)]
 fn exp_backoff_delay_ms(base_ms: u64, attempt: u32) -> u64 {
     backoff_delay_ms(base_ms, attempt)
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn exp_backoff_delay_ms_original(base_ms: u64, attempt: u32) -> u64 {
+    backoff_delay_ms_original(base_ms, attempt)
 }
 
 fn run_llm_adapter_once(
@@ -1185,7 +1283,65 @@ fn run_llm_adapter_once(
         })
 }
 
+#[cfg(not(worker_decisions_hia))]
 fn run_llm_adapter_with_retry_inner<F, S>(
+    max_retries: u32,
+    backoff_ms: u64,
+    op: F,
+    sleeper: S,
+) -> std::result::Result<LlmAdapterResponse, AdapterError>
+where
+    F: FnMut() -> std::result::Result<LlmAdapterResponse, AdapterError>,
+    S: FnMut(Duration),
+{
+    run_llm_adapter_with_retry_inner_original(max_retries, backoff_ms, op, sleeper)
+}
+
+#[cfg(worker_decisions_hia)]
+fn run_llm_adapter_with_retry_inner<F, S>(
+    max_retries: u32,
+    backoff_ms: u64,
+    mut op: F,
+    mut sleeper: S,
+) -> std::result::Result<LlmAdapterResponse, AdapterError>
+where
+    F: FnMut() -> std::result::Result<LlmAdapterResponse, AdapterError>,
+    S: FnMut(Duration),
+{
+    let mut last_error: Option<AdapterError> = None;
+    for attempt in 0..=max_retries {
+        match op() {
+            Ok(resp) => return Ok(resp),
+            Err(err) => {
+                let policy = trnm_worker_task_state_boundary::adapter_retry::policy(
+                    backoff_ms,
+                    attempt,
+                    max_retries,
+                    err.kind == AdapterErrorKind::Retriable,
+                )
+                .expect("selected native Worker retry policy refused its typed request");
+                let should_retry = policy.should_retry;
+                last_error = Some(err);
+                if should_retry {
+                    let delay_ms = policy.delay_ms;
+                    if delay_ms > 0 {
+                        sleeper(Duration::from_millis(delay_ms));
+                    }
+                    continue;
+                }
+                break;
+            }
+        }
+    }
+
+    Err(last_error.unwrap_or(AdapterError {
+        kind: AdapterErrorKind::Retriable,
+        context: "llm adapter failed: unknown error".to_string(),
+    }))
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn run_llm_adapter_with_retry_inner_original<F, S>(
     max_retries: u32,
     backoff_ms: u64,
     mut op: F,
@@ -1203,7 +1359,7 @@ where
                 let should_retry = err.kind == AdapterErrorKind::Retriable && attempt < max_retries;
                 last_error = Some(err);
                 if should_retry {
-                    let delay_ms = exp_backoff_delay_ms(backoff_ms, attempt);
+                    let delay_ms = exp_backoff_delay_ms_original(backoff_ms, attempt);
                     if delay_ms > 0 {
                         sleeper(Duration::from_millis(delay_ms));
                     }
@@ -2247,6 +2403,9 @@ pub(crate) fn adapter_error_signal(kind: AdapterErrorKind) -> ReputationSignal {
         AdapterErrorKind::NonRetriable => ReputationSignal::AdapterNonRetriable,
     }
 }
+
+#[cfg(all(test, unix))]
+mod tests_adapter_retry;
 
 #[cfg(test)]
 mod tests;

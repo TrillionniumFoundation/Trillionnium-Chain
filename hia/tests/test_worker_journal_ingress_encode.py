@@ -89,7 +89,8 @@ def large_fixture(spec):
 
 
 def original_source():
-    journal, main = ORIGINAL.read_bytes(), ORIGINAL.with_name("main.rs").read_bytes()
+    from hia.tests.worker_retry_main_original import read_original_main
+    journal, main = ORIGINAL.read_bytes(), read_original_main(ORIGINAL.with_name("main.rs"))
     if sha(journal) != ORIGINAL_SHA or sha(main) != MAIN_SHA:
         raise AssertionError("Exact original journal/record source changed")
     driver = RUST_OBSERVER.encode()
@@ -117,6 +118,8 @@ def compile_original(directory):
     guard = check_environment(ROOT, os.environ)
     project = directory / "original"
     (project / "src").mkdir(parents=True)
+    from hia.tests.worker_retry_main_original import original_main_binding
+    main_binding = original_main_binding(ROOT)
     driver, declarations = original_source()
     (project / "src/main.rs").write_bytes(driver)
     name = "trnm-worker-ingress-encode-original"
@@ -171,10 +174,10 @@ def compile_original(directory):
     artifact = project / "target/release" / name
     if not artifact.read_bytes().startswith(b"\x7fELF\x02\x01"):
         raise AssertionError("Original observer is not ELF64")
-    if original_source() != (driver, declarations):
+    if original_source() != (driver, declarations) or original_main_binding(ROOT) != main_binding:
         raise AssertionError("Original source changed during compilation")
     receipt = {"status": "PASS", "original_journal_sha256": ORIGINAL_SHA,
-               "original_main_sha256": MAIN_SHA, "original_declarations": declarations,
+               "original_main_binding": main_binding, "original_main_sha256": MAIN_SHA, "original_declarations": declarations,
                "driver_sha256": sha(driver), "full_lock_sha256": LOCK_SHA,
                "projected_lock_sha256": sha(lock), "tools": tool_inputs, "commands": commands,
                "features": features, "environment_guard": guard,

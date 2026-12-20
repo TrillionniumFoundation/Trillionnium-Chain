@@ -23,6 +23,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+from hia.tests.worker_retry_main_original import read_original_main, original_main_binding
 from hia.tests.native_support import NativeModule
 from hia.tests.original_locked_graph import project_original_lock
 from hia.tests.test_worker_audit_active_scope import active_block
@@ -176,7 +177,8 @@ def original_fixture(directory):
     directory = Path(directory)
     directory.mkdir()
     guard = check_environment(ROOT, os.environ)
-    main = ORIGINAL.read_bytes()
+    main_binding = original_main_binding(ROOT)
+    main = read_original_main(ORIGINAL)
     if digest(main) != ORIGINAL_SHA256:
         raise AssertionError("Active original Worker main source changed")
     body = active_block(main, b"pub(crate) fn commitment(")
@@ -244,13 +246,13 @@ fn main() -> io::Result<()> {
                  "--manifest-path", project / "Cargo.toml", "--", "-Dwarnings"], timeout=120, env=environment)
     artifact = project / "target/release" / NAME
     if (registry_inputs(metadata, lock, registry) != before
-            or ORIGINAL.read_bytes() != main or (project / "Cargo.lock").read_bytes() != lock
+            or read_original_main(ORIGINAL) != main or original_main_binding(ROOT) != main_binding or (project / "Cargo.lock").read_bytes() != lock
             or (project / "Cargo.toml").read_text() != MANIFEST or (project / "src/main.rs").read_bytes() != driver
             or any(digest(path.read_bytes()) != tool_hashes[name] for name, path in tools.items())
             or not artifact.read_bytes().startswith(b"\x7fELF\x02\x01")):
         raise AssertionError("Original compilation source/tool interval changed")
     save(directory / "receipt.json", {"schema": "trnm.worker-commitment-original.v1", "status": "PASS",
-         "main_sha256": ORIGINAL_SHA256, "unchanged_function_sha256": digest(body),
+         "original_main_binding": main_binding, "main_sha256": ORIGINAL_SHA256, "unchanged_function_sha256": digest(body),
          "unchanged_function_bytes": len(body), "driver_sha256": digest(driver),
          "full_lock_sha256": LOCK_SHA256, "projected_lock_sha256": digest(lock),
          "tool_sha256": tool_hashes, "environment_guard": guard, "features": features,
@@ -375,7 +377,7 @@ class WorkerCommitmentHash(unittest.TestCase):
 
     def test_generated_source_and_original_identity(self):
         self.assertEqual(SOURCE.read_text(), generate())
-        self.assertEqual(digest(ORIGINAL.read_bytes()), ORIGINAL_SHA256)
+        self.assertEqual(digest(read_original_main(ORIGINAL)), ORIGINAL_SHA256)
         for module in self.modules.values():
             self.assertEqual(module.receipt["chain_migration"]["source_sha256"], digest(SOURCE.read_bytes()))
             self.assertEqual(module.receipt["chain_migration"]["toolchain_revision"],

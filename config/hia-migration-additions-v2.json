@@ -203,6 +203,18 @@
       "hia/platform/worker_journal_ack_lookup_v2/qualify.py",
       "hia/platform/worker_journal_ack_lookup_static_v2/build.py",
       "hia/platform/worker_journal_ack_lookup_static_v2/qualify.py"
+    ],
+    "worker-agent/adapter-retry-policy": [
+      "hia/src/worker_agent/ACTIVE_RETRY.md",
+      "hia/tests/test_worker_active_retry.py",
+      "hia/tests/worker_active_retry_original.py",
+      "hia/tests/rust_worker_active_retry_observer.rs",
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/platform/worker_decisions/README.md",
+      "hia/tests/worker_retry_main_original.py",
+      "hia/tests/test_worker_retry_main_original.py"
     ]
   },
   "native_foundations": [

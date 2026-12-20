@@ -21,6 +21,7 @@ import traceback
 
 from hia.platform.worker_journal_write.contract import elf
 from hia.tests import check_worker_task_lock_consumer as retained
+from hia.tests import worker_active_retry_original as retry_reference
 from . import static_build as native
 
 ROOT = native.ROOT
@@ -36,6 +37,11 @@ ADDED_TESTS = frozenset({
     "assigned::tests::native_assigned_decision_matches_original_precedence_and_exact_workers",
     "proof_adapter::native_worker_decision_tests::native_model_output_matches_unchanged_original_and_receipt_adapters",
     "proof_adapter::native_worker_decision_tests::native_model_output_borrows_more_than_one_mebibyte",
+})
+RETRY_TESTS = frozenset({
+    "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",
+    "tests_adapter_retry::selected_llm_retry_matches_original_result_and_sleep_order",
+    "tests_adapter_retry::selected_transaction_retry_matches_original_result_and_sleep_order",
 })
 require, identity, save = native.require, native.identity, native.save
 
@@ -155,8 +161,9 @@ def inspect_image(binary, native_directory, selected):
         require(not expected & defined, "Default Worker contains a selected decision owner")
         return result
     observations = native.inspect_linked_text(raw, native_directory)
-    require({row["symbol"] for row in observations} == expected and len(observations) == 2,
-            "Ordinary Worker does not contain both exact native decisions")
+    require({row["symbol"] for row in observations} == expected
+            and len(observations) == len(native.ENTRIES),
+            "Ordinary Worker does not contain every exact native decision")
     phoff, phentsize, phnum = header[5], header[9], header[10]
     require(phentsize == 56 and phnum > 0 and phoff + phnum * phentsize <= len(raw),
             "Worker ELF program headers are incomplete")
@@ -326,6 +333,9 @@ def compare_rosters(modes):
         require(not set(default) & added and set(selected) - set(default) == added
                 and set(default) - set(selected) == set(),
                 "Default/selected exact full test roster differs: " + suite)
+        if suite == "trnm-worker-agent":
+            require(RETRY_TESTS <= set(default) & set(selected),
+                    "Complete retry comparisons are missing from an ordinary Worker profile")
         comparisons[suite] = {"default_count": len(default), "selected_count": len(selected),
                               "removed": [], "added": sorted(added), "exact_roster_relation": True}
     return comparisons
@@ -359,6 +369,8 @@ def qualify(output, target, native_directory, selected_target=None):
         runtime.update(LC_ALL="C.UTF-8", LANG="C.UTF-8", LANGUAGE="C")
         env.update(LC_ALL="C.UTF-8", LANG="C.UTF-8", LANGUAGE="C")
         before, native_before = sources(), native_inputs(native_directory)
+        retry_reference.active_functions((ROOT / retry_reference.WORKER_MAIN).read_bytes())
+        result["retained_retry_function_sha256"] = retry_reference.FROZEN_FUNCTIONS
         save(output / "source-before.json", before)
         save(output / "native-before.json", native_before)
         temporary = output / "tmp"
@@ -379,7 +391,9 @@ def qualify(output, target, native_directory, selected_target=None):
         require(all(row["exit_code"] == 0 and not row["timed_out"] for row in commands.records),
                 "Qualification contains an unsuccessful actual command")
         result.update(status="PASS", all_six_full_suites_executed=True,
-                      selected_added_tests=sorted(ADDED_TESTS), locked_cargo_commands=True)
+                      selected_added_tests=sorted(ADDED_TESTS),
+                      retry_comparisons_in_both_profiles=sorted(RETRY_TESTS),
+                      locked_cargo_commands=True)
     except Exception as error:
         result.update(status="FAIL", failure=repr(error))
         (output / "failure.txt").write_text(traceback.format_exc())

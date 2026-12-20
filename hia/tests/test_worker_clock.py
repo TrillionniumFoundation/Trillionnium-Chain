@@ -11,6 +11,7 @@ import tempfile
 import time
 import unittest
 
+from hia.tests.worker_retry_main_original import read_original_main
 from hia.platform.worker_clock import build as owner
 from hia.platform.worker_clock import elf_profile
 from hia.tests.native_support import NativeModule
@@ -64,7 +65,10 @@ def request(mode, seconds=0, nanos=0, error=0):
 
 
 def original_source(path=MAIN):
-    raw = Path(path).read_bytes()
+    try:
+        raw = read_original_main(path)
+    except ValueError as error:
+        raise ValueError("Exact original Worker source changed") from error
     owner.require(digest(raw) == MAIN_SHA256, "Exact original Worker source changed")
     body = active_block(raw, b"pub(crate) fn now_ms()")
     template = (HERE / "qualification/original.rs").read_bytes()

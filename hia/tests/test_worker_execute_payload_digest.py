@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 
+from hia.tests.worker_retry_main_original import read_original_main, original_main_binding
 from hia.platform.auth_delta_candidate.run_signed_h1 import toolchain
 from hia.tests.check_worker_task_state_advance_cli import frozen, prepare
 from hia.tests.check_worker_workflow_display_cli import MAIN, bound, compile_binary, token
@@ -192,7 +193,8 @@ def normal_flow(binary, effects, env, observed):
 
 
 def ordinary_cli():
-    bound(sys.platform == "linux" and digest((ROOT / MAIN).read_bytes()) == LIVE_MAIN_SHA,
+    main_binding = original_main_binding(ROOT)
+    bound(sys.platform == "linux" and digest(read_original_main(ROOT / MAIN)) == LIVE_MAIN_SHA,
           "Current reviewed Worker source or Linux CLI differs")
     bound(frozen.git_oid(frozen.ORACLE + ":trillionnium") == frozen.RUST
           and frozen.git_oid(frozen.ORACLE + ":config/pon") == frozen.PON, "Wrong oracle anchors")
@@ -223,7 +225,8 @@ def ordinary_cli():
                               "max_cli_payload_bytes": maximum, "max_plus_one_exec_e2big": True,
                               "main_blob": checked[MAIN][1],
                               "transcript_sha256": digest(json.dumps(transcript).encode())}
-    print(json.dumps({"original": frozen.ORACLE, "profiles": profiles, "distinct_observed_os_salts": len(observed),
+    bound(original_main_binding(ROOT) == main_binding, "Original main input changed during CLI qualification")
+    print(json.dumps({"original_main_binding": main_binding, "original": frozen.ORACLE, "profiles": profiles, "distinct_observed_os_salts": len(observed),
                       "production": False, "submission": False, "templates_executed": False}, sort_keys=True))
 
 

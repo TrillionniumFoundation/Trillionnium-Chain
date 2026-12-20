@@ -1,4 +1,4 @@
-"""Build and independently inspect the two selected ordinary Worker HIA objects."""
+"""Build and independently inspect the selected ordinary Worker HIA objects."""
 from __future__ import annotations
 
 import argparse
@@ -20,6 +20,8 @@ ENTRIES = (
      "trnm_worker_model_output_hia_v1"),
     ("assigned_eligibility", "hia/src/worker_agent/assigned_eligibility.hepta",
      "trnm_worker_assigned_eligibility_hia_v1"),
+    ("adapter_retry_policy", "hia/src/worker_agent/adapter_retry_policy.hepta",
+     "trnm_worker_adapter_retry_policy_hia_v1"),
 )
 PUBLICATION = (
     "worker_decisions_source.json", "worker_decisions_binding.rs",
@@ -29,12 +31,14 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-agent/Cargo.toml",
     "trillionnium/crates/trnm-worker-agent/build.rs",
     "trillionnium/crates/trnm-worker-agent/src/assigned.rs",
+    "trillionnium/crates/trnm-worker-agent/src/main.rs",
     "trillionnium/crates/trnm-worker-agent/src/proof_adapter.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
     "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/decisions.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/adapter_retry.rs",
 )
 
 

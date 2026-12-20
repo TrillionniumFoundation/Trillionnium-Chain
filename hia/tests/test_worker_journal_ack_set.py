@@ -58,7 +58,8 @@ def sources():
     return {p.relative_to(ROOT).as_posix():identity(p) for p in sorted(paths)}
 
 def original_source():
-    main=MAIN.read_bytes()
+    from hia.tests.worker_retry_main_original import read_original_main
+    main=read_original_main(MAIN)
     if sha(main)!=MAIN_SHA:raise AssertionError('Exact original main source changed')
     driver=(ROOT/'hia/platform/worker_journal_ack_set/reference.rs').read_bytes();declarations={}
     for name in ('load_acked','is_task_acked'):
@@ -69,6 +70,8 @@ def original_source():
     return driver,declarations
 
 def compile_original(directory):
+    from hia.tests.worker_retry_main_original import original_main_binding
+    main_binding=original_main_binding(ROOT)
     driver,declarations=original_source();path=directory/'original.rs';path.write_bytes(driver)
     for name,raw in declarations.items():(directory/('original-'+name+'.rs')).write_bytes(raw)
     rustc=Path(shutil.which('rustc')).resolve(strict=True);before=identity(rustc)
@@ -79,10 +82,10 @@ def compile_original(directory):
     artifact=directory/'original.elf';argv=[str(rustc),'--edition=2021','-O','-Dwarnings',str(path),'-o',str(artifact)]
     p=subprocess.run(argv,capture_output=True,timeout=60)
     (directory/'original-build.stdout.raw').write_bytes(p.stdout);(directory/'original-build.stderr.raw').write_bytes(p.stderr)
-    if p.returncode or p.stdout or p.stderr or identity(rustc)!=before or original_source()!=(driver,declarations):
+    if p.returncode or p.stdout or p.stderr or identity(rustc)!=before or original_source()!=(driver,declarations) or original_main_binding(ROOT)!=main_binding:
         raise AssertionError('Fresh exact original projection/membership build failed: '+p.stderr.decode(errors='replace'))
     save(directory/'original-build.json',{'argv':argv,'exit_code':p.returncode,'compiler':before,'artifact':identity(artifact),
-        'main_sha256':MAIN_SHA,'declarations':{n:{'bytes':len(r),'sha256':sha(r)} for n,r in declarations.items()},
+        'original_main_binding':main_binding,'main_sha256':MAIN_SHA,'declarations':{n:{'bytes':len(r),'sha256':sha(r)} for n,r in declarations.items()},
         'original_functions_unchanged':True,'preceding_read_boundary':'typed fixture',
         'whole_original_journal_recompiled':False,'original_hashset_iteration_order_claimed':False})
     return artifact

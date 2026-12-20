@@ -21327,3 +21327,10 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 本轮新增后 HIA 清单登记 1,096 个源文件、558 个既有内核单元与 238 个原生基础单元。M10 继续按部分迁移管理，26 个原 Rust 包均保留，退休接受数为零。任务资格封装目前复制三段文本到一次受检分配，分配失败和性能等价仍需单独验证；其他目标平台、旧 Worker 原生配置组合及默认启用沿用独立验收要求。
 
 实现与复现命令见 [Worker decisions 说明](../../hia/platform/worker_decisions/README.md)。本轮真实执行结果、源码与日志归档见 [验证报告](../../hia/qualification/worker-decisions-20261219/report.json)。下一项继续接入现有 adapter retry/backoff HIA 策略，以完整活动 Worker 为对照，保持零等待时不调用 sleeper 的真实行为。
+
+
+## 2026-12-19：普通 Worker 的 HIA 重试与退避接入
+
+显式 Worker decisions 配置增加 adapter retry policy 第三个原生入口。实际事务循环与 LLM 循环使用固定编译器产出的 HIA 饱和指数退避和重试判定；17 字节请求与 9 字节响应使用栈缓冲区，零延迟不调用 sleeper，终止结果、永久错误、最后错误与等待顺序沿用原有语义。四个原始函数以仅修改标识符的方式保留，原始调用闭包只可到达原始 helper，并由冻结函数摘要及负例检查约束。
+
+完整活动 Worker 的独立对照覆盖 814 组全宽数值、1,380 条 LLM 轨迹和 2,049 条事务轨迹；普通 Worker 的默认与 HIA 两种构建另行执行完整测试名单、严格 Clippy、格式及七项构建选择/拒绝检查。实际已执行结果、三入口机器码和源码记录见 [重试接入验证报告](../../hia/qualification/worker-retry-decisions-20261219/report.json)，复现方式见 [活动重试对照说明](../../hia/src/worker_agent/ACTIVE_RETRY.md)。此次接入沿用现有 HIA 策略内核，历史迁移基线保留，由增量调用方清单登记真实消费者；26 个原 Rust 包及默认启用、跨平台、系统资源所有权的验收仍继续推进。
