@@ -8,7 +8,11 @@ This directory implements a missing, small statistical component for learning fr
 authorized observable agent trajectories. It supplies pure state transitions and
 reproducible arithmetic. The existing Hepta owner retains disclosure, persistence,
 evaluation, selection, installation and withdrawal responsibility. It does not add
-a second trainer, journal, model registry or payment ledger.
+a second trainer, model registry or payment ledger. The subsequent
+[durable owner adapter](DURABLE_OWNER.md) uses the existing native checkpoint CAS
+for this statistical lifecycle, with immutable evidence objects, cross-plan
+lifetime budgets, exact request retries and real-process recovery controls. It
+does not replace the ordinary Hepta execution/selection/install owners.
 
 ## What the reference implementation does
 
@@ -34,7 +38,10 @@ states are JSON compatible. The caller must atomically persist the proposed stat
 and its complete evidence under the existing durable owner, advance its trusted
 head, and prevent rollback or duplicate application across hosts. Merely hashing a
 submitted state does not establish that it is the current owner head. This module
-does not implement that durable owner or a network consensus protocol.
+does not implement that durable owner or a network consensus protocol. The
+separate [checkpoint adapter](checkpoint_owner.py) now supplies a concrete native
+CAS-backed owner for this reference state. Its full contract and external recovery
+custody requirements are in [DURABLE_OWNER.md](DURABLE_OWNER.md).
 
 ## Frozen model and data identities
 
@@ -175,22 +182,33 @@ admission path by this change.
 
 ## Reproduction and evidence
 
-Run from the repository root, using Python 3.11 or later:
+Run the original pure statistical controls from the repository root, using Python
+3.11 or later:
 
 ```sh
 bash scripts/project-preflight.sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
-  -s qualification/trajectory-useful-learning -p 'test_*.py' -v
+  -s qualification/trajectory-useful-learning -p 'test_useful_learning_gate.py' -v
 ```
 
 The finite suite covers candidate-before-challenge ordering, fixed references and
 semantics, paired arithmetic and alpha spending, old-task retention, complete cost
 caps, episode/source deduplication, exposure overlap, interrupted attempts, JSON
 state readback, stale heads, bounded trial consumption and terminal replay.
-Its losses and resource counters are explicitly synthetic fixtures. Passing them
-does not measure a real model, a live owner CAS or independent decentralized use.
+Its losses and resource counters are explicitly synthetic fixtures. Passing these
+original pure controls does not measure a real model, a live owner CAS or independent decentralized use.
 See [the repository audit](REPOSITORY_AUDIT.md) for the existing implementation and
 the remaining path to a complete system.
+
+The [durable owner controls](DURABLE_OWNER.md#reproduction) separately build and
+execute the real native checkpoint daemon. They add actual CAS, concurrent-writer,
+lost-response, process-death and explicit cold-recovery observations. The native
+suite requires the actual binary and cannot silently substitute a mock or skip.
+It retains false model-efficacy, execution-authentication, independent-evaluation,
+reward and production-activation claims.
+The [recorded desktop run](durable_owner_evidence/run_002/result.json) passed all
+33 controls, including 11 native controls; the earlier local Unix-bind refusal is
+preserved separately in [run_001](durable_owner_evidence/run_001/result.json).
 
 The separate [HIA numerical bridge](HIA_BRIDGE.md) executes the original candidate's
 native QRR1 residual kernel against a real Rust ridge-head fit. Its 14 numerical

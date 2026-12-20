@@ -1,0 +1,50 @@
+{
+  "actual_model_execution_authenticated": false,
+  "concurrent_native_cas_observed": true,
+  "conditional_lifetime_alpha_accounting_implemented": true,
+  "consensus_work_admitted": false,
+  "exact_request_recovery_observed": true,
+  "first_run": {
+    "native_fixture_setup_errors": 11,
+    "non_daemon_tests_passed": 22,
+    "reason": "executor refused Unix socket bind with EPERM; native assertions were not reached",
+    "result": "FAIL"
+  },
+  "fixture_only_changes_between_runs": [
+    "test_checkpoint_owner.py"
+  ],
+  "independent_evaluation_authenticated": false,
+  "independent_recovery_custody_authenticated": false,
+  "native_binary_sha256": "e8fd925bb8a71ff0c5d37e78f606bff8b55157fc7ffe7feda19e7405f1a9ea14",
+  "native_component_execution_observed": true,
+  "ordinary_product_integration": false,
+  "preserved_failure": "durable_owner_evidence/run_001/result.json",
+  "production_activation": false,
+  "remaining_requirements": [
+    "operational external full-journal checkpoint custody and authority-crash availability",
+    "physical capacity admission and explicit archival/recovery over a longer service lifetime",
+    "authorized genuine model execution and complete release artifact binding",
+    "representative fresh independent evaluation and controller/scope governance",
+    "ordinary learner/evaluator/selection/install/readback and consumer-benefit integration"
+  ],
+  "reward_authorized": false,
+  "schema": "trajectory-useful-learning-durable-owner-qualification-v1",
+  "source_base_commit": "ed9b421b058a10b35ce6029ecab774fd021a7ed0",
+  "source_sha256": {
+    "checkpoint_owner.py": "42babefc0c2f60d69a9a934b3553bf14fbb75f483edebd6e41f1aa25b62e6667",
+    "checkpoint_transport.py": "54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02",
+    "test_checkpoint_owner.py": "a315781031266bae4914f01ce01696752c2e6aa31995156ff18f02a6572e3ef0",
+    "test_checkpoint_transport.py": "9bd50c3a6fe0532361c30c02c0e2b4e7efc5d3b24466d6a7cdcc3bc14286ca9f",
+    "test_useful_learning_gate.py": "c294e132893505df17b624821889eeccd2f4b7e73e03ec08bfb795ce8df5356a",
+    "useful_learning_gate.py": "d6b6d0e3a6a27af083582433dc469d447747a8a2f4997acb8ecd03b9b7a661e4"
+  },
+  "successful_run": "durable_owner_evidence/run_002/result.json",
+  "successful_tests": {
+    "native_daemon": 11,
+    "object_and_profile": 6,
+    "original_statistical": 16,
+    "skipped": 0,
+    "total": 33
+  },
+  "task_date": "2026-12-19 America/New_York"
+}

@@ -1,0 +1,128 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/tmp/hepta-chain-owner-20261219-5f90a61e/source",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TRNM_CHECKPOINT_BIN": "/tmp/hepta-chain-owner-20261219-5f90a61e/trnm-external-node-checkpoint-v2"
+  },
+  "executor_clock_utc": "2026-12-19T23:55:45.799828+00:00",
+  "exit_code": 0,
+  "host_alias": "desktop",
+  "host_setup": {
+    "directory": "/tmp/hepta-chain-owner-20261219-5f90a61e",
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "unix_bind": true
+  },
+  "independent_evaluation_authenticated": false,
+  "native_binary_sha256": "e8fd925bb8a71ff0c5d37e78f606bff8b55157fc7ffe7feda19e7405f1a9ea14",
+  "native_source_sha256": {
+    "trillionnium/crates/trnm-checkpoint-store/src/journal_checkpoint_v1.rs": "459d5b0d193af13908b5890526f5dd8d13d9147027d3c863f3a08b55b9e8c87a",
+    "trillionnium/crates/trnm-checkpoint-store/src/lib.rs": "7a6fdd2f6d24c94a28b5425d0f77ebd78b6a967071b664fae9c624d0e5acae16",
+    "trillionnium/crates/trnm-checkpoint-types/src/lib.rs": "68fb5b973d4a10ce436aea58171c9ac779affef9dca56157a4fbb32db2dbdd3d",
+    "trillionnium/crates/trnm-checkpoint-types/src/record.rs": "591a253e098517a43bcd0215f1507e0ba1be1047b59948bdada371cb0458804c"
+  },
+  "ordinary_product_integration": false,
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "production_activation": false,
+  "python_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "remote_runner_sha256": "b5d8c3f0a8c13ec5aa4b7b801b1d0f47ba9ca5f51e0bcd76abe685821f6d80d1",
+  "result": "PASS",
+  "reward_authorized": false,
+  "runtime_job_id": "1a290bb6613-774e-a213",
+  "runtime_status": {
+    "at_unix_ms": 1797724545895,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a290bb6613-774e-a213",
+    "launch_nonce": "a85b723b86354e749b8ee0bd5c2f4ea6",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 8070,
+        "stored": 8070
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "same_controller": true,
+  "schema": "trajectory-useful-learning-durable-owner-execution-v1",
+  "scores_and_costs": "synthetic fixtures",
+  "source_and_binary_unchanged": true,
+  "source_archive": {
+    "checkpoint_owner.py": {
+      "file": "checkpoint_owner.py.source",
+      "sha256": "42babefc0c2f60d69a9a934b3553bf14fbb75f483edebd6e41f1aa25b62e6667"
+    },
+    "checkpoint_transport.py": {
+      "file": "checkpoint_transport.py.source",
+      "sha256": "54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02"
+    },
+    "test_checkpoint_owner.py": {
+      "file": "test_checkpoint_owner.py.source",
+      "sha256": "a315781031266bae4914f01ce01696752c2e6aa31995156ff18f02a6572e3ef0"
+    },
+    "test_checkpoint_transport.py": {
+      "file": "test_checkpoint_transport.py.source",
+      "sha256": "9bd50c3a6fe0532361c30c02c0e2b4e7efc5d3b24466d6a7cdcc3bc14286ca9f"
+    },
+    "test_useful_learning_gate.py": {
+      "file": "test_useful_learning_gate.py.source",
+      "sha256": "c294e132893505df17b624821889eeccd2f4b7e73e03ec08bfb795ce8df5356a"
+    },
+    "useful_learning_gate.py": {
+      "file": "useful_learning_gate.py.source",
+      "sha256": "d6b6d0e3a6a27af083582433dc469d447747a8a2f4997acb8ecd03b9b7a661e4"
+    }
+  },
+  "source_base_commit": "ed9b421b058a10b35ce6029ecab774fd021a7ed0",
+  "source_sha256": {
+    "checkpoint_owner.py": "42babefc0c2f60d69a9a934b3553bf14fbb75f483edebd6e41f1aa25b62e6667",
+    "checkpoint_transport.py": "54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02",
+    "test_checkpoint_owner.py": "a315781031266bae4914f01ce01696752c2e6aa31995156ff18f02a6572e3ef0",
+    "test_checkpoint_transport.py": "9bd50c3a6fe0532361c30c02c0e2b4e7efc5d3b24466d6a7cdcc3bc14286ca9f",
+    "test_useful_learning_gate.py": "c294e132893505df17b624821889eeccd2f4b7e73e03ec08bfb795ce8df5356a",
+    "useful_learning_gate.py": "d6b6d0e3a6a27af083582433dc469d447747a8a2f4997acb8ecd03b9b7a661e4"
+  },
+  "source_state": "exact transferred qualification snapshot; uncommitted at execution",
+  "stderr_sha256": "8c975d35e861f8ef06918dea3ea1523771b827662be66fc3e90bc22f00dfe7a4",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "task_date": "2026-12-19 America/New_York",
+  "wall_seconds": 11.646516357082874
+}

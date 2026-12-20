@@ -1,0 +1,20 @@
+{
+  "after_sha256": "47765a523496ad0844b36e5dca81a0fd40f54885c1e03d93c7c748d63f90c22f",
+  "before_sha256": "9a8212d76afa9ee3f663a8ad33f953f1635b36ecbccf8396d02b100f0bea155b",
+  "declared_test_client_request_ms": 4000,
+  "diagnosis_scope": "fixture budget mismatch consistent with early EOF; historical server-stage timing was not available",
+  "historical_log_provenance": "exact excerpt retrieved by parent agent from the historical CI run; not a new execution",
+  "native_validation": "pending targeted execution",
+  "observed_announcement_ordinal": 1,
+  "observed_elapsed_ns": 444244029,
+  "original_fixture_server_request_ms": 250,
+  "production_source_changed": false,
+  "schema": "trajectory-useful-learning-ttl-fixture-diagnosis-v1",
+  "signed_ttl_still_live_seconds_at_error": 1.555581,
+  "source_base_commit": "ed9b421b058a10b35ce6029ecab774fd021a7ed0",
+  "source_path": "trillionnium/crates/trnm-data-availability/src/cell/discovery/sequence_tests.rs",
+  "task_date": "2026-12-19 America/New_York",
+  "unchanged_overall_seconds": 10,
+  "unchanged_server_lifetime_seconds": 30,
+  "unchanged_signed_ttl_seconds": 2
+}

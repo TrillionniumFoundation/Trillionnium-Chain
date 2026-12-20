@@ -1,0 +1,72 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "qualification/trajectory-useful-learning",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TRNM_CHECKPOINT_BIN": "/workspace/scratch/5f90a61e491c/Trillionnium-Chain/trillionnium/target/debug/trnm-external-node-checkpoint-v2"
+  },
+  "executor_clock_utc": "2026-12-19T23:50:34.696336+00:00",
+  "exit_code": 1,
+  "independent_evaluation_authenticated": false,
+  "native_binary_sha256": "e8fd925bb8a71ff0c5d37e78f606bff8b55157fc7ffe7feda19e7405f1a9ea14",
+  "ordinary_product_integration": false,
+  "production_activation": false,
+  "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "result": "FAIL",
+  "reward_authorized": false,
+  "same_controller": true,
+  "schema": "trajectory-useful-learning-durable-owner-execution-v1",
+  "scores_and_costs": "synthetic fixtures",
+  "source_archive": {
+    "checkpoint_owner.py": {
+      "file": "checkpoint_owner.py.source",
+      "sha256": "42babefc0c2f60d69a9a934b3553bf14fbb75f483edebd6e41f1aa25b62e6667"
+    },
+    "checkpoint_transport.py": {
+      "file": "checkpoint_transport.py.source",
+      "sha256": "54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02"
+    },
+    "test_checkpoint_owner.py": {
+      "file": "test_checkpoint_owner.py.source",
+      "sha256": "2dbfc4418cd81e089a40c8b742f215a20f706936b4bc06d2663a164d8bd9eb36"
+    },
+    "test_checkpoint_transport.py": {
+      "file": "test_checkpoint_transport.py.source",
+      "sha256": "9bd50c3a6fe0532361c30c02c0e2b4e7efc5d3b24466d6a7cdcc3bc14286ca9f"
+    },
+    "test_useful_learning_gate.py": {
+      "file": "test_useful_learning_gate.py.source",
+      "sha256": "c294e132893505df17b624821889eeccd2f4b7e73e03ec08bfb795ce8df5356a"
+    },
+    "useful_learning_gate.py": {
+      "file": "useful_learning_gate.py.source",
+      "sha256": "d6b6d0e3a6a27af083582433dc469d447747a8a2f4997acb8ecd03b9b7a661e4"
+    }
+  },
+  "source_base_commit": "ed9b421b058a10b35ce6029ecab774fd021a7ed0",
+  "source_sha256": {
+    "qualification/trajectory-useful-learning/checkpoint_owner.py": "42babefc0c2f60d69a9a934b3553bf14fbb75f483edebd6e41f1aa25b62e6667",
+    "qualification/trajectory-useful-learning/checkpoint_transport.py": "54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02",
+    "qualification/trajectory-useful-learning/test_checkpoint_owner.py": "2dbfc4418cd81e089a40c8b742f215a20f706936b4bc06d2663a164d8bd9eb36",
+    "qualification/trajectory-useful-learning/test_checkpoint_transport.py": "9bd50c3a6fe0532361c30c02c0e2b4e7efc5d3b24466d6a7cdcc3bc14286ca9f",
+    "qualification/trajectory-useful-learning/test_useful_learning_gate.py": "c294e132893505df17b624821889eeccd2f4b7e73e03ec08bfb795ce8df5356a",
+    "qualification/trajectory-useful-learning/useful_learning_gate.py": "d6b6d0e3a6a27af083582433dc469d447747a8a2f4997acb8ecd03b9b7a661e4",
+    "trillionnium/crates/trnm-checkpoint-store/src/journal_checkpoint_v1.rs": "459d5b0d193af13908b5890526f5dd8d13d9147027d3c863f3a08b55b9e8c87a",
+    "trillionnium/crates/trnm-checkpoint-store/src/lib.rs": "7a6fdd2f6d24c94a28b5425d0f77ebd78b6a967071b664fae9c624d0e5acae16",
+    "trillionnium/crates/trnm-checkpoint-types/src/lib.rs": "68fb5b973d4a10ce436aea58171c9ac779affef9dca56157a4fbb32db2dbdd3d",
+    "trillionnium/crates/trnm-checkpoint-types/src/record.rs": "591a253e098517a43bcd0215f1507e0ba1be1047b59948bdada371cb0458804c"
+  },
+  "source_state": "new qualification files uncommitted; exact source hashes and copies retained",
+  "task_date": "2026-12-19 America/New_York",
+  "wall_seconds": 22.70320016000005
+}
