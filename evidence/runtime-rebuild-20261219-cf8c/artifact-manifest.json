@@ -1,0 +1,199 @@
+{
+  "schema": "trnm.reviewed-runtime-increment-publication.v1",
+  "base_commit": "7d056719c2e906337c65ff17c8c95619ab7cf297",
+  "source_patch_sha256": "184505b513577b44326313c439cfe2d6e25c87ee6675fe7726364dc65d11a34f",
+  "source_changes": [
+    {
+      "path": "hia/tools/executor_original_workspace.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "bytes": 10914,
+        "sha256": "685a6146a3d3d7394c54e962b30a6bd8905fb84448113ebf4d3ca9d15e8ee30e",
+        "git_blob": "0f0943949759313bac5475ff49ceb8a2fa925487"
+      }
+    },
+    {
+      "path": "hia/tools/qualify_executor_original.py",
+      "operation": "modify",
+      "before": {
+        "bytes": 19711,
+        "sha256": "c5105a980de4338ee3293b661ab330e4e6bdca8c741af8514dac42a8554742d2",
+        "git_blob": "f01c14f986fa7f3d47736ff63de380e67041090f"
+      },
+      "after": {
+        "bytes": 25885,
+        "sha256": "eff8c669e7d24be1bf2ece44dcd2c7a0a40104eda82bf32f52d4fbd0f591b60c",
+        "git_blob": "509cba041600ebb08d60cb4be503ea02b6903a51"
+      }
+    },
+    {
+      "path": "hia/tests/test_executor_original_workspace.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "bytes": 10196,
+        "sha256": "6394a26d89be769ccdfbc34aad0a537e3ccc34b70d9143b744fabc6e18cdd489",
+        "git_blob": "9ed05e596a6afc6793f42a88fb87f7a528b6dc1f"
+      }
+    },
+    {
+      "path": "hia/tests/test_executor_original_linking.py",
+      "operation": "modify",
+      "before": {
+        "bytes": 10014,
+        "sha256": "7dbc8e68fc10dd2e25b8507299f3961de727352e209dea2ed24b5313ec80b2d3",
+        "git_blob": "f64756c75182af71d0b679bb42522dc8628f2d09"
+      },
+      "after": {
+        "bytes": 16824,
+        "sha256": "265a40401c0a166f6f1c038c8f5bc8f65368e389b57ed13f5b0534205bb0c629",
+        "git_blob": "ccf5cbaf062e487b1c9271c99f9400bf5d1e0e4f"
+      }
+    },
+    {
+      "path": ".github/workflows/hia-native-migration.yml",
+      "operation": "modify",
+      "before": {
+        "bytes": 489946,
+        "sha256": "48351c6d2f2cbc767a7773bb15a28f7cdd597d4be90bf87c2129b664a9cece42",
+        "git_blob": "7ccb44343b11c777f17d434849cf6fbec15eda25"
+      },
+      "after": {
+        "bytes": 489993,
+        "sha256": "a478cd4574f5e5e2e05a8da2b3287040162e8bc42e24fdcfcec0f6b8ecc3d358",
+        "git_blob": "66375c0ce8e6223431c0c8505cc43825c43a5e01"
+      }
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/node_commit_observation_v1.rs",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "bytes": 12508,
+        "sha256": "1ffcbc9d030bc8fa73f7c021e6eb665c45d647ced385b4fb6e0836787d9f0b88",
+        "git_blob": "3ceb8874541fcec7792d3b12fb5140c103b0385e"
+      }
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "operation": "modify",
+      "before": {
+        "bytes": 1848409,
+        "sha256": "81fb476a511356bb862b1b3a3b62ba1ffcb151b252b8d3769b33b2631d758585",
+        "git_blob": "36dc7a1083f7a4410a09440a47a0a6d3895924ce"
+      },
+      "after": {
+        "bytes": 1853411,
+        "sha256": "01268d711dfe1e23597788649646e7db4ee49c350091eb53622ecc72290db103",
+        "git_blob": "23468b51843cea07de4d587c9dc6eccab5a5d19b"
+      }
+    },
+    {
+      "path": "config/pon/pq-cross-branch-corpus-v1.json",
+      "operation": "modify",
+      "before": {
+        "bytes": 769569,
+        "sha256": "9cc97b70758ef8c4b7b7dfc4f4225a873870d78fd5f6e9a22c95f550ac323f41",
+        "git_blob": "985a425b1fa8d7489dadd4ad18264f112b8fd4fb"
+      },
+      "after": {
+        "bytes": 769569,
+        "sha256": "67658316b318bf1c71eb06d82339410fe88d8050e315be777e0e5f1d7cf57824",
+        "git_blob": "42a660775793846ec1c85c04590e96344fbaf31f"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 2869,
+      "sha256": "73d7f8998b931e109dcf7c223a2eca6d3369b28aaef4803508f2299c8f2e9d7b"
+    },
+    {
+      "path": "change-manifest.json",
+      "bytes": 7564,
+      "sha256": "4dcb05d506fdeff2d8797d01fab10032c9baa2c3e03f7d05b3eb495909151193"
+    },
+    {
+      "path": "compiled-functional-raw-evidence-v2.tar.gz",
+      "bytes": 30626,
+      "sha256": "0e1051b7ee413e8c36532d9c51997fcd6f70b0b8ed3eca82339f78af972a7b2c"
+    },
+    {
+      "path": "source-preparation.json",
+      "bytes": 3206,
+      "sha256": "31d0c037d136fb9e0449cd4ee428e5dabb83abad660eae4dbc56babe42ed50e2"
+    },
+    {
+      "path": "source-preparation.stdout.log.gz",
+      "bytes": 3001,
+      "sha256": "77d24a0d6233297c3af59c878d237c151ee21a60208732062449197bc5251ce6",
+      "encoding": "gzip",
+      "decoded_path": "source-preparation.stdout.log",
+      "decoded_bytes": 16070,
+      "decoded_sha256": "2d27b2eb1d99ff44aa8621ec81fa9f1b8957123a13976ce187d6fe5adc1bcba2"
+    },
+    {
+      "path": "source-preparation.status.json.gz",
+      "bytes": 336,
+      "sha256": "3566a5cc804e64c09a0655f65a201ff2716f4796dfb5e17cad3d42792a74fd9e",
+      "encoding": "gzip",
+      "decoded_path": "source-preparation.status.json",
+      "decoded_bytes": 735,
+      "decoded_sha256": "c0848bbb9ab832f70d7cd45a61a8bf14594261d0584507a47c814e6ef31713b1"
+    },
+    {
+      "path": "native-status.json",
+      "bytes": 734,
+      "sha256": "dd1eb06e0a4b5d59d27f908fe37b092ad07dea7c51c3d07183fe76d284872f94"
+    },
+    {
+      "path": "native.stdout.log.gz",
+      "bytes": 4660,
+      "sha256": "2646465e17fd598cc55ab3abe94762bb9f0ed512fb783416d019391c5fc60bda",
+      "encoding": "gzip",
+      "decoded_path": "native.stdout.log",
+      "decoded_bytes": 14360,
+      "decoded_sha256": "fc207e04462c61d26a1dd80759bd50673577ac5888c093f92d2c52cc554d2927"
+    },
+    {
+      "path": "original-unknown-fence.json",
+      "bytes": 1157,
+      "sha256": "cfc0ca6ffd897911da84e546f0670bb2a29695b62d3119438966efce7b8b20ac"
+    },
+    {
+      "path": "runtime-attempt-register.json",
+      "bytes": 14741,
+      "sha256": "2b49642588b93c728269568e2ce3fa42f2af4c63d2b55c1bff262b49d939b5ed"
+    },
+    {
+      "path": "runtime-attempt-receipts.json",
+      "bytes": 5706,
+      "sha256": "5fa5b38e15b035833a45e2b954585bf2bb3156d5d0b45c355f7d1de1bb1104d6"
+    }
+  ],
+  "original_executor_executed": false,
+  "whole_ci_qualified": false,
+  "network_tps_qualified": false,
+  "production_activated": false,
+  "separate_hia_tip_integrated": false,
+  "initial_staging_manifest_sha256": "d1a8de646d7b023de3d963244298b9f329ada00d6c6d0fe5eb0fedfbb872611f",
+  "log_packaging": "Two original ignored .log files are retained as deterministic gzip; decoded bytes were compared exactly; original local files retained.",
+  "pre_whitespace_packaging_manifest_sha256": "a5c38cbd0bc342413ed51cddc00ac01c655abee44680a2e5ac77c8d4f789ddd6",
+  "status_packaging": "Original status bytes, including its terminal blank line, are losslessly gzip encoded; no historical runtime input or receipt is rewritten.",
+  "prepublication_artifact_manifest_sha256": "199dc61110d9b83cef27b37bd9b0c528bb105cca2d523d412c10fa8c3ae0280f",
+  "prepublication_change_manifest_sha256": "56f0037de0f158aab26b5830355b57192cece4f2a38569621b6e6ba4b02adaaf",
+  "previous_source_patch_sha256": "2d85d0e43a55a94bb181976fc44d4784dcf8484fd253e12f5c7e9b4a8c8db77c",
+  "publication_adjustment": {
+    "reason": "Existing staged preflight bounds workflow to 490000 bytes; preserve that boundary and original toolchain install flags.",
+    "original_patch_sha256": "2d85d0e43a55a94bb181976fc44d4784dcf8484fd253e12f5c7e9b4a8c8db77c",
+    "workflow_before_adjustment_bytes": 490099,
+    "workflow_after_adjustment_bytes": 489993,
+    "changes": "Omit the added display name and shorten one adjacent existing display name. The exact rustup command, minimal toolchain profile and --no-self-update remain unchanged.",
+    "toolchain_install_command": "rustup toolchain install 1.95.0 --profile minimal --no-self-update",
+    "workflow_executed": false,
+    "runtime_code_or_measured_profiles_changed": false,
+    "reverse_original_and_apply_publishable_exact_bytes_checked": true
+  }
+}

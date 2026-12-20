@@ -1,0 +1,196 @@
+{
+  "schema": "trnm.stage2-final-change-manifest.v1",
+  "base_commit": "7d056719c2e906337c65ff17c8c95619ab7cf297",
+  "known_separate_hia_candidate": "1b16fb6d7b5b7d80ddbf0781bdf625ee925980a7",
+  "candidate_directory": "/tmp/chain-cf8c-publication/stage2_executor_publishable",
+  "patch": {
+    "path": "/tmp/chain-cf8c-publication/runtime_stage2_publishable.patch",
+    "bytes": 66041,
+    "sha256": "184505b513577b44326313c439cfe2d6e25c87ee6675fe7726364dc65d11a34f",
+    "git_blob": "90439abd446cec547d09a42f0ee8c4e30adf7412"
+  },
+  "files": [
+    {
+      "path": "hia/tools/executor_original_workspace.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "bytes": 10914,
+        "sha256": "685a6146a3d3d7394c54e962b30a6bd8905fb84448113ebf4d3ca9d15e8ee30e",
+        "git_blob": "0f0943949759313bac5475ff49ceb8a2fa925487"
+      }
+    },
+    {
+      "path": "hia/tools/qualify_executor_original.py",
+      "operation": "modify",
+      "before": {
+        "bytes": 19711,
+        "sha256": "c5105a980de4338ee3293b661ab330e4e6bdca8c741af8514dac42a8554742d2",
+        "git_blob": "f01c14f986fa7f3d47736ff63de380e67041090f"
+      },
+      "after": {
+        "bytes": 25885,
+        "sha256": "eff8c669e7d24be1bf2ece44dcd2c7a0a40104eda82bf32f52d4fbd0f591b60c",
+        "git_blob": "509cba041600ebb08d60cb4be503ea02b6903a51"
+      }
+    },
+    {
+      "path": "hia/tests/test_executor_original_workspace.py",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "bytes": 10196,
+        "sha256": "6394a26d89be769ccdfbc34aad0a537e3ccc34b70d9143b744fabc6e18cdd489",
+        "git_blob": "9ed05e596a6afc6793f42a88fb87f7a528b6dc1f"
+      }
+    },
+    {
+      "path": "hia/tests/test_executor_original_linking.py",
+      "operation": "modify",
+      "before": {
+        "bytes": 10014,
+        "sha256": "7dbc8e68fc10dd2e25b8507299f3961de727352e209dea2ed24b5313ec80b2d3",
+        "git_blob": "f64756c75182af71d0b679bb42522dc8628f2d09"
+      },
+      "after": {
+        "bytes": 16824,
+        "sha256": "265a40401c0a166f6f1c038c8f5bc8f65368e389b57ed13f5b0534205bb0c629",
+        "git_blob": "ccf5cbaf062e487b1c9271c99f9400bf5d1e0e4f"
+      }
+    },
+    {
+      "path": ".github/workflows/hia-native-migration.yml",
+      "operation": "modify",
+      "before": {
+        "bytes": 489946,
+        "sha256": "48351c6d2f2cbc767a7773bb15a28f7cdd597d4be90bf87c2129b664a9cece42",
+        "git_blob": "7ccb44343b11c777f17d434849cf6fbec15eda25"
+      },
+      "after": {
+        "bytes": 489993,
+        "sha256": "a478cd4574f5e5e2e05a8da2b3287040162e8bc42e24fdcfcec0f6b8ecc3d358",
+        "git_blob": "66375c0ce8e6223431c0c8505cc43825c43a5e01"
+      }
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/examples/node_commit_observation_v1.rs",
+      "operation": "add",
+      "before": null,
+      "after": {
+        "bytes": 12508,
+        "sha256": "1ffcbc9d030bc8fa73f7c021e6eb665c45d647ced385b4fb6e0836787d9f0b88",
+        "git_blob": "3ceb8874541fcec7792d3b12fb5140c103b0385e"
+      }
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "operation": "modify",
+      "before": {
+        "bytes": 1848409,
+        "sha256": "81fb476a511356bb862b1b3a3b62ba1ffcb151b252b8d3769b33b2631d758585",
+        "git_blob": "36dc7a1083f7a4410a09440a47a0a6d3895924ce"
+      },
+      "after": {
+        "bytes": 1853411,
+        "sha256": "01268d711dfe1e23597788649646e7db4ee49c350091eb53622ecc72290db103",
+        "git_blob": "23468b51843cea07de4d587c9dc6eccab5a5d19b"
+      }
+    },
+    {
+      "path": "config/pon/pq-cross-branch-corpus-v1.json",
+      "operation": "modify",
+      "before": {
+        "bytes": 769569,
+        "sha256": "9cc97b70758ef8c4b7b7dfc4f4225a873870d78fd5f6e9a22c95f550ac323f41",
+        "git_blob": "985a425b1fa8d7489dadd4ad18264f112b8fd4fb"
+      },
+      "after": {
+        "bytes": 769569,
+        "sha256": "67658316b318bf1c71eb06d82339410fe88d8050e315be777e0e5f1d7cf57824",
+        "git_blob": "42a660775793846ec1c85c04590e96344fbaf31f"
+      }
+    }
+  ],
+  "file_count": 8,
+  "patch_application_checked": true,
+  "patch_output_exact_bytes_checked": true,
+  "current_pin_update": {
+    "schema": "trnm.stage2-current-pin-update.v1",
+    "base_commit": "7d056719c2e906337c65ff17c8c95619ab7cf297",
+    "map": "pinned_blobs",
+    "total_current_pins": 3756,
+    "changed": {
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "before": "36dc7a1083f7a4410a09440a47a0a6d3895924ce",
+        "after": "23468b51843cea07de4d587c9dc6eccab5a5d19b"
+      }
+    },
+    "unchanged_current_pins": 3755,
+    "all_other_json_unchanged": true,
+    "historical_sections_unchanged": true,
+    "qualifications_unchanged": true
+  },
+  "frozen_original_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "historical_six_pin_file": {
+    "path": "hia/tests/oracles/executor_original_sources.json",
+    "bytes": 1219,
+    "sha256": "9371ed55f72dd17e1d26ebae598f683fc1d79402abac0e52721e0220caadbce3",
+    "git_blob": "66a7e38d4043cc327fa05c916c131e88423f9822",
+    "modified": false
+  },
+  "source_register_modified": false,
+  "raw_evidence_archive": {
+    "path": "/workspace/scratch/cf8c5614bbef/stage2_chain_runtime/observations/compiled_functional_raw_evidence_v2.tar.gz",
+    "bytes": 30626,
+    "sha256": "0e1051b7ee413e8c36532d9c51997fcd6f70b0b8ed3eca82339f78af972a7b2c",
+    "git_blob": "d7a838695d82dc100fb2382b4f68c3044317059c",
+    "original_files": 14,
+    "all_file_hashes_verified": true
+  },
+  "actual_runtime_job": "1a291919a78-774e-af65",
+  "native_qualifier_executed": false,
+  "original_executor": "COMPILED_NOT_EXECUTED",
+  "original_libraries_profile": {
+    "opt_level": "0",
+    "debuginfo": 2,
+    "debug_assertions": true,
+    "overflow_checks": true
+  },
+  "node_profile": {
+    "opt_level": "0",
+    "debuginfo": 0,
+    "debug_assertions": true,
+    "overflow_checks": true
+  },
+  "node_scope": {
+    "fixed_blocks": 1,
+    "logical_transactions": 1,
+    "duplicate_requests": 1,
+    "network_tps": null,
+    "whole_ci_passed": false,
+    "production_activation": false
+  },
+  "runtime_vs_final_plan": {
+    "runtime_plan_sha256": "1890ea9086ae6985110d21d1c373b07259ed8a3f1395ee45b6a1a8e60f873f16",
+    "final_plan_sha256": "01268d711dfe1e23597788649646e7db4ee49c350091eb53622ecc72290db103",
+    "difference": "Post-runtime factual documentation appendix and its current corpus plan pin only; no observed source code changed."
+  },
+  "unknown_history": {
+    "job": "1a2918dcb5d-774e-af16",
+    "historical_execution_outcome": "unknown",
+    "future_original_launch_fenced": true,
+    "fence_sha256": "dbdc345775b4ec0b732667bc4545174c009962bad7c18db2269d05ee318d8544"
+  },
+  "remote_git_writes_or_pushes": false,
+  "publication_adjustment": {
+    "reason": "Existing staged preflight bounds workflow to 490000 bytes; preserve that boundary and original toolchain install flags.",
+    "original_patch_sha256": "2d85d0e43a55a94bb181976fc44d4784dcf8484fd253e12f5c7e9b4a8c8db77c",
+    "workflow_before_adjustment_bytes": 490099,
+    "workflow_after_adjustment_bytes": 489993,
+    "changes": "Omit the added display name and shorten one adjacent existing display name. The exact rustup command, minimal toolchain profile and --no-self-update remain unchanged.",
+    "toolchain_install_command": "rustup toolchain install 1.95.0 --profile minimal --no-self-update",
+    "workflow_executed": false,
+    "runtime_code_or_measured_profiles_changed": false,
+    "reverse_original_and_apply_publishable_exact_bytes_checked": true
+  }
+}

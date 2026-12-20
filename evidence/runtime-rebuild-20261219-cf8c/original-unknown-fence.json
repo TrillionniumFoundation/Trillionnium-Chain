@@ -1,0 +1,31 @@
+{
+  "audit_recorded": true,
+  "business_effects_reverted": false,
+  "created_unix_ms": 1797738527499,
+  "current_process_quiescence_verified": false,
+  "directory_identity": {
+    "device": 66306,
+    "inode": 115917855,
+    "uid": 1000
+  },
+  "fence_bytes": 817,
+  "fence_sha256": "dbdc345775b4ec0b732667bc4545174c009962bad7c18db2269d05ee318d8544",
+  "future_original_launch_fenced": true,
+  "historical_execution_outcome": "unknown",
+  "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2918dcb5d-774e-af16",
+  "job_id": "1a2918dcb5d-774e-af16",
+  "launch_lock_identity": {
+    "device": 66306,
+    "inode": 115917856,
+    "uid": 1000
+  },
+  "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+  "original_request_must_not_be_replayed": true,
+  "request_digest": "ef9d26db7fc3fceef98155e623b008c86f2af2aa282a2c09e878abcbaf147c85",
+  "retirement_observed_unix_ms": 1797738527502,
+  "retirement_publication_confirmed": true,
+  "reused_retirement": false,
+  "schema": "hepta.process-retire-unobserved-result.v1",
+  "state": "retired_unobserved",
+  "unit": "hepta-runtime-job-1a2918dcb5d-774e-af16"
+}

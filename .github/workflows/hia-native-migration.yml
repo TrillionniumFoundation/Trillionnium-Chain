@@ -3518,7 +3518,8 @@ jobs:
         run: source scripts/ci/bind_native_component_source.sh
       - name: Bootstrap and self-reproduce the native HIA compiler
         run: source scripts/ci/bootstrap_native_hia_compiler.sh
-      - name: Compare all scheduler strategies with the original Rust implementation
+      - run: rustup toolchain install 1.95.0 --profile minimal --no-self-update
+      - name: Compare original scheduler strategies
         run: |
           set -euo pipefail
           python3 -B hia/tools/qualify_executor_original.py --repository "$GITHUB_WORKSPACE/chain" --output "$RUNNER_TEMP/hia-observations/executor-original.json" --work-dir "$RUNNER_TEMP/executor-original-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
