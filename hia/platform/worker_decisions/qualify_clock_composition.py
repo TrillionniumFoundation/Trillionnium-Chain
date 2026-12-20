@@ -29,6 +29,9 @@ SCHEMA = "trnm.worker-decisions-clock-state-composition.v1"
 REFERENCE_SCHEMA = "trnm.worker-decisions-clock-consumer-qualification.v1"
 LEGACY_IDENTITY = {"bytes": 35475, "sha256":
     "da59e1bf0003ca811a04bed19bec3cc5745845ec48afa5c9a5ac4fec56346c0c"}
+DECISIONS_ARCHIVE = {"bytes": 129742, "sha256":
+    "6a2b9f3411ebfd7485e02a641b3ba2e6eb77aa99537b92701594696d1566f8a0"}
+DECISIONS_LINK_NAME = "libtrnm_worker_decisions_hia_" + DECISIONS_ARCHIVE["sha256"][:16] + ".a"
 CLOCK_ARCHIVE = {"bytes": 8992, "sha256":
     "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"}
 PURE_ROLES = ("model_output", "assigned_eligibility", "adapter_retry_policy",
@@ -196,6 +199,9 @@ def materialize_clock(commands, directory, env, reference):
 
 def archive_roster(native_directory, clock_directory):
     expected = {name: single.file_identity(native_directory / name) for name in legacy.ARCHIVES}
+    decisions = expected.pop("libtrnm_worker_decisions_hia.a")
+    require(decisions == DECISIONS_ARCHIVE, "Published seven-owner decisions archive identity differs")
+    expected[DECISIONS_LINK_NAME] = decisions
     clock_id = single.file_identity(clock_directory / clock_native.ARCHIVE_NAME)
     require(clock_id == CLOCK_ARCHIVE, "Separate clock archive identity differs")
     clock_name = "libtrnm_worker_clock_hia_" + clock_id["sha256"][:16] + ".a"
@@ -204,7 +210,7 @@ def archive_roster(native_directory, clock_directory):
 
 
 def selection_guard(events, package_ids, target, archives):
-    expected_names = {*legacy.ARCHIVES,
+    expected_names = {DECISIONS_LINK_NAME, "libtrnm_worker_task_state_hia.a",
         "libtrnm_worker_clock_hia_" + CLOCK_ARCHIVE["sha256"][:16] + ".a"}
     require(set(archives) == expected_names, "Composed archive declaration roster differs")
     expected_cfg = {

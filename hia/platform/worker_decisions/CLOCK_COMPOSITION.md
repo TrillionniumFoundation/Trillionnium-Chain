@@ -41,7 +41,16 @@ archive bytes.
 | Task state | 1 | Frozen complete object and text; no imports or relocations |
 | Platform clock | 2 | Clock adapter with exactly three declared calls, plus the unchanged import-free HIA conversion |
 
-The boundary must stage exactly three static archives. The clock archive has
+The boundary must stage exactly three static archives. The seven-owner decisions
+archive is 129,742 bytes with SHA256
+`6a2b9f3411ebfd7485e02a641b3ba2e6eb77aa99537b92701594696d1566f8a0`;
+its actual Cargo filename is `libtrnm_worker_decisions_hia_6a2b9f3411ebfd74.a`.
+Task state retains `libtrnm_worker_task_state_hia.a`. The first published
+composition attempt built all three libraries successfully but its verifier
+incorrectly expected the old generic decisions filename. That failed interval
+is retained. The corrected verifier binds the exact published archive identity
+and its producer's digest-qualified filename; old or different identities are
+refused. The clock archive has
 8,992 bytes and SHA256
 `db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704`.
 Its Cargo library filename includes the corresponding 16-character identity

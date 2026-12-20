@@ -140,7 +140,7 @@ class WorkerClockCompositionCargoEvents(unittest.TestCase):
         self.agent_out = self.target / "agent-out"
         self.out.mkdir()
         self.agent_out.mkdir()
-        names = [*composed.legacy.ARCHIVES,
+        names = [composed.DECISIONS_LINK_NAME, "libtrnm_worker_task_state_hia.a",
             "libtrnm_worker_clock_hia_" + composed.CLOCK_ARCHIVE["sha256"][:16] + ".a"]
         self.contents = {name: ("synthetic archive parser fixture: " + name).encode() for name in names}
         for name, raw in self.contents.items():
@@ -179,6 +179,22 @@ class WorkerClockCompositionCargoEvents(unittest.TestCase):
                 events = deepcopy(self.events)
                 change(events)
                 with self.assertRaises(ValueError):
+                    self.inspect(events)
+
+    def test_decisions_refuses_legacy_or_another_identity_link_name(self):
+        actual = "libtrnm_worker_decisions_hia_6a2b9f3411ebfd74.a"
+        self.assertEqual(composed.DECISIONS_LINK_NAME, actual)
+        for wrong in ("libtrnm_worker_decisions_hia.a",
+                      "libtrnm_worker_decisions_hia_0000000000000000.a"):
+            with self.subTest(wrong=wrong):
+                declarations = dict(self.archives)
+                declarations[wrong] = declarations.pop(actual)
+                with self.assertRaisesRegex(ValueError, "archive declaration roster"):
+                    self.inspect(archives=declarations)
+                events = deepcopy(self.events)
+                links = events[1]["linked_libs"]
+                links[links.index("static=" + actual[3:-2])] = "static=" + wrong[3:-2]
+                with self.assertRaisesRegex(ValueError, "three declared archives"):
                     self.inspect(events)
 
     def test_clock_cannot_be_omitted_from_the_declared_archive_set(self):
