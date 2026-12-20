@@ -18218,3 +18218,84 @@ Keep these failures, both earlier failed matched native campaigns, and the
 initial uncommitted generic adapter validation separate. No original performance
 matrix is rerun or requalified here. Whole-chain and production qualification
 remain `HOLD_NO_GO`.
+
+## 2026-12-20: native published Hepta bytes through Cell and normal TCP
+
+The actual product Owner in `TrillionniumFoundation/hepta-private-ci`
+(canonical origin `https://github.com/TrillionniumFoundation/hepta-private-ci.git`)
+now has an opt-in normal byte-transport bridge. The measured Owner baseline is
+`dd25ea192c1be82044066706d38d894f74865ee6`, whose first parent is
+`9b849ab60cb26677831b3fcac409317093e9585e`. The independent repository named
+`TrillionniumFoundation/Hepta` is a different repository; its completion
+claims are not inferred from this test.
+
+The existing
+`native_original_sink_to_bound_training_publication_load_and_current_use`
+test still performs real native training, publication, registry/CURRENT,
+Load, Predict and its original owner/source checks. Its identities and grants
+remain fixtures. A separately built Chain example receives the published
+owner's open regular File, checks the original bytes, packs a generic TCM1/TCD1
+data closure, and sends the real sealed memfd via SCM_RIGHTS. Capture, CAS,
+resident closure and sealed snapshot remain owned through the acknowledgement
+after actual Load and Predict. The default path keeps the original File.
+No cross-repository Cargo dependency or replacement publication receipt is added.
+
+The HEPTTB01 data profile binds the actual publication manifest, generation,
+schema, compatibility, normalization and runtime declarations. Its versioned
+parent/no-tokenizer declarations encode the real empty predecessor/rollback
+statement and this codec's absent tokenizer dependency. They are not parent or
+tokenizer files; the fixture runtime declaration is not a packaged environment.
+The original release-context guard and digest algorithms remain unchanged.
+
+The optional `HEPTA_TEST_CHAIN_CELL_TRANSPORT=loopback-metered-v1` mode uses
+one explicit local TCP source and a separate initially empty receiver CAS.
+The independently pinned mapping precedes sockets. The generic source wrapper
+from `50ac96cddeb58521d411517573a1e55423b12999` retains its original transport,
+work limits, deadline, cancellation and accounting. Cold fetch completes its
+ordinary ordered readback; the source joins; the same consumer owner verifies
+a warm fetch without endpoints or new wire charges. The actual receiver CAS
+then supplies the same sealed loader and real Owner. The original bridge's
+30-second deadline is not renewed; source work has a separate cooperative
+10-second thread-CPU ceiling. Producer mapping preparation is explicitly
+outside that source-work CPU observation.
+
+Rust 1.96.0 native execution passed the P2P Owner target once and the default
+target once on the same new consumer source, each with retries zero and
+266 other tests skipped. Execution order was P2P then default. The observed
+generation-one payload was 410 bytes with one storage chunk and one supplier.
+Cold delivery downloaded 410 bytes; source and consumer socket counters matched
+at 751 bytes sent/received and 151 bytes received/sent, excluding TCP/IP overhead.
+Warm delivery added zero network bytes. Source work recorded two chunk loads,
+16,777,216 reserved read bytes, 16,779,266 reserved chunk-hash bytes and
+1,501,305 CPU nanoseconds. Reservations are conservative credits, not measured
+read volume. Staged payload peaked at 410 bytes; that field is not process RSS.
+The 225,123,889-nanosecond transport observation is a tiny fixture observation,
+not a throughput benchmark. Resident, sealed and capture bytes each remained
+410 through ACK; the helper exited zero after real Load/Predict.
+
+The P2P qualification receipt SHA-256 is
+`3e005ebb8168e725b0b07ab12a087446ed5dbf09ef198a84bcb3ed8d63ad6ee4`;
+the same-source default receipt is
+`1f0a4303f563097e4a9d970faf561962262f6b832d40603f1094ffb582f78178`.
+Measured Chain helper and P2P module SHA-256 values are
+`dbd59156605b6adc7c7f585b13a92a1b26b6c259d6979f1c2c421aaaa094065f` and
+`a759a394529eab66042211b1251b1dd0e7af5129504b4b267bacc82675fcf6c4`;
+the frozen helper executable is
+`3f11c75d44e63ad8190b70872df5e2a4f1fcd7cda1a2727c01c55321eb560d41`.
+The consumer source is
+`7c08fc662db83f62ad313163e02cc68f975ab54fe49d99e07b0e5316b3b91f40`;
+the existing Owner test with its optional transport call is
+`56712a8e0fd8ac5a6a3d20f3b784505d5aa63a5f4eb46eaca4592ccde5c7ba9d`.
+These native runs measured uncommitted source snapshots. A later commit and
+published-commit CI are distinct provenance events.
+
+The initial zero-context prototype's two failed native attempts, our initial
+sparse-checkout compile-data failure and the unrelated workspace-format
+sparse-checkout failure remain retained. The first local sealed-only PASS is
+also frozen separately. The original matched performance campaigns remain
+`HOLD_NO_GO`; this one-source fixture does not requalify them. This closes the
+tested data-only byte handoff in the specified private-ci repository's Owner.
+Complete model/environment loading, multi-host discovery and custody,
+independent held-out learning improvement, the complete private-ci automatic
+evolution loop, consensus settlement and production activation remain separate
+gates. Runtime packaging and production activation are explicitly false.
