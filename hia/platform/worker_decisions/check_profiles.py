@@ -1,4 +1,4 @@
-"""Run seven configuration checks with the actual Cargo-built boundary script.
+"""Run ten configuration checks with the actual Cargo-built boundary script.
 
 Use a completed selected Worker Cargo JSON stream, including --no-run streams.
 The existing executable is retained and executed without recompilation. Every
@@ -16,6 +16,7 @@ import tempfile
 import traceback
 
 from . import static_build as native
+from hia.platform.worker_clock import static_build as clock_native
 from .qualify import Commands, file_identity
 
 ROOT = native.ROOT
@@ -23,7 +24,7 @@ BOUNDARY_REL = "trillionnium/crates/trnm-worker-task-state-boundary"
 PROFILE = "TRNM_WORKER_DECISIONS_PROFILE"
 FEATURE_ENV = "CARGO_FEATURE_DECISIONS_CANDIDATE"
 TARGET = "x86_64-unknown-linux-gnu"
-SCHEMA = "trnm.worker-decisions-build-profiles.v1"
+SCHEMA = "trnm.worker-decisions-clock-build-profiles.v1"
 CASES = (
     ("selfhost", None),
     ("feature-only", None),
@@ -32,6 +33,9 @@ CASES = (
     ("unsupported-target", b"require x86_64-unknown-linux-gnu host and target"),
     ("source-drift", b"Worker decisions source identity differs"),
     ("archive-drift", b"Worker decisions archive identity differs"),
+    ("clock-source-drift", b"Worker clock source identity differs"),
+    ("clock-manifest-drift", b"Worker clock manifest identity differs"),
+    ("clock-archive-drift", b"Worker clock archive hex identity differs"),
 )
 require, identity, save = native.require, native.identity, native.save
 
@@ -97,8 +101,12 @@ def selected_build_script(cargo_events, target_directory):
 
 def original_inputs():
     source = native.source_map()
+    clock_source = clock_native.source_map()
     inputs = dict(source)
-    for name in native.PUBLICATION:
+    for name, expected in clock_source.items():
+        require(name not in inputs or inputs[name] == expected, "Shared clock/decision input differs")
+        inputs[name] = expected
+    for name in (*native.PUBLICATION, *clock_native.PUBLICATION):
         path = native.BOUNDARY / "native" / name
         inputs[path.relative_to(ROOT).as_posix()] = file_identity(path, source=True)
     raw = {}
@@ -118,9 +126,22 @@ def original_inputs():
     archive = bytes.fromhex(encoded.decode("ascii"))
     require(archive.startswith(b"!<arch>\n") and identity(archive) == manifest["archive"],
             "Published native archive differs from its manifest")
+    clock_manifest = json.loads(raw[BOUNDARY_REL + "/native/" + clock_native.PUBLICATION[0]])
+    require(clock_manifest["schema"] == "trnm.worker-clock-static.v1"
+            and clock_manifest["backend"] == "selfhost" and clock_manifest["self_hosted"] is True
+            and clock_manifest["fallback_used"] is False and clock_manifest["sources"] == clock_source
+            and clock_manifest["compiler_sha256"] == native.COMPILER
+            and clock_manifest["toolchain_commit"] == native.TOOLCHAIN
+            and clock_manifest["target"] == TARGET, "Installed clock publication does not bind current source")
+    clock_hex = raw[BOUNDARY_REL + "/native/" + clock_native.PUBLICATION[2]]
+    clock_archive = bytes.fromhex(clock_hex.decode("ascii"))
+    require(clock_archive.startswith(b"!<arch>\n") and identity(clock_archive) == clock_manifest["archive"]
+            and identity(clock_hex) == clock_manifest["archive_hex"], "Published clock archive differs")
     helpers = {path.relative_to(ROOT).as_posix(): file_identity(path, source=True)
                for path in (Path(__file__).absolute(), Path(__file__).with_name("qualify.py").absolute())}
-    return {"inputs": dict(sorted(inputs.items())), "helpers": helpers}, raw, archive, manifest
+    return ({"inputs": dict(sorted(inputs.items())), "helpers": helpers}, raw,
+            {"decisions": archive, "clock": clock_archive},
+            {"decisions": manifest, "clock": clock_manifest})
 
 
 def readback(root, names):
@@ -145,7 +166,7 @@ def case_environment(directory, output, name):
     return env
 
 
-def run_case(commands, retained, temporary, executable, raw, archive, name, diagnostic):
+def run_case(commands, retained, temporary, executable, raw, archives, name, diagnostic):
     record = {"name": name, "status": "FAIL", "expected_refusal": diagnostic is not None}
     folder = retained / name
     folder.mkdir()
@@ -157,14 +178,20 @@ def run_case(commands, retained, temporary, executable, raw, archive, name, diag
             output.mkdir()
             actual = dict(raw)
             mutation = None
-            if name in ("source-drift", "archive-drift"):
-                path = (native.ENTRIES[0][1] if name == "source-drift"
-                        else BOUNDARY_REL + "/native/" + native.PUBLICATION[2])
+            mutations = {
+                "source-drift": native.ENTRIES[0][1],
+                "archive-drift": BOUNDARY_REL + "/native/" + native.PUBLICATION[2],
+                "clock-source-drift": "hia/src/worker_agent/clock_millis.hepta",
+                "clock-manifest-drift": BOUNDARY_REL + "/native/" + clock_native.PUBLICATION[0],
+                "clock-archive-drift": BOUNDARY_REL + "/native/" + clock_native.PUBLICATION[2],
+            }
+            if name in mutations:
+                path = mutations[name]
                 previous = actual[path]
                 require(previous, "Cannot mutate an empty functional fixture")
                 # Keep the exact length, and keep the archive fixture valid hex.
                 changed = ((b"0" if previous[:1] != b"0" else b"1") + previous[1:]
-                           if name == "archive-drift"
+                           if name in ("archive-drift", "clock-archive-drift")
                            else previous[:-1] + bytes((previous[-1] ^ 1,)))
                 actual[path] = changed
                 mutation = {"path": path, "before": identity(previous), "after": identity(changed)}
@@ -190,31 +217,40 @@ def run_case(commands, retained, temporary, executable, raw, archive, name, diag
             lines = process.stdout.splitlines()
             cfg = b"cargo::rustc-cfg=worker_decisions_hia"
             metadata = b"cargo::metadata=worker_decisions=selfhost"
+            clock_cfg = b"cargo::rustc-cfg=worker_clock_hia"
+            clock_metadata = b"cargo::metadata=worker_clock=selfhost"
             links = [line for line in lines if line.startswith(b"cargo::rustc-link-")]
             selected = [line for line in lines if line.startswith(b"cargo::rustc-cfg=")]
             require(not command["timed_out"] and command["launch_error"] is None,
                     "A timeout or launch failure is not a functional refusal")
             if name == "selfhost":
-                library = "trnm_worker_decisions_hia_" + identity(archive)["sha256"][:16]
-                filename = "lib" + library + ".a"
-                wanted_links = [b"cargo::rustc-link-search=native=" + os.fsencode(output),
-                                b"cargo::rustc-link-lib=static=" + library.encode("ascii")]
+                wanted_links, wanted_files = [], {}
+                for role in ("decisions", "clock"):
+                    archive = archives[role]
+                    library = "trnm_worker_" + role + "_hia_" + identity(archive)["sha256"][:16]
+                    filename = "lib" + library + ".a"
+                    wanted_links += [b"cargo::rustc-link-search=native=" + os.fsencode(output),
+                                     b"cargo::rustc-link-lib=static=" + library.encode("ascii")]
+                    wanted_files[filename] = identity(archive)
+                    written = (output / filename).read_bytes()
+                    require(written == archive, "Staged archive bytes differ: " + role)
+                    write_new(folder / filename, written)
                 require(process.returncode == 0 and process.stderr == b""
-                        and selected == [cfg] and lines.count(metadata) == 1
-                        and links == wanted_links and staged == {filename: identity(archive)},
-                        "Selfhost did not select and stage exactly the bound archive")
-                written = (output / filename).read_bytes()
-                require(written == archive, "Staged archive bytes differ")
-                write_new(folder / filename, written)
+                        and selected == [cfg, clock_cfg] and lines.count(metadata) == 1
+                        and lines.count(clock_metadata) == 1 and links == wanted_links
+                        and staged == wanted_files,
+                        "Selfhost did not select and stage exactly both bound archives")
                 record.update(status="PASS", selected_native=True, archive_staged=True)
             elif name == "feature-only":
                 require(process.returncode == 0 and process.stderr == b""
-                        and not selected and not links and metadata not in lines and not staged,
+                        and not selected and not links and metadata not in lines
+                        and clock_metadata not in lines and not staged,
                         "Feature-only mode unexpectedly selected or staged native code")
                 record.update(status="PASS", selected_native=False, archive_staged=False)
             else:
                 require(process.returncode != 0 and diagnostic in process.stderr
-                        and not selected and not links and metadata not in lines and not staged,
+                        and not selected and not links and metadata not in lines
+                        and clock_metadata not in lines and not staged,
                         "Invalid selection did not fail before native staging")
                 record.update(status="PASS", selected_native=False, archive_staged=False,
                               refused_without_staging=True, failure_remained_nonzero=True)
@@ -242,7 +278,7 @@ def check_profiles(output, cargo_events, target_directory):
         commands.run("project-preflight", ["bash", ROOT / "scripts/project-preflight.sh", "--dev"],
                      timeout=60)
         native.pinned_toolchain()
-        before, raw, archive, manifest = original_inputs()
+        before, raw, archives, manifests = original_inputs()
         save(output / "source-before.json", before)
         events_path, events, binary, program, event = selected_build_script(cargo_events, target_directory)
         before_cargo = {"events": identity(events), "executable": identity(program)}
@@ -259,18 +295,20 @@ def check_profiles(output, cargo_events, target_directory):
         executable = output / "inputs/build-script-build"
         write_new(executable, program, 0o500)
         report.update(actual_cargo_build_script_reused=True,
-                      native_archive=manifest["archive"], executed_artifact=identity(program))
+                      native_archives={role: manifest["archive"] for role, manifest in manifests.items()},
+                      executed_artifact=identity(program))
         retained, temporary = output / "cases", output / "tmp"
         retained.mkdir()
         temporary.mkdir()
         for name, diagnostic in CASES:
             report["cases"].append(run_case(commands, retained, temporary, executable, raw,
-                                             archive, name, diagnostic))
+                                             archives, name, diagnostic))
             save(output / "result.json", report)
-        require(len(report["cases"]) == 7 and all(row["status"] == "PASS" for row in report["cases"]),
+        require(len(report["cases"]) == len(CASES) == 10
+                and all(row["status"] == "PASS" for row in report["cases"]),
                 "An actual build-profile observation failed")
         report.update(status="PASS", successful_selections=1, unselected_successes=1,
-                      exact_configuration_refusals=5)
+                      exact_configuration_refusals=8)
     except Exception as error:
         report.update(status="FAIL", failure=repr(error))
         (output / "failure.txt").write_text(traceback.format_exc())

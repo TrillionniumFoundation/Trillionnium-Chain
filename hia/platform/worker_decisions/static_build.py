@@ -46,6 +46,8 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
     "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/clock.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/decisions.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/adapter_retry.rs",

@@ -11,6 +11,9 @@ pub mod adapter_retry;
 #[cfg(worker_decisions_hia)]
 pub mod error_truncate;
 
+#[cfg(worker_clock_hia)]
+pub mod clock;
+
 #[cfg(worker_decisions_hia)]
 pub mod decisions;
 

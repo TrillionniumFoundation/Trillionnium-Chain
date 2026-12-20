@@ -9,6 +9,7 @@ use std::{
 
 const SOURCE: &str = "../../../hia/src/worker_agent/task_state_advance.hepta";
 mod ack_append_build;
+mod clock_build;
 mod decisions_build;
 mod ingress_flush_update_build;
 mod log_append_build;
@@ -39,6 +40,7 @@ fn main() {
     for path in [DIGEST_SOURCE, DIGEST_CRYPTO, DIGEST_HEX, DIGEST_TOOLCHAIN] {
         println!("cargo::rerun-if-changed={path}");
     }
+    let clock = clock_build::prepare();
     select_task_state();
     select_payload_digest();
     task_lock_build::configure();
@@ -47,6 +49,7 @@ fn main() {
     ingress_flush_update_build::configure();
     private_owner_bridge_build::configure();
     decisions_build::configure();
+    clock_build::configure(clock);
 }
 
 fn select_task_state() {

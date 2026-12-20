@@ -29,6 +29,9 @@ def require(value, message):
 
 
 def recover_original_worker_main(raw):
+    if b"pub(crate) fn now_ms_original()" in raw:
+        from hia.tests.worker_clock_main_original import recover_previous_worker_main
+        raw = recover_previous_worker_main(raw)
     if b"fn truncate_for_error_original(" in raw:
         from hia.tests.worker_error_truncate_main_original import recover_retry_worker_main
         raw = recover_retry_worker_main(raw)
@@ -94,4 +97,7 @@ def original_main_binding(root=ROOT):
             "declaration_guard_sha256": sha256(source_guard.read_bytes()).hexdigest(),
             "region_sha256": truncate.REGION_SHA256,
         }
+    if b"pub(crate) fn now_ms_original()" in path.read_bytes():
+        from hia.tests import worker_clock_main_original as clock
+        binding["clock_inverse"] = clock.binding()
     return binding

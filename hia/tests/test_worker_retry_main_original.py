@@ -55,7 +55,7 @@ class WorkerRetryMainOriginalTests(unittest.TestCase):
 
     def test_other_main_bytes_cannot_change(self):
         for altered in (self.active + b"\n", self.active.replace(b"use ", b"// changed\nuse ", 1)):
-            with self.assertRaisesRegex(ValueError, "complete (?:original|prior) Worker main differs"):
+            with self.assertRaisesRegex(ValueError, "complete (?:original|prior) Worker main differs|selected import header differs"):
                 recover_original_worker_main(altered)
 
     def test_missing_or_duplicate_new_test_module_is_refused(self):

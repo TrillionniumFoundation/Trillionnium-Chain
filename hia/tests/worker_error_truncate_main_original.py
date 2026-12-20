@@ -24,6 +24,9 @@ def require(condition, message):
 
 
 def recover_retry_worker_main(raw):
+    if b"pub(crate) fn now_ms_original()" in raw:
+        from hia.tests.worker_clock_main_original import recover_previous_worker_main
+        raw = recover_previous_worker_main(raw)
     try:
         name, _ = original_functions(raw)
     except AssertionError as error:

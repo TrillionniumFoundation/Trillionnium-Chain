@@ -22,6 +22,11 @@ fn main() {
             Ok("selfhost"),
             "verified native Worker decisions metadata is missing"
         );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_CLOCK").as_deref(),
+            Ok("selfhost"),
+            "verified native Worker clock metadata is missing"
+        );
         println!("cargo::rustc-cfg=worker_decisions_hia");
     }
     const PRIVATE_BRIDGE_PROFILE: &str = "TRNM_WORKER_PRIVATE_OWNER_BRIDGE_PROFILE";

@@ -21374,3 +21374,9 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 第七个显式 HIA 入口实现原有终端控制状态机，接入真实标准响应解析器和审计字段判定。输入完整借用 UTF-8 字节，先验证并测量输出，再写入结果；保留原有 Unicode 标量规则、CSI、OSC、DCS、PM、APC 和未完成序列处理。原生失败显式返回，调用边界核验长度和保护区。
 
 原清理函数与两个实际调用体保留独立原文标识；整文件逆换恢复第六入口版本的完整 proof_adapter.rs。Direct 与 Selfhost 的原始函数对照、完整普通 Worker 测试、七段最终原生文本和构建配置检查见 [终端清理验收记录](../../hia/qualification/worker-terminal-decisions-20261219/report.json)，接口和复现入口见 [终端清理说明](../../hia/src/worker_agent/ADAPTER_TERMINAL_STRIP.md)。
+
+## 2026-12-19：普通 Worker 的 HIA 时钟入口与组合验收入口
+
+第八个功能入口把真实 now_ms 路径连接到既有 HIA 毫秒转换与平台时钟适配器。每次调用获取一次实时时钟，保留完整 128 位毫秒结果、原始错误行为及明确的失败处理。时钟单独归档；既有七段纯判定原生对象和归档字节保持不变。调用与构建说明见 [普通 Worker 时钟入口](../../hia/platform/worker_clock/ORDINARY_CONSUMER.md)。
+
+正式源码验收包含完整默认与显式 HIA Worker 测试、严格 Clippy、格式、锁定依赖图、十项构建配置、原六项时钟原生测试及实际 now_ms 的成对行为对照，结果见 [时钟入口验收记录](../../hia/qualification/worker-clock-consumer-20261219/report.json)。组合验证工具在本次源码冻结前登记，随后在已发布的干净提交上执行七段判定、任务状态和独立时钟共同运行；执行命令、原有任务 CLI 场景和结果判定见 [组合验收说明](../../hia/platform/worker_decisions/CLOCK_COMPOSITION.md)。各入口完成状态与整节点集成、默认激活、跨平台以及旧包退役的验收分别记录。

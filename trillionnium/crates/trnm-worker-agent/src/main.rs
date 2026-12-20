@@ -4,13 +4,15 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 #[cfg(test)]
 use std::collections::BTreeMap;
+#[cfg(any(not(worker_decisions_hia), test))]
+use std::time::{SystemTime, UNIX_EPOCH};
 use std::{
     collections::HashSet,
     env, fs,
     path::{Path, PathBuf},
     process::Output,
     thread,
-    time::{Duration, SystemTime, UNIX_EPOCH},
+    time::Duration,
 };
 mod assigned;
 mod audit;
@@ -247,6 +249,18 @@ pub(crate) fn result_with_fresh_salt(result_hash: String) -> Result<(String, Str
 }
 
 pub(crate) fn now_ms() -> u128 {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::clock::now_ms()
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        now_ms_original()
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+pub(crate) fn now_ms_original() -> u128 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_millis())
@@ -2422,6 +2436,9 @@ mod tests_adapter_retry;
 
 #[cfg(test)]
 mod tests_error_truncate;
+
+#[cfg(test)]
+mod tests_clock;
 
 #[cfg(test)]
 mod tests;

@@ -39,7 +39,7 @@ class WorkerDiagnosticMainOriginalTests(unittest.TestCase):
         mutated = self.active[:start] + self.active[start:].replace(
             b"error_truncate::truncate_for_error", b"error_truncate::another_function", 1)
         self.assertNotEqual(mutated, self.active)
-        with self.assertRaisesRegex(ValueError, "selection region differs"):
+        with self.assertRaisesRegex(ValueError, "selection region differs|complete prior Worker main differs"):
             recover_original_worker_main(mutated)
 
     def test_original_body_cannot_be_substituted(self):
@@ -47,7 +47,7 @@ class WorkerDiagnosticMainOriginalTests(unittest.TestCase):
         mutated = self.active[:start] + self.active[start:].replace(
             b"raw.chars().count()", b"raw.len()", 1)
         self.assertNotEqual(mutated, self.active)
-        with self.assertRaisesRegex(ValueError, "diagnostic declarations differ"):
+        with self.assertRaisesRegex(ValueError, "diagnostic declarations differ|complete prior Worker main differs"):
             recover_original_worker_main(mutated)
 
     def test_each_active_diagnostic_caller_is_bound(self):
@@ -55,24 +55,24 @@ class WorkerDiagnosticMainOriginalTests(unittest.TestCase):
             marker = b"truncate_for_error(&" + stream + b", 512)"
             self.assertEqual(self.active.count(marker), 1)
             mutated = self.active.replace(marker, marker.replace(b"512", b"513"), 1)
-            with self.assertRaisesRegex(ValueError, "diagnostic declarations differ"):
+            with self.assertRaisesRegex(ValueError, "diagnostic declarations differ|complete prior Worker main differs"):
                 recover_original_worker_main(mutated)
 
     def test_unrelated_source_cannot_be_laundered_by_composition(self):
         for mutated in (self.active + b"\n", self.active.replace(b"use ", b"// altered\nuse ", 1)):
-            with self.assertRaisesRegex(ValueError, "complete prior Worker main differs"):
+            with self.assertRaisesRegex(ValueError, "complete prior Worker main differs|selected import header differs"):
                 recover_original_worker_main(mutated)
 
     def test_missing_and_duplicate_test_module_are_refused(self):
         self.assertEqual(self.active.count(TEST_MODULE), 1)
         for mutated in (self.active.replace(TEST_MODULE, b"", 1), self.active + TEST_MODULE):
-            with self.assertRaisesRegex(ValueError, "test-module boundary differs"):
+            with self.assertRaisesRegex(ValueError, "test-module boundary differs|complete prior Worker main differs"):
                 recover_original_worker_main(mutated)
 
     def test_duplicate_retained_declaration_is_refused(self):
         start = self.active.index(RETAINED_MARKER)
         end = self.active.index(b"\n}", start) + 2
-        with self.assertRaisesRegex(ValueError, "diagnostic declarations differ"):
+        with self.assertRaisesRegex(ValueError, "diagnostic declarations differ|complete prior Worker main differs"):
             recover_original_worker_main(self.active + b"\n" + self.active[start:end])
 
 

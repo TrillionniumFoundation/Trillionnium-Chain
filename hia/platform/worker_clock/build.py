@@ -51,7 +51,8 @@ def sources():
         "hia/tests/test_worker_audit_active_scope.py",
         "hia/tests/test_worker_clock_preflight.py", "hia/tests/worker_retry_main_original.py",
         "hia/tests/worker_active_retry_original.py", "hia/tests/worker_error_truncate_main_original.py",
-        "hia/tests/worker_active_error_truncate_original.py"))
+        "hia/tests/worker_active_error_truncate_original.py",
+        "hia/tests/worker_clock_main_original.py", "hia/tests/test_worker_clock_main_original.py"))
     paths.update(ROOT / name for name in capture_roster(ROOT)["source"])
     result = {}
     for path in sorted(paths):

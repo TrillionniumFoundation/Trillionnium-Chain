@@ -27,11 +27,13 @@ from hia.tests import worker_retry_main_original as main_reference
 from hia.tests import worker_ack_flush_original as ack_reference
 from hia.tests import worker_terminal_control_original as terminal_reference
 from . import static_build as native
+from hia.platform.worker_clock import static_build as clock_native
+from hia.platform.worker_clock import ordinary_qualify as clock_observer
 
 ROOT = native.ROOT
 WORKSPACE = ROOT / "trillionnium"
 AGENT = WORKSPACE / "crates/trnm-worker-agent"
-SCHEMA = "trnm.worker-decisions-consumer-qualification.v1"
+SCHEMA = "trnm.worker-decisions-clock-consumer-qualification.v1"
 PROFILE = "TRNM_WORKER_DECISIONS_PROFILE"
 FEATURE = "worker-decisions-candidate"
 MODES = ("default", "selfhost")
@@ -63,6 +65,7 @@ TERMINAL_TESTS = frozenset({
     "proof_adapter::terminal_control_tests::selected_standard_response_parser_preserves_original_fields_and_errors",
     "proof_adapter::terminal_control_tests::selected_auditable_values_preserve_original_none_empty_and_controls",
 })
+CLOCK_TESTS = frozenset({clock_observer.TEST})
 require, identity, save = native.require, native.identity, native.save
 
 
@@ -77,6 +80,10 @@ def file_identity(path, *, source=False):
 def sources():
     """Bind kernels, complete local Worker inputs, and the executing helpers."""
     result = native.source_map()
+    for name, expected in clock_native.source_map().items():
+        require(name not in result or result[name] == expected,
+                "Shared clock/decision source changed while acquiring the interval")
+        result[name] = expected
     paths = {ROOT / "rust-toolchain.toml", WORKSPACE / "Cargo.toml",
              WORKSPACE / "Cargo.lock", Path(__file__),
              ROOT / "scripts/project-preflight.sh", ROOT / "scripts/ci/project_boundary.py"}
@@ -170,7 +177,25 @@ def native_inputs(directory):
     return observed
 
 
-def inspect_image(binary, native_directory, selected):
+def clock_inputs(directory):
+    directory = Path(directory)
+    manifest = json.loads((directory / clock_native.PUBLICATION[0]).read_bytes())
+    require(manifest["sources"] == clock_native.source_map(), "Installed clock source binding is stale")
+    names = (*clock_native.PUBLICATION, clock_native.ARCHIVE_NAME, "owner/build.json",
+             *(row["object_name"] for row in manifest["objects"]))
+    observed = {name: file_identity(directory / name) for name in names}
+    for name in clock_native.PUBLICATION:
+        require(observed[name] == file_identity(native.BOUNDARY / "native" / name),
+                "Installed Worker clock publication differs: " + name)
+    encoded = (directory / clock_native.PUBLICATION[2]).read_bytes()
+    require(observed[clock_native.ARCHIVE_NAME] == manifest["archive"]
+            and identity(encoded) == manifest["archive_hex"]
+            and identity(bytes.fromhex(encoded.decode("ascii"))) == manifest["archive"],
+            "Clock archive differs from its source-bound manifest")
+    return observed
+
+
+def inspect_image(binary, native_directory, selected, clock_directory):
     raw = Path(binary).read_bytes()
     header, _, symbols, _ = elf(raw)
     require(header[1] in (2, 3), "Ordinary Worker artifact is not an executable ELF")
@@ -178,7 +203,8 @@ def inspect_image(binary, native_directory, selected):
     defined = {row["name"] for row in symbols(".symtab") if row["section"]}
     result = {"artifact": identity(raw), "selected": selected, "objects": []}
     if not selected:
-        require(not expected & defined, "Default Worker contains a selected decision owner")
+        require(not (expected | set(clock_native.SYMBOLS)) & defined,
+                "Default Worker contains a selected decision or clock owner")
         return result
     observations = native.inspect_linked_text(raw, native_directory)
     require({row["symbol"] for row in observations} == expected
@@ -201,6 +227,7 @@ def inspect_image(binary, native_directory, selected):
         row["load_segment"] = {"address": segment[3], "file_offset": segment[2],
                                "file_bytes": segment[5], "memory_bytes": segment[6], "flags": "R-X"}
     result["objects"] = observations
+    result["clock"] = clock_native.inspect_linked_text(raw, clock_directory)
     return result
 
 
@@ -278,7 +305,8 @@ def local_dependency_roster(metadata):
     return local
 
 
-def run_mode(commands, output, cargo, target, base_env, runtime, mode, native_directory):
+def run_mode(commands, output, cargo, target, base_env, runtime, mode, native_directory,
+             clock_directory, clock_fixture):
     env = {key: value for key, value in base_env.items()
            if not (key.startswith("TRNM_") and key.endswith("_PROFILE"))}
     env.update(CARGO_TARGET_DIR=str(target), CARGO_NET_OFFLINE="true",
@@ -309,17 +337,17 @@ def run_mode(commands, output, cargo, target, base_env, runtime, mode, native_di
     result["locked_workspace_members"] = len(metadata["workspace_members"])
     result["local_dependency_roster"] = local_dependency_roster(metadata)
     worker = build_artifacts(commands, cargo, target, env, mode)["trnm-worker-agent"]
-    result["worker_dev"] = inspect_image(worker, native_directory, mode == "selfhost")
+    result["worker_dev"] = inspect_image(worker, native_directory, mode == "selfhost", clock_directory)
     shutil.copyfile(worker, artifacts / "worker-dev")
     tests = build_artifacts(commands, cargo, target, env, mode, tests=True)
-    result["worker_test_profile"] = inspect_image(worker, native_directory, mode == "selfhost")
+    result["worker_test_profile"] = inspect_image(worker, native_directory, mode == "selfhost", clock_directory)
     shutil.copyfile(worker, artifacts / "worker-test-profile")
     worker_before = file_identity(worker)
     for name in SUITES:
         binary = tests[name]
         binary_before = file_identity(binary)
         shutil.copyfile(binary, artifacts / name)
-        inspected = (inspect_image(binary, native_directory, mode == "selfhost")
+        inspected = (inspect_image(binary, native_directory, mode == "selfhost", clock_directory)
                      if name == "trnm-worker-agent" else
                      {"artifact": binary_before, "role": "ordinary integration harness"})
         roster = retained.test_roster(commands, mode + "-" + name, binary, runtime)
@@ -333,6 +361,8 @@ def run_mode(commands, output, cargo, target, base_env, runtime, mode, native_di
         result["suites"][name] = {"roster": roster, "execution": execution,
                                   "inspection": inspected, "filtered": False}
         save(directory / "suites.json", result["suites"])
+    result["clock_observations"] = clock_observer.observe(
+        commands, directory / "clock", tests["trnm-worker-agent"], runtime, mode, clock_fixture)
     clippy = [cargo, "clippy", "--locked", "--offline", "--manifest-path", WORKSPACE / "Cargo.toml",
               "-p", "trnm-worker-agent", "--target-dir", target, "--all-targets"]
     if mode == "selfhost":
@@ -360,21 +390,25 @@ def compare_rosters(modes):
                     "Actual diagnostic comparisons are missing from an ordinary Worker profile")
             require(TERMINAL_TESTS <= set(default) & set(selected),
                     "Actual terminal-cleanup comparisons are missing from an ordinary Worker profile")
+            require(CLOCK_TESTS <= set(default) & set(selected),
+                    "Actual clock observation is missing from an ordinary Worker profile")
         comparisons[suite] = {"default_count": len(default), "selected_count": len(selected),
                               "removed": [], "added": sorted(added), "exact_roster_relation": True}
     return comparisons
 
 
-def qualify(output, target, native_directory, selected_target=None):
+def qualify(output, target, native_directory, clock_directory, selected_target=None):
     require(Path.cwd().resolve() == ROOT == retained.ROOT, "Run from the actual Chain checkout")
     output, target, native_directory = (Path(value).absolute() for value in (output, target, native_directory))
+    clock_directory = Path(clock_directory).absolute()
     selected_target = Path(selected_target).absolute() if selected_target else target
     require(all(path.resolve() == path and not path.is_relative_to(ROOT)
-                for path in (output, target, selected_target, native_directory)),
+                for path in (output, target, selected_target, native_directory, clock_directory)),
             "Use canonical external qualification paths")
-    require(not output.exists() and native_directory.is_dir()
+    require(not output.exists() and native_directory.is_dir() and clock_directory.is_dir()
             and output not in (target, selected_target, native_directory)
-            and native_directory not in (target, selected_target),
+            and native_directory not in (target, selected_target)
+            and clock_directory not in (output, target, selected_target, native_directory),
             "Evidence must be new and distinct from Cargo targets and the native build")
     output.mkdir(parents=True)
     cache_state = {str(path): path.exists() for path in {target, selected_target}}
@@ -385,7 +419,7 @@ def qualify(output, target, native_directory, selected_target=None):
               "cargo_target_preexisting": cache_state, "whole_worker_native": False,
               "production_activation": False, "package_retirement_accepted": False,
               "runtime_failure_relabelled_as_pass": False}
-    before = native_before = None
+    before = native_before = clock_before = None
     try:
         commands.run("project-preflight", ["bash", ROOT / "scripts/project-preflight.sh", "--dev"], timeout=60)
         native.pinned_toolchain()
@@ -402,20 +436,24 @@ def qualify(output, target, native_directory, selected_target=None):
         result["complete_original_worker_main"] = main_reference.original_main_binding(ROOT)
         result["complete_original_flush_submission"] = ack_reference.original_ack_binding(ROOT)
         result["complete_original_proof_adapter"] = terminal_reference.original_terminal_binding(ROOT)
-        before, native_before = sources(), native_inputs(native_directory)
+        before, native_before, clock_before = sources(), native_inputs(native_directory), clock_inputs(clock_directory)
         save(output / "source-before.json", before)
         save(output / "native-before.json", native_before)
+        save(output / "clock-before.json", clock_before)
         temporary = output / "tmp"
         temporary.mkdir()
         runtime["TMPDIR"] = str(temporary)
         save(output / "runtime-locale.json", {key: runtime[key] for key in ("LC_ALL", "LANG", "LANGUAGE")})
+        clock_fixture = clock_observer.prepare(commands, output / "clock-fixture")
         modes = {}
         for mode in MODES:
             active_target = selected_target if mode == "selfhost" else target
-            modes[mode], last_env = run_mode(commands, output, cargo, active_target, env, runtime, mode, native_directory)
+            modes[mode], last_env = run_mode(commands, output, cargo, active_target, env, runtime, mode,
+                                              native_directory, clock_directory, clock_fixture)
             result["modes"] = modes
             save(output / "result.json", result)
         result["roster_comparison"] = compare_rosters(modes)
+        result["clock_comparison"] = clock_observer.compare(modes)
         result["fmt"] = command_gate(commands, "workspace-rustfmt",
             [cargo, "fmt", "--manifest-path", WORKSPACE / "Cargo.toml", "--all", "--", "--check"], last_env, 60)
         require(all(mode["status"] == "PASS" for mode in modes.values()) and result["fmt"]["status"] == "PASS",
@@ -427,6 +465,7 @@ def qualify(output, target, native_directory, selected_target=None):
                       retry_comparisons_in_both_profiles=sorted(RETRY_TESTS),
                       diagnostic_comparisons_in_both_profiles=sorted(TRUNCATION_TESTS),
                       terminal_comparisons_in_both_profiles=sorted(TERMINAL_TESTS),
+                      clock_comparisons_in_both_profiles=sorted(CLOCK_TESTS),
                       locked_cargo_commands=True)
     except Exception as error:
         result.update(status="FAIL", failure=repr(error))
@@ -434,9 +473,12 @@ def qualify(output, target, native_directory, selected_target=None):
     finally:
         if before is not None:
             try:
-                after, native_after = sources(), native_inputs(native_directory)
+                after, native_after, clock_after = sources(), native_inputs(native_directory), clock_inputs(clock_directory)
                 save(output / "source-after.json", after)
                 save(output / "native-after.json", native_after)
+                save(output / "clock-after.json", clock_after)
+                result["clock_inputs_unchanged"] = clock_before == clock_after
+                require(clock_before == clock_after, "Clock publication changed during qualification")
                 result["source_unchanged"] = before == after
                 result["native_artifacts_unchanged"] = native_before == native_after
                 require(before == after and native_before == native_after,
@@ -454,7 +496,8 @@ if __name__ == "__main__":
     parser.add_argument("--target-dir", required=True, type=Path)
     parser.add_argument("--selected-target", type=Path)
     parser.add_argument("--native", required=True, type=Path)
+    parser.add_argument("--clock-native", required=True, type=Path)
     args = parser.parse_args()
-    report = qualify(args.output, args.target_dir, args.native, args.selected_target)
+    report = qualify(args.output, args.target_dir, args.native, args.clock_native, args.selected_target)
     print(json.dumps({key: report[key] for key in ("schema", "status", "source_unchanged")}, sort_keys=True))
     raise SystemExit(0 if report["status"] == "PASS" else 1)
