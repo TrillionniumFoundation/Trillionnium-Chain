@@ -1,0 +1,31 @@
+{
+  "event": "first R2 observer failed compilation before the original control could execute",
+  "reason": "serde_json macro recursion limit in new observation formatting",
+  "original_command_receipt": {
+    "bytes": 3321,
+    "sha256": "e37831b6d539c015665c88c5a2b2ff13307120729795e83cdf13352051e7c49d"
+  },
+  "failed_command": {
+    "name": "original-nine-members",
+    "exit_code": 101,
+    "elapsed_s": 18.44884481979534,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 1606,
+      "sha256": "310427c7f1f6c499bf540f6f08c7bb155bf5abf9a6eaf642479a405c87809380"
+    }
+  },
+  "correction": {
+    "reason": "new observation object exceeded default serde_json macro recursion; split into two objects with distinct-key assertion, without changing crate recursion limit or any production bound",
+    "failed_source_sha256": "0a81985021f23be0fd72d2d724940e276cb031a237c9cc80025624fc4c519f62",
+    "new_source_sha256": "335d7acd35dda72ad8f586b91d14b1417c244229c617529b36417b6006e88848",
+    "new_source_bytes": 20436,
+    "original_failure_preserved": true,
+    "production_activation": false
+  },
+  "production_bounds_changed": false,
+  "failed_run_produced_performance_samples": false
+}

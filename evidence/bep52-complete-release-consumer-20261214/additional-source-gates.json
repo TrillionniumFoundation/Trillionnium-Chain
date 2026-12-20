@@ -1,0 +1,64 @@
+{
+  "schema": "trnm-complete-release-additional-source-gates-v1",
+  "base_commit": "c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685",
+  "source_integrity_tests_passed": 43,
+  "commands": [
+    {
+      "name": "preflight-extra-gates",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.10727447969838977,
+      "stdout": {
+        "bytes": 169,
+        "sha256": "53d22997c0693655857a67fe88e0a2c2475812cee40ec38f0f851ae638164eea"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "negative-source-integrity",
+      "argv": [
+        "python3",
+        "scripts/ci/test_ci_source_integrity.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 4.85467876913026,
+      "stdout": {
+        "bytes": 484,
+        "sha256": "f8117ae8a597d0a0bddf55a884080e9c23e909e86f3ebf3a3e96839c31ae75bd"
+      },
+      "stderr": {
+        "bytes": 6414,
+        "sha256": "4581d12f3b413dbd2f5452792baa743eaf1c5c4ea9ac9e1d391bb21475c380f7"
+      }
+    },
+    {
+      "name": "repository-markdown-links",
+      "argv": [
+        "python3",
+        "scripts/ci/check_repository.py"
+      ],
+      "exit_code": 2,
+      "elapsed_s": 1.407424848061055,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 105,
+        "sha256": "f228c0cb008927a139a64dcea6395d7bffc48af79bfe8032b20d60e9d66fe6f1"
+      }
+    }
+  ],
+  "full_repository_markdown_source_gate": "INCOMPLETE_SPARSE_HISTORICAL_TARGETS",
+  "full_repository_ci_qualified": false,
+  "merge_qualified": false,
+  "source_from_rust_gate_unchanged": true,
+  "tracked_hooks_required": true,
+  "production_activation": false
+}

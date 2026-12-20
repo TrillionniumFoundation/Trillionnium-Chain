@@ -1,0 +1,64 @@
+{
+  "base_commit": "c7d2fe849d0b37bc3ad95239efc2b9b5f7e1f685",
+  "r1_observer": {
+    "bytes": 16613,
+    "sha256": "fab0e279ada3615f4e4b6377b8856a1161d7316edbc38e0760646e3e6733ce71"
+  },
+  "r2_source_files": {
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs": {
+      "bytes": 21788,
+      "sha256": "fc98728c6aa087358082cce926cc690558cfaa7514319eeb901b01502ac9364d"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests/complete_observation.rs": {
+      "bytes": 20436,
+      "sha256": "335d7acd35dda72ad8f586b91d14b1417c244229c617529b36417b6006e88848"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42127,
+      "sha256": "ec9579d6471ee53e9494423c36fdc51baed76f3563e1c6727ba2bfd876e177da"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2845,
+      "sha256": "97991c11716c0c7216fad54239e897016ef1ceeb614ef2c5bfb46a6841e11032"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    }
+  },
+  "inventories": {
+    "r1": {
+      "file_count": 3943,
+      "before": {
+        "bytes": 719422,
+        "sha256": "368f2a11878062f02a5b63b3163b6b75dfb5ec294ee792eda5502b975c151f39"
+      },
+      "after": {
+        "bytes": 719422,
+        "sha256": "368f2a11878062f02a5b63b3163b6b75dfb5ec294ee792eda5502b975c151f39"
+      },
+      "content_equal": true,
+      "compressed_before": {
+        "bytes": 202100,
+        "sha256": "8218d11fe398035c609b6ec59f7a65b84eed1c97eb6b0572bad8314a8fa5b175"
+      }
+    },
+    "r2": {
+      "file_count": 3943,
+      "before": {
+        "bytes": 719422,
+        "sha256": "8240c2294d2e922621e41d70ca8e2b3df90f63612580296a596566a695d3e29f"
+      },
+      "after": {
+        "bytes": 719422,
+        "sha256": "8240c2294d2e922621e41d70ca8e2b3df90f63612580296a596566a695d3e29f"
+      },
+      "content_equal": true,
+      "compressed_before": {
+        "bytes": 202097,
+        "sha256": "c933fa82369d6187690cf21ce39987bd7f017f48d17f9a588e6c62a064ed3e01"
+      }
+    }
+  },
+  "scope": "materialized files only; source inventories are unchanged through their respective executions"
+}
