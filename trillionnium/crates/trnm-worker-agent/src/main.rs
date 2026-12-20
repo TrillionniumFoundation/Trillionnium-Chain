@@ -1098,6 +1098,19 @@ pub(crate) struct LlmAdapterResponse {
 }
 
 fn truncate_for_error(raw: &str, max_chars: usize) -> String {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::error_truncate::truncate_for_error(raw, max_chars)
+            .expect("selected native Worker diagnostic formatter refused its typed request")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        truncate_for_error_original(raw, max_chars)
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn truncate_for_error_original(raw: &str, max_chars: usize) -> String {
     let total = raw.chars().count();
     if total <= max_chars {
         return raw.to_string();
@@ -2406,6 +2419,9 @@ pub(crate) fn adapter_error_signal(kind: AdapterErrorKind) -> ReputationSignal {
 
 #[cfg(all(test, unix))]
 mod tests_adapter_retry;
+
+#[cfg(test)]
+mod tests_error_truncate;
 
 #[cfg(test)]
 mod tests;

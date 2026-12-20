@@ -29,6 +29,9 @@ def require(value, message):
 
 
 def recover_original_worker_main(raw):
+    if b"fn truncate_for_error_original(" in raw:
+        from hia.tests.worker_error_truncate_main_original import recover_retry_worker_main
+        raw = recover_retry_worker_main(raw)
     try:
         functions = active_functions(raw)
     except AssertionError as error:
@@ -77,8 +80,18 @@ def original_main_binding(root=ROOT):
     path = Path(root) / MAIN
     read_original_main(path)
     guard = Path(__file__).with_name("worker_active_retry_original.py")
-    return {"retained_file_sha256": ORIGINAL_SHA256,
+    binding = {"retained_file_sha256": ORIGINAL_SHA256,
             "active_file_sha256": sha256(path.read_bytes()).hexdigest(),
             "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
             "declaration_guard_sha256": sha256(guard.read_bytes()).hexdigest(),
             "declarations": dict(FROZEN_FUNCTIONS)}
+    if b"fn truncate_for_error_original(" in path.read_bytes():
+        from hia.tests import worker_error_truncate_main_original as truncate
+        source_guard = Path(truncate.__file__).with_name("worker_active_error_truncate_original.py")
+        binding["diagnostic_inverse"] = {
+            "prior_complete_main_sha256": truncate.RETRY_MAIN_SHA256,
+            "reader_sha256": sha256(Path(truncate.__file__).read_bytes()).hexdigest(),
+            "declaration_guard_sha256": sha256(source_guard.read_bytes()).hexdigest(),
+            "region_sha256": truncate.REGION_SHA256,
+        }
+    return binding

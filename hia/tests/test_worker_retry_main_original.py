@@ -1,4 +1,8 @@
-"""Exact whole-main recovery controls for the explicit retry consumer overlay."""
+"""Exact whole-main controls, including refusal by the later diagnostic inverse.
+
+The same eight source mutations remain required. A later whole-file inverse may
+reject them before the retry-specific diagnostics, without changing any pin.
+"""
 from hashlib import sha256
 from pathlib import Path
 import os
@@ -33,7 +37,7 @@ class WorkerRetryMainOriginalTests(unittest.TestCase):
             with self.subTest(name=name):
                 at = self.active.index(prefix) + len(prefix)
                 altered = self.active[:at] + b"\t" + self.active[at:]
-                with self.assertRaisesRegex(ValueError, "selection region differs"):
+                with self.assertRaisesRegex(ValueError, "selection region differs|complete prior Worker main differs"):
                     recover_original_worker_main(altered)
 
     def test_retained_original_cannot_reach_the_selected_wrapper(self):
@@ -46,24 +50,24 @@ class WorkerRetryMainOriginalTests(unittest.TestCase):
         function = self.active[start:end]
         self.assertIn(before, function)
         altered = function.replace(before, b"    backoff_delay_ms(base_ms, attempt)\n}", 1)
-        with self.assertRaisesRegex(ValueError, "Retained Worker retry declarations differ"):
+        with self.assertRaisesRegex(ValueError, "Retained Worker retry declarations differ|complete prior Worker main differs"):
             recover_original_worker_main(self.active[:start] + altered + self.active[end:])
 
     def test_other_main_bytes_cannot_change(self):
         for altered in (self.active + b"\n", self.active.replace(b"use ", b"// changed\nuse ", 1)):
-            with self.assertRaisesRegex(ValueError, "complete original Worker main differs"):
+            with self.assertRaisesRegex(ValueError, "complete (?:original|prior) Worker main differs"):
                 recover_original_worker_main(altered)
 
     def test_missing_or_duplicate_new_test_module_is_refused(self):
         self.assertEqual(self.active.count(TEST_MODULE), 1)
         for altered in (self.active.replace(TEST_MODULE, b"", 1), self.active + TEST_MODULE):
-            with self.assertRaisesRegex(ValueError, "test-module boundary differs"):
+            with self.assertRaisesRegex(ValueError, "test-module boundary differs|complete prior Worker main differs"):
                 recover_original_worker_main(altered)
 
     def test_changed_original_arithmetic_is_refused(self):
         altered = self.active.replace(b"saturating_mul", b"wrapping_mul", 1)
         self.assertNotEqual(altered, self.active)
-        with self.assertRaisesRegex(ValueError, "Retained Worker retry declarations differ"):
+        with self.assertRaisesRegex(ValueError, "Retained Worker retry declarations differ|complete prior Worker main differs"):
             recover_original_worker_main(altered)
 
     def test_linked_original_inputs_are_refused(self):

@@ -1,50 +1,5 @@
 {
   "includes": {
-    "src/worker_agent/model_output_verify.hepta": [
-      {
-        "source": "src/codec/json_primitives.hepta",
-        "functions": [
-          "value_utf8"
-        ]
-      },
-      {
-        "source": "src/oracle/values.hepta",
-        "functions": [
-          "or_character",
-          "or_char_size",
-          "or_space"
-        ]
-      }
-    ],
-    "src/worker_agent/assigned_eligibility.hepta": [
-      {
-        "source": "src/types/request_status.hepta",
-        "functions": [
-          "rs_read64",
-          "rs_write64",
-          "rs_literal_len",
-          "rs_literal_byte",
-          "rs_normal_byte",
-          "rs_matches"
-        ]
-      },
-      {
-        "source": "src/codec/json_primitives.hepta",
-        "functions": [
-          "value_utf8"
-        ]
-      },
-      {
-        "source": "src/oracle/values.hepta",
-        "functions": [
-          "or_character",
-          "or_char_size",
-          "or_space",
-          "or_trim_start",
-          "or_trim_end"
-        ]
-      }
-    ],
     "platform/bench/main_emitter.hepta": [
       {
         "functions": [
@@ -6294,6 +6249,50 @@
         "source": "platform/checked_bulk_copy_v34/copy.hepta"
       }
     ],
+    "platform/generation_streaming_checkpoint_v45/checkpoint.hepta": [
+      {
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy",
+          "cp_wout"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "generation_recovery_hash_context"
+        ],
+        "source": "src/service_settlement/generation_recovery_context_v3.hepta"
+      },
+      {
+        "functions": [
+          "generation_recovery_checkpoint_prefix"
+        ],
+        "source": "src/service_settlement/generation_recovery_checkpoint_v3.hepta"
+      },
+      {
+        "functions": [
+          "sha512_arena",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_padding_byte",
+          "sha512_rotr64",
+          "sha512_state_init",
+          "sha512_store64",
+          "sha512_work_load64",
+          "sha512_work_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "functions": [
+          "tr_read"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      }
+    ],
     "platform/generation_streaming_dispatch_v40/dispatch.hepta": [
       {
         "functions": [
@@ -6901,6 +6900,162 @@
           "tr_put"
         ],
         "source": "src/crypto/sha256_stream.hepta"
+      }
+    ],
+    "platform/generation_streaming_readback_v44/readback.hepta": [
+      {
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy",
+          "cp_wout"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "generation_recovery_hash_context"
+        ],
+        "source": "src/service_settlement/generation_recovery_context_v3.hepta"
+      },
+      {
+        "functions": [
+          "generation_recovery_checkpoint_prefix"
+        ],
+        "source": "src/service_settlement/generation_recovery_checkpoint_v3.hepta"
+      },
+      {
+        "functions": [
+          "sha512_arena",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_padding_byte",
+          "sha512_rotr64",
+          "sha512_state_init",
+          "sha512_store64",
+          "sha512_work_load64",
+          "sha512_work_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "functions": [
+          "tr_read"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      }
+    ],
+    "platform/generation_streaming_reobserve_v43/reobserve.hepta": [
+      {
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy",
+          "cp_wout"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "generation_recovery_hash_context"
+        ],
+        "source": "src/service_settlement/generation_recovery_context_v3.hepta"
+      },
+      {
+        "functions": [
+          "generation_recovery_checkpoint_prefix"
+        ],
+        "source": "src/service_settlement/generation_recovery_checkpoint_v3.hepta"
+      },
+      {
+        "functions": [
+          "sha512_arena",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_padding_byte",
+          "sha512_rotr64",
+          "sha512_state_init",
+          "sha512_store64",
+          "sha512_work_load64",
+          "sha512_work_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "functions": [
+          "tr_read"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      }
+    ],
+    "platform/generation_streaming_settlement_v42/settlement.hepta": [
+      {
+        "functions": [
+          "cp_get",
+          "cp_put",
+          "cp_copy",
+          "cp_wcopy",
+          "cp_wout"
+        ],
+        "source": "src/control_plane/core.hepta"
+      },
+      {
+        "functions": [
+          "g32p_hash_row"
+        ],
+        "source": "platform/generation_streaming_prepare_v32/root_hash.hepta"
+      },
+      {
+        "functions": [
+          "generation_recovery_hash_context"
+        ],
+        "source": "src/service_settlement/generation_recovery_context_v3.hepta"
+      },
+      {
+        "functions": [
+          "generation_recovery_checkpoint_prefix"
+        ],
+        "source": "src/service_settlement/generation_recovery_checkpoint_v3.hepta"
+      },
+      {
+        "functions": [
+          "sha512_arena",
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_padding_byte",
+          "sha512_rotr64",
+          "sha512_state_init",
+          "sha512_store64",
+          "sha512_work_load64",
+          "sha512_work_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read",
+          "tr_sha_compress",
+          "tr_sha_feed_limit",
+          "tr_sha_final",
+          "tr_sha_final_limit",
+          "tr_sha_init",
+          "tr_sha_rotr",
+          "tr_sha_update",
+          "tr_sha_update_limit",
+          "tr_sha_update_work",
+          "tr_sha_update_work_limit"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "r_digest_match"
+        ],
+        "source": "src/state_import/export_row_validate.hepta"
       }
     ],
     "platform/generation_streaming_verify_v39/verify.hepta": [
@@ -42395,12 +42550,63 @@
         "source": "src/control_plane/core.hepta"
       }
     ],
+    "src/worker_agent/adapter_error_truncate_v2.hepta": [
+      {
+        "functions": [
+          "value_utf8",
+          "value_word"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "tr_read",
+          "tr_put"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "cp_copy"
+        ],
+        "source": "src/control_plane/core.hepta"
+      }
+    ],
     "src/worker_agent/adapter_tx_receipt.hepta": [
       {
         "functions": [
           "value_utf8"
         ],
         "source": "src/codec/json_primitives.hepta"
+      }
+    ],
+    "src/worker_agent/assigned_eligibility.hepta": [
+      {
+        "functions": [
+          "rs_read64",
+          "rs_write64",
+          "rs_literal_len",
+          "rs_literal_byte",
+          "rs_normal_byte",
+          "rs_matches"
+        ],
+        "source": "src/types/request_status.hepta"
+      },
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "or_character",
+          "or_char_size",
+          "or_space",
+          "or_trim_start",
+          "or_trim_end"
+        ],
+        "source": "src/oracle/values.hepta"
       }
     ],
     "src/worker_agent/audit_active_table_tokens.hepta": [
@@ -44885,6 +45091,22 @@
         "source": "src/codec/json_primitives.hepta"
       }
     ],
+    "src/worker_agent/model_output_verify.hepta": [
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "or_character",
+          "or_char_size",
+          "or_space"
+        ],
+        "source": "src/oracle/values.hepta"
+      }
+    ],
     "src/worker_agent/persisted_ack_span.hepta": [
       {
         "functions": [
@@ -45021,206 +45243,6 @@
           "state_sha_compress"
         ],
         "source": "src/protocol/state_root.hepta"
-      }
-    ],
-    "platform/generation_streaming_settlement_v42/settlement.hepta": [
-      {
-        "source": "src/control_plane/core.hepta",
-        "functions": [
-          "cp_get",
-          "cp_put",
-          "cp_copy",
-          "cp_wcopy",
-          "cp_wout"
-        ]
-      },
-      {
-        "source": "platform/generation_streaming_prepare_v32/root_hash.hepta",
-        "functions": [
-          "g32p_hash_row"
-        ]
-      },
-      {
-        "source": "src/service_settlement/generation_recovery_context_v3.hepta",
-        "functions": [
-          "generation_recovery_hash_context"
-        ]
-      },
-      {
-        "source": "src/service_settlement/generation_recovery_checkpoint_v3.hepta",
-        "functions": [
-          "generation_recovery_checkpoint_prefix"
-        ]
-      },
-      {
-        "source": "src/crypto/sha512_arena.hepta",
-        "functions": [
-          "sha512_arena",
-          "sha512_compress",
-          "sha512_load64",
-          "sha512_padding_byte",
-          "sha512_rotr64",
-          "sha512_state_init",
-          "sha512_store64",
-          "sha512_work_load64",
-          "sha512_work_store64"
-        ]
-      },
-      {
-        "functions": [
-          "tr_get",
-          "tr_put",
-          "tr_read",
-          "tr_sha_compress",
-          "tr_sha_feed_limit",
-          "tr_sha_final",
-          "tr_sha_final_limit",
-          "tr_sha_init",
-          "tr_sha_rotr",
-          "tr_sha_update",
-          "tr_sha_update_limit",
-          "tr_sha_update_work",
-          "tr_sha_update_work_limit"
-        ],
-        "source": "src/crypto/sha256_stream.hepta"
-      },
-      {
-        "functions": [
-          "r_digest_match"
-        ],
-        "source": "src/state_import/export_row_validate.hepta"
-      }
-    ],
-    "platform/generation_streaming_reobserve_v43/reobserve.hepta": [
-      {
-        "source": "src/control_plane/core.hepta",
-        "functions": [
-          "cp_get",
-          "cp_put",
-          "cp_copy",
-          "cp_wcopy",
-          "cp_wout"
-        ]
-      },
-      {
-        "source": "src/service_settlement/generation_recovery_context_v3.hepta",
-        "functions": [
-          "generation_recovery_hash_context"
-        ]
-      },
-      {
-        "source": "src/service_settlement/generation_recovery_checkpoint_v3.hepta",
-        "functions": [
-          "generation_recovery_checkpoint_prefix"
-        ]
-      },
-      {
-        "source": "src/crypto/sha512_arena.hepta",
-        "functions": [
-          "sha512_arena",
-          "sha512_compress",
-          "sha512_load64",
-          "sha512_padding_byte",
-          "sha512_rotr64",
-          "sha512_state_init",
-          "sha512_store64",
-          "sha512_work_load64",
-          "sha512_work_store64"
-        ]
-      },
-      {
-        "source": "src/crypto/sha256_stream.hepta",
-        "functions": [
-          "tr_read"
-        ]
-      }
-    ],
-    "platform/generation_streaming_readback_v44/readback.hepta": [
-      {
-        "source": "src/control_plane/core.hepta",
-        "functions": [
-          "cp_get",
-          "cp_put",
-          "cp_copy",
-          "cp_wcopy",
-          "cp_wout"
-        ]
-      },
-      {
-        "source": "src/service_settlement/generation_recovery_context_v3.hepta",
-        "functions": [
-          "generation_recovery_hash_context"
-        ]
-      },
-      {
-        "source": "src/service_settlement/generation_recovery_checkpoint_v3.hepta",
-        "functions": [
-          "generation_recovery_checkpoint_prefix"
-        ]
-      },
-      {
-        "source": "src/crypto/sha512_arena.hepta",
-        "functions": [
-          "sha512_arena",
-          "sha512_compress",
-          "sha512_load64",
-          "sha512_padding_byte",
-          "sha512_rotr64",
-          "sha512_state_init",
-          "sha512_store64",
-          "sha512_work_load64",
-          "sha512_work_store64"
-        ]
-      },
-      {
-        "source": "src/crypto/sha256_stream.hepta",
-        "functions": [
-          "tr_read"
-        ]
-      }
-    ],
-    "platform/generation_streaming_checkpoint_v45/checkpoint.hepta": [
-      {
-        "source": "src/control_plane/core.hepta",
-        "functions": [
-          "cp_get",
-          "cp_put",
-          "cp_copy",
-          "cp_wcopy",
-          "cp_wout"
-        ]
-      },
-      {
-        "source": "src/service_settlement/generation_recovery_context_v3.hepta",
-        "functions": [
-          "generation_recovery_hash_context"
-        ]
-      },
-      {
-        "source": "src/service_settlement/generation_recovery_checkpoint_v3.hepta",
-        "functions": [
-          "generation_recovery_checkpoint_prefix"
-        ]
-      },
-      {
-        "source": "src/crypto/sha512_arena.hepta",
-        "functions": [
-          "sha512_arena",
-          "sha512_compress",
-          "sha512_load64",
-          "sha512_padding_byte",
-          "sha512_rotr64",
-          "sha512_state_init",
-          "sha512_store64",
-          "sha512_work_load64",
-          "sha512_work_store64"
-        ]
-      },
-      {
-        "source": "src/crypto/sha256_stream.hepta",
-        "functions": [
-          "tr_read"
-        ]
       }
     ]
   },

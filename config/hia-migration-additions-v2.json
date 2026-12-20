@@ -1761,6 +1761,29 @@
         "hia/platform/generation_streaming_checkpoint_v45/wire.py",
         "hia/tests/test_generation_streaming_checkpoint_v45.py"
       ]
+    },
+    {
+      "id": "worker_agent/adapter-error-truncate-v2",
+      "sources": [
+        "hia/src/worker_agent/adapter_error_truncate_v2.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_decisions/ERROR_TRUNCATION.md",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/src/worker_agent/ADAPTER_ERROR_TRUNCATE_V2.md",
+        "hia/tests/rust_worker_active_error_truncate_observer.rs",
+        "hia/tests/test_worker_active_error_truncate.py",
+        "hia/tests/test_worker_error_truncate_main_original.py",
+        "hia/tests/test_worker_retry_main_original.py",
+        "hia/tests/worker_active_error_truncate_original.py",
+        "hia/tests/worker_error_truncate_main_original.py",
+        "hia/tests/worker_retry_main_original.py",
+        "hia/platform/worker_decisions/check_profiles.py"
+      ],
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Versioned UTF-8 diagnostic truncation preserves original scalar limits, complete scalar count and exact suffix without the earlier policy byte ceiling or fixed decimal width. Direct and pinned Selfhost observations use the complete retained Worker. The fifth explicit ordinary Worker entry owns stdout/stderr diagnostic formatting; checked framing and allocation remain in the typed boundary. Original function bodies and both historical main identities remain frozen. Allocation/performance parity, default activation, cross-target and original-package retirement require separate qualification."
     }
   ],
   "whole_chain_native": false,

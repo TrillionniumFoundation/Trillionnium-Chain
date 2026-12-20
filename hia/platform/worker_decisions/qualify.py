@@ -22,6 +22,8 @@ import traceback
 from hia.platform.worker_journal_write.contract import elf
 from hia.tests import check_worker_task_lock_consumer as retained
 from hia.tests import worker_active_retry_original as retry_reference
+from hia.tests import worker_active_error_truncate_original as truncate_reference
+from hia.tests import worker_retry_main_original as main_reference
 from . import static_build as native
 
 ROOT = native.ROOT
@@ -45,6 +47,11 @@ RETRY_TESTS = frozenset({
     "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",
     "tests_adapter_retry::selected_llm_retry_matches_original_result_and_sleep_order",
     "tests_adapter_retry::selected_transaction_retry_matches_original_result_and_sleep_order",
+})
+TRUNCATION_TESTS = frozenset({
+    "tests_error_truncate::selected_diagnostic_text_matches_original_scalars_and_large_inputs",
+    "tests_error_truncate::selected_failed_adapter_stderr_matches_original_diagnostic",
+    "tests_error_truncate::selected_invalid_adapter_stdout_matches_original_diagnostic",
 })
 require, identity, save = native.require, native.identity, native.save
 
@@ -339,6 +346,8 @@ def compare_rosters(modes):
         if suite == "trnm-worker-agent":
             require(RETRY_TESTS <= set(default) & set(selected),
                     "Complete retry comparisons are missing from an ordinary Worker profile")
+            require(TRUNCATION_TESTS <= set(default) & set(selected),
+                    "Actual diagnostic comparisons are missing from an ordinary Worker profile")
         comparisons[suite] = {"default_count": len(default), "selected_count": len(selected),
                               "removed": [], "added": sorted(added), "exact_roster_relation": True}
     return comparisons
@@ -371,9 +380,15 @@ def qualify(output, target, native_directory, selected_target=None):
         cargo, env, runtime = retained.fixed_toolchain(commands)
         runtime.update(LC_ALL="C.UTF-8", LANG="C.UTF-8", LANGUAGE="C")
         env.update(LC_ALL="C.UTF-8", LANG="C.UTF-8", LANGUAGE="C")
-        before, native_before = sources(), native_inputs(native_directory)
         retry_reference.active_functions((ROOT / retry_reference.WORKER_MAIN).read_bytes())
         result["retained_retry_function_sha256"] = retry_reference.FROZEN_FUNCTIONS
+        truncate_reference.original_functions((ROOT / truncate_reference.MAIN).read_bytes())
+        result["retained_diagnostic_function_sha256"] = {
+            "truncate_for_error": truncate_reference.FORMATTER,
+            "run_llm_adapter_once": truncate_reference.CALLER,
+        }
+        result["complete_original_worker_main"] = main_reference.original_main_binding(ROOT)
+        before, native_before = sources(), native_inputs(native_directory)
         save(output / "source-before.json", before)
         save(output / "native-before.json", native_before)
         temporary = output / "tmp"
@@ -396,6 +411,7 @@ def qualify(output, target, native_directory, selected_target=None):
         result.update(status="PASS", all_six_full_suites_executed=True,
                       selected_added_tests=sorted(ADDED_TESTS),
                       retry_comparisons_in_both_profiles=sorted(RETRY_TESTS),
+                      diagnostic_comparisons_in_both_profiles=sorted(TRUNCATION_TESTS),
                       locked_cargo_commands=True)
     except Exception as error:
         result.update(status="FAIL", failure=repr(error))

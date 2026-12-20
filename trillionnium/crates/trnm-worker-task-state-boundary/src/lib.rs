@@ -6,6 +6,9 @@
 pub mod adapter_retry;
 
 #[cfg(worker_decisions_hia)]
+pub mod error_truncate;
+
+#[cfg(worker_decisions_hia)]
 pub mod decisions;
 
 #[cfg(worker_decisions_hia)]

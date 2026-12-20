@@ -21342,3 +21342,11 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 验收要求保留全部默认测试，新增三项 selected 配置对照，且三个重试对照在两种配置中均执行；原生四入口必须在实际 Worker 与单元测试 ELF 中逐字节一致。当前完整结果、构建配置检查和失败历史见 [工作流入口验收记录](../../hia/qualification/worker-workflow-decisions-20261219/report.json)，调用契约见 [工作流模板说明](../../hia/platform/worker_decisions/WORKFLOW_TEMPLATES.md)。
 
 此次接入不改变已有包退役记录；完整 Worker 原生化、跨目标等价和其他独立 Worker 配置的组合验收继续推进。
+
+## 2026-12-19：普通 Worker 的无固定长度上限诊断截断
+
+新增版本化 HIA 内核 `adapter_error_truncate_v2.hepta`，保留原 v1 历史实现。v2 完整检查 UTF-8，以 Unicode 标量计数，按原 `max_chars` 截断并输出完整总数，移除旧内核的 64 KiB 输入限制和固定五位十进制总数字段。普通 Worker 的 stdout/stderr 错误诊断路径通过第五个入口调用该内核，原生契约或分配失败显式报错，输入、原有调用次序及错误正文保持原语义。
+
+当前与此前完整 main 的两层逆换保持两个历史整文件标识不变；原生测试包括超过 1 MiB 的输入与输出，普通消费者增加三项两配置共享对照。完整测试、五段原生代码逐字节比对、构建配置检查和保留的失败历史见 [诊断截断验收记录](../../hia/qualification/worker-error-truncate-decisions-20261219/report.json)，调用契约见 [诊断截断说明](../../hia/platform/worker_decisions/ERROR_TRUNCATION.md)。
+
+迁移清单新增此版本化基础，既有包退役与全链原生完成门槛保持逐项验收。
