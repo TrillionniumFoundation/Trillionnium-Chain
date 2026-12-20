@@ -1,0 +1,242 @@
+{
+  "actual_test_commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_pq_root_dependency_register.py",
+        "-v"
+      ],
+      "command_wall_seconds": 1.1172961918637156,
+      "cwd": "repository root",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "manager_state": "FAILED_ORIGINAL_SOURCE_TESTS",
+      "skips": 0,
+      "stderr": {
+        "bytes": 10992,
+        "git_blob": "644d5ac7917371623f30fbfe964b341db4b10845",
+        "path": "register-57.stderr",
+        "sha256": "e4e36d290cb1ee2ac941252c57ce02ffebbb554bc3d80620933b2c305872be1c"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tests_run": 57,
+      "unittest_reported_seconds": 0.957
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_node_authenticated_ingress_ci.py",
+        "-v"
+      ],
+      "command_wall_seconds": 0.5063107572495937,
+      "cwd": "repository root",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "manager_state": "FAILED_POST_EVENT_IDENTITY",
+      "skips": 0,
+      "stderr": {
+        "bytes": 2809,
+        "git_blob": "970868666491269064aaf6557cd635afb00b154f",
+        "path": "ingress-16.stderr",
+        "sha256": "e5f697d8ae1b111f583e97b2c19c00b859aaa92d8082068f1d8e066bd73662d9"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tests_run": 16,
+      "unittest_reported_seconds": 0.293
+    }
+  ],
+  "base_commit": "7f8a1446177e9f39050548528f77f09feba1aec1",
+  "base_tree": "298841a404c599e7f5b22e6a4ad7249e18a34ecc",
+  "historical_failures_rewritten": false,
+  "index_boundary": {
+    "after": {
+      "bytes": 8774446,
+      "sha256": "97ed8119da2426e503002782ca81347272728016469c9fc25756be6f5d86daf3"
+    },
+    "before": {
+      "bytes": 8774454,
+      "sha256": "f9f391815b7d2b07790837a4fb1ebb5768268595b39c8b21e31749038e46f347"
+    },
+    "exact_raw_index_delta_proven": false,
+    "original_before_index_bytes_were_not_archived": true,
+    "raw_index_equality_not_claimed": true
+  },
+  "materialized_original_imports": [
+    {
+      "bytes": 11808,
+      "git_blob": "dc87e6202baa0635957c8cf38d5564b8e5ba6a41",
+      "path": "hia/platform/build.py",
+      "sha256": "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"
+    },
+    {
+      "bytes": 7609,
+      "git_blob": "29de2c623ea1783046fa640c4f4610667d18d6b7",
+      "path": "hia/platform/node_authenticated_ingress/build.py",
+      "sha256": "286b09cb068b478924d6d6db697651f9bd65697fef1ac0865b1c46a654e5a894"
+    },
+    {
+      "bytes": 58360,
+      "git_blob": "aaee39f95d678d8324cf2a079a22f22c003bf789",
+      "path": "hia/platform/node_authenticated_ingress/qualify.py",
+      "sha256": "e559c5bf6f7fef24479a4b0d45635666dbaeef4e8fe436cb079b27894164f2ff"
+    },
+    {
+      "bytes": 8670,
+      "git_blob": "ee3de4b472c76ff1d0c7232ba4edaf848e9ca66b",
+      "path": "hia/platform/transport_request/build.py",
+      "sha256": "5fc8b16481f1346b5f05d2834217d8ee6d10f3481ce3144c09196e58f6f6c1b4"
+    },
+    {
+      "bytes": 16396,
+      "git_blob": "9a7f5e3a6ed89ec9b23150589f64b2a218717635",
+      "path": "hia/platform/transport_request/rust_oracle.py",
+      "sha256": "7e365a548154f235c9032b70827328a288e35db837483d25b14a37e4b5a60f9f"
+    }
+  ],
+  "original_events": [
+    {
+      "label": "first57-and-incomplete16",
+      "result": {
+        "bytes": 18302,
+        "git_blob": "4c7c704397240586866d65195b3afd2c9730305c",
+        "sha256": "70fd7fb6a0ea7a6e962a23fdd0645f79e4445617469e1749b442428d1a180803"
+      },
+      "scope": "Register 57 passed; ingress reported 8 methods and a setUpClass error from missing tracked hia inputs.",
+      "state": "FAILED_ORIGINAL_SOURCE_TESTS"
+    },
+    {
+      "label": "original16-and-index-stop",
+      "result": {
+        "bytes": 14939,
+        "git_blob": "cf07ea1a2443861e82594c40e57b79050fbb7e52",
+        "sha256": "7061f0257db190dd0c0f044f015b7cdeae8f47de89475773113655df66e2e2d5"
+      },
+      "scope": "Ingress 16 passed; manager remained failed after raw index serialization changed.",
+      "state": "FAILED_POST_EVENT_IDENTITY"
+    },
+    {
+      "label": "readonly-index-and-source",
+      "result": {
+        "bytes": 13516,
+        "git_blob": "8ad21f1c9850d70f5385bfc1ebb8b5e036116bc8",
+        "sha256": "8ded000b040b97c9bd64c6e813b9d8b7c0685e817d7c5ff60fc8c79dba20b106"
+      },
+      "scope": "No test execution; complete index content and source inventory equality verified separately.",
+      "state": "PASS_READONLY_SOURCE_AND_INDEX_CONTENT_VERIFICATION"
+    }
+  ],
+  "owner_retained_original_metadata_archive": {
+    "all_original_command_streams_included": true,
+    "bytes": 2084484,
+    "exact_original_payloads": 124,
+    "members": 126,
+    "published_in_this_subset": false,
+    "sha256": "4109e116cf39f0d83becd4fa3c3756fcebcb8720d8832c9ac66504601e758031",
+    "six_large_source_index_json_files_retained_separately_with_full_identities": true
+  },
+  "qualification": {
+    "consensus_security": false,
+    "cryptographic_security": false,
+    "full_replay_environment": false,
+    "model_quality": false,
+    "ordinary_consumer": false,
+    "production": false
+  },
+  "read_only_verification": {
+    "all_index_paths_modes_blobs_equal_fixed_committed_tree": true,
+    "cached_diff_empty": true,
+    "complete_physical_source_rows_equal_to_original_test_before": true,
+    "complete_source_inventory": {
+      "bytes": 12870019,
+      "sha256": "133119a43644371d20f96c2e5bb76316ae7810b5a668b40f73101e9887911b94"
+    },
+    "does_not_erase_failed_original_manager": true,
+    "head_tree_refs_status_and_raw_index_before_after_equal_in_read_only_event": true,
+    "index_entries": 53109,
+    "physical_present_files": 5595,
+    "tests_reexecuted": false
+  },
+  "rust_production_or_lockfile_changed": false,
+  "schema": "trnm-reviewed-ci-register-ingress-public-validation-v1",
+  "source_files": [
+    {
+      "actual_tested_bytes": true,
+      "after": {
+        "bytes": 54959,
+        "git_blob": "ac14794ea7d71645ef9956ad0485983e67fc8849",
+        "sha256": "b1f8b343beafac5785a1eb18d69d2d3f5f8d4182fdcac2accd16fd4a0536fbfd"
+      },
+      "before": {
+        "bytes": 54959,
+        "git_blob": "91bfae6f45acd8eeb042e73b1545dc663e20978d",
+        "sha256": "f7d5acafefc33571663b483c0fbd17b55d33be98fcc1df4336de5aa4c2c2ac9a"
+      },
+      "path": "config/pon/pq-root-dependency-register-v3.json"
+    },
+    {
+      "actual_tested_bytes": true,
+      "after": {
+        "bytes": 25957,
+        "git_blob": "f00c4eda9b9657422cc454670ded8026f3cfa3a8",
+        "sha256": "e04230c86b94a21ae90108d9741087fbfd2a2247d8013decd21f9ede75197107"
+      },
+      "before": {
+        "bytes": 25957,
+        "git_blob": "8fce3442735a94e7511f32c5d58f8b91a7251bcf",
+        "sha256": "00b0d4f6eced4b4cafe5073489a535bf22033a30e5b47f0d10fb74442a2f4636"
+      },
+      "path": "scripts/ci/pq_root_dependency_register.py"
+    },
+    {
+      "actual_tested_bytes": true,
+      "after": {
+        "bytes": 20044,
+        "git_blob": "835459512862e96f620757a02471e8259044fa13",
+        "sha256": "dcb51917572fcea6680e7d5ced2ccbc170eec6e504f11f7e931537ace3e63125"
+      },
+      "before": {
+        "bytes": 19778,
+        "git_blob": "a595d8898860863bcfa537441e624bddf1650d87",
+        "sha256": "01db6ea3a8d921fd618f3a924b8771d92f04288d000a69750b020eaacb6d1c0a"
+      },
+      "path": "scripts/ci/test_node_authenticated_ingress_ci.py"
+    },
+    {
+      "actual_tested_bytes": true,
+      "after": {
+        "bytes": 50125,
+        "git_blob": "efd9312c308c6f4162b4fdb797d3fdb4f9a01620",
+        "sha256": "4b9c33612dd73a527829fb6c6652f928fd89a99f858d0c343ddcc3ab24618449"
+      },
+      "before": {
+        "bytes": 48600,
+        "git_blob": "84eb7c1e8c703ca9a6a7e872aef8d6c5c681521e",
+        "sha256": "7cc6a48da6bcaabde6897531207d075b666ff142366852665bad91a374b0f28f"
+      },
+      "path": "scripts/ci/test_pq_root_dependency_register.py"
+    }
+  ],
+  "tests_reexecuted_for_publication_packaging": false
+}

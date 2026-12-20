@@ -161,10 +161,14 @@ class NodeIngressWorkflowGuards(unittest.TestCase):
             body = jobs(self.text)[PREFIX + stage]
             for context in ("runner.temp", "steps.setup.outputs.path", "job.status", "env.PATH"):
                 changed = body.replace("    env:\n",
-                    "    env:\n      TRNM_CI_RECEIPT_DIR: " + expression(context) + "\n", 1)
-                with self.subTest(stage=stage, context=context), self.assertRaisesRegex(
-                        ValueError, "job-level environment context"):
-                    validate_workflow(self.text.replace(body, changed, 1))
+                    "    env:\n      PROBE: " + expression(context) + "\n", 1)
+                candidate = self.text.replace(body, changed, 1)
+                with self.subTest(stage=stage, context=context):
+                    # Keep this context fixture inside the unchanged byte limit,
+                    # so it reaches the context check it is intended to exercise.
+                    self.assertLessEqual(len(candidate.encode()), 490_000)
+                    with self.assertRaisesRegex(ValueError, "job-level environment context"):
+                        validate_workflow(candidate)
 
     def test_missing_default_producer_is_refused(self):
         body = jobs(self.text)[PREFIX + "default"]

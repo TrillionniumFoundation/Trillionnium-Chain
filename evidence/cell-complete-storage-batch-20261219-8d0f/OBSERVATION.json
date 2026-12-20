@@ -1,0 +1,268 @@
+{
+  "actual_names": [
+    "cell::bep52_storage::tests::absent_piece_padding_is_a_zero_subtree_at_the_storage_piece_height",
+    "cell::bep52_storage::tests::actual_4mib_chunks_cross_16k_transport_leaves_and_enter_cache_only_when_complete",
+    "cell::bep52_storage::tests::complete_chunk_batch_v1_allows_equal_digest_at_distinct_storage_positions",
+    "cell::bep52_storage::tests::complete_chunk_batch_v1_does_not_replace_original_complete_payload_validation",
+    "cell::bep52_storage::tests::complete_chunk_batch_v1_keeps_original_deadline_roster_and_readonly_refusals",
+    "cell::bep52_storage::tests::complete_chunk_batch_v1_matches_leaf_route_with_readonly_full_file_readback",
+    "cell::bep52_storage::tests::complete_chunk_batch_v1_preserves_full_transaction_quota_rollback",
+    "cell::bep52_storage::tests::complete_chunk_batch_v1_rejects_later_invalid_member_without_publishing_prefix",
+    "cell::bep52_storage::tests::complete_payload_digest_is_verified_beyond_individual_storage_chunk_digests",
+    "cell::bep52_storage::tests::imported_mapping_does_not_substitute_for_a_complete_original_storage_chunk_check",
+    "cell::bep52_storage::tests::incomplete_duplicate_and_wrong_chunk_sequences_leave_original_cache_row_absent",
+    "cell::bep52_storage::tests::independent_32k_piece_reference_vector_uses_subtree_roots_not_storage_sha",
+    "cell::bep52_storage::tests::mapping_roundtrip_requires_original_manifest_context_and_independent_mapping_pin",
+    "cell::bep52_storage::tests::maximum_existing_storage_shape_has_bounded_mapping_and_twenty_two_hash_proof",
+    "cell::bep52_storage::tests::missing_storage_bytes_cannot_create_a_verified_mapping",
+    "cell::bep52_storage::tests::new_mapping_and_leaf_profile_do_not_reinterpret_v1_16k_binding_or_proof",
+    "cell::bep52_storage::tests::original_deadline_survives_leaf_assembly_and_cache_publication",
+    "cell::bep52_storage::tests::proof_parsing_bounds_and_leaf_coordinates_are_checked_before_byte_release",
+    "cell::bep52_storage::tests::same_bytes_have_same_bep52_root_across_storage_sizes_and_short_file_boundaries",
+    "cell::bep52_storage::tests::source_stream_requires_exact_eof_and_original_reservation_before_reading"
+  ],
+  "actual_tested_sources_after_two_file_change": {
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs": {
+      "bytes": 29877,
+      "sha256": "6300b2d5e962adac1ab0da6ed57bd9f2104ff92142a3e434d75bc7db2aaa31f7"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/tests.rs": {
+      "bytes": 30364,
+      "sha256": "2e733ca531f6a9e6203991ebfcd684c88f64ecb5be8276ba76f6b3ec3d15d205"
+    }
+  },
+  "base_commit": "7f8a1446177e9f39050548528f77f09feba1aec1",
+  "base_tree": "298841a404c599e7f5b22e6a4ad7249e18a34ecc",
+  "build": {
+    "actual_full_metadata_packages": 186,
+    "actual_full_metadata_resolve_nodes": 186,
+    "all_hermetic_external_inputs_proven": false,
+    "cargo_jobs": 2,
+    "cargo_test_lib_no_run_returncode": 0,
+    "conservative_dependency_package_envelope": {
+      "local": 3,
+      "not_actual_compiler_unit_graph": true,
+      "registry": 139,
+      "total": 142
+    },
+    "locked": true,
+    "original_archive": {
+      "bytes": 8846584,
+      "members": 695,
+      "sha256": "87c1e827ae7bd57100181f2b36ee8ea6fa791e4a93c4a329e5cd6cce05d6f6f6"
+    },
+    "original_manifest_payloads": 694,
+    "profile": "original release",
+    "rustfmt_check_returncode": 0,
+    "strict_clippy_lib_tests_returncode": 0
+  },
+  "cargo_lock": {
+    "bytes": 42586,
+    "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+  },
+  "combined_observed_native_cpu_acceptance_limit_seconds": 90,
+  "combined_observed_native_process_cpu_seconds": 2.022726,
+  "committed_source_and_CI_gates_are_separate_required_steps": true,
+  "complete_private_originals_with_provider_and_postarchive": {
+    "bytes": 84720,
+    "members": 13,
+    "sha256": "70ea346cb6c17439f25197029043afe877b7f887e700cea78418fae9c93085b9"
+  },
+  "declared_native_invocations": [
+    "fixed-module list",
+    "same fixed-module tests, single test thread"
+  ],
+  "elf": {
+    "bytes": 20753760,
+    "sha256": "0bfdbbc767d47ebd36dd56eec37a8112861019b9d1982453800826922fb82e4a"
+  },
+  "failed": 0,
+  "filtered_out_not_executed": 989,
+  "full_8_by_4MiB_batch_not_executed_by_six_new_cases": true,
+  "full_command_source_and_terminal_originals_retained_privately": true,
+  "ignored": 0,
+  "native_event_count": 1,
+  "native_lifecycle_and_parse_ns": 3043899393,
+  "native_shared_wall_limit_seconds": 120,
+  "new_cases": 6,
+  "not_a_kernel_or_throughput_benchmark": true,
+  "original_cases": 14,
+  "original_native_archive": {
+    "bytes": 25467,
+    "manifest_payloads": 25,
+    "members": 26,
+    "sha256": "81d16194472bdeb94f40ee4eccc7538b1f220abb90126da27f72166da1e1eb10"
+  },
+  "passed": 20,
+  "phase_observations": [
+    {
+      "cleanup_required": false,
+      "descendants_absent_before_leader_reap": true,
+      "effective_limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CORE": [
+          0,
+          0
+        ],
+        "CPU": [
+          90,
+          90
+        ],
+        "FSIZE": [
+          33554432,
+          33554432
+        ],
+        "NOFILE": [
+          64,
+          64
+        ]
+      },
+      "elapsed_upper_ns": 146930456,
+      "mode": "list",
+      "original_terminal_identity": {
+        "bytes": 899,
+        "sha256": "7abdd17db07614de18af70e4933c31c872ddf283efe284f6a01de481802c83e6"
+      },
+      "original_terminal_member": "native-list.terminal.json",
+      "process_rusage": {
+        "ru_inblock": 0,
+        "ru_majflt": 0,
+        "ru_maxrss": 40124,
+        "ru_minflt": 7024,
+        "ru_nivcsw": 0,
+        "ru_nvcsw": 10,
+        "ru_oublock": 16,
+        "ru_stime": 0.028214,
+        "ru_utime": 0.100765
+      },
+      "raw_stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_stdout": {
+        "bytes": 2186,
+        "sha256": "5a88b3b57607d420b38f1e14e4b62d187ea102c28d7e2925291ea9ef5d03c79d"
+      },
+      "reaped": true,
+      "returncode": 0,
+      "timed_out": false
+    },
+    {
+      "cleanup_required": false,
+      "descendants_absent_before_leader_reap": true,
+      "effective_limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CORE": [
+          0,
+          0
+        ],
+        "CPU": [
+          90,
+          90
+        ],
+        "FSIZE": [
+          33554432,
+          33554432
+        ],
+        "NOFILE": [
+          64,
+          64
+        ]
+      },
+      "elapsed_upper_ns": 2662423387,
+      "mode": "tests",
+      "original_terminal_identity": {
+        "bytes": 908,
+        "sha256": "6bddf1b28ca552cac1f0e2aea00d299771c2443c13838112788f5a0dd9c6cc27"
+      },
+      "original_terminal_member": "native-tests.terminal.json",
+      "process_rusage": {
+        "ru_inblock": 32,
+        "ru_majflt": 0,
+        "ru_maxrss": 40124,
+        "ru_minflt": 21236,
+        "ru_nivcsw": 10,
+        "ru_nvcsw": 527,
+        "ru_oublock": 52408,
+        "ru_stime": 0.155884,
+        "ru_utime": 1.737863
+      },
+      "raw_stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "raw_stdout": {
+        "bytes": 2399,
+        "sha256": "3a4cc844a907d5f30981f6e1842f7215b73908cebd295ada12d0bb09a516c39f"
+      },
+      "reaped": true,
+      "returncode": 0,
+      "timed_out": false
+    }
+  ],
+  "platform": "Desktop local CPU functional fallback; not Colab",
+  "previous_full_model_path_timeout_preserved": true,
+  "process_measurement_includes_same_pid_python_exec_shim": true,
+  "public_representation_revision": {
+    "decompression_equals_complete_original": true,
+    "gzip_mtime": 0,
+    "gzip_original_filename": "",
+    "new_tests_executed": false,
+    "original_stream_preserved": true,
+    "reason": "Original staged whitespace check rejected the original native-tests.stdout final blank line; no original output bytes or guard changed"
+  },
+  "public_stream_mapping": [
+    {
+      "bytes": 2186,
+      "original_member": "native-list.stdout",
+      "public_file": "native-list.stdout",
+      "representation": "exact original complete byte stream",
+      "sha256": "5a88b3b57607d420b38f1e14e4b62d187ea102c28d7e2925291ea9ef5d03c79d"
+    },
+    {
+      "bytes": 0,
+      "original_member": "native-list.stderr",
+      "public_file": "native-list.stderr",
+      "representation": "exact original complete byte stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 810,
+      "original_bytes": 2399,
+      "original_member": "native-tests.stdout",
+      "original_sha256": "3a4cc844a907d5f30981f6e1842f7215b73908cebd295ada12d0bb09a516c39f",
+      "public_file": "native-tests.stdout.gz",
+      "representation": "gzip envelope; decompression is the exact complete original byte stream including final blank line",
+      "sha256": "63d00c381cea8029547e61ea2fa9646731d2a0089dc028632e743210952e6e8e"
+    },
+    {
+      "bytes": 0,
+      "original_member": "native-tests.stderr",
+      "public_file": "native-tests.stderr",
+      "representation": "exact original complete byte stream",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "representation": "Declared selected-field summary plus three exact original streams and one lossless gzip representation; not the private original terminal or complete build archive",
+  "schema": "trnm-cell-complete-storage-batch-public-observation-v2",
+  "scope": {
+    "data_availability": false,
+    "final_use": false,
+    "full_model_loading": false,
+    "local_functional_tests_only": true,
+    "model_execution": false,
+    "network_experiment": false,
+    "ordinary_owner_authorization": false,
+    "production": false,
+    "repair_of_prior_9c03_timeout_proven": false,
+    "throughput_gain": false
+  },
+  "source_input_and_execution_byte_identities_before_after_equal": true,
+  "unpatched_base_is_not_relabelled_as_this_native_source": true
+}
