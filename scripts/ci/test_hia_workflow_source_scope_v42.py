@@ -151,25 +151,25 @@ class CompleteSourceScope(unittest.TestCase):
                                    if profile in (current.WITNESS_V3_PROFILE, current.WORKER_V12_PROFILE)
                                    else r"scripts/ci/hia_exact_ci_inputs(?:_v32)?\.py")
                         expected = re.sub(pattern,
-                                          "scripts/ci/hia_exact_ci_inputs_v42.py", command)
+                                          "scripts/ci/hia_exact_ci_inputs_v49.py", command)
                         retained = spec["retained_driver"] if name != "complete-release-unsigned-v2" else "scripts/ci/hia_release_unsigned_full_v2.py"
                         if row["path"] == current.RELEASE_V5_WORKFLOW:
                             retained = "scripts/ci/hia_release_unsigned_full_v5.py"
                         expected = expected.replace(retained, spec["current_driver"])
-                        expected = expected.replace("scripts/ci/test_hia_current_graph_compat_v37.py --graph-documents", "scripts/ci/test_hia_exact_ci_graph_v42.py")
-                        expected = expected.replace("scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py", "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py")
+                        expected = expected.replace("scripts/ci/test_hia_current_graph_compat_v37.py --graph-documents", "scripts/ci/test_hia_exact_ci_graph_v49.py")
+                        expected = expected.replace("scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py", "scripts/ci/test_generation_witness_optimized_native_stack_current_v49.py")
                         if row["path"] == current.RELEASE_V5_WORKFLOW:
-                            expected = expected.replace("scripts/ci/test_hia_release_unsigned_full_v5.py", "scripts/ci/test_hia_release_unsigned_current_v6.py")
-                            expected = expected.replace("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py")
+                            expected = expected.replace("scripts/ci/test_hia_release_unsigned_full_v5.py", "scripts/ci/test_hia_release_unsigned_current_v49.py")
+                            expected = expected.replace("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v49.py")
                         else:
-                            expected = expected.replace("scripts/ci/test_hia_release_unsigned_full_v4.py", "scripts/ci/test_hia_release_unsigned_current_v6.py")
+                            expected = expected.replace("scripts/ci/test_hia_release_unsigned_full_v4.py", "scripts/ci/test_hia_release_unsigned_current_v49.py")
                         if profile == current.WITNESS_V3_PROFILE:
-                            expected = expected.replace("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py")
-                            expected = expected.replace("scripts/ci/test_generation_witness_owned_transport_current_v2.py", "scripts/ci/test_generation_witness_owned_transport_current_v3.py")
+                            expected = expected.replace("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v49.py")
+                            expected = expected.replace("scripts/ci/test_generation_witness_owned_transport_current_v2.py", "scripts/ci/test_generation_witness_owned_transport_current_v49.py")
                             expected = expected.replace("TRNM_V41_GRAPH_TEST_BASELINE", "TRNM_V42_GRAPH_TEST_BASELINE")
                         if profile == current.WORKER_V12_PROFILE:
-                            expected = expected.replace("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py")
-                            expected = expected.replace("scripts/ci/test_worker_current_graph_v11.py", "scripts/ci/test_worker_current_graph_v12.py")
+                            expected = expected.replace("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v49.py")
+                            expected = expected.replace("scripts/ci/test_worker_current_graph_v11.py", "scripts/ci/test_worker_current_graph_v49.py")
                         self.assertEqual(after[step], expected)
                     self.assertEqual(set(after) - set(before), {
                         "Admit explicit current and historical source coverage",
@@ -199,33 +199,35 @@ class CompleteSourceScope(unittest.TestCase):
         for item in ("a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c", "80d569af0eda35f49c05a4425e9db5c9a8ce4be3",
                      "Build the original pinned static OpenSSL 3.5.9 provider", "bash scripts/ci/prepare_pq_provider.sh",
                      '--pq-provider "$EVIDENCE/pq-provider/provider.json"',
-                     "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
+                     "scripts/ci/run_current_profile_v49_generation_verify_consumer_v39.py",
                      "hia/platform/generation_streaming_local_mutation_v33/authoring/generate.py"):
             self.assertIn(item, body)
         self.assertNotIn("run_generation_current_consumers_v42.py", body)
         self.assertNotIn("run_generation_current_consumers_v45.py", body)
-        self.assertNotIn("run_generation_current_consumers_v48.py", body)
+        self.assertNotIn("run_generation_current_consumers_v49.py", body)
 
     def test_the_three_current_release_jobs_remain_separate(self):
         bodies = historical.jobs((ROOT / current.WORKFLOW).read_bytes())[1]
         for name in ("current-release-unsigned-current-graph-v4", "complete-release-unsigned-v2",
                      "current-release-unsigned-current-graph-v5"):
-            self.assertIn("scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py", bodies[name])
+            self.assertIn("scripts/ci/run_current_profile_v49_release_unsigned_current_v6.py", bodies[name])
             self.assertIn("d7624f818394c5d365f5d610dbd125396aa3cf7d", bodies[name])
             self.assertIn("timeout-minutes: 240", bodies[name])
         self.assertNotIn("scripts/ci/hia_release_unsigned_full_v2.py", bodies["complete-release-unsigned-v2"])
 
-    def test_full_31_context_commands_and_groups_keep_only_explicit_v48_routes_and_evidence(self):
+    def test_full_31_context_commands_and_groups_keep_only_explicit_v49_routes_and_evidence(self):
         original = historical.jobs((ROOT / current.CONSUMER_ARCHIVE).read_bytes())[1]
         actual = historical.jobs((ROOT / current.CONSUMER_WORKFLOW).read_bytes())[1]
         def routed(value):
-            return (value.replace("scripts/ci/run_generation_current_consumers_v42.py",
-                                  "scripts/ci/run_generation_current_consumers_v48.py")
+            return (value.replace("scripts/ci/hia_exact_ci_inputs_v42.py",
+                                  "scripts/ci/hia_exact_ci_inputs_v49.py")
+                         .replace("scripts/ci/run_generation_current_consumers_v42.py",
+                                  "scripts/ci/run_generation_current_consumers_v49.py")
                          .replace("scripts/ci/join_generation_current_consumers_v42.py",
-                                  "scripts/ci/join_generation_current_consumers_v48.py")
-                         .replace("gc42-", "gc48-")
-                         .replace("generation-current-consumers-v42-", "generation-current-consumers-v48-")
-                         .replace("no V42 native qualification", "no V48 native qualification"))
+                                  "scripts/ci/join_generation_current_consumers_v49.py")
+                         .replace("gc42-", "gc49-")
+                         .replace("generation-current-consumers-v42-", "generation-current-consumers-v49-")
+                         .replace("no V42 native qualification", "no V49 native qualification"))
         self.assertEqual(set(actual), set(original))
         self.assertEqual(actual["current-complete-generation-v42-join"],
                          routed(original["current-complete-generation-v42-join"]))
@@ -267,25 +269,34 @@ class CompleteSourceScope(unittest.TestCase):
         group, join = jobs["current-recovery-digests-v47"], jobs["current-recovery-digests-v47-join"]
         self.assertIn("timeout-minutes: 360", group)
         self.assertIn("timeout-minutes: 90", join)
-        self.assertIn("scripts/ci/run_generation_current_consumers_v48.py", group)
-        self.assertIn("scripts/ci/join_generation_current_consumers_v48.py", join)
-        self.assertEqual(group.count("scripts/ci/test_hia_current_execution_scope_v48.py -v"), 2)
+        self.assertIn("scripts/ci/run_generation_current_consumers_v49.py", group)
+        self.assertIn("scripts/ci/join_generation_current_consumers_v49.py", join)
+        self.assertEqual(group.count("scripts/ci/test_hia_current_execution_scope_v49.py -v"), 2)
         self.assertIn(current.current_source_step(phase="before"), group)
         self.assertIn(current.current_source_step(phase="after"), group)
         for part in "abcde":
             self.assertIn("- group: part-" + part, group)
-            self.assertIn("gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-" + part + ".tar.gz", join)
+            self.assertIn("gc49-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-" + part + ".tar.gz", join)
         self.assertNotIn("--context ", group)
         self.assertIn("if: always()", group)
         self.assertIn("if: always()", join)
         self.assertIn("if-no-files-found: error", group)
         self.assertIn("if-no-files-found: error", join)
 
+    def test_current_registry_migration_uses_complete_genuine_previous_objects(self):
+        migration = current.current_source_migration(ROOT, actual_git=True)
+        self.assertEqual(migration["previous_component_count"], 742)
+        self.assertEqual(migration["current_component_count"], 747)
+        self.assertEqual(len(migration["added_components"]), 5)
+        self.assertIs(migration["historical_execution_qualifies_current"], False)
+        self.assertIs(migration["native_execution_performed"], False)
+        self.assertEqual(current.validate(ROOT)["current_execution_namespace"], "v49")
+
     def test_third_route_and_history_mutations_are_refused(self):
         raw = (ROOT / current.DIGEST_WORKFLOW).read_bytes()
-        for old, new in ((b"run_generation_current_consumers_v48.py", b"run_generation_current_consumers_v47.py"),
-                         (b"join_generation_current_consumers_v48.py", b"join_generation_current_consumers_v47.py"),
-                         (b"gc48-", b"gc47-"), (b"--group ", b"--context "),
+        for old, new in ((b"run_generation_current_consumers_v49.py", b"run_generation_current_consumers_v47.py"),
+                         (b"join_generation_current_consumers_v49.py", b"join_generation_current_consumers_v47.py"),
+                         (b"gc49-", b"gc47-"), (b"--group ", b"--context "),
                          (b"timeout-minutes: 360", b"timeout-minutes: 35"),
                          (b"          - group: part-e\n            short: e\n", b""),
                          (b"        if: always()\n", b"")):
@@ -489,9 +500,9 @@ class ScopeRefusals(unittest.TestCase):
         for old, new in (
             (b"bash scripts/ci/prepare_pq_provider.sh", b"true"),
             (b"timeout-minutes: 180", b"timeout-minutes: 1"),
-            (b"scripts/ci/hia_exact_ci_inputs_v42.py archive", b"scripts/ci/no_archive.py archive"),
-            (b"scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py", b"scripts/ci/run_generation_verify_consumer_v39.py"),
-            (b"scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py", b"scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py"),
+            (b"scripts/ci/hia_exact_ci_inputs_v49.py archive", b"scripts/ci/no_archive.py archive"),
+            (b"scripts/ci/run_current_profile_v49_generation_verify_consumer_v39.py", b"scripts/ci/run_generation_verify_consumer_v39.py"),
+            (b"scripts/ci/run_current_profile_v49_generation_checked_bulk_consumer_v37.py", b"scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py"),
             (b"    needs: source-and-archive-current-v42\n", b"")):
             changed = raw.replace(old, new, 1)
             self.assertNotEqual(changed, raw)
@@ -501,8 +512,8 @@ class ScopeRefusals(unittest.TestCase):
     def test_scoped_consumer_or_narrow_trigger_cannot_replace_full_current_coverage(self):
         raw = (ROOT / current.CONSUMER_WORKFLOW).read_bytes()
         for old, new in (
-            (b"scripts/ci/run_generation_current_consumers_v48.py", b"scripts/ci/run_generation_current_consumers_v45.py"),
-            (b"scripts/ci/join_generation_current_consumers_v48.py", b"scripts/ci/join_generation_current_consumers_v45.py"),
+            (b"scripts/ci/run_generation_current_consumers_v49.py", b"scripts/ci/run_generation_current_consumers_v45.py"),
+            (b"scripts/ci/join_generation_current_consumers_v49.py", b"scripts/ci/join_generation_current_consumers_v45.py"),
             (b"--group ", b"--context "),
             (b"    branches: [feature/chain-hia-native]\n", b"    branches: [feature/chain-hia-native]\n    paths: [README.md]\n"),
             (b"          - group: part-e\n            short: e\n", b"")):

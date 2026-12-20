@@ -1,0 +1,1423 @@
+{
+  "baseline_head": "5c2631ba6723e8b65d683e365fe61103370c8771",
+  "cargo_metadata_executed": false,
+  "components": {
+    "hia/platform/release_unsigned_current_graph_v49/contract.py": {
+      "base_current_driver": "hia/platform/release_unsigned_current_graph_v6/contract.py",
+      "base_current_identity": {
+        "bytes": 14070,
+        "sha256": "5c59b6d21efeb469ffaa20251336d00b0dc942f811ee5644604c2c28e119fb62"
+      },
+      "base_edit_count": 31,
+      "base_git_blob": "bd126c4140ebae94dd667fc74604b9b85eb299d7",
+      "current_driver": "hia/platform/release_unsigned_current_graph_v49/contract.py",
+      "current_identity": {
+        "bytes": 15060,
+        "sha256": "e1f674b566f6d52cc0ab302e1f9fe192a0b43140ba00653a3f5eb600509b856e"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "hia/platform/release_unsigned_current_graph_v6/contract.py"
+    },
+    "hia/platform/release_unsigned_current_graph_v49/current.py": {
+      "base_current_driver": "hia/platform/release_unsigned_current_graph_v6/current.py",
+      "base_current_identity": {
+        "bytes": 19213,
+        "sha256": "c03a7a81fb9bdedf638086bfcd7ac110cdcd68746f80d48ec4797ba7586fbe4e"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "50ca90231a1b43b9a10ca9ee8cc9a1a1dafc8786",
+      "current_driver": "hia/platform/release_unsigned_current_graph_v49/current.py",
+      "current_identity": {
+        "bytes": 19217,
+        "sha256": "7cda3f9894b4f03856d78a867f941899cc504d6323d1b6f777ffa3595dfe057f"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "hia/platform/release_unsigned_current_graph_v6/current.py"
+    }
+  },
+  "controls": {
+    "scripts/ci/test_generation_witness_optimized_native_stack_current_v49.py": {
+      "base_current_driver": "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py",
+      "base_current_identity": {
+        "bytes": 16422,
+        "sha256": "d0c27a5843107681a06c5bda7619c68f1bbd634b91a7df61ab716431d000aa7e"
+      },
+      "base_edit_count": 2,
+      "base_git_blob": "2069f525c21b21549079d5e8eab503648353b958",
+      "current_driver": "scripts/ci/test_generation_witness_optimized_native_stack_current_v49.py",
+      "current_identity": {
+        "bytes": 16422,
+        "sha256": "d0c27a5843107681a06c5bda7619c68f1bbd634b91a7df61ab716431d000aa7e"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py"
+    },
+    "scripts/ci/test_generation_witness_owned_transport_current_v49.py": {
+      "base_current_driver": "scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+      "base_current_identity": {
+        "bytes": 16884,
+        "sha256": "b7bdbebdd28f1089dcad69ca49dd07e88b3b1d163a65216727d3f9c910bd05e3"
+      },
+      "base_edit_count": 13,
+      "base_git_blob": "2f4d94a60dafab3068ff6c534b5bbd720a201f91",
+      "current_driver": "scripts/ci/test_generation_witness_owned_transport_current_v49.py",
+      "current_identity": {
+        "bytes": 17430,
+        "sha256": "ceb9a36892992b38255b026984ca964307d095e95472650dfe90290b2cdf2e31"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "scripts/ci/test_generation_witness_owned_transport_current_v3.py"
+    },
+    "scripts/ci/test_hia_original_observer_inputs_current_v49.py": {
+      "base_current_driver": "scripts/ci/test_hia_original_observer_inputs_current_v42.py",
+      "base_current_identity": {
+        "bytes": 17493,
+        "sha256": "034d193993f88d3b30303b1a1df90c213e2481bd4f760466f18a280487056df0"
+      },
+      "base_edit_count": 2,
+      "base_git_blob": "b829af685ea1c899111b794fae5b3e8b1951e253",
+      "current_driver": "scripts/ci/test_hia_original_observer_inputs_current_v49.py",
+      "current_identity": {
+        "bytes": 17493,
+        "sha256": "034d193993f88d3b30303b1a1df90c213e2481bd4f760466f18a280487056df0"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "scripts/ci/test_hia_original_observer_inputs_current_v42.py"
+    }
+  },
+  "current_authorities": {
+    "scripts/ci/hia_current_graph_compat_v49.py": {
+      "bytes": 8229,
+      "sha256": "f1feefe1a6c043866bcadf8b111d06f234d9d75e41dc5dd4c950ee697d37adcc"
+    },
+    "scripts/ci/hia_exact_ci_graph_v49.py": {
+      "bytes": 18062,
+      "sha256": "581c2267cbc527b87152418208af909561b87f31ab5fddd9fe9f1d62dd27d4e8"
+    },
+    "scripts/ci/hia_exact_ci_inputs_v49.py": {
+      "bytes": 28573,
+      "sha256": "a796476aabfbbf42b2e3b3883f4f857f96d04e135074a114af64a987b064acaa"
+    },
+    "scripts/ci/test_hia_exact_ci_graph_v49.py": {
+      "bytes": 31021,
+      "sha256": "16df574528528e66a54f779ff12eb67529551da1d1e28a6b128f835a829a9265"
+    },
+    "scripts/ci/test_hia_exact_ci_inputs_v49.py": {
+      "bytes": 21309,
+      "sha256": "84c5b5f456635c8ca5e0848bcbbbbbe55ed25cebd3ec29f31e2d89d816d3fc9e"
+    }
+  },
+  "current_manifest_sha256": {
+    "trillionnium/Cargo.lock": {
+      "bytes": 42586,
+      "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2325,
+      "sha256": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9"
+    },
+    "trillionnium/crates/trnm-audit-events/Cargo.toml": {
+      "bytes": 273,
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 341,
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+    },
+    "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
+      "bytes": 1076,
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    "trillionnium/crates/trnm-checkpoint-types/Cargo.toml": {
+      "bytes": 331,
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    "trillionnium/crates/trnm-control-plane/Cargo.toml": {
+      "bytes": 333,
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": {
+      "bytes": 1164,
+      "sha256": "9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1261,
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9"
+    },
+    "trillionnium/crates/trnm-escrow-vault/Cargo.toml": {
+      "bytes": 347,
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    "trillionnium/crates/trnm-executor/Cargo.toml": {
+      "bytes": 184,
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml": {
+      "bytes": 827,
+      "sha256": "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"
+    },
+    "trillionnium/crates/trnm-governance-guard/Cargo.toml": {
+      "bytes": 351,
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    "trillionnium/crates/trnm-mempool/Cargo.toml": {
+      "bytes": 157,
+      "sha256": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/Cargo.toml": {
+      "bytes": 998,
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    "trillionnium/crates/trnm-oracle/Cargo.toml": {
+      "bytes": 251,
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    "trillionnium/crates/trnm-peer-lease/Cargo.toml": {
+      "bytes": 2011,
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 3777,
+      "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"
+    },
+    "trillionnium/crates/trnm-protocol/Cargo.toml": {
+      "bytes": 684,
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    "trillionnium/crates/trnm-release-bundle/Cargo.toml": {
+      "bytes": 673,
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    "trillionnium/crates/trnm-research-protocol/Cargo.toml": {
+      "bytes": 442,
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    "trillionnium/crates/trnm-service-settlement/Cargo.toml": {
+      "bytes": 1692,
+      "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 594,
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986"
+    },
+    "trillionnium/crates/trnm-state-import/Cargo.toml": {
+      "bytes": 408,
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    "trillionnium/crates/trnm-task-kernel/Cargo.toml": {
+      "bytes": 563,
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 395,
+      "sha256": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7"
+    },
+    "trillionnium/crates/trnm-types/Cargo.toml": {
+      "bytes": 254,
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538"
+    },
+    "trillionnium/crates/trnm-verification-profiles/Cargo.toml": {
+      "bytes": 336,
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    "trillionnium/crates/trnm-w1-tile-bridge/Cargo.toml": {
+      "bytes": 298,
+      "sha256": "a3942387f7cb4271a23fb96861cde1502c653143026c43221c7bdc64b8ab85e2"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 1048,
+      "sha256": "985a30d130c0ba72c28f8d26d3e7d26bc3c6e1dc754d42d5c86d15dea1969077"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 312,
+      "sha256": "02577c2e29d6a9ccd14fe2cf912b0b6469dd44a61b36eee6a45ae495bffcee3f"
+    }
+  },
+  "graph_schema": "trnm.worker-decisions-source-producer-graph.v49",
+  "historical_execution_qualifies_current": false,
+  "input_schema": "trnm.hia-public-exact-ci-inputs.v9",
+  "internal_components": {
+    "hia/platform/release_unsigned_current_graph_v49/README.md": {
+      "current_driver": "hia/platform/release_unsigned_current_graph_v49/README.md",
+      "current_identity": {
+        "bytes": 2498,
+        "sha256": "c9c408264ac2f5c2b43d0910b1f38fee59f7a3a4aeb1ed67730b2629b754865e"
+      },
+      "edits": [
+        {
+          "new": "inputs.v9/V49",
+          "occurrences": 1,
+          "old": "inputs.v8/V42"
+        }
+      ],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/release_unsigned_current_graph_v6/README.md",
+      "retained_git_blob": "2790680077b15f047e50eee80cf1701c70008445",
+      "retained_identity": {
+        "bytes": 2498,
+        "sha256": "07619205ce2edbb2c1242a068ba48994398e6488868efe6b6921d8c8fc3fbe2b"
+      }
+    },
+    "hia/platform/release_unsigned_current_graph_v49/__init__.py": {
+      "current_driver": "hia/platform/release_unsigned_current_graph_v49/__init__.py",
+      "current_identity": {
+        "bytes": 73,
+        "sha256": "f248f57ac73280d105f015658a8b5cd99bdc34e89ecbde1f0ed0732ce7727a4f"
+      },
+      "edits": [],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/release_unsigned_current_graph_v6/__init__.py",
+      "retained_git_blob": "eb2deeca0f93b5947631c1c297a08b1e3bbdf051",
+      "retained_identity": {
+        "bytes": 73,
+        "sha256": "f248f57ac73280d105f015658a8b5cd99bdc34e89ecbde1f0ed0732ce7727a4f"
+      }
+    },
+    "hia/platform/release_unsigned_current_graph_v49/contract.py": {
+      "current_driver": "hia/platform/release_unsigned_current_graph_v49/contract.py",
+      "current_identity": {
+        "bytes": 15060,
+        "sha256": "e1f674b566f6d52cc0ab302e1f9fe192a0b43140ba00653a3f5eb600509b856e"
+      },
+      "edits": [
+        {
+          "new": "run_current_profile_v49_release_unsigned_current_v6",
+          "occurrences": 1,
+          "old": "run_current_profile_v42_release_unsigned_current_v6"
+        },
+        {
+          "new": "test_hia_release_unsigned_current_v49",
+          "occurrences": 1,
+          "old": "test_hia_release_unsigned_current_v6"
+        },
+        {
+          "new": "release_unsigned_current_graph_v49",
+          "occurrences": 1,
+          "old": "release_unsigned_current_graph_v6"
+        },
+        {
+          "new": "trnm.release-unsigned-current-graph-domains.v49",
+          "occurrences": 1,
+          "old": "trnm.release-unsigned-current-graph-domains.v6"
+        },
+        {
+          "new": "hia_exact_ci_inputs_v49",
+          "occurrences": 1,
+          "old": "hia_exact_ci_inputs_v42"
+        },
+        {
+          "new": "hia_current_graph_compat_v49",
+          "occurrences": 3,
+          "old": "hia_current_graph_compat_v42"
+        },
+        {
+          "new": "hia_exact_ci_graph_v49",
+          "occurrences": 2,
+          "old": "hia_exact_ci_graph_v42"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.v9",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.worker-decisions-source-producer-graph.v49",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "inputs.v9/graph.v49",
+          "occurrences": 1,
+          "old": "inputs.v8/graph.v42"
+        },
+        {
+          "new": "CURRENT_INPUTS_IDENTITY = {'bytes': 28569, 'sha256': '83bf9456a20d5826523153c0f54acb2b075afd97f177c464b53b4fa741857d76'}\n",
+          "occurrences": 1,
+          "old": "CURRENT_INPUTS_IDENTITY = {'bytes': 27909, 'sha256': 'ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415'}\n"
+        },
+        {
+          "new": "compat.V49_READER_IDENTITY",
+          "occurrences": 1,
+          "old": "compat.V42_READER_IDENTITY"
+        },
+        {
+          "new": "PUBLIC_V5_HEAD = \"dca41bf0a11451e7e19f01f49708eae26124713a\"\nRETAINED_V6 = {'hia/platform/release_unsigned_current_graph_v6/README.md': {'bytes': 2498, 'sha256': '07619205ce2edbb2c1242a068ba48994398e6488868efe6b6921d8c8fc3fbe2b'}, 'hia/platform/release_unsigned_current_graph_v6/__init__.py': {'bytes': 73, 'sha256': 'f248f57ac73280d105f015658a8b5cd99bdc34e89ecbde1f0ed0732ce7727a4f'}, 'hia/platform/release_unsigned_current_graph_v6/contract.py': {'bytes': 14070, 'sha256': '5c59b6d21efeb469ffaa20251336d00b0dc942f811ee5644604c2c28e119fb62'}, 'hia/platform/release_unsigned_current_graph_v6/current.py': {'bytes': 19213, 'sha256': 'c03a7a81fb9bdedf638086bfcd7ac110cdcd68746f80d48ec4797ba7586fbe4e'}, 'scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py': {'bytes': 24448, 'sha256': '5cecb04507f9cb01c6c8198b6643614226e19aaa72e602023124b57920e1a085'}, 'scripts/ci/test_hia_release_unsigned_current_v6.py': {'bytes': 14986, 'sha256': '22dba92db32f9bbba85ee4da866b04d7ecf600f95e1d7adf7ee9c6407d851f5c'}}\n",
+          "occurrences": 1,
+          "old": "PUBLIC_V5_HEAD = \"dca41bf0a11451e7e19f01f49708eae26124713a\"\n"
+        },
+        {
+          "new": "OWN_FILES = (*OWN_FILES, *RETAINED_V4, *RETAINED_V6,",
+          "occurrences": 1,
+          "old": "OWN_FILES = (*OWN_FILES, *RETAINED_V4,"
+        },
+        {
+          "new": "{'bytes': 28573, 'sha256': 'a796476aabfbbf42b2e3b3883f4f857f96d04e135074a114af64a987b064acaa'}",
+          "occurrences": 1,
+          "old": "{'bytes': 28569, 'sha256': '83bf9456a20d5826523153c0f54acb2b075afd97f177c464b53b4fa741857d76'}"
+        },
+        {
+          "new": "{**RETAINED_V3, **RETAINED_V4, **RETAINED_V6, **RETAINED_PUBLIC_V5}.items():",
+          "occurrences": 1,
+          "old": "{**RETAINED_V3, **RETAINED_V4, **RETAINED_PUBLIC_V5}.items():"
+        },
+        {
+          "new": "This current Release route requires the actual V49 graph",
+          "occurrences": 1,
+          "old": "This current Release route requires the actual V42 graph"
+        },
+        {
+          "new": "trnm.release-unsigned-current-registry.v49",
+          "occurrences": 1,
+          "old": "trnm.release-unsigned-current-registry.v6"
+        }
+      ],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/release_unsigned_current_graph_v6/contract.py",
+      "retained_git_blob": "bd126c4140ebae94dd667fc74604b9b85eb299d7",
+      "retained_identity": {
+        "bytes": 14070,
+        "sha256": "5c59b6d21efeb469ffaa20251336d00b0dc942f811ee5644604c2c28e119fb62"
+      }
+    },
+    "hia/platform/release_unsigned_current_graph_v49/current.py": {
+      "current_driver": "hia/platform/release_unsigned_current_graph_v49/current.py",
+      "current_identity": {
+        "bytes": 19217,
+        "sha256": "7cda3f9894b4f03856d78a867f941899cc504d6323d1b6f777ffa3595dfe057f"
+      },
+      "edits": [
+        {
+          "new": "trnm.release-unsigned-actual-current-crate.v49",
+          "occurrences": 2,
+          "old": "trnm.release-unsigned-actual-current-crate.v6"
+        },
+        {
+          "new": "trnm.release-unsigned-actual-current-comparison.v49",
+          "occurrences": 2,
+          "old": "trnm.release-unsigned-actual-current-comparison.v6"
+        }
+      ],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/release_unsigned_current_graph_v6/current.py",
+      "retained_git_blob": "50ca90231a1b43b9a10ca9ee8cc9a1a1dafc8786",
+      "retained_identity": {
+        "bytes": 19213,
+        "sha256": "c03a7a81fb9bdedf638086bfcd7ac110cdcd68746f80d48ec4797ba7586fbe4e"
+      }
+    },
+    "hia/platform/worker_ingress_current_graph_v49/README.md": {
+      "current_driver": "hia/platform/worker_ingress_current_graph_v49/README.md",
+      "current_identity": {
+        "bytes": 2007,
+        "sha256": "34c9ec17915aa3fb24c07e18f381d5771653c50e54a6bc537022c8d700d42127"
+      },
+      "edits": [],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/README.md",
+      "retained_git_blob": "450b63b7f8849473a300cba3d8a0f680608199a4",
+      "retained_identity": {
+        "bytes": 2007,
+        "sha256": "34c9ec17915aa3fb24c07e18f381d5771653c50e54a6bc537022c8d700d42127"
+      }
+    },
+    "hia/platform/worker_ingress_current_graph_v49/contract.py": {
+      "current_driver": "hia/platform/worker_ingress_current_graph_v49/contract.py",
+      "current_identity": {
+        "bytes": 34323,
+        "sha256": "7721311fff71066d1e875867b98a9bf07fd2ce2c022c9c9848ceaedb4a975036"
+      },
+      "edits": [
+        {
+          "new": "run_current_profile_v49_worker_current_v12",
+          "occurrences": 1,
+          "old": "run_current_profile_v42_worker_current_v12"
+        },
+        {
+          "new": "run_worker_current_graph_v49",
+          "occurrences": 1,
+          "old": "run_worker_current_graph_v12"
+        },
+        {
+          "new": "test_worker_current_graph_v49",
+          "occurrences": 1,
+          "old": "test_worker_current_graph_v12"
+        },
+        {
+          "new": "worker_ingress_current_graph_v49",
+          "occurrences": 4,
+          "old": "worker_ingress_current_graph_v12"
+        },
+        {
+          "new": "current_v49_metadata",
+          "occurrences": 4,
+          "old": "current_v42_metadata"
+        },
+        {
+          "new": "current_v49_producer",
+          "occurrences": 3,
+          "old": "current_v42_producer"
+        },
+        {
+          "new": "trnm.worker-current-v49-source-pair-qualification.v49",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-source-pair-qualification.v12"
+        },
+        {
+          "new": "trnm.worker-current-v49-package.v49",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-package.v12"
+        },
+        {
+          "new": "trnm.worker-current-v49-donor-transform.v49",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-donor-transform.v12"
+        },
+        {
+          "new": "trnm.worker-current-v49-original-source-binding.v49",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-original-source-binding.v12"
+        },
+        {
+          "new": "hia_exact_ci_inputs_v49",
+          "occurrences": 1,
+          "old": "hia_exact_ci_inputs_v42"
+        },
+        {
+          "new": "hia_current_graph_compat_v49",
+          "occurrences": 2,
+          "old": "hia_current_graph_compat_v42"
+        },
+        {
+          "new": "hia_exact_ci_graph_v49",
+          "occurrences": 1,
+          "old": "hia_exact_ci_graph_v42"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.v9",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.worker-decisions-source-producer-graph.v49",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "exact V9/V49",
+          "occurrences": 1,
+          "old": "exact V8/V42"
+        },
+        {
+          "new": "RETAINED_CONTEXT_FILES = {'hia/platform/worker_ingress_graph_v11/README.md': {'bytes': 4234, 'sha256': '4bf42dfdcaec8bf3f6d6b9dcf8d3460841695450e7521539509791fbe245aa77'}, 'hia/platform/worker_ingress_graph_v11/contract.py': {'bytes': 27430, 'sha256': '7399910d3c058ef284ecd44bd774f33b33560f823f803386c460bb2700f06cd3'}, 'hia/platform/worker_ingress_graph_v11/package.py': {'bytes': 147, 'sha256': 'fe9e461490712b7e627c4fb392b3f3f39de89321aca25c1318290acab61d7053'}, 'hia/platform/worker_ingress_graph_v11/qualify.py': {'bytes': 147, 'sha256': 'ee9757790cb42a36877f0b5802dfad10e2a76ee89642edb55f22e5de975def8f'}, 'hia/platform/worker_ingress_graph_v11/worker.py': {'bytes': 145, 'sha256': '5f602557e257d4c7daa7c46c5fa5d2f9d06c5117672cf99bdd799e55887d206a'}, 'hia/platform/worker_ingress_current_graph_v42/README.md': {'bytes': 2568, 'sha256': '3ea33c43beca6bba87bedcf0ac431f127017c7ba6e85d64d61e4ca6534dc5f80'}, 'hia/platform/worker_ingress_current_graph_v42/__init__.py': {'bytes': 72, 'sha256': 'edcb6b4260d25e219c1990b0e81a3241313c398657a29f102f91989c4017d6d8'}, 'hia/platform/worker_ingress_current_graph_v42/contract.py': {'bytes': 9839, 'sha256': '14c6fdc3e0b31081344ea74752cec0f38f3b96ea2a8d62ac748aba9079694cef'}, 'hia/platform/worker_ingress_current_graph_v42/graph.py': {'bytes': 18718, 'sha256': 'c509c687dbf6eb3cc132d5b2fed1bbb4b98428e323ef0326855daa543d3f3cfe'}, 'hia/platform/worker_ingress_current_graph_v42/package.py': {'bytes': 10516, 'sha256': '65b5ebd31316a27dc37e6c9eb677b9d4ea8a856ae2c94ce5f4ab6b65ef4c0509'}, 'hia/platform/worker_ingress_current_graph_v42/qualify.py': {'bytes': 15987, 'sha256': 'afbf42ffbd02abfe7025b176e0aaae3f36fa40601e65a6bcfa86e94c8315fc69'}, 'hia/platform/worker_ingress_current_graph_v42/relations.py': {'bytes': 4118, 'sha256': '909cdfb2a9da90922d49c6c09f8b02638605eec30ea61b0bfef9f98c43c57fd1'}, 'hia/platform/worker_ingress_current_graph_v42/worker.py': {'bytes': 14815, 'sha256': 'c93ec6f8e61c9447c481a3b13e361c337f055c1c84eba0d5bbed7235c526daa8'}, 'scripts/ci/run_worker_current_graph_v11.py': {'bytes': 7343, 'sha256': 'ada369d785eeda25c0e27f5e6372ad7af1d986c4a2de78a137925c01e78df6d4'}, 'scripts/ci/test_worker_current_graph_v11.py': {'bytes': 8221, 'sha256': '62ac1b9fbd8fc581a686e6b83f3e8405c0ee430e7bf6f3e3bad1386d0e1767cd'}, 'scripts/ci/run_current_profile_v42_worker_current_v42.py': {'bytes': 6054, 'sha256': '98f31941506bf852da7a80782a6331766a4c5973be189174aec75280521463f7'}, 'scripts/ci/test_hia_worker_current_graph_v42.py': {'bytes': 12299, 'sha256': '0bc20dce24ff717a48ad1f8c4c763fdf508151c598606276ef1b89388a3e3d40'}, 'hia/platform/worker_ingress_current_graph_v12/README.md': {'bytes': 2007, 'sha256': '34c9ec17915aa3fb24c07e18f381d5771653c50e54a6bc537022c8d700d42127'}, 'hia/platform/worker_ingress_current_graph_v12/contract.py': {'bytes': 33949, 'sha256': '4cfc3d22d62e3de14ee3594c8a8e0bd8f70d868cf2852413787475c38417f166'}, 'hia/platform/worker_ingress_current_graph_v12/graph.py': {'bytes': 22064, 'sha256': '5a8cea67866841a54c56e9b61bfd06261f0786bd1feba8663e710953f19938f5'}, 'hia/platform/worker_ingress_current_graph_v12/package.py': {'bytes': 147, 'sha256': '7d5a56f21fae4146188193cdfb5966f1012a8b71d690c30fb4d8eb586971b7c8'}, 'hia/platform/worker_ingress_current_graph_v12/qualify.py': {'bytes': 147, 'sha256': 'bdb6cd5ccbfe3c9d21e3f073f0462fa0224580e4d6db61e2634702b4d9409092'}, 'hia/platform/worker_ingress_current_graph_v12/worker.py': {'bytes': 145, 'sha256': '29b29581a2c118c7b9b7d9658e3846830e7b7cd4fe8475a50bcb48ac6f5fea9b'}, 'scripts/ci/run_worker_current_graph_v12.py': {'bytes': 7917, 'sha256': 'cf492d0545d22c2976f2b59b81e7d65efd0affe32ef3e0abe0c9e1464e0432da'}, 'scripts/ci/run_current_profile_v42_worker_current_v12.py': {'bytes': 6048, 'sha256': 'fe62553f5443e2d53b85843b7865359b83d52ad2a80938499af11b40ac019c26'}, 'scripts/ci/test_worker_current_graph_v12.py': {'bytes': 31116, 'sha256': 'b5d6a9d04af1119d93c70f631624aefda65f93a71966e0eb775bdd37c27c0618'}}\n",
+          "occurrences": 1,
+          "old": "RETAINED_CONTEXT_FILES = {'hia/platform/worker_ingress_graph_v11/README.md': {'bytes': 4234,\n                                                     'sha256': '4bf42dfdcaec8bf3f6d6b9dcf8d3460841695450e7521539509791fbe245aa77'},\n 'hia/platform/worker_ingress_graph_v11/contract.py': {'bytes': 27430,\n                                                       'sha256': '7399910d3c058ef284ecd44bd774f33b33560f823f803386c460bb2700f06cd3'},\n 'hia/platform/worker_ingress_graph_v11/package.py': {'bytes': 147,\n                                                      'sha256': 'fe9e461490712b7e627c4fb392b3f3f39de89321aca25c1318290acab61d7053'},\n 'hia/platform/worker_ingress_graph_v11/qualify.py': {'bytes': 147,\n                                                      'sha256': 'ee9757790cb42a36877f0b5802dfad10e2a76ee89642edb55f22e5de975def8f'},\n 'hia/platform/worker_ingress_graph_v11/worker.py': {'bytes': 145,\n                                                     'sha256': '5f602557e257d4c7daa7c46c5fa5d2f9d06c5117672cf99bdd799e55887d206a'},\n 'hia/platform/worker_ingress_current_graph_v42/README.md': {'bytes': 2568,\n                                                             'sha256': '3ea33c43beca6bba87bedcf0ac431f127017c7ba6e85d64d61e4ca6534dc5f80'},\n 'hia/platform/worker_ingress_current_graph_v42/__init__.py': {'bytes': 72,\n                                                               'sha256': 'edcb6b4260d25e219c1990b0e81a3241313c398657a29f102f91989c4017d6d8'},\n 'hia/platform/worker_ingress_current_graph_v42/contract.py': {'bytes': 9839,\n                                                               'sha256': '14c6fdc3e0b31081344ea74752cec0f38f3b96ea2a8d62ac748aba9079694cef'},\n 'hia/platform/worker_ingress_current_graph_v42/graph.py': {'bytes': 18718,\n                                                            'sha256': 'c509c687dbf6eb3cc132d5b2fed1bbb4b98428e323ef0326855daa543d3f3cfe'},\n 'hia/platform/worker_ingress_current_graph_v42/package.py': {'bytes': 10516,\n                                                              'sha256': '65b5ebd31316a27dc37e6c9eb677b9d4ea8a856ae2c94ce5f4ab6b65ef4c0509'},\n 'hia/platform/worker_ingress_current_graph_v42/qualify.py': {'bytes': 15987,\n                                                              'sha256': 'afbf42ffbd02abfe7025b176e0aaae3f36fa40601e65a6bcfa86e94c8315fc69'},\n 'hia/platform/worker_ingress_current_graph_v42/relations.py': {'bytes': 4118,\n                                                                'sha256': '909cdfb2a9da90922d49c6c09f8b02638605eec30ea61b0bfef9f98c43c57fd1'},\n 'hia/platform/worker_ingress_current_graph_v42/worker.py': {'bytes': 14815,\n                                                             'sha256': 'c93ec6f8e61c9447c481a3b13e361c337f055c1c84eba0d5bbed7235c526daa8'},\n 'scripts/ci/run_worker_current_graph_v11.py': {'bytes': 7343,\n                                                'sha256': 'ada369d785eeda25c0e27f5e6372ad7af1d986c4a2de78a137925c01e78df6d4'},\n 'scripts/ci/test_worker_current_graph_v11.py': {'bytes': 8221,\n                                                 'sha256': '62ac1b9fbd8fc581a686e6b83f3e8405c0ee430e7bf6f3e3bad1386d0e1767cd'},\n 'scripts/ci/run_current_profile_v42_worker_current_v42.py': {'bytes': 6054,\n                                                              'sha256': '98f31941506bf852da7a80782a6331766a4c5973be189174aec75280521463f7'},\n 'scripts/ci/test_hia_worker_current_graph_v42.py': {'bytes': 12299,\n                                                     'sha256': '0bc20dce24ff717a48ad1f8c4c763fdf508151c598606276ef1b89388a3e3d40'}}\n"
+        }
+      ],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/contract.py",
+      "retained_git_blob": "8a1ee3b88e7e1618ad97c990ee827f0a669d9fe3",
+      "retained_identity": {
+        "bytes": 33949,
+        "sha256": "4cfc3d22d62e3de14ee3594c8a8e0bd8f70d868cf2852413787475c38417f166"
+      }
+    },
+    "hia/platform/worker_ingress_current_graph_v49/graph.py": {
+      "current_driver": "hia/platform/worker_ingress_current_graph_v49/graph.py",
+      "current_identity": {
+        "bytes": 22072,
+        "sha256": "57aad9a362c51e6fe6ae7396e14396a73ff08b4158712f297dccccaac0445856"
+      },
+      "edits": [
+        {
+          "new": "current_v49_producer",
+          "occurrences": 2,
+          "old": "current_v42_producer"
+        },
+        {
+          "new": "trnm.worker-current-v49-metadata-pair.v49",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-metadata-pair.v12"
+        },
+        {
+          "new": "trnm.worker-current-v49-selected-metadata-comparison.v49",
+          "occurrences": 1,
+          "old": "trnm.worker-current-v42-selected-metadata-comparison.v12"
+        },
+        {
+          "new": "hia_exact_ci_graph_v49",
+          "occurrences": 2,
+          "old": "hia_exact_ci_graph_v42"
+        },
+        {
+          "new": "trnm.worker-decisions-source-producer-graph.v49",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-producer-graph.v42"
+        },
+        {
+          "new": "trnm.worker-decisions-source-default-metadata.v49",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-default-metadata.v42"
+        },
+        {
+          "new": "for n in (32, 33, 37, 39, 40, 41, 42, 49))",
+          "occurrences": 1,
+          "old": "for n in (32, 33, 37, 39, 40, 41, 42))"
+        }
+      ],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/graph.py",
+      "retained_git_blob": "0ea2af44e1b159c9da6fed0ff7dfc498fcd5f2af",
+      "retained_identity": {
+        "bytes": 22064,
+        "sha256": "5a8cea67866841a54c56e9b61bfd06261f0786bd1feba8663e710953f19938f5"
+      }
+    },
+    "hia/platform/worker_ingress_current_graph_v49/package.py": {
+      "current_driver": "hia/platform/worker_ingress_current_graph_v49/package.py",
+      "current_identity": {
+        "bytes": 147,
+        "sha256": "7d5a56f21fae4146188193cdfb5966f1012a8b71d690c30fb4d8eb586971b7c8"
+      },
+      "edits": [],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/package.py",
+      "retained_git_blob": "b1af43c34ea61c13ff396ba8672efbe9f5fcea6d",
+      "retained_identity": {
+        "bytes": 147,
+        "sha256": "7d5a56f21fae4146188193cdfb5966f1012a8b71d690c30fb4d8eb586971b7c8"
+      }
+    },
+    "hia/platform/worker_ingress_current_graph_v49/qualify.py": {
+      "current_driver": "hia/platform/worker_ingress_current_graph_v49/qualify.py",
+      "current_identity": {
+        "bytes": 147,
+        "sha256": "bdb6cd5ccbfe3c9d21e3f073f0462fa0224580e4d6db61e2634702b4d9409092"
+      },
+      "edits": [],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/qualify.py",
+      "retained_git_blob": "5793a73cc9f9a5cde3c8f78ac5e221395f94a978",
+      "retained_identity": {
+        "bytes": 147,
+        "sha256": "bdb6cd5ccbfe3c9d21e3f073f0462fa0224580e4d6db61e2634702b4d9409092"
+      }
+    },
+    "hia/platform/worker_ingress_current_graph_v49/worker.py": {
+      "current_driver": "hia/platform/worker_ingress_current_graph_v49/worker.py",
+      "current_identity": {
+        "bytes": 145,
+        "sha256": "29b29581a2c118c7b9b7d9658e3846830e7b7cd4fe8475a50bcb48ac6f5fea9b"
+      },
+      "edits": [],
+      "original_native_commands_preserved": true,
+      "retained_driver": "hia/platform/worker_ingress_current_graph_v12/worker.py",
+      "retained_git_blob": "32d727bb23881100c3ef91115004d297ccf6456f",
+      "retained_identity": {
+        "bytes": 145,
+        "sha256": "29b29581a2c118c7b9b7d9658e3846830e7b7cd4fe8475a50bcb48ac6f5fea9b"
+      }
+    },
+    "scripts/ci/test_hia_release_unsigned_current_v49.py": {
+      "current_driver": "scripts/ci/test_hia_release_unsigned_current_v49.py",
+      "current_identity": {
+        "bytes": 15717,
+        "sha256": "e1a1e54cefb480e00d1e433a4fbd28a52d9bd827eae374001baaf72a23cdfb7b"
+      },
+      "edits": [
+        {
+          "new": "run_current_profile_v49_release_unsigned_current_v6",
+          "occurrences": 3,
+          "old": "run_current_profile_v42_release_unsigned_current_v6"
+        },
+        {
+          "new": "test_hia_release_unsigned_current_v49",
+          "occurrences": 1,
+          "old": "test_hia_release_unsigned_current_v6"
+        },
+        {
+          "new": "release_unsigned_current_graph_v49",
+          "occurrences": 1,
+          "old": "release_unsigned_current_graph_v6"
+        },
+        {
+          "new": "trnm.release-unsigned-current-graph-domains.v49",
+          "occurrences": 1,
+          "old": "trnm.release-unsigned-current-graph-domains.v6"
+        },
+        {
+          "new": "hia_exact_ci_inputs_v49",
+          "occurrences": 2,
+          "old": "hia_exact_ci_inputs_v42"
+        },
+        {
+          "new": "hia_exact_ci_graph_v49",
+          "occurrences": 2,
+          "old": "hia_exact_ci_graph_v42"
+        },
+        {
+          "new": "trnm.hia-public-exact-ci-inputs.v9",
+          "occurrences": 1,
+          "old": "trnm.hia-public-exact-ci-inputs.v8"
+        },
+        {
+          "new": "trnm.worker-decisions-source-default-metadata.v49",
+          "occurrences": 1,
+          "old": "trnm.generation-settlement-default-metadata.v42"
+        },
+        {
+          "new": "**contract.RETAINED_V3, **contract.RETAINED_V4, **contract.RETAINED_V6, **contract.RETAINED_PUBLIC_V5}",
+          "occurrences": 1,
+          "old": "**contract.RETAINED_V3, **contract.RETAINED_V4, **contract.RETAINED_PUBLIC_V5}"
+        },
+        {
+          "new": "trnm.hia-current-profile.release-unsigned-current-v6.v49",
+          "occurrences": 1,
+          "old": "trnm.hia-current-profile.release-unsigned-current-v6.v42"
+        },
+        {
+          "new": "test_actual_tracked_reader_admits_only_current_v49_documents",
+          "occurrences": 1,
+          "old": "test_actual_tracked_reader_admits_only_current_v42_documents"
+        },
+        {
+          "new": "trnm.release-unsigned-actual-current-crate.v49",
+          "occurrences": 1,
+          "old": "trnm.release-unsigned-actual-current-crate.v6"
+        },
+        {
+          "new": "trnm.release-unsigned-actual-current-comparison.v49",
+          "occurrences": 1,
+          "old": "trnm.release-unsigned-actual-current-comparison.v6"
+        },
+        {
+          "new": "for version in (3, 4, 5, 6):",
+          "occurrences": 1,
+          "old": "for version in (3, 4, 5):"
+        },
+        {
+          "new": "            current_name = {previous: current for current, previous in\n                profiles.RELEASE_V49_COMPONENT_PREDECESSORS.items()}.get(name, name)\n            row = mapping[group][current_name]",
+          "occurrences": 2,
+          "old": "            row = mapping[group][name]"
+        },
+        {
+          "new": "profiles.release_v6_base(current_name, retained,",
+          "occurrences": 3,
+          "old": "profiles.release_v6_base(name, retained,"
+        },
+        {
+          "new": "with self.assertRaisesRegex(ValueError,\n                \"V41 producer graph: unrelated producer bytes changed: trillionnium/crates/trnm-worker-agent/Cargo.toml\"):\n            previous.validate_documents(baseline, current)",
+          "occurrences": 1,
+          "old": "with self.assertRaisesRegex(ValueError, \"change extends beyond the reviewed feature\"):\n            previous.validate_documents(baseline, current)"
+        },
+        {
+          "new": "        current = (ROOT / contract.NEW_PLATFORM / \"current.py\").read_text()\n        literals = {node.value for node in ast.walk(ast.parse(current))\n                    if isinstance(node, ast.Constant) and isinstance(node.value, str)}\n        self.assertIn(\"trnm.release-unsigned-actual-current-crate.v49\", literals)\n        self.assertIn(\"trnm.release-unsigned-actual-current-comparison.v49\", literals)\n        for version in (3, 4, 5, 6):\n            self.assertNotIn(\"trnm.release-unsigned-actual-current-crate.v\" + str(version), literals)\n            self.assertNotIn(\"trnm.release-unsigned-actual-current-comparison.v\" + str(version), literals)",
+          "occurrences": 1,
+          "old": "        current = (ROOT / contract.NEW_PLATFORM / \"current.py\").read_text()\n        self.assertIn(\"trnm.release-unsigned-actual-current-crate.v49\", current)\n        self.assertIn(\"trnm.release-unsigned-actual-current-comparison.v49\", current)\n        for version in (3, 4, 5, 6):\n            self.assertNotIn(\"trnm.release-unsigned-actual-current-crate.v\" + str(version), current)"
+        }
+      ],
+      "original_native_commands_preserved": true,
+      "retained_driver": "scripts/ci/test_hia_release_unsigned_current_v6.py",
+      "retained_git_blob": "23c9bec16647e8521837afa8acdfd65b578760b9",
+      "retained_identity": {
+        "bytes": 14986,
+        "sha256": "22dba92db32f9bbba85ee4da866b04d7ecf600f95e1d7adf7ee9c6407d851f5c"
+      }
+    },
+    "scripts/ci/test_worker_current_graph_v49.py": {
+      "current_driver": "scripts/ci/test_worker_current_graph_v49.py",
+      "current_identity": {
+        "bytes": 31384,
+        "sha256": "4044ec74e78d0b72ea1e1079c3ab2d39713b967687b4100b9a0ba3aa1a80b3d8"
+      },
+      "edits": [
+        {
+          "new": "run_current_profile_v49_worker_current_v12",
+          "occurrences": 2,
+          "old": "run_current_profile_v42_worker_current_v12"
+        },
+        {
+          "new": "run_worker_current_graph_v49",
+          "occurrences": 3,
+          "old": "run_worker_current_graph_v12"
+        },
+        {
+          "new": "worker_ingress_current_graph_v49",
+          "occurrences": 3,
+          "old": "worker_ingress_current_graph_v12"
+        },
+        {
+          "new": "current_v49_metadata",
+          "occurrences": 4,
+          "old": "current_v42_metadata"
+        },
+        {
+          "new": "hia_exact_ci_inputs_v49",
+          "occurrences": 2,
+          "old": "hia_exact_ci_inputs_v42"
+        },
+        {
+          "new": "self.assertEqual(len(c.retained_context()), 26)\n        from hia.platform.worker_ingress_current_graph_v12 import contract as prior_current\n        prior = prior_current.retained_context()\n        self.assertEqual(len(prior), 17)\n        self.assertEqual({name: c.retained_context()[name] for name in prior}, prior)",
+          "occurrences": 1,
+          "old": "self.assertEqual(len(c.retained_context()), 17)"
+        }
+      ],
+      "original_native_commands_preserved": true,
+      "retained_driver": "scripts/ci/test_worker_current_graph_v12.py",
+      "retained_git_blob": "6bc93d4a1b91356a0fa20b8823c0b157739e9ad2",
+      "retained_identity": {
+        "bytes": 31116,
+        "sha256": "b5d6a9d04af1119d93c70f631624aefda65f93a71966e0eb775bdd37c27c0618"
+      }
+    }
+  },
+  "native_execution_performed": false,
+  "path_map": {
+    "hia/platform/release_unsigned_current_graph_v6/README.md": "hia/platform/release_unsigned_current_graph_v49/README.md",
+    "hia/platform/release_unsigned_current_graph_v6/__init__.py": "hia/platform/release_unsigned_current_graph_v49/__init__.py",
+    "hia/platform/release_unsigned_current_graph_v6/contract.py": "hia/platform/release_unsigned_current_graph_v49/contract.py",
+    "hia/platform/release_unsigned_current_graph_v6/current.py": "hia/platform/release_unsigned_current_graph_v49/current.py",
+    "hia/platform/worker_ingress_current_graph_v12/README.md": "hia/platform/worker_ingress_current_graph_v49/README.md",
+    "hia/platform/worker_ingress_current_graph_v12/contract.py": "hia/platform/worker_ingress_current_graph_v49/contract.py",
+    "hia/platform/worker_ingress_current_graph_v12/graph.py": "hia/platform/worker_ingress_current_graph_v49/graph.py",
+    "hia/platform/worker_ingress_current_graph_v12/package.py": "hia/platform/worker_ingress_current_graph_v49/package.py",
+    "hia/platform/worker_ingress_current_graph_v12/qualify.py": "hia/platform/worker_ingress_current_graph_v49/qualify.py",
+    "hia/platform/worker_ingress_current_graph_v12/worker.py": "hia/platform/worker_ingress_current_graph_v49/worker.py",
+    "scripts/ci/run_current_profile_v42_generation_checkpoint_v22.py": "scripts/ci/run_current_profile_v49_generation_checkpoint_v22.py",
+    "scripts/ci/run_current_profile_v42_generation_native_current_v14.py": "scripts/ci/run_current_profile_v49_generation_native_current_v14.py",
+    "scripts/ci/run_current_profile_v42_generation_native_mutation_v29.py": "scripts/ci/run_current_profile_v49_generation_native_mutation_v29.py",
+    "scripts/ci/run_current_profile_v42_generation_optimized_native_mutation_v31.py": "scripts/ci/run_current_profile_v49_generation_optimized_native_mutation_v31.py",
+    "scripts/ci/run_current_profile_v42_generation_physical_result_v23.py": "scripts/ci/run_current_profile_v49_generation_physical_result_v23.py",
+    "scripts/ci/run_current_profile_v42_generation_sqlite_fenced_prepare_v21.py": "scripts/ci/run_current_profile_v49_generation_sqlite_fenced_prepare_v21.py",
+    "scripts/ci/run_current_profile_v42_generation_sqlite_readback_owned_witness_v18.py": "scripts/ci/run_current_profile_v49_generation_sqlite_readback_owned_witness_v18.py",
+    "scripts/ci/run_current_profile_v42_generation_sqlite_readback_recoverable_owner_v20.py": "scripts/ci/run_current_profile_v49_generation_sqlite_readback_recoverable_owner_v20.py",
+    "scripts/ci/run_current_profile_v42_generation_streaming_bulk_fold_v34.py": "scripts/ci/run_current_profile_v49_generation_streaming_bulk_fold_v34.py",
+    "scripts/ci/run_current_profile_v42_generation_streaming_local_mutation_v33.py": "scripts/ci/run_current_profile_v49_generation_streaming_local_mutation_v33.py",
+    "scripts/ci/run_current_profile_v42_generation_streaming_prepare_v32.py": "scripts/ci/run_current_profile_v49_generation_streaming_prepare_v32.py",
+    "scripts/ci/run_current_profile_v42_generation_witness_binding_v15.py": "scripts/ci/run_current_profile_v49_generation_witness_binding_v15.py",
+    "scripts/ci/run_current_profile_v42_generation_witness_constructor_v17.py": "scripts/ci/run_current_profile_v49_generation_witness_constructor_v17.py",
+    "scripts/ci/run_current_profile_v42_generation_witness_linux_io_v26.py": "scripts/ci/run_current_profile_v49_generation_witness_linux_io_v26.py",
+    "scripts/ci/run_current_profile_v42_generation_witness_native_stack_v27.py": "scripts/ci/run_current_profile_v49_generation_witness_native_stack_v27.py",
+    "scripts/ci/run_current_profile_v42_generation_witness_optimized_native_stack_v30.py": "scripts/ci/run_current_profile_v49_generation_witness_optimized_native_stack_v30.py",
+    "scripts/ci/run_current_profile_v42_generation_witness_owned_transport_v25.py": "scripts/ci/run_current_profile_v49_generation_witness_owned_transport_v25.py",
+    "scripts/ci/run_current_profile_v42_generation_witness_request_v16.py": "scripts/ci/run_current_profile_v49_generation_witness_request_v16.py",
+    "scripts/ci/run_current_profile_v42_pq_sign_matrix_cache_v24.py": "scripts/ci/run_current_profile_v49_pq_sign_matrix_cache_v24.py",
+    "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py": "scripts/ci/run_current_profile_v49_release_unsigned_current_v6.py",
+    "scripts/ci/run_current_profile_v42_worker_current_v12.py": "scripts/ci/run_current_profile_v49_worker_current_v12.py",
+    "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py": "scripts/ci/run_current_profile_v49_generation_checked_bulk_consumer_v37.py",
+    "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py": "scripts/ci/run_current_profile_v49_generation_verify_consumer_v39.py",
+    "scripts/ci/run_generation_witness_owned_transport_current_v3.py": "scripts/ci/run_generation_witness_owned_transport_current_v49.py",
+    "scripts/ci/run_worker_current_graph_v12.py": "scripts/ci/run_worker_current_graph_v49.py",
+    "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py": "scripts/ci/test_generation_witness_optimized_native_stack_current_v49.py",
+    "scripts/ci/test_generation_witness_owned_transport_current_v3.py": "scripts/ci/test_generation_witness_owned_transport_current_v49.py",
+    "scripts/ci/test_hia_original_observer_inputs_current_v42.py": "scripts/ci/test_hia_original_observer_inputs_current_v49.py",
+    "scripts/ci/test_hia_release_unsigned_current_v6.py": "scripts/ci/test_hia_release_unsigned_current_v49.py",
+    "scripts/ci/test_worker_current_graph_v12.py": "scripts/ci/test_worker_current_graph_v49.py"
+  },
+  "previous_authorities": {
+    "scripts/ci/hia_current_graph_compat_v42.py": {
+      "bytes": 7850,
+      "sha256": "3b7aebeb98de480e597f50384fda266171392a0e30ce5a4e8b6ec207492e6584"
+    },
+    "scripts/ci/hia_exact_ci_graph_v42.py": {
+      "bytes": 15217,
+      "sha256": "0580067ab340239309ea42b10cf0cb8433bdce6c7f79280c79223b532213396c"
+    },
+    "scripts/ci/hia_exact_ci_inputs_v42.py": {
+      "bytes": 27909,
+      "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
+    },
+    "scripts/ci/test_hia_exact_ci_graph_v42.py": {
+      "bytes": 27444,
+      "sha256": "c0aaed6aa8a3549c88089e55be3f4b8ef075ab0119e1f92a2abd887d9f5265b0"
+    },
+    "scripts/ci/test_hia_exact_ci_inputs_v42.py": {
+      "bytes": 18954,
+      "sha256": "644bea5648fa8b523d29647d1edab42e8f43d8ecd81d23410b3ea708bdd6ad12"
+    }
+  },
+  "previous_graph_schema": "trnm.generation-settlement-producer-graph.v42",
+  "previous_input_schema": "trnm.hia-public-exact-ci-inputs.v8",
+  "production_activation": false,
+  "profiles": {
+    "generation-checked-bulk-consumer-v37": {
+      "base_current_driver": "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+      "base_current_identity": {
+        "bytes": 64946,
+        "sha256": "8ca179fac46771a563216cbc4b41d875a5dd0fabcbf3861f97da1d4302058400"
+      },
+      "base_edit_count": 47,
+      "base_git_blob": "3c76c276f56d8d483a057683016c235bcbd896c9",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_checked_bulk_consumer_v37.py",
+      "current_identity": {
+        "bytes": 64948,
+        "sha256": "38088052f8e1920368537e6847d48d73a80afffdfcbac280c63859373d9407ae"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-checked-bulk-consumer-v37"
+    },
+    "generation-checkpoint-v22": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_checkpoint_v22.py",
+      "base_current_identity": {
+        "bytes": 26959,
+        "sha256": "1fb8a20584df56c8c8c4d6bdf8edefa2ff13f8aa574de8813a08768474e46ec9"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "7d04c2ec8bd98d1c77d9d6595c9ab29da2a4b149",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_checkpoint_v22.py",
+      "current_identity": {
+        "bytes": 26959,
+        "sha256": "cfe38365c3f67acebc6b6a11e30ee91c9c5b6d65c002dd9442b25e3f53a0c0c5"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-checkpoint-v22"
+    },
+    "generation-native-current-v14": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_native_current_v14.py",
+      "base_current_identity": {
+        "bytes": 6375,
+        "sha256": "bc74050896ba2a393a2855f26b52402a5920456067a85f31809155355c587806"
+      },
+      "base_edit_count": 4,
+      "base_git_blob": "bc5a459292e351a2656b47d7ee6b32bceb9935ac",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_native_current_v14.py",
+      "current_identity": {
+        "bytes": 6375,
+        "sha256": "4685c4a438dee0d65bed17025f7331847231839099cd6c81e014bc6581ffea9c"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-native-current-v14"
+    },
+    "generation-native-mutation-v29": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_native_mutation_v29.py",
+      "base_current_identity": {
+        "bytes": 16299,
+        "sha256": "3d5cef46f6a3b530281551d278ab4043cc26b5d3a1def9e35687788f8432a5c6"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "e21e1a5cd72fcc865ae4f9706d9cb98b939f59b5",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_native_mutation_v29.py",
+      "current_identity": {
+        "bytes": 16299,
+        "sha256": "467653407ab0ab6035f64fd434393b29c3f295cd1f7ca0965620b59f4b3f8fdc"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-native-mutation-v29"
+    },
+    "generation-optimized-native-mutation-v31": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_optimized_native_mutation_v31.py",
+      "base_current_identity": {
+        "bytes": 20237,
+        "sha256": "001c16e377f1d7c98ead1f1fe7044afcd72180c4c89959910599730b94ec359e"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "b4ee1655246759846b2ce7de47f8b37247c5b055",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_optimized_native_mutation_v31.py",
+      "current_identity": {
+        "bytes": 20237,
+        "sha256": "8119d4a8434f65052f0515a2fb550626453b901e168b3b8581aa1d127994bb4f"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-optimized-native-mutation-v31"
+    },
+    "generation-physical-result-v23": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_physical_result_v23.py",
+      "base_current_identity": {
+        "bytes": 12984,
+        "sha256": "3c86b0e65e4ebe798f46949fe63fbed6601794a3d0ebab09bc74742041660e3b"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "3238967b8b2415becdcaefdafeed792d06a97938",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_physical_result_v23.py",
+      "current_identity": {
+        "bytes": 12984,
+        "sha256": "3e4f67c095b0c29275b7cf3d75049ef97248ee1a1a9bcf4d3376c51bdc659482"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-physical-result-v23"
+    },
+    "generation-sqlite-fenced-prepare-v21": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_sqlite_fenced_prepare_v21.py",
+      "base_current_identity": {
+        "bytes": 26491,
+        "sha256": "0943d59f5747382b72802337b6c2b41d97e81120bfa3ef7f214e17610554e452"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "7071370ca051bc2a93cacbca9150c167e9d2cd7b",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_sqlite_fenced_prepare_v21.py",
+      "current_identity": {
+        "bytes": 26491,
+        "sha256": "abe428aa23abce6b25db026f0e1fe8c8434cb91b686180870c90399b6e9fe237"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-sqlite-fenced-prepare-v21"
+    },
+    "generation-sqlite-readback-owned-witness-v18": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_sqlite_readback_owned_witness_v18.py",
+      "base_current_identity": {
+        "bytes": 9319,
+        "sha256": "301af96d615f58c318ec032777c114b731dc8744e82236a0ce0391c079be4226"
+      },
+      "base_edit_count": 4,
+      "base_git_blob": "6a3335813791e26aed2c04cd3c30b446205c1e0a",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_sqlite_readback_owned_witness_v18.py",
+      "current_identity": {
+        "bytes": 9319,
+        "sha256": "b15c5e0844745ab66e856636674f72f95e8ffbf01c5b05ec2286748e7e0fae80"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-sqlite-readback-owned-witness-v18"
+    },
+    "generation-sqlite-readback-recoverable-owner-v20": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_sqlite_readback_recoverable_owner_v20.py",
+      "base_current_identity": {
+        "bytes": 21707,
+        "sha256": "783cb71d5c2a1b17af8a137653cceb2091584dbe7eb15c88355860b34ab77220"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "26ea9fd0e5caf2ad3331139991640d9206dd8e99",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_sqlite_readback_recoverable_owner_v20.py",
+      "current_identity": {
+        "bytes": 21707,
+        "sha256": "40b217f0e3d49253f94d52e8084dfd0e4cd2db3f9aa9de96074a4c74d9d09c71"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-sqlite-readback-recoverable-owner-v20"
+    },
+    "generation-streaming-bulk-fold-v34": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_streaming_bulk_fold_v34.py",
+      "base_current_identity": {
+        "bytes": 13176,
+        "sha256": "d1a01a4576a841cfaea6f0df282d172f550668c418c7fdb18986715de513557d"
+      },
+      "base_edit_count": 7,
+      "base_git_blob": "c52e58435db146376c5138ae41911dc5f5221932",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_streaming_bulk_fold_v34.py",
+      "current_identity": {
+        "bytes": 13178,
+        "sha256": "4cc940131a9e40ce0569f41eb570a8524e59ba956beeae18bcb0a1deee68096c"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-streaming-bulk-fold-v34"
+    },
+    "generation-streaming-local-mutation-v33": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_streaming_local_mutation_v33.py",
+      "base_current_identity": {
+        "bytes": 53339,
+        "sha256": "50a2c604ca2e907413b29becf8a56ac783555f6cd6fae8bbba3d94b73eddc1bd"
+      },
+      "base_edit_count": 7,
+      "base_git_blob": "336b30216d5cace3c0fe5f6a9ee02bc33bc39084",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_streaming_local_mutation_v33.py",
+      "current_identity": {
+        "bytes": 53341,
+        "sha256": "4e1d3b110a2751237f7ea2c71da6bf4f691d2a8b2292c980469b2e8f6f704beb"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-streaming-local-mutation-v33"
+    },
+    "generation-streaming-prepare-v32": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_streaming_prepare_v32.py",
+      "base_current_identity": {
+        "bytes": 61626,
+        "sha256": "b79ccf8983376999631b026e493ebbb0383afa555d729b0041c07c7e8a739cdf"
+      },
+      "base_edit_count": 6,
+      "base_git_blob": "0fc22c960cf24e74d6408d0dea6427948394ddad",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_streaming_prepare_v32.py",
+      "current_identity": {
+        "bytes": 61628,
+        "sha256": "1125356e0c803330b261a1e4bc6991fb74025fec07304d2d64f19f34be5b096f"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-streaming-prepare-v32"
+    },
+    "generation-verify-consumer-v39": {
+      "base_current_driver": "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
+      "base_current_identity": {
+        "bytes": 68142,
+        "sha256": "18ba65332fb3b947b9a8e082539a19eabef7ff912affc63b240867ab1e4a68a4"
+      },
+      "base_edit_count": 52,
+      "base_git_blob": "be33209683d2623d2cbe9d7ee2ab4da67ee4fb75",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_verify_consumer_v39.py",
+      "current_identity": {
+        "bytes": 68144,
+        "sha256": "32faf1a79d5860d46bc3b84cdcc4f37518ec19612ab5a636a4bff9adfe1ca303"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-verify-consumer-v39"
+    },
+    "generation-witness-binding-v15": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_witness_binding_v15.py",
+      "base_current_identity": {
+        "bytes": 6184,
+        "sha256": "a2cda19a0a37be1e2876665c8001019dab917c2f53157efa0d48ee5de821b01a"
+      },
+      "base_edit_count": 4,
+      "base_git_blob": "6be20cd753dbaf86a92e8da0428143dabad56632",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_binding_v15.py",
+      "current_identity": {
+        "bytes": 6184,
+        "sha256": "bf7382d9f41bbc328f7a0785821fff818ff26086c6d471f9145d13e794f766f7"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-witness-binding-v15"
+    },
+    "generation-witness-constructor-v17": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_witness_constructor_v17.py",
+      "base_current_identity": {
+        "bytes": 8849,
+        "sha256": "2b0bd7f7461da8e0e449a9ccf3802a3411347da74f2e608560dba8534a1946cb"
+      },
+      "base_edit_count": 4,
+      "base_git_blob": "ca550130f74856e88323e33780035baa3585826f",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_constructor_v17.py",
+      "current_identity": {
+        "bytes": 8849,
+        "sha256": "9210ee27cb1e0ed0c64faff2a9ff76a87b7ba958363465a5250f26ddd55aad73"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-witness-constructor-v17"
+    },
+    "generation-witness-linux-io-v26": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_witness_linux_io_v26.py",
+      "base_current_identity": {
+        "bytes": 8922,
+        "sha256": "d6a5aa928d3b697b502243cc56468f72bd0993e3c65ce7e7026270de9958d952"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "efd8ecb931105bc606b06364b2438637fa8dbe77",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_linux_io_v26.py",
+      "current_identity": {
+        "bytes": 8922,
+        "sha256": "cb83be54dc6e1746e904ad33809d7513973bd653a799213b23788c660ccd6b1e"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-witness-linux-io-v26"
+    },
+    "generation-witness-native-stack-v27": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_witness_native_stack_v27.py",
+      "base_current_identity": {
+        "bytes": 14605,
+        "sha256": "4c70706dc23fa41b16e3f6ff132a1a26fb96fe6001358c19f31aa87805cf5af0"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "ac59c3b9fca3b4c2f8f4033008e1b84882cdbe03",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_native_stack_v27.py",
+      "current_identity": {
+        "bytes": 14605,
+        "sha256": "a9e8bd43d48eaaa2c3d292850a72febfbd236ca78509425d909a56ed46d71052"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-witness-native-stack-v27"
+    },
+    "generation-witness-optimized-native-stack-v30": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_witness_optimized_native_stack_v30.py",
+      "base_current_identity": {
+        "bytes": 17605,
+        "sha256": "62b15275bf3521f29f96cc905276da94a6264a3d3302f1e32033d707b65d9b6d"
+      },
+      "base_edit_count": 7,
+      "base_git_blob": "a9e7fa016892e517355fb07ace30d024687fb008",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_optimized_native_stack_v30.py",
+      "current_identity": {
+        "bytes": 17607,
+        "sha256": "9b035003541da061b8231c9dd2a54c6ef9fa9c20358035ee9bb7dc29bed5a0ab"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-witness-optimized-native-stack-v30"
+    },
+    "generation-witness-owned-transport-current-v3": {
+      "base_current_driver": "scripts/ci/run_generation_witness_owned_transport_current_v3.py",
+      "base_current_identity": {
+        "bytes": 12881,
+        "sha256": "0fe663a8df8812a3e32246eefb04a563750070623cc5bd8e1fb3b2deec9cc16c"
+      },
+      "base_edit_count": 4,
+      "base_git_blob": "de85694d8285f18f4cda48e6e3f18c1bee4aed07",
+      "current_driver": "scripts/ci/run_generation_witness_owned_transport_current_v49.py",
+      "current_identity": {
+        "bytes": 12884,
+        "sha256": "031932bae6fb9385dc1daa3745f98f8ded9696ff022659f009795995653aa5df"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-witness-owned-transport-current-v3"
+    },
+    "generation-witness-owned-transport-v25": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_witness_owned_transport_v25.py",
+      "base_current_identity": {
+        "bytes": 12060,
+        "sha256": "49fd47e780d9ba2ba7f0a65b8d1f35181a9051a0678247ed502a5b73e66464c2"
+      },
+      "base_edit_count": 7,
+      "base_git_blob": "e335266d69c620e8033ce0419dd6b484270b4fba",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_owned_transport_v25.py",
+      "current_identity": {
+        "bytes": 12062,
+        "sha256": "56bb3d761e51d81667441bf1b076f01b9aac0f82ed3ff28687ce3ce35fe02ce4"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-witness-owned-transport-v25"
+    },
+    "generation-witness-request-v16": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_generation_witness_request_v16.py",
+      "base_current_identity": {
+        "bytes": 8283,
+        "sha256": "954d8e72fbecbca641db44fa50e40d7112e428204fcf4a5c0a685d9906a433c8"
+      },
+      "base_edit_count": 4,
+      "base_git_blob": "050532248ffeddccb5c1616cd02adb887c07e8bf",
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_request_v16.py",
+      "current_identity": {
+        "bytes": 8283,
+        "sha256": "67d1b8f1dd1d8f4678d0b2b4f745a6e32b59a09b6631ad559af353e47f872673"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "generation-witness-request-v16"
+    },
+    "pq-sign-matrix-cache-v24": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_pq_sign_matrix_cache_v24.py",
+      "base_current_identity": {
+        "bytes": 5071,
+        "sha256": "953b13dae07b6dff667c53be7f455d0abca9cd7a861e1be1fc0dc1b520d9b912"
+      },
+      "base_edit_count": 4,
+      "base_git_blob": "93cddede902090acb8a0b526ec09a9022d26bfb5",
+      "current_driver": "scripts/ci/run_current_profile_v49_pq_sign_matrix_cache_v24.py",
+      "current_identity": {
+        "bytes": 5071,
+        "sha256": "ae96d3d2d73528f7ec37e4eff95c8bc85a7636d826c8d8506693e41d90f6069e"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "pq-sign-matrix-cache-v24"
+    },
+    "release-unsigned-current-v6": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py",
+      "base_current_identity": {
+        "bytes": 24448,
+        "sha256": "5cecb04507f9cb01c6c8198b6643614226e19aaa72e602023124b57920e1a085"
+      },
+      "base_edit_count": 14,
+      "base_git_blob": "75f2af76bfcbaae2d50618b2956f6769941c730f",
+      "current_driver": "scripts/ci/run_current_profile_v49_release_unsigned_current_v6.py",
+      "current_identity": {
+        "bytes": 24450,
+        "sha256": "7c40eef65bfe7613b0a95cc773536a127c66000cb87f1d86df3c2491116ba7f7"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "release-unsigned-current-v6"
+    },
+    "worker-current-v12": {
+      "base_current_driver": "scripts/ci/run_worker_current_graph_v12.py",
+      "base_current_identity": {
+        "bytes": 7917,
+        "sha256": "cf492d0545d22c2976f2b59b81e7d65efd0affe32ef3e0abe0c9e1464e0432da"
+      },
+      "base_edit_count": 5,
+      "base_git_blob": "b4b7459a44dde9e30680a3b09f811dd585989a2e",
+      "current_driver": "scripts/ci/run_worker_current_graph_v49.py",
+      "current_identity": {
+        "bytes": 7917,
+        "sha256": "539fafd3fb14ac81b62e9590d51aab733e9b638216066e52ab2e4e927417435b"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "worker-current-v12"
+    },
+    "worker-current-v42": {
+      "base_current_driver": "scripts/ci/run_current_profile_v42_worker_current_v12.py",
+      "base_current_identity": {
+        "bytes": 6048,
+        "sha256": "fe62553f5443e2d53b85843b7865359b83d52ad2a80938499af11b40ac019c26"
+      },
+      "base_edit_count": 10,
+      "base_git_blob": "3499688535c556eade507ff81811d7a801a81878",
+      "current_driver": "scripts/ci/run_current_profile_v49_worker_current_v12.py",
+      "current_identity": {
+        "bytes": 6048,
+        "sha256": "a91ee9ff951e6b219ead8a7d8edcfb4bd4b4483f0f06e0d15732f60de2be34d7"
+      },
+      "migration_scope": "scripts/ci/hia_current_cargo_migration_v49.json",
+      "previous_key": "worker-current-v42"
+    }
+  },
+  "schema": "trnm.hia-current-cargo-source-migration.v49",
+  "source_only": true,
+  "workflow_inverse_exclusions": [
+    "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+    "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py"
+  ],
+  "workflow_replacements": [
+    [
+      "hia_exact_ci_inputs_v42.py",
+      "hia_exact_ci_inputs_v49.py"
+    ],
+    [
+      "test_hia_exact_ci_graph_v42.py",
+      "test_hia_exact_ci_graph_v49.py"
+    ],
+    [
+      "test_hia_exact_ci_inputs_v42.py",
+      "test_hia_exact_ci_inputs_v49.py"
+    ],
+    [
+      "hia/platform/release_unsigned_current_graph_v6/README.md",
+      "hia/platform/release_unsigned_current_graph_v49/README.md"
+    ],
+    [
+      "hia/platform/release_unsigned_current_graph_v6/__init__.py",
+      "hia/platform/release_unsigned_current_graph_v49/__init__.py"
+    ],
+    [
+      "hia/platform/release_unsigned_current_graph_v6/contract.py",
+      "hia/platform/release_unsigned_current_graph_v49/contract.py"
+    ],
+    [
+      "hia/platform/release_unsigned_current_graph_v6/current.py",
+      "hia/platform/release_unsigned_current_graph_v49/current.py"
+    ],
+    [
+      "hia/platform/worker_ingress_current_graph_v12/README.md",
+      "hia/platform/worker_ingress_current_graph_v49/README.md"
+    ],
+    [
+      "hia/platform/worker_ingress_current_graph_v12/contract.py",
+      "hia/platform/worker_ingress_current_graph_v49/contract.py"
+    ],
+    [
+      "hia/platform/worker_ingress_current_graph_v12/graph.py",
+      "hia/platform/worker_ingress_current_graph_v49/graph.py"
+    ],
+    [
+      "hia/platform/worker_ingress_current_graph_v12/package.py",
+      "hia/platform/worker_ingress_current_graph_v49/package.py"
+    ],
+    [
+      "hia/platform/worker_ingress_current_graph_v12/qualify.py",
+      "hia/platform/worker_ingress_current_graph_v49/qualify.py"
+    ],
+    [
+      "hia/platform/worker_ingress_current_graph_v12/worker.py",
+      "hia/platform/worker_ingress_current_graph_v49/worker.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_checkpoint_v22.py",
+      "scripts/ci/run_current_profile_v49_generation_checkpoint_v22.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_native_current_v14.py",
+      "scripts/ci/run_current_profile_v49_generation_native_current_v14.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_native_mutation_v29.py",
+      "scripts/ci/run_current_profile_v49_generation_native_mutation_v29.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_optimized_native_mutation_v31.py",
+      "scripts/ci/run_current_profile_v49_generation_optimized_native_mutation_v31.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_physical_result_v23.py",
+      "scripts/ci/run_current_profile_v49_generation_physical_result_v23.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_sqlite_fenced_prepare_v21.py",
+      "scripts/ci/run_current_profile_v49_generation_sqlite_fenced_prepare_v21.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_sqlite_readback_owned_witness_v18.py",
+      "scripts/ci/run_current_profile_v49_generation_sqlite_readback_owned_witness_v18.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_sqlite_readback_recoverable_owner_v20.py",
+      "scripts/ci/run_current_profile_v49_generation_sqlite_readback_recoverable_owner_v20.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_streaming_bulk_fold_v34.py",
+      "scripts/ci/run_current_profile_v49_generation_streaming_bulk_fold_v34.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_streaming_local_mutation_v33.py",
+      "scripts/ci/run_current_profile_v49_generation_streaming_local_mutation_v33.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_streaming_prepare_v32.py",
+      "scripts/ci/run_current_profile_v49_generation_streaming_prepare_v32.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_witness_binding_v15.py",
+      "scripts/ci/run_current_profile_v49_generation_witness_binding_v15.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_witness_constructor_v17.py",
+      "scripts/ci/run_current_profile_v49_generation_witness_constructor_v17.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_witness_linux_io_v26.py",
+      "scripts/ci/run_current_profile_v49_generation_witness_linux_io_v26.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_witness_native_stack_v27.py",
+      "scripts/ci/run_current_profile_v49_generation_witness_native_stack_v27.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_witness_optimized_native_stack_v30.py",
+      "scripts/ci/run_current_profile_v49_generation_witness_optimized_native_stack_v30.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_witness_owned_transport_v25.py",
+      "scripts/ci/run_current_profile_v49_generation_witness_owned_transport_v25.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_generation_witness_request_v16.py",
+      "scripts/ci/run_current_profile_v49_generation_witness_request_v16.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_pq_sign_matrix_cache_v24.py",
+      "scripts/ci/run_current_profile_v49_pq_sign_matrix_cache_v24.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py",
+      "scripts/ci/run_current_profile_v49_release_unsigned_current_v6.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v42_worker_current_v12.py",
+      "scripts/ci/run_current_profile_v49_worker_current_v12.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+      "scripts/ci/run_current_profile_v49_generation_checked_bulk_consumer_v37.py"
+    ],
+    [
+      "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
+      "scripts/ci/run_current_profile_v49_generation_verify_consumer_v39.py"
+    ],
+    [
+      "scripts/ci/run_generation_witness_owned_transport_current_v3.py",
+      "scripts/ci/run_generation_witness_owned_transport_current_v49.py"
+    ],
+    [
+      "scripts/ci/run_worker_current_graph_v12.py",
+      "scripts/ci/run_worker_current_graph_v49.py"
+    ],
+    [
+      "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py",
+      "scripts/ci/test_generation_witness_optimized_native_stack_current_v49.py"
+    ],
+    [
+      "scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+      "scripts/ci/test_generation_witness_owned_transport_current_v49.py"
+    ],
+    [
+      "scripts/ci/test_hia_original_observer_inputs_current_v42.py",
+      "scripts/ci/test_hia_original_observer_inputs_current_v49.py"
+    ],
+    [
+      "scripts/ci/test_hia_release_unsigned_current_v6.py",
+      "scripts/ci/test_hia_release_unsigned_current_v49.py"
+    ],
+    [
+      "scripts/ci/test_worker_current_graph_v12.py",
+      "scripts/ci/test_worker_current_graph_v49.py"
+    ]
+  ]
+}

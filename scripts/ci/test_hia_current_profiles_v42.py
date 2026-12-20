@@ -41,7 +41,7 @@ class CurrentPairControls(unittest.TestCase):
         self.assertIs(current.admit_pair(value), value)
 
     def test_all_retained_input_namespaces_refused(self):
-        for version in range(1, 8):
+        for version in range(1, 9):
             value = data()
             value["schema"] = "trnm.hia-public-exact-ci-inputs.v" + str(version)
             with self.subTest(version=version), self.assertRaises(ValueError):
@@ -119,18 +119,36 @@ class CompleteAdapterRelations(unittest.TestCase):
                 self.assertEqual(current.source_relation(name, ROOT), relation)
                 ast.parse((ROOT / relation["current_driver"]).read_bytes())
 
+    def test_all_twenty_five_adapters_keep_the_complete_previous_cargo_source(self):
+        migration = current.cargo_v49_migration(ROOT)
+        self.assertEqual(set(migration["profiles"]), set(self.relations))
+        self.assertEqual(len(migration["profiles"]), 25)
+        for name, relation in self.relations.items():
+            before = current.prior_cargo_source_relation("profiles", name, relation, ROOT)
+            recorded = migration["profiles"][name]
+            self.assertEqual(before["current_identity"], recorded["base_current_identity"])
+            for field, value in (("base_edit_count", 0), ("base_edit_count", True),
+                                 ("base_current_driver", "another/reader.py"),
+                                 ("base_current_identity", {"bytes": 1, "sha256": "0" * 64}),
+                                 ("migration_scope", "historical.json")):
+                changed = copy.deepcopy(relation)
+                changed["v49_cargo_extension"][field] = value
+                with self.subTest(profile=name, field=field), self.assertRaises(ValueError):
+                    current.cargo_v49_base("profiles", name,
+                        (ROOT / relation["retained_driver"]).read_bytes(), changed, ROOT)
+
     def test_native_run_commands_arguments_and_deadlines_are_preserved(self):
         for name, relation in self.relations.items():
             def commands(path):
                 tree = ast.parse((ROOT / path).read_bytes())
                 for node in ast.walk(tree):
-                    if isinstance(node, ast.Constant) and node.value == "test_hia_original_observer_inputs_current_v42.py":
+                    if isinstance(node, ast.Constant) and node.value in ("test_hia_original_observer_inputs_current_v42.py", "test_hia_original_observer_inputs_current_v49.py"):
                         node.value = "test_hia_original_observer_inputs_v33.py"
                     if (name == "worker-current-v42" and isinstance(node, ast.Constant)
-                            and node.value == "hia.platform.worker_ingress_current_graph_v12.qualify"):
+                            and node.value in ("hia.platform.worker_ingress_current_graph_v12.qualify", "hia.platform.worker_ingress_current_graph_v49.qualify")):
                         node.value = "hia.platform.worker_ingress_graph_v10.qualify"
                     if (name == "worker-current-v12" and isinstance(node, ast.Constant)
-                            and node.value == "hia.platform.worker_ingress_current_graph_v12.qualify"):
+                            and node.value in ("hia.platform.worker_ingress_current_graph_v12.qualify", "hia.platform.worker_ingress_current_graph_v49.qualify")):
                         node.value = "hia.platform.worker_ingress_graph_v11.qualify"
                 return [dump(node) for node in ast.walk(tree) if isinstance(node, ast.Call)
                         and ((isinstance(node.func, ast.Attribute)
@@ -143,11 +161,11 @@ class CompleteAdapterRelations(unittest.TestCase):
     def test_worker_uses_the_new_internal_graph_and_requires_its_closed_metadata_interval(self):
         profile = self.catalog["profiles"]["worker-current-v42"]
         source = (ROOT / profile["current_driver"]).read_text()
-        self.assertIn('"hia.platform.worker_ingress_current_graph_v12.qualify"', source)
+        self.assertIn('"hia.platform.worker_ingress_current_graph_v49.qualify"', source)
         self.assertNotIn('"hia.platform.worker_ingress_graph_v10.qualify"', source)
-        self.assertIn('observed["comparison"]["current_v42_metadata_intervals_verified"] is True', source)
-        self.assertIn('phase["current_v42_metadata"]["through_end_verified"] is True', source)
-        from hia.platform.worker_ingress_current_graph_v12 import contract as worker
+        self.assertIn('observed["comparison"]["current_v49_metadata_intervals_verified"] is True', source)
+        self.assertIn('phase["current_v49_metadata"]["through_end_verified"] is True', source)
+        from hia.platform.worker_ingress_current_graph_v49 import contract as worker
         self.assertTrue(set(worker.OWN_FILES) <= set(profile["extra_source_files"]))
         self.assertTrue(set(worker.RETAINED_CONTEXT_FILES) <= set(profile["extra_source_files"]))
         self.assertIn("scripts/ci/test_hia_worker_current_graph_v42.py", profile["extra_source_files"])
@@ -181,7 +199,7 @@ class CompleteAdapterRelations(unittest.TestCase):
                     for node in ast.walk(admitted):
                         if (isinstance(node, ast.Constant) and node.value ==
                                 "Current Witness V2 requires its exact V7/V41 source authority"):
-                            node.value = "Current Witness V3 requires its exact V8/V42 source authority"
+                            node.value = "Current Witness V3 requires its exact V9/V49 source authority"
                             changed += 1
                     self.assertEqual(changed, 1)
                     self.assertEqual(dump(admitted), dump(right[function]))
@@ -270,7 +288,7 @@ class CompleteAdapterRelations(unittest.TestCase):
             for key in ("v44_execution_extension", "v45_execution_extension", "retained_identity", "retained_driver"):
                 self.assertEqual(relation[key], prior[key])
             self.assertEqual(self.catalog["profiles"][name]["execution_scope"],
-                             "scripts/ci/hia_current_execution_scope_v48.json")
+                             "scripts/ci/hia_current_execution_scope_v49.json")
             for key, value in (("base_current_driver", "another/source.py"),
                                ("base_current_identity", {"bytes": 1, "sha256": "0" * 64}),
                                ("base_edit_count", 0), ("base_edit_count", True),
@@ -290,11 +308,15 @@ class CompleteAdapterRelations(unittest.TestCase):
         historical = json.loads((ROOT / archive).read_bytes())
         for name, prior in historical["profiles"].items():
             if name not in current.V48_BASE_DRIVERS:
-                self.assertEqual(self.relations[name], prior, name)
+                self.assertEqual(current.prior_cargo_source_relation("profiles", name, self.relations[name]), prior, name)
         controls = json.loads((ROOT / current.RELATIONS).read_bytes())["controls"]
+        migrated = current.cargo_v49_migration()["controls"]
         for name, prior in historical["controls"].items():
-            self.assertEqual(controls[name]["edits"][:len(prior["edits"])], prior["edits"], name)
-            self.assertEqual(controls[name]["retained_identity"], prior["retained_identity"])
+            selected = next(key for key, record in migrated.items() if record["previous_key"] == name)
+            self.assertEqual(controls[selected]["edits"][:len(prior["edits"])], prior["edits"], name)
+            self.assertEqual(controls[selected]["retained_identity"], prior["retained_identity"])
+            current.cargo_v49_base("controls", selected,
+                (ROOT / controls[selected]["retained_driver"]).read_bytes(), controls[selected])
 
     def test_provider_native_registry_adds_g47_without_changing_default(self):
         import importlib
@@ -328,6 +350,73 @@ class CompleteAdapterRelations(unittest.TestCase):
         for kind in ("m12", "node"):
             with self.assertRaises(ValueError):
                 adapter.verify_entry_profile(digests, "verify", kind)
+
+
+    def test_v49_preserves_the_entire_v48_adapter_relation_and_refuses_relabelling(self):
+        archive = next(path for path in current.V49_ROUTING_HISTORY_FILES
+                       if path.endswith("/hia_current_profile_adapters_v42.json"))
+        historical = json.loads((ROOT / archive).read_bytes())
+        for name, expected in current.V49_BASE_DRIVERS.items():
+            relation = self.relations[name]
+            retained = (ROOT / relation["retained_driver"]).read_bytes()
+            self.assertEqual(current.execution_v49_base(name, retained, relation),
+                             (ROOT / expected["base_current_driver"]).read_bytes())
+            prior = historical["profiles"][name]
+            self.assertEqual(relation["edits"][:expected["base_edit_count"]], prior["edits"])
+            for key in ("v44_execution_extension", "v45_execution_extension",
+                        "v48_execution_extension", "retained_identity", "retained_driver"):
+                self.assertEqual(relation[key], prior[key])
+            self.assertEqual(self.catalog["profiles"][name]["execution_scope"],
+                             "scripts/ci/hia_current_execution_scope_v49.json")
+            for key, value in (("base_current_driver", "another/source.py"),
+                               ("base_current_identity", {"bytes": 1, "sha256": "0" * 64}),
+                               ("base_edit_count", 0), ("base_edit_count", True),
+                               ("base_edit_count", float(expected["base_edit_count"])),
+                               ("source_scope", "scripts/ci/hia_current_execution_scope_v48.json")):
+                changed = copy.deepcopy(relation)
+                changed["v49_execution_extension"][key] = value
+                with self.subTest(name=name, key=key, value=value), self.assertRaises(ValueError):
+                    current.execution_v49_base(name, retained, changed)
+            for value in (None, {}, "true", 1):
+                with self.assertRaises(ValueError):
+                    current.execution_v49_base(name, retained, {**relation, "v49_execution_extension": value})
+
+    def test_v49_keeps_every_unextended_profile_and_complete_prior_control_prefix(self):
+        archive = next(path for path in current.V49_ROUTING_HISTORY_FILES
+                       if path.endswith("/hia_current_profile_adapters_v42.json"))
+        historical = json.loads((ROOT / archive).read_bytes())
+        for name, prior in historical["profiles"].items():
+            if name not in current.V49_BASE_DRIVERS:
+                self.assertEqual(current.prior_cargo_source_relation("profiles", name, self.relations[name]), prior, name)
+        controls = json.loads((ROOT / current.RELATIONS).read_bytes())["controls"]
+        migrated = current.cargo_v49_migration()["controls"]
+        for name, prior in historical["controls"].items():
+            selected = next(key for key, record in migrated.items() if record["previous_key"] == name)
+            self.assertEqual(controls[selected]["edits"][:len(prior["edits"])], prior["edits"], name)
+            self.assertEqual(controls[selected]["retained_identity"], prior["retained_identity"])
+            current.cargo_v49_base("controls", selected,
+                (ROOT / controls[selected]["retained_driver"]).read_bytes(), controls[selected])
+
+    def test_v49_verify_symbols_keep_the_complete_v48_profile(self):
+        import run_current_profile_v48_generation_verify_consumer_v39 as previous
+        import run_current_profile_v49_generation_verify_consumer_v39 as selected
+        self.assertEqual(selected.ENTRIES, previous.ENTRIES)
+        for module in (previous, selected):
+            full = {entry: "T" for entry in module.ENTRIES.values()}
+            digests = {module.ENTRIES[role]: "T" for role in module.execution_scope.DIGEST_COMPONENTS}
+            for kind in ("m12", "node", "provider"):
+                module.verify_entry_profile(full, "verify", kind)
+                module.verify_entry_profile({}, None, kind)
+                for entry in digests:
+                    changed = dict(full)
+                    del changed[entry]
+                    with self.subTest(module=module.__name__, kind=kind, entry=entry):
+                        with self.assertRaises(ValueError):
+                            module.verify_entry_profile(changed, "verify", kind)
+            module.verify_entry_profile(digests, "verify", "provider")
+            for kind in ("m12", "node"):
+                with self.assertRaises(ValueError):
+                    module.verify_entry_profile(digests, "verify", kind)
 
     def test_all_native_commands_changed_or_omitted_are_refused(self):
         for name, relation in self.relations.items():

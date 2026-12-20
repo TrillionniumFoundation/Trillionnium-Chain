@@ -1,0 +1,535 @@
+#!/usr/bin/env python3
+"""V12 source and complete metadata refusal controls; no native qualification."""
+from __future__ import annotations
+
+import ast
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+for entry in (ROOT, ROOT / "scripts/ci"):
+    if str(entry) not in sys.path:
+        sys.path.insert(0, str(entry))
+from hia.platform.worker_ingress_graph_v10 import contract as retained
+from hia.platform.worker_ingress_graph_v11 import contract as previous
+from hia.platform.worker_ingress_current_graph_v49 import contract as c, graph
+from hia.platform.worker_private_consumer_v3 import transform as private
+
+
+def calls(raw, owner="commands", method="run"):
+    return [ast.dump(node, include_attributes=False) for node in ast.walk(ast.parse(raw))
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name) and node.func.value.id == owner
+            and node.func.attr == method]
+
+
+def selected_manifest(raw):
+    return raw.replace(b"[features]\n", ("[features]\n" + graph.FEATURE + " = []\n"
+        + graph.PRIVATE_FEATURE + " = []\n").encode(), 1) + private.CARGO_SUFFIX
+
+
+class SourceControls(unittest.TestCase):
+    def test_frozen_v10_v11_and_current_v42_sources_keep_exact_bytes(self):
+        self.assertEqual(len(c.retained_context()), 26)
+        from hia.platform.worker_ingress_current_graph_v12 import contract as prior_current
+        prior = prior_current.retained_context()
+        self.assertEqual(len(prior), 17)
+        self.assertEqual({name: c.retained_context()[name] for name in prior}, prior)
+        for name in c.RETAINED_FILES:
+            self.assertEqual(c.retained_bytes(name), previous.retained_bytes(name))
+        self.assertEqual(c.retained_bytes("worker"), retained.phase_source(ROOT))
+        self.assertEqual(previous.SCHEMA, "trnm.worker-current-v41-source-pair-qualification.v11")
+        self.assertEqual(retained.SCHEMA, "trnm.worker-current-component-graph-source-pair-qualification.v10")
+
+    def test_each_new_derivation_is_fully_reversible_and_unique(self):
+        for name in c.RETAINED_FILES:
+            text = c.derived_source(name).decode()
+            ast.parse(text)
+            for before, after in reversed(c.DERIVATIONS[name]):
+                self.assertEqual(text.count(after), 1, (name, after))
+                text = text.replace(after, before, 1)
+            self.assertEqual(text.encode(), c.retained_bytes(name))
+
+    def test_actual_new_launchers_bind_the_complete_derivation(self):
+        for name in ("worker", "package", "qualify"):
+            self.assertEqual((ROOT / c.PLATFORM / (name + ".py")).read_bytes(), c.launcher(name))
+
+    def test_native_worker_and_package_command_asts_remain_exact(self):
+        for name in ("worker", "package"):
+            self.assertEqual(calls(c.retained_bytes(name)), calls(c.derived_source(name)))
+
+    def test_qualifier_commands_only_select_the_new_namespace(self):
+        actual = c.derived_source("qualify").replace(b"worker_ingress_current_graph_v49",
+                                                    b"worker_ingress_graph_v10")
+        self.assertEqual(calls(c.retained_bytes("qualify")), calls(actual))
+        self.assertIn(b"feature/chain-worker-current-graph-v12-qualified", c.derived_source("qualify"))
+        self.assertNotIn(b"feature/chain-worker-current-graph-v11-qualified", c.derived_source("qualify"))
+
+    def test_original_native_helpers_counts_and_deadlines_remain_exact(self):
+        def functions(raw):
+            return {n.name: ast.dump(n, include_attributes=False) for n in ast.parse(raw).body
+                    if isinstance(n, ast.FunctionDef)}
+        old, new = functions(c.retained_bytes("worker")), functions(c.derived_source("worker"))
+        for name in ("cargo_arguments", "built_artifacts", "inspect", "command_gate", "main"):
+            self.assertEqual(old[name], new[name])
+        self.assertEqual(c.COUNTS, {"reference": dict(zip(c.SUITES, (390, 5, 5))),
+                                   "candidate": dict(zip(c.SUITES, (458, 5, 5)))})
+        self.assertEqual(c.DEADLINES, dict(zip(c.SUITES, (1200, 60, 60))))
+        self.assertIs(c._retained_compare, retained.compare)
+        self.assertEqual(c.DONOR, "d7624f818394c5d365f5d610dbd125396aa3cf7d")
+
+    def test_actual_current_old_worker_and_lock_refusals_are_preserved(self):
+        with self.assertRaisesRegex(ValueError, "Complete original Worker or its retained tests changed"):
+            c.original.bind_original_worker(ROOT)
+        with self.assertRaisesRegex(ValueError, "Original Cargo lock changed"):
+            c.transform.preview(ROOT)
+
+    def test_current_actual_cargo_graph_uses_the_distinct_v42_authority(self):
+        admitted, authority = c.current_graph(ROOT)
+        self.assertEqual(admitted["schema"], c.GRAPH_SCHEMA)
+        self.assertEqual(admitted["workspace_members"], 29)
+        self.assertEqual(Path(authority.__file__), ROOT / graph.AUTHORITY)
+
+    def test_exact_v8_v42_pair_rejects_all_earlier_graphs(self):
+        for graph_schema, profile in c.compat.PROFILES.items():
+            prepared = {"schema": profile["input_schema"], "workspace_members": 29,
+                "producer_graph": {"schema": graph_schema, "workspace_members": 29, "registry_packages": 162},
+                "producer_metadata": {"schema": profile["metadata_schema"], "workspace_members": 29,
+                    "active_registry_packages": 157, "native_feature_default_enabled": False}}
+            if graph_schema == c.GRAPH_SCHEMA:
+                self.assertEqual(c.require_current_inputs(prepared)["input_schema"], c.INPUT_SCHEMA)
+            else:
+                with self.assertRaises(ValueError):
+                    c.require_current_inputs(prepared)
+
+    def test_selected_metadata_has_no_default_projection_entry(self):
+        self.assertFalse(hasattr(c, "project_worker_selection"))
+        self.assertFalse(hasattr(c, "rebase_metadata"))
+        self.assertFalse(hasattr(c, "validate_worker_metadata"))
+        source = (ROOT / c.PLATFORM / "graph.py").read_text()
+        self.assertIn('commands.run("current-v12-default-workspace-admission", default_argv,', source)
+        self.assertIn('env=env, cwd=producer / "trillionnium", timeout=60)', source)
+        self.assertIn('validate_metadata(producer, current, default, env["CARGO_HOME"])', source)
+        self.assertNotIn("transform.preview", source)
+
+    def test_original_transform_program_executes_only_in_its_genuine_donor(self):
+        self.assertEqual(c.DONOR_TRANSFORM_PROGRAM, previous.DONOR_TRANSFORM_PROGRAM)
+        self.assertIn("transform.preview(root)", c.DONOR_TRANSFORM_PROGRAM)
+        self.assertIn("transform.inverse(selected, root)", c.DONOR_TRANSFORM_PROGRAM)
+        self.assertIn("transform.ROOT != root", c.DONOR_TRANSFORM_PROGRAM)
+        source = c.derived_source("package")
+        self.assertIn(b"c.preview_from_donor(c.ROOT, donor, output", source)
+        self.assertNotIn(b"transform.preview(c.ROOT)", source)
+
+    def test_no_original_module_globals_are_patched(self):
+        tree = ast.parse((ROOT / c.PLATFORM / "contract.py").read_bytes())
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Store):
+                self.fail("New contract writes an imported attribute: " + ast.unparse(node))
+
+    def test_actual_worker_and_type_git_rosters_equal_the_genuine_donor(self):
+        def entries(head):
+            raw = subprocess.check_output(["git", "--no-replace-objects", "ls-tree", "-r", "-z",
+                head, "--", "trillionnium/crates/trnm-worker-agent", "trillionnium/crates/trnm-types"],
+                cwd=ROOT, timeout=60)
+            return {row.split(b"\t", 1)[1].decode(): row.split(b"\t", 1)[0].decode()
+                    for row in raw.split(b"\0") if row}
+        old, actual = entries(c.DONOR), entries("HEAD")
+        self.assertEqual(c.worker_entry_binding(old, actual), old)
+        for name in ("trillionnium/crates/trnm-worker-agent/src/main.rs",
+                     "trillionnium/crates/trnm-types/src/lib.rs"):
+            changed = dict(actual)
+            changed[name] = "100644 blob " + "0" * 40
+            with self.subTest(source=name), self.assertRaises(ValueError):
+                c.worker_entry_binding(old, changed)
+        for name in (next(iter(old)), "trillionnium/crates/trnm-worker-agent/unreviewed.rs"):
+            changed = dict(actual)
+            if name in changed:
+                del changed[name]
+            else:
+                changed[name] = "100644 blob " + "0" * 40
+            with self.subTest(roster=name), self.assertRaises(ValueError):
+                c.worker_entry_binding(old, changed)
+
+    def test_incomplete_or_numeric_worker_git_rosters_refuse(self):
+        values = {"trillionnium/crates/trnm-worker-agent/a": {"mode": "100644", "blob": "a", "size": 1},
+                  "trillionnium/crates/trnm-types/a": {"mode": "100644", "blob": "b", "size": 0}}
+        for altered in ({}, {next(iter(values)): next(iter(values.values()))},
+                        {**values, "trillionnium/crates/trnm-types/a": {"mode": "100644", "blob": "b", "size": False}},
+                        {**values, 1: "bad"}):
+            with self.subTest(altered=altered), self.assertRaises(ValueError):
+                c.worker_entry_binding(values, altered)
+
+    def test_both_outer_native_command_rosters_remain_distinct_and_exact(self):
+        paths = (("scripts/ci/run_worker_current_graph_v10.py",
+                  "scripts/ci/run_current_profile_v49_worker_current_v12.py", "worker_ingress_graph_v10"),
+                 ("scripts/ci/run_worker_current_graph_v11.py",
+                  "scripts/ci/run_worker_current_graph_v49.py", "worker_ingress_graph_v11"))
+        counts = []
+        for old, new, module in paths:
+            actual = (ROOT / new).read_bytes().replace(b"worker_ingress_current_graph_v49", module.encode())
+            before = calls((ROOT / old).read_bytes(), "inputs")
+            self.assertEqual(before, calls(actual, "inputs"))
+            counts.append(len(before))
+        self.assertEqual(counts, [1, 2])
+
+
+class WorkflowScopeControls(unittest.TestCase):
+    HEAD = "8eafe632e77abc78cd74b3a7b92bc56de27a3c82"
+    WORKFLOW = ".github/workflows/worker-current-graph-v11.yml"
+
+    def test_v11_archive_and_all_previous_component_files_equal_genuine_git_bytes(self):
+        import hia_workflow_source_scope_v42 as historical
+        archive = ROOT / historical.ARCHIVE_ROOT / Path(self.WORKFLOW).name
+        raw = historical.git(ROOT, "show", self.HEAD + ":" + self.WORKFLOW)
+        self.assertEqual(archive.read_bytes(), raw)
+        self.assertEqual(historical.blob(raw), "50dcfea9ebc40391a8757ac47bd0d4c1da08055e")
+        for name in c.RETAINED_CONTEXT_FILES:
+            if "worker_ingress_graph_v11/" in name or name.endswith("worker_current_graph_v11.py"):
+                with self.subTest(source=name):
+                    self.assertEqual((ROOT / name).read_bytes(),
+                                     historical.git(ROOT, "show", self.HEAD + ":" + name))
+
+    def test_v11_historical_wrapper_uses_real_8eafe_and_does_not_trigger_on_current_push(self):
+        import hia_workflow_source_scope_v42 as historical
+        header, jobs = historical.jobs((ROOT / self.WORKFLOW).read_bytes())
+        self.assertIn("on:\n  workflow_dispatch:\n", header)
+        self.assertNotIn("  push:", header)
+        self.assertEqual(set(jobs), {"historical-complete-worker-current-v41"})
+        body = next(iter(jobs.values()))
+        self.assertIn("      EXPECTED_HEAD: " + self.HEAD + "\n", body)
+        self.assertIn("scripts/ci/run_worker_current_graph_v11.py", body)
+        self.assertIn("scripts/ci/hia_exact_ci_inputs_v41.py prepare", body)
+        self.assertEqual(body.count("--phase before"), 1)
+        self.assertEqual(body.count("--phase after"), 1)
+
+    def test_both_current_jobs_keep_separate_native_commands_and_actual_v42_inputs(self):
+        import hia_current_workflow_v42 as routing
+        import hia_workflow_source_scope_v42 as historical
+        jobs = historical.jobs((ROOT / routing.WORKFLOW).read_bytes())[1]
+        for name, driver in (("complete-worker-current-graph-v10", "run_current_profile_v49_worker_current_v12.py"),
+                             ("complete-worker-current-v41", "run_worker_current_graph_v49.py")):
+            with self.subTest(job=name):
+                body = jobs[name]
+                self.assertIn("scripts/ci/" + driver, body)
+                self.assertIn("scripts/ci/hia_exact_ci_inputs_v49.py prepare", body)
+                self.assertIn("scripts/ci/hia_exact_ci_inputs_v49.py archive", body)
+                self.assertIn("    needs: " + routing.SOURCE_JOB + "\n", body)
+                self.assertIn("      EXPECTED_HEAD: ${{ github.sha }}\n", body)
+                self.assertIn("timeout-minutes: 240", body)
+                self.assertIn("ref: " + c.DONOR, body)
+                self.assertIn("ref: f33d8da316de8fdf27b504371f1a5310997ff548", body)
+                self.assertEqual(body.count("--phase before"), 1)
+                self.assertEqual(body.count("--phase after"), 1)
+
+    def test_current_v12_loader_binds_the_complete_current_source_relation(self):
+        path = ROOT / "scripts/ci/run_worker_current_graph_v49.py"
+        function = next(node for node in ast.parse(path.read_bytes()).body
+                        if isinstance(node, ast.FunctionDef) and node.name == "load_inputs")
+        selected = [node for node in ast.walk(function) if isinstance(node, ast.Call)
+                    and ast.unparse(node.func) == "current_profile.load_inputs"]
+        self.assertEqual(len(selected), 1)
+        self.assertEqual([ast.unparse(arg) for arg in selected[0].args],
+                         ["'worker-current-v12'", "path", "ROOT", "expected_head"])
+
+    def test_missing_current_job_or_new_source_cannot_hide_outside_the_catalog(self):
+        import hia_current_profile_v42 as source
+        import hia_current_workflow_v42 as routing
+        original = routing.reviewed_catalog(ROOT)
+        variations = []
+        for field, value in (("historical_head", "b84fd5dd5900bd563c07e77cd8cc80a9c752bd04"),
+                             ("current_profiles", ["worker-current-v42"]),
+                             ("historical_blob", "0" * 40)):
+            changed = copy.deepcopy(original)
+            changed["workflows"][-1][field] = value
+            variations.append(changed)
+        changed = copy.deepcopy(original)
+        changed["workflows"].pop()
+        variations.append(changed)
+        for key in ("worker-current-v12", "worker-current-v42"):
+            changed = copy.deepcopy(original)
+            del changed["profiles"][key]
+            variations.append(changed)
+        for value in (None, False, 1, "true"):
+            changed = copy.deepcopy(original)
+            changed["profiles"]["worker-current-v12"]["require_original_native_profile_and_commands"] = value
+            variations.append(changed)
+        regular = source.regular
+        for index, changed in enumerate(variations):
+            def read(root, name):
+                raw, mode = regular(root, name)
+                return (json.dumps(changed).encode(), mode) if name == source.CATALOG else (raw, mode)
+            with self.subTest(variation=index), patch.object(source, "regular", side_effect=read), self.assertRaises(ValueError):
+                routing.reviewed_catalog(ROOT)
+
+
+class IntervalControls(unittest.TestCase):
+    def report(self, role):
+        return {"actual_context": {"head": "actual-" + role}, "current_v49_metadata": {
+            "schema": graph.SCHEMA, "role": role, "through_end_verified": True,
+            "workspace_members": 29, "actual_phase_context": {"head": "actual-" + role},
+            "candidate_metadata_relabelled_as_default": False,
+            "selected_comparison": None if role == "reference" else {"actual": "paired"}}}
+
+    def test_only_closed_both_role_intervals_enter_original_runtime_comparison(self):
+        with patch.object(c, "_retained_compare", return_value={}) as compare:
+            result = c.compare(self.report("reference"), self.report("candidate"), [])
+            self.assertIs(result["current_v49_metadata_intervals_verified"], True)
+            compare.assert_called_once()
+
+    def test_missing_failed_string_numeric_or_swapped_metadata_never_enters_runtime_compare(self):
+        for role in ("reference", "candidate"):
+            for key, values in (
+                ("through_end_verified", (False, None, "true", 1)),
+                ("workspace_members", (True, "29", 29.0)),
+                ("candidate_metadata_relabelled_as_default", (True, None, 0, "false")),
+                ("schema", (None, "trnm.worker-current-v42-metadata-pair.v42")),
+                ("role", (None, "candidate" if role == "reference" else "reference")),
+                ("actual_phase_context", ({"head": "foreign"},)),
+            ):
+                for value in values:
+                    phases = {name: self.report(name) for name in ("reference", "candidate")}
+                    phases[role]["current_v49_metadata"][key] = value
+                    with self.subTest(role=role, key=key, value=value), patch.object(c, "_retained_compare") as compare:
+                        with self.assertRaises(ValueError):
+                            c.compare(phases["reference"], phases["candidate"], [])
+                        compare.assert_not_called()
+        with patch.object(c, "_retained_compare") as compare:
+            with self.assertRaises(ValueError):
+                c.compare({}, {}, [])
+            compare.assert_not_called()
+
+    def test_false_default_or_missing_selected_comparison_refuses(self):
+        for role, value in (("reference", {}), ("candidate", None)):
+            phases = {name: self.report(name) for name in ("reference", "candidate")}
+            phases[role]["current_v49_metadata"]["selected_comparison"] = value
+            with self.subTest(role=role), self.assertRaises(ValueError):
+                c.compare(phases["reference"], phases["candidate"], [])
+
+
+class MetadataPairControls(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="worker-v12-metadata-")
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name)
+        self.producer, self.candidate = self.base / "producer", self.base / "candidate"
+        self.producer.mkdir()
+        self.candidate.mkdir()
+        self.default = self.fixture(self.producer, selected=False)
+        self.selected = self.fixture(self.candidate, selected=True)
+
+    def fixture(self, root, *, selected):
+        regular = [{"name": name, "kind": None, "source": "declared-registry",
+                    "req": requirement, "features": [], "optional": False,
+                    "uses_default_features": True, "target": None, "rename": None, "registry": None}
+                   for name, requirement in (("hex", "^0.4"), ("sha2", "^0.10"))]
+        packages = []
+        for name in (graph.WORKER, "fixture-local-dependency", "hex", "sha2"):
+            local = name not in ("hex", "sha2")
+            directory = root / "trillionnium/crates" / name if local else self.base / "registry" / name
+            identifier = "path+" + directory.as_uri() + "#0.1.0" if local else "registry+fixture#" + name + "@0.1.0"
+            packages.append({"name": name, "version": "0.1.0", "source": None if local else "registry+fixture",
+                "id": identifier, "manifest_path": str(directory / "Cargo.toml"),
+                "features": {"retained-inactive-feature": []},
+                "dependencies": copy.deepcopy(regular) if name == graph.WORKER else [],
+                "targets": [{"name": name, "kind": ["bin"], "crate_types": ["bin"],
+                    "src_path": str(directory / "src/main.rs"), "test": True}],
+                "metadata": {"fixture_only": True, "production_activation": False}})
+        ids = {row["name"]: row["id"] for row in packages}
+        nodes = [{"id": row["id"], "dependencies": [ids["hex"], ids["sha2"]] if row["name"] == graph.WORKER else [],
+            "deps": [{"name": name, "pkg": ids[name], "dep_kinds": [{"kind": None, "target": None}]}
+                     for name in ("hex", "sha2")] if row["name"] == graph.WORKER else [],
+            "features": []} for row in packages]
+        if selected:
+            worker = packages[0]
+            worker["features"].update({graph.FEATURE: [], graph.PRIVATE_FEATURE: []})
+            worker["targets"].insert(0, {"kind": ["lib"], "crate_types": ["lib"],
+                "name": "trnm_worker_private_submission_v6",
+                "src_path": str(root / c.transform.WORKER / "src/private_submission_v6.rs"),
+                "edition": "2021", "doc": True, "doctest": False, "test": False})
+            worker["dependencies"] += [{**row, "kind": "build"} for row in copy.deepcopy(regular)]
+            nodes[0]["features"] = [graph.FEATURE]
+            for edge in nodes[0]["deps"]:
+                edge["dep_kinds"].append({"kind": "build", "target": None})
+        return {"version": 1, "workspace_root": str(root / "trillionnium"),
+            "target_directory": str(self.base / "shared-target"),
+            "workspace_members": [row["id"] for row in packages[:2]],
+            "workspace_default_members": [row["id"] for row in packages[:2]],
+            "packages": packages, "metadata": None, "resolve": {"root": None, "nodes": nodes}}
+
+    def reject(self):
+        with self.assertRaises(ValueError):
+            graph.compare_metadata(self.default, self.selected, self.producer, self.candidate)
+
+    def test_complete_pair_checks_two_markers_library_and_both_build_edges_without_projection(self):
+        before = copy.deepcopy((self.default, self.selected))
+        observed = graph.compare_metadata(self.default, self.selected, self.producer, self.candidate)
+        self.assertIs(observed["complete_json_equal_after_checked_worker_and_path_differences"], True)
+        self.assertIs(observed["candidate_metadata_relabelled_as_default"], False)
+        self.assertIs(observed["candidate_metadata_passed_to_default_reader"], False)
+        self.assertEqual(observed["empty_declared_features"], sorted((graph.FEATURE, graph.PRIVATE_FEATURE)))
+        self.assertEqual(observed["added_build_dependencies"], ["hex", "sha2"])
+        self.assertEqual(before, (self.default, self.selected))
+
+    def test_missing_or_forwarding_either_candidate_feature_refuses(self):
+        for name in (graph.FEATURE, graph.PRIVATE_FEATURE):
+            for value in (None, ["retained-inactive-feature"], False, {}):
+                self.selected = self.fixture(self.candidate, selected=True)
+                if value is None:
+                    self.selected["packages"][0]["features"].pop(name)
+                else:
+                    self.selected["packages"][0]["features"][name] = value
+                with self.subTest(name=name, value=value):
+                    self.reject()
+
+    def test_default_cannot_already_declare_any_selected_marker(self):
+        for name in (graph.FEATURE, graph.PRIVATE_FEATURE):
+            self.default = self.fixture(self.producer, selected=False)
+            self.default["packages"][0]["features"][name] = []
+            with self.subTest(name=name):
+                self.reject()
+
+    def test_target_missing_extra_field_foreign_path_duplicate_and_boolean_coercion_refuse(self):
+        variations = [lambda w: w["targets"].pop(0),
+                      lambda w: w["targets"].append(copy.deepcopy(w["targets"][0])),
+                      lambda w: w["targets"][0].update(extra="unreviewed"),
+                      lambda w: w["targets"][0].update(src_path=str(self.producer / "escape.rs"))]
+        for key, values in (("doc", (1, False, None)), ("doctest", (0, True, None)),
+                            ("test", (0, True, None)), ("edition", (2021, "2024"))):
+            for value in values:
+                variations.append(lambda w, key=key, value=value: w["targets"][0].update({key: value}))
+        for index, change in enumerate(variations):
+            self.selected = self.fixture(self.candidate, selected=True)
+            change(self.selected["packages"][0])
+            with self.subTest(variation=index):
+                self.reject()
+
+    def test_missing_altered_duplicate_or_extra_build_dependency_refuses(self):
+        variations = [lambda w: w["dependencies"].pop(),
+            lambda w: w["dependencies"].append(copy.deepcopy(w["dependencies"][-1])),
+            lambda w: w["dependencies"][-1].update(req="^9"),
+            lambda w: w["dependencies"][-1].update(optional=0),
+            lambda w: w["dependencies"][-1].update(target="cfg(unix)"),
+            lambda w: w["dependencies"].append({**w["dependencies"][0], "name": "new"})]
+        for index, change in enumerate(variations):
+            self.selected = self.fixture(self.candidate, selected=True)
+            change(self.selected["packages"][0])
+            with self.subTest(variation=index):
+                self.reject()
+
+    def test_resolved_build_edges_cannot_be_missing_duplicated_conditional_or_repointed(self):
+        variations = [lambda n: n["deps"][0]["dep_kinds"].pop(),
+            lambda n: n["deps"][0]["dep_kinds"].append({"kind": "build", "target": None}),
+            lambda n: n["deps"][0]["dep_kinds"][-1].update(target="cfg(unix)"),
+            lambda n: n["deps"][0].update(pkg=n["deps"][1]["pkg"]),
+            lambda n: n["deps"].append(copy.deepcopy(n["deps"][0]))]
+        for index, change in enumerate(variations):
+            self.selected = self.fixture(self.candidate, selected=True)
+            change(self.selected["resolve"]["nodes"][0])
+            with self.subTest(variation=index):
+                self.reject()
+
+    def test_exact_resolved_selection_cannot_omit_or_activate_another_feature(self):
+        for value in ([], [graph.PRIVATE_FEATURE], [graph.FEATURE, graph.FEATURE],
+                      [graph.FEATURE, graph.PRIVATE_FEATURE], [graph.FEATURE, "unreviewed"]):
+            self.selected["resolve"]["nodes"][0]["features"] = value
+            with self.subTest(value=value):
+                self.reject()
+
+    def test_entire_other_metadata_rosters_unknown_fields_paths_and_types_are_compared(self):
+        variations = [lambda d: d.update(new_unchecked_field=True),
+            lambda d: d.update(version=True),
+            lambda d: d.update(target_directory=str(self.base / "different")),
+            lambda d: d["packages"][1]["metadata"].update(production_activation=0),
+            lambda d: d["packages"][1]["features"].update(new=[]),
+            lambda d: d["resolve"]["nodes"][1]["features"].append("retained-inactive-feature"),
+            lambda d: d["packages"].append(copy.deepcopy(d["packages"][0])),
+            lambda d: d["resolve"]["nodes"].append(copy.deepcopy(d["resolve"]["nodes"][0])),
+            lambda d: d["resolve"]["nodes"].pop(),
+            lambda d: d["packages"][0].update(id=self.default["packages"][0]["id"]),
+            lambda d: d["packages"][1]["targets"][0].pop("test")]
+        for index, change in enumerate(variations):
+            self.selected = self.fixture(self.candidate, selected=True)
+            change(self.selected)
+            with self.subTest(variation=index):
+                self.reject()
+
+
+class ManifestPairControls(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix="worker-v12-documents-")
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name)
+        self.producer, self.candidate = self.base / "producer", self.base / "candidate"
+        self.documents = {graph.MANIFEST: (ROOT / graph.MANIFEST).read_bytes(),
+                          graph.LOCK: b"version=4\n", "trillionnium/Cargo.toml": b"[workspace]\n"}
+        self.selected = selected_manifest(self.documents[graph.MANIFEST])
+        for root in (self.producer, self.candidate):
+            for name, raw in self.documents.items():
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(self.selected if root == self.candidate and name == graph.MANIFEST else raw)
+        self.graph = {"producer_manifests": {name: graph.identity(raw)
+            for name, raw in self.documents.items() if name != graph.LOCK},
+            "producer_lock": graph.identity(self.documents[graph.LOCK])}
+
+    def reject(self, expected=None):
+        with self.assertRaises(ValueError):
+            graph.document_pair(self.producer, self.candidate, self.graph,
+                                self.selected if expected is None else expected)
+
+    def test_real_manifest_shape_with_exact_candidate_delta_binds_every_document(self):
+        observed = graph.document_pair(self.producer, self.candidate, self.graph, self.selected)
+        self.assertEqual(set(observed), set(self.documents))
+        self.assertEqual(observed[graph.LOCK], self.graph["producer_lock"])
+
+    def test_every_candidate_manifest_and_lock_must_match_actual_admitted_bytes(self):
+        for name in self.documents:
+            path = self.candidate / name
+            before = path.read_bytes()
+            path.write_bytes(before + b"# unrelated change\n")
+            with self.subTest(path=name):
+                self.reject()
+            path.write_bytes(before)
+
+    def test_actual_producer_manifest_interval_cannot_change(self):
+        (self.producer / graph.MANIFEST).write_bytes(self.documents[graph.MANIFEST] + b"#changed\n")
+        self.reject()
+
+    def test_manifest_requires_both_empty_markers_lib_target_and_exact_build_dependencies(self):
+        variants = [self.selected.replace((graph.PRIVATE_FEATURE + " = []\n").encode(), b""),
+            self.selected.replace((graph.FEATURE + " = []").encode(),
+                                 (graph.FEATURE + ' = ["other"]').encode()),
+            self.selected.replace(b"test = false", b"test = 0"),
+            self.selected.replace(b"test = false", b"test = true"),
+            self.selected.replace(b'sha2 = "0.10"', b'sha2 = "9.0"'),
+            self.selected + b'unreviewed = "1"\n']
+        for index, raw in enumerate(variants):
+            (self.candidate / graph.MANIFEST).write_bytes(raw)
+            with self.subTest(variation=index):
+                self.reject(raw)
+
+    def test_missing_lock_or_worker_and_escaped_source_paths_refuse(self):
+        original = copy.deepcopy(self.graph)
+        for change in (lambda g: g.pop("producer_lock"),
+                       lambda g: g["producer_manifests"].pop(graph.MANIFEST),
+                       lambda g: g["producer_manifests"].update({"../escaped": graph.identity(b"")})):
+            self.graph = copy.deepcopy(original)
+            change(self.graph)
+            self.reject()
+
+    def test_candidate_symlink_is_refused_before_content_admission(self):
+        path = self.candidate / graph.MANIFEST
+        path.unlink()
+        path.symlink_to(self.producer / graph.MANIFEST)
+        self.reject()
+
+
+if __name__ == "__main__":
+    unittest.main()

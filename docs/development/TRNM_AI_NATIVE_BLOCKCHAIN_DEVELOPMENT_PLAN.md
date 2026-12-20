@@ -21390,3 +21390,53 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 ## 2026-12-19：第九项接入的任务编号日志前置修复
 
 任务编号快照在持锁期间完成写入、文件同步、重命名和父目录句柄获取，随后释放锁并同步父目录；仅在本次目录同步成功后返回编号。新增三个回归覆盖并发目录同步、同步错误传播与重命名失败。原有八线程并发测试和 500 毫秒锁期限保持原文，所有旧辅助函数的 9343 字节前缀不变。默认与真实 HIA 状态路径的独立候选回归已完成 832 项；第九项完整回归按 841 项、后续时钟状态组合按 425 项单独执行并记录。完整旧日志源码由严格逆向投影恢复，纯判定和时钟原生对象保持字节一致，源码绑定随当前源码重新生成。此前四次正式失败及其产物完整保留，服务预算仍为 OPEN。
+
+
+## V49 current-source identity migration — 2026-12-20
+
+Status: source/provenance migration implemented; complete native qualification
+remains HOLD. This continuation is based on immutable source
+`5c2631ba6723e8b65d683e365fe61103370c8771`.
+
+The V49 execution scope retains the authentic V47/V48 authorities and all prior
+routing sources. It admits exactly the five current Worker registration
+additions after checking JSON-key uniqueness, the 742 unchanged prior entries,
+their array order and all other metadata. It retains the previous complete
+registry at its authentic historical Git identity; the migration is not a
+blanket permission for later source drift.
+
+The separate V49 Cargo authority and inputs.v9 retain the byte-frozen V42 and
+inputs.v8 authorities. All 31 Cargo documents are bound. The only extra Worker
+feature declarations are `worker-decisions-candidate` and boundary
+`decisions-candidate`. The complete retained eighteen declarations and both
+new Worker declarations are checked independently. Actual Cargo metadata on
+the independent Linux workspace passed 90 document/input/metadata controls
+for the default and all fifteen generation feature combinations. The Worker
+features remained inactive. Resolve nodes, active features, dependency edges,
+lock contents, default features and workspace membership were not projected
+away. The final V49 input reader is 28,573 bytes, SHA256
+`a796476aabfbbf42b2e3b3883f4f857f96d04e135074a114af64a987b064acaa`.
+The evidence directory is
+`/home/qian-qi/chain-v49-cargo-20261220-5c2631-evidence/metadata-03`.
+
+All 25 current profile source derivations, 27 native workflow obligations,
+the 31 complete consumer contexts and their independent join remain required.
+New Worker/Release source namespaces preserve their full predecessor programs,
+commands, counts, deadlines and refusal conditions. A new reader without a
+tracked blob in the actual triggering HEAD was observed to be refused; no
+untracked-source exception has been added. Source checks and metadata execution
+do not set native, current-profile, whole-chain or production qualifications.
+
+Separate open blocker: the complete Worker/types roster at
+`d7624f818394c5d365f5d610dbd125396aa3cf7d` differs from current source in thirteen
+Worker files (301 to 306 total entries; Types unchanged). The complete fixed
+diff has 78,163 bytes and SHA256
+`573b4c1da120cda30b3040d34edc4a3fc12fbb9281f2d6a0a4410d476128bfac`.
+This is not covered by the two Cargo feature declarations. In particular, the
+task identity persistence path releases the snapshot lock before directory sync
+while still requiring each allocation's own sync to finish before success.
+That default-path change is independent of `worker_decisions_hia` and needs
+separate functional persistence/concurrency evidence. The complete original
+Worker/types roster refusal remains intact. The Worker native qualification
+therefore remains OPEN/HOLD; no runtime-equivalence claim follows from V49
+metadata or source routing.
