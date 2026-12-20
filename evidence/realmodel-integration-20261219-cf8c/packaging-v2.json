@@ -1,0 +1,42 @@
+{
+  "schema": "trnm.realmodel.frozen-worker-packaging.v2",
+  "source_input_bundle_v1_sha256": "c027fa477c2a5cd70438f68e7e0f20ff153430f97042e0bb6b601c45f2ef73e1",
+  "original_preparation_job": "1a291d22678-774e-b3b2",
+  "original_preparation_result": "failed before commit: two frozen worker EOF blank-line warnings",
+  "original_diagnostic_sha256": "dd91bfd0065440e64736246c9218443d67b726c17cb411b878c41ac64b624ebf",
+  "members": [
+    {
+      "original_path": "evidence/realmodel-cts1-20261219-cf8c/worker/compare_realmodel_outputs.py",
+      "packaged_path": "evidence/realmodel-cts1-20261219-cf8c/worker/compare_realmodel_outputs.py.gz",
+      "decoded_bytes": 3624,
+      "decoded_sha256": "84fd862b6d2a92abdfce9793f0b5890b02e87e5a7be6840199aa543ddb3644f4",
+      "gzip_bytes": 1405,
+      "gzip_sha256": "ef36195263b6a8cf4f61eb378125207fffabe4504561533ad3df4e81d6ba2edd",
+      "gzip_header_hex": "1f8b08000000000002ff",
+      "gzip_mtime": 0,
+      "decoded_bytes_changed": false,
+      "trailing_newlines_preserved": true
+    },
+    {
+      "original_path": "evidence/realmodel-cts1-20261219-cf8c/worker/smollm_pinned_inference_v2.py",
+      "packaged_path": "evidence/realmodel-cts1-20261219-cf8c/worker/smollm_pinned_inference_v2.py.gz",
+      "decoded_bytes": 17671,
+      "decoded_sha256": "185577c33a069abdea95a4eb5cbdcf3e9f789d3ea22956d82f1f00b8872d9282",
+      "gzip_bytes": 6121,
+      "gzip_sha256": "37a29da519d40b0a5d86c173881038099df9ae0b6ce3ad0cacb3fbd3cfc24742",
+      "gzip_header_hex": "1f8b08000000000002ff",
+      "gzip_mtime": 0,
+      "decoded_bytes_changed": false,
+      "trailing_newlines_preserved": true
+    }
+  ],
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "zlib_runtime_version": "1.3.1",
+  "decode_rule": "Decode .py.gz into a new task-owned private temporary directory. Verify decoded_bytes and decoded_sha256 before use. Do not trim or normalize source. The original runtime worker input remains unchanged.",
+  "six_rust_source_bytes_unchanged": true,
+  "historical_compact_manifest_unchanged": true,
+  "historical_raw_archives_unchanged": true,
+  "original_bundle_and_failed_attempt_retained": true,
+  "git_whitespace_policy_changed": false,
+  "git_diff_check_path_exclusions": []
+}

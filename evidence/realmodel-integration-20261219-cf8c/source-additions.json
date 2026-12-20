@@ -1,0 +1,144 @@
+{
+  "schema": "trnm.realmodel.six-source-integration-input.v2",
+  "integration_parent_commit": "f6c994338b65fbd307875cfaf6f282bc2d9df853",
+  "integration_parent_tree": "686cb9f4d9a7aef4ec46503226b5e960cb4d4234",
+  "historical_original_source_base": "7d056719c2e906337c65ff17c8c95619ab7cf297",
+  "source_files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release.rs",
+      "bytes": 8818,
+      "sha256": "1fb061ef851d8bee24a06eea658818e604335b1b0ef9f80fbcd476fb82eff70e"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release/consume.rs",
+      "bytes": 15163,
+      "sha256": "1e227b707b6e43253bbe6d0f3ee11985f1aa01b105e995b4f3da79df335b788c"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release/prepare.rs",
+      "bytes": 14147,
+      "sha256": "698e67d7d08e713df9078806359e9b059c18f7c8ccb561fe4b4cfa0a3df8a388"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release/serve.rs",
+      "bytes": 6236,
+      "sha256": "5178180b1ce34d12071322a7c3bd01195e80bef2ec32890c58c4074f44d70e04"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_retention.rs",
+      "bytes": 22303,
+      "sha256": "5e5cf7157592e4e7edb3348f315eebee7ae2392cca3798360d8a5730b0a5238b"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_retention/observe.rs",
+      "bytes": 2975,
+      "sha256": "8e88a382bfa83a01d6c3f9cd8d68044035385bbe26987df2fcd8971072f3f029"
+    }
+  ],
+  "workspace_lock_sha256": "e6dd72ad4a17616c5384641a3e880985f5b62fb99a12fc74012d50e1c505346c",
+  "files": [
+    {
+      "path": "evidence/realmodel-costs-20261219-cf8c/README.md",
+      "bytes": 4441,
+      "sha256": "3d4a8e60f7216fc3cfe02045161b22aaf59d7a51d4aa0e881517c5546ca06511"
+    },
+    {
+      "path": "evidence/realmodel-costs-20261219-cf8c/Trillionnium_RealModel_DataPath_Evidence_20261219.zip",
+      "bytes": 45152,
+      "sha256": "4da9a2ac0ca2b650b2e905214852fabc9ea43291a59fe6a49e2db0ff88b70b6d"
+    },
+    {
+      "path": "evidence/realmodel-costs-20261219-cf8c/observed_cost_ledger.json",
+      "bytes": 14017,
+      "sha256": "bffe7febbf453e3fe253242dc78000ba3d00b208297dfcb3c8f1e71f5a2be641"
+    },
+    {
+      "path": "evidence/realmodel-cts1-20261219-cf8c/README.md",
+      "bytes": 3825,
+      "sha256": "f0ee140fd78991d22795acd080d9e67d328a861262a0ce830286f535a80f829c"
+    },
+    {
+      "path": "evidence/realmodel-cts1-20261219-cf8c/compact-manifest.json",
+      "bytes": 254656,
+      "sha256": "affed69ca7ef531a7f790cf621f78d8540a9a6ac289a828ff9a29ca6e3c91c54"
+    },
+    {
+      "path": "evidence/realmodel-cts1-20261219-cf8c/raw-observations.tar.gz",
+      "bytes": 262187,
+      "sha256": "9ea38d5b3d827f20c3d9409110829041bba8d7d3b7bb9e1201e4bf901b581129"
+    },
+    {
+      "path": "evidence/realmodel-cts1-20261219-cf8c/worker/compare_realmodel_outputs.py.gz",
+      "bytes": 1405,
+      "sha256": "ef36195263b6a8cf4f61eb378125207fffabe4504561533ad3df4e81d6ba2edd"
+    },
+    {
+      "path": "evidence/realmodel-cts1-20261219-cf8c/worker/model-pins.json",
+      "bytes": 1551,
+      "sha256": "10410bfc3595187d6f29adf559decfd959839331ac60a8f73f7d7bb86b05e48f"
+    },
+    {
+      "path": "evidence/realmodel-cts1-20261219-cf8c/worker/smollm_pinned_inference_v2.py.gz",
+      "bytes": 6121,
+      "sha256": "37a29da519d40b0a5d86c173881038099df9ae0b6ce3ad0cacb3fbd3cfc24742"
+    },
+    {
+      "path": "evidence/realmodel-integration-20261219-cf8c/packaging-v2.json",
+      "bytes": 2245,
+      "sha256": "5302f877547af9fe22e16e9292d5dc72400f924e9481009a86e107ed1d2397e3"
+    },
+    {
+      "path": "evidence/realmodel-retention-20261219-cf8c/README.md",
+      "bytes": 1302,
+      "sha256": "9fac8163a2f36a579ca819a0139e3db821ae4e12413810596534ca088579b2bf"
+    },
+    {
+      "path": "evidence/realmodel-retention-20261219-cf8c/manifest.json",
+      "bytes": 8970,
+      "sha256": "abd7e477ef975a27ebe2a3b7515b1d3e023a8f7f66c5e5f4b2c225c82b76e1e9"
+    },
+    {
+      "path": "evidence/realmodel-retention-20261219-cf8c/raw-observations.tar.gz",
+      "bytes": 32689,
+      "sha256": "315cf9b6cf1d27e862add352b5c9e40e23cc4e7c4d19bc3d4e5644ba20dff160"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release.rs",
+      "bytes": 8818,
+      "sha256": "1fb061ef851d8bee24a06eea658818e604335b1b0ef9f80fbcd476fb82eff70e"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release/consume.rs",
+      "bytes": 15163,
+      "sha256": "1e227b707b6e43253bbe6d0f3ee11985f1aa01b105e995b4f3da79df335b788c"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release/prepare.rs",
+      "bytes": 14147,
+      "sha256": "698e67d7d08e713df9078806359e9b059c18f7c8ccb561fe4b4cfa0a3df8a388"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release/serve.rs",
+      "bytes": 6236,
+      "sha256": "5178180b1ce34d12071322a7c3bd01195e80bef2ec32890c58c4074f44d70e04"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_retention.rs",
+      "bytes": 22303,
+      "sha256": "5e5cf7157592e4e7edb3348f315eebee7ae2392cca3798360d8a5730b0a5238b"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_retention/observe.rs",
+      "bytes": 2975,
+      "sha256": "8e88a382bfa83a01d6c3f9cd8d68044035385bbe26987df2fcd8971072f3f029"
+    }
+  ],
+  "model_original_members_verified": 426,
+  "retention_original_files_verified": 47,
+  "readiness_patch_included": false,
+  "execution_on_integration_source": "PENDING; historical D outcomes are not transferred",
+  "whole_ci_passed": false,
+  "economic_settlement_qualified": false,
+  "packaging_manifest": "evidence/realmodel-integration-20261219-cf8c/packaging-v2.json",
+  "source_input_bundle_v1_sha256": "c027fa477c2a5cd70438f68e7e0f20ff153430f97042e0bb6b601c45f2ef73e1"
+}

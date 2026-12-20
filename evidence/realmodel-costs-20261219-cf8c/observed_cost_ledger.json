@@ -1,0 +1,333 @@
+{
+  "schema": "trnm.realmodel.observed-cost-ledger.v1",
+  "method": "Offline readback, no rerun; wall scopes overlap; forward observations are not operational tails.",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/cf8c5614bbef/continuation/realmodel/observations/ai395/local-cts1-realmodel-v1/run.json",
+      "bytes": 7832,
+      "sha256": "6e93d8b069aae156f2e76a01c2d7ebdb0c3cba5d94c57f6e070cba09a73d8647"
+    },
+    {
+      "path": "/workspace/scratch/cf8c5614bbef/continuation/realmodel/observations/ai395/local-cts1-realmodel-v1/consumer/consumer.json",
+      "bytes": 24644,
+      "sha256": "acce0287da4e5c32ef1c3c0c0c2cbfe4975ee8256d43409d392f3f8bbecfb0de"
+    },
+    {
+      "path": "/workspace/scratch/cf8c5614bbef/continuation/realmodel/observations/ai395/local-cts1-realmodel-v1/source-0/final.json",
+      "bytes": 6611,
+      "sha256": "308012f82fc2afbca081112ccd17a2bd41f3be2bb0e810510cb8cd1131670960"
+    },
+    {
+      "path": "/workspace/scratch/cf8c5614bbef/continuation/realmodel/observations/ai395/local-cts1-realmodel-v1/source-1/final.json",
+      "bytes": 1985,
+      "sha256": "6bbc625c50fd87aaafbe6b2fcb75934c4662e4145ba7a04c5cfa61cd392e6ee7"
+    },
+    {
+      "path": "/workspace/scratch/cf8c5614bbef/continuation/realmodel/observations/ai395/recovered-replica-cts1-v1/run.json",
+      "bytes": 7215,
+      "sha256": "626ae36d0bd9167acaf6cf9cf7d393216390a3c995992979fdd435d6ddfba520"
+    },
+    {
+      "path": "/workspace/scratch/cf8c5614bbef/continuation/realmodel/observations/ai395/recovered-replica-cts1-v1/consumer/consumer.json",
+      "bytes": 24625,
+      "sha256": "a9b0034e8c5a715a0cc43faaa367a069d5fd87226eb6c42e7418d8bf42622979"
+    },
+    {
+      "path": "/workspace/scratch/cf8c5614bbef/continuation/realmodel/observations/ai395/recovered-replica-cts1-v1/source-0/final.json",
+      "bytes": 7017,
+      "sha256": "03520b89ee89f813b160b9b7ac92517dea5e39241dc01e6605a3957475ad50b8"
+    },
+    {
+      "path": "/tmp/chain-cf8c-realmodel-continuation/observations/desktop/ssh-relay-consumer-v1/run.json",
+      "bytes": 3148,
+      "sha256": "53cfb908da75dcae5ee11e74ffef4dfb0438d8d89bf20d0de68241f544801843"
+    },
+    {
+      "path": "/tmp/chain-cf8c-realmodel-continuation/observations/desktop/ssh-relay-consumer-v1/consumer/consumer.json",
+      "bytes": 24618,
+      "sha256": "96db60e4b74c5b7e9b336af3c2f8fea5f3916d6a103a37e92c603ee76f2da9e8"
+    },
+    {
+      "path": "/tmp/chain-cf8c-realmodel-continuation/observations/ai395/ssh-relay-source-v1/source/final.json",
+      "bytes": 7023,
+      "sha256": "9fc1c9878e3e74c66dd07eec2c202aecb09bd12cf5ef58977d8e588f6e29f0ba"
+    },
+    {
+      "path": "/tmp/chain-cf8c-realmodel-continuation/observations/ai395/ssh-relay-source-v1/run.json",
+      "bytes": 2053,
+      "sha256": "8928cea374c46b677ced3d560da8359f70bb4fd243f293a16ae9d61881f7e9a4"
+    },
+    {
+      "path": "/tmp/chain-cf8c-realmodel-continuation/observations/main/native-forward-v1/run.json",
+      "bytes": 45686,
+      "sha256": "d08c48ac4de1b443b9f2403d6517ca7bd11e313f94d6b12356f875a3783479d0"
+    }
+  ],
+  "runs": [
+    {
+      "experiment": "two_partial_sources_single_host",
+      "source_commit": "7d056719c2e906337c65ff17c8c95619ab7cf297",
+      "native_binary_sha256": "d37bfe5879def6a04636eb2b6cf725f72bf83c89147317aac57e7c8d975b66ad",
+      "worker_sha256": "185577c33a069abdea95a4eb5cbdcf3e9f789d3ea22956d82f1f00b8872d9282",
+      "snapshot_pin": "479e9621d64e035802b06db64a78a4103d71e1db7f4429b208bd0772be2d7f72263f1ba361f41303803a5db8650b5844116cbe7f4c55510d88408718f8503c7b",
+      "plan_pin": "5d421e3249c55958b009acd51ea7b36f9f8d83c2bdb42000bee1fee6fb0e21a3d3c03d2d1607c56be71a099d346a9d611b44d05f8b25520be8bbf5725c755dd3",
+      "native_wall_ns": 18314773963,
+      "controller_wall_ns": 19356370639,
+      "nonoverlapping_stages": {
+        "acquisition_ns": 6624124500,
+        "complete_readback_only_ns": 667370293,
+        "resident_preparation_and_admission_ns": 460332302,
+        "borrowed_view_scope_ns": 10343876387,
+        "remaining_native_ns": 219070481
+      },
+      "nested_child_ns_do_not_add": 9497701400,
+      "nested_worker_ns_do_not_add": 8555586830,
+      "forward_times_ns": {
+        "count": 32,
+        "min": 131921349,
+        "median": 144114410.0,
+        "max": 177620896,
+        "sum": 4697314823
+      },
+      "payload_bytes": 271196787,
+      "cached_references": 0,
+      "wire": {
+        "completed_fetches": 11,
+        "connection_attempts": 12,
+        "received_bytes": 271416090,
+        "received_messages": 16611,
+        "refused_connections": 0,
+        "sent_bytes": 283162,
+        "sent_messages": 16598
+      },
+      "source_consumer_wire_bytes_match": true,
+      "exported_file_bytes_retained": 271196787,
+      "physical_host_disk_allocated_bytes": null,
+      "resources": [
+        {
+          "scope": "all source/consumer/child processes in one cgroup",
+          "cpu_usage_delta_usec": 12479706,
+          "throttled_delta_usec": 320719,
+          "memory_peak_bytes": 1625108480,
+          "memory_limit_bytes": 3221225472,
+          "cpu_limit": "100000 100000",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          }
+        }
+      ],
+      "observed_payload_mib_per_acquisition_second": 39.04416507476518,
+      "operational_p95_p99": null,
+      "sustained_queue_measured": false,
+      "unique_prompts": 4,
+      "whole_hepta_chain_pipeline_measured": false,
+      "conditional_acquisition_only_analysis": {
+        "assumption": "All other observed stages remain unchanged; no contention/queue changes. These are analytic ratios, not achieved improvements.",
+        "other_stages_ns": 11690649463,
+        "speedup_if_acquisition_is_twice_as_fast": 1.2207642400493548,
+        "upper_bound_if_acquisition_takes_zero_time": 1.566617322755664,
+        "formula": "T_new = (T_observed - T_acquisition) + T_acquisition / s"
+      }
+    },
+    {
+      "experiment": "restored_replica_single_host",
+      "source_commit": "7d056719c2e906337c65ff17c8c95619ab7cf297",
+      "native_binary_sha256": "d37bfe5879def6a04636eb2b6cf725f72bf83c89147317aac57e7c8d975b66ad",
+      "worker_sha256": "185577c33a069abdea95a4eb5cbdcf3e9f789d3ea22956d82f1f00b8872d9282",
+      "snapshot_pin": "479e9621d64e035802b06db64a78a4103d71e1db7f4429b208bd0772be2d7f72263f1ba361f41303803a5db8650b5844116cbe7f4c55510d88408718f8503c7b",
+      "plan_pin": "5d421e3249c55958b009acd51ea7b36f9f8d83c2bdb42000bee1fee6fb0e21a3d3c03d2d1607c56be71a099d346a9d611b44d05f8b25520be8bbf5725c755dd3",
+      "native_wall_ns": 33118385644,
+      "controller_wall_ns": 34457245456,
+      "nonoverlapping_stages": {
+        "acquisition_ns": 11706269138,
+        "complete_readback_only_ns": 1553034550,
+        "resident_preparation_and_admission_ns": 581155805,
+        "borrowed_view_scope_ns": 19236616271,
+        "remaining_native_ns": 41309880
+      },
+      "nested_child_ns_do_not_add": 16287039546,
+      "nested_worker_ns_do_not_add": 14795557029,
+      "forward_times_ns": {
+        "count": 32,
+        "min": 141292366,
+        "median": 160410818.0,
+        "max": 228308229,
+        "sum": 5221032951
+      },
+      "payload_bytes": 271196787,
+      "cached_references": 0,
+      "wire": {
+        "completed_fetches": 11,
+        "connection_attempts": 11,
+        "received_bytes": 271415746,
+        "received_messages": 16606,
+        "refused_connections": 0,
+        "sent_bytes": 283028,
+        "sent_messages": 16595
+      },
+      "source_consumer_wire_bytes_match": true,
+      "exported_file_bytes_retained": 271196787,
+      "physical_host_disk_allocated_bytes": null,
+      "resources": [
+        {
+          "scope": "all source/consumer/child processes in one cgroup",
+          "cpu_usage_delta_usec": 15992981,
+          "throttled_delta_usec": 9128,
+          "memory_peak_bytes": 1659629568,
+          "memory_limit_bytes": 3221225472,
+          "cpu_limit": "100000 100000",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          }
+        }
+      ],
+      "observed_payload_mib_per_acquisition_second": 22.093581431016336,
+      "operational_p95_p99": null,
+      "sustained_queue_measured": false,
+      "unique_prompts": 4,
+      "whole_hepta_chain_pipeline_measured": false,
+      "conditional_acquisition_only_analysis": {
+        "assumption": "All other observed stages remain unchanged; no contention/queue changes. These are analytic ratios, not achieved improvements.",
+        "other_stages_ns": 21412116506,
+        "speedup_if_acquisition_is_twice_as_fast": 1.2146737821302092,
+        "upper_bound_if_acquisition_takes_zero_time": 1.5467123782331245,
+        "formula": "T_new = (T_observed - T_acquisition) + T_acquisition / s"
+      }
+    },
+    {
+      "experiment": "restored_replica_second_host",
+      "source_commit": "7d056719c2e906337c65ff17c8c95619ab7cf297",
+      "native_binary_sha256": "d37bfe5879def6a04636eb2b6cf725f72bf83c89147317aac57e7c8d975b66ad",
+      "worker_sha256": "185577c33a069abdea95a4eb5cbdcf3e9f789d3ea22956d82f1f00b8872d9282",
+      "snapshot_pin": "479e9621d64e035802b06db64a78a4103d71e1db7f4429b208bd0772be2d7f72263f1ba361f41303803a5db8650b5844116cbe7f4c55510d88408718f8503c7b",
+      "plan_pin": "5d421e3249c55958b009acd51ea7b36f9f8d83c2bdb42000bee1fee6fb0e21a3d3c03d2d1607c56be71a099d346a9d611b44d05f8b25520be8bbf5725c755dd3",
+      "native_wall_ns": 88810389511,
+      "controller_wall_ns": 88887876088,
+      "nonoverlapping_stages": {
+        "acquisition_ns": 40643590136,
+        "complete_readback_only_ns": 6601750253,
+        "resident_preparation_and_admission_ns": 4897172590,
+        "borrowed_view_scope_ns": 36419060956,
+        "remaining_native_ns": 248815576
+      },
+      "nested_child_ns_do_not_add": 20412257958,
+      "nested_worker_ns_do_not_add": 19235924605,
+      "forward_times_ns": {
+        "count": 32,
+        "min": 277207119,
+        "median": 301587279.0,
+        "max": 334260892,
+        "sum": 9671222967
+      },
+      "payload_bytes": 271196787,
+      "cached_references": 0,
+      "wire": {
+        "completed_fetches": 11,
+        "connection_attempts": 11,
+        "received_bytes": 271415746,
+        "received_messages": 16606,
+        "refused_connections": 0,
+        "sent_bytes": 283028,
+        "sent_messages": 16595
+      },
+      "source_consumer_wire_bytes_match": true,
+      "exported_file_bytes_retained": 271196787,
+      "physical_host_disk_allocated_bytes": null,
+      "resources": [
+        {
+          "scope": "consumer cgroup",
+          "cpu_usage_delta_usec": 48635050,
+          "throttled_delta_usec": 7230306,
+          "memory_peak_bytes": 1884545024,
+          "memory_limit_bytes": 3221225472,
+          "cpu_limit": "100000 100000",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          }
+        },
+        {
+          "scope": "AI source controller/native process; remote SSH server excluded",
+          "cpu_usage_delta_usec": 1626471,
+          "throttled_delta_usec": 0,
+          "memory_peak_bytes": 309104640,
+          "memory_limit_bytes": 3221225472,
+          "cpu_limit": "100000 100000",
+          "memory_events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0,
+            "sock_throttled": 0
+          }
+        }
+      ],
+      "observed_payload_mib_per_acquisition_second": 6.363448937172315,
+      "operational_p95_p99": null,
+      "sustained_queue_measured": false,
+      "unique_prompts": 4,
+      "whole_hepta_chain_pipeline_measured": false,
+      "relay": {
+        "elapsed_ns": 135839725541,
+        "child_user_cpu_seconds": 0.6681579999999999,
+        "child_system_cpu_seconds": 1.6765539999999999,
+        "child_max_rss_macos_bytes": 14057472,
+        "counting_scope": "native protocol and these endpoint SSH streams; pre-existing ProxyCommand nested overhead is not measured",
+        "task_forwarding_closed": true,
+        "two_links_bidirectional_stream_bytes": 544835528,
+        "masters": [
+          {
+            "exit_code": 255,
+            "socket_removed": true
+          },
+          {
+            "exit_code": 255,
+            "socket_removed": true
+          }
+        ]
+      },
+      "conditional_acquisition_only_analysis": {
+        "assumption": "All other observed stages remain unchanged; no contention/queue changes. These are analytic ratios, not achieved improvements.",
+        "other_stages_ns": 48166799375,
+        "speedup_if_acquisition_is_twice_as_fast": 1.2967179460065124,
+        "upper_bound_if_acquisition_takes_zero_time": 1.843809235061926,
+        "formula": "T_new = (T_observed - T_acquisition) + T_acquisition / s"
+      }
+    }
+  ],
+  "unmeasured": [
+    "Consensus finality and real-authority admission",
+    "Economic settlement and monetary/electricity cost",
+    "Sustained arrival/queue/failure distribution",
+    "Physical runtime disk and full installed environment",
+    "Pre-existing SSH ProxyCommand overhead and remote SSH server CPU",
+    "Download/provision/build costs excluded from native run ratios"
+  ],
+  "interpretation": [
+    "Fresh application CAS, not cold system page cache",
+    "Four reused prompts, not independent generalization samples",
+    "Same inference implementation; no scientific quality qualification",
+    "Single/dual source runs were not controlled source-count comparisons",
+    "Linux cgroup peaks and macOS maximum-child RSS are different scopes",
+    "Do not add nested child/worker times or concurrent host wall times"
+  ]
+}

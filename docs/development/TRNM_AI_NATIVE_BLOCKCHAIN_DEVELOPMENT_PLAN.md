@@ -21401,3 +21401,15 @@ Uncertain launch `1a2918dcb5d-774e-af16` retains its historical unknown outcome.
 This isolated candidate joins H 1b16fb6d7b5b7d80ddbf0781bdf625ee925980a7 and F 6b6b1ef5e02a7d5bb193735be2176204fb5d7023 after common ancestor 7f8a1446177e9f39050548528f77f09feba1aec1. Both parent plan appendices are retained verbatim. Current corpus maintenance preserves the D dependency/source identities and the H component/migration identities; only the combined plan receives a newly calculated current pin. Historical source pins and qualification values remain unchanged.
 
 Bounded normal Worker profiles and the retained fixed-packet Node lifecycle have not yet executed on this merged source at this entry. Previous executor observations remain compile-only; the earlier Node observation remains a separate one-block development sample. Prior H reports retain their exact original source scope. Whole CI, complete five-entry consumer qualification, combined Worker profiles, network TPS and production activation remain unaccepted.
+
+## 2026-12-19：真实小模型与完整版本生命周期源码整合
+
+以合并提交 `f6c994338b65fbd307875cfaf6f282bc2d9df853` 为父版本，将实际运行过的六份 example 源文件收敛到同一候选：`real_model_release` 提供固定模型完整发布、原生 P2P 获取、CTS1 借用与真实推理；`real_model_retention` 提供完整 TCA3/TCR1 版本的正常保留、复制、恢复和显式退休。六份源码保留实际编译字节，workspace lock SHA256 仍为 `e6dd72ad4a17616c5384641a3e880985f5b62fb99a12fc74012d50e1c505346c`。旧输入、旧报告和原始失败观察不改写。
+
+本次纳入的历史功能证据固定在 `7d056719c2e906337c65ff17c8c95619ab7cf297` 加明确六源 overlay 上。公开 SmolLM2-135M-Instruct 固定 revision `12fd25f77366fa6b3b4b768ec3050bf629380bac`，完整发布为 11 members / 75 chunk references / 271,196,787 payload bytes。另一真实模型宿主已从原恢复副本获取全部成员并完成加载、推理；4 个固定 prompt 的 32 个生成 token 一致，196,608 个首步 FP32 logits 在预先给定容差内一致。推理实现相同，这组输入用于数据路径验证。
+
+五个独立正常进程完成保留、确认复制、重开恢复、显式退休、退休后重开。初次复制账保留为 271,196,787 bytes；退休后逻辑占用区间为零，但预分配 arena 文件仍为 271,224,832 bytes。恢复后的 CAS 实际用于后续模型获取与推理。三个数据路径的原时长、嵌套阶段、cgroup 与中继范围另列成本记录；跨宿主原生路径 88.810389511 秒中获取占 40.643590136 秒，不能将该单次观测换算为持续吞吐或尾延迟资格。
+
+原始来源与清单分别位于 `evidence/realmodel-cts1-20261219-cf8c/`、`evidence/realmodel-retention-20261219-cf8c/`、`evidence/realmodel-costs-20261219-cf8c/`；`evidence/realmodel-integration-20261219-cf8c/source-additions.json` 固定本次新增源、父提交和旧证据范围。本节只登记整合输入；新提交的构建、功能门和性能结果须另有该提交的实际回执，旧 D 的通过不自动转授。
+
+当前仍须分别闭合：普通 Hepta 授权/训练/发布与本数据面的接线、原消费者单次效果和真实结算、持久运行租约与 GC/回滚、完整可搬运执行环境、持续整链吞吐与全部成本、独立运营者可用性、未参与选择的未来任务收益及完整迁移 profile。三个环境声明文件并非全部 Python/PyTorch 依赖。当前多个宿主属于同一运营者；相同 prompt 的功能通过不能填补学习收益门。本次没有执行整套 CI、生产激活或新密码学研究。
