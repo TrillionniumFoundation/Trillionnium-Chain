@@ -18157,3 +18157,64 @@ proxies and full source preparation do not establish full-model loading,
 useful training throughput, chain TPS, public discovery, durable distributed
 custody or Hepta execution/activation authority. This local observation
 grants no production activation or whole-system qualification.
+
+## 2026-12-20: generic TCM1 full-seed source with the existing work owner
+
+The opaque Cell-to-Hepta bridge uses a generic TCD1 closure rather than a
+fabricated model/environment release. The storage peer API already supplies
+generic TCM1/CBM2 fetch and complete validation, but its public cumulative
+source-work wrapper previously required the complete-release context.
+Add `CellBep52StorageSourceSessionV1` as a thin public wrapper around the
+existing generic `prepare_metered` and admitted serving core. Its profile is
+`cell-bep52-storage-source-work-budget-v1`.
+
+The wrapper consumes one existing transport session and owns one existing
+`SourceWorkBudget` for the caller-declared policy. It preserves the operation,
+original deadline, cancellation handle, transport counters, refusal history,
+cumulative work reservations and thread CPU accounting across accepted
+connections. Every connection reserves the existing allowance before source
+preparation. No limit, reservation formula, refund rule, owner reset, content
+verification, storage schema or wire protocol changes. Listener/accept/wait
+remain outside the existing cooperative source CPU scope. Unsupported actual
+thread clocks retain the existing refusal.
+
+The incremental seven-file code patch is based on local commit
+`13831307354777899991191c89f5a84e6c506165`, SHA-256
+`2901e8d278add2d76c2f5c67d2bc6184f377efad0c0529a1b03de355ca09f29f`.
+Original preflight, locked offline metadata, workspace formatting and release
+strict Clippy for the library/tests/observer pass on Rust/Cargo 1.95.0.
+Only the new positive normal-transfer test executes: one passes, 996 are
+filtered, in 0.31 seconds. It transfers one valid 32,781-byte opaque Cell
+with three original storage chunks twice over TCP to two fresh CAS stores,
+retains the same source/consumer owners and matching cumulative wire/work
+charges, then verifies a local warm fetch with zero new network charges.
+Before/after source and lock identities match. The validation receipt is
+`1ac62aa70a15a40eeff9ebc96cf65cae41872c3fb0adc3e44efd39f3c761042a`;
+the measured source manifest is
+`dae15faec7a8b77da0ca3138e63c6305c285abf1fe94807a4774d9cd40bfbe07`.
+These initial functional checks ran on an uncommitted code patch; a later
+commit does not change their measured source identity. The initial dedicated
+release build plus test took 198.273 seconds; neither
+that duration nor the 0.31-second test is a throughput measurement.
+
+Integration must start from an empty consumer CAS, fetch the original pinned
+bytes over the existing parallel API with the original consumer owner, then
+pass that same verified CAS into the existing sealed loader and real Hepta
+Load/Predict bridge. Two advertised endpoints do not establish two byte
+suppliers: the current scheduler assigns whole storage chunks, and a payload
+with one chunk can have only one supplier. Preserve real payload size and
+report these counts independently. This wrapper does not package a runtime
+environment, establish full-model release consistency, add discovery or
+custody guarantees, or grant execution/activation authority.
+
+The parent CAS reuse commit passed scoped exact-commit Cargo/lock, formatting,
+strict Clippy, its positive differential test, three benign source-identity
+controls and raw Git identity checks for 3,580 materialized tracked entries.
+Full-tree qualification remained blocked: the bounded 600-second
+materialization attempt failed, 42,526 tracked entries remained unmaterialized,
+the unchanged source guard rejected hidden index entries, and the repository
+link check failed at the missing `evidence/pon-v1/README.md` target.
+Keep these failures, both earlier failed matched native campaigns, and the
+initial uncommitted generic adapter validation separate. No original performance
+matrix is rerun or requalified here. Whole-chain and production qualification
+remain `HOLD_NO_GO`.
