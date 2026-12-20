@@ -295,8 +295,72 @@ fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {
     result
 }
 
+// Only task identities use this split. Generic journal replacement remains unchanged.
+// File data, rename, named-inode validation and the parent descriptor are prepared
+// while the snapshot lock is held. A successful ID still requires its own final
+// directory sync. The private callback gives tests a controlled completion point.
+fn write_task_identity_snapshot<F>(
+    path: &Path,
+    bytes: &[u8],
+    guard: File,
+    sync_directory: F,
+) -> Result<()>
+where
+    F: FnOnce(&File) -> std::io::Result<()>,
+{
+    let base = path
+        .file_name()
+        .ok_or_else(|| anyhow!("journal filename required"))?;
+    let mut random = [0_u8; 16];
+    getrandom::fill(&mut random).map_err(|error| anyhow!("snapshot entropy: {error}"))?;
+    let mut temporary_name = std::ffi::OsString::from(".");
+    temporary_name.push(base);
+    temporary_name.push(format!(".{}.tmp", hex::encode(random)));
+    let temporary = parent(path).join(temporary_name);
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options
+            .mode(0o600)
+            .custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32);
+    }
+    let mut file = options.open(&temporary)?;
+    let mut renamed = false;
+    let prepared = (|| -> Result<File> {
+        file.write_all(bytes)?;
+        file.sync_all()?;
+        check_named_file(&temporary, &file)?;
+        fs::rename(&temporary, path)?;
+        renamed = true;
+        check_named_file(path, &file)?;
+        Ok(File::open(parent(path))?)
+    })();
+    match prepared {
+        Ok(directory) => {
+            drop(guard);
+            sync_directory(&directory).map_err(anyhow::Error::from)
+        }
+        Err(error) => {
+            // Only an unrenamed temporary path is still ours to clean up.
+            if !renamed {
+                let _ = fs::remove_file(&temporary);
+            }
+            Err(error)
+        }
+    }
+}
+
 pub(crate) fn next_task_id(path: &Path) -> Result<u64> {
-    let _guard = lock_snapshot(path)?;
+    next_task_id_with_directory_sync(path, File::sync_all)
+}
+
+fn next_task_id_with_directory_sync<F>(path: &Path, sync_directory: F) -> Result<u64>
+where
+    F: FnOnce(&File) -> std::io::Result<()>,
+{
+    let guard = lock_snapshot(path)?;
     let state = match open_regular(path, false, false) {
         Ok(mut file) => {
             ensure!(
@@ -328,7 +392,7 @@ pub(crate) fn next_task_id(path: &Path) -> Result<u64> {
                 AdvanceError::Exhausted => anyhow!("worker task identity exhausted"),
                 AdvanceError::InvalidResponse => anyhow!("invalid native worker task state output"),
             })?;
-        atomic_write(path, advanced.json())?;
+        write_task_identity_snapshot(path, advanced.json(), guard, sync_directory)?;
         Ok(advanced.identity())
     }
     #[cfg(not(worker_task_state_hia))]
@@ -340,7 +404,105 @@ pub(crate) fn next_task_id(path: &Path) -> Result<u64> {
             .ok_or_else(|| anyhow!("worker task identity exhausted"))?;
         let mut bytes = serde_json::to_vec_pretty(&state)?;
         bytes.push(b'\n');
-        atomic_write(path, &bytes)?;
+        write_task_identity_snapshot(path, &bytes, guard, sync_directory)?;
         Ok(state.last_task_id)
+    }
+}
+
+#[cfg(test)]
+mod task_identity_directory_sync_tests {
+    use super::*;
+    use std::sync::mpsc;
+    use std::time::Duration;
+
+    fn interleaved_completion_case(inject_sync_error: bool) {
+        let temporary = tempfile::tempdir().unwrap();
+        let path = temporary.path().join("state.json");
+        let first_path = path.clone();
+        let (entered_tx, entered_rx) = mpsc::channel();
+        let (release_tx, release_rx) = mpsc::channel();
+        let (finished_tx, finished_rx) = mpsc::channel();
+        let first = std::thread::spawn(move || {
+            let result = next_task_id_with_directory_sync(&first_path, |directory| {
+                entered_tx
+                    .send(())
+                    .map_err(|error| std::io::Error::other(error.to_string()))?;
+                release_rx
+                    .recv_timeout(Duration::from_secs(10))
+                    .map_err(|error| std::io::Error::other(error.to_string()))?;
+                if inject_sync_error {
+                    Err(std::io::Error::other("injected task-directory sync error"))
+                } else {
+                    directory.sync_all()
+                }
+            });
+            let _ = finished_tx.send(result.as_ref().copied().map_err(ToString::to_string));
+            result
+        });
+
+        let entered = entered_rx.recv_timeout(Duration::from_secs(10));
+        let second = entered.as_ref().ok().map(|_| next_task_id(&path));
+        let finished_before_release = finished_rx.try_recv();
+        // Always release and join before making assertions, including on a
+        // failing implementation, so this test cannot strand its own waiter.
+        let _ = release_tx.send(());
+        let first_result = first.join().expect("first allocator panicked");
+        assert!(
+            entered.is_ok(),
+            "first directory-sync point was not reached"
+        );
+        assert!(
+            matches!(finished_before_release, Err(mpsc::TryRecvError::Empty)),
+            "the first allocation returned before its own sync completion"
+        );
+        assert_eq!(
+            second
+                .expect("second allocation was not attempted")
+                .unwrap(),
+            1002
+        );
+        if inject_sync_error {
+            assert_eq!(
+                first_result.unwrap_err().to_string(),
+                "injected task-directory sync error"
+            );
+        } else {
+            assert_eq!(first_result.unwrap(), 1001);
+        }
+        assert_eq!(next_task_id(&path).unwrap(), 1003);
+        let stored: crate::WorkerState = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+        assert_eq!(stored.last_task_id, 1003);
+    }
+
+    #[test]
+    fn later_identity_finishes_while_prior_directory_sync_is_pending() {
+        interleaved_completion_case(false);
+    }
+
+    #[test]
+    fn prior_directory_sync_error_propagates_after_later_success() {
+        interleaved_completion_case(true);
+    }
+
+    #[test]
+    fn rename_error_keeps_the_original_target_and_releases_the_guard() {
+        let temporary = tempfile::tempdir().unwrap();
+        let path = temporary.path().join("blocked.json");
+        fs::create_dir(&path).unwrap();
+        let guard = lock_snapshot(&path).unwrap();
+        let sync_called = std::cell::Cell::new(false);
+        let result = write_task_identity_snapshot(&path, b"task-state", guard, |_| {
+            sync_called.set(true);
+            Ok(())
+        });
+        assert!(result.is_err());
+        assert!(!sync_called.get());
+        assert!(path.is_dir());
+        assert!(fs::read_dir(temporary.path()).unwrap().all(|entry| !entry
+            .unwrap()
+            .file_name()
+            .to_string_lossy()
+            .ends_with(".tmp")));
+        assert!(lock_snapshot(&path).is_ok());
     }
 }

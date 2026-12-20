@@ -42572,6 +42572,28 @@
         "source": "src/control_plane/core.hepta"
       }
     ],
+    "src/worker_agent/adapter_retry_config_v2.hepta": [
+      {
+        "functions": [
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "or_character",
+          "or_char_size",
+          "or_space"
+        ],
+        "source": "src/oracle/values.hepta"
+      },
+      {
+        "functions": [
+          "mo_ignored"
+        ],
+        "source": "src/worker_agent/model_output_verify.hepta"
+      }
+    ],
     "src/worker_agent/adapter_terminal_strip.hepta": [
       {
         "functions": [

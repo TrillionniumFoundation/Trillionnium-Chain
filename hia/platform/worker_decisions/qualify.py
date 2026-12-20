@@ -26,6 +26,8 @@ from hia.tests import worker_active_error_truncate_original as truncate_referenc
 from hia.tests import worker_retry_main_original as main_reference
 from hia.tests import worker_ack_flush_original as ack_reference
 from hia.tests import worker_terminal_control_original as terminal_reference
+from hia.tests import worker_numeric_config_original as numeric_reference
+from hia.tests import worker_journal_original_v2 as journal_reference
 from . import static_build as native
 from hia.platform.worker_clock import static_build as clock_native
 from hia.platform.worker_clock import ordinary_qualify as clock_observer
@@ -33,7 +35,7 @@ from hia.platform.worker_clock import ordinary_qualify as clock_observer
 ROOT = native.ROOT
 WORKSPACE = ROOT / "trillionnium"
 AGENT = WORKSPACE / "crates/trnm-worker-agent"
-SCHEMA = "trnm.worker-decisions-clock-consumer-qualification.v1"
+SCHEMA = "trnm.worker-decisions-numeric-clock-consumer-qualification.v2"
 PROFILE = "TRNM_WORKER_DECISIONS_PROFILE"
 FEATURE = "worker-decisions-candidate"
 MODES = ("default", "selfhost")
@@ -66,6 +68,16 @@ TERMINAL_TESTS = frozenset({
     "proof_adapter::terminal_control_tests::selected_auditable_values_preserve_original_none_empty_and_controls",
 })
 CLOCK_TESTS = frozenset({clock_observer.TEST})
+NUMERIC_TESTS = frozenset({
+    "tests_numeric_config::selected_numeric_resolvers_match_original_full_width_precedence",
+    "tests_numeric_config::selected_numeric_config_borrows_large_utf8_and_preserves_cli_short_circuit",
+    "tests_numeric_config::selected_numeric_config_preserves_actual_transaction_policy_caller",
+})
+JOURNAL_TESTS = frozenset({
+    "worker_journal::task_identity_directory_sync_tests::later_identity_finishes_while_prior_directory_sync_is_pending",
+    "worker_journal::task_identity_directory_sync_tests::prior_directory_sync_error_propagates_after_later_success",
+    "worker_journal::task_identity_directory_sync_tests::rename_error_keeps_the_original_target_and_releases_the_guard",
+})
 require, identity, save = native.require, native.identity, native.save
 
 
@@ -374,6 +386,15 @@ def run_mode(commands, output, cargo, target, base_env, runtime, mode, native_di
     return result, env
 
 
+def journal_binding():
+    binding = journal_reference.original_journal_binding(ROOT)
+    require(binding["input"] == {"path": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}
+            and binding["original"] == {"path": journal_reference.JOURNAL_PATH, **journal_reference.ORIGINAL}
+            and binding["projection_applied"] is True,
+            "Current qualification requires the exact task identity directory sync revision")
+    return binding
+
+
 def compare_rosters(modes):
     comparisons = {}
     for suite in SUITES:
@@ -392,6 +413,10 @@ def compare_rosters(modes):
                     "Actual terminal-cleanup comparisons are missing from an ordinary Worker profile")
             require(CLOCK_TESTS <= set(default) & set(selected),
                     "Actual clock observation is missing from an ordinary Worker profile")
+            require(NUMERIC_TESTS <= set(default) & set(selected),
+                    "Actual numeric configuration comparisons are missing from an ordinary Worker profile")
+            require(JOURNAL_TESTS <= set(default) & set(selected),
+                    "Actual task identity directory sync regressions are missing from an ordinary Worker profile")
         comparisons[suite] = {"default_count": len(default), "selected_count": len(selected),
                               "removed": [], "added": sorted(added), "exact_roster_relation": True}
     return comparisons
@@ -436,6 +461,8 @@ def qualify(output, target, native_directory, clock_directory, selected_target=N
         result["complete_original_worker_main"] = main_reference.original_main_binding(ROOT)
         result["complete_original_flush_submission"] = ack_reference.original_ack_binding(ROOT)
         result["complete_original_proof_adapter"] = terminal_reference.original_terminal_binding(ROOT)
+        result["retained_numeric_configuration"] = numeric_reference.binding(ROOT)
+        result["complete_original_worker_journal"] = journal_binding()
         before, native_before, clock_before = sources(), native_inputs(native_directory), clock_inputs(clock_directory)
         save(output / "source-before.json", before)
         save(output / "native-before.json", native_before)
@@ -466,6 +493,8 @@ def qualify(output, target, native_directory, clock_directory, selected_target=N
                       diagnostic_comparisons_in_both_profiles=sorted(TRUNCATION_TESTS),
                       terminal_comparisons_in_both_profiles=sorted(TERMINAL_TESTS),
                       clock_comparisons_in_both_profiles=sorted(CLOCK_TESTS),
+                      numeric_comparisons_in_both_profiles=sorted(NUMERIC_TESTS),
+                      journal_directory_sync_tests_in_both_profiles=sorted(JOURNAL_TESTS),
                       locked_cargo_commands=True)
     except Exception as error:
         result.update(status="FAIL", failure=repr(error))

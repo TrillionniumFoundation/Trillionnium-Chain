@@ -30,6 +30,8 @@ ENTRIES = (
      "trnm_worker_ack_flush_verdict_hia_v1"),
     ("adapter_terminal_strip", "hia/src/worker_agent/adapter_terminal_strip.hepta",
      "trnm_worker_adapter_terminal_strip_hia_v1"),
+    ("adapter_retry_config_v2", "hia/src/worker_agent/adapter_retry_config_v2.hepta",
+     "trnm_worker_adapter_retry_config_hia_v2"),
 )
 PUBLICATION = (
     "worker_decisions_source.json", "worker_decisions_binding.rs",
@@ -55,6 +57,7 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/error_truncate.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/ack_flush_verdict.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/terminal_control.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/numeric_config.rs",
 )
 
 
@@ -72,7 +75,15 @@ def save(path, value):
 
 
 def source_map():
+    from hia.tests import worker_journal_original_v2 as journal_reference
+    require(Path(journal_reference.__file__).resolve() == ROOT / journal_reference.READER_PATH,
+            "Journal projection reader belongs to another checkout")
+    binding = journal_reference.original_journal_binding(ROOT)
+    require(binding["input"] == {"path": journal_reference.JOURNAL_PATH, **journal_reference.CANDIDATE}
+            and binding["projection_applied"] is True,
+            "Current decisions publication requires the exact task identity directory sync revision")
     paths = {ROOT / name for name in CALLERS}
+    paths.update((ROOT / journal_reference.JOURNAL_PATH, ROOT / journal_reference.READER_PATH))
     paths.update((Path(__file__), ROOT / "hia/toolchain.lock.json",
                   ROOT / "hia/tools/toolchain.py",
                   ROOT / "hia/platform/worker_journal_write/contract.py"))

@@ -1854,6 +1854,39 @@
       "node_integration_complete": false,
       "retirement_accepted": false,
       "scope": "The seventh explicit HIA entry owns terminal-control cleanup in the actual ordinary Worker standard-response parser and auditable-value predicate. Complete borrowed UTF-8 input preserves original scalar rules and terminal states without an application byte ceiling. Both ordinary profiles compare original cleanup and actual parser results. Complete prior proof-adapter recovery, original declarations, native text and current source are independently checked. Native failures remain explicit. Whole-node integration, default activation, cross-target behavior and original-package retirement retain their separate acceptance gates."
+    },
+    {
+      "id": "worker_agent/adapter-retry-config-v2",
+      "sources": [
+        "hia/src/worker_agent/adapter_retry_config_v2.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_clock/build.py",
+        "hia/platform/worker_decisions/NUMERIC_CLOCK_COMPOSITION.md",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/qualify_clock_composition_v2.py",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/src/worker_agent/ADAPTER_RETRY_CONFIG_V2.md",
+        "hia/tests/rust_worker_numeric_config_reference.rs",
+        "hia/tests/test_worker_clock_composition.py",
+        "hia/tests/test_worker_clock_main_original.py",
+        "hia/tests/test_worker_numeric_clock_composition.py",
+        "hia/tests/test_worker_numeric_config_main_original.py",
+        "hia/tests/test_worker_numeric_config_original.py",
+        "hia/tests/test_worker_numeric_config_v2.py",
+        "hia/tests/worker_clock_composition_context.py",
+        "hia/tests/worker_error_truncate_main_original.py",
+        "hia/tests/worker_numeric_config_main_original.py",
+        "hia/tests/worker_numeric_config_original.py",
+        "hia/tests/worker_retry_main_original.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_clock/static_build.py",
+        "hia/tests/test_worker_journal_original_v2.py",
+        "hia/tests/worker_journal_original_v2.py"
+      ],
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "The ninth explicit HIA ordinary Worker consumer owns actual resolve_u32 and resolve_u64 configuration resolution. Borrowed UTF-8 and stack metadata preserve CLI short-circuit, exact original Unicode normalization, full-width integer bounds, minimum and default precedence without a byte policy cap. Eight genuine original declarations and the actual transaction policy caller remain independently bound. Exact whole-main recovery composes with clock, diagnostic and retry recovery. Versioned composition validation preserves the published eighth assertions and source context. Native failure remains explicit. Whole-node integration, default activation, cross-target behavior and old-package retirement retain separate gates. The ninth integration retains the task-identity durability prerequisite: the snapshot is written, file-synced and renamed while locked; the parent directory is opened under that lock, synced after release, and the ID is returned only after that sync succeeds. The original 500 ms lock deadline and eight-thread regression remain unchanged. Three shared regressions and exact original journal projection are required in both ordinary configurations. The service-budget gate remains OPEN."
     }
   ],
   "production_activation": false,

@@ -18,6 +18,9 @@ pub mod clock;
 pub mod decisions;
 
 #[cfg(worker_decisions_hia)]
+pub mod numeric_config;
+
+#[cfg(worker_decisions_hia)]
 pub mod terminal_control;
 
 #[cfg(worker_decisions_hia)]

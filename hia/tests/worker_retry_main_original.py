@@ -29,6 +29,9 @@ def require(value, message):
 
 
 def recover_original_worker_main(raw):
+    if b"fn resolve_u32_original(" in raw or b"fn resolve_u64_original(" in raw:
+        from hia.tests.worker_numeric_config_main_original import recover_clock_worker_main
+        raw = recover_clock_worker_main(raw)
     if b"pub(crate) fn now_ms_original()" in raw:
         from hia.tests.worker_clock_main_original import recover_previous_worker_main
         raw = recover_previous_worker_main(raw)
@@ -100,4 +103,7 @@ def original_main_binding(root=ROOT):
     if b"pub(crate) fn now_ms_original()" in path.read_bytes():
         from hia.tests import worker_clock_main_original as clock
         binding["clock_inverse"] = clock.binding()
+    if b"fn resolve_u32_original(" in path.read_bytes():
+        from hia.tests import worker_numeric_config_original as numeric
+        binding["numeric_inverse"] = numeric.binding(root)
     return binding

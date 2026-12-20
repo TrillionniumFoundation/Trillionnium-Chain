@@ -12,6 +12,7 @@ from hia.tests.worker_clock_main_original import (
 from hia.tests.worker_retry_main_original import (
     MAIN, ORIGINAL_SHA256, read_original_main, recover_original_worker_main,
 )
+from hia.tests.worker_numeric_config_main_original import recover_clock_worker_main
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,7 +20,9 @@ ROOT = Path(__file__).resolve().parents[2]
 class WorkerClockMainOriginalTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.active = (ROOT / MAIN).read_bytes()
+        # The later numeric layer must first recover the exact eighth main.
+        # All clock-layer mutations, assertions, and historical pins stay below.
+        cls.active = recover_clock_worker_main((ROOT / MAIN).read_bytes())
         cls.previous = recover_previous_worker_main(cls.active)
         cls.original = recover_original_worker_main(cls.active)
 

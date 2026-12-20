@@ -1133,12 +1133,15 @@ fn truncate_for_error_original(raw: &str, max_chars: usize) -> String {
     format!("{}…(truncated, {} chars total)", prefix, total)
 }
 
+// BEGIN retained numeric configuration and selected dispatch v2
+#[cfg(any(not(worker_decisions_hia), test))]
 fn trim_config_numeric_value(raw: &str) -> &str {
     raw.trim_matches(|c: char| {
         c.is_whitespace() || c.is_control() || is_invisible_filler(c) || is_receipt_quote_wrapper(c)
     })
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 fn normalize_config_numeric_value(raw: &str) -> String {
     trim_config_numeric_value(raw)
         .chars()
@@ -1152,27 +1155,56 @@ fn normalize_config_numeric_value(raw: &str) -> String {
         .collect()
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 fn parse_u32_with_min(raw: Option<&str>, default: u32, min: u32) -> u32 {
     raw.and_then(|s| normalize_config_numeric_value(s).parse::<u32>().ok())
         .filter(|v| *v >= min)
         .unwrap_or(default)
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 fn parse_u64_with_min(raw: Option<&str>, default: u64, min: u64) -> u64 {
     raw.and_then(|s| normalize_config_numeric_value(s).parse::<u64>().ok())
         .filter(|v| *v >= min)
         .unwrap_or(default)
 }
 
-fn resolve_u32(cli: Option<u32>, env_raw: Option<&str>, default: u32, min: u32) -> u32 {
+#[cfg(any(not(worker_decisions_hia), test))]
+fn resolve_u32_original(cli: Option<u32>, env_raw: Option<&str>, default: u32, min: u32) -> u32 {
     cli.filter(|v| *v >= min)
         .unwrap_or_else(|| parse_u32_with_min(env_raw, default, min))
 }
 
-fn resolve_u64(cli: Option<u64>, env_raw: Option<&str>, default: u64, min: u64) -> u64 {
+#[cfg(any(not(worker_decisions_hia), test))]
+fn resolve_u64_original(cli: Option<u64>, env_raw: Option<&str>, default: u64, min: u64) -> u64 {
     cli.filter(|v| *v >= min)
         .unwrap_or_else(|| parse_u64_with_min(env_raw, default, min))
 }
+
+fn resolve_u32(cli: Option<u32>, env_raw: Option<&str>, default: u32, min: u32) -> u32 {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::numeric_config::resolve_u32(cli, env_raw, default, min)
+            .expect("selected Worker numeric configuration contract failed")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        resolve_u32_original(cli, env_raw, default, min)
+    }
+}
+
+fn resolve_u64(cli: Option<u64>, env_raw: Option<&str>, default: u64, min: u64) -> u64 {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::numeric_config::resolve_u64(cli, env_raw, default, min)
+            .expect("selected Worker numeric configuration contract failed")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        resolve_u64_original(cli, env_raw, default, min)
+    }
+}
+// END retained numeric configuration and selected dispatch v2
 
 pub(crate) fn resolve_tx_retry_policy_from_sources(
     max_retries_cli: Option<u32>,
@@ -2439,6 +2471,9 @@ mod tests_error_truncate;
 
 #[cfg(test)]
 mod tests_clock;
+
+#[cfg(test)]
+mod tests_numeric_config;
 
 #[cfg(test)]
 mod tests;
