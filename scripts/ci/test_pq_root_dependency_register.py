@@ -138,6 +138,53 @@ PRE_PAYMENT_SETTLEMENT_SOURCE_SNAPSHOT_SHA256 = (
 )
 
 
+# Preserve the reviewed source map before the serde lock maintenance.
+# Historical snapshots must not inherit later live dependency bytes.
+PRE_DEPENDENCY_REFRESH_REVIEW_BASE = "7f8a1446177e9f39050548528f77f09feba1aec1"
+PRE_DEPENDENCY_REFRESH_LOCK_SHA256 = (
+    "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+)
+PRE_DEPENDENCY_REFRESH_SOURCE_SNAPSHOT_SHA256 = (
+    "df577be973dcbf4ab3b25615f97d6b86fe30c0055cce4e7d9ba174c71efb17e9"
+)
+# Exact reviewed record headers for reconstructing the old lock byte fixture.
+# The reconstruction must also match its full original digest below.
+PRE_DEPENDENCY_REFRESH_LOCK_RECORDS = (
+    (
+        b'name = "serde"\nversion = "1.0.230"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"',
+        b'name = "serde"\nversion = "1.0.229"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"',
+    ),
+    (
+        b'name = "serde_core"\nversion = "1.0.230"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"',
+        b'name = "serde_core"\nversion = "1.0.229"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"',
+    ),
+    (
+        b'name = "serde_derive"\nversion = "1.0.230"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"',
+        b'name = "serde_derive"\nversion = "1.0.229"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"',
+    ),
+    (
+        b'name = "serde_json"\nversion = "1.0.157"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"',
+        b'name = "serde_json"\nversion = "1.0.149"\n'
+        b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+        b'checksum = "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"',
+    ),
+)
+
+
 def historical_source_snapshot_digest(files):
     canonical = json.dumps({
         "review_base_revision": PRE_NATIVE_VERIFY_REVIEW_BASE,
@@ -604,9 +651,9 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(report["source_files_sha256"], self.data["source_files_sha256"])
         self.assertIn(NATIVE_CRYPTO, report["source_files_sha256"])
         self.assertEqual(len(report["source_files_sha256"]), 46)
-        self.assertEqual(report["review_base_revision"], "7f8a1446177e9f39050548528f77f09feba1aec1")
+        self.assertEqual(report["review_base_revision"], "3337c0b0397d95ece26d0344be2c5951c3d99675")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "df577be973dcbf4ab3b25615f97d6b86fe30c0055cce4e7d9ba174c71efb17e9")
+                         "29a347e2a68f36167bf45138f027878c589945e394d2d928d050398f8f481eac")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
@@ -616,8 +663,30 @@ class ReviewedSourceTests(ContractCase):
         path.write_bytes(path.read_bytes() + b"\n// adversarial changed source\n")
         self.inspect_refuses("source hash mismatch")
 
+    def test_pre_dependency_refresh_review_keeps_its_identity_and_remains_refused(self):
+        previous = deepcopy(self.data)
+        previous["review_base_revision"] = PRE_DEPENDENCY_REFRESH_REVIEW_BASE
+        previous["source_files_sha256"]["trillionnium/Cargo.lock"] = (
+            PRE_DEPENDENCY_REFRESH_LOCK_SHA256
+        )
+        canonical = json.dumps({
+            "review_base_revision": previous["review_base_revision"],
+            "source_files_sha256": previous["source_files_sha256"],
+        }, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(),
+                         PRE_DEPENDENCY_REFRESH_SOURCE_SNAPSHOT_SHA256)
+        self.data = previous
+        self.write()
+        self.inspect_refuses("review_base_revision")
+        previous["review_base_revision"] = register.REVIEW_BASE
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
+
     def test_pre_payment_settlement_review_keeps_its_identity_and_remains_refused(self):
         previous = deepcopy(self.data)
+        previous["source_files_sha256"]["trillionnium/Cargo.lock"] = (
+            PRE_DEPENDENCY_REFRESH_LOCK_SHA256
+        )
         previous["review_base_revision"] = PRE_PAYMENT_SETTLEMENT_REVIEW_BASE
         previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
             PRE_PAYMENT_SETTLEMENT_NODE_MANIFEST_SHA256
@@ -637,6 +706,9 @@ class ReviewedSourceTests(ContractCase):
 
     def test_pre_dispatch_review_keeps_its_identity_and_remains_refused(self):
         previous = deepcopy(self.data)
+        previous["source_files_sha256"]["trillionnium/Cargo.lock"] = (
+            PRE_DEPENDENCY_REFRESH_LOCK_SHA256
+        )
         previous["review_base_revision"] = PRE_NATIVE_DISPATCH_REVIEW_BASE
         previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
             PRE_NATIVE_DISPATCH_NODE_MANIFEST_SHA256
@@ -673,6 +745,9 @@ class ReviewedSourceTests(ContractCase):
 
     def test_e343_snapshot_keeps_its_identity_but_latest_refuses_it(self):
         previous = deepcopy(self.data)
+        previous["source_files_sha256"]["trillionnium/Cargo.lock"] = (
+            PRE_DEPENDENCY_REFRESH_LOCK_SHA256
+        )
         previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
             PRE_BULK_FOLD_NODE_MANIFEST_SHA256
         )
@@ -765,13 +840,25 @@ class ReviewedSourceTests(ContractCase):
         previous = (b'name = "curve25519-dalek"\nversion = "5.0.0"\n'
                     b'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
                     b'checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"')
+        # Preserve the prior mutated-lock identity using its exact original
+        # serde records; do not relabel the new live lock with that old digest.
+        historical_lock = raw
+        for current_record, previous_record in PRE_DEPENDENCY_REFRESH_LOCK_RECORDS:
+            self.assertEqual(historical_lock.count(current_record), 1)
+            historical_lock = historical_lock.replace(current_record, previous_record, 1)
+        self.assertEqual(hashlib.sha256(historical_lock).hexdigest(),
+                         PRE_DEPENDENCY_REFRESH_LOCK_SHA256)
+        self.assertEqual(historical_lock.count(current), 1)
+        self.assertEqual(
+            hashlib.sha256(historical_lock.replace(current, previous, 1)).hexdigest(),
+            "54dc3f78c0def3fcddaf712670a71957d8fab9e1927e7bf88ac3baebdb1ed2e1",
+        )
         self.assertEqual(raw.count(current), 1)
         path.write_bytes(raw.replace(current, previous, 1))
         previous_sha256 = hashlib.sha256(path.read_bytes()).hexdigest()
-        # The historical lock is pinned separately above; this mutation uses
-        # the actual current lock, including the optional Worker and HIA prepare entries.
+        # This separate refusal control mutates the actual new current lock.
         self.assertEqual(previous_sha256,
-                         "54dc3f78c0def3fcddaf712670a71957d8fab9e1927e7bf88ac3baebdb1ed2e1")
+                         "5051ebd0a3c72ac48ddc55bfbf93fc8118aa32d24f0298c674273e3e684e1950")
         self.inspect_refuses("source hash mismatch: trillionnium/Cargo.lock")
         self.data["source_files_sha256"][relative] = previous_sha256
         self.write()
@@ -797,6 +884,9 @@ class ReviewedSourceTests(ContractCase):
     def test_each_superseded_source_pin_is_refused_under_the_current_review(self):
         current = deepcopy(self.data)
         previous = deepcopy(current)
+        previous["source_files_sha256"]["trillionnium/Cargo.lock"] = (
+            PRE_DEPENDENCY_REFRESH_LOCK_SHA256
+        )
         previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
             PRE_NATIVE_VERIFY_NODE_MANIFEST_SHA256
         )

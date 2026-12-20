@@ -1,0 +1,798 @@
+{
+  "schema": "trnm-dependency-maintenance-independent-execution-review-v1",
+  "audit_date": "2026-12-19",
+  "reviewer": "/root/hepta_integration",
+  "result": "SCOPED_MAINTENANCE_PASS_INDEPENDENTLY_READ_BACK",
+  "scope": "Read existing logs, source and patch bytes; collect frozen DB archive only. Reviewer launched no maintenance gate, Cargo build or native test.",
+  "inputs": [
+    {
+      "path": "observations/dependency_dual_deny_report.json",
+      "bytes": 7851,
+      "sha256": "6f27bbfea3e5d4194631afffad685195dea27f615129816f57626dbfa6aadd09"
+    },
+    {
+      "path": "observations/dependency_dual_deny_status.json",
+      "bytes": 734,
+      "sha256": "9868a4652bb73b630bc21f152e33ad9cf096d863d3a5b3a5d9cd0eb1c07facca"
+    },
+    {
+      "path": "observations/dependency_dual_deny_command_records.jsonl",
+      "bytes": 11395,
+      "sha256": "20f052177b841a15c02ee9b64a3a41e1dec28ae038f2dc299a435eb9d3f2b9d0"
+    },
+    {
+      "path": "observations/dependency_dual_deny_check_0.jsonl",
+      "bytes": 46414,
+      "sha256": "ee643508146da0f59c779254644d69fd428a05b4d6aaa776ade1c373edb1bf03"
+    },
+    {
+      "path": "observations/dependency_dual_deny_check_1.jsonl",
+      "bytes": 30789,
+      "sha256": "7c4d63ebde92d3bf02ef7259f98e44503726087f9642bdb760d2b8f797f9eed0"
+    },
+    {
+      "path": "observations/dependency_normal_initial_commands.jsonl",
+      "bytes": 8296,
+      "sha256": "4eec86a7ae2157449c37e26f1f3000675ec450a22c3ab90bca5ad07d3e687d5f"
+    },
+    {
+      "path": "observations/dependency_wire_test_list.jsonl",
+      "bytes": 535,
+      "sha256": "65380222f82c0174f4971bd59ef2c440ca3fd415d15eb761a1fe6fc050f4a0c0"
+    },
+    {
+      "path": "observations/dependency_wire_corrected_commands.jsonl",
+      "bytes": 698,
+      "sha256": "7ed34070d91f68f82b4dfb2960329d3850a1ef8332dc5aadf700e6caf913f5fa"
+    },
+    {
+      "path": "observations/dependency_metadata_commands.jsonl",
+      "bytes": 5395,
+      "sha256": "d5bdbf0262b5408e44ef4f50ce561f029463d59aa0d2a2d006d0f9bd507f32fb"
+    },
+    {
+      "path": "observations/dependency_dual_deny_request.json",
+      "bytes": 5258,
+      "sha256": "b399d8bdfb3ea27981dad60db71abfc81b7774d4bb57a71d85348790ddec766f"
+    },
+    {
+      "path": "observations/dependency_dual_deny_launch.json",
+      "bytes": 6749,
+      "sha256": "ba0564be6d1cda9e8be20484a60e1a06227adbf45fbd806a0249569bade0bdc4"
+    }
+  ],
+  "execution_identity": {
+    "host": "ai395",
+    "job_id": "1a290b96ca5-774e-a1e3",
+    "source_base": "7f8a1446177e9f39050548528f77f09feba1aec1",
+    "overlay_patch": {
+      "path": "patches/dependency_maintenance.patch",
+      "bytes": 3443,
+      "sha256": "1a0b840ef7440b456624beffaf260f598096fedbad670dd6cf8a725f5a71080e"
+    },
+    "launch_executable_args_idempotency_and_env_keys_match_request": true,
+    "service_reported_request_digest": "1bbb5dc567cc3eb1dc2cacee952a48dbf3dbf8dd31dd31b1ae60311d635ae3f9",
+    "service_digest_independently_recomputed": false,
+    "driver_sha256": "6481450a3e48f3219b5e67012a2850fda38c970e090c1494909fe6cfc354db4a",
+    "explicit_request_env": {
+      "PATH": "/home/qq/.cargo/bin:/home/qq/.local/bin:/usr/local/bin:/usr/bin:/bin",
+      "CARGO_HOME": "/home/qq/chain-deps-cf8c-cargo",
+      "TMPDIR": "/home/qq/chain-deps-cf8c-tmp",
+      "CARGO_BUILD_JOBS": "2"
+    },
+    "full_inherited_environment_snapshot_available": false,
+    "status": {
+      "at_unix_ms": 1797724420664,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a290b96ca5-774e-a1e3",
+      "launch_nonce": "1cd78ac4e6d82ad6db8ce5aedebfa796",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 11395,
+          "stored": 11395
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "commands_and_embedded_report_match": true,
+    "command_record_bytes_match_status": true
+  },
+  "source_and_policy": {
+    "before_after_scope": "Six selected files in the already-applied overlay; not the pre-patch source and not a whole-worktree snapshot.",
+    "files": [
+      {
+        "path": "trillionnium/Cargo.lock",
+        "sha256": "e6dd72ad4a17616c5384641a3e880985f5b62fb99a12fc74012d50e1c505346c",
+        "bytes": 42586,
+        "independently_matches_candidate_or_fixed_source": true,
+        "before_after_equal": true,
+        "provenance": "patches/dependency_maintenance_candidate/trillionnium/Cargo.lock"
+      },
+      {
+        "path": "tests/fuzz/Cargo.lock",
+        "sha256": "520f0f472b2dfde6f4f2797ec093985609ac42edc18e8d0c1ab4df68e96a5ec1",
+        "bytes": 35547,
+        "independently_matches_candidate_or_fixed_source": true,
+        "before_after_equal": true,
+        "provenance": "patches/dependency_maintenance_candidate/tests/fuzz/Cargo.lock"
+      },
+      {
+        "path": "tests/fuzz/Cargo.toml",
+        "sha256": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5",
+        "bytes": 1122,
+        "independently_matches_candidate_or_fixed_source": true,
+        "before_after_equal": true,
+        "provenance": "patches/dependency_maintenance_candidate/tests/fuzz/Cargo.toml"
+      },
+      {
+        "path": "deny.toml",
+        "sha256": "c4543ba5da36d0dea6480d39e107b77efe3f4c6dfc6d86723c1c794407472954",
+        "bytes": 495,
+        "independently_matches_candidate_or_fixed_source": true,
+        "before_after_equal": true,
+        "provenance": "dependency_source/7f8a1446177e9f39050548528f77f09feba1aec1/deny.toml"
+      },
+      {
+        "path": "scripts/ci/run_supply_chain.py",
+        "sha256": "3ba25e784966e4d52efe22d400ddb73657a02550a8d7ac955c2968b652d839f6",
+        "bytes": 4476,
+        "independently_matches_candidate_or_fixed_source": true,
+        "before_after_equal": true,
+        "provenance": "dependency_source/7f8a1446177e9f39050548528f77f09feba1aec1/scripts/ci/run_supply_chain.py"
+      },
+      {
+        "path": "scripts/ci/tool-versions.env",
+        "sha256": "b752f1fc81cdd1b4a2ca852e30f1597b27c08af13cef9259d066dbae825d1408",
+        "bytes": 185,
+        "independently_matches_candidate_or_fixed_source": true,
+        "before_after_equal": true,
+        "provenance": "GitHub fixed 7f8a1446177e9f39050548528f77f09feba1aec1 fetch, blob 6b7d4459a5e8ae69ac6ad36a0376443138e7b474"
+      }
+    ],
+    "patch_paths": [
+      "trillionnium/Cargo.lock",
+      "tests/fuzz/Cargo.lock",
+      "tests/fuzz/Cargo.toml"
+    ],
+    "patch_only_three_dependency_files": true,
+    "deny_policy_unchanged": true,
+    "run_supply_chain_unchanged": true,
+    "tool_versions_unchanged": true,
+    "head_stdout_hash_matches_source_base": true,
+    "tool_version_stdout_hash_matches_cargo_deny_0_20_2": true,
+    "lockfile_static_checks": [
+      {
+        "graph": "workspace",
+        "package_entries": 191,
+        "unchanged_non_target_entries": 187,
+        "changed_packages": [
+          {
+            "package": "serde",
+            "from_version": "1.0.229",
+            "to_version": "1.0.230"
+          },
+          {
+            "package": "serde_core",
+            "from_version": "1.0.229",
+            "to_version": "1.0.230"
+          },
+          {
+            "package": "serde_derive",
+            "from_version": "1.0.229",
+            "to_version": "1.0.230"
+          },
+          {
+            "package": "serde_json",
+            "from_version": "1.0.149",
+            "to_version": "1.0.157"
+          }
+        ],
+        "target_non_version_checksum_fields_unchanged": true
+      },
+      {
+        "graph": "fuzz",
+        "package_entries": 155,
+        "unchanged_non_target_entries": 151,
+        "changed_packages": [
+          {
+            "package": "serde",
+            "from_version": "1.0.229",
+            "to_version": "1.0.230"
+          },
+          {
+            "package": "serde_core",
+            "from_version": "1.0.229",
+            "to_version": "1.0.230"
+          },
+          {
+            "package": "serde_derive",
+            "from_version": "1.0.229",
+            "to_version": "1.0.230"
+          },
+          {
+            "package": "serde_json",
+            "from_version": "1.0.149",
+            "to_version": "1.0.157"
+          }
+        ],
+        "target_non_version_checksum_fields_unchanged": true
+      }
+    ]
+  },
+  "tool": {
+    "version": "0.20.2",
+    "reported_binary_sha256": "d219410b98b7bd59dc6407b356e3dc80bf6aceab10dc49ff0c0cf4cd19f40dc9",
+    "binary_bytes_not_retrieved_by_reviewer": true
+  },
+  "advisory_database": {
+    "origin": "https://github.com/RustSec/advisory-db",
+    "commit": "c5d0516f42507460e57f18636b3dccc07e4344cb",
+    "tree": "2c64a2ae782e2c42d238bcc867704dcf2101ec20",
+    "commit_time": "2026-12-19T15:52:15+01:00",
+    "archive": "advisory-db-c5d0516f42507460e57f18636b3dccc07e4344cb.tar.gz",
+    "archive_sha256": "252e505878531b318708406ef01c82a907f0c70457ef9caf076d888ab4fc7f39",
+    "clean_and_head_stability_evidence": "Supported by the bound driver successful assertions. Individual git-status stdout was not retained in this export.",
+    "single_db_assertion": "Bound driver requires exactly one advisory-dbs/*/.git under explicit CARGO_HOME.",
+    "isolated_cargo_home": "/home/qq/chain-deps-cf8c-cargo",
+    "archive_transfer_receipt": {
+      "path": "observations/dependency_advisory_db_transfer_review.json",
+      "bytes": 5580,
+      "sha256": "616427d2b4bec2dc07afacd736865865938f2cf8e2d6040e2ad3cc9ac98c569b"
+    },
+    "retrieved_archive": {
+      "path": "observations/dependency_advisory_db_20261219.tar.gz",
+      "bytes": 648978,
+      "sha256": "252e505878531b318708406ef01c82a907f0c70457ef9caf076d888ab4fc7f39"
+    }
+  },
+  "dual_graph_checks": {
+    "graphs_executed": 2,
+    "graph_exit_codes": [
+      0,
+      0
+    ],
+    "both_graphs_all_four_categories_present": true,
+    "all_summary_error_counts_zero": true,
+    "graphs": [
+      {
+        "graph_index": 0,
+        "manifest": "trillionnium/Cargo.toml",
+        "command": [
+          "/home/qq/chain-audit-tools-cf8c/bin/cargo-deny",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--config",
+          "deny.toml",
+          "--all-features",
+          "--frozen",
+          "--format",
+          "json",
+          "check",
+          "advisories",
+          "licenses",
+          "bans",
+          "sources"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.36449616868048906,
+        "raw": {
+          "path": "observations/dependency_dual_deny_check_0.jsonl",
+          "bytes": 46414,
+          "sha256": "ee643508146da0f59c779254644d69fd428a05b4d6aaa776ade1c373edb1bf03"
+        },
+        "raw_matches_recorded_stderr_sha256": true,
+        "summary": {
+          "advisories": {
+            "errors": 0,
+            "helps": 0,
+            "notes": 0,
+            "warnings": 0
+          },
+          "bans": {
+            "errors": 0,
+            "helps": 0,
+            "notes": 0,
+            "warnings": 8
+          },
+          "licenses": {
+            "errors": 0,
+            "helps": 140,
+            "notes": 0,
+            "warnings": 5
+          },
+          "sources": {
+            "errors": 0,
+            "helps": 0,
+            "notes": 0,
+            "warnings": 0
+          }
+        },
+        "diagnostic_counts": {
+          "duplicate": 8,
+          "license-not-encountered": 5
+        },
+        "error_diagnostics": 0,
+        "warning_diagnostics": 13
+      },
+      {
+        "graph_index": 1,
+        "manifest": "tests/fuzz/Cargo.toml",
+        "command": [
+          "/home/qq/chain-audit-tools-cf8c/bin/cargo-deny",
+          "--manifest-path",
+          "tests/fuzz/Cargo.toml",
+          "--config",
+          "deny.toml",
+          "--all-features",
+          "--frozen",
+          "--format",
+          "json",
+          "check",
+          "advisories",
+          "licenses",
+          "bans",
+          "sources"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.3148723626509309,
+        "raw": {
+          "path": "observations/dependency_dual_deny_check_1.jsonl",
+          "bytes": 30789,
+          "sha256": "7c4d63ebde92d3bf02ef7259f98e44503726087f9642bdb760d2b8f797f9eed0"
+        },
+        "raw_matches_recorded_stderr_sha256": true,
+        "summary": {
+          "advisories": {
+            "errors": 0,
+            "helps": 0,
+            "notes": 0,
+            "warnings": 0
+          },
+          "bans": {
+            "errors": 0,
+            "helps": 0,
+            "notes": 0,
+            "warnings": 8
+          },
+          "licenses": {
+            "errors": 0,
+            "helps": 101,
+            "notes": 0,
+            "warnings": 4
+          },
+          "sources": {
+            "errors": 0,
+            "helps": 0,
+            "notes": 0,
+            "warnings": 0
+          }
+        },
+        "diagnostic_counts": {
+          "duplicate": 8,
+          "license-not-encountered": 4
+        },
+        "error_diagnostics": 0,
+        "warning_diagnostics": 12
+      }
+    ]
+  },
+  "normal_regressions": {
+    "initial_test_commands": 6,
+    "initial_actual_tests_passed": 5,
+    "initial_target_denominator": 6,
+    "initial_all_six_passed": false,
+    "initial_fifth_zero_test_not_counted_as_pass": {
+      "package": "trnm-protocol",
+      "selector": "pon_wire::tests::state_node_single_buffer_matches_original_wire",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "--lib",
+        "pon_wire::tests::state_node_single_buffer_matches_original_wire",
+        "--",
+        "--exact"
+      ],
+      "exit_code": 0,
+      "running": 0,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 116,
+      "exact": true,
+      "test_ok_line_present": false
+    },
+    "listing_is_discovery_not_test_execution": true,
+    "corrected_fifth_test": {
+      "package": "trnm-protocol",
+      "selector": "pon_wire::streamed_state_root_tests::state_node_single_buffer_matches_original_wire",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "--lib",
+        "pon_wire::streamed_state_root_tests::state_node_single_buffer_matches_original_wire",
+        "--",
+        "--exact"
+      ],
+      "exit_code": 0,
+      "running": 1,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 115,
+      "exact": true,
+      "test_ok_line_present": true
+    },
+    "final_unique_target_denominator": 6,
+    "final_actual_tests_passed": 6,
+    "final_failed": 0,
+    "final_ignored": 0,
+    "total_test_execution_commands_including_initial_miss": 7,
+    "listing_commands_excluded_from_test_denominator": 1,
+    "final_tests": [
+      {
+        "package": "trnm-types",
+        "selector": "tests::task_metadata_roundtrip_with_schema_core_fields",
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-types",
+          "--lib",
+          "tests::task_metadata_roundtrip_with_schema_core_fields",
+          "--",
+          "--exact"
+        ],
+        "exit_code": 0,
+        "running": 1,
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 213,
+        "exact": true,
+        "test_ok_line_present": true
+      },
+      {
+        "package": "trnm-types",
+        "selector": "tests::task_metadata_settlement_alias_deserializes_into_threaded_settlement",
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-types",
+          "--lib",
+          "tests::task_metadata_settlement_alias_deserializes_into_threaded_settlement",
+          "--",
+          "--exact"
+        ],
+        "exit_code": 0,
+        "running": 1,
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 213,
+        "exact": true,
+        "test_ok_line_present": true
+      },
+      {
+        "package": "trnm-types",
+        "selector": "tests::task_metadata_settlement_alias_yields_to_canonical_settlement_when_both_are_present",
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-types",
+          "--lib",
+          "tests::task_metadata_settlement_alias_yields_to_canonical_settlement_when_both_are_present",
+          "--",
+          "--exact"
+        ],
+        "exit_code": 0,
+        "running": 1,
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 213,
+        "exact": true,
+        "test_ok_line_present": true
+      },
+      {
+        "package": "trnm-protocol",
+        "selector": "tests::identifiers_and_decimal_values_are_canonical",
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-protocol",
+          "--lib",
+          "tests::identifiers_and_decimal_values_are_canonical",
+          "--",
+          "--exact"
+        ],
+        "exit_code": 0,
+        "running": 1,
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 115,
+        "exact": true,
+        "test_ok_line_present": true
+      },
+      {
+        "package": "trnm-protocol",
+        "selector": "pon_wire::streamed_state_root_tests::state_node_single_buffer_matches_original_wire",
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-protocol",
+          "--lib",
+          "pon_wire::streamed_state_root_tests::state_node_single_buffer_matches_original_wire",
+          "--",
+          "--exact"
+        ],
+        "exit_code": 0,
+        "running": 1,
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 115,
+        "exact": true,
+        "test_ok_line_present": true
+      },
+      {
+        "package": "trnm-protocol",
+        "selector": "pon_wire::tests::every_header_field_binds_its_wire_bytes_challenge_and_block_identity",
+        "command": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-protocol",
+          "--lib",
+          "pon_wire::tests::every_header_field_binds_its_wire_bytes_challenge_and_block_identity",
+          "--",
+          "--exact"
+        ],
+        "exit_code": 0,
+        "running": 1,
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 115,
+        "exact": true,
+        "test_ok_line_present": true
+      }
+    ]
+  },
+  "metadata_resolution": {
+    "commands": [
+      {
+        "command": [
+          "cargo",
+          "metadata",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "--format-version",
+          "1",
+          "--all-features",
+          "--locked"
+        ],
+        "exit": 0,
+        "stdout_bytes": 877233
+      },
+      {
+        "command": [
+          "cargo",
+          "metadata",
+          "--manifest-path",
+          "tests/fuzz/Cargo.toml",
+          "--format-version",
+          "1",
+          "--all-features",
+          "--locked"
+        ],
+        "exit": 0,
+        "stdout_bytes": 737388
+      }
+    ],
+    "graph_summaries": [
+      {
+        "graph": "workspace",
+        "packages": 191,
+        "target_versions": {
+          "serde": "1.0.230",
+          "serde_core": "1.0.230",
+          "serde_derive": "1.0.230",
+          "serde_json": "1.0.157"
+        }
+      },
+      {
+        "graph": "fuzz",
+        "packages": 155,
+        "target_versions": {
+          "serde": "1.0.230",
+          "serde_core": "1.0.230",
+          "serde_derive": "1.0.230",
+          "serde_json": "1.0.157"
+        }
+      }
+    ],
+    "full_metadata_stdout_not_in_this_export": true,
+    "versions_also_verified_from_candidate_lockfiles": true,
+    "diff_stat_hash_matches_deny_record": true
+  },
+  "claim_boundaries": {
+    "full_required_baseline": false,
+    "full_github_ci_pass": false,
+    "new_commit_ci_pass": false,
+    "acceptance_granted": false,
+    "production_activation": false,
+    "full_node_execution_validated": false,
+    "throughput_validated": false,
+    "cryptographic_security_qualification": false,
+    "fuzzing_campaign_executed": false
+  },
+  "historical_preparation_files_modified": false,
+  "remote_writes_or_new_gates_by_reviewer": false,
+  "later_metadata_raw_collection": {
+    "collection_date": "2026-12-19",
+    "status": "COMPLETE_BYTES_COLLECTED_LATER_AND_STRUCTURALLY_VERIFIED",
+    "initial_review_json_sha256": "3b605350c109a744e5506ab221a8914942b3bb4bc4863163b119825f3401c448",
+    "initial_review_markdown_sha256": "cf380ba3c7527931f59242538bec01354f522d0ad225cd62238d57785c7354c9",
+    "initial_export_missing_raw_description_preserved": true,
+    "earlier_scope_booleans_are_historical_not_cumulative": true,
+    "explanation": "The original metadata_resolution.full_metadata_stdout_not_in_this_export and no-remote-write statements describe the initial review/export. Later explicit authorization permitted only one derived archive of the two existing metadata JSON files and a manifest in the task observation directory. Full original bytes were then collected; metadata, build, tests and gates were not rerun.",
+    "original_metadata_job_id": "1a290ac640e-774e-a083",
+    "archive_only_job_id": "1a290c94408-774e-a39b",
+    "raw_files": {
+      "workspace": {
+        "path": "observations/dependency_metadata_raw_workspace.json",
+        "bytes": 877233,
+        "sha256": "ae961ae0cf4581c0d06d4ac82252edae7c50a15a05722606857f1edf813cf1d5"
+      },
+      "fuzz": {
+        "path": "observations/dependency_metadata_raw_fuzz.json",
+        "bytes": 737388,
+        "sha256": "e0c4e6b7e7fbd529b3b7688f6599c32e9230a066bf05efbd730fdc44d05a901e"
+      }
+    },
+    "archive": {
+      "path": "observations/dependency_metadata_raw_20261219.tar.gz",
+      "bytes": 133215,
+      "sha256": "e154e6141c53e4bf27d397098098bb002329facea7f3dc37df32d50c9d34a06a"
+    },
+    "manifest": {
+      "path": "observations/dependency_metadata_raw_manifest.json",
+      "bytes": 1021,
+      "sha256": "25400646b0047b95e168501421c286cb7cde098542bfa87ed07e2fa3a20ce80e"
+    },
+    "collection_review": {
+      "path": "observations/dependency_metadata_raw_collection_review.json",
+      "bytes": 5278,
+      "sha256": "cceaacc5fff8765671896b945ca91fe94b9ca142b8d2f0f40d01edf2053b8702"
+    },
+    "graph_verification": [
+      {
+        "graph": "workspace",
+        "format_version": 1,
+        "packages": 191,
+        "resolve_nodes": 191,
+        "dependency_references": 445,
+        "named_dependency_records": 445,
+        "workspace_members": 29,
+        "unique_package_and_resolve_ids": true,
+        "resolve_node_set_equals_package_ids": true,
+        "all_dependency_endpoints_present": true,
+        "workspace_members_present": true,
+        "all_package_name_version_source_tuples_match_candidate_lock": true,
+        "target_versions": {
+          "serde": [
+            "1.0.230"
+          ],
+          "serde_core": [
+            "1.0.230"
+          ],
+          "serde_derive": [
+            "1.0.230"
+          ],
+          "serde_json": [
+            "1.0.157"
+          ]
+        },
+        "matches_initial_command_stdout_bytes": true,
+        "matches_initial_graph_summary": true
+      },
+      {
+        "graph": "fuzz",
+        "format_version": 1,
+        "packages": 155,
+        "resolve_nodes": 155,
+        "dependency_references": 332,
+        "named_dependency_records": 332,
+        "workspace_members": 1,
+        "unique_package_and_resolve_ids": true,
+        "resolve_node_set_equals_package_ids": true,
+        "all_dependency_endpoints_present": true,
+        "workspace_members_present": true,
+        "all_package_name_version_source_tuples_match_candidate_lock": true,
+        "target_versions": {
+          "serde": [
+            "1.0.230"
+          ],
+          "serde_core": [
+            "1.0.230"
+          ],
+          "serde_derive": [
+            "1.0.230"
+          ],
+          "serde_json": [
+            "1.0.157"
+          ]
+        },
+        "matches_initial_command_stdout_bytes": true,
+        "matches_initial_graph_summary": true
+      }
+    ],
+    "new_ci_or_test_results_claimed": false,
+    "source_hashes_established_at_later_collection_not_claimed_original_job_time_hashes": true
+  }
+}

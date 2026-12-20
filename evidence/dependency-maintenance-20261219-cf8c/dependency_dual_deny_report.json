@@ -1,0 +1,217 @@
+{
+  "schema": "trnm-scoped-dependency-maintenance-observation-v1",
+  "source_base": "7f8a1446177e9f39050548528f77f09feba1aec1",
+  "overlay_patch_sha256": "1a0b840ef7440b456624beffaf260f598096fedbad670dd6cf8a725f5a71080e",
+  "source_files_before": {
+    "trillionnium/Cargo.lock": "e6dd72ad4a17616c5384641a3e880985f5b62fb99a12fc74012d50e1c505346c",
+    "tests/fuzz/Cargo.lock": "520f0f472b2dfde6f4f2797ec093985609ac42edc18e8d0c1ab4df68e96a5ec1",
+    "tests/fuzz/Cargo.toml": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5",
+    "deny.toml": "c4543ba5da36d0dea6480d39e107b77efe3f4c6dfc6d86723c1c794407472954",
+    "scripts/ci/run_supply_chain.py": "3ba25e784966e4d52efe22d400ddb73657a02550a8d7ac955c2968b652d839f6",
+    "scripts/ci/tool-versions.env": "b752f1fc81cdd1b4a2ca852e30f1597b27c08af13cef9259d066dbae825d1408"
+  },
+  "full_required_baseline": false,
+  "acceptance_granted": false,
+  "production_activation": false,
+  "cargo_deny_sha256": "d219410b98b7bd59dc6407b356e3dc80bf6aceab10dc49ff0c0cf4cd19f40dc9",
+  "advisory_database": {
+    "origin": "https://github.com/RustSec/advisory-db",
+    "commit": "c5d0516f42507460e57f18636b3dccc07e4344cb",
+    "tree": "2c64a2ae782e2c42d238bcc867704dcf2101ec20",
+    "commit_time": "2026-12-19T15:52:15+01:00",
+    "archive": "advisory-db-c5d0516f42507460e57f18636b3dccc07e4344cb.tar.gz",
+    "archive_sha256": "252e505878531b318708406ef01c82a907f0c70457ef9caf076d888ab4fc7f39"
+  },
+  "graph_exit_codes": [
+    0,
+    0
+  ],
+  "result": "PASS",
+  "source_files_after": {
+    "trillionnium/Cargo.lock": "e6dd72ad4a17616c5384641a3e880985f5b62fb99a12fc74012d50e1c505346c",
+    "tests/fuzz/Cargo.lock": "520f0f472b2dfde6f4f2797ec093985609ac42edc18e8d0c1ab4df68e96a5ec1",
+    "tests/fuzz/Cargo.toml": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5",
+    "deny.toml": "c4543ba5da36d0dea6480d39e107b77efe3f4c6dfc6d86723c1c794407472954",
+    "scripts/ci/run_supply_chain.py": "3ba25e784966e4d52efe22d400ddb73657a02550a8d7ac955c2968b652d839f6",
+    "scripts/ci/tool-versions.env": "b752f1fc81cdd1b4a2ca852e30f1597b27c08af13cef9259d066dbae825d1408"
+  },
+  "source_unchanged": true,
+  "commands": [
+    {
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.06415473110973835,
+      "stdout": "preflight.stdout",
+      "stderr": "preflight.stderr",
+      "stdout_sha256": "4a384acd6afecf48c2cba928841e91d4271296e987917a5c7f68c5e3531ff3ef",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.003447648137807846,
+      "stdout": "head.stdout",
+      "stderr": "head.stderr",
+      "stdout_sha256": "3ed57531e3ed3de1bd066f07503d78e49a409bbc5c7336f177c58827545339b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--stat"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.31400568410754204,
+      "stdout": "overlay-stat.stdout",
+      "stderr": "overlay-stat.stderr",
+      "stdout_sha256": "e26a5c0d708f68119538a384d4ca6714b623769fe2c72d57004337e955a2669d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.11439584754407406,
+      "stdout": "diff-check.stdout",
+      "stderr": "diff-check.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/qq/chain-audit-tools-cf8c/bin/cargo-deny",
+        "--version"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.01766555942595005,
+      "stdout": "tool-version.stdout",
+      "stderr": "tool-version.stderr",
+      "stdout_sha256": "1758f5ea93d8ad3585079f05c19358b7bb969cce1bf6c7bdab6659a8cd1ef6b8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "cargo",
+        "fetch",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 10.176719353534281,
+      "stdout": "fetch-crates-0.stdout",
+      "stderr": "fetch-crates-0.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f0d626df6e734cb4c4ea492be3cee6f85ea65c0071958827e34e519bd3a03dd7"
+    },
+    {
+      "command": [
+        "cargo",
+        "fetch",
+        "--locked",
+        "--manifest-path",
+        "tests/fuzz/Cargo.toml"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 2.516477675177157,
+      "stdout": "fetch-crates-1.stdout",
+      "stderr": "fetch-crates-1.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8999d3f2942a8c99c7d54c052a41c5f48634eca9f04e89344345bc51503b5af6"
+    },
+    {
+      "command": [
+        "/home/qq/chain-audit-tools-cf8c/bin/cargo-deny",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--config",
+        "deny.toml",
+        "--locked",
+        "fetch",
+        "db"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 4.6200808472931385,
+      "stdout": "fetch-db.stdout",
+      "stderr": "fetch-db.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/home/qq/chain-deps-cf8c-cargo/advisory-dbs/advisory-db-3157b0e258782691",
+        "archive",
+        "--format=tar.gz",
+        "--output=/home/qq/chain-deps-cf8c-20261219-observations/dual-deny/advisory-db-c5d0516f42507460e57f18636b3dccc07e4344cb.tar.gz",
+        "c5d0516f42507460e57f18636b3dccc07e4344cb"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.0635854909196496,
+      "stdout": "archive-db.stdout",
+      "stderr": "archive-db.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/home/qq/chain-audit-tools-cf8c/bin/cargo-deny",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--config",
+        "deny.toml",
+        "--all-features",
+        "--frozen",
+        "--format",
+        "json",
+        "check",
+        "advisories",
+        "licenses",
+        "bans",
+        "sources"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.36449616868048906,
+      "stdout": "check-0.stdout",
+      "stderr": "check-0.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ee643508146da0f59c779254644d69fd428a05b4d6aaa776ade1c373edb1bf03"
+    },
+    {
+      "command": [
+        "/home/qq/chain-audit-tools-cf8c/bin/cargo-deny",
+        "--manifest-path",
+        "tests/fuzz/Cargo.toml",
+        "--config",
+        "deny.toml",
+        "--all-features",
+        "--frozen",
+        "--format",
+        "json",
+        "check",
+        "advisories",
+        "licenses",
+        "bans",
+        "sources"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.3148723626509309,
+      "stdout": "check-1.stdout",
+      "stderr": "check-1.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7c4d63ebde92d3bf02ef7259f98e44503726087f9642bdb760d2b8f797f9eed0"
+    }
+  ]
+}

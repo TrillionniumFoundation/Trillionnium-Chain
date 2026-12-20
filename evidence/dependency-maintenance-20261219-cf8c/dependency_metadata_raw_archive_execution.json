@@ -1,0 +1,140 @@
+{
+  "request": {
+    "host": "ai395",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-u",
+      "-c",
+      "import pathlib,io,tarfile,gzip,json,hashlib,stat\nroot=pathlib.Path(\"/home/qq/chain-deps-cf8c-20261219-observations\")\nspecs=[(\"workspace-metadata.json\",877233),(\"fuzz-metadata.json\",737388)]\ndef version(s):return f\"{s.st_dev}:{s.st_ino}:{s.st_size}:{s.st_mtime_ns}:{s.st_ctime_ns}\"\nrecords=[]; payloads=[]\nfor name,size in specs:\n p=root/name;s=p.lstat()\n assert stat.S_ISREG(s.st_mode) and not p.is_symlink()\n assert s.st_size==size\n b=p.read_bytes();after=p.lstat()\n assert len(b)==size and version(s)==version(after)\n records.append({\"name\":name,\"source_path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"source_version\":version(s)})\n payloads.append((name,b))\nmanifest={\"schema\":\"trnm-cargo-metadata-existing-raw-export-v1\",\"collection_date\":\"2026-12-19\",\"original_job_id\":\"1a290ac640e-774e-a083\",\"source_base\":\"7f8a1446177e9f39050548528f77f09feba1aec1\",\"purpose\":\"Later collection of two existing complete cargo metadata outputs; no metadata, build, test, or gate rerun.\",\"files\":records}\npayloads.append((\"manifest.json\",(json.dumps(manifest,ensure_ascii=False,indent=2)+\"\\n\").encode()))\nbuf=io.BytesIO()\nwith gzip.GzipFile(filename=\"\",mode=\"wb\",fileobj=buf,mtime=0) as gz:\n with tarfile.open(fileobj=gz,mode=\"w\",format=tarfile.USTAR_FORMAT) as tf:\n  for name,b in payloads:\n   ti=tarfile.TarInfo(name);ti.size=len(b);ti.mode=0o644;ti.mtime=0;ti.uid=ti.gid=0;ti.uname=ti.gname=\"\"\n   tf.addfile(ti,io.BytesIO(b))\nfor rec in records:\n assert version((root/rec[\"name\"]).lstat())==rec[\"source_version\"]\nout=root/\"dependency-metadata-raw-20261219-cf8c.tar.gz\"\nb=buf.getvalue()\nwith out.open(\"xb\") as f:f.write(b)\nprint(json.dumps({\"archive\":{\"path\":str(out),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"version\":version(out.lstat())},\"manifest\":manifest,\"existing_source_versions_unchanged\":True,\"original_metadata_rerun\":False},ensure_ascii=False),flush=True)\n"
+    ],
+    "idempotency_key": "chain-audit-20261219-cf8c-metadata-existing-raw-archive",
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 10
+  },
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-u",
+        "-c",
+        "import pathlib,io,tarfile,gzip,json,hashlib,stat\nroot=pathlib.Path(\"/home/qq/chain-deps-cf8c-20261219-observations\")\nspecs=[(\"workspace-metadata.json\",877233),(\"fuzz-metadata.json\",737388)]\ndef version(s):return f\"{s.st_dev}:{s.st_ino}:{s.st_size}:{s.st_mtime_ns}:{s.st_ctime_ns}\"\nrecords=[]; payloads=[]\nfor name,size in specs:\n p=root/name;s=p.lstat()\n assert stat.S_ISREG(s.st_mode) and not p.is_symlink()\n assert s.st_size==size\n b=p.read_bytes();after=p.lstat()\n assert len(b)==size and version(s)==version(after)\n records.append({\"name\":name,\"source_path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"source_version\":version(s)})\n payloads.append((name,b))\nmanifest={\"schema\":\"trnm-cargo-metadata-existing-raw-export-v1\",\"collection_date\":\"2026-12-19\",\"original_job_id\":\"1a290ac640e-774e-a083\",\"source_base\":\"7f8a1446177e9f39050548528f77f09feba1aec1\",\"purpose\":\"Later collection of two existing complete cargo metadata outputs; no metadata, build, test, or gate rerun.\",\"files\":records}\npayloads.append((\"manifest.json\",(json.dumps(manifest,ensure_ascii=False,indent=2)+\"\\n\").encode()))\nbuf=io.BytesIO()\nwith gzip.GzipFile(filename=\"\",mode=\"wb\",fileobj=buf,mtime=0) as gz:\n with tarfile.open(fileobj=gz,mode=\"w\",format=tarfile.USTAR_FORMAT) as tf:\n  for name,b in payloads:\n   ti=tarfile.TarInfo(name);ti.size=len(b);ti.mode=0o644;ti.mtime=0;ti.uid=ti.gid=0;ti.uname=ti.gname=\"\"\n   tf.addfile(ti,io.BytesIO(b))\nfor rec in records:\n assert version((root/rec[\"name\"]).lstat())==rec[\"source_version\"]\nout=root/\"dependency-metadata-raw-20261219-cf8c.tar.gz\"\nb=buf.getvalue()\nwith out.open(\"xb\") as f:f.write(b)\nprint(json.dumps({\"archive\":{\"path\":str(out),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"version\":version(out.lstat())},\"manifest\":manifest,\"existing_source_versions_unchanged\":True,\"original_metadata_rerun\":False},ensure_ascii=False),flush=True)\n"
+      ],
+      "created_unix_ms": 1797725438984,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "ai395",
+      "id": "1a290c94408-774e-a39b",
+      "idempotency_key": "chain-audit-20261219-cf8c-metadata-existing-raw-archive",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a290c94408-774e-a39b",
+      "request_digest": "95f3d856a8b344bc6a76fe5086839a1ad4d778e49644975b634fa39a9ddebf27",
+      "request_fingerprint": 10805217797701060000,
+      "ssh_target": "ai395-lan",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a290c94408-774e-a39b"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a290c94408-774e-a39b"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1797725440066,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a290c94408-774e-a39b",
+    "launch_nonce": "9ada730f28859ed7e66346fc0a97dbcc",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1302,
+        "stored": 1302
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "readback": {
+    "audit_recorded": true,
+    "job_id": "1a290c94408-774e-a39b",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b2261726368697665223a207b2270617468223a20222f686f6d652f71712f636861696e2d646570732d636638632d32303236313231392d6f62736572766174696f6e732f646570656e64656e63792d6d657461646174612d7261772d32303236313231392d636638632e7461722e677a222c20226279746573223a203133333231352c2022736861323536223a202265313534653631343163353365346266323764333937303938303938626230303233323966616365613766336463333764663332643530633964333461303661222c202276657273696f6e223a202236363330363a34363433373230393a3133333231353a313739373732353434303032373334313830333a31373937373235343430303237333431383033227d2c20226d616e6966657374223a207b22736368656d61223a202274726e6d2d636172676f2d6d657461646174612d6578697374696e672d7261772d6578706f72742d7631222c2022636f6c6c656374696f6e5f64617465223a2022323032362d31322d3139222c20226f726967696e616c5f6a6f625f6964223a202231613239306163363430652d373734652d61303833222c2022736f757263655f62617365223a202237663861313434363137376539663339303530353438353238663737663039666562613161656331222c2022707572706f7365223a20224c6174657220636f6c6c656374696f6e206f662074776f206578697374696e6720636f6d706c65746520636172676f206d65746164617461206f7574707574733b206e6f206d657461646174612c206275696c642c20746573742c206f72206761746520726572756e2e222c202266696c6573223a205b7b226e616d65223a2022776f726b73706163652d6d657461646174612e6a736f6e222c2022736f757263655f70617468223a20222f686f6d652f71712f636861696e2d646570732d636638632d32303236313231392d6f62736572766174696f6e732f776f726b73706163652d6d657461646174612e6a736f6e222c20226279746573223a203837373233332c2022736861323536223a202261653936316165306366343538316330643036643461633832323532656461653763353061313561303537323236303638353766316564663831336366316435222c2022736f757263655f76657273696f6e223a202236363330363a34363433373035333a3837373233333a313739373732333535393133353231363132333a31373937373233353539313335323136313233227d2c207b226e616d65223a202266757a7a2d6d657461646174612e6a736f6e222c2022736f757263655f70617468223a20222f686f6d652f71712f636861696e2d646570732d636638632d32303236313231392d6f62736572766174696f6e732f66757a7a2d6d657461646174612e6a736f6e222c20226279746573223a203733373338382c2022736861323536223a202265306334653662376537666264353239623362373638386636353939633332653932333061303636626630356566626437333066646334346430356139303165222c2022736f757263655f76657273696f6e223a202236363330363a34363433373035383a3733373338383a313739373732333536313837353031363230353a31373937373233353631383735303136323035227d5d7d2c20226578697374696e675f736f757263655f76657273696f6e735f756e6368616e676564223a20747275652c20226f726967696e616c5f6d657461646174615f726572756e223a2066616c73657d0a",
+      "eof": true,
+      "next_offset": 1302,
+      "offset": 0,
+      "size": 1302,
+      "text": "{\"archive\": {\"path\": \"/home/qq/chain-deps-cf8c-20261219-observations/dependency-metadata-raw-20261219-cf8c.tar.gz\", \"bytes\": 133215, \"sha256\": \"e154e6141c53e4bf27d397098098bb002329facea7f3dc37df32d50c9d34a06a\", \"version\": \"66306:46437209:133215:1797725440027341803:1797725440027341803\"}, \"manifest\": {\"schema\": \"trnm-cargo-metadata-existing-raw-export-v1\", \"collection_date\": \"2026-12-19\", \"original_job_id\": \"1a290ac640e-774e-a083\", \"source_base\": \"7f8a1446177e9f39050548528f77f09feba1aec1\", \"purpose\": \"Later collection of two existing complete cargo metadata outputs; no metadata, build, test, or gate rerun.\", \"files\": [{\"name\": \"workspace-metadata.json\", \"source_path\": \"/home/qq/chain-deps-cf8c-20261219-observations/workspace-metadata.json\", \"bytes\": 877233, \"sha256\": \"ae961ae0cf4581c0d06d4ac82252edae7c50a15a05722606857f1edf813cf1d5\", \"source_version\": \"66306:46437053:877233:1797723559135216123:1797723559135216123\"}, {\"name\": \"fuzz-metadata.json\", \"source_path\": \"/home/qq/chain-deps-cf8c-20261219-observations/fuzz-metadata.json\", \"bytes\": 737388, \"sha256\": \"e0c4e6b7e7fbd529b3b7688f6599c32e9230a066bf05efbd730fdc44d05a901e\", \"source_version\": \"66306:46437058:737388:1797723561875016205:1797723561875016205\"}]}, \"existing_source_versions_unchanged\": true, \"original_metadata_rerun\": false}\n"
+    }
+  },
+  "archive_output": {
+    "archive": {
+      "path": "/home/qq/chain-deps-cf8c-20261219-observations/dependency-metadata-raw-20261219-cf8c.tar.gz",
+      "bytes": 133215,
+      "sha256": "e154e6141c53e4bf27d397098098bb002329facea7f3dc37df32d50c9d34a06a",
+      "version": "66306:46437209:133215:1797725440027341803:1797725440027341803"
+    },
+    "manifest": {
+      "schema": "trnm-cargo-metadata-existing-raw-export-v1",
+      "collection_date": "2026-12-19",
+      "original_job_id": "1a290ac640e-774e-a083",
+      "source_base": "7f8a1446177e9f39050548528f77f09feba1aec1",
+      "purpose": "Later collection of two existing complete cargo metadata outputs; no metadata, build, test, or gate rerun.",
+      "files": [
+        {
+          "name": "workspace-metadata.json",
+          "source_path": "/home/qq/chain-deps-cf8c-20261219-observations/workspace-metadata.json",
+          "bytes": 877233,
+          "sha256": "ae961ae0cf4581c0d06d4ac82252edae7c50a15a05722606857f1edf813cf1d5",
+          "source_version": "66306:46437053:877233:1797723559135216123:1797723559135216123"
+        },
+        {
+          "name": "fuzz-metadata.json",
+          "source_path": "/home/qq/chain-deps-cf8c-20261219-observations/fuzz-metadata.json",
+          "bytes": 737388,
+          "sha256": "e0c4e6b7e7fbd529b3b7688f6599c32e9230a066bf05efbd730fdc44d05a901e",
+          "source_version": "66306:46437058:737388:1797723561875016205:1797723561875016205"
+        }
+      ]
+    },
+    "existing_source_versions_unchanged": true,
+    "original_metadata_rerun": false
+  }
+}
