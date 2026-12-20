@@ -160,11 +160,17 @@ class NodeIngressWorkflowGuards(unittest.TestCase):
         for stage in STAGES:
             body = jobs(self.text)[PREFIX + stage]
             for context in ("runner.temp", "steps.setup.outputs.path", "job.status", "env.PATH"):
-                changed = body.replace("    env:\n",
-                    "    env:\n      TRNM_CI_RECEIPT_DIR: " + expression(context) + "\n", 1)
+                original = "      TRNM_NODE_AUTH_STAGE: " + stage + "\n"
+                self.assertEqual(body.count(original), 1)
+                # Replace one existing value so unrelated workflow growth cannot
+                # turn this semantic control into an oversized-file rejection.
+                changed = body.replace(original,
+                    "      TRNM_NODE_AUTH_STAGE: " + expression(context) + "\n", 1)
+                candidate = self.text.replace(body, changed, 1)
+                self.assertLessEqual(len(candidate.encode()), 490_000)
                 with self.subTest(stage=stage, context=context), self.assertRaisesRegex(
                         ValueError, "job-level environment context"):
-                    validate_workflow(self.text.replace(body, changed, 1))
+                    validate_workflow(candidate)
 
     def test_missing_default_producer_is_refused(self):
         body = jobs(self.text)[PREFIX + "default"]

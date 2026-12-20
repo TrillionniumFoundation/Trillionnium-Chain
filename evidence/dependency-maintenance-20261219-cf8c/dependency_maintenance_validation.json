@@ -1,0 +1,221 @@
+{
+  "schema": "trnm-dependency-maintenance-patch-validation-v1",
+  "base_dependency_bytes_commit": "7f8a1446177e9f39050548528f77f09feba1aec1",
+  "donor_commit": "5fb0680e128c61761977d79b8567f8d20bffa0a4",
+  "intended_post_fixture_parent_commit": null,
+  "provenance_note": "Prepared against exact H dependency preimages. It can follow the independent fixture/register stage only if these three preimages remain exact. No claim is made that the dependency changes belong to the previous stage.",
+  "files": [
+    {
+      "path": "trillionnium/Cargo.lock",
+      "before": {
+        "bytes": 42586,
+        "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87",
+        "git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a"
+      },
+      "after": {
+        "bytes": 42586,
+        "sha256": "e6dd72ad4a17616c5384641a3e880985f5b62fb99a12fc74012d50e1c505346c",
+        "git_blob": "0d9f4020c1d511cb865e1b35e696720f4ef88bbb"
+      },
+      "changes": [
+        {
+          "package": "serde",
+          "old_version": "1.0.229",
+          "new_version": "1.0.230",
+          "old_checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+          "new_checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+          "dependency_edges_unchanged": true,
+          "official_index_blob": "774dee08f271ffeec8a59dce0566a53d9b85fc2a"
+        },
+        {
+          "package": "serde_core",
+          "old_version": "1.0.229",
+          "new_version": "1.0.230",
+          "old_checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+          "new_checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+          "dependency_edges_unchanged": true,
+          "official_index_blob": "38f17aeb8c87cf0896e2dd015d9ebd401982c425"
+        },
+        {
+          "package": "serde_derive",
+          "old_version": "1.0.229",
+          "new_version": "1.0.230",
+          "old_checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+          "new_checksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+          "dependency_edges_unchanged": true,
+          "official_index_blob": "66ab51a98cbdc9955500dca56f51fc41adeb125a"
+        },
+        {
+          "package": "serde_json",
+          "old_version": "1.0.149",
+          "new_version": "1.0.157",
+          "old_checksum": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+          "new_checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+          "dependency_edges_unchanged": true,
+          "official_index_blob": "eb18e890dd6a80c3ceba2557f9051641a1e45b30"
+        }
+      ]
+    },
+    {
+      "path": "tests/fuzz/Cargo.lock",
+      "before": {
+        "bytes": 35547,
+        "sha256": "a04de14631d729ac7de8028d50ba29bb69925b49a493d53724661e4ee62c1b13",
+        "git_blob": "a15bedeeb16c468aae3d4b0e8225395e787b2df1"
+      },
+      "after": {
+        "bytes": 35547,
+        "sha256": "520f0f472b2dfde6f4f2797ec093985609ac42edc18e8d0c1ab4df68e96a5ec1",
+        "git_blob": "4e1910ef3fce78d773c898f379837090c0058865"
+      },
+      "changes": [
+        {
+          "package": "serde",
+          "old_version": "1.0.229",
+          "new_version": "1.0.230",
+          "old_checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+          "new_checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+          "dependency_edges_unchanged": true,
+          "official_index_blob": "774dee08f271ffeec8a59dce0566a53d9b85fc2a"
+        },
+        {
+          "package": "serde_core",
+          "old_version": "1.0.229",
+          "new_version": "1.0.230",
+          "old_checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+          "new_checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+          "dependency_edges_unchanged": true,
+          "official_index_blob": "38f17aeb8c87cf0896e2dd015d9ebd401982c425"
+        },
+        {
+          "package": "serde_derive",
+          "old_version": "1.0.229",
+          "new_version": "1.0.230",
+          "old_checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+          "new_checksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+          "dependency_edges_unchanged": true,
+          "official_index_blob": "66ab51a98cbdc9955500dca56f51fc41adeb125a"
+        },
+        {
+          "package": "serde_json",
+          "old_version": "1.0.149",
+          "new_version": "1.0.157",
+          "old_checksum": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+          "new_checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+          "dependency_edges_unchanged": true,
+          "official_index_blob": "eb18e890dd6a80c3ceba2557f9051641a1e45b30"
+        }
+      ]
+    },
+    {
+      "path": "tests/fuzz/Cargo.toml",
+      "before": {
+        "bytes": 1122,
+        "sha256": "4c9521a3eacb98598cfc0b7c8f2b52cced5fa9b3eba3d0c41d9cb0594fe15321",
+        "git_blob": "a55d73741e6971601f1f3df6dec9b19a924d9a8e"
+      },
+      "after": {
+        "bytes": 1122,
+        "sha256": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5",
+        "git_blob": "bdc7f83e1f7ba64552522a49fc4c05303a7e9e30"
+      },
+      "changes": [
+        {
+          "field": "dependencies.serde_json",
+          "old": "=1.0.149",
+          "new": "=1.0.157"
+        }
+      ]
+    }
+  ],
+  "graph_checks": [
+    {
+      "path": "trillionnium/Cargo.lock",
+      "package_entries": 191,
+      "target_blocks": 4,
+      "non_target_package_blocks_byte_identical": 187,
+      "all_dependency_edges_unchanged": true,
+      "lock_header_unchanged": true
+    },
+    {
+      "path": "tests/fuzz/Cargo.lock",
+      "package_entries": 155,
+      "target_blocks": 4,
+      "non_target_package_blocks_byte_identical": 151,
+      "all_dependency_edges_unchanged": true,
+      "lock_header_unchanged": true
+    }
+  ],
+  "only_lock_fields_changed": [
+    "version",
+    "checksum"
+  ],
+  "dependency_edges_changed": false,
+  "fuzz_manifest_only_exact_requirement_changed": true,
+  "official_registry_checksums_match": true,
+  "official_target_versions_not_yanked_at_metadata_read": true,
+  "official_metadata": "observations/dependency_official_metadata.json",
+  "donor_target_blocks_semantically_equal": true,
+  "deny_policy_not_modified": true,
+  "deny_policy_sha256": "c4543ba5da36d0dea6480d39e107b77efe3f4c6dfc6d86723c1c794407472954",
+  "git_apply_check_exit_code": 0,
+  "git_apply_disposable_fixture_exit_code": 0,
+  "disposable_applied_bytes_equal_prepared": true,
+  "numstat": [
+    "8\t8\ttrillionnium/Cargo.lock",
+    "8\t8\ttests/fuzz/Cargo.lock",
+    "1\t1\ttests/fuzz/Cargo.toml"
+  ],
+  "patch": {
+    "path": "/workspace/scratch/cf8c5614bbef/patches/dependency_maintenance.patch",
+    "bytes": 3443,
+    "sha256": "1a0b840ef7440b456624beffaf260f598096fedbad670dd6cf8a725f5a71080e",
+    "git_blob": "24b34dbca5053d9d1f33cd3471468dbc280bb83e"
+  },
+  "pin_plan": "/workspace/scratch/cf8c5614bbef/patches/dependency_maintenance_pin_plan.json",
+  "parent_scratch_metadata_unchanged_during_preparation": true,
+  "source_register_validation_not_rerun": true,
+  "cargo_resolution_or_build_rerun": false,
+  "cargo_deny_rerun": false,
+  "artifact_programs_executed": false,
+  "remote_write": false,
+  "commit_or_push": false,
+  "patch_has_no_identical_source_line_delete_add": true,
+  "metadata_pin_plan_complete": false,
+  "metadata_followup_owner": "root / chain_runtime_audit",
+  "primary_patch_is_three_dependency_files_only": true,
+  "normal_maintenance_command_manifest": "patches/dependency_maintenance_gate_commands.json",
+  "six_normal_test_selectors_source_checked": false,
+  "normal_tests_executed": false,
+  "initial_selector_preparation_had_one_module_error": true,
+  "current_corrected_selectors_function_and_full_module_sources_checked": true,
+  "normal_test_selector_correction": {
+    "wrong_selector": "pon_wire::tests::state_node_single_buffer_matches_original_wire",
+    "old_args": [
+      "test",
+      "--locked",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-protocol",
+      "--lib",
+      "pon_wire::tests::state_node_single_buffer_matches_original_wire",
+      "--",
+      "--exact"
+    ],
+    "historical_command_file": "/workspace/scratch/cf8c5614bbef/patches/dependency_maintenance_gate_commands.pre_selector_correction.json",
+    "historical_command_file_sha256": "47464776974a73304294afbea4207b752f133d6c27ae8ceb1438300649ce746e",
+    "reported_by": "root task message",
+    "reported_actual_result": {
+      "tests_executed": 0,
+      "tests_filtered_out": 116,
+      "classification": "NOT_A_PASS_FOR_REQUESTED_REGRESSION"
+    },
+    "corrected_source_selector": "pon_wire::streamed_state_root_tests::state_node_single_buffer_matches_original_wire",
+    "source_context": "pon_wire.rs: old tests module closes at 618; streamed_state_root_tests opens at 621; target definition 780.",
+    "root_will_verify_actual_compiled_binary_list": true,
+    "actual_binary_list_confirmation_received": false,
+    "other_five_regressions": "Root reports one executed test PASS each; this child has not read the raw runtime receipts."
+  },
+  "normal_test_commands_runtime_confirmed": false
+}

@@ -1,0 +1,302 @@
+{
+  "P": "e2ec5b4cd8289d0ca9902d989f3669df7891dd92",
+  "C": "3337c0b0397d95ece26d0344be2c5951c3d99675",
+  "C_parent_reported_by_root": "e2ec5b4cd8289d0ca9902d989f3669df7891dd92",
+  "D": null,
+  "review_base": "3337c0b0397d95ece26d0344be2c5951c3d99675",
+  "fixed_source_snapshot": "29a347e2a68f36167bf45138f027878c589945e394d2d928d050398f8f481eac",
+  "source_file_count": 46,
+  "changed_source_digest_paths": [
+    "trillionnium/Cargo.lock"
+  ],
+  "other_source_digest_count_unchanged": 45,
+  "preserved_false_values": 119,
+  "preserved_null_values": 89,
+  "C_corpus_preimage_git_blob": "e7c32f7cb1c7bc4a0258725b96c9c8a36f5ef2d7",
+  "C_corpus_preimage_sha256": "a69b235fd4aca143a61be1c8e508ce589a86516b3a8b33947778b09ae9541ff9",
+  "C_dependency_pins": [
+    {
+      "path": "trillionnium/Cargo.lock",
+      "old_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+      "new_blob": "0d9f4020c1d511cb865e1b35e696720f4ef88bbb",
+      "new_sha256": "e6dd72ad4a17616c5384641a3e880985f5b62fb99a12fc74012d50e1c505346c",
+      "json_pointer": "/pinned_blobs/trillionnium~1Cargo.lock"
+    },
+    {
+      "path": "tests/fuzz/Cargo.lock",
+      "old_blob": "a15bedeeb16c468aae3d4b0e8225395e787b2df1",
+      "new_blob": "4e1910ef3fce78d773c898f379837090c0058865",
+      "new_sha256": "520f0f472b2dfde6f4f2797ec093985609ac42edc18e8d0c1ab4df68e96a5ec1",
+      "json_pointer": "/pinned_blobs/tests~1fuzz~1Cargo.lock"
+    },
+    {
+      "path": "tests/fuzz/Cargo.toml",
+      "old_blob": "a55d73741e6971601f1f3df6dec9b19a924d9a8e",
+      "new_blob": "bdc7f83e1f7ba64552522a49fc4c05303a7e9e30",
+      "new_sha256": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5",
+      "json_pointer": "/pinned_blobs/tests~1fuzz~1Cargo.toml"
+    }
+  ],
+  "fixture": "/workspace/scratch/cf8c5614bbef/dependency_register_fixture",
+  "fixture_files": 50,
+  "final_commit_not_assigned": true,
+  "before": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "scripts/ci/test_pq_root_dependency_register.py",
+      "-v"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 18.183905430999857,
+    "stdout_bytes": 0,
+    "stderr_bytes": 16803,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "cd53a2462633f15982c577aa8a16ba456003d1a0994e0303586514676fb95c4b"
+  },
+  "before_summary": [
+    "ERROR: test_all_declared_actual_bytes_match_without_security_or_commit_attestation (__main__.ReviewedSourceTests.test_all_declared_actual_bytes_match_without_security_or_commit_attestation)",
+    "FAIL: test_cli_exit_zero_is_hold_and_bad_input_has_structured_refusal (__main__.ReviewedSourceTests.test_cli_exit_zero_is_hold_and_bad_input_has_structured_refusal)",
+    "FAIL: test_cost_observation_source_is_required_and_cannot_repin_its_own_review (__main__.ReviewedSourceTests.test_cost_observation_source_is_required_and_cannot_repin_its_own_review)",
+    "FAIL: test_missing_source_and_nonregular_source_refuse_without_hash_only_fallback (__main__.ReviewedSourceTests.test_missing_source_and_nonregular_source_refuse_without_hash_only_fallback)",
+    "FAIL: test_oversize_source_is_refused_before_unbounded_read (__main__.ReviewedSourceTests.test_oversize_source_is_refused_before_unbounded_read)",
+    "FAIL: test_reverted_curve_dependency_cannot_repin_its_own_review (__main__.ReviewedSourceTests.test_reverted_curve_dependency_cannot_repin_its_own_review)",
+    "FAIL: test_symlinked_source_refuses_even_when_bytes_match (__main__.ReviewedSourceTests.test_symlinked_source_refuses_even_when_bytes_match)",
+    "Ran 57 tests in 14.208s",
+    "FAILED (failures=6, errors=1)"
+  ],
+  "before_cli": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "scripts/ci/pq_root_dependency_register.py",
+      "--root",
+      "."
+    ],
+    "exit_code": 2,
+    "elapsed_seconds": 3.5459932720000324,
+    "stdout_bytes": 0,
+    "stderr_bytes": 136,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "692fda2c0a5be015eb8138fdec2c67fcab47265f3129f77b61966a239f012a99"
+  },
+  "before_cli_refusal": {
+    "reason": "source hash mismatch: trillionnium/Cargo.lock",
+    "schema": "trnm-pq-root-dependency-register-result-v3",
+    "status": "REFUSE"
+  },
+  "after": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "scripts/ci/test_pq_root_dependency_register.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 17.229206721000082,
+    "stdout_bytes": 0,
+    "stderr_bytes": 9823,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "cd8e4ed1f0601adf762b8322d5837d81ac7010c7e0f78a637e1153d79d558882"
+  },
+  "after_summary": [
+    "Ran 58 tests in 12.360s",
+    "OK"
+  ],
+  "cli": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "scripts/ci/pq_root_dependency_register.py",
+      "--root",
+      "."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 2.009081557999707,
+    "stdout_bytes": 8661,
+    "stderr_bytes": 0,
+    "stdout_sha256": "27d05c1be2de813b1f80896581e50b4334e42cc0a70e957efa903c4bd06c35af",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cli_status": "HOLD",
+  "source_revision_bound": false,
+  "all_57_existing_test_names_preserved": true,
+  "new_test_count": 58,
+  "skipped_tests": 0,
+  "all_existing_literal_constants_preserved": true,
+  "all_9_historical_snapshot_assertions_passed": true,
+  "register_schema_and_activation_flags_unchanged": true,
+  "native_or_mathematical_execution_performed": false,
+  "full_required_ci_pass_claimed": false,
+  "patch": {
+    "path": "/workspace/scratch/cf8c5614bbef/patches/dependency_register_D.patch",
+    "bytes": 19013,
+    "sha256": "aa081a4591fda8c5f63c9bbcaad6bddfe312de1ba0848919611b45c31f25da4e",
+    "relative_to": "3337c0b0397d95ece26d0344be2c5951c3d99675",
+    "git_apply_check_exit_code": 0,
+    "actual_apply_exit_code": 0,
+    "applied_bytes_match_candidate": true
+  },
+  "changed_files_relative_to_C": [
+    "config/pon/pq-root-dependency-register-v3.json",
+    "scripts/ci/pq_root_dependency_register.py",
+    "scripts/ci/test_pq_root_dependency_register.py",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "config/pon/pq-cross-branch-corpus-v1.json"
+  ],
+  "candidate_current_pins": [
+    {
+      "path": "config/pon/pq-root-dependency-register-v3.json",
+      "C_blob": "ac14794ea7d71645ef9956ad0485983e67fc8849",
+      "D_candidate_blob": "c551e1c2c2d9c17b9e526dbd103eae13a6c29897",
+      "D_candidate_sha256": "b3f7a75eb270263a46d953aacc245621e28bcc88a65665a7c98d19d477344a25",
+      "bytes": 54959
+    },
+    {
+      "path": "scripts/ci/pq_root_dependency_register.py",
+      "C_blob": "f00c4eda9b9657422cc454670ded8026f3cfa3a8",
+      "D_candidate_blob": "a96aab4176b70a0507abeb393cd28b80f208789a",
+      "D_candidate_sha256": "64e5456488a1dcd6e2d32a082211dcdc604b0609d13839cb493386f457c0d0db",
+      "bytes": 25957
+    },
+    {
+      "path": "scripts/ci/test_pq_root_dependency_register.py",
+      "C_blob": "be65a51b679824b955a2de71a7b9e1774596e518",
+      "D_candidate_blob": "300ed2114a287167e7a41a47c9fd40269f610a7c",
+      "D_candidate_sha256": "c1afe19cdf16704835b0c12b44f84c9029374446951dfe9c7d9f51b25b4e2963",
+      "bytes": 54723
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "C_blob": "ad96fa81a7b7f9ff8493c39f8db9111788392654",
+      "D_candidate_blob": "36dc7a1083f7a4410a09440a47a0a6d3895924ce",
+      "D_candidate_sha256": "81fb476a511356bb862b1b3a3b62ba1ffcb151b252b8d3769b33b2631d758585",
+      "bytes": 1848409
+    }
+  ],
+  "C_dependency_pins_preserved": true,
+  "other_C_corpus_pins_unchanged": 3752,
+  "total_corpus_pins": 3756,
+  "required_paths_count": 3660,
+  "all_non_pin_corpus_sections_unchanged": true,
+  "D_candidate_corpus_git_blob": "985a425b1fa8d7489dadd4ad18264f112b8fd4fb",
+  "D_candidate_corpus_sha256": "9cc97b70758ef8c4b7b7dfc4f4225a873870d78fd5f6e9a22c95f550ac323f41",
+  "P_plan_preimage_git_blob": "ad96fa81a7b7f9ff8493c39f8db9111788392654",
+  "P_plan_prefix_preserved": true,
+  "dependency_observation_readback": {
+    "scope": "Readback of existing 7f8a144 plus reviewed dependency-overlay executions; not new execution at C or D",
+    "source_base": "7f8a1446177e9f39050548528f77f09feba1aec1",
+    "overlay_patch_sha256": "1a0b840ef7440b456624beffaf260f598096fedbad670dd6cf8a725f5a71080e",
+    "cargo_deny_version": "0.20.2",
+    "cargo_deny_version_stdout_sha256": "1758f5ea93d8ad3585079f05c19358b7bb969cce1bf6c7bdab6659a8cd1ef6b8",
+    "cargo_deny_binary_sha256": "d219410b98b7bd59dc6407b356e3dc80bf6aceab10dc49ff0c0cf4cd19f40dc9",
+    "advisory_database": {
+      "origin": "https://github.com/RustSec/advisory-db",
+      "commit": "c5d0516f42507460e57f18636b3dccc07e4344cb",
+      "tree": "2c64a2ae782e2c42d238bcc867704dcf2101ec20",
+      "commit_time": "2026-12-19T15:52:15+01:00",
+      "archive": "advisory-db-c5d0516f42507460e57f18636b3dccc07e4344cb.tar.gz",
+      "archive_sha256": "252e505878531b318708406ef01c82a907f0c70457ef9caf076d888ab4fc7f39"
+    },
+    "deny_graph_exit_codes": [
+      0,
+      0
+    ],
+    "metadata_graphs": [
+      {
+        "graph": "workspace",
+        "packages": 191,
+        "target_versions": {
+          "serde": "1.0.230",
+          "serde_core": "1.0.230",
+          "serde_derive": "1.0.230",
+          "serde_json": "1.0.157"
+        }
+      },
+      {
+        "graph": "fuzz",
+        "packages": 155,
+        "target_versions": {
+          "serde": "1.0.230",
+          "serde_core": "1.0.230",
+          "serde_derive": "1.0.230",
+          "serde_json": "1.0.157"
+        }
+      }
+    ],
+    "six_final_selected_tests_each_ran_one": true,
+    "initial_fifth_zero_test_preserved": {
+      "index": 4,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "--lib",
+        "pon_wire::tests::state_node_single_buffer_matches_original_wire",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "expected_one_test": false,
+      "stdout": "\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.00s\n\n"
+    },
+    "corrected_fifth_test": {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "-p",
+        "trnm-protocol",
+        "--lib",
+        "pon_wire::streamed_state_root_tests::state_node_single_buffer_matches_original_wire",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "exact_one_test": true
+    },
+    "full_required_baseline": false,
+    "acceptance_granted": false,
+    "production_activation": false
+  },
+  "evidence_files_to_be_attached_by_root": true,
+  "D_commit_id": null,
+  "candidate_files": [
+    {
+      "path": "config/pon/pq-root-dependency-register-v3.json",
+      "bytes": 54959,
+      "git_blob": "c551e1c2c2d9c17b9e526dbd103eae13a6c29897",
+      "sha256": "b3f7a75eb270263a46d953aacc245621e28bcc88a65665a7c98d19d477344a25"
+    },
+    {
+      "path": "scripts/ci/pq_root_dependency_register.py",
+      "bytes": 25957,
+      "git_blob": "a96aab4176b70a0507abeb393cd28b80f208789a",
+      "sha256": "64e5456488a1dcd6e2d32a082211dcdc604b0609d13839cb493386f457c0d0db"
+    },
+    {
+      "path": "scripts/ci/test_pq_root_dependency_register.py",
+      "bytes": 54723,
+      "git_blob": "300ed2114a287167e7a41a47c9fd40269f610a7c",
+      "sha256": "c1afe19cdf16704835b0c12b44f84c9029374446951dfe9c7d9f51b25b4e2963"
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "bytes": 1848409,
+      "git_blob": "36dc7a1083f7a4410a09440a47a0a6d3895924ce",
+      "sha256": "81fb476a511356bb862b1b3a3b62ba1ffcb151b252b8d3769b33b2631d758585"
+    },
+    {
+      "path": "config/pon/pq-cross-branch-corpus-v1.json",
+      "bytes": 769569,
+      "git_blob": "985a425b1fa8d7489dadd4ad18264f112b8fd4fb",
+      "sha256": "9cc97b70758ef8c4b7b7dfc4f4225a873870d78fd5f6e9a22c95f550ac323f41"
+    }
+  ]
+}

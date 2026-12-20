@@ -1,0 +1,23 @@
+{
+  "schema": "trnm-cargo-metadata-existing-raw-export-v1",
+  "collection_date": "2026-12-19",
+  "original_job_id": "1a290ac640e-774e-a083",
+  "source_base": "7f8a1446177e9f39050548528f77f09feba1aec1",
+  "purpose": "Later collection of two existing complete cargo metadata outputs; no metadata, build, test, or gate rerun.",
+  "files": [
+    {
+      "name": "workspace-metadata.json",
+      "source_path": "/home/qq/chain-deps-cf8c-20261219-observations/workspace-metadata.json",
+      "bytes": 877233,
+      "sha256": "ae961ae0cf4581c0d06d4ac82252edae7c50a15a05722606857f1edf813cf1d5",
+      "source_version": "66306:46437053:877233:1797723559135216123:1797723559135216123"
+    },
+    {
+      "name": "fuzz-metadata.json",
+      "source_path": "/home/qq/chain-deps-cf8c-20261219-observations/fuzz-metadata.json",
+      "bytes": 737388,
+      "sha256": "e0c4e6b7e7fbd529b3b7688f6599c32e9230a066bf05efbd730fdc44d05a901e",
+      "source_version": "66306:46437058:737388:1797723561875016205:1797723561875016205"
+    }
+  ]
+}

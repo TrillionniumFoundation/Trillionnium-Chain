@@ -1,0 +1,143 @@
+{
+  "schema": "trnm-cargo-metadata-later-raw-collection-v1",
+  "collection_date": "2026-12-19",
+  "original_metadata_job_id": "1a290ac640e-774e-a083",
+  "archive_only_job_id": "1a290c94408-774e-a39b",
+  "archive_only_job_exit": 0,
+  "archive_status_complete_and_durable": true,
+  "previous_export_missing_raw_bytes_preserved_as_historical_fact": true,
+  "collection_did_not_rerun_metadata_build_tests_or_gate": true,
+  "remote_write_scope": "One authorized derived gzip/tar archive in the same task-owned observation directory, containing only the two existing JSON files and manifest.json.",
+  "original_files_versions_unchanged_by_archiver": true,
+  "source_hashes_established_at_later_collection_not_claimed_contemporaneous_original_job_hashes": true,
+  "archive": {
+    "path": "observations/dependency_metadata_raw_20261219.tar.gz",
+    "bytes": 133215,
+    "sha256": "e154e6141c53e4bf27d397098098bb002329facea7f3dc37df32d50c9d34a06a"
+  },
+  "manifest": {
+    "path": "observations/dependency_metadata_raw_manifest.json",
+    "bytes": 1021,
+    "sha256": "25400646b0047b95e168501421c286cb7cde098542bfa87ed07e2fa3a20ce80e"
+  },
+  "execution_receipt": {
+    "path": "observations/dependency_metadata_raw_archive_execution.json",
+    "bytes": 12114,
+    "sha256": "e595e1b3fd0edd6a836d87544def664be975abd89338c231dc44fe1e85a5cfa2"
+  },
+  "raw_files": {
+    "workspace": {
+      "path": "observations/dependency_metadata_raw_workspace.json",
+      "bytes": 877233,
+      "sha256": "ae961ae0cf4581c0d06d4ac82252edae7c50a15a05722606857f1edf813cf1d5"
+    },
+    "fuzz": {
+      "path": "observations/dependency_metadata_raw_fuzz.json",
+      "bytes": 737388,
+      "sha256": "e0c4e6b7e7fbd529b3b7688f6599c32e9230a066bf05efbd730fdc44d05a901e"
+    }
+  },
+  "expected_archive_version": "66306:46437209:133215:1797725440027341803:1797725440027341803",
+  "all_chunk_hashes_and_complete_archive_hash_verified": true,
+  "chunks": [
+    {
+      "chunk_sha256": "a72e07eeb79322ceb72f2ad1ba9a9e54a4baba4f7e2489312505fe1e77c925f0",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "/home/qq/chain-deps-cf8c-20261219-observations/dependency-metadata-raw-20261219-cf8c.tar.gz",
+      "size": 133215,
+      "version": "66306:46437209:133215:1797725440027341803:1797725440027341803",
+      "bytes": 65536,
+      "chunk_sha256_verified": true
+    },
+    {
+      "chunk_sha256": "10dbd1735bf6975a6706eab9e166860bf3c2e887ddd651ffaa4f30086f2ebd4f",
+      "eof": false,
+      "next_offset": 131072,
+      "offset": 65536,
+      "path": "/home/qq/chain-deps-cf8c-20261219-observations/dependency-metadata-raw-20261219-cf8c.tar.gz",
+      "size": 133215,
+      "version": "66306:46437209:133215:1797725440027341803:1797725440027341803",
+      "bytes": 65536,
+      "chunk_sha256_verified": true
+    },
+    {
+      "chunk_sha256": "d8937099e89df363c2e9e625f8e8598f4e69181952e09d1ed21d639ad5739be6",
+      "eof": true,
+      "next_offset": 133215,
+      "offset": 131072,
+      "path": "/home/qq/chain-deps-cf8c-20261219-observations/dependency-metadata-raw-20261219-cf8c.tar.gz",
+      "size": 133215,
+      "version": "66306:46437209:133215:1797725440027341803:1797725440027341803",
+      "bytes": 2143,
+      "chunk_sha256_verified": true
+    }
+  ],
+  "only_allowed_three_regular_archive_members": true,
+  "member_hashes_match_manifest": true,
+  "graph_verification": [
+    {
+      "graph": "workspace",
+      "format_version": 1,
+      "packages": 191,
+      "resolve_nodes": 191,
+      "dependency_references": 445,
+      "named_dependency_records": 445,
+      "workspace_members": 29,
+      "unique_package_and_resolve_ids": true,
+      "resolve_node_set_equals_package_ids": true,
+      "all_dependency_endpoints_present": true,
+      "workspace_members_present": true,
+      "all_package_name_version_source_tuples_match_candidate_lock": true,
+      "target_versions": {
+        "serde": [
+          "1.0.230"
+        ],
+        "serde_core": [
+          "1.0.230"
+        ],
+        "serde_derive": [
+          "1.0.230"
+        ],
+        "serde_json": [
+          "1.0.157"
+        ]
+      },
+      "matches_initial_command_stdout_bytes": true,
+      "matches_initial_graph_summary": true
+    },
+    {
+      "graph": "fuzz",
+      "format_version": 1,
+      "packages": 155,
+      "resolve_nodes": 155,
+      "dependency_references": 332,
+      "named_dependency_records": 332,
+      "workspace_members": 1,
+      "unique_package_and_resolve_ids": true,
+      "resolve_node_set_equals_package_ids": true,
+      "all_dependency_endpoints_present": true,
+      "workspace_members_present": true,
+      "all_package_name_version_source_tuples_match_candidate_lock": true,
+      "target_versions": {
+        "serde": [
+          "1.0.230"
+        ],
+        "serde_core": [
+          "1.0.230"
+        ],
+        "serde_derive": [
+          "1.0.230"
+        ],
+        "serde_json": [
+          "1.0.157"
+        ]
+      },
+      "matches_initial_command_stdout_bytes": true,
+      "matches_initial_graph_summary": true
+    }
+  ],
+  "no_metadata_content_executed": true,
+  "claim_boundary": "Complete bytes and structural graph consistency are now independently available; this adds no new gate, native test, full CI, throughput or cryptographic qualification."
+}

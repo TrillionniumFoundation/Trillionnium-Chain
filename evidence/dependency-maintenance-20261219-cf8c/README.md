@@ -1,0 +1,12 @@
+# Scoped dependency maintenance and declaration evidence
+
+The dependency bytes are fixed in 3337c0b0397d95ece26d0344be2c5951c3d99675, after published CI repair e2ec5b4cd8289d0ca9902d989f3669df7891dd92. The containing commit applies the exact declaration patch and retains these records. No full CI, whole-chain or production qualification is granted.
+
+The original ai395 observation is 7f8a1446177e9f39050548528f77f09feba1aec1 plus the exact three-file dependency overlay. Both cargo-deny 0.20.2 policy graphs pass (0/0), retaining 13/12 warnings. Six different normal serialization/wire tests each ultimately ran once and passed; the initial fifth zero-test run is retained separately from its corrected rerun. Full metadata JSON was collected later from the existing original files, with a separate collection record. The frozen RustSec archive is included.
+
+The isolated declaration fixture retained the intermediate 57-test result with six failures and one error, then passed all 58 tests. On the actual publication checkout at dependency commit 3337c0b plus the exact declaration patch, 58 register and 16 ingress tests pass with zero skips; CLI remains HOLD and source_revision_bound=false. Development/staged preflights pass for 29 packages. Only one of 46 current source entries changes; the other 45, all 119 false values and 89 null values, and historical identities remain unchanged.
+
+manifest.json records stored and decoded original digests. Gzip retains exact output whitespace. Preparation records keep historical pending/null fields; later success does not rewrite earlier failure. Obtain the containing commit from Git rather than a self-referential field.
+
+Database clean and unchanged-HEAD claims are supported by the recorded driver's successful assertions; independent git-status stdout and a full inherited environment snapshot were not retained. Tool version/digest, explicit CARGO_HOME request and database identity/archive are retained. This is ordinary maintenance and declaration correctness; no new cryptanalysis, hardness, exploitation, fuzz or model-quality experiment was executed. Separate BEP52 A-branch results are not transferred here.
+Packaging follow-up: the first publication attempt stopped before commit at git diff --cached --check because textual patch context lines include a single space. The two exact patch byte streams are now gzip artifacts with original decoded digests; source files, whitespace gates and test results are unchanged. The failed attempt remains in the external audit receipts.

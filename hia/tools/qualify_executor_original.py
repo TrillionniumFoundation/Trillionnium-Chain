@@ -5,7 +5,9 @@ Missing Cargo/rustc or missing original sources is NOT_RUN (exit 2), never a
 skip/pass. Source disagreement, panic on valid input, unsafe native output or
 unexplained behavior differences are FAIL (exit 1). The only intended correction
 is the per-key maximum reader group, represented by two independent set models.
-No network download, compiler substitution or source rewriting is performed.
+The original workspace is reconstructed from its fixed historical Git tree.
+Historical Git source preparation never downloads or rewrites its retained inputs.
+Cargo may fetch its locked dependencies; HIA compilation has a separate receipt.
 """
 from __future__ import annotations
 
@@ -15,6 +17,7 @@ from dataclasses import replace
 import hashlib
 import itertools
 import json
+import os
 from pathlib import Path
 import platform
 import random
@@ -23,17 +26,21 @@ import struct
 import subprocess
 import sys
 import time
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from hia.tests.native_support import NativeModule
+from hia.tools.executor_original_workspace import (inspect_original_inputs,
+    prepare_original_workspace)
 from hia.tests.test_executor_schedule import (Config, Tx, U64, SOURCE,
     adaptive_reference, decoded_output, domains, float_bits, frame,
     graph_violations, original_counterexample, schedule_reference, sizes, tx)
 
 PINS = ROOT / 'hia/tests/oracles/executor_original_sources.json'
 ADAPTER = ROOT / 'hia/tests/oracles/executor_original.rs'
+TOOLCHAIN = '1.95.0'
 
 
 def sha256(data):
@@ -188,11 +195,83 @@ def cargo_link_inputs(raw, target_directory):
     return artifacts, sorted(directories, key=str)
 
 
-def compile_original(repository, work, cargo, rustc):
+class OriginalToolchainUnavailable(RuntimeError):
+    pass
+
+
+def select_original_toolchain(repository, original, rustup):
+    """Bind installed tools to the tracked current policy, not the invoking cwd."""
+    manifest = repository/'rust-toolchain.toml'
+    raw = manifest.read_bytes()
+    recorded = subprocess.run(
+        ['git','--no-replace-objects','-C',str(repository),'show','HEAD:rust-toolchain.toml'],
+        capture_output=True,check=True,timeout=30).stdout
+    if raw != recorded or tomllib.loads(raw.decode()).get('toolchain',{}).get('channel') != TOOLCHAIN:
+        raise AssertionError('current fixed toolchain manifest differs')
+    overrides = [name for name in os.environ if name in (
+        'RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTC','RUSTC_WRAPPER',
+        'RUSTC_WORKSPACE_WRAPPER','CARGO_BUILD_RUSTC','CARGO_BUILD_TARGET',
+        'CARGO_BUILD_RUSTFLAGS') or name.startswith('CARGO_PROFILE_')
+        or (name.startswith('CARGO_TARGET_') and name.endswith('_RUSTFLAGS'))]
+    if overrides:
+        raise AssertionError('unbound original build overrides: '+','.join(sorted(overrides)))
+    cwd = (original/'trillionnium').resolve(strict=True)
+    config_paths = {parent/'.cargo'/name for parent in (cwd,*cwd.parents)
+                    for name in ('config','config.toml')}
+    cargo_home = Path(os.environ.get('CARGO_HOME',str(Path.home()/'.cargo'))).expanduser()
+    if not cargo_home.is_absolute():
+        raise AssertionError('CARGO_HOME must be an absolute declared build input')
+    config_paths.update(cargo_home/name for name in ('config','config.toml'))
+    if any(path.exists() for path in config_paths):
+        raise AssertionError('original build requires an explicit config-free Cargo context')
+    env = dict(os.environ)
+    env.update({'RUSTUP_TOOLCHAIN':TOOLCHAIN,'CARGO_BUILD_JOBS':'1'})
+    if 'CARGO_HOME' in env:
+        env['CARGO_HOME'] = str(cargo_home)
+    selected = {}
+    for tool in ('cargo','rustc'):
+        command = [rustup,'which','--toolchain',TOOLCHAIN,tool]
+        result = subprocess.run(command,cwd=cwd,env=env,capture_output=True,text=True,
+                                check=False,timeout=30)
+        if result.returncode:
+            raise OriginalToolchainUnavailable('installed '+TOOLCHAIN+' '+tool+' unavailable')
+        path = Path(result.stdout.strip())
+        if not path.is_absolute() or not path.is_file():
+            raise AssertionError('installed fixed compiler unavailable: '+tool)
+        selected[tool] = str(path.resolve(strict=True))
+    if Path(selected['cargo']).parent != Path(selected['rustc']).parent:
+        raise AssertionError('fixed Cargo and rustc belong to different installations')
+    env['RUSTC'] = selected['rustc']
+    versions = {}
+    for tool in ('cargo','rustc'):
+        result = subprocess.run([selected[tool],'-Vv'],cwd=cwd,env=env,
+                                capture_output=True,text=True,check=True,timeout=30)
+        if tool == 'rustc' and ('release: '+TOOLCHAIN+'\n' not in result.stdout
+                or 'host: x86_64-unknown-linux-gnu\n' not in result.stdout):
+            raise AssertionError('fixed original rustc release or host differs')
+        if tool == 'cargo' and not result.stdout.startswith('cargo '+TOOLCHAIN+' '):
+            raise AssertionError('fixed original Cargo release differs')
+        versions[tool] = result.stdout
+    binding = {'channel':TOOLCHAIN,'cwd':str(cwd),'cargo_profile':'dev',
+               'scope':'original Cargo executor and direct Rust adapter only',
+               'jobs':1,'ambient_cargo_config_present':False,
+               'toolchain_manifest_sha256':sha256(raw),'versions':versions,
+               'executables':{name:{'path':path,'sha256':sha256(Path(path).read_bytes())}
+                              for name,path in selected.items()},
+               'explicit_environment':{name:env[name] for name in
+                                       ('RUSTUP_TOOLCHAIN','RUSTC','CARGO_BUILD_JOBS','CARGO_HOME')
+                                       if name in env}}
+    return selected['cargo'],selected['rustc'],env,binding
+
+
+def compile_original(repository, work, cargo, rustc, *, build_env):
+    cwd = repository/'trillionnium'
     command = [cargo,'build','--locked','--manifest-path',str(repository/'trillionnium/Cargo.toml'),
                '--package','trnm-executor','--lib','--target-dir',str(work/'target'),
-               '--message-format=json']
-    completed = subprocess.run(command,capture_output=True,text=True,timeout=600,check=False)
+               '--profile','dev','--message-format=json']
+    (work/'cargo-build.command.json').write_text(json.dumps(command,indent=2)+'\n')
+    completed = subprocess.run(command,cwd=cwd,env=build_env,
+                               capture_output=True,text=True,timeout=600,check=False)
     (work/'cargo-build.jsonl').write_text(completed.stdout)
     (work/'cargo-build.stderr').write_text(completed.stderr)
     if completed.returncode:
@@ -206,7 +285,8 @@ def compile_original(repository, work, cargo, rustc):
     for directory in dependency_directories:
         command.extend(['-L','dependency='+str(directory)])
     (work/'adapter-build.command.json').write_text(json.dumps(command,indent=2)+'\n')
-    completed = subprocess.run(command,capture_output=True,text=True,timeout=120,check=False)
+    completed = subprocess.run(command,cwd=cwd,env=build_env,
+                               capture_output=True,text=True,timeout=120,check=False)
     (work/'adapter-build.stderr').write_text(completed.stderr)
     if completed.returncode:
         raise RuntimeError('original library adapter compilation failed; see '+str(work/'adapter-build.stderr'))
@@ -231,12 +311,25 @@ def read_original_output(raw, count):
     return answers
 
 
-def qualify(repository, work, cargo, rustc, record):
+def qualify(repository, work, cargo, rustc, record, *, build_env):
     record['original_sources'] = verify_original(repository)
     record['adapter_sha256'] = sha256(ADAPTER.read_bytes())
-    record['rustc_version'] = subprocess.run([rustc,'-Vv'],capture_output=True,text=True,check=True).stdout
-    record['cargo_version'] = subprocess.run([cargo,'-V'],capture_output=True,text=True,check=True).stdout.strip()
-    executable, artifacts = compile_original(repository,work,cargo,rustc)
+    record['rustc_version'] = subprocess.run([rustc,'-Vv'],cwd=repository/'trillionnium',
+        env=build_env,capture_output=True,text=True,check=True).stdout
+    record['cargo_version'] = subprocess.run([cargo,'-V'],cwd=repository/'trillionnium',
+        env=build_env,capture_output=True,text=True,check=True).stdout.strip()
+    metadata_command = [cargo,'metadata','--locked','--no-deps','--format-version','1',
+                        '--manifest-path',str(repository/'trillionnium/Cargo.toml')]
+    metadata = subprocess.run(metadata_command,cwd=repository/'trillionnium',env=build_env,
+                              capture_output=True,text=True,timeout=60,check=False)
+    (work/'cargo-metadata.json').write_text(metadata.stdout)
+    (work/'cargo-metadata.stderr').write_text(metadata.stderr)
+    record['cargo_metadata'] = {'command':metadata_command,'cwd':str(repository/'trillionnium'),
+                               'exit':metadata.returncode,'scope':'workspace manifests; no-deps',
+                               'sha256':sha256(metadata.stdout.encode())}
+    if metadata.returncode:
+        raise RuntimeError('original Cargo workspace metadata failed')
+    executable, artifacts = compile_original(repository,work,cargo,rustc,build_env=build_env)
     record['original_library_artifacts'] = artifacts
     record['original_adapter_artifact_sha256'] = sha256(executable.read_bytes())
     rows = corpus()
@@ -321,7 +414,8 @@ def qualify(repository, work, cargo, rustc, record):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--repository',type=Path,required=True,help='unchanged original Chain checkout')
+    parser.add_argument('--repository',type=Path,required=True,
+                        help='Chain Git checkout containing the frozen original Rust tree')
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--work-dir',type=Path,required=True,help='new isolated build/log directory')
     arguments = parser.parse_args()
@@ -335,17 +429,26 @@ def main():
     exit_code = 2
     try:
         repository = arguments.repository.resolve(strict=True)
-        record['original_sources'] = verify_original(repository)
-        cargo,rustc = shutil.which('cargo'),shutil.which('rustc')
-        if not cargo or not rustc:
-            record['reason'] = 'cargo and/or rustc unavailable; unchanged Rust was not executed'
-        elif platform.machine() != 'x86_64':
+        record['input_binding'] = inspect_original_inputs(repository)
+        rustup = shutil.which('rustup')
+        if not rustup:
+            record['reason'] = 'rustup unavailable; fixed original toolchain was not selected'
+        elif platform.system() != 'Linux' or platform.machine() != 'x86_64':
             record['reason'] = 'qualification target requires original Linux x86_64 behavior'
         else:
             arguments.work_dir.mkdir(parents=True,exist_ok=False)
-            qualify(repository,arguments.work_dir.resolve(),cargo,rustc,record)
+            work = arguments.work_dir.resolve()
+            original = work/'original'
+            record['input_binding'] = prepare_original_workspace(repository, original)
+            cargo,rustc,build_env,binding = select_original_toolchain(repository,original,rustup)
+            record['original_build_binding'] = binding
+            qualify(original,work,cargo,rustc,record,build_env=build_env)
             record['native_kernel_complete'] = True
             exit_code = 0
+    except OriginalToolchainUnavailable as error:
+        record['status'] = 'NOT_RUN'
+        record['reason'] = str(error)
+        exit_code = 2
     except (OSError,ValueError,AssertionError,RuntimeError,subprocess.SubprocessError) as error:
         record['status'] = 'FAIL'
         record['reason'] = str(error)

@@ -1,6 +1,7 @@
 """Cargo JSON and rustc command controls; these tests do not execute Rust."""
 import copy
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -142,11 +143,16 @@ class CargoLibraryDiscovery(unittest.TestCase):
         rustc = subprocess.CompletedProcess(['fixture-rustc'], 0, '', 'rustc diagnostic\n')
         with patch.object(qualifier.subprocess, 'run', side_effect=[cargo, rustc]) as run:
             executable, artifacts = qualifier.compile_original(self.work/'repository', self.work,
-                                                                'fixture-cargo', 'fixture-rustc')
+                                                                'fixture-cargo', 'fixture-rustc', build_env={'RUSTUP_TOOLCHAIN':'1.95.0','RUSTC':'fixture-rustc'})
         self.assertEqual(executable, self.work/'executor-original')
         self.assertEqual(set(artifacts), {'trnm_executor', 'trnm_types'})
         cargo_call, rustc_call = run.call_args_list
         self.assertIn('--locked', cargo_call.args[0])
+        self.assertEqual(cargo_call.kwargs['cwd'], self.work/'repository/trillionnium')
+        self.assertEqual(rustc_call.kwargs['cwd'], cargo_call.kwargs['cwd'])
+        self.assertEqual(cargo_call.kwargs['env'], rustc_call.kwargs['env'])
+        self.assertEqual(cargo_call.kwargs['env']['RUSTUP_TOOLCHAIN'], '1.95.0')
+        self.assertEqual(cargo_call.args[0][cargo_call.args[0].index('--profile')+1], 'dev')
         self.assertEqual(cargo_call.kwargs['timeout'], 600)
         self.assertEqual(rustc_call.kwargs['timeout'], 120)
         command = rustc_call.args[0]
@@ -166,9 +172,131 @@ class CargoLibraryDiscovery(unittest.TestCase):
             result = subprocess.CompletedProcess(['fixture-cargo'], status, output, 'original failure\n')
             with (patch.object(qualifier.subprocess, 'run', return_value=result) as run,
                   self.assertRaises((AssertionError, RuntimeError))):
-                qualifier.compile_original(self.work/'repository', self.work, 'fixture-cargo', 'fixture-rustc')
+                qualifier.compile_original(self.work/'repository', self.work, 'fixture-cargo', 'fixture-rustc', build_env={'RUSTUP_TOOLCHAIN':'1.95.0','RUSTC':'fixture-rustc'})
             self.assertEqual(run.call_count, 1)
             self.assertEqual((self.work/'cargo-build.stderr').read_text(), 'original failure\n')
+
+
+class FixedOriginalToolchain(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='trnm-executor-toolchain-test-')
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name).resolve()
+        self.repository = self.base/'candidate'
+        self.repository.mkdir()
+        self.original = self.base/'original'
+        (self.original/'trillionnium').mkdir(parents=True)
+        self.manifest = b'[toolchain]\nchannel = "1.95.0"\n'
+        (self.repository/'rust-toolchain.toml').write_bytes(self.manifest)
+        self.bin = self.base/'fixed/bin'
+        self.bin.mkdir(parents=True)
+        self.tools = {}
+        for name in ('cargo','rustc'):
+            path = self.bin/name
+            path.write_bytes(('unexecuted compiler fixture '+name).encode())
+            self.tools[name] = path
+        self.rust_version = ('rustc 1.95.0 (fixture)\nrelease: 1.95.0\n'
+                             'host: x86_64-unknown-linux-gnu\n')
+        environment = patch.dict(os.environ, {}, clear=True)
+        environment.start()
+        self.addCleanup(environment.stop)
+        home = patch.object(Path, 'home', return_value=self.base/'test-home')
+        home.start()
+        self.addCleanup(home.stop)
+        runner = patch.object(qualifier.subprocess, 'run', side_effect=self.command)
+        self.run = runner.start()
+        self.addCleanup(runner.stop)
+
+    def command(self, argv, **kwargs):
+        if argv[0] == 'git':
+            return subprocess.CompletedProcess(argv, 0, self.manifest, b'')
+        if argv[0] == 'fixture-rustup':
+            return subprocess.CompletedProcess(argv, 0, str(self.tools[argv[-1]])+'\n', '')
+        if argv[0] == str(self.tools['cargo']):
+            return subprocess.CompletedProcess(argv, 0, 'cargo 1.95.0 (fixture)\n', '')
+        if argv[0] == str(self.tools['rustc']):
+            return subprocess.CompletedProcess(argv, 0, self.rust_version, '')
+        raise AssertionError('unexpected command')
+
+    def select(self):
+        return qualifier.select_original_toolchain(self.repository, self.original, 'fixture-rustup')
+
+    def test_installed_fixed_tools_and_both_subprocess_contexts_are_recorded(self):
+        cargo, rustc, env, record = self.select()
+        self.assertEqual((cargo,rustc), (str(self.tools['cargo']),str(self.tools['rustc'])))
+        self.assertEqual(env['RUSTC'], rustc)
+        self.assertEqual(env['RUSTUP_TOOLCHAIN'], '1.95.0')
+        self.assertEqual(env['CARGO_BUILD_JOBS'], '1')
+        self.assertEqual(record['cargo_profile'], 'dev')
+        self.assertEqual(record['cwd'], str(self.original/'trillionnium'))
+        self.assertFalse(record['ambient_cargo_config_present'])
+        for invocation in self.run.call_args_list[1:]:
+            self.assertEqual(invocation.kwargs['cwd'], self.original/'trillionnium')
+            self.assertEqual(invocation.kwargs['env']['RUSTUP_TOOLCHAIN'], '1.95.0')
+        self.assertEqual(self.run.call_count, 5)
+
+    def test_modified_current_toolchain_policy_is_refused_before_selection(self):
+        (self.repository/'rust-toolchain.toml').write_bytes(self.manifest+b'# uncommitted\n')
+        with self.assertRaisesRegex(AssertionError, 'manifest differs'):
+            self.select()
+        self.assertEqual(self.run.call_count, 1)
+
+    def test_floating_channel_never_becomes_the_frozen_compiler(self):
+        self.manifest = b'[toolchain]\nchannel = "stable"\n'
+        (self.repository/'rust-toolchain.toml').write_bytes(self.manifest)
+        with self.assertRaisesRegex(AssertionError, 'manifest differs'):
+            self.select()
+
+    def test_ambient_profile_flags_and_compiler_overrides_are_refused(self):
+        for name in ('RUSTFLAGS','CARGO_PROFILE_DEV_OPT_LEVEL','RUSTC',
+                     'CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS'):
+            with self.subTest(name=name), patch.dict(os.environ, {name:'unbound'}):
+                with self.assertRaisesRegex(AssertionError, 'build overrides'):
+                    self.select()
+
+    def test_ancestor_cargo_config_never_silently_changes_the_profile(self):
+        config = self.original/'.cargo/config.toml'
+        config.parent.mkdir()
+        config.write_text('[profile.dev]\nopt-level = 3\n')
+        with self.assertRaisesRegex(AssertionError, 'config-free'):
+            self.select()
+
+    def test_cargo_home_has_one_absolute_interpretation_in_both_contexts(self):
+        with patch.dict(os.environ, {'CARGO_HOME':'relative-cache'}):
+            with self.assertRaisesRegex(AssertionError, 'absolute declared'):
+                self.select()
+        explicit = self.base/'declared-cache'
+        with patch.dict(os.environ, {'CARGO_HOME':str(explicit)}):
+            _,_,env,record = self.select()
+        self.assertEqual(env['CARGO_HOME'], str(explicit))
+        self.assertEqual(record['explicit_environment']['CARGO_HOME'], str(explicit))
+
+    def test_mixed_compiler_installations_are_refused(self):
+        replacement = self.base/'other/bin/rustc'
+        replacement.parent.mkdir(parents=True)
+        replacement.write_bytes(b'unexecuted other fixture')
+        self.tools['rustc'] = replacement
+        with self.assertRaisesRegex(AssertionError, 'different installations'):
+            self.select()
+
+    def test_actual_rustc_release_and_host_must_match_the_fixed_selection(self):
+        for version in ('release: 1.94.0\nhost: x86_64-unknown-linux-gnu\n',
+                        'release: 1.95.0\nhost: aarch64-unknown-linux-gnu\n'):
+            with self.subTest(version=version):
+                self.rust_version = version
+                with self.assertRaisesRegex(AssertionError, 'release or host'):
+                    self.select()
+
+    def test_missing_installed_fixed_toolchain_is_not_a_source_or_native_result(self):
+        original = self.command
+        def unavailable(argv, **kwargs):
+            if argv[0] == 'fixture-rustup':
+                return subprocess.CompletedProcess(argv, 1, '', 'not installed')
+            return original(argv, **kwargs)
+        self.run.side_effect = unavailable
+        with self.assertRaises(qualifier.OriginalToolchainUnavailable):
+            self.select()
+        self.assertEqual(self.run.call_count, 2)
 
 
 if __name__ == '__main__':

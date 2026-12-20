@@ -1,0 +1,453 @@
+{
+  "schema": "trnm.chain-runtime-stage2-attempt-register.v1",
+  "baseline": "7d056719c2e906337c65ff17c8c95619ab7cf297",
+  "frozen_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "source_preparation": {
+    "job_id": "1a291771e8f-774e-ad4b",
+    "status": {
+      "at_unix_ms": 1797736834669,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a291771e8f-774e-ad4b",
+      "launch_nonce": "5854b8e4fc4f71e7673f3b2eb7ad2c58",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 16070,
+          "stored": 16070
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "scope": "source-only; all native execution NOT_RUN"
+  },
+  "prior_unknowns": [
+    {
+      "job_id": "1a291600a31-774e-ab14",
+      "retirement": {
+        "audit_recorded": true,
+        "business_effects_reverted": false,
+        "created_unix_ms": 1797735466817,
+        "current_process_quiescence_verified": false,
+        "directory_identity": {
+          "device": 66306,
+          "inode": 115916170,
+          "uid": 1000
+        },
+        "fence_bytes": 817,
+        "fence_sha256": "074d9bdbf6ba92097369c5a48f714287fd48aae0640b088ef610758d4b28bd22",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a291600a31-774e-ab14",
+        "job_id": "1a291600a31-774e-ab14",
+        "launch_lock_identity": {
+          "device": 66306,
+          "inode": 115916171,
+          "uid": 1000
+        },
+        "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+        "original_request_must_not_be_replayed": true,
+        "request_digest": "00fcd2c9e0514cc4a235300f424e02f6694d738ab24b30d2787c52f2210eaa13",
+        "retirement_observed_unix_ms": 1797735466917,
+        "retirement_publication_confirmed": true,
+        "reused_retirement": false,
+        "schema": "hepta.process-retire-unobserved-result.v1",
+        "state": "retired_unobserved",
+        "unit": "hepta-runtime-job-1a291600a31-774e-ab14"
+      }
+    },
+    {
+      "job_id": "1a2916af321-774e-ac23",
+      "retirement": {
+        "audit_recorded": true,
+        "business_effects_reverted": false,
+        "created_unix_ms": 1797736622914,
+        "current_process_quiescence_verified": false,
+        "directory_identity": {
+          "device": 66306,
+          "inode": 115916944,
+          "uid": 1000
+        },
+        "fence_bytes": 817,
+        "fence_sha256": "96c2b67750f892c2f9dfa9137918cae130a749bbbef0977a5ce47aac3ff03b9b",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2916af321-774e-ac23",
+        "job_id": "1a2916af321-774e-ac23",
+        "launch_lock_identity": {
+          "device": 66306,
+          "inode": 115916945,
+          "uid": 1000
+        },
+        "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+        "original_request_must_not_be_replayed": true,
+        "request_digest": "4be660c0914134f92a52a510b3d579b244e71d96f9a60cc9c2ea3ceea3bdd3bb",
+        "retirement_observed_unix_ms": 1797736623038,
+        "retirement_publication_confirmed": true,
+        "reused_retirement": false,
+        "schema": "hepta.process-retire-unobserved-result.v1",
+        "state": "retired_unobserved",
+        "unit": "hepta-runtime-job-1a2916af321-774e-ac23"
+      }
+    },
+    {
+      "job_id": "1a2918dcb5d-774e-af16",
+      "retirement": {
+        "audit_recorded": true,
+        "business_effects_reverted": false,
+        "created_unix_ms": 1797738527499,
+        "current_process_quiescence_verified": false,
+        "directory_identity": {
+          "device": 66306,
+          "inode": 115917855,
+          "uid": 1000
+        },
+        "fence_bytes": 817,
+        "fence_sha256": "dbdc345775b4ec0b732667bc4545174c009962bad7c18db2269d05ee318d8544",
+        "future_original_launch_fenced": true,
+        "historical_execution_outcome": "unknown",
+        "job_dir": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2918dcb5d-774e-af16",
+        "job_id": "1a2918dcb5d-774e-af16",
+        "launch_lock_identity": {
+          "device": 66306,
+          "inode": 115917856,
+          "uid": 1000
+        },
+        "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+        "original_request_must_not_be_replayed": true,
+        "request_digest": "ef9d26db7fc3fceef98155e623b008c86f2af2aa282a2c09e878abcbaf147c85",
+        "retirement_observed_unix_ms": 1797738527502,
+        "retirement_publication_confirmed": true,
+        "reused_retirement": false,
+        "schema": "hepta.process-retire-unobserved-result.v1",
+        "state": "retired_unobserved",
+        "unit": "hepta-runtime-job-1a2918dcb5d-774e-af16"
+      }
+    }
+  ],
+  "node_preparation_attempts": [
+    {
+      "job_id": "1a29179fd04-774e-ad94",
+      "observed": "strict base64 transport decode error before compilation; retained",
+      "status": {
+        "at_unix_ms": 1797737027942,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a29179fd04-774e-ad94",
+        "launch_nonce": "e36bdfa34416979b3fdfb096a0bba306",
+        "log_bytes": {
+          "stderr": {
+            "seen": 360,
+            "stored": 360
+          },
+          "stdout": {
+            "seen": 1145,
+            "stored": 1145
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "job_id": "1a2917abda3-774e-ada5",
+      "observed": "full-workspace offline metadata missing anstream 1.0.0 before compilation; retained",
+      "status": {
+        "at_unix_ms": 1797737072522,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2917abda3-774e-ada5",
+        "launch_nonce": "ec5e926aa1b0767ffcc8eeb3d900d0c9",
+        "log_bytes": {
+          "stderr": {
+            "seen": 315,
+            "stored": 315
+          },
+          "stdout": {
+            "seen": 1926,
+            "stored": 1926
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "job_id": "1a2917f1e97-774e-adf9",
+      "observed": "Build exit 101: absent exact D config/pon/work-profile-v1.json in partial materialization; no source algorithm change. Earlier launched-only observation retained in prior register snapshot.",
+      "status": {
+        "at_unix_ms": 1797737391941,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2917f1e97-774e-adf9",
+        "launch_nonce": "498cae5d87a5927d0f00745059ea520b",
+        "log_bytes": {
+          "stderr": {
+            "seen": 177,
+            "stored": 177
+          },
+          "stdout": {
+            "seen": 7958,
+            "stored": 7958
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "job_id": "1a29183f4b4-774e-ae4f",
+      "observed": "Build exit 101: additional unchanged literal-include configuration inputs absent; restored exact D Git objects before next separately identified attempt.",
+      "status": {
+        "at_unix_ms": 1797737691545,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a29183f4b4-774e-ae4f",
+        "launch_nonce": "f94a9a9a03b8c3be9ed7643f84612412",
+        "log_bytes": {
+          "stderr": {
+            "seen": 344,
+            "stored": 344
+          },
+          "stdout": {
+            "seen": 20235,
+            "stored": 20235
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "job_id": "1a29187fb1d-774e-ae9a",
+      "observed": "Example build passed in 46.045905 seconds; this early source/image was never executed. Final continuous-window observation refinement belongs to final v2 job.",
+      "status": {
+        "at_unix_ms": 1797737989500,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a29187fb1d-774e-ae9a",
+        "launch_nonce": "487849d9aa4d8d1023ac96eaea4f3285",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 9335,
+            "stored": 9335
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  ],
+  "native_qualifier_executed": false,
+  "node_observer_executed": true,
+  "statements": [
+    "The six historical executor source pins were not changed.",
+    "A source archive recreated now is a fresh dump of the retained Git tree, not the missing historical archive.",
+    "The first bootstrap's ready=true did not certify a clean checkout; missing tracked files were explicitly repaired in a later separately identified action.",
+    "Final readback updates this register only; the exact prior register and all unknown or failed observations remain retained. No new test or workload was run for finalization."
+  ],
+  "earlier_register_snapshot": {
+    "path": "runtime_attempt_register_before_final_readback.json",
+    "sha256": "63cbbf030c5bf9fc370b631f876b06777b65085c30b452b08750409bca77ee56",
+    "bytes": 6939
+  },
+  "post_fence_readback": {
+    "head": "7d056719c2e906337c65ff17c8c95619ab7cf297",
+    "sources": {
+      "hia/tools/qualify_executor_original.py": {
+        "bytes": 20110,
+        "sha256": "b7a49813090688ba6364a4ab6d890321a70050713cb20b173c4dbd377bdffbcc",
+        "blob": "2aa7659d6d41026bc67282692e5814f9cf0c4340"
+      },
+      "hia/tests/test_executor_original_linking.py": {
+        "bytes": 10014,
+        "sha256": "7dbc8e68fc10dd2e25b8507299f3961de727352e209dea2ed24b5313ec80b2d3",
+        "blob": "f64756c75182af71d0b679bb42522dc8628f2d09"
+      },
+      "trillionnium/crates/trnm-pon-node/examples/node_commit_observation_v1.rs": {
+        "bytes": 12066,
+        "sha256": "14c8be1a760990bd12afcc09285166ebf51ef6cf7258fa732471093c3861c1e0",
+        "blob": "5c33c68be6d2f623210b856a1f1fb8a476934b09"
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "bytes": 1848409,
+        "sha256": "81fb476a511356bb862b1b3a3b62ba1ffcb151b252b8d3769b33b2631d758585",
+        "blob": "36dc7a1083f7a4410a09440a47a0a6d3895924ce"
+      }
+    },
+    "compiled_output_exists": false,
+    "workflow_blob_present": true,
+    "workflow_type": "blob"
+  },
+  "final_runtime": {
+    "job_id": "1a291919a78-774e-af65",
+    "status": {
+      "at_unix_ms": 1797738589441,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a291919a78-774e-af65",
+      "launch_nonce": "db27b79c8d9a6220f222f6bb9d2ad618",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 14360,
+          "stored": 14360
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "source_controls": {
+      "tests": 33,
+      "unittest_seconds": 0.313,
+      "scope": "source and mocked build binding"
+    },
+    "original_executor": "COMPILED_NOT_EXECUTED",
+    "original_adapter_executed": false,
+    "normal_node_scope": {
+      "blocks": 1,
+      "logical_transactions": 1,
+      "duplicate_requests": 1,
+      "status": "PASS",
+      "network_tps": null
+    },
+    "whole_ci_passed": false
+  }
+}

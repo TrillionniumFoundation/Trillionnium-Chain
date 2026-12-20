@@ -1,0 +1,469 @@
+{
+  "schema": "trnm-ci-source-consistency-observations-v1",
+  "date": "2026-12-19",
+  "base_commit": "7f8a1446177e9f39050548528f77f09feba1aec1",
+  "candidate_commit": null,
+  "candidate_description": "Fixed base plus the six-file fixture/source-register/current-pin/readback patchset. Final publication inputs are separately identified; no whole-tree execution attestation.",
+  "candidate_files": [
+    {
+      "path": "scripts/ci/test_node_authenticated_ingress_ci.py",
+      "bytes": 20165,
+      "sha256": "f5b37fad3915e2dc2e09eb2d851e0607b3c8108f96557488277d0bb88bcf024a",
+      "git_blob": "490e226651d733b9e1cb0048b0749304c9d440e1"
+    },
+    {
+      "path": "config/pon/pq-root-dependency-register-v3.json",
+      "bytes": 54959,
+      "sha256": "b1f8b343beafac5785a1eb18d69d2d3f5f8d4182fdcac2accd16fd4a0536fbfd",
+      "git_blob": "ac14794ea7d71645ef9956ad0485983e67fc8849"
+    },
+    {
+      "path": "scripts/ci/pq_root_dependency_register.py",
+      "bytes": 25957,
+      "sha256": "e04230c86b94a21ae90108d9741087fbfd2a2247d8013decd21f9ede75197107",
+      "git_blob": "f00c4eda9b9657422cc454670ded8026f3cfa3a8"
+    },
+    {
+      "path": "scripts/ci/test_pq_root_dependency_register.py",
+      "bytes": 50063,
+      "sha256": "685696996beac6cf59c70ca735046a9d06da97b1831e76d89b826c14e117e450",
+      "git_blob": "be65a51b679824b955a2de71a7b9e1774596e518"
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "bytes": 1846315,
+      "sha256": "895a404af8086c3e2dcfe64313778fd95267f35099f0640a18920e76a12597dd",
+      "git_blob": "ad96fa81a7b7f9ff8493c39f8db9111788392654"
+    },
+    {
+      "path": "config/pon/pq-cross-branch-corpus-v1.json",
+      "bytes": 769569,
+      "sha256": "3ca64e1f10e35c59b7a19567be542751e74157c5c249e27786465aa2c9ad6967",
+      "git_blob": "ace56dd4305cf5f699201ead6b58c09e8fc725ff"
+    }
+  ],
+  "publication_preparation_patch_sequence": [
+    {
+      "name": "ingress_fixture.patch",
+      "bytes": 1426,
+      "sha256": "259209a20c839e259cb179841aee5325170cf37debc2ccc6a94fb3f0f82a86a8"
+    },
+    {
+      "name": "source_register_fix.patch",
+      "bytes": 7999,
+      "sha256": "6b14e9e960885d211dff2bf7a44237e38491d5045287217745ca1a063c8534e9"
+    },
+    {
+      "name": "source_register_plan_ai_readback.patch",
+      "bytes": 2665,
+      "sha256": "d759a0e17fb35441a2f351c8f844da4257431188c1e57693ab5f0d05b7b5dca0"
+    },
+    {
+      "name": "current_corpus_pin_fix.patch",
+      "bytes": 3483,
+      "sha256": "a6509c6978e04852d1b3027ea57dba8e9fa0e04326ce10e604d49705e298ea01"
+    }
+  ],
+  "candidate_identity_must_be_rechecked_on_publication_host": true,
+  "readme": {
+    "path": "README.md",
+    "bytes": 6691,
+    "sha256": "f53d21a606549b85a0eef9b7ea02ecd7be1fcd0b7cf098e72e02192eb322cea7"
+  },
+  "outputs": [
+    {
+      "path": "ingress_after_status.json",
+      "bytes": 736,
+      "sha256": "5fdf973c50efa7ab35bbfe3cfd600d618b6a6099ea90b0a3a4338f660e7b780c",
+      "host": "ai395",
+      "job_id": "1a29097272e-774e-9ef0",
+      "capture_origin": "audit_evidence/ingress_after_status.json",
+      "export_method": "original job status JSON",
+      "byte_equality_to_current_capture_verified": true
+    },
+    {
+      "path": "ingress_before_status.json",
+      "bytes": 733,
+      "sha256": "ff7803e52f874e616fb7b8a639cb4a33b0ace12da08f51c646892b64279bd326",
+      "host": "ai395",
+      "job_id": "1a29096c460-774e-9eea",
+      "capture_origin": "audit_evidence/ingress_before_status.json",
+      "export_method": "original job status JSON",
+      "byte_equality_to_current_capture_verified": true
+    },
+    {
+      "path": "ingress_full16_after.stderr.log",
+      "bytes": 2809,
+      "sha256": "91e551b833584006177ac08321ac102bd9d2f8087ba2eb13617a1c27b4cb93c5",
+      "host": "ai395",
+      "job_id": "1a29097272e-774e-9ef0",
+      "capture_origin": "audit_evidence/ingress_full16_after.stderr.log",
+      "export_method": "decoded original tool bytes_hex; no added newline",
+      "byte_equality_to_current_capture_verified": true
+    },
+    {
+      "path": "ingress_full16_after.stdout.log",
+      "bytes": 305,
+      "sha256": "fabd43c9eb5e029155c5db78c0888c21399950861075a7d88297335b0aba97d0",
+      "host": "ai395",
+      "job_id": "1a29097272e-774e-9ef0",
+      "capture_origin": "audit_evidence/ingress_full16_after.stdout.log",
+      "export_method": "decoded original tool bytes_hex; no added newline",
+      "byte_equality_to_current_capture_verified": true
+    },
+    {
+      "path": "ingress_full16_before.stderr.log.gz",
+      "bytes": 1003,
+      "sha256": "9b93a66a99cf53a56264669497ad3553f9f62dab8b2b3b4110809ee526fe749b",
+      "host": "ai395",
+      "job_id": "1a29096c460-774e-9eea",
+      "capture_origin": "audit_evidence/ingress_full16_before.stderr.log",
+      "export_method": "lossless gzip of original tool bytes_hex; mtime zero; preserves unittest trailing whitespace",
+      "byte_equality_to_current_capture_verified": true,
+      "encoding": "gzip",
+      "decoded_bytes": 8028,
+      "decoded_sha256": "37516d587ac2743f457f389855446ff3790c512c68da08b8f794e42d108bcf3c"
+    },
+    {
+      "path": "ingress_full16_before.stdout.log",
+      "bytes": 166,
+      "sha256": "529d19da65bced1508b63c761da63dc6eb81fb38e588294c01383575e36c55f0",
+      "host": "ai395",
+      "job_id": "1a29096c460-774e-9eea",
+      "capture_origin": "audit_evidence/ingress_full16_before.stdout.log",
+      "export_method": "decoded original tool bytes_hex; no added newline",
+      "byte_equality_to_current_capture_verified": true
+    },
+    {
+      "path": "source_register_ai_after.stderr.log",
+      "bytes": 9636,
+      "sha256": "bf9d7642df8446ff7286789a9ac07ac00a7d543d621204d5349530555fe9aecb",
+      "host": "ai395",
+      "job_id": "1a290a4dad5-774e-9fb1",
+      "capture_origin": "audit_evidence/source_register_ai_after.stderr.log",
+      "export_method": "UTF-8 original command-record stream; no added newline",
+      "byte_equality_to_current_capture_verified": true
+    },
+    {
+      "path": "source_register_ai_before.stderr.log",
+      "bytes": 14823,
+      "sha256": "527d6e3ddd28ee39e137ebd9fecdbb73b1fd3d2a824bbad11d73f160636ac31e",
+      "host": "ai395",
+      "job_id": "1a290a4dad5-774e-9fb1",
+      "capture_origin": "audit_evidence/source_register_ai_before.stderr.log",
+      "export_method": "UTF-8 original command-record stream; no added newline",
+      "byte_equality_to_current_capture_verified": true
+    },
+    {
+      "path": "source_register_ai_cli.json",
+      "bytes": 8661,
+      "sha256": "82a9f3df0d45bf6310aa0c4e9fec68242061acc0eeb71d320715f27b2e53fafd",
+      "host": "ai395",
+      "job_id": "1a290a4dad5-774e-9fb1",
+      "capture_origin": "audit_evidence/source_register_ai_cli.json",
+      "export_method": "UTF-8 original command-record stream; no added newline",
+      "byte_equality_to_current_capture_verified": true
+    },
+    {
+      "path": "source_register_ai_command_records.jsonl",
+      "bytes": 35240,
+      "sha256": "9b30f0b1e23b539ead67eb7aec4fa2134d5cad272454aacec790a49fa69a9d90",
+      "host": "ai395",
+      "job_id": "1a290a4dad5-774e-9fb1",
+      "capture_origin": "audit_evidence/source_register_ai_command_records.jsonl",
+      "export_method": "original command-capture bytes",
+      "byte_equality_to_current_capture_verified": true
+    },
+    {
+      "path": "publication_host_direct_entry.jsonl",
+      "bytes": 5123,
+      "sha256": "5f67e38c12dfb5cb4200c9eff83170298204234f58416b2a530aa3715741be88",
+      "host": "main",
+      "export_method": "exact UTF-8 process command records",
+      "capture_origin": "task-owned publication-host process"
+    },
+    {
+      "path": "publication_host_default_tmp.jsonl",
+      "bytes": 5128,
+      "sha256": "d0d1ede21743baca85a56aa627b00b0bf228810137768e59366f8dea49afadcf",
+      "host": "main",
+      "export_method": "exact UTF-8 process command records",
+      "capture_origin": "task-owned publication-host process"
+    },
+    {
+      "path": "publication_host_validation.jsonl",
+      "bytes": 24172,
+      "sha256": "34317fe3e16436c0a0c1367edc0d3e7bcb39ca6c15042e489943e1ae6f86d63a",
+      "host": "main",
+      "export_method": "exact UTF-8 process command records",
+      "capture_origin": "task-owned publication-host process"
+    }
+  ],
+  "ingress_observations": [
+    {
+      "phase": "before",
+      "host": "ai395",
+      "job_id": "1a29096c460-774e-9eea",
+      "historical_exact_argv": null,
+      "exact_argv_in_current_export": false,
+      "recommended_rerun_argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_node_authenticated_ingress_ci.py",
+        "-v"
+      ],
+      "command_scope": "recommended existing workflow command; not claimed as retained historical argv",
+      "exit_code": 1,
+      "status_record": "ingress_before_status.json",
+      "output_complete": true,
+      "output_durable": true,
+      "tests": 16,
+      "failed_subtests": 4,
+      "skips": 0,
+      "unittest_seconds": 0.065,
+      "stdout_log": "ingress_full16_before.stdout.log",
+      "stderr_log": "ingress_full16_before.stderr.log.gz"
+    },
+    {
+      "phase": "after",
+      "host": "ai395",
+      "job_id": "1a29097272e-774e-9ef0",
+      "historical_exact_argv": null,
+      "exact_argv_in_current_export": false,
+      "recommended_rerun_argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/ci",
+        "-p",
+        "test_node_authenticated_ingress_ci.py",
+        "-v"
+      ],
+      "command_scope": "recommended existing workflow command; not claimed as retained historical argv",
+      "exit_code": 0,
+      "status_record": "ingress_after_status.json",
+      "output_complete": true,
+      "output_durable": true,
+      "tests": 16,
+      "failed_subtests": 0,
+      "skips": 0,
+      "unittest_seconds": 0.063,
+      "stdout_log": "ingress_full16_after.stdout.log",
+      "stderr_log": "ingress_full16_after.stderr.log"
+    }
+  ],
+  "source_register_observations": {
+    "host": "ai395",
+    "job_id": "1a290a4dad5-774e-9fb1",
+    "job_exit_code_reported_by_main_audit": 0,
+    "job_complete_durable_output_reported_by_main_audit": true,
+    "command_capture": "source_register_ai_command_records.jsonl",
+    "commands": [
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "historical_exact_argv": true,
+        "exit_code": 0,
+        "stdout_bytes": 41,
+        "stdout_sha256": "3ed57531e3ed3de1bd066f07503d78e49a409bbc5c7336f177c58827545339b9",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh"
+        ],
+        "historical_exact_argv": true,
+        "exit_code": 0,
+        "stdout_bytes": 166,
+        "stdout_sha256": "529d19da65bced1508b63c761da63dc6eb81fb38e588294c01383575e36c55f0",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/ci/test_pq_root_dependency_register.py",
+          "-v"
+        ],
+        "historical_exact_argv": true,
+        "exit_code": 1,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 14823,
+        "stderr_sha256": "527d6e3ddd28ee39e137ebd9fecdbb73b1fd3d2a824bbad11d73f160636ac31e"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "--check",
+          "-"
+        ],
+        "historical_exact_argv": true,
+        "exit_code": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "git",
+          "apply",
+          "-"
+        ],
+        "historical_exact_argv": true,
+        "exit_code": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/ci/test_pq_root_dependency_register.py",
+          "-v"
+        ],
+        "historical_exact_argv": true,
+        "exit_code": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 9636,
+        "stderr_sha256": "bf9d7642df8446ff7286789a9ac07ac00a7d543d621204d5349530555fe9aecb"
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "scripts/ci/pq_root_dependency_register.py",
+          "--root",
+          "."
+        ],
+        "historical_exact_argv": true,
+        "exit_code": 0,
+        "stdout_bytes": 8661,
+        "stdout_sha256": "82a9f3df0d45bf6310aa0c4e9fec68242061acc0eeb71d320715f27b2e53fafd",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "historical_exact_argv": true,
+        "exit_code": 0,
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--stat"
+        ],
+        "historical_exact_argv": true,
+        "exit_code": 0,
+        "stdout_bytes": 315,
+        "stdout_sha256": "7f09a5070a4997acefb614d96919c943401b90085b242d2163bff41d2ae5ea39",
+        "stderr_bytes": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "before": {
+      "tests": 56,
+      "failures": 4,
+      "errors": 1,
+      "unittest_seconds": 0.198,
+      "exit_code": 1,
+      "stderr_log": "source_register_ai_before.stderr.log"
+    },
+    "after": {
+      "tests": 57,
+      "passed": 57,
+      "skips": 0,
+      "unittest_seconds": 0.195,
+      "exit_code": 0,
+      "stderr_log": "source_register_ai_after.stderr.log"
+    },
+    "cli": {
+      "exit_code": 0,
+      "status": "HOLD",
+      "source_revision_bound": false,
+      "source_file_count": 46,
+      "production_activation": false,
+      "stdout_log": "source_register_ai_cli.json"
+    }
+  },
+  "preserved_source_register_fields": {
+    "false_values": 119,
+    "null_values": 89,
+    "historical_identities_preserved": true,
+    "current_source_map_entry_changed": "trillionnium/crates/trnm-pon-node/Cargo.toml"
+  },
+  "current_corpus_bookkeeping": {
+    "current_pins_changed": 4,
+    "other_pins_unchanged": 3752,
+    "historical_inputs_preserved": true,
+    "required_paths_preserved": true,
+    "whole_corpus_check_executed": false
+  },
+  "publication_bookkeeping_after_recorded_tests": [
+    "development-plan readback prose",
+    "four affected current corpus blob pins"
+  ],
+  "scope": {
+    "python_reader_fixture_and_source_inventory_only": true,
+    "native_execution": false,
+    "model_training_or_network_experiments": false,
+    "cryptographic_computation_or_mathematical_research": false,
+    "whole_ci_passed": false,
+    "whole_corpus_check_executed": false,
+    "production_activation": false,
+    "commit_or_push_by_evidence_preparer": false
+  },
+  "provenance_note": "Seven original output streams, two authoritative ingress statuses and one exact source-register command capture. Current files were copied byte-for-byte from freshly exported audit_evidence files. All sizes and SHA-256 values were recalculated, rather than copied from earlier summaries with different trailing-newline sizes. Subsequent publication-host checks remain separate observations. This manifest omits its own digest to avoid self-reference.",
+  "publication_host_observations": {
+    "host": "main",
+    "successful_job": "1a290acf3d1-774e-a095",
+    "tests": {
+      "ingress": {
+        "passed": 16,
+        "seconds": 0.145
+      },
+      "source_register": {
+        "passed": 57,
+        "seconds": 0.571
+      }
+    },
+    "cli": "HOLD",
+    "dev_preflight": "PASS",
+    "staged_preflight": "PASS",
+    "earlier_attempts_preserved": [
+      "publication_host_direct_entry.jsonl",
+      "publication_host_default_tmp.jsonl"
+    ],
+    "environment_correction": "Use the workflow unittest discovery entry and a canonical, non-symlink TMPDIR. Validator contracts were unchanged.",
+    "whole_chain_qualified": false
+  }
+}
