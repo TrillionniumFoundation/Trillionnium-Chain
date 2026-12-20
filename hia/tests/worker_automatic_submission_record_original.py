@@ -9,13 +9,14 @@ Neither mode claims the surrounding replay or filesystem transaction tail.
 """
 from hashlib import sha256
 from pathlib import Path
+from hia.tests.worker_workflow_original import read_original_input, original_workflow_binding
+from hia.tests.worker_retry_main_original import original_main_binding
 import json
 import os
 import re
 import shutil
 import tomllib
 
-from hia.tests.worker_retry_main_original import read_original_input, original_main_binding
 from hia.tests.original_locked_graph import project_original_lock
 from hia.tests.test_worker_audit_active_scope import active_block
 from hia.tests.test_worker_commitment_hash import registry_inputs, run_retained, save
@@ -178,6 +179,7 @@ def compile_original(directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     guard = check_environment(ROOT, os.environ)
+    workflow_binding = original_workflow_binding(ROOT)
     main_binding = original_main_binding(ROOT)
     driver, declarations = fixture_source()
     project = directory / "project"
@@ -222,6 +224,7 @@ def compile_original(directory):
     artifact = project / "target/release" / NAME
     require(registry_inputs(metadata, lock, registry) == before
             and fixture_source() == (driver, declarations)
+            and original_workflow_binding(ROOT) == workflow_binding
             and original_main_binding(ROOT) == main_binding
             and (project / "Cargo.lock").read_bytes() == lock
             and (project / "Cargo.toml").read_text() == MANIFEST
@@ -229,7 +232,9 @@ def compile_original(directory):
             and all(digest(path.read_bytes()) == tool_hashes[name] for name, path in tools.items())
             and artifact.read_bytes().startswith(b"\x7fELF\x02\x01"), "Original compilation source/tool interval changed")
     save(directory / "receipt.json", {"schema": "trnm.worker-automatic-record-original.v1", "status": "PASS",
-         "original_main_binding": main_binding, "source_sha256": PINS, "declarations": {name: {"bytes": len(raw), "sha256": digest(raw)}
+         "workflow_original_binding": workflow_binding,
+         "original_main_binding": main_binding,
+         "source_sha256": PINS, "declarations": {name: {"bytes": len(raw), "sha256": digest(raw)}
                                                   for name, raw in declarations.items()},
          "driver_sha256": digest(driver), "full_lock_sha256": LOCK_SHA256,
          "projected_lock_sha256": digest(lock), "tool_sha256": tool_hashes, "environment_guard": guard,

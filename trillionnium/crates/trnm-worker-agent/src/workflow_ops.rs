@@ -45,6 +45,7 @@ pub(crate) fn compute_commit_hash(
 // authority. Worker identities and caller-supplied digests must occupy exactly
 // one argument even when an upstream task contains shell metacharacters.
 // Preserve ordinary safe tokens byte-for-byte for existing receipts.
+#[cfg(any(not(worker_decisions_hia), test))]
 fn command_shell_token(value: &str) -> String {
     if !value.is_empty()
         && value
@@ -56,7 +57,13 @@ fn command_shell_token(value: &str) -> String {
     format!("'{}'", value.replace('\'', "'\\''"))
 }
 
-pub(crate) fn commit_template(task_id: u64, worker: &str, commit_hash: &str, nonce: u64) -> String {
+#[cfg(any(not(worker_decisions_hia), test))]
+pub(crate) fn commit_template_original(
+    task_id: u64,
+    worker: &str,
+    commit_hash: &str,
+    nonce: u64,
+) -> String {
     format!(
         "trnm-node tx commit-result {} {} {} {}",
         task_id,
@@ -66,7 +73,8 @@ pub(crate) fn commit_template(task_id: u64, worker: &str, commit_hash: &str, non
     )
 }
 
-pub(crate) fn reveal_template(task_id: u64, result_hash: &str, salt_hex: &str) -> String {
+#[cfg(any(not(worker_decisions_hia), test))]
+pub(crate) fn reveal_template_original(task_id: u64, result_hash: &str, salt_hex: &str) -> String {
     format!(
         "trnm-node tx reveal-result {} {} {}",
         task_id,
@@ -96,6 +104,37 @@ pub(crate) fn build_run_once_output(
 pub(crate) fn submit_log_contract_line(submit_log: &Path) -> String {
     format!("submitted=true submit_log={}", submit_log.display())
 }
+
+// BEGIN SELECTED WORKFLOW TEMPLATE DISPATCH V1
+pub(crate) fn commit_template(task_id: u64, worker: &str, commit_hash: &str, nonce: u64) -> String {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::workflow_templates::commit(
+            task_id,
+            worker,
+            commit_hash,
+            nonce,
+        )
+        .expect("selected native Worker commit-template contract failed")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        commit_template_original(task_id, worker, commit_hash, nonce)
+    }
+}
+
+pub(crate) fn reveal_template(task_id: u64, result_hash: &str, salt_hex: &str) -> String {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::workflow_templates::reveal(task_id, result_hash, salt_hex)
+            .expect("selected native Worker reveal-template contract failed")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        reveal_template_original(task_id, result_hash, salt_hex)
+    }
+}
+// END SELECTED WORKFLOW TEMPLATE DISPATCH V1
 
 #[cfg(test)]
 mod tests {
@@ -167,5 +206,94 @@ mod tests {
         assert_eq!(line, "submitted=true submit_log=logs/submit.jsonl");
         assert_eq!(line.matches("submitted=true").count(), 1);
         assert_eq!(line.matches("submit_log=").count(), 1);
+    }
+}
+
+// BEGIN SELECTED WORKFLOW TEMPLATE CONSUMER V1
+#[cfg(all(test, worker_decisions_hia))]
+mod native_workflow_template_tests {
+    use super::*;
+
+    #[test]
+    fn selected_templates_match_retained_original() {
+        let mut strings = vec![
+            String::new(),
+            "safe-_.:/@+=123".to_string(),
+            "quoted' field\0\n\t".to_string(),
+            "中文👋e\u{301}\u{200d}".to_string(),
+            "'".repeat(65_537),
+        ];
+        strings.extend((0u8..=127).map(|byte| char::from(byte).to_string()));
+        strings.extend(
+            [
+                0x80, 0x7ff, 0x800, 0xd7ff, 0xe000, 0xffff, 0x10000, 0x10ffff,
+            ]
+            .map(|scalar| char::from_u32(scalar).unwrap().to_string()),
+        );
+        let numbers = [
+            0,
+            1,
+            9,
+            10,
+            99,
+            100,
+            u32::MAX as u64,
+            1 << 32,
+            1 << 63,
+            u64::MAX,
+        ];
+        for (index, first) in strings.iter().enumerate() {
+            let second = &strings[strings.len() - index - 1];
+            let task = numbers[index % numbers.len()];
+            let nonce = numbers[numbers.len() - index % numbers.len() - 1];
+            assert_eq!(
+                commit_template(task, first, second, nonce),
+                commit_template_original(task, first, second, nonce),
+                "complete commit template differs at case {index}"
+            );
+            assert_eq!(
+                reveal_template(task, first, second),
+                reveal_template_original(task, first, second),
+                "complete reveal template differs at case {index}"
+            );
+        }
+    }
+
+    #[test]
+    fn selected_run_once_output_preserves_original_fields() {
+        let worker = "worker's label / 界";
+        let result = "result\0 value";
+        let salt = "salt'\n value";
+        let commit = "commit field";
+        let observed = build_run_once_output(u64::MAX, worker, result, salt, commit);
+        assert_eq!(observed.task_id, u64::MAX);
+        assert_eq!(observed.worker, worker);
+        assert_eq!(observed.result_hash, result);
+        assert_eq!(observed.salt_hex, salt);
+        assert_eq!(observed.commit_hash, commit);
+        assert_eq!(
+            observed.template_commit,
+            commit_template_original(u64::MAX, worker, commit, u64::MAX)
+        );
+        assert_eq!(
+            observed.template_reveal,
+            reveal_template_original(u64::MAX, result, salt)
+        );
+    }
+
+    #[test]
+    fn selected_templates_preserve_inputs_beyond_one_mebibyte() {
+        let first = format!("'{}終", "a".repeat((1 << 20) + 3));
+        let second = "'".repeat((1 << 19) + 1);
+        let before = (first.clone(), second.clone());
+        assert_eq!(
+            commit_template(u64::MAX, &first, &second, u64::MAX),
+            commit_template_original(u64::MAX, &first, &second, u64::MAX)
+        );
+        assert_eq!(
+            reveal_template(u64::MAX, &first, &second),
+            reveal_template_original(u64::MAX, &first, &second)
+        );
+        assert_eq!((first, second), before);
     }
 }

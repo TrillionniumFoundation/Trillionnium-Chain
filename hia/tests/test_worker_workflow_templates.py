@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from hia.tests.native_support import NativeModule
+from hia.tests.worker_workflow_original import read_original_workflow
 from hia.tests.test_worker_audit_active_scope import active_block
 
 SOURCE = ROOT / "hia/src/worker_agent/workflow_templates.hepta"
@@ -78,7 +79,7 @@ def vectors():
 
 
 def unchanged_original_templates(rows, directory):
-    raw = ORIGINAL.read_bytes()
+    raw = read_original_workflow(ORIGINAL)
     if sha256(raw).hexdigest() != ORIGINAL_SHA256:
         raise ValueError("Active original workflow functions changed")
     compiler = os.environ.get("RUSTC", "rustc")
@@ -196,7 +197,8 @@ class WorkerWorkflowTemplates(unittest.TestCase):
                              for path in (SOURCE, ORIGINAL, Path(__file__).resolve(), ROOT / "hia/components.json",
                                           ROOT / "hia/src/codec/json_primitives.hepta",
                                           ROOT / "hia/src/crypto/sha256_stream.hepta",
-                                          ROOT / "hia/tools/generate_worker_workflow_templates.py")}
+                                          ROOT / "hia/tools/generate_worker_workflow_templates.py",
+                                          ROOT / "hia/tests/worker_workflow_original.py")}
 
     @classmethod
     def tearDownClass(cls):
@@ -223,7 +225,7 @@ class WorkerWorkflowTemplates(unittest.TestCase):
                                                   "output_sha256": sha256(observed.arguments[1]).hexdigest()})
 
     def test_complete_templates_and_shell_token_readback(self):
-        self.assertEqual(sha256(ORIGINAL.read_bytes()).hexdigest(), ORIGINAL_SHA256)
+        self.assertEqual(sha256(read_original_workflow(ORIGINAL)).hexdigest(), ORIGINAL_SHA256)
         cases = []
         for index, row in enumerate(self.rows):
             raw, output = frame(*row), expected(*row)

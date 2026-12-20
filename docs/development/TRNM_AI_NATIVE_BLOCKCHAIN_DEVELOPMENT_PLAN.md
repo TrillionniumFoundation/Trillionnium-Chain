@@ -21334,3 +21334,11 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 显式 Worker decisions 配置增加 adapter retry policy 第三个原生入口。实际事务循环与 LLM 循环使用固定编译器产出的 HIA 饱和指数退避和重试判定；17 字节请求与 9 字节响应使用栈缓冲区，零延迟不调用 sleeper，终止结果、永久错误、最后错误与等待顺序沿用原有语义。四个原始函数以仅修改标识符的方式保留，原始调用闭包只可到达原始 helper，并由冻结函数摘要及负例检查约束。
 
 完整活动 Worker 的独立对照覆盖 814 组全宽数值、1,380 条 LLM 轨迹和 2,049 条事务轨迹；普通 Worker 的默认与 HIA 两种构建另行执行完整测试名单、严格 Clippy、格式及七项构建选择/拒绝检查。实际已执行结果、三入口机器码和源码记录见 [重试接入验证报告](../../hia/qualification/worker-retry-decisions-20261219/report.json)，复现方式见 [活动重试对照说明](../../hia/src/worker_agent/ACTIVE_RETRY.md)。此次接入沿用现有 HIA 策略内核，历史迁移基线保留，由增量调用方清单登记真实消费者；26 个原 Rust 包及默认启用、跨平台、系统资源所有权的验收仍继续推进。
+
+## 2026-12-19：普通 Worker 的完整工作流模板接入 HIA
+
+普通 Worker 的 `workflow_ops::commit_template` 与 `reveal_template` 已接入第四个 Selfhost 入口 `trnm_worker_workflow_templates_hia_v1`；模板字面量、数字格式和转义均由现有 HIA 内核产生。公开调用路径保持原行为，原 Rust 实现保留为严格源码对照。完整模板支持超过 1 MiB 的输入，边界层只负责有界内存分配、帧传递及结果检查。
+
+验收要求保留全部默认测试，新增三项 selected 配置对照，且三个重试对照在两种配置中均执行；原生四入口必须在实际 Worker 与单元测试 ELF 中逐字节一致。当前完整结果、构建配置检查和失败历史见 [工作流入口验收记录](../../hia/qualification/worker-workflow-decisions-20261219/report.json)，调用契约见 [工作流模板说明](../../hia/platform/worker_decisions/WORKFLOW_TEMPLATES.md)。
+
+此次接入不改变已有包退役记录；完整 Worker 原生化、跨目标等价和其他独立 Worker 配置的组合验收继续推进。

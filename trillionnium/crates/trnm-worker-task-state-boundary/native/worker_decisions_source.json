@@ -1,7 +1,7 @@
 {
   "archive": {
-    "bytes": 57668,
-    "sha256": "591193c3338bc8dd1e358d5a7465c116adb0b2071678ebda22074abee421f447"
+    "bytes": 86688,
+    "sha256": "a5d87a871f87d88e04615031eb3f6b70157c999c952dbc5650d0d3ccdeb1534c"
   },
   "backend": "selfhost",
   "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
@@ -63,6 +63,25 @@
       "role": "adapter_retry_policy",
       "source": "hia/src/worker_agent/adapter_retry_policy.hepta",
       "symbol": "trnm_worker_adapter_retry_policy_hia_v1"
+    },
+    {
+      "code": {
+        "bytes": 28283,
+        "sha256": "dc9856da142ad9388a9c3ba95917e078fcca4a89b6523786fffe98ee3233ee92"
+      },
+      "imports": [],
+      "object": {
+        "bytes": 28896,
+        "sha256": "33fcc331f331cbfe69901f39a6bc17e635023766d1248187aa096852acfde14d"
+      },
+      "object_name": "workflow_templates.o",
+      "original_object": {
+        "bytes": 28864,
+        "sha256": "bead855d87f80cc612f4d74ee1482cdb5a2b5d9099313e645e721ec8e3dd60e1"
+      },
+      "role": "workflow_templates",
+      "source": "hia/src/worker_agent/workflow_templates.hepta",
+      "symbol": "trnm_worker_workflow_templates_hia_v1"
     }
   ],
   "schema": "trnm.worker-decisions-static.v1",
@@ -73,8 +92,8 @@
       "sha256": "74805d548d48a75ddde6092889869cd150f147cd59325d0a938b26f40d59bf80"
     },
     "hia/platform/worker_decisions/static_build.py": {
-      "bytes": 12516,
-      "sha256": "20b664bc5366ae8085fb323f789a6c9521aa9a5d05c442a8d9f1645f2c453602"
+      "bytes": 12789,
+      "sha256": "7f66dcbe295f052691ceab01d18ba2c5f8b366f4b463b1d90639796301df6bba"
     },
     "hia/platform/worker_journal_write/contract.py": {
       "bytes": 10053,
@@ -112,6 +131,10 @@
       "bytes": 5533,
       "sha256": "ca4c332a8f892ce370daf719a9b9f6a24e43e9d780ef1ac7fffe9e658a1f414c"
     },
+    "hia/src/worker_agent/workflow_templates.hepta": {
+      "bytes": 22133,
+      "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
+    },
     "hia/toolchain.lock.json": {
       "bytes": 221,
       "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
@@ -140,6 +163,10 @@
       "bytes": 64017,
       "sha256": "1155ab4ae4a79f349aaebe2ce1d3afcbabd3b5c3dee2044a698aae1e294e2c17"
     },
+    "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs": {
+      "bytes": 10067,
+      "sha256": "5390e49c3c1979e8c997e841e452bc6005d7d7dcc9394f372208df0ea4fb6185"
+    },
     "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
       "bytes": 312,
       "sha256": "02577c2e29d6a9ccd14fe2cf912b0b6469dd44a61b36eee6a45ae495bffcee3f"
@@ -161,8 +188,12 @@
       "sha256": "632a28e6dc3ada9c802f6c10b94e0f0279ec7d40f09c5409f4d72af3576538fa"
     },
     "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
-      "bytes": 4591,
-      "sha256": "c1c3f504ed257f5dc001471dd448205ed8cb2ded8df7b364e9768b3c259bc95f"
+      "bytes": 4649,
+      "sha256": "c1c10b9fcb200ebc83a7ca1fe831c5a6fc6f3e106681e20e17af7a30cfe01667"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/workflow_templates.rs": {
+      "bytes": 4722,
+      "sha256": "5a0225af24b325173592ff7f2ea23c007f16a7a118dd5c3fffdbf99d8f57ea1c"
     }
   },
   "target": "x86_64-unknown-linux-gnu",

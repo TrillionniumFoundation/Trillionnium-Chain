@@ -22,6 +22,8 @@ ENTRIES = (
      "trnm_worker_assigned_eligibility_hia_v1"),
     ("adapter_retry_policy", "hia/src/worker_agent/adapter_retry_policy.hepta",
      "trnm_worker_adapter_retry_policy_hia_v1"),
+    ("workflow_templates", "hia/src/worker_agent/workflow_templates.hepta",
+     "trnm_worker_workflow_templates_hia_v1"),
 )
 PUBLICATION = (
     "worker_decisions_source.json", "worker_decisions_binding.rs",
@@ -33,12 +35,14 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-agent/src/assigned.rs",
     "trillionnium/crates/trnm-worker-agent/src/main.rs",
     "trillionnium/crates/trnm-worker-agent/src/proof_adapter.rs",
+    "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
     "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/decisions.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/adapter_retry.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/workflow_templates.rs",
 )
 
 

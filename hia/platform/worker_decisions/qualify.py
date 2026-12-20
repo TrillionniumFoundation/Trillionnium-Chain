@@ -37,6 +37,9 @@ ADDED_TESTS = frozenset({
     "assigned::tests::native_assigned_decision_matches_original_precedence_and_exact_workers",
     "proof_adapter::native_worker_decision_tests::native_model_output_matches_unchanged_original_and_receipt_adapters",
     "proof_adapter::native_worker_decision_tests::native_model_output_borrows_more_than_one_mebibyte",
+    "workflow_ops::native_workflow_template_tests::selected_templates_match_retained_original",
+    "workflow_ops::native_workflow_template_tests::selected_run_once_output_preserves_original_fields",
+    "workflow_ops::native_workflow_template_tests::selected_templates_preserve_inputs_beyond_one_mebibyte",
 })
 RETRY_TESTS = frozenset({
     "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",

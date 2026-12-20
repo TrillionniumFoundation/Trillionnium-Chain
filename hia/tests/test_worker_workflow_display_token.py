@@ -11,6 +11,7 @@ import tomllib
 import unittest
 
 from hia.tests.native_support import NativeModule
+from hia.tests.worker_workflow_original import read_original_workflow
 from hia.tests.test_worker_audit_active_scope import active_block
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,7 +22,7 @@ TAG = b"WDT00001"
 
 
 def original_tokens(vectors):
-    raw = ORIGINAL.read_bytes()
+    raw = read_original_workflow(ORIGINAL)
     if sha256(raw).hexdigest() != CURRENT_WORKFLOW_OPS_SHA:
         raise ValueError("Current Worker workflow source differs")
     signatures = (b"fn command_shell_token(", b"pub(crate) fn commit_template(",
@@ -111,7 +112,10 @@ class WorkerWorkflowDisplayToken(unittest.TestCase):
         self.assertNotEqual(proof["direct"], proof["selfhost"])
         if destination := os.getenv("HIA_WORKER_DISPLAY_PROOF"):
             Path(destination).write_text(json.dumps({
-                "current_source": CURRENT_WORKFLOW_OPS_SHA, "original_output": sha256(observed).hexdigest(),
+                "current_source": sha256(ORIGINAL.read_bytes()).hexdigest(),
+                "retained_original_source": CURRENT_WORKFLOW_OPS_SHA,
+                "original_reader": sha256((ROOT / "hia/tests/worker_workflow_original.py").read_bytes()).hexdigest(),
+                "original_output": sha256(observed).hexdigest(),
                 "original_cases": len(vectors), "native_cases_per_backend": len(cases),
                 "artifacts": proof}, sort_keys=True) + "\n")
 

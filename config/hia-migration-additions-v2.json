@@ -215,6 +215,14 @@
       "hia/platform/worker_decisions/README.md",
       "hia/tests/worker_retry_main_original.py",
       "hia/tests/test_worker_retry_main_original.py"
+    ],
+    "worker-agent/workflow-templates": [
+      "hia/platform/worker_decisions/WORKFLOW_TEMPLATES.md",
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/tests/worker_workflow_original.py",
+      "hia/tests/test_worker_workflow_original.py"
     ]
   },
   "native_foundations": [
