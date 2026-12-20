@@ -211,7 +211,7 @@ impl Inputs {
             .manifests()
             .iter()
             .try_fold(0_u64, |sum, m| {
-                sum.checked_add((m.size() + 4095) / 4096 * 4096)
+                sum.checked_add(m.size().div_ceil(4096) * 4096)
                     .ok_or("reserved extent overflow")
             })?;
         check(

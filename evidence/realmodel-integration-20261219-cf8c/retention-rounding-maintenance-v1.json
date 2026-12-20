@@ -1,0 +1,71 @@
+{
+  "schema": "trnm.realmodel.retention-rounding-maintenance.v1",
+  "parent_commit": "ad71b25d2a0043483ad80a3f20aecb94c006c3a7",
+  "parent_tree": "0df880a7fdc1dc363dacf76f4e646697d48f4594",
+  "prior_source_manifest": {
+    "path": "evidence/realmodel-integration-20261219-cf8c/source-additions.json",
+    "sha256": "2d68e5f46a430f9929591fc18c2cb8724ada902d15dcc174dec00f9b442fac41",
+    "role": "Immutable R integration input history; not a claim about successor current source bytes"
+  },
+  "normal_change": {
+    "path": "trillionnium/crates/trnm-data-availability/examples/real_model_retention.rs",
+    "old_expression": "sum.checked_add((m.size() + 4095) / 4096 * 4096)",
+    "new_expression": "sum.checked_add(m.size().div_ceil(4096) * 4096)",
+    "before_bytes": 22303,
+    "before_sha256": "5e5cf7157592e4e7edb3348f315eebee7ae2392cca3798360d8a5730b0a5238b",
+    "after_bytes": 22302,
+    "after_sha256": "cc1065338de3a00937e01365f111728055440cb93ebcb82705e05823e3e161a0",
+    "changed_lines_added": 1,
+    "changed_lines_removed": 1,
+    "purpose": "Use the equivalent integer div_ceil API required by the existing strict Clippy gate for the observed bounded capacity accounting inputs"
+  },
+  "current_source_files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release.rs",
+      "bytes": 8818,
+      "sha256": "1fb061ef851d8bee24a06eea658818e604335b1b0ef9f80fbcd476fb82eff70e"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release/consume.rs",
+      "bytes": 15163,
+      "sha256": "1e227b707b6e43253bbe6d0f3ee11985f1aa01b105e995b4f3da79df335b788c"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release/prepare.rs",
+      "bytes": 14147,
+      "sha256": "698e67d7d08e713df9078806359e9b059c18f7c8ccb561fe4b4cfa0a3df8a388"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_release/serve.rs",
+      "bytes": 6236,
+      "sha256": "5178180b1ce34d12071322a7c3bd01195e80bef2ec32890c58c4074f44d70e04"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_retention.rs",
+      "bytes": 22302,
+      "sha256": "cc1065338de3a00937e01365f111728055440cb93ebcb82705e05823e3e161a0"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/real_model_retention/observe.rs",
+      "bytes": 2975,
+      "sha256": "8e88a382bfa83a01d6c3f9cd8d68044035385bbe26987df2fcd8971072f3f029"
+    }
+  ],
+  "lock_sha256": "e6dd72ad4a17616c5384641a3e880985f5b62fb99a12fc74012d50e1c505346c",
+  "original_failed_observation": {
+    "job": "1a291e29406-774e-b4ba",
+    "actual_source_commit": "ad71b25d2a0043483ad80a3f20aecb94c006c3a7",
+    "binary_build_pass": true,
+    "strict_clippy_pass": false,
+    "diagnostic_sha256": "54610224281efd4c5af68f42e50bfd3cc7955357104cd9bad5eb106ffe804831",
+    "specific_lint": "manual_div_ceil",
+    "original_raw_logs_retained": true
+  },
+  "gate_relaxed": false,
+  "lint_allow_added": false,
+  "readiness_included": false,
+  "inference_worker_bytes_changed": false,
+  "historical_evidence_changed": false,
+  "legacy_program_fields_unmodified": true,
+  "subsequent_exact_commit_validation": "pending; external build/run receipts bind the actual successor commit, tree, source roster, lock, environment and binary"
+}

@@ -21413,3 +21413,7 @@ Bounded normal Worker profiles and the retained fixed-packet Node lifecycle have
 原始来源与清单分别位于 `evidence/realmodel-cts1-20261219-cf8c/`、`evidence/realmodel-retention-20261219-cf8c/`、`evidence/realmodel-costs-20261219-cf8c/`；`evidence/realmodel-integration-20261219-cf8c/source-additions.json` 固定本次新增源、父提交和旧证据范围。本节只登记整合输入；新提交的构建、功能门和性能结果须另有该提交的实际回执，旧 D 的通过不自动转授。
 
 当前仍须分别闭合：普通 Hepta 授权/训练/发布与本数据面的接线、原消费者单次效果和真实结算、持久运行租约与 GC/回滚、完整可搬运执行环境、持续整链吞吐与全部成本、独立运营者可用性、未参与选择的未来任务收益及完整迁移 profile。三个环境声明文件并非全部 Python/PyTorch 依赖。当前多个宿主属于同一运营者；相同 prompt 的功能通过不能填补学习收益门。本次没有执行整套 CI、生产激活或新密码学研究。
+
+## 2026-12-19：真实模型例程的严格 lint 普通维护（S）
+
+保留已提交 R `ad71b25d2a0043483ad80a3f20aecb94c006c3a7` 的两例程真实构建通过和严格 Clippy `manual_div_ceil` 失败原始记录。本后继仅将 retention 容量计量的一行整数上取整表达式改用 `div_ceil`，没有添加 lint 允许项或降低门。原 `source-additions.json` 保持为 R 的历史输入清单；当前六个源文件身份登记在 `evidence/realmodel-integration-20261219-cf8c/retention-rounding-maintenance-v1.json`。源码提交后的严格 Clippy、构建和正常运行结果须由外部回执绑定实际提交、树、锁及二进制，不能转授 R 或 D 的结果。程序既有 D 基线显示字段原样保留，并仅作为历史嵌入 pin 解释。本提交不含 readiness 改动、模型收益、持久执行租约、整网吞吐或完整 CI 资格；有限 readiness 对照将使用本维护后继的共同基线。
