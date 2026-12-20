@@ -382,7 +382,8 @@ fn verifier_status_for_ack_status(ack_status: &str) -> &'static str {
     }
 }
 
-fn classify_flush_ack(
+#[cfg(any(not(worker_decisions_hia), test))]
+fn classify_flush_ack_original(
     commit_res: &AdapterExecResult,
     reveal_res: &AdapterExecResult,
     ack_log: &std::path::Path,
@@ -467,6 +468,273 @@ fn classify_flush_ack(
         },
     )
 }
+
+// BEGIN SELECTED ACK FLUSH VERDICT DISPATCH V1
+#[cfg(all(test, worker_decisions_hia))]
+std::thread_local! {
+    static ACK_VERDICT_NATIVE_CALLS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+fn classify_flush_ack(
+    commit_res: &AdapterExecResult,
+    reveal_res: &AdapterExecResult,
+    ack_log: &std::path::Path,
+    task_id: u64,
+) -> Result<(&'static str, &'static str, String)> {
+    #[cfg(not(worker_decisions_hia))]
+    {
+        classify_flush_ack_original(commit_res, reveal_res, ack_log, task_id)
+    }
+    #[cfg(worker_decisions_hia)]
+    {
+        classify_flush_ack_selected(commit_res, reveal_res, ack_log, task_id)
+    }
+}
+
+#[cfg(worker_decisions_hia)]
+fn classify_flush_ack_selected(
+    commit_res: &AdapterExecResult,
+    reveal_res: &AdapterExecResult,
+    ack_log: &std::path::Path,
+    task_id: u64,
+) -> Result<(&'static str, &'static str, String)> {
+    use trnm_worker_task_state_boundary::ack_flush_verdict::{self, AckFlushVerdict};
+
+    let previous_ack_hashes = persisted_ack_hashes_for_task(ack_log, task_id)?;
+    let previous_commit_tx_hash = previous_ack_hashes.commit_tx_hash;
+    let previous_reveal_tx_hash = previous_ack_hashes.reveal_tx_hash;
+    let observed_commit_tx_hash = normalize_adapter_tx_hash(commit_res.tx_hash.as_deref());
+    let observed_reveal_tx_hash = normalize_adapter_tx_hash(reveal_res.tx_hash.as_deref());
+
+    let commit_idempotent_ok = should_execute_reveal(commit_res);
+    let reveal_idempotent_ok = reveal_res.ok || is_idempotent_duplicate_ok(reveal_res.rc);
+
+    let commit_hash_observed = receipt_hash_observed(
+        observed_commit_tx_hash,
+        previous_commit_tx_hash,
+        commit_res.rc,
+    );
+    let reveal_hash_observed = receipt_hash_observed(
+        observed_reveal_tx_hash,
+        previous_reveal_tx_hash,
+        reveal_res.rc,
+    );
+
+    #[cfg(test)]
+    ACK_VERDICT_NATIVE_CALLS.with(|calls| calls.set(calls.get() + 1));
+    let verdict = ack_flush_verdict::classify([
+        commit_idempotent_ok,
+        reveal_idempotent_ok,
+        commit_hash_observed,
+        reveal_hash_observed,
+        commit_res.terminal,
+        reveal_res.terminal,
+    ])
+    .map_err(|error| anyhow::anyhow!("selected HIA Ack verdict contract failed: {error:?}"))?;
+    Ok(match verdict {
+        AckFlushVerdict::Accepted => (
+            "accepted",
+            "idempotent_ok",
+            format!(
+                "idempotent-ok commit_rc={} reveal_rc={}",
+                commit_res.rc, reveal_res.rc
+            ),
+        ),
+        AckFlushVerdict::MissingReceipt => (
+            "failed",
+            "missing_tx_hash_receipt",
+            format!(
+                "missing-tx-hash-receipt commit_tx_hash_present={} reveal_tx_hash_present={} commit_rc={} reveal_rc={}",
+                commit_hash_observed, reveal_hash_observed, commit_res.rc, reveal_res.rc
+            ),
+        ),
+        AckFlushVerdict::CommitRejected => (
+            "rejected",
+            "commit_rejected_skip_reveal",
+            format!(
+                "deterministic-commit-rejection-skip-reveal commit_rc={} reveal_rc={}",
+                commit_res.rc, reveal_res.rc
+            ),
+        ),
+        AckFlushVerdict::DeterministicRejected => (
+            "rejected",
+            "deterministic_rejection",
+            format!(
+                "deterministic-rejection commit_rc={} reveal_rc={}",
+                commit_res.rc, reveal_res.rc
+            ),
+        ),
+        AckFlushVerdict::Transient => (
+            "failed",
+            "retry_exhausted_or_transient",
+            format!(
+                "transient-or-exhausted-retries commit_rc={} reveal_rc={}",
+                commit_res.rc, reveal_res.rc
+            ),
+        ),
+    })
+}
+// END SELECTED ACK FLUSH VERDICT DISPATCH V1
+
+// BEGIN SELECTED ACK FLUSH VERDICT TESTS V1
+#[cfg(all(test, worker_decisions_hia))]
+mod native_ack_verdict_tests {
+    use super::{classify_flush_ack, classify_flush_ack_original, ACK_VERDICT_NATIVE_CALLS};
+    use crate::{append_ack, AdapterExecResult, RC_DUPLICATE, RC_OK, RC_SKIPPED};
+    use std::collections::BTreeSet;
+    use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+
+    fn calls() -> u64 {
+        ACK_VERDICT_NATIVE_CALLS.with(std::cell::Cell::get)
+    }
+
+    fn compare(
+        commit: &AdapterExecResult,
+        reveal: &AdapterExecResult,
+        path: &std::path::Path,
+        task: u64,
+    ) -> (&'static str, &'static str, String) {
+        let expected = classify_flush_ack_original(commit, reveal, path, task).unwrap();
+        let before = calls();
+        let actual = classify_flush_ack(commit, reveal, path, task).unwrap();
+        assert_eq!(calls(), before + 1);
+        assert_eq!(actual, expected);
+        actual
+    }
+
+    #[test]
+    fn selected_ack_verdict_matches_all_original_fact_patterns() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("missing-ack.jsonl");
+        let mut reasons = BTreeSet::new();
+        let before = calls();
+        for bits in 0u8..64 {
+            let commit = AdapterExecResult {
+                ok: bits & 1 != 0,
+                rc: if bits & 1 != 0 { RC_OK } else { RC_SKIPPED },
+                tx_hash: (bits & 4 != 0).then(|| "commit-live".to_string()),
+                terminal: bits & 16 != 0,
+            };
+            let reveal = AdapterExecResult {
+                ok: bits & 2 != 0,
+                rc: if bits & 2 != 0 { RC_OK } else { RC_SKIPPED },
+                tx_hash: (bits & 8 != 0).then(|| "reveal-live".to_string()),
+                terminal: bits & 32 != 0,
+            };
+            reasons.insert(compare(&commit, &reveal, &path, u64::MAX).1);
+        }
+        assert_eq!(calls(), before + 64);
+        assert_eq!(
+            reasons,
+            BTreeSet::from([
+                "idempotent_ok",
+                "missing_tx_hash_receipt",
+                "commit_rejected_skip_reveal",
+                "deterministic_rejection",
+                "retry_exhausted_or_transient",
+            ])
+        );
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn selected_ack_verdict_preserves_receipts_reasons_and_full_width_codes() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("ack.jsonl");
+        append_ack(
+            &path,
+            101,
+            "failed",
+            Some("  prior-commit  ".to_string()),
+            Some("\nprior-reveal\t".to_string()),
+            Some("prior".to_string()),
+            Some("run-prior".to_string()),
+        )
+        .unwrap();
+        let unchanged = std::fs::read(&path).unwrap();
+        for rc in [i32::MIN, -1, RC_OK, RC_DUPLICATE, RC_SKIPPED, i32::MAX] {
+            for terminal in [false, true] {
+                let commit = AdapterExecResult {
+                    ok: false,
+                    rc,
+                    tx_hash: Some("\u{200b}\u{feff}\u{2060} \n\t".to_string()),
+                    terminal,
+                };
+                let reveal = AdapterExecResult {
+                    ok: false,
+                    rc,
+                    tx_hash: None,
+                    terminal,
+                };
+                compare(&commit, &reveal, &path, 101);
+                compare(&commit, &reveal, &path, 102);
+            }
+        }
+        let large = "界".repeat((1 << 20) / 3 + 1);
+        assert!(large.len() > 1 << 20);
+        let commit = AdapterExecResult {
+            ok: true,
+            rc: i32::MIN,
+            tx_hash: Some(format!("\u{200b}{large}\u{feff}")),
+            terminal: true,
+        };
+        let reveal = AdapterExecResult {
+            ok: true,
+            rc: i32::MAX,
+            tx_hash: Some("  live-reveal  ".to_string()),
+            terminal: true,
+        };
+        assert_eq!(compare(&commit, &reveal, &path, 101).1, "idempotent_ok");
+        assert_eq!(std::fs::read(&path).unwrap(), unchanged);
+    }
+
+    #[test]
+    fn selected_ack_verdict_keeps_original_journal_error_before_native() {
+        use std::io::Write;
+        let directory = tempfile::tempdir().unwrap();
+        let commit = AdapterExecResult {
+            ok: true,
+            rc: RC_OK,
+            tx_hash: Some("commit".to_string()),
+            terminal: true,
+        };
+        let reveal = AdapterExecResult {
+            ok: true,
+            rc: RC_OK,
+            tx_hash: Some("reveal".to_string()),
+            terminal: true,
+        };
+        let mut paths = vec![directory.path().to_path_buf()];
+        for (name, bytes, mode) in [
+            ("invalid-utf8", b"\xff\n".as_slice(), 0o600),
+            ("invalid-json", b"{\n".as_slice(), 0o600),
+            ("unterminated", b"{\"task_id\":1}".as_slice(), 0o600),
+            ("writable-by-others", b"\n".as_slice(), 0o666),
+        ] {
+            let path = directory.path().join(name);
+            let mut stream = std::fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .mode(0o600)
+                .open(&path)
+                .unwrap();
+            stream.write_all(bytes).unwrap();
+            stream
+                .set_permissions(std::fs::Permissions::from_mode(mode))
+                .unwrap();
+            drop(stream);
+            paths.push(path);
+        }
+        for path in paths {
+            let expected = classify_flush_ack_original(&commit, &reveal, &path, 1).unwrap_err();
+            let before = calls();
+            let actual = classify_flush_ack(&commit, &reveal, &path, 1).unwrap_err();
+            assert_eq!(calls(), before);
+            assert_eq!(format!("{actual:#}"), format!("{expected:#}"));
+        }
+    }
+}
+// END SELECTED ACK FLUSH VERDICT TESTS V1
 
 #[cfg(test)]
 mod tests {

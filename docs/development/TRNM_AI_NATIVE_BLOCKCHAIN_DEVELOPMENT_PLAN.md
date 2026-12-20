@@ -21362,3 +21362,9 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 时钟构建预检使用独立版本的命名清单，逐项核对当前 29 个包的名称、路径、版本及 Cargo 工作区成员。既有 28 包预检保持原字节；新构建记录使用 trnm.worker-clock-build.v2。原时钟 ABI、HIA 转换内核、平台构造器和原始 now_ms 对照保持不变。
 
 13 项来源与预检控制、6 项原有原生测试及 682 次 Direct/Selfhost 调用的实际结果见 [时钟构建验收](../../hia/qualification/worker-clock-roster-20261219/report.json)，接口与构建说明见 [Worker 时钟](../../hia/platform/worker_clock/README.md)。
+
+## 2026-12-19：普通 Worker 的确认结果分类接入 HIA
+
+既有 ack_flush_verdict 内核通过第六个 Selfhost 入口接入真实 classify_flush_ack。持久化回执读取、字符串归一化和重复提交规则保留原顺序，HIA 根据六项事实决定五种结果；调用者保留原状态、原因及完整诊断文本。日志错误在原生调用前返回。
+
+原始分类函数、回执辅助函数和 process_submission_record 调用体均核验完整原文；早期 publication 对照经显式逆换恢复其独立历史文件。完整测试、六段原生文本比对和构建配置检查见 [确认分类验收](../../hia/qualification/worker-ack-verdict-decisions-20261219/report.json)，接口见 [确认分类说明](../../hia/platform/worker_decisions/ACK_FLUSH_VERDICT.md)。

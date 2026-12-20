@@ -244,6 +244,16 @@
       "hia/platform/worker_clock/preflight.py",
       "hia/platform/worker_clock/workspace-roster-v1.json",
       "hia/tests/test_worker_clock_preflight.py"
+    ],
+    "worker-agent/ack-flush-verdict": [
+      "hia/platform/worker_decisions/ACK_FLUSH_VERDICT.md",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/tests/rust_worker_ack_flush_value_observer.rs",
+      "hia/tests/test_worker_ack_flush_original.py",
+      "hia/tests/test_worker_ack_flush_verdict.py",
+      "hia/tests/worker_ack_flush_original.py",
+      "hia/platform/worker_decisions/check_profiles.py"
     ]
   },
   "native_foundations": [

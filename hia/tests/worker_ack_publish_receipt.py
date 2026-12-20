@@ -7,6 +7,7 @@ import selectors
 import subprocess
 import time
 from hia.tests.native_support import NativeModule
+from hia.tests.worker_ack_flush_original import read_original_publication
 
 ROOT=Path(__file__).resolve().parents[2]
 SOURCE=ROOT/"hia/src/worker_agent/ack_publish_receipt.hepta"
@@ -29,8 +30,8 @@ OUT,WORK=b"\xa5"*9,b"\xc7"*11
 
 def prepare(root):
     target=root/ACTUAL
-    raw=target.read_bytes()
-    if raw!=(ROOT/ACTUAL).read_bytes():
+    raw=read_original_publication(target)
+    if raw!=read_original_publication(ROOT/ACTUAL):
         raise ValueError("frozen original publication owner differs")
     start=raw.index(b"pub(crate) fn process_submission_record(")
     end=raw.index(b"\nfn submission_args(",start)

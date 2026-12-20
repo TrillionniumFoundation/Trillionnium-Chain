@@ -24,6 +24,7 @@ from hia.tests import check_worker_task_lock_consumer as retained
 from hia.tests import worker_active_retry_original as retry_reference
 from hia.tests import worker_active_error_truncate_original as truncate_reference
 from hia.tests import worker_retry_main_original as main_reference
+from hia.tests import worker_ack_flush_original as ack_reference
 from . import static_build as native
 
 ROOT = native.ROOT
@@ -42,6 +43,9 @@ ADDED_TESTS = frozenset({
     "workflow_ops::native_workflow_template_tests::selected_templates_match_retained_original",
     "workflow_ops::native_workflow_template_tests::selected_run_once_output_preserves_original_fields",
     "workflow_ops::native_workflow_template_tests::selected_templates_preserve_inputs_beyond_one_mebibyte",
+    "flush_submission::native_ack_verdict_tests::selected_ack_verdict_matches_all_original_fact_patterns",
+    "flush_submission::native_ack_verdict_tests::selected_ack_verdict_preserves_receipts_reasons_and_full_width_codes",
+    "flush_submission::native_ack_verdict_tests::selected_ack_verdict_keeps_original_journal_error_before_native",
 })
 RETRY_TESTS = frozenset({
     "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",
@@ -388,6 +392,7 @@ def qualify(output, target, native_directory, selected_target=None):
             "run_llm_adapter_once": truncate_reference.CALLER,
         }
         result["complete_original_worker_main"] = main_reference.original_main_binding(ROOT)
+        result["complete_original_flush_submission"] = ack_reference.original_ack_binding(ROOT)
         before, native_before = sources(), native_inputs(native_directory)
         save(output / "source-before.json", before)
         save(output / "native-before.json", native_before)
