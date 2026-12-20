@@ -643,18 +643,14 @@ impl StorageSourceView<'_> {
             if let Some(work) = work.as_deref_mut() {
                 work.chunk(expected.size, subtree_width(self.binding.manifest()), false)?;
             }
-            let bytes = self
-                .store
-                .chunk_with_deadline(expected.sha256, Some(deadline))?
-                .ok_or(CellErrorV1::Unavailable)?;
-            let levels = self
-                .binding
-                .checked_chunk_levels(index as u32, &bytes, Some(deadline))?;
+            let checked =
+                self.binding
+                    .read_checked_cas_chunk(self.store, index as u32, Some(deadline))?;
             source::checkpoint(work)?;
             *source = Some(SourceChunk {
                 index,
-                bytes,
-                levels,
+                bytes: checked.bytes,
+                levels: checked.levels,
             });
         }
         Ok(source.as_ref().unwrap())

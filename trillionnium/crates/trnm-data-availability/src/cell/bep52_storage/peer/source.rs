@@ -19,8 +19,7 @@ use std::{
 
 use super::*;
 use crate::cell::{
-    bep52_storage::{check_pins, check_read_limits, leaf_levels},
-    store::verify_chunk_with_deadline,
+    bep52_storage::{check_pins, check_read_limits, leaf_levels, read_checked_cas_bytes},
     MAX_CHUNK_BYTES,
 };
 
@@ -207,10 +206,7 @@ pub(super) fn prepare_metered<'a>(
     for expected in manifest.chunks() {
         session.check(session.deadline())?;
         work.chunk(expected.size, width, true)?;
-        let bytes = store
-            .chunk_with_deadline(expected.sha256, Some(limits.deadline))?
-            .ok_or(CellErrorV1::Unavailable)?;
-        verify_chunk_with_deadline(expected, &bytes, Some(limits.deadline))?;
+        let bytes = read_checked_cas_bytes(store, expected, Some(limits.deadline))?;
         full.update(&bytes);
         roots.push(leaf_levels(&bytes, width).last().unwrap()[0]);
         work.checkpoint()?;

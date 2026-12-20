@@ -580,3 +580,62 @@ fn missing_storage_bytes_cannot_create_a_verified_mapping() {
         Err(CellErrorV1::Unavailable)
     ));
 }
+
+#[test]
+fn checked_cas_bindings_and_trees_match_raw_verification_for_valid_payloads() {
+    for size in [
+        1,
+        16_384,
+        16_385,
+        65_537,
+        MAX_CHUNK_BYTES as usize,
+        MAX_CHUNK_BYTES as usize + 257,
+    ] {
+        let bytes: Vec<_> = (0..size).map(|i| (i % 251) as u8).collect();
+        let manifest = manifest(&bytes, MAX_CHUNK_BYTES);
+        let reference = CellBep52StorageBindingV2::from_pinned_reader(
+            &manifest,
+            manifest.id(),
+            &context(),
+            &mut Cursor::new(&bytes),
+            limits(&manifest),
+        )
+        .unwrap();
+        let directory = tempfile::tempdir().unwrap();
+        let store = cache(&directory.path().join("cas-reuse.sqlite"));
+        for (expected, chunk) in manifest
+            .chunks()
+            .iter()
+            .zip(bytes.chunks(MAX_CHUNK_BYTES as usize))
+        {
+            store.put_chunk(expected, chunk).unwrap();
+        }
+        let observed = CellBep52StorageBindingV2::from_pinned_store(
+            &manifest,
+            manifest.id(),
+            &context(),
+            &store,
+            limits(&manifest),
+        )
+        .unwrap();
+        assert_eq!(observed, reference);
+        assert_eq!(observed.info_bytes(), reference.info_bytes());
+        assert_eq!(observed.metainfo_bytes(), reference.metainfo_bytes());
+        for (index, original) in bytes.chunks(MAX_CHUNK_BYTES as usize).enumerate() {
+            let deadline = Some(limits(&manifest).deadline);
+            let checked = observed
+                .read_checked_cas_chunk(&store, index as u32, deadline)
+                .unwrap();
+            assert_eq!(checked.bytes, original);
+            assert_eq!(
+                checked.levels,
+                reference
+                    .checked_chunk_levels(index as u32, original, deadline)
+                    .unwrap()
+            );
+            reference
+                .verify_storage_chunk(index as u32, &checked.bytes)
+                .unwrap();
+        }
+    }
+}

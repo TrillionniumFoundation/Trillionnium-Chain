@@ -18061,3 +18061,99 @@ A new fixed commit still needs its own original full-source controls, strict
 workspace Clippy and seven ordinary native observations. Frozen source inputs,
 finite PQ rosters, checker bodies, acceptance conditions and all HOLD/false/null
 qualification fields remain unchanged.
+
+
+## 2026-12-20: retain exact-head matched-I/O failures and reuse verified CAS buffers
+
+Review the storage branch at
+`120028cc1ec2212e714c9db599973da88e0c73ef` with its original locked Rust
+1.95.0 toolchain. The existing
+`parallel_throughput_observer --matched-io-v2` already compares blocking
+one-peer, nonblocking one-peer and nonblocking two-peer paths. Reuse that
+observer unchanged: 8 MiB and 32 MiB, metering off/on, three repeats per
+case, two persistent per-arm source owners, the original 10-second
+per-owner CPU cap, original deadlines and original reservation/network
+caps. All sources, clients and bounded 20 ms RTT proxies occupy one
+desktop host; this is not independently operated or WAN evidence.
+
+The untouched-head baseline executes all 42 records and exits 1:
+33 of 36 observations pass, three fail, and one final-owner group fails.
+At 32 MiB with metering enabled, source 0 reaches 10,056,152,797 ns
+during repeat 2 `parallel_2_w64`, latches refusal, and accepts only seven
+of the required nine connections. Preserve this failure as the result of
+that immutable source/binary/host contract. Neither historical success
+on another machine nor a subsequent code change replaces it.
+
+The local four-file candidate removes immediate duplicate digest work on
+the same owned bytes returned by the existing verifying CAS read. Private
+helpers bind that read to the same expected chunk, retain length and
+deadline checks, and preserve ordered payload validation and the original
+BEP52 leaf/tree/root checks. The arbitrary caller-byte verification path
+remains unchanged. There is no new persistent cache, algorithm change,
+owner renewal, resource-cap change or reservation discount. The patch
+SHA-256 is
+`381ea545cbcdfc4cb3c095e08cd247077556acdc4c25a8dbf09adff71d50fbb3`.
+
+One focused positive differential test passes for six valid boundary
+sizes: 1, 16,384, 16,385, 65,537, 4 MiB and 4 MiB + 257 bytes. It compares
+CAS-derived bindings, metadata, bytes and trees with the unchanged
+reader/raw verification path. Exactly one selected test executes; 995
+unrelated tests are filtered. Workspace formatting, locked offline
+metadata, scoped release library/observer Clippy with `-D warnings`,
+and the locked offline release observer build pass. Preserve the earlier
+sparse-input compilation failure and formatting-module resolution failure;
+their missing exact-head fixture/source inputs were materialized without
+executing stored adversarial or fuzz campaigns. Full workspace/all-targets
+qualification is not claimed by these focused gates.
+
+One separate candidate matrix, with exactly the original observer
+contract, also executes all 42 records and exits 1. Now 34 of 36
+observations pass, two fail, and one final-owner group fails. The previous
+32 MiB metered `parallel_2_w64` observation completes, but the subsequent
+`window_w64` crosses the same source-owner cap at 10,000,068,049 ns;
+`parallel_1_w64` retains the refusal. Final source 0 connections are eight
+of nine. The owner CPU limit is cooperative thread-CPU accounting, not a
+hard wall-time preemption promise. This candidate improves normal-path
+work but leaves the original CPU-budget obligation open.
+
+Nine groups contain all three passing observations in both runs.
+Their descriptive median goodput is 6.37% to 14.80% higher and summed
+source-thread CPU is 17.86% to 26.84% lower in the candidate. For 32 MiB
+with metering off, the blocking/one-peer nonblocking/two-peer nonblocking
+medians are 6.918/6.821/8.491 MiB/s before and 7.483/7.256/9.342 MiB/s
+after. These sequential local n=3 observations carry no statistical
+significance claim. Failed groups retain null medians; survivor-only
+medians are not substituted. A passing subgroup cannot qualify its
+subsequently failed shared-owner campaign.
+
+Independent arithmetic of the retained JSONL reconstructs 429 baseline
+and 430 candidate record, goodput, owner-counter continuity, deadline and
+final-count checks with zero mismatches. This is 859 replay checks, not
+859 native tests. Failed rows omit completion/goodput fields, and a final
+row with `error=null` can still fail its expected connection count.
+Both preregistered contracts match except measured fixture preparation
+time. Both before/after source, binary and lock checks are preserved.
+
+The complete local handoff is
+`storage-audit-evidence-desktop-20261220.tar.gz`, 1,239,927 bytes,
+SHA-256
+`47353a0d5ec592445b749c7d6065b53d0d6b0e124f8e04946e2e2b8ffff71cf2`.
+Its manifest covers 138 evidence files, including both raw matrices,
+terminal receipts, failed setup logs, the unchanged original files,
+four-file patch, readable change notes and independent arithmetic.
+The base binary SHA-256 is
+`0a060ea278631ed0fd86f342190fa4beebab279ae74a653aee06b3df4481f055`;
+the tested candidate binary SHA-256 is
+`03de93dcdc768ebda06370662cd124b142ee6c2157b0686e071f7c262edd5a73`.
+The native runs were performed on an uncommitted patch. A subsequent Git
+commit does not retroactively change their measured source snapshots. This
+plan entry was added after those runs; exact committed-source checks and
+any eventual required CI remain separate.
+
+Both native campaigns remain `HOLD_NO_GO`, with
+`desktop_failure_superseded=false` and `whole_chain_qualified=false`.
+Warm/unspecified source pages, one synthetic tensor member, single-host
+proxies and full source preparation do not establish full-model loading,
+useful training throughput, chain TPS, public discovery, durable distributed
+custody or Hepta execution/activation authority. This local observation
+grants no production activation or whole-system qualification.

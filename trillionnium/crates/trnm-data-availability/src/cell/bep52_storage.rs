@@ -10,9 +10,10 @@ use std::{io::Read, time::Instant};
 use sha2::{Digest, Sha256};
 
 use super::{
-    digest_hex, require, store::verify_chunk_with_deadline, CellBep52MagnetV1, CellContextV1,
-    CellDigestV1, CellErrorV1, CellManifestV1, CellReleaseLimitsV1, CellResultV1, CellStoreV1,
-    MAX_CELL_BYTES,
+    digest_hex, require,
+    store::{verify_chunk_length, verify_chunk_with_deadline},
+    CellBep52MagnetV1, CellChunkV1, CellContextV1, CellDigestV1, CellErrorV1, CellManifestV1,
+    CellReleaseLimitsV1, CellResultV1, CellStoreV1, MAX_CELL_BYTES,
 };
 
 mod peer;
@@ -100,11 +101,26 @@ impl CellBep52StorageBindingV2 {
     ) -> CellResultV1<Self> {
         check_pins(manifest, expected_manifest, expected_context)?;
         check_read_limits(manifest, limits)?;
-        Self::from_chunks(manifest, expected_manifest, limits, |index, _| {
-            store
-                .chunk_with_deadline(manifest.chunks()[index].sha256, Some(limits.deadline))?
-                .ok_or(CellErrorV1::Unavailable)
-        })
+        // The CAS checks each owned byte buffer against this exact chunk hash.
+        // Retain length, ordered payload and BEP52 checks without repeating that
+        // same digest. The arbitrary-reader path below keeps its full check.
+        let mut full = Sha256::new();
+        let mut roots = Vec::with_capacity(manifest.chunks().len());
+        let width = subtree_width(manifest);
+        for expected in manifest.chunks() {
+            check_deadline(limits.deadline)?;
+            let bytes = read_checked_cas_bytes(store, expected, Some(limits.deadline))?;
+            full.update(&bytes);
+            roots.push(leaf_levels(&bytes, width).last().unwrap()[0]);
+            check_deadline(limits.deadline)?;
+        }
+        require(
+            <CellDigestV1>::from(full.finalize()) == manifest.payload_sha256(),
+            "BEP52 storage complete payload digest",
+        )?;
+        let binding = Self::from_roots(manifest, expected_manifest, roots);
+        check_deadline(limits.deadline)?;
+        Ok(binding)
     }
 
     fn from_chunks(
@@ -351,6 +367,33 @@ impl CellBep52StorageBindingV2 {
             "BEP52 storage chunk subtree",
         )?;
         Ok(levels)
+    }
+
+    // This entry point owns the CAS read, so arbitrary caller-provided bytes
+    // cannot skip their original digest check. Only this returned owned buffer
+    // is used to derive the checked BEP52 tree.
+    fn read_checked_cas_chunk(
+        &self,
+        store: &CellStoreV1,
+        index: u32,
+        deadline: Option<Instant>,
+    ) -> CellResultV1<CheckedCasStorageChunk> {
+        let expected = self
+            .manifest
+            .chunks()
+            .get(index as usize)
+            .ok_or(CellErrorV1::Invalid("BEP52 storage chunk index"))?;
+        let bytes = read_checked_cas_bytes(store, expected, deadline)?;
+        let levels = leaf_levels(&bytes, subtree_width(&self.manifest));
+        let root = levels.last().unwrap()[0];
+        if let Some(end) = deadline {
+            check_deadline(end)?;
+        }
+        require(
+            root == self.piece_roots()[index as usize],
+            "BEP52 storage chunk subtree",
+        )?;
+        Ok(CheckedCasStorageChunk { bytes, levels })
     }
 
     /// Check a chunk once and retain its at most 511 Merkle nodes while its
@@ -627,6 +670,33 @@ impl CellBep52LeafProofV2 {
         }
         Ok(())
     }
+}
+
+// Ephemeral owned result of one CAS read and its checked transport tree.
+// It adds no cross-call cache or trust in mutable database rows.
+struct CheckedCasStorageChunk {
+    bytes: Vec<u8>,
+    levels: Vec<Vec<CellDigestV1>>,
+}
+
+fn read_checked_cas_bytes(
+    store: &CellStoreV1,
+    expected: &CellChunkV1,
+    deadline: Option<Instant>,
+) -> CellResultV1<Vec<u8>> {
+    // chunk_with_deadline returns bytes only after hashing this same owned
+    // buffer against expected.sha256, including its repair reread path.
+    let bytes = store
+        .chunk_with_deadline(expected.sha256, deadline)?
+        .ok_or(CellErrorV1::Unavailable)?;
+    if let Some(end) = deadline {
+        check_deadline(end)?;
+    }
+    verify_chunk_length(expected, &bytes)?;
+    if let Some(end) = deadline {
+        check_deadline(end)?;
+    }
+    Ok(bytes)
 }
 
 fn check_pins(
