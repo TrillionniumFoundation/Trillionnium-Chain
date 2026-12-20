@@ -18218,3 +18218,229 @@ Keep these failures, both earlier failed matched native campaigns, and the
 initial uncommitted generic adapter validation separate. No original performance
 matrix is rerun or requalified here. Whole-chain and production qualification
 remain `HOLD_NO_GO`.
+
+## 2026-12-20: prepared ordinary fetch phase observation
+
+The phase observer is prepared on exact storage base
+`50ac96cddeb58521d411517573a1e55423b12999` in the independent
+`/home/qq/chain-storage-phase-diagnostic-20261220-50ac96cd/repo` checkout.
+This preparation was separate from the published CPU component diagnostic
+`22221d7b09148d8a1a145f853d28135c086acbc7`. At that preparation boundary,
+no native phase diagnostic had executed. The subsequent single invocation is
+recorded below. Earlier native rows, binaries, failures and evidence archives remain
+in their frozen directories.
+
+The explicit `normal-phase-observer` Cargo feature is disabled by default.
+The additional `--normal-phase-v1` flag selects observation only with
+`--matched-io-v2`. The proposed input retains both 8/32 MiB payloads, three
+modes, off/on arms and all three repetitions: 36 observations and 42 original
+rows. All original full-content checks, persistent source owners, load/read/hash
+credits, cumulative 10-second source CPU ceilings, absolute deadlines and
+20 ms delay-proxy policy remain in force.
+
+| Added observation | Scope and limit |
+|---|---|
+| Receiver startup | Local inventory and pinned-manifest publication |
+| Chunk validation/publication | Existing complete chunk check and existing CAS write, separately timed |
+| Complete readback | Existing mandatory ordered payload verification |
+| Socket calls | Consumer read/write syscall elapsed and CPU, bytes and normal return classifications; not exclusive network wait |
+| Consumer sleep | Existing 1 ms no-progress sleep count and actual elapsed duration |
+| Proxy lateness | First write-attempt and first successful write-return timestamps relative to the original segment release time |
+| Resource bookends | Own job CPU counters and native-process I/O; bounded, non-atomic reads outside the transfer timer |
+
+Consumer counters use a thread-local collection lifetime separate from protocol
+ownership. Source-thread collection stays inactive; any enabled hook overhead
+still consumes actual source CPU under the unchanged owner. Proxy histograms
+have fixed storage, are updated after each segment, and generate no per-segment
+log. Successful fresh-case coverage requires one startup/readback span and one
+validation/publication span per manifest chunk, with peak open spans equal to
+one. The independent validator checks that same-thread phase wall and CPU totals
+do not exceed the corresponding client fetch intervals; cross-thread values are
+never added to these totals. Counter/timer overhead is retained, with no
+subtraction or budget refund.
+Instrumented goodput is not directly equivalent to uninstrumented goodput.
+
+Readiness found readable `cpu.stat` with `cpu.max=200000 100000`, but no
+`io.stat` file in this runtime task cgroup. `/proc/self/io` is available.
+The v2 execution contract labels process I/O separately and records missing
+cgroup I/O as unavailable. It never converts missing data to zero or modifies a
+controller. Each resource read stops at 65,536 bytes; reaching this bound is a
+diagnostic error. Optional `cpu.stat.local` is captured when present and its
+counter is qualified only with a complete delta containing `throttled_usec`.
+This local runqueue counter is not an independently measured ancestor time. The kernel
+documentation distinguishes a group's own CPU bandwidth throttling from the
+local runqueue counter that can include inherited throttling:
+[Linux cgroup v2 interfaces](https://docs.kernel.org/admin-guide/cgroup-v2.html).
+
+Process I/O counters are not durable-write completion times:
+`write_bytes` is charged at page dirtying, while `rchar/wchar` include
+logical syscall bytes independent of cache hits. Raw counters and errors are
+retained with sampling offsets:
+[Linux proc I/O accounting](https://docs.kernel.org/filesystems/proc.html).
+
+The prepared collector and resource parser include only positive, in-memory
+functional checks. At preparation, native diagnostics were pending complete-patch
+review; format/compile/static receipts remain separate. Those new functional
+checks were compiled but not executed in the preparation receipt. The fixed v2 contract is
+`phase-change-v4/execution-contract-v2.json` under the independent task root.
+For the subsequently authorized single invocation, source and binary identities
+were frozen and root paused its ai395 evidence transfers. The shared host was
+not exclusive.
+
+This observation is intended to locate present fetch latency. It cannot
+retroactively assign the cause of the retained second-host slowdown or qualify
+Desktop failures, WAN performance, a full model, consensus throughput or
+production activation.
+
+## 2026-12-20: one completed ordinary fetch phase observation
+
+Exactly one authorized opt-in v4 invocation executed on ai395, with zero
+retries. The unchanged matched-I/O matrix contains 8/32 MiB payloads, three
+modes, off/on arms and three repetitions: 36 observations and 42 original
+rows. All observations and all four final source-owner records pass the original
+protocol criteria. Separately, all 36 native diagnostic-completeness flags pass.
+
+The measured source is base
+`50ac96cddeb58521d411517573a1e55423b12999` plus the then-uncommitted v4
+patch, SHA-256
+`ee847110c22aae7ea1ca5ee83ec1afb3cf01c3058a50e7f70c885811039f3a7c`.
+The 4,304,096-byte release binary has SHA-256
+`563dfc3ba7c0f2c66e9cfed050e2a2fb82cb9cbd6577a27193b00c3f3bddea69`.
+Its actual flags were `--matched-io-v2 --normal-phase-v1`; the Cargo feature
+remains disabled by default. Original preflight and source/binary identity checks
+pass before and after. The lockfile is unchanged. This documentation was added
+subsequently; a later commit does not retroactively change the measured source.
+
+The authoritative HeptaRuntime job is `1a2952e9339-d253-bec`, exit 0.
+Actual native start is `2026-12-20T20:39:49.137445+00:00`; native wall time is
+31.310421146 seconds. Root paused its own ai395 archive transfers before this
+run and resumed after its terminal observation. The host remained shared.
+
+Frozen evidence is under
+`/home/qq/chain-storage-phase-diagnostic-20261220-50ac96cd`:
+
+| Artifact | SHA-256 |
+|---|---|
+| `evidence-normal-phase-v1/receipt.json` | `8b3b17671d835eb49049f6295a4c1db85aa01e06aa1badcb86dfbe5b3a163c9e` |
+| `evidence-normal-phase-v1/matched-io-v2-normal-phase-v1.jsonl` | `1724baf2d38f101ff676303491aa5be12f27a5060e40f5fc74d3760cf5f2c58d` |
+| `phase-static-validation-v2/receipt.json` | `52f3f13253bf3c82430798af97db8efeffc819e2f0380d92b2dc603224f93714` |
+| `phase-change-v4/execution-contract-v2.json` | `7557c160f15d2d769bf9eb6ebc48cd3c7cbe976b9abcdd557d517846340dcd1a` |
+| `analysis-normal-phase-v1/normal-phase-independent-analysis.json` | `1559b20a7c8acc560f6dd005a8783d785eed2f6b289e71dace975a3f03cffd30` |
+| `analysis-normal-phase-v1/normal-phase-summary.json` | `e6ada7e9f5ded03754b501f309de60f565ff1d241add9d3fe3c44765aba6d944` |
+| `analysis-normal-phase-v1/normal-phase-recompute.mjs` | `c788cb0095d8ac6b39b574d3f4ce9d7fedaff9eab25f55fe79d0bf294c27e7ee` |
+
+Independent functions JavaScript recomputes 1,682 original protocol/owner
+arithmetic facts and 9,850 phase/resource/proxy facts: 11,532 checks, zero
+mismatches. It checks ordering, owner continuity, raw resource deltas,
+histogram/byte coverage and non-overlapping same-thread wall/CPU bounds.
+Root separately recomputed 5,271 facts from the same raw rows with zero
+mismatches. Neither recomputation adds native executions or sample coverage.
+
+Across 36 client-fetch intervals, wall time totals 29.269980632 seconds and
+thread CPU totals 4.138321289 seconds. Disjoint consumer phases cover
+29.127108103 wall seconds (99.5118803432%) and 3.961246063 CPU seconds
+(95.7210855892%). Instrumentation overhead and uninstrumented work stay in
+the residual. No elapsed time or source credit is subtracted or refunded.
+
+| Same-thread phase | Calls | Wall seconds | Thread CPU seconds |
+|---|---:|---:|---:|
+| Connect calls | 48 | 0.002891776 | 0.002882253 |
+| Existing no-progress sleep | 10,492 | 11.038959293 | 0.020744305 |
+| Receiver chunk publication | 180 | 8.377979838 | 1.626787146 |
+| Receiver chunk validation | 180 | 0.644334054 | 0.643724168 |
+| Complete ordered readback | 36 | 1.327805961 | 1.327633792 |
+| Receiver startup | 36 | 0.202022854 | 0.010227864 |
+| Socket read calls | 139,479 | 7.335542771 | 0.142945599 |
+| Socket write calls | 61,692 | 0.197571556 | 0.186300936 |
+
+All six final 32 MiB observations (repeat 2) spend 549.037622 to
+1,270.502592 ms in the existing receiver CAS publication call, with
+71.722748 to 101.960313 ms of consumer-thread CPU. Earlier 32 MiB rows
+spend 102.298195 to 222.271283 ms at that boundary. This localizes the
+present tail to an existing call. It does not distinguish checkpoint, commit,
+lock wait, filesystem or scheduling costs inside it, or establish the cause of
+the retained uninstrumented second-host slowdown.
+
+All own-cgroup and qualified local-runqueue `throttled_usec` deltas are zero.
+The local counter is not a separately timed ancestor interval. All 36 cgroup
+`io.stat` readings are unavailable, not zero. Process-I/O bookends total
+1,413,120 `read_bytes` and 1,372,667,904 `write_bytes`; the original
+non-atomic sampling gaps remain. These do not measure individual fsync latency
+or durable completion. Proxy maximum first-write-attempt lateness is
+2.095701 ms; first-successful-write-return lateness is 2.098952 ms. Neither
+is a full-segment completion or wire-departure timestamp. Proxy, source-owner,
+process and cgroup quantities are never added to disjoint consumer timings.
+
+The instrumented n=3 median payload goodput is descriptive:
+
+| Payload | Metering | Blocking one peer | Nonblocking one peer | Nonblocking two peers |
+|---|---|---:|---:|---:|
+| 8 MiB | off | 26.090420 MiB/s | 23.803365 MiB/s | 38.259566 MiB/s |
+| 8 MiB | on | 25.300528 MiB/s | 24.093386 MiB/s | 36.966829 MiB/s |
+| 32 MiB | off | 25.084982 MiB/s | 26.426632 MiB/s | 45.964470 MiB/s |
+| 32 MiB | on | 25.312360 MiB/s | 25.471263 MiB/s | 47.790608 MiB/s |
+
+The two-peer path has two per-peer windows/staging allowances; aggregate
+capacity is not matched. All peers and bounded 20 ms proxies share one host,
+source-page warmth is unspecified, and input is a synthetic tensor member.
+These rows do not establish WAN performance, full-model loading, effective
+training throughput, consensus TPS or production suitability. Instrumented
+goodput is not substituted for an uninstrumented control.
+
+Both failed Desktop matrices, the first CPU-harness construction failure,
+bounded source-materialization failure, sparse-source guard refusal and
+earlier phase module-resolution failure remain preserved. The later independent
+ai395 full checkout closed the complete-source issue for exact `50ac96cd`:
+46,108 entries / 4,069,995,383 bytes, source guard SHA-256
+`065f9e2c4aa9e5d0b86955db3344f935a8644704b20b198e2d026feb6799e5fa`,
+the repository check with 9,205 local links and three ordinary source-integrity
+controls passed. This was new evidence from a separate complete checkout,
+not a rewrite of earlier sparse failures. The current phase run likewise
+does not supersede either failed Desktop campaign.
+`desktop_failure_superseded=false` and `whole_chain_qualified=false`.
+
+### SQLite backend identity and the next bounded diagnostic
+
+The fixed-base `CELL_P2P_V1.md` described SQLite 3.51.3, whereas current
+`src/cell/cache_wal.rs` requires runtime version number 3,054,001.
+The locked bundled `libsqlite3-sys 0.39.1` source declares SQLite 3.54.1,
+source ID
+`2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76`.
+Its `sqlite3.c` SHA-256 is
+`0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52`.
+The frozen binary contains the 3.54.1 version literal; successful original
+CellStore initialization passed the unconditional 3,054,001 runtime guard.
+This run therefore used 3.54.1. The companion normative document is corrected
+to that current backend; its 3.51.3 proof/test records remain historical.
+No dependency pin or old proof artifact is changed.
+
+Read-only source tracing places full input verification before writer admission,
+then the original writer permit, physical file/sidecar checks, pager policy,
+zero-WAL TRUNCATE checkpoint, BEGIN IMMEDIATE, original SQL operation,
+FULL commit and post-commit sidecar checks. The original five-second writer
+allowance intersects the caller deadline. Logical row, DB, WAL and SHM limits
+remain intact. SQLite documents FULL WAL commit and checkpoint behavior:
+[WAL](https://sqlite.org/wal.html),
+[synchronous policy](https://www.sqlite.org/pragma.html#pragma_synchronous)
+and [checkpoint interface](https://www.sqlite.org/c3ref/wal_checkpoint_v2.html).
+These describe candidate cost boundaries, not the measured tail's cause.
+
+The separate static proposal `publication-subphase-proposal-v1.json`, SHA-256
+`b5f354ded51dddbac5d69a934b131aeca7dc9b63920c19503116070c28909594`,
+under the independent task root, proposes a second fixed non-overlapping
+same-thread bank for nine existing publication subcalls. It would activate only
+inside the original publication span in the same collection generation. Its
+wall and CPU sums must each fit inside that parent; the two banks must never
+be added. No batching, cache, transaction-boundary change, reduced validation,
+durability change, relocated work, quota increase or owner reset is proposed.
+At this v4 publication boundary the subphase proposal is not implemented or
+executed. Any later implementation has its own source and review boundary;
+no further native matrix is authorized by this plan entry.
+
+V4 preparation passed original preflight, locked offline Cargo metadata,
+default/feature strict release Clippy, release observer build, workspace
+formatting, source/lock identity checks and compile-only test preparation.
+Its new positive collector/parser tests were compiled but not executed in
+that receipt. Exact committed-source checks belong to the subsequent topic
+publication and remain separate from the measured uncommitted source.
+No production activation or whole-system qualification follows.

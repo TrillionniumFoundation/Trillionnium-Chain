@@ -22,10 +22,25 @@ const RTT: Duration = Duration::from_millis(20);
 
 #[path = "parallel_throughput_observer/fixture.rs"]
 mod fixture;
+#[cfg(feature = "normal-phase-observer")]
+#[path = "parallel_throughput_observer/phase.rs"]
+mod phase;
 #[path = "parallel_throughput_observer/sources.rs"]
 mod sources;
 
 type Worker<T> = thread::JoinHandle<Result<T, String>>;
+
+struct DirectionReport {
+    written: u64,
+    #[cfg(feature = "normal-phase-observer")]
+    phase: phase::DirectionStats,
+}
+
+struct ProxyReport {
+    bytes: [u64; 2],
+    #[cfg(feature = "normal-phase-observer")]
+    phase: [phase::DirectionStats; 2],
+}
 
 #[derive(Clone, Copy)]
 enum Matrix {
@@ -102,9 +117,18 @@ fn join<T>(worker: Worker<T>) -> Result<T, String> {
 
 /// Reader and writer are separate: a delay is applied to each segment's
 /// release timestamp, not serialized as a sleep after every transmitted block.
-fn direction(mut source: TcpStream, mut sink: TcpStream, deadline: Instant) -> Worker<u64> {
+fn direction(
+    mut source: TcpStream,
+    mut sink: TcpStream,
+    deadline: Instant,
+    normal_phase: bool,
+) -> Worker<DirectionReport> {
+    #[cfg(not(feature = "normal-phase-observer"))]
+    let _ = normal_phase;
     thread::spawn(move || {
-        let result = (|| -> io::Result<u64> {
+        let result = (|| -> io::Result<DirectionReport> {
+            #[cfg(feature = "normal-phase-observer")]
+            let mut phase_stats = phase::DirectionStats::default();
             source.set_read_timeout(Some(Duration::from_millis(25)))?;
             sink.set_write_timeout(Some(Duration::from_millis(25)))?;
             let (tx, rx) = mpsc::sync_channel::<(Instant, Vec<u8>)>(QUEUE_SEGMENTS);
@@ -152,8 +176,14 @@ fn direction(mut source: TcpStream, mut sink: TcpStream, deadline: Instant) -> W
                         );
                     }
                     let mut offset = 0;
+                    #[cfg(feature = "normal-phase-observer")]
+                    let (mut phase_attempt, mut phase_success) = (None, None);
                     while offset < bytes.len() {
                         bound(deadline)?;
+                        #[cfg(feature = "normal-phase-observer")]
+                        if normal_phase && phase_attempt.is_none() {
+                            phase_attempt = Some(Instant::now());
+                        }
                         match sink.write(&bytes[offset..]) {
                             Ok(0) => {
                                 return Err(io::Error::new(
@@ -162,12 +192,25 @@ fn direction(mut source: TcpStream, mut sink: TcpStream, deadline: Instant) -> W
                                 ))
                             }
                             Ok(count) => {
+                                #[cfg(feature = "normal-phase-observer")]
+                                if normal_phase && phase_success.is_none() {
+                                    phase_success = Some(Instant::now());
+                                }
                                 offset += count;
                                 written += count as u64;
                             }
                             Err(error) if retry(&error) => continue,
                             Err(error) => return Err(error),
                         }
+                    }
+                    #[cfg(feature = "normal-phase-observer")]
+                    if normal_phase {
+                        phase_stats.record_segment(
+                            release_at,
+                            bytes.len(),
+                            phase_attempt,
+                            phase_success,
+                        );
                     }
                 }
                 sink.shutdown(Shutdown::Write)?;
@@ -179,30 +222,46 @@ fn direction(mut source: TcpStream, mut sink: TcpStream, deadline: Instant) -> W
             if read != written {
                 return Err(io::Error::other("observer dropped stream bytes"));
             }
-            Ok(written)
+            Ok(DirectionReport {
+                written,
+                #[cfg(feature = "normal-phase-observer")]
+                phase: phase_stats,
+            })
         })();
         result.map_err(|error| error.to_string())
     })
 }
 
-fn proxy(source: SocketAddr, deadline: Instant) -> io::Result<(SocketAddr, Worker<[u64; 2]>)> {
+fn proxy(
+    source: SocketAddr,
+    deadline: Instant,
+    normal_phase: bool,
+) -> io::Result<(SocketAddr, Worker<ProxyReport>)> {
     let listener = TcpListener::bind("127.0.0.1:0")?;
     listener.set_nonblocking(true)?;
     let address = listener.local_addr()?;
     let worker = thread::spawn(move || {
-        let result = (|| -> io::Result<[u64; 2]> {
+        let result = (|| -> io::Result<ProxyReport> {
             let client = accept(&listener, deadline)?;
             let server = TcpStream::connect_timeout(&source, Duration::from_secs(5))?;
             client.set_nodelay(true)?;
             server.set_nodelay(true)?;
-            let upstream = direction(client.try_clone()?, server.try_clone()?, deadline);
-            let downstream = direction(server, client, deadline);
+            let upstream = direction(
+                client.try_clone()?,
+                server.try_clone()?,
+                deadline,
+                normal_phase,
+            );
+            let downstream = direction(server, client, deadline, normal_phase);
             let up = join(upstream);
             let down = join(downstream);
-            Ok([
-                up.map_err(io::Error::other)?,
-                down.map_err(io::Error::other)?,
-            ])
+            let up = up.map_err(io::Error::other)?;
+            let down = down.map_err(io::Error::other)?;
+            Ok(ProxyReport {
+                bytes: [up.written, down.written],
+                #[cfg(feature = "normal-phase-observer")]
+                phase: [up.phase, down.phase],
+            })
         })();
         result.map_err(|error| error.to_string())
     });
@@ -253,7 +312,7 @@ fn observe(
     budget_on: bool,
     repeat: u32,
     deadline: Instant,
-    experiment_start: Instant,
+    (experiment_start, normal_phase): (Instant, bool),
 ) -> Value {
     let binding = &fixture.binding;
     let payload_bytes = binding.manifest().size();
@@ -271,12 +330,18 @@ fn observe(
         let mut receivers = Vec::new();
         let mut proxies = Vec::new();
         for source in &sources[..count] {
-            let (endpoint, worker) = proxy(source.address, accept_deadline)?;
+            let (endpoint, worker) = proxy(source.address, accept_deadline, normal_phase)?;
             endpoints.push(endpoint);
             proxies.push(worker);
             receivers.push(source.request(budget_on, accept_deadline)?);
         }
         let mut session = CellBep52PeerSessionV1::new([214; 32], limits(deadline))?;
+        #[cfg(feature = "normal-phase-observer")]
+        let diagnostics = if normal_phase {
+            Some(phase::FetchDiagnostics::begin()?)
+        } else {
+            None
+        };
         let start_cpu = cpu_ns(false);
         let start_thread = cpu_ns(true);
         let start = Instant::now();
@@ -347,6 +412,17 @@ fn observe(
         row["complete_transfer_process_cpu_ns"] = json!(cpu_ns(false)
             .zip(start_cpu)
             .map(|(end, start)| end.saturating_sub(start)));
+        #[cfg(feature = "normal-phase-observer")]
+        if let Some(diagnostics) = diagnostics {
+            row["normal_phase"] = diagnostics.finish(
+                start,
+                complete_ns,
+                binding.manifest().chunks().len(),
+                session.usage().received_bytes,
+                session.usage().sent_bytes,
+                &proxy_results,
+            );
+        }
         row["sources"] = json!(source_results
             .iter()
             .filter_map(|value| value.as_ref().ok())
@@ -369,8 +445,8 @@ fn observe(
         }
         let server_sent: u64 = receipts.iter().map(|receipt| receipt.sent_bytes).sum();
         let server_received: u64 = receipts.iter().map(|receipt| receipt.received_bytes).sum();
-        let pipe_up: u64 = pipes.iter().map(|pair| pair[0]).sum();
-        let pipe_down: u64 = pipes.iter().map(|pair| pair[1]).sum();
+        let pipe_up: u64 = pipes.iter().map(|pair| pair.bytes[0]).sum();
+        let pipe_down: u64 = pipes.iter().map(|pair| pair.bytes[1]).sum();
         if server_sent != session.usage().received_bytes
             || server_received != session.usage().sent_bytes
             || pipe_up != server_received
@@ -409,12 +485,16 @@ fn emit(value: Value) -> Result<(), Box<dyn Error>> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let arguments: Vec<_> = std::env::args().skip(1).collect();
-    let matrix = match arguments.as_slice() {
-        [] => Matrix::Original,
-        [flag] if flag == "--matched-io-v2" => Matrix::MatchedIo,
-        _ => return Err("usage: parallel_throughput_observer [--matched-io-v2]".into()),
+    let (matrix, normal_phase) = match arguments.as_slice() {
+        [] => (Matrix::Original, false),
+        [flag] if flag == "--matched-io-v2" => (Matrix::MatchedIo, false),
+        #[cfg(feature = "normal-phase-observer")]
+        [matrix, phase] if matrix == "--matched-io-v2" && phase == "--normal-phase-v1" => (Matrix::MatchedIo, true),
+        _ => return Err("usage: parallel_throughput_observer [--matched-io-v2 [--normal-phase-v1]]; phase flag requires normal-phase-observer feature".into()),
     };
     let mut failed = 0;
+    #[cfg(feature = "normal-phase-observer")]
+    let mut diagnostic_failed = 0;
     for payload_bytes in PAYLOAD_SIZES {
         let fixture = fixture::create(payload_bytes)?;
         let start = Instant::now();
@@ -454,6 +534,10 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "serial connect, handshake and metadata; no Unix setup-liveness qualification"
             });
         }
+        #[cfg(feature = "normal-phase-observer")]
+        if normal_phase {
+            preregistration["normal_phase"] = phase::preregistration();
+        }
         emit(preregistration)?;
         let mut peers = Vec::new();
         for peer in 0..2 {
@@ -465,8 +549,20 @@ fn main() -> Result<(), Box<dyn Error>> {
                 let mode = modes[(shift + repeat as usize) % modes.len()];
                 for arm in 0..2 {
                     let budget_on = !(arm + shift + repeat as usize).is_multiple_of(2);
-                    let row = observe(&fixture, &peers, mode, budget_on, repeat, deadline, start);
+                    let row = observe(
+                        &fixture,
+                        &peers,
+                        mode,
+                        budget_on,
+                        repeat,
+                        deadline,
+                        (start, normal_phase),
+                    );
                     failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
+                    #[cfg(feature = "normal-phase-observer")]
+                    if normal_phase && row["normal_phase"]["complete_declared_scope"] != true {
+                        diagnostic_failed += 1;
+                    }
                     emit(json!({
                         "schema":matrix.schema(),"event":"observation",
                         "qualification":"HOLD_NO_GO","production_activation":false,
@@ -500,6 +596,10 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "state":result.as_ref().ok(),"error":result.as_ref().err()}))?;
         }
         failed += usize::from(source_failure);
+    }
+    #[cfg(feature = "normal-phase-observer")]
+    if diagnostic_failed != 0 {
+        return Err(format!("{diagnostic_failed} incomplete phase observations and {failed} original observation/final-owner failures retained above").into());
     }
     if failed != 0 {
         return Err(

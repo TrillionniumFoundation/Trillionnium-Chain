@@ -1,0 +1,224 @@
+//! Fixed-size proxy lateness counters and read-only resource bookends.
+//! No per-segment logging, sampling worker, budget change or wait subtraction.
+use super::ProxyReport;
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::{error::Error, io, time::Instant};
+use trnm_data_availability::normal_phase_observer::Collector;
+
+#[path = "phase/resources.rs"]
+mod resources;
+
+const UPPER_NS: [u64; 8] = [
+    100_000,
+    500_000,
+    1_000_000,
+    5_000_000,
+    10_000_000,
+    50_000_000,
+    100_000_000,
+    1_000_000_000,
+];
+
+#[derive(Default)]
+struct Lateness {
+    count: u64,
+    bytes: u64,
+    sum_ns: u64,
+    max_ns: u64,
+    min_ns: Option<u64>,
+    buckets: [u64; 9],
+    overflow: bool,
+}
+
+impl Lateness {
+    fn add(value: &mut u64, increment: u64, overflow: &mut bool) {
+        match value.checked_add(increment) {
+            Some(next) => *value = next,
+            None => {
+                *value = u64::MAX;
+                *overflow = true;
+            }
+        }
+    }
+
+    fn record(&mut self, release: Instant, stamp: Instant, bytes: usize) {
+        let elapsed = u64::try_from(stamp.saturating_duration_since(release).as_nanos());
+        let Ok(ns) = elapsed else {
+            self.overflow = true;
+            return;
+        };
+        let index = UPPER_NS
+            .iter()
+            .position(|limit| ns <= *limit)
+            .unwrap_or(UPPER_NS.len());
+        Self::add(&mut self.count, 1, &mut self.overflow);
+        Self::add(&mut self.bytes, bytes as u64, &mut self.overflow);
+        Self::add(&mut self.sum_ns, ns, &mut self.overflow);
+        Self::add(&mut self.buckets[index], 1, &mut self.overflow);
+        self.max_ns = self.max_ns.max(ns);
+        self.min_ns = Some(self.min_ns.map_or(ns, |old| old.min(ns)));
+    }
+
+    fn json(&self) -> Value {
+        json!({
+            "segments":self.count, "segment_bytes":self.bytes, "sum_ns":self.sum_ns,
+            "min_ns":self.min_ns, "max_ns":self.max_ns,
+            "inclusive_bucket_upper_ns":UPPER_NS, "bucket_counts":self.buckets,
+            "last_bucket_above_largest_bound":true, "overflow":self.overflow
+        })
+    }
+}
+
+#[derive(Default)]
+pub(super) struct DirectionStats {
+    first_attempt: Lateness,
+    first_success: Lateness,
+    missing_timestamps: bool,
+}
+
+impl DirectionStats {
+    pub(super) fn record_segment(
+        &mut self,
+        release: Instant,
+        bytes: usize,
+        attempt: Option<Instant>,
+        success: Option<Instant>,
+    ) {
+        match (attempt, success) {
+            (Some(attempt), Some(success)) => {
+                self.first_attempt.record(release, attempt, bytes);
+                self.first_success.record(release, success, bytes);
+            }
+            _ => self.missing_timestamps = true,
+        }
+    }
+
+    fn complete(&self, written: u64) -> bool {
+        !self.missing_timestamps
+            && !self.first_attempt.overflow
+            && !self.first_success.overflow
+            && self.first_attempt.count == self.first_success.count
+            && self.first_attempt.bytes == written
+            && self.first_success.bytes == written
+    }
+
+    fn json(&self, written: u64) -> Value {
+        json!({
+            "complete":self.complete(written), "forwarded_bytes":written,
+            "missing_timestamps":self.missing_timestamps,
+            "scope":"writer timestamp relative to the segment's earliest release; no wire-departure claim",
+            "first_write_attempt_lateness":self.first_attempt.json(),
+            "first_successful_write_return_lateness":self.first_success.json()
+        })
+    }
+}
+
+pub(super) struct FetchDiagnostics {
+    before: resources::Sample,
+    collector: Collector,
+}
+
+impl FetchDiagnostics {
+    pub(super) fn begin() -> Result<Self, Box<dyn Error>> {
+        let before = resources::Sample::read();
+        let collector = Collector::begin().map_err(io::Error::other)?;
+        Ok(Self { before, collector })
+    }
+
+    pub(super) fn finish(
+        self,
+        start: Instant,
+        complete_ns: u128,
+        expected_chunks: usize,
+        received: u64,
+        sent: u64,
+        proxies: &[Result<ProxyReport, String>],
+    ) -> Value {
+        let snapshot = self.collector.finish();
+        let after = resources::Sample::read();
+        let counters = snapshot.json();
+        let expected_calls = json!({
+            "receiver_startup_inventory":1,
+            "receiver_chunk_validation":expected_chunks,
+            "receiver_chunk_publish":expected_chunks,
+            "receiver_complete_readback":1
+        });
+        let fresh_counts_agree = counters["peak_open_spans"] == 1
+            && [
+                "receiver_startup_inventory",
+                "receiver_chunk_validation",
+                "receiver_chunk_publish",
+                "receiver_complete_readback",
+            ]
+            .iter()
+            .all(|name| counters["phases"][*name]["calls"] == expected_calls[*name]);
+        let wire_agrees = counters["phases"]["socket_read_call"]["bytes"] == received
+            && counters["phases"]["socket_write_call"]["bytes"] == sent;
+        let resources = match u64::try_from(complete_ns) {
+            Ok(ns) => resources::pair(self.before, after, start, ns),
+            Err(_) => {
+                json!({"declared_cpu_and_process_io_complete":false,"error":"transfer duration does not fit diagnostic counter"})
+            }
+        };
+        let mut proxies_complete = true;
+        let proxy_rows: Vec<_> = proxies
+            .iter()
+            .enumerate()
+            .map(|(peer, result)| match result {
+                Ok(report) => {
+                    let complete = report.phase[0].complete(report.bytes[0])
+                        && report.phase[1].complete(report.bytes[1]);
+                    proxies_complete &= complete;
+                    json!({"logical_source_peer":peer,"complete":complete,
+                        "client_to_source":report.phase[0].json(report.bytes[0]),
+                        "source_to_client":report.phase[1].json(report.bytes[1])})
+                }
+                Err(error) => {
+                    proxies_complete = false;
+                    json!({"logical_source_peer":peer,"complete":false,
+                        "error":error,"partial_proxy_counters_available":false})
+                }
+            })
+            .collect();
+        let complete = snapshot.complete()
+            && fresh_counts_agree
+            && wire_agrees
+            && proxies_complete
+            && resources["declared_cpu_and_process_io_complete"] == true;
+        json!({
+            "schema":"trnm-normal-fetch-phases-v1",
+            "complete_declared_scope":complete,
+            "declared_io_scope":"native-process /proc/self/io; cgroup io.stat is optional and reported unavailable when absent",
+            "wire_byte_counters_match":wire_agrees,
+            "fresh_phase_counts_match":fresh_counts_agree,
+            "expected_fresh_phase_calls":expected_calls,"expected_peak_open_spans":1,
+            "client":counters,"proxies":proxy_rows,"resources":resources,
+            "source_owner_limits_changed":false,
+            "measurement_overhead_subtracted":false,
+            "phase_values_are_not_a_causal_explanation_of_prior_runs":true
+        })
+    }
+}
+
+pub(super) fn preregistration() -> Value {
+    json!({
+        "schema":"trnm-normal-fetch-phases-v1", "explicit_feature_and_flag":true,
+        "source_sha256":{
+            "collector":hex::encode(Sha256::digest(include_bytes!("../../src/normal_phase_observer.rs"))),
+            "phase":hex::encode(Sha256::digest(include_bytes!("phase.rs"))),
+            "resources":hex::encode(Sha256::digest(include_bytes!("phase/resources.rs")))
+        },
+        "client_counter_storage":"fixed eight counters on the consumer thread",
+        "proxy_counter_storage":"two fixed nine-bucket histograms per direction",
+        "proxy_histogram_inclusive_upper_ns":UPPER_NS,
+        "proxy_histogram_unit":"segments, which may differ from protocol frames",
+        "no_periodic_resource_sampler":true, "resource_file_read_bound_bytes":65536,
+        "resource_samples_bracket_transfer":true,
+        "resource_reads_are_outside_original_transfer_timer":true,
+        "optional_cgroup_io_absence_is_not_zero":true,
+        "source_work_owner_and_deadline_unchanged":true,
+        "source_guard_overhead_remains_charged":true,
+        "no_causal_or_direct_uninstrumented_goodput_equivalence":true
+    })
+}

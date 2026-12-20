@@ -62,6 +62,42 @@
 
 #![forbid(unsafe_code)]
 
+// Default builds expand these hooks to the original operation.
+macro_rules! normal_phase_scope {
+    ($phase:ident) => {
+        #[cfg(feature = "normal-phase-observer")]
+        let _normal_phase_span =
+            crate::normal_phase_observer::Span::new(crate::normal_phase_observer::Phase::$phase);
+    };
+}
+macro_rules! normal_phase_measure {
+    ($phase:ident, $operation:expr) => {{
+        normal_phase_scope!($phase);
+        $operation
+    }};
+}
+macro_rules! normal_phase_io {
+    ($phase:ident, $operation:expr) => {{
+        #[cfg(feature = "normal-phase-observer")]
+        let normal_phase_span =
+            crate::normal_phase_observer::Span::new(crate::normal_phase_observer::Phase::$phase);
+        let result = $operation;
+        #[cfg(feature = "normal-phase-observer")]
+        {
+            drop(normal_phase_span);
+            crate::normal_phase_observer::note_io(
+                crate::normal_phase_observer::Phase::$phase,
+                &result,
+            );
+        }
+        result
+    }};
+}
+
+#[cfg(feature = "normal-phase-observer")]
+#[doc(hidden)]
+pub mod normal_phase_observer;
+
 mod codec;
 mod error;
 mod retrieval;

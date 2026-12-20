@@ -56,7 +56,7 @@ impl PendingPeer {
             None,
         )
         .map_err(io::Error::from)?;
-        match connect(&socket, &address) {
+        match normal_phase_measure!(ConnectCall, connect(&socket, &address)) {
             Ok(()) | Err(Errno::INPROGRESS) => {}
             Err(error) => return Err(io::Error::from(error).into()),
         }

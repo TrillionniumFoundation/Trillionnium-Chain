@@ -110,7 +110,10 @@ impl OutgoingFrame {
         let allowance = (session.limits.max_sent_bytes - session.usage.sent_bytes)
             .min((self.bytes.len() - self.written) as u64) as usize;
         require(allowance > 0, "BEP52 send byte budget")?;
-        match stream.write(&self.bytes[self.written..self.written + allowance]) {
+        match normal_phase_io!(
+            SocketWrite,
+            stream.write(&self.bytes[self.written..self.written + allowance])
+        ) {
             Ok(0) => Err(io::Error::new(io::ErrorKind::WriteZero, "BEP52 write stopped").into()),
             Ok(count) => {
                 session.usage.sent_bytes += count as u64;
@@ -134,7 +137,7 @@ pub(in crate::cell) fn read_available(
     let allowance = (session.limits.max_received_bytes - session.usage.received_bytes)
         .min(bytes.len() as u64) as usize;
     require(allowance > 0, "BEP52 receive byte budget")?;
-    match stream.read(&mut bytes[..allowance]) {
+    match normal_phase_io!(SocketRead, stream.read(&mut bytes[..allowance])) {
         Ok(0) => Err(io::Error::new(io::ErrorKind::UnexpectedEof, "BEP52 partial frame").into()),
         Ok(count) => {
             session.usage.received_bytes += count as u64;

@@ -244,16 +244,22 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
                 progress |= peer.step(policy.window, session)?;
                 if peer.chunk.as_ref().is_some_and(ChunkStaging::complete) {
                     let chunk = peer.chunk.as_ref().unwrap();
-                    binding.verify_storage_chunk_until(
-                        chunk.index,
-                        &chunk.bytes,
-                        Some(session.deadline()),
+                    normal_phase_measure!(
+                        ReceiverChunkCheck,
+                        binding.verify_storage_chunk_until(
+                            chunk.index,
+                            &chunk.bytes,
+                            Some(session.deadline()),
+                        )
                     )?;
                     session.check(session.deadline())?;
-                    store.put_chunk_with_deadline(
-                        &binding.manifest().chunks()[chunk.index as usize],
-                        &chunk.bytes,
-                        Some(session.deadline()),
+                    normal_phase_measure!(
+                        ReceiverChunkPublish,
+                        store.put_chunk_with_deadline(
+                            &binding.manifest().chunks()[chunk.index as usize],
+                            &chunk.bytes,
+                            Some(session.deadline()),
+                        )
                     )?;
                     missing.remove(&chunk.digest);
                     assigned.remove(&chunk.digest);
@@ -298,7 +304,10 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
         if !progress {
             // Fixed, short local polling granularity; remote control frames do
             // not alter any outstanding request deadline or owner reservation.
-            std::thread::sleep(Duration::from_millis(1));
+            normal_phase_measure!(
+                NoProgressSleep,
+                std::thread::sleep(Duration::from_millis(1))
+            );
         }
     }
     // Closing an unneeded pending peer does not refund its attempted connection
