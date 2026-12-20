@@ -21368,3 +21368,9 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 既有 ack_flush_verdict 内核通过第六个 Selfhost 入口接入真实 classify_flush_ack。持久化回执读取、字符串归一化和重复提交规则保留原顺序，HIA 根据六项事实决定五种结果；调用者保留原状态、原因及完整诊断文本。日志错误在原生调用前返回。
 
 原始分类函数、回执辅助函数和 process_submission_record 调用体均核验完整原文；早期 publication 对照经显式逆换恢复其独立历史文件。完整测试、六段原生文本比对和构建配置检查见 [确认分类验收](../../hia/qualification/worker-ack-verdict-decisions-20261219/report.json)，接口见 [确认分类说明](../../hia/platform/worker_decisions/ACK_FLUSH_VERDICT.md)。
+
+## 2026-12-19：普通 Worker 的终端控制字符清理接入 HIA
+
+第七个显式 HIA 入口实现原有终端控制状态机，接入真实标准响应解析器和审计字段判定。输入完整借用 UTF-8 字节，先验证并测量输出，再写入结果；保留原有 Unicode 标量规则、CSI、OSC、DCS、PM、APC 和未完成序列处理。原生失败显式返回，调用边界核验长度和保护区。
+
+原清理函数与两个实际调用体保留独立原文标识；整文件逆换恢复第六入口版本的完整 proof_adapter.rs。Direct 与 Selfhost 的原始函数对照、完整普通 Worker 测试、七段最终原生文本和构建配置检查见 [终端清理验收记录](../../hia/qualification/worker-terminal-decisions-20261219/report.json)，接口和复现入口见 [终端清理说明](../../hia/src/worker_agent/ADAPTER_TERMINAL_STRIP.md)。

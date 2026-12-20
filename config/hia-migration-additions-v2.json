@@ -1815,6 +1815,25 @@
         "hia/tests/worker_retry_main_original.py",
         "hia/platform/worker_decisions/check_profiles.py"
       ]
+    },
+    {
+      "id": "worker_agent/adapter-terminal-strip",
+      "sources": [
+        "hia/src/worker_agent/adapter_terminal_strip.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/src/worker_agent/ADAPTER_TERMINAL_STRIP.md",
+        "hia/tests/rust_worker_active_terminal_control_observer.rs",
+        "hia/tests/test_worker_active_terminal_control.py",
+        "hia/tests/test_worker_terminal_control_original.py",
+        "hia/tests/worker_terminal_control_original.py",
+        "hia/platform/worker_decisions/check_profiles.py"
+      ],
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "The seventh explicit HIA entry owns terminal-control cleanup in the actual ordinary Worker standard-response parser and auditable-value predicate. Complete borrowed UTF-8 input preserves original scalar rules and terminal states without an application byte ceiling. Both ordinary profiles compare original cleanup and actual parser results. Complete prior proof-adapter recovery, original declarations, native text and current source are independently checked. Native failures remain explicit. Whole-node integration, default activation, cross-target behavior and original-package retirement retain their separate acceptance gates."
     }
   ],
   "production_activation": false,

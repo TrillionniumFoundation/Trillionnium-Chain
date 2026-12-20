@@ -248,6 +248,19 @@ fn has_non_empty_auditable_value(value: Option<&str>) -> bool {
 }
 
 fn strip_terminal_control_sequences(input: &str) -> String {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::terminal_control::strip_terminal_control_sequences(input)
+            .expect("selected native Worker terminal cleaner refused its typed input")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        strip_terminal_control_sequences_original(input)
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn strip_terminal_control_sequences_original(input: &str) -> String {
     let mut sanitized = String::with_capacity(input.len());
     let mut chars = input.chars().peekable();
 
@@ -1682,3 +1695,7 @@ mod native_worker_decision_tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "proof_adapter_tests_terminal_control.rs"]
+mod terminal_control_tests;

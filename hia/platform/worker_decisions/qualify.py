@@ -25,6 +25,7 @@ from hia.tests import worker_active_retry_original as retry_reference
 from hia.tests import worker_active_error_truncate_original as truncate_reference
 from hia.tests import worker_retry_main_original as main_reference
 from hia.tests import worker_ack_flush_original as ack_reference
+from hia.tests import worker_terminal_control_original as terminal_reference
 from . import static_build as native
 
 ROOT = native.ROOT
@@ -56,6 +57,11 @@ TRUNCATION_TESTS = frozenset({
     "tests_error_truncate::selected_diagnostic_text_matches_original_scalars_and_large_inputs",
     "tests_error_truncate::selected_failed_adapter_stderr_matches_original_diagnostic",
     "tests_error_truncate::selected_invalid_adapter_stdout_matches_original_diagnostic",
+})
+TERMINAL_TESTS = frozenset({
+    "proof_adapter::terminal_control_tests::selected_terminal_cleanup_matches_original_unicode_and_states",
+    "proof_adapter::terminal_control_tests::selected_standard_response_parser_preserves_original_fields_and_errors",
+    "proof_adapter::terminal_control_tests::selected_auditable_values_preserve_original_none_empty_and_controls",
 })
 require, identity, save = native.require, native.identity, native.save
 
@@ -352,6 +358,8 @@ def compare_rosters(modes):
                     "Complete retry comparisons are missing from an ordinary Worker profile")
             require(TRUNCATION_TESTS <= set(default) & set(selected),
                     "Actual diagnostic comparisons are missing from an ordinary Worker profile")
+            require(TERMINAL_TESTS <= set(default) & set(selected),
+                    "Actual terminal-cleanup comparisons are missing from an ordinary Worker profile")
         comparisons[suite] = {"default_count": len(default), "selected_count": len(selected),
                               "removed": [], "added": sorted(added), "exact_roster_relation": True}
     return comparisons
@@ -393,6 +401,7 @@ def qualify(output, target, native_directory, selected_target=None):
         }
         result["complete_original_worker_main"] = main_reference.original_main_binding(ROOT)
         result["complete_original_flush_submission"] = ack_reference.original_ack_binding(ROOT)
+        result["complete_original_proof_adapter"] = terminal_reference.original_terminal_binding(ROOT)
         before, native_before = sources(), native_inputs(native_directory)
         save(output / "source-before.json", before)
         save(output / "native-before.json", native_before)
@@ -417,6 +426,7 @@ def qualify(output, target, native_directory, selected_target=None):
                       selected_added_tests=sorted(ADDED_TESTS),
                       retry_comparisons_in_both_profiles=sorted(RETRY_TESTS),
                       diagnostic_comparisons_in_both_profiles=sorted(TRUNCATION_TESTS),
+                      terminal_comparisons_in_both_profiles=sorted(TERMINAL_TESTS),
                       locked_cargo_commands=True)
     except Exception as error:
         result.update(status="FAIL", failure=repr(error))

@@ -42572,6 +42572,21 @@
         "source": "src/control_plane/core.hepta"
       }
     ],
+    "src/worker_agent/adapter_terminal_strip.hepta": [
+      {
+        "functions": [
+          "value_utf8",
+          "value_word"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "cp_copy"
+        ],
+        "source": "src/control_plane/core.hepta"
+      }
+    ],
     "src/worker_agent/adapter_tx_receipt.hepta": [
       {
         "functions": [

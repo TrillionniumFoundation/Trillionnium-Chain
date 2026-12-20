@@ -28,6 +28,8 @@ ENTRIES = (
      "trnm_worker_adapter_error_truncate_hia_v2"),
     ("ack_flush_verdict", "hia/src/worker_agent/ack_flush_verdict.hepta",
      "trnm_worker_ack_flush_verdict_hia_v1"),
+    ("adapter_terminal_strip", "hia/src/worker_agent/adapter_terminal_strip.hepta",
+     "trnm_worker_adapter_terminal_strip_hia_v1"),
 )
 PUBLICATION = (
     "worker_decisions_source.json", "worker_decisions_binding.rs",
@@ -50,6 +52,7 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/workflow_templates.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/error_truncate.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/ack_flush_verdict.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/terminal_control.rs",
 )
 
 

@@ -1,0 +1,221 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_adapter_terminal_strip_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  size:usize = buffer.len(r)
+  length:u64 = int.cast(size) {"mode":"wrap"}
+  zero:u64 = const() {"value":0}
+  valid:u64 = call(r,zero,length) {"function":"value_utf8"}
+  one:u64 = const() {"value":1}
+  accepted:bool = compare.eq(valid,one)
+  branch accepted measure(r,o,length,zero) invalid()
+block measure(mr:readbuf,mo:mutbuf,mn:u64,mm:u64)
+  width:u64 = call(mr,mo,mn,mm) {"function":"ats_scan"}
+  output_size:usize = buffer.len(mo)
+  capacity:u64 = int.cast(output_size) {"mode":"wrap"}
+  header:u64 = const() {"value":8}
+  has_header:bool = compare.ge(capacity,header)
+  branch has_header capacity_check(mr,mo,mn,width,capacity,header) short()
+block capacity_check(cr:readbuf,co:mutbuf,cn:u64,cw:u64,cc:u64,ch:u64)
+  available:u64 = int.sub.wrap(cc,ch)
+  fits:bool = compare.le(cw,available)
+  branch fits emit(cr,co,cn,cw,ch) short()
+block emit(er:readbuf,eo:mutbuf,en:u64,ew:u64,eh:u64)
+  header_at:u64 = const() {"value":0}
+  wrote_header:u64 = call(eo,header_at,eh,ew) {"function":"value_word"}
+  emit_mode:u64 = const() {"value":1}
+  wrote_text:u64 = call(er,eo,en,emit_mode) {"function":"ats_scan"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block invalid()
+  bad_utf8:u32 = const() {"value":100}
+  ret(bad_utf8)
+block short()
+  insufficient:u32 = const() {"value":102}
+  ret(insufficient)
+end
+
+fn ats_scan(r:readbuf,o:mutbuf,n:u64,mode:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,n:u64,mode:u64)
+  at:u64 = const() {"value":0}
+  state:u64 = const() {"value":0}
+  written:u64 = const() {"value":0}
+  jump scan(r,o,n,at,state,written,mode)
+block scan(sr:readbuf,so:mutbuf,sn:u64,sa:u64,ss:u64,sw:u64,sm:u64)
+  done:bool = compare.eq(sa,sn)
+  branch done finish(sw) scalar(sr,so,sn,sa,ss,sw,sm)
+block scalar(br:readbuf,bo:mutbuf,bn:u64,ba:u64,bs:u64,bw:u64,bm:u64)
+  byte_at:usize = int.cast(ba) {"mode":"wrap"}
+  leading:u8 = buffer.load(br,byte_at)
+  step:u64 = call(leading) {"function":"ats_width"}
+  next_at:u64 = int.add.wrap(ba,step)
+  ordinary_state:u64 = const() {"value":0}
+  ordinary:bool = compare.eq(bs,ordinary_state)
+  branch ordinary ordinary_byte(br,bo,bn,ba,bw,bm,leading,step,next_at) control_byte(br,bo,bn,bw,bm,leading,next_at,bs)
+block control_byte(qr:readbuf,qo:mutbuf,qn:u64,qw:u64,qm:u64,qb:u8,qa:u64,qs:u64)
+  next_state:u64 = call(qs,qb) {"function":"ats_next_state"}
+  jump scan(qr,qo,qn,qa,next_state,qw,qm)
+block ordinary_byte(xr:readbuf,xo:mutbuf,xn:u64,xa:u64,xw:u64,xm:u64,xb:u8,xs:u64,xx:u64)
+  escape_byte:u8 = const() {"value":27}
+  is_escape:bool = compare.eq(xb,escape_byte)
+  branch is_escape start_escape(xr,xo,xn,xw,xm,xx) control_filter(xr,xo,xn,xa,xw,xm,xb,xs,xx)
+block start_escape(fr:readbuf,fo:mutbuf,fn_:u64,fw:u64,fm:u64,fa:u64)
+  after_escape:u64 = const() {"value":1}
+  jump scan(fr,fo,fn_,fa,after_escape,fw,fm)
+block control_filter(kr:readbuf,ko:mutbuf,kn:u64,ka:u64,kw:u64,km:u64,kb:u8,ks:u64,kx:u64)
+  tab:u8 = const() {"value":9}
+  line_feed:u8 = const() {"value":10}
+  carriage_return:u8 = const() {"value":13}
+  is_tab:bool = compare.eq(kb,tab)
+  is_lf:bool = compare.eq(kb,line_feed)
+  is_cr:bool = compare.eq(kb,carriage_return)
+  horizontal_or_lf:bool = bool.or(is_tab,is_lf)
+  preserved_control:bool = bool.or(horizontal_or_lf,is_cr)
+  branch preserved_control keep(kr,ko,kn,ka,kw,km,ks,kx) basic_control(kr,ko,kn,ka,kw,km,kb,ks,kx)
+block basic_control(ar:readbuf,ao:mutbuf,an:u64,aa:u64,aw:u64,am:u64,ab:u8,as_:u64,ax:u64)
+  c0_end:u8 = const() {"value":32}
+  delete:u8 = const() {"value":127}
+  c0:bool = compare.lt(ab,c0_end)
+  del:bool = compare.eq(ab,delete)
+  removed_basic:bool = bool.or(c0,del)
+  branch removed_basic drop(ar,ao,an,aw,am,ax) extended_control(ar,ao,an,aa,aw,am,ab,as_,ax)
+block extended_control(dr:readbuf,do_:mutbuf,dn:u64,da:u64,dw:u64,dm:u64,db:u8,ds:u64,dx:u64)
+  c1_leading:u8 = const() {"value":194}
+  possible_c1:bool = compare.eq(db,c1_leading)
+  branch possible_c1 c1_check(dr,do_,dn,da,dw,dm,ds,dx) keep(dr,do_,dn,da,dw,dm,ds,dx)
+block c1_check(vr:readbuf,vo:mutbuf,vn:u64,va:u64,vw:u64,vm:u64,vs:u64,vx:u64)
+  following:u64 = const() {"value":1}
+  next_position:u64 = int.add.wrap(va,following)
+  following_at:usize = int.cast(next_position) {"mode":"wrap"}
+  continuation:u8 = buffer.load(vr,following_at)
+  c1_end:u8 = const() {"value":160}
+  removed_c1:bool = compare.lt(continuation,c1_end)
+  branch removed_c1 drop(vr,vo,vn,vw,vm,vx) keep(vr,vo,vn,va,vw,vm,vs,vx)
+block drop(pr:readbuf,po:mutbuf,pn:u64,pw:u64,pm:u64,pa:u64)
+  normal_after_drop:u64 = const() {"value":0}
+  jump scan(pr,po,pn,pa,normal_after_drop,pw,pm)
+block keep(yr:readbuf,yo:mutbuf,yn:u64,ya:u64,yw:u64,ym:u64,ys:u64,yx:u64)
+  next_written:u64 = int.add.wrap(yw,ys)
+  counting:u64 = const() {"value":0}
+  only_count:bool = compare.eq(ym,counting)
+  branch only_count kept(yr,yo,yn,next_written,ym,yx) copy_scalar(yr,yo,yn,ya,yw,ym,ys,yx,next_written)
+block copy_scalar(jr:readbuf,jo:mutbuf,jn:u64,ja:u64,jw:u64,jm:u64,js:u64,jx:u64,jz:u64)
+  output_header:u64 = const() {"value":8}
+  output_at:u64 = int.add.wrap(jw,output_header)
+  scalar_copied:u64 = call(jr,ja,jo,output_at,js) {"function":"cp_copy"}
+  jump kept(jr,jo,jn,jz,jm,jx)
+block kept(hr:readbuf,ho:mutbuf,hn:u64,hw:u64,hm:u64,ha:u64)
+  normal_after_keep:u64 = const() {"value":0}
+  jump scan(hr,ho,hn,ha,normal_after_keep,hw,hm)
+block finish(final_width:u64)
+  ret(final_width)
+end
+
+fn ats_width(leading:u8) -> (u64) effects() entry(entry)
+block entry(leading:u8)
+  ascii_end:u8 = const() {"value":128}
+  ascii:bool = compare.lt(leading,ascii_end)
+  branch ascii one_byte() multibyte(leading)
+block one_byte()
+  one_width:u64 = const() {"value":1}
+  ret(one_width)
+block multibyte(mb:u8)
+  three_begin:u8 = const() {"value":224}
+  two:bool = compare.lt(mb,three_begin)
+  branch two two_bytes() wide(mb)
+block two_bytes()
+  two_width:u64 = const() {"value":2}
+  ret(two_width)
+block wide(wb:u8)
+  four_begin:u8 = const() {"value":240}
+  three:bool = compare.lt(wb,four_begin)
+  three_width:u64 = const() {"value":3}
+  four_width:u64 = const() {"value":4}
+  result_width:u64 = select(three,three_width,four_width)
+  ret(result_width)
+end
+
+fn ats_next_state(state:u64,leading:u8) -> (u64) effects() entry(entry)
+block entry(state:u64,leading:u8)
+  escape_state:u64 = const() {"value":1}
+  first:bool = compare.eq(state,escape_state)
+  branch first after_escape(leading) continuing(state,leading)
+block after_escape(ab:u8)
+  bracket:u8 = const() {"value":91}
+  starts_csi:bool = compare.eq(ab,bracket)
+  branch starts_csi csi_started() other_escape(ab)
+block csi_started()
+  csi_state:u64 = const() {"value":2}
+  ret(csi_state)
+block other_escape(ob:u8)
+  square_end:u8 = const() {"value":93}
+  starts_osc:bool = compare.eq(ob,square_end)
+  branch starts_osc osc_started() string_escape(ob)
+block osc_started()
+  osc_state:u64 = const() {"value":3}
+  ret(osc_state)
+block string_escape(sb:u8)
+  p_byte:u8 = const() {"value":80}
+  caret:u8 = const() {"value":94}
+  underscore:u8 = const() {"value":95}
+  dcs:bool = compare.eq(sb,p_byte)
+  pm:bool = compare.eq(sb,caret)
+  apc:bool = compare.eq(sb,underscore)
+  dcs_or_pm:bool = bool.or(dcs,pm)
+  starts_string:bool = bool.or(dcs_or_pm,apc)
+  string_state:u64 = const() {"value":5}
+  plain_state:u64 = const() {"value":0}
+  chosen_state:u64 = select(starts_string,string_state,plain_state)
+  ret(chosen_state)
+block continuing(cs:u64,cb:u8)
+  csi_tag:u64 = const() {"value":2}
+  in_csi:bool = compare.eq(cs,csi_tag)
+  branch in_csi csi_byte(cb) string_byte(cs,cb)
+block csi_byte(ib:u8)
+  final_start:u8 = const() {"value":64}
+  final_end:u8 = const() {"value":126}
+  starts:bool = compare.ge(ib,final_start)
+  ends:bool = compare.le(ib,final_end)
+  final:bool = bool.and(starts,ends)
+  after_csi:u64 = const() {"value":0}
+  continue_csi:u64 = const() {"value":2}
+  csi_next:u64 = select(final,after_csi,continue_csi)
+  ret(csi_next)
+block string_byte(ts:u64,tb:u8)
+  last_osc:u64 = const() {"value":4}
+  osc:bool = compare.le(ts,last_osc)
+  branch osc osc_byte(ts,tb) dcs_byte(ts,tb)
+block osc_byte(os:u64,ox:u8)
+  osc_escaped:u64 = const() {"value":4}
+  was_osc_escape:bool = compare.eq(os,osc_escaped)
+  backslash:u8 = const() {"value":92}
+  osc_slash:bool = compare.eq(ox,backslash)
+  string_terminated:bool = bool.and(was_osc_escape,osc_slash)
+  bell:u8 = const() {"value":7}
+  bel_terminated:bool = compare.eq(ox,bell)
+  osc_terminated:bool = bool.or(string_terminated,bel_terminated)
+  branch osc_terminated text_again() osc_continues(ox)
+block osc_continues(oc:u8)
+  osc_escape:u8 = const() {"value":27}
+  has_osc_escape:bool = compare.eq(oc,osc_escape)
+  after_osc_escape:u64 = const() {"value":4}
+  inside_osc:u64 = const() {"value":3}
+  osc_next:u64 = select(has_osc_escape,after_osc_escape,inside_osc)
+  ret(osc_next)
+block dcs_byte(ds:u64,db:u8)
+  dcs_escaped:u64 = const() {"value":6}
+  was_dcs_escape:bool = compare.eq(ds,dcs_escaped)
+  dcs_backslash:u8 = const() {"value":92}
+  dcs_slash:bool = compare.eq(db,dcs_backslash)
+  dcs_terminated:bool = bool.and(was_dcs_escape,dcs_slash)
+  branch dcs_terminated text_again() dcs_continues(db)
+block dcs_continues(dc:u8)
+  dcs_escape:u8 = const() {"value":27}
+  has_dcs_escape:bool = compare.eq(dc,dcs_escape)
+  after_dcs_escape:u64 = const() {"value":6}
+  inside_dcs:u64 = const() {"value":5}
+  dcs_next:u64 = select(has_dcs_escape,after_dcs_escape,inside_dcs)
+  ret(dcs_next)
+block text_again()
+  normal_state:u64 = const() {"value":0}
+  ret(normal_state)
+end

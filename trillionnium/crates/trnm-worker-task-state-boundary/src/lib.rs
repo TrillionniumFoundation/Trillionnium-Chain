@@ -15,6 +15,9 @@ pub mod error_truncate;
 pub mod decisions;
 
 #[cfg(worker_decisions_hia)]
+pub mod terminal_control;
+
+#[cfg(worker_decisions_hia)]
 pub mod workflow_templates;
 
 #[cfg(worker_private_owner_bridge_hia)]
