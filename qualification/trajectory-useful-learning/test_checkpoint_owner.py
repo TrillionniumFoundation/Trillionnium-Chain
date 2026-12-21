@@ -19,8 +19,9 @@ import unittest
 import useful_learning_gate as gate
 from checkpoint_owner import CommitUncertain, OwnerPolicy, PERMISSIONS, TrialOwner
 from checkpoint_transport import (
-    CompareFailed, ImmutableObjects, NativeCheckpointClient, canonical, decode, identity,
+    CompareFailed, ImmutableObjects, NativeCheckpointClient, ZERO, canonical, decode, identity,
 )
+from test_checkpoint_transport import original_v1_transport
 
 
 HERE = Path(__file__).resolve().parent
@@ -125,12 +126,12 @@ class NativeOwnerTests(unittest.TestCase):
         self.perform("open_study", {"plan": wire(plan)})
         return plan
 
-    def reserve(self, plan, label="first", owner=None):
+    def reserve(self, plan, label="first", owner=None, training_roots=(), calibration_roots=()):
         return self.perform("reserve", {
             "plan_digest": gate.digest(plan),
             "proposal": wire(gate.Proposal(identity(label + "/full-release"), identity(label + "/update"),
                                              identity(label + "/root-work"))),
-            "training_roots": [], "calibration_roots": [],
+            "training_roots": list(training_roots), "calibration_roots": list(calibration_roots),
         }, owner)
 
     def challenge(self, plan, reservation, label="first"):
@@ -218,6 +219,58 @@ class NativeOwnerTests(unittest.TestCase):
         self.assertEqual(self.owner.status(), before)
         with self.assertRaises(CompareFailed):
             self.owner.apply(identity("new-initialize"), None, "initialize", {})
+
+    def test_training_and_calibration_survive_abort_cold_recovery_and_changed_study(self):
+        first = self.open_study()
+        training, calibration = identity("old-training"), identity("old-calibration")
+        reserved, _ = self.reserve(first, training_roots=(training,), calibration_roots=(calibration,))
+        self.assertEqual(self.owner.status()["state"]["exposure_roots"], sorted((training, calibration)))
+        self.abort(first, reserved)
+        self.perform("close_study", {"plan_digest": gate.digest(first), "reason_evidence_root": identity("first-close")})
+        pin = self.fixture.export("training-exposure-pin.bin")
+        before_reopen = self.owner.status()
+        self.fixture.stop()
+        self.fixture.start(pin)
+        self.assertEqual(self.owner.status(), before_reopen)
+        second = self.open_study(ordinal=2, alpha=20_000, parent=identity("next-parent"))
+        reserved, _ = self.reserve(second, "second")
+        groups = [gate.Group(identity([s, i, "new-group"]), identity([s, i, "new-source"]), s)
+                  for s in ("new", "retention") for i in range(128)]
+        before = self.owner.status()
+        for known in (training, calibration):
+            for field in ("group_root", "exposure_root"):
+                with self.subTest(known=known, field=field):
+                    changed = [replace(groups[0], **{field: known})] + groups[1:]
+                    with self.assertRaisesRegex(ValueError, "nonfresh"):
+                        self.perform("challenge", {
+                            "plan_digest": gate.digest(second),
+                            "reservation_digest": reserved["result"]["pending_digest"],
+                            "groups": [wire(group) for group in changed],
+                        })
+                    self.assertEqual(self.owner.status(), before)
+        self.assertEqual(before["state"]["allocated_alpha_ppm"], 50_000)
+        self.assertEqual(before["state"]["study_count"], 2)
+        self.challenge(second, reserved, "actually-fresh")
+
+    def test_existing_v1_checkpoint_refuses_v2_initialize_without_any_mutation(self):
+        legacy = original_v1_transport()
+        scope = legacy["identity"]("same-owner-scope-through-upgrade")
+        policy = OwnerPolicy(scope, 50_000)
+        policy_root = legacy["identity"](asdict(policy))
+        raw = legacy["checkpoint_bytes"](
+            scope, policy_root, 0, ZERO, legacy["identity"]("v1-state"), legacy["identity"]("v1-event"),
+        )
+        self.fixture.client.compare_and_advance(None, raw)
+        before_objects = {p.name: p.read_bytes() for p in self.fixture.object_path.iterdir()}
+        before_journal = self.fixture.log.read_bytes()
+        candidate = TrialOwner(policy, self.fixture.client, self.fixture.objects)
+        with self.assertRaisesRegex(ValueError, "checkpoint profile or integrity differs"):
+            candidate.status()
+        with self.assertRaisesRegex(ValueError, "checkpoint profile or integrity differs"):
+            candidate.apply(identity("cannot-reset-old-owner"), None, "initialize", {})
+        self.assertEqual(self.fixture.client.load(scope), raw)
+        self.assertEqual(self.fixture.log.read_bytes(), before_journal)
+        self.assertEqual({p.name: p.read_bytes() for p in self.fixture.object_path.iterdir()}, before_objects)
 
     def test_exact_request_replay_after_later_commits_and_changed_request_refusal(self):
         plan = self.plan(max_trials=1)
@@ -345,10 +398,11 @@ objects = ImmutableObjects(value["objects"])
 TrialOwner(OwnerPolicy(**value["policy"]), CrashClient(), objects).apply(*value["request"])
 '''
         for phase, code in (("before", 71), ("after", 72)):
+            training, calibration = identity(phase + "/training"), identity(phase + "/calibration")
             request = (identity(phase + "/request"), self.head, "reserve", {
                 "plan_digest": gate.digest(plan),
                 "proposal": wire(gate.Proposal(identity(phase + "/candidate"), identity(phase + "/update"), identity(phase + "/work"))),
-                "training_roots": [], "calibration_roots": [],
+                "training_roots": [training], "calibration_roots": [calibration],
             })
             before = self.owner.status()
             arguments = dict(socket=str(self.fixture.socket), objects=str(self.fixture.object_path),
@@ -365,7 +419,9 @@ TrialOwner(OwnerPolicy(**value["policy"]), CrashClient(), objects).apply(*value[
             self.head = replay["current_checkpoint"]
             self.assertEqual(self.owner.status()["state"]["current"]["gate_state"]["next_trial"],
                              before["state"]["current"]["gate_state"]["next_trial"] + 1)
+            self.assertTrue({training, calibration}.issubset(self.owner.status()["state"]["exposure_roots"]))
             self.abort(plan, replay)
+            self.assertTrue({training, calibration}.issubset(self.owner.status()["state"]["exposure_roots"]))
 
     def test_operation_capacity_holds_and_missing_evidence_never_resets_owner(self):
         policy = replace(self.policy, owner_scope=identity("one-operation-scope"), maximum_operations=1)

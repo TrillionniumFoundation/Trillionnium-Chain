@@ -1,0 +1,21 @@
+{
+  "source_commit": "993b3d1153fbf5150715c324f02a7aef67d61652",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "qualification/trajectory-useful-learning",
+    "-p",
+    "test_useful_learning_gate.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "sources": {
+    "useful_learning_gate.py": "d6b6d0e3a6a27af083582433dc469d447747a8a2f4997acb8ecd03b9b7a661e4",
+    "test_useful_learning_gate.py": "67aa90f50198f59bb19424e30d87e515a70797a38d76b8de4754d0de5b17eb16"
+  },
+  "scope": "original gate with four added exposure regression methods; 20 methods, 9 failing assertions/subtests, no skips"
+}

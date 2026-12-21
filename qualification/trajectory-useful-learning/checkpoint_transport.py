@@ -21,8 +21,8 @@ import uuid
 from useful_learning_gate import integer, require, root
 
 
-PROFILE = "trajectory-useful-learning-checkpoint-profile-v1"
-OBJECT_DOMAIN = b"trajectory-useful-learning-owner-object-v1\0"
+PROFILE = "trajectory-useful-learning-checkpoint-profile-v2"
+OBJECT_DOMAIN = b"trajectory-useful-learning-owner-object-v2\0"
 MAX_OBJECT_BYTES = 32 * 1024 * 1024
 MAX_STORED_BYTES = 512 * 1024 * 1024
 MAX_STORED_FILES = 16_384

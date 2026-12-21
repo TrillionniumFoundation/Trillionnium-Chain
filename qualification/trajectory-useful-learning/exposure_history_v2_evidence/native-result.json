@@ -1,0 +1,34 @@
+{
+  "schema": "trajectory-useful-learning-exposure-v2-validation",
+  "source_base": "993b3d1153fbf5150715c324f02a7aef67d61652",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/tmp/chain-exposure-d01ae8c518bc",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "host": "desktop",
+  "binary_sha256": "e8fd925bb8a71ff0c5d37e78f606bff8b55157fc7ffe7feda19e7405f1a9ea14",
+  "source_sha256": {
+    "useful_learning_gate.py": "a5392ac05ab1fc64670fa8b9b017953b6bd7a5979af8c3ea14a567720851430f",
+    "checkpoint_owner.py": "c462cfd5537854ba8b34cd7e826e4cb91b05e0406df5dd61e834870cbc73317d",
+    "checkpoint_transport.py": "2466f8da4590e61b32ea077f023f9bc443e06cec3f161776fcd667e31664f743",
+    "test_useful_learning_gate.py": "97d1af3f65aadd198a1a43f155e5d14b3cb5f5205c9fe54798c464e5fb81219b",
+    "test_checkpoint_owner.py": "12e2b915520c0f557e5f616521e615a85f84af2873b52fae15064c5b68e496d5",
+    "test_checkpoint_transport.py": "940608a9e2f076c3f333586031c2381c0c92edcbfc9784655f43c3549c119f78",
+    "durable_owner_evidence/run_002/checkpoint_transport.py.source": "54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 10.470532551873475,
+  "same_source_after": true,
+  "native_binary_unchanged": true,
+  "production_activation": false,
+  "old_ledger_migrated": false
+}

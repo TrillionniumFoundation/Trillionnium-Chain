@@ -4,6 +4,12 @@ Research continuation of the [existing development plan](../../docs/development/
 Audit date: 2026-12-14, America/New_York. Baseline:
 `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`.
 
+The current reference and durable application profiles are V2. The
+[exposure-history correction](EXPOSURE_HISTORY_V2.md), dated 2026-12-21,
+retains declared training and calibration sources across every terminal outcome
+and later study. Existing V1 owners are refused without initialization or a
+budget reset; no historical ledger migration has been performed.
+
 This directory implements a missing, small statistical component for learning from
 authorized observable agent trajectories. It supplies pure state transitions and
 reproducible arithmetic. The existing Hepta owner retains disclosure, persistence,
@@ -19,7 +25,9 @@ does not replace the ordinary Hepta execution/selection/install owners.
 1. `reserve_trial` freezes a complete candidate, parent, model semantics, references,
    strata, thresholds and resource caps. It consumes the next trial number before
    the evaluator selects/discloses the challenge. Candidate and known update
-   identities cannot be multiplied by changing a root-work alias.
+   identities cannot be multiplied by changing a root-work alias. Declared
+   training and calibration identities enter the permanent exposure inventory
+   at that same reservation, before any challenge, within its existing capacity.
 2. `admit_challenge` consumes the complete group/exposure identities after candidate
    freeze. Training, calibration, prior challenges and repeated source aliases
    cannot count as fresh groups. The owner must persist this state before releasing

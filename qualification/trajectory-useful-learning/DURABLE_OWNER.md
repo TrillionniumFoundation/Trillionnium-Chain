@@ -1,5 +1,12 @@
 # Durable qualification state through the existing checkpoint owner
 
+The current application profile is V2, including permanent training/calibration
+exposure. The [2026-12-21 correction](EXPOSURE_HISTORY_V2.md) describes its new
+namespaces and the explicit refusal of an existing V1 checkpoint in the same
+owner scope. The historical V1 runs below keep their original source identities
+and results; they do not establish V2 behavior. No existing ledger has been
+migrated, reinitialized, or given a new lifetime allowance.
+
 Continuation of the [sole development plan](../../docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md),
 2026-12-19 America/New_York. The source baseline is
 `ed9b421b058a10b35ce6029ecab774fd021a7ed0`; execution records identify the actual
@@ -134,8 +141,8 @@ and checks those bytes itself. There is no modified signed format, native journa
 grammar, production namespace or consensus numeric rule.
 
 The new application profile is
-`trajectory-useful-learning-checkpoint-profile-v1`; its immutable JSON object
-domain is `trajectory-useful-learning-owner-object-v1`. All fields of a loaded
+`trajectory-useful-learning-checkpoint-profile-v2`; its immutable JSON object
+domain is `trajectory-useful-learning-owner-object-v2`. All fields of a loaded
 checkpoint must exactly equal the profile reconstruction, not merely have a
 valid generic checksum. The generic checkpoint slots have the following explicit
 meaning for this dedicated scope:

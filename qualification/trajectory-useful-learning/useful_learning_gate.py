@@ -16,7 +16,7 @@ import json
 SCALE = 1_000_000
 MAX_EXPOSURE_ROOTS = 131_072
 MAX_GROUPS_PER_TRIAL = 65_536
-SCHEMA = "trajectory-useful-learning-research-v1"
+SCHEMA = "trajectory-useful-learning-research-v2"
 COST_FIELDS = (
     "training_cpu_ns", "evaluation_cpu_ns", "serving_p95_ns",
     "transferred_bytes", "resident_bytes", "retained_byte_seconds",
@@ -154,6 +154,13 @@ def checked_state(plan, state, expected_head):
     require(len(state["terminal_digests"]) + int(state["pending"] is not None) == spent, "terminal sequence")
     if state["pending"] is not None:
         require(state["pending"]["trial"] == spent, "pending sequence")
+        exposed = set(state["exposure_roots"])
+        for name in ("training_roots", "calibration_roots"):
+            values = state["pending"][name]
+            require(type(values) is list, "pending source list")
+            for value in values:
+                root(value)
+            require(set(values) <= exposed, "pending known-source exposure missing")
 
 
 def reserve_trial(plan, state, expected_head, proposal, training_roots=(), calibration_roots=()):
@@ -173,7 +180,13 @@ def reserve_trial(plan, state, expected_head, proposal, training_roots=(), calib
     for value in training | calibration:
         root(value)
     require(not training & calibration, "training/calibration overlap")
+    # Known source material stays exposed after this reservation is aborted or
+    # completed. Candidate adaptation may depend on any earlier training or
+    # calibration label, not just the current pending candidate's inputs.
+    exposed = set(state["exposure_roots"]) | training | calibration
+    require(len(exposed) <= MAX_EXPOSURE_ROOTS, "exposure capacity")
     result = deepcopy(state)
+    result["exposure_roots"] = sorted(exposed)
     result["next_trial"] += 1
     result["candidate_roots"].append(proposal.candidate_root)
     result["update_keys"].append(key)

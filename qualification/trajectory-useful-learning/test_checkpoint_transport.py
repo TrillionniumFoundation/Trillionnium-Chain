@@ -1,13 +1,22 @@
 """Local immutable-object and exact profile controls; native interoperability is separate."""
 
 import os
+import hashlib
 from pathlib import Path
+import runpy
 import tempfile
 import unittest
 
 from checkpoint_transport import (
     ImmutableObjects, ZERO, canonical, checkpoint_bytes, decode, decode_checkpoint, identity,
 )
+
+
+def original_v1_transport():
+    source = Path(__file__).resolve().parent / "durable_owner_evidence/run_002/checkpoint_transport.py.source"
+    if hashlib.sha256(source.read_bytes()).hexdigest() != "54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02":
+        raise ValueError("original v1 transport source changed")
+    return runpy.run_path(str(source))
 
 
 class ObjectAndProfileTests(unittest.TestCase):
@@ -93,6 +102,15 @@ class ObjectAndProfileTests(unittest.TestCase):
         for generation, predecessor in ((0, raw[640:]), (1, ZERO), (True, ZERO)):
             with self.subTest(generation=generation), self.assertRaises(ValueError):
                 checkpoint_bytes(scope, policy, generation, predecessor, state, event)
+
+    def test_original_v1_checkpoint_is_rejected_by_the_v2_profile(self):
+        legacy = original_v1_transport()
+        scope, policy, state, event = map(legacy["identity"], ("scope", "policy", "state", "event"))
+        raw = legacy["checkpoint_bytes"](scope, policy, 0, ZERO, state, event)
+        self.assertEqual(legacy["decode_checkpoint"](raw, scope, policy).state_root, state)
+        with self.assertRaisesRegex(ValueError, "checkpoint profile or integrity differs"):
+            decode_checkpoint(raw, scope, policy)
+        self.assertEqual(set(self.path.iterdir()), {self.path / ".materialize.lock"})
 
 
 if __name__ == "__main__":

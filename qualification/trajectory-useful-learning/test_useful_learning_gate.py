@@ -6,6 +6,7 @@ from fractions import Fraction
 import json
 import math
 import unittest
+from unittest.mock import patch
 
 import useful_learning_gate as gate
 
@@ -137,6 +138,89 @@ class GateTests(unittest.TestCase):
                     reserve_with_groups(self.plan, self.initial, gate.digest(self.initial), proposal(), self.groups, **kw)
         with self.assertRaisesRegex(ValueError, "training/calibration"):
             reserve_with_groups(self.plan, self.initial, gate.digest(self.initial), proposal(), self.groups, (pin("same"),), (pin("same"),))
+
+    def test_reservation_permanently_records_training_and_calibration_exposure(self):
+        training, calibration = pin("previous-training"), pin("previous-calibration")
+        before = json.loads(json.dumps(self.initial))
+        reserved = gate.reserve_trial(
+            self.plan, self.initial, gate.digest(self.initial), proposal(), (training,), (calibration,),
+        )
+        self.assertEqual(reserved["exposure_roots"], sorted((training, calibration)))
+        self.assertIsNone(reserved["pending"]["groups"])
+        self.assertEqual(self.initial, before)
+
+    def test_aborted_reservation_cannot_relabel_prior_training_or_calibration_as_fresh(self):
+        training, calibration = pin("previous-training"), pin("previous-calibration")
+        reserved = gate.reserve_trial(
+            self.plan, self.initial, gate.digest(self.initial), proposal(), (training,), (calibration,),
+        )
+        terminal, _ = gate.abort_trial(
+            self.plan, reserved, gate.digest(reserved), "cancelled", pin("prior-abort"),
+        )
+        terminal = json.loads(json.dumps(terminal))
+        later = gate.reserve_trial(self.plan, terminal, gate.digest(terminal), proposal("later"))
+        for known in (training, calibration):
+            for field in ("group_root", "exposure_root"):
+                with self.subTest(known=known, field=field):
+                    challenge = (replace(self.groups[0], **{field: known}),) + self.groups[1:]
+                    with self.assertRaisesRegex(ValueError, "nonfresh"):
+                        gate.admit_challenge(self.plan, later, gate.digest(later), challenge)
+        self.assertEqual(terminal["exposure_roots"], sorted((training, calibration)))
+        self.assertIsNone(later["pending"]["groups"])
+
+    def test_complete_trial_retains_nonchallenge_exposures_for_both_decisions(self):
+        training, calibration = pin("finished-training"), pin("finished-calibration")
+        pending = reserve_with_groups(
+            self.plan, self.initial, gate.digest(self.initial), proposal(), self.groups,
+            (training,), (calibration,),
+        )
+        for candidate, expected in ((200_000, "EligibleForOwnerReview"), (900_000, "NoUpdate")):
+            with self.subTest(decision=expected):
+                terminal, receipt = gate.finish_trial(
+                    self.plan, pending, gate.digest(pending), observed(self.groups, candidate), costs(),
+                )
+                self.assertEqual(receipt["decision"], expected)
+                self.assertTrue({training, calibration}.issubset(terminal["exposure_roots"]))
+                later = gate.reserve_trial(self.plan, terminal, gate.digest(terminal), proposal("later"))
+                fresh = groups("later")
+                for known in (training, calibration):
+                    challenge = (replace(fresh[0], exposure_root=known),) + fresh[1:]
+                    with self.assertRaisesRegex(ValueError, "nonfresh"):
+                        gate.admit_challenge(self.plan, later, gate.digest(later), challenge)
+
+    def test_reservation_exposure_capacity_is_checked_before_trial_consumption(self):
+        known, training, calibration = pin("known"), pin("training"), pin("calibration")
+        with patch.object(gate, "MAX_EXPOSURE_ROOTS", 3):
+            initial = gate.initial_state(self.plan, (known,))
+            before = json.loads(json.dumps(initial))
+            accepted = gate.reserve_trial(
+                self.plan, initial, gate.digest(initial), proposal(), (known, training), (calibration,),
+            )
+            self.assertEqual(accepted["exposure_roots"], sorted((known, training, calibration)))
+            with self.assertRaisesRegex(ValueError, "exposure capacity"):
+                gate.reserve_trial(
+                    self.plan, initial, gate.digest(initial), proposal(),
+                    (training, pin("overflow")), (calibration,),
+                )
+            self.assertEqual(initial, before)
+
+    def test_v1_state_is_not_reinterpreted_as_complete_exposure_history(self):
+        legacy = json.loads(json.dumps(self.initial))
+        legacy["schema"] = "trajectory-useful-learning-research-v1"
+        before = json.loads(json.dumps(legacy))
+        with self.assertRaisesRegex(ValueError, "state context"):
+            gate.reserve_trial(self.plan, legacy, gate.digest(legacy), proposal())
+        self.assertEqual(legacy, before)
+
+    def test_pending_v2_state_requires_its_known_source_inventory(self):
+        reserved = gate.reserve_trial(
+            self.plan, self.initial, gate.digest(self.initial), proposal(), (pin("training"),),
+        )
+        reserved["exposure_roots"] = []
+        before = json.loads(json.dumps(reserved))
+        with self.assertRaisesRegex(ValueError, "pending known-source exposure missing"):
+            gate.admit_challenge(self.plan, reserved, gate.digest(reserved), self.groups)
+        self.assertEqual(reserved, before)
 
     def test_reservation_survives_json_reload_and_aborts_consume_exposure(self):
         restored = json.loads(json.dumps(self.pending))

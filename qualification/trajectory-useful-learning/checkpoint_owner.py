@@ -15,7 +15,7 @@ from checkpoint_transport import (
 )
 
 
-SCHEMA = "trajectory-useful-learning-durable-owner-v1"
+SCHEMA = "trajectory-useful-learning-durable-owner-v2"
 EVENT_SCHEMA = SCHEMA + "/event"
 PERMISSIONS = {
     "execution_authenticated": False, "independence_authenticated": False,
