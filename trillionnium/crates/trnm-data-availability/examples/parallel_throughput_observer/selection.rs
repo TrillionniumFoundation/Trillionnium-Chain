@@ -1,0 +1,301 @@
+//! Explicit scheduling for a bounded subset of the existing normal observer.
+//! Selection occurs before fixture creation or network effects. Resource policy
+//! remains the original matrix policy; a subset never qualifies that full matrix.
+use super::{Matrix, PAYLOAD_SIZES};
+
+pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature";
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) struct Condition {
+    pub(super) payload_bytes: usize,
+    pub(super) mode: &'static str,
+    pub(super) budget_on: bool,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) struct Case {
+    pub(super) mode: &'static str,
+    pub(super) budget_on: bool,
+    pub(super) repeat: u32,
+}
+
+pub(super) struct Invocation {
+    pub(super) matrix: Matrix,
+    pub(super) normal_phase: bool,
+    pub(super) publication_trace: bool,
+    pub(super) condition: Option<Condition>,
+}
+
+impl Invocation {
+    pub(super) fn parse(arguments: &[String]) -> Result<Self, &'static str> {
+        if arguments.is_empty() {
+            return Ok(Self {
+                matrix: Matrix::Original,
+                normal_phase: false,
+                publication_trace: false,
+                condition: None,
+            });
+        }
+        if arguments[0] != "--matched-io-v2" {
+            return Err(USAGE);
+        }
+        let mut result = Self {
+            matrix: Matrix::MatchedIo,
+            normal_phase: false,
+            publication_trace: false,
+            condition: None,
+        };
+        let mut next = 1;
+        if arguments
+            .get(next)
+            .is_some_and(|v| v == "--normal-phase-v1")
+        {
+            if !cfg!(feature = "normal-phase-observer") {
+                return Err(USAGE);
+            }
+            result.normal_phase = true;
+            next += 1;
+            if arguments
+                .get(next)
+                .is_some_and(|v| v == "--publication-trace-v1")
+            {
+                result.publication_trace = true;
+                next += 1;
+            }
+        }
+        if next == arguments.len() {
+            return Ok(result);
+        }
+        if arguments.len() != next + 4 || arguments[next] != "--single-condition-v1" {
+            return Err(USAGE);
+        }
+        let payload_bytes = match arguments[next + 1].as_str() {
+            "8388608" => PAYLOAD_SIZES[0],
+            "33554432" => PAYLOAD_SIZES[1],
+            _ => return Err(USAGE),
+        };
+        let mode = result
+            .matrix
+            .modes()
+            .iter()
+            .copied()
+            .find(|mode| *mode == arguments[next + 2])
+            .ok_or(USAGE)?;
+        let budget_on = match arguments[next + 3].as_str() {
+            "off" => false,
+            "on" => true,
+            _ => return Err(USAGE),
+        };
+        result.condition = Some(Condition {
+            payload_bytes,
+            mode,
+            budget_on,
+        });
+        Ok(result)
+    }
+
+    pub(super) fn payload_sizes(&self) -> Vec<usize> {
+        match self.condition {
+            Some(condition) => vec![condition.payload_bytes],
+            None => PAYLOAD_SIZES.to_vec(),
+        }
+    }
+
+    pub(super) fn schema(&self) -> &'static str {
+        if self.condition.is_some() {
+            "trnm-bep52-selected-condition-throughput-owned-v1"
+        } else {
+            self.matrix.schema()
+        }
+    }
+
+    /// This is the original rotation and off/on order, filtered before execution.
+    /// Every selected condition still runs all three repetitions under one owner.
+    pub(super) fn cases(&self) -> Vec<Case> {
+        let modes = self.matrix.modes();
+        let mut cases = Vec::new();
+        for repeat in 0..3 {
+            for shift in 0..modes.len() {
+                let mode = modes[(shift + repeat as usize) % modes.len()];
+                for arm in 0..2 {
+                    let budget_on = !(arm + shift + repeat as usize).is_multiple_of(2);
+                    if self.condition.is_none_or(|condition| {
+                        mode == condition.mode && budget_on == condition.budget_on
+                    }) {
+                        cases.push(Case {
+                            mode,
+                            budget_on,
+                            repeat,
+                        });
+                    }
+                }
+            }
+        }
+        cases
+    }
+
+    /// Planned use differs from the unchanged original admission ceiling.
+    pub(super) fn expected_connections(&self, peer: usize, budget_on: bool) -> u64 {
+        self.cases()
+            .iter()
+            .filter(|case| {
+                case.budget_on == budget_on
+                    && (peer == 0 || (peer == 1 && case.mode == "parallel_2_w64"))
+            })
+            .count() as u64
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn parse(values: &[&str]) -> Result<Invocation, &'static str> {
+        Invocation::parse(
+            &values
+                .iter()
+                .map(|value| (*value).to_owned())
+                .collect::<Vec<_>>(),
+        )
+    }
+
+    #[test]
+    fn full_matrix_schedule_and_owner_counts_are_retained() {
+        let original = parse(&[]).unwrap();
+        let matched = parse(&["--matched-io-v2"]).unwrap();
+        assert_eq!(original.payload_sizes(), PAYLOAD_SIZES);
+        assert_eq!(matched.payload_sizes(), PAYLOAD_SIZES);
+        assert_eq!(original.cases().len(), 24);
+        assert_eq!(matched.cases().len(), 18);
+        assert_eq!(original.schema(), Matrix::Original.schema());
+        assert_eq!(matched.schema(), Matrix::MatchedIo.schema());
+        let first: Vec<_> = matched
+            .cases()
+            .into_iter()
+            .take(6)
+            .map(|case| (case.mode, case.budget_on, case.repeat))
+            .collect();
+        assert_eq!(
+            first,
+            vec![
+                ("window_w64", false, 0),
+                ("window_w64", true, 0),
+                ("parallel_1_w64", true, 0),
+                ("parallel_1_w64", false, 0),
+                ("parallel_2_w64", false, 0),
+                ("parallel_2_w64", true, 0),
+            ]
+        );
+        for invocation in [original, matched] {
+            for peer in 0..2 {
+                for arm in [false, true] {
+                    assert_eq!(
+                        invocation.expected_connections(peer, arm),
+                        invocation.matrix.source_connections(peer)
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn each_selected_condition_keeps_three_repeats_and_declared_peers() {
+        for payload in ["8388608", "33554432"] {
+            for mode in Matrix::MatchedIo.modes() {
+                for arm in ["off", "on"] {
+                    let invocation = parse(&[
+                        "--matched-io-v2",
+                        "--single-condition-v1",
+                        payload,
+                        mode,
+                        arm,
+                    ])
+                    .unwrap();
+                    let condition = invocation.condition.unwrap();
+                    assert_eq!(
+                        invocation.payload_sizes(),
+                        vec![payload.parse::<usize>().unwrap()]
+                    );
+                    assert_eq!(
+                        invocation.cases(),
+                        (0..3)
+                            .map(|repeat| Case {
+                                mode: condition.mode,
+                                budget_on: arm == "on",
+                                repeat
+                            })
+                            .collect::<Vec<_>>()
+                    );
+                    assert_eq!(invocation.expected_connections(0, arm == "on"), 3);
+                    assert_eq!(
+                        invocation.expected_connections(1, arm == "on"),
+                        if *mode == "parallel_2_w64" { 3 } else { 0 }
+                    );
+                    assert_eq!(invocation.expected_connections(0, arm != "on"), 0);
+                    assert_eq!(invocation.expected_connections(1, arm != "on"), 0);
+                    assert_ne!(invocation.schema(), Matrix::MatchedIo.schema());
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn invalid_selection_refuses_before_any_fixture_or_network_action() {
+        for values in [
+            vec!["--single-condition-v1", "33554432", "parallel_2_w64", "on"],
+            vec!["--matched-io-v2", "--single-condition-v1"],
+            vec![
+                "--matched-io-v2",
+                "--single-condition-v1",
+                "33554433",
+                "parallel_2_w64",
+                "on",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--single-condition-v1",
+                "33554432",
+                "legacy_w1",
+                "on",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--single-condition-v1",
+                "33554432",
+                "parallel_2_w64",
+                "true",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--single-condition-v1",
+                "33554432",
+                "parallel_2_w64",
+                "on",
+                "--repetitions=1",
+            ],
+            vec!["--matched-io-v2", "--publication-trace-v1"],
+        ] {
+            assert!(parse(&values).is_err());
+        }
+    }
+
+    #[test]
+    fn observation_feature_and_flag_dependency_are_retained() {
+        let result = parse(&[
+            "--matched-io-v2",
+            "--normal-phase-v1",
+            "--publication-trace-v1",
+            "--single-condition-v1",
+            "33554432",
+            "parallel_2_w64",
+            "on",
+        ]);
+        if cfg!(feature = "normal-phase-observer") {
+            let invocation = result.unwrap();
+            assert!(invocation.normal_phase && invocation.publication_trace);
+            assert_eq!(invocation.cases().len(), 3);
+        } else {
+            assert!(result.is_err());
+        }
+    }
+}

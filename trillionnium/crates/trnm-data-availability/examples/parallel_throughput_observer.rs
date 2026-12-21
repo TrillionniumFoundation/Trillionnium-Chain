@@ -25,6 +25,8 @@ mod fixture;
 #[cfg(feature = "normal-phase-observer")]
 #[path = "parallel_throughput_observer/phase.rs"]
 mod phase;
+#[path = "parallel_throughput_observer/selection.rs"]
+mod selection;
 #[path = "parallel_throughput_observer/sources.rs"]
 mod sources;
 
@@ -494,19 +496,15 @@ fn emit(value: Value) -> Result<(), Box<dyn Error>> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let arguments: Vec<_> = std::env::args().skip(1).collect();
-    let (matrix, normal_phase, publication_trace) = match arguments.as_slice() {
-        [] => (Matrix::Original, false, false),
-        [flag] if flag == "--matched-io-v2" => (Matrix::MatchedIo, false, false),
-        #[cfg(feature = "normal-phase-observer")]
-        [matrix, phase] if matrix == "--matched-io-v2" && phase == "--normal-phase-v1" => (Matrix::MatchedIo, true, false),
-        #[cfg(feature = "normal-phase-observer")]
-        [matrix, phase, trace] if matrix == "--matched-io-v2" && phase == "--normal-phase-v1" && trace == "--publication-trace-v1" => (Matrix::MatchedIo, true, true),
-        _ => return Err("usage: parallel_throughput_observer [--matched-io-v2 [--normal-phase-v1 [--publication-trace-v1]]]; phase flags require normal-phase-observer feature".into()),
-    };
+    let invocation = selection::Invocation::parse(&arguments)?;
+    let matrix = invocation.matrix;
+    let normal_phase = invocation.normal_phase;
+    let publication_trace = invocation.publication_trace;
+    let planned_cases = invocation.cases();
     let mut failed = 0;
     #[cfg(feature = "normal-phase-observer")]
     let mut diagnostic_failed = 0;
-    for payload_bytes in PAYLOAD_SIZES {
+    for payload_bytes in invocation.payload_sizes() {
         let fixture = fixture::create(payload_bytes)?;
         let start = Instant::now();
         let deadline = start + Duration::from_secs(500);
@@ -515,7 +513,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             sources::Policy::new(&fixture, 1, matrix),
         ];
         let mut preregistration = json!({
-            "schema":matrix.schema(),
+            "schema":invocation.schema(),
             "event":"preregistered_limits", "qualification":"HOLD_NO_GO", "production_activation":false,
             "payload_bytes":payload_bytes,"repetitions_per_arm_mode":3,
             "modes":matrix.modes(),
@@ -534,7 +532,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             "source_sha256":{
                 "observer":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer.rs"))),
                 "fixture":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer/fixture.rs"))),
-                "sources":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer/sources.rs")))
+                "sources":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer/sources.rs"))),
+                "selection":hex::encode(Sha256::digest(include_bytes!("parallel_throughput_observer/selection.rs")))
             }
         });
         if matches!(matrix, Matrix::MatchedIo) {
@@ -543,6 +542,28 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "Unix nonblocking connect, handshake and metadata interleaved with the data phase"
             } else {
                 "serial connect, handshake and metadata; no Unix setup-liveness qualification"
+            });
+        }
+        if let Some(condition) = invocation.condition {
+            preregistration["comparison_scope"] = json!("one predeclared normal condition; this invocation has no baseline/candidate or peer-count comparison");
+            preregistration["modes"] = json!([condition.mode]);
+            preregistration["source_work_arms"] =
+                json!([if condition.budget_on { "on" } else { "off" }]);
+            preregistration["planned_observations"] = json!(planned_cases.len());
+            preregistration["selected_condition"] = json!({
+                "schema":"trnm-bep52-single-condition-selection-v1",
+                "payload_bytes":condition.payload_bytes,"mode":condition.mode,
+                "source_budget_on":condition.budget_on,"repetitions":3,
+                "parent_resource_profile":matrix.schema(),
+                "original_numeric_caps_and_deadlines_unchanged":true,
+                "skipped_conditions_not_executed_or_reported_as_pass":true,
+                "full_matrix_qualification":false,
+                "historical_full_matrix_failure_superseded":false,
+                "scope":"new subset observation, not continuation of spent historical owners; no full-matrix or speedup qualification",
+                "expected_connections_per_peer":[
+                    {"off":invocation.expected_connections(0,false),"on":invocation.expected_connections(0,true)},
+                    {"off":invocation.expected_connections(1,false),"on":invocation.expected_connections(1,true)}
+                ]
             });
         }
         #[cfg(feature = "normal-phase-observer")]
@@ -554,55 +575,51 @@ fn main() -> Result<(), Box<dyn Error>> {
         for peer in 0..2 {
             peers.push(sources::start(&fixture, peer, deadline, matrix)?);
         }
-        for repeat in 0..3 {
-            let modes = matrix.modes();
-            for shift in 0..modes.len() {
-                let mode = modes[(shift + repeat as usize) % modes.len()];
-                for arm in 0..2 {
-                    let budget_on = !(arm + shift + repeat as usize).is_multiple_of(2);
-                    let row = observe(
-                        &fixture,
-                        &peers,
-                        mode,
-                        budget_on,
-                        repeat,
-                        deadline,
-                        (start, normal_phase, publication_trace),
-                    );
-                    failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
-                    #[cfg(feature = "normal-phase-observer")]
-                    if normal_phase && row["normal_phase"]["complete_declared_scope"] != true {
-                        diagnostic_failed += 1;
-                    }
-                    emit(json!({
-                        "schema":matrix.schema(),"event":"observation",
-                        "qualification":"HOLD_NO_GO","production_activation":false,
-                        "network":"loopback TCP with bounded timestamped delay queues; all services/client/proxies on one host; not WAN",
-                        "proxy_one_way_delay_ns":(RTT/2).as_nanos(),"proxy_queue_segments":QUEUE_SEGMENTS,"proxy_segment_bytes":SEGMENT_BYTES,
-                        "proxy_policy":"independent reader/writer; earliest release timestamp; bounded backpressure; no configured bandwidth or loss",
-                        "source_pages":"warm/unspecified OS page cache; fresh destination SQLite per row",
-                        "timing_scope":"native fetch plus all source completion receipts and all proxy forwarding; includes source preparation, full original checks, CAS writes and native ordered full readback",
-                        "cpu_scope":"whole process over complete-transfer interval; client thread over native fetch; each source thread over accept/serve; budget CPU excludes caller accept/wait",
-                        "throughput_scope":"one valid synthetic tensor member, not full model loading or release activation; other version members validated in fixture setup",
-                        "physical_io_and_peak_rss_measured":false,
-                        "payload_sha256":digest_hex(fixture.binding.manifest().payload_sha256()),
-                        "manifest_id":digest_hex(fixture.binding.manifest_id()),"observation":row
-                    }))?;
-                }
+        for case in &planned_cases {
+            let mode = case.mode;
+            let budget_on = case.budget_on;
+            let repeat = case.repeat;
+            let row = observe(
+                &fixture,
+                &peers,
+                mode,
+                budget_on,
+                repeat,
+                deadline,
+                (start, normal_phase, publication_trace),
+            );
+            failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
+            #[cfg(feature = "normal-phase-observer")]
+            if normal_phase && row["normal_phase"]["complete_declared_scope"] != true {
+                diagnostic_failed += 1;
             }
+            emit(json!({
+                "schema":invocation.schema(),"event":"observation",
+                "qualification":"HOLD_NO_GO","production_activation":false,
+                "network":"loopback TCP with bounded timestamped delay queues; all services/client/proxies on one host; not WAN",
+                "proxy_one_way_delay_ns":(RTT/2).as_nanos(),"proxy_queue_segments":QUEUE_SEGMENTS,"proxy_segment_bytes":SEGMENT_BYTES,
+                "proxy_policy":"independent reader/writer; earliest release timestamp; bounded backpressure; no configured bandwidth or loss",
+                "source_pages":"warm/unspecified OS page cache; fresh destination SQLite per row",
+                "timing_scope":"native fetch plus all source completion receipts and all proxy forwarding; includes source preparation, full original checks, CAS writes and native ordered full readback",
+                "cpu_scope":"whole process over complete-transfer interval; client thread over native fetch; each source thread over accept/serve; budget CPU excludes caller accept/wait",
+                "throughput_scope":"one valid synthetic tensor member, not full model loading or release activation; other version members validated in fixture setup",
+                "physical_io_and_peak_rss_measured":false,
+                "payload_sha256":digest_hex(fixture.binding.manifest().payload_sha256()),
+                "manifest_id":digest_hex(fixture.binding.manifest_id()),"observation":row
+            }))?;
         }
         let mut source_failure = false;
         for (peer, source) in peers.into_iter().enumerate() {
             let result = source.finish();
             if let Ok(final_state) = &result {
-                let expected_connections = matrix.source_connections(peer);
                 source_failure |= final_state["budget_on_network"]["connections"]
-                    != expected_connections
-                    || final_state["budget_off_network"]["connections"] != expected_connections;
+                    != invocation.expected_connections(peer, true)
+                    || final_state["budget_off_network"]["connections"]
+                        != invocation.expected_connections(peer, false);
             } else {
                 source_failure = true;
             }
-            emit(json!({"schema":matrix.schema(),"event":"source_final",
+            emit(json!({"schema":invocation.schema(),"event":"source_final",
                 "payload_bytes":payload_bytes,"logical_source_peer":peer,
                 "state":result.as_ref().ok(),"error":result.as_ref().err()}))?;
         }

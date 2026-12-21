@@ -18444,3 +18444,12 @@ Its new positive collector/parser tests were compiled but not executed in
 that receipt. Exact committed-source checks belong to the subsequent topic
 publication and remain separate from the measured uncommitted source.
 No production activation or whole-system qualification follows.
+
+
+### 2026-12-21 Normal observer single-condition selector (component only)
+
+Base: `b1b168ca61d4b03aae12a4639d8c226d79066f09`. Adds `--matched-io-v2 --single-condition-v1 33554432 parallel_2_w64 on` for one predeclared condition with three repeats. Parsing precedes fixture/network creation. The default complete matrices, ordering, owner lifetime, deadlines, CPU/read/hash/wire caps and transfer checks remain unchanged. The selector source digest is recorded in every preregistration.
+
+Native validation on ai395 with Rust 1.95.0: locked/offline metadata resolved 183 packages and 26 workspace members; four selector tests passed in each of default and normal-phase-observer builds (eight test executions); both strict example Clippy checks, formatting and preflight passed. Invalid payload selection exited 1 with empty stdout. One normal 32 MiB metered two-peer invocation passed 3/3 observations and both cumulative-owner checks (six JSONL rows).
+
+This closes only the single-condition scheduling/functional entry. Subset output is explicitly labelled and retains HOLD_NO_GO. No AB/BA comparison, full-matrix rerun, whole-chain qualification, WAN/model-loading claim or superseding of historical budget failures is implied. Raw logs and source/lock/binary identities are retained for review.
