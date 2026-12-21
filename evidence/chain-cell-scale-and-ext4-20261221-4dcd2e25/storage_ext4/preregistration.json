@@ -1,0 +1,109 @@
+{
+  "schema": "trnm-storage-r4-ext4-full-matched-preregistration-v1",
+  "head": "2c5b53886fd5b93c0333986ecd67ad6ed45f875b",
+  "binary_sha256": "5b9a0c5ff600c51d1368bebd1073e897a57719f1e3accca7a951335aec6ab039",
+  "feature_set": [
+    "default",
+    "normal-phase-observer"
+  ],
+  "host": "ai395",
+  "argv": [
+    "/home/qq/chain-storage-r3-subphases-4dcd2e25/target/release/examples/parallel_throughput_observer",
+    "--matched-io-v2",
+    "--normal-phase-v1"
+  ],
+  "payload_bytes": [
+    8388608,
+    33554432
+  ],
+  "modes": [
+    "window_w64",
+    "parallel_1_w64",
+    "parallel_2_w64"
+  ],
+  "budget_arms": [
+    "off",
+    "on"
+  ],
+  "repeats": 3,
+  "planned_observations": 36,
+  "planned_rows": 42,
+  "expected_final_owners": 4,
+  "owner_lifetime": "one per peer and arm, preserved across all repetitions and modes within payload",
+  "source_cpu_cap_ns_per_owner": 10000000000,
+  "original_deadline_ns_per_payload": 500000000000,
+  "request_timeout_ns": 5000000000,
+  "resource_policy": "exact sources.rs in exact published commit; read/hash/wire/connection ceilings unchanged",
+  "phase_instrumentation": true,
+  "publication_trace": false,
+  "subphase_instrumentation": {
+    "schema": "trnm-normal-publication-subphases-v1",
+    "parts": [
+      "input_full_validation",
+      "writer_permit",
+      "prewrite_file_checks",
+      "pager_policy",
+      "wal_checkpoint_wrapper",
+      "begin_immediate",
+      "sqlite_operation",
+      "commit",
+      "postwrite_sidecars"
+    ],
+    "expected_calls_per_part": 180,
+    "expected_all_subcalls": 1620,
+    "exclusive_inner_spans_per_parent": 1,
+    "no_inner_outer_or_wall_cpu_addition": true,
+    "clock_failure_not_valid_zero": true,
+    "residual_explicit": true,
+    "no_uninstrumented_speedup_claim": true
+  },
+  "outer_timeout_seconds": 1100,
+  "source_patch_sha256": "4f8f18a550bbb58d554dcd3788ad5e7bbfb9d83f6f1d76f5f1c02dcca1c827d9",
+  "automatic_retry": false,
+  "failure_policy": "one original complete matrix; preserve all outcomes, unavailable metadata and missing rows; actual-path evidence required separately; no automatic repeat or budget increase",
+  "throughput_scope": "valid synthetic one-member loopback+20ms timestamped proxy only; not WAN/model qualification",
+  "historical_failure_superseded": false,
+  "whole_chain_qualification": false,
+  "created_unix_ns": 1797839132700201407,
+  "cohort": "explicit-ext4-TMPDIR-v1",
+  "parent_r3_preregistration_sha256": "8843b5efe298b5fa6e1657dc5ea62b71b8b863e1c7339a867783077a50dbf979",
+  "env_delta": {
+    "TMPDIR": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir"
+  },
+  "filesystem": {
+    "path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir",
+    "st_dev": 66306,
+    "device_major": 259,
+    "device_minor": 2,
+    "mount": {
+      "mountpoint": "/",
+      "filesystem_type": "ext4",
+      "device": "259:2",
+      "mount_options": "rw,relatime"
+    },
+    "available_bytes_before": 299736391680,
+    "minimum_available_bytes_gate": 2147483648,
+    "mode": "0o700"
+  },
+  "source_and_binary_identical_to_frozen_r3": true,
+  "input_native_driver_sha256": "3c3c2f00e923fdfea147a7af3fb86497f94b5148832398f948a66e2f9b1b3c3c",
+  "proxy_one_way_delay_ns": 10000000,
+  "host_source_checkout": "/home/qq/chain-storage-r3-subphases-4dcd2e25/repo",
+  "physical_io_scope": "native process /proc/self/io bookends; optional cgroup io.stat unavailable remains unavailable; no per-stage exclusive fsync claim",
+  "metadata_probe": {
+    "target": "only own native child PID open SQLite paths under the preregistered TMPDIR",
+    "interval_seconds": 0.1,
+    "maximum_scans": 31,
+    "maximum_fds_per_scan": 128,
+    "cooperative_time_limit_seconds": 3.0,
+    "stop_after_first_destination_sqlite": true,
+    "reads_file_contents": false,
+    "extra_external_probe_overhead_disclosed": true,
+    "actual_destination_device_must_match_ext4_for_cohort_acceptance": true
+  },
+  "validation_and_FULL_checkpoint_commit_policy_unchanged": true,
+  "readback_does_not_prove_power_loss_durability": true,
+  "no_causal_speedup_comparison_against_tmpfs": true,
+  "frozen_r3_evidence_modified": false,
+  "planned_native_invocations": 1
+}

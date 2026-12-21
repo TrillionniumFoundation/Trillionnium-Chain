@@ -1,0 +1,383 @@
+{
+  "schema": "trnm-storage-r4-ext4-public-compact-v1",
+  "status": "PASS_SINGLE_EXPLICIT_EXT4_NORMAL_COHORT",
+  "native_invocations": 1,
+  "base_commit": "2c5b53886fd5b93c0333986ecd67ad6ed45f875b",
+  "binary_sha256": "5b9a0c5ff600c51d1368bebd1073e897a57719f1e3accca7a951335aec6ab039",
+  "patch_sha256": "4f8f18a550bbb58d554dcd3788ad5e7bbfb9d83f6f1d76f5f1c02dcca1c827d9",
+  "preregistration_sha256": "3d64e7575829c3993151015052f7daa6fa4a7d977fc9653d43b0e3abbc949e5d",
+  "env_delta": {
+    "TMPDIR": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir"
+  },
+  "filesystem": {
+    "path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir",
+    "st_dev": 66306,
+    "device_major": 259,
+    "device_minor": 2,
+    "mount": {
+      "mountpoint": "/",
+      "filesystem_type": "ext4",
+      "device": "259:2",
+      "mount_options": "rw,relatime"
+    },
+    "available_bytes_before": 299736391680,
+    "minimum_available_bytes_gate": 2147483648,
+    "mode": "0o700"
+  },
+  "actual_open_paths": {
+    "native_pid": 806650,
+    "start_unix_ns": 1797839200306280080,
+    "metadata_only": true,
+    "captures": [
+      {
+        "fd": "3",
+        "observed_unix_ns": 1797839200406677546,
+        "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmpah79Qp/source.sqlite-writer-lock-v4",
+        "st_dev": 66306,
+        "device_major": 259,
+        "device_minor": 2,
+        "device_matches_preregistered_ext4": true
+      },
+      {
+        "fd": "4",
+        "observed_unix_ns": 1797839200406717395,
+        "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmpah79Qp/source.sqlite",
+        "st_dev": 66306,
+        "device_major": 259,
+        "device_minor": 2,
+        "device_matches_preregistered_ext4": true
+      },
+      {
+        "fd": "5",
+        "observed_unix_ns": 1797839200406729974,
+        "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmpah79Qp/source.sqlite-wal",
+        "st_dev": 66306,
+        "device_major": 259,
+        "device_minor": 2,
+        "device_matches_preregistered_ext4": true
+      },
+      {
+        "fd": "6",
+        "observed_unix_ns": 1797839200406738884,
+        "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmpah79Qp/source.sqlite-shm",
+        "st_dev": 66306,
+        "device_major": 259,
+        "device_minor": 2,
+        "device_matches_preregistered_ext4": true
+      },
+      {
+        "fd": "10",
+        "observed_unix_ns": 1797839200607296035,
+        "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmp0K5tTA/destination.sqlite-writer-lock-v4",
+        "st_dev": 66306,
+        "device_major": 259,
+        "device_minor": 2,
+        "device_matches_preregistered_ext4": true
+      },
+      {
+        "fd": "11",
+        "observed_unix_ns": 1797839200607313005,
+        "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmp0K5tTA/destination.sqlite",
+        "st_dev": 66306,
+        "device_major": 259,
+        "device_minor": 2,
+        "device_matches_preregistered_ext4": true
+      },
+      {
+        "fd": "12",
+        "observed_unix_ns": 1797839200607323854,
+        "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmp0K5tTA/destination.sqlite-wal",
+        "st_dev": 66306,
+        "device_major": 259,
+        "device_minor": 2,
+        "device_matches_preregistered_ext4": true
+      },
+      {
+        "fd": "13",
+        "observed_unix_ns": 1797839200607331704,
+        "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmp0K5tTA/destination.sqlite-shm",
+        "st_dev": 66306,
+        "device_major": 259,
+        "device_minor": 2,
+        "device_matches_preregistered_ext4": true
+      }
+    ],
+    "destination_observed": true,
+    "polls": 4,
+    "interval_seconds": 0.1,
+    "maximum_probe_seconds": 3.0,
+    "read_file_contents": false,
+    "errors": [],
+    "end_unix_ns": 1797839200607347913,
+    "complete": true
+  },
+  "path_scope": "first native source/destination SQLite and sidecars, not every row individually path-traced",
+  "matrix": {
+    "native_exit_code": 0,
+    "native_wall_seconds": 42.438706868,
+    "native_rows": 42,
+    "observations": 36,
+    "pass_observations": 36,
+    "pass_diagnostic_observations": 36,
+    "limits_match_original": true,
+    "raw_stdout_sha256": "75444458b3b6d2f094b3307a5fda55db040bcfc629be429b508daabf8bc86fdf"
+  },
+  "group_medians": [
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 24.940669576419765,
+      "median_source_cpu_ms": 27.255139,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 24.758968041755402,
+      "median_source_cpu_ms": 27.942039,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 23.85329346716494,
+      "median_source_cpu_ms": 26.924786,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 24.61206266848918,
+      "median_source_cpu_ms": 26.557976,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 36.83177644570236,
+      "median_source_cpu_ms": 42.143927,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 36.58836041016833,
+      "median_source_cpu_ms": 41.005124,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 16.194073657188387,
+      "median_source_cpu_ms": 110.214463,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 16.59047629546033,
+      "median_source_cpu_ms": 115.155085,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 13.479081052967043,
+      "median_source_cpu_ms": 103.482491,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 15.595181122757648,
+      "median_source_cpu_ms": 109.203446,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 24.269007704496826,
+      "median_source_cpu_ms": 158.654982,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 18.531886668703425,
+      "median_source_cpu_ms": 155.970685,
+      "failures": []
+    }
+  ],
+  "parent_calls": 180,
+  "inner_subcalls": 1620,
+  "checks": {
+    "original": 1681,
+    "subphases": 3277,
+    "io_and_paths": 1372,
+    "total": 6330,
+    "local_recomputations_match_remote_bytes": true
+  },
+  "pooled": {
+    "observations": 36,
+    "parent_wall_ns": 17967859211,
+    "parent_thread_cpu_ns": 1530016298,
+    "parts": [
+      {
+        "part": "input_full_validation",
+        "calls": 180,
+        "wall_ns": 315608914,
+        "thread_cpu_ns": 315271483,
+        "pooled_parent_wall_fraction": 0.017565192953358788,
+        "pooled_parent_cpu_fraction": 0.20605759782566707,
+        "mean_wall_ms_per_call": 1.7533828555555555,
+        "mean_thread_cpu_ms_per_call": 1.751508238888889
+      },
+      {
+        "part": "writer_permit",
+        "calls": 180,
+        "wall_ns": 772637,
+        "thread_cpu_ns": 749110,
+        "pooled_parent_wall_fraction": 4.300106044503e-05,
+        "pooled_parent_cpu_fraction": 0.0004896091636273538,
+        "mean_wall_ms_per_call": 0.004292427777777778,
+        "mean_thread_cpu_ms_per_call": 0.004161722222222223
+      },
+      {
+        "part": "prewrite_file_checks",
+        "calls": 180,
+        "wall_ns": 2289703,
+        "thread_cpu_ns": 2265321,
+        "pooled_parent_wall_fraction": 0.00012743326698587632,
+        "pooled_parent_cpu_fraction": 0.0014805861891544374,
+        "mean_wall_ms_per_call": 0.012720572222222223,
+        "mean_thread_cpu_ms_per_call": 0.012585116666666667
+      },
+      {
+        "part": "pager_policy",
+        "calls": 180,
+        "wall_ns": 7707575,
+        "thread_cpu_ns": 7681745,
+        "pooled_parent_wall_fraction": 0.00042896456998513157,
+        "pooled_parent_cpu_fraction": 0.005020694884127306,
+        "mean_wall_ms_per_call": 0.04281986111111111,
+        "mean_thread_cpu_ms_per_call": 0.04267636111111111
+      },
+      {
+        "part": "wal_checkpoint_wrapper",
+        "calls": 180,
+        "wall_ns": 10701686759,
+        "thread_cpu_ns": 521513584,
+        "pooled_parent_wall_fraction": 0.5956016592365317,
+        "pooled_parent_cpu_fraction": 0.3408549207493475,
+        "mean_wall_ms_per_call": 59.45381532777778,
+        "mean_thread_cpu_ms_per_call": 2.8972976888888886
+      },
+      {
+        "part": "begin_immediate",
+        "calls": 180,
+        "wall_ns": 3074815,
+        "thread_cpu_ns": 3037414,
+        "pooled_parent_wall_fraction": 0.00017112862271970525,
+        "pooled_parent_cpu_fraction": 0.0019852167613968776,
+        "mean_wall_ms_per_call": 0.017082305555555555,
+        "mean_thread_cpu_ms_per_call": 0.016874522222222223
+      },
+      {
+        "part": "sqlite_operation",
+        "calls": 180,
+        "wall_ns": 192190761,
+        "thread_cpu_ns": 169156269,
+        "pooled_parent_wall_fraction": 0.010696363920880457,
+        "pooled_parent_cpu_fraction": 0.11055847524050362,
+        "mean_wall_ms_per_call": 1.0677264499999999,
+        "mean_thread_cpu_ms_per_call": 0.9397570500000001
+      },
+      {
+        "part": "commit",
+        "calls": 180,
+        "wall_ns": 6740228219,
+        "thread_cpu_ns": 505443297,
+        "pooled_parent_wall_fraction": 0.37512694972997135,
+        "pooled_parent_cpu_fraction": 0.33035157707842927,
+        "mean_wall_ms_per_call": 37.445712327777784,
+        "mean_thread_cpu_ms_per_call": 2.808018316666667
+      },
+      {
+        "part": "postwrite_sidecars",
+        "calls": 180,
+        "wall_ns": 2271558,
+        "thread_cpu_ns": 2237372,
+        "pooled_parent_wall_fraction": 0.00012642340822713828,
+        "pooled_parent_cpu_fraction": 0.0014623190634796754,
+        "mean_wall_ms_per_call": 0.012619766666666666,
+        "mean_thread_cpu_ms_per_call": 0.012429844444444445
+      }
+    ],
+    "residual_wall_ns": 2028270,
+    "residual_thread_cpu_ns": 2660703,
+    "subphase_wall_coverage_fraction": 0.9998871167691052,
+    "subphase_cpu_coverage_fraction": 0.9982609969557331
+  },
+  "process_io_sum_delta": {
+    "rchar": 3058361106,
+    "wchar": 1370929536,
+    "syscr": 747304,
+    "syscw": 519156,
+    "read_bytes": 37646336,
+    "write_bytes": 1373007872,
+    "cancelled_write_bytes": 0
+  },
+  "cgroup_io_available_observations": 0,
+  "sum_complete_transfer_wall_ns": 39281815592,
+  "publication_fraction_of_complete_transfer_wall": 0.45740908204505887,
+  "tmpdir_entries_after": [],
+  "frozen_R3_archive_unchanged": true,
+  "archive": {
+    "filename": "storage-r4-ext4-evidence-20261221.tar.xz",
+    "bytes": 296228,
+    "sha256": "8581bf2b69404e4a5a6e904d5e2974b900779b4a42fe1c3d4b84330f107c0e72",
+    "manifest_sha256": "15609df76be42b7f1e254d849a42a4853070a5135ec1c7aafd278637479ea65d",
+    "files": 41
+  },
+  "no_causal_tmpfs_speedup_comparison": true,
+  "exclusive_fsync_latency_measured": false,
+  "power_loss_durability_qualification": false,
+  "whole_chain_qualification": false,
+  "publication_by_root_pending": true
+}

@@ -18566,3 +18566,37 @@ it must preserve this frozen R3 evidence and all source budgets and semantics.
 Exact receipts, raw JSONL, source/binary hashes, independent 4,958 checks,
 static review and retained failures are in the R3 evidence archive. GitHub
 publication remains separate from local execution evidence.
+
+## 2026-12-21: uniform Cell scaling and explicit ext4 evidence
+
+A conditional extension of the R2 asynchronous Cell bound now covers every
+uniform scale t in [0,1]. With valid old-gain lower bounds, full-region block
+Hessian bounds and directional curvature floors kappa_i, the gain is bounded
+below by Q(t) = (sum lower_gain - S + K/2)t - (P + K/2)t^2, K=sum kappa_i.
+The maximum lower bound uses the endpoints and at most one valid concave
+stationary point. Stale-parent cost remains linear in t; interaction is
+quadratic. Multi-round use requires a fixed loss, a complete contiguous state
+sequence and a predeclared failure budget.
+
+One frozen synthetic run has 3 analytic fixtures, 128 positive-definite
+quadratics, 128 indefinite quadratics and 128 smooth signed-logcosh cases.
+All 387 cases passed independent scalar/Fraction recomputation, including
+518 exact continuous-interval checks. Full-step acceptance was 82/101/42;
+directional-curvature scaling accepted 104/112/71. Actual gain was lower than
+the full step in 47/20/43 of its accepted cases: this maximizes a lower bound,
+not actual gain. These cases do not establish real model quality,
+generalization, useful-work throughput or production admission.
+
+The separate R4 storage cohort used identical R3 source and binary with
+TMPDIR explicitly on ext4. The original 36-case matrix and all budgets passed
+once; 42 rows, 180 publication parents and 1620 subcalls were retained.
+Actual native SQLite paths and device identity were observed. Independent
+owner/subphase/path-I/O checks total 6330. Publication occupied 45.7409% of
+summed complete-transfer wall in this cohort; checkpoint-wrapper plus FULL
+commit occupied 97.0729% of that publication wall. This motivates reviewing
+existing batching contracts while preserving durability and validation.
+
+The ext4 result is separate from frozen tmpfs R3, with no causal speedup,
+exclusive-fsync, power-loss, WAN or full-model claim. Full raw datasets,
+preregistrations, scripts, independent results and limits are retained in the
+accompanying evidence directory. No production runtime source changes here.

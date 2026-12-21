@@ -1,0 +1,87 @@
+{
+  "native_pid": 806650,
+  "start_unix_ns": 1797839200306280080,
+  "metadata_only": true,
+  "captures": [
+    {
+      "fd": "3",
+      "observed_unix_ns": 1797839200406677546,
+      "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmpah79Qp/source.sqlite-writer-lock-v4",
+      "st_dev": 66306,
+      "device_major": 259,
+      "device_minor": 2,
+      "device_matches_preregistered_ext4": true
+    },
+    {
+      "fd": "4",
+      "observed_unix_ns": 1797839200406717395,
+      "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmpah79Qp/source.sqlite",
+      "st_dev": 66306,
+      "device_major": 259,
+      "device_minor": 2,
+      "device_matches_preregistered_ext4": true
+    },
+    {
+      "fd": "5",
+      "observed_unix_ns": 1797839200406729974,
+      "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmpah79Qp/source.sqlite-wal",
+      "st_dev": 66306,
+      "device_major": 259,
+      "device_minor": 2,
+      "device_matches_preregistered_ext4": true
+    },
+    {
+      "fd": "6",
+      "observed_unix_ns": 1797839200406738884,
+      "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmpah79Qp/source.sqlite-shm",
+      "st_dev": 66306,
+      "device_major": 259,
+      "device_minor": 2,
+      "device_matches_preregistered_ext4": true
+    },
+    {
+      "fd": "10",
+      "observed_unix_ns": 1797839200607296035,
+      "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmp0K5tTA/destination.sqlite-writer-lock-v4",
+      "st_dev": 66306,
+      "device_major": 259,
+      "device_minor": 2,
+      "device_matches_preregistered_ext4": true
+    },
+    {
+      "fd": "11",
+      "observed_unix_ns": 1797839200607313005,
+      "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmp0K5tTA/destination.sqlite",
+      "st_dev": 66306,
+      "device_major": 259,
+      "device_minor": 2,
+      "device_matches_preregistered_ext4": true
+    },
+    {
+      "fd": "12",
+      "observed_unix_ns": 1797839200607323854,
+      "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmp0K5tTA/destination.sqlite-wal",
+      "st_dev": 66306,
+      "device_major": 259,
+      "device_minor": 2,
+      "device_matches_preregistered_ext4": true
+    },
+    {
+      "fd": "13",
+      "observed_unix_ns": 1797839200607331704,
+      "actual_open_path": "/home/qq/chain-storage-r4-ext4-4dcd2e25/tmpdir/.tmp0K5tTA/destination.sqlite-shm",
+      "st_dev": 66306,
+      "device_major": 259,
+      "device_minor": 2,
+      "device_matches_preregistered_ext4": true
+    }
+  ],
+  "destination_observed": true,
+  "polls": 4,
+  "interval_seconds": 0.1,
+  "maximum_probe_seconds": 3.0,
+  "read_file_contents": false,
+  "errors": [],
+  "end_unix_ns": 1797839200607347913,
+  "complete": true
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "cell-uniform-scale-preregister-v1",
+  "date": "2026-12-21",
+  "seed": 202612210301,
+  "cases": {
+    "analytic_exact": 3,
+    "convex_quadratic_exact": 128,
+    "indefinite_quadratic_exact": 128,
+    "signed_logcosh_nonlinear": 128
+  },
+  "grid": [
+    "0",
+    "1/8",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1"
+  ],
+  "comparators": [
+    "full-update-bound",
+    "scaled-general-block-bound",
+    "scaled-directional-curvature-bound"
+  ],
+  "retain": "all inputs, curvature bounds, scales, lower bounds, actual gains, full-update gain, accept counts, nonpositive accepted gain, actual-gain comparisons and raw failures",
+  "float_tolerance": "2e-11*(1+abs(actual_gain)+abs(bound)+abs(old_gain_sum)+stale+interaction+abs(curvature_sum))",
+  "failure_rule": "any exact violation, over-tolerance floating violation, missing case or incorrect analytic fixture fails the process",
+  "selection": "endpoints and valid concave stationary point; smaller scale on exact ties; no acceptance for nonpositive maximum bound",
+  "resource": "small bounded CPU arithmetic, no accelerator or remote allocation required",
+  "scope": "diagnostic conditional result; no product execution, statistical success probability, real model learning or throughput claim",
+  "acceptance_margin": {
+    "exact": "eta=0, strict >, diagnostic arithmetic only",
+    "floating": "eta=1e-9, strict >"
+  },
+  "comparison_rule": "All three arms in the same case use exactly the same eta and strict inequality; theorem covers general fixed positive eta."
+}
