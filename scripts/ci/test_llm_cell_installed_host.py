@@ -54,7 +54,8 @@ class InstalledPolicyTests(unittest.TestCase):
             for value, reason in cases:
                 pin = save(root / "config.json", handoff.canonical(value))
                 with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
-                    handoff.load(Path(pin["path"]), pin["sha256"], root / "absent-output", environment)
+                    handoff.load(Path(pin["path"]), pin["sha256"], root / "absent-output", environment,
+                        operator_startup=handoff.OperatorStartup.from_paths(root / "frontier", root / "trust"))
             self.assertFalse((root / "absent-output").exists())
 
     def test_active_or_inheritable_capability_and_saved_root_are_rejected(self):
@@ -96,7 +97,7 @@ class InstalledDeploymentTests(unittest.TestCase):
         f.value.update(schema=handoff.INSTALLED_SCHEMA, execution_profile=installed.PROFILE,
                        executable=dict(path=str(self.probe), sha256=self.probe_sha))
         pin = save(Path(f.config_pin["path"]), handoff.canonical(f.value))
-        return f, handoff.load(Path(pin["path"]), pin["sha256"], f.args.output, f.environment)
+        return f, handoff.load(Path(pin["path"]), pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
 
     def test_root_installed_elf_executes_held_image_and_caller_cannot_write_or_replace_it(self):
         with installed.prepare(self.probe, self.probe_sha) as image:
@@ -138,7 +139,7 @@ class InstalledDeploymentTests(unittest.TestCase):
                     bad = dict(copy.deepcopy(f.value), **change)
                     pin = save(Path(f.config_pin["path"]), handoff.canonical(bad))
                     with self.assertRaises(ValueError):
-                        handoff.load(Path(pin["path"]), pin["sha256"], f.args.output, f.environment)
+                        handoff.load(Path(pin["path"]), pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
                 self.assertFalse(f.args.output.exists())
             finally:
                 plan.close()
@@ -180,7 +181,7 @@ class InstalledDeploymentTests(unittest.TestCase):
                     "--runtime-snapshot", str(f.args.runtime_snapshot),
                     "--runtime-snapshot-sha256", f.args.runtime_snapshot_sha256,
                     "--consumer-mode", "cell-host-v2", "--handoff-config", pin["path"],
-                    "--handoff-config-sha256", pin["sha256"]]
+                    "--handoff-config-sha256", pin["sha256"], *f.operator_startup.arguments()]
             for name, value in {"chain": f.args.chain, "hepta": Path(directory) / "not-opened-hepta",
                 "source-parent": f.args.source_parent, "source-materials": f.args.source_materials, "output": f.args.output,
                 "python": f.args.python, "cell-bin": f.args.cell_bin, "just": Path(directory) / "not-invoked-just",
@@ -189,6 +190,7 @@ class InstalledDeploymentTests(unittest.TestCase):
             completed = subprocess.run(argv, env=dict(os.environ, **f.environment), capture_output=True, text=True, timeout=60)
             self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
             self.assertIn("--host-format cell-v2 --host-config", completed.stdout)
+            self.assertIn(" ".join(f.operator_startup.arguments()), completed.stdout)
             report = json.loads((f.args.output / "handoff.json").read_bytes())
             self.assertEqual((report["schema"], report["execution_profile"], report["status"], report["native_receipt_status"]),
                 (handoff.INSTALLED_SCHEMA, installed.PROFILE, "transport-complete-handoff-pending", "UNVERIFIED"))

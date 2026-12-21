@@ -122,8 +122,123 @@ def fixture(root):
         HEPTA_AGENT_ID="00000000-0000-4000-8000-000000000219", HEPTA_AGENT_GENERATION="1",
         HEPTA_AGENT_HOME=str(root / "agent-home"), HEPTA_AGENT_RUN_ROOT=str(root / "agent-run"),
         CODEX_HOME=str(root / "agent-home"))
-    return SimpleNamespace(args=args, family=family, parent=parent, members=members, release_file=release_file,
+    # These are process selectors for an argv probe, not recovery authority.
+    operator_startup = handoff.OperatorStartup.from_paths(
+        root / "operator-frontier.json", root / "operator-trust.json")
+    return SimpleNamespace(operator_startup=operator_startup,
+        args=args, family=family, parent=parent, members=members, release_file=release_file,
         release=release, producer=producer, host=host, value=value, config_pin=config_pin, environment=environment, tcd=tcd, sidecar=sidecar)
+
+
+class OperatorStartupTests(unittest.TestCase):
+    def test_independent_selectors_are_immutable_and_open_no_authority(self):
+        with mock.patch.object(handoff, "owner_file") as owner_file:
+            startup = handoff.OperatorStartup.from_paths(
+                Path("/operator/frontier.json"), "/operator/trust.json")
+        owner_file.assert_not_called()
+        self.assertEqual(startup.arguments(), (
+            "--evidence-recovery-frontier-file", "/operator/frontier.json",
+            "--evidence-recovery-frontier-trust-file", "/operator/trust.json"))
+        with self.assertRaises(AttributeError):
+            startup.recovery_trust = "/cell/self-selected-trust.json"
+
+    def test_missing_empty_relative_nul_and_non_path_inputs_are_rejected(self):
+        for frontier, trust in ((None, None), ("/frontier", None), (None, "/trust")):
+            with self.subTest(frontier=frontier, trust=trust), self.assertRaises(handoff.NotConfigured):
+                handoff.OperatorStartup.from_paths(frontier, trust)
+        for value in ("", "relative.json", "/bad\0path", b"/bytes", 1, True):
+            for pair in ((value, "/trust"), ("/frontier", value)):
+                with self.subTest(pair=pair), self.assertRaises(ValueError):
+                    handoff.OperatorStartup.from_paths(*pair)
+
+    def test_cell_shaped_or_invalid_startup_stops_before_any_owner_read(self):
+        environment = {name: "original-" + name for name in handoff.REQUIRED_ENV}
+        cases = ({"recovery_frontier": "/cell/frontier", "recovery_trust": "/cell/trust"},
+                 handoff.OperatorStartup("/operator/frontier", "relative-trust"))
+        with mock.patch.object(handoff, "pinned") as pinned:
+            for startup in cases:
+                with self.subTest(startup=startup), self.assertRaises(ValueError):
+                    handoff.load(Path("/absent/handoff.json"), "11" * 32,
+                        Path("/absent/output"), environment, operator_startup=startup)
+        pinned.assert_not_called()
+
+    def test_direct_plan_exec_refuses_missing_or_invalid_pair_before_side_effects(self):
+        value = {"authentication": {"profile": "content-cache-v1"}}
+        cases = (None, {"recovery_frontier": "/cell/frontier", "recovery_trust": "/cell/trust"},
+                 handoff.OperatorStartup("/operator/frontier", "relative-trust"))
+        for profile in ("sealed-elf-v1", "protected-installed-elf-v1"):
+            for startup in cases:
+                plan = handoff.Plan(value, {}, mock.Mock(), profile, startup)
+                with self.subTest(profile=profile, startup=startup), \
+                        mock.patch.dict(os.environ, {}, clear=True), \
+                        mock.patch.object(handoff.os, "chdir") as chdir, \
+                        mock.patch.object(handoff.os, "execve") as execute:
+                    with self.assertRaisesRegex(ValueError,
+                            "recovery startup inputs|recovery signer trust"):
+                        plan.exec_owner()
+                    chdir.assert_not_called()
+                    execute.assert_not_called()
+
+    def test_handoff_json_cannot_supply_its_own_startup_selectors(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            startup = handoff.OperatorStartup.from_paths(root / "frontier", root / "trust")
+            environment = {name: "original-" + name for name in handoff.REQUIRED_ENV}
+            # Invalid input only: no owner, issuer, grant or recovery file is created.
+            value = dict(schema=handoff.SCHEMA, host=None, executable=None,
+                workspace=None, generation=None, loader_profile=None, context=None,
+                authentication=None, operator_startup={
+                    "recovery_frontier": "/cell/frontier", "recovery_trust": "/cell/trust"})
+            pin = save(root / "handoff.json", handoff.canonical(value))
+            with self.assertRaisesRegex(ValueError, "handoff-v2 fields"):
+                handoff.load(Path(pin["path"]), pin["sha256"], root / "absent-output",
+                    environment, operator_startup=startup)
+            self.assertFalse((root / "absent-output").exists())
+
+    def test_real_cli_refuses_invalid_startup_before_creating_any_run(self):
+        frontier = "--evidence-recovery-frontier-file"
+        trust = "--evidence-recovery-frontier-trust-file"
+        cases = (
+            ([], "requires independent --evidence-recovery-frontier-file"),
+            ([frontier, "/operator/frontier"], "requires independent --evidence-recovery-frontier-file"),
+            ([trust, "/operator/trust"], "requires independent --evidence-recovery-frontier-file"),
+            ([frontier, "", trust, "/operator/trust"], "requires a nonempty absolute path"),
+            ([frontier, "relative", trust, "/operator/trust"], "all paths must be absolute"),
+            ([frontier, "/operator/frontier", trust, "relative"], "all paths must be absolute"),
+            ([frontier, "/one", frontier, "/two", trust, "/operator/trust"], "duplicate " + frontier),
+            ([frontier, "/operator/frontier", trust, "/one", trust, "/two"], "duplicate " + trust),
+        )
+        for extra, reason in cases:
+            with self.subTest(extra=extra), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                argv = [sys.executable, str(SCRIPTS / "run_llm_cell_native_handoff.py"), *CAPS,
+                    "--runtime-snapshot", str(root / "unused-snapshot"),
+                    "--runtime-snapshot-sha256", "11" * 32,
+                    "--consumer-mode", "cell-host-v2", *extra]
+                for name in ("chain", "hepta", "source-parent", "source-materials", "output",
+                             "python", "cell-bin", "just", "hepta-target"):
+                    argv.extend(("--" + name, str(root / name)))
+                completed = subprocess.run(argv, capture_output=True, text=True, timeout=5)
+                self.assertEqual(completed.returncode, 2, completed.stdout + completed.stderr)
+                self.assertIn(reason, completed.stderr)
+                self.assertEqual(list(root.iterdir()), [])
+                self.assertEqual(completed.stdout, "")
+
+    def test_original_mode_does_not_accept_recovery_startup_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            argv = [sys.executable, str(SCRIPTS / "run_llm_cell_native_handoff.py"), *CAPS,
+                "--runtime-snapshot", str(root / "unused-snapshot"),
+                "--runtime-snapshot-sha256", "11" * 32,
+                "--evidence-recovery-frontier-file", "/operator/frontier",
+                "--evidence-recovery-frontier-trust-file", "/operator/trust"]
+            for name in ("chain", "hepta", "source-parent", "source-materials", "output",
+                         "python", "cell-bin", "just", "hepta-target"):
+                argv.extend(("--" + name, str(root / name)))
+            completed = subprocess.run(argv, capture_output=True, text=True, timeout=5)
+            self.assertEqual(completed.returncode, 2, completed.stdout + completed.stderr)
+            self.assertIn("require explicit cell-host-v2 mode", completed.stderr)
+            self.assertEqual(list(root.iterdir()), [])
 
 
 class MissingOwnerTests(unittest.TestCase):
@@ -174,6 +289,24 @@ class MissingOwnerTests(unittest.TestCase):
 
 @unittest.skipUnless(NATIVE, "requires exact freshly built TRNM_CELL_BIN; no native evidence without it")
 class NativeProducerTests(unittest.TestCase):
+    def test_metadata_plan_without_startup_cannot_execute(self):
+        with tempfile.TemporaryDirectory() as directory:
+            f = fixture(Path(directory))
+            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"],
+                                f.args.output, f.environment)
+            try:
+                with mock.patch.dict(os.environ, f.environment, clear=True), \
+                        mock.patch.object(handoff.os, "chdir") as chdir, \
+                        mock.patch.object(handoff.os, "execve") as execute:
+                    with self.assertRaisesRegex(handoff.NotConfigured,
+                                                "independent operator recovery startup"):
+                        plan.exec_owner()
+                    chdir.assert_not_called()
+                    execute.assert_not_called()
+                self.assertFalse(f.args.output.exists())
+            finally:
+                plan.close()
+
     def test_empty_loader_trace_is_effective_but_cannot_skip_native_host_main(self):
         # A real glibc empty-value counterexample: exit zero need not mean main ran.
         environment = {name: value for name, value in os.environ.items()
@@ -186,7 +319,7 @@ class NativeProducerTests(unittest.TestCase):
         self.assertNotIn(marker, trace.stdout)
         with tempfile.TemporaryDirectory() as directory:
             f = fixture(Path(directory))
-            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment)
+            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
             try:
                 pid = os.fork()
                 if pid == 0:
@@ -206,7 +339,7 @@ class NativeProducerTests(unittest.TestCase):
     def test_loader_override_inserted_after_load_cannot_reach_exec(self):
         with tempfile.TemporaryDirectory() as directory:
             f = fixture(Path(directory))
-            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment)
+            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
             try:
                 pid = os.fork()
                 if pid == 0:
@@ -253,7 +386,7 @@ class NativeProducerTests(unittest.TestCase):
                 signer_key_id=key_id, generation=1, sequence=1, network="61" * 32,
                 parameters="62" * 32, key_not_before=now - 60, key_expires=now + 600, key_revoked_at=None)
             config = save(Path(f.config_pin["path"]), handoff.canonical(f.value))
-            plan = handoff.load(Path(config["path"]), config["sha256"], f.args.output, f.environment)
+            plan = handoff.load(Path(config["path"]), config["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
             try:
                 # Load pins A's file bytes, not a native successful-use decision.
                 self.assertFalse(f.args.output.exists())
@@ -309,7 +442,7 @@ class NativeProducerTests(unittest.TestCase):
     def test_sealed_executable_keeps_original_elf_after_same_inode_rewrite(self):
         with tempfile.TemporaryDirectory() as directory:
             f = fixture(Path(directory))
-            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment)
+            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
             try:
                 original = Path(f.value["executable"]["path"])
                 inode = original.stat().st_ino
@@ -350,14 +483,14 @@ class NativeProducerTests(unittest.TestCase):
             f = fixture(Path(directory))
             with mock.patch.object(handoff.os, "memfd_create", side_effect=OSError("controlled unavailable")):
                 with self.assertRaisesRegex(handoff.NotConfigured, "sealed"):
-                    handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment)
+                    handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
             self.assertFalse(f.args.output.exists())
 
     def test_deadline_expiring_during_real_publication_keeps_handoff_unprepared(self):
         # Real files/fsync and native manifest exports; only this control's clock is synthetic.
         with tempfile.TemporaryDirectory() as directory:
             f = fixture(Path(directory)); f.args.output.mkdir(mode=0o700)
-            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment)
+            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
             clock, actual_publish = [100.0], handoff.publish
 
             def publish_then_expire(path, raw):
@@ -382,7 +515,7 @@ class NativeProducerTests(unittest.TestCase):
     def test_actual_native_manifests_produce_exact_pinned_sidecar_and_tcd(self):
         with tempfile.TemporaryDirectory() as directory:
             f = fixture(Path(directory)); f.args.output.mkdir(mode=0o700)
-            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment)
+            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
             try:
                 path = handoff.prepare(plan, f.args, f.family, f.parent, f.members, f.release_file, f.release, f.producer, time.monotonic() + 120)
                 self.assertEqual(path.read_bytes(), f.tcd)
@@ -395,7 +528,7 @@ class NativeProducerTests(unittest.TestCase):
     def test_owner_mismatch_missing_member_or_expired_preparation_never_publishes(self):
         with tempfile.TemporaryDirectory() as directory:
             f = fixture(Path(directory)); f.args.output.mkdir(mode=0o700)
-            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment)
+            plan = handoff.load(Path(f.config_pin["path"]), f.config_pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
             try:
                 for field in ("generation", "loader_profile", "context"):
                     original = copy.deepcopy(plan.value[field])
@@ -416,20 +549,20 @@ class NativeProducerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             f = fixture(Path(directory)); path = Path(f.config_pin["path"])
             with self.assertRaises(ValueError):
-                handoff.load(path, "77" * 32, f.args.output, f.environment)
+                handoff.load(path, "77" * 32, f.args.output, f.environment, operator_startup=f.operator_startup)
             alias = path.with_name("alias.json"); alias.symlink_to(path)
             with self.assertRaises(ValueError):
-                handoff.load(alias, f.config_pin["sha256"], f.args.output, f.environment)
+                handoff.load(alias, f.config_pin["sha256"], f.args.output, f.environment, operator_startup=f.operator_startup)
             bad = dict(f.value, schema="pon-smollm-cell-native-handoff-v1")
             raw = handoff.canonical(bad); path.write_bytes(raw)
             with self.assertRaisesRegex(ValueError, "schema"):
-                handoff.load(path, handoff.checksum(raw), f.args.output, f.environment)
+                handoff.load(path, handoff.checksum(raw), f.args.output, f.environment, operator_startup=f.operator_startup)
             legacy = copy.deepcopy(f.host)
             legacy["owner"]["schema"] = "hepta-smollm-cognitive-host-v1"
             host_pin = save(Path(f.value["host"]["path"]), handoff.canonical(legacy))
             raw = handoff.canonical(dict(f.value, host=host_pin)); path.write_bytes(raw)
             with self.assertRaisesRegex(ValueError, "nested owner-v2"):
-                handoff.load(path, handoff.checksum(raw), f.args.output, f.environment)
+                handoff.load(path, handoff.checksum(raw), f.args.output, f.environment, operator_startup=f.operator_startup)
             self.assertFalse(f.args.output.exists())
 
     def test_real_transport_to_exec_contract_probe_never_claims_model_success(self):
@@ -439,7 +572,7 @@ class NativeProducerTests(unittest.TestCase):
                     "--runtime-snapshot", str(f.args.runtime_snapshot),
                     "--runtime-snapshot-sha256", f.args.runtime_snapshot_sha256,
                 "--consumer-mode", "cell-host-v2", "--handoff-config", f.config_pin["path"],
-                "--handoff-config-sha256", f.config_pin["sha256"]]
+                "--handoff-config-sha256", f.config_pin["sha256"], *f.operator_startup.arguments()]
             for key, value in {"chain": f.args.chain, "hepta": Path(directory) / "hepta-not-used-for-probe",
                 "source-parent": f.args.source_parent, "source-materials": f.args.source_materials, "output": f.args.output,
                 "python": f.args.python, "cell-bin": f.args.cell_bin, "just": Path(directory) / "just-not-invoked",
@@ -448,6 +581,7 @@ class NativeProducerTests(unittest.TestCase):
             result = subprocess.run(argv, env=dict(os.environ, **f.environment), capture_output=True, text=True, timeout=60)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertIn("--host-format cell-v2 --host-config", result.stdout)
+            self.assertIn(" ".join(f.operator_startup.arguments()), result.stdout)
             report = json.loads((f.args.output / "handoff.json").read_bytes())
             self.assertEqual(report["status"], "transport-complete-handoff-pending")
             self.assertEqual(report["native_receipt_status"], "UNVERIFIED")
