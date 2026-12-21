@@ -21440,3 +21440,14 @@ separate functional persistence/concurrency evidence. The complete original
 Worker/types roster refusal remains intact. The Worker native qualification
 therefore remains OPEN/HOLD; no runtime-equivalence claim follows from V49
 metadata or source routing.
+
+
+## 2026-12-21：V49 当前源码清单绑定修复，仅限来源一致性
+
+固定提交 `9dfb260cdc75f52349c7735296906bc46f695d33` 的现行来源清单仍绑定直接父提交 `5c2631ba6723e8b65d683e365fe61103370c8771` 的 3,756 个来源。逐项比较在父提交上无差异，在 V49 提交上有十项差异：三份当前 workflow、六份 CI 配置或脚本，以及本计划。原暂存预检的缺失对象拒绝和恢复原对象后的 stale-source 拒绝均保留；任何旧结果均不因此转为通过。
+
+本次当前清单候选须完整审阅十处迁移差异，并纳入 V49 新增的全部 69 个真实来源，包括完整历史路由归档、Cargo 和输入读取器、执行器及来源控制。保留原 3,756 个 pin 和 3,660 个强制路径，不删减旧范围；十个已有路径绑定到已审当前原件，其中本计划必须使用本条追加后的最终字节。新增来源全部同时列入 pin 和强制路径，形成 3,825 个 pin、3,729 个强制路径。原清单字节及其历史 Git 身份继续保存在原提交与独立证据中。
+
+现行 `scripts/ci/check_pq_research_integration.py`、`scripts/ci/pq_source_reader.py` 和 `scripts/ci/project_boundary.py` 保持原文。通过原来源校验入口及真实暂存或 HEAD 预检验证本次候选，不改变格式、读取上限、路径检查、原资格条件、历史 metadata 或八项 false 断言。清单状态继续为 `research-only-hold-no-go`；来源校验不执行密码学研究，也不授予密码学安全、当前原生运行或生产资格。
+
+V49 的 25 个来源适配、27 个原生 workflow 义务、31 个完整 consumer 上下文和独立合并条件继续保留。Worker R3 来源适配的冻结版本及其原预检失败继续保留；后继关系必须精确绑定本次来源修复的实际文件、字节与新 producer 基线，不能放宽为接受任意额外修改。Worker 原生行为、完整配置组合、服务预算和 Rust 退出条件仍需各自真实运行证据。
