@@ -326,8 +326,16 @@ fn observe(
     budget_on: bool,
     repeat: u32,
     deadline: Instant,
-    (experiment_start, normal_phase, publication_trace, ready_batch, service_quantum): (
+    (
+        experiment_start,
+        normal_phase,
+        publication_trace,
+        ready_batch,
+        ready_batch_trace,
+        service_quantum,
+    ): (
         Instant,
+        bool,
         bool,
         bool,
         bool,
@@ -335,7 +343,7 @@ fn observe(
     ),
 ) -> Value {
     #[cfg(not(feature = "normal-phase-observer"))]
-    let _ = publication_trace;
+    let _ = (publication_trace, ready_batch_trace);
     let binding = &fixture.binding;
     let payload_bytes = binding.manifest().size();
     let mut row = json!({"mode":mode,"source_budget_on":budget_on,"repeat":repeat,
@@ -346,6 +354,10 @@ fn observe(
         row["ready_batch_applicable"] = json!(mode.starts_with("parallel_"));
         // Failed calls have no successful aggregate report; null is not zero.
         row["ready_batch_publication"] = Value::Null;
+    }
+    if ready_batch_trace {
+        row["ready_batch_trace_applicable"] = json!(mode.starts_with("parallel_"));
+        row["ready_batch_trace"] = Value::Null;
     }
     if service_quantum.is_some() {
         row["service_quantum_applicable"] = json!(mode.starts_with("parallel_"));
@@ -377,6 +389,18 @@ fn observe(
                 )
             });
             Some(phase::FetchDiagnostics::begin(operation_id.as_deref())?)
+        } else {
+            None
+        };
+        #[cfg(feature = "normal-phase-observer")]
+        let batch_diagnostics = if ready_batch_trace {
+            Some(
+                trnm_data_availability::ready_batch_observer::Collector::begin(&format!(
+                    "manifest:{}/mode:{mode}/metered:{}/repeat:{repeat}",
+                    digest_hex(binding.manifest_id()),
+                    u8::from(budget_on)
+                ))?,
+            )
         } else {
             None
         };
@@ -492,6 +516,10 @@ fn observe(
         row["complete_transfer_process_cpu_ns"] = json!(cpu_ns(false)
             .zip(start_cpu)
             .map(|(end, start)| end.saturating_sub(start)));
+        #[cfg(feature = "normal-phase-observer")]
+        if let Some(diagnostics) = batch_diagnostics {
+            row["ready_batch_trace"] = diagnostics.finish().json();
+        }
         #[cfg(feature = "normal-phase-observer")]
         if let Some(diagnostics) = diagnostics {
             row["normal_phase"] = diagnostics.finish(
@@ -657,6 +685,18 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "original_owner_lifetimes_unchanged":true
             });
         }
+        if invocation.ready_batch_trace {
+            preregistration["ready_batch_trace"] = json!({
+                "schema":"trnm-ready-batch-cas-publication-trace-v1",
+                "explicit_opt_in":true,"capacity":64,
+                "scope":"current consumer thread batch CAS calls; control window retains an empty trace",
+                "identity":"operation/process/thread/generation/batch ordinal plus session and manifest pins",
+                "duration":"whole batch API call, including member validation, writer admission, commit and postchecks",
+                "returned_err_does_not_prove_no_publication":true,
+                "per_chunk_nine_part_diagnostics":false,"measurement_cost_subtracted":false,
+                "overflow":"incomplete diagnostic; original operation result retained"
+            });
+        }
         if let Some(quantum) = invocation.service_quantum {
             preregistration["service_quantum"] = json!({
                 "schema":"trnm-bep52-ready-quantum-selection-v1",
@@ -699,12 +739,17 @@ fn main() -> Result<(), Box<dyn Error>> {
                     normal_phase,
                     publication_trace,
                     invocation.ready_batch,
+                    invocation.ready_batch_trace,
                     invocation.service_quantum,
                 ),
             );
             failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
             #[cfg(feature = "normal-phase-observer")]
             if normal_phase && row["normal_phase"]["complete_declared_scope"] != true {
+                diagnostic_failed += 1;
+            }
+            #[cfg(feature = "normal-phase-observer")]
+            if invocation.ready_batch_trace && row["ready_batch_trace"]["complete"] != true {
                 diagnostic_failed += 1;
             }
             emit(json!({
@@ -741,7 +786,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     #[cfg(feature = "normal-phase-observer")]
     if diagnostic_failed != 0 {
-        return Err(format!("{diagnostic_failed} incomplete phase observations and {failed} original observation/final-owner failures retained above").into());
+        return Err(format!("{diagnostic_failed} incomplete diagnostic observations and {failed} original observation/final-owner failures retained above").into());
     }
     if failed != 0 {
         return Err(

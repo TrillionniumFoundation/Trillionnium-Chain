@@ -1,0 +1,22 @@
+{
+  "source_base": "1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc",
+  "reviewed_nine_files": {
+    "docs/development/specs/pon/CELL_READY_BATCH_OBSERVATION_V1.md": "540117f8ac966b57921afb77e50e41680fe9e8c55b4540cf17a47c3d991d83a4",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs": "b99cfbf51b1628d7c65c2d3be7a8146f97b19ebbe0c720cb7e51f158b1b4936c",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs": "7dbfcefb46c55728cf1701c1c95f6fa9ce21447623ee2dc1e9ecb2f62326476b",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": "6fb0697f9e5ee3fe81bc36543a1d7f2396efd1bc0aef15f216d171cd6b080539",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs": "57704fb0b38c0933ffecfe00c41a22da90418c6c7d05fd955c22b38043c7b50f",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_trace.rs": "650780828ab003a33664813bea8605c9b976ce419ab8ddd06107ee0f8d3125d3",
+    "trillionnium/crates/trnm-data-availability/src/lib.rs": "69ab63b5819719e3bb665c92ce57c35f6a192b63d7b7f5b9278603e562551bac",
+    "trillionnium/crates/trnm-data-availability/src/ready_batch_observer.rs": "f64afcd14e4453f36bde53c9ed6019fc9b87426e33f2696a79115fe89aa2448f",
+    "trillionnium/crates/trnm-data-availability/src/ready_batch_observer/tests.rs": "26ca4610abc9a91cb0c2974a064bf7b15c81686992875a35f8a697b6ddf9cdf9"
+  },
+  "reviewed_patch_sha256": "460d32f0f6af4a70b26aa9065c2b46347e194829836b4fe97a1eadf81817cbb7",
+  "nine_reviewed_files_unchanged": true,
+  "publication_additions_only": [
+    "evidence/chain-ready-batch-trace-20261221-e43449fa",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  ],
+  "plan_original_prefix_preserved": true,
+  "native_run_not_relabelled_as_publication_commit": true
+}

@@ -1,0 +1,14 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running unittests src/lib.rs (/home/qian-qi/chain-p2p-batch-target-e43449fa/debug/deps/trnm_data_availability-967a83d3bed66245)
+
+running 7 tests
+test normal_phase_observer::publication_subphases::tests::normal_publication_subphases_keep_single_evaluation_and_returned_guard ... ok
+test normal_phase_observer::tests::normal_counters_preserve_values_and_thread_scope ... ok
+test normal_phase_observer::publication_subphases::tests::normal_publication_subphases_keep_invalid_wall_time_absent ... ok
+test normal_phase_observer::publication_subphases::tests::normal_publication_subphases_keep_parent_and_thread_scope ... ok
+test normal_phase_observer::tests::normal_publication_ids_keep_operation_thread_and_call_order ... ok
+test normal_phase_observer::tests::normal_publication_trace_capacity_preserves_original_values ... ok
+test normal_phase_observer::publication_subphases::tests::normal_publication_subphases_keep_persisted_valid_bytes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 1007 filtered out; finished in 0.31s
+

@@ -245,6 +245,8 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
 /// The legacy per-chunk nine-part publication observer does not cover this
 /// explicit batch API. The normal throughput example uses a separate schema
 /// and refuses to combine its ready-batch flag with those phase diagnostics.
+/// Its optional ready-batch trace measures this complete batch store call with
+/// a distinct schema; it does not divide batch cost into per-chunk stages.
 pub fn fetch_cell_bep52_storage_parallel_ready_batch_v1(
     store: &CellStoreV1,
     binding: &CellBep52StorageBindingV2,
@@ -461,7 +463,12 @@ fn fetch_parallel<const READY_BATCH: bool, const STEPS: usize, const COUNT_SERVI
                     .collect();
                 // The store revalidates every member, retains its existing
                 // eight-chunk bound, and runs the unchanged writer transaction.
-                store.put_chunk_batch_with_deadline(&chunks, Some(session.deadline()))?;
+                ready_batch_measure!(
+                    session.operation_id(),
+                    binding.manifest_id(),
+                    &chunks,
+                    store.put_chunk_batch_with_deadline(&chunks, Some(session.deadline()))
+                )?;
                 chunks.len()
             };
             for peer in &mut active {

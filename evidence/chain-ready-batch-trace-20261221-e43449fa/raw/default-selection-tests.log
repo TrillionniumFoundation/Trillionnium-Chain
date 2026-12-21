@@ -1,0 +1,15 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-p2p-batch-audit-e43449fa-20261221/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.05s
+     Running unittests examples/parallel_throughput_observer.rs (/home/qian-qi/chain-p2p-batch-target-e43449fa/debug/examples/parallel_throughput_observer-8ddb8665e521282f)
+
+running 7 tests
+test selection::tests::batch_trace_requires_explicit_feature_and_batch_selection ... ok
+test selection::tests::full_matrix_schedule_and_owner_counts_are_retained ... ok
+test selection::tests::invalid_selection_refuses_before_any_fixture_or_network_action ... ok
+test selection::tests::each_selected_condition_keeps_three_repeats_and_declared_peers ... ok
+test selection::tests::observation_feature_and_flag_dependency_are_retained ... ok
+test selection::tests::ready_batch_keeps_original_schedule_but_has_a_distinct_observation_scope ... ok
+test selection::tests::service_quantum_accepts_only_fixed_choices_without_changing_original_schedule ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

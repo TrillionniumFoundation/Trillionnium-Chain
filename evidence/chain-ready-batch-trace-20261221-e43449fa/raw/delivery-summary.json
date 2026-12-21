@@ -1,0 +1,30 @@
+{
+  "base": "1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc",
+  "branch": "fix/chain-ready-batch-observer-e43449fa",
+  "status": "A  docs/development/specs/pon/CELL_READY_BATCH_OBSERVATION_V1.md\nM  trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs\nM  trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs\nM  trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs\nM  trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs\nA  trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_trace.rs\nM  trillionnium/crates/trnm-data-availability/src/lib.rs\nA  trillionnium/crates/trnm-data-availability/src/ready_batch_observer.rs\nA  trillionnium/crates/trnm-data-availability/src/ready_batch_observer/tests.rs\n",
+  "changed_files": [
+    "docs/development/specs/pon/CELL_READY_BATCH_OBSERVATION_V1.md",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_trace.rs",
+    "trillionnium/crates/trnm-data-availability/src/lib.rs",
+    "trillionnium/crates/trnm-data-availability/src/ready_batch_observer.rs",
+    "trillionnium/crates/trnm-data-availability/src/ready_batch_observer/tests.rs"
+  ],
+  "materialized_files": 3370,
+  "sparse_omitted": 42859,
+  "negative_gate_counts": {
+    "source-integrity-negative-tests.log": [
+      "43"
+    ],
+    "project-boundary-tests.log": [
+      "16"
+    ]
+  },
+  "staged_preflight": "{\"result\": \"PASS\", \"mode\": \"--staged\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"fix/chain-ready-batch-observer-e43449fa\", \"remote_policy_mutated\": false}\n",
+  "whole_repository_gate": "NOT PASS: sparse evidence/pon-v1/README.md absent; original repository-check.log retained",
+  "committed": false,
+  "pushed": false
+}

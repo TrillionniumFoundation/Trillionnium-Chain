@@ -18754,3 +18754,38 @@ remains false.
 失败保留：v1原native兼容3/3、exit0，但父3s启动探针未看到5.912s fixture之后出现的destination，父门exit1、完整ABBA零次；状态保留FAILED_NATIVE_COHORT_PRESERVED，无已观察路径错误。v2经root预审，仅把只读父探针改为首条既有stdout控制行触发，前缀读≤64KiB/次、≤8次/524288B，原1100s从native启动计且不重置；后续fd窗仍≤31扫描/128fd/3s，双角色完整门保留。五个v2进程真实source/destination落在自有ext4 TMPDIR、device259:2/st_dev66306，全部通过。位置证据不等于断电耐久性，旧失败不计入新通过。
 
 冻结archive `storage-r6-ready-quantum-evidence-20261221.tar.xz`，841240B，SHA `24dbf7bdca46759d8c918f81622c1a84692eff4574d673e56fdeab9aba54ae32`；245实体、9,689,181B（不含manifest），manifest SHA `f7cfb46d08a82aa8315a281a0b23a855a6c229c749dfabb5d5295a189bf51fc7`，取回 exact set/hash 全通过。完整报告 `STORAGE_R6_RESULTS.md`、全144点 `all-observations.csv`、`compact-public-results.json` 保留全部12条件、原source/binary/gates/失败/时窗/读回证据。后续只在新的明确实验问题下研究 batch 实际提交成本与跨主机真实Cell负载，不重复本矩阵追成绩；全模型/跨主机/故障恢复/共识吞吐/生产资格仍未由本组件闭合。
+
+
+### Storage R6 独立延续：补齐 ready-batch CAS 调用观测（2026-12-21）
+
+本轮以 `1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc` 为基线，修复批量发布
+只有成功批数/成员数、没有独立实际耗时的问题。新增显式
+`--ready-batch-trace-v1` 与 `trnm-ready-batch-cas-publication-trace-v1`，
+绑定原session/manifest/member、调用序号、进程/线程/generation和monotonic
+起止/差值；最多64条记录。调用ID不冒称数据库durable transaction ID，Err
+不表示无写入。不把批量调用归入原逐chunk九阶段。默认入口、原缓冲、预算、
+deadline、FULL事务与错误/此前提交保留行为不变，无性能提升声明。
+
+执行源为该基线加已审阅九文件patch，SHA256
+`460d32f0f6af4a70b26aa9065c2b46347e194829836b4fe97a1eadf81817cbb7`。
+发布仅另加证据与本计划追加，九文件实现保持不变，不能把执行回写为发布
+提交的全树运行。30次限定Rust测试执行、43项source-integrity负例、16项
+project-boundary测试、受影响包严格Clippy/all-targets/observer feature、
+workspace fmt与locked metadata通过。原初两次编译失败保留。全仓checker
+因稀疏缺失既有evidence/pon-v1/README.md链接目标未过，未伪造全仓CI成功。
+
+一次固定8MiB/P2/Q64/budget-off条件仍为原三重复，dev unoptimized构建；
+三次原操作通过，实际4次CAS batch/6成员，累计wall 989701631ns。58项独立
+计数/身份/时间/来源核验通过；3370物化文件前后相同、42859 sparse omitted
+路径未纳入。它验证观测功能，不是新ABBA、WAN、fsync或吞吐收益证据。
+
+两个既有pinned_blobs项（DA src/lib.rs和BEP52 peer/tests.rs）在1063基线
+已与表值失配；本轮保存准确差异，没有刷新pin表，没有改变密码学/研究门。
+旧R6 staged preflight通过不能视作较新V49/HIA pin guard通过。R6与V49/HIA
+尚未统一，整体产品、跨域长期保留、完整模型使用和生产资格仍未由本组件闭合。
+
+完整原日志、receipt、源码前后快照、patch、pin差异、工作流触发审阅及此前
+R6的2889检查原件/CSV/冻结archive见
+[本轮独立证据](../../evidence/chain-ready-batch-trace-20261221-e43449fa/README.md)。
+原R6观察不重写，本轮仅作为独立continuation正常提交/推送；不创建PR、
+不合并main、不触发手动研究任务。

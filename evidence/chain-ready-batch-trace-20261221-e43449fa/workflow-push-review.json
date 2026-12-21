@@ -1,0 +1,1006 @@
+{
+  "schema": "ready-batch-push-workflow-review-v1",
+  "source_base": "1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc",
+  "branch": "fix/chain-ready-batch-observer-e43449fa",
+  "workflow_count": 41,
+  "restricted_research_jobs_match_this_push": false,
+  "no_create_workflow_run_repository_dispatch_events": true,
+  "branch_unrestricted_push_workflows": [
+    ".github/workflows/archived-consumer-ledger-readback.yml"
+  ],
+  "branch_unrestricted_scope": "original consumer/ledger functional readback; its paths do not include this continuation; new-branch diff semantics are not asserted to certify zero workflow runs",
+  "no_workflows_or_gates_changed": true,
+  "workflows": [
+    {
+      "path": ".github/workflows/archived-consumer-ledger-readback.yml",
+      "sha256": "6543be2e1b011a7e497c06498aa73b418599421da0fffdd1cec432921ecf0a04",
+      "events": {
+        "push": {
+          "paths": [
+            "evidence/cell-consumer-ledger-cross-readback-20261123/**",
+            ".github/workflows/archived-consumer-ledger-readback.yml",
+            "scripts/dev_loop_identity.py",
+            "scripts/dev_circuit_evaluation.py",
+            "scripts/dev_intake_evaluation.py",
+            "scripts/test_dev_loop_identity.py"
+          ]
+        },
+        "pull_request": {
+          "paths": [
+            "evidence/cell-consumer-ledger-cross-readback-20261123/**",
+            ".github/workflows/archived-consumer-ledger-readback.yml",
+            "scripts/dev_loop_identity.py",
+            "scripts/dev_circuit_evaluation.py",
+            "scripts/dev_intake_evaluation.py",
+            "scripts/test_dev_loop_identity.py"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/cell-learning-business-readback.yml",
+      "sha256": "2d949cb562ce3358a24a0cfda90602a703eed6c9972b2413efe42a965ab924d8",
+      "events": {
+        "push": {
+          "branches": [
+            "fix/chain-learning-business-closure-20261109-1a404f66"
+          ]
+        },
+        "pull_request": {
+          "paths": [
+            ".github/workflows/cell-learning-business-readback.yml",
+            "scripts/ci/run_cell_learning_business_readback.py",
+            "scripts/ci/verify_ci_source.py",
+            "scripts/ci/ci_job.sh",
+            "scripts/ci/check_ci_contract.py",
+            "scripts/ci/test_ci_contract.py",
+            "scripts/cell_adoption_readback.py",
+            "scripts/cell_learning_iteration_join.py",
+            "scripts/cell_learning_completion_join.py",
+            "scripts/cell_learning_scope_join.py",
+            "scripts/cell_learning_business_economics.py",
+            "scripts/cell_learning_business_join.py",
+            "scripts/test_cell_adoption_readback.py",
+            "scripts/test_cell_learning_iteration_join.py",
+            "scripts/test_cell_learning_completion_join.py",
+            "scripts/test_cell_learning_business_economics.py",
+            "scripts/test_cell_learning_business_join.py",
+            "scripts/test_cell_learning_training_no_update_join.py",
+            "evidence/heplcp03-interop-20261111/**",
+            "evidence/next-use-provenance-20261110/**",
+            "evidence/cell-adoption-20261108/native-readbacks/**",
+            "evidence/cell-learning-iteration-20261108/native-readbacks/**",
+            "evidence/cell-learning-completion-20261108/native-readbacks/**",
+            "evidence/smollm-cell-replica-research-v1/actual/research-result.json",
+            "evidence/hepta-real-native-adoption-20261108/chain-reader/**",
+            "evidence/cell-learning-business-readback-20261109/**"
+          ]
+        }
+      },
+      "branch_matches_push": false
+    },
+    {
+      "path": ".github/workflows/cell-learning-local-decision-readback.yml",
+      "sha256": "49cd83d42f7405ad3f79e63ca9345f662db61fecd0003d182517fb44575d8a10",
+      "events": {
+        "pull_request": {
+          "paths": [
+            ".github/workflows/cell-learning-local-decision-readback.yml",
+            "scripts/cell_learning_local_decision_join.py",
+            "scripts/test_cell_learning_local_decision_join.py",
+            "scripts/cell_adoption_readback.py",
+            "scripts/cell_learning_iteration_join.py",
+            "scripts/cell_learning_scope_join.py",
+            "scripts/cell_learning_completion_join.py",
+            "scripts/test_cell_learning_iteration_join.py",
+            "scripts/test_cell_learning_scope_join.py",
+            "scripts/ci/verify_ci_source.py",
+            "scripts/project-preflight.sh",
+            "scripts/ci/project_boundary.py",
+            "PROJECT_BOUNDARY.json",
+            "PROJECT_ID",
+            "evidence/heplcp04-interop-20261111/**"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/chain-funded-namespace-observation.yml",
+      "sha256": "ba90e839e3f0cdba891c662916e8247729e94dde71baf517e05a5336e392b253",
+      "events": {
+        "pull_request": {
+          "paths": [
+            ".github/workflows/chain-funded-namespace-observation.yml",
+            "scripts/dev_circuit_evaluation.py",
+            "scripts/dev_funded_owned_evaluation.py",
+            "scripts/dev_owned_evaluation.py",
+            "scripts/dev_owned_wait4_timeval.py",
+            "scripts/w1_owned_process_collector_v1.py",
+            "scripts/dev_loop_identity.py",
+            "scripts/dev_intake_evaluation.py",
+            "scripts/dev_runtime_artifacts.py",
+            "scripts/dev_evaluation_payment.py",
+            "scripts/cell_learning_business_economics.py",
+            "scripts/cell_adoption_readback.py",
+            "scripts/test_dev_*.py",
+            "scripts/test_dev_funded_owned_evaluation.py",
+            "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2.rs",
+            "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/circuit_evaluation.rs",
+            "trillionnium/crates/trnm-pon-node/tests/native_task_operation_v2/funded_owned_cost.rs",
+            "evidence/funded-owned-evaluation-20261130-d965/**",
+            "evidence/funded-owned-raw-timeval-20261201-d965/**"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/chain-hepta-closure-candidate.yml",
+      "sha256": "6957b4543dc8722bb61a73c337048f815fea585e03d0be0c919fa6062d406d32",
+      "events": {
+        "pull_request": {
+          "paths": [
+            ".github/workflows/chain-hepta-closure-candidate.yml",
+            "scripts/cell_learning_scope_join.py",
+            "scripts/test_cell_learning_scope_join.py",
+            "scripts/cell_learning_iteration_join.py",
+            "scripts/cell_learning_completion_join.py",
+            "scripts/cell_learning_business_join.py",
+            "scripts/cell_learning_business_economics.py",
+            "scripts/test_cell_learning_business_join.py",
+            "scripts/test_cell_learning_business_economics.py",
+            "scripts/test_cell_learning_training_no_update_join.py",
+            "scripts/ci/pq_proof_profile_binding.py",
+            "scripts/ci/test_pq_proof_profile_binding.py",
+            "scripts/ci/w1_upstream_security.py",
+            "scripts/ci/test_w1_upstream_security.py",
+            "scripts/ci/audit_native_campaign_outcomes.py",
+            "scripts/ci/test_audit_native_campaign_outcomes.py",
+            "scripts/test_pon_history_kernel_cpu_observation.py",
+            "scripts/pon_public_v3_phase_read.py",
+            "scripts/pon_public_v3_policy_read.py",
+            "scripts/ci/run_from_zero_native.py",
+            "config/pon/pq-proof-profile-binding-v1.json",
+            "config/pon/w1-upstream-security-v1.json",
+            "config/pon/w1-qrom-implementation-current-v2.json",
+            "config/pon/pq128-lifetime-budget-v1.json",
+            "evidence/**",
+            "formal/pon-nakamoto-v1/**",
+            "trillionnium/**"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/chain-paired-acceptance.yml",
+      "sha256": "405200f349a5e306589bb2964bfee4d53fb5feed2c076595d0efd81e576aefd5",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "scripts/dev_circuit_evaluation.py",
+            "scripts/dev_funded_owned_evaluation.py",
+            "scripts/dev_owned_evaluation.py",
+            "scripts/w1_owned_process_collector_v1.py",
+            "scripts/dev_evaluation_payment.py",
+            "scripts/cell_learning_business_economics.py",
+            "scripts/cell_adoption_readback.py",
+            "scripts/dev_historical_evaluation.py",
+            "scripts/dev_intake_evaluation.py",
+            "scripts/dev_loop_identity.py",
+            "scripts/dev_runtime_artifacts.py",
+            "scripts/test_dev_*.py",
+            "scripts/pft_candidate_readback.py",
+            "scripts/test_pft_candidate_readback.py",
+            "scripts/pft_normal_equation_readback.py",
+            "scripts/pft_normal_equation_historical_readback.py",
+            "scripts/test_pft_normal_equation_readback.py",
+            "scripts/pft_raw_statistics_readback.py",
+            "scripts/test_pft_raw_statistics_readback.py",
+            "config/pon/pft-raw-statistics-profile-v1.json",
+            "scripts/test_pft_file_inputs.py",
+            "scripts/pft_reference_consumption.py",
+            "scripts/pft_reference_historical_readback.py",
+            "scripts/test_pft_reference_consumption.py",
+            "evidence/pft-candidate-readback-20261128/**",
+            "evidence/pft-normal-equation-readback-20261128/**",
+            "evidence/pft-file-input-boundary-20261128/**",
+            "evidence/pft-reference-consumption-20261128/**",
+            "evidence/funded-owned-evaluation-20261130-d965/ci-f311e000/**",
+            ".github/workflows/chain-paired-acceptance.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/codeql-analysis-export.yml",
+      "sha256": "b49236cd3dc667ea70598a4410b283186265403b6daf303242cfc6bee1e13136",
+      "events": {
+        "pull_request": "",
+        "workflow_dispatch": {
+          "inputs": {
+            "pr_number": {
+              "description": "Same-repository open PR whose current source should be exported",
+              "required": "true",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/codeql-real-exact-source.yml",
+      "sha256": "9d65b79ee632c3490a84bb55e7015a78d468b6b5ff6ed74d01f2179831c00c32",
+      "events": {
+        "push": {
+          "branches": [
+            "main",
+            "fix/chain-six-axis-performance-20261103",
+            "fix/chain-native-codeql-source-scan-20261106-gpt6"
+          ]
+        },
+        "pull_request": ""
+      },
+      "branch_matches_push": false
+    },
+    {
+      "path": ".github/workflows/cpq1-full-content.yml",
+      "sha256": "9ed66362ce3576b568ebfff7df8a6a8e81c2bba4af7b41742ce228c68950fc1b",
+      "events": {
+        "push": {
+          "branches": [
+            "feature/chain-cpq1-content-commitments-20261108"
+          ]
+        },
+        "pull_request": {
+          "paths": [
+            "trillionnium/crates/trnm-protocol/**",
+            "trillionnium/crates/trnm-crypto-primitives/**",
+            "trillionnium/crates/trnm-data-availability/**",
+            "trillionnium/crates/trnm-mvcc-fee/**",
+            "trillionnium/crates/trnm-release-bundle/**",
+            "trillionnium/crates/trnm-pon-node/src/store.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/migration_history_v2.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/migration_history_v2/**",
+            "config/pon/cpq1-content-commitments-v1.json",
+            "config/pon/hash-use-contract-v1.json",
+            "tests/fixtures/cpq1-content-v1/**",
+            "tests/fixtures/cell-content-graph-v3/**",
+            "scripts/ci/check_content_commitment_vectors.py",
+            "scripts/ci/check_cell_content_graph_vectors_v3.py",
+            "scripts/ci/hash_use_contract.py",
+            "scripts/ci/test_hash_use_contract.py",
+            "docs/security/CONTENT_GRAPH_AND_HISTORY_READBACK_V1.md",
+            "scripts/ci/cpq1_current_gate.py",
+            "scripts/ci/test_cpq1_current_gate.py",
+            "scripts/ci/pq_corpus_current_v2.py",
+            "config/pon/pq-corpus-current-source-v2.json",
+            ".github/workflows/cpq1-full-content.yml"
+          ]
+        }
+      },
+      "branch_matches_push": false
+    },
+    {
+      "path": ".github/workflows/pon-baseline-diagnostic-readback.yml",
+      "sha256": "b4df34292121c03dad051571ad14d09f2e4e7ad6d2b54d45ca905d2c4a7c0bdf",
+      "events": {
+        "pull_request": {
+          "paths": [
+            ".github/workflows/pon-baseline-diagnostic-readback.yml",
+            "trillionnium/**"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-branch-encoding-acceptance.yml",
+      "sha256": "11fa74a841c9db70ccfebd50f414a56a18585a6b1552d029a3c6f61b67542704",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "trillionnium/crates/trnm-protocol/src/pon_wire.rs",
+            "trillionnium/crates/trnm-pon-node/src/consensus.rs",
+            "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/scalar_cpu.rs",
+            "trillionnium/crates/trnm-pon-node/tests/public_v3_distinct_invalid_work.rs",
+            "trillionnium/crates/trnm-pon-node/src/account_archive_prototype.rs",
+            "trillionnium/crates/trnm-pon-node/src/account_archive_prototype/**",
+            "scripts/ci/check_native_constants_roster.py",
+            "scripts/ci/test_native_constants_roster.py",
+            "scripts/ci/check_consensus_roster.py",
+            "scripts/ci/test_consensus_roster.py",
+            "scripts/ci/test_branch_migration_count.py",
+            "evidence/branch-migration-count-20261106/**",
+            ".github/workflows/pon-branch-encoding-acceptance.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-budget-controls.yml",
+      "sha256": "c680082edf1bdb53bf8e9e8c5c4157fb4ea794ec33b3e60453a586bd8be25bad",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "trillionnium/**",
+            "scripts/ci/run_pon_budget_controls.py",
+            "scripts/ci/test_pon_budget_controls.py",
+            "scripts/ci/check_required_native_test.py",
+            "scripts/ci/replay_pinned_native.py",
+            "scripts/ci/verify_ci_source.py",
+            "scripts/project-preflight.sh",
+            "scripts/ci/project_boundary.py",
+            "rust-toolchain.toml",
+            ".github/workflows/pon-budget-controls.yml"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-cloud-build-inputs.yml",
+      "sha256": "71f7770ee8433aca8ac00f809a978d5813601e42ce128357377d9b58d6b9fc23",
+      "events": {
+        "pull_request": {
+          "paths": [
+            ".github/workflows/pon-cloud-build-inputs.yml",
+            "rust-toolchain.toml",
+            "trillionnium/Cargo.lock",
+            "trillionnium/**/Cargo.toml"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-credit-envelope.yml",
+      "sha256": "a4e9debdf960431ce37e4799543aa658e3b10faa16d083a8e1989911d0e3a55c",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "formal/pon-nakamoto-v1/**",
+            "scripts/ci/**",
+            "docs/protocol/pon-nakamoto-v1/details/CLASSICAL_QUANTUM_COST_AUDIT_20261108.md",
+            ".github/workflows/pon-credit-envelope.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-fixed-host-root-f0.yml",
+      "sha256": "bcc790adee96acb233385c37c5391e3f18244cce95292fd89e57860d253b199d",
+      "events": {
+        "workflow_dispatch": ""
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-history-stage-diagnostic.yml",
+      "sha256": "bf88e21b12c120f73b09bd1daca562c41b20d8223392430f95950b62f70c71b7",
+      "events": {
+        "push": {
+          "branches": [
+            "fix/chain-six-axis-performance-20261103"
+          ],
+          "paths": [
+            ".github/workflows/pon-history-stage-diagnostic.yml",
+            "scripts/ci/run_history_diagnostic.py",
+            "scripts/ci/test_history_stage_diagnostic.py",
+            "trillionnium/crates/trnm-pon-node/tests/history_stage_diagnostic.rs",
+            "trillionnium/crates/trnm-pon-node/src/store.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/**",
+            "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+            "trillionnium/crates/trnm-pon-node/src/ingress/**",
+            "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+            "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs",
+            "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+            "trillionnium/crates/trnm-protocol/src/pon_state.rs",
+            "trillionnium/crates/trnm-protocol/src/pon_wire.rs",
+            "trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic.rs",
+            "trillionnium/crates/trnm-pon-node/tests/ancestry_long_sync.rs",
+            "scripts/ci/run_from_zero_host.py",
+            "scripts/ci/public_host_ci_observation.py",
+            "scripts/ci/public_fixture_host_lease.py",
+            "config/systemd/trnmponpublic.slice"
+          ]
+        }
+      },
+      "branch_matches_push": false
+    },
+    {
+      "path": ".github/workflows/pon-learning-outcome-composition.yml",
+      "sha256": "9d9b9cb19054cf6801ffafc14d4ed9da00f44026bb9bb7c80f62af1f988156a2",
+      "events": {
+        "pull_request": {
+          "paths": [
+            ".github/workflows/pon-learning-outcome-composition.yml",
+            "scripts/cell_learning_local_use_join.py",
+            "scripts/capture_cell_learning_local_use.py",
+            "scripts/test_cell_learning_local_use_join.py",
+            "scripts/cell_learning_local_decision_join.py",
+            "scripts/test_cell_learning_local_decision_join.py",
+            "scripts/cell_adoption_readback.py",
+            "scripts/test_cell_adoption_readback.py",
+            "scripts/cell_learning_iteration_join.py",
+            "scripts/test_cell_learning_iteration_join.py",
+            "scripts/cell_learning_completion_join.py",
+            "scripts/capture_cell_learning_completion.py",
+            "scripts/cell_learning_scope_join.py",
+            "scripts/test_cell_learning_scope_join.py",
+            "scripts/ci/verify_ci_source.py",
+            "scripts/project-preflight.sh",
+            "scripts/ci/project_boundary.py",
+            "PROJECT_BOUNDARY.json",
+            "PROJECT_ID",
+            "evidence/heplcp04-completed-use-20261111/**"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-legacy-reorg-cost-20261104.yml",
+      "sha256": "ca241d78af9f5cf1c018db78b6688e1b5d57ed124e54b24b573ce17e8fc10469",
+      "events": {
+        "push": {
+          "branches": [
+            "fix/chain-legacy-reorg-cost-20261104"
+          ]
+        }
+      },
+      "branch_matches_push": false
+    },
+    {
+      "path": ".github/workflows/pon-model-parent-acceptance.yml",
+      "sha256": "a2fb71f718810d4365df5c877fd84432553d2788f50f32762a90a08c571f6fea",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "formal/pon-nakamoto-v1/**",
+            ".github/workflows/pon-model-parent-acceptance.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-native-campaign-qualification.yml",
+      "sha256": "65ae89b813cfadda98cc7fedececb1ad5aa05d6d34d660fa2746a10281b1658d",
+      "events": {
+        "workflow_dispatch": ""
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-native-fullpath.yml",
+      "sha256": "67d00a7e2fa9dadd97527e22ac9388e866a8af7f81680756a004c72f15a65d2a",
+      "events": {
+        "pull_request": {
+          "paths": [
+            ".github/workflows/pon-native-fullpath.yml",
+            "scripts/ci/run_bound_primitive_engineering.py",
+            "scripts/ci/test_bound_primitive_engineering.py",
+            "formal/pon-native-fullpath-v1/**",
+            "trillionnium/**",
+            "config/**",
+            "rust-toolchain.toml"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-next-architecture-security.yml",
+      "sha256": "0bab9026c4498fb2a361edeece98ef8c88b1d8d5ff31e8b340d8906deeb146b2",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "formal/next-architecture-security/**",
+            "config/**",
+            "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+            "docs/development/specs/pon/NEXT_ARCHITECTURE_SECURITY_QUALIFICATION_V1.md",
+            "docs/development/specs/pon/NEXT_CONSENSUS_PQ_RESEARCH_V1.md",
+            "docs/development/specs/pon/NEXT_HEPTA_OWNER_BINDINGS_V1.md",
+            "docs/development/specs/pon/NATIVE_PACKET_STATUS_OBSERVATION_V1.md",
+            "docs/development/specs/pon/CELL_BEP52_BINDING_V1.md",
+            "docs/development/specs/pon/CELL_RS46_CHUNK_V1.md",
+            "docs/development/specs/pon/CELL_COMPLETE_VERSION_V1.md",
+            "docs/development/specs/pon/CELL_CUSTODY_CONTINUATION_V1.md",
+            "docs/development/specs/pon/CELL_PROVIDER_DISCOVERY_DEV_V1.md",
+            "docs/development/specs/pon/CELL_PROVIDER_DISCOVERY_AUTH_PQ_V3.md",
+            "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md",
+            "scripts/cell_complete_version_vector.py",
+            "scripts/cell_discovery_epoch_v3_vector.py",
+            "formal/pon-nakamoto-v1/vectors/cell-complete-version-v1.json",
+            "formal/pon-nakamoto-v1/vectors/cell-discovery-epoch-v3.json",
+            "scripts/cell_version_content_vector.py",
+            "docs/development/specs/pon/CELL_STORAGE_CONVERGENCE_DEV_V1.md",
+            "scripts/cell_version_retention_v3_vector.py",
+            "scripts/cell_storage_descriptor_reference.py",
+            "scripts/ci/test_cell_storage_convergence_ci.py",
+            "scripts/cell_sealed_bootstrap_v1.py",
+            "scripts/llm_cell_sealed_worker_v1.py",
+            "scripts/prepare_cell_sealed_research_v1.py",
+            "scripts/test_llm_cell_sealed_worker_v1.py",
+            "tests/fixtures/llm_material_runtime_bridge_v1/**",
+            "formal/pon-nakamoto-v1/vectors/cell-version-retention-v3.json",
+            "formal/pon-nakamoto-v1/vectors/cell-storage-owner-vectors-v1.json",
+            "docs/development/specs/pon/CELL_FULL_CONTENT_V2.md",
+            "docs/development/specs/pon/CELL_SEALED_LOADER_V1.md",
+            "docs/development/specs/pon/CELL_RS46_CUSTODY_V1.md",
+            "docs/development/specs/pon/CELL_BEP52_PEER_V1.md",
+            "formal/pon-nakamoto-v1/vectors/cell-version-content-v2.json",
+            "trillionnium/crates/trnm-data-availability/**",
+            "trillionnium/crates/trnm-pon-node/**",
+            "trillionnium/crates/trnm-crypto-primitives/**",
+            "trillionnium/crates/trnm-protocol/**",
+            "trillionnium/crates/trnm-research-protocol/**",
+            "trillionnium/Cargo.toml",
+            "trillionnium/Cargo.lock",
+            ".cargo/**",
+            "rust-toolchain.toml",
+            "scripts/project-preflight.sh",
+            "scripts/ci/**",
+            ".github/workflows/pon-next-architecture-security.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-original-large-state-cpu.yml",
+      "sha256": "b24118d008c44a7c1bafc84683943ef57a39588f674ab3c8687f0369d52a34c2",
+      "events": {
+        "pull_request": {}
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-original-quarter-core-feasibility.yml",
+      "sha256": "f36624c4cd832f066dc31091f7325852a28ea544182a15c9b3b389293c8ea9c9",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "scripts/ci/host_budget_feasibility.py",
+            "scripts/ci/pq_source_reader.py",
+            "scripts/ci/test_host_budget_feasibility.py",
+            "evidence/pon-original-host-cost-20261110/host-phase-summary.json",
+            ".github/workflows/pon-original-quarter-core-feasibility.yml"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-original-workspace-large-state-cpu.yml",
+      "sha256": "4656a4ba72eb3187e5fef3d648532a12e95d2fc776e5980a0af70fdff39df3c0",
+      "events": {
+        "pull_request": {}
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-owned-process-cleanup.yml",
+      "sha256": "4cae538926063ddbac7a063cef3cadd27d84a322d68fe8d79115b4fbfe3e5edf",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "formal/pon-nakamoto-v1/**",
+            "scripts/**",
+            ".github/workflows/pon-owned-process-cleanup.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-pq-system-continuation.yml",
+      "sha256": "f9febd55fc8416ace730988f54ee711a1ca9f99b680601ac67f7ba9362db0934",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "trillionnium/**",
+            "config/pon/pq-cross-branch-corpus-v1.json",
+            "config/pon/pq-system-required-tests-v1.json",
+            "config/pon/pq-system-supplemental-tests-v1.json",
+            "config/pon/pq-native-tls-required-tests-v1.json",
+            "config/pon/pq-native-tls-witness-required-tests-v1.json",
+            "config/pon/pq-native-tls-endpoint-required-tests-v1.json",
+            "config/pon/pq-initial-root-material-required-tests-v1.json",
+            "config/pon/pq-release-authority-required-tests-v2.json",
+            "formal/pon-nakamoto-v1/pq_root_quorum_research.py",
+            "formal/pon-nakamoto-v1/test_pq_root_quorum_research.py",
+            "scripts/ci/check_ci_contract.py",
+            "scripts/ci/test_ci_contract.py",
+            "scripts/ci/check_cell_current_api_readback.py",
+            "scripts/ci/record_pq_native_command.py",
+            "scripts/ci/pinned_native_process.py",
+            "scripts/ci/test_record_pq_native_command.py",
+            "scripts/ci/verify_ci_source.py",
+            "scripts/ci/check_required_native_test.py",
+            "scripts/ci/check_cpq1_parameter_observation.py",
+            "scripts/ci/test_cpq1_parameter_observation.py",
+            "scripts/ci/check_sqlite_build_requalification.py",
+            ".github/workflows/pon-pq-system-continuation.yml",
+            "scripts/ci/cpq1_current_gate.py",
+            "scripts/ci/test_cpq1_current_gate.py",
+            "scripts/ci/pq_corpus_current_v2.py",
+            "config/pon/pq-corpus-current-source-v2.json"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-priority-acceptance.yml",
+      "sha256": "6a7eeb14bc2fe1a005d0ee7403e1c6d2e5ba41e941c51892baf35002ecdd62fb",
+      "events": {
+        "push": {
+          "branches": [
+            "fix/chain-six-axis-performance-20261103"
+          ]
+        },
+        "pull_request": ""
+      },
+      "branch_matches_push": false
+    },
+    {
+      "path": ".github/workflows/pon-recent-batch-acceptance.yml",
+      "sha256": "9f7d8316034c013e78f8c4b0105c8c75ecf9c642ac57a827a7f8e4f57a0e77b7",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "trillionnium/crates/trnm-pon-node/src/store.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/history_page.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/history_page_inline_tests.rs",
+            "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs",
+            "trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/current_accounts_tests.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/history_arithmetic/tests.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache/root_arithmetic.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/arithmetic_cache/root_arithmetic/tests.rs",
+            "trillionnium/crates/trnm-pon-node/src/account_archive_execution/state_witness.rs",
+            "trillionnium/crates/trnm-pon-node/tests/public_v3_multiprocess.rs",
+            "trillionnium/crates/trnm-pon-node/src/store/native_fixed_blob_tests.rs",
+            "trillionnium/crates/trnm-pon-node/tests/authenticated_storage_cli.rs",
+            "trillionnium/crates/trnm-pon-node/examples/continuous_pipeline.rs",
+            "trillionnium/crates/trnm-pon-node/tests/public_v3_service_campaign.rs",
+            "formal/pon-nakamoto-v1/work_query_bound.py",
+            "formal/pon-nakamoto-v1/test_work_query_bound.py",
+            "scripts/ci/read_native_cache_observation.py",
+            "scripts/ci/test_read_native_cache_observation.py",
+            "scripts/ci/test_recent_batch_suite_count.py",
+            "scripts/ci/test_authenticated_suite_count.py",
+            "evidence/authenticated-suite-count-20261106/**",
+            "evidence/workspace-semantic-registry-20261106/**",
+            "evidence/recent-batch-suite-count-20261106/**",
+            ".github/workflows/pon-recent-batch-acceptance.yml",
+            ".github/workflows/pon-original-workspace-large-state-cpu.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-smollm-hosted-once.yml",
+      "sha256": "f9bd0275cfae5cd0e644b3a2142ba60b049f8da4ade1432c13f39890bb8215ff",
+      "events": {
+        "push": {
+          "branches": [
+            "fix/chain-model-owner-hosted-once-20261105"
+          ],
+          "paths": [
+            "config/pon/hosted-model-intents-v1/*.json"
+          ]
+        }
+      },
+      "branch_matches_push": false
+    },
+    {
+      "path": ".github/workflows/pon-throughput-evidence.yml",
+      "sha256": "a3dfdaac60a0687b1eb4529df957ddd85f37791bfc766a0f60647308d88bbff4",
+      "events": {
+        "pull_request": {
+          "paths": [
+            ".github/workflows/pon-throughput-evidence.yml",
+            "scripts/ci/cpq1_current_gate.py",
+            "scripts/ci/test_cpq1_current_gate.py",
+            "scripts/ci/pq_corpus_current_v2.py",
+            "config/pon/pq-corpus-current-source-v2.json",
+            "formal/throughput-v1/**",
+            "formal/pon-native-fullpath-v1/**",
+            "scripts/run_smollm_cell_replica_research.py",
+            "scripts/ci/test_smollm_command_receipts.py",
+            "scripts/pon_public_v3_phase_read.py",
+            "scripts/ci/test_pon_public_v3_phase_read.py",
+            "scripts/ci/prepare_pq_provider.sh",
+            "trillionnium/crates/trnm-mvcc-fee/**",
+            "trillionnium/crates/trnm-pon-node/src/ingress/public_v3/**",
+            "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+            "trillionnium/crates/trnm-pon-node/src/peer_polling.rs",
+            "evidence/pon-throughput-engineering-20261108/**",
+            "evidence/pon-throughput-business-20261109/**",
+            "evidence/pon-throughput-20261108/**",
+            "config/pon/pq-cross-branch-corpus-v1.json"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-w1-qrom-closure.yml",
+      "sha256": "6e101deb0b31ea1d0b79fcffd3133fbcb0f30efb38edd79a623ed012bbf77921",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "formal/pon-nakamoto-v1/**",
+            "trillionnium/**",
+            "scripts/w1_*.py",
+            "scripts/w1_*.c",
+            "scripts/ci/**",
+            "scripts/project-preflight.sh",
+            "evidence/pon-w1-*/**",
+            "evidence/pq-live-retry-20261111-fa62381e/**",
+            "evidence/pon-quantum-lifetime-20261111-e464/**",
+            "config/**",
+            ".cargo/**",
+            "rust-toolchain.toml",
+            "AGENTS.md",
+            "PROJECT_ID",
+            "PROJECT_BOUNDARY.json",
+            ".github/workflows/pon-w1-qrom-closure.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-w1-qrom-implementation.yml",
+      "sha256": "8863db7c7c997cf8f5aa2cfc382bc27ac4b97ba31f56e7c1b1a6b10cbab7d38a",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "formal/pon-nakamoto-v1/**",
+            "trillionnium/**",
+            "scripts/w1_*.py",
+            "scripts/ci/**",
+            "scripts/project-preflight.sh",
+            "evidence/pon-w1-*/**",
+            "config/**",
+            ".cargo/**",
+            "rust-toolchain.toml",
+            "AGENTS.md",
+            "PROJECT_ID",
+            "PROJECT_BOUNDARY.json",
+            ".github/workflows/pon-w1-qrom-implementation.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-w1-qrom-proof-chain.yml",
+      "sha256": "028b76e835ef3e381e0c4bc9e04a753584f4e783bf6a26f6fe2aeacbfcf1759c",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "scripts/w1_*.py",
+            "scripts/ci/**",
+            "scripts/project-preflight.sh",
+            "formal/pon-nakamoto-v1/**",
+            "config/pon/w1-*.json",
+            "evidence/pon-w1-*/**",
+            "docs/security/W1_*.md",
+            ".github/workflows/pon-w1-qrom-proof-chain.yml",
+            "PROJECT_ID",
+            "PROJECT_BOUNDARY.json",
+            "AGENTS.md"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-w1-transparent-profile.yml",
+      "sha256": "71d85b406625bb49f5cb6df6fe486b53733aebf9434fe94f4d62c7aa9bce2581",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "formal/pon-nakamoto-v1/w1_hardened_verifier/**",
+            "formal/pon-nakamoto-v1/w1_v2_verifier/**",
+            "formal/pon-nakamoto-v1/w1_native_cost/**",
+            "formal/pon-nakamoto-v1/w1_zkvm/**",
+            "formal/pon-nakamoto-v1/experiments/w1_full_staged_run.py",
+            "formal/pon-nakamoto-v1/experiments/w1_stage_measure.py",
+            "formal/pon-nakamoto-v1/experiments/w1_local_payload.py",
+            "trillionnium/**",
+            "scripts/w1_transparent_compare.py",
+            "scripts/w1_profile_source_map.py",
+            "scripts/w1_security_budget.py",
+            "scripts/w1_v2_receipt_controls.py",
+            "scripts/run_w1_receiver.py",
+            "scripts/run_w1_postwin_proof.py",
+            "scripts/run_w1_deployment_comparison.py",
+            "scripts/audit_w1_deployment_comparison.py",
+            "scripts/build_w1_kaggle_source.py",
+            "scripts/kaggle_generation_contract_v2.py",
+            "scripts/test_kaggle_generation_contract_v2.py",
+            "scripts/w1_generation_target_v2.py",
+            "scripts/test_w1_generation_target_v2.py",
+            "scripts/w1_owner_cancellation_v1.py",
+            "scripts/test_w1_owner_cancellation_v1.py",
+            "scripts/w1_owned_generation_runtime_v2.py",
+            "scripts/test_w1_owned_generation_runtime_v2.py",
+            "scripts/w1_owned_process_collector_v1.py",
+            "scripts/test_w1_owned_process_collector_v1.py",
+            "evidence/pon-w1-full-v2-20261105/**",
+            "evidence/seven-gates-followup-20261108/research-ci-fix/transparent-bb-controls.tar.xz",
+            "evidence/pon-w1-fresh-runtime-20261107/**",
+            "evidence/pon-w1-backend-sdk-20261107/**",
+            "scripts/w1_kaggle_worker_template.py",
+            "scripts/ci/**",
+            "scripts/project-preflight.sh",
+            "evidence/pon-w1-complete-succinct-20261028/**",
+            "evidence/pon-w1-full-v2-20261105/**",
+            "evidence/seven-gates-followup-20261108/research-ci-fix/transparent-bb-controls.tar.xz",
+            "evidence/pon-w1-verifier-hardening-20261028/**",
+            "evidence/pon-w1-transparent-profile-20261104/**",
+            "evidence/pon-w1-stark-review-20261106/**",
+            "evidence/pon-w1-source-snapshot-20261106/**",
+            "evidence/pon-w1-statement-v2-20261105/**",
+            "evidence/pon-w1-qrom-budget-20261105/**",
+            "config/**",
+            ".cargo/**",
+            "rust-toolchain.toml",
+            "AGENTS.md",
+            "PROJECT_ID",
+            "PROJECT_BOUNDARY.json",
+            ".github/workflows/pon-w1-transparent-profile.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pon-w1-work-security.yml",
+      "sha256": "d0aecad58f736b02a3a7225934ce385c75e1e2047bce12b8531b73d0797931df",
+      "events": {
+        "push": {
+          "branches": [
+            "fix/chain-six-axis-performance-20261103"
+          ]
+        },
+        "pull_request": {
+          "paths": [
+            "trillionnium/**",
+            "tests/fuzz/**",
+            "scripts/ci/**",
+            "scripts/pon_w1_*.py",
+            "formal/pon-nakamoto-v1/work_query_bound.py",
+            "formal/pon-nakamoto-v1/test_work_query_bound.py",
+            "config/**",
+            ".cargo/**",
+            "rust-toolchain.toml",
+            ".github/workflows/pon-w1-work-security.yml",
+            ".github/workflows/pon-recent-batch-acceptance.yml"
+          ]
+        }
+      },
+      "branch_matches_push": false
+    },
+    {
+      "path": ".github/workflows/pon-work-time-contract-v1.yml",
+      "sha256": "46ef9667b09d695d0dd247c39c3fc0a6411a70abecbe6c757b7162ddd102570e",
+      "events": {
+        "pull_request": ""
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/pq-corpus-current-source-v2.yml",
+      "sha256": "ed9987707f372cbdecdf2c92a54df80fe23467eebcab987678ebbfafc2aaad5c",
+      "events": {
+        "pull_request": ""
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/release-finality-reference.yml",
+      "sha256": "5a6557916152305febe25d83d3927d9e7a5920ecc6d2213cfc85577505794b0f",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "formal/release-finality-v2/**",
+            "config/finality-profile-v1.json",
+            "config/release-finality-v2.json",
+            "scripts/ci/test_finality_profile.py",
+            "scripts/ci/check_required_native_test.py",
+            "scripts/cell_adoption_readback.py",
+            "scripts/test_cell_adoption_readback.py",
+            "scripts/cell_learning_iteration_join.py",
+            "scripts/test_cell_learning_iteration_join.py",
+            "scripts/cell_learning_completion_join.py",
+            "scripts/capture_cell_learning_completion.py",
+            "scripts/test_cell_learning_completion_join.py",
+            "scripts/cell_learning_scope_join.py",
+            "scripts/test_cell_learning_scope_join.py",
+            "scripts/cell_learning_business_join.py",
+            "scripts/cell_learning_business_economics.py",
+            "scripts/test_cell_learning_business_join.py",
+            "scripts/test_cell_learning_business_economics.py",
+            "scripts/test_cell_learning_training_no_update_join.py",
+            "evidence/heplcp03-interop-20261111/**",
+            "evidence/next-use-provenance-20261110/**",
+            "evidence/cell-learning-business-readback-20261109/bindings/**",
+            "evidence/cell-learning-completion-20261108/**",
+            "evidence/hepta-real-native-adoption-20261108/chain-reader/**",
+            "evidence/cell-learning-iteration-20261108/native-readbacks/**",
+            "evidence/cell-adoption-20261108/native-readbacks/**",
+            "evidence/smollm-cell-replica-research-v1/actual/research-result.json",
+            "docs/protocol/release-finality-v2/**",
+            "trillionnium/crates/trnm-pon-node/**",
+            "trillionnium/crates/trnm-crypto-primitives/**",
+            "trillionnium/Cargo.toml",
+            "trillionnium/Cargo.lock",
+            ".github/workflows/release-finality-reference.yml"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/rust-attribute-owner-engineering-v1.yml",
+      "sha256": "c7da46f99cfd4809f6016b789fc0cbd315c051069f92d097193485fd80de728b",
+      "events": {
+        "pull_request": {
+          "types": [
+            "opened"
+          ],
+          "paths": [
+            ".github/workflows/rust-attribute-owner-engineering-v1.yml",
+            "scripts/ci/run_rust_attribute_engineering_v1.py",
+            "scripts/ci/run_rust_attribute_cases_v1.py",
+            "scripts/ci/report_module_evidence.py",
+            "scripts/ci/test_applicability.py",
+            "scripts/ci/check_applicability.py",
+            "scripts/ci/check_invariant_evidence.py",
+            "scripts/ci/verify_ci_source.py",
+            "scripts/ci/project_boundary.py",
+            "scripts/project-preflight.sh",
+            "AGENTS.md"
+          ]
+        }
+      },
+      "branch_matches_push": null
+    },
+    {
+      "path": ".github/workflows/trnm-required-baseline.yml",
+      "sha256": "a93a36bf4a93f078b162403825ea45d92dc4a34989f678125bdbc928662da844",
+      "events": {
+        "pull_request": "",
+        "push": {
+          "branches": [
+            "main"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "branch_matches_push": false
+    }
+  ]
+}

@@ -110,6 +110,22 @@ macro_rules! normal_publication_measure {
 #[doc(hidden)]
 pub mod normal_phase_observer;
 
+// Default builds retain the exact original call and do not evaluate metadata.
+macro_rules! ready_batch_measure {
+    ($owner:expr, $manifest:expr, $chunks:expr, $operation:expr) => {{
+        #[cfg(feature = "normal-phase-observer")]
+        let span = crate::ready_batch_observer::Span::new($owner, $manifest, $chunks);
+        let result = $operation;
+        #[cfg(feature = "normal-phase-observer")]
+        span.finish(result.is_ok());
+        result
+    }};
+}
+
+#[cfg(feature = "normal-phase-observer")]
+#[doc(hidden)]
+pub mod ready_batch_observer;
+
 mod codec;
 mod error;
 mod retrieval;

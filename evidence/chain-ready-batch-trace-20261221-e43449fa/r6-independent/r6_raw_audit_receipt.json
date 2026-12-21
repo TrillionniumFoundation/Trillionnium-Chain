@@ -1,0 +1,114 @@
+{
+  "schema": "trillionnium-independent-r6-raw-audit-20261221",
+  "source_commit": "1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc",
+  "archive_sha256": "24dbf7bdca46759d8c918f81622c1a84692eff4574d673e56fdeab9aba54ae32",
+  "manifest_bound_files": 245,
+  "checks": 2889,
+  "issues": [],
+  "raw_observations": 144,
+  "native_workloads_executed": 0,
+  "source_matches": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+      "equals_published_commit": true,
+      "sha256": "ca10cb5b58b3787def590efcab969fb6eaff02533ec916c7e287b09ccb4933b1"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+      "equals_published_commit": true,
+      "sha256": "72f8a41ffb5de3b28da1ef8548acafda6281a2849e8a86f65f39a1b28afe1583"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "equals_published_commit": true,
+      "sha256": "9065d560212f29b3feaf1ef62546285530e1cf15f318932b08545690e9e468aa"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/service_quantum_positive.rs",
+      "equals_published_commit": true,
+      "sha256": "2fff4ed39a5b4710c25f2862664cd47ac9668ec196086139797f7378a6b79627"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+      "equals_published_commit": true,
+      "sha256": "d41894812f89d332c589cff687ed1c76f02972af0bba5f50a4699cde213248c6"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+      "equals_published_commit": true,
+      "sha256": "ccd3edb6feebbb84371d8351348fff8564ef65c39a841348b462a987925c404f"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+      "equals_published_commit": true,
+      "sha256": "0332b9025d5aeaa013e4a0a09aa9905548063cb3b8717061ca56ed1f270bbde6"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+      "equals_published_commit": true,
+      "sha256": "b52bfb7c5ccc297ad57a533cade8379a1a330e97a2abffe4f7d6662bcd460879"
+    }
+  ],
+  "raw_cohorts": [
+    {
+      "invocation": "A1",
+      "rows": 42,
+      "observations": 36,
+      "finals": 4,
+      "raw_sha256": "10db7365d90f867864a1b849c67c62127c637f7670d8b76dd5f8a3655fa79e4a"
+    },
+    {
+      "invocation": "B1",
+      "rows": 42,
+      "observations": 36,
+      "finals": 4,
+      "raw_sha256": "0d4091ecbf7d0f813fea970f67bac8ee55a5fb98c249ee7cfc825ebe334ed5a2"
+    },
+    {
+      "invocation": "B2",
+      "rows": 42,
+      "observations": 36,
+      "finals": 4,
+      "raw_sha256": "737d004577a0b14f3bace901c5fea03cbca5c6de1f14d1040b55fa03c91f686d"
+    },
+    {
+      "invocation": "A2",
+      "rows": 42,
+      "observations": 36,
+      "finals": 4,
+      "raw_sha256": "b7d21c0b9cc972c6928d158e378bd61706d32e6e46142924349f54ed2b13ebaa"
+    }
+  ],
+  "totals": {
+    "1": {
+      "observations": 48,
+      "chunks": 240,
+      "batches": 237,
+      "step_calls": 214280,
+      "rounds": 214280,
+      "multi_member_observations": 3
+    },
+    "64": {
+      "observations": 48,
+      "chunks": 240,
+      "batches": 208,
+      "step_calls": 169564,
+      "rounds": 30144,
+      "multi_member_observations": 16
+    }
+  },
+  "primary": {
+    "medians_MiB_s": {
+      "A1": 18.30895520264682,
+      "B1": 13.934102984730929,
+      "B2": 16.774728770458932,
+      "A2": 19.891917774502634
+    },
+    "order_ratios": [
+      0.7610539667886977,
+      0.8432936914690398
+    ],
+    "paired_geometric_ratio": 1.2520284742761385
+  },
+  "scope": "Independent integrity, arithmetic, per-record correspondence, and original-owner bookkeeping audit; no new throughput experiment or full-tree CI qualification."
+}

@@ -1,0 +1,10 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-p2p-batch-audit-e43449fa-20261221/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.38s
+     Running unittests src/lib.rs (/home/qian-qi/chain-p2p-batch-target-e43449fa/debug/deps/trnm_data_availability-c63f212678772f85)
+
+running 2 tests
+test cell::bep52_storage::peer::tests::ready_batch_positive::ready_batch_normal_capacity_refusal_retains_valid_cache_and_spent_owner ... ok
+test cell::bep52_storage::peer::tests::ready_batch_positive::ready_batch_preserves_valid_bytes_staging_and_same_owner_reopen ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1001 filtered out; finished in 4.49s
+

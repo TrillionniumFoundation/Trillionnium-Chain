@@ -1,0 +1,13 @@
+   Compiling keccak v0.2.2
+   Compiling sha2 v0.11.1
+   Compiling module-lattice v0.2.3
+   Compiling curve25519-dalek v5.1.0
+   Compiling sha2 v0.10.9
+   Compiling shake v0.1.0
+   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-p2p-batch-audit-e43449fa-20261221/trillionnium/crates/trnm-protocol)
+   Compiling ml-dsa v0.1.1
+   Compiling ed25519-dalek v3.0.0
+   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-p2p-batch-audit-e43449fa-20261221/trillionnium/crates/trnm-crypto-primitives)
+   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-p2p-batch-audit-e43449fa-20261221/trillionnium/crates/trnm-data-availability)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 39.16s
+     Running `/home/qian-qi/chain-p2p-batch-target-e43449fa/debug/examples/parallel_throughput_observer --matched-io-v2 --ready-quantum-v1 64 --ready-batch-trace-v1 --single-condition-v1 8388608 parallel_2_w64 off`

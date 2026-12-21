@@ -3,7 +3,7 @@
 //! remains the original matrix policy; a subset never qualifies that full matrix.
 use super::{CellBep52StorageServiceQuantumV1, Matrix, PAYLOAD_SIZES};
 
-pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --ready-quantum-v1 <1|64> | --normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature; ready-batch excludes per-chunk phase diagnostics";
+pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --ready-quantum-v1 <1|64> | --normal-phase-v1 [--publication-trace-v1]] [--ready-batch-trace-v1] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; diagnostic flags require normal-phase-observer feature; ready-batch-trace requires ready-batch or ready-quantum; ready-batch excludes per-chunk phase diagnostics";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) struct Condition {
@@ -24,6 +24,7 @@ pub(super) struct Invocation {
     pub(super) normal_phase: bool,
     pub(super) publication_trace: bool,
     pub(super) ready_batch: bool,
+    pub(super) ready_batch_trace: bool,
     pub(super) service_quantum: Option<CellBep52StorageServiceQuantumV1>,
     pub(super) condition: Option<Condition>,
 }
@@ -36,6 +37,7 @@ impl Invocation {
                 normal_phase: false,
                 publication_trace: false,
                 ready_batch: false,
+                ready_batch_trace: false,
                 service_quantum: None,
                 condition: None,
             });
@@ -48,6 +50,7 @@ impl Invocation {
             normal_phase: false,
             publication_trace: false,
             ready_batch: false,
+            ready_batch_trace: false,
             service_quantum: None,
             condition: None,
         };
@@ -70,6 +73,16 @@ impl Invocation {
             });
             result.ready_batch = true;
             next += 2;
+        }
+        if arguments
+            .get(next)
+            .is_some_and(|v| v == "--ready-batch-trace-v1")
+        {
+            if !result.ready_batch || !cfg!(feature = "normal-phase-observer") {
+                return Err(USAGE);
+            }
+            result.ready_batch_trace = true;
+            next += 1;
         }
         if arguments
             .get(next)
@@ -127,7 +140,11 @@ impl Invocation {
     }
 
     pub(super) fn schema(&self) -> &'static str {
-        if self.service_quantum.is_some() && self.condition.is_some() {
+        if self.ready_batch_trace && self.condition.is_some() {
+            "trnm-bep52-ready-batch-traced-selected-throughput-owned-v1"
+        } else if self.ready_batch_trace {
+            "trnm-bep52-ready-batch-traced-throughput-owned-v1"
+        } else if self.service_quantum.is_some() && self.condition.is_some() {
             "trnm-bep52-ready-quantum-selected-throughput-owned-v1"
         } else if self.service_quantum.is_some() {
             "trnm-bep52-ready-quantum-throughput-owned-v1"
@@ -438,6 +455,63 @@ mod tests {
             vec!["--matched-io-v2", "--normal-phase-v1", "--ready-batch-v1"],
         ] {
             assert!(parse(&args).is_err());
+        }
+    }
+
+    #[test]
+    fn batch_trace_requires_explicit_feature_and_batch_selection() {
+        let plain = parse(&["--matched-io-v2", "--ready-quantum-v1", "64"]).unwrap();
+        assert!(!plain.ready_batch_trace);
+        let traced = parse(&[
+            "--matched-io-v2",
+            "--ready-quantum-v1",
+            "64",
+            "--ready-batch-trace-v1",
+        ]);
+        if cfg!(feature = "normal-phase-observer") {
+            let traced = traced.unwrap();
+            assert!(traced.ready_batch_trace);
+            assert_eq!(traced.cases(), plain.cases());
+            assert_eq!(traced.service_quantum, plain.service_quantum);
+            assert_ne!(traced.schema(), plain.schema());
+            let batch = parse(&[
+                "--matched-io-v2",
+                "--ready-batch-v1",
+                "--ready-batch-trace-v1",
+                "--single-condition-v1",
+                "8388608",
+                "parallel_1_w64",
+                "off",
+            ])
+            .unwrap();
+            assert_eq!(batch.cases().len(), 3);
+            assert!(batch.ready_batch_trace);
+            assert!(!batch.normal_phase && !batch.publication_trace);
+        } else {
+            assert!(traced.is_err());
+        }
+        for arguments in [
+            vec!["--matched-io-v2", "--ready-batch-trace-v1"],
+            vec![
+                "--matched-io-v2",
+                "--ready-batch-v1",
+                "--ready-batch-trace-v1",
+                "--normal-phase-v1",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--ready-batch-v1",
+                "--ready-batch-trace-v1",
+                "--publication-trace-v1",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--ready-batch-v1",
+                "--ready-batch-trace-v1",
+                "--ready-batch-trace-v1",
+            ],
+        ] {
+            assert!(parse(&arguments).is_err());
         }
     }
 }

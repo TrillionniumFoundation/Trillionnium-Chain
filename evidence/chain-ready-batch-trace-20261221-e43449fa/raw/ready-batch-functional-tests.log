@@ -1,0 +1,17 @@
+   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-p2p-batch-audit-e43449fa-20261221/trillionnium/crates/trnm-data-availability)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 43.93s
+     Running unittests src/lib.rs (/home/qian-qi/chain-p2p-batch-target-e43449fa/debug/deps/trnm_data_availability-967a83d3bed66245)
+
+running 6 tests
+test ready_batch_observer::tests::collection_is_thread_local_and_new_generations_do_not_reuse_identity ... ok
+test ready_batch_observer::tests::bounded_trace_retains_results_and_rejects_incomplete_measurement ... ok
+test cell::bep52_storage::peer::tests::ready_batch_trace::ready_batch_trace_measures_one_cas_call_with_two_members ... ok
+ready_batch_capacity_endings peers=1: [None]
+ready_batch_capacity_endings peers=2: [None, None]
+test cell::bep52_storage::peer::tests::ready_batch_positive::ready_batch_normal_capacity_refusal_retains_valid_cache_and_spent_owner ... ok
+ready_batch_trace_capacity_seed_result: Ok(())
+test cell::bep52_storage::peer::tests::ready_batch_trace::ready_batch_trace_tcp_success_and_capacity_error_preserve_prior_commit ... ok
+test cell::bep52_storage::peer::tests::ready_batch_positive::ready_batch_preserves_valid_bytes_staging_and_same_owner_reopen ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1008 filtered out; finished in 4.70s
+

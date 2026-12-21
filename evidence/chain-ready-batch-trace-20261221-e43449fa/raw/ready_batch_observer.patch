@@ -1,0 +1,896 @@
+diff --git a/docs/development/specs/pon/CELL_READY_BATCH_OBSERVATION_V1.md b/docs/development/specs/pon/CELL_READY_BATCH_OBSERVATION_V1.md
+new file mode 100644
+index 000000000..947709424
+--- /dev/null
++++ b/docs/development/specs/pon/CELL_READY_BATCH_OBSERVATION_V1.md
+@@ -0,0 +1,70 @@
++# Ready-batch CAS publication observation v1
++
++This is an optional diagnostic contract for the explicit BEP52 ready-batch
++receiver. It does not activate that receiver by default or qualify throughput,
++data availability, WAN behavior, a complete model, or a production release.
++
++## Boundary and identity
++
++The `normal-phase-observer` build feature exposes a separate
++`ready_batch_observer::Collector`. Starting that collector explicitly records
++only ready-batch calls on the current consumer thread. The existing per-chunk
++phase collector and nine publication subphases keep their existing behavior.
++No collector is started by library fetch APIs. Default builds compile the hook
++to the original store operation without evaluating diagnostic metadata.
++
++The new schema is `trnm-ready-batch-cas-publication-trace-v1`. An observation is
++identified by the caller's operation ID, process ID, Linux thread ID, collector
++generation and batch ordinal. Each record also binds the original session
++operation ID, manifest ID, ordered member digests, member count and payload
++bytes. These are observation identities; the ordinal is not a SQLite transaction
++ID, commit certificate or durable publication capability.
++
++`start_monotonic_ns`, `end_monotonic_ns` and `wall_ns` are unsigned decimal
++nanosecond strings. `wall_ns` is their checked difference. The timer encloses the
++actual `put_chunk_batch_with_deadline` call: repeated member validation, writer
++admission, the original FULL transaction and postchecks. It excludes network
++transfer and waiting for a batch to fill. No cost is divided among members or
++reported as the old per-chunk nine-stage measurement. No clock cost is
++subtracted; scheduling and kernel work remain in elapsed time. Physical I/O and
++fsync counts are not measured.
++
++`returned_ok` and `returned_err` describe the original API return. A commit or
++postcommit error can occur after bytes have been written. Consequently an error
++record never asserts that no publication occurred, and successful earlier
++batches remain subject to the original cache/readback contract. An interrupted
++or unfinished span has `no_return_observed`, not a fabricated success.
++
++The collector retains at most 64 records, with at most the original eight
++members per batch. Overflow, missing clocks, backwards time or an unfinished
++span makes diagnostic completeness false without changing the original store
++result. There is no payload copy, hashing or per-call log I/O in the hook.
++Clock reads, bounded metadata copies and thread-local bookkeeping still add
++measurement cost and may change scheduling. Join records to their original run
++receipt and exact source; an isolated trace is not proof of performance.
++
++## Normal observer use
++
++For one existing synthetic 8 MiB condition, preserving its three repetitions:
++
++```sh
++cargo run --manifest-path trillionnium/Cargo.toml --locked --release \
++  -p trnm-data-availability --features normal-phase-observer \
++  --example parallel_throughput_observer -- \
++  --matched-io-v2 --ready-quantum-v1 64 --ready-batch-trace-v1 \
++  --single-condition-v1 8388608 parallel_2_w64 on
++```
++
++The flag also follows `--ready-batch-v1`. It requires the observer build feature
++and a ready-batch selection; it cannot combine with per-chunk phase flags.
++Traced runs use new outer schemas with `ready-batch-traced` in their names.
++The unchanged `window_w64` control has an empty, explicitly inapplicable batch
++trace. All original deadlines, source owners, quotas, request windows,
++repetitions and publication behavior are retained. Incomplete diagnostics make
++the observer command fail while preserving the original operation results.
++
++These new observations must not be inserted into or used to relabel historical
++R6 data. Their purpose is to expose actual batch publication cost for later
++properly controlled measurement, not infer time saved from fewer transaction
++counts. The authoritative development plan remains
++[TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md](../../TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md).
+diff --git a/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs b/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs
+index a064ba8be..def246ae8 100644
+--- a/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs
++++ b/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs
+@@ -326,16 +326,24 @@ fn observe(
+     budget_on: bool,
+     repeat: u32,
+     deadline: Instant,
+-    (experiment_start, normal_phase, publication_trace, ready_batch, service_quantum): (
++    (
++        experiment_start,
++        normal_phase,
++        publication_trace,
++        ready_batch,
++        ready_batch_trace,
++        service_quantum,
++    ): (
+         Instant,
+         bool,
+         bool,
+         bool,
++        bool,
+         Option<CellBep52StorageServiceQuantumV1>,
+     ),
+ ) -> Value {
+     #[cfg(not(feature = "normal-phase-observer"))]
+-    let _ = publication_trace;
++    let _ = (publication_trace, ready_batch_trace);
+     let binding = &fixture.binding;
+     let payload_bytes = binding.manifest().size();
+     let mut row = json!({"mode":mode,"source_budget_on":budget_on,"repeat":repeat,
+@@ -347,6 +355,10 @@ fn observe(
+         // Failed calls have no successful aggregate report; null is not zero.
+         row["ready_batch_publication"] = Value::Null;
+     }
++    if ready_batch_trace {
++        row["ready_batch_trace_applicable"] = json!(mode.starts_with("parallel_"));
++        row["ready_batch_trace"] = Value::Null;
++    }
+     if service_quantum.is_some() {
+         row["service_quantum_applicable"] = json!(mode.starts_with("parallel_"));
+         row["service_quantum"] = Value::Null;
+@@ -380,6 +392,18 @@ fn observe(
+         } else {
+             None
+         };
++        #[cfg(feature = "normal-phase-observer")]
++        let batch_diagnostics = if ready_batch_trace {
++            Some(
++                trnm_data_availability::ready_batch_observer::Collector::begin(&format!(
++                    "manifest:{}/mode:{mode}/metered:{}/repeat:{repeat}",
++                    digest_hex(binding.manifest_id()),
++                    u8::from(budget_on)
++                ))?,
++            )
++        } else {
++            None
++        };
+         let start_cpu = cpu_ns(false);
+         let start_thread = cpu_ns(true);
+         let start = Instant::now();
+@@ -493,6 +517,10 @@ fn observe(
+             .zip(start_cpu)
+             .map(|(end, start)| end.saturating_sub(start)));
+         #[cfg(feature = "normal-phase-observer")]
++        if let Some(diagnostics) = batch_diagnostics {
++            row["ready_batch_trace"] = diagnostics.finish().json();
++        }
++        #[cfg(feature = "normal-phase-observer")]
+         if let Some(diagnostics) = diagnostics {
+             row["normal_phase"] = diagnostics.finish(
+                 start,
+@@ -657,6 +685,18 @@ fn main() -> Result<(), Box<dyn Error>> {
+                 "original_owner_lifetimes_unchanged":true
+             });
+         }
++        if invocation.ready_batch_trace {
++            preregistration["ready_batch_trace"] = json!({
++                "schema":"trnm-ready-batch-cas-publication-trace-v1",
++                "explicit_opt_in":true,"capacity":64,
++                "scope":"current consumer thread batch CAS calls; control window retains an empty trace",
++                "identity":"operation/process/thread/generation/batch ordinal plus session and manifest pins",
++                "duration":"whole batch API call, including member validation, writer admission, commit and postchecks",
++                "returned_err_does_not_prove_no_publication":true,
++                "per_chunk_nine_part_diagnostics":false,"measurement_cost_subtracted":false,
++                "overflow":"incomplete diagnostic; original operation result retained"
++            });
++        }
+         if let Some(quantum) = invocation.service_quantum {
+             preregistration["service_quantum"] = json!({
+                 "schema":"trnm-bep52-ready-quantum-selection-v1",
+@@ -699,6 +739,7 @@ fn main() -> Result<(), Box<dyn Error>> {
+                     normal_phase,
+                     publication_trace,
+                     invocation.ready_batch,
++                    invocation.ready_batch_trace,
+                     invocation.service_quantum,
+                 ),
+             );
+@@ -707,6 +748,10 @@ fn main() -> Result<(), Box<dyn Error>> {
+             if normal_phase && row["normal_phase"]["complete_declared_scope"] != true {
+                 diagnostic_failed += 1;
+             }
++            #[cfg(feature = "normal-phase-observer")]
++            if invocation.ready_batch_trace && row["ready_batch_trace"]["complete"] != true {
++                diagnostic_failed += 1;
++            }
+             emit(json!({
+                 "schema":invocation.schema(),"event":"observation",
+                 "qualification":"HOLD_NO_GO","production_activation":false,
+@@ -741,7 +786,7 @@ fn main() -> Result<(), Box<dyn Error>> {
+     }
+     #[cfg(feature = "normal-phase-observer")]
+     if diagnostic_failed != 0 {
+-        return Err(format!("{diagnostic_failed} incomplete phase observations and {failed} original observation/final-owner failures retained above").into());
++        return Err(format!("{diagnostic_failed} incomplete diagnostic observations and {failed} original observation/final-owner failures retained above").into());
+     }
+     if failed != 0 {
+         return Err(
+diff --git a/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs b/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs
+index 6907abb1c..ecf4e42a3 100644
+--- a/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs
++++ b/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs
+@@ -3,7 +3,7 @@
+ //! remains the original matrix policy; a subset never qualifies that full matrix.
+ use super::{CellBep52StorageServiceQuantumV1, Matrix, PAYLOAD_SIZES};
+ 
+-pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --ready-quantum-v1 <1|64> | --normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature; ready-batch excludes per-chunk phase diagnostics";
++pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --ready-quantum-v1 <1|64> | --normal-phase-v1 [--publication-trace-v1]] [--ready-batch-trace-v1] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; diagnostic flags require normal-phase-observer feature; ready-batch-trace requires ready-batch or ready-quantum; ready-batch excludes per-chunk phase diagnostics";
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub(super) struct Condition {
+@@ -24,6 +24,7 @@ pub(super) struct Invocation {
+     pub(super) normal_phase: bool,
+     pub(super) publication_trace: bool,
+     pub(super) ready_batch: bool,
++    pub(super) ready_batch_trace: bool,
+     pub(super) service_quantum: Option<CellBep52StorageServiceQuantumV1>,
+     pub(super) condition: Option<Condition>,
+ }
+@@ -36,6 +37,7 @@ impl Invocation {
+                 normal_phase: false,
+                 publication_trace: false,
+                 ready_batch: false,
++                ready_batch_trace: false,
+                 service_quantum: None,
+                 condition: None,
+             });
+@@ -48,6 +50,7 @@ impl Invocation {
+             normal_phase: false,
+             publication_trace: false,
+             ready_batch: false,
++            ready_batch_trace: false,
+             service_quantum: None,
+             condition: None,
+         };
+@@ -71,6 +74,16 @@ impl Invocation {
+             result.ready_batch = true;
+             next += 2;
+         }
++        if arguments
++            .get(next)
++            .is_some_and(|v| v == "--ready-batch-trace-v1")
++        {
++            if !result.ready_batch || !cfg!(feature = "normal-phase-observer") {
++                return Err(USAGE);
++            }
++            result.ready_batch_trace = true;
++            next += 1;
++        }
+         if arguments
+             .get(next)
+             .is_some_and(|v| v == "--normal-phase-v1")
+@@ -127,7 +140,11 @@ impl Invocation {
+     }
+ 
+     pub(super) fn schema(&self) -> &'static str {
+-        if self.service_quantum.is_some() && self.condition.is_some() {
++        if self.ready_batch_trace && self.condition.is_some() {
++            "trnm-bep52-ready-batch-traced-selected-throughput-owned-v1"
++        } else if self.ready_batch_trace {
++            "trnm-bep52-ready-batch-traced-throughput-owned-v1"
++        } else if self.service_quantum.is_some() && self.condition.is_some() {
+             "trnm-bep52-ready-quantum-selected-throughput-owned-v1"
+         } else if self.service_quantum.is_some() {
+             "trnm-bep52-ready-quantum-throughput-owned-v1"
+@@ -440,4 +457,61 @@ mod tests {
+             assert!(parse(&args).is_err());
+         }
+     }
++
++    #[test]
++    fn batch_trace_requires_explicit_feature_and_batch_selection() {
++        let plain = parse(&["--matched-io-v2", "--ready-quantum-v1", "64"]).unwrap();
++        assert!(!plain.ready_batch_trace);
++        let traced = parse(&[
++            "--matched-io-v2",
++            "--ready-quantum-v1",
++            "64",
++            "--ready-batch-trace-v1",
++        ]);
++        if cfg!(feature = "normal-phase-observer") {
++            let traced = traced.unwrap();
++            assert!(traced.ready_batch_trace);
++            assert_eq!(traced.cases(), plain.cases());
++            assert_eq!(traced.service_quantum, plain.service_quantum);
++            assert_ne!(traced.schema(), plain.schema());
++            let batch = parse(&[
++                "--matched-io-v2",
++                "--ready-batch-v1",
++                "--ready-batch-trace-v1",
++                "--single-condition-v1",
++                "8388608",
++                "parallel_1_w64",
++                "off",
++            ])
++            .unwrap();
++            assert_eq!(batch.cases().len(), 3);
++            assert!(batch.ready_batch_trace);
++            assert!(!batch.normal_phase && !batch.publication_trace);
++        } else {
++            assert!(traced.is_err());
++        }
++        for arguments in [
++            vec!["--matched-io-v2", "--ready-batch-trace-v1"],
++            vec![
++                "--matched-io-v2",
++                "--ready-batch-v1",
++                "--ready-batch-trace-v1",
++                "--normal-phase-v1",
++            ],
++            vec![
++                "--matched-io-v2",
++                "--ready-batch-v1",
++                "--ready-batch-trace-v1",
++                "--publication-trace-v1",
++            ],
++            vec![
++                "--matched-io-v2",
++                "--ready-batch-v1",
++                "--ready-batch-trace-v1",
++                "--ready-batch-trace-v1",
++            ],
++        ] {
++            assert!(parse(&arguments).is_err());
++        }
++    }
+ }
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs
+index 0777ab5fd..faf2b4c29 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs
+@@ -245,6 +245,8 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
+ /// The legacy per-chunk nine-part publication observer does not cover this
+ /// explicit batch API. The normal throughput example uses a separate schema
+ /// and refuses to combine its ready-batch flag with those phase diagnostics.
++/// Its optional ready-batch trace measures this complete batch store call with
++/// a distinct schema; it does not divide batch cost into per-chunk stages.
+ pub fn fetch_cell_bep52_storage_parallel_ready_batch_v1(
+     store: &CellStoreV1,
+     binding: &CellBep52StorageBindingV2,
+@@ -461,7 +463,12 @@ fn fetch_parallel<const READY_BATCH: bool, const STEPS: usize, const COUNT_SERVI
+                     .collect();
+                 // The store revalidates every member, retains its existing
+                 // eight-chunk bound, and runs the unchanged writer transaction.
+-                store.put_chunk_batch_with_deadline(&chunks, Some(session.deadline()))?;
++                ready_batch_measure!(
++                    session.operation_id(),
++                    binding.manifest_id(),
++                    &chunks,
++                    store.put_chunk_batch_with_deadline(&chunks, Some(session.deadline()))
++                )?;
+                 chunks.len()
+             };
+             for peer in &mut active {
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs
+index 509774e12..cc0b95658 100644
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs
+@@ -532,6 +532,9 @@ fn seed_detects_changed_source_before_caching_a_served_piece() {
+ }
+ 
+ mod ready_batch_positive;
++
++#[cfg(all(feature = "normal-phase-observer", target_os = "linux"))]
++mod ready_batch_trace;
+ #[cfg(target_os = "linux")]
+ mod source;
+ #[cfg(target_os = "linux")]
+diff --git a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_trace.rs b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_trace.rs
+new file mode 100644
+index 000000000..27395db97
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_trace.rs
+@@ -0,0 +1,139 @@
++//! Real CAS and TCP paths, with distinct batch records and unchanged results.
++use super::*;
++use crate::{cell::digest_hex, normal_phase_observer, ready_batch_observer};
++
++#[test]
++fn ready_batch_trace_measures_one_cas_call_with_two_members() {
++    let f = fixture(2 * 16_384, 16_384);
++    let destination =
++        CellStoreV1::open(&f.directory.path().join("batch-trace.sqlite"), config()).unwrap();
++    let chunks: Vec<_> = f
++        .binding
++        .manifest()
++        .chunks()
++        .iter()
++        .zip(f.bytes.chunks(16_384))
++        .collect();
++    let legacy =
++        normal_phase_observer::Collector::begin_with_publication_subphases(Some("separate-v1"))
++            .unwrap();
++    let collector = ready_batch_observer::Collector::begin("two-members-v1").unwrap();
++    ready_batch_measure!(
++        [219; 32],
++        f.binding.manifest_id(),
++        &chunks,
++        destination.put_chunk_batch_with_deadline(&chunks, Some(limits().deadline))
++    )
++    .unwrap();
++    let snapshot = collector.finish();
++    assert!(snapshot.complete());
++    let value = snapshot.json();
++    assert_eq!(value["attempted_batches"], 1);
++    let row = &value["records"][0];
++    assert_eq!(row["batch_id"], 1);
++    assert_eq!(row["member_count"], 2);
++    assert_eq!(row["payload_bytes"], f.bytes.len());
++    assert_eq!(row["session_operation_id"], digest_hex([219; 32]));
++    assert_eq!(row["manifest_id"], digest_hex(f.binding.manifest_id()));
++    assert_eq!(row["member_digests"][0], digest_hex(chunks[0].0.sha256));
++    assert_eq!(row["member_digests"][1], digest_hex(chunks[1].0.sha256));
++    assert_eq!(row["outcome"], "returned_ok");
++    let ns = |key: &str| row[key].as_str().unwrap().parse::<u64>().unwrap();
++    assert_eq!(
++        ns("wall_ns"),
++        ns("end_monotonic_ns") - ns("start_monotonic_ns")
++    );
++    let legacy = legacy.finish();
++    assert!(legacy.complete());
++    assert_eq!(
++        legacy.json()["phases"]["receiver_chunk_publish"]["calls"],
++        0
++    );
++    for (chunk, bytes) in chunks {
++        assert_eq!(destination.chunk(chunk.sha256).unwrap().unwrap(), bytes);
++    }
++}
++
++#[test]
++fn ready_batch_trace_tcp_success_and_capacity_error_preserve_prior_commit() {
++    let f = fixture(3 * 16_384, 16_384);
++    for capacity_failure in [false, true] {
++        let reservation = limits();
++        let (address, worker) = start_seed(&f.cache, &f.binding, reservation);
++        let mut cache_config = config();
++        if capacity_failure {
++            cache_config.max_chunk_rows = 1;
++        }
++        let path = f
++            .directory
++            .path()
++            .join(format!("trace-{capacity_failure}.sqlite"));
++        let destination = CellStoreV1::open(&path, cache_config).unwrap();
++        let mut session = CellBep52PeerSessionV1::new([220; 32], reservation).unwrap();
++        let collector = ready_batch_observer::Collector::begin("tcp-batch-v1").unwrap();
++        let result = fetch_cell_bep52_storage_parallel_ready_batch_v1(
++            &destination,
++            &f.binding,
++            &[address],
++            *b"-CV2001-read-peer001",
++            CellBep52StorageParallelismV1::new(
++                1,
++                CellBep52StorageRequestWindowV1::new(64).unwrap(),
++            )
++            .unwrap(),
++            &mut session,
++        );
++        let snapshot = collector.finish();
++        let seed_result = worker.join().unwrap();
++        assert!(snapshot.complete());
++        let value = snapshot.json();
++        let rows = value["records"].as_array().unwrap();
++        for (i, row) in rows.iter().enumerate() {
++            assert_eq!(row["batch_id"], i + 1);
++            assert_eq!(row["member_count"], 1);
++            assert_eq!(
++                row["session_operation_id"],
++                digest_hex(session.operation_id())
++            );
++        }
++        if capacity_failure {
++            eprintln!("ready_batch_trace_capacity_seed_result: {seed_result:?}");
++            assert!(result.is_err());
++            assert_eq!(rows.len(), 2);
++            assert_eq!(rows[0]["outcome"], "returned_ok");
++            assert_eq!(rows[1]["outcome"], "returned_err");
++            assert_eq!(session.usage().completed_fetches, 0);
++        } else {
++            seed_result.unwrap();
++            let report = result.unwrap();
++            assert_eq!(rows.len() as u64, report.successful_publication_batches);
++            assert_eq!(rows.len() as u64, report.published_chunks);
++            assert!(rows.iter().all(|r| r["outcome"] == "returned_ok"));
++            assert_eq!(session.usage().completed_fetches, 1);
++        }
++        assert_eq!(session.deadline(), reservation.deadline);
++        assert_eq!(session.usage().connection_attempts, 1);
++        drop(destination);
++        let reopened = CellStoreV1::open(&path, cache_config).unwrap();
++        assert_eq!(
++            reopened.cache_usage().unwrap().chunk_rows,
++            if capacity_failure { 1 } else { 3 }
++        );
++        if !capacity_failure {
++            reopened.verify_complete(f.binding.manifest()).unwrap();
++        }
++        // Error after the first successful batch retains that exact first member.
++        let (index, first) = f
++            .binding
++            .manifest()
++            .chunks()
++            .iter()
++            .enumerate()
++            .find(|(_, chunk)| rows[0]["member_digests"][0] == digest_hex(chunk.sha256))
++            .unwrap();
++        assert_eq!(
++            reopened.chunk(first.sha256).unwrap().unwrap(),
++            &f.bytes[index * 16_384..(index + 1) * 16_384]
++        );
++    }
++}
+diff --git a/trillionnium/crates/trnm-data-availability/src/lib.rs b/trillionnium/crates/trnm-data-availability/src/lib.rs
+index 1a68d4b62..e18e0f45e 100644
+--- a/trillionnium/crates/trnm-data-availability/src/lib.rs
++++ b/trillionnium/crates/trnm-data-availability/src/lib.rs
+@@ -110,6 +110,22 @@ macro_rules! normal_publication_measure {
+ #[doc(hidden)]
+ pub mod normal_phase_observer;
+ 
++// Default builds retain the exact original call and do not evaluate metadata.
++macro_rules! ready_batch_measure {
++    ($owner:expr, $manifest:expr, $chunks:expr, $operation:expr) => {{
++        #[cfg(feature = "normal-phase-observer")]
++        let span = crate::ready_batch_observer::Span::new($owner, $manifest, $chunks);
++        let result = $operation;
++        #[cfg(feature = "normal-phase-observer")]
++        span.finish(result.is_ok());
++        result
++    }};
++}
++
++#[cfg(feature = "normal-phase-observer")]
++#[doc(hidden)]
++pub mod ready_batch_observer;
++
+ mod codec;
+ mod error;
+ mod retrieval;
+diff --git a/trillionnium/crates/trnm-data-availability/src/ready_batch_observer.rs b/trillionnium/crates/trnm-data-availability/src/ready_batch_observer.rs
+new file mode 100644
+index 000000000..3f92211f5
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/ready_batch_observer.rs
+@@ -0,0 +1,282 @@
++//! Explicit diagnostics for ready-batch CAS calls, separate from chunk phases.
++//! A record identifies an attempted API call, not a committed SQLite transaction.
++use crate::cell::{digest_hex, CellChunkV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1};
++use serde_json::{json, Value};
++use std::{cell::RefCell, marker::PhantomData, rc::Rc};
++
++pub const CAPACITY: usize = 64;
++
++#[derive(Clone, Copy, Default)]
++struct Record {
++    id: u64,
++    owner: [u8; 32],
++    manifest: [u8; 32],
++    members: [[u8; 32]; MAX_CELL_BEP52_PARALLEL_PEERS_V1],
++    member_count: usize,
++    payload_bytes: u64,
++    start_ns: Option<u64>,
++    end_ns: Option<u64>,
++    returned_ok: Option<bool>,
++}
++
++impl Record {
++    fn elapsed(&self) -> Option<u64> {
++        self.start_ns
++            .zip(self.end_ns)
++            .and_then(|(a, b)| b.checked_sub(a))
++    }
++
++    fn json(&self) -> Value {
++        json!({
++            "batch_id":self.id,
++            "session_operation_id":digest_hex(self.owner),
++            "manifest_id":digest_hex(self.manifest),
++            "member_count":self.member_count,"payload_bytes":self.payload_bytes,
++            "member_digests":self.members[..self.member_count].iter().copied().map(digest_hex).collect::<Vec<_>>(),
++            "start_monotonic_ns":self.start_ns.map(|n| n.to_string()),
++            "end_monotonic_ns":self.end_ns.map(|n| n.to_string()),
++            "wall_ns":self.elapsed().map(|n| n.to_string()),
++            "outcome":match self.returned_ok {
++                Some(true) => "returned_ok", Some(false) => "returned_err",
++                None => "no_return_observed"
++            }
++        })
++    }
++}
++
++struct Trace {
++    operation_id: String,
++    generation: u64,
++    process_id: u32,
++    thread_id: Option<u32>,
++    attempts: u64,
++    retained: usize,
++    incomplete: bool,
++    records: [Record; CAPACITY],
++}
++
++impl Trace {
++    fn complete(&self) -> bool {
++        !self.incomplete
++            && self.thread_id.is_some()
++            && self.attempts == self.retained as u64
++            && self.records[..self.retained]
++                .iter()
++                .enumerate()
++                .all(|(i, row)| {
++                    row.id == i as u64 + 1 && row.elapsed().is_some() && row.returned_ok.is_some()
++                })
++    }
++
++    fn start(
++        &mut self,
++        owner: [u8; 32],
++        manifest: [u8; 32],
++        chunks: &[(&CellChunkV1, &[u8])],
++    ) -> Option<usize> {
++        let Some(id) = self.attempts.checked_add(1) else {
++            self.incomplete = true;
++            return None;
++        };
++        self.attempts = id;
++        if self.retained == CAPACITY
++            || chunks.is_empty()
++            || chunks.len() > MAX_CELL_BEP52_PARALLEL_PEERS_V1
++        {
++            self.incomplete = true;
++            return None;
++        }
++        let mut row = Record {
++            id,
++            owner,
++            manifest,
++            member_count: chunks.len(),
++            ..Record::default()
++        };
++        for (i, (chunk, bytes)) in chunks.iter().enumerate() {
++            row.members[i] = chunk.sha256;
++            let Some(total) = row.payload_bytes.checked_add(bytes.len() as u64) else {
++                self.incomplete = true;
++                return None;
++            };
++            row.payload_bytes = total;
++        }
++        let slot = self.retained;
++        self.retained += 1;
++        // No payload copy, hashing or log I/O occurs at the timed boundary.
++        row.start_ns = monotonic_ns();
++        self.records[slot] = row;
++        Some(slot)
++    }
++}
++
++#[derive(Default)]
++struct State {
++    generation: u64,
++    trace: Option<Box<Trace>>,
++}
++thread_local! { static STATE: RefCell<State> = RefCell::new(State::default()); }
++
++/// Collection is explicitly selected, bounded and confined to the caller thread.
++pub struct Collector {
++    generation: u64,
++    _thread: PhantomData<Rc<()>>,
++}
++
++pub struct Snapshot {
++    trace: Box<Trace>,
++}
++
++impl Collector {
++    pub fn begin(operation_id: &str) -> Result<Self, &'static str> {
++        if !cfg!(target_os = "linux") {
++            return Err("ready-batch observation requires Linux");
++        }
++        if operation_id.is_empty() || operation_id.len() > 256 || !operation_id.is_ascii() {
++            return Err("ready-batch operation id must contain 1..=256 ASCII bytes");
++        }
++        STATE.with(|state| {
++            let mut state = state.borrow_mut();
++            if state.trace.is_some() {
++                return Err("ready-batch collector already active");
++            }
++            let generation = state
++                .generation
++                .checked_add(1)
++                .ok_or("collector generation")?;
++            let thread_id = std::fs::read_link("/proc/thread-self")
++                .ok()
++                .and_then(|p| p.file_name()?.to_str()?.parse::<u32>().ok())
++                .filter(|n| *n > 0);
++            state.generation = generation;
++            state.trace = Some(Box::new(Trace {
++                operation_id: operation_id.to_owned(),
++                generation,
++                process_id: std::process::id(),
++                thread_id,
++                attempts: 0,
++                retained: 0,
++                incomplete: false,
++                records: [Record::default(); CAPACITY],
++            }));
++            Ok(Self {
++                generation,
++                _thread: PhantomData,
++            })
++        })
++    }
++
++    pub fn finish(self) -> Snapshot {
++        let trace = STATE
++            .with(|state| state.borrow_mut().trace.take())
++            .expect("collector owns the current thread trace");
++        Snapshot { trace }
++    }
++}
++
++impl Drop for Collector {
++    fn drop(&mut self) {
++        STATE.with(|state| {
++            let mut state = state.borrow_mut();
++            if state.generation == self.generation {
++                state.trace = None;
++            }
++        });
++    }
++}
++
++impl Snapshot {
++    pub fn complete(&self) -> bool {
++        self.trace.complete()
++    }
++
++    pub fn json(&self) -> Value {
++        let t = &self.trace;
++        json!({
++            "schema":"trnm-ready-batch-cas-publication-trace-v1",
++            "operation_id":t.operation_id,"process_id":t.process_id,"thread_id":t.thread_id,
++            "collector_generation":t.generation.to_string(),
++            "clock":"CLOCK_MONOTONIC","nanosecond_encoding":"unsigned decimal strings",
++            "complete":self.complete(),"attempted_batches":t.attempts,
++            "retained_batches":t.retained,"capacity":CAPACITY,"incomplete":!self.complete(),
++            "records":t.records[..t.retained].iter().map(Record::json).collect::<Vec<_>>(),
++            "identity_scope":"operation plus process/thread/generation and batch ordinal; observed CAS API call, not a database transaction id",
++            "timing_scope":"put_chunk_batch_with_deadline including member validation, writer admission, FULL transaction and postchecks; no network or wait-to-fill",
++            "result_authority":"original API result; returned_err does not prove no durable write",
++            "join_requires_original_run_receipt":true,"per_chunk_nine_part_diagnostics":false,
++            "per_call_log_io":false,"measurement_cost_subtracted":false,
++            "physical_io_or_fsync_count_measured":false
++        })
++    }
++}
++
++pub(crate) struct Span {
++    state: Option<(u64, usize)>,
++    returned_ok: Option<bool>,
++    _thread: PhantomData<Rc<()>>,
++}
++
++impl Span {
++    pub(crate) fn new(
++        owner: [u8; 32],
++        manifest: [u8; 32],
++        chunks: &[(&CellChunkV1, &[u8])],
++    ) -> Self {
++        let state = STATE.with(|state| {
++            let mut state = state.borrow_mut();
++            let generation = state.generation;
++            state
++                .trace
++                .as_mut()?
++                .start(owner, manifest, chunks)
++                .map(|slot| (generation, slot))
++        });
++        Self {
++            state,
++            returned_ok: None,
++            _thread: PhantomData,
++        }
++    }
++
++    pub(crate) fn finish(mut self, returned_ok: bool) {
++        self.returned_ok = Some(returned_ok);
++    }
++}
++
++impl Drop for Span {
++    fn drop(&mut self) {
++        let Some((generation, slot)) = self.state else {
++            return;
++        };
++        let end_ns = monotonic_ns();
++        STATE.with(|state| {
++            let mut state = state.borrow_mut();
++            if state.generation == generation {
++                if let Some(trace) = state.trace.as_mut() {
++                    trace.records[slot].end_ns = end_ns;
++                    trace.records[slot].returned_ok = self.returned_ok;
++                }
++            }
++        });
++    }
++}
++
++#[cfg(unix)]
++fn monotonic_ns() -> Option<u64> {
++    use rustix::time::{clock_gettime_dynamic, ClockId, DynamicClockId};
++    let stamp = clock_gettime_dynamic(DynamicClockId::Known(ClockId::Monotonic)).ok()?;
++    let seconds = u64::try_from(stamp.tv_sec).ok()?;
++    let nanos = u64::try_from(stamp.tv_nsec).ok()?;
++    if nanos >= 1_000_000_000 {
++        return None;
++    }
++    seconds.checked_mul(1_000_000_000)?.checked_add(nanos)
++}
++
++#[cfg(not(unix))]
++fn monotonic_ns() -> Option<u64> {
++    None
++}
++
++#[cfg(all(test, target_os = "linux"))]
++mod tests;
+diff --git a/trillionnium/crates/trnm-data-availability/src/ready_batch_observer/tests.rs b/trillionnium/crates/trnm-data-availability/src/ready_batch_observer/tests.rs
+new file mode 100644
+index 000000000..b8d9afa9d
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/ready_batch_observer/tests.rs
+@@ -0,0 +1,65 @@
++use super::*;
++
++fn member() -> CellChunkV1 {
++    CellChunkV1 {
++        size: 1,
++        sha256: [7; 32],
++    }
++}
++
++#[test]
++fn bounded_trace_retains_results_and_rejects_incomplete_measurement() {
++    let chunk = member();
++    let chunks = [(&chunk, [7_u8].as_slice())];
++    let collector = Collector::begin("capacity-test-v1").unwrap();
++    for i in 0..=CAPACITY {
++        let result = ready_batch_measure!([1; 32], [2; 32], &chunks, Ok::<_, &str>(i));
++        assert_eq!(result, Ok(i));
++    }
++    let snapshot = collector.finish();
++    assert!(!snapshot.complete());
++    let value = snapshot.json();
++    assert_eq!(value["attempted_batches"], CAPACITY + 1);
++    assert_eq!(value["retained_batches"], CAPACITY);
++    assert_eq!(value["incomplete"], true);
++
++    let collector = Collector::begin("clock-and-return-test-v1").unwrap();
++    let original: Result<(), &str> =
++        ready_batch_measure!([1; 32], [2; 32], &chunks, Err("original-error"));
++    assert_eq!(original, Err("original-error"));
++    let mut snapshot = collector.finish();
++    assert!(snapshot.complete());
++    assert_eq!(snapshot.json()["records"][0]["outcome"], "returned_err");
++    snapshot.trace.records[0].end_ns = None;
++    assert!(!snapshot.complete());
++    assert!(snapshot.json()["records"][0]["wall_ns"].is_null());
++    snapshot.trace.records[0].start_ns = Some(20);
++    snapshot.trace.records[0].end_ns = Some(19);
++    assert!(!snapshot.complete());
++    assert!(snapshot.json()["records"][0]["wall_ns"].is_null());
++}
++
++#[test]
++fn collection_is_thread_local_and_new_generations_do_not_reuse_identity() {
++    let collector = Collector::begin("scope-test-v1").unwrap();
++    assert!(Collector::begin("nested").is_err());
++    std::thread::spawn(|| {
++        let chunk = member();
++        let chunks = [(&chunk, [7_u8].as_slice())];
++        ready_batch_measure!([1; 32], [2; 32], &chunks, Ok::<_, ()>(17))
++    })
++    .join()
++    .unwrap()
++    .unwrap();
++    let first = collector.finish();
++    assert!(first.complete());
++    assert_eq!(first.json()["attempted_batches"], 0);
++    let next = Collector::begin("scope-test-v1").unwrap();
++    let chunk = member();
++    let chunks = [(&chunk, [7_u8].as_slice())];
++    drop(Span::new([1; 32], [2; 32], &chunks));
++    let next = next.finish();
++    assert!(!next.complete());
++    assert_eq!(next.trace.generation, first.trace.generation + 1);
++    assert_eq!(next.json()["records"][0]["outcome"], "no_return_observed");
++}
