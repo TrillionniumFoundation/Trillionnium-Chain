@@ -18453,3 +18453,31 @@ Base: `b1b168ca61d4b03aae12a4639d8c226d79066f09`. Adds `--matched-io-v2 --single
 Native validation on ai395 with Rust 1.95.0: locked/offline metadata resolved 183 packages and 26 workspace members; four selector tests passed in each of default and normal-phase-observer builds (eight test executions); both strict example Clippy checks, formatting and preflight passed. Invalid payload selection exited 1 with empty stdout. One normal 32 MiB metered two-peer invocation passed 3/3 observations and both cumulative-owner checks (six JSONL rows).
 
 This closes only the single-condition scheduling/functional entry. Subset output is explicitly labelled and retains HOLD_NO_GO. No AB/BA comparison, full-matrix rerun, whole-chain qualification, WAN/model-loading claim or superseding of historical budget failures is implied. Raw logs and source/lock/binary identities are retained for review.
+
+
+### 2026-12-21 R2: complete matched execution and asynchronous Cell composition
+
+- Exact source 2c5b53886fd5b93c0333986ecd67ad6ed45f875b completed the original
+  matched-io-v2 matrix: 36 observations, two preregistration rows and four
+  final source-peer records, each retaining an off/on owner pair. All original
+  limits, owner continuity, 10 s metered-owner CPU, 5 s request timeout and
+  500 s payload deadline were preserved. The default release binary remains
+  4704201f69f869f321575a936af8064e98b556f91e5c9404df22c23b455f1486.
+- The ai395 loopback synthetic-tensor run took 23.35108783 s. The 32 MiB metered
+  window / parallel-one-peer / parallel-two-peer medians were 28.6930 /
+  28.6865 / 48.8435 MiB/s. It is not full model, WAN, adopted training or TPS
+  evidence. Historical failures and whole-system HOLD remain separate.
+- Raw JSONL SHA-256:
+  e7bc4974f8e91bccac47ff77dd9466b4163573f024814f8be57ab6d347404ec3.
+  Root independent recomputation passed 369 arithmetic, continuity and original
+  bound checks. The missing complete matrix execution is closed only for this
+  exact source/host and original bounded experiment.
+- The asynchronous Cell theorem adds complete parent-drift error to the earlier
+  disjoint-block interaction bound. Full-region Hessian bounds, fixed objective
+  and coordinates, additive deltas and original authority remain required.
+  The preregistered 256 rational + 2 equality + 256 nonlinear cases and a separate
+  scalar/rational implementation agree on all 514 preserved inputs. The bound
+  is conservative, not real-model efficacy or production adoption evidence.
+- Evidence: evidence/chain-r2-20261221-4dcd2e25/README.md.
+  Derivation: docs/research/CELL_ASYNC_COMPOSITION_20261221.md.
+  No runtime, consensus, admission or activation settings change.

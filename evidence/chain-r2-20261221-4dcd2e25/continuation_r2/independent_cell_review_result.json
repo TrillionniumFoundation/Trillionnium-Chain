@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "reviewer": "worker_persistence independent child",
+  "input_result_sha256": "a2b9f4c57a3aadfd290a7d5c3fcda43fb70e97180ac682ade336602bfef314d4",
+  "experiment_source_sha256": "5146a0d5c354d3fe09da8134626d7cd2d08ec8abc34193319c2da927d889383e",
+  "review_source_sha256": "3071342623da29213b58498ef261154a588cf34c14cb5a3bf68de1e7f9b1fb48",
+  "original_script_imported": false,
+  "numpy_used": false,
+  "exact_cases_recomputed": 256,
+  "exact_equalities_recomputed": 2,
+  "nonlinear_cases_recomputed": 256,
+  "exact_positive_definiteness_checked": true,
+  "max_float_metric_or_bound_difference": 2.842170943040401e-14,
+  "max_recomputed_nonlinear_bound_excess": 0.0,
+  "summaries": {
+    "exact": {
+      "cases": 256,
+      "old_sum": {
+        "accepted_positive": 256,
+        "accepted_but_nonpositive_gain": 93,
+        "conservative_rejection_of_positive_gain": 0
+      },
+      "only_interaction": {
+        "accepted_positive": 237,
+        "accepted_but_nonpositive_gain": 78,
+        "conservative_rejection_of_positive_gain": 4
+      },
+      "only_stale": {
+        "accepted_positive": 142,
+        "accepted_but_nonpositive_gain": 12,
+        "conservative_rejection_of_positive_gain": 33
+      },
+      "lower": {
+        "accepted_positive": 115,
+        "accepted_but_nonpositive_gain": 0,
+        "conservative_rejection_of_positive_gain": 48
+      }
+    },
+    "nonlinear": {
+      "cases": 256,
+      "old_sum": {
+        "accepted_positive": 256,
+        "accepted_but_nonpositive_gain": 8,
+        "conservative_rejection_of_positive_gain": 0
+      },
+      "only_interaction": {
+        "accepted_positive": 256,
+        "accepted_but_nonpositive_gain": 8,
+        "conservative_rejection_of_positive_gain": 0
+      },
+      "only_stale": {
+        "accepted_positive": 150,
+        "accepted_but_nonpositive_gain": 0,
+        "conservative_rejection_of_positive_gain": 98
+      },
+      "lower": {
+        "accepted_positive": 127,
+        "accepted_but_nonpositive_gain": 0,
+        "conservative_rejection_of_positive_gain": 121
+      }
+    }
+  },
+  "finite_sample_coverage_tested": false,
+  "product_qualification": false
+}

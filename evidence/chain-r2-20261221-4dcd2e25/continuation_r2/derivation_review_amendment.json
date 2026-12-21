@@ -1,0 +1,11 @@
+{
+  "review_revision": 1,
+  "before_sha256": "1bc5c215ad2308f2eabccc1249a78ac5985764737c393f65a2bdb425a4ed15f5",
+  "after_sha256": "8750e3016dd0359c0b26b138c31f10c15be403935d88b57824a9ec3265fdb8ea",
+  "changes": [
+    "explicit additive delta, not absolute stale Cell replacement",
+    "m>=1",
+    "fixed-family simultaneous bound permits post-selection; new adaptive trials require separate control"
+  ],
+  "experiment_source_unchanged": true
+}

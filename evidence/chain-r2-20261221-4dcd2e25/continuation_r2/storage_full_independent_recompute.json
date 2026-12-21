@@ -1,0 +1,1487 @@
+{
+  "schema": "root-independent-full-storage-recompute-v1",
+  "source_sha256": "c345b3124d1d466ca50149d5491fa4309aedd6dcf30050cd4cc3d652979da392",
+  "checks": 369,
+  "failed": [],
+  "observations": 36,
+  "whole_chain_qualification": false,
+  "historical_failure_superseded": false,
+  "all_checks": [
+    {
+      "name": "raw_matches_reviewed_sha256",
+      "passed": true
+    },
+    {
+      "name": "42_total_36_observations_2_prereg_4_final",
+      "passed": true
+    },
+    {
+      "name": "entire_fixed_case_set_without_duplicates",
+      "passed": true
+    },
+    {
+      "name": "fixed_deadline_8388608",
+      "passed": true
+    },
+    {
+      "name": "fixed_source_cpu_limit_8388608",
+      "passed": true
+    },
+    {
+      "name": "no_production_activation_8388608",
+      "passed": true
+    },
+    {
+      "name": "published_observer_source_8388608",
+      "passed": true
+    },
+    {
+      "name": "published_selector_source_8388608",
+      "passed": true
+    },
+    {
+      "name": "fixed_deadline_33554432",
+      "passed": true
+    },
+    {
+      "name": "fixed_source_cpu_limit_33554432",
+      "passed": true
+    },
+    {
+      "name": "no_production_activation_33554432",
+      "passed": true
+    },
+    {
+      "name": "published_observer_source_33554432",
+      "passed": true
+    },
+    {
+      "name": "published_selector_source_33554432",
+      "passed": true
+    },
+    {
+      "name": "row_0_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_0_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_0_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_0_owner_(8388608, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_0_owner_(8388608, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_0_owner_(8388608, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_0_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_1_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_1_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_1_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_1_owner_(8388608, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_1_owner_(8388608, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_1_owner_(8388608, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_1_owner_(8388608, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_1_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_2_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_2_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_2_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_2_owner_(8388608, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_2_owner_(8388608, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_2_owner_(8388608, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_2_owner_(8388608, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_2_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_3_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_3_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_3_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_3_owner_(8388608, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_3_owner_(8388608, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_3_owner_(8388608, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_3_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_4_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_4_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_4_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_4_owner_(8388608, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_4_owner_(8388608, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_4_owner_(8388608, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_4_owner_(8388608, False, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_4_owner_(8388608, False, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_4_owner_(8388608, False, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_4_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_5_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_5_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_5_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_5_owner_(8388608, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_5_owner_(8388608, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_5_owner_(8388608, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_5_owner_(8388608, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_5_owner_(8388608, True, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_5_owner_(8388608, True, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_5_owner_(8388608, True, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_5_owner_(8388608, True, 1)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_5_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_6_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_6_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_6_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_6_owner_(8388608, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_6_owner_(8388608, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_6_owner_(8388608, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_6_owner_(8388608, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_6_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_7_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_7_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_7_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_7_owner_(8388608, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_7_owner_(8388608, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_7_owner_(8388608, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_7_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_8_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_8_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_8_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_8_owner_(8388608, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_8_owner_(8388608, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_8_owner_(8388608, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_8_owner_(8388608, False, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_8_owner_(8388608, False, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_8_owner_(8388608, False, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_8_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_9_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_9_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_9_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_9_owner_(8388608, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_9_owner_(8388608, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_9_owner_(8388608, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_9_owner_(8388608, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_9_owner_(8388608, True, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_9_owner_(8388608, True, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_9_owner_(8388608, True, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_9_owner_(8388608, True, 1)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_9_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_10_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_10_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_10_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_10_owner_(8388608, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_10_owner_(8388608, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_10_owner_(8388608, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_10_owner_(8388608, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_10_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_11_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_11_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_11_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_11_owner_(8388608, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_11_owner_(8388608, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_11_owner_(8388608, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_11_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_12_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_12_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_12_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_12_owner_(8388608, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_12_owner_(8388608, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_12_owner_(8388608, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_12_owner_(8388608, False, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_12_owner_(8388608, False, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_12_owner_(8388608, False, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_12_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_13_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_13_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_13_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_13_owner_(8388608, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_13_owner_(8388608, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_13_owner_(8388608, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_13_owner_(8388608, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_13_owner_(8388608, True, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_13_owner_(8388608, True, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_13_owner_(8388608, True, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_13_owner_(8388608, True, 1)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_13_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_14_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_14_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_14_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_14_owner_(8388608, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_14_owner_(8388608, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_14_owner_(8388608, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_14_owner_(8388608, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_14_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_15_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_15_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_15_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_15_owner_(8388608, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_15_owner_(8388608, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_15_owner_(8388608, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_15_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_16_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_16_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_16_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_16_owner_(8388608, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_16_owner_(8388608, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_16_owner_(8388608, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_16_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_17_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_17_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_17_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_17_owner_(8388608, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_17_owner_(8388608, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_17_owner_(8388608, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_17_owner_(8388608, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_17_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_18_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_18_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_18_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_18_owner_(33554432, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_18_owner_(33554432, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_18_owner_(33554432, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_18_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_19_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_19_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_19_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_19_owner_(33554432, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_19_owner_(33554432, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_19_owner_(33554432, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_19_owner_(33554432, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_19_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_20_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_20_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_20_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_20_owner_(33554432, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_20_owner_(33554432, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_20_owner_(33554432, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_20_owner_(33554432, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_20_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_21_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_21_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_21_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_21_owner_(33554432, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_21_owner_(33554432, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_21_owner_(33554432, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_21_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_22_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_22_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_22_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_22_owner_(33554432, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_22_owner_(33554432, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_22_owner_(33554432, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_22_owner_(33554432, False, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_22_owner_(33554432, False, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_22_owner_(33554432, False, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_22_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_23_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_23_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_23_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_23_owner_(33554432, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_23_owner_(33554432, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_23_owner_(33554432, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_23_owner_(33554432, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_23_owner_(33554432, True, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_23_owner_(33554432, True, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_23_owner_(33554432, True, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_23_owner_(33554432, True, 1)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_23_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_24_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_24_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_24_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_24_owner_(33554432, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_24_owner_(33554432, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_24_owner_(33554432, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_24_owner_(33554432, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_24_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_25_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_25_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_25_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_25_owner_(33554432, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_25_owner_(33554432, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_25_owner_(33554432, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_25_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_26_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_26_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_26_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_26_owner_(33554432, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_26_owner_(33554432, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_26_owner_(33554432, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_26_owner_(33554432, False, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_26_owner_(33554432, False, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_26_owner_(33554432, False, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_26_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_27_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_27_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_27_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_27_owner_(33554432, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_27_owner_(33554432, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_27_owner_(33554432, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_27_owner_(33554432, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_27_owner_(33554432, True, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_27_owner_(33554432, True, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_27_owner_(33554432, True, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_27_owner_(33554432, True, 1)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_27_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_28_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_28_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_28_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_28_owner_(33554432, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_28_owner_(33554432, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_28_owner_(33554432, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_28_owner_(33554432, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_28_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_29_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_29_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_29_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_29_owner_(33554432, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_29_owner_(33554432, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_29_owner_(33554432, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_29_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_30_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_30_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_30_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_30_owner_(33554432, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_30_owner_(33554432, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_30_owner_(33554432, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_30_owner_(33554432, False, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_30_owner_(33554432, False, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_30_owner_(33554432, False, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_30_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_31_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_31_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_31_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_31_owner_(33554432, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_31_owner_(33554432, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_31_owner_(33554432, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_31_owner_(33554432, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_31_owner_(33554432, True, 1)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_31_owner_(33554432, True, 1)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_31_owner_(33554432, True, 1)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_31_owner_(33554432, True, 1)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_31_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_32_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_32_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_32_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_32_owner_(33554432, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_32_owner_(33554432, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_32_owner_(33554432, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_32_owner_(33554432, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_32_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_33_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_33_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_33_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_33_owner_(33554432, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_33_owner_(33554432, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_33_owner_(33554432, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_33_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_34_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_34_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_34_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_34_owner_(33554432, False, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_34_owner_(33554432, False, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_34_owner_(33554432, False, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_34_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "row_35_ordinary_completion",
+      "passed": true
+    },
+    {
+      "name": "row_35_goodput_formula",
+      "passed": true
+    },
+    {
+      "name": "row_35_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_35_owner_(33554432, True, 0)_network_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_35_owner_(33554432, True, 0)_deadline",
+      "passed": true
+    },
+    {
+      "name": "row_35_owner_(33554432, True, 0)_monotonic",
+      "passed": true
+    },
+    {
+      "name": "row_35_owner_(33554432, True, 0)_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "row_35_byte_accounting",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_0_no_error",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_0_off_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_0_on_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_0_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_0_all_original_work_limits",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_1_no_error",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_1_off_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_1_on_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_1_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_8388608_1_all_original_work_limits",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_0_no_error",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_0_off_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_0_on_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_0_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_0_all_original_work_limits",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_1_no_error",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_1_off_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_1_on_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_1_work_continuity",
+      "passed": true
+    },
+    {
+      "name": "final_33554432_1_all_original_work_limits",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'window_w64', False)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'window_w64', False)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'window_w64', True)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'window_w64', True)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'parallel_1_w64', False)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'parallel_1_w64', False)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'parallel_1_w64', True)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'parallel_1_w64', True)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'parallel_2_w64', False)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'parallel_2_w64', False)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'parallel_2_w64', True)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(8388608, 'parallel_2_w64', True)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'window_w64', False)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'window_w64', False)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'window_w64', True)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'window_w64', True)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'parallel_1_w64', False)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'parallel_1_w64', False)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'parallel_1_w64', True)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'parallel_1_w64', True)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'parallel_2_w64', False)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'parallel_2_w64', False)_cpu",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'parallel_2_w64', True)_goodput",
+      "passed": true
+    },
+    {
+      "name": "group_(33554432, 'parallel_2_w64', True)_cpu",
+      "passed": true
+    }
+  ]
+}

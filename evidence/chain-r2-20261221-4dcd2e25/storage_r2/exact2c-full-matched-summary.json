@@ -1,0 +1,216 @@
+{
+  "status": "PASS_BOUNDED_FULL_MATCHED_LOCAL",
+  "head": "2c5b53886fd5b93c0333986ecd67ad6ed45f875b",
+  "binary_sha256": "4704201f69f869f321575a936af8064e98b556f91e5c9404df22c23b455f1486",
+  "native_exit_code": 0,
+  "native_start_unix_ns": 1797835260728633674,
+  "native_end_unix_ns": 1797835284079721504,
+  "native_wall_seconds": 23.35108783,
+  "native_rows": 42,
+  "observations": 36,
+  "pass_observations": 36,
+  "complete_case_set": true,
+  "limits_match_original": true,
+  "final_owner_checks": [
+    {
+      "payload_bytes": 8388608,
+      "logical_source_peer": 0,
+      "expected_connections_per_arm": 9,
+      "on_connections": 9,
+      "off_connections": 9,
+      "error": null,
+      "source_work": {
+        "chunk_loads": 33,
+        "cpu_clock_fault": false,
+        "cpu_scopes": 9,
+        "cpu_time_ns": 232198227,
+        "refusal_latched": false,
+        "reserved_chunk_hash_bytes": 629689344,
+        "reserved_logical_read_bytes": 276824064
+      },
+      "passed": true
+    },
+    {
+      "payload_bytes": 8388608,
+      "logical_source_peer": 1,
+      "expected_connections_per_arm": 3,
+      "on_connections": 3,
+      "off_connections": 3,
+      "error": null,
+      "source_work": {
+        "chunk_loads": 9,
+        "cpu_clock_fault": false,
+        "cpu_scopes": 3,
+        "cpu_time_ns": 60727512,
+        "refusal_latched": false,
+        "reserved_chunk_hash_bytes": 176309376,
+        "reserved_logical_read_bytes": 75497472
+      },
+      "passed": true
+    },
+    {
+      "payload_bytes": 33554432,
+      "logical_source_peer": 0,
+      "expected_connections_per_arm": 9,
+      "on_connections": 9,
+      "off_connections": 9,
+      "error": null,
+      "source_work": {
+        "chunk_loads": 132,
+        "cpu_clock_fault": false,
+        "cpu_scopes": 9,
+        "cpu_time_ns": 914868724,
+        "refusal_latched": false,
+        "reserved_chunk_hash_bytes": 2518745280,
+        "reserved_logical_read_bytes": 1107296256
+      },
+      "passed": true
+    },
+    {
+      "payload_bytes": 33554432,
+      "logical_source_peer": 1,
+      "expected_connections_per_arm": 3,
+      "on_connections": 3,
+      "off_connections": 3,
+      "error": null,
+      "source_work": {
+        "chunk_loads": 36,
+        "cpu_clock_fault": false,
+        "cpu_scopes": 3,
+        "cpu_time_ns": 240237574,
+        "refusal_latched": false,
+        "reserved_chunk_hash_bytes": 705233472,
+        "reserved_logical_read_bytes": 301989888
+      },
+      "passed": true
+    }
+  ],
+  "groups": [
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 26.08848283977049,
+      "median_source_cpu_ms": 28.256326,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 25.102343352073927,
+      "median_source_cpu_ms": 29.381734,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 24.92100112732952,
+      "median_source_cpu_ms": 27.447318,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 25.471176488743943,
+      "median_source_cpu_ms": 28.648797,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 38.95240240402542,
+      "median_source_cpu_ms": 41.220787,
+      "failures": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 38.891373210392196,
+      "median_source_cpu_ms": 40.849366,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 29.234330510530633,
+      "median_source_cpu_ms": 110.4208,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 28.69302345633148,
+      "median_source_cpu_ms": 111.291906,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 28.714346205029855,
+      "median_source_cpu_ms": 109.571912,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 28.686459815352233,
+      "median_source_cpu_ms": 113.096116,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "budget_on": false,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 49.87430475102285,
+      "median_source_cpu_ms": 156.79936,
+      "failures": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "budget_on": true,
+      "observed": 3,
+      "passed": 3,
+      "median_verified_goodput_mib_s": 48.84346639174796,
+      "median_source_cpu_ms": 162.349002,
+      "failures": []
+    }
+  ],
+  "raw_stdout_sha256": "e7bc4974f8e91bccac47ff77dd9466b4163573f024814f8be57ab6d347404ec3",
+  "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_and_binary_unchanged": true,
+  "historical_failure_superseded": false,
+  "whole_chain_qualification": false,
+  "ab_ba_comparison": false
+}

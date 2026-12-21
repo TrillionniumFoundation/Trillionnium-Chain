@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "cell_async_composition_experiment.py"
+  ],
+  "cwd": "/workspace/scratch/4dcd2e25acb6/continuation_r2",
+  "started_unix": 1797835554.0811093,
+  "ended_unix": 1797835555.2231555,
+  "exit_code": 0,
+  "stdout_sha256": "399e50d26429dc0f8eac93c6758ea0da1fdbc5d0a7b74edc650c385e82c456df",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "host": "ChatGPT local executor",
+  "cloud_executed": false
+}

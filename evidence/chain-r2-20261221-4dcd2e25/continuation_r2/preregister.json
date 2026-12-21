@@ -1,0 +1,18 @@
+{
+  "schema": "cell-async-composition-preregister-v1",
+  "date": "2026-12-21",
+  "seed": 20261221,
+  "rational_cases": 256,
+  "analytic_equality_cases": 2,
+  "nonlinear_cases": 256,
+  "nonlinear_blocks": 4,
+  "nonlinear_block_width": 2,
+  "nonlinear_loss": "squared residual + 0.025 norm squared + 0.3 sum logcosh",
+  "bound": "abs(joint_gain - sum(old_gain)) <= parent_drift + cross_block_interaction",
+  "floating_tolerance": "2e-11 * (1+abs(gain)+abs(old_sum)+drift+interaction)",
+  "retain_all_cases": true,
+  "stop_on_exact_violation": true,
+  "nonlinear_violation_exit": 1,
+  "product_or_model_qualification": false,
+  "cloud_preference": "HeptaRuntime; evaluation blocked HTTP_ERROR / ACCOUNT_OR_REQUEST_BUSY; no new cloud submission"
+}
