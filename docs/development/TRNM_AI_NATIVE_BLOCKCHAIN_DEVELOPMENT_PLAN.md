@@ -21451,3 +21451,29 @@ metadata or source routing.
 现行 `scripts/ci/check_pq_research_integration.py`、`scripts/ci/pq_source_reader.py` 和 `scripts/ci/project_boundary.py` 保持原文。通过原来源校验入口及真实暂存或 HEAD 预检验证本次候选，不改变格式、读取上限、路径检查、原资格条件、历史 metadata 或八项 false 断言。清单状态继续为 `research-only-hold-no-go`；来源校验不执行密码学研究，也不授予密码学安全、当前原生运行或生产资格。
 
 V49 的 25 个来源适配、27 个原生 workflow 义务、31 个完整 consumer 上下文和独立合并条件继续保留。Worker R3 来源适配的冻结版本及其原预检失败继续保留；后继关系必须精确绑定本次来源修复的实际文件、字节与新 producer 基线，不能放宽为接受任意额外修改。Worker 原生行为、完整配置组合、服务预算和 Rust 退出条件仍需各自真实运行证据。
+
+
+### 2026-12-21 Worker current-source R4：绑定已发布来源修复，保留原生待验边界
+
+来源基线为实际已发布 `2e9d8cf8e69eca6276708e19cb42994398a33b3b`，唯一父为
+`9dfb260cdc75f52349c7735296906bc46f695d33`，树为
+`4248173538975c7a5c5de9cb0f23a0ba3ad273ea`。上一轮两文件修复已通过原
+`--staged` 与完整物理来源检查，状态仍为 `HOLD_NO_GO`；原先缺件、写树失败及
+发布后只读网络失败均保留，不能重新标为成功。来源通过不等于运行或发布资格。
+
+R4 使用独立 `hia/platform/worker_ingress_current_source_r4/`、Cargo feature、
+builder 与工件目录。冻结 R3、真实 V9 donor、旧 pins 和旧资格程序保持不变。
+新的精确改动集合为该目录三文件、本唯一计划追加以及 current corpus；corpus
+只更新最终计划 pin，并增加三份新来源及 required paths。所有其他历史条目、
+metadata 和八项 false assertions 保留。先固定最终计划，再从实际新源字节生成
+corpus，避免来源清单与计划再次不一致；不采用任意附加变更的放宽条件。
+
+待执行的独立来源门须同时验证：实际 2e9d8 父树及原两文件修复；完整 306 件当前
+Worker/types 与 301 件历史 roster；真实 donor preview/inverse；五映射三十项
+精确编辑及 selected journal 派生；producer/candidate 所有实际路径与前后字节；
+最终 corpus 的唯一可复现生成关系。inverse 字节相等仅证明源构造关系。
+
+measure/select 已定位到仓内固定生成器和普通自编译器恢复入口；原生阶段仍须
+真实 Hepta f33d8da、指定 673903 字节编译器、原 ABI、对象和完整 reference/candidate
+功能门。新 R4 尚不据此声明 native package、whole Worker、decisions 组合或 Rust
+退出通过；不继承此前 841 项普通功能测试作为该新选择的运行证据。
