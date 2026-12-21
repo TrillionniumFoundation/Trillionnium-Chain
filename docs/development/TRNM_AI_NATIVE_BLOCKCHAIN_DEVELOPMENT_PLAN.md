@@ -18600,3 +18600,89 @@ The ext4 result is separate from frozen tmpfs R3, with no causal speedup,
 exclusive-fsync, power-loss, WAN or full-model claim. Full raw datasets,
 preregistrations, scripts, independent results and limits are retained in the
 accompanying evidence directory. No production runtime source changes here.
+
+## 2026-12-21: bounded ready-set publication candidate preparation
+
+Continue the storage integration candidate at exact
+`2a51c1393fda8fa42f24fc86c6e37df6121bfb35`. R3 source bytes and R2/R3/R4
+observations remain frozen. R4's separate ext4 cohort attributed much of its
+publication wall time to the existing checkpoint and commit wrappers; elapsed
+time is not exclusive fsync time and is not a causal speedup measurement.
+
+The new explicit `fetch_cell_bep52_storage_parallel_ready_batch_v1` borrows only
+the complete original buffers already verified in one existing poll round.
+It does not wait to fill a batch or make an additional payload copy. The old
+parallel entry point retains individual chunk publication. Both share the
+original admission, wire, validation, staging, session and final readback code;
+the new path changes only its explicitly selected publication boundary.
+
+Reuse the existing store batch helper, already called by ordinary network and
+retention code, with its maximum eight chunks. Every member is revalidated
+before the original writer permit, file checks, pager policy, zero-WAL TRUNCATE
+checkpoint, immediate transaction, FULL commit and post-commit sidecar checks.
+The original five-second writer allowance still intersects the caller deadline.
+No store, pager, source owner, request window, byte/CPU cap or deadline changes.
+
+After a successful batch call, update each member's missing/assigned state and
+download counters exactly once. SQL errors before commit roll back the current
+batch, with earlier batches retained. Commit or post-commit errors do not imply
+that no bytes were published. A batch storage error terminates this new API,
+retaining all owner charges; re-entry must revalidate cached bytes. Successful
+return still requires the original fresh ordered complete-payload readback.
+No power-loss or hardware-cache qualification is asserted.
+
+The example's explicit `--ready-batch-v1` has its own observation schema and
+actual successful-batch, member-count and maximum-batch fields. Its parser
+refuses combination with the old `--normal-phase-v1` / publication trace mode:
+one batch must not masquerade as one nine-part publication per chunk. The old
+diagnostic entry continues to exercise the old per-chunk API. Full matrix,
+selected subset, and phase coverage remain separate claims.
+
+Scoped positive TCP/reopen/unchanged-owner checks, original batch rollback
+checks, selector/collector compatibility, locked graph, formatting, strict
+Clippy and a separately preregistered bounded ext4 full-matrix comparison are
+planned for the exact candidate. No result, speedup, whole-chain qualification,
+production activation or broader Hepta completion is inferred at preparation.
+
+## 2026-12-21: R5 ready-set batching measured — no observed transaction reduction
+
+The explicit ready-set batch candidate on fixed 2a51 plus eight source files
+passed scoped normal TCP/reopen/owner and ordinary capacity checks, retained
+SQL rollback/CAS/collector/selector compatibility, both strict Clippy modes,
+format, locked graph and preflight. Preserve the first dependency build failure
+from /tmp temporary-output quota; the source-identical continuation used its
+own ext4 build temporary directory without altering tests or resource policy.
+
+The same default binary `67f623fc2f598062450a7dc8e01f6c84229f61f9e98dd32e7f98a28494b1aab1` ran four
+preregistered complete 36-observation/42-row matrices in A-B-B-A order on
+explicit ext4 TMPDIRs. All 144 observations, 168 rows and 16 final source records
+passed, preserving all original limits, verification, FULL checkpoint/commit,
+source owner lifetimes and 10ms one-way proxy delay. The original 6,724 checks
+and 1,546 added binding/batch checks passed; all seven local independent result
+JSONs exactly match frozen native outputs.
+
+This is a negative optimization result: both candidate runs each published
+120 parallel chunks using 120 successful batches. All 48 parallel rows had
+largest batch one; total successful chunk-transaction reduction was zero.
+For the declared 32MiB/two-peer/metered condition, order median B/A ratios
+were 2.074597442 and 0.519346513; six paired
+ratios had geometric mean 0.920436289451. Do not claim throughput improvement,
+causal fsync gain or default activation. Actual multi-member receiver batching
+was not demonstrated by this matrix and the throughput blocker remains open.
+
+The old nine-stage entry separately passed three selected observations,
+six publication parents and 54 subcalls, with 253 original plus 291 phase
+checks. This subset is excluded from the full-matrix denominator and ABBA.
+The new batch flag has a distinct schema and rejects old per-chunk phase
+diagnostics. Generic collectors remain available without claiming that their
+old nine-stage publication bank covers batching.
+
+Retain frozen archive SHA-256 `c8d5dd0719fde6fd174ef8c1f86aa4d024e4bd43b3dd6e1b2c66cbcc90772b30`
+(807420 bytes; 204 manifest files) and all failed/variable observations.
+R5 keeps old API behavior, store/pager policy, deadlines and payload-memory
+bounds. Any next bounded service-quantum hypothesis has its own fixed-source
+scope and preregistration; no Q tuning, waiting for a batch, new payload queue,
+budget increase or rewriting this negative result is justified. Whole-chain,
+production and power-loss durability qualification remain false.
+
+Publication relation: the fixed execution source above is published after 17a270d24baeeb9b3e9b344e391add468f300c7d, whose intervening change only added Cell/ext4 documentation and evidence. The seven replaced runtime blobs match the executed base and the eighth source path is new. This plan append and evidence do not reclassify the native execution as a later whole-tree run. Complete evidence and the all-observation figure are retained at evidence/chain-ready-batch-r5-20261221-4dcd2e25/.

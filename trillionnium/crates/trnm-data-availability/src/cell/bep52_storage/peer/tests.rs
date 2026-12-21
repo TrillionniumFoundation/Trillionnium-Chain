@@ -531,6 +531,7 @@ fn seed_detects_changed_source_before_caching_a_served_piece() {
     assert!(source.is_none());
 }
 
+mod ready_batch_positive;
 #[cfg(target_os = "linux")]
 mod source;
 #[cfg(target_os = "linux")]

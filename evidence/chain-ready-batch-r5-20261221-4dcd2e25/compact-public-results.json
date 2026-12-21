@@ -1,0 +1,1061 @@
+{
+  "schema": "trnm-storage-r5-ready-batch-public-results-v1",
+  "outcome": "FUNCTIONAL_PASS_NO_MULTI_CHUNK_BATCH_OBSERVED_NO_THROUGHPUT_BENEFIT_DEMONSTRATED",
+  "baseline_commit": "2a51c1393fda8fa42f24fc86c6e37df6121bfb35",
+  "publication_parent_prepared_by_root": "17a270d24baeeb9b3e9b344e391add468f300c7d",
+  "publication_parent_changed_only_docs_evidence": true,
+  "source_only_patch_sha256": "00e5304f471c1d4ba998211d20117848f42bf57a60040f2b1cb1f243298e6455",
+  "full_patch_sha256": "5bcd53447c6ab741ade0a92b2cc4563dac0c907a103c74c9f22aa0d53076fd38",
+  "source_manifest_sha256": "70b195faba6f1bfe2b77b3628a0d59b7dcdb9ded7d1c339a7d6d3c38cccd0dd7",
+  "default_binary": {
+    "path": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/artifacts/observer-default",
+    "sha256": "67f623fc2f598062450a7dc8e01f6c84229f61f9e98dd32e7f98a28494b1aab1",
+    "bytes": 4201792
+  },
+  "feature_binary": {
+    "path": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/artifacts/observer-normal-phase",
+    "sha256": "42c3d25dfa9dbb5a696237ca9d56ca94baef81398a431389ff1a255dcc277cf3",
+    "bytes": 4479520
+  },
+  "preregistration_sha256": "723f71520afbcc160e2f79fd1c76c9e2e8ed5d9fdb7406ca861813522742a7c0",
+  "archive": {
+    "archive_bytes": 807420,
+    "archive_sha256": "c8d5dd0719fde6fd174ef8c1f86aa4d024e4bd43b3dd6e1b2c66cbcc90772b30",
+    "manifest_sha256": "06e7ba2b5fa48bdcd986255d0de7959ae8f238cfa875e453f01f3b48db719a3e",
+    "manifest_file_count": 204,
+    "manifest_file_bytes": 8039821
+  },
+  "full_matrix_observations": 144,
+  "full_matrix_passes": 144,
+  "full_matrix_rows": 168,
+  "final_source_records": 16,
+  "source_owner_arm_states": 32,
+  "candidate_parallel_rows": 48,
+  "candidate_published_chunks": 240,
+  "candidate_successful_batches": 240,
+  "candidate_saved_chunk_transactions": 0,
+  "candidate_rows_with_multi_chunk_batches": 0,
+  "primary_condition": {
+    "payload_bytes": 33554432,
+    "mode": "parallel_2_w64",
+    "source_budget_on": true,
+    "observations_per_arm": 6,
+    "independent_invocations_per_arm": 2,
+    "median_goodput_mib_s_by_invocation": {
+      "A1": 22.06265424393711,
+      "B1": 45.77112606408982,
+      "B2": 23.981792285856464,
+      "A2": 46.176862033908726
+    },
+    "B_over_A_median_ratios_by_order": [
+      2.0745974422668514,
+      0.5193465131573056
+    ],
+    "B_over_A_paired_geometric_goodput_ratio": 0.9204362894510497,
+    "both_order_medians_favor_B": false,
+    "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0318770053520492,
+    "B_successful_batches": 48,
+    "B_published_chunks": 48,
+    "B_saved_chunk_transactions": 0,
+    "B_batch_rows": [
+      {
+        "cohort": "B1",
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 0,
+        "published_chunks": 8,
+        "successful_batches": 8,
+        "largest_batch": 1
+      },
+      {
+        "cohort": "B1",
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 1,
+        "published_chunks": 8,
+        "successful_batches": 8,
+        "largest_batch": 1
+      },
+      {
+        "cohort": "B1",
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 2,
+        "published_chunks": 8,
+        "successful_batches": 8,
+        "largest_batch": 1
+      },
+      {
+        "cohort": "B2",
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 0,
+        "published_chunks": 8,
+        "successful_batches": 8,
+        "largest_batch": 1
+      },
+      {
+        "cohort": "B2",
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 1,
+        "published_chunks": 8,
+        "successful_batches": 8,
+        "largest_batch": 1
+      },
+      {
+        "cohort": "B2",
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 2,
+        "published_chunks": 8,
+        "successful_batches": 8,
+        "largest_batch": 1
+      }
+    ]
+  },
+  "cohorts": [
+    {
+      "id": "A1",
+      "arm": "A",
+      "observations": 36,
+      "original_checks": 1681,
+      "native_monotonic_wall_ns": 51076365310,
+      "native_start_unix_ns": 1797841782709936333,
+      "native_end_unix_ns": 1797841833786302354,
+      "raw_sha256": "64577cdb9617d1deceed42c6d365df3a9aa9f9e05c0ef70244ec528a2c8156cc",
+      "batch_totals": null,
+      "rusage_raw": {
+        "ru_utime": 6.41762,
+        "ru_stime": 3.264919,
+        "ru_maxrss": 85120,
+        "ru_ixrss": 0,
+        "ru_idrss": 0,
+        "ru_isrss": 0,
+        "ru_minflt": 23007,
+        "ru_majflt": 0,
+        "ru_nswap": 0,
+        "ru_inblock": 1600,
+        "ru_oublock": 2935968,
+        "ru_msgsnd": 0,
+        "ru_msgrcv": 0,
+        "ru_nsignals": 0,
+        "ru_nvcsw": 123069,
+        "ru_nivcsw": 670
+      }
+    },
+    {
+      "id": "B1",
+      "arm": "B",
+      "observations": 36,
+      "original_checks": 1681,
+      "native_monotonic_wall_ns": 46804788868,
+      "native_start_unix_ns": 1797841835813573033,
+      "native_end_unix_ns": 1797841882618361651,
+      "raw_sha256": "93f94337bc0c031b46cdf90e84d2458f41b7c9b6230d758958952a67b0f2bb26",
+      "batch_totals": {
+        "published_chunks": 120,
+        "successful_batches": 120,
+        "saved_chunk_transactions": 0,
+        "observations_with_multiple_chunk_batch": 0,
+        "parallel_observations": 24
+      },
+      "rusage_raw": {
+        "ru_utime": 6.554954,
+        "ru_stime": 3.553065,
+        "ru_maxrss": 84860,
+        "ru_ixrss": 0,
+        "ru_idrss": 0,
+        "ru_isrss": 0,
+        "ru_minflt": 24029,
+        "ru_majflt": 0,
+        "ru_nswap": 0,
+        "ru_inblock": 2136,
+        "ru_oublock": 2936064,
+        "ru_msgsnd": 0,
+        "ru_msgrcv": 0,
+        "ru_nsignals": 0,
+        "ru_nvcsw": 117493,
+        "ru_nivcsw": 654
+      }
+    },
+    {
+      "id": "B2",
+      "arm": "B",
+      "observations": 36,
+      "original_checks": 1681,
+      "native_monotonic_wall_ns": 47595325337,
+      "native_start_unix_ns": 1797841884793574286,
+      "native_end_unix_ns": 1797841932388899573,
+      "raw_sha256": "8cab484c5e8214d990081fb8aa3f5f5f780264988f800c95cf523c287eb3ddb4",
+      "batch_totals": {
+        "published_chunks": 120,
+        "successful_batches": 120,
+        "saved_chunk_transactions": 0,
+        "observations_with_multiple_chunk_batch": 0,
+        "parallel_observations": 24
+      },
+      "rusage_raw": {
+        "ru_utime": 6.621648,
+        "ru_stime": 3.387091,
+        "ru_maxrss": 85568,
+        "ru_ixrss": 0,
+        "ru_idrss": 0,
+        "ru_isrss": 0,
+        "ru_minflt": 24037,
+        "ru_majflt": 0,
+        "ru_nswap": 0,
+        "ru_inblock": 23832,
+        "ru_oublock": 2935984,
+        "ru_msgsnd": 0,
+        "ru_msgrcv": 0,
+        "ru_nsignals": 0,
+        "ru_nvcsw": 124214,
+        "ru_nivcsw": 671
+      }
+    },
+    {
+      "id": "A2",
+      "arm": "A",
+      "observations": 36,
+      "original_checks": 1681,
+      "native_monotonic_wall_ns": 36038288154,
+      "native_start_unix_ns": 1797841934405384300,
+      "native_end_unix_ns": 1797841970443671844,
+      "raw_sha256": "17d9dbecf05c3c12d30cb4acb34ddb3077a9db2dd8627514aaf8c3cd74b45748",
+      "batch_totals": null,
+      "rusage_raw": {
+        "ru_utime": 6.368602,
+        "ru_stime": 3.316828,
+        "ru_maxrss": 85144,
+        "ru_ixrss": 0,
+        "ru_idrss": 0,
+        "ru_isrss": 0,
+        "ru_minflt": 23007,
+        "ru_majflt": 0,
+        "ru_nswap": 0,
+        "ru_inblock": 592,
+        "ru_oublock": 2935960,
+        "ru_msgsnd": 0,
+        "ru_msgrcv": 0,
+        "ru_nsignals": 0,
+        "ru_nvcsw": 114048,
+        "ru_nivcsw": 587
+      }
+    }
+  ],
+  "groups": [
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 15.46516979597515,
+        "B1": 12.32360769721076,
+        "B2": 16.95338169274159,
+        "A2": 14.596940449168587
+      },
+      "B_over_A_median_ratios_by_order": [
+        0.7968621010820075,
+        1.1614339149891661
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.1535614845069837,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0134622468987686,
+      "B_successful_batches": 12,
+      "B_published_chunks": 12,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 11.818871719300414,
+        "B1": 15.305786258555782,
+        "B2": 17.621395916543264,
+        "A2": 17.332128767716107
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.2950293921509597,
+        1.0166896491887347
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.991293584277009,
+      "both_order_medians_favor_B": true,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9907432069169941,
+      "B_successful_batches": 12,
+      "B_published_chunks": 12,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 21.88068520886439,
+        "B1": 28.493406501077,
+        "B2": 27.653077090795495,
+        "A2": 18.131477371134324
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.302217285660398,
+        1.5251419685645555
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.4069455791213852,
+      "both_order_medians_favor_B": true,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.1532617156147411,
+      "B_successful_batches": 12,
+      "B_published_chunks": 12,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 17.3848143320844,
+        "B1": 31.755631523847168,
+        "B2": 21.28871377881024,
+        "A2": 29.92359291083901
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.826630467099141,
+        0.7114357504542506
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.2028880328499638,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9935135880218912,
+      "B_successful_batches": 12,
+      "B_published_chunks": 12,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 16.847393216536112,
+        "B1": 17.151429819513616,
+        "B2": 14.872582707775619,
+        "A2": 15.487208491147019
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.0180465071996472,
+        0.9603139724164791
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.181092576401003,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.1043229330230386,
+      "B_successful_batches": null,
+      "B_published_chunks": null,
+      "B_saved_chunk_transactions": null,
+      "B_batch_rows": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 18.49678175997022,
+        "B1": 16.06921076567461,
+        "B2": 16.982083897242887,
+        "A2": 16.924582781320435
+      },
+      "B_over_A_median_ratios_by_order": [
+        0.8687571153837566,
+        1.003397490896255
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.8213537210910098,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.068872525399474,
+      "B_successful_batches": null,
+      "B_published_chunks": null,
+      "B_saved_chunk_transactions": null,
+      "B_batch_rows": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 16.521378541471204,
+        "B1": 15.886120527687655,
+        "B2": 16.267259764044077,
+        "A2": 27.163014391414915
+      },
+      "B_over_A_median_ratios_by_order": [
+        0.9615493336594793,
+        0.5988753504907568
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.980339508922866,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0945167946159038,
+      "B_successful_batches": 48,
+      "B_published_chunks": 48,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 17.49891362232794,
+        "B1": 16.711870299997663,
+        "B2": 16.11080947088676,
+        "A2": 27.284877973021697
+      },
+      "B_over_A_median_ratios_by_order": [
+        0.9550233037709244,
+        0.5904666125616009
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.8670678350001308,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.041674079960892,
+      "B_successful_batches": 48,
+      "B_published_chunks": 48,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 22.844558132735905,
+        "B1": 27.458196618221564,
+        "B2": 20.878915581017267,
+        "A2": 45.62528473207477
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.2019578780503697,
+        0.45761721167603586
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.7124875272641726,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0201538214253048,
+      "B_successful_batches": 48,
+      "B_published_chunks": 48,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 22.06265424393711,
+        "B1": 45.77112606408982,
+        "B2": 23.981792285856464,
+        "A2": 46.176862033908726
+      },
+      "B_over_A_median_ratios_by_order": [
+        2.0745974422668514,
+        0.5193465131573056
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.9204362894510497,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0318770053520492,
+      "B_successful_batches": 48,
+      "B_published_chunks": 48,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 18.038621109448098,
+        "B1": 13.248523270431836,
+        "B2": 13.935688651192319,
+        "A2": 19.778401797342486
+      },
+      "B_over_A_median_ratios_by_order": [
+        0.734453215134756,
+        0.7045912401812354
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.7892468014464917,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0399446779256887,
+      "B_successful_batches": null,
+      "B_published_chunks": null,
+      "B_saved_chunk_transactions": null,
+      "B_batch_rows": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 14.260558412388324,
+        "B1": 14.689686838186573,
+        "B2": 15.46038340863814,
+        "A2": 27.77039675827064
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.0300919791068952,
+        0.5567217329739337
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.8818046813263741,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.017539702425175,
+      "B_successful_batches": null,
+      "B_published_chunks": null,
+      "B_saved_chunk_transactions": null,
+      "B_batch_rows": []
+    }
+  ],
+  "checks": {
+    "full_original_owner_arithmetic": 6724,
+    "full_additional_binding_batch_extent": 1546,
+    "legacy_subset_original": 253,
+    "legacy_subset_subphases": 291,
+    "local_outputs_byte_identical_to_frozen_native": 7
+  },
+  "legacy_phase_subset": {
+    "observations": 3,
+    "parents": 6,
+    "subcalls": 54,
+    "full_matrix_qualification": false,
+    "included_in_ABBA": false
+  },
+  "source_guard": {
+    "materialized_entries": 3410,
+    "sparse_absent_entries_not_verified": 42729
+  },
+  "retained_failures": [
+    "initial dependency build failed writing /tmp compiler temporary assembly: Disk quota exceeded; no tests executed in that attempt"
+  ],
+  "source_modified_after_successful_gates": false,
+  "store_validation_FULL_checkpoint_policy_changed": false,
+  "owner_budgets_deadlines_staging_bounds_changed": false,
+  "production_default_changed": false,
+  "throughput_benefit_demonstrated": false,
+  "power_loss_durability_qualification": false,
+  "whole_chain_qualification": false,
+  "historical_failures_superseded": false,
+  "remaining_question": "whether one fixed, separately versioned bounded per-peer nonblocking service quantum can expose already queued complete chunks without new waiting or payload memory; not established by R5"
+}

@@ -1,0 +1,664 @@
+--- a/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs
++++ b/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs
+@@ -3,7 +3,7 @@
+ //! remains the original matrix policy; a subset never qualifies that full matrix.
+ use super::{Matrix, PAYLOAD_SIZES};
+ 
+-pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature";
++pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature; ready-batch excludes per-chunk phase diagnostics";
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub(super) struct Condition {
+@@ -23,6 +23,7 @@
+     pub(super) matrix: Matrix,
+     pub(super) normal_phase: bool,
+     pub(super) publication_trace: bool,
++    pub(super) ready_batch: bool,
+     pub(super) condition: Option<Condition>,
+ }
+ 
+@@ -33,6 +34,7 @@
+                 matrix: Matrix::Original,
+                 normal_phase: false,
+                 publication_trace: false,
++                ready_batch: false,
+                 condition: None,
+             });
+         }
+@@ -43,14 +45,19 @@
+             matrix: Matrix::MatchedIo,
+             normal_phase: false,
+             publication_trace: false,
++            ready_batch: false,
+             condition: None,
+         };
+         let mut next = 1;
++        if arguments.get(next).is_some_and(|v| v == "--ready-batch-v1") {
++            result.ready_batch = true;
++            next += 1;
++        }
+         if arguments
+             .get(next)
+             .is_some_and(|v| v == "--normal-phase-v1")
+         {
+-            if !cfg!(feature = "normal-phase-observer") {
++            if result.ready_batch || !cfg!(feature = "normal-phase-observer") {
+                 return Err(USAGE);
+             }
+             result.normal_phase = true;
+@@ -102,7 +109,11 @@
+     }
+ 
+     pub(super) fn schema(&self) -> &'static str {
+-        if self.condition.is_some() {
++        if self.ready_batch && self.condition.is_some() {
++            "trnm-bep52-ready-batch-selected-throughput-owned-v1"
++        } else if self.ready_batch {
++            "trnm-bep52-ready-batch-throughput-owned-v1"
++        } else if self.condition.is_some() {
+             "trnm-bep52-selected-condition-throughput-owned-v1"
+         } else {
+             self.matrix.schema()
+@@ -298,4 +309,46 @@
+             assert!(result.is_err());
+         }
+     }
+-}
++
++    #[test]
++    fn ready_batch_keeps_original_schedule_but_has_a_distinct_observation_scope() {
++        let original = parse(&["--matched-io-v2"]).unwrap();
++        let batch = parse(&["--matched-io-v2", "--ready-batch-v1"]).unwrap();
++        assert!(batch.ready_batch);
++        assert!(!batch.normal_phase && !batch.publication_trace);
++        assert_eq!(batch.cases(), original.cases());
++        assert_eq!(batch.payload_sizes(), original.payload_sizes());
++        assert_ne!(batch.schema(), original.schema());
++        for peer in 0..2 {
++            for metered in [false, true] {
++                assert_eq!(
++                    batch.expected_connections(peer, metered),
++                    original.expected_connections(peer, metered)
++                );
++            }
++        }
++        let selected = parse(&[
++            "--matched-io-v2",
++            "--ready-batch-v1",
++            "--single-condition-v1",
++            "33554432",
++            "parallel_2_w64",
++            "on",
++        ])
++        .unwrap();
++        assert_eq!(selected.cases().len(), 3);
++        assert_ne!(selected.schema(), batch.schema());
++        for args in [
++            vec!["--ready-batch-v1"],
++            vec!["--matched-io-v2", "--ready-batch-v1", "--normal-phase-v1"],
++            vec![
++                "--matched-io-v2",
++                "--ready-batch-v1",
++                "--publication-trace-v1",
++            ],
++            vec!["--matched-io-v2", "--normal-phase-v1", "--ready-batch-v1"],
++        ] {
++            assert!(parse(&args).is_err());
++        }
++    }
++}
+--- a/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs
++++ b/trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs
+@@ -314,7 +314,7 @@
+     budget_on: bool,
+     repeat: u32,
+     deadline: Instant,
+-    (experiment_start, normal_phase, publication_trace): (Instant, bool, bool),
++    (experiment_start, normal_phase, publication_trace, ready_batch): (Instant, bool, bool, bool),
+ ) -> Value {
+     #[cfg(not(feature = "normal-phase-observer"))]
+     let _ = publication_trace;
+@@ -324,6 +324,11 @@
+         "status":"RUNNING","payload_bytes":payload_bytes,
+         "experiment_elapsed_before_ns":experiment_start.elapsed().as_nanos(),
+         "original_deadline_remaining_before_ns":deadline.saturating_duration_since(Instant::now()).as_nanos()});
++    if ready_batch {
++        row["ready_batch_applicable"] = json!(mode.starts_with("parallel_"));
++        // Failed calls have no successful aggregate report; null is not zero.
++        row["ready_batch_publication"] = Value::Null;
++    }
+     let result = (|| -> Result<(), Box<dyn Error>> {
+         let directory = tempfile::tempdir()?;
+         let destination =
+@@ -356,6 +361,7 @@
+         let start_cpu = cpu_ns(false);
+         let start_thread = cpu_ns(true);
+         let start = Instant::now();
++        let mut batch_publication = None;
+         let result = match mode {
+             "legacy_w1" => fetch_cell_bep52_storage_v2(
+                 &destination,
+@@ -383,15 +389,38 @@
+                     count,
+                     CellBep52StorageRequestWindowV1::new(64)?,
+                 )?;
+-                fetch_cell_bep52_storage_parallel_v1(
+-                    &destination,
+-                    binding,
+-                    &endpoints,
+-                    *b"-CV2001-read-peer001",
+-                    policy,
+-                    &mut session,
+-                )
+-                .map(|report| {
++                let fetched = if ready_batch {
++                    fetch_cell_bep52_storage_parallel_ready_batch_v1(
++                        &destination,
++                        binding,
++                        &endpoints,
++                        *b"-CV2001-read-peer001",
++                        policy,
++                        &mut session,
++                    )
++                    .map(|report| {
++                        batch_publication = Some(json!({
++                            "schema":"trnm-bep52-ready-batch-publication-v1",
++                            "successful_batches":report.successful_publication_batches,
++                            "published_chunks":report.published_chunks,
++                            "largest_batch":report.largest_publication_batch,
++                            "waiting_to_fill_batch":false,
++                            "additional_payload_copy":false,
++                            "per_chunk_nine_part_diagnostics":false
++                        }));
++                        report.parallel
++                    })
++                } else {
++                    fetch_cell_bep52_storage_parallel_v1(
++                        &destination,
++                        binding,
++                        &endpoints,
++                        *b"-CV2001-read-peer001",
++                        policy,
++                        &mut session,
++                    )
++                };
++                fetched.map(|report| {
+                     (
+                         report.fetch,
+                         report.peak_active_peers,
+@@ -407,6 +436,9 @@
+             .map(|(end, start)| end.saturating_sub(start)));
+         row["client_network"] = sources::network(session.usage());
+         row["client_error"] = json!(result.as_ref().err().map(ToString::to_string));
++        if let Some(publication) = batch_publication {
++            row["ready_batch_publication"] = publication;
++        }
+         let proxy_results: Vec<_> = proxies.into_iter().map(join).collect();
+         let source_results: Vec<_> = receivers
+             .into_iter()
+@@ -566,6 +598,22 @@
+                 ]
+             });
+         }
++        if invocation.ready_batch {
++            preregistration["ready_batch"] = json!({
++                "schema":"trnm-bep52-ready-batch-selection-v1",
++                "applies_to_modes":["parallel_1_w64","parallel_2_w64"],
++                "unchanged_control_mode":"window_w64",
++                "parent_resource_profile":matrix.schema(),
++                "policy":"publish only verified original buffers ready within one existing poll round; no wait to fill a batch",
++                "maximum_batch_chunks":MAX_CELL_BEP52_PARALLEL_PEERS_V1,
++                "payload_staging_bound":"unchanged maximum peers times original 4 MiB chunk; no payload copy",
++                "store_transaction":"existing per-member validation, writer permit, checkpoint, FULL commit and postchecks",
++                "error_semantics":"batch store error ends operation; earlier commits remain; commit/postcommit error does not imply no publication",
++                "per_chunk_nine_part_diagnostics":false,
++                "original_numeric_caps_and_deadlines_unchanged":true,
++                "original_owner_lifetimes_unchanged":true
++            });
++        }
+         #[cfg(feature = "normal-phase-observer")]
+         if normal_phase {
+             preregistration["normal_phase"] = phase::preregistration(publication_trace);
+@@ -586,7 +634,12 @@
+                 budget_on,
+                 repeat,
+                 deadline,
+-                (start, normal_phase, publication_trace),
++                (
++                    start,
++                    normal_phase,
++                    publication_trace,
++                    invocation.ready_batch,
++                ),
+             );
+             failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
+             #[cfg(feature = "normal-phase-observer")]
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs
+@@ -48,6 +48,15 @@
+     /// Original private chunk buffers only, excluding socket/frame/metadata
+     /// buffers and SQLite's own cache. This is not process RSS measurement.
+     pub peak_staged_payload_bytes: usize,
++}
++
++/// Successful ready-set publications, separately named from the per-chunk API.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellBep52StorageReadyBatchFetchReportV1 {
++    pub parallel: CellBep52StorageParallelFetchReportV1,
++    pub successful_publication_batches: u64,
++    pub published_chunks: u64,
++    pub largest_publication_batch: usize,
+ }
+ 
+ struct ActivePeer {
+@@ -160,6 +169,45 @@
+     policy: CellBep52StorageParallelismV1,
+     session: &mut CellBep52PeerSessionV1,
+ ) -> CellResultV1<CellBep52StorageParallelFetchReportV1> {
++    fetch_parallel::<false>(store, binding, peers, local_peer_id, policy, session)
++        .map(|report| report.parallel)
++}
++
++/// Opt into one FULL transaction for the verified chunks already ready in the
++/// same poll round. No wait fills a batch: at most one original buffer per
++/// active peer is borrowed, with no additional payload copy or reservation.
++/// Each chunk retains the binding check and the store's full input validation.
++/// The writer permit, zero-WAL checkpoint, FULL commit and final ordered
++/// readback use their original policies and the same caller-owned deadline.
++///
++/// Unlike the per-chunk API, a batch storage error ends this operation directly.
++/// A pre-commit SQL failure rolls back only that batch; earlier publications
++/// remain. A commit or post-commit error does not prove no bytes were written.
++/// Re-entry must use fresh verified cache reads and the same unrefunded owner.
++/// Success reports count only batches whose store call returned success.
++///
++/// The legacy per-chunk nine-part publication observer does not cover this
++/// explicit batch API. The normal throughput example uses a separate schema
++/// and refuses to combine its ready-batch flag with those phase diagnostics.
++pub fn fetch_cell_bep52_storage_parallel_ready_batch_v1(
++    store: &CellStoreV1,
++    binding: &CellBep52StorageBindingV2,
++    peers: &[SocketAddr],
++    local_peer_id: [u8; 20],
++    policy: CellBep52StorageParallelismV1,
++    session: &mut CellBep52PeerSessionV1,
++) -> CellResultV1<CellBep52StorageReadyBatchFetchReportV1> {
++    fetch_parallel::<true>(store, binding, peers, local_peer_id, policy, session)
++}
++
++fn fetch_parallel<const READY_BATCH: bool>(
++    store: &CellStoreV1,
++    binding: &CellBep52StorageBindingV2,
++    peers: &[SocketAddr],
++    local_peer_id: [u8; 20],
++    policy: CellBep52StorageParallelismV1,
++    session: &mut CellBep52PeerSessionV1,
++) -> CellResultV1<CellBep52StorageReadyBatchFetchReportV1> {
+     require(
+         peers.len() <= policy.maximum_peers,
+         "BEP52 parallel endpoint reservation",
+@@ -208,6 +256,9 @@
+     }
+     let mut peak_active_peers = active.len();
+     let mut peak_staged_payload_bytes = 0;
++    let mut successful_publication_batches = 0;
++    let mut published_chunks = 0;
++    let mut largest_publication_batch = 0;
+     let mut assigned = BTreeSet::new();
+     while !missing.is_empty() {
+         session.check(session.deadline())?;
+@@ -223,6 +274,9 @@
+         if active.is_empty() && !setup_pending {
+             break;
+         }
++        // Digest tags are bounded metadata, never an additional chunk buffer.
++        // A tag is set only after this round's original binding verification.
++        let mut ready = [None; MAX_CELL_BEP52_PARALLEL_PEERS_V1];
+         let mut position = 0;
+         while position < active.len() {
+             let already_staged: usize = active
+@@ -253,21 +307,25 @@
+                         )
+                     )?;
+                     session.check(session.deadline())?;
+-                    normal_phase_measure!(
+-                        ReceiverChunkPublish,
+-                        store.put_chunk_with_deadline(
+-                            &binding.manifest().chunks()[chunk.index as usize],
+-                            &chunk.bytes,
+-                            Some(session.deadline()),
+-                        )
+-                    )?;
+-                    missing.remove(&chunk.digest);
+-                    assigned.remove(&chunk.digest);
+-                    report.downloaded_chunks += 1;
+-                    report.downloaded_bytes += chunk.bytes.len() as u64;
+-                    report.supplying_peers.insert(peer.address);
+-                    peer.chunk = None;
+-                    progress = true;
++                    if READY_BATCH {
++                        ready[position] = Some(chunk.digest);
++                    } else {
++                        normal_phase_measure!(
++                            ReceiverChunkPublish,
++                            store.put_chunk_with_deadline(
++                                &binding.manifest().chunks()[chunk.index as usize],
++                                &chunk.bytes,
++                                Some(session.deadline()),
++                            )
++                        )?;
++                        missing.remove(&chunk.digest);
++                        assigned.remove(&chunk.digest);
++                        report.downloaded_chunks += 1;
++                        report.downloaded_bytes += chunk.bytes.len() as u64;
++                        report.supplying_peers.insert(peer.address);
++                        peer.chunk = None;
++                        progress = true;
++                    }
+                 }
+                 Ok(())
+             })();
+@@ -283,6 +341,44 @@
+             if missing.is_empty() {
+                 break;
+             }
++        }
++        if READY_BATCH && ready.iter().any(Option::is_some) {
++            session.check(session.deadline())?;
++            let count = {
++                let chunks: Vec<_> = active
++                    .iter()
++                    .filter_map(|peer| peer.chunk.as_ref())
++                    .filter(|chunk| ready.contains(&Some(chunk.digest)))
++                    .map(|chunk| {
++                        (
++                            &binding.manifest().chunks()[chunk.index as usize],
++                            chunk.bytes.as_slice(),
++                        )
++                    })
++                    .collect();
++                // The store revalidates every member, retains its existing
++                // eight-chunk bound, and runs the unchanged writer transaction.
++                store.put_chunk_batch_with_deadline(&chunks, Some(session.deadline()))?;
++                chunks.len()
++            };
++            for peer in &mut active {
++                if peer
++                    .chunk
++                    .as_ref()
++                    .is_some_and(|chunk| ready.contains(&Some(chunk.digest)))
++                {
++                    let chunk = peer.chunk.take().unwrap();
++                    missing.remove(&chunk.digest);
++                    assigned.remove(&chunk.digest);
++                    report.downloaded_chunks += 1;
++                    report.downloaded_bytes += chunk.bytes.len() as u64;
++                    report.supplying_peers.insert(peer.address);
++                }
++            }
++            successful_publication_batches += 1;
++            published_chunks += count as u64;
++            largest_publication_batch = largest_publication_batch.max(count);
++            progress = true;
+         }
+         let any_eligible = active.iter().any(|peer| {
+             binding
+@@ -323,10 +419,15 @@
+     )?;
+     verify_complete(store, binding, session)?;
+     session.record_completed_fetch()?;
+-    Ok(CellBep52StorageParallelFetchReportV1 {
+-        fetch: report,
+-        peak_active_peers,
+-        peak_staged_payload_bytes,
++    Ok(CellBep52StorageReadyBatchFetchReportV1 {
++        parallel: CellBep52StorageParallelFetchReportV1 {
++            fetch: report,
++            peak_active_peers,
++            peak_staged_payload_bytes,
++        },
++        successful_publication_batches,
++        published_chunks,
++        largest_publication_batch,
+     })
+ }
+ 
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_positive.rs
+@@ -0,0 +1,184 @@
++//! Normal complete transfers through the explicit ready-set publication API.
++use super::*;
++
++#[test]
++fn ready_batch_preserves_valid_bytes_staging_and_same_owner_reopen() {
++    let f = fixture(2 * MAX_CHUNK_BYTES as usize + 251, MAX_CHUNK_BYTES);
++    let chunks = f.binding.manifest().chunks();
++    assert_eq!(chunks.len(), 3);
++    assert_eq!(
++        chunks
++            .iter()
++            .map(|chunk| chunk.sha256)
++            .collect::<BTreeSet<_>>()
++            .len(),
++        3
++    );
++
++    for maximum_peers in [1, 2] {
++        let reservation = limits();
++        let mut addresses = Vec::new();
++        let mut workers = Vec::new();
++        for _ in 0..maximum_peers {
++            let (address, worker) = start_seed(&f.cache, &f.binding, reservation);
++            addresses.push(address);
++            workers.push(worker);
++        }
++        let path = f
++            .directory
++            .path()
++            .join(format!("ready-batch-{maximum_peers}.sqlite"));
++        let destination = CellStoreV1::open(&path, config()).unwrap();
++        let mut session = CellBep52PeerSessionV1::new([215; 32], reservation).unwrap();
++        let policy = CellBep52StorageParallelismV1::new(
++            maximum_peers,
++            CellBep52StorageRequestWindowV1::new(64).unwrap(),
++        )
++        .unwrap();
++        let result = fetch_cell_bep52_storage_parallel_ready_batch_v1(
++            &destination,
++            &f.binding,
++            &addresses,
++            *b"-CV2001-read-peer001",
++            policy,
++            &mut session,
++        );
++        for worker in workers {
++            worker.join().unwrap().unwrap();
++        }
++        let report = result.unwrap();
++        assert_eq!(report.parallel.fetch.downloaded_bytes, f.bytes.len() as u64);
++        assert_eq!(report.parallel.fetch.downloaded_chunks, chunks.len());
++        assert_eq!(report.published_chunks, chunks.len() as u64);
++        assert!(
++            (chunks.len().div_ceil(maximum_peers) as u64..=chunks.len() as u64)
++                .contains(&report.successful_publication_batches)
++        );
++        assert!((1..=maximum_peers).contains(&report.largest_publication_batch));
++        assert!(report.parallel.peak_active_peers <= maximum_peers);
++        assert!(report.parallel.peak_staged_payload_bytes <= policy.maximum_staged_payload_bytes());
++        assert_eq!(
++            destination.cache_usage().unwrap().chunk_rows,
++            chunks.len() as u64
++        );
++        destination.verify_complete(f.binding.manifest()).unwrap();
++        assert_eq!(session.operation_id(), [215; 32]);
++        assert_eq!(session.deadline(), reservation.deadline);
++        assert_eq!(session.usage().connection_attempts, maximum_peers as u64);
++        assert_eq!(session.usage().refused_connections, 0);
++        assert_eq!(session.usage().completed_fetches, 1);
++        drop(destination);
++
++        // A fresh connection reads the exact successful bytes. This is normal
++        // cold reopen, not a power-loss or hardware-cache durability experiment.
++        let reopened = CellStoreV1::open(&path, config()).unwrap();
++        reopened.verify_complete(f.binding.manifest()).unwrap();
++        let mut offset = 0;
++        for chunk in chunks {
++            let bytes = reopened.chunk(chunk.sha256).unwrap().unwrap();
++            let end = offset + chunk.size as usize;
++            assert_eq!(bytes, f.bytes[offset..end]);
++            offset = end;
++        }
++        assert_eq!(offset, f.bytes.len());
++        let before = session.usage().clone();
++        let warm = fetch_cell_bep52_storage_parallel_ready_batch_v1(
++            &reopened,
++            &f.binding,
++            &[],
++            *b"-CV2001-read-peer001",
++            policy,
++            &mut session,
++        )
++        .unwrap();
++        assert_eq!(warm.parallel.fetch.cached_chunks, chunks.len());
++        assert_eq!(warm.parallel.fetch.downloaded_chunks, 0);
++        assert_eq!(warm.parallel.fetch.downloaded_bytes, 0);
++        assert_eq!(warm.successful_publication_batches, 0);
++        assert_eq!(warm.published_chunks, 0);
++        assert_eq!(warm.largest_publication_batch, 0);
++        assert_eq!(session.operation_id(), [215; 32]);
++        assert_eq!(session.deadline(), reservation.deadline);
++        assert_eq!(session.usage().received_bytes, before.received_bytes);
++        assert_eq!(session.usage().sent_bytes, before.sent_bytes);
++        assert_eq!(
++            session.usage().connection_attempts,
++            before.connection_attempts
++        );
++        assert_eq!(
++            session.usage().completed_fetches,
++            before.completed_fetches + 1
++        );
++    }
++}
++
++#[test]
++fn ready_batch_normal_capacity_refusal_retains_valid_cache_and_spent_owner() {
++    let f = fixture(3 * 16_384, 16_384);
++    for maximum_peers in [1, 2] {
++        let reservation = limits();
++        let mut addresses = Vec::new();
++        let mut workers = Vec::new();
++        for _ in 0..maximum_peers {
++            let (address, worker) = start_seed(&f.cache, &f.binding, reservation);
++            addresses.push(address);
++            workers.push(worker);
++        }
++        let path = f
++            .directory
++            .path()
++            .join(format!("ready-capacity-{maximum_peers}.sqlite"));
++        let mut cache_config = config();
++        cache_config.max_chunk_rows = 1;
++        let destination = CellStoreV1::open(&path, cache_config).unwrap();
++        let mut session = CellBep52PeerSessionV1::new([216; 32], reservation).unwrap();
++        let policy = CellBep52StorageParallelismV1::new(
++            maximum_peers,
++            CellBep52StorageRequestWindowV1::new(64).unwrap(),
++        )
++        .unwrap();
++        let result = fetch_cell_bep52_storage_parallel_ready_batch_v1(
++            &destination,
++            &f.binding,
++            &addresses,
++            *b"-CV2001-read-peer001",
++            policy,
++            &mut session,
++        );
++        // The ordinary capacity failure ends receiver connections. Keep each
++        // seed's actual shutdown outcome; it need not be a completed transfer.
++        let endings: Vec<_> = workers
++            .into_iter()
++            .map(|worker| worker.join().unwrap().err().map(|error| error.to_string()))
++            .collect();
++        eprintln!("ready_batch_capacity_endings peers={maximum_peers}: {endings:?}");
++        assert!(result.is_err());
++        assert_eq!(session.operation_id(), [216; 32]);
++        assert_eq!(session.deadline(), reservation.deadline);
++        assert_eq!(session.usage().connection_attempts, maximum_peers as u64);
++        assert!(session.usage().received_bytes > 16_384);
++        assert!(session.usage().sent_bytes > 0);
++        assert_eq!(session.usage().completed_fetches, 0);
++        assert!(destination.cache_usage().unwrap().chunk_rows <= 1);
++        drop(destination);
++
++        let reopened = CellStoreV1::open(&path, cache_config).unwrap();
++        let mut offset = 0;
++        let mut retained = 0;
++        for chunk in f.binding.manifest().chunks() {
++            let end = offset + chunk.size as usize;
++            if let Some(bytes) = reopened.chunk(chunk.sha256).unwrap() {
++                assert_eq!(bytes, f.bytes[offset..end]);
++                retained += 1;
++            }
++            offset = end;
++        }
++        assert!(retained <= 1);
++        if maximum_peers == 1 {
++            // A singleton first batch succeeds before the second reaches the
++            // original row quota: failure must not erase that prior commit.
++            assert_eq!(retained, 1);
++        }
++        assert!(reopened.verify_complete(f.binding.manifest()).is_err());
++    }
++}
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs
+@@ -531,6 +531,7 @@
+     assert!(source.is_none());
+ }
+ 
++mod ready_batch_positive;
+ #[cfg(target_os = "linux")]
+ mod source;
+ #[cfg(target_os = "linux")]
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs
+@@ -32,8 +32,9 @@
+ 
+ mod parallel;
+ pub use parallel::{
+-    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
+-    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
++    fetch_cell_bep52_storage_parallel_ready_batch_v1, fetch_cell_bep52_storage_parallel_v1,
++    CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
++    CellBep52StorageReadyBatchFetchReportV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+ };
+ 
+ mod window;
+--- a/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs
+@@ -18,8 +18,9 @@
+ 
+ mod peer;
+ pub use peer::{
+-    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
+-    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
++    fetch_cell_bep52_storage_parallel_ready_batch_v1, fetch_cell_bep52_storage_parallel_v1,
++    CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
++    CellBep52StorageReadyBatchFetchReportV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+ };
+ pub use peer::{
+     fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2,
+--- a/trillionnium/crates/trnm-data-availability/src/cell.rs
++++ b/trillionnium/crates/trnm-data-availability/src/cell.rs
+@@ -84,8 +84,9 @@
+ pub use bep52_peer::{CellBep52ReleaseParallelPeersV1, CELL_BEP52_RELEASE_PARALLEL_PROFILE_V1};
+ pub use bep52_peer::{CellBep52ReleaseSourceSessionV1, CELL_BEP52_RELEASE_SOURCE_PROFILE_V1};
+ pub use bep52_storage::{
+-    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
+-    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
++    fetch_cell_bep52_storage_parallel_ready_batch_v1, fetch_cell_bep52_storage_parallel_v1,
++    CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
++    CellBep52StorageReadyBatchFetchReportV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+ };
+ pub use bep52_storage::{
+     fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2, CellBep52LeafLocationV2,

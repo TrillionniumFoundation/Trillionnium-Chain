@@ -18,8 +18,9 @@ use super::{
 
 mod peer;
 pub use peer::{
-    fetch_cell_bep52_storage_parallel_v1, CellBep52StorageParallelFetchReportV1,
-    CellBep52StorageParallelismV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+    fetch_cell_bep52_storage_parallel_ready_batch_v1, fetch_cell_bep52_storage_parallel_v1,
+    CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
+    CellBep52StorageReadyBatchFetchReportV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
 };
 pub use peer::{
     fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2,

@@ -314,7 +314,7 @@ fn observe(
     budget_on: bool,
     repeat: u32,
     deadline: Instant,
-    (experiment_start, normal_phase, publication_trace): (Instant, bool, bool),
+    (experiment_start, normal_phase, publication_trace, ready_batch): (Instant, bool, bool, bool),
 ) -> Value {
     #[cfg(not(feature = "normal-phase-observer"))]
     let _ = publication_trace;
@@ -324,6 +324,11 @@ fn observe(
         "status":"RUNNING","payload_bytes":payload_bytes,
         "experiment_elapsed_before_ns":experiment_start.elapsed().as_nanos(),
         "original_deadline_remaining_before_ns":deadline.saturating_duration_since(Instant::now()).as_nanos()});
+    if ready_batch {
+        row["ready_batch_applicable"] = json!(mode.starts_with("parallel_"));
+        // Failed calls have no successful aggregate report; null is not zero.
+        row["ready_batch_publication"] = Value::Null;
+    }
     let result = (|| -> Result<(), Box<dyn Error>> {
         let directory = tempfile::tempdir()?;
         let destination =
@@ -356,6 +361,7 @@ fn observe(
         let start_cpu = cpu_ns(false);
         let start_thread = cpu_ns(true);
         let start = Instant::now();
+        let mut batch_publication = None;
         let result = match mode {
             "legacy_w1" => fetch_cell_bep52_storage_v2(
                 &destination,
@@ -383,15 +389,38 @@ fn observe(
                     count,
                     CellBep52StorageRequestWindowV1::new(64)?,
                 )?;
-                fetch_cell_bep52_storage_parallel_v1(
-                    &destination,
-                    binding,
-                    &endpoints,
-                    *b"-CV2001-read-peer001",
-                    policy,
-                    &mut session,
-                )
-                .map(|report| {
+                let fetched = if ready_batch {
+                    fetch_cell_bep52_storage_parallel_ready_batch_v1(
+                        &destination,
+                        binding,
+                        &endpoints,
+                        *b"-CV2001-read-peer001",
+                        policy,
+                        &mut session,
+                    )
+                    .map(|report| {
+                        batch_publication = Some(json!({
+                            "schema":"trnm-bep52-ready-batch-publication-v1",
+                            "successful_batches":report.successful_publication_batches,
+                            "published_chunks":report.published_chunks,
+                            "largest_batch":report.largest_publication_batch,
+                            "waiting_to_fill_batch":false,
+                            "additional_payload_copy":false,
+                            "per_chunk_nine_part_diagnostics":false
+                        }));
+                        report.parallel
+                    })
+                } else {
+                    fetch_cell_bep52_storage_parallel_v1(
+                        &destination,
+                        binding,
+                        &endpoints,
+                        *b"-CV2001-read-peer001",
+                        policy,
+                        &mut session,
+                    )
+                };
+                fetched.map(|report| {
                     (
                         report.fetch,
                         report.peak_active_peers,
@@ -407,6 +436,9 @@ fn observe(
             .map(|(end, start)| end.saturating_sub(start)));
         row["client_network"] = sources::network(session.usage());
         row["client_error"] = json!(result.as_ref().err().map(ToString::to_string));
+        if let Some(publication) = batch_publication {
+            row["ready_batch_publication"] = publication;
+        }
         let proxy_results: Vec<_> = proxies.into_iter().map(join).collect();
         let source_results: Vec<_> = receivers
             .into_iter()
@@ -566,6 +598,22 @@ fn main() -> Result<(), Box<dyn Error>> {
                 ]
             });
         }
+        if invocation.ready_batch {
+            preregistration["ready_batch"] = json!({
+                "schema":"trnm-bep52-ready-batch-selection-v1",
+                "applies_to_modes":["parallel_1_w64","parallel_2_w64"],
+                "unchanged_control_mode":"window_w64",
+                "parent_resource_profile":matrix.schema(),
+                "policy":"publish only verified original buffers ready within one existing poll round; no wait to fill a batch",
+                "maximum_batch_chunks":MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+                "payload_staging_bound":"unchanged maximum peers times original 4 MiB chunk; no payload copy",
+                "store_transaction":"existing per-member validation, writer permit, checkpoint, FULL commit and postchecks",
+                "error_semantics":"batch store error ends operation; earlier commits remain; commit/postcommit error does not imply no publication",
+                "per_chunk_nine_part_diagnostics":false,
+                "original_numeric_caps_and_deadlines_unchanged":true,
+                "original_owner_lifetimes_unchanged":true
+            });
+        }
         #[cfg(feature = "normal-phase-observer")]
         if normal_phase {
             preregistration["normal_phase"] = phase::preregistration(publication_trace);
@@ -586,7 +634,12 @@ fn main() -> Result<(), Box<dyn Error>> {
                 budget_on,
                 repeat,
                 deadline,
-                (start, normal_phase, publication_trace),
+                (
+                    start,
+                    normal_phase,
+                    publication_trace,
+                    invocation.ready_batch,
+                ),
             );
             failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
             #[cfg(feature = "normal-phase-observer")]

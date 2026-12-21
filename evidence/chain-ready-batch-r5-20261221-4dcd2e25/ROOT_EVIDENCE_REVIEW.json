@@ -1,0 +1,38 @@
+{
+  "schema": "r5-root-independent-evidence-review-v1",
+  "manifest_files_verified": 204,
+  "archive_sha256": "c8d5dd0719fde6fd174ef8c1f86aa4d024e4bd43b3dd6e1b2c66cbcc90772b30",
+  "gate_commands_verified": 15,
+  "scoped_test_counts": {
+    "09-ready-batch-default": 2,
+    "10-existing-batch-sql-rollback": 1,
+    "11-existing-cas-positive": 1,
+    "12-selector-default": 5,
+    "13-ready-batch-feature": 2,
+    "14-collector-and-clock-feature": 7,
+    "15-original-parallel-positive-feature": 1,
+    "16-selector-feature": 5
+  },
+  "original_tmp_failure_preserved": true,
+  "same_source_across_build_recovery": true,
+  "ordered_nonoverlapping_native_invocations": 4,
+  "complete_observations": 144,
+  "batch_totals": {
+    "chunks": 240,
+    "batches": 240,
+    "rows": 48
+  },
+  "primary_invocation_medians": {
+    "A1": 22.06265424393711,
+    "B1": 45.77112606408982,
+    "B2": 23.981792285856464,
+    "A2": 46.176862033908726
+  },
+  "primary_paired_geometric_ratio": 0.9204362894510497,
+  "primary_order_median_ratios": [
+    2.0745974422668514,
+    0.5193465131573056
+  ],
+  "native_executions_added": 0,
+  "performance_benefit_established": false
+}

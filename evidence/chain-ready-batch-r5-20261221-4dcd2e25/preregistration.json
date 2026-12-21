@@ -1,0 +1,197 @@
+{
+  "schema": "trnm-storage-r5-ready-batch-ext4-abba-preregistration-v1",
+  "created_unix_ns": 1797841635232755022,
+  "base_commit": "2a51c1393fda8fa42f24fc86c6e37df6121bfb35",
+  "host": "ai395",
+  "source_patch_sha256": "5bcd53447c6ab741ade0a92b2cc4563dac0c907a103c74c9f22aa0d53076fd38",
+  "source_manifest_sha256": "70b195faba6f1bfe2b77b3628a0d59b7dcdb9ded7d1c339a7d6d3c38cccd0dd7",
+  "default_binary": {
+    "path": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/artifacts/observer-default",
+    "sha256": "67f623fc2f598062450a7dc8e01f6c84229f61f9e98dd32e7f98a28494b1aab1",
+    "bytes": 4201792
+  },
+  "feature_binary": {
+    "path": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/artifacts/observer-normal-phase",
+    "sha256": "42c3d25dfa9dbb5a696237ca9d56ca94baef81398a431389ff1a255dcc277cf3",
+    "bytes": 4479520
+  },
+  "changed_tracked_paths": [
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests.rs"
+  ],
+  "added_paths": [
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/ready_batch_positive.rs"
+  ],
+  "filesystem": {
+    "path": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/experiment-tmp",
+    "st_dev": 66306,
+    "mount": {
+      "mountpoint": "/",
+      "filesystem_type": "ext4",
+      "device": "259:2",
+      "options": "rw,relatime"
+    },
+    "device_major": 259,
+    "device_minor": 2,
+    "available_bytes_before": 330064773120,
+    "minimum_available_bytes_gate": 2147483648
+  },
+  "order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "invocations": [
+    {
+      "id": "A1",
+      "arm": "A",
+      "argv": [
+        "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/artifacts/observer-default",
+        "--matched-io-v2"
+      ],
+      "TMPDIR": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/experiment-tmp/A1",
+      "planned_observations": 36,
+      "planned_rows": 42,
+      "outer_timeout_seconds": 1100
+    },
+    {
+      "id": "B1",
+      "arm": "B",
+      "argv": [
+        "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/artifacts/observer-default",
+        "--matched-io-v2",
+        "--ready-batch-v1"
+      ],
+      "TMPDIR": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/experiment-tmp/B1",
+      "planned_observations": 36,
+      "planned_rows": 42,
+      "outer_timeout_seconds": 1100
+    },
+    {
+      "id": "B2",
+      "arm": "B",
+      "argv": [
+        "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/artifacts/observer-default",
+        "--matched-io-v2",
+        "--ready-batch-v1"
+      ],
+      "TMPDIR": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/experiment-tmp/B2",
+      "planned_observations": 36,
+      "planned_rows": 42,
+      "outer_timeout_seconds": 1100
+    },
+    {
+      "id": "A2",
+      "arm": "A",
+      "argv": [
+        "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/artifacts/observer-default",
+        "--matched-io-v2"
+      ],
+      "TMPDIR": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/experiment-tmp/A2",
+      "planned_observations": 36,
+      "planned_rows": 42,
+      "outer_timeout_seconds": 1100
+    }
+  ],
+  "legacy_phase_compatibility": {
+    "id": "phase-compat",
+    "arm": "legacy-phase-compatibility-only",
+    "argv": [
+      "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/artifacts/observer-normal-phase",
+      "--matched-io-v2",
+      "--normal-phase-v1",
+      "--single-condition-v1",
+      "8388608",
+      "parallel_2_w64",
+      "on"
+    ],
+    "TMPDIR": "/home/qq/chain-storage-r5-ready-batch-4dcd2e25/experiment-tmp/phase-compat",
+    "planned_observations": 3,
+    "planned_rows": 6,
+    "outer_timeout_seconds": 1100,
+    "full_matrix_qualification": false,
+    "included_in_performance_comparison": false,
+    "expected_publication_parents": 6,
+    "expected_nine_part_subcalls": 54
+  },
+  "payload_bytes": [
+    8388608,
+    33554432
+  ],
+  "modes": [
+    "window_w64",
+    "parallel_1_w64",
+    "parallel_2_w64"
+  ],
+  "source_budget_arms": [
+    "off",
+    "on"
+  ],
+  "repetitions_per_condition": 3,
+  "planned_full_matrix_observations": 144,
+  "planned_full_matrix_rows": 168,
+  "planned_final_source_records": 16,
+  "original_source_cpu_cap_ns_per_owner": 10000000000,
+  "original_payload_deadline_ns": 500000000000,
+  "original_request_timeout_ns": 5000000000,
+  "proxy_one_way_delay_ns": 10000000,
+  "resource_policy": "unchanged sources.rs and original complete matched matrix; original read/hash/wire/connection limits",
+  "owner_lifetime": "one source owner per peer and arm across all repeats/modes within each payload; separate invocations are predeclared separate complete experiments, never continuation or refill",
+  "comparison": "same frozen default-feature binary; A original per-chunk API, B explicit ready-batch API for parallel modes only; unchanged window_w64 remains contextual control",
+  "phase_instrumentation_in_ABBA": false,
+  "warmups_or_automatic_repeats": 0,
+  "primary_condition": {
+    "payload_bytes": 33554432,
+    "mode": "parallel_2_w64",
+    "source_budget_on": true
+  },
+  "primary_metric": "verified_goodput_mib_s computed from complete_transfer_wall_ns",
+  "analysis": {
+    "paired_order_comparisons": [
+      [
+        "A1",
+        "B1"
+      ],
+      [
+        "A2",
+        "B2"
+      ]
+    ],
+    "per_order_summary": "ratio of each invocation three-repeat median at the same condition",
+    "pooled_summary": "geometric mean of six B/A ratios paired by condition and repeat; report all twelve conditions",
+    "descriptive_only": true,
+    "independent_invocations_per_arm": 2,
+    "replicates_within_invocation_not_independent_owners": true,
+    "no_statistical_or_whole_project_speedup_qualification": true,
+    "full_comparison_valid_only_if_all_four_complete_matrices_pass": true,
+    "batch_count_obligations": "published_chunks=N; ceil(N/P)<=successful_batches<=N; 1<=largest_batch<=P; largest_batch+K-1<=N<=largest_batch*K",
+    "singleton_obligation": "P=1 implies K=N and largest_batch=1",
+    "if_no_batch_merge_or_no_consistent_benefit": "retain negative/mixed result; no changed waiting, buffers, limits or repeat count"
+  },
+  "metadata_probe": {
+    "target": "own native child SQLite open-path metadata only",
+    "interval_seconds": 0.1,
+    "maximum_scans": 31,
+    "maximum_fds_per_scan": 128,
+    "cooperative_limit_seconds": 3.0,
+    "stop_after_first_destination": true,
+    "same_probe_policy_for_all_invocations": true,
+    "external_probe_overhead_disclosed": true
+  },
+  "resources": "raw exclusively-owned wait4 child resources; block-I/O fields are not per-transfer bytes or durable completion; no per-row phase/process-IO data in default ABBA",
+  "failure_policy": "retain every native outcome/raw row, timeout, stderr and missing observation; execute four preregistered matrices unless immutable source/filesystem or compatibility gate fails; no retries or budget increase",
+  "source_pages": "warm/unspecified OS cache; fresh original tempfile SQLite destination per observation",
+  "power_loss_durability_qualification": false,
+  "WAN_or_full_model_qualification": false,
+  "whole_chain_qualification": false,
+  "historical_failures_superseded": false,
+  "input_native_driver_sha256": "69d8c2d8daa0b69adc40317205b07b27aab196f1fa83445432e61bea303a83f9",
+  "input_original_checker_sha256": "a3b0e1c3979d94b60ea3dedc69424ef4d65b6f3c262705c5aee89ade483b718d"
+}

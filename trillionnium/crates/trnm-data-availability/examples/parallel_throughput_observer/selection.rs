@@ -3,7 +3,7 @@
 //! remains the original matrix policy; a subset never qualifies that full matrix.
 use super::{Matrix, PAYLOAD_SIZES};
 
-pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature";
+pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature; ready-batch excludes per-chunk phase diagnostics";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) struct Condition {
@@ -23,6 +23,7 @@ pub(super) struct Invocation {
     pub(super) matrix: Matrix,
     pub(super) normal_phase: bool,
     pub(super) publication_trace: bool,
+    pub(super) ready_batch: bool,
     pub(super) condition: Option<Condition>,
 }
 
@@ -33,6 +34,7 @@ impl Invocation {
                 matrix: Matrix::Original,
                 normal_phase: false,
                 publication_trace: false,
+                ready_batch: false,
                 condition: None,
             });
         }
@@ -43,14 +45,19 @@ impl Invocation {
             matrix: Matrix::MatchedIo,
             normal_phase: false,
             publication_trace: false,
+            ready_batch: false,
             condition: None,
         };
         let mut next = 1;
+        if arguments.get(next).is_some_and(|v| v == "--ready-batch-v1") {
+            result.ready_batch = true;
+            next += 1;
+        }
         if arguments
             .get(next)
             .is_some_and(|v| v == "--normal-phase-v1")
         {
-            if !cfg!(feature = "normal-phase-observer") {
+            if result.ready_batch || !cfg!(feature = "normal-phase-observer") {
                 return Err(USAGE);
             }
             result.normal_phase = true;
@@ -102,7 +109,11 @@ impl Invocation {
     }
 
     pub(super) fn schema(&self) -> &'static str {
-        if self.condition.is_some() {
+        if self.ready_batch && self.condition.is_some() {
+            "trnm-bep52-ready-batch-selected-throughput-owned-v1"
+        } else if self.ready_batch {
+            "trnm-bep52-ready-batch-throughput-owned-v1"
+        } else if self.condition.is_some() {
             "trnm-bep52-selected-condition-throughput-owned-v1"
         } else {
             self.matrix.schema()
@@ -296,6 +307,48 @@ mod tests {
             assert_eq!(invocation.cases().len(), 3);
         } else {
             assert!(result.is_err());
+        }
+    }
+
+    #[test]
+    fn ready_batch_keeps_original_schedule_but_has_a_distinct_observation_scope() {
+        let original = parse(&["--matched-io-v2"]).unwrap();
+        let batch = parse(&["--matched-io-v2", "--ready-batch-v1"]).unwrap();
+        assert!(batch.ready_batch);
+        assert!(!batch.normal_phase && !batch.publication_trace);
+        assert_eq!(batch.cases(), original.cases());
+        assert_eq!(batch.payload_sizes(), original.payload_sizes());
+        assert_ne!(batch.schema(), original.schema());
+        for peer in 0..2 {
+            for metered in [false, true] {
+                assert_eq!(
+                    batch.expected_connections(peer, metered),
+                    original.expected_connections(peer, metered)
+                );
+            }
+        }
+        let selected = parse(&[
+            "--matched-io-v2",
+            "--ready-batch-v1",
+            "--single-condition-v1",
+            "33554432",
+            "parallel_2_w64",
+            "on",
+        ])
+        .unwrap();
+        assert_eq!(selected.cases().len(), 3);
+        assert_ne!(selected.schema(), batch.schema());
+        for args in [
+            vec!["--ready-batch-v1"],
+            vec!["--matched-io-v2", "--ready-batch-v1", "--normal-phase-v1"],
+            vec![
+                "--matched-io-v2",
+                "--ready-batch-v1",
+                "--publication-trace-v1",
+            ],
+            vec!["--matched-io-v2", "--normal-phase-v1", "--ready-batch-v1"],
+        ] {
+            assert!(parse(&args).is_err());
         }
     }
 }
