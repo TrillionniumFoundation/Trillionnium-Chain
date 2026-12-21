@@ -1,0 +1,172 @@
+{
+  "schema": "trnm-frozen-capacity-artifact-check-v1",
+  "scope": "Original byte identities, input structure, independently computed necessary cuts, and reported residual fields.",
+  "independent_primal_allocation_verification": false,
+  "limitation": "The saved result has no full allocation witness. Numerical optimality is conditional on the original solver's feasibility checks; rerun the frozen solver for a new allocation.",
+  "native_or_network_execution": false,
+  "original_cloud_execution_repeated": false,
+  "frozen_artifacts": [
+    {
+      "file": "cloud_capacity_scale_v1_original.py",
+      "bytes": 5953,
+      "sha256": "058fb75fb5f1895cc95c919b5e0cdf6e53b49c987dea8f0cfd0ead225eb974fa"
+    },
+    {
+      "file": "capacity_inputs.json",
+      "bytes": 1061094,
+      "sha256": "10401fcd8ddbdd8fcb22b6b623f5337cd114ef56b25381f2a303d1233f3fdd81"
+    },
+    {
+      "file": "capacity_results.json",
+      "bytes": 12966,
+      "sha256": "79ac19c80f3724aa5b3d7db4b4c201a8924a676eb0ca9da2f2190cba8efd7426"
+    }
+  ],
+  "checked_cases": 12,
+  "checks": [
+    {
+      "scenario": "balanced",
+      "objects": 128,
+      "missing_mib": 2784,
+      "reported_ideal_fluid_seconds": 1.5535714285714286,
+      "independent_necessary_lower_bound_fraction": "87/56",
+      "active_necessary_cuts": [
+        "aggregate_groups"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": false
+    },
+    {
+      "scenario": "rare_required_cell",
+      "objects": 128,
+      "missing_mib": 2784,
+      "reported_ideal_fluid_seconds": 118.0,
+      "independent_necessary_lower_bound_fraction": "118",
+      "active_necessary_cuts": [
+        "exclusive_provider_0"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": false
+    },
+    {
+      "scenario": "shared_uplink",
+      "objects": 128,
+      "missing_mib": 2784,
+      "reported_ideal_fluid_seconds": 21.5,
+      "independent_necessary_lower_bound_fraction": "43/2",
+      "active_necessary_cuts": [
+        "exclusive_group_0"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": false
+    },
+    {
+      "scenario": "repair_reservation",
+      "objects": 128,
+      "missing_mib": 2784,
+      "reported_ideal_fluid_seconds": 2.71875,
+      "independent_necessary_lower_bound_fraction": "87/32",
+      "active_necessary_cuts": [
+        "aggregate_groups"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": false
+    },
+    {
+      "scenario": "balanced",
+      "objects": 1024,
+      "missing_mib": 22320,
+      "reported_ideal_fluid_seconds": 12.455357142857142,
+      "independent_necessary_lower_bound_fraction": "1395/112",
+      "active_necessary_cuts": [
+        "aggregate_groups"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": true
+    },
+    {
+      "scenario": "rare_required_cell",
+      "objects": 1024,
+      "missing_mib": 22320,
+      "reported_ideal_fluid_seconds": 1040.0,
+      "independent_necessary_lower_bound_fraction": "1040",
+      "active_necessary_cuts": [
+        "exclusive_provider_0"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": true
+    },
+    {
+      "scenario": "shared_uplink",
+      "objects": 1024,
+      "missing_mib": 22320,
+      "reported_ideal_fluid_seconds": 175.75,
+      "independent_necessary_lower_bound_fraction": "703/4",
+      "active_necessary_cuts": [
+        "exclusive_group_0"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": true
+    },
+    {
+      "scenario": "repair_reservation",
+      "objects": 1024,
+      "missing_mib": 22320,
+      "reported_ideal_fluid_seconds": 21.796875,
+      "independent_necessary_lower_bound_fraction": "1395/64",
+      "active_necessary_cuts": [
+        "aggregate_groups"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": true
+    },
+    {
+      "scenario": "balanced",
+      "objects": 4096,
+      "missing_mib": 89360,
+      "reported_ideal_fluid_seconds": 49.86607142857143,
+      "independent_necessary_lower_bound_fraction": "5585/112",
+      "active_necessary_cuts": [
+        "aggregate_groups"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": true
+    },
+    {
+      "scenario": "rare_required_cell",
+      "objects": 4096,
+      "missing_mib": 89360,
+      "reported_ideal_fluid_seconds": 4180.0,
+      "independent_necessary_lower_bound_fraction": "4180",
+      "active_necessary_cuts": [
+        "exclusive_provider_0"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": true
+    },
+    {
+      "scenario": "shared_uplink",
+      "objects": 4096,
+      "missing_mib": 89360,
+      "reported_ideal_fluid_seconds": 698.75,
+      "independent_necessary_lower_bound_fraction": "2795/4",
+      "active_necessary_cuts": [
+        "exclusive_group_0"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": true
+    },
+    {
+      "scenario": "repair_reservation",
+      "objects": 4096,
+      "missing_mib": 89360,
+      "reported_ideal_fluid_seconds": 87.265625,
+      "independent_necessary_lower_bound_fraction": "5585/64",
+      "active_necessary_cuts": [
+        "aggregate_groups"
+      ],
+      "reported_time_matches_lower_bound_in_tolerance": true,
+      "missing_bytes_already_exceed_current_16_gib_release_profile": true
+    }
+  ]
+}

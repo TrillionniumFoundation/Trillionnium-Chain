@@ -1,0 +1,57 @@
+{
+  "cases": 12,
+  "checker_scope": "Original byte identities, input structure, independently computed necessary cuts, and reported residual fields only; no full allocation witness is saved.",
+  "default_sizes": [
+    128,
+    1024,
+    4096
+  ],
+  "evidence_scope": "Frozen original v1 default 12 synthetic fluid planning cases; not network or native Chain execution.",
+  "files": [
+    {
+      "bytes": 5953,
+      "file": "cloud_capacity_scale_v1_original.py",
+      "sha256": "058fb75fb5f1895cc95c919b5e0cdf6e53b49c987dea8f0cfd0ead225eb974fa"
+    },
+    {
+      "bytes": 1061094,
+      "file": "capacity_inputs.json",
+      "sha256": "10401fcd8ddbdd8fcb22b6b623f5337cd114ef56b25381f2a303d1233f3fdd81"
+    },
+    {
+      "bytes": 12966,
+      "file": "capacity_results.json",
+      "sha256": "79ac19c80f3724aa5b3d7db4b4c201a8924a676eb0ca9da2f2190cba8efd7426"
+    },
+    {
+      "bytes": 5349,
+      "file": "verify_capacity_artifacts.py",
+      "sha256": "b3c1da9bb4e5762d58cc585179811334d477727901a80f8fd793e8614dd59500"
+    },
+    {
+      "bytes": 6076,
+      "file": "capacity_artifact_check.json",
+      "sha256": "ea44f1a44ce8dac4cd86d702517bbe136b9d176f3dd2d2a6f90b857cd1a13686"
+    },
+    {
+      "bytes": 4669,
+      "file": "README.zh-CN.md",
+      "sha256": "38deed6f32d4ff305d19f25148eab5d491146fd0f4eeadee10bbde8a1f68534b"
+    }
+  ],
+  "independent_primal_allocation_verification": false,
+  "inputs_regenerated_by_case_only_and_exact_sha256_verified": true,
+  "known_boundary": "--sizes 1 yields all-cached zero demand and zero duration; original v1 ratio encounters 0/0. No v2 repair is included.",
+  "native_chain_execution": false,
+  "network_transfer_benchmark": false,
+  "new_LP_or_cloud_execution_for_attachment_preparation": false,
+  "scenarios": [
+    "balanced",
+    "rare_required_cell",
+    "shared_uplink",
+    "repair_reservation"
+  ],
+  "schema": "trnm-capacity-planning-public-artifacts-v1",
+  "source_and_recorded_results_bytes_preserved": true,
+  "source_version": "original-v1-unchanged"
+}
