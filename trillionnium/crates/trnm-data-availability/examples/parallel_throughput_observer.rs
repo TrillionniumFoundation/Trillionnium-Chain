@@ -312,8 +312,10 @@ fn observe(
     budget_on: bool,
     repeat: u32,
     deadline: Instant,
-    (experiment_start, normal_phase): (Instant, bool),
+    (experiment_start, normal_phase, publication_trace): (Instant, bool, bool),
 ) -> Value {
+    #[cfg(not(feature = "normal-phase-observer"))]
+    let _ = publication_trace;
     let binding = &fixture.binding;
     let payload_bytes = binding.manifest().size();
     let mut row = json!({"mode":mode,"source_budget_on":budget_on,"repeat":repeat,
@@ -338,7 +340,14 @@ fn observe(
         let mut session = CellBep52PeerSessionV1::new([214; 32], limits(deadline))?;
         #[cfg(feature = "normal-phase-observer")]
         let diagnostics = if normal_phase {
-            Some(phase::FetchDiagnostics::begin()?)
+            let operation_id = publication_trace.then(|| {
+                format!(
+                    "manifest:{}/mode:{mode}/metered:{}/repeat:{repeat}",
+                    digest_hex(binding.manifest_id()),
+                    u8::from(budget_on)
+                )
+            });
+            Some(phase::FetchDiagnostics::begin(operation_id.as_deref())?)
         } else {
             None
         };
@@ -485,12 +494,14 @@ fn emit(value: Value) -> Result<(), Box<dyn Error>> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let arguments: Vec<_> = std::env::args().skip(1).collect();
-    let (matrix, normal_phase) = match arguments.as_slice() {
-        [] => (Matrix::Original, false),
-        [flag] if flag == "--matched-io-v2" => (Matrix::MatchedIo, false),
+    let (matrix, normal_phase, publication_trace) = match arguments.as_slice() {
+        [] => (Matrix::Original, false, false),
+        [flag] if flag == "--matched-io-v2" => (Matrix::MatchedIo, false, false),
         #[cfg(feature = "normal-phase-observer")]
-        [matrix, phase] if matrix == "--matched-io-v2" && phase == "--normal-phase-v1" => (Matrix::MatchedIo, true),
-        _ => return Err("usage: parallel_throughput_observer [--matched-io-v2 [--normal-phase-v1]]; phase flag requires normal-phase-observer feature".into()),
+        [matrix, phase] if matrix == "--matched-io-v2" && phase == "--normal-phase-v1" => (Matrix::MatchedIo, true, false),
+        #[cfg(feature = "normal-phase-observer")]
+        [matrix, phase, trace] if matrix == "--matched-io-v2" && phase == "--normal-phase-v1" && trace == "--publication-trace-v1" => (Matrix::MatchedIo, true, true),
+        _ => return Err("usage: parallel_throughput_observer [--matched-io-v2 [--normal-phase-v1 [--publication-trace-v1]]]; phase flags require normal-phase-observer feature".into()),
     };
     let mut failed = 0;
     #[cfg(feature = "normal-phase-observer")]
@@ -536,7 +547,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
         #[cfg(feature = "normal-phase-observer")]
         if normal_phase {
-            preregistration["normal_phase"] = phase::preregistration();
+            preregistration["normal_phase"] = phase::preregistration(publication_trace);
         }
         emit(preregistration)?;
         let mut peers = Vec::new();
@@ -556,7 +567,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                         budget_on,
                         repeat,
                         deadline,
-                        (start, normal_phase),
+                        (start, normal_phase, publication_trace),
                     );
                     failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
                     #[cfg(feature = "normal-phase-observer")]

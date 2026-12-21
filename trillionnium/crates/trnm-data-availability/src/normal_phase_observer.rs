@@ -4,6 +4,8 @@
 use serde_json::{json, Value};
 use std::{cell::RefCell, io, marker::PhantomData, rc::Rc, time::Instant};
 
+mod publication_trace;
+
 #[derive(Clone, Copy)]
 pub(crate) enum Phase {
     ReceiverStartup,
@@ -71,6 +73,7 @@ struct State {
     open_spans: u64,
     peak_open_spans: u64,
     counters: [Counter; 8],
+    publication_trace: Option<Box<publication_trace::Trace>>,
 }
 thread_local! {
     static STATE: RefCell<State> = RefCell::new(State::default());
@@ -87,6 +90,7 @@ pub struct Snapshot {
     counters: [Counter; 8],
     open_spans: u64,
     peak_open_spans: u64,
+    publication_trace: Option<Box<publication_trace::Trace>>,
 }
 
 impl Collector {
@@ -107,6 +111,7 @@ impl Collector {
             state.open_spans = 0;
             state.peak_open_spans = 0;
             state.counters = [Counter::default(); 8];
+            state.publication_trace = None;
             Ok(state.generation)
         })?;
         Ok(Self {
@@ -116,13 +121,34 @@ impl Collector {
         })
     }
 
+    /// Explicit correlation for one bounded normal-input observation. The ID is
+    /// caller metadata, not a protocol operation or publication capability.
+    /// Existing `begin` collections keep their original counter-only output.
+    pub fn begin_with_publication_trace(operation_id: &str) -> Result<Self, &'static str> {
+        if operation_id.is_empty() || operation_id.len() > 256 || !operation_id.is_ascii() {
+            return Err("normal publication operation id must contain 1..=256 ASCII bytes");
+        }
+        let collector = Self::begin()?;
+        STATE.with(|state| {
+            state.borrow_mut().publication_trace = Some(Box::new(publication_trace::Trace::new(
+                operation_id,
+                collector.generation,
+            )));
+        });
+        Ok(collector)
+    }
+
     pub fn finish(mut self) -> Snapshot {
         let result = STATE.with(|state| {
             let mut state = state.borrow_mut();
+            if let Some(trace) = state.publication_trace.as_mut() {
+                trace.finish();
+            }
             let result = Snapshot {
                 counters: state.counters,
                 open_spans: state.open_spans,
                 peak_open_spans: state.peak_open_spans,
+                publication_trace: state.publication_trace.take(),
             };
             if state.generation == self.generation {
                 state.active = false;
@@ -141,6 +167,7 @@ impl Drop for Collector {
                 let mut state = state.borrow_mut();
                 if state.generation == self.generation {
                     state.active = false;
+                    state.publication_trace = None;
                 }
             });
         }
@@ -155,6 +182,10 @@ impl Snapshot {
                 .counters
                 .iter()
                 .all(|c| !c.overflow && c.cpu_clock_failures == 0)
+            && self
+                .publication_trace
+                .as_ref()
+                .is_none_or(|trace| trace.complete())
     }
 
     pub fn json(&self) -> Value {
@@ -163,17 +194,22 @@ impl Snapshot {
             .zip(self.counters)
             .map(|(name, counter)| ((*name).to_owned(), counter.json()))
             .collect();
-        json!({
+        let mut value = json!({
             "complete":self.complete(), "open_spans":self.open_spans,
             "peak_open_spans":self.peak_open_spans,
             "scope":"current consumer thread only; syscall elapsed includes scheduling and kernel work",
             "measurement_cost_subtracted":false, "phases":phases
-        })
+        });
+        if let Some(trace) = &self.publication_trace {
+            value["publication_trace"] = trace.json();
+        }
+        value
     }
 }
 
 pub(crate) struct Span {
     state: Option<(Phase, u64, Instant, Option<u64>)>,
+    publication_slot: Option<usize>,
     _thread: PhantomData<Rc<()>>,
 }
 
@@ -189,8 +225,23 @@ impl Span {
             Some(state.generation)
         });
         let state = generation.map(|generation| (phase, generation, Instant::now(), cpu_ns()));
+        // Extra clocks are inside the original measured span. Source threads
+        // without an active collection keep no trace and read no extra clock.
+        let publication_slot =
+            if generation.is_some() && matches!(phase, Phase::ReceiverChunkPublish) {
+                STATE.with(|state| {
+                    state
+                        .borrow_mut()
+                        .publication_trace
+                        .as_mut()
+                        .and_then(|trace| trace.start())
+                })
+            } else {
+                None
+            };
         Self {
             state,
+            publication_slot,
             _thread: PhantomData,
         }
     }
@@ -201,6 +252,9 @@ impl Drop for Span {
         let Some((phase, generation, start, start_cpu)) = self.state else {
             return;
         };
+        let publication_end = self
+            .publication_slot
+            .and_then(|_| publication_trace::monotonic_ns());
         let end_cpu = cpu_ns();
         let wall = u64::try_from(start.elapsed().as_nanos());
         STATE.with(|state| {
@@ -222,6 +276,10 @@ impl Drop for Span {
                 Counter::add(&mut c.thread_cpu_ns, ns, &mut c.overflow);
             } else {
                 Counter::add(&mut c.cpu_clock_failures, 1, &mut c.overflow);
+            }
+            if let Some((trace, slot)) = state.publication_trace.as_mut().zip(self.publication_slot)
+            {
+                trace.end(slot, publication_end);
             }
         });
     }
@@ -299,5 +357,90 @@ mod tests {
         assert_eq!(snapshot.counters[Phase::ReceiverReadback as usize].calls, 0);
         assert_eq!(snapshot.peak_open_spans, 1);
         assert!(snapshot.complete());
+        assert!(snapshot.json().get("publication_trace").is_none());
+    }
+
+    #[test]
+    fn normal_publication_ids_keep_operation_thread_and_call_order() {
+        let collector = Collector::begin_with_publication_trace("positive-two-calls-v1").unwrap();
+        assert_eq!(normal_phase_measure!(ReceiverChunkPublish, 7 + 11), 18);
+        let child = std::thread::spawn(|| normal_phase_measure!(ReceiverChunkPublish, 13 + 17));
+        assert_eq!(child.join().unwrap(), 30);
+        assert_eq!(normal_phase_measure!(ReceiverChunkPublish, 19 + 23), 42);
+        let snapshot = collector.finish();
+        assert!(snapshot.complete());
+        assert_eq!(
+            snapshot.counters[Phase::ReceiverChunkPublish as usize].calls,
+            2
+        );
+        let value = snapshot.json();
+        let trace = &value["publication_trace"];
+        assert_eq!(trace["operation_id"], "positive-two-calls-v1");
+        assert_eq!(trace["process_id"], std::process::id());
+        assert!(trace["thread_id"].as_u64().is_some_and(|id| id > 0));
+        assert_eq!(trace["attempted_publications"], 2);
+        let rows = trace["records"].as_array().unwrap();
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0]["publication_id"], 1);
+        assert_eq!(rows[1]["publication_id"], 2);
+        assert_eq!(rows[0]["phase_id"], "receiver_chunk_publish");
+        let stamp = |row: &Value, field: &str| row[field].as_str().unwrap().parse::<u64>().unwrap();
+        for row in rows {
+            assert!(stamp(row, "start_monotonic_ns") <= stamp(row, "end_monotonic_ns"));
+        }
+        assert!(stamp(&rows[0], "end_monotonic_ns") <= stamp(&rows[1], "start_monotonic_ns"));
+
+        let next = Collector::begin_with_publication_trace("positive-two-calls-v1")
+            .unwrap()
+            .finish()
+            .json();
+        assert_eq!(
+            next["publication_trace"]["operation_id"],
+            trace["operation_id"]
+        );
+        assert_eq!(
+            next["publication_trace"]["collector_generation"]
+                .as_str()
+                .unwrap()
+                .parse::<u64>()
+                .unwrap(),
+            trace["collector_generation"]
+                .as_str()
+                .unwrap()
+                .parse::<u64>()
+                .unwrap()
+                + 1
+        );
+    }
+
+    #[test]
+    fn normal_publication_trace_capacity_preserves_original_values() {
+        let collector = Collector::begin_with_publication_trace("positive-capacity-v1").unwrap();
+        let values: Vec<_> = (0..=publication_trace::CAPACITY)
+            .map(|value| normal_phase_measure!(ReceiverChunkPublish, value + 1))
+            .collect();
+        assert_eq!(
+            values,
+            (1..=publication_trace::CAPACITY + 1).collect::<Vec<_>>()
+        );
+        let snapshot = collector.finish();
+        assert!(!snapshot.complete());
+        assert_eq!(
+            snapshot.counters[Phase::ReceiverChunkPublish as usize].calls,
+            publication_trace::CAPACITY as u64 + 1
+        );
+        let value = snapshot.json();
+        let trace = &value["publication_trace"];
+        assert_eq!(trace["truncated"], true);
+        assert_eq!(trace["complete"], false);
+        assert_eq!(
+            trace["attempted_publications"],
+            publication_trace::CAPACITY + 1
+        );
+        assert_eq!(trace["retained_publications"], publication_trace::CAPACITY);
+        assert_eq!(
+            trace["records"].as_array().unwrap().len(),
+            publication_trace::CAPACITY
+        );
     }
 }

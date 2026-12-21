@@ -120,9 +120,13 @@ pub(super) struct FetchDiagnostics {
 }
 
 impl FetchDiagnostics {
-    pub(super) fn begin() -> Result<Self, Box<dyn Error>> {
+    pub(super) fn begin(publication_operation_id: Option<&str>) -> Result<Self, Box<dyn Error>> {
         let before = resources::Sample::read();
-        let collector = Collector::begin().map_err(io::Error::other)?;
+        let collector = match publication_operation_id {
+            Some(operation_id) => Collector::begin_with_publication_trace(operation_id),
+            None => Collector::begin(),
+        }
+        .map_err(io::Error::other)?;
         Ok(Self { before, collector })
     }
 
@@ -201,8 +205,8 @@ impl FetchDiagnostics {
     }
 }
 
-pub(super) fn preregistration() -> Value {
-    json!({
+pub(super) fn preregistration(publication_trace: bool) -> Value {
+    let mut value = json!({
         "schema":"trnm-normal-fetch-phases-v1", "explicit_feature_and_flag":true,
         "source_sha256":{
             "collector":hex::encode(Sha256::digest(include_bytes!("../../src/normal_phase_observer.rs"))),
@@ -220,5 +224,25 @@ pub(super) fn preregistration() -> Value {
         "source_work_owner_and_deadline_unchanged":true,
         "source_guard_overhead_remains_charged":true,
         "no_causal_or_direct_uninstrumented_goodput_equivalence":true
-    })
+    });
+    if publication_trace {
+        value["publication_trace"] = json!({
+            "schema":"trnm-normal-publication-trace-v1",
+            "explicit_additional_flag":"--publication-trace-v1",
+            "source_sha256":hex::encode(Sha256::digest(include_bytes!("../../src/normal_phase_observer/publication_trace.rs"))),
+            "capacity_per_collection":64,
+            "operation_id_fields":["manifest_id","mode","source_budget_on","repeat"],
+            "publication_id_scope":"monotonic ordinal within the process/thread/collector occurrence; an attempted call, not durable publication",
+            "only_receiver_chunk_publish_is_recorded":true,
+            "clock":"CLOCK_MONOTONIC",
+            "clock_anchors":"bracketed CLOCK_REALTIME samples before and after collection; no clock-stability proof",
+            "serialization_after_transfer":true,"per_call_log_io":false,
+            "trace_capacity_or_clock_failure_rewrites_business_return_value":false,
+            "trace_overhead_shares_existing_absolute_deadline":true,
+            "trace_overhead_may_change_deadline_outcome":true,
+            "incomplete_trace_cannot_pass_diagnostic_acceptance":true,
+            "no_syscall_or_scheduling_cause_inferred":true
+        });
+    }
+    value
 }
