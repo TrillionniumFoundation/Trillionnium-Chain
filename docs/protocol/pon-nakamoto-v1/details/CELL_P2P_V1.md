@@ -218,7 +218,7 @@ calls remain cooperative, so this is not a hard elapsed-time guarantee.
 
 Every connection disables close-time checkpoints, every writer disables automatic
 checkpoints and dirty-page spill, and `synchronous=FULL` remains required. Only
-this writer gate checkpoints. For the locked bundled SQLite 3.51.3 backend, one
+this writer gate checkpoints. The current source pins bundled SQLite 3.54.1. One
 transaction from an empty WAL has at most one frame per main-image page plus up
 to 16 FULL-sync padding frames. With main cap `C` and 4096-byte pages, the WAL
 file-length allowance is `32 + (C/4096 + 16) * 4120` bytes. Its separate SHM
@@ -228,15 +228,22 @@ post-write checks are invariant diagnostics, not the preventive limit. Preventio
 comes from serialized zero-WAL admission and the spill-free bounded transaction.
 A backend-version substitution fails closed pending new qualification.
 
-The 3.51.3 pin includes SQLite's
+The historical 3.51.3 pin includes SQLite's
 [upstream WAL-reset fix](https://www.sqlite.org/releaselog/3_51_3.html).
-The exact locked 3.46.0
-and 3.51.3 amalgamations have byte-identical `walFrames`, `walRestartLog`,
-`sqlite3SectorSize` and `unixShmMap` bodies and the same frame, sector and wal-index
-constants used above. That source comparison does not inherit an old runtime
-PASS. Qualification on the actual new backend reruns the held-reader refusal,
-dirty-transaction bounds, crash recovery and cold-reopen controls, plus a real
-connection-policy pollution control: the next ordinary write must restore the
+The retained comparison of the locked 3.46.0 and 3.51.3 amalgamations found
+byte-identical `walFrames`, `walRestartLog`, `sqlite3SectorSize` and `unixShmMap`
+bodies and the same frame, sector and wal-index constants. That comparison
+keeps its original backend identity and does not establish a new runtime PASS.
+
+The current `Cargo.lock` selects `rusqlite 0.41.1` / `libsqlite3-sys 0.39.1`,
+and `cache_wal::configure` requires `rusqlite::version_number() == 3_054_001`.
+The [sole plan](../../../development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md)
+records the separate 3.54.1 source review and preserves the earlier backend-pin
+refusal. Current code and current measurements must be labelled 3.54.1;
+historical 3.51.3 results must not be relabelled or inherited as qualification.
+Each backend qualification independently reruns held-reader refusal,
+dirty-transaction bounds, crash recovery and cold-reopen controls, plus the
+connection-policy control: the next ordinary write must restore the
 spill/checkpoint/FULL-sync policy, retain its committed WAL across last close,
 and recover the same chunk and counters through a read-only reopen.
 
@@ -542,17 +549,29 @@ Cells in the network. Local inference still needs the active weights and KV/
 activation memory. Remote execution of missing layers is a separate compute,
 privacy and latency protocol, not implemented by P2P byte fetch.
 
-BitTorrent v2 wire compatibility, a DHT and persistent request multiplexing are
-**reviewable PN5 adapter options**. Explicit TCQ2/TCS2 currently implements
-bounded sequential reuse, not multiplexing, and TCI1/TIS1 implements bounded
-inventory hints. Neither replaces the default TCQ1/TCS1 profile or the
-development rendezvous. Benchmark these profiles against the current serial and
-four-worker configurations using the same release, cached prefix, hosts, network
-faults, concurrency and total budgets. Record setup cost, verified useful MB/s,
+The original TCQ1/TCS1 profile above remains configured-peer transport.
+TCQ2/TCS2 adds bounded sequential reuse, and TCI1/TIS1 adds bounded inventory
+hints. Separate opt-in [BEP52 TCP](../../../development/specs/pon/CELL_BEP52_PEER_V1.md)
+and [larger storage-piece](../../../development/specs/pon/CELL_STORAGE_CAPACITY_V2.md)
+APIs are implemented, including explicit request windows and parallel peers.
+The [read-only DHT lookup](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs)
+can follow policy-admitted hints within one finite session; it does not start
+a DHT server, announce a provider or dial returned TCP endpoints automatically.
+These APIs do not silently replace the default transport or release owner.
+
+The retained [libtorrent interoperability observation](../../../../evidence/bep52-libtorrent-interop-20261207-7dca/README.md)
+records scoped localhost transfer with libtorrent 2.0.13 and the separate 2.0.12
+tail incompatibility. It is historical evidence for its fixed executable and
+inputs, not a new execution on the current source. An always-running public
+swarm, independently operated custody, sustained repair and ordinary Hepta
+admission remain separate PN3/PN5 qualification work.
+
+Compare profiles using the same release, cached prefix, hosts, network,
+concurrency and total reservations. Record setup cost, verified useful MB/s,
 time to complete the least-available mandatory object, CPU/RSS/disk cost and
-honest service under flash crowds; higher raw socket throughput alone fails the
-comparison. A rare-piece scheduler must use bounded observations and queues;
-untrusted availability claims cannot create unbounded probes or work.
+complete-release failures. A bounded inventory or DHT hint is not a measured
+supply guarantee, and higher raw socket throughput alone does not qualify the
+complete version.
 
 Deliver discovery after PN3 works with configured providers. Use a separately
 versioned peer/provider envelope with bounded TTL, candidate count, lookup hops,

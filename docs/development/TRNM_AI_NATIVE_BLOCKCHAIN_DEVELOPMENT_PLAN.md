@@ -18401,3 +18401,29 @@ Baseline binary is
 candidate binary
 `e3385ff4f08ec9e393d9c50e726300b44906d1d28122a8b2202f275ec8667919`.
 All whole-chain and production-activation qualification flags remain false.
+
+## 2026-12-20: align current Cell storage documentation with its implemented profiles
+
+Review exact source `22221d7b09148d8a1a145f853d28135c086acbc7` before this
+increment. Synchronize the current [Cell P2P contract](../protocol/pon-nakamoto-v1/details/CELL_P2P_V1.md)
+with its actual `cache_wal::configure` 3_054_001 requirement and locked
+rusqlite 0.41.1 / libsqlite3-sys 0.39.1 dependencies. Preserve the distinct
+historical 3.46.0/3.51.3 comparison, original backend-pin refusal and all
+previous runtime and campaign outcomes. This documentation change does not
+create new 3.54.1 backend qualification.
+
+Distinguish default TCQ1/TCS1 from the already implemented opt-in BEP52,
+windowed/parallel storage-piece and bounded read-only DHT lookup paths. Link
+the retained libtorrent 2.0.13 observation and its 2.0.12 incompatibility with
+their original source/executable identities. Do not describe these existing
+APIs as wholly unimplemented, or promote them to an always-running public
+swarm, independent custody, PN3 model adoption or PN5 sustained service.
+
+Align the current M12 description of M09's cache with its TCL4/schema-4
+implementation. Historical TCL3 controls and evidence remain unchanged; the
+cache allowance remains separate from paid retention and M12 funding.
+
+Only current descriptive Markdown changes. Runtime, codecs, stored schemas,
+resource budgets, dependency locks and qualification flags keep their original
+bytes. Validation of source correspondence and links is recorded separately;
+there is no new native transfer or performance measurement in this increment.
