@@ -1,0 +1,1383 @@
+{
+  "schema": "trnm-r3-independent-subphase-recomputation-v1",
+  "status": "PASS_INDEPENDENT_SUBPHASE_RECOMPUTATION",
+  "raw_sha256": "a66275f550bfdcb314c67d0c582acf5d8d1de5e97f9619034e3acc6c8a935dfe",
+  "source_manifest_sha256": "9147d8cc6662e4a5a8ab37a490bc1f170d40bacf6b3521fe2328ec6676f2df0d",
+  "arithmetic_and_scope_checks": 3277,
+  "observations": 36,
+  "parent_calls": 180,
+  "subphase_calls": 1620,
+  "pooled": {
+    "observations": 36,
+    "parent_wall_ns": 960996151,
+    "parent_thread_cpu_ns": 960420555,
+    "parts": [
+      {
+        "part": "input_full_validation",
+        "calls": 180,
+        "wall_ns": 307817595,
+        "thread_cpu_ns": 307666855,
+        "pooled_parent_wall_fraction": 0.32031095512681196,
+        "pooled_parent_cpu_fraction": 0.3203459707294582,
+        "mean_wall_ms_per_call": 1.71009775,
+        "mean_thread_cpu_ms_per_call": 1.7092603055555555
+      },
+      {
+        "part": "writer_permit",
+        "calls": 180,
+        "wall_ns": 712704,
+        "thread_cpu_ns": 690161,
+        "pooled_parent_wall_fraction": 0.0007416304417643812,
+        "pooled_parent_cpu_fraction": 0.0007186029041204767,
+        "mean_wall_ms_per_call": 0.003959466666666666,
+        "mean_thread_cpu_ms_per_call": 0.0038342277777777775
+      },
+      {
+        "part": "prewrite_file_checks",
+        "calls": 180,
+        "wall_ns": 2197193,
+        "thread_cpu_ns": 2174882,
+        "pooled_parent_wall_fraction": 0.0022863702395827805,
+        "pooled_parent_cpu_fraction": 0.0022645100510161405,
+        "mean_wall_ms_per_call": 0.012206627777777777,
+        "mean_thread_cpu_ms_per_call": 0.012082677777777776
+      },
+      {
+        "part": "pager_policy",
+        "calls": 180,
+        "wall_ns": 6866607,
+        "thread_cpu_ns": 6842481,
+        "pooled_parent_wall_fraction": 0.007145301251055687,
+        "pooled_parent_cpu_fraction": 0.007124463303474383,
+        "mean_wall_ms_per_call": 0.03814781666666667,
+        "mean_thread_cpu_ms_per_call": 0.038013783333333336
+      },
+      {
+        "part": "wal_checkpoint_wrapper",
+        "calls": 180,
+        "wall_ns": 252401294,
+        "thread_cpu_ns": 252257678,
+        "pooled_parent_wall_fraction": 0.2626454785873539,
+        "pooled_parent_cpu_fraction": 0.26265335189541,
+        "mean_wall_ms_per_call": 1.402229411111111,
+        "mean_thread_cpu_ms_per_call": 1.4014315444444443
+      },
+      {
+        "part": "begin_immediate",
+        "calls": 180,
+        "wall_ns": 1436408,
+        "thread_cpu_ns": 1411690,
+        "pooled_parent_wall_fraction": 0.0014947073393637349,
+        "pooled_parent_cpu_fraction": 0.0014698665003062123,
+        "mean_wall_ms_per_call": 0.007980044444444445,
+        "mean_thread_cpu_ms_per_call": 0.007842722222222223
+      },
+      {
+        "part": "sqlite_operation",
+        "calls": 180,
+        "wall_ns": 140653014,
+        "thread_cpu_ns": 140486341,
+        "pooled_parent_wall_fraction": 0.14636168298243268,
+        "pooled_parent_cpu_fraction": 0.14627585828793513,
+        "mean_wall_ms_per_call": 0.7814056333333333,
+        "mean_thread_cpu_ms_per_call": 0.7804796722222223
+      },
+      {
+        "part": "commit",
+        "calls": 180,
+        "wall_ns": 246614692,
+        "thread_cpu_ns": 246273806,
+        "pooled_parent_wall_fraction": 0.25662401638484816,
+        "pooled_parent_cpu_fraction": 0.25642288132827395,
+        "mean_wall_ms_per_call": 1.370081622222222,
+        "mean_thread_cpu_ms_per_call": 1.3681878111111112
+      },
+      {
+        "part": "postwrite_sidecars",
+        "calls": 180,
+        "wall_ns": 1014987,
+        "thread_cpu_ns": 990560,
+        "pooled_parent_wall_fraction": 0.001056182169870106,
+        "pooled_parent_cpu_fraction": 0.0010313815076562996,
+        "mean_wall_ms_per_call": 0.005638816666666667,
+        "mean_thread_cpu_ms_per_call": 0.005503111111111111
+      }
+    ],
+    "residual_wall_ns": 1281657,
+    "residual_thread_cpu_ns": 1626101,
+    "subphase_wall_coverage_fraction": 0.9986663245230833,
+    "subphase_cpu_coverage_fraction": 0.9983068865076508
+  },
+  "groups": [
+    {
+      "observations": 3,
+      "parent_wall_ns": 30920718,
+      "parent_thread_cpu_ns": 30904421,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 6,
+          "wall_ns": 10567599,
+          "thread_cpu_ns": 10554327,
+          "pooled_parent_wall_fraction": 0.3417643471280324,
+          "pooled_parent_cpu_fraction": 0.34151511850035954,
+          "mean_wall_ms_per_call": 1.7612665,
+          "mean_thread_cpu_ms_per_call": 1.7590545
+        },
+        {
+          "part": "writer_permit",
+          "calls": 6,
+          "wall_ns": 23220,
+          "thread_cpu_ns": 22450,
+          "pooled_parent_wall_fraction": 0.0007509528077582157,
+          "pooled_parent_cpu_fraction": 0.0007264332827979531,
+          "mean_wall_ms_per_call": 0.00387,
+          "mean_thread_cpu_ms_per_call": 0.0037416666666666666
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 6,
+          "wall_ns": 82257,
+          "thread_cpu_ns": 81520,
+          "pooled_parent_wall_fraction": 0.0026602551725998084,
+          "pooled_parent_cpu_fraction": 0.002637810299050741,
+          "mean_wall_ms_per_call": 0.0137095,
+          "mean_thread_cpu_ms_per_call": 0.013586666666666665
+        },
+        {
+          "part": "pager_policy",
+          "calls": 6,
+          "wall_ns": 225141,
+          "thread_cpu_ns": 224270,
+          "pooled_parent_wall_fraction": 0.007281234543130596,
+          "pooled_parent_cpu_fraction": 0.0072568905270867234,
+          "mean_wall_ms_per_call": 0.0375235,
+          "mean_thread_cpu_ms_per_call": 0.03737833333333333
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 6,
+          "wall_ns": 5870756,
+          "thread_cpu_ns": 5869583,
+          "pooled_parent_wall_fraction": 0.18986480197516759,
+          "pooled_parent_cpu_fraction": 0.18992696870133888,
+          "mean_wall_ms_per_call": 0.9784593333333333,
+          "mean_thread_cpu_ms_per_call": 0.9782638333333333
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 6,
+          "wall_ns": 44109,
+          "thread_cpu_ns": 43330,
+          "pooled_parent_wall_fraction": 0.0014265192677608586,
+          "pooled_parent_cpu_fraction": 0.0014020647725450025,
+          "mean_wall_ms_per_call": 0.0073515,
+          "mean_thread_cpu_ms_per_call": 0.007221666666666667
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 6,
+          "wall_ns": 4592280,
+          "thread_cpu_ns": 4590195,
+          "pooled_parent_wall_fraction": 0.14851789664133933,
+          "pooled_parent_cpu_fraction": 0.14852874933330737,
+          "mean_wall_ms_per_call": 0.76538,
+          "mean_thread_cpu_ms_per_call": 0.7650325
+        },
+        {
+          "part": "commit",
+          "calls": 6,
+          "wall_ns": 9441890,
+          "thread_cpu_ns": 9435396,
+          "pooled_parent_wall_fraction": 0.3053580450492773,
+          "pooled_parent_cpu_fraction": 0.30530893945562027,
+          "mean_wall_ms_per_call": 1.5736483333333333,
+          "mean_thread_cpu_ms_per_call": 1.572566
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 6,
+          "wall_ns": 36289,
+          "thread_cpu_ns": 35560,
+          "pooled_parent_wall_fraction": 0.0011736144031325533,
+          "pooled_parent_cpu_fraction": 0.0011506444336879828,
+          "mean_wall_ms_per_call": 0.006048166666666667,
+          "mean_thread_cpu_ms_per_call": 0.005926666666666667
+        }
+      ],
+      "residual_wall_ns": 37177,
+      "residual_thread_cpu_ns": 47790,
+      "subphase_wall_coverage_fraction": 0.9987976669881986,
+      "subphase_cpu_coverage_fraction": 0.9984536193057945,
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "source_budget_on": false,
+      "median_instrumented_verified_goodput_mib_s": 27.26693060214759
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 31244519,
+      "parent_thread_cpu_ns": 31084372,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 6,
+          "wall_ns": 10075809,
+          "thread_cpu_ns": 10074827,
+          "pooled_parent_wall_fraction": 0.3224824488416672,
+          "pooled_parent_cpu_fraction": 0.3241122902531214,
+          "mean_wall_ms_per_call": 1.6793015,
+          "mean_thread_cpu_ms_per_call": 1.6791378333333333
+        },
+        {
+          "part": "writer_permit",
+          "calls": 6,
+          "wall_ns": 27587,
+          "thread_cpu_ns": 26940,
+          "pooled_parent_wall_fraction": 0.0008829388604126055,
+          "pooled_parent_cpu_fraction": 0.0008666734524988955,
+          "mean_wall_ms_per_call": 0.004597833333333333,
+          "mean_thread_cpu_ms_per_call": 0.00449
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 6,
+          "wall_ns": 81099,
+          "thread_cpu_ns": 80350,
+          "pooled_parent_wall_fraction": 0.0025956232515533363,
+          "pooled_parent_cpu_fraction": 0.0025849002193127787,
+          "mean_wall_ms_per_call": 0.0135165,
+          "mean_thread_cpu_ms_per_call": 0.013391666666666666
+        },
+        {
+          "part": "pager_policy",
+          "calls": 6,
+          "wall_ns": 235830,
+          "thread_cpu_ns": 235070,
+          "pooled_parent_wall_fraction": 0.007547883838442192,
+          "pooled_parent_cpu_fraction": 0.007562321027428188,
+          "mean_wall_ms_per_call": 0.039305,
+          "mean_thread_cpu_ms_per_call": 0.039178333333333336
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 6,
+          "wall_ns": 5895075,
+          "thread_cpu_ns": 5894245,
+          "pooled_parent_wall_fraction": 0.18867549217192303,
+          "pooled_parent_cpu_fraction": 0.1896208487017206,
+          "mean_wall_ms_per_call": 0.9825125,
+          "mean_thread_cpu_ms_per_call": 0.9823741666666667
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 6,
+          "wall_ns": 44279,
+          "thread_cpu_ns": 43420,
+          "pooled_parent_wall_fraction": 0.0014171765614314625,
+          "pooled_parent_cpu_fraction": 0.001396843404138903,
+          "mean_wall_ms_per_call": 0.007379833333333333,
+          "mean_thread_cpu_ms_per_call": 0.007236666666666667
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 6,
+          "wall_ns": 5053004,
+          "thread_cpu_ns": 5041843,
+          "pooled_parent_wall_fraction": 0.16172449318230822,
+          "pooled_parent_cpu_fraction": 0.16219864438631734,
+          "mean_wall_ms_per_call": 0.8421673333333334,
+          "mean_thread_cpu_ms_per_call": 0.8403071666666666
+        },
+        {
+          "part": "commit",
+          "calls": 6,
+          "wall_ns": 9741981,
+          "thread_cpu_ns": 9588037,
+          "pooled_parent_wall_fraction": 0.31179807888865246,
+          "pooled_parent_cpu_fraction": 0.3084520092604734,
+          "mean_wall_ms_per_call": 1.6236635,
+          "mean_thread_cpu_ms_per_call": 1.5980061666666667
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 6,
+          "wall_ns": 39117,
+          "thread_cpu_ns": 38350,
+          "pooled_parent_wall_fraction": 0.0012519635843969946,
+          "pooled_parent_cpu_fraction": 0.0012337389347933424,
+          "mean_wall_ms_per_call": 0.0065195,
+          "mean_thread_cpu_ms_per_call": 0.006391666666666667
+        }
+      ],
+      "residual_wall_ns": 50738,
+      "residual_thread_cpu_ns": 61290,
+      "subphase_wall_coverage_fraction": 0.9983760991807875,
+      "subphase_cpu_coverage_fraction": 0.9980282696398048,
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "source_budget_on": true,
+      "median_instrumented_verified_goodput_mib_s": 25.821328946401437
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 28795965,
+      "parent_thread_cpu_ns": 28782549,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 6,
+          "wall_ns": 10318690,
+          "thread_cpu_ns": 10317467,
+          "pooled_parent_wall_fraction": 0.3583380518763653,
+          "pooled_parent_cpu_fraction": 0.35846258786878116,
+          "mean_wall_ms_per_call": 1.7197816666666668,
+          "mean_thread_cpu_ms_per_call": 1.7195778333333334
+        },
+        {
+          "part": "writer_permit",
+          "calls": 6,
+          "wall_ns": 28357,
+          "thread_cpu_ns": 27700,
+          "pooled_parent_wall_fraction": 0.000984756023977665,
+          "pooled_parent_cpu_fraction": 0.0009623887029602555,
+          "mean_wall_ms_per_call": 0.004726166666666667,
+          "mean_thread_cpu_ms_per_call": 0.004616666666666667
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 6,
+          "wall_ns": 82109,
+          "thread_cpu_ns": 81381,
+          "pooled_parent_wall_fraction": 0.0028514064383673198,
+          "pooled_parent_cpu_fraction": 0.0028274424200580707,
+          "mean_wall_ms_per_call": 0.013684833333333334,
+          "mean_thread_cpu_ms_per_call": 0.0135635
+        },
+        {
+          "part": "pager_policy",
+          "calls": 6,
+          "wall_ns": 240791,
+          "thread_cpu_ns": 240010,
+          "pooled_parent_wall_fraction": 0.008361970157971785,
+          "pooled_parent_cpu_fraction": 0.008338733306768625,
+          "mean_wall_ms_per_call": 0.04013183333333334,
+          "mean_thread_cpu_ms_per_call": 0.040001666666666665
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 6,
+          "wall_ns": 5634084,
+          "thread_cpu_ns": 5619114,
+          "pooled_parent_wall_fraction": 0.19565532879346118,
+          "pooled_parent_cpu_fraction": 0.19522642000887414,
+          "mean_wall_ms_per_call": 0.939014,
+          "mean_thread_cpu_ms_per_call": 0.936519
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 6,
+          "wall_ns": 53857,
+          "thread_cpu_ns": 52820,
+          "pooled_parent_wall_fraction": 0.001870296758591004,
+          "pooled_parent_cpu_fraction": 0.0018351397577747544,
+          "mean_wall_ms_per_call": 0.008976166666666665,
+          "mean_thread_cpu_ms_per_call": 0.008803333333333333
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 6,
+          "wall_ns": 4512673,
+          "thread_cpu_ns": 4510431,
+          "pooled_parent_wall_fraction": 0.15671199072508943,
+          "pooled_parent_cpu_fraction": 0.15670714223399743,
+          "mean_wall_ms_per_call": 0.7521121666666666,
+          "mean_thread_cpu_ms_per_call": 0.7517385
+        },
+        {
+          "part": "commit",
+          "calls": 6,
+          "wall_ns": 7842788,
+          "thread_cpu_ns": 7840966,
+          "pooled_parent_wall_fraction": 0.2723571861543796,
+          "pooled_parent_cpu_fraction": 0.2724208338879229,
+          "mean_wall_ms_per_call": 1.3071313333333332,
+          "mean_thread_cpu_ms_per_call": 1.3068276666666667
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 6,
+          "wall_ns": 30877,
+          "thread_cpu_ns": 30170,
+          "pooled_parent_wall_fraction": 0.001072268284810042,
+          "pooled_parent_cpu_fraction": 0.0010482045909137512,
+          "mean_wall_ms_per_call": 0.005146166666666667,
+          "mean_thread_cpu_ms_per_call": 0.0050283333333333334
+        }
+      ],
+      "residual_wall_ns": 51739,
+      "residual_thread_cpu_ns": 62490,
+      "subphase_wall_coverage_fraction": 0.9982032552130133,
+      "subphase_cpu_coverage_fraction": 0.997828892778051,
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "source_budget_on": false,
+      "median_instrumented_verified_goodput_mib_s": 25.32166538846065
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 30434236,
+      "parent_thread_cpu_ns": 30414381,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 6,
+          "wall_ns": 10034218,
+          "thread_cpu_ns": 10033476,
+          "pooled_parent_wall_fraction": 0.32970165572745114,
+          "pooled_parent_cpu_fraction": 0.32989249394883297,
+          "mean_wall_ms_per_call": 1.6723696666666668,
+          "mean_thread_cpu_ms_per_call": 1.672246
+        },
+        {
+          "part": "writer_permit",
+          "calls": 6,
+          "wall_ns": 26139,
+          "thread_cpu_ns": 25470,
+          "pooled_parent_wall_fraction": 0.0008588682824172093,
+          "pooled_parent_cpu_fraction": 0.0008374327920729342,
+          "mean_wall_ms_per_call": 0.0043565,
+          "mean_thread_cpu_ms_per_call": 0.004245
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 6,
+          "wall_ns": 76327,
+          "thread_cpu_ns": 75620,
+          "pooled_parent_wall_fraction": 0.002507932185319191,
+          "pooled_parent_cpu_fraction": 0.0024863238216158334,
+          "mean_wall_ms_per_call": 0.012721166666666665,
+          "mean_thread_cpu_ms_per_call": 0.012603333333333334
+        },
+        {
+          "part": "pager_policy",
+          "calls": 6,
+          "wall_ns": 252802,
+          "thread_cpu_ns": 252070,
+          "pooled_parent_wall_fraction": 0.008306500613322445,
+          "pooled_parent_cpu_fraction": 0.008287855669329585,
+          "mean_wall_ms_per_call": 0.042133666666666666,
+          "mean_thread_cpu_ms_per_call": 0.04201166666666666
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 6,
+          "wall_ns": 5533797,
+          "thread_cpu_ns": 5532565,
+          "pooled_parent_wall_fraction": 0.18182802420274324,
+          "pooled_parent_cpu_fraction": 0.18190621732528436,
+          "mean_wall_ms_per_call": 0.9222995,
+          "mean_thread_cpu_ms_per_call": 0.9220941666666667
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 6,
+          "wall_ns": 47918,
+          "thread_cpu_ns": 47160,
+          "pooled_parent_wall_fraction": 0.00157447684903278,
+          "pooled_parent_cpu_fraction": 0.0015505822722481184,
+          "mean_wall_ms_per_call": 0.007986333333333333,
+          "mean_thread_cpu_ms_per_call": 0.00786
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 6,
+          "wall_ns": 4688976,
+          "thread_cpu_ns": 4678573,
+          "pooled_parent_wall_fraction": 0.15406912136713405,
+          "pooled_parent_cpu_fraction": 0.1538276580411089,
+          "mean_wall_ms_per_call": 0.781496,
+          "mean_thread_cpu_ms_per_call": 0.7797621666666666
+        },
+        {
+          "part": "commit",
+          "calls": 6,
+          "wall_ns": 9679143,
+          "thread_cpu_ns": 9664367,
+          "pooled_parent_wall_fraction": 0.3180346961888578,
+          "pooled_parent_cpu_fraction": 0.317756491575482,
+          "mean_wall_ms_per_call": 1.6131905,
+          "mean_thread_cpu_ms_per_call": 1.6107278333333332
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 6,
+          "wall_ns": 47687,
+          "thread_cpu_ns": 46660,
+          "pooled_parent_wall_fraction": 0.0015668867127139317,
+          "pooled_parent_cpu_fraction": 0.001534142680727252,
+          "mean_wall_ms_per_call": 0.007947833333333333,
+          "mean_thread_cpu_ms_per_call": 0.007776666666666667
+        }
+      ],
+      "residual_wall_ns": 47229,
+      "residual_thread_cpu_ns": 58420,
+      "subphase_wall_coverage_fraction": 0.9984481621289918,
+      "subphase_cpu_coverage_fraction": 0.998079198126702,
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "source_budget_on": true,
+      "median_instrumented_verified_goodput_mib_s": 25.54793420936859
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 28845834,
+      "parent_thread_cpu_ns": 28840341,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 6,
+          "wall_ns": 10400116,
+          "thread_cpu_ns": 10392847,
+          "pooled_parent_wall_fraction": 0.3605413523491815,
+          "pooled_parent_cpu_fraction": 0.36035797912375583,
+          "mean_wall_ms_per_call": 1.7333526666666668,
+          "mean_thread_cpu_ms_per_call": 1.7321411666666668
+        },
+        {
+          "part": "writer_permit",
+          "calls": 6,
+          "wall_ns": 18659,
+          "thread_cpu_ns": 17970,
+          "pooled_parent_wall_fraction": 0.0006468525056339158,
+          "pooled_parent_cpu_fraction": 0.000623085559217209,
+          "mean_wall_ms_per_call": 0.0031098333333333334,
+          "mean_thread_cpu_ms_per_call": 0.002995
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 6,
+          "wall_ns": 56629,
+          "thread_cpu_ns": 55930,
+          "pooled_parent_wall_fraction": 0.001963160434189561,
+          "pooled_parent_cpu_fraction": 0.001939297458376099,
+          "mean_wall_ms_per_call": 0.009438166666666666,
+          "mean_thread_cpu_ms_per_call": 0.009321666666666666
+        },
+        {
+          "part": "pager_policy",
+          "calls": 6,
+          "wall_ns": 186102,
+          "thread_cpu_ns": 185290,
+          "pooled_parent_wall_fraction": 0.006451607535424353,
+          "pooled_parent_cpu_fraction": 0.006424681317048228,
+          "mean_wall_ms_per_call": 0.031017,
+          "mean_thread_cpu_ms_per_call": 0.03088166666666667
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 6,
+          "wall_ns": 4693598,
+          "thread_cpu_ns": 4692513,
+          "pooled_parent_wall_fraction": 0.16271320149731153,
+          "pooled_parent_cpu_fraction": 0.16270657132660116,
+          "mean_wall_ms_per_call": 0.7822663333333334,
+          "mean_thread_cpu_ms_per_call": 0.7820855
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 6,
+          "wall_ns": 36568,
+          "thread_cpu_ns": 35840,
+          "pooled_parent_wall_fraction": 0.001267704722976635,
+          "pooled_parent_cpu_fraction": 0.0012427037530520183,
+          "mean_wall_ms_per_call": 0.006094666666666667,
+          "mean_thread_cpu_ms_per_call": 0.005973333333333333
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 6,
+          "wall_ns": 5210519,
+          "thread_cpu_ns": 5208425,
+          "pooled_parent_wall_fraction": 0.18063332819567637,
+          "pooled_parent_cpu_fraction": 0.18059512541824663,
+          "mean_wall_ms_per_call": 0.8684198333333334,
+          "mean_thread_cpu_ms_per_call": 0.8680708333333333
+        },
+        {
+          "part": "commit",
+          "calls": 6,
+          "wall_ns": 8174625,
+          "thread_cpu_ns": 8173486,
+          "pooled_parent_wall_fraction": 0.28339014222989706,
+          "pooled_parent_cpu_fraction": 0.28340462409927814,
+          "mean_wall_ms_per_call": 1.3624375,
+          "mean_thread_cpu_ms_per_call": 1.3622476666666667
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 6,
+          "wall_ns": 28520,
+          "thread_cpu_ns": 27810,
+          "pooled_parent_wall_fraction": 0.0009887042960865684,
+          "pooled_parent_cpu_fraction": 0.00096427431284533,
+          "mean_wall_ms_per_call": 0.004753333333333333,
+          "mean_thread_cpu_ms_per_call": 0.004635
+        }
+      ],
+      "residual_wall_ns": 40498,
+      "residual_thread_cpu_ns": 50230,
+      "subphase_wall_coverage_fraction": 0.9985960537663775,
+      "subphase_cpu_coverage_fraction": 0.9982583423684207,
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "source_budget_on": false,
+      "median_instrumented_verified_goodput_mib_s": 40.69072712752611
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 29839986,
+      "parent_thread_cpu_ns": 29829438,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 6,
+          "wall_ns": 10070227,
+          "thread_cpu_ns": 10064856,
+          "pooled_parent_wall_fraction": 0.3374742535066873,
+          "pooled_parent_cpu_fraction": 0.33741353088851356,
+          "mean_wall_ms_per_call": 1.6783711666666667,
+          "mean_thread_cpu_ms_per_call": 1.677476
+        },
+        {
+          "part": "writer_permit",
+          "calls": 6,
+          "wall_ns": 20509,
+          "thread_cpu_ns": 19670,
+          "pooled_parent_wall_fraction": 0.0006872992500733747,
+          "pooled_parent_cpu_fraction": 0.0006594157087371206,
+          "mean_wall_ms_per_call": 0.0034181666666666666,
+          "mean_thread_cpu_ms_per_call": 0.0032783333333333336
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 6,
+          "wall_ns": 65649,
+          "thread_cpu_ns": 64871,
+          "pooled_parent_wall_fraction": 0.002200034544252132,
+          "pooled_parent_cpu_fraction": 0.002174730881621035,
+          "mean_wall_ms_per_call": 0.0109415,
+          "mean_thread_cpu_ms_per_call": 0.010811833333333335
+        },
+        {
+          "part": "pager_policy",
+          "calls": 6,
+          "wall_ns": 220092,
+          "thread_cpu_ns": 219290,
+          "pooled_parent_wall_fraction": 0.007375740725883719,
+          "pooled_parent_cpu_fraction": 0.0073514626725451546,
+          "mean_wall_ms_per_call": 0.036682,
+          "mean_thread_cpu_ms_per_call": 0.036548333333333335
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 6,
+          "wall_ns": 5092712,
+          "thread_cpu_ns": 5091324,
+          "pooled_parent_wall_fraction": 0.17066737229702453,
+          "pooled_parent_cpu_fraction": 0.17068119084241548,
+          "mean_wall_ms_per_call": 0.8487853333333334,
+          "mean_thread_cpu_ms_per_call": 0.848554
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 6,
+          "wall_ns": 47159,
+          "thread_cpu_ns": 46240,
+          "pooled_parent_wall_fraction": 0.0015803961838319897,
+          "pooled_parent_cpu_fraction": 0.0015501465364516757,
+          "mean_wall_ms_per_call": 0.007859833333333333,
+          "mean_thread_cpu_ms_per_call": 0.007706666666666667
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 6,
+          "wall_ns": 5171839,
+          "thread_cpu_ns": 5168441,
+          "pooled_parent_wall_fraction": 0.17331908265640608,
+          "pooled_parent_cpu_fraction": 0.17326645577432603,
+          "mean_wall_ms_per_call": 0.8619731666666667,
+          "mean_thread_cpu_ms_per_call": 0.8614068333333333
+        },
+        {
+          "part": "commit",
+          "calls": 6,
+          "wall_ns": 9055073,
+          "thread_cpu_ns": 9046636,
+          "pooled_parent_wall_fraction": 0.303454331379378,
+          "pooled_parent_cpu_fraction": 0.3032787945921073,
+          "mean_wall_ms_per_call": 1.5091788333333334,
+          "mean_thread_cpu_ms_per_call": 1.5077726666666666
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 6,
+          "wall_ns": 49889,
+          "thread_cpu_ns": 48890,
+          "pooled_parent_wall_fraction": 0.0016718841624121406,
+          "pooled_parent_cpu_fraction": 0.001638984951711125,
+          "mean_wall_ms_per_call": 0.008314833333333334,
+          "mean_thread_cpu_ms_per_call": 0.008148333333333334
+        }
+      ],
+      "residual_wall_ns": 46837,
+      "residual_thread_cpu_ns": 59220,
+      "subphase_wall_coverage_fraction": 0.9984303947059493,
+      "subphase_cpu_coverage_fraction": 0.9980147128484285,
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "median_instrumented_verified_goodput_mib_s": 38.72977529923568
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 133043788,
+      "parent_thread_cpu_ns": 132954889,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 24,
+          "wall_ns": 42322995,
+          "thread_cpu_ns": 42283100,
+          "pooled_parent_wall_fraction": 0.31811327410491347,
+          "pooled_parent_cpu_fraction": 0.3180259132855205,
+          "mean_wall_ms_per_call": 1.763458125,
+          "mean_thread_cpu_ms_per_call": 1.7617958333333332
+        },
+        {
+          "part": "writer_permit",
+          "calls": 24,
+          "wall_ns": 98667,
+          "thread_cpu_ns": 95160,
+          "pooled_parent_wall_fraction": 0.0007416129793297827,
+          "pooled_parent_cpu_fraction": 0.0007157314839321177,
+          "mean_wall_ms_per_call": 0.004111125,
+          "mean_thread_cpu_ms_per_call": 0.003965
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 24,
+          "wall_ns": 339467,
+          "thread_cpu_ns": 336430,
+          "pooled_parent_wall_fraction": 0.002551543406145351,
+          "pooled_parent_cpu_fraction": 0.002530407136814653,
+          "mean_wall_ms_per_call": 0.014144458333333334,
+          "mean_thread_cpu_ms_per_call": 0.014017916666666666
+        },
+        {
+          "part": "pager_policy",
+          "calls": 24,
+          "wall_ns": 949267,
+          "thread_cpu_ns": 945590,
+          "pooled_parent_wall_fraction": 0.007134996787674145,
+          "pooled_parent_cpu_fraction": 0.00711211153732,
+          "mean_wall_ms_per_call": 0.03955279166666666,
+          "mean_thread_cpu_ms_per_call": 0.039399583333333335
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 24,
+          "wall_ns": 38205557,
+          "thread_cpu_ns": 38180276,
+          "pooled_parent_wall_fraction": 0.2871652827563809,
+          "pooled_parent_cpu_fraction": 0.28716714584297837,
+          "mean_wall_ms_per_call": 1.5918982083333333,
+          "mean_thread_cpu_ms_per_call": 1.5908448333333332
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 24,
+          "wall_ns": 199331,
+          "thread_cpu_ns": 196190,
+          "pooled_parent_wall_fraction": 0.0014982360544334471,
+          "pooled_parent_cpu_fraction": 0.0014756132811332722,
+          "mean_wall_ms_per_call": 0.008305458333333333,
+          "mean_thread_cpu_ms_per_call": 0.008174583333333332
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 24,
+          "wall_ns": 18375530,
+          "thread_cpu_ns": 18357542,
+          "pooled_parent_wall_fraction": 0.13811640720873042,
+          "pooled_parent_cpu_fraction": 0.13807346339855167,
+          "mean_wall_ms_per_call": 0.7656470833333334,
+          "mean_thread_cpu_ms_per_call": 0.7648975833333334
+        },
+        {
+          "part": "commit",
+          "calls": 24,
+          "wall_ns": 32264903,
+          "thread_cpu_ns": 32222031,
+          "pooled_parent_wall_fraction": 0.24251341220080114,
+          "pooled_parent_cpu_fraction": 0.2423531112120292,
+          "mean_wall_ms_per_call": 1.3443709583333332,
+          "mean_thread_cpu_ms_per_call": 1.342584625
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 24,
+          "wall_ns": 124795,
+          "thread_cpu_ns": 121560,
+          "pooled_parent_wall_fraction": 0.0009379994502261165,
+          "pooled_parent_cpu_fraction": 0.0009142950734214821,
+          "mean_wall_ms_per_call": 0.005199791666666667,
+          "mean_thread_cpu_ms_per_call": 0.005065
+        }
+      ],
+      "residual_wall_ns": 163276,
+      "residual_thread_cpu_ns": 217010,
+      "subphase_wall_coverage_fraction": 0.9987727649486348,
+      "subphase_cpu_coverage_fraction": 0.9983677922517012,
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "source_budget_on": false,
+      "median_instrumented_verified_goodput_mib_s": 30.026354957470932
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 128964940,
+      "parent_thread_cpu_ns": 128925024,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 24,
+          "wall_ns": 41339444,
+          "thread_cpu_ns": 41329726,
+          "pooled_parent_wall_fraction": 0.32054792566103624,
+          "pooled_parent_cpu_fraction": 0.3205717921758929,
+          "mean_wall_ms_per_call": 1.7224768333333333,
+          "mean_thread_cpu_ms_per_call": 1.7220719166666667
+        },
+        {
+          "part": "writer_permit",
+          "calls": 24,
+          "wall_ns": 94847,
+          "thread_cpu_ns": 92020,
+          "pooled_parent_wall_fraction": 0.0007354479442242209,
+          "pooled_parent_cpu_fraction": 0.0007137481704094932,
+          "mean_wall_ms_per_call": 0.003951958333333333,
+          "mean_thread_cpu_ms_per_call": 0.0038341666666666667
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 24,
+          "wall_ns": 291081,
+          "thread_cpu_ns": 288060,
+          "pooled_parent_wall_fraction": 0.002257055289600414,
+          "pooled_parent_cpu_fraction": 0.0022343218644659706,
+          "mean_wall_ms_per_call": 0.012128375,
+          "mean_thread_cpu_ms_per_call": 0.0120025
+        },
+        {
+          "part": "pager_policy",
+          "calls": 24,
+          "wall_ns": 1003625,
+          "thread_cpu_ns": 1000370,
+          "pooled_parent_wall_fraction": 0.007782153816378312,
+          "pooled_parent_cpu_fraction": 0.007759315988182403,
+          "mean_wall_ms_per_call": 0.041817708333333335,
+          "mean_thread_cpu_ms_per_call": 0.041682083333333335
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 24,
+          "wall_ns": 36372802,
+          "thread_cpu_ns": 36354883,
+          "pooled_parent_wall_fraction": 0.2820363580985654,
+          "pooled_parent_cpu_fraction": 0.28198469057488795,
+          "mean_wall_ms_per_call": 1.5155334166666667,
+          "mean_thread_cpu_ms_per_call": 1.5147867916666669
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 24,
+          "wall_ns": 192402,
+          "thread_cpu_ns": 189110,
+          "pooled_parent_wall_fraction": 0.0014918938433965076,
+          "pooled_parent_cpu_fraction": 0.0014668215225618264,
+          "mean_wall_ms_per_call": 0.00801675,
+          "mean_thread_cpu_ms_per_call": 0.007879583333333332
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 24,
+          "wall_ns": 18285352,
+          "thread_cpu_ns": 18269965,
+          "pooled_parent_wall_fraction": 0.1417854495958359,
+          "pooled_parent_cpu_fraction": 0.14170999882846638,
+          "mean_wall_ms_per_call": 0.7618896666666666,
+          "mean_thread_cpu_ms_per_call": 0.7612485416666667
+        },
+        {
+          "part": "commit",
+          "calls": 24,
+          "wall_ns": 31096852,
+          "thread_cpu_ns": 31070410,
+          "pooled_parent_wall_fraction": 0.24112640226095558,
+          "pooled_parent_cpu_fraction": 0.24099596056697262,
+          "mean_wall_ms_per_call": 1.2957021666666668,
+          "mean_thread_cpu_ms_per_call": 1.2946004166666667
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 24,
+          "wall_ns": 121948,
+          "thread_cpu_ns": 118750,
+          "pooled_parent_wall_fraction": 0.000945590328658316,
+          "pooled_parent_cpu_fraction": 0.0009210779747460044,
+          "mean_wall_ms_per_call": 0.005081166666666667,
+          "mean_thread_cpu_ms_per_call": 0.004947916666666667
+        }
+      ],
+      "residual_wall_ns": 166587,
+      "residual_thread_cpu_ns": 211730,
+      "subphase_wall_coverage_fraction": 0.9987082768386508,
+      "subphase_cpu_coverage_fraction": 0.9983577276665855,
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "source_budget_on": true,
+      "median_instrumented_verified_goodput_mib_s": 29.841125762512217
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 132527899,
+      "parent_thread_cpu_ns": 132429391,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 24,
+          "wall_ns": 41254282,
+          "thread_cpu_ns": 41223088,
+          "pooled_parent_wall_fraction": 0.31128752746619787,
+          "pooled_parent_cpu_fraction": 0.31128352768759615,
+          "mean_wall_ms_per_call": 1.7189284166666667,
+          "mean_thread_cpu_ms_per_call": 1.7176286666666667
+        },
+        {
+          "part": "writer_permit",
+          "calls": 24,
+          "wall_ns": 110496,
+          "thread_cpu_ns": 107690,
+          "pooled_parent_wall_fraction": 0.0008337565209571458,
+          "pooled_parent_cpu_fraction": 0.0008131880633657826,
+          "mean_wall_ms_per_call": 0.004604,
+          "mean_thread_cpu_ms_per_call": 0.004487083333333333
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 24,
+          "wall_ns": 314809,
+          "thread_cpu_ns": 311940,
+          "pooled_parent_wall_fraction": 0.0023754168169526327,
+          "pooled_parent_cpu_fraction": 0.0023555194027887662,
+          "mean_wall_ms_per_call": 0.013117041666666666,
+          "mean_thread_cpu_ms_per_call": 0.0129975
+        },
+        {
+          "part": "pager_policy",
+          "calls": 24,
+          "wall_ns": 959355,
+          "thread_cpu_ns": 956300,
+          "pooled_parent_wall_fraction": 0.0072388908844016305,
+          "pooled_parent_cpu_fraction": 0.007221206657969151,
+          "mean_wall_ms_per_call": 0.039973125,
+          "mean_thread_cpu_ms_per_call": 0.03984583333333334
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 24,
+          "wall_ns": 37151751,
+          "thread_cpu_ns": 37127462,
+          "pooled_parent_wall_fraction": 0.2803315473974276,
+          "pooled_parent_cpu_fraction": 0.2803566619135174,
+          "mean_wall_ms_per_call": 1.547989625,
+          "mean_thread_cpu_ms_per_call": 1.5469775833333332
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 24,
+          "wall_ns": 202245,
+          "thread_cpu_ns": 199060,
+          "pooled_parent_wall_fraction": 0.001526056034435436,
+          "pooled_parent_cpu_fraction": 0.0015031406434542918,
+          "mean_wall_ms_per_call": 0.008426875,
+          "mean_thread_cpu_ms_per_call": 0.008294166666666667
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 24,
+          "wall_ns": 18980319,
+          "thread_cpu_ns": 18929738,
+          "pooled_parent_wall_fraction": 0.14321753489806702,
+          "pooled_parent_cpu_fraction": 0.14294212075626023,
+          "mean_wall_ms_per_call": 0.790846625,
+          "mean_thread_cpu_ms_per_call": 0.7887390833333334
+        },
+        {
+          "part": "commit",
+          "calls": 24,
+          "wall_ns": 33198761,
+          "thread_cpu_ns": 33171812,
+          "pooled_parent_wall_fraction": 0.25050394106074225,
+          "pooled_parent_cpu_fraction": 0.2504867820467437,
+          "mean_wall_ms_per_call": 1.3832817083333333,
+          "mean_thread_cpu_ms_per_call": 1.3821588333333332
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 24,
+          "wall_ns": 157056,
+          "thread_cpu_ns": 153850,
+          "pooled_parent_wall_fraction": 0.0011850787734890447,
+          "pooled_parent_cpu_fraction": 0.0011617511704784627,
+          "mean_wall_ms_per_call": 0.006544,
+          "mean_thread_cpu_ms_per_call": 0.006410416666666667
+        }
+      ],
+      "residual_wall_ns": 198825,
+      "residual_thread_cpu_ns": 248451,
+      "subphase_wall_coverage_fraction": 0.9984997498526706,
+      "subphase_cpu_coverage_fraction": 0.9981238983421739,
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "source_budget_on": false,
+      "median_instrumented_verified_goodput_mib_s": 29.341318438665372
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 131088065,
+      "parent_thread_cpu_ns": 131037268,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 24,
+          "wall_ns": 40705406,
+          "thread_cpu_ns": 40682657,
+          "pooled_parent_wall_fraction": 0.310519542721147,
+          "pooled_parent_cpu_fraction": 0.3104663094776976,
+          "mean_wall_ms_per_call": 1.6960585833333333,
+          "mean_thread_cpu_ms_per_call": 1.6951107083333332
+        },
+        {
+          "part": "writer_permit",
+          "calls": 24,
+          "wall_ns": 106714,
+          "thread_cpu_ns": 103670,
+          "pooled_parent_wall_fraction": 0.0008140634313276346,
+          "pooled_parent_cpu_fraction": 0.0007911489729776723,
+          "mean_wall_ms_per_call": 0.004446416666666667,
+          "mean_thread_cpu_ms_per_call": 0.004319583333333333
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 24,
+          "wall_ns": 327439,
+          "thread_cpu_ns": 324480,
+          "pooled_parent_wall_fraction": 0.0024978551632446476,
+          "pooled_parent_cpu_fraction": 0.0024762421023612918,
+          "mean_wall_ms_per_call": 0.013643291666666666,
+          "mean_thread_cpu_ms_per_call": 0.01352
+        },
+        {
+          "part": "pager_policy",
+          "calls": 24,
+          "wall_ns": 974333,
+          "thread_cpu_ns": 971211,
+          "pooled_parent_wall_fraction": 0.0074326598687683735,
+          "pooled_parent_cpu_fraction": 0.007411715879180265,
+          "mean_wall_ms_per_call": 0.040597208333333336,
+          "mean_thread_cpu_ms_per_call": 0.040467125
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 24,
+          "wall_ns": 37442297,
+          "thread_cpu_ns": 37416285,
+          "pooled_parent_wall_fraction": 0.28562704774076875,
+          "pooled_parent_cpu_fraction": 0.2855392635322647,
+          "mean_wall_ms_per_call": 1.5600957083333333,
+          "mean_thread_cpu_ms_per_call": 1.559011875
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 24,
+          "wall_ns": 209923,
+          "thread_cpu_ns": 206460,
+          "pooled_parent_wall_fraction": 0.001601389111968355,
+          "pooled_parent_cpu_fraction": 0.0015755822992280333,
+          "mean_wall_ms_per_call": 0.008746791666666667,
+          "mean_thread_cpu_ms_per_call": 0.0086025
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 24,
+          "wall_ns": 18868863,
+          "thread_cpu_ns": 18858244,
+          "pooled_parent_wall_fraction": 0.1439403579570726,
+          "pooled_parent_cpu_fraction": 0.14391511886526817,
+          "mean_wall_ms_per_call": 0.786202625,
+          "mean_thread_cpu_ms_per_call": 0.7857601666666666
+        },
+        {
+          "part": "commit",
+          "calls": 24,
+          "wall_ns": 32144786,
+          "thread_cpu_ns": 32126751,
+          "pooled_parent_wall_fraction": 0.24521519941575154,
+          "pooled_parent_cpu_fraction": 0.24517262524124053,
+          "mean_wall_ms_per_call": 1.3393660833333332,
+          "mean_thread_cpu_ms_per_call": 1.338614625
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 24,
+          "wall_ns": 127958,
+          "thread_cpu_ns": 125070,
+          "pooled_parent_wall_fraction": 0.0009761224257906317,
+          "pooled_parent_cpu_fraction": 0.0009544612911191036,
+          "mean_wall_ms_per_call": 0.005331583333333333,
+          "mean_thread_cpu_ms_per_call": 0.00521125
+        }
+      ],
+      "residual_wall_ns": 180346,
+      "residual_thread_cpu_ns": 222440,
+      "subphase_wall_coverage_fraction": 0.9986242378358396,
+      "subphase_cpu_coverage_fraction": 0.9983024676613373,
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "source_budget_on": true,
+      "median_instrumented_verified_goodput_mib_s": 29.491957376870253
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 125404926,
+      "parent_thread_cpu_ns": 125365384,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 24,
+          "wall_ns": 40309396,
+          "thread_cpu_ns": 40301677,
+          "pooled_parent_wall_fraction": 0.3214339124126591,
+          "pooled_parent_cpu_fraction": 0.32147372515526296,
+          "mean_wall_ms_per_call": 1.6795581666666668,
+          "mean_thread_cpu_ms_per_call": 1.6792365416666668
+        },
+        {
+          "part": "writer_permit",
+          "calls": 24,
+          "wall_ns": 72686,
+          "thread_cpu_ns": 69890,
+          "pooled_parent_wall_fraction": 0.0005796104054158127,
+          "pooled_parent_cpu_fraction": 0.0005574904153765445,
+          "mean_wall_ms_per_call": 0.0030285833333333336,
+          "mean_thread_cpu_ms_per_call": 0.0029120833333333334
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 24,
+          "wall_ns": 227063,
+          "thread_cpu_ns": 224130,
+          "pooled_parent_wall_fraction": 0.0018106386028249003,
+          "pooled_parent_cpu_fraction": 0.0017878140906902977,
+          "mean_wall_ms_per_call": 0.009460958333333333,
+          "mean_thread_cpu_ms_per_call": 0.00933875
+        },
+        {
+          "part": "pager_policy",
+          "calls": 24,
+          "wall_ns": 758293,
+          "thread_cpu_ns": 755200,
+          "pooled_parent_wall_fraction": 0.006046756089948173,
+          "pooled_parent_cpu_fraction": 0.006023991439295555,
+          "mean_wall_ms_per_call": 0.03159554166666667,
+          "mean_thread_cpu_ms_per_call": 0.03146666666666667
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 24,
+          "wall_ns": 34849295,
+          "thread_cpu_ns": 34831334,
+          "pooled_parent_wall_fraction": 0.27789414747551466,
+          "pooled_parent_cpu_fraction": 0.2778385299725162,
+          "mean_wall_ms_per_call": 1.4520539583333332,
+          "mean_thread_cpu_ms_per_call": 1.4513055833333333
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 24,
+          "wall_ns": 160446,
+          "thread_cpu_ns": 157400,
+          "pooled_parent_wall_fraction": 0.0012794234255199832,
+          "pooled_parent_cpu_fraction": 0.0012555299954252123,
+          "mean_wall_ms_per_call": 0.00668525,
+          "mean_thread_cpu_ms_per_call": 0.006558333333333333
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 24,
+          "wall_ns": 17461538,
+          "thread_cpu_ns": 17437800,
+          "pooled_parent_wall_fraction": 0.13924124479767247,
+          "pooled_parent_cpu_fraction": 0.13909581292392484,
+          "mean_wall_ms_per_call": 0.7275640833333333,
+          "mean_thread_cpu_ms_per_call": 0.726575
+        },
+        {
+          "part": "commit",
+          "calls": 24,
+          "wall_ns": 31313407,
+          "thread_cpu_ns": 31297083,
+          "pooled_parent_wall_fraction": 0.2496983810667852,
+          "pooled_parent_cpu_fraction": 0.24964692805471725,
+          "mean_wall_ms_per_call": 1.3047252916666667,
+          "mean_thread_cpu_ms_per_call": 1.304045125
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 24,
+          "wall_ns": 113757,
+          "thread_cpu_ns": 110660,
+          "pooled_parent_wall_fraction": 0.0009071174763900423,
+          "pooled_parent_cpu_fraction": 0.000882699804915845,
+          "mean_wall_ms_per_call": 0.004739875,
+          "mean_thread_cpu_ms_per_call": 0.004610833333333333
+        }
+      ],
+      "residual_wall_ns": 139045,
+      "residual_thread_cpu_ns": 180210,
+      "subphase_wall_coverage_fraction": 0.9988912317527303,
+      "subphase_cpu_coverage_fraction": 0.9985625218521247,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": false,
+      "median_instrumented_verified_goodput_mib_s": 51.6757457668416
+    },
+    {
+      "observations": 3,
+      "parent_wall_ns": 129885275,
+      "parent_thread_cpu_ns": 129853097,
+      "parts": [
+        {
+          "part": "input_full_validation",
+          "calls": 24,
+          "wall_ns": 40419413,
+          "thread_cpu_ns": 40408807,
+          "pooled_parent_wall_fraction": 0.31119318952822017,
+          "pooled_parent_cpu_fraction": 0.311188627253149,
+          "mean_wall_ms_per_call": 1.6841422083333333,
+          "mean_thread_cpu_ms_per_call": 1.6837002916666668
+        },
+        {
+          "part": "writer_permit",
+          "calls": 24,
+          "wall_ns": 84823,
+          "thread_cpu_ns": 81531,
+          "pooled_parent_wall_fraction": 0.0006530609416656353,
+          "pooled_parent_cpu_fraction": 0.0006278710472342451,
+          "mean_wall_ms_per_call": 0.0035342916666666665,
+          "mean_thread_cpu_ms_per_call": 0.003397125
+        },
+        {
+          "part": "prewrite_file_checks",
+          "calls": 24,
+          "wall_ns": 253264,
+          "thread_cpu_ns": 250170,
+          "pooled_parent_wall_fraction": 0.0019499054069062102,
+          "pooled_parent_cpu_fraction": 0.0019265616745359566,
+          "mean_wall_ms_per_call": 0.010552666666666667,
+          "mean_thread_cpu_ms_per_call": 0.01042375
+        },
+        {
+          "part": "pager_policy",
+          "calls": 24,
+          "wall_ns": 860976,
+          "thread_cpu_ns": 857810,
+          "pooled_parent_wall_fraction": 0.00662874217265968,
+          "pooled_parent_cpu_fraction": 0.006606003397824235,
+          "mean_wall_ms_per_call": 0.035874,
+          "mean_thread_cpu_ms_per_call": 0.035742083333333334
+        },
+        {
+          "part": "wal_checkpoint_wrapper",
+          "calls": 24,
+          "wall_ns": 35659570,
+          "thread_cpu_ns": 35648094,
+          "pooled_parent_wall_fraction": 0.27454667205347183,
+          "pooled_parent_cpu_fraction": 0.274526328779051,
+          "mean_wall_ms_per_call": 1.4858154166666668,
+          "mean_thread_cpu_ms_per_call": 1.48533725
+        },
+        {
+          "part": "begin_immediate",
+          "calls": 24,
+          "wall_ns": 198171,
+          "thread_cpu_ns": 194660,
+          "pooled_parent_wall_fraction": 0.0015257387721587378,
+          "pooled_parent_cpu_fraction": 0.0014990786088066887,
+          "mean_wall_ms_per_call": 0.008257125,
+          "mean_thread_cpu_ms_per_call": 0.008110833333333333
+        },
+        {
+          "part": "sqlite_operation",
+          "calls": 24,
+          "wall_ns": 19452121,
+          "thread_cpu_ns": 19435144,
+          "pooled_parent_wall_fraction": 0.14976386661228533,
+          "pooled_parent_cpu_fraction": 0.14967023851575909,
+          "mean_wall_ms_per_call": 0.8105050416666666,
+          "mean_thread_cpu_ms_per_call": 0.8097976666666666
+        },
+        {
+          "part": "commit",
+          "calls": 24,
+          "wall_ns": 32660483,
+          "thread_cpu_ns": 32636831,
+          "pooled_parent_wall_fraction": 0.2514563948838696,
+          "pooled_parent_cpu_fraction": 0.25133656226928497,
+          "mean_wall_ms_per_call": 1.3608534583333332,
+          "mean_thread_cpu_ms_per_call": 1.3598679583333333
+        },
+        {
+          "part": "postwrite_sidecars",
+          "calls": 24,
+          "wall_ns": 137094,
+          "thread_cpu_ns": 133230,
+          "pooled_parent_wall_fraction": 0.0010555007101459345,
+          "pooled_parent_cpu_fraction": 0.001026005563810311,
+          "mean_wall_ms_per_call": 0.00571225,
+          "mean_thread_cpu_ms_per_call": 0.00555125
+        }
+      ],
+      "residual_wall_ns": 159360,
+      "residual_thread_cpu_ns": 206820,
+      "subphase_wall_coverage_fraction": 0.9987730710813831,
+      "subphase_cpu_coverage_fraction": 0.9984072771094554,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "median_instrumented_verified_goodput_mib_s": 51.45271441118288
+    }
+  ],
+  "native_executions_added": 0,
+  "interpretation": "descriptive attribution within this instrumented run; pooled sequential publication time, not complete-transfer time",
+  "limitations": [
+    "per-parent bound counters are emitted by instrumented runtime; raw aggregate rows cannot independently reconstruct individual timestamps",
+    "wrapper elapsed includes scheduling, kernel, SQLite and observer overhead; not exclusive fsync latency",
+    "wall and CPU are separate; inner and enclosing banks overlap and must not be added",
+    "normal successful synthetic payloads on one shared host; no failure-path, power-loss, WAN or model qualification",
+    "no comparison against uninstrumented throughput, prior tails or statistical speedup claim"
+  ],
+  "whole_chain_qualification": false
+}

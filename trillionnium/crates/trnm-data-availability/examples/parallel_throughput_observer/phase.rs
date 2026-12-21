@@ -4,7 +4,7 @@ use super::ProxyReport;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{error::Error, io, time::Instant};
-use trnm_data_availability::normal_phase_observer::Collector;
+use trnm_data_availability::normal_phase_observer::{Collector, PUBLICATION_SUBPHASE_NAMES};
 
 #[path = "phase/resources.rs"]
 mod resources;
@@ -122,11 +122,8 @@ pub(super) struct FetchDiagnostics {
 impl FetchDiagnostics {
     pub(super) fn begin(publication_operation_id: Option<&str>) -> Result<Self, Box<dyn Error>> {
         let before = resources::Sample::read();
-        let collector = match publication_operation_id {
-            Some(operation_id) => Collector::begin_with_publication_trace(operation_id),
-            None => Collector::begin(),
-        }
-        .map_err(io::Error::other)?;
+        let collector = Collector::begin_with_publication_subphases(publication_operation_id)
+            .map_err(io::Error::other)?;
         Ok(Self { before, collector })
     }
 
@@ -157,6 +154,12 @@ impl FetchDiagnostics {
             ]
             .iter()
             .all(|name| counters["phases"][*name]["calls"] == expected_calls[*name]);
+        let subphases = &counters["publication_subphases"];
+        let subphase_counts_agree = subphases["complete"] == true
+            && subphases["complete_parents"] == expected_chunks
+            && PUBLICATION_SUBPHASE_NAMES
+                .iter()
+                .all(|name| subphases["parts"][*name]["calls"] == expected_chunks);
         let wire_agrees = counters["phases"]["socket_read_call"]["bytes"] == received
             && counters["phases"]["socket_write_call"]["bytes"] == sent;
         let resources = match u64::try_from(complete_ns) {
@@ -187,6 +190,7 @@ impl FetchDiagnostics {
             .collect();
         let complete = snapshot.complete()
             && fresh_counts_agree
+            && subphase_counts_agree
             && wire_agrees
             && proxies_complete
             && resources["declared_cpu_and_process_io_complete"] == true;
@@ -196,6 +200,7 @@ impl FetchDiagnostics {
             "declared_io_scope":"native-process /proc/self/io; cgroup io.stat is optional and reported unavailable when absent",
             "wire_byte_counters_match":wire_agrees,
             "fresh_phase_counts_match":fresh_counts_agree,
+            "publication_subphase_counts_match":subphase_counts_agree,
             "expected_fresh_phase_calls":expected_calls,"expected_peak_open_spans":1,
             "client":counters,"proxies":proxy_rows,"resources":resources,
             "source_owner_limits_changed":false,
@@ -211,7 +216,8 @@ pub(super) fn preregistration(publication_trace: bool) -> Value {
         "source_sha256":{
             "collector":hex::encode(Sha256::digest(include_bytes!("../../src/normal_phase_observer.rs"))),
             "phase":hex::encode(Sha256::digest(include_bytes!("phase.rs"))),
-            "resources":hex::encode(Sha256::digest(include_bytes!("phase/resources.rs")))
+            "resources":hex::encode(Sha256::digest(include_bytes!("phase/resources.rs"))),
+            "publication_subphases":hex::encode(Sha256::digest(include_bytes!("../../src/normal_phase_observer/publication_subphases.rs")))
         },
         "client_counter_storage":"fixed eight counters on the consumer thread",
         "proxy_counter_storage":"two fixed nine-bucket histograms per direction",
@@ -223,7 +229,23 @@ pub(super) fn preregistration(publication_trace: bool) -> Value {
         "optional_cgroup_io_absence_is_not_zero":true,
         "source_work_owner_and_deadline_unchanged":true,
         "source_guard_overhead_remains_charged":true,
-        "no_causal_or_direct_uninstrumented_goodput_equivalence":true
+        "no_causal_or_direct_uninstrumented_goodput_equivalence":true,
+        "publication_subphases":{
+            "schema":"trnm-normal-publication-subphases-v1",
+            "activation":"existing explicit --normal-phase-v1 observer collection; legacy Collector entry points unchanged",
+            "parts":PUBLICATION_SUBPHASE_NAMES,"counters":9,
+            "exact_expected_calls_per_part":"one per manifest chunk in a successful fresh observation",
+            "only_inside_current_thread_publication_parent":true,
+            "same_collector_generation":true,"maximum_open_inner_spans":1,
+            "parent_wall_and_thread_cpu_bounds_checked_separately":true,
+            "outer_and_inner_banks_must_not_be_added":true,
+            "residual":"deadline arithmetic/checks, busy-timeout setter, permit destruction and observation bookkeeping inside the parent",
+            "clock_failure_is_not_valid_zero":true,
+            "original_operation_evaluated_once":true,
+            "validation_durability_transaction_order_and_budgets_unchanged":true,
+            "hot_path_allocation_or_log_io":false,
+            "exclusive_fsync_latency_measured":false
+        }
     });
     if publication_trace {
         value["publication_trace"] = json!({

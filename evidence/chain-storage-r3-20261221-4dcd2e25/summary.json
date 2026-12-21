@@ -1,0 +1,169 @@
+{
+  "schema": "trnm-storage-r3-public-compact-v1",
+  "status": "PASS_BOUNDED_NORMAL_INPUT_DIAGNOSTIC_INCREMENT",
+  "tested_base_commit": "2c5b53886fd5b93c0333986ecd67ad6ed45f875b",
+  "publication_status": "local candidate only; root owns GitHub publication",
+  "binary_sha256": "5b9a0c5ff600c51d1368bebd1073e897a57719f1e3accca7a951335aec6ab039",
+  "full_patch_sha256": "4f8f18a550bbb58d554dcd3788ad5e7bbfb9d83f6f1d76f5f1c02dcca1c827d9",
+  "source_only_patch_sha256": "7fe7f9e955784c2574a069a490d7750732d3cd7da78ff5ddbb3b50b4d80ee0fe",
+  "source_files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/lib.rs",
+      "sha256": "98900c9b28b39c704c09164200e50de4676494d2b03f91e89efaa45af9475d77"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/normal_phase_observer.rs",
+      "sha256": "430ef4de7ff9e1d850943fcf5962b11c8d699bc176c628ab92d8ab261d274a70"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/store.rs",
+      "sha256": "d56369ab61488e4fa7aac2a671cac50f1e7cf821d932f19ecafb0a72a13adbde"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/phase.rs",
+      "sha256": "9ebf277d48768f55a952a9854c019b29e68c160066a6afb0ef3f2c3e6db4df0d"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/normal_phase_observer/publication_subphases.rs",
+      "sha256": "5a166758b21833ce32dbcbff25f7c064c0aa761946f017ff0c3dfb00d836db99"
+    }
+  ],
+  "native_matrix": {
+    "native_exit_code": 0,
+    "native_wall_seconds": 22.649199602,
+    "native_rows": 42,
+    "observations": 36,
+    "pass_observations": 36,
+    "pass_diagnostic_observations": 36,
+    "limits_match_original": true,
+    "raw_stdout_sha256": "a66275f550bfdcb314c67d0c582acf5d8d1de5e97f9619034e3acc6c8a935dfe"
+  },
+  "owner_states": 8,
+  "final_source_records": 4,
+  "parent_calls": 180,
+  "subphase_calls": 1620,
+  "checks": {
+    "original": 1681,
+    "subphase": 3277,
+    "total": 4958,
+    "local_recomputation_matches_frozen_remote_json_bytes": true
+  },
+  "pooled": {
+    "observations": 36,
+    "parent_wall_ns": 960996151,
+    "parent_thread_cpu_ns": 960420555,
+    "parts": [
+      {
+        "part": "input_full_validation",
+        "calls": 180,
+        "wall_ns": 307817595,
+        "thread_cpu_ns": 307666855,
+        "pooled_parent_wall_fraction": 0.32031095512681196,
+        "pooled_parent_cpu_fraction": 0.3203459707294582,
+        "mean_wall_ms_per_call": 1.71009775,
+        "mean_thread_cpu_ms_per_call": 1.7092603055555555
+      },
+      {
+        "part": "writer_permit",
+        "calls": 180,
+        "wall_ns": 712704,
+        "thread_cpu_ns": 690161,
+        "pooled_parent_wall_fraction": 0.0007416304417643812,
+        "pooled_parent_cpu_fraction": 0.0007186029041204767,
+        "mean_wall_ms_per_call": 0.003959466666666666,
+        "mean_thread_cpu_ms_per_call": 0.0038342277777777775
+      },
+      {
+        "part": "prewrite_file_checks",
+        "calls": 180,
+        "wall_ns": 2197193,
+        "thread_cpu_ns": 2174882,
+        "pooled_parent_wall_fraction": 0.0022863702395827805,
+        "pooled_parent_cpu_fraction": 0.0022645100510161405,
+        "mean_wall_ms_per_call": 0.012206627777777777,
+        "mean_thread_cpu_ms_per_call": 0.012082677777777776
+      },
+      {
+        "part": "pager_policy",
+        "calls": 180,
+        "wall_ns": 6866607,
+        "thread_cpu_ns": 6842481,
+        "pooled_parent_wall_fraction": 0.007145301251055687,
+        "pooled_parent_cpu_fraction": 0.007124463303474383,
+        "mean_wall_ms_per_call": 0.03814781666666667,
+        "mean_thread_cpu_ms_per_call": 0.038013783333333336
+      },
+      {
+        "part": "wal_checkpoint_wrapper",
+        "calls": 180,
+        "wall_ns": 252401294,
+        "thread_cpu_ns": 252257678,
+        "pooled_parent_wall_fraction": 0.2626454785873539,
+        "pooled_parent_cpu_fraction": 0.26265335189541,
+        "mean_wall_ms_per_call": 1.402229411111111,
+        "mean_thread_cpu_ms_per_call": 1.4014315444444443
+      },
+      {
+        "part": "begin_immediate",
+        "calls": 180,
+        "wall_ns": 1436408,
+        "thread_cpu_ns": 1411690,
+        "pooled_parent_wall_fraction": 0.0014947073393637349,
+        "pooled_parent_cpu_fraction": 0.0014698665003062123,
+        "mean_wall_ms_per_call": 0.007980044444444445,
+        "mean_thread_cpu_ms_per_call": 0.007842722222222223
+      },
+      {
+        "part": "sqlite_operation",
+        "calls": 180,
+        "wall_ns": 140653014,
+        "thread_cpu_ns": 140486341,
+        "pooled_parent_wall_fraction": 0.14636168298243268,
+        "pooled_parent_cpu_fraction": 0.14627585828793513,
+        "mean_wall_ms_per_call": 0.7814056333333333,
+        "mean_thread_cpu_ms_per_call": 0.7804796722222223
+      },
+      {
+        "part": "commit",
+        "calls": 180,
+        "wall_ns": 246614692,
+        "thread_cpu_ns": 246273806,
+        "pooled_parent_wall_fraction": 0.25662401638484816,
+        "pooled_parent_cpu_fraction": 0.25642288132827395,
+        "mean_wall_ms_per_call": 1.370081622222222,
+        "mean_thread_cpu_ms_per_call": 1.3681878111111112
+      },
+      {
+        "part": "postwrite_sidecars",
+        "calls": 180,
+        "wall_ns": 1014987,
+        "thread_cpu_ns": 990560,
+        "pooled_parent_wall_fraction": 0.001056182169870106,
+        "pooled_parent_cpu_fraction": 0.0010313815076562996,
+        "mean_wall_ms_per_call": 0.005638816666666667,
+        "mean_thread_cpu_ms_per_call": 0.005503111111111111
+      }
+    ],
+    "residual_wall_ns": 1281657,
+    "residual_thread_cpu_ns": 1626101,
+    "subphase_wall_coverage_fraction": 0.9986663245230833,
+    "subphase_cpu_coverage_fraction": 0.9983068865076508
+  },
+  "publication_share_of_complete_transfer_wall": 0.0446025746977703,
+  "mount_boundary": "post-run metadata confirms default /tmp is tmpfs; original native process I/O read_bytes/write_bytes deltas are zero; no persistent-device fsync or power-loss qualification",
+  "retained_failures": [
+    "missing /usr/bin/rg read-only launch exit127; Python read-only fallback succeeded",
+    "first gate driver exit1 after diff-check exit2: sole-plan extra trailing blank line; all compilation/test/clippy gates already passed; doc-only correction passed without changing compiled bytes"
+  ],
+  "archive": {
+    "filename": "storage-r3-subphases-evidence-20261221.tar.xz",
+    "bytes": 376348,
+    "sha256": "76bacec3d25f8425468106f0f2298241ae08eadc66edb04471dab0ec22e61e4d",
+    "manifest_sha256": "23e647814033ba505960ea5f5d191518a15660fab5d8f6c030c6e7fa5601e42c",
+    "verified_files": 106
+  },
+  "whole_chain_qualification": false,
+  "speedup_claim": false,
+  "physical_durability_claim": false,
+  "new_separate_ext4_cohort_pending": true
+}

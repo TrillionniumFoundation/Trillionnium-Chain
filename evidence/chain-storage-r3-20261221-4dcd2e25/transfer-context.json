@@ -1,0 +1,56 @@
+{
+  "schema": "trnm-r3-offline-transfer-context-v1",
+  "raw_source": "frozen/evidence/subphases-full-matched-v1/native.stdout",
+  "native_executions_added": 0,
+  "observations": 36,
+  "sum_complete_transfer_wall_ns": 21545755094,
+  "sum_consumer_phase_times": {
+    "connect_call": {
+      "wall_ns": 3537878,
+      "thread_cpu_ns": 3515751
+    },
+    "consumer_no_progress_sleep": {
+      "wall_ns": 11133337811,
+      "thread_cpu_ns": 25299094
+    },
+    "receiver_chunk_publish": {
+      "wall_ns": 960996151,
+      "thread_cpu_ns": 960420555
+    },
+    "receiver_chunk_validation": {
+      "wall_ns": 633405605,
+      "thread_cpu_ns": 633145231
+    },
+    "receiver_complete_readback": {
+      "wall_ns": 1358256171,
+      "thread_cpu_ns": 1355965642
+    },
+    "receiver_startup_inventory": {
+      "wall_ns": 3712223,
+      "thread_cpu_ns": 3699672
+    },
+    "socket_read_call": {
+      "wall_ns": 7153384520,
+      "thread_cpu_ns": 128427626
+    },
+    "socket_write_call": {
+      "wall_ns": 170162575,
+      "thread_cpu_ns": 160501938
+    }
+  },
+  "publication_share_of_sum_complete_transfer_wall": 0.0446025746977703,
+  "zeroing_publication_impossible_ideal_upper_ratio": 1.046684838703287,
+  "cgroup_io_available_observations": 0,
+  "process_io_sum_delta": {
+    "cancelled_write_bytes": 0,
+    "rchar": 3058360597,
+    "read_bytes": 0,
+    "syscr": 747270,
+    "syscw": 519156,
+    "wchar": 1370929536,
+    "write_bytes": 0
+  },
+  "cgroup_cpu_nr_throttled_sum": 0,
+  "unavailable_cgroup_io_is_not_zero": true,
+  "interpretation": "Arithmetic context only. Consumer publication is a subinterval of each complete transfer; the ideal ratio assumes its entire elapsed time removed without replacement or interaction, which no valid implementation can achieve. No measured speedup, causal or physical-device claim."
+}

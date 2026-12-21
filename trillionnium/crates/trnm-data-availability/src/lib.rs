@@ -94,6 +94,18 @@ macro_rules! normal_phase_io {
     }};
 }
 
+// The operation keeps its value and original ownership in either feature mode.
+macro_rules! normal_publication_measure {
+    ($part:ident, $operation:expr $(,)?) => {{
+        #[cfg(feature = "normal-phase-observer")]
+        let _normal_publication_span =
+            crate::normal_phase_observer::publication_subphases::Span::new(
+                crate::normal_phase_observer::publication_subphases::Part::$part,
+            );
+        $operation
+    }};
+}
+
 #[cfg(feature = "normal-phase-observer")]
 #[doc(hidden)]
 pub mod normal_phase_observer;

@@ -1,0 +1,68 @@
+{
+  "schema": "trnm-storage-r3-subphases-full-matched-preregistration-v1",
+  "head": "2c5b53886fd5b93c0333986ecd67ad6ed45f875b",
+  "binary_sha256": "5b9a0c5ff600c51d1368bebd1073e897a57719f1e3accca7a951335aec6ab039",
+  "feature_set": [
+    "default",
+    "normal-phase-observer"
+  ],
+  "host": "ai395",
+  "argv": [
+    "/home/qq/chain-storage-r3-subphases-4dcd2e25/target/release/examples/parallel_throughput_observer",
+    "--matched-io-v2",
+    "--normal-phase-v1"
+  ],
+  "payload_bytes": [
+    8388608,
+    33554432
+  ],
+  "modes": [
+    "window_w64",
+    "parallel_1_w64",
+    "parallel_2_w64"
+  ],
+  "budget_arms": [
+    "off",
+    "on"
+  ],
+  "repeats": 3,
+  "planned_observations": 36,
+  "planned_rows": 42,
+  "expected_final_owners": 4,
+  "owner_lifetime": "one per peer and arm, preserved across all repetitions and modes within payload",
+  "source_cpu_cap_ns_per_owner": 10000000000,
+  "original_deadline_ns_per_payload": 500000000000,
+  "request_timeout_ns": 5000000000,
+  "resource_policy": "exact sources.rs in exact published commit; read/hash/wire/connection ceilings unchanged",
+  "phase_instrumentation": true,
+  "publication_trace": false,
+  "subphase_instrumentation": {
+    "schema": "trnm-normal-publication-subphases-v1",
+    "parts": [
+      "input_full_validation",
+      "writer_permit",
+      "prewrite_file_checks",
+      "pager_policy",
+      "wal_checkpoint_wrapper",
+      "begin_immediate",
+      "sqlite_operation",
+      "commit",
+      "postwrite_sidecars"
+    ],
+    "expected_calls_per_part": 180,
+    "expected_all_subcalls": 1620,
+    "exclusive_inner_spans_per_parent": 1,
+    "no_inner_outer_or_wall_cpu_addition": true,
+    "clock_failure_not_valid_zero": true,
+    "residual_explicit": true,
+    "no_uninstrumented_speedup_claim": true
+  },
+  "outer_timeout_seconds": 1100,
+  "source_patch_sha256": "4f8f18a550bbb58d554dcd3788ad5e7bbfb9d83f6f1d76f5f1c02dcca1c827d9",
+  "automatic_retry": false,
+  "failure_policy": "preserve all rows and nonzero exit; missing rows/owners or budget refusal fails full matrix; no failed rows discarded",
+  "throughput_scope": "valid synthetic one-member loopback+20ms timestamped proxy only; not WAN/model qualification",
+  "historical_failure_superseded": false,
+  "whole_chain_qualification": false,
+  "created_unix_ns": 1797838465620322689
+}

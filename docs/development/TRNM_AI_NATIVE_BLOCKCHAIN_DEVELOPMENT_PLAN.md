@@ -18481,3 +18481,88 @@ This closes only the single-condition scheduling/functional entry. Subset output
 - Evidence: evidence/chain-r2-20261221-4dcd2e25/README.md.
   Derivation: docs/research/CELL_ASYNC_COMPOSITION_20261221.md.
   No runtime, consensus, admission or activation settings change.
+
+## 2026-12-21: bounded publication-subcall observation preparation
+
+Prepare an independent observation increment on exact storage source
+`2c5b53886fd5b93c0333986ecd67ad6ed45f875b`. The earlier R2 full matched
+matrix and historical CAS A-B-B-A receipts remain frozen in their own workspaces.
+This increment measures existing publication calls; it adds no performance
+optimization, transaction batching, cache, budget or authority.
+
+The opt-in observer uses a separate fixed nine-counter bank in the consumer
+thread, only inside its current `ReceiverChunkPublish` parent and collector
+generation. Existing `Collector::begin` and trace-only entry points retain their
+original behavior. Default builds expand the new wrappers to the original
+operation. The existing explicit `--normal-phase-v1` observer collection enables
+the new bank through its dedicated collector constructor.
+
+| Part | Existing measured operation |
+|---|---|
+| `input_full_validation` | Original input length/digest/deadline check |
+| `writer_permit` | Original writer-lock acquire and wait |
+| `prewrite_file_checks` | Original path check, then sidecar checks |
+| `pager_policy` | Original backend/pager setters and readbacks |
+| `wal_checkpoint_wrapper` | Original checkpoint wrapper including TRUNCATE and WAL-length check |
+| `begin_immediate` | Original immediate transaction construction |
+| `sqlite_operation` | Original SQL closure including quota triggers |
+| `commit` | Original FULL transaction commit |
+| `postwrite_sidecars` | Original post-commit sidecar bounds |
+
+Each original expression executes once and retains its original result and
+returned permit/transaction lifetime. FULL durability, validation order, the
+writer allowance, caller deadline, source owners and all numeric limits remain
+unchanged. Deadline arithmetic/checks, the busy-timeout setter, permit
+destruction and observation bookkeeping inside the parent remain in its residual.
+
+The new diagnostic namespace is `trnm-normal-publication-subphases-v1`.
+Success requires all nine parts once per fresh chunk, no overlapping inner
+scope, no clock/counter fault and wall/CPU bounds inside every parent. Wall and
+thread CPU are separate measures. Invalid clocks are not valid zero time.
+The new bank uses checked wall intervals, reports separate wall/CPU clock
+faults, and emits null timing for an invalid clock; legacy outer counter
+formatting remains unchanged.
+The inner bank must never be added to the outer publication bank; no measured
+cost is subtracted or refunded. Checkpoint/commit elapsed time includes kernel
+and scheduling effects and is not an exclusive fsync-latency measurement.
+
+The five-source-file change is limited to the feature-gated macro, collector
+lifetime, new fixed subphase bank, wrappers in `cell/store.rs` and the existing
+observer phase adapter. It changes no Cargo features, lockfile, SQLite policy,
+stored schema, CLI selector, proof or signature domain.
+
+Static gates, positive collector/value/lifetime and persisted-valid-byte checks,
+and one original-budget normal matched matrix are the intended validation
+sequence for this newly authorized increment. Actual outcomes, measured source
+identity, binary identity and retained failures belong to separate execution
+receipts. At this preparation entry no new native matrix result or speedup is
+claimed, and whole-chain qualification remains false.
+
+## 2026-12-21: R3 publication subphases normal-input evidence
+
+The exact 2c storage source plus the five-file diagnostic patch passed scoped
+normal-input gates and one original full matched matrix: 36/36 functional and
+36/36 diagnostic observations, 42 rows, 180 publication parents and 1,620 inner
+subcalls. Default CAS positive equivalence, seven collector/clock/lifetime and
+persisted-valid-byte checks, four selector checks, both strict Clippy modes,
+format, locked graph, source guards and final preflight passed. An extra plan
+EOF blank line failed the first diff check; the failure is preserved and its
+doc-only correction left all compiled source and binary bytes unchanged.
+
+The normal-phase bank observes nine real mutually exclusive calls. It uses
+checked wall intervals and separate CPU clock faults; invalid time is null,
+never valid zero. Parent/inner and wall/CPU banks must not be summed. Pooled
+parent wall was 960.996151ms with 99.8666% subphase coverage; residual remains
+explicit. This is within-run attribution, not a speedup or historical-tail
+explanation. Publication was only 4.4603% of summed complete-transfer wall.
+
+This original fixture uses tempfile::tempdir(). Post-run metadata shows the
+normal default /tmp is tmpfs; all native process read_bytes/write_bytes deltas
+were zero and cgroup io.stat was unavailable. Thus no persistent-device fsync,
+power-loss durability, WAN, full-model or whole-chain qualification follows.
+A separately preregistered ext4 TMPDIR cohort is the next bounded verification;
+it must preserve this frozen R3 evidence and all source budgets and semantics.
+
+Exact receipts, raw JSONL, source/binary hashes, independent 4,958 checks,
+static review and retained failures are in the R3 evidence archive. GitHub
+publication remains separate from local execution evidence.

@@ -1,0 +1,40 @@
+{
+  "schema": "trnm-r3-post-run-filesystem-context-v1",
+  "observed_unix_ns": 1797838736537630500,
+  "host": "ai395",
+  "purpose": "resolve possible backing-store interpretation for completed synthetic observation; no benchmark/native protocol invocation",
+  "temporary_paths": [
+    {
+      "path": "/tmp",
+      "exists": true,
+      "matching_mount": {
+        "mountpoint": "/tmp",
+        "filesystem_type": "tmpfs",
+        "mount_read_write": "rw"
+      }
+    },
+    {
+      "path": "/home/qq/chain-storage-r3-subphases-4dcd2e25/repo",
+      "exists": true,
+      "matching_mount": {
+        "mountpoint": "/",
+        "filesystem_type": "ext4",
+        "mount_read_write": "rw"
+      }
+    }
+  ],
+  "tempdir_source_calls": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+      "line": 328,
+      "source_line": "let directory = tempfile::tempdir()?;"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs",
+      "line": 43,
+      "source_line": "let directory = tempfile::tempdir()?;"
+    }
+  ],
+  "scope": "post-run metadata from a fresh job; not contemporaneous native per-phase I/O or power-loss durability evidence",
+  "native_matrix_executions_added": 0
+}

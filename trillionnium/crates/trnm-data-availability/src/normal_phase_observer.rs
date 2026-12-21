@@ -4,7 +4,11 @@
 use serde_json::{json, Value};
 use std::{cell::RefCell, io, marker::PhantomData, rc::Rc, time::Instant};
 
+pub(crate) mod publication_subphases;
 mod publication_trace;
+
+/// Fixed names for the explicitly enabled publication-only diagnostic bank.
+pub const PUBLICATION_SUBPHASE_NAMES: [&str; 9] = publication_subphases::NAMES;
 
 #[derive(Clone, Copy)]
 pub(crate) enum Phase {
@@ -74,6 +78,7 @@ struct State {
     peak_open_spans: u64,
     counters: [Counter; 8],
     publication_trace: Option<Box<publication_trace::Trace>>,
+    publication_subphases: Option<publication_subphases::Bank>,
 }
 thread_local! {
     static STATE: RefCell<State> = RefCell::new(State::default());
@@ -91,6 +96,7 @@ pub struct Snapshot {
     open_spans: u64,
     peak_open_spans: u64,
     publication_trace: Option<Box<publication_trace::Trace>>,
+    publication_subphases: Option<publication_subphases::Bank>,
 }
 
 impl Collector {
@@ -112,6 +118,7 @@ impl Collector {
             state.peak_open_spans = 0;
             state.counters = [Counter::default(); 8];
             state.publication_trace = None;
+            state.publication_subphases = None;
             Ok(state.generation)
         })?;
         Ok(Self {
@@ -138,6 +145,22 @@ impl Collector {
         Ok(collector)
     }
 
+    /// Existing observer opt-in: retain original counters and optional trace,
+    /// and add a separate fixed bank only inside receiver publication parents.
+    /// Legacy begin/trace entry points keep their original output and checks.
+    pub fn begin_with_publication_subphases(
+        operation_id: Option<&str>,
+    ) -> Result<Self, &'static str> {
+        let collector = match operation_id {
+            Some(id) => Self::begin_with_publication_trace(id),
+            None => Self::begin(),
+        }?;
+        STATE.with(|state| {
+            state.borrow_mut().publication_subphases = Some(publication_subphases::Bank::default());
+        });
+        Ok(collector)
+    }
+
     pub fn finish(mut self) -> Snapshot {
         let result = STATE.with(|state| {
             let mut state = state.borrow_mut();
@@ -149,6 +172,7 @@ impl Collector {
                 open_spans: state.open_spans,
                 peak_open_spans: state.peak_open_spans,
                 publication_trace: state.publication_trace.take(),
+                publication_subphases: state.publication_subphases.take(),
             };
             if state.generation == self.generation {
                 state.active = false;
@@ -168,6 +192,7 @@ impl Drop for Collector {
                 if state.generation == self.generation {
                     state.active = false;
                     state.publication_trace = None;
+                    state.publication_subphases = None;
                 }
             });
         }
@@ -186,6 +211,9 @@ impl Snapshot {
                 .publication_trace
                 .as_ref()
                 .is_none_or(|trace| trace.complete())
+            && self.publication_subphases.as_ref().is_none_or(|bank| {
+                bank.complete_for(self.counters[Phase::ReceiverChunkPublish as usize])
+            })
     }
 
     pub fn json(&self) -> Value {
@@ -203,6 +231,10 @@ impl Snapshot {
         if let Some(trace) = &self.publication_trace {
             value["publication_trace"] = trace.json();
         }
+        if let Some(bank) = &self.publication_subphases {
+            value["publication_subphases"] =
+                bank.json(self.counters[Phase::ReceiverChunkPublish as usize]);
+        }
         value
     }
 }
@@ -210,19 +242,28 @@ impl Snapshot {
 pub(crate) struct Span {
     state: Option<(Phase, u64, Instant, Option<u64>)>,
     publication_slot: Option<usize>,
+    publication_parent: Option<u64>,
     _thread: PhantomData<Rc<()>>,
 }
 
 impl Span {
     pub(crate) fn new(phase: Phase) -> Self {
-        let generation = STATE.with(|state| {
+        let (generation, publication_parent) = STATE.with(|state| {
             let mut state = state.borrow_mut();
             if !state.active {
-                return None;
+                return (None, None);
             }
             state.open_spans += 1;
             state.peak_open_spans = state.peak_open_spans.max(state.open_spans);
-            Some(state.generation)
+            let parent = if matches!(phase, Phase::ReceiverChunkPublish) {
+                state
+                    .publication_subphases
+                    .as_mut()
+                    .and_then(|bank| bank.begin_parent())
+            } else {
+                None
+            };
+            (Some(state.generation), parent)
         });
         let state = generation.map(|generation| (phase, generation, Instant::now(), cpu_ns()));
         // Extra clocks are inside the original measured span. Source threads
@@ -242,6 +283,7 @@ impl Span {
         Self {
             state,
             publication_slot,
+            publication_parent,
             _thread: PhantomData,
         }
     }
@@ -256,7 +298,14 @@ impl Drop for Span {
             .publication_slot
             .and_then(|_| publication_trace::monotonic_ns());
         let end_cpu = cpu_ns();
-        let wall = u64::try_from(start.elapsed().as_nanos());
+        let end_wall = Instant::now();
+        // Preserve legacy saturated wall output, while the opt-in bank rejects
+        // a nonmonotonic or unrepresentable wall interval instead of valid zero.
+        let wall = u64::try_from(end_wall.saturating_duration_since(start).as_nanos());
+        let wall_ns = publication_subphases::checked_wall_ns(start, end_wall);
+        let cpu_elapsed = start_cpu
+            .zip(end_cpu)
+            .and_then(|(start, end)| end.checked_sub(start));
         STATE.with(|state| {
             let mut state = state.borrow_mut();
             if !state.active || state.generation != generation {
@@ -269,10 +318,7 @@ impl Drop for Span {
                 Ok(ns) => Counter::add(&mut c.wall_ns, ns, &mut c.overflow),
                 Err(_) => c.overflow = true,
             }
-            if let Some(ns) = start_cpu
-                .zip(end_cpu)
-                .and_then(|(start, end)| end.checked_sub(start))
-            {
+            if let Some(ns) = cpu_elapsed {
                 Counter::add(&mut c.thread_cpu_ns, ns, &mut c.overflow);
             } else {
                 Counter::add(&mut c.cpu_clock_failures, 1, &mut c.overflow);
@@ -280,6 +326,13 @@ impl Drop for Span {
             if let Some((trace, slot)) = state.publication_trace.as_mut().zip(self.publication_slot)
             {
                 trace.end(slot, publication_end);
+            }
+            if let Some((bank, parent)) = state
+                .publication_subphases
+                .as_mut()
+                .zip(self.publication_parent)
+            {
+                bank.end_parent(parent, wall_ns, cpu_elapsed);
             }
         });
     }
