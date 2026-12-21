@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts",
+    "-p",
+    "test_cell_learning_iteration_join.py",
+    "-v"
+  ],
+  "head": "5c2631ba6723e8b65d683e365fe61103370c8771",
+  "returncode": 0,
+  "wall_seconds": 0.5092365880045691,
+  "scope": "existing Python functional joins over original captured native fixtures; no native model execution",
+  "source_before": {
+    "scripts/cell_learning_iteration_join.py": "dae48842510ff454b7a8bcdef71576ec7e6d0d6d22e31cb819ea300fa608e230",
+    "scripts/test_cell_learning_iteration_join.py": "64980f42a4e4b4115097c653cb66f42f7e3010d6f7eb9da5140bd0a6d0c36666",
+    "scripts/cell_adoption_readback.py": "883226d303ee23613b7580e3549653db160175c473c51a49b3e49409426bdf17"
+  },
+  "source_after": {
+    "scripts/cell_learning_iteration_join.py": "dae48842510ff454b7a8bcdef71576ec7e6d0d6d22e31cb819ea300fa608e230",
+    "scripts/test_cell_learning_iteration_join.py": "64980f42a4e4b4115097c653cb66f42f7e3010d6f7eb9da5140bd0a6d0c36666",
+    "scripts/cell_adoption_readback.py": "883226d303ee23613b7580e3549653db160175c473c51a49b3e49409426bdf17"
+  }
+}

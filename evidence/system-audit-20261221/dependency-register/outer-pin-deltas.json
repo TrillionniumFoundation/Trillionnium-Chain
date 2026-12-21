@@ -1,0 +1,33 @@
+{
+  "base": "98103e9187cf7ef7c1c6c548c238d98cd6b2d5f2",
+  "base_corpus_blob": "f6aec980f371dc17e1030af5752fdc2ccdb2c2ed",
+  "candidate_corpus_blob": "b1337f7c72076103c0e8ef1194e5459be3cd85e3",
+  "pins_before": 3828,
+  "pins_after": 3828,
+  "changed": [
+    {
+      "path": "config/pon/pq-root-dependency-register-v3.json",
+      "old_git_blob": "91bfae6f45acd8eeb042e73b1545dc663e20978d",
+      "new_git_blob": "d59df139b628e279a3024196db597c19e59f6b9c"
+    },
+    {
+      "path": "scripts/ci/pq_root_dependency_register.py",
+      "old_git_blob": "8fce3442735a94e7511f32c5d58f8b91a7251bcf",
+      "new_git_blob": "778e48d3777bee481b7a9d85c547af1c0af7d2b1"
+    },
+    {
+      "path": "scripts/ci/test_pq_root_dependency_register.py",
+      "old_git_blob": "84eb7c1e8c703ca9a6a7e872aef8d6c5c681521e",
+      "new_git_blob": "33872224eb64e0a1c66507978f1da958a80a8591"
+    }
+  ],
+  "non_pin_data_unchanged": true,
+  "unrelated_pins_unchanged": 3825,
+  "boundary_tests_exit": 0,
+  "boundary_test_summary": [
+    "----------------------------------------------------------------------",
+    "Ran 28 tests in 12.823s",
+    "",
+    "OK"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_pq_root_dependency_register.py",
+    "-v"
+  ],
+  "returncode": 1,
+  "wall_seconds": 0.8741691689938307,
+  "git_head": "98103e9187cf7ef7c1c6c548c238d98cd6b2d5f2",
+  "scope": "existing source inventory and negative functional checks; no cryptographic hardness analysis"
+}

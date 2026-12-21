@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_pq_root_dependency_register.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "seconds": 2.583401343319565
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "trnm-cell-host-parser-preflight-v1",
+  "status": "INCOMPATIBLE_STANDARD_WORKER_ARGUMENTS",
+  "scope": "original-std-only-parser-execution; not daemon or owner execution",
+  "chain_commit": "5c2631ba6723e8b65d683e365fe61103370c8771",
+  "chain_blob": "ba245691983091df938d538d4095c9dcfc8c6989",
+  "chain_sha256": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+  "hepta_commit": "7e6060e2290d126527565933ba74a50836990ed0",
+  "hepta_parser_blob": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+  "hepta_parser_sha256": "43339915fa3c41930cb112a0f7019be8daa1383d15660761013d86abc51e417f",
+  "wrapper_sha256": "67fd8b659d8d35454e38134234886ed7118265627b4f90797d32944568588f4c",
+  "compiler": {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "--version",
+      "--verbose"
+    ],
+    "returncode": 0,
+    "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "stderr": ""
+  },
+  "build": {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "--edition=2024",
+      "-O",
+      "/var/tmp/cell-host-parser-e43d49kc/probe.rs",
+      "-o",
+      "/var/tmp/cell-host-parser-e43d49kc/parser-probe"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "binary_sha256": "e1a329156b9c272e54158f17a2097089bb6ee397876131f96c2f201b2134b06b",
+  "producer_argv": [
+    "/source-probe/no-daemon",
+    "--host-format",
+    "cell-v2",
+    "--host-config",
+    "/source-probe/no-owner.json",
+    "--host-config-sha256",
+    "0000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "positive_controls": [
+    {
+      "argv": [
+        "/var/tmp/cell-host-parser-e43d49kc/parser-probe",
+        "--help"
+      ],
+      "returncode": 0,
+      "stdout": "Help\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/var/tmp/cell-host-parser-e43d49kc/parser-probe",
+        "--profile",
+        "native-app-server",
+        "--agentd-socket",
+        "/source-probe/no-socket",
+        "--agent-id",
+        "parser-control",
+        "--generation",
+        "1",
+        "--model",
+        "parser-control",
+        "--journal",
+        "/source-probe/no-journal",
+        "--request-id",
+        "parser-control",
+        "--maximum-in-flight",
+        "1",
+        "--final-use-authority-config",
+        "/source-probe/no-authority"
+      ],
+      "returncode": 0,
+      "stdout": "Run(NativeCliOptions { agentd_socket: \"/source-probe/no-socket\", agent_id: \"parser-control\", generation: 1, model: \"parser-control\", journal: \"/source-probe/no-journal\", request_id: \"parser-control\", maximum_in_flight: 1, context_query: None, final_use_authority_config: \"/source-probe/no-authority\", intelligence: None, timeout_ms: 120000 })\n",
+      "stderr": ""
+    }
+  ],
+  "actual_parser_observation": {
+    "argv": [
+      "/var/tmp/cell-host-parser-e43d49kc/parser-probe",
+      "--host-format",
+      "cell-v2",
+      "--host-config",
+      "/source-probe/no-owner.json",
+      "--host-config-sha256",
+      "0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "returncode": 2,
+    "stdout": "",
+    "stderr": "unknown argument: --host-format\n"
+  },
+  "original_parser_bytes_unchanged": true,
+  "full_daemon_executed": false,
+  "owner_state_opened": false,
+  "binary_compatibility_verified": false,
+  "installation_observed": false,
+  "hepta_final_use_accepted": false,
+  "production_activation": false,
+  "authority": "DENY_ALL"
+}

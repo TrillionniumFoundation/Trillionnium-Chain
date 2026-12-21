@@ -1,0 +1,100 @@
+{
+  "schema": "trnm-dependency-register-outer-pin-maintenance-v1",
+  "base": "98103e9187cf7ef7c1c6c548c238d98cd6b2d5f2",
+  "patch": "reviewed-dependency-register-with-outer-pins-98103e.patch",
+  "patch_sha256": "ba983185313ccf8679707771c832bc48f1196fda26869695c99cdbdcb9297877",
+  "files": [
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "config/pon/pq-root-dependency-register-v3.json",
+    "scripts/ci/pq_root_dependency_register.py",
+    "scripts/ci/test_pq_root_dependency_register.py"
+  ],
+  "outer_pin_review": {
+    "base": "98103e9187cf7ef7c1c6c548c238d98cd6b2d5f2",
+    "base_corpus_blob": "f6aec980f371dc17e1030af5752fdc2ccdb2c2ed",
+    "candidate_corpus_blob": "b1337f7c72076103c0e8ef1194e5459be3cd85e3",
+    "pins_before": 3828,
+    "pins_after": 3828,
+    "changed": [
+      {
+        "path": "config/pon/pq-root-dependency-register-v3.json",
+        "old_git_blob": "91bfae6f45acd8eeb042e73b1545dc663e20978d",
+        "new_git_blob": "d59df139b628e279a3024196db597c19e59f6b9c"
+      },
+      {
+        "path": "scripts/ci/pq_root_dependency_register.py",
+        "old_git_blob": "8fce3442735a94e7511f32c5d58f8b91a7251bcf",
+        "new_git_blob": "778e48d3777bee481b7a9d85c547af1c0af7d2b1"
+      },
+      {
+        "path": "scripts/ci/test_pq_root_dependency_register.py",
+        "old_git_blob": "84eb7c1e8c703ca9a6a7e872aef8d6c5c681521e",
+        "new_git_blob": "33872224eb64e0a1c66507978f1da958a80a8591"
+      }
+    ],
+    "non_pin_data_unchanged": true,
+    "unrelated_pins_unchanged": 3825,
+    "boundary_tests_exit": 0,
+    "boundary_test_summary": [
+      "----------------------------------------------------------------------",
+      "Ran 28 tests in 12.823s",
+      "",
+      "OK"
+    ]
+  },
+  "root_register_sha256": {
+    "before": "f7d5acafefc33571663b483c0fbd17b55d33be98fcc1df4336de5aa4c2c2ac9a",
+    "after": "b480f2802ca8144495e6966ced88a0af31f0037fcda4f1b81aff3375cae00173"
+  },
+  "remaining_fixed_references": [
+    {
+      "file": "config/pon/pq128-lifetime-composition-current-v3.json",
+      "field": "input_manifests.root",
+      "path": "config/pon/pq-root-dependency-register-v3.json",
+      "declared_revision": "822b973426c3c40d6aab11c74ef7ee69f60257c3",
+      "sha256": "f7d5acafefc33571663b483c0fbd17b55d33be98fcc1df4336de5aa4c2c2ac9a",
+      "unchanged": true,
+      "status": "current fixed input identity requires separate review; not changed by this patch"
+    },
+    {
+      "file": "config/pon/pq128-lifetime-composition-v2.json",
+      "field": "input_manifests.root",
+      "path": "config/pon/pq-root-dependency-register-v3.json",
+      "declared_revision": "975af9eb4a7f15b405de602552fa05021a176c11",
+      "sha256": "d973cb827537c5b852370da6e4e916afc0f52ccdadb2f2c051ed2b9e041f40c8",
+      "unchanged": true,
+      "status": "historical identity retained"
+    },
+    {
+      "file": "scripts/ci/pq_lifetime_composition.py",
+      "field": "INPUTS.root.sha256",
+      "line": 42,
+      "sha256": "f7d5acafefc33571663b483c0fbd17b55d33be98fcc1df4336de5aa4c2c2ac9a",
+      "reader_check_lines": [
+        461,
+        462,
+        463,
+        464
+      ],
+      "declared_revision_source": "root_register.REVIEW_BASE",
+      "unchanged": true,
+      "status": "would reject candidate register byte hash; no composition execution performed"
+    }
+  ],
+  "patch_checks": {
+    "whitespace": "PASS",
+    "clean_base_apply": "PASS",
+    "applied_byte_equality": "PASS",
+    "reverse_apply": "PASS"
+  },
+  "qualification": "Only the targeted root-register mismatch and its three explicit outer source pins are repaired. Full required baseline is not closed.",
+  "not_run": [
+    "Full 3828-pin staged/push preflight on a full checkout",
+    "Composition math or inspection",
+    "Full repository CI",
+    "Hosted head/prospective merge checks"
+  ],
+  "historical_composition_v2_modified": false,
+  "shared_checkout_modified": false,
+  "remote_writes": false
+}

@@ -117,13 +117,24 @@ PRE_NATIVE_VERIFY_SOURCE_SNAPSHOT_SHA256 = (
     "224558c246c8af9fc820200a0b9565a2592ed66d63a514d2481cb45e48a632c5"
 )
 
-# Preserve the genuine V39 review separately from the current V40 source map.
+# Preserve the genuine V39 review separately from later source maps.
 PRE_NATIVE_DISPATCH_REVIEW_BASE = "f4a34f1522368faf2e1f06c2eeb7c351ed0433ac"
 PRE_NATIVE_DISPATCH_NODE_MANIFEST_SHA256 = (
     "21f31a2cfa5c2f4a3a17e1eb0a28818d4e834521096aaed9207abebf59c1a9b0"
 )
 PRE_NATIVE_DISPATCH_SOURCE_SNAPSHOT_SHA256 = (
     "eabf79a48c7a7a56a6700b121c16df55176d0f2de2de7ce02e672cade213ee85"
+)
+
+
+# Exact V40 declaration before the optional HIA payment/settlement features.
+# Its source identity stays historical when the live manifest review advances.
+PRE_PAYMENT_SETTLEMENT_REVIEW_BASE = "822b973426c3c40d6aab11c74ef7ee69f60257c3"
+PRE_PAYMENT_SETTLEMENT_NODE_MANIFEST_SHA256 = (
+    "3b9528aefbefdf75ed232cb48f495087dca0742054170ff9ec96ed2d9ec5e1a0"
+)
+PRE_PAYMENT_SETTLEMENT_SOURCE_SNAPSHOT_SHA256 = (
+    "7858f121ad6fda2a4c242739fa4a1f9ecc8d86cbf21fcc1eba297f4a98cd8cad"
 )
 
 
@@ -593,12 +604,31 @@ class ReviewedSourceTests(ContractCase):
         self.assertEqual(report["source_files_sha256"], self.data["source_files_sha256"])
         self.assertIn(NATIVE_CRYPTO, report["source_files_sha256"])
         self.assertEqual(len(report["source_files_sha256"]), 46)
-        self.assertEqual(report["review_base_revision"], "822b973426c3c40d6aab11c74ef7ee69f60257c3")
+        self.assertEqual(report["review_base_revision"], "98103e9187cf7ef7c1c6c548c238d98cd6b2d5f2")
         self.assertEqual(report["declared_source_snapshot_sha256"],
-                         "7858f121ad6fda2a4c242739fa4a1f9ecc8d86cbf21fcc1eba297f4a98cd8cad")
+                         "71463724da7252037b54f041556be80469f7c00f50be87a25f438c289f554388")
         self.assertIn(NATIVE_OWNER, report["source_files_sha256"])
         self.assertIn("formal/pon-nakamoto-v1/pq_root_effect_readback_v2.py", report["source_files_sha256"])
         self.remains_unqualified(report)
+
+    def test_pre_payment_settlement_review_keeps_its_identity_and_remains_refused(self):
+        previous = deepcopy(self.data)
+        previous["review_base_revision"] = PRE_PAYMENT_SETTLEMENT_REVIEW_BASE
+        previous["source_files_sha256"]["trillionnium/crates/trnm-pon-node/Cargo.toml"] = (
+            PRE_PAYMENT_SETTLEMENT_NODE_MANIFEST_SHA256
+        )
+        canonical = json.dumps({
+            "review_base_revision": previous["review_base_revision"],
+            "source_files_sha256": previous["source_files_sha256"],
+        }, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(),
+                         PRE_PAYMENT_SETTLEMENT_SOURCE_SNAPSHOT_SHA256)
+        self.data = previous
+        self.write()
+        self.inspect_refuses("review_base_revision")
+        previous["review_base_revision"] = register.REVIEW_BASE
+        self.write()
+        self.inspect_refuses("frozen reviewed snapshot")
 
     def test_actual_source_change_with_same_declared_hash_refuses(self):
         path = self.root / NATIVE_CRYPTO
@@ -784,6 +814,10 @@ class ReviewedSourceTests(ContractCase):
         superseded.append((
             "trillionnium/crates/trnm-pon-node/Cargo.toml",
             PRE_NATIVE_DISPATCH_NODE_MANIFEST_SHA256,
+        ))
+        superseded.append((
+            "trillionnium/crates/trnm-pon-node/Cargo.toml",
+            PRE_PAYMENT_SETTLEMENT_NODE_MANIFEST_SHA256,
         ))
         superseded.append((
             "trillionnium/crates/trnm-crypto-primitives/src/lib.rs",

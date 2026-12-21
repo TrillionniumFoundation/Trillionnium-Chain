@@ -1,0 +1,112 @@
+{
+  "schema": "trnm-dependency-register-maintenance-v1",
+  "target_base": "98103e9187cf7ef7c1c6c548c238d98cd6b2d5f2",
+  "previous_review_base": "822b973426c3c40d6aab11c74ef7ee69f60257c3",
+  "source_scope": "declared-root-component-files-only",
+  "declared_files": 46,
+  "changed_declared_input": [
+    "trillionnium/crates/trnm-pon-node/Cargo.toml"
+  ],
+  "new_node_manifest_sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb",
+  "new_fixed_snapshot": "71463724da7252037b54f041556be80469f7c00f50be87a25f438c289f554388",
+  "patch_sha256": "fc0e91cb7e064b7b14c52e4c55ef5b568f65a725da501f0b984d1444df9047f3",
+  "patch_files": [
+    "config/pon/pq-root-dependency-register-v3.json",
+    "scripts/ci/pq_root_dependency_register.py",
+    "scripts/ci/test_pq_root_dependency_register.py"
+  ],
+  "manifest_fields_other_than_identity_unchanged": true,
+  "preflight_audit": "PASS on unchanged 5c source repository before preparation",
+  "baseline": {
+    "command": "python3 -m unittest discover -s scripts/ci -p test_pq_root_dependency_register.py -v",
+    "tests": 56,
+    "failures": 4,
+    "errors": 1,
+    "exit": 1,
+    "log": "baseline-complete-inputs-tests.log"
+  },
+  "candidate": {
+    "command": "python3 -m unittest discover -s scripts/ci -p test_pq_root_dependency_register.py -v",
+    "tests": 57,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.547,
+    "exit": 0,
+    "log": "repaired-tests.log"
+  },
+  "cli_inspection": {
+    "exit": 0,
+    "status": "HOLD",
+    "source_files_checked": true,
+    "production_activation": false,
+    "whole_chain_pq_qualified": false,
+    "transitive_dependency_closure_proved": false,
+    "source_revision_bound": false
+  },
+  "patch_checks": {
+    "git_diff_check": "PASS",
+    "git_apply_check": "PASS",
+    "applied_bytes_equal": "PASS",
+    "reverse_check": "PASS"
+  },
+  "review_inputs": [
+    {
+      "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "git_blob": "2804ac3eaaa387e578c69eb426711ad723405171",
+      "sha256": "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"
+    },
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/Cargo.toml",
+      "git_blob": "cd0baf750f0f17ad02f33400911579ea8bedfc8d",
+      "sha256": "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"
+    },
+    {
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/Cargo.toml",
+      "git_blob": "6b0255d298f64e4fe8c1a70461ec88cf629a2dd4",
+      "sha256": "980f113631642951d7ab0dfa0028ea7e8fbedd75de33179db382f881bc843e3b"
+    },
+    {
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/build.rs",
+      "git_blob": "375e053871312c79dd9d758b04b042e7c3bc4395",
+      "sha256": "55537e886c48fdc1faec05d75c5dbc8a204a214276a64f43778f2842a6d44b1b"
+    },
+    {
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary/src/lib.rs",
+      "git_blob": "daa4214e2b19b717461d40ac2b31a03a434ce40d",
+      "sha256": "051cd0d85c87126898789997da39524fb33c1a2da9afeae418a7120262c1ab2d"
+    },
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+      "git_blob": "248c395e00a4a755392239e4ec04d96d21303395",
+      "sha256": "9da52645af4345c8730631b49ff369d7bce37bd667deab9becf222cf3d545ee2"
+    },
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_payment_v41.rs",
+      "git_blob": "dc61aa611209b37f5e2949a492d72efd9cb3c4c9",
+      "sha256": "138dcdaf47ac037f50a5c032b1b62ecb58ef98e50f0ae9c2f9223a45360cad9e"
+    },
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_settlement_v42.rs",
+      "git_blob": "de999505b749b0c8226527977f9ddf18bd089922",
+      "sha256": "d988552bd3de68f243fb469b3de7a7c4853075bd58a0476fb9fbd7bd49188f55"
+    },
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/native_reobserve_v43.rs",
+      "git_blob": "d86052d88e8933ac4e5ad306ca9745e5cdc101fd",
+      "sha256": "2adcf83483d7f2034b8170fd7ee2431de39f679e4cd69a9e3b24c25883071b44"
+    }
+  ],
+  "not_run": [
+    "Cargo metadata/compilation: cargo executable absent in this local environment",
+    "Full repository CI",
+    "Hosted head or prospective merge CI",
+    "HIA runtime acceptance"
+  ],
+  "scope_notes": [
+    "Default features, dependency declarations, dependency versions and Cargo.lock bytes are unchanged by the reviewed manifest deltas.",
+    "New payment and settlement features select existing HIA boundary native/checked-bulk-fold paths; this inventory repair does not qualify those implementations.",
+    "No cryptographic algorithm source, acceptance flags, thresholds or gate predicates were modified.",
+    "Historical snapshots retain their original exact bytes/digests and remain refused by the current review.",
+    "No changes were applied to the shared source checkout or pushed remotely."
+  ]
+}

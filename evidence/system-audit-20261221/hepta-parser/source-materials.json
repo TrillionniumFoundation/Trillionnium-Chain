@@ -1,0 +1,39 @@
+{
+  "schema": "trnm-cell-host-parser-source-materials-v1",
+  "source_retrieval": "GitHub connector fetch_file at the fixed commits; Git blob identities verified locally before execution",
+  "chain": {
+    "repository": "TrillionniumFoundation/Trillionnium-Chain",
+    "commit": "5c2631ba6723e8b65d683e365fe61103370c8771",
+    "path": "scripts/llm_cell_host_handoff.py",
+    "git_blob": "ba245691983091df938d538d4095c9dcfc8c6989",
+    "saved_as": "source/chain_llm_cell_host_handoff.py"
+  },
+  "hepta": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commits": [
+      "7e6060e2290d126527565933ba74a50836990ed0",
+      "ef04ac6c05bdcfe75ecc25e0a5a240b75a7070a9"
+    ],
+    "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+    "git_blob": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+    "saved_as": "source/hepta_native_cli.rs"
+  },
+  "test_execution": {
+    "host": "ai395",
+    "job_id": "1a298a13db6-d253-37e9",
+    "exit_code": 0,
+    "state": "succeeded",
+    "output_complete": true,
+    "tests_passed": 3,
+    "duration_reported_seconds": 0.74
+  },
+  "negative_preflight_execution": {
+    "host": "ai395",
+    "job_id": "1a298a2be34-d253-37fa",
+    "exit_code": 2,
+    "state": "failed",
+    "output_complete": true,
+    "interpretation": "Expected nonzero preflight result: the actual standard worker parser refuses Chain's Cell-v2 argv."
+  },
+  "product_runtime_verified": false
+}

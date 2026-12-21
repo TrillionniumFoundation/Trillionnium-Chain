@@ -21477,3 +21477,30 @@ measure/select 已定位到仓内固定生成器和普通自编译器恢复入�
 真实 Hepta f33d8da、指定 673903 字节编译器、原 ABI、对象和完整 reference/candidate
 功能门。新 R4 尚不据此声明 native package、whole Worker、decisions 组合或 Rust
 退出通过；不继承此前 841 项普通功能测试作为该新选择的运行证据。
+
+## 2026-12-21 current-source system audit: functional evidence and inventory repair
+
+The audit fixes Chain HIA source 5c2631ba, V49 source 98103e91, R6 storage
+source 1063f4d8, Hepta main 7e6060e2 and HIA product ef04ac6c as distinct
+evidence identities. They are not one qualified product release.
+
+The [parser diagnostic](../../evidence/system-audit-20261221/hepta-parser/README.md)
+compiles the unchanged Hepta native worker parser using argv extracted from
+the original Chain producer. Positive controls pass; current Cell-v2 argv
+exits 2 with unknown --host-format on both actual hosts. This is not full
+daemon, owner, model, installation or FinalUse execution.
+
+The [source review](../../evidence/system-audit-20261221/dependency-register/SOURCE_REVIEW.md)
+reviews the two default-off payment/settlement feature additions, unchanged
+dependency versions/lockfile and the original owner callbacks. Its fixed
+root inventory and three corresponding outer pins are updated; the old
+review remains a refused input. The reproduced 56-test result (four failures,
+one error) and the repaired 57-test result are separately retained. Further
+fixed composition inputs remain open and were not rewritten or evaluated.
+
+The functional-readbacks directory also retains 25 existing iteration-join
+tests, 41 release-reference tests, and the initial materialization failure
+before the successful rerun. These subsets grant no product qualification.
+The owner-cleared root README stays unchanged; docs/README.md is the entry.
+Existing draft PR #949 remains the integration route. Production and remote
+policy are unchanged.

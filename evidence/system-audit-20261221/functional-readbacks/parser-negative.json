@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "probe_cell_host_parser.py",
+    "--chain-producer",
+    "source/chain_llm_cell_host_handoff.py",
+    "--hepta-parser",
+    "source/hepta_native_cli.rs",
+    "--hepta-commit",
+    "7e6060e2290d126527565933ba74a50836990ed0",
+    "--rustc",
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "--output",
+    "/home/qian-qi/chain-system-audit-e43449fa-validation/desktop-source-parser-observation.json"
+  ],
+  "cwd": "/home/qian-qi/chain-system-audit-e43449fa-20261221/evidence/system-audit-20261221/hepta-parser",
+  "returncode": 2,
+  "wall_seconds": 0.720373472198844,
+  "scope": "functional diagnostic only"
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "configuration arithmetic and transport-only ideal lower bounds; not measured TPS or model performance",
+  "base_devnet": {
+    "target_interval_seconds": 10,
+    "max_transactions": 256,
+    "nominal_full_block_transactions_per_second": 25.6,
+    "max_block_bytes": 1048576,
+    "nominal_max_block_bytes_per_second": 104857.6
+  },
+  "model_transfers": [
+    {
+      "parameters": 7000000000,
+      "bits_per_parameter": 16,
+      "payload_bytes": 14000000000,
+      "link_bits_per_second": 1000000000,
+      "full_copy_min_seconds": 112.0,
+      "one_percent_delta_min_seconds": 1.12
+    },
+    {
+      "parameters": 7000000000,
+      "bits_per_parameter": 16,
+      "payload_bytes": 14000000000,
+      "link_bits_per_second": 10000000000,
+      "full_copy_min_seconds": 11.2,
+      "one_percent_delta_min_seconds": 0.11199999999999999
+    },
+    {
+      "parameters": 70000000000,
+      "bits_per_parameter": 16,
+      "payload_bytes": 140000000000,
+      "link_bits_per_second": 1000000000,
+      "full_copy_min_seconds": 1120.0,
+      "one_percent_delta_min_seconds": 11.2
+    },
+    {
+      "parameters": 70000000000,
+      "bits_per_parameter": 16,
+      "payload_bytes": 140000000000,
+      "link_bits_per_second": 10000000000,
+      "full_copy_min_seconds": 112.0,
+      "one_percent_delta_min_seconds": 1.12
+    }
+  ]
+}
