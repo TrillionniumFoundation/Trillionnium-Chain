@@ -59,6 +59,62 @@ pub struct CellBep52StorageReadyBatchFetchReportV1 {
     pub largest_publication_batch: usize,
 }
 
+/// A fixed maximum number of existing nonblocking data-step calls per peer
+/// in one poll round. This is not a frame, request-window or wall-time bound.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CellBep52StorageServiceQuantumV1 {
+    SingleStep,
+    UpTo64Steps,
+}
+
+impl CellBep52StorageServiceQuantumV1 {
+    pub fn maximum(self) -> usize {
+        match self {
+            Self::SingleStep => 1,
+            Self::UpTo64Steps => 64,
+        }
+    }
+}
+
+/// Data-phase ActivePeer step attempts only. Setup and control-window work are
+/// outside this scope. Overflow is sticky None, never a valid zero or refund.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellBep52StorageServiceReportV1 {
+    pub maximum_steps_per_peer_round: usize,
+    pub step_calls: Option<u64>,
+    pub peer_service_rounds: Option<u64>,
+    pub largest_peer_service_calls: usize,
+}
+
+impl CellBep52StorageServiceReportV1 {
+    fn new(maximum_steps_per_peer_round: usize) -> Self {
+        Self {
+            maximum_steps_per_peer_round,
+            step_calls: Some(0),
+            peer_service_rounds: Some(0),
+            largest_peer_service_calls: 0,
+        }
+    }
+
+    fn record_step(&mut self, call_in_round: usize) {
+        if call_in_round == 1 {
+            self.peer_service_rounds = self.peer_service_rounds.and_then(|v| v.checked_add(1));
+        }
+        self.step_calls = self.step_calls.and_then(|v| v.checked_add(1));
+        self.largest_peer_service_calls = self.largest_peer_service_calls.max(call_in_round);
+    }
+
+    pub fn complete(&self) -> bool {
+        self.step_calls.is_some() && self.peer_service_rounds.is_some()
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellBep52StorageReadyQuantumFetchReportV1 {
+    pub ready_batch: CellBep52StorageReadyBatchFetchReportV1,
+    pub service: CellBep52StorageServiceReportV1,
+}
+
 struct ActivePeer {
     address: SocketAddr,
     stream: TcpStream,
@@ -169,8 +225,8 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
     policy: CellBep52StorageParallelismV1,
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<CellBep52StorageParallelFetchReportV1> {
-    fetch_parallel::<false>(store, binding, peers, local_peer_id, policy, session)
-        .map(|report| report.parallel)
+    fetch_parallel::<false, 1, false>(store, binding, peers, local_peer_id, policy, session)
+        .map(|report| report.ready_batch.parallel)
 }
 
 /// Opt into one FULL transaction for the verified chunks already ready in the
@@ -197,17 +253,48 @@ pub fn fetch_cell_bep52_storage_parallel_ready_batch_v1(
     policy: CellBep52StorageParallelismV1,
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<CellBep52StorageReadyBatchFetchReportV1> {
-    fetch_parallel::<true>(store, binding, peers, local_peer_id, policy, session)
+    fetch_parallel::<true, 1, false>(store, binding, peers, local_peer_id, policy, session)
+        .map(|report| report.ready_batch)
 }
 
-fn fetch_parallel<const READY_BATCH: bool>(
+/// Opt into a fixed service quantum before the existing round-end ready batch.
+/// Each call uses the original nonblocking step, buffers, request window,
+/// absolute deadlines and owner checks. Stop on no progress, a complete chunk,
+/// or an original error; never wait to fill a batch or assign a second chunk.
+/// The next retained peer runs after at most Q calls. With at most eight peers,
+/// a round has at most 8*Q calls; this is not a wall-time scheduling guarantee.
+///
+/// Both fixed choices collect the same service counters. The old APIs retain
+/// Q=1 without this counting. Storage success/error semantics, final ordered
+/// readback and the legacy phase-observer limitation are those of the explicit
+/// ready-batch API above. A failed operation has no successful aggregate report.
+pub fn fetch_cell_bep52_storage_parallel_ready_quantum_v1(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    peers: &[SocketAddr],
+    local_peer_id: [u8; 20],
+    policy: CellBep52StorageParallelismV1,
+    quantum: CellBep52StorageServiceQuantumV1,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52StorageReadyQuantumFetchReportV1> {
+    match quantum {
+        CellBep52StorageServiceQuantumV1::SingleStep => {
+            fetch_parallel::<true, 1, true>(store, binding, peers, local_peer_id, policy, session)
+        }
+        CellBep52StorageServiceQuantumV1::UpTo64Steps => {
+            fetch_parallel::<true, 64, true>(store, binding, peers, local_peer_id, policy, session)
+        }
+    }
+}
+
+fn fetch_parallel<const READY_BATCH: bool, const STEPS: usize, const COUNT_SERVICE: bool>(
     store: &CellStoreV1,
     binding: &CellBep52StorageBindingV2,
     peers: &[SocketAddr],
     local_peer_id: [u8; 20],
     policy: CellBep52StorageParallelismV1,
     session: &mut CellBep52PeerSessionV1,
-) -> CellResultV1<CellBep52StorageReadyBatchFetchReportV1> {
+) -> CellResultV1<CellBep52StorageReadyQuantumFetchReportV1> {
     require(
         peers.len() <= policy.maximum_peers,
         "BEP52 parallel endpoint reservation",
@@ -260,6 +347,7 @@ fn fetch_parallel<const READY_BATCH: bool>(
     let mut published_chunks = 0;
     let mut largest_publication_batch = 0;
     let mut assigned = BTreeSet::new();
+    let mut service = CellBep52StorageServiceReportV1::new(STEPS);
     while !missing.is_empty() {
         session.check(session.deadline())?;
         let mut progress = false;
@@ -295,7 +383,22 @@ fn fetch_parallel<const READY_BATCH: bool>(
                     )?;
                     peak_staged_payload_bytes = peak_staged_payload_bytes.max(staged);
                 }
-                progress |= peer.step(policy.window, session)?;
+                if COUNT_SERVICE {
+                    for call in 1..=STEPS {
+                        // Count the actual attempt, even when it returns Err.
+                        service.record_step(call);
+                        let made_progress = peer.step(policy.window, session)?;
+                        // A later error must retain earlier progress this round.
+                        progress |= made_progress;
+                        if !made_progress || peer.chunk.as_ref().is_some_and(ChunkStaging::complete)
+                        {
+                            break;
+                        }
+                    }
+                } else {
+                    // Old per-chunk and R5 APIs keep their original single call.
+                    progress |= peer.step(policy.window, session)?;
+                }
                 if peer.chunk.as_ref().is_some_and(ChunkStaging::complete) {
                     let chunk = peer.chunk.as_ref().unwrap();
                     normal_phase_measure!(
@@ -419,17 +522,47 @@ fn fetch_parallel<const READY_BATCH: bool>(
     )?;
     verify_complete(store, binding, session)?;
     session.record_completed_fetch()?;
-    Ok(CellBep52StorageReadyBatchFetchReportV1 {
-        parallel: CellBep52StorageParallelFetchReportV1 {
-            fetch: report,
-            peak_active_peers,
-            peak_staged_payload_bytes,
+    Ok(CellBep52StorageReadyQuantumFetchReportV1 {
+        ready_batch: CellBep52StorageReadyBatchFetchReportV1 {
+            parallel: CellBep52StorageParallelFetchReportV1 {
+                fetch: report,
+                peak_active_peers,
+                peak_staged_payload_bytes,
+            },
+            successful_publication_batches,
+            published_chunks,
+            largest_publication_batch,
         },
-        successful_publication_batches,
-        published_chunks,
-        largest_publication_batch,
+        service,
     })
 }
 
 #[cfg(test)]
 mod timing_tests;
+
+#[cfg(test)]
+mod service_count_tests {
+    use super::*;
+
+    #[test]
+    fn service_quantum_counter_overflow_is_sticky_incomplete() {
+        let mut report = CellBep52StorageServiceReportV1::new(64);
+        report.record_step(1);
+        report.record_step(2);
+        assert_eq!(report.step_calls, Some(2));
+        assert_eq!(report.peer_service_rounds, Some(1));
+        assert_eq!(report.largest_peer_service_calls, 2);
+        assert!(report.complete());
+        report.step_calls = Some(u64::MAX);
+        report.peer_service_rounds = Some(u64::MAX);
+        report.record_step(1);
+        assert_eq!(report.step_calls, None);
+        assert_eq!(report.peer_service_rounds, None);
+        assert!(!report.complete());
+        report.record_step(2);
+        report.record_step(1);
+        assert_eq!(report.step_calls, None);
+        assert_eq!(report.peer_service_rounds, None);
+        assert_eq!(report.largest_peer_service_calls, 2);
+    }
+}

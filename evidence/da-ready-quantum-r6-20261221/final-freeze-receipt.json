@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_R6_COMPONENT_EVIDENCE_WITH_RETAINED_V1_ENVIRONMENT_FAILURE",
+  "base_commit": "887803518ebaaad11256c34332beb5f4241e83ee",
+  "source_manifest_sha256": "65612254bea8bad712cbe2a5f7219f0aa483b1508a096371b4bcf0989f048ab3",
+  "default_binary": {
+    "path": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-default",
+    "sha256": "73c3fa98fdf0837a4ff35decfd33b810a7e460c5867edd9c537e2c65632aa63c",
+    "bytes": 4238200
+  },
+  "feature_binary": {
+    "path": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-normal-phase",
+    "sha256": "5a5f1be407a027826561727a1e95e954c01fa5198328b237dc190e6f9553fc83",
+    "bytes": 4515760
+  },
+  "source_only_patch_sha256": "8c206f6b964a54be21c08e1897ad593c2efff61aea405c207ad4b46a310f07f3",
+  "full_patch_sha256": "7e373d2d3a21ed1c65ae7fd63f9ca868f1f5145fb31210353e7edf9222d8b147",
+  "preregistration_sha256": "6f00d27660c728d574d2fb5e72d33ed70cd1db1eb1bfedbcd011c8871b7d7a5a",
+  "original_owner_arithmetic_checks": 6724,
+  "ready_quantum_additional_checks": 3299,
+  "legacy_phase_subset_checks": 295,
+  "full_matrix_observations": 144,
+  "legacy_phase_subset_observations": 3,
+  "prior_failed_v1_compatibility_observations": 3,
+  "prior_v1_ABBA_runs": 0,
+  "prior_v1_cohort_status_unchanged": "FAILED_NATIVE_COHORT_PRESERVED",
+  "all_current_failures_preserved": true,
+  "source_unchanged_after_gates": true,
+  "frozen_R2_R3_R4_R5_evidence_modified": false,
+  "native_binaries_in_archive": false,
+  "native_binaries_retained_at_recorded_host_paths": true,
+  "latest_preflight_stdout_sha256": "467d6583b79a000b75cb368ef53ba1f4996727083d5204c3a6a2edda21da9815",
+  "whole_chain_qualification": false,
+  "power_loss_durability_qualification": false
+}

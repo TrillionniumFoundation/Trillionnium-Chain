@@ -18686,3 +18686,71 @@ budget increase or rewriting this negative result is justified. Whole-chain,
 production and power-loss durability qualification remain false.
 
 Publication relation: the fixed execution source above is published after 17a270d24baeeb9b3e9b344e391add468f300c7d, whose intervening change only added Cell/ext4 documentation and evidence. The seven replaced runtime blobs match the executed base and the eighth source path is new. This plan append and evidence do not reclassify the native execution as a later whole-tree run. Complete evidence and the all-observation figure are retained at evidence/chain-ready-batch-r5-20261221-4dcd2e25/.
+
+## 2026-12-21: R6 fixed service-quantum candidate preparation
+
+R5's complete frozen comparison showed no transaction coalescing: 240 downloaded
+chunks were published in 240 singleton batches across its 48 candidate parallel
+observations. Its primary paired goodput ratio was 0.9204362894510497, with
+opposite order-specific directions. Those observations do not establish the
+unique reason for singleton batches. The R5 evidence and source remain frozen.
+
+R6 tests one fixed scheduling hypothesis in an independent checkout: call the
+existing nonblocking ActivePeer step at most Q times for one peer in a poll
+round, with Q restricted to 1 or 64. Q counts calls, not frames. An incoming step
+can consume only a header or partial body. Stop immediately on no progress,
+complete original chunk, or the original error. Assign at most once per peer
+round, preserve original peer order, and keep the existing ready-set publication
+at the end of the whole round. No wait fills a batch and no second chunk is
+assigned in that quantum. Original no-progress sleep remains unchanged.
+
+A new explicit two-choice API returns the R5 batch report plus actual step
+attempts, serviced peer-rounds and the largest actual peer quantum. Both choices
+use that same counting entry. Checked total-counter overflow is sticky null and
+incomplete. The old per-chunk and R5 APIs retain Q=1 without new counters or new
+errors. A later failed step cannot erase earlier progress in that round.
+
+The call bound is at most P*Q <= 512 per round, for P <= 8. This is a cooperative
+service fairness statement, not a hard wall-time guarantee. Every original
+request/choke absolute deadline, frame/byte/connection reservation, owner debit,
+validation, 64-request observer window and per-peer 4 MiB staging cap remains.
+There is no new thread, payload queue or payload copy. Original FULL commit,
+checkpoint, writer permit, postchecks and complete ordered readback remain.
+R5 storage-error semantics remain: earlier commits survive, and a commit or
+postcommit error does not prove absence of writes. No power-loss qualification
+follows.
+
+The observer adds a distinct ready-quantum namespace and rejects the old
+per-chunk nine-phase combination. The library's general collector availability
+is unchanged. Normal one/two-peer success, reopen and same-owner cache re-entry,
+legal choke/unchoke with valid reversed responses, valid-input capacity refusal,
+checked-counter completeness, parser scheduling and retained positive paths are
+the scoped functional obligations. Formatting, strict Clippy, locked graph and
+source/binary guards are separate gates.
+
+After source review/freeze, one preregistered A1/B1/B2/A2 comparison will use the
+same binary and diagnostics with Q1 control and Q64 treatment, each executing the
+original full matched matrix of 36 observations / 42 rows. All original numeric
+limits, 10 ms one-way injection, owner lifetimes and failure standards remain;
+own ext4 TMPDIR and actual source/destination placement are recorded. No tuning
+of Q or additional repetitions to obtain a favorable result is authorized by
+this entry. Actual batch sizes, step counts, all twelve conditions and final
+owners must be recomputed from raw output. At this preparation boundary there
+is no new native result or performance claim, and whole-chain qualification
+remains false.
+
+### Storage R6：固定服务量子完成一次完整对照，机制成立、性能收益混合（2026-12-21）
+
+本条为既有唯一开发计划的结果追加，不替代 R2–R5 历史结果与未闭合 blocker。固定基线 `887803518ebaaad11256c34332beb5f4241e83ee`，八源文件格式后 patch `8c206f6b964a54be21c08e1897ad593c2efff61aea405c207ad4b46a310f07f3`，执行源 manifest `65612254bea8bad712cbe2a5f7219f0aa483b1508a096371b4bcf0989f048ab3`。独立工作区 `/home/qq/chain-storage-r6-service-quantum-4dcd2e25/repo`；default binary `73c3fa98fdf0837a4ff35decfd33b810a7e460c5867edd9c537e2c65632aa63c`，normal-phase binary `5a5f1be407a027826561727a1e95e954c01fa5198328b237dc190e6f9553fc83`。执行源码为该基线加实际 patch；最终发布提交身份另据真实 publication receipt，不能回写为实验时已发布。
+
+新增显式 `CellBep52StorageServiceQuantumV1::{SingleStep, UpTo64Steps}`、`fetch_cell_bep52_storage_parallel_ready_quantum_v1` 和数据期 checked 计数。每 peer 轮最多 Q 次原非阻塞 step，遇无进展、完整块或原错误即停；原 assign 在循环外，原全轮末 ready-batch 发布边界不变。Q 计 step 调用，非帧；P≤8 时每轮≤8Q≤512 次调用，不能推出 wall-time 保证。旧默认和 R5 入口保持 Q1。原窗口、缓冲、Owner、绝对 deadline、验证、FULL/checkpoint 和成功返回/错误契约不放宽；没有等待凑批、载荷复制或新线程。批量提交错误可发生在 commit 后，不能宣称 Err 无写入。
+
+验证：32 次限定 Rust 测试执行（20 个独立测试名）、双 feature 严格 Clippy/release 构建、fmt/locked graph/source guards/preflight 通过；3,412 物化条目核对，42,772 sparse 缺省条目未验证。新正常成功/重开/同 Owner 暖缓存、原合法 choke/unchoke 与逆序有效回复、窗口1/16/64、容量拒绝保留此前提交、checked 计数溢出均有覆盖。限定门不等价全仓/生产资格。
+
+预登记 v2 `6f00d27660c728d574d2fb5e72d33ed70cd1db1eb1bfedbcd011c8871b7d7a5a`；同一 binary、同一新计数入口、Q1/Q64 固定 A1/B1/B2/A2，一次完整 144/144 观察、168 行、16 source_final。所有原10ms单向注入、10s源OwnerCPU、500s payload、5s request和读/哈希/网络预算保持。每臂仅两次独立完整 invocation，条件内三次重复仍共享原 Owner；无 warmup、重试、Q调参。6,724原Owner/算术+3,299新增完整矩阵/来源/服务/批次检查通过；本地九份 JSON 与远端逐字相同。旧 normal-phase 3观察/6parent/54parts 的兼容 subset 单列，253+295检查通过，未并入144矩阵。
+
+机制结果：Q1合计240块/237成功事务、3/48并行观察有多成员批；Q64为240块/208事务、16/48有多成员批。Q64相对逐块少32个事务，相对本轮Q1少29；所有P1仍单块。实际step/peer轮计数Q1为214,280/214,280，Q64为169,564/30,144，最大分别1/64。保存事务数不是fsync数或吞吐收益。主条件32MiB/P2/预算on，A48块48事务、B48块30事务；预登记六配对goodput几何比1.2520284742761385，但两个顺序中位数比0.7610539667886977和0.8432936914690398均不利B。完整慢行及未改动window控制波动保留，稳定性能提升仍未建立，不能据此默认启用Q64。
+
+失败保留：v1原native兼容3/3、exit0，但父3s启动探针未看到5.912s fixture之后出现的destination，父门exit1、完整ABBA零次；状态保留FAILED_NATIVE_COHORT_PRESERVED，无已观察路径错误。v2经root预审，仅把只读父探针改为首条既有stdout控制行触发，前缀读≤64KiB/次、≤8次/524288B，原1100s从native启动计且不重置；后续fd窗仍≤31扫描/128fd/3s，双角色完整门保留。五个v2进程真实source/destination落在自有ext4 TMPDIR、device259:2/st_dev66306，全部通过。位置证据不等于断电耐久性，旧失败不计入新通过。
+
+冻结archive `storage-r6-ready-quantum-evidence-20261221.tar.xz`，841240B，SHA `24dbf7bdca46759d8c918f81622c1a84692eff4574d673e56fdeab9aba54ae32`；245实体、9,689,181B（不含manifest），manifest SHA `f7cfb46d08a82aa8315a281a0b23a855a6c229c749dfabb5d5295a189bf51fc7`，取回 exact set/hash 全通过。完整报告 `STORAGE_R6_RESULTS.md`、全144点 `all-observations.csv`、`compact-public-results.json` 保留全部12条件、原source/binary/gates/失败/时窗/读回证据。后续只在新的明确实验问题下研究 batch 实际提交成本与跨主机真实Cell负载，不重复本矩阵追成绩；全模型/跨主机/故障恢复/共识吞吐/生产资格仍未由本组件闭合。

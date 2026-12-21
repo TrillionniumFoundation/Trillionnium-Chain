@@ -1,0 +1,230 @@
+{
+  "schema": "trnm-storage-r6-ready-quantum-ext4-abba-preregistration-v2",
+  "created_unix_ns": 1797844928948257758,
+  "base_commit": "887803518ebaaad11256c34332beb5f4241e83ee",
+  "host": "ai395",
+  "source_patch_sha256": "7e373d2d3a21ed1c65ae7fd63f9ca868f1f5145fb31210353e7edf9222d8b147",
+  "source_manifest_sha256": "65612254bea8bad712cbe2a5f7219f0aa483b1508a096371b4bcf0989f048ab3",
+  "default_binary": {
+    "path": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-default",
+    "sha256": "73c3fa98fdf0837a4ff35decfd33b810a7e460c5867edd9c537e2c65632aa63c",
+    "bytes": 4238200
+  },
+  "feature_binary": {
+    "path": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-normal-phase",
+    "sha256": "5a5f1be407a027826561727a1e95e954c01fa5198328b237dc190e6f9553fc83",
+    "bytes": 4515760
+  },
+  "changed_tracked_paths": [
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs"
+  ],
+  "added_paths": [
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/service_quantum_positive.rs"
+  ],
+  "filesystem": {
+    "path": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/experiment-tmp-v2",
+    "st_dev": 66306,
+    "mount": {
+      "mountpoint": "/",
+      "filesystem_type": "ext4",
+      "device": "259:2",
+      "options": "rw,relatime"
+    },
+    "device_major": 259,
+    "device_minor": 2,
+    "available_bytes_before": 219172728832,
+    "minimum_available_bytes_gate": 2147483648
+  },
+  "order": [
+    "A1",
+    "B1",
+    "B2",
+    "A2"
+  ],
+  "invocations": [
+    {
+      "id": "A1",
+      "arm": "A",
+      "quantum": 1,
+      "argv": [
+        "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-default",
+        "--matched-io-v2",
+        "--ready-quantum-v1",
+        "1"
+      ],
+      "TMPDIR": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/experiment-tmp-v2/A1",
+      "planned_observations": 36,
+      "planned_rows": 42,
+      "outer_timeout_seconds": 1100
+    },
+    {
+      "id": "B1",
+      "arm": "B",
+      "quantum": 64,
+      "argv": [
+        "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-default",
+        "--matched-io-v2",
+        "--ready-quantum-v1",
+        "64"
+      ],
+      "TMPDIR": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/experiment-tmp-v2/B1",
+      "planned_observations": 36,
+      "planned_rows": 42,
+      "outer_timeout_seconds": 1100
+    },
+    {
+      "id": "B2",
+      "arm": "B",
+      "quantum": 64,
+      "argv": [
+        "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-default",
+        "--matched-io-v2",
+        "--ready-quantum-v1",
+        "64"
+      ],
+      "TMPDIR": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/experiment-tmp-v2/B2",
+      "planned_observations": 36,
+      "planned_rows": 42,
+      "outer_timeout_seconds": 1100
+    },
+    {
+      "id": "A2",
+      "arm": "A",
+      "quantum": 1,
+      "argv": [
+        "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-default",
+        "--matched-io-v2",
+        "--ready-quantum-v1",
+        "1"
+      ],
+      "TMPDIR": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/experiment-tmp-v2/A2",
+      "planned_observations": 36,
+      "planned_rows": 42,
+      "outer_timeout_seconds": 1100
+    }
+  ],
+  "legacy_phase_compatibility": {
+    "id": "phase-compat",
+    "arm": "legacy-phase-compatibility-only",
+    "argv": [
+      "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-normal-phase",
+      "--matched-io-v2",
+      "--normal-phase-v1",
+      "--single-condition-v1",
+      "8388608",
+      "parallel_2_w64",
+      "on"
+    ],
+    "TMPDIR": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/experiment-tmp-v2/phase-compat",
+    "planned_observations": 3,
+    "planned_rows": 6,
+    "outer_timeout_seconds": 1100,
+    "full_matrix_qualification": false,
+    "included_in_performance_comparison": false,
+    "expected_publication_parents": 6,
+    "expected_nine_part_subcalls": 54
+  },
+  "payload_bytes": [
+    8388608,
+    33554432
+  ],
+  "modes": [
+    "window_w64",
+    "parallel_1_w64",
+    "parallel_2_w64"
+  ],
+  "source_budget_arms": [
+    "off",
+    "on"
+  ],
+  "repetitions_per_condition": 3,
+  "planned_full_matrix_observations": 144,
+  "planned_full_matrix_rows": 168,
+  "planned_final_source_records": 16,
+  "original_source_cpu_cap_ns_per_owner": 10000000000,
+  "original_payload_deadline_ns": 500000000000,
+  "original_request_timeout_ns": 5000000000,
+  "proxy_one_way_delay_ns": 10000000,
+  "resource_policy": "unchanged sources.rs and original complete matched matrix; original read/hash/wire/connection limits",
+  "owner_lifetime": "one source owner per peer and arm across all repeats/modes within each payload; separate invocations are predeclared separate complete experiments, never continuation or refill",
+  "comparison": "same frozen default-feature binary and new service counting entry; A fixed Q=1, B fixed Q=64 ready-batch service for parallel modes only; unchanged window_w64 remains contextual control",
+  "fixed_service_quantum_choices": [
+    1,
+    64
+  ],
+  "quantum_selection_or_repeated_tuning_permitted": false,
+  "service_diagnostics_in_both_arms": true,
+  "service_quantum_unit": "existing ActivePeer::step calls, not frames",
+  "phase_instrumentation_in_ABBA": false,
+  "warmups_or_automatic_repeats": 0,
+  "primary_condition": {
+    "payload_bytes": 33554432,
+    "mode": "parallel_2_w64",
+    "source_budget_on": true
+  },
+  "primary_metric": "verified_goodput_mib_s computed from complete_transfer_wall_ns",
+  "analysis": {
+    "paired_order_comparisons": [
+      [
+        "A1",
+        "B1"
+      ],
+      [
+        "A2",
+        "B2"
+      ]
+    ],
+    "per_order_summary": "ratio of each invocation three-repeat median at the same condition",
+    "pooled_summary": "geometric mean of six B/A ratios paired by condition and repeat; report all twelve conditions",
+    "descriptive_only": true,
+    "independent_invocations_per_arm": 2,
+    "replicates_within_invocation_not_independent_owners": true,
+    "no_statistical_or_whole_project_speedup_qualification": true,
+    "full_comparison_valid_only_if_all_four_complete_matrices_pass": true,
+    "batch_count_obligations": "published_chunks=N; ceil(N/P)<=successful_batches<=N; 1<=largest_batch<=P; largest_batch+K-1<=N<=largest_batch*K",
+    "service_count_obligations": "R<=C<=R*Q; 1<=largest<=Q; largest+R-1<=C<=largest*R; Q1 has C=R and largest=1; counts cover data phase only",
+    "singleton_obligation": "P=1 implies K=N and largest_batch=1",
+    "if_no_batch_merge_or_no_consistent_benefit": "retain negative/mixed result; no changed Q, waiting, buffers, limits or repeat count"
+  },
+  "prior_failed_cohort": {
+    "directory": "ext4-ready-quantum-abba-v1",
+    "preregistration_sha256": "d2a02cf15a00dbe14497d89556531863f031d15bd1b60443d811ab755a5d0247",
+    "status_unchanged": "FAILED_NATIVE_COHORT_PRESERVED",
+    "full_ABBA_invocations_started": 0,
+    "reason": "source fixture preparation 5912479261 ns exceeded initial process-start 3 second path-probe window; destination not observed, no path mismatch"
+  },
+  "metadata_probe": {
+    "target": "own native child SQLite open-path metadata only",
+    "trigger": "first complete existing preregistered_limits stdout line; child is not delayed",
+    "trigger_prefix_limit_bytes": 65536,
+    "trigger_maximum_prefix_reads": 8,
+    "trigger_maximum_total_prefix_bytes": 524288,
+    "trigger_poll_interval_seconds": 0.1,
+    "trigger_timeout": "same original native outer timeout measured from native start, never reset",
+    "interval_seconds": 0.1,
+    "maximum_scans": 31,
+    "maximum_fds_per_scan": 128,
+    "cooperative_limit_seconds_after_trigger": 3.0,
+    "stop_after_source_and_destination": true,
+    "same_probe_policy_for_all_invocations": true,
+    "external_probe_overhead_disclosed": true
+  },
+  "resources": "raw exclusively-owned wait4 child resources; block-I/O fields are not per-transfer bytes or durable completion; no per-row phase/process-IO data in default ABBA",
+  "failure_policy": "retain every native outcome/raw row, timeout, stderr and missing observation; execute four preregistered matrices unless immutable source/filesystem or compatibility gate fails; no retries or budget increase",
+  "source_pages": "warm/unspecified OS cache; fresh original tempfile SQLite destination per observation",
+  "power_loss_durability_qualification": false,
+  "WAN_or_full_model_qualification": false,
+  "whole_chain_qualification": false,
+  "historical_failures_superseded": false,
+  "input_native_driver_sha256": "1a757f79b0d51dc538a5741f4e438daa6b41f0daefd2e423c05750e8d3bb3d7c",
+  "input_original_checker_sha256": "a3b0e1c3979d94b60ea3dedc69424ef4d65b6f3c262705c5aee89ade483b718d",
+  "input_service_checker_sha256": "4625960a2301a8f4da0dee0edeba157ed18f00518291ee60781a171497f6a481",
+  "input_phase_checker_sha256": "ad148df083d6d759c6a57f05d995982773c3b925198990ff05312e3ae346a1b0"
+}

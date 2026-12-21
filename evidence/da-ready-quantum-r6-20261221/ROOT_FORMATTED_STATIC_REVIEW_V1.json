@@ -1,0 +1,13 @@
+{
+  "schema": "chain-r6-root-formatted-static-review-v1",
+  "base": "887803518ebaaad11256c34332beb5f4241e83ee",
+  "source_patch_bytes": 39181,
+  "source_patch_sha256": "8c206f6b964a54be21c08e1897ad593c2efff61aea405c207ad4b46a310f07f3",
+  "source_paths": 8,
+  "all_manifest_entries_verified": 10,
+  "review": "All candidate-to-formatted diffs inspected. Changes are layout, equivalent match-arm blocks, trailing commas and test-module declaration order. Core loop, original step, deadline, Owner, validation, batch boundary and counters match the prior static review.",
+  "gate_execution_by_this_review": false,
+  "native_or_performance_pass_claimed": false,
+  "prior_review_sha256": "64701e5bd5b2efa27adc5c539ba4a41a1095258dfe3f01502ed532652a0c5cb3",
+  "review_helper_notes": "Two initial read-only helper attempts rejected an assumed manifest path shape/count; actual manifest has eight source files plus patch and format receipt. No repository or native execution occurred in those helpers."
+}

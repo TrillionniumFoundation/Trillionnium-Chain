@@ -1,0 +1,104 @@
+{
+  "schema": "trnm-r6-frozen-native-test-log-inventory-v1",
+  "native_executions_added": 0,
+  "commands": [
+    {
+      "command": "09-service-quantum-default",
+      "test_names": [
+        "cell::bep52_storage::peer::parallel::service_count_tests::service_quantum_counter_overflow_is_sticky_incomplete",
+        "cell::bep52_storage::peer::tests::window::service_quantum_positive::service_quantum_normal_capacity_refusal_keeps_prior_commit_and_spent_owner",
+        "cell::bep52_storage::peer::tests::window::service_quantum_positive::service_quantum_preserves_legal_choke_cycles_and_reversed_valid_responses",
+        "cell::bep52_storage::peer::tests::window::service_quantum_positive::service_quantum_preserves_valid_bytes_reopen_and_unspent_cache_reentry"
+      ],
+      "executions": 4,
+      "stdout_sha256": "cb5577070c099498bcae3747df72b1fd361115c8d406b2180de5ac8526904177",
+      "exit_code": 0
+    },
+    {
+      "command": "10-r5-ready-batch-default",
+      "test_names": [
+        "cell::bep52_storage::peer::tests::ready_batch_positive::ready_batch_normal_capacity_refusal_retains_valid_cache_and_spent_owner",
+        "cell::bep52_storage::peer::tests::ready_batch_positive::ready_batch_preserves_valid_bytes_staging_and_same_owner_reopen"
+      ],
+      "executions": 2,
+      "stdout_sha256": "806ac48c4a46a612dbec02926632a03289964941441a3e1a96a43ec1f6146f62",
+      "exit_code": 0
+    },
+    {
+      "command": "11-selector-default",
+      "test_names": [
+        "selection::tests::each_selected_condition_keeps_three_repeats_and_declared_peers",
+        "selection::tests::full_matrix_schedule_and_owner_counts_are_retained",
+        "selection::tests::invalid_selection_refuses_before_any_fixture_or_network_action",
+        "selection::tests::observation_feature_and_flag_dependency_are_retained",
+        "selection::tests::ready_batch_keeps_original_schedule_but_has_a_distinct_observation_scope",
+        "selection::tests::service_quantum_accepts_only_fixed_choices_without_changing_original_schedule"
+      ],
+      "executions": 6,
+      "stdout_sha256": "0a478339de6defe3c522209c379cacf890fcfccb3f624c22ad9d7abc4329c0ab",
+      "exit_code": 0
+    },
+    {
+      "command": "12-service-quantum-feature",
+      "test_names": [
+        "cell::bep52_storage::peer::parallel::service_count_tests::service_quantum_counter_overflow_is_sticky_incomplete",
+        "cell::bep52_storage::peer::tests::window::service_quantum_positive::service_quantum_normal_capacity_refusal_keeps_prior_commit_and_spent_owner",
+        "cell::bep52_storage::peer::tests::window::service_quantum_positive::service_quantum_preserves_legal_choke_cycles_and_reversed_valid_responses",
+        "cell::bep52_storage::peer::tests::window::service_quantum_positive::service_quantum_preserves_valid_bytes_reopen_and_unspent_cache_reentry"
+      ],
+      "executions": 4,
+      "stdout_sha256": "b75cf468a62a09fd05d873f95c69d1c3d463ee8d52e0dc37d9c8b8d4bf1fcebf",
+      "exit_code": 0
+    },
+    {
+      "command": "13-r5-ready-batch-feature",
+      "test_names": [
+        "cell::bep52_storage::peer::tests::ready_batch_positive::ready_batch_normal_capacity_refusal_retains_valid_cache_and_spent_owner",
+        "cell::bep52_storage::peer::tests::ready_batch_positive::ready_batch_preserves_valid_bytes_staging_and_same_owner_reopen"
+      ],
+      "executions": 2,
+      "stdout_sha256": "9c8185fc8fc50da97fb7339d0f869c01438bc0164cbfa103bb48a12e86c1353d",
+      "exit_code": 0
+    },
+    {
+      "command": "14-collector-and-clock-feature",
+      "test_names": [
+        "normal_phase_observer::publication_subphases::tests::normal_publication_subphases_keep_invalid_wall_time_absent",
+        "normal_phase_observer::publication_subphases::tests::normal_publication_subphases_keep_parent_and_thread_scope",
+        "normal_phase_observer::publication_subphases::tests::normal_publication_subphases_keep_persisted_valid_bytes",
+        "normal_phase_observer::publication_subphases::tests::normal_publication_subphases_keep_single_evaluation_and_returned_guard",
+        "normal_phase_observer::tests::normal_counters_preserve_values_and_thread_scope",
+        "normal_phase_observer::tests::normal_publication_ids_keep_operation_thread_and_call_order",
+        "normal_phase_observer::tests::normal_publication_trace_capacity_preserves_original_values"
+      ],
+      "executions": 7,
+      "stdout_sha256": "987a40af489339a5172629c97626d65cbad3702d717f2a0b3db740fdfeeb4e78",
+      "exit_code": 0
+    },
+    {
+      "command": "15-original-parallel-positive-feature",
+      "test_names": [
+        "cell::bep52_storage::peer::tests::window::composition_positive::composed_setup_and_legal_choke_cycles_preserve_original_chunks_and_owner"
+      ],
+      "executions": 1,
+      "stdout_sha256": "9305d9fda825487e2542a02666529692e380511ee4734e1884de163bf26f5d05",
+      "exit_code": 0
+    },
+    {
+      "command": "16-selector-feature",
+      "test_names": [
+        "selection::tests::each_selected_condition_keeps_three_repeats_and_declared_peers",
+        "selection::tests::full_matrix_schedule_and_owner_counts_are_retained",
+        "selection::tests::invalid_selection_refuses_before_any_fixture_or_network_action",
+        "selection::tests::observation_feature_and_flag_dependency_are_retained",
+        "selection::tests::ready_batch_keeps_original_schedule_but_has_a_distinct_observation_scope",
+        "selection::tests::service_quantum_accepts_only_fixed_choices_without_changing_original_schedule"
+      ],
+      "executions": 6,
+      "stdout_sha256": "79aecf6a32ef292bf60f9aea276014a901dfff504b0df4b28ebc76b7c9ff3900",
+      "exit_code": 0
+    }
+  ],
+  "test_executions": 32,
+  "distinct_test_names": 20
+}

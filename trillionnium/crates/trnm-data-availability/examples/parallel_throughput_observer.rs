@@ -307,6 +307,18 @@ fn cpu_ns(_: bool) -> Option<u128> {
     None
 }
 
+fn batch_observation(report: &CellBep52StorageReadyBatchFetchReportV1) -> Value {
+    json!({
+        "schema":"trnm-bep52-ready-batch-publication-v1",
+        "successful_batches":report.successful_publication_batches,
+        "published_chunks":report.published_chunks,
+        "largest_batch":report.largest_publication_batch,
+        "waiting_to_fill_batch":false,
+        "additional_payload_copy":false,
+        "per_chunk_nine_part_diagnostics":false
+    })
+}
+
 fn observe(
     fixture: &fixture::Fixture,
     sources: &[sources::SourcePeer],
@@ -314,7 +326,13 @@ fn observe(
     budget_on: bool,
     repeat: u32,
     deadline: Instant,
-    (experiment_start, normal_phase, publication_trace, ready_batch): (Instant, bool, bool, bool),
+    (experiment_start, normal_phase, publication_trace, ready_batch, service_quantum): (
+        Instant,
+        bool,
+        bool,
+        bool,
+        Option<CellBep52StorageServiceQuantumV1>,
+    ),
 ) -> Value {
     #[cfg(not(feature = "normal-phase-observer"))]
     let _ = publication_trace;
@@ -328,6 +346,10 @@ fn observe(
         row["ready_batch_applicable"] = json!(mode.starts_with("parallel_"));
         // Failed calls have no successful aggregate report; null is not zero.
         row["ready_batch_publication"] = Value::Null;
+    }
+    if service_quantum.is_some() {
+        row["service_quantum_applicable"] = json!(mode.starts_with("parallel_"));
+        row["service_quantum"] = Value::Null;
     }
     let result = (|| -> Result<(), Box<dyn Error>> {
         let directory = tempfile::tempdir()?;
@@ -362,6 +384,7 @@ fn observe(
         let start_thread = cpu_ns(true);
         let start = Instant::now();
         let mut batch_publication = None;
+        let mut service_observation = None;
         let result = match mode {
             "legacy_w1" => fetch_cell_bep52_storage_v2(
                 &destination,
@@ -389,7 +412,26 @@ fn observe(
                     count,
                     CellBep52StorageRequestWindowV1::new(64)?,
                 )?;
-                let fetched = if ready_batch {
+                let fetched = if let Some(quantum) = service_quantum {
+                    fetch_cell_bep52_storage_parallel_ready_quantum_v1(
+                        &destination, binding, &endpoints, *b"-CV2001-read-peer001",
+                        policy, quantum, &mut session,
+                    ).map(|report| {
+                        service_observation = Some(json!({
+                            "schema":"trnm-bep52-ready-quantum-service-v1",
+                            "unit":"existing nonblocking ActivePeer::step calls, not frames",
+                            "maximum_steps_per_peer_round":report.service.maximum_steps_per_peer_round,
+                            "step_calls":report.service.step_calls,
+                            "peer_service_rounds":report.service.peer_service_rounds,
+                            "largest_peer_service_calls":report.service.largest_peer_service_calls,
+                            "complete":report.service.complete(),
+                            "includes_setup_or_control_window":false,
+                            "wait_to_fill_batch":false
+                        }));
+                        batch_publication = Some(batch_observation(&report.ready_batch));
+                        report.ready_batch.parallel
+                    })
+                } else if ready_batch {
                     fetch_cell_bep52_storage_parallel_ready_batch_v1(
                         &destination,
                         binding,
@@ -399,15 +441,7 @@ fn observe(
                         &mut session,
                     )
                     .map(|report| {
-                        batch_publication = Some(json!({
-                            "schema":"trnm-bep52-ready-batch-publication-v1",
-                            "successful_batches":report.successful_publication_batches,
-                            "published_chunks":report.published_chunks,
-                            "largest_batch":report.largest_publication_batch,
-                            "waiting_to_fill_batch":false,
-                            "additional_payload_copy":false,
-                            "per_chunk_nine_part_diagnostics":false
-                        }));
+                        batch_publication = Some(batch_observation(&report));
                         report.parallel
                     })
                 } else {
@@ -438,6 +472,9 @@ fn observe(
         row["client_error"] = json!(result.as_ref().err().map(ToString::to_string));
         if let Some(publication) = batch_publication {
             row["ready_batch_publication"] = publication;
+        }
+        if let Some(service) = service_observation {
+            row["service_quantum"] = service;
         }
         let proxy_results: Vec<_> = proxies.into_iter().map(join).collect();
         let source_results: Vec<_> = receivers
@@ -481,6 +518,12 @@ fn observe(
             .filter_map(|value| value.as_ref().err())
             .collect::<Vec<_>>());
         let (report, active, staging) = result?;
+        if service_quantum.is_some()
+            && mode.starts_with("parallel_")
+            && row["service_quantum"]["complete"] != true
+        {
+            return Err("incomplete service-quantum counters; successful fetch is not diagnostic completeness".into());
+        }
         let receipts: Vec<_> = source_results.into_iter().collect::<Result<_, _>>()?;
         let pipes: Vec<_> = proxy_results.into_iter().collect::<Result<_, _>>()?;
         if receipts.iter().any(|receipt| receipt.error.is_some()) {
@@ -614,6 +657,23 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "original_owner_lifetimes_unchanged":true
             });
         }
+        if let Some(quantum) = invocation.service_quantum {
+            preregistration["service_quantum"] = json!({
+                "schema":"trnm-bep52-ready-quantum-selection-v1",
+                "maximum_steps_per_peer_round":quantum.maximum(),
+                "unit":"existing nonblocking ActivePeer::step calls, not frames",
+                "fixed_choices":[1,64],
+                "stops_on":["no progress","complete original chunk","original error"],
+                "commit_boundary":"existing all-peer round end",
+                "counts":"actual attempted data steps including errors; setup and control-window excluded",
+                "counter_overflow":"null and incomplete, never valid zero",
+                "fairness_scope":"at most peers times Q calls per round, not a wall-time bound",
+                "old_api_and_ready_batch_api_quantum":1,
+                "request_window_unchanged":true,
+                "original_numeric_caps_and_deadlines_unchanged":true,
+                "original_owner_lifetimes_unchanged":true
+            });
+        }
         #[cfg(feature = "normal-phase-observer")]
         if normal_phase {
             preregistration["normal_phase"] = phase::preregistration(publication_trace);
@@ -639,6 +699,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                     normal_phase,
                     publication_trace,
                     invocation.ready_batch,
+                    invocation.service_quantum,
                 ),
             );
             failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");

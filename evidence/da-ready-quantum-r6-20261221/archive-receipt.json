@@ -1,0 +1,186 @@
+{
+  "archive": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/storage-r6-ready-quantum-evidence-20261221.tar.xz",
+  "archive_bytes": 841240,
+  "archive_sha256": "24dbf7bdca46759d8c918f81622c1a84692eff4574d673e56fdeab9aba54ae32",
+  "manifest_sha256": "f7cfb46d08a82aa8315a281a0b23a855a6c229c749dfabb5d5295a189bf51fc7",
+  "manifest_file_count": 245,
+  "manifest_file_bytes": 9689181,
+  "independent_status": "PASS_COMPLETE_INDEPENDENT_ABBA_RECOMPUTATION",
+  "original_checks": 6724,
+  "additional_checks": 3299,
+  "primary_condition": {
+    "payload_bytes": 33554432,
+    "mode": "parallel_2_w64",
+    "source_budget_on": true,
+    "observations_per_arm": 6,
+    "independent_invocations_per_arm": 2,
+    "median_goodput_mib_s_by_invocation": {
+      "A1": 18.30895520264682,
+      "B1": 13.934102984730929,
+      "B2": 16.774728770458932,
+      "A2": 19.891917774502634
+    },
+    "B_over_A_median_ratios_by_order": [
+      0.7610539667886977,
+      0.8432936914690398
+    ],
+    "B_over_A_paired_geometric_goodput_ratio": 1.2520284742761385,
+    "both_order_medians_favor_B": false,
+    "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9698088468309359,
+    "A_successful_batches": 48,
+    "A_published_chunks": 48,
+    "service_by_arm": {
+      "A": {
+        "step_calls": 54131,
+        "peer_service_rounds": 54131,
+        "largest_peer_service_calls": 1
+      },
+      "B": {
+        "step_calls": 33847,
+        "peer_service_rounds": 6029,
+        "largest_peer_service_calls": 64
+      }
+    },
+    "B_successful_batches": 30,
+    "B_published_chunks": 48,
+    "B_saved_chunk_transactions": 18,
+    "B_batch_rows": [
+      {
+        "cohort": "B1",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 0,
+        "published_chunks": 8,
+        "successful_batches": 5,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B1",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 1,
+        "published_chunks": 8,
+        "successful_batches": 5,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B1",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 2,
+        "published_chunks": 8,
+        "successful_batches": 4,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B2",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 0,
+        "published_chunks": 8,
+        "successful_batches": 4,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B2",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 1,
+        "published_chunks": 8,
+        "successful_batches": 4,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B2",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 2,
+        "published_chunks": 8,
+        "successful_batches": 8,
+        "largest_batch": 1
+      }
+    ]
+  },
+  "service_totals_by_cohort": [
+    {
+      "id": "A1",
+      "quantum": 1,
+      "totals": {
+        "step_calls": 106305,
+        "peer_service_rounds": 106305,
+        "largest_peer_service_calls": 1,
+        "parallel_observations": 24
+      }
+    },
+    {
+      "id": "B1",
+      "quantum": 64,
+      "totals": {
+        "step_calls": 84674,
+        "peer_service_rounds": 14989,
+        "largest_peer_service_calls": 64,
+        "parallel_observations": 24
+      }
+    },
+    {
+      "id": "B2",
+      "quantum": 64,
+      "totals": {
+        "step_calls": 84890,
+        "peer_service_rounds": 15155,
+        "largest_peer_service_calls": 64,
+        "parallel_observations": 24
+      }
+    },
+    {
+      "id": "A2",
+      "quantum": 1,
+      "totals": {
+        "step_calls": 107975,
+        "peer_service_rounds": 107975,
+        "largest_peer_service_calls": 1,
+        "parallel_observations": 24
+      }
+    }
+  ],
+  "candidate_batch_totals": [
+    {
+      "published_chunks": 120,
+      "successful_batches": 101,
+      "saved_chunk_transactions": 19,
+      "observations_with_multiple_chunk_batch": 9,
+      "parallel_observations": 24
+    },
+    {
+      "published_chunks": 120,
+      "successful_batches": 107,
+      "saved_chunk_transactions": 13,
+      "observations_with_multiple_chunk_batch": 7,
+      "parallel_observations": 24
+    }
+  ],
+  "legacy_phase_compatibility": {
+    "observations": 3,
+    "parents": 6,
+    "parts": 54,
+    "checks": 295
+  }
+}

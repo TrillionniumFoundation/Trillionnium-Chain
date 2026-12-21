@@ -1,0 +1,61 @@
+{
+  "schema": "root-r6-frozen-evidence-review-v1",
+  "status": "PASS_COMPONENT_EVIDENCE_REVIEW",
+  "archive_bytes": 841240,
+  "archive_sha256": "24dbf7bdca46759d8c918f81622c1a84692eff4574d673e56fdeab9aba54ae32",
+  "archive_regular_members": 246,
+  "archive_directory_members": 35,
+  "manifest_bound_files": 245,
+  "native_gate_commands": 15,
+  "test_executions": 32,
+  "distinct_test_names": 20,
+  "actual_source_files_equal_frozen_candidate": [
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/service_quantum_positive.rs"
+  ],
+  "materialized_source_entries": 3412,
+  "sparse_entries_not_verified": 42772,
+  "v2_cohorts": {
+    "phase-compat": {
+      "observations": 3,
+      "actual_ext4_roles_complete": true,
+      "native_monotonic_wall_ns": 20413826907,
+      "raw_sha256": "07b412be1518d423bd4d201082a6476f7a85b346454b631d76e37655a44f7dc8"
+    },
+    "A1": {
+      "observations": 36,
+      "actual_ext4_roles_complete": true,
+      "native_monotonic_wall_ns": 185264947239,
+      "raw_sha256": "10db7365d90f867864a1b849c67c62127c637f7670d8b76dd5f8a3655fa79e4a"
+    },
+    "B1": {
+      "observations": 36,
+      "actual_ext4_roles_complete": true,
+      "native_monotonic_wall_ns": 96281422365,
+      "raw_sha256": "0d4091ecbf7d0f813fea970f67bac8ee55a5fb98c249ee7cfc825ebe334ed5a2"
+    },
+    "B2": {
+      "observations": 36,
+      "actual_ext4_roles_complete": true,
+      "native_monotonic_wall_ns": 53799611899,
+      "raw_sha256": "737d004577a0b14f3bace901c5fea03cbca5c6de1f14d1040b55fa03c91f686d"
+    },
+    "A2": {
+      "observations": 36,
+      "actual_ext4_roles_complete": true,
+      "native_monotonic_wall_ns": 55758809295,
+      "raw_sha256": "b7d21c0b9cc972c6928d158e378bd61706d32e6e46142924349f54ed2b13ebaa"
+    }
+  },
+  "v1_native_functional_success_with_environment_evidence_failure_retained": true,
+  "v1_ABBA_invocations": 0,
+  "native_binaries_in_archive": false,
+  "new_native_executions": 0,
+  "whole_chain_qualification": false
+}

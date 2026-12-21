@@ -1,0 +1,54 @@
+{
+  "base": "887803518ebaaad11256c34332beb5f4241e83ee",
+  "tree": "12d2c6bc806b347e23e5ba164b07b6ce8f47e749",
+  "files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+      "prior_blob": "72f887cbe9dd7a21efe12956a2a215f1abb898db",
+      "base_sha256": "de5da558a24df1e2007c24ff0d0141fc6e185b80c46f04817e471952ca48b350",
+      "source_base_matches_published_887": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+      "prior_blob": "935108154bf74a029a6e088b8cab2ce91f2a4655",
+      "base_sha256": "2e9da0805cbad49716cf044728089f832354109942cc84be757c63716341e9c8",
+      "source_base_matches_published_887": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+      "prior_blob": "98e4115d88c7c9baf9839769e0dfebcfedc2977e",
+      "base_sha256": "b075ad18c61333947523357ca36f3d0bc1172d9cbbcf333fcf8780a1b0d8b16c",
+      "source_base_matches_published_887": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "prior_blob": "fc912edc749eee24673b594e06acc892a6409f9d",
+      "base_sha256": "b1025d56b4372e9669b0275daf3dca50a3d5aa6f8caeefbf15840513fc19c1a3",
+      "source_base_matches_published_887": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+      "prior_blob": "9437c58a35937a4d67c0503be286ef578c137006",
+      "base_sha256": "7895e78195541c9d473c7155b4fb1f77a1ad512d14447ff7a2e6e60f4eaa17b2",
+      "source_base_matches_published_887": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+      "prior_blob": "a6a86f6e29dcde8ac7c88924675f46adbf378ee1",
+      "base_sha256": "03418c2b2b20804e4f14f9b9dc58cd73976b5509f81465f63da8552fe8486986",
+      "source_base_matches_published_887": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+      "prior_blob": "4a96cc4ed32f25b1ef85cafdacb555f9402cc305",
+      "base_sha256": "b26ad31b6cec09b4f06b49126657bc63b8cdc6e788fb45e34a5429d08b8d75b4",
+      "source_base_matches_published_887": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/service_quantum_positive.rs",
+      "prior_blob": null,
+      "new_file": true
+    }
+  ],
+  "ordinary_source_files": 8
+}

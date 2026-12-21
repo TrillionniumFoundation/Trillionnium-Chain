@@ -1,0 +1,8 @@
+{
+  "schema": "root-r6-review-tool-observation-v1",
+  "initial_script_sha256": "6dccc54e3d29bfbcd71d81a3b4983c01c22bb4ca2493d4f9a55e96fe29c5a34e",
+  "initial_status": "ASSERTION_FAILED_ON_ARCHIVE_CONTAINER_SHAPE",
+  "reason": "Reviewer assumed tar had no directory headers. Actual archive has 246 regular files and 35 ordinary parent directories, no other member type.",
+  "correction": "Compare exact regular file set and exact parent directory set separately; reject all other member types. No archive/source/metric/native change.",
+  "native_executions_added": 0
+}

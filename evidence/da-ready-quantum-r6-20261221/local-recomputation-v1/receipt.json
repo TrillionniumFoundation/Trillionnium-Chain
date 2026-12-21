@@ -1,0 +1,58 @@
+{
+  "status": "PASS_LOCAL_RECOMPUTATION_BYTE_EQUAL_TO_NATIVE_ANALYSIS",
+  "native_executions_added": 0,
+  "byte_equal_json_outputs": [
+    {
+      "local": "local-recomputation-v1/full-abba/A1-original.json",
+      "frozen": "frozen/evidence/ext4-ready-quantum-abba-v2/independent-v1/A1-original.json",
+      "sha256": "f54e5e61b3b923bdd25f06352dad5f9884957530ccc2927743b40ac3999e4b3b"
+    },
+    {
+      "local": "local-recomputation-v1/full-abba/B1-original.json",
+      "frozen": "frozen/evidence/ext4-ready-quantum-abba-v2/independent-v1/B1-original.json",
+      "sha256": "82024fe1e4b1495f8e6c7425098dc1497d213cfe947ea01d3fbc94c978812e9b"
+    },
+    {
+      "local": "local-recomputation-v1/full-abba/B2-original.json",
+      "frozen": "frozen/evidence/ext4-ready-quantum-abba-v2/independent-v1/B2-original.json",
+      "sha256": "61b5295efc312933488ed83bcaddf4442459babf5c92b72217f6503308316232"
+    },
+    {
+      "local": "local-recomputation-v1/full-abba/A2-original.json",
+      "frozen": "frozen/evidence/ext4-ready-quantum-abba-v2/independent-v1/A2-original.json",
+      "sha256": "e86a7a5f6e123c0cdbb942e8fd38480805761113d63b6a73deb3a1940956d304"
+    },
+    {
+      "local": "local-recomputation-v1/full-abba/summary.json",
+      "frozen": "frozen/evidence/ext4-ready-quantum-abba-v2/independent-v1/summary.json",
+      "sha256": "0212740c3771404c75f5ab4f08d51a3a604af6beb27fb2e6c0c03a5295875237"
+    },
+    {
+      "local": "local-recomputation-v1/v2-compat-original.json",
+      "frozen": "frozen/evidence/ext4-ready-quantum-abba-v2/phase-compat/independent-original.json",
+      "sha256": "0805f61be3efe5764312cee32c609c30fd16565f3f15723e0736f96e23466a3d"
+    },
+    {
+      "local": "local-recomputation-v1/v2-compat-phase.json",
+      "frozen": "frozen/evidence/ext4-ready-quantum-abba-v2/phase-compat/independent-subphases.json",
+      "sha256": "1deee6b9d8ad633abf34401ac738df5eb243247fcb09abf8bbcebf967f8d2257"
+    },
+    {
+      "local": "local-recomputation-v1/v1-failed-functional-only-original.json",
+      "frozen": "frozen/evidence/failed-v1-functional-only-analysis/original-functional.json",
+      "sha256": "7827876cd4dd4a3cdee251aa7d0e73501165acf340c782d0b081abb2dccf24c3"
+    },
+    {
+      "local": "local-recomputation-v1/v1-failed-functional-only-phase.json",
+      "frozen": "frozen/evidence/failed-v1-functional-only-analysis/phase-functional.json",
+      "sha256": "600d8f8b3fab0868cd9a2d23564f4b8c6da5214ab19fd1dd33237f5a7b85450f"
+    }
+  ],
+  "original_owner_and_arithmetic_checks": 6724,
+  "additional_full_abba_checks": 3299,
+  "full_matrix_observations": 144,
+  "legacy_subset_observations_included_in_full_matrix": false,
+  "prior_v1_environment_cohort_status": "FAILED_NATIVE_COHORT_PRESERVED",
+  "prior_v1_abba_invocations": 0,
+  "frozen_inputs_modified": false
+}

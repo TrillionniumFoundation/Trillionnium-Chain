@@ -1,0 +1,170 @@
+{
+  "schema": "r6-complete-abba-figure-v1",
+  "observations": 144,
+  "discarded": 0,
+  "native_executions_added": 0,
+  "source_identities": [
+    {
+      "cohort": "A1",
+      "raw_sha256": "10db7365d90f867864a1b849c67c62127c637f7670d8b76dd5f8a3655fa79e4a"
+    },
+    {
+      "cohort": "B1",
+      "raw_sha256": "0d4091ecbf7d0f813fea970f67bac8ee55a5fb98c249ee7cfc825ebe334ed5a2"
+    },
+    {
+      "cohort": "B2",
+      "raw_sha256": "737d004577a0b14f3bace901c5fea03cbca5c6de1f14d1040b55fa03c91f686d"
+    },
+    {
+      "cohort": "A2",
+      "raw_sha256": "b7d21c0b9cc972c6928d158e378bd61706d32e6e46142924349f54ed2b13ebaa"
+    }
+  ],
+  "batch_totals_B": {
+    "observations": 48,
+    "chunks": 240,
+    "batches": 208,
+    "largest": 2
+  },
+  "batch_totals_A": {
+    "chunks": 240,
+    "batches": 237
+  },
+  "condition_summaries": [
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "source_budget_on": false,
+      "medians": {
+        "A1": 3.9015662934936692,
+        "B1": 7.051757918936611,
+        "B2": 10.87694682188367,
+        "A2": 15.100796694816141
+      }
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "source_budget_on": true,
+      "medians": {
+        "A1": 3.0129552567907703,
+        "B1": 4.975224092986361,
+        "B2": 12.065153596968631,
+        "A2": 8.654007425227075
+      }
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "source_budget_on": false,
+      "medians": {
+        "A1": 6.537374221951649,
+        "B1": 9.158789846945208,
+        "B2": 17.334942345346885,
+        "A2": 18.878499426615136
+      }
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "source_budget_on": true,
+      "medians": {
+        "A1": 3.6762633659193886,
+        "B1": 15.665828576169497,
+        "B2": 14.416303469675372,
+        "A2": 17.441237891510525
+      }
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "source_budget_on": false,
+      "medians": {
+        "A1": 3.0617091603086157,
+        "B1": 11.204665021945093,
+        "B2": 15.112628440835921,
+        "A2": 17.43066586065234
+      }
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "medians": {
+        "A1": 3.2898922283039567,
+        "B1": 20.340721941242833,
+        "B2": 26.608085241874747,
+        "A2": 21.578771954299906
+      }
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "source_budget_on": false,
+      "medians": {
+        "A1": 14.685003874447828,
+        "B1": 11.014404903767264,
+        "B2": 16.375220693454818,
+        "A2": 13.497853654829779
+      }
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "source_budget_on": true,
+      "medians": {
+        "A1": 11.04880217387503,
+        "B1": 9.409733069788235,
+        "B2": 14.207252078593015,
+        "A2": 14.68610349884855
+      }
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "source_budget_on": false,
+      "medians": {
+        "A1": 7.866057916213684,
+        "B1": 12.171072607502001,
+        "B2": 15.031831425015403,
+        "A2": 13.866194718712046
+      }
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "source_budget_on": true,
+      "medians": {
+        "A1": 5.9940240464375565,
+        "B1": 7.304959820216758,
+        "B2": 14.135496596867487,
+        "A2": 12.258318774667618
+      }
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": false,
+      "medians": {
+        "A1": 12.818325893943507,
+        "B1": 12.43189230535143,
+        "B2": 18.03187405118251,
+        "A2": 18.158695177949472
+      }
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "medians": {
+        "A1": 18.30895520264682,
+        "B1": 13.934102984730929,
+        "B2": 16.774728770458932,
+        "A2": 19.891917774502634
+      }
+    }
+  ],
+  "png_sha256": "aef61bef7b37442f77ddf73a9f085293e4b45200a8479c089480deab9d29faeb",
+  "script_sha256": "3cc85f7cd525088be37b46483ce3d0f83b4e110b47b1c0e0d0a12c48a50e405b"
+}

@@ -32,9 +32,12 @@ const OUR_METADATA_ID: u8 = 1;
 
 mod parallel;
 pub use parallel::{
-    fetch_cell_bep52_storage_parallel_ready_batch_v1, fetch_cell_bep52_storage_parallel_v1,
+    fetch_cell_bep52_storage_parallel_ready_batch_v1,
+    fetch_cell_bep52_storage_parallel_ready_quantum_v1, fetch_cell_bep52_storage_parallel_v1,
     CellBep52StorageParallelFetchReportV1, CellBep52StorageParallelismV1,
-    CellBep52StorageReadyBatchFetchReportV1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
+    CellBep52StorageReadyBatchFetchReportV1, CellBep52StorageReadyQuantumFetchReportV1,
+    CellBep52StorageServiceQuantumV1, CellBep52StorageServiceReportV1,
+    MAX_CELL_BEP52_PARALLEL_PEERS_V1,
 };
 
 mod window;

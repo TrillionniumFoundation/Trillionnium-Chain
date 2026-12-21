@@ -1,0 +1,37 @@
+{
+  "schema": "root-r6-observation-v2-review-v1",
+  "status": "APPROVED_FIXED_EXTERNAL_OBSERVATION_DRIVER_ONLY",
+  "files": {
+    "run_native_comparison_v2.py": {
+      "bytes": 15698,
+      "sha256": "1a757f79b0d51dc538a5741f4e438daa6b41f0daefd2e423c05750e8d3bb3d7c"
+    },
+    "prepare_experiment_v2.py": {
+      "bytes": 10745,
+      "sha256": "47c2603c3536b12dc1a28bfa4d80d9def614ee4d504ee157f0b7e626095e4197"
+    },
+    "preregistration-v2.json": {
+      "bytes": 9611,
+      "sha256": "6f00d27660c728d574d2fb5e72d33ed70cd1db1eb1bfedbcd011c8871b7d7a5a"
+    },
+    "external-observation-driver-v2.patch": {
+      "bytes": 7686,
+      "sha256": "2212485ed6efffa99a21ceab35f8613a94d640c91cdb1892d10f6cd7c843cf95"
+    },
+    "OBSERVATION_V2_METHOD_NOTE.md": {
+      "bytes": 3335,
+      "sha256": "00916d9db7f9ae81794b2210dc720d642547f83ebd4eac3ca51b6b67555c6f29"
+    }
+  },
+  "checks": [
+    "actual preregistered driver digest matches inspected source",
+    "same source manifest and default/feature binaries as 32 scoped gates",
+    "original timeout origin covers trigger/probe/final wait",
+    "bounded existing stdout metadata trigger; no child barrier or native change",
+    "source and destination both required; unchanged device/error gate",
+    "fixed Q1/Q64 and complete four-matrix order; no repeat or tuning",
+    "v1 failure preserved; no v1 ABBA execution"
+  ],
+  "native_v2_run_by_this_review": false,
+  "performance_qualification": false
+}

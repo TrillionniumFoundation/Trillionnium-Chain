@@ -1,0 +1,59 @@
+{
+  "schema": "chain-r6-local-publication-preparation-tool-history-v3",
+  "attempts": [
+    {
+      "schema": "chain-r6-local-publication-preparation-failure-v1",
+      "attempt": "frozen-v1",
+      "script_sha256": "9631ce3e33edbdc2cf2b25d0cd8fc0c3cb11fc7ceb07107844bffe9130ae476d",
+      "exit_code": 1,
+      "error_type": "KeyError",
+      "error_field": "truncated",
+      "failure_stage": "parent tree snapshot shape before any target tree or payload construction",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/chain-continuation-4dcd2e25-work/storage_r6_publication/prepare_publication.py\", line 40, in <module>\n    assert not entry['truncated']\n               ~~~~~^^^^^^^^^^^^^\nKeyError: 'truncated'\n",
+      "remote_api_calls": 0,
+      "git_objects_written": 0,
+      "native_executions_added": 0,
+      "parent_tree_input_modified": false,
+      "partial_output_directory_retained": "frozen-v1"
+    },
+    {
+      "attempt": "frozen-v2",
+      "script_sha256": "93370ced43ebfa64fd34a600f95ecd2e41dbfa39e0e30081ea09fb5252b6611d",
+      "exit_code": 1,
+      "error_type": "CalledProcessError",
+      "subprocess_argv": [
+        "git",
+        "hash-object",
+        "-t",
+        "tree",
+        "--stdin"
+      ],
+      "subprocess_signal": "SIGSEGV:11",
+      "failure_stage": "first optional native Git cross-check after immutable inputs and exact plan assembly; before payload and target-tree outputs",
+      "remote_api_calls": 0,
+      "git_objects_written": 0,
+      "native_executions_added": 0,
+      "parent_tree_input_modified": false,
+      "partial_output_directory_retained": "frozen-v2",
+      "unsafe_bypass_options_used": false
+    },
+    {
+      "attempt": "frozen-v3",
+      "script_sha256": "68f3d6ba921c8a3b42fc09909d0133809a16dfa3177b30c294adf7aeae2b811c",
+      "exit_code": 0,
+      "postrun_review": "METADATA_FIELD_CORRECTION_REQUIRED",
+      "field": "publication_tree_identity.plan_entry_bytes",
+      "reported_value": 6,
+      "correct_value": 3343,
+      "cause": "loop variable entry was reused after exact plan bytes had already been assembled",
+      "actual_plan_and_payload_bytes_affected": false,
+      "original_tree": "2b8ece2d4612e3fa1733fd0fce15de6334522787",
+      "remote_api_calls": 0,
+      "git_objects_written": 0,
+      "native_executions_added": 0,
+      "frozen_directory_retained": "frozen-v3",
+      "correction": "Use distinct plan_entry variable and assert final plan size equals base + entry + results before writing identity."
+    }
+  ],
+  "planned_correction": "Preserve all prior attempts; exact source/tree/hash checks remain. Final metadata uses unshadowed plan_entry and asserts exact concatenation size."
+}

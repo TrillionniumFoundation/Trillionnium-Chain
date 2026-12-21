@@ -1,0 +1,1718 @@
+{
+  "schema": "trnm-r6-ready-service-quantum-scoped-results-v1",
+  "conclusion": "multi-member ready-set publication observed; stable throughput benefit not established",
+  "base_commit": "887803518ebaaad11256c34332beb5f4241e83ee",
+  "source_only_patch_sha256": "8c206f6b964a54be21c08e1897ad593c2efff61aea405c207ad4b46a310f07f3",
+  "full_patch_sha256": "7e373d2d3a21ed1c65ae7fd63f9ca868f1f5145fb31210353e7edf9222d8b147",
+  "source_manifest_sha256": "65612254bea8bad712cbe2a5f7219f0aa483b1508a096371b4bcf0989f048ab3",
+  "preregistration_sha256": "6f00d27660c728d574d2fb5e72d33ed70cd1db1eb1bfedbcd011c8871b7d7a5a",
+  "default_binary": {
+    "path": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-default",
+    "sha256": "73c3fa98fdf0837a4ff35decfd33b810a7e460c5867edd9c537e2c65632aa63c",
+    "bytes": 4238200
+  },
+  "feature_binary": {
+    "path": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/artifacts/observer-normal-phase",
+    "sha256": "5a5f1be407a027826561727a1e95e954c01fa5198328b237dc190e6f9553fc83",
+    "bytes": 4515760
+  },
+  "executed_source": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell.rs",
+      "bytes": 16693,
+      "sha256": "b52bfb7c5ccc297ad57a533cade8379a1a330e97a2abffe4f7d6662bcd460879",
+      "base_sha256": "de5da558a24df1e2007c24ff0d0141fc6e185b80c46f04817e471952ca48b350"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+      "bytes": 30088,
+      "sha256": "0332b9025d5aeaa013e4a0a09aa9905548063cb3b8717061ca56ed1f270bbde6",
+      "base_sha256": "2e9da0805cbad49716cf044728089f832354109942cc84be757c63716341e9c8"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+      "bytes": 30929,
+      "sha256": "ccd3edb6feebbb84371d8351348fff8564ef65c39a841348b462a987925c404f",
+      "base_sha256": "b075ad18c61333947523357ca36f3d0bc1172d9cbbcf333fcf8780a1b0d8b16c"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "bytes": 22469,
+      "sha256": "9065d560212f29b3feaf1ef62546285530e1cf15f318932b08545690e9e468aa",
+      "base_sha256": "b1025d56b4372e9669b0275daf3dca50a3d5aa6f8caeefbf15840513fc19c1a3"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window.rs",
+      "bytes": 18924,
+      "sha256": "d41894812f89d332c589cff687ed1c76f02972af0bba5f50a4699cde213248c6",
+      "base_sha256": "7895e78195541c9d473c7155b4fb1f77a1ad512d14447ff7a2e6e60f4eaa17b2"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+      "bytes": 33590,
+      "sha256": "72f8a41ffb5de3b28da1ef8548acafda6281a2849e8a86f65f39a1b28afe1583",
+      "base_sha256": "03418c2b2b20804e4f14f9b9dc58cd73976b5509f81465f63da8552fe8486986"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+      "bytes": 15897,
+      "sha256": "ca10cb5b58b3787def590efcab969fb6eaff02533ec916c7e287b09ccb4933b1",
+      "base_sha256": "b26ad31b6cec09b4f06b49126657bc63b8cdc6e788fb45e34a5429d08b8d75b4"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/service_quantum_positive.rs",
+      "bytes": 12936,
+      "sha256": "2fff4ed39a5b4710c25f2862664cd47ac9668ec196086139797f7378a6b79627",
+      "base_sha256": null
+    }
+  ],
+  "native_gate_test_executions": 32,
+  "distinct_test_names": 20,
+  "native_full_matrix_observations": 144,
+  "native_full_matrix_rows": 168,
+  "native_source_final_records": 16,
+  "legacy_compatibility_subset_observations": 3,
+  "original_owner_arithmetic_checks": 6724,
+  "additional_abba_checks": 3299,
+  "local_byte_equal_analysis_outputs": 9,
+  "per_arm_totals": {
+    "A": {
+      "quantum": 1,
+      "parallel_observations": 48,
+      "published_chunks": 240,
+      "successful_batches": 237,
+      "saved_against_one_transaction_per_chunk": 3,
+      "multimember_observations": 3,
+      "step_calls": 214280,
+      "peer_service_rounds": 214280,
+      "largest_peer_service_calls": 1
+    },
+    "B": {
+      "quantum": 64,
+      "parallel_observations": 48,
+      "published_chunks": 240,
+      "successful_batches": 208,
+      "saved_against_one_transaction_per_chunk": 32,
+      "multimember_observations": 16,
+      "step_calls": 169564,
+      "peer_service_rounds": 30144,
+      "largest_peer_service_calls": 64
+    }
+  },
+  "successful_batch_difference_A_minus_B": 29,
+  "primary_condition": {
+    "payload_bytes": 33554432,
+    "mode": "parallel_2_w64",
+    "source_budget_on": true,
+    "observations_per_arm": 6,
+    "independent_invocations_per_arm": 2,
+    "median_goodput_mib_s_by_invocation": {
+      "A1": 18.30895520264682,
+      "B1": 13.934102984730929,
+      "B2": 16.774728770458932,
+      "A2": 19.891917774502634
+    },
+    "B_over_A_median_ratios_by_order": [
+      0.7610539667886977,
+      0.8432936914690398
+    ],
+    "B_over_A_paired_geometric_goodput_ratio": 1.2520284742761385,
+    "both_order_medians_favor_B": false,
+    "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9698088468309359,
+    "A_successful_batches": 48,
+    "A_published_chunks": 48,
+    "service_by_arm": {
+      "A": {
+        "step_calls": 54131,
+        "peer_service_rounds": 54131,
+        "largest_peer_service_calls": 1
+      },
+      "B": {
+        "step_calls": 33847,
+        "peer_service_rounds": 6029,
+        "largest_peer_service_calls": 64
+      }
+    },
+    "B_successful_batches": 30,
+    "B_published_chunks": 48,
+    "B_saved_chunk_transactions": 18,
+    "B_batch_rows": [
+      {
+        "cohort": "B1",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 0,
+        "published_chunks": 8,
+        "successful_batches": 5,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B1",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 1,
+        "published_chunks": 8,
+        "successful_batches": 5,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B1",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 2,
+        "published_chunks": 8,
+        "successful_batches": 4,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B2",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 0,
+        "published_chunks": 8,
+        "successful_batches": 4,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B2",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 1,
+        "published_chunks": 8,
+        "successful_batches": 4,
+        "largest_batch": 2
+      },
+      {
+        "cohort": "B2",
+        "arm": "B",
+        "quantum": 64,
+        "payload_bytes": 33554432,
+        "mode": "parallel_2_w64",
+        "source_budget_on": true,
+        "repeat": 2,
+        "published_chunks": 8,
+        "successful_batches": 8,
+        "largest_batch": 1
+      }
+    ]
+  },
+  "primary_all_raw_observations": [
+    {
+      "invocation": "A1",
+      "quantum": 1,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 0,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 11722297530,
+      "verified_goodput_mib_s": 2.7298402824279786,
+      "source_thread_cpu_ns": 211917405,
+      "published_chunks": 8,
+      "successful_batches": 8,
+      "largest_batch": 1,
+      "step_calls": 8973,
+      "peer_service_rounds": 8973,
+      "largest_peer_service_calls": 1
+    },
+    {
+      "invocation": "A1",
+      "quantum": 1,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 1,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 1736827125,
+      "verified_goodput_mib_s": 18.424401334703937,
+      "source_thread_cpu_ns": 149874278,
+      "published_chunks": 8,
+      "successful_batches": 8,
+      "largest_batch": 1,
+      "step_calls": 9320,
+      "peer_service_rounds": 9320,
+      "largest_peer_service_calls": 1
+    },
+    {
+      "invocation": "A1",
+      "quantum": 1,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 2,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 1747778595,
+      "verified_goodput_mib_s": 18.30895520264682,
+      "source_thread_cpu_ns": 160360543,
+      "published_chunks": 8,
+      "successful_batches": 8,
+      "largest_batch": 1,
+      "step_calls": 8354,
+      "peer_service_rounds": 8354,
+      "largest_peer_service_calls": 1
+    },
+    {
+      "invocation": "B1",
+      "quantum": 64,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 0,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 2611020499,
+      "verified_goodput_mib_s": 12.255744454038467,
+      "source_thread_cpu_ns": 164780462,
+      "published_chunks": 8,
+      "successful_batches": 5,
+      "largest_batch": 2,
+      "step_calls": 5641,
+      "peer_service_rounds": 994,
+      "largest_peer_service_calls": 64
+    },
+    {
+      "invocation": "B1",
+      "quantum": 64,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 1,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 2296523862,
+      "verified_goodput_mib_s": 13.934102984730929,
+      "source_thread_cpu_ns": 165981249,
+      "published_chunks": 8,
+      "successful_batches": 5,
+      "largest_batch": 2,
+      "step_calls": 5641,
+      "peer_service_rounds": 1002,
+      "largest_peer_service_calls": 64
+    },
+    {
+      "invocation": "B1",
+      "quantum": 64,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 2,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 1454715592,
+      "verified_goodput_mib_s": 21.997426971965805,
+      "source_thread_cpu_ns": 157669817,
+      "published_chunks": 8,
+      "successful_batches": 4,
+      "largest_batch": 2,
+      "step_calls": 5601,
+      "peer_service_rounds": 978,
+      "largest_peer_service_calls": 64
+    },
+    {
+      "invocation": "B2",
+      "quantum": 64,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 0,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 1425564658,
+      "verified_goodput_mib_s": 22.44724560224051,
+      "source_thread_cpu_ns": 160684821,
+      "published_chunks": 8,
+      "successful_batches": 4,
+      "largest_batch": 2,
+      "step_calls": 5592,
+      "peer_service_rounds": 956,
+      "largest_peer_service_calls": 64
+    },
+    {
+      "invocation": "B2",
+      "quantum": 64,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 1,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 1907631440,
+      "verified_goodput_mib_s": 16.774728770458932,
+      "source_thread_cpu_ns": 164557520,
+      "published_chunks": 8,
+      "successful_batches": 4,
+      "largest_batch": 2,
+      "step_calls": 5616,
+      "peer_service_rounds": 986,
+      "largest_peer_service_calls": 64
+    },
+    {
+      "invocation": "B2",
+      "quantum": 64,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 2,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 2000199902,
+      "verified_goodput_mib_s": 15.998400943827265,
+      "source_thread_cpu_ns": 161452764,
+      "published_chunks": 8,
+      "successful_batches": 8,
+      "largest_batch": 1,
+      "step_calls": 5756,
+      "peer_service_rounds": 1113,
+      "largest_peer_service_calls": 64
+    },
+    {
+      "invocation": "A2",
+      "quantum": 1,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 0,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 1387358573,
+      "verified_goodput_mib_s": 23.065414106177148,
+      "source_thread_cpu_ns": 157851405,
+      "published_chunks": 8,
+      "successful_batches": 8,
+      "largest_batch": 1,
+      "step_calls": 9365,
+      "peer_service_rounds": 9365,
+      "largest_peer_service_calls": 1
+    },
+    {
+      "invocation": "A2",
+      "quantum": 1,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 1,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 1608693559,
+      "verified_goodput_mib_s": 19.891917774502634,
+      "source_thread_cpu_ns": 162637872,
+      "published_chunks": 8,
+      "successful_batches": 8,
+      "largest_batch": 1,
+      "step_calls": 8684,
+      "peer_service_rounds": 8684,
+      "largest_peer_service_calls": 1
+    },
+    {
+      "invocation": "A2",
+      "quantum": 1,
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "repeat": 2,
+      "status": "PASS_LOCAL_OBSERVATION",
+      "complete_transfer_wall_ns": 2301344162,
+      "verified_goodput_mib_s": 13.904917190738724,
+      "source_thread_cpu_ns": 169228360,
+      "published_chunks": 8,
+      "successful_batches": 8,
+      "largest_batch": 1,
+      "step_calls": 9435,
+      "peer_service_rounds": 9435,
+      "largest_peer_service_calls": 1
+    }
+  ],
+  "all_twelve_conditions": [
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 6.537374221951649,
+        "B1": 9.158789846945208,
+        "B2": 17.334942345346885,
+        "A2": 18.878499426615136
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.4009890723696354,
+        0.9182373002013007
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.2869201653779094,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9838813273187001,
+      "A_successful_batches": 12,
+      "A_published_chunks": 12,
+      "service_by_arm": {
+        "A": {
+          "step_calls": 8353,
+          "peer_service_rounds": 8353,
+          "largest_peer_service_calls": 1
+        },
+        "B": {
+          "step_calls": 8545,
+          "peer_service_rounds": 1532,
+          "largest_peer_service_calls": 64
+        }
+      },
+      "B_successful_batches": 12,
+      "B_published_chunks": 12,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_1_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 3.6762633659193886,
+        "B1": 15.665828576169497,
+        "B2": 14.416303469675372,
+        "A2": 17.441237891510525
+      },
+      "B_over_A_median_ratios_by_order": [
+        4.261345561201833,
+        0.826564235827118
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.6549450864420499,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0041329994604986,
+      "A_successful_batches": 12,
+      "A_published_chunks": 12,
+      "service_by_arm": {
+        "A": {
+          "step_calls": 8369,
+          "peer_service_rounds": 8369,
+          "largest_peer_service_calls": 1
+        },
+        "B": {
+          "step_calls": 8573,
+          "peer_service_rounds": 1568,
+          "largest_peer_service_calls": 64
+        }
+      },
+      "B_successful_batches": 12,
+      "B_published_chunks": 12,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 3.0617091603086157,
+        "B1": 11.204665021945093,
+        "B2": 15.112628440835921,
+        "A2": 17.43066586065234
+      },
+      "B_over_A_median_ratios_by_order": [
+        3.659611163333254,
+        0.8670138342190866
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.883738127732194,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.979836903107921,
+      "A_successful_batches": 11,
+      "A_published_chunks": 12,
+      "service_by_arm": {
+        "A": {
+          "step_calls": 11477,
+          "peer_service_rounds": 11477,
+          "largest_peer_service_calls": 1
+        },
+        "B": {
+          "step_calls": 8681,
+          "peer_service_rounds": 1652,
+          "largest_peer_service_calls": 64
+        }
+      },
+      "B_successful_batches": 8,
+      "B_published_chunks": 12,
+      "B_saved_chunk_transactions": 4,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 1,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 1,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 1,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 1,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 3.2898922283039567,
+        "B1": 20.340721941242833,
+        "B2": 26.608085241874747,
+        "A2": 21.578771954299906
+      },
+      "B_over_A_median_ratios_by_order": [
+        6.182792787631563,
+        1.2330676323113314
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 2.324792597997801,
+      "both_order_medians_favor_B": true,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9566149002187491,
+      "A_successful_batches": 10,
+      "A_published_chunks": 12,
+      "service_by_arm": {
+        "A": {
+          "step_calls": 10770,
+          "peer_service_rounds": 10770,
+          "largest_peer_service_calls": 1
+        },
+        "B": {
+          "step_calls": 8672,
+          "peer_service_rounds": 1671,
+          "largest_peer_service_calls": 64
+        }
+      },
+      "B_successful_batches": 8,
+      "B_published_chunks": 12,
+      "B_saved_chunk_transactions": 4,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 1,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 1,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 2,
+          "successful_batches": 1,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 2,
+          "successful_batches": 2,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 8388608,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 2,
+          "successful_batches": 1,
+          "largest_batch": 2
+        }
+      ]
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 3.9015662934936692,
+        "B1": 7.051757918936611,
+        "B2": 10.87694682188367,
+        "A2": 15.100796694816141
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.8074171726099502,
+        0.7202896007213679
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.4099094368076694,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9915266906700709,
+      "A_successful_batches": null,
+      "A_published_chunks": null,
+      "service_by_arm": {
+        "A": null,
+        "B": null
+      },
+      "B_successful_batches": null,
+      "B_published_chunks": null,
+      "B_saved_chunk_transactions": null,
+      "B_batch_rows": []
+    },
+    {
+      "payload_bytes": 8388608,
+      "mode": "window_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 3.0129552567907703,
+        "B1": 4.975224092986361,
+        "B2": 12.065153596968631,
+        "A2": 8.654007425227075
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.6512771246014746,
+        1.3941695452904064
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.437733639767553,
+      "both_order_medians_favor_B": true,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.8718118167370666,
+      "A_successful_batches": null,
+      "A_published_chunks": null,
+      "service_by_arm": {
+        "A": null,
+        "B": null
+      },
+      "B_successful_batches": null,
+      "B_published_chunks": null,
+      "B_saved_chunk_transactions": null,
+      "B_batch_rows": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 7.866057916213684,
+        "B1": 12.171072607502001,
+        "B2": 15.031831425015403,
+        "A2": 13.866194718712046
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.5472899814803969,
+        1.0840632004633803
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.296411584570106,
+      "both_order_medians_favor_B": true,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9829789396059854,
+      "A_successful_batches": 48,
+      "A_published_chunks": 48,
+      "service_by_arm": {
+        "A": {
+          "step_calls": 33479,
+          "peer_service_rounds": 33479,
+          "largest_peer_service_calls": 1
+        },
+        "B": {
+          "step_calls": 33607,
+          "peer_service_rounds": 5754,
+          "largest_peer_service_calls": 64
+        }
+      },
+      "B_successful_batches": 48,
+      "B_published_chunks": 48,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_1_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 5.9940240464375565,
+        "B1": 7.304959820216758,
+        "B2": 14.135496596867487,
+        "A2": 12.258318774667618
+      },
+      "B_over_A_median_ratios_by_order": [
+        1.2187071262348927,
+        1.1531350144098995
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.1933126997152046,
+      "both_order_medians_favor_B": true,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0007500164389829,
+      "A_successful_batches": 48,
+      "A_published_chunks": 48,
+      "service_by_arm": {
+        "A": {
+          "step_calls": 33030,
+          "peer_service_rounds": 33030,
+          "largest_peer_service_calls": 1
+        },
+        "B": {
+          "step_calls": 33803,
+          "peer_service_rounds": 5890,
+          "largest_peer_service_calls": 64
+        }
+      },
+      "B_successful_batches": 48,
+      "B_published_chunks": 48,
+      "B_saved_chunk_transactions": 0,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_1_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 12.818325893943507,
+        "B1": 12.43189230535143,
+        "B2": 18.03187405118251,
+        "A2": 18.158695177949472
+      },
+      "B_over_A_median_ratios_by_order": [
+        0.9698530376127618,
+        0.993015955963567
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.0019079656620544,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9800877016209846,
+      "A_successful_batches": 48,
+      "A_published_chunks": 48,
+      "service_by_arm": {
+        "A": {
+          "step_calls": 54671,
+          "peer_service_rounds": 54671,
+          "largest_peer_service_calls": 1
+        },
+        "B": {
+          "step_calls": 33836,
+          "peer_service_rounds": 6048,
+          "largest_peer_service_calls": 64
+        }
+      },
+      "B_successful_batches": 42,
+      "B_published_chunks": 48,
+      "B_saved_chunk_transactions": 6,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 4,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 7,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 7,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": false,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "parallel_2_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 18.30895520264682,
+        "B1": 13.934102984730929,
+        "B2": 16.774728770458932,
+        "A2": 19.891917774502634
+      },
+      "B_over_A_median_ratios_by_order": [
+        0.7610539667886977,
+        0.8432936914690398
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 1.2520284742761385,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 0.9698088468309359,
+      "A_successful_batches": 48,
+      "A_published_chunks": 48,
+      "service_by_arm": {
+        "A": {
+          "step_calls": 54131,
+          "peer_service_rounds": 54131,
+          "largest_peer_service_calls": 1
+        },
+        "B": {
+          "step_calls": 33847,
+          "peer_service_rounds": 6029,
+          "largest_peer_service_calls": 64
+        }
+      },
+      "B_successful_batches": 30,
+      "B_published_chunks": 48,
+      "B_saved_chunk_transactions": 18,
+      "B_batch_rows": [
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 5,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 5,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B1",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 4,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 0,
+          "published_chunks": 8,
+          "successful_batches": 4,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 1,
+          "published_chunks": 8,
+          "successful_batches": 4,
+          "largest_batch": 2
+        },
+        {
+          "cohort": "B2",
+          "arm": "B",
+          "quantum": 64,
+          "payload_bytes": 33554432,
+          "mode": "parallel_2_w64",
+          "source_budget_on": true,
+          "repeat": 2,
+          "published_chunks": 8,
+          "successful_batches": 8,
+          "largest_batch": 1
+        }
+      ]
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "source_budget_on": false,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 14.685003874447828,
+        "B1": 11.014404903767264,
+        "B2": 16.375220693454818,
+        "A2": 13.497853654829779
+      },
+      "B_over_A_median_ratios_by_order": [
+        0.7500443988940669,
+        1.213172191090949
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.8257803097377412,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0358339704274218,
+      "A_successful_batches": null,
+      "A_published_chunks": null,
+      "service_by_arm": {
+        "A": null,
+        "B": null
+      },
+      "B_successful_batches": null,
+      "B_published_chunks": null,
+      "B_saved_chunk_transactions": null,
+      "B_batch_rows": []
+    },
+    {
+      "payload_bytes": 33554432,
+      "mode": "window_w64",
+      "source_budget_on": true,
+      "observations_per_arm": 6,
+      "independent_invocations_per_arm": 2,
+      "median_goodput_mib_s_by_invocation": {
+        "A1": 11.04880217387503,
+        "B1": 9.409733069788235,
+        "B2": 14.207252078593015,
+        "A2": 14.68610349884855
+      },
+      "B_over_A_median_ratios_by_order": [
+        0.8516518733621292,
+        0.9673942499252386
+      ],
+      "B_over_A_paired_geometric_goodput_ratio": 0.9777449217073851,
+      "both_order_medians_favor_B": false,
+      "B_over_A_paired_geometric_source_thread_cpu_ratio": 1.0159477165955244,
+      "A_successful_batches": null,
+      "A_published_chunks": null,
+      "service_by_arm": {
+        "A": null,
+        "B": null
+      },
+      "B_successful_batches": null,
+      "B_published_chunks": null,
+      "B_saved_chunk_transactions": null,
+      "B_batch_rows": []
+    }
+  ],
+  "cohorts": [
+    {
+      "id": "A1",
+      "arm": "A",
+      "observations": 36,
+      "original_checks": 1681,
+      "native_monotonic_wall_ns": 185264947239,
+      "native_start_unix_ns": 1797845209866416506,
+      "native_end_unix_ns": 1797845395131368075,
+      "raw_sha256": "10db7365d90f867864a1b849c67c62127c637f7670d8b76dd5f8a3655fa79e4a",
+      "quantum": 1,
+      "batch_totals": {
+        "published_chunks": 120,
+        "successful_batches": 119,
+        "saved_chunk_transactions": 1,
+        "observations_with_multiple_chunk_batch": 1,
+        "parallel_observations": 24
+      },
+      "service_totals": {
+        "step_calls": 106305,
+        "peer_service_rounds": 106305,
+        "largest_peer_service_calls": 1,
+        "parallel_observations": 24
+      },
+      "rusage_raw": {
+        "ru_utime": 6.735946,
+        "ru_stime": 4.020198,
+        "ru_maxrss": 89804,
+        "ru_ixrss": 0,
+        "ru_idrss": 0,
+        "ru_isrss": 0,
+        "ru_minflt": 24486,
+        "ru_majflt": 12,
+        "ru_nswap": 0,
+        "ru_inblock": 595056,
+        "ru_oublock": 2931272,
+        "ru_msgsnd": 0,
+        "ru_msgrcv": 0,
+        "ru_nsignals": 0,
+        "ru_nvcsw": 166235,
+        "ru_nivcsw": 950
+      }
+    },
+    {
+      "id": "B1",
+      "arm": "B",
+      "observations": 36,
+      "original_checks": 1681,
+      "native_monotonic_wall_ns": 96281422365,
+      "native_start_unix_ns": 1797845399456500381,
+      "native_end_unix_ns": 1797845495737922056,
+      "raw_sha256": "0d4091ecbf7d0f813fea970f67bac8ee55a5fb98c249ee7cfc825ebe334ed5a2",
+      "quantum": 64,
+      "batch_totals": {
+        "published_chunks": 120,
+        "successful_batches": 101,
+        "saved_chunk_transactions": 19,
+        "observations_with_multiple_chunk_batch": 9,
+        "parallel_observations": 24
+      },
+      "service_totals": {
+        "step_calls": 84674,
+        "peer_service_rounds": 14989,
+        "largest_peer_service_calls": 64,
+        "parallel_observations": 24
+      },
+      "rusage_raw": {
+        "ru_utime": 6.5564350000000005,
+        "ru_stime": 3.831176,
+        "ru_maxrss": 89100,
+        "ru_ixrss": 0,
+        "ru_idrss": 0,
+        "ru_isrss": 0,
+        "ru_minflt": 24312,
+        "ru_majflt": 3,
+        "ru_nswap": 0,
+        "ru_inblock": 271384,
+        "ru_oublock": 2886808,
+        "ru_msgsnd": 0,
+        "ru_msgrcv": 0,
+        "ru_nsignals": 0,
+        "ru_nvcsw": 138003,
+        "ru_nivcsw": 884
+      }
+    },
+    {
+      "id": "B2",
+      "arm": "B",
+      "observations": 36,
+      "original_checks": 1681,
+      "native_monotonic_wall_ns": 53799611899,
+      "native_start_unix_ns": 1797845498253987794,
+      "native_end_unix_ns": 1797845552053599313,
+      "raw_sha256": "737d004577a0b14f3bace901c5fea03cbca5c6de1f14d1040b55fa03c91f686d",
+      "quantum": 64,
+      "batch_totals": {
+        "published_chunks": 120,
+        "successful_batches": 107,
+        "saved_chunk_transactions": 13,
+        "observations_with_multiple_chunk_batch": 7,
+        "parallel_observations": 24
+      },
+      "service_totals": {
+        "step_calls": 84890,
+        "peer_service_rounds": 15155,
+        "largest_peer_service_calls": 64,
+        "parallel_observations": 24
+      },
+      "rusage_raw": {
+        "ru_utime": 6.303736,
+        "ru_stime": 3.624965,
+        "ru_maxrss": 88916,
+        "ru_ixrss": 0,
+        "ru_idrss": 0,
+        "ru_isrss": 0,
+        "ru_minflt": 24118,
+        "ru_majflt": 0,
+        "ru_nswap": 0,
+        "ru_inblock": 1056,
+        "ru_oublock": 2885696,
+        "ru_msgsnd": 0,
+        "ru_msgrcv": 0,
+        "ru_nsignals": 0,
+        "ru_nvcsw": 127855,
+        "ru_nivcsw": 694
+      }
+    },
+    {
+      "id": "A2",
+      "arm": "A",
+      "observations": 36,
+      "original_checks": 1681,
+      "native_monotonic_wall_ns": 55758809295,
+      "native_start_unix_ns": 1797845552309473309,
+      "native_end_unix_ns": 1797845608068282394,
+      "raw_sha256": "b7d21c0b9cc972c6928d158e378bd61706d32e6e46142924349f54ed2b13ebaa",
+      "quantum": 1,
+      "batch_totals": {
+        "published_chunks": 120,
+        "successful_batches": 118,
+        "saved_chunk_transactions": 2,
+        "observations_with_multiple_chunk_batch": 2,
+        "parallel_observations": 24
+      },
+      "service_totals": {
+        "step_calls": 107975,
+        "peer_service_rounds": 107975,
+        "largest_peer_service_calls": 1,
+        "parallel_observations": 24
+      },
+      "rusage_raw": {
+        "ru_utime": 6.26018,
+        "ru_stime": 3.569224,
+        "ru_maxrss": 89644,
+        "ru_ixrss": 0,
+        "ru_idrss": 0,
+        "ru_isrss": 0,
+        "ru_minflt": 24107,
+        "ru_majflt": 0,
+        "ru_nswap": 0,
+        "ru_inblock": 968,
+        "ru_oublock": 2919384,
+        "ru_msgsnd": 0,
+        "ru_msgrcv": 0,
+        "ru_nsignals": 0,
+        "ru_nvcsw": 136630,
+        "ru_nivcsw": 770
+      }
+    }
+  ],
+  "actual_ext4_path_probes": [
+    {
+      "invocation": "phase-compat",
+      "complete": true,
+      "source_observed": true,
+      "destination_observed": true,
+      "scans": 2,
+      "prefix_reads": 1,
+      "prefix_bytes": 5694,
+      "parent_observed_unix_ns": 1797845176906981158,
+      "fixture_preparation_ns": 12164128427,
+      "probe_wall_ns": 100516238,
+      "errors": []
+    },
+    {
+      "invocation": "A1",
+      "complete": true,
+      "source_observed": true,
+      "destination_observed": true,
+      "scans": 2,
+      "prefix_reads": 1,
+      "prefix_bytes": 4552,
+      "parent_observed_unix_ns": 1797845223712588050,
+      "fixture_preparation_ns": 13819199487,
+      "probe_wall_ns": 100482948,
+      "errors": []
+    },
+    {
+      "invocation": "B1",
+      "complete": true,
+      "source_observed": true,
+      "destination_observed": true,
+      "scans": 1,
+      "prefix_reads": 1,
+      "prefix_bytes": 4551,
+      "parent_observed_unix_ns": 1797845399658088241,
+      "fixture_preparation_ns": 189413470,
+      "probe_wall_ns": 18233395,
+      "errors": []
+    },
+    {
+      "invocation": "B2",
+      "complete": true,
+      "source_observed": true,
+      "destination_observed": true,
+      "scans": 1,
+      "prefix_reads": 1,
+      "prefix_bytes": 4551,
+      "parent_observed_unix_ns": 1797845499055885052,
+      "fixture_preparation_ns": 730376028,
+      "probe_wall_ns": 260161,
+      "errors": []
+    },
+    {
+      "invocation": "A2",
+      "complete": true,
+      "source_observed": true,
+      "destination_observed": true,
+      "scans": 1,
+      "prefix_reads": 1,
+      "prefix_bytes": 4551,
+      "parent_observed_unix_ns": 1797845554012053141,
+      "fixture_preparation_ns": 1628458505,
+      "probe_wall_ns": 212812,
+      "errors": []
+    }
+  ],
+  "retained_failure": {
+    "cohort": "ext4-ready-quantum-abba-v1",
+    "status": "FAILED_NATIVE_COHORT_PRESERVED",
+    "native_exit_code": 0,
+    "driver_exit_code": 1,
+    "native_compatibility_observations": 3,
+    "full_abba_invocations": 0,
+    "missing_destination_path_evidence": true,
+    "observed_wrong_path": false,
+    "included_in_v2_abba": false
+  },
+  "archive": {
+    "archive_bytes": 841240,
+    "archive_sha256": "24dbf7bdca46759d8c918f81622c1a84692eff4574d673e56fdeab9aba54ae32",
+    "manifest_sha256": "f7cfb46d08a82aa8315a281a0b23a855a6c229c749dfabb5d5295a189bf51fc7",
+    "manifest_file_count": 245,
+    "manifest_file_bytes": 9689181
+  },
+  "actual_worktree": "/home/qq/chain-storage-r6-service-quantum-4dcd2e25/repo",
+  "latest_preflight_stdout_sha256": "467d6583b79a000b75cb368ef53ba1f4996727083d5204c3a6a2edda21da9815",
+  "scope": {
+    "same_frozen_binary_both_arms": true,
+    "both_arms_use_new_service_counting_entry": true,
+    "quantum_tuned_after_results": false,
+    "native_repetitions_added_after_results": 0,
+    "independent_invocations_per_arm": 2,
+    "within_invocation_repeats_share_owners": true,
+    "host": "ai395",
+    "filesystem": "ext4",
+    "device": "259:2",
+    "st_dev": 66306,
+    "synthetic_tensor_loopback_only": true,
+    "default_runtime_api_changed": false,
+    "stable_throughput_gain_established": false,
+    "exclusive_fsync_causality_established": false,
+    "power_loss_durability_qualified": false,
+    "WAN_full_model_or_whole_chain_qualified": false,
+    "sparse_omitted_source_entries_not_verified": 42772
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "classification": "missing destination observation; captured source device matches ext4, no observed mismatched path",
+  "fixture_preparation_ns": 5912479261,
+  "probe_elapsed_ns": 3059276507,
+  "probe_polls": 30,
+  "probe_errors": [],
+  "destination_observed": false,
+  "source_observed": true,
+  "all_captured_devices_match": true,
+  "full_ABBA_invocations_started": 0,
+  "v1_cohort_status_remains_failed": true,
+  "native_functional_observations": 3,
+  "source_order": "main calls fixture::create before emitting preregistered_limits; observe creates destination only after that emission and source startup",
+  "actual_header_emit_timestamp_not_recorded": true
+}
