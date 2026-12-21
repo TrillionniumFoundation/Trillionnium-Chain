@@ -795,7 +795,7 @@
     "wire_equivalence_proved": false
   },
   "purpose": "declared-root-dependency-and-query-obligation-inventory",
-  "review_base_revision": "98103e9187cf7ef7c1c6c548c238d98cd6b2d5f2",
+  "review_base_revision": "fc8e0274000239e91dd45e1d7f4aa35c7bedf580",
   "roles": {
     "anchor-response": {
       "action_coverage": [
@@ -1345,7 +1345,7 @@
     "formal/pon-nakamoto-v1/pq_root_recovery_signatures_v2.py": "3031dc21e27dd492fa37c17ca4413dae0632f5fbf072f4c5a90c9183021a175f",
     "scripts/ci/pq_lifetime_budget.py": "eba31bee86b025a55c45cf8a86ad95bb85db1221af9c1ccd38799666e512555e",
     "scripts/ci/pq_source_reader.py": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb",
-    "trillionnium/Cargo.lock": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87",
+    "trillionnium/Cargo.lock": "e6dd72ad4a17616c5384641a3e880985f5b62fb99a12fc74012d50e1c505346c",
     "trillionnium/Cargo.toml": "839b96802937793163c55ca63cc03837331bc53382d033840076d424c845e4e9",
     "trillionnium/crates/trnm-crypto-primitives/Cargo.toml": "9dfa9b531417acf49ba2ae8150f7d932c7bd1abf4b02137dab9fb45bbf301dd7",
     "trillionnium/crates/trnm-crypto-primitives/examples/pq_root_v3_cost_observation.rs": "2af82ca049a155882b8577c32f45d7867ad24adf04dd0d42b8d960d58ecbb1fb",
