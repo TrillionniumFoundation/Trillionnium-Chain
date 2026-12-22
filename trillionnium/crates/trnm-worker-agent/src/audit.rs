@@ -867,6 +867,43 @@ mod native_audit_markdown_tests {
     }
 }
 
+#[cfg(worker_decisions_hia)]
+fn serialize_enterprise_audit_jsonl_selected(
+    export: &EnterpriseAuditExportRecord,
+) -> Result<String> {
+    use trnm_worker_task_state_boundary::audit_jsonl::{encode_line, AuditJsonlRow};
+
+    let line = encode_line(&AuditJsonlRow {
+        request_id: export.request_id.as_str(),
+        task_id: export.task_id,
+        status: export.status.as_str(),
+        provider_request_id: export.provider_request_id.as_deref(),
+        provenance_schema_version: export.provenance_schema_version.as_deref(),
+        provenance_fingerprint: export.provenance_fingerprint.as_deref(),
+        provider: export.provider.as_deref(),
+        model: export.model.as_deref(),
+        adapter: export.adapter.as_deref(),
+        agent_protocol: export.agent_protocol.as_deref(),
+        compliance_profile: export.compliance_profile.as_deref(),
+        reputation_label: export.reputation_label.as_deref(),
+        reputation_delta: export.reputation_delta,
+        reputation_tier: export.reputation_tier,
+        reputation_weight_bps: export.reputation_weight_bps,
+        reputation_score_bps: export.reputation_score_bps,
+        reputation_rank_ordinal: export.reputation_rank_ordinal,
+        reputation_gap_bps_from_best: export.reputation_gap_bps_from_best,
+    })
+    .map_err(|error| anyhow!("native audit JSONL serialization failed: {error}"))?;
+    #[cfg(test)]
+    AUDIT_JSONL_SELECTED_ROWS.with(|rows| rows.set(rows.get() + 1));
+    Ok(line)
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+std::thread_local! {
+    static AUDIT_JSONL_SELECTED_ROWS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
 pub(crate) fn handle_export_audit(ingress_file: PathBuf, output_file: PathBuf) -> Result<()> {
     let records = load_ingress_records(&ingress_file)?;
     let exports = collect_audit_exports(records)?;
@@ -879,6 +916,9 @@ pub(crate) fn handle_export_audit(ingress_file: PathBuf, output_file: PathBuf) -
     match detect_audit_export_format(&output_file) {
         AuditExportFormat::Jsonl => {
             for export in &exports {
+                #[cfg(worker_decisions_hia)]
+                let line = serialize_enterprise_audit_jsonl_selected(export)?;
+                #[cfg(not(worker_decisions_hia))]
                 let line = serde_json::to_string(export)?;
                 file.write_all(line.as_bytes())?;
                 file.write_all(b"\n")?;
@@ -1869,6 +1909,457 @@ mod native_audit_index_tests {
             );
             assert!(index_path.is_dir());
             assert_eq!(fs::read_dir(index_path).unwrap().count(), 0);
+        }
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_jsonl_consumer_tests {
+    use super::*;
+
+    fn row() -> EnterpriseAuditExportRecord {
+        EnterpriseAuditExportRecord {
+            request_id: "request|链\r\n😀\0".to_string(),
+            task_id: 0,
+            status: "status|é\r\n\0".to_string(),
+            provider_request_id: None,
+            provenance_schema_version: None,
+            provenance_fingerprint: None,
+            provider: None,
+            model: None,
+            adapter: None,
+            agent_protocol: None,
+            compliance_profile: None,
+            reputation_label: None,
+            reputation_delta: None,
+            reputation_tier: None,
+            reputation_weight_bps: None,
+            reputation_score_bps: None,
+            reputation_rank_ordinal: None,
+            reputation_gap_bps_from_best: None,
+        }
+    }
+
+    fn compare(row: &EnterpriseAuditExportRecord) -> String {
+        let selected = serialize_enterprise_audit_jsonl_selected(row).unwrap();
+        let original = serde_json::to_string(row).unwrap();
+        assert_eq!(selected, original);
+        assert!(!selected.as_bytes().contains(&b'\n'));
+        assert!(!selected.as_bytes().contains(&b'\r'));
+        assert_eq!(
+            serde_json::from_str::<EnterpriseAuditExportRecord>(&selected).unwrap(),
+            *row
+        );
+        assert_eq!(
+            serde_json::from_str::<serde_json::Value>(&selected)
+                .unwrap()
+                .as_object()
+                .unwrap()
+                .len(),
+            18
+        );
+        selected
+    }
+
+    fn ingress(request_id: &str, status: &str, task_id: u64) -> MessageIngressRecord {
+        serde_json::from_value(serde_json::json!({
+            "request_id": request_id,
+            "task_id": task_id,
+            "channel": "cli",
+            "user_id": "jsonl-consumer",
+            "session_id": "session",
+            "text": "input",
+            "idempotency_key": "key",
+            "status": status,
+            "created_at_unix_ms": 0,
+            "provider_request_id": "request-1",
+            "provenance_schema_version": " LLM_v2 ",
+            "llm_provenance": {
+                "provider": " Provider ",
+                "model": " Model ",
+                "adapter": " Adapter ",
+                "agent_protocol": "MCP",
+                "compliance_profile": "profile-v1"
+            },
+            "reputation_delta": 3
+        }))
+        .unwrap()
+    }
+
+    fn journal_bytes(records: &[MessageIngressRecord]) -> Vec<u8> {
+        let mut bytes = Vec::new();
+        for record in records {
+            bytes.extend_from_slice(&serde_json::to_vec(record).unwrap());
+            bytes.push(b'\n');
+        }
+        bytes
+    }
+
+    fn original_jsonl(records: &[EnterpriseAuditExportRecord]) -> Vec<u8> {
+        let mut bytes = Vec::new();
+        for record in records {
+            bytes.extend_from_slice(serde_json::to_string(record).unwrap().as_bytes());
+            bytes.push(b'\n');
+        }
+        bytes
+    }
+
+    fn reset_selected_rows() {
+        AUDIT_JSONL_SELECTED_ROWS.with(|rows| rows.set(0));
+    }
+
+    fn selected_rows() -> u64 {
+        AUDIT_JSONL_SELECTED_ROWS.with(|rows| rows.get())
+    }
+
+    #[test]
+    fn selected_audit_jsonl_matches_all_fields_options_and_integer_domains() {
+        let absent = row();
+        let mut empty = row();
+        let mut escaped = row();
+        for (record, value) in [(&mut empty, ""), (&mut escaped, "\"\\/\r\n\0é链😀")] {
+            for field in [
+                &mut record.provider_request_id,
+                &mut record.provenance_schema_version,
+                &mut record.provenance_fingerprint,
+                &mut record.provider,
+                &mut record.model,
+                &mut record.adapter,
+                &mut record.agent_protocol,
+                &mut record.compliance_profile,
+                &mut record.reputation_label,
+            ] {
+                *field = Some(value.to_string());
+            }
+        }
+        assert_ne!(compare(&absent), compare(&empty));
+        compare(&escaped);
+
+        for mask in 0u16..512 {
+            let mut record = row();
+            for (bit, field) in [
+                &mut record.provider_request_id,
+                &mut record.provenance_schema_version,
+                &mut record.provenance_fingerprint,
+                &mut record.provider,
+                &mut record.model,
+                &mut record.adapter,
+                &mut record.agent_protocol,
+                &mut record.compliance_profile,
+                &mut record.reputation_label,
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                *field = (mask & (1u16 << bit) != 0).then(|| {
+                    if bit.is_multiple_of(2) {
+                        String::new()
+                    } else {
+                        format!("field-{bit}:\"\\/\0\r\né链😀")
+                    }
+                });
+            }
+            compare(&record);
+        }
+
+        for mask in 0u8..64 {
+            for (delta, tier, weight, score, rank, gap) in [
+                (i32::MIN, 0, 0, i32::MIN, 0, i32::MIN),
+                (0, u8::MAX, u16::MAX, 0, u8::MAX, 0),
+                (i32::MAX, 1, 1, i32::MAX, 1, i32::MAX),
+            ] {
+                let mut record = row();
+                record.task_id = u64::from(mask).wrapping_mul(0x0101_0101_0101_0101);
+                record.reputation_delta = (mask & 1 != 0).then_some(delta);
+                record.reputation_tier = (mask & 2 != 0).then_some(tier);
+                record.reputation_weight_bps = (mask & 4 != 0).then_some(weight);
+                record.reputation_score_bps = (mask & 8 != 0).then_some(score);
+                record.reputation_rank_ordinal = (mask & 16 != 0).then_some(rank);
+                record.reputation_gap_bps_from_best = (mask & 32 != 0).then_some(gap);
+                compare(&record);
+            }
+        }
+        for byte in u8::MIN..=u8::MAX {
+            let mut record = row();
+            record.reputation_tier = Some(byte);
+            record.reputation_rank_ordinal = Some(byte ^ 0xad);
+            compare(&record);
+        }
+        for task_id in [
+            0,
+            1,
+            9,
+            10,
+            99,
+            100,
+            u64::from(u32::MAX),
+            u64::from(u32::MAX) + 1,
+            1 << 63,
+            u64::MAX - 1,
+            u64::MAX,
+        ] {
+            let mut record = row();
+            record.task_id = task_id;
+            compare(&record);
+        }
+    }
+
+    #[test]
+    fn selected_audit_jsonl_preserves_utf8_escaping_and_large_typed_fields() {
+        let mut alphabet: String = (0u8..=127).map(char::from).collect();
+        alphabet.push_str("é链😀\u{80}\u{7ff}\u{800}\u{d7ff}\u{e000}\u{ffff}");
+        alphabet.push_str("\u{10000}\u{10ffff}\u{2028}\u{2029}");
+        let mut record = row();
+        record.request_id = alphabet.clone();
+        record.status = alphabet.clone();
+        for field in [
+            &mut record.provider_request_id,
+            &mut record.provenance_schema_version,
+            &mut record.provenance_fingerprint,
+            &mut record.provider,
+            &mut record.model,
+            &mut record.adapter,
+            &mut record.agent_protocol,
+            &mut record.compliance_profile,
+            &mut record.reputation_label,
+        ] {
+            *field = Some(alphabet.clone());
+        }
+        compare(&record);
+
+        let edge = 1 << 20;
+        let mut request_id = "q".repeat(edge - 1);
+        request_id.push('é');
+        request_id.push_str(&alphabet);
+        assert_eq!(&request_id.as_bytes()[edge - 1..edge + 1], "é".as_bytes());
+        let mut large = row();
+        large.request_id = request_id;
+        large.task_id = u64::MAX;
+        large.model = Some("m".repeat((17 << 20) + 1) + &alphabet);
+        large.reputation_delta = Some(i32::MIN);
+        large.reputation_tier = Some(u8::MAX);
+        large.reputation_weight_bps = Some(u16::MAX);
+        large.reputation_score_bps = Some(i32::MAX);
+        large.reputation_rank_ordinal = Some(u8::MAX);
+        large.reputation_gap_bps_from_best = Some(i32::MIN);
+        let encoded = compare(&large);
+        assert!(encoded.len() > 18 << 20);
+    }
+
+    #[test]
+    fn selected_audit_jsonl_handler_preserves_order_duplicates_formats_and_index() {
+        let directory = tempfile::tempdir().unwrap();
+        let ingress_file = directory.path().join("ingress.jsonl");
+        let first = ingress("same|链\n😀\0", "reveal_submitted", u64::MAX);
+        let records = vec![
+            first.clone(),
+            ingress("excluded", "queued", 3),
+            ingress("second", "failed_adapter", 0),
+            first,
+        ];
+        fs::write(&ingress_file, journal_bytes(&records)).unwrap();
+        let exports = collect_audit_exports_original(records.clone());
+        assert_eq!(exports.len(), 3);
+        assert_eq!(exports[0], exports[2]);
+        let output = directory.path().join("new-parent/audit.jsonl");
+        reset_selected_rows();
+        handle_export_audit(ingress_file.clone(), output.clone()).unwrap();
+        assert_eq!(selected_rows(), exports.len() as u64);
+        assert_eq!(fs::read(&output).unwrap(), original_jsonl(&exports));
+        assert_eq!(
+            fs::read(audit_export_index_path(&output)).unwrap(),
+            serde_json::to_vec_pretty(&build_audit_export_index(&exports)).unwrap()
+        );
+
+        let markdown = directory.path().join("audit.MARKDOWN");
+        reset_selected_rows();
+        handle_export_audit(ingress_file.clone(), markdown.clone()).unwrap();
+        assert_eq!(selected_rows(), 0);
+        assert_eq!(
+            fs::read(&markdown).unwrap(),
+            render_enterprise_audit_markdown_original(&exports).as_bytes()
+        );
+        assert_eq!(
+            fs::read(audit_export_index_path(&markdown)).unwrap(),
+            serde_json::to_vec_pretty(&build_audit_export_index(&exports)).unwrap()
+        );
+
+        fs::write(&ingress_file, b"").unwrap();
+        reset_selected_rows();
+        handle_export_audit(ingress_file, output.clone()).unwrap();
+        assert_eq!(selected_rows(), 0);
+        assert!(fs::read(&output).unwrap().is_empty());
+        assert_eq!(
+            fs::read(audit_export_index_path(&output)).unwrap(),
+            serde_json::to_vec_pretty(&build_audit_export_index(&[])).unwrap()
+        );
+    }
+
+    #[test]
+    fn selected_audit_jsonl_handler_retains_input_and_write_failure_order() {
+        let directory = tempfile::tempdir().unwrap();
+        let ingress_file = directory.path().join("ingress.jsonl");
+        let records = vec![
+            ingress("first", "rejected", 1),
+            ingress("second", "failed_submission", 2),
+        ];
+        let valid = journal_bytes(&records);
+        let mut invalid_json = valid.clone();
+        invalid_json.extend_from_slice(b"{\n");
+        let mut invalid_utf8 = valid.clone();
+        invalid_utf8.extend_from_slice(b"\xff\n");
+        let utf8_error = std::str::from_utf8(&invalid_utf8).unwrap_err().to_string();
+        let mut incomplete = valid.clone();
+        assert_eq!(incomplete.pop(), Some(b'\n'));
+        let capacity = "{}\n".repeat(crate::worker_journal::MAX_LOG_RECORDS + 1);
+        let cases = [
+            (
+                "late-json",
+                invalid_json,
+                "invalid worker journal record".to_string(),
+            ),
+            ("late-utf8", invalid_utf8, utf8_error),
+            (
+                "incomplete",
+                incomplete,
+                "incomplete worker journal record".to_string(),
+            ),
+            (
+                "record-capacity",
+                capacity.into_bytes(),
+                "worker journal record capacity".to_string(),
+            ),
+        ];
+        for (name, bytes, expected_error) in cases {
+            fs::write(&ingress_file, bytes).unwrap();
+            let absent = directory.path().join(name).join("absent/audit.jsonl");
+            reset_selected_rows();
+            let error = handle_export_audit(ingress_file.clone(), absent.clone()).unwrap_err();
+            assert_eq!(error.to_string(), expected_error);
+            assert_eq!(selected_rows(), 0);
+            assert!(!absent.parent().unwrap().exists());
+            assert!(!audit_export_index_path(&absent).exists());
+
+            let existing = directory.path().join(name).join("existing/audit.jsonl");
+            fs::create_dir_all(existing.parent().unwrap()).unwrap();
+            let index = audit_export_index_path(&existing);
+            fs::write(&existing, b"existing output\n").unwrap();
+            fs::write(&index, b"existing index\n").unwrap();
+            reset_selected_rows();
+            let error = handle_export_audit(ingress_file.clone(), existing.clone()).unwrap_err();
+            assert_eq!(error.to_string(), expected_error);
+            assert_eq!(selected_rows(), 0);
+            assert_eq!(fs::read(&existing).unwrap(), b"existing output\n");
+            assert_eq!(fs::read(&index).unwrap(), b"existing index\n");
+        }
+        let oversized = fs::File::create(&ingress_file).unwrap();
+        oversized
+            .set_len(crate::worker_journal::MAX_LOG_BYTES + 1)
+            .unwrap();
+        drop(oversized);
+        let absent = directory.path().join("byte-capacity/absent/audit.jsonl");
+        reset_selected_rows();
+        let error = handle_export_audit(ingress_file.clone(), absent.clone()).unwrap_err();
+        assert_eq!(error.to_string(), "worker journal byte capacity");
+        assert_eq!(selected_rows(), 0);
+        assert!(!absent.parent().unwrap().exists());
+
+        fs::write(&ingress_file, valid).unwrap();
+        let directory_output = directory.path().join("directory-output");
+        fs::create_dir(&directory_output).unwrap();
+        let index = audit_export_index_path(&directory_output);
+        fs::write(&index, b"index before open failure\n").unwrap();
+        reset_selected_rows();
+        let error = handle_export_audit(ingress_file.clone(), directory_output).unwrap_err();
+        assert!(error.downcast_ref::<std::io::Error>().is_some());
+        assert_eq!(selected_rows(), 0);
+        assert_eq!(fs::read(&index).unwrap(), b"index before open failure\n");
+
+        #[cfg(target_os = "linux")]
+        {
+            use std::io::Read;
+            use std::os::unix::fs::OpenOptionsExt;
+
+            let output = directory.path().join("full-device.jsonl");
+            std::os::unix::fs::symlink("/dev/full", &output).unwrap();
+            let index = audit_export_index_path(&output);
+            fs::write(&index, b"index before write failure\n").unwrap();
+            reset_selected_rows();
+            let error = handle_export_audit(ingress_file.clone(), output).unwrap_err();
+            assert_eq!(
+                error
+                    .downcast_ref::<std::io::Error>()
+                    .unwrap()
+                    .raw_os_error(),
+                Some(28)
+            );
+            assert_eq!(selected_rows(), 1);
+            assert_eq!(fs::read(index).unwrap(), b"index before write failure\n");
+
+            // A real FIFO reader consumes the first complete line and closes.
+            // The large second row then fails its write; the third row must
+            // never be encoded and the existing index must remain unchanged.
+            let first = ingress("first-complete", "rejected", 11);
+            let mut second = ingress("large-second", "failed_submission", 12);
+            second.request_id = "q".repeat((17 << 20) + 1);
+            let third = ingress("not-encoded", "failed_adapter", 13);
+            let expected_first =
+                original_jsonl(&collect_audit_exports_original(vec![first.clone()]));
+            fs::write(&ingress_file, journal_bytes(&[first, second, third])).unwrap();
+            let fifo = directory.path().join("late-write.jsonl");
+            rustix::fs::mkfifoat(
+                rustix::fs::CWD,
+                &fifo,
+                rustix::fs::Mode::RUSR | rustix::fs::Mode::WUSR,
+            )
+            .unwrap();
+            let mut reader_file = fs::OpenOptions::new()
+                .read(true)
+                .custom_flags(rustix::fs::OFlags::NONBLOCK.bits() as i32)
+                .open(&fifo)
+                .unwrap();
+            let index = audit_export_index_path(&fifo);
+            fs::write(&index, b"index before late write failure\n").unwrap();
+            let reader = std::thread::spawn(move || {
+                let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+                let mut prefix = Vec::new();
+                let mut byte = [0u8; 1];
+                loop {
+                    assert!(
+                        std::time::Instant::now() < deadline,
+                        "FIFO fixture deadline"
+                    );
+                    match reader_file.read(&mut byte) {
+                        Ok(1) => {
+                            prefix.push(byte[0]);
+                            if byte[0] == b'\n' {
+                                return prefix;
+                            }
+                        }
+                        Ok(0) => std::thread::sleep(std::time::Duration::from_millis(1)),
+                        Ok(_) => unreachable!("one-byte FIFO read exceeded its buffer"),
+                        Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+                            std::thread::sleep(std::time::Duration::from_millis(1));
+                        }
+                        Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
+                        Err(error) => panic!("FIFO fixture read failed: {error}"),
+                    }
+                }
+            });
+            reset_selected_rows();
+            let result = handle_export_audit(ingress_file, fifo);
+            let received_first = reader.join().unwrap();
+            let error = result.unwrap_err();
+            assert_eq!(received_first, expected_first);
+            assert_eq!(
+                error.downcast_ref::<std::io::Error>().unwrap().kind(),
+                std::io::ErrorKind::BrokenPipe
+            );
+            assert_eq!(selected_rows(), 2);
+            assert_eq!(
+                fs::read(index).unwrap(),
+                b"index before late write failure\n"
+            );
         }
     }
 }

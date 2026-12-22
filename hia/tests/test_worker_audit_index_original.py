@@ -350,5 +350,12 @@ class AuditIndexRecovery(unittest.TestCase):
         self.assertIs(reference.original_audit_binding()["index_projection_applied"], True)
 
 
+
+
+def load_tests(loader, standard_tests, pattern):
+    """Run the exact nine index guards on the verified seventh parent."""
+    from hia.tests.worker_audit_verified_seventh_parent import verified_seventh_suite
+    return verified_seventh_suite(loader, Path(__file__), kind="index")
+
 if __name__ == "__main__":
     unittest.main()

@@ -54,6 +54,10 @@ ENTRIES = (
      "trnm_worker_audit_index_wire_measure_hia_v1"),
     ("audit_index_wire", "hia/src/worker_agent/audit_index_wire.hepta",
      "trnm_worker_audit_index_wire_hia_v1"),
+    ("audit_jsonl_line_measure", "hia/src/worker_agent/audit_jsonl_line_measure.hepta",
+     "trnm_worker_audit_jsonl_line_measure_hia_v1"),
+    ("audit_jsonl_line", "hia/src/worker_agent/audit_jsonl_line.hepta",
+     "trnm_worker_audit_jsonl_line_hia_v1"),
 )
 TEST_ONLY_POLICY = "trnm_worker_adapter_retry_policy_hia_v1"
 ARTIFACT_ROLES = ("ordinary", "unit-test")
@@ -88,6 +92,7 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_selection.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_display.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_index.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_jsonl.rs",
 )
 
 
@@ -143,6 +148,17 @@ def source_map():
                   ROOT / "hia/platform/worker_decisions/audit_index_cli.py",
                   ROOT / "hia/src/worker_agent/audit_index_group_wig2.md",
                   ROOT / "hia/src/worker_agent/audit_index_wire_measure.md",
+                  ROOT / "hia/tests/worker_audit_seventh_parent_original.py",
+                  ROOT / "hia/tests/worker_audit_verified_seventh_parent.py",
+                  ROOT / "hia/tests/test_worker_audit_jsonl_original.py",
+                  ROOT / "hia/tests/test_worker_audit_jsonl_row.py",
+                  ROOT / "hia/tests/test_worker_audit_jsonl_line.py",
+                  ROOT / "hia/tests/worker_audit_jsonl_line_large.py",
+                  ROOT / "hia/tests/rust_worker_audit_jsonl_boundary.rs",
+                  ROOT / "hia/tests/test_worker_audit_jsonl_cli.py",
+                  ROOT / "hia/platform/worker_decisions/audit_jsonl_cli.py",
+                  ROOT / "hia/src/worker_agent/audit_jsonl_line.md",
+                  ROOT / "hia/src/worker_agent/audit_jsonl_line_measure.md",
                   ROOT / "hia/tests/test_worker_llm_attempt_transition.py",
                   ROOT / "hia/tests/test_worker_retry_main_original.py",
                   ROOT / "hia/src/worker_agent/llm_attempt_transition.md"))

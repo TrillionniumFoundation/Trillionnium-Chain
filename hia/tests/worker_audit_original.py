@@ -1,6 +1,7 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The index inverse first recovers the exact display-selected sixth parent.
+The JSONL inverse first recovers the exact final seventh parent.
+The index inverse then recovers the exact display-selected sixth parent.
 The display inverse then recovers the exact selection-selected parent.
 The selection inverse then recovers the exact Markdown-selected parent.
 The Markdown inverse then recovers the exact reputation-selected parent.
@@ -146,6 +147,38 @@ INDEX_HANDLER_REPLACEMENTS = (
 )
 
 
+JSONL_ACTIVE_BYTES = 92075
+JSONL_ACTIVE_SHA256 = 'ca9dafd7fc357e2cab8e4e49a6080d55bf47c7846eed293b0807f1920d2bf1b8'
+JSONL_PARENT_BYTES = 71752
+JSONL_PARENT_SHA256 = 'b8e172c40bd31098d6fc7f744531a4cb4342f0d55bfe0aff04675a651b2b6e93'
+JSONL_HELPER_START = b'#[cfg(worker_decisions_hia)]\nfn serialize_enterprise_audit_jsonl_selected('
+JSONL_HELPER_END = b'pub(crate) fn handle_export_audit('
+JSONL_HELPER_BYTES = 1640
+JSONL_HELPER_SHA256 = '7e1b0487cb81361f9221e447368ec5d5095d32cde26909af8ab6eda8e5f399de'
+JSONL_TESTS_START = b'\n#[cfg(all(test, worker_decisions_hia))]\nmod native_audit_jsonl_consumer_tests {\n'
+JSONL_TESTS_BYTES = 18509
+JSONL_TESTS_SHA256 = '7b6cf0c6456a4f353459cdf9ac2940d6750c945e02f44150d334fec02cb4534c'
+JSONL_SELECTED_SEAM = b'                #[cfg(worker_decisions_hia)]\n                let line = serialize_enterprise_audit_jsonl_selected(export)?;\n                #[cfg(not(worker_decisions_hia))]\n                let line = serde_json::to_string(export)?;\n                file.write_all(line.as_bytes())?;\n                file.write_all(b"\\n")?;\n'
+JSONL_ORIGINAL_SEAM = b'                let line = serde_json::to_string(export)?;\n                file.write_all(line.as_bytes())?;\n                file.write_all(b"\\n")?;\n'
+JSONL_SEAM_BYTES = 323
+JSONL_SEAM_SHA256 = 'ad956cd1e0043bf7747b3594b110c0db39089f64582c186d73f89d59f93ea240'
+JSONL_LIB_ACTIVE_BYTES = 5231
+JSONL_LIB_ACTIVE_SHA256 = '588df983914d7ea1cf263d26ccfe9a8fcaccecaa318fca2bcb0823b7859fdf2d'
+JSONL_LIB_PARENT_BYTES = 5180
+JSONL_LIB_PARENT_SHA256 = '733c9e5207ff5a9ea5092483214d064c2637dacaf71be60a832a895c7922b177'
+JSONL_LIB_ADDITION = b'#[cfg(worker_decisions_hia)]\npub mod audit_jsonl;\n\n'
+
+JSONL_LIB = "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs"
+JSONL_HISTORICAL_FILES = (
+    (INDEX_ACTIVE_BYTES, INDEX_ACTIVE_SHA256),
+    (DISPLAY_ACTIVE_BYTES, DISPLAY_ACTIVE_SHA256),
+    (DISPLAY_PARENT_BYTES, DISPLAY_PARENT_SHA256),
+    (SELECTION_PARENT_BYTES, SELECTION_PARENT_SHA256),
+    (MARKDOWN_PARENT_BYTES, MARKDOWN_PARENT_SHA256),
+    (ORIGINAL_BYTES, ORIGINAL_SHA256),
+)
+
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -267,6 +300,65 @@ def index_tests_region(raw):
     require(exact(raw[start:], INDEX_TESTS_BYTES, INDEX_TESTS_SHA256),
             "Selected audit index tests bytes differ")
     return start, len(raw)
+
+
+def jsonl_helper_region(raw):
+    require(raw.count(JSONL_HELPER_START) == raw.count(JSONL_HELPER_END) == 1,
+            "Selected audit JSONL helper boundary differs")
+    start, end = raw.index(JSONL_HELPER_START), raw.index(JSONL_HELPER_END)
+    require(start < end and exact(raw[start:end], JSONL_HELPER_BYTES, JSONL_HELPER_SHA256),
+            "Selected audit JSONL helper bytes differ")
+    return start, end
+
+
+def jsonl_seam_region(raw):
+    require(raw.count(JSONL_SELECTED_SEAM) == 1,
+            "Selected audit JSONL per-row seam differs")
+    start = raw.index(JSONL_SELECTED_SEAM)
+    end = start + len(JSONL_SELECTED_SEAM)
+    require(exact(raw[start:end], JSONL_SEAM_BYTES, JSONL_SEAM_SHA256),
+            "Selected audit JSONL per-row seam bytes differ")
+    return start, end
+
+
+def jsonl_tests_region(raw):
+    require(raw.count(JSONL_TESTS_START) == 1,
+            "Selected audit JSONL tests boundary differs")
+    start = raw.index(JSONL_TESTS_START)
+    require(exact(raw[start:], JSONL_TESTS_BYTES, JSONL_TESTS_SHA256),
+            "Selected audit JSONL tests bytes differ")
+    return start, len(raw)
+
+
+def recover_jsonl_parent(raw):
+    # Only active eight is accepted here. Recovered whole parents are explicit
+    # inputs to lower inverses and never qualify as an active-eighth file.
+    helper_start, helper_end = jsonl_helper_region(raw)
+    seam_start, seam_end = jsonl_seam_region(raw)
+    tests_start, tests_end = jsonl_tests_region(raw)
+    handler_end = helper_end + len(converter_block(raw, JSONL_HELPER_END))
+    require(helper_start < helper_end <= seam_start < seam_end <= handler_end
+            <= tests_start < tests_end,
+            "Selected audit JSONL region order differs")
+    parent = (raw[:helper_start] + raw[helper_end:seam_start] + JSONL_ORIGINAL_SEAM
+              + raw[seam_end:tests_start])
+    require(exact(parent, JSONL_PARENT_BYTES, JSONL_PARENT_SHA256),
+            "Retained seventh-selected audit parent changed")
+    require(exact(raw, JSONL_ACTIVE_BYTES, JSONL_ACTIVE_SHA256),
+            "Selected audit JSONL module changed")
+    return parent
+
+
+def recover_jsonl_lib_parent(raw):
+    require(exact(raw, JSONL_LIB_ACTIVE_BYTES, JSONL_LIB_ACTIVE_SHA256),
+            "Selected audit JSONL lib identity differs")
+    require(raw.count(JSONL_LIB_ADDITION) == 1,
+            "Selected audit JSONL module declaration differs")
+    parent = raw.replace(JSONL_LIB_ADDITION, b"", 1)
+    require(exact(parent, JSONL_LIB_PARENT_BYTES, JSONL_LIB_PARENT_SHA256),
+            "Retained seventh lib changed")
+    return parent
+
 
 
 def recover_index_parent(raw):
@@ -400,6 +492,10 @@ def recover_markdown_parent(raw):
 
 
 def recover_original_audit(raw):
+    # Complete historical byte strings are intermediate oracles only. Every
+    # other byte string must first pass the strict active-eighth inverse.
+    if not any(exact(raw, length, identity) for length, identity in JSONL_HISTORICAL_FILES):
+        raw = recover_jsonl_parent(raw)
     # Historical files are accepted only at their complete fixed identities.
     # Every other input must first pass the active seventh inverse.
     historical = (
@@ -439,17 +535,26 @@ def read_original_audit(path=None):
     require(path.is_file() and path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (path, *path.parents)),
             "Original audit source is missing or aliased")
-    return recover_original_audit(path.read_bytes())
+    # A file presented by a current extractor must be active eight. Earlier
+    # guards receive their exact readers only inside explicit parent suites.
+    return recover_original_audit(recover_jsonl_parent(path.read_bytes()))
 
 
 def original_audit_binding(root=ROOT):
     path = Path(root) / AUDIT
     read_original_audit(path)
     active = path.read_bytes()
-    index_parent = recover_index_parent(active)
-    # Historical selection and display-test extents are verified in the exact
-    # recovered sixth parent. The changed handler and appended index tests
-    # belong to active seven and are not mislabeled as sixth source.
+    jsonl_parent = recover_jsonl_parent(active)
+    lib_path = Path(root) / JSONL_LIB
+    require(lib_path.is_file() and lib_path.stat().st_nlink == 1
+            and not any(part.is_symlink() for part in (lib_path, *lib_path.parents)),
+            "Selected audit JSONL lib source is missing or aliased")
+    active_lib = lib_path.read_bytes()
+    recover_jsonl_lib_parent(active_lib)
+    index_parent = recover_index_parent(jsonl_parent)
+    # JSONL helper/seam/tests belong to active eight. Index handler/helper/tests
+    # are verified in the exact recovered seventh parent. Selection and display
+    # test extents are verified in the exact recovered sixth parent.
     markdown_selected_region(index_parent)
     selection_selected_region(index_parent)
     display_parent = recover_display_parent(index_parent)
@@ -517,5 +622,26 @@ def original_audit_binding(root=ROOT):
         "selection_selected_region_source": "verified_index_parent",
         "display_selected_tests_source": "verified_index_parent",
         "display_parent_source": "verified_index_parent",
+        "jsonl_projection_applied": True,
+        "jsonl_parent_file_bytes": JSONL_PARENT_BYTES,
+        "jsonl_parent_file_sha256": JSONL_PARENT_SHA256,
+        "jsonl_selected_helper_bytes": JSONL_HELPER_BYTES,
+        "jsonl_selected_helper_sha256": JSONL_HELPER_SHA256,
+        "jsonl_selected_seam_bytes": JSONL_SEAM_BYTES,
+        "jsonl_selected_seam_sha256": JSONL_SEAM_SHA256,
+        "jsonl_selected_tests_bytes": JSONL_TESTS_BYTES,
+        "jsonl_selected_tests_sha256": JSONL_TESTS_SHA256,
+        "jsonl_lib_file_bytes": len(active_lib),
+        "jsonl_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "jsonl_parent_lib_bytes": JSONL_LIB_PARENT_BYTES,
+        "jsonl_parent_lib_sha256": JSONL_LIB_PARENT_SHA256,
+        "jsonl_module_declaration_bytes": len(JSONL_LIB_ADDITION),
+        "jsonl_module_declaration_sha256": sha256(JSONL_LIB_ADDITION).hexdigest(),
+        "jsonl_selected_helper_source": "active_file",
+        "jsonl_selected_seam_source": "active_file",
+        "jsonl_selected_tests_source": "active_file",
+        "index_selected_handler_source": "verified_jsonl_parent",
+        "index_selected_helper_source": "verified_jsonl_parent",
+        "index_selected_tests_source": "verified_jsonl_parent",
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

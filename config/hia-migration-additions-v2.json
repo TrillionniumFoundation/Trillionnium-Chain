@@ -5,6 +5,32 @@
     "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
   },
   "caller_extensions": {
+    "platform/worker-clock": [
+      "hia/platform/worker_clock/README.md",
+      "hia/platform/worker_clock/preflight.py",
+      "hia/platform/worker_clock/workspace-roster-v1.json",
+      "hia/tests/test_worker_clock_preflight.py",
+      "hia/platform/worker_clock/ORDINARY_CONSUMER.md",
+      "hia/platform/worker_clock/ordinary_qualify.py",
+      "hia/platform/worker_clock/qualification/ordinary_clock_fixture.c",
+      "hia/platform/worker_clock/static_build.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/tests/test_worker_clock_main_original.py",
+      "hia/tests/test_worker_clock_static.py",
+      "hia/tests/test_worker_error_truncate_main_original.py",
+      "hia/tests/test_worker_retry_main_original.py",
+      "hia/tests/worker_clock_main_original.py",
+      "hia/tests/worker_error_truncate_main_original.py",
+      "hia/tests/worker_retry_main_original.py",
+      "hia/platform/worker_decisions/CLOCK_COMPOSITION.md",
+      "hia/platform/worker_decisions/COMPOSITION.md",
+      "hia/platform/worker_decisions/composition_five_entry_roster.json",
+      "hia/platform/worker_decisions/qualify_clock_composition.py",
+      "hia/platform/worker_decisions/qualify_composition.py",
+      "hia/tests/test_worker_clock_composition.py"
+    ],
     "platform/worker-ingress-flush-update": [
       "hia/platform/worker_ingress_flush_update_static_v1/build.py",
       "hia/platform/worker_ingress_flush_update_static_v1/fixtures.py",
@@ -203,68 +229,6 @@
       "hia/platform/worker_ingress_consumer_v7/worker.py",
       "hia/tests/test_worker_ingress_consumer_v7.py"
     ],
-    "worker-agent/adapter-retry-policy": [
-      "hia/src/worker_agent/ACTIVE_RETRY.md",
-      "hia/tests/test_worker_active_retry.py",
-      "hia/tests/worker_active_retry_original.py",
-      "hia/tests/rust_worker_active_retry_observer.rs",
-      "hia/platform/worker_decisions/static_build.py",
-      "hia/platform/worker_decisions/qualify.py",
-      "hia/platform/worker_decisions/check_profiles.py",
-      "hia/platform/worker_decisions/README.md",
-      "hia/tests/worker_retry_main_original.py",
-      "hia/tests/test_worker_retry_main_original.py"
-    ],
-    "worker-agent/automatic-submission-record": [
-      "hia/tests/worker_original_lock.py",
-      "hia/tests/test_worker_original_lock.py"
-    ],
-    "worker-agent/automatic-submission-replay": [
-      "hia/tests/worker_original_lock.py",
-      "hia/tests/test_worker_original_lock.py"
-    ],
-    "worker-agent/commitment-hash": [
-      "hia/tests/worker_original_lock.py",
-      "hia/tests/test_worker_original_lock.py"
-    ],
-    "worker-agent/journal-ingress-encode": [
-      "hia/tests/worker_original_lock.py",
-      "hia/tests/test_worker_original_lock.py"
-    ],
-    "worker-agent/workflow-templates": [
-      "hia/platform/worker_decisions/WORKFLOW_TEMPLATES.md",
-      "hia/platform/worker_decisions/static_build.py",
-      "hia/platform/worker_decisions/qualify.py",
-      "hia/platform/worker_decisions/check_profiles.py",
-      "hia/tests/worker_workflow_original.py",
-      "hia/tests/test_worker_workflow_original.py"
-    ],
-    "platform/worker-clock": [
-      "hia/platform/worker_clock/README.md",
-      "hia/platform/worker_clock/preflight.py",
-      "hia/platform/worker_clock/workspace-roster-v1.json",
-      "hia/tests/test_worker_clock_preflight.py",
-      "hia/platform/worker_clock/ORDINARY_CONSUMER.md",
-      "hia/platform/worker_clock/ordinary_qualify.py",
-      "hia/platform/worker_clock/qualification/ordinary_clock_fixture.c",
-      "hia/platform/worker_clock/static_build.py",
-      "hia/platform/worker_decisions/check_profiles.py",
-      "hia/platform/worker_decisions/qualify.py",
-      "hia/platform/worker_decisions/static_build.py",
-      "hia/tests/test_worker_clock_main_original.py",
-      "hia/tests/test_worker_clock_static.py",
-      "hia/tests/test_worker_error_truncate_main_original.py",
-      "hia/tests/test_worker_retry_main_original.py",
-      "hia/tests/worker_clock_main_original.py",
-      "hia/tests/worker_error_truncate_main_original.py",
-      "hia/tests/worker_retry_main_original.py",
-      "hia/platform/worker_decisions/CLOCK_COMPOSITION.md",
-      "hia/platform/worker_decisions/COMPOSITION.md",
-      "hia/platform/worker_decisions/composition_five_entry_roster.json",
-      "hia/platform/worker_decisions/qualify_clock_composition.py",
-      "hia/platform/worker_decisions/qualify_composition.py",
-      "hia/tests/test_worker_clock_composition.py"
-    ],
     "worker-agent/ack-flush-verdict": [
       "hia/platform/worker_decisions/ACK_FLUSH_VERDICT.md",
       "hia/platform/worker_decisions/qualify.py",
@@ -281,14 +245,17 @@
       "hia/platform/worker_decisions/check_profiles.py",
       "hia/platform/worker_decisions/README.md"
     ],
-    "worker-agent/audit-reputation-projection": [
+    "worker-agent/adapter-retry-policy": [
+      "hia/src/worker_agent/ACTIVE_RETRY.md",
+      "hia/tests/test_worker_active_retry.py",
+      "hia/tests/worker_active_retry_original.py",
+      "hia/tests/rust_worker_active_retry_observer.rs",
       "hia/platform/worker_decisions/static_build.py",
       "hia/platform/worker_decisions/qualify.py",
-      "hia/platform/worker_decisions/audit_cli.py",
       "hia/platform/worker_decisions/check_profiles.py",
       "hia/platform/worker_decisions/README.md",
-      "hia/tests/worker_audit_original.py",
-      "hia/tests/test_worker_audit_original.py"
+      "hia/tests/worker_retry_main_original.py",
+      "hia/tests/test_worker_retry_main_original.py"
     ],
     "worker-agent/audit-active-table-tokens": [
       "hia/platform/worker_decisions/static_build.py",
@@ -303,21 +270,6 @@
       "hia/platform/worker_decisions/audit_cli.py",
       "hia/tests/test_worker_audit_original.py",
       "hia/tests/test_worker_audit_active_composition.py"
-    ],
-    "worker-agent/audit-reputation-fragment": [
-      "hia/platform/worker_decisions/static_build.py",
-      "hia/platform/worker_decisions/qualify.py",
-      "hia/platform/worker_decisions/audit_cli.py",
-      "hia/tests/test_worker_audit_original.py",
-      "hia/tests/test_worker_audit_active_composition.py"
-    ],
-    "worker-agent/audit-select": [
-      "hia/platform/worker_decisions/static_build.py",
-      "hia/platform/worker_decisions/qualify.py",
-      "hia/platform/worker_decisions/audit_selection_cli.py",
-      "hia/tests/worker_audit_original.py",
-      "hia/tests/test_worker_audit_original.py",
-      "hia/tests/test_worker_audit_selection_cli.py"
     ],
     "worker-agent/audit-display-labels": [
       "hia/platform/worker_decisions/static_build.py",
@@ -358,6 +310,77 @@
       "hia/tests/worker_audit_sixth_parent_original.py",
       "hia/tests/worker_audit_verified_sixth_parent.py",
       "hia/tests/test_worker_audit_index_original.py"
+    ],
+    "worker-agent/audit-jsonl-row": [
+      "hia/src/worker_agent/audit_jsonl_line.md",
+      "hia/src/worker_agent/audit_jsonl_line_measure.md",
+      "hia/tests/test_worker_audit_jsonl_line.py",
+      "hia/tests/worker_audit_jsonl_line_large.py",
+      "hia/tests/rust_worker_audit_jsonl_boundary.rs",
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/platform/worker_decisions/audit_jsonl_cli.py",
+      "hia/platform/worker_decisions/audit_index_cli.py",
+      "hia/platform/worker_decisions/audit_display_cli.py",
+      "hia/platform/worker_decisions/audit_selection_cli.py",
+      "hia/tests/test_worker_audit_jsonl_cli.py",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_index_original.py",
+      "hia/tests/worker_audit_sixth_parent_original.py",
+      "hia/tests/worker_audit_verified_sixth_parent.py",
+      "hia/tests/worker_audit_seventh_parent_original.py",
+      "hia/tests/worker_audit_verified_seventh_parent.py",
+      "hia/tests/test_worker_audit_jsonl_original.py"
+    ],
+    "worker-agent/audit-reputation-fragment": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/audit_cli.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_active_composition.py"
+    ],
+    "worker-agent/audit-reputation-projection": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/audit_cli.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/platform/worker_decisions/README.md",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/test_worker_audit_original.py"
+    ],
+    "worker-agent/audit-select": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/audit_selection_cli.py",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_selection_cli.py"
+    ],
+    "worker-agent/automatic-submission-record": [
+      "hia/tests/worker_original_lock.py",
+      "hia/tests/test_worker_original_lock.py"
+    ],
+    "worker-agent/automatic-submission-replay": [
+      "hia/tests/worker_original_lock.py",
+      "hia/tests/test_worker_original_lock.py"
+    ],
+    "worker-agent/commitment-hash": [
+      "hia/tests/worker_original_lock.py",
+      "hia/tests/test_worker_original_lock.py"
+    ],
+    "worker-agent/journal-ingress-encode": [
+      "hia/tests/worker_original_lock.py",
+      "hia/tests/test_worker_original_lock.py"
+    ],
+    "worker-agent/workflow-templates": [
+      "hia/platform/worker_decisions/WORKFLOW_TEMPLATES.md",
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/tests/worker_workflow_original.py",
+      "hia/tests/test_worker_workflow_original.py"
     ]
   },
   "native_foundations": [
@@ -1922,6 +1945,9 @@
     },
     {
       "id": "worker_agent/adapter-terminal-strip",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "The seventh explicit HIA entry owns terminal-control cleanup in the actual ordinary Worker standard-response parser and auditable-value predicate. Complete borrowed UTF-8 input preserves original scalar rules and terminal states without an application byte ceiling. Both ordinary profiles compare original cleanup and actual parser results. Complete prior proof-adapter recovery, original declarations, native text and current source are independently checked. Native failures remain explicit. Whole-node integration, default activation, cross-target behavior and original-package retirement retain their separate acceptance gates.",
       "sources": [
         "hia/src/worker_agent/adapter_terminal_strip.hepta"
       ],
@@ -1934,13 +1960,13 @@
         "hia/tests/test_worker_terminal_control_original.py",
         "hia/tests/worker_terminal_control_original.py",
         "hia/platform/worker_decisions/check_profiles.py"
-      ],
-      "node_integration_complete": false,
-      "retirement_accepted": false,
-      "scope": "The seventh explicit HIA entry owns terminal-control cleanup in the actual ordinary Worker standard-response parser and auditable-value predicate. Complete borrowed UTF-8 input preserves original scalar rules and terminal states without an application byte ceiling. Both ordinary profiles compare original cleanup and actual parser results. Complete prior proof-adapter recovery, original declarations, native text and current source are independently checked. Native failures remain explicit. Whole-node integration, default activation, cross-target behavior and original-package retirement retain their separate acceptance gates."
+      ]
     },
     {
       "id": "worker_agent/adapter-retry-config-v2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "The ninth explicit HIA ordinary Worker consumer owns actual resolve_u32 and resolve_u64 configuration resolution. Borrowed UTF-8 and stack metadata preserve CLI short-circuit, exact original Unicode normalization, full-width integer bounds, minimum and default precedence without a byte policy cap. Eight genuine original declarations and the actual transaction policy caller remain independently bound. Exact whole-main recovery composes with clock, diagnostic and retry recovery. Versioned composition validation preserves the published eighth assertions and source context. Native failure remains explicit. Whole-node integration, default activation, cross-target behavior and old-package retirement retain separate gates. The ninth integration retains the task-identity durability prerequisite: the snapshot is written, file-synced and renamed while locked; the parent directory is opened under that lock, synced after release, and the ID is returned only after that sync succeeds. The original 500 ms lock deadline and eight-thread regression remain unchanged. Three shared regressions and exact original journal projection are required in both ordinary configurations. The service-budget gate remains OPEN.",
       "sources": [
         "hia/src/worker_agent/adapter_retry_config_v2.hepta"
       ],
@@ -1967,13 +1993,13 @@
         "hia/platform/worker_clock/static_build.py",
         "hia/tests/test_worker_journal_original_v2.py",
         "hia/tests/worker_journal_original_v2.py"
-      ],
-      "node_integration_complete": false,
-      "retirement_accepted": false,
-      "scope": "The ninth explicit HIA ordinary Worker consumer owns actual resolve_u32 and resolve_u64 configuration resolution. Borrowed UTF-8 and stack metadata preserve CLI short-circuit, exact original Unicode normalization, full-width integer bounds, minimum and default precedence without a byte policy cap. Eight genuine original declarations and the actual transaction policy caller remain independently bound. Exact whole-main recovery composes with clock, diagnostic and retry recovery. Versioned composition validation preserves the published eighth assertions and source context. Native failure remains explicit. Whole-node integration, default activation, cross-target behavior and old-package retirement retain separate gates. The ninth integration retains the task-identity durability prerequisite: the snapshot is written, file-synced and renamed while locked; the parent directory is opened under that lock, synced after release, and the ID is returned only after that sync succeeds. The original 500 ms lock deadline and eight-thread regression remain unchanged. Three shared regressions and exact original journal projection are required in both ordinary configurations. The service-budget gate remains OPEN."
+      ]
     },
     {
       "id": "worker_agent/llm-attempt-transition-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Additive full-width LLM attempt decision with exact 17-byte input and 9-byte output: success, non-retriable failure, exhaustion, or continuation with original saturating u64 backoff. Input shape, outcome and attempt bounds precede output capacity; all refusals preserve output and scratch. The sole imported reader retains its frozen adapter-retry-policy source identity. Direct and explicitly pinned Selfhost machine executions cover decisions, precedence, u32 attempt and u64 delay boundaries, malformed frames and exact output extents. Adapter execution, original error text, loop state and sleep remain with the ordinary Rust consumer; whole-loop differential integration and native image inspection have separate gates. Whole-node integration, package retirement and production activation remain unaccepted.",
       "sources": [
         "hia/src/worker_agent/llm_attempt_transition.hepta"
       ],
@@ -1984,10 +2010,7 @@
         "hia/platform/worker_decisions/qualify.py",
         "hia/platform/worker_decisions/check_profiles.py",
         "hia/platform/worker_decisions/README.md"
-      ],
-      "node_integration_complete": false,
-      "retirement_accepted": false,
-      "scope": "Additive full-width LLM attempt decision with exact 17-byte input and 9-byte output: success, non-retriable failure, exhaustion, or continuation with original saturating u64 backoff. Input shape, outcome and attempt bounds precede output capacity; all refusals preserve output and scratch. The sole imported reader retains its frozen adapter-retry-policy source identity. Direct and explicitly pinned Selfhost machine executions cover decisions, precedence, u32 attempt and u64 delay boundaries, malformed frames and exact output extents. Adapter execution, original error text, loop state and sleep remain with the ordinary Rust consumer; whole-loop differential integration and native image inspection have separate gates. Whole-node integration, package retirement and production activation remain unaccepted."
+      ]
     },
     {
       "id": "worker-agent/audit-index-group-wig2",
@@ -2041,6 +2064,72 @@
         "hia/tests/worker_audit_sixth_parent_original.py",
         "hia/tests/worker_audit_verified_sixth_parent.py",
         "hia/tests/test_worker_audit_index_original.py"
+      ]
+    },
+    {
+      "id": "worker-agent/audit-jsonl-line",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original eighteen-field JSON record emission from one WJL1 typed row. HIA owns field order, null versus present-empty options, full-width integers, UTF-8 and escaping, and validates the complete input before any output write. This version returns JSON without a final LF so the selected actual Worker retains its original separate JSON and LF writes, per-row ordering, partial-write behavior and later index phase. Original row and batch kernels remain byte-identical. Independent original Rust/Serde comparisons and large typed ABI executions have separate evidence; full current Worker and CLI qualification is separately required. No new 1 MiB or 64 MiB typed output limit is introduced. Whole-node integration, cross-target activation, service budgets and package retirement remain open.",
+      "sources": [
+        "hia/src/worker_agent/audit_jsonl_line.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/audit_jsonl_line.md",
+        "hia/src/worker_agent/audit_jsonl_line_measure.md",
+        "hia/tests/test_worker_audit_jsonl_line.py",
+        "hia/tests/test_worker_audit_jsonl_row.py",
+        "hia/tests/worker_audit_jsonl_line_large.py",
+        "hia/tests/rust_worker_audit_jsonl_boundary.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/audit_jsonl_cli.py",
+        "hia/platform/worker_decisions/audit_index_cli.py",
+        "hia/platform/worker_decisions/audit_display_cli.py",
+        "hia/platform/worker_decisions/audit_selection_cli.py",
+        "hia/tests/test_worker_audit_jsonl_cli.py",
+        "hia/tests/worker_audit_original.py",
+        "hia/tests/test_worker_audit_original.py",
+        "hia/tests/test_worker_audit_index_original.py",
+        "hia/tests/worker_audit_sixth_parent_original.py",
+        "hia/tests/worker_audit_verified_sixth_parent.py",
+        "hia/tests/worker_audit_seventh_parent_original.py",
+        "hia/tests/worker_audit_verified_seventh_parent.py",
+        "hia/tests/test_worker_audit_jsonl_original.py"
+      ]
+    },
+    {
+      "id": "worker-agent/audit-jsonl-line-measure",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Exact JSON-only byte length for all original eighteen fields through the same full WJL1 validator and row formatter with emission disabled. Measure preserves complete input, output and scratch and does not require output capacity. The selected borrowed Rust transport allocates the returned extent and invokes the native emitter before the original separate line-feed write. Optional absence/presence, all scalar domains and arbitrary valid UTF-8 remain represented; the reserved-u32 wire extent is not replaced by fixture or journal limits. Derived original journal-domain representability does not claim a process memory budget. Original serialization bodies/tests remain retained for default execution and differential qualification. Production activation, original package retirement and the complete node remain unaccepted.",
+      "sources": [
+        "hia/src/worker_agent/audit_jsonl_line_measure.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/audit_jsonl_line.md",
+        "hia/src/worker_agent/audit_jsonl_line_measure.md",
+        "hia/tests/test_worker_audit_jsonl_line.py",
+        "hia/tests/test_worker_audit_jsonl_row.py",
+        "hia/tests/worker_audit_jsonl_line_large.py",
+        "hia/tests/rust_worker_audit_jsonl_boundary.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/audit_jsonl_cli.py",
+        "hia/platform/worker_decisions/audit_index_cli.py",
+        "hia/platform/worker_decisions/audit_display_cli.py",
+        "hia/platform/worker_decisions/audit_selection_cli.py",
+        "hia/tests/test_worker_audit_jsonl_cli.py",
+        "hia/tests/worker_audit_original.py",
+        "hia/tests/test_worker_audit_original.py",
+        "hia/tests/test_worker_audit_index_original.py",
+        "hia/tests/worker_audit_sixth_parent_original.py",
+        "hia/tests/worker_audit_verified_sixth_parent.py",
+        "hia/tests/worker_audit_seventh_parent_original.py",
+        "hia/tests/worker_audit_verified_seventh_parent.py",
+        "hia/tests/test_worker_audit_jsonl_original.py"
       ]
     }
   ],

@@ -438,3 +438,38 @@ The full-domain native grouping scratch bound is 93,027,440 bytes; that is
 scratch alone, not a process-memory or service-budget qualification. Whole
 Worker/chain completion, production activation and package retirement remain
 false. See [the complete audit index qualification](../../qualification/worker-audit-index-consumer-20261222/README.md).
+
+
+## Complete eighteen-field audit JSONL consumer — 2026-12-22
+
+The selected ordinary Worker now serializes each complete audit export row
+through the HIA JSON-only measure and emit entries. The borrowed Rust boundary
+frames all eighteen original fields, including all optional-presence bits and
+full integer widths. HIA owns field order, JSON escaping, decimal formatting
+and explicit nulls. Its result contains no newline: the existing JSON write
+and separate newline write remain in their original order for every row.
+
+The actual handler still finishes journal loading and row selection before
+creating the output file, then serializes one row at a time. It retains the
+previous native eight-map index phase after primary output completes. The
+default serde expression, original tests, Markdown path, query behavior and
+prior selected consumers remain preserved by the strict source inverse.
+The selected JSONL path has no serde fallback or fixture-size cap.
+
+The final v9 qualification executed 407 default and 436 selected unit tests,
+plus ten integration tests in each profile: 863 actual Rust executions.
+Both strict Clippy passes, formatting, 44 exact ELF refusals, the original
+16 audit CLI processes and 104 clock observations passed. Additional evidence
+contains 40 actual exports and 30 queries, ten build profiles, 90 source
+guards, 16 native/CLI oracle tests, eleven standalone Rust ABI tests and
+eighteen large-input native calls. All 634 union sources match the captured
+snapshot and integrated Git blobs. The previous nineteen decision objects
+and both clock objects remain unchanged.
+
+Original journal limits remain 64 MiB and 100,000 rows. JSON expansion can
+exceed the input size; the typed ABI evidence explicitly exercises output and
+framed input above 64 MiB without claiming those oversized frames are accepted
+journal files. Eight internal workers and the 500 ms journal-lock deadline
+remain unchanged. Whole Worker/chain completion, production activation and
+package retirement remain false. See [the complete audit JSONL qualification](../../qualification/worker-audit-jsonl-consumer-20261222/README.md).
+
