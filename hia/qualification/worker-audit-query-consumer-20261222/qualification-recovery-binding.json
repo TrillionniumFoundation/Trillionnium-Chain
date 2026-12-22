@@ -1,0 +1,80 @@
+{
+  "all_source_native_clock_inputs_identical": {
+    "clock": {
+      "all_four_snapshots_equal": true,
+      "input_count": 7
+    },
+    "native": {
+      "all_four_snapshots_equal": true,
+      "input_count": 30
+    },
+    "source": {
+      "all_four_snapshots_equal": true,
+      "input_count": 660
+    }
+  },
+  "all_ten_actual_worker_and_test_images_byte_identical": {
+    "default/artifacts/flush_bounded_runtime": {
+      "bytes": 1315752,
+      "sha256": "1544056e59672055c9a0bcc45ab101d634c3f597512e7bb37d0a0188165a629b"
+    },
+    "default/artifacts/private_submit_stdio": {
+      "bytes": 1632728,
+      "sha256": "a906f838786127072bf24f3270a9f5146b67783721b766c6db82ada239cac561"
+    },
+    "default/artifacts/trnm-worker-agent": {
+      "bytes": 6244608,
+      "sha256": "e3347280fe9d9952606d8fe3cff5224d25ed58d67814e67b2a9fe5a2bfb39b62"
+    },
+    "default/artifacts/worker-dev": {
+      "bytes": 5321496,
+      "sha256": "e67ef7ea74a649713122f67dfc9918b91ae56f244dddaebb0bb7e713e36eb13b"
+    },
+    "default/artifacts/worker-test-profile": {
+      "bytes": 5275688,
+      "sha256": "a232b1c5196c5dbfa6661839f9e68cb5f9b8fce7ec3a9f2ba075b90543a604b6"
+    },
+    "selfhost/artifacts/flush_bounded_runtime": {
+      "bytes": 1315752,
+      "sha256": "04f3bcead065c284d2c7dcd63d9279da16a38bffd3b44bdaea23cef253f2ca64"
+    },
+    "selfhost/artifacts/private_submit_stdio": {
+      "bytes": 1632616,
+      "sha256": "3a08b64938bfcbe02422114de3f48cc3c314ae1a652e3ce1a1c8e21e7c5ca9eb"
+    },
+    "selfhost/artifacts/trnm-worker-agent": {
+      "bytes": 8506240,
+      "sha256": "a9d3ead7bdcb28bff4a998853e472dc5c61ce33df676e92b3936b939b5c9c856"
+    },
+    "selfhost/artifacts/worker-dev": {
+      "bytes": 6576984,
+      "sha256": "d81ce36a3e965b73ea194cad1ed868fc775d79d46d3cf42223b2cfa38ad3c243"
+    },
+    "selfhost/artifacts/worker-test-profile": {
+      "bytes": 6530808,
+      "sha256": "6426695dab32731d10640d2daef036c084e74c2d5a87e85ebc7db4af99eaabfc"
+    }
+  },
+  "corrected_recovery_units_receipt": {
+    "bytes": 986,
+    "sha256": "79a343cd0e3fc0c504ac0a5345dd6888ec49ab7f47576fe90db3b27814cc3c28"
+  },
+  "final_qualification": {
+    "bytes": 534105,
+    "sha256": "9b8ef743d895f551cd0392391a0ae3be72035983992417884f0e3f9d809813ea"
+  },
+  "first_qualification": {
+    "bytes": 528887,
+    "sha256": "d4a8c67eabaafcac3f8d352711abbf5fa70b35d4ecacc50366eeeb74c413e696"
+  },
+  "first_qualification_status": "FAIL",
+  "original_failure_preserved": true,
+  "original_recovery_receipt": {
+    "bytes": 2281,
+    "sha256": "b9d79ec703650682a57781a1f18ebad63e569bd47dcb8b5945e230666864d46c"
+  },
+  "quota_limits_changed": false,
+  "status": "PASS",
+  "tests_or_input_source_modified_for_rerun": false,
+  "unrelated_temporary_files_modified": false
+}

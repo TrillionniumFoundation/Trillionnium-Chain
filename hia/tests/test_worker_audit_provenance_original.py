@@ -426,5 +426,12 @@ class AuditProvenanceRecovery(unittest.TestCase):
         self.assertIs(reference.original_audit_binding()["provenance_projection_applied"], True)
 
 
+
+
+def load_tests(loader, standard_tests, pattern):
+    """Run the exact 9 provenance guards through the verified ninth parent."""
+    from hia.tests.worker_audit_verified_ninth_parent import verified_ninth_suite
+    return verified_ninth_suite(loader, Path(__file__), kind="provenance")
+
 if __name__ == "__main__":
     unittest.main()

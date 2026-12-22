@@ -411,10 +411,9 @@ class AuditJsonlRecovery(unittest.TestCase):
 
 
 def load_tests(loader, standard_tests, pattern):
-    """Run the exact 8 jsonl guards through the verified eighth parent."""
-    from hia.tests.worker_audit_verified_eighth_parent import verified_eighth_suite
-    return verified_eighth_suite(loader, Path(__file__), kind="jsonl")
-
+    """Run the exact 8 jsonl guards through the verified ninth parent."""
+    from hia.tests.worker_audit_verified_ninth_parent import verified_ninth_suite
+    return verified_ninth_suite(loader, Path(__file__), kind="jsonl")
 
 if __name__ == "__main__":
     unittest.main()

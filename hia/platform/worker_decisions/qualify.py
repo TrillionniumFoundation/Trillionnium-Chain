@@ -37,7 +37,7 @@ from hia.platform.worker_clock import ordinary_qualify as clock_observer
 ROOT = native.ROOT
 WORKSPACE = ROOT / "trillionnium"
 AGENT = WORKSPACE / "crates/trnm-worker-agent"
-SCHEMA = "trnm.worker-decisions-complete-retry-markdown-selection-display-index-jsonl-provenance-audit-consumer-qualification.v10"
+SCHEMA = "trnm.worker-decisions-complete-retry-markdown-selection-display-index-jsonl-provenance-query-audit-consumer-qualification.v11"
 PROFILE = "TRNM_WORKER_DECISIONS_PROFILE"
 FEATURE = "worker-decisions-candidate"
 MODES = ("default", "selfhost")
@@ -77,6 +77,10 @@ ADDED_TESTS = frozenset({
     "audit::native_audit_provenance_tests::selected_audit_provenance_unicode_controls_and_fillers_match_original",
     "audit::native_audit_provenance_tests::selected_audit_provenance_complete_raw_fields_over_seventeen_mib_match_original",
     "audit::native_audit_provenance_tests::selected_audit_provenance_real_export_preserves_full_rows_index_and_fingerprint_inputs",
+    "audit::native_audit_query_output_tests::selected_query_output_preserves_generic_fields_options_and_fixed_decorators",
+    "audit::native_audit_query_output_tests::selected_query_output_keeps_duplicate_unsorted_hits_and_noncovering_generic_maps",
+    "audit::native_audit_query_output_tests::selected_query_output_duplicate_rows_expand_beyond_artifact_and_old_native_caps",
+    "audit::native_audit_query_output_tests::selected_query_output_actual_handler_preserves_read_validation_lookup_and_print_order",
 })
 RETRY_TESTS = frozenset({
     "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",
@@ -408,6 +412,14 @@ def entry_role_controls(output, native_directory, clock_directory):
     changed, change = corrupt_complete_text(images["ordinary"], provenance_symbol, baselines["ordinary"])
     refuse("ordinary-complete-provenance-text-drift", "ordinary", changed, change, True,
            "ordinary", "Worker consumer changed the complete native decision text")
+    query_symbols = ("trnm_worker_audit_query_row_measure_hia_v1",
+                     "trnm_worker_audit_query_row_hia_v1",
+                     "trnm_worker_audit_query_layout_measure_hia_v1",
+                     "trnm_worker_audit_query_layout_hia_v1")
+    for symbol in query_symbols:
+        changed, change = corrupt_complete_text(images["ordinary"], symbol, baselines["ordinary"])
+        refuse("ordinary-complete-query-text-drift-" + symbol, "ordinary", changed, change, True,
+               "ordinary", "Worker consumer changed the complete native decision text")
     changed, change = corrupt_complete_text(images["unit-test"], native.TEST_ONLY_POLICY, retained)
     refuse("optional-retained-policy-text-drift", "unit-test", changed, change, True, "ordinary",
            "Worker consumer changed the complete native decision text")
@@ -434,17 +446,17 @@ def entry_role_controls(output, native_directory, clock_directory):
     refuse("ordinary-executable-mapping-drift", "ordinary", changed, change, True, "ordinary",
            "Native decision text differs from the actual executable segment mapping")
     for symbol in (native.TEST_ONLY_POLICY, llm_symbol, selection_symbol, display_symbol,
-                   *index_symbols, *jsonl_symbols, provenance_symbol):
+                   *index_symbols, *jsonl_symbols, provenance_symbol, *query_symbols):
         changed, change = inject_default_name(images["default"], symbol)
         refuse("default-forbids-" + symbol, "default", changed, change, False, "ordinary",
                "Default Worker contains a selected decision or clock owner")
     refuse("unknown-artifact-role", "ordinary", images["ordinary"], None, True, "unknown",
            "Unknown Worker artifact role")
-    require(len(observations) == len(native.required_symbols("ordinary")) + 26,
+    require(len(observations) == len(native.required_symbols("ordinary")) + 34,
             "Entry-role refusal roster differs")
     after = {name: file_identity(path) for name, path in paths.items()}
     require(before == after, "Actual Worker artifacts changed during entry-role controls")
-    result = {"schema": "trnm.worker-decisions-entry-roles.v7", "status": "PASS",
+    result = {"schema": "trnm.worker-decisions-entry-roles.v8", "status": "PASS",
               "baselines": baselines, "refusals": observations, "inputs_unchanged": True,
               "mutated_images_executed": False}
     save(output / "entry-role-controls.json", result)

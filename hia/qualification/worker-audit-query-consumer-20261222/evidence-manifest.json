@@ -1,0 +1,66 @@
+{
+  "archive_committed": false,
+  "files": {
+    "README.md": {
+      "bytes": 4763,
+      "sha256": "6f1f1a2a4db9ab3387f94af9b3e3528baf17206ac0cfefa3daecd2c05156427b"
+    },
+    "cli-formal-binding.json": {
+      "bytes": 12341,
+      "sha256": "d5a1205ba6d10c31dbd2d434aaf6d9eef17156f2c6d504c72d3517335f7f272c"
+    },
+    "cli.json": {
+      "bytes": 673640,
+      "sha256": "d332ff7c29039283c6c83ffee0c131c9fa8735e372ffb2b8d7deda753872b5f7"
+    },
+    "integrity-controls.json": {
+      "bytes": 98397,
+      "sha256": "8cc5a595bee34ce0abdc7478bd2695517a17d18a5a34bbf838ee6034ae2f5565"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "1e5e41a1dd3f7fd5610e849e4880b6940b2c8a26757c747a625e22cc4b862fc6"
+    },
+    "prevalidation.json": {
+      "bytes": 277609,
+      "sha256": "3bfcb54cd8e016be7af219ad3a204888f71d624f4012ae082f36899f2974ca1f"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 579,
+      "sha256": "a6d5823ecbe91abd33f12c4fc3d7c2fb194f9a0a61314236d4b07bdd763995e2"
+    },
+    "profiles.json": {
+      "bytes": 437094,
+      "sha256": "2f726dfcbb6eebbf3f6ac45def67c8f2955b21b3b1d75892821270e42d748fbc"
+    },
+    "qualification-recovery-binding.json": {
+      "bytes": 2759,
+      "sha256": "3a93ffdeb6ef0e3c0e1efacec7fb59ffd26f320d85564613312d56bac643afa0"
+    },
+    "qualification.json": {
+      "bytes": 534105,
+      "sha256": "9b8ef743d895f551cd0392391a0ae3be72035983992417884f0e3f9d809813ea"
+    },
+    "recovery-unit-correction.json": {
+      "bytes": 986,
+      "sha256": "79a343cd0e3fc0c504ac0a5345dd6888ec49ab7f47576fe90db3b27814cc3c28"
+    },
+    "report.json": {
+      "bytes": 6753,
+      "sha256": "89b968eb1b57292a9e1b3bc36d297e40b672b6fe30007b47e2e55cf0f74f8749"
+    },
+    "runtime-publication.json": {
+      "bytes": 10644,
+      "sha256": "4f0b8e63c4f0e816886c88de5cf723464e1f12cfdabf86b88b697b1f2f93ff18"
+    },
+    "source-index-binding.json": {
+      "bytes": 131997,
+      "sha256": "22520815c6920b37a644aaf6daf8ee13891209114b968e256cddce1e26a3b6d2"
+    }
+  },
+  "manifest_covers_itself": false,
+  "raw_streams_committed": false,
+  "schema": "trnm.worker-audit-query-fixed-report-manifest.v1",
+  "scope": "Only these fixed reports and documentation are included in this commit; full raw archive deferred",
+  "status": "PASS"
+}

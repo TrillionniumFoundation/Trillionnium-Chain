@@ -1,0 +1,7 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_audit_query_layout_measure_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  write:bool = const() {"value":false}
+  result:u32 = call(input,output,write) {"function":"wqf_layout"}
+  ret(result)
+end

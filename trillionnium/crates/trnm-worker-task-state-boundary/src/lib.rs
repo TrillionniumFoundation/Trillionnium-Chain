@@ -24,6 +24,9 @@ pub mod audit_markdown;
 pub mod audit_provenance;
 
 #[cfg(worker_decisions_hia)]
+pub mod audit_query;
+
+#[cfg(worker_decisions_hia)]
 pub mod audit_reputation;
 
 #[cfg(worker_decisions_hia)]

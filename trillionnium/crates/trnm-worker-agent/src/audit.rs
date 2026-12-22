@@ -1347,6 +1347,62 @@ mod native_audit_selection_tests {
     }
 }
 
+// This helper belongs only to the handler's immediately preceding original
+// QueryAuditRecord::from construction. Its three decorators have fixed values;
+// the generic Rust structs and their Serialize behavior remain available.
+fn serialize_constructed_query_audit_output(out: &QueryAuditOutput) -> Result<String> {
+    #[cfg(not(worker_decisions_hia))]
+    {
+        Ok(serde_json::to_string_pretty(out)?)
+    }
+    #[cfg(worker_decisions_hia)]
+    {
+        use trnm_worker_task_state_boundary::audit_query::{encode_output, AuditQueryRow};
+
+        let hits = out
+            .hit_indexes
+            .iter()
+            .map(|&ordinal| u64::try_from(ordinal))
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        let records: Vec<_> = out
+            .records
+            .iter()
+            .map(|decorated| {
+                let record = &decorated.record;
+                AuditQueryRow {
+                    request_id: record.request_id.as_str(),
+                    task_id: record.task_id,
+                    status: record.status.as_str(),
+                    provider_request_id: record.provider_request_id.as_deref(),
+                    provenance_schema_version: record.provenance_schema_version.as_deref(),
+                    provenance_fingerprint: record.provenance_fingerprint.as_deref(),
+                    provider: record.provider.as_deref(),
+                    model: record.model.as_deref(),
+                    adapter: record.adapter.as_deref(),
+                    agent_protocol: record.agent_protocol.as_deref(),
+                    compliance_profile: record.compliance_profile.as_deref(),
+                    reputation_label: record.reputation_label.as_deref(),
+                    reputation_delta: record.reputation_delta,
+                    reputation_tier: record.reputation_tier,
+                    reputation_weight_bps: record.reputation_weight_bps,
+                    reputation_score_bps: record.reputation_score_bps,
+                    reputation_rank_ordinal: record.reputation_rank_ordinal,
+                    reputation_gap_bps_from_best: record.reputation_gap_bps_from_best,
+                }
+            })
+            .collect();
+        #[cfg(test)]
+        AUDIT_QUERY_NATIVE_CALLS.with(|calls| calls.set(calls.get() + 1));
+        encode_output(&hits, &records, out.provenance_fingerprint.as_deref())
+            .map_err(|error| anyhow!("native audit query serialization failed: {error}"))
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+std::thread_local! {
+    static AUDIT_QUERY_NATIVE_CALLS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
 pub(crate) fn handle_query_audit(
     output_file: PathBuf,
     task_id: Option<u64>,
@@ -1414,7 +1470,7 @@ pub(crate) fn handle_query_audit(
         records: records.into_iter().map(QueryAuditRecord::from).collect(),
         provenance_fingerprint: normalized_fp,
     };
-    println!("{}", serde_json::to_string_pretty(&out)?);
+    println!("{}", serialize_constructed_query_audit_output(&out)?);
     Ok(())
 }
 
@@ -2716,5 +2772,284 @@ mod native_audit_provenance_tests {
             );
             assert_eq!(fs::read(&ingress).unwrap(), journal);
         }
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_query_output_tests {
+    use super::*;
+
+    fn record(task_id: u64) -> EnterpriseAuditExportRecord {
+        EnterpriseAuditExportRecord {
+            request_id: "request|鏈\r\n\0😀".into(),
+            task_id,
+            status: "arbitrary|status\r\n\0".into(),
+            provider_request_id: Some(String::new()),
+            provenance_schema_version: Some("opaque.schema".into()),
+            provenance_fingerprint: Some("opaque fingerprint|鏈".into()),
+            provider: Some("not normalized\nprovider".into()),
+            model: Some("\0model".into()),
+            adapter: Some("🧾".into()),
+            agent_protocol: Some("opaque protocol".into()),
+            compliance_profile: Some("UPPER / PROFILE".into()),
+            reputation_label: Some("custom label".into()),
+            reputation_delta: Some(i32::MIN),
+            reputation_tier: Some(u8::MAX),
+            reputation_weight_bps: Some(u16::MAX),
+            reputation_score_bps: Some(i32::MAX),
+            reputation_rank_ordinal: Some(u8::MAX),
+            reputation_gap_bps_from_best: Some(i32::MIN),
+        }
+    }
+
+    fn output(
+        hits: Vec<usize>,
+        rows: Vec<EnterpriseAuditExportRecord>,
+        fingerprint: Option<String>,
+    ) -> QueryAuditOutput {
+        QueryAuditOutput {
+            hit_indexes: hits,
+            records: rows.into_iter().map(QueryAuditRecord::from).collect(),
+            provenance_fingerprint: fingerprint,
+        }
+    }
+
+    fn compare(out: &QueryAuditOutput) -> String {
+        let original = serde_json::to_string_pretty(out).unwrap();
+        let calls = AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get());
+        let selected = serialize_constructed_query_audit_output(out).unwrap();
+        assert_eq!(
+            AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get()),
+            calls + 1
+        );
+        assert_eq!(selected, original);
+        assert!(!selected.ends_with('\n'));
+        selected
+    }
+
+    fn generic_index() -> AuditExportIndex {
+        AuditExportIndex {
+            version: 1,
+            total_records: 2,
+            by_task_id: BTreeMap::from([
+                ("7".into(), vec![1, 0, 1]),
+                ("unused".into(), Vec::new()),
+            ]),
+            by_status: BTreeMap::from([("does-not-match-status".into(), vec![1, 0, 1])]),
+            by_status_phase: BTreeMap::new(),
+            by_provider: BTreeMap::from([("not-the-provider".into(), vec![1])]),
+            by_model: BTreeMap::new(),
+            by_agent_protocol: BTreeMap::new(),
+            by_compliance_profile: BTreeMap::new(),
+            by_provenance_fingerprint: BTreeMap::from([("a".repeat(64), vec![0, 1, 0])]),
+        }
+    }
+
+    #[test]
+    fn selected_query_output_preserves_generic_fields_options_and_fixed_decorators() {
+        for mask in 0u32..512 {
+            let mut row = record(u64::MAX);
+            let fields = [
+                &mut row.provider_request_id,
+                &mut row.provenance_schema_version,
+                &mut row.provenance_fingerprint,
+                &mut row.provider,
+                &mut row.model,
+                &mut row.adapter,
+                &mut row.agent_protocol,
+                &mut row.compliance_profile,
+                &mut row.reputation_label,
+            ];
+            for (position, field) in fields.into_iter().enumerate() {
+                if mask & (1 << position) == 0 {
+                    *field = None;
+                }
+            }
+            let top = if mask.is_multiple_of(3) {
+                None
+            } else {
+                Some("opaque|\"\\\0鏈".into())
+            };
+            let out = output(vec![usize::MAX], vec![row], top);
+            let selected = compare(&out);
+            let parsed: serde_json::Value = serde_json::from_str(&selected).unwrap();
+            let projected = &parsed["records"][0];
+            assert_eq!(projected.as_object().unwrap().len(), 21);
+            assert_eq!(projected["proof_type"], serde_json::Value::Null);
+            assert_eq!(projected["timestamp_unix_ms"], serde_json::Value::Null);
+            assert_eq!(projected["settlement_status"], projected["status"]);
+        }
+        for mask in 0u8..64 {
+            let mut row = record(0);
+            if mask & 1 == 0 {
+                row.reputation_delta = None;
+            }
+            if mask & 2 == 0 {
+                row.reputation_tier = None;
+            }
+            if mask & 4 == 0 {
+                row.reputation_weight_bps = None;
+            }
+            if mask & 8 == 0 {
+                row.reputation_score_bps = None;
+            }
+            if mask & 16 == 0 {
+                row.reputation_rank_ordinal = None;
+            }
+            if mask & 32 == 0 {
+                row.reputation_gap_bps_from_best = None;
+            }
+            compare(&output(vec![0], vec![row], Some(String::new())));
+        }
+        for fingerprint in [None, Some(String::new()), Some("opaque\n\"🧾\0".into())] {
+            compare(&output(Vec::new(), Vec::new(), fingerprint));
+        }
+    }
+
+    #[test]
+    fn selected_query_output_keeps_duplicate_unsorted_hits_and_noncovering_generic_maps() {
+        let rows = vec![record(42), record(99)];
+        let index = generic_index();
+        validate_audit_export_index(&index, rows.len()).unwrap();
+        let found: Vec<_> = query_audit_export_by_task_id(&rows, &index, 7)
+            .into_iter()
+            .cloned()
+            .collect();
+        assert_eq!(
+            found,
+            vec![rows[1].clone(), rows[0].clone(), rows[1].clone()]
+        );
+        compare(&output(index.by_task_id["7"].clone(), found, None));
+        let found: Vec<_> =
+            query_audit_export_by_provenance_fingerprint(&rows, &index, &"A".repeat(64))
+                .into_iter()
+                .cloned()
+                .collect();
+        assert_eq!(
+            found,
+            vec![rows[0].clone(), rows[1].clone(), rows[0].clone()]
+        );
+        compare(&output(
+            index.by_provenance_fingerprint[&"a".repeat(64)].clone(),
+            found,
+            Some("a".repeat(64)),
+        ));
+        compare(&output(Vec::new(), rows.clone(), None));
+        compare(&output(
+            vec![usize::MAX, 0, usize::MAX],
+            Vec::new(),
+            Some("opaque".into()),
+        ));
+    }
+
+    #[test]
+    fn selected_query_output_duplicate_rows_expand_beyond_artifact_and_old_native_caps() {
+        let mut row = record(u64::MAX);
+        row.request_id = "x".repeat((1 << 20) - 4096);
+        assert!(serde_json::to_string(&row).unwrap().len() <= 1 << 20);
+        let rows = (0..65).map(|_| row.clone()).collect();
+        let out = output(vec![0; 65], rows, None);
+        let text = compare(&out);
+        assert!(text.len() > 64 << 20);
+        assert_eq!(out.hit_indexes.len(), 65);
+    }
+
+    #[test]
+    fn selected_query_output_actual_handler_preserves_read_validation_lookup_and_print_order() {
+        let directory = tempfile::tempdir().unwrap();
+        let artifact = directory.path().join("generic.jsonl");
+        let index_path = audit_export_index_path(&artifact);
+        let calls = AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get());
+        let exclusive =
+            "query-audit requires exactly one filter: --task-id or --provenance-fingerprint";
+        for (task, fingerprint) in [(None, None), (Some(7), Some("非ASCII".into()))] {
+            let error = handle_query_audit(artifact.clone(), task, fingerprint).unwrap_err();
+            assert_eq!(error.to_string(), exclusive);
+        }
+        assert_eq!(
+            handle_query_audit(artifact.clone(), Some(7), None)
+                .unwrap_err()
+                .to_string(),
+            format!("query-audit missing index file: {}", index_path.display())
+        );
+        assert_eq!(
+            AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get()),
+            calls
+        );
+
+        let markdown = directory.path().join("generic.md");
+        std::fs::write(audit_export_index_path(&markdown), b"malformed-index").unwrap();
+        assert_eq!(
+            handle_query_audit(markdown.clone(), Some(7), None)
+                .unwrap_err()
+                .to_string(),
+            format!(
+                "query-audit only supports JSONL audit exports: {}",
+                markdown.display()
+            )
+        );
+        std::fs::write(&index_path, b"malformed-index").unwrap();
+        std::fs::write(&artifact, b"malformed-export\n").unwrap();
+        let expected =
+            serde_json::from_str::<EnterpriseAuditExportRecord>("malformed-export").unwrap_err();
+        assert_eq!(
+            handle_query_audit(artifact.clone(), None, Some("非ASCII".into()))
+                .unwrap_err()
+                .to_string(),
+            expected.to_string()
+        );
+        let rows = [record(42), record(99)];
+        let mut original_artifact = b"\n \t\n".to_vec();
+        for row in &rows {
+            original_artifact.extend_from_slice(serde_json::to_string(row).unwrap().as_bytes());
+            original_artifact.push(b'\n');
+        }
+        std::fs::write(&artifact, &original_artifact).unwrap();
+        let expected = serde_json::from_str::<AuditExportIndex>("malformed-index").unwrap_err();
+        assert_eq!(
+            handle_query_audit(artifact.clone(), None, Some("非ASCII".into()))
+                .unwrap_err()
+                .to_string(),
+            expected.to_string()
+        );
+        let mut bad_index = generic_index();
+        bad_index
+            .by_provider
+            .insert("invalid-late-map".into(), vec![2]);
+        std::fs::write(
+            &index_path,
+            serde_json::to_string_pretty(&bad_index).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            handle_query_audit(artifact.clone(), None, Some("非ASCII".into()))
+                .unwrap_err()
+                .to_string(),
+            validate_audit_export_index(&bad_index, rows.len())
+                .unwrap_err()
+                .to_string()
+        );
+        let original_index = serde_json::to_string_pretty(&generic_index())
+            .unwrap()
+            .into_bytes();
+        std::fs::write(&index_path, &original_index).unwrap();
+        assert_eq!(
+            handle_query_audit(artifact.clone(), None, Some("非ASCII".into()))
+                .unwrap_err()
+                .to_string(),
+            "invalid provenance fingerprint filter"
+        );
+        assert_eq!(
+            AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get()),
+            calls
+        );
+        handle_query_audit(artifact.clone(), Some(7), None).unwrap();
+        handle_query_audit(artifact.clone(), None, Some("A".repeat(64))).unwrap();
+        assert_eq!(
+            AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get()),
+            calls + 2
+        );
+        assert_eq!(std::fs::read(&artifact).unwrap(), original_artifact);
+        assert_eq!(std::fs::read(&index_path).unwrap(), original_index);
     }
 }

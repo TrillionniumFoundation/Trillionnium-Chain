@@ -1,6 +1,7 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The provenance inverse first recovers the exact final eighth parent.
+The query inverse first recovers the exact final ninth parent.
+The provenance inverse then recovers the exact final eighth parent.
 The JSONL inverse then recovers the exact final seventh parent.
 The index inverse then recovers the exact display-selected sixth parent.
 The display inverse then recovers the exact selection-selected parent.
@@ -216,6 +217,42 @@ PROVENANCE_HISTORICAL_FILES = (
 )
 
 
+QUERY_ACTIVE_BYTES = 120491
+QUERY_ACTIVE_SHA256 = "70a4623bd2be4c6b80f92d6da84a902addc544a4625ed34eda5ff84fdb7dfb99"
+QUERY_PARENT_BYTES = 106753
+QUERY_PARENT_SHA256 = "b285a476bcf2f7d8b39edb8d7db5ddbf9210ffd26e3d018853c56a1f04377ad5"
+QUERY_BRIDGE_START = b"// This helper belongs only to the handler's immediately preceding original\n// QueryAuditRecord::from construction. Its three decorators have fixed values;\n// the generic Rust structs and their Serialize behavior remain available.\n"
+QUERY_BRIDGE_DECLARATION = b"fn serialize_constructed_query_audit_output("
+QUERY_HANDLER_DECLARATION = b"pub(crate) fn handle_query_audit("
+QUERY_TESTS_START = b"\n#[cfg(all(test, worker_decisions_hia))]\nmod native_audit_query_output_tests {\n"
+QUERY_ORIGINAL_EXPRESSION = b"println!(\"{}\", serde_json::to_string_pretty(&out)?);"
+QUERY_SELECTED_EXPRESSION = b"println!(\"{}\", serialize_constructed_query_audit_output(&out)?);"
+QUERY_LIB_ADDITION = b"#[cfg(worker_decisions_hia)]\npub mod audit_query;\n\n"
+QUERY_LIB_ACTIVE_BYTES = 5338
+QUERY_LIB_ACTIVE_SHA256 = "3e6f3a027bc915d0e9127bb0f93393e862f80459e6b46adfbcecfc53a9cbeabe"
+QUERY_LIB_PARENT_BYTES = 5287
+QUERY_LIB_PARENT_SHA256 = "dc1e5a8bd808eba3587989b7a4f52aa5906bc90dafd4c201255e4278972bcaa3"
+QUERY_BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_query.rs"
+QUERY_BOUNDARY_BYTES = 14948
+QUERY_BOUNDARY_SHA256 = "0b036958ca33489dc33cfa23fd7b15e5a7a7bfec86984c1db83bfc2596816339"
+QUERY_BRIDGE_BYTES = 2635
+QUERY_BRIDGE_SHA256 = "7aaa05c385354d3e933fc7858e327f9135c2fc023ea9b2ac638a0b5d8f50a6c7"
+QUERY_HANDLER_BYTES = 2539
+QUERY_HANDLER_SHA256 = "8686a45fb40a4fc146eebce86847f36157c1c677d0450537773c1107982f0810"
+QUERY_ORIGINAL_HANDLER_BYTES = 2527
+QUERY_ORIGINAL_HANDLER_SHA256 = "972b413507659d65a7550b56438b997865be35dba2569badfec8d7c7a6bce869"
+QUERY_TESTS_BYTES = 11091
+QUERY_TESTS_SHA256 = "783e9d75bea92a756f5bf7c4352870265d11207d603f466ed77677ff01402cad"
+QUERY_HISTORICAL_FILES = ((PROVENANCE_ACTIVE_BYTES, PROVENANCE_ACTIVE_SHA256),
+                          *PROVENANCE_HISTORICAL_FILES)
+QUERY_NATIVE_SOURCES = (
+    ("hia/src/worker_agent/audit_query_layout.hepta", 14847, "2729b4e683385661a07955a8d9e69ddbb64d3230109071200a691de5c34cafae"),
+    ("hia/src/worker_agent/audit_query_layout_measure.hepta", 350, "7e45342806f89bf42aa011a92e2f698c0995b36bf8c08349159e556a4c3fc0af"),
+    ("hia/src/worker_agent/audit_query_row.hepta", 3640, "ac0110a7711133cf3275cf31a04793f330b7bb9fbe401d10771925bedaa059ac"),
+    ("hia/src/worker_agent/audit_query_row_measure.hepta", 2424, "f20c187214f620c4bb3d6eb2efefb61218666f2dc6bbd9fe68b71b641aa821c1"),
+)
+
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -365,6 +402,85 @@ def jsonl_tests_region(raw):
     require(exact(raw[start:], JSONL_TESTS_BYTES, JSONL_TESTS_SHA256),
             "Selected audit JSONL tests bytes differ")
     return start, len(raw)
+
+
+def query_bridge_region(raw):
+    require(raw.count(QUERY_BRIDGE_START) == 1
+            and raw.count(QUERY_BRIDGE_DECLARATION) == 1
+            and raw.count(QUERY_HANDLER_DECLARATION) == 1,
+            "Selected audit query bridge boundary differs")
+    start = raw.index(QUERY_BRIDGE_START)
+    end = raw.index(QUERY_HANDLER_DECLARATION)
+    require(start < end and exact(raw[start:end], QUERY_BRIDGE_BYTES, QUERY_BRIDGE_SHA256),
+            "Selected audit query bridge bytes differ")
+    return start, end
+
+
+def query_handler_region(raw):
+    require(raw.count(QUERY_HANDLER_DECLARATION) == 1,
+            "Selected audit query handler boundary differs")
+    start = raw.index(QUERY_HANDLER_DECLARATION)
+    block = converter_block(raw, QUERY_HANDLER_DECLARATION)
+    end = start + len(block)
+    require(raw[start:end] == block
+            and exact(block, QUERY_HANDLER_BYTES, QUERY_HANDLER_SHA256),
+            "Selected audit query handler bytes differ")
+    return start, end
+
+
+def query_tests_region(raw):
+    require(raw.count(QUERY_TESTS_START) == 1,
+            "Selected audit query tests boundary differs")
+    start = raw.index(QUERY_TESTS_START)
+    require(exact(raw[start:], QUERY_TESTS_BYTES, QUERY_TESTS_SHA256),
+            "Selected audit query tests bytes differ")
+    return start, len(raw)
+
+
+def recover_query_parent(raw):
+    # Only actual active ten enters this layer. Fixed older files are explicit
+    # pure inverse inputs; they cannot qualify as a current file.
+    bridge_start, bridge_end = query_bridge_region(raw)
+    handler_start, handler_end = query_handler_region(raw)
+    tests_start, tests_end = query_tests_region(raw)
+    require(bridge_start < bridge_end == handler_start < handler_end
+            <= tests_start < tests_end,
+            "Selected audit query region order differs")
+    handler = raw[handler_start:handler_end]
+    require(handler.count(QUERY_SELECTED_EXPRESSION) == 1
+            and handler.count(QUERY_ORIGINAL_EXPRESSION) == 0,
+            "Selected audit query final expression differs")
+    original = handler.replace(QUERY_SELECTED_EXPRESSION, QUERY_ORIGINAL_EXPRESSION, 1)
+    require(exact(original, QUERY_ORIGINAL_HANDLER_BYTES, QUERY_ORIGINAL_HANDLER_SHA256),
+            "Retained ninth query handler changed")
+    parent = raw[:bridge_start] + original + raw[handler_end:tests_start]
+    require(exact(parent, QUERY_PARENT_BYTES, QUERY_PARENT_SHA256),
+            "Retained ninth-selected audit parent changed")
+    require(exact(raw, QUERY_ACTIVE_BYTES, QUERY_ACTIVE_SHA256),
+            "Selected audit query module changed")
+    return parent
+
+
+def recover_query_lib_parent(raw):
+    require(exact(raw, QUERY_LIB_ACTIVE_BYTES, QUERY_LIB_ACTIVE_SHA256),
+            "Selected audit query lib identity differs")
+    require(raw.count(QUERY_LIB_ADDITION) == 1,
+            "Selected audit query module declaration differs")
+    parent = raw.replace(QUERY_LIB_ADDITION, b"", 1)
+    require(exact(parent, QUERY_LIB_PARENT_BYTES, QUERY_LIB_PARENT_SHA256),
+            "Retained ninth lib changed")
+    return parent
+
+
+def read_query_source(root, relative, length, identity, label):
+    path = Path(root) / relative
+    require(path.is_file() and path.stat().st_nlink == 1
+            and not any(part.is_symlink() for part in (path, *path.parents)),
+            "Selected audit query " + label + " source is missing or aliased")
+    raw = path.read_bytes()
+    require(exact(raw, length, identity),
+            "Selected audit query " + label + " source identity differs")
+    return raw
 
 
 def provenance_imports_region(raw):
@@ -610,6 +726,8 @@ def recover_markdown_parent(raw):
 
 
 def recover_original_audit(raw):
+    if not any(exact(raw, length, identity) for length, identity in QUERY_HISTORICAL_FILES):
+        raw = recover_query_parent(raw)
     if not any(exact(raw, length, identity)
                for length, identity in PROVENANCE_HISTORICAL_FILES):
         raw = recover_provenance_parent(raw)
@@ -656,31 +774,38 @@ def read_original_audit(path=None):
     require(path.is_file() and path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (path, *path.parents)),
             "Original audit source is missing or aliased")
-    # A file presented by a current extractor must be active nine. Earlier
+    # A file presented by a current extractor must be active ten. Earlier
     # guards receive their exact readers only inside explicit parent suites.
-    return recover_original_audit(recover_provenance_parent(path.read_bytes()))
+    return recover_original_audit(recover_query_parent(path.read_bytes()))
 
 
 def original_audit_binding(root=ROOT):
     path = Path(root) / AUDIT
     read_original_audit(path)
     active = path.read_bytes()
-    provenance_parent = recover_provenance_parent(active)
+    query_parent = recover_query_parent(active)
+    provenance_parent = recover_provenance_parent(query_parent)
     jsonl_parent = recover_jsonl_parent(provenance_parent)
     lib_path = Path(root) / JSONL_LIB
     require(lib_path.is_file() and lib_path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (lib_path, *lib_path.parents)),
-            "Selected audit provenance lib source is missing or aliased")
+            "Selected audit query lib source is missing or aliased")
     active_lib = lib_path.read_bytes()
-    jsonl_active_lib = recover_provenance_lib_parent(active_lib)
+    provenance_active_lib = recover_query_lib_parent(active_lib)
+    jsonl_active_lib = recover_provenance_lib_parent(provenance_active_lib)
     recover_jsonl_lib_parent(jsonl_active_lib)
     read_provenance_source(root, PROVENANCE_BOUNDARY, PROVENANCE_BOUNDARY_BYTES,
                            PROVENANCE_BOUNDARY_SHA256, "boundary")
     read_provenance_source(root, PROVENANCE_NATIVE, PROVENANCE_NATIVE_BYTES,
                            PROVENANCE_NATIVE_SHA256, "native")
+    read_query_source(root, QUERY_BOUNDARY, QUERY_BOUNDARY_BYTES,
+                      QUERY_BOUNDARY_SHA256, "boundary")
+    for relative, length, identity in QUERY_NATIVE_SOURCES:
+        read_query_source(root, relative, length, identity, "native")
     index_parent = recover_index_parent(jsonl_parent)
     # JSONL helper/seam/tests belong to the exact verified eighth parent.
-    # Provenance imports/converter/tests and module declaration bind active nine.
+    # Provenance imports/converter/tests and lib bind the verified ninth parent.
+    # Query helper/handler/tests and its lib declaration bind active ten.
     # Index handler/helper/tests
     # are verified in the exact recovered seventh parent. Selection and display
     # test extents are verified in the exact recovered sixth parent.
@@ -783,9 +908,9 @@ def original_audit_binding(root=ROOT):
         "provenance_original_converter_sha256": PROVENANCE_ORIGINAL_SELECTED_SHA256,
         "provenance_selected_tests_bytes": PROVENANCE_TESTS_BYTES,
         "provenance_selected_tests_sha256": PROVENANCE_TESTS_SHA256,
-        "provenance_selected_source": "active_file",
-        "provenance_lib_file_bytes": len(active_lib),
-        "provenance_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "provenance_selected_source": "verified_query_parent",
+        "provenance_lib_file_bytes": len(provenance_active_lib),
+        "provenance_lib_file_sha256": sha256(provenance_active_lib).hexdigest(),
         "provenance_parent_lib_bytes": len(jsonl_active_lib),
         "provenance_parent_lib_sha256": sha256(jsonl_active_lib).hexdigest(),
         "provenance_module_declaration_bytes": len(PROVENANCE_LIB_ADDITION),
@@ -796,5 +921,30 @@ def original_audit_binding(root=ROOT):
         "provenance_native_file": PROVENANCE_NATIVE,
         "provenance_native_bytes": PROVENANCE_NATIVE_BYTES,
         "provenance_native_sha256": PROVENANCE_NATIVE_SHA256,
+        "query_projection_applied": True,
+        "query_parent_file_bytes": len(query_parent),
+        "query_parent_file_sha256": sha256(query_parent).hexdigest(),
+        "query_selected_bridge_bytes": QUERY_BRIDGE_BYTES,
+        "query_selected_bridge_sha256": QUERY_BRIDGE_SHA256,
+        "query_selected_handler_bytes": QUERY_HANDLER_BYTES,
+        "query_selected_handler_sha256": QUERY_HANDLER_SHA256,
+        "query_original_handler_bytes": QUERY_ORIGINAL_HANDLER_BYTES,
+        "query_original_handler_sha256": QUERY_ORIGINAL_HANDLER_SHA256,
+        "query_selected_tests_bytes": QUERY_TESTS_BYTES,
+        "query_selected_tests_sha256": QUERY_TESTS_SHA256,
+        "query_selected_source": "active_file",
+        "query_lib_file_bytes": len(active_lib),
+        "query_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "query_parent_lib_bytes": len(provenance_active_lib),
+        "query_parent_lib_sha256": sha256(provenance_active_lib).hexdigest(),
+        "query_module_declaration_bytes": len(QUERY_LIB_ADDITION),
+        "query_module_declaration_sha256": sha256(QUERY_LIB_ADDITION).hexdigest(),
+        "query_boundary_file": QUERY_BOUNDARY,
+        "query_boundary_bytes": QUERY_BOUNDARY_BYTES,
+        "query_boundary_sha256": QUERY_BOUNDARY_SHA256,
+        "query_native_sources": [
+            {"path": relative, "bytes": length, "sha256": identity}
+            for relative, length, identity in QUERY_NATIVE_SOURCES
+        ],
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

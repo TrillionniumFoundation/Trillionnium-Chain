@@ -506,3 +506,28 @@ diagnostic jobs retain 29 successful exits and four original failures.
 This component evidence does not close the nine global migration gates;
 whole Worker, whole chain, production activation and package retirement
 remain unaccepted.
+
+
+## Complete audit query JSON formatter — 2026-12-22
+
+The selected ordinary Worker formats the complete audit-query result through
+four HIA row/layout entries, assembling the entire string before the existing
+single print. Validation, reads, lookup, normalization, fingerprint decisions
+and I/O ordering remain unchanged. All eighteen export fields and three query
+decorators are retained, with no host formatting fallback or new fixture cap.
+
+The final v11 qualification passed 871 actual Rust executions, both strict
+Clippy passes and formatting, 59 exact ELF refusals, 16 retained audit CLI
+processes and 104 clock observations. Additional evidence records 96 query
+successes, 40 exact refusals, ten profiles, sixteen standalone tests and
+6,796 Direct/Selfhost calls. All 662 reviewed source inputs bind to qualified
+snapshots and exact staged/committed blobs.
+
+The [fixed qualification reports](../../qualification/worker-audit-query-consumer-20261222/README.md)
+include the original final report, source/CLI/profile bindings and the explicit
+failed-run recovery and allocation-unit correction. Complete raw archive
+publication is deferred to a separate evidence commit; this commit does not
+claim to include the raw streams. Original failures and external packaging
+state changes remain preserved separately. Whole Worker, whole chain,
+production activation and retirement remain unaccepted; all nine global
+gates remain open.

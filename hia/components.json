@@ -45524,6 +45524,212 @@
           "wp_printable"
         ]
       }
+    ],
+    "src/worker_agent/audit_query_row.hepta": [
+      {
+        "functions": [
+          "value_integer_size",
+          "value_integer_write",
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "or_character",
+          "or_char_size",
+          "or_space",
+          "or_trim_start",
+          "or_trim_end"
+        ],
+        "source": "src/oracle/values.hepta"
+      },
+      {
+        "functions": [
+          "wp_view",
+          "wp_schema_word",
+          "wp_printable",
+          "wp_schema"
+        ],
+        "source": "src/worker_agent/audit_display_labels.hepta"
+      },
+      {
+        "functions": [
+          "json_ascii_encode",
+          "json_short_escape"
+        ],
+        "source": "src/state/json_string.hepta"
+      },
+      {
+        "functions": [
+          "wa_read",
+          "wa_word"
+        ],
+        "source": "src/worker_agent/audit_report.hepta"
+      },
+      {
+        "source": "src/worker_agent/audit_jsonl_row.hepta",
+        "functions": [
+          "wj_read_slot",
+          "wj_string_size",
+          "wj_key",
+          "wj_project_text"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_task_query_pretty.hepta",
+        "functions": [
+          "wqp_row",
+          "wqp_pretty_key",
+          "wqp_row_end",
+          "wqp_decorate",
+          "wqp_first_key_prefix",
+          "wqp_next_key_prefix",
+          "wqp_status_prefix",
+          "wqp_status_suffix"
+        ]
+      }
+    ],
+    "src/worker_agent/audit_query_row_measure.hepta": [
+      {
+        "functions": [
+          "value_integer_size",
+          "value_integer_write",
+          "value_utf8"
+        ],
+        "source": "src/codec/json_primitives.hepta"
+      },
+      {
+        "functions": [
+          "or_character",
+          "or_char_size",
+          "or_space",
+          "or_trim_start",
+          "or_trim_end"
+        ],
+        "source": "src/oracle/values.hepta"
+      },
+      {
+        "functions": [
+          "wp_view",
+          "wp_schema_word",
+          "wp_printable",
+          "wp_schema"
+        ],
+        "source": "src/worker_agent/audit_display_labels.hepta"
+      },
+      {
+        "functions": [
+          "json_ascii_encode",
+          "json_short_escape"
+        ],
+        "source": "src/state/json_string.hepta"
+      },
+      {
+        "functions": [
+          "wa_read",
+          "wa_word"
+        ],
+        "source": "src/worker_agent/audit_report.hepta"
+      },
+      {
+        "source": "src/worker_agent/audit_jsonl_row.hepta",
+        "functions": [
+          "wj_read_slot",
+          "wj_string_size",
+          "wj_key",
+          "wj_project_text"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_task_query_pretty.hepta",
+        "functions": [
+          "wqp_row",
+          "wqp_pretty_key",
+          "wqp_row_end",
+          "wqp_decorate",
+          "wqp_first_key_prefix",
+          "wqp_next_key_prefix",
+          "wqp_status_prefix",
+          "wqp_status_suffix"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_query_row.hepta",
+        "functions": [
+          "wqf_query_row"
+        ]
+      }
+    ],
+    "src/worker_agent/audit_query_layout.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_integer_size",
+          "value_integer_write",
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/state/json_string.hepta",
+        "functions": [
+          "json_ascii_encode",
+          "json_short_escape"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_report.hepta",
+        "functions": [
+          "wa_read",
+          "wa_word"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_jsonl_row.hepta",
+        "functions": [
+          "wj_string_size"
+        ]
+      }
+    ],
+    "src/worker_agent/audit_query_layout_measure.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_integer_size",
+          "value_integer_write",
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/state/json_string.hepta",
+        "functions": [
+          "json_ascii_encode",
+          "json_short_escape"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_report.hepta",
+        "functions": [
+          "wa_read",
+          "wa_word"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_jsonl_row.hepta",
+        "functions": [
+          "wj_string_size"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_query_layout.hepta",
+        "functions": [
+          "wqf_layout",
+          "wqf_format",
+          "wqf_begin",
+          "wqf_records",
+          "wqf_fingerprint"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"
