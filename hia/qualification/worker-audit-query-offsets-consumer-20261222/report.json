@@ -1,0 +1,233 @@
+{
+  "actual_cli_refusal_invocations": 130,
+  "actual_cli_success_invocations": 306,
+  "actual_rust_tests": 883,
+  "captured_source_count": 692,
+  "clock_objects_and_archive_unchanged": true,
+  "clock_observations": 104,
+  "entry_role_refusals": 68,
+  "evidence_mirror_host": "ai395",
+  "exact_build_profiles": 10,
+  "execution_host": "desktop",
+  "formal_source_count": 690,
+  "formatting_passed": true,
+  "integration_parent": "58e98fc018a39b07212cd06ab5be705a8f557c71",
+  "mirror_operation_executed_tests": false,
+  "native_and_cli_oracle_tests": 67,
+  "native_decision_objects": 29,
+  "open_global_gates": 9,
+  "ordinary_objects": 28,
+  "original_desktop_paths_preserved": true,
+  "original_report_sources": {
+    "cli-formal-binding.json": {
+      "identity": {
+        "bytes": 17565,
+        "sha256": "96e346d62876582954f60469a95c9a2af9b626bcf8d5f58c3c2f7449892cf7ba"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-cli-r1/formal-binding.json"
+    },
+    "cli.json": {
+      "identity": {
+        "bytes": 2745038,
+        "sha256": "b975e0fb6b6a7d3070ea2a8eed58b706d42e4340a23f504ec5b7afb62a6bf5e6"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-cli-r1/result.json"
+    },
+    "desktop-installation.json": {
+      "identity": {
+        "bytes": 140305,
+        "sha256": "62ed69b4f16e8d209dd8f6d0de564ecd6a9067c936bb6a828c79a7aee48fd3e6"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-desktop-installation-r1/result.json"
+    },
+    "desktop-mirror-receipt.json": {
+      "identity": {
+        "bytes": 1856,
+        "sha256": "f9bd7b7149fbf27883cd8f5e3e08ba66ff7b58c1bd84c4da6ac9fe4387076693"
+      },
+      "path": "/home/qq/chain-hia-913b-thirteenth-evidence-transfer-r1/mirror-receipt.json"
+    },
+    "desktop-parent-isolation.json": {
+      "identity": {
+        "bytes": 13966,
+        "sha256": "d51e489848ed0e98fff9d9d40f6edbb493d4d64df52d68b70653415c963d566b"
+      },
+      "path": "/home/qq/chain-hia-913b-desktop-twelfth-parent-r1/result.json"
+    },
+    "migration.json": {
+      "identity": {
+        "bytes": 770,
+        "sha256": "7cad964be75ea8d3e46fc1d972345e441d5d89cb6abef5b121f776175e81db41"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-validation-r1/migration.json"
+    },
+    "native-installation.json": {
+      "identity": {
+        "bytes": 147418,
+        "sha256": "db1a1f678e1c0e42a5c2257415bca802992ceb887cef7ba4f374a405a6a578c6"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-installation-r1/installation-and-staging.json"
+    },
+    "parent-mirror-recovery.json": {
+      "identity": {
+        "bytes": 1423734,
+        "sha256": "f6ad355dd54083fa222a186a19f79183e0f15aab48945b7048daee21bb8fe790"
+      },
+      "path": "/home/qq/chain-hia-913b-twelfth-mirror-file-recovery-r2/recovery-receipt.json"
+    },
+    "parent-preparation-failed-status.json": {
+      "identity": {
+        "bytes": 727,
+        "sha256": "7c70b98a9ceb2acdf25d13eb3bc0b3b8024e404f200a77ba13b16210552f89b9"
+      },
+      "path": "/home/qq/chain-hia-913b-c-control-r1/thirteenth-first-parent-preparation-status.json"
+    },
+    "parent-preparation-recovery.json": {
+      "identity": {
+        "bytes": 132460,
+        "sha256": "17d6bb94f34e2bcddb145974f3811c677b970a12022753133b329a51e9e1bf1c"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-worktree-recovery-r1/result.json"
+    },
+    "prevalidation.json": {
+      "identity": {
+        "bytes": 304949,
+        "sha256": "ecf07cf9d73a4380ffba081c2b0c76d86318166146c3773b6464218ed3251efe"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-validation-r1/result.json"
+    },
+    "profiles-formal-binding.json": {
+      "identity": {
+        "bytes": 625,
+        "sha256": "1360f8e64f43218dc261bd604cbdcf936ffde5b44cb8d7382d68118c13995f2b"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-profiles-r1/formal-binding.json"
+    },
+    "profiles.json": {
+      "identity": {
+        "bytes": 494265,
+        "sha256": "d165779f75833c60bf1fa84ec44482623b5e979eb0cbab63b84afdacf4b00e0a"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-profiles-r1/result.json"
+    },
+    "qualification.json": {
+      "identity": {
+        "bytes": 568119,
+        "sha256": "c719aa03da54ccd1696b4e0ca22c0baacb4ebebc97f2851bec1fd53d84fc9949"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-qualification-r1/result.json"
+    },
+    "source-index-binding.json": {
+      "identity": {
+        "bytes": 137683,
+        "sha256": "e6cc401041abf74fc560b3aa468702035ba9b9f962272eb1f0823de23d085ddc"
+      },
+      "path": "/home/qq/chain-hia-913b-query-offsets-qualified-source-r1/source-index-binding.json"
+    }
+  },
+  "original_reports": {
+    "cli-formal-binding.json": {
+      "bytes": 17565,
+      "sha256": "96e346d62876582954f60469a95c9a2af9b626bcf8d5f58c3c2f7449892cf7ba"
+    },
+    "cli.json": {
+      "bytes": 2745038,
+      "sha256": "b975e0fb6b6a7d3070ea2a8eed58b706d42e4340a23f504ec5b7afb62a6bf5e6"
+    },
+    "desktop-installation.json": {
+      "bytes": 140305,
+      "sha256": "62ed69b4f16e8d209dd8f6d0de564ecd6a9067c936bb6a828c79a7aee48fd3e6"
+    },
+    "desktop-mirror-receipt.json": {
+      "bytes": 1856,
+      "sha256": "f9bd7b7149fbf27883cd8f5e3e08ba66ff7b58c1bd84c4da6ac9fe4387076693"
+    },
+    "desktop-parent-isolation.json": {
+      "bytes": 13966,
+      "sha256": "d51e489848ed0e98fff9d9d40f6edbb493d4d64df52d68b70653415c963d566b"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "7cad964be75ea8d3e46fc1d972345e441d5d89cb6abef5b121f776175e81db41"
+    },
+    "native-installation.json": {
+      "bytes": 147418,
+      "sha256": "db1a1f678e1c0e42a5c2257415bca802992ceb887cef7ba4f374a405a6a578c6"
+    },
+    "parent-mirror-recovery.json": {
+      "bytes": 1423734,
+      "sha256": "f6ad355dd54083fa222a186a19f79183e0f15aab48945b7048daee21bb8fe790"
+    },
+    "parent-preparation-failed-status.json": {
+      "bytes": 727,
+      "sha256": "7c70b98a9ceb2acdf25d13eb3bc0b3b8024e404f200a77ba13b16210552f89b9"
+    },
+    "parent-preparation-recovery.json": {
+      "bytes": 132460,
+      "sha256": "17d6bb94f34e2bcddb145974f3811c677b970a12022753133b329a51e9e1bf1c"
+    },
+    "prevalidation.json": {
+      "bytes": 304949,
+      "sha256": "ecf07cf9d73a4380ffba081c2b0c76d86318166146c3773b6464218ed3251efe"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 625,
+      "sha256": "1360f8e64f43218dc261bd604cbdcf936ffde5b44cb8d7382d68118c13995f2b"
+    },
+    "profiles.json": {
+      "bytes": 494265,
+      "sha256": "d165779f75833c60bf1fa84ec44482623b5e979eb0cbab63b84afdacf4b00e0a"
+    },
+    "qualification.json": {
+      "bytes": 568119,
+      "sha256": "c719aa03da54ccd1696b4e0ca22c0baacb4ebebc97f2851bec1fd53d84fc9949"
+    },
+    "source-index-binding.json": {
+      "bytes": 137683,
+      "sha256": "e6cc401041abf74fc560b3aa468702035ba9b9f962272eb1f0823de23d085ddc"
+    }
+  },
+  "package_retirement_accepted": false,
+  "parent_preparation_recovery": {
+    "disappearance_cause": "unknown",
+    "failed_job": "1a29f8a7e85-d253-cd1e",
+    "mirror_recovery_job": "1a29f975214-d253-ce6a",
+    "preparation_counted_as_rust_or_native_qualification": false,
+    "records": {
+      "parent-mirror-recovery.json": {
+        "bytes": 1423734,
+        "sha256": "f6ad355dd54083fa222a186a19f79183e0f15aab48945b7048daee21bb8fe790"
+      },
+      "parent-preparation-failed-status.json": {
+        "bytes": 727,
+        "sha256": "7c70b98a9ceb2acdf25d13eb3bc0b3b8024e404f200a77ba13b16210552f89b9"
+      },
+      "parent-preparation-recovery.json": {
+        "bytes": 132460,
+        "sha256": "17d6bb94f34e2bcddb145974f3811c677b970a12022753133b329a51e9e1bf1c"
+      }
+    },
+    "successful_parent_reconciliation_job": "1a29f98dac9-d253-ce9b"
+  },
+  "prevalidation_counts": {
+    "native-query-offsets-and-cli-oracles": 67,
+    "source-guards": 135
+  },
+  "prior_28_objects_unchanged": true,
+  "production_activation": false,
+  "qualification_tests_reexecuted": false,
+  "raw_archive_committed": false,
+  "raw_archive_readback_claimed": false,
+  "raw_archive_status": "PENDING_SEPARATE_EVIDENCE_COMMIT",
+  "raw_runtime_streams_committed": false,
+  "retained_audit_cli": 16,
+  "retained_failures": {},
+  "retired_packages": 0,
+  "schema": "trnm.worker-audit-query-offsets-publication.v2",
+  "source_guards": 135,
+  "status": "QUALIFIED_SOURCE_AND_FIXED_REPORTS",
+  "strict_clippy_both_profiles_passed": true,
+  "unit_objects": 29,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

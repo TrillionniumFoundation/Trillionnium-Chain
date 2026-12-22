@@ -2418,6 +2418,48 @@
         "hia/tests/worker_audit_eleventh_parent_original.py",
         "hia/tests/worker_audit_verified_eleventh_parent.py"
       ]
+    },
+    {
+      "id": "worker-agent/audit-query-offsets",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original generic audit query offset selection for both task-ID and opaque-label helpers, over every representable exports slice length and offset Vec. WQO1 forwards actual exports.len() and every original usize offset as unsigned LE u64; HIA alone retains offsets below that actual length in their original order, preserving duplicates and unordered hits while silently dropping out-of-range offsets. There is no 64-row, 65536-byte, 1MiB, 17MiB, 64MiB, 100000-record or aggregate u32 business cap. Rust performs checked usize geometry, guarded allocation, complete framing, ABI invocation, strict count/extent/decoded-index and span checks, then establishes references to the original records; it does not filter, sort, deduplicate, repair keys or invoke a fallback. The two generic helpers retain original BTreeMap lookup, task_id.to_string(), normalized fingerprint lookup and None early-return timing. index.version, index.total_records, key-to-row agreement, unrelated maps and coverage remain outside the original helper predicate. The handler still validates indexes earlier; direct helper/ABI tests cover out-of-range and mismatched indexes that ordinary CLI execution necessarily rejects. Both complete original helper bodies remain under default-or-test gates. The entire twelfth lookup region, both independent normalization invocations, full prior tests, artifact/Serde/index validation order, 21-field output and final println boundary remain unchanged. Existing fingerprint construction and libraries are untouched. Actual standalone ABI/original Rust oracle execution remains distinct from complete Worker qualification and actual CLI evidence. Whole-node integration, package retirement, production activation, cross-target activation and service-budget gates remain open.",
+      "sources": [
+        "hia/src/worker_agent/audit_query_offsets.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/audit_query_offsets.md",
+        "hia/tests/test_worker_audit_query_offsets.py",
+        "hia/tests/rust_worker_audit_query_offsets_boundary.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/audit_query_offsets_cli.py",
+        "hia/tests/test_worker_audit_query_offsets_cli.py",
+        "hia/tests/worker_audit_original.py",
+        "hia/tests/test_worker_audit_original.py",
+        "hia/tests/test_worker_audit_index_original.py",
+        "hia/tests/test_worker_audit_jsonl_original.py",
+        "hia/tests/test_worker_audit_provenance_original.py",
+        "hia/tests/test_worker_audit_query_original.py",
+        "hia/tests/test_worker_audit_index_validation_original.py",
+        "hia/tests/test_worker_audit_lookup_original.py",
+        "hia/tests/test_worker_audit_query_offsets_original.py",
+        "hia/tests/worker_audit_sixth_parent_original.py",
+        "hia/tests/worker_audit_verified_sixth_parent.py",
+        "hia/tests/worker_audit_seventh_parent_original.py",
+        "hia/tests/worker_audit_verified_seventh_parent.py",
+        "hia/tests/worker_audit_eighth_parent_original.py",
+        "hia/tests/worker_audit_verified_eighth_parent.py",
+        "hia/tests/worker_audit_ninth_parent_original.py",
+        "hia/tests/worker_audit_verified_ninth_parent.py",
+        "hia/tests/worker_audit_tenth_parent_original.py",
+        "hia/tests/worker_audit_verified_tenth_parent.py",
+        "hia/tests/worker_audit_eleventh_parent_original.py",
+        "hia/tests/worker_audit_verified_eleventh_parent.py",
+        "hia/tests/worker_audit_twelfth_parent_original.py",
+        "hia/tests/worker_audit_verified_twelfth_parent.py"
+      ]
     }
   ],
   "production_activation": false,

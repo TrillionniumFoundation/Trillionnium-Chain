@@ -500,9 +500,9 @@ class AuditIndexValidationRecovery(unittest.TestCase):
 
 
 def load_tests(loader, standard_tests, pattern):
-    """Run the exact 9 index_validation guards through the verified eleventh parent."""
-    from hia.tests.worker_audit_verified_eleventh_parent import verified_eleventh_suite
-    return verified_eleventh_suite(loader, Path(__file__), kind="index_validation")
+    """Run the exact 9 index_validation guards through the verified twelfth parent."""
+    from hia.tests.worker_audit_verified_twelfth_parent import verified_twelfth_suite
+    return verified_twelfth_suite(loader, Path(__file__), kind="index_validation")
 
 if __name__ == "__main__":
     unittest.main()

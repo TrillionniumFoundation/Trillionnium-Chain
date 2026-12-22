@@ -1,6 +1,7 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The lookup inverse first recovers the exact final eleventh parent.
+The query offsets inverse first recovers the exact final twelfth parent.
+The lookup inverse then recovers the exact final eleventh parent.
 The index validation inverse then recovers the exact final tenth parent.
 The query inverse first recovers the exact final ninth parent.
 The provenance inverse then recovers the exact final eighth parent.
@@ -332,6 +333,45 @@ LOOKUP_ORIGINAL_IMPORTS_SHA256 = "66b3d809d1915e92d938ae94cf2ad92a959c91ae50ca5a
 LOOKUP_GENERIC_QUERY_BYTES = 539
 LOOKUP_GENERIC_QUERY_SHA256 = "09ab304007cc0b85afc6609758eec43fa7a5c7c5323a2f274634f91948592f46"
 
+
+QUERY_OFFSETS_ACTIVE_BYTES = 154511
+QUERY_OFFSETS_ACTIVE_SHA256 = "8be5f923075a53d5efaf1f3b28f890fdf471b23341d632f839c7355cc7d225ce"
+QUERY_OFFSETS_PARENT_BYTES = 142392
+QUERY_OFFSETS_PARENT_SHA256 = "ed7fedd0a942e743d8a2a37d2bc6b9caa4324c68f7d641fcc8d630763c64ddb9"
+QUERY_OFFSETS_TASK_DECLARATION = b"pub(crate) fn query_audit_export_by_task_id<'a>("
+QUERY_OFFSETS_TASK_RETAINED = b"fn query_audit_export_by_task_id_original<'a>("
+QUERY_OFFSETS_TASK_BYTES = 951
+QUERY_OFFSETS_TASK_SHA256 = "02d07bb29442748c416969ccb7392ffabec5042373b78b5235120e8691246482"
+QUERY_OFFSETS_TASK_RETAINED_BYTES = 368
+QUERY_OFFSETS_TASK_RETAINED_SHA256 = "50a7ea662e3ca7ae9eea12c58b402d5e8a8739ded02274fc18cfc582aea50b87"
+QUERY_OFFSETS_TASK_ORIGINAL_BYTES = 370
+QUERY_OFFSETS_TASK_ORIGINAL_SHA256 = "34d3daf2ffc2dd71f789daf034123a0440f4e40d11281e83864327f718f6cd42"
+QUERY_OFFSETS_FINGERPRINT_DECLARATION = b"pub(crate) fn query_audit_export_by_provenance_fingerprint<'a>("
+QUERY_OFFSETS_FINGERPRINT_RETAINED = b"fn query_audit_export_by_provenance_fingerprint_original<'a>("
+QUERY_OFFSETS_HELPER_DECLARATION = b"fn selected_audit_query_offset_rows<'a>("
+QUERY_OFFSETS_FINGERPRINT_BYTES = 1840
+QUERY_OFFSETS_FINGERPRINT_SHA256 = "59669b6964a943e3dc44892389b825152c762e8a7803d8847600656bd6c20bfc"
+QUERY_OFFSETS_FINGERPRINT_RETAINED_BYTES = 537
+QUERY_OFFSETS_FINGERPRINT_RETAINED_SHA256 = "4b9f113b60974f771c2887b45f6b935dae6ec084ef1648b1ed4615a4dd461797"
+QUERY_OFFSETS_FINGERPRINT_ORIGINAL_BYTES = 539
+QUERY_OFFSETS_FINGERPRINT_ORIGINAL_SHA256 = "09ab304007cc0b85afc6609758eec43fa7a5c7c5323a2f274634f91948592f46"
+QUERY_OFFSETS_TESTS_START = b"\n#[cfg(all(test, worker_decisions_hia))]\nmod native_audit_query_offsets_tests {\n"
+QUERY_OFFSETS_TESTS_BYTES = 10237
+QUERY_OFFSETS_TESTS_SHA256 = "5ac98d1e4114dfadbe1c191901c83184cdafbeb388b3fa9029a875df04db9c2a"
+QUERY_OFFSETS_LIB_ADDITION = b"#[cfg(worker_decisions_hia)]\npub mod audit_query_offsets;\n\n"
+QUERY_OFFSETS_LIB_ACTIVE_BYTES = 5511
+QUERY_OFFSETS_LIB_ACTIVE_SHA256 = "730265833972cd8e2596ef1266337dde91e3354e1321d3ab650a2e1761568957"
+QUERY_OFFSETS_LIB_PARENT_BYTES = 5452
+QUERY_OFFSETS_LIB_PARENT_SHA256 = "d4fb4d6014a57115aa6535f65a8158b97a91de2a685fe3015c395d7e5f2955b2"
+QUERY_OFFSETS_BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_query_offsets.rs"
+QUERY_OFFSETS_BOUNDARY_BYTES = 7830
+QUERY_OFFSETS_BOUNDARY_SHA256 = "48e28a8cd3d9a0e1489bbb4761a99e02d6daa49c2a66b3a42938228abdba51f9"
+QUERY_OFFSETS_NATIVE = "hia/src/worker_agent/audit_query_offsets.hepta"
+QUERY_OFFSETS_NATIVE_BYTES = 6949
+QUERY_OFFSETS_NATIVE_SHA256 = "4a196683e7ff9f1df160ef3a930a0f0fbf64514b1b983cd10818c00791705c47"
+QUERY_OFFSETS_HISTORICAL_FILES = ((LOOKUP_ACTIVE_BYTES, LOOKUP_ACTIVE_SHA256),
+                                *LOOKUP_HISTORICAL_FILES)
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -482,6 +522,108 @@ def jsonl_tests_region(raw):
             "Selected audit JSONL tests bytes differ")
     return start, len(raw)
 
+
+
+
+def query_offsets_task_region(raw):
+    require(raw.count(QUERY_OFFSETS_TASK_DECLARATION)
+            == raw.count(QUERY_OFFSETS_TASK_RETAINED)
+            == raw.count(CFG + QUERY_OFFSETS_TASK_RETAINED) == 1,
+            "Selected audit query offsets task boundary differs")
+    start = raw.index(QUERY_OFFSETS_TASK_DECLARATION)
+    retained = converter_block(raw, QUERY_OFFSETS_TASK_RETAINED)
+    end = raw.index(QUERY_OFFSETS_TASK_RETAINED) + len(retained)
+    require(start < end and exact(raw[start:end], QUERY_OFFSETS_TASK_BYTES,
+                                 QUERY_OFFSETS_TASK_SHA256),
+            "Selected audit query offsets task bytes differ")
+    return start, end
+
+
+def query_offsets_fingerprint_region(raw):
+    require(raw.count(QUERY_OFFSETS_FINGERPRINT_DECLARATION)
+            == raw.count(QUERY_OFFSETS_FINGERPRINT_RETAINED)
+            == raw.count(CFG + QUERY_OFFSETS_FINGERPRINT_RETAINED)
+            == raw.count(QUERY_OFFSETS_HELPER_DECLARATION)
+            == raw.count(b"#[cfg(worker_decisions_hia)]\n"
+                         + QUERY_OFFSETS_HELPER_DECLARATION) == 1,
+            "Selected audit query offsets fingerprint boundary differs")
+    start = raw.index(QUERY_OFFSETS_FINGERPRINT_DECLARATION)
+    helper = converter_block(raw, QUERY_OFFSETS_HELPER_DECLARATION)
+    end = raw.index(QUERY_OFFSETS_HELPER_DECLARATION) + len(helper)
+    require(start < end and exact(raw[start:end], QUERY_OFFSETS_FINGERPRINT_BYTES,
+                                 QUERY_OFFSETS_FINGERPRINT_SHA256),
+            "Selected audit query offsets fingerprint bytes differ")
+    return start, end
+
+
+def query_offsets_tests_region(raw):
+    require(raw.count(QUERY_OFFSETS_TESTS_START) == 1,
+            "Selected audit query offsets tests boundary differs")
+    start = raw.index(QUERY_OFFSETS_TESTS_START)
+    require(exact(raw[start:], QUERY_OFFSETS_TESTS_BYTES, QUERY_OFFSETS_TESTS_SHA256),
+            "Selected audit query offsets tests bytes differ")
+    return start, len(raw)
+
+
+def recover_query_offsets_parent(raw):
+    # A live source must prove active thirteen. Historical byte strings are
+    # only intermediate pure inverse inputs or explicitly isolated fixtures.
+    task_start, task_end = query_offsets_task_region(raw)
+    fingerprint_start, fingerprint_end = query_offsets_fingerprint_region(raw)
+    tests_start, tests_end = query_offsets_tests_region(raw)
+    lookup_start, lookup_end = lookup_selected_region(raw)
+    handler_start, handler_end = query_handler_region(raw)
+    require(task_start < task_end <= lookup_start < lookup_end == fingerprint_start
+            < fingerprint_end <= handler_start < handler_end <= tests_start < tests_end,
+            "Selected audit query offsets region order differs")
+    task_retained = converter_block(raw[task_start:task_end], QUERY_OFFSETS_TASK_RETAINED)
+    fingerprint_retained = converter_block(
+        raw[fingerprint_start:fingerprint_end], QUERY_OFFSETS_FINGERPRINT_RETAINED)
+    require(exact(task_retained, QUERY_OFFSETS_TASK_RETAINED_BYTES,
+                  QUERY_OFFSETS_TASK_RETAINED_SHA256),
+            "Retained original audit task query changed")
+    require(exact(fingerprint_retained, QUERY_OFFSETS_FINGERPRINT_RETAINED_BYTES,
+                  QUERY_OFFSETS_FINGERPRINT_RETAINED_SHA256),
+            "Retained original audit fingerprint query changed")
+    task_original = task_retained.replace(QUERY_OFFSETS_TASK_RETAINED,
+                                          QUERY_OFFSETS_TASK_DECLARATION, 1)
+    fingerprint_original = fingerprint_retained.replace(QUERY_OFFSETS_FINGERPRINT_RETAINED,
+                                                        QUERY_OFFSETS_FINGERPRINT_DECLARATION, 1)
+    require(exact(task_original, QUERY_OFFSETS_TASK_ORIGINAL_BYTES,
+                  QUERY_OFFSETS_TASK_ORIGINAL_SHA256),
+            "Original audit task query identity differs")
+    require(exact(fingerprint_original, QUERY_OFFSETS_FINGERPRINT_ORIGINAL_BYTES,
+                  QUERY_OFFSETS_FINGERPRINT_ORIGINAL_SHA256),
+            "Original audit fingerprint query identity differs")
+    parent = (raw[:task_start] + task_original + raw[task_end:fingerprint_start]
+              + fingerprint_original + raw[fingerprint_end:tests_start])
+    require(exact(parent, QUERY_OFFSETS_PARENT_BYTES, QUERY_OFFSETS_PARENT_SHA256),
+            "Retained twelfth-selected audit parent changed")
+    require(exact(raw, QUERY_OFFSETS_ACTIVE_BYTES, QUERY_OFFSETS_ACTIVE_SHA256),
+            "Selected audit query offsets module changed")
+    return parent
+
+
+def recover_query_offsets_lib_parent(raw):
+    require(exact(raw, QUERY_OFFSETS_LIB_ACTIVE_BYTES, QUERY_OFFSETS_LIB_ACTIVE_SHA256),
+            "Selected audit query offsets lib identity differs")
+    require(raw.count(QUERY_OFFSETS_LIB_ADDITION) == 1,
+            "Selected audit query offsets module declaration differs")
+    parent = raw.replace(QUERY_OFFSETS_LIB_ADDITION, b"", 1)
+    require(exact(parent, QUERY_OFFSETS_LIB_PARENT_BYTES, QUERY_OFFSETS_LIB_PARENT_SHA256),
+            "Retained twelfth lib changed")
+    return parent
+
+
+def read_query_offsets_source(root, relative, length, identity, label):
+    path = Path(root) / relative
+    require(path.is_file() and path.stat().st_nlink == 1
+            and not any(part.is_symlink() for part in (path, *path.parents)),
+            "Selected audit query offsets " + label + " source is missing or aliased")
+    raw = path.read_bytes()
+    require(exact(raw, length, identity),
+            "Selected audit query offsets " + label + " source identity differs")
+    return raw
 
 
 def lookup_imports_region(raw):
@@ -971,6 +1113,9 @@ def recover_markdown_parent(raw):
 
 def recover_original_audit(raw):
     if not any(exact(raw, length, identity)
+               for length, identity in QUERY_OFFSETS_HISTORICAL_FILES):
+        raw = recover_query_offsets_parent(raw)
+    if not any(exact(raw, length, identity)
                for length, identity in LOOKUP_HISTORICAL_FILES):
         raw = recover_lookup_parent(raw)
     if not any(exact(raw, length, identity)
@@ -1024,16 +1169,17 @@ def read_original_audit(path=None):
     require(path.is_file() and path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (path, *path.parents)),
             "Original audit source is missing or aliased")
-    # A file presented by a current extractor must be active twelve. Earlier
+    # A file presented by a current extractor must be active thirteen. Earlier
     # guards receive their exact readers only inside explicit parent suites.
-    return recover_original_audit(recover_lookup_parent(path.read_bytes()))
+    return recover_original_audit(recover_query_offsets_parent(path.read_bytes()))
 
 
 def original_audit_binding(root=ROOT):
     path = Path(root) / AUDIT
     read_original_audit(path)
     active = path.read_bytes()
-    lookup_parent = recover_lookup_parent(active)
+    query_offsets_parent = recover_query_offsets_parent(active)
+    lookup_parent = recover_lookup_parent(query_offsets_parent)
     index_validation_parent = recover_index_validation_parent(lookup_parent)
     query_parent = recover_query_parent(index_validation_parent)
     provenance_parent = recover_provenance_parent(query_parent)
@@ -1041,13 +1187,18 @@ def original_audit_binding(root=ROOT):
     lib_path = Path(root) / JSONL_LIB
     require(lib_path.is_file() and lib_path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (lib_path, *lib_path.parents)),
-            "Selected audit lookup lib source is missing or aliased")
+            "Selected audit query offsets lib source is missing or aliased")
     active_lib = lib_path.read_bytes()
-    index_validation_active_lib = recover_lookup_lib_parent(active_lib)
+    lookup_active_lib = recover_query_offsets_lib_parent(active_lib)
+    index_validation_active_lib = recover_lookup_lib_parent(lookup_active_lib)
     query_active_lib = recover_index_validation_lib_parent(index_validation_active_lib)
     provenance_active_lib = recover_query_lib_parent(query_active_lib)
     jsonl_active_lib = recover_provenance_lib_parent(provenance_active_lib)
     recover_jsonl_lib_parent(jsonl_active_lib)
+    read_query_offsets_source(root, QUERY_OFFSETS_BOUNDARY, QUERY_OFFSETS_BOUNDARY_BYTES,
+                              QUERY_OFFSETS_BOUNDARY_SHA256, "boundary")
+    read_query_offsets_source(root, QUERY_OFFSETS_NATIVE, QUERY_OFFSETS_NATIVE_BYTES,
+                              QUERY_OFFSETS_NATIVE_SHA256, "native")
     read_lookup_source(root, LOOKUP_BOUNDARY, LOOKUP_BOUNDARY_BYTES,
                        LOOKUP_BOUNDARY_SHA256, "boundary")
     read_lookup_source(root, LOOKUP_NATIVE, LOOKUP_NATIVE_BYTES,
@@ -1069,7 +1220,8 @@ def original_audit_binding(root=ROOT):
     # Provenance imports/converter/tests and lib bind the verified ninth parent.
     # Query helper/handler/tests bind the verified tenth parent.
     # Index validation region/tests and lib bind the exact verified eleventh parent.
-    # Lookup imports/region/tests and its lib declaration bind active twelve.
+    # Lookup imports/region/tests and its lib declaration bind the verified twelfth parent.
+    # Query offsets task/fingerprint regions, tests and lib bind active thirteen.
     # Index handler/helper/tests
     # are verified in the exact recovered seventh parent. Selection and display
     # test extents are verified in the exact recovered sixth parent.
@@ -1251,9 +1403,9 @@ def original_audit_binding(root=ROOT):
         "lookup_generic_query_sha256": LOOKUP_GENERIC_QUERY_SHA256,
         "lookup_selected_tests_bytes": LOOKUP_TESTS_BYTES,
         "lookup_selected_tests_sha256": LOOKUP_TESTS_SHA256,
-        "lookup_selected_source": "active_file",
-        "lookup_lib_file_bytes": len(active_lib),
-        "lookup_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "lookup_selected_source": "verified_query_offsets_parent",
+        "lookup_lib_file_bytes": len(lookup_active_lib),
+        "lookup_lib_file_sha256": sha256(lookup_active_lib).hexdigest(),
         "lookup_parent_lib_bytes": len(index_validation_active_lib),
         "lookup_parent_lib_sha256": sha256(index_validation_active_lib).hexdigest(),
         "lookup_module_declaration_bytes": len(LOOKUP_LIB_ADDITION),
@@ -1264,5 +1416,31 @@ def original_audit_binding(root=ROOT):
         "lookup_native_file": LOOKUP_NATIVE,
         "lookup_native_bytes": LOOKUP_NATIVE_BYTES,
         "lookup_native_sha256": LOOKUP_NATIVE_SHA256,
+        "query_offsets_projection_applied": True,
+        "query_offsets_parent_file_bytes": len(query_offsets_parent),
+        "query_offsets_parent_file_sha256": sha256(query_offsets_parent).hexdigest(),
+        "query_offsets_selected_task_bytes": QUERY_OFFSETS_TASK_BYTES,
+        "query_offsets_selected_task_sha256": QUERY_OFFSETS_TASK_SHA256,
+        "query_offsets_original_task_bytes": QUERY_OFFSETS_TASK_ORIGINAL_BYTES,
+        "query_offsets_original_task_sha256": QUERY_OFFSETS_TASK_ORIGINAL_SHA256,
+        "query_offsets_selected_fingerprint_bytes": QUERY_OFFSETS_FINGERPRINT_BYTES,
+        "query_offsets_selected_fingerprint_sha256": QUERY_OFFSETS_FINGERPRINT_SHA256,
+        "query_offsets_original_fingerprint_bytes": QUERY_OFFSETS_FINGERPRINT_ORIGINAL_BYTES,
+        "query_offsets_original_fingerprint_sha256": QUERY_OFFSETS_FINGERPRINT_ORIGINAL_SHA256,
+        "query_offsets_selected_tests_bytes": QUERY_OFFSETS_TESTS_BYTES,
+        "query_offsets_selected_tests_sha256": QUERY_OFFSETS_TESTS_SHA256,
+        "query_offsets_selected_source": "active_file",
+        "query_offsets_lib_file_bytes": len(active_lib),
+        "query_offsets_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "query_offsets_parent_lib_bytes": len(lookup_active_lib),
+        "query_offsets_parent_lib_sha256": sha256(lookup_active_lib).hexdigest(),
+        "query_offsets_module_declaration_bytes": len(QUERY_OFFSETS_LIB_ADDITION),
+        "query_offsets_module_declaration_sha256": sha256(QUERY_OFFSETS_LIB_ADDITION).hexdigest(),
+        "query_offsets_boundary_file": QUERY_OFFSETS_BOUNDARY,
+        "query_offsets_boundary_bytes": QUERY_OFFSETS_BOUNDARY_BYTES,
+        "query_offsets_boundary_sha256": QUERY_OFFSETS_BOUNDARY_SHA256,
+        "query_offsets_native_file": QUERY_OFFSETS_NATIVE,
+        "query_offsets_native_bytes": QUERY_OFFSETS_NATIVE_BYTES,
+        "query_offsets_native_sha256": QUERY_OFFSETS_NATIVE_SHA256,
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

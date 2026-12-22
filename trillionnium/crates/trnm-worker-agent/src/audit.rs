@@ -161,6 +161,25 @@ pub(crate) fn query_audit_export_by_task_id<'a>(
     index: &AuditExportIndex,
     task_id: u64,
 ) -> Vec<&'a EnterpriseAuditExportRecord> {
+    #[cfg(not(worker_decisions_hia))]
+    {
+        query_audit_export_by_task_id_original(exports, index, task_id)
+    }
+    #[cfg(worker_decisions_hia)]
+    {
+        let Some(offsets) = index.by_task_id.get(&task_id.to_string()) else {
+            return Vec::new();
+        };
+        selected_audit_query_offset_rows(exports, offsets)
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn query_audit_export_by_task_id_original<'a>(
+    exports: &'a [EnterpriseAuditExportRecord],
+    index: &AuditExportIndex,
+    task_id: u64,
+) -> Vec<&'a EnterpriseAuditExportRecord> {
     index
         .by_task_id
         .get(&task_id.to_string())
@@ -225,6 +244,33 @@ pub(crate) fn query_audit_export_by_provenance_fingerprint<'a>(
     index: &AuditExportIndex,
     provenance_fingerprint: &str,
 ) -> Vec<&'a EnterpriseAuditExportRecord> {
+    #[cfg(not(worker_decisions_hia))]
+    {
+        query_audit_export_by_provenance_fingerprint_original(
+            exports,
+            index,
+            provenance_fingerprint,
+        )
+    }
+    #[cfg(worker_decisions_hia)]
+    {
+        let Some(normalized) = normalize_provenance_fingerprint_lookup(provenance_fingerprint)
+        else {
+            return Vec::new();
+        };
+        let Some(offsets) = index.by_provenance_fingerprint.get(&normalized) else {
+            return Vec::new();
+        };
+        selected_audit_query_offset_rows(exports, offsets)
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn query_audit_export_by_provenance_fingerprint_original<'a>(
+    exports: &'a [EnterpriseAuditExportRecord],
+    index: &AuditExportIndex,
+    provenance_fingerprint: &str,
+) -> Vec<&'a EnterpriseAuditExportRecord> {
     let Some(normalized) = normalize_provenance_fingerprint_lookup(provenance_fingerprint) else {
         return Vec::new();
     };
@@ -233,6 +279,18 @@ pub(crate) fn query_audit_export_by_provenance_fingerprint<'a>(
         .get(&normalized)
         .into_iter()
         .flat_map(|rows| rows.iter().filter_map(|idx| exports.get(*idx)))
+        .collect()
+}
+
+#[cfg(worker_decisions_hia)]
+fn selected_audit_query_offset_rows<'a>(
+    exports: &'a [EnterpriseAuditExportRecord],
+    offsets: &[usize],
+) -> Vec<&'a EnterpriseAuditExportRecord> {
+    trnm_worker_task_state_boundary::audit_query_offsets::select(exports.len(), offsets)
+        .expect("native audit query offset selection must preserve its complete typed contract")
+        .into_iter()
+        .map(|offset| &exports[offset])
         .collect()
 }
 
@@ -3608,6 +3666,234 @@ mod native_audit_lookup_tests {
         assert_eq!(rows.len(), expected.len());
         for (row, expected_index) in rows.into_iter().zip(expected) {
             assert!(std::ptr::eq(row, &exports[expected_index]));
+        }
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_query_offsets_tests {
+    use super::*;
+
+    fn record(ordinal: usize) -> EnterpriseAuditExportRecord {
+        EnterpriseAuditExportRecord {
+            request_id: format!("offset-{ordinal}\n\u{0}界"),
+            task_id: u64::MAX - ordinal as u64,
+            status: format!("opaque-status-{ordinal}"),
+            provider_request_id: Some(format!("original-request-{ordinal}")),
+            provenance_schema_version: Some("opaque-schema".to_owned()),
+            provenance_fingerprint: Some(format!("record-key-{ordinal}")),
+            provider: Some("Unchanged Provider".to_owned()),
+            model: Some("Opaque Model".to_owned()),
+            adapter: Some("Original.Adapter".to_owned()),
+            agent_protocol: Some("arbitrary protocol".to_owned()),
+            compliance_profile: Some("unmodified profile".to_owned()),
+            reputation_label: Some("unchanged label".to_owned()),
+            reputation_delta: Some(i32::MIN),
+            reputation_tier: Some(u8::MAX),
+            reputation_weight_bps: Some(u16::MAX),
+            reputation_score_bps: Some(i32::MAX),
+            reputation_rank_ordinal: Some(u8::MAX),
+            reputation_gap_bps_from_best: Some(i32::MIN),
+        }
+    }
+
+    fn index() -> AuditExportIndex {
+        AuditExportIndex {
+            version: 0,
+            total_records: usize::MAX,
+            by_task_id: BTreeMap::new(),
+            by_status: BTreeMap::from([("\u{0}\n界".to_owned(), vec![usize::MAX])]),
+            by_status_phase: BTreeMap::from([("".to_owned(), vec![usize::MAX])]),
+            by_provider: BTreeMap::new(),
+            by_model: BTreeMap::new(),
+            by_agent_protocol: BTreeMap::new(),
+            by_compliance_profile: BTreeMap::new(),
+            by_provenance_fingerprint: BTreeMap::new(),
+        }
+    }
+
+    fn same_rows(
+        observed: &[&EnterpriseAuditExportRecord],
+        expected: &[&EnterpriseAuditExportRecord],
+    ) {
+        assert_eq!(observed.len(), expected.len());
+        for (left, right) in observed.iter().zip(expected) {
+            assert!(std::ptr::eq(*left, *right));
+        }
+    }
+
+    #[test]
+    fn selected_audit_query_offsets_preserve_generic_task_rows_and_pointer_identity() {
+        let exports = vec![record(0), record(1), record(2)];
+        let mut index = index();
+        index
+            .by_task_id
+            .insert("23".to_owned(), vec![2, 3, 0, usize::MAX, 2, 1]);
+        index.by_task_id.insert(u64::MAX.to_string(), vec![1, 0, 1]);
+        index.by_task_id.insert("0".to_owned(), Vec::new());
+        for declared_total in [0, 1, exports.len(), usize::MAX] {
+            index.total_records = declared_total;
+            for task in [0, 23, 24, u64::MAX] {
+                let observed = query_audit_export_by_task_id(&exports, &index, task);
+                let expected = query_audit_export_by_task_id_original(&exports, &index, task);
+                same_rows(&observed, &expected);
+                assert_eq!(
+                    serde_json::to_vec(&observed).unwrap(),
+                    serde_json::to_vec(&expected).unwrap()
+                );
+            }
+        }
+        let observed = query_audit_export_by_task_id(&exports, &index, 23);
+        for (row, offset) in observed.iter().zip([2usize, 0, 2, 1]) {
+            assert!(std::ptr::eq(*row, &exports[offset]));
+        }
+        assert_eq!(observed.len(), 4);
+        assert!(query_audit_export_by_task_id(&[], &index, 23).is_empty());
+    }
+
+    #[test]
+    fn selected_audit_query_offsets_preserve_generic_fingerprint_normalization_and_order() {
+        let exports = vec![record(0), record(1), record(2)];
+        let mut index = index();
+        index
+            .by_provenance_fingerprint
+            .insert("***".to_owned(), vec![2, 3, 2, 0, usize::MAX]);
+        index
+            .by_provenance_fingerprint
+            .insert("abc".to_owned(), vec![1, usize::MAX, 0, 1]);
+        index
+            .by_provenance_fingerprint
+            .insert("'abc'".to_owned(), vec![2, 0, 2]);
+        index
+            .by_provenance_fingerprint
+            .insert("''".to_owned(), vec![2, 1, 2]);
+        index
+            .by_provenance_fingerprint
+            .insert("ABC".to_owned(), vec![usize::MAX]);
+        for value in ["***", " AbC ", "界", "", "'ABC'", "missing"] {
+            let observed = query_audit_export_by_provenance_fingerprint(&exports, &index, value);
+            let expected =
+                query_audit_export_by_provenance_fingerprint_original(&exports, &index, value);
+            same_rows(&observed, &expected);
+            assert_eq!(
+                serde_json::to_vec(&observed).unwrap(),
+                serde_json::to_vec(&expected).unwrap()
+            );
+        }
+        let wrapped = format!("{}ABC{}", "'".repeat(17), "'".repeat(17));
+        let first = normalize_provenance_fingerprint_lookup(&wrapped).unwrap();
+        assert_eq!(first, "'abc'");
+        let rows_from_raw =
+            query_audit_export_by_provenance_fingerprint(&exports, &index, &wrapped);
+        let rows_from_first =
+            query_audit_export_by_provenance_fingerprint(&exports, &index, &first);
+        for (row, offset) in rows_from_raw.iter().zip([2usize, 0, 2]) {
+            assert!(std::ptr::eq(*row, &exports[offset]));
+        }
+        for (row, offset) in rows_from_first.iter().zip([1usize, 0, 1]) {
+            assert!(std::ptr::eq(*row, &exports[offset]));
+        }
+        assert_eq!((rows_from_raw.len(), rows_from_first.len()), (3, 3));
+        let empty_wrapped = "'".repeat(34);
+        let first = normalize_provenance_fingerprint_lookup(&empty_wrapped).unwrap();
+        assert_eq!(first, "''");
+        assert_eq!(index.by_provenance_fingerprint[&first], [2, 1, 2]);
+        assert!(query_audit_export_by_provenance_fingerprint(&exports, &index, &first).is_empty());
+        assert!(query_audit_export_by_provenance_fingerprint(&[], &index, "***").is_empty());
+    }
+
+    #[test]
+    fn selected_audit_query_offsets_keep_100001_duplicate_unordered_hits() {
+        let exports = vec![record(0); 100_001];
+        let mut index = index();
+        let mut offsets = vec![usize::MAX, exports.len(), 100_000, 0, 100_000, 1];
+        offsets.extend((0..100_001usize).map(|ordinal| match ordinal % 5 {
+            0 => usize::MAX,
+            1 => exports.len(),
+            2 => 7,
+            _ => 100_000 - ordinal,
+        }));
+        index.by_task_id.insert("23".to_owned(), offsets.clone());
+        index
+            .by_provenance_fingerprint
+            .insert("***".to_owned(), offsets.clone());
+        for declared_total in [0, usize::MAX] {
+            index.total_records = declared_total;
+            let observed = query_audit_export_by_task_id(&exports, &index, 23);
+            let expected = query_audit_export_by_task_id_original(&exports, &index, 23);
+            same_rows(&observed, &expected);
+            let fingerprint = query_audit_export_by_provenance_fingerprint(&exports, &index, "***");
+            let fingerprint_expected =
+                query_audit_export_by_provenance_fingerprint_original(&exports, &index, "***");
+            same_rows(&fingerprint, &fingerprint_expected);
+            same_rows(&observed, &fingerprint);
+            for (row, offset) in observed.iter().take(4).zip([100_000usize, 0, 100_000, 1]) {
+                assert!(std::ptr::eq(*row, &exports[offset]));
+            }
+        }
+        assert_eq!(index.by_task_id["23"], offsets);
+        assert_eq!(index.by_provenance_fingerprint["***"], offsets);
+    }
+
+    #[test]
+    fn selected_audit_query_offsets_preserve_constructed_query_rows_and_independent_hits() {
+        let exports = vec![record(0), record(1), record(2)];
+        let mut index = index();
+        let offsets = vec![2, usize::MAX, 0, 3, 2];
+        index.by_task_id.insert("23".to_owned(), offsets.clone());
+        index
+            .by_provenance_fingerprint
+            .insert("***".to_owned(), offsets.clone());
+        for fingerprint in [None, Some("***")] {
+            let (observed, expected) = match fingerprint {
+                None => (
+                    query_audit_export_by_task_id(&exports, &index, 23),
+                    query_audit_export_by_task_id_original(&exports, &index, 23),
+                ),
+                Some(value) => (
+                    query_audit_export_by_provenance_fingerprint(&exports, &index, value),
+                    query_audit_export_by_provenance_fingerprint_original(&exports, &index, value),
+                ),
+            };
+            same_rows(&observed, &expected);
+            let out = QueryAuditOutput {
+                hit_indexes: offsets.clone(),
+                records: observed
+                    .into_iter()
+                    .cloned()
+                    .map(QueryAuditRecord::from)
+                    .collect(),
+                provenance_fingerprint: fingerprint.map(str::to_owned),
+            };
+            let original = QueryAuditOutput {
+                hit_indexes: offsets.clone(),
+                records: expected
+                    .into_iter()
+                    .cloned()
+                    .map(QueryAuditRecord::from)
+                    .collect(),
+                provenance_fingerprint: fingerprint.map(str::to_owned),
+            };
+            assert_eq!(out.hit_indexes.len(), 5);
+            assert_eq!(out.records.len(), 3);
+            assert_eq!(
+                serde_json::to_vec(&out).unwrap(),
+                serde_json::to_vec(&original).unwrap()
+            );
+            assert_eq!(
+                serialize_constructed_query_audit_output(&out).unwrap(),
+                serde_json::to_string_pretty(&original).unwrap()
+            );
+            let records = serde_json::to_value(&out).unwrap()["records"]
+                .as_array()
+                .unwrap()
+                .to_vec();
+            for row in records {
+                assert_eq!(row.as_object().unwrap().len(), 21);
+                assert!(row["proof_type"].is_null());
+                assert!(row["timestamp"].is_null());
+                assert_eq!(row["settlement_status"], row["status"]);
+            }
         }
     }
 }

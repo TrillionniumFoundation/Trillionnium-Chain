@@ -565,3 +565,19 @@ bindings. The second full qualification used unchanged inputs and ten unchanged
 executable images; the initial timeout cause remains undetermined.
 Complete raw evidence is published separately. Whole Worker/chain completion,
 production activation and retirement remain unaccepted; nine gates stay OPEN.
+
+
+## Audit query-offsets through HIA - 2026-12-22
+
+The selected ordinary Worker preserves the original audit query-offsets
+contract through HIA. Desktop v14 qualification passed 883 Rust executions,
+both strict Clippy profiles and workspace formatting, 68 ELF refusals,
+16 retained audit CLI calls and 104 clock observations. Additional actual CLI
+passed 306 successes and 130 exact refusals; ten build profiles include eight
+configuration refusals. All 692 reviewed source inputs bind exact Git blobs.
+
+The [fixed reports](../../qualification/worker-audit-query-offsets-consumer-20261222/README.md)
+preserve actual desktop execution, isolated parent evidence, and final
+source/CLI/profile bindings.
+Complete raw evidence is published separately. Whole Worker/chain completion,
+production activation and retirement remain unaccepted; nine gates stay OPEN.
